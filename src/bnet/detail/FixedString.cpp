@@ -440,13 +440,13 @@ void* bnet_impl_detail_FixedString_format_32_1(void* apThis, const char* apForma
 
 // @f4 0x1425e5c80
 namespace ns_bnet_impl_detail_FixedString_reserve_char_32 {
-struct ByteBuffer
+struct std_vector_char_bnet__impl_StdAllocator_char
 {
-    uint8_t* begin;
-    uint8_t* end;
-    uint8_t* limit;
+    uint8_t* _Myfirst;
+    uint8_t* _Mylast;
+    uint8_t* _Myend;
 
-    size_t Capacity() const { return limit - begin; }
+    size_t Capacity() const { return _Myend - _Myfirst; }
     size_t MaxSize() const { return std::allocator<uint8_t>().max_size(); }
 };
 
@@ -455,9 +455,9 @@ extern int32_t bnet_Logger_s_minSeverity;
 extern int32_t bnet_Logger_s_maxDetail;
 
 void bnet_Logger_Log_bnet_BdkMemoryLogT(int32_t level, const char* format, ...);
-void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(ByteBuffer* buffer, size_t capacity);
+void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(std_vector_char_bnet__impl_StdAllocator_char* buffer, size_t capacity);
 
-void bnet_impl_detail_FixedString_reserve_char_32(ByteBuffer* buffer, size_t requested)
+void bnet_impl_detail_FixedString_reserve_char_32(std_vector_char_bnet__impl_StdAllocator_char* buffer, size_t requested)
 {
     if (requested > 32)
     {
@@ -3036,22 +3036,22 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const cha
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-struct Bytes {
-    char* first;
-    char* last;
-    char* end;
+struct std_vector_char_bnet__impl_StdAllocator_char {
+    char* _Myfirst;
+    char* _Mylast;
+    char* _Myend;
 };
 void bnet_Logger_Log_bnet_BdkMemoryLogT(int level, const char* file, const char* message);
-void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(Bytes* bytes, size_t count);
+void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(std_vector_char_bnet__impl_StdAllocator_char* bytes, size_t count);
 
 // Reserves count bytes, logging (level 4) when the request is above 0x41.
-void bnet_impl_detail_FixedString_reserve_char_65(Bytes* bytes, size_t count)
+void bnet_impl_detail_FixedString_reserve_char_65(std_vector_char_bnet__impl_StdAllocator_char* bytes, size_t count)
 {
     if (count > 0x41) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
         }
-        if (static_cast<size_t>(bytes->end - bytes->first) < count) {
+        if (static_cast<size_t>(bytes->_Myend - bytes->_Myfirst) < count) {
             if (count > static_cast<size_t>(-1)) {
                 std::_Xlength_error("vector<T> too long");
             }
@@ -3870,22 +3870,22 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const cha
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-struct Bytes {
-    char* first;
-    char* last;
-    char* end;
+struct std_vector_char_bnet__impl_StdAllocator_char {
+    char* _Myfirst;
+    char* _Mylast;
+    char* _Myend;
 };
 void bnet_Logger_Log_bnet_BdkMemoryLogT(int level, const char* file, const char* message);
-void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(Bytes* bytes, size_t count);
+void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(std_vector_char_bnet__impl_StdAllocator_char* bytes, size_t count);
 
 // Reserves count bytes, logging (level 4) when the request is above 0x80.
-void bnet_impl_detail_FixedString_reserve_char_128(Bytes* bytes, size_t count)
+void bnet_impl_detail_FixedString_reserve_char_128(std_vector_char_bnet__impl_StdAllocator_char* bytes, size_t count)
 {
     if (count > 0x80) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
         }
-        if (static_cast<size_t>(bytes->end - bytes->first) < count) {
+        if (static_cast<size_t>(bytes->_Myend - bytes->_Myfirst) < count) {
             if (count > static_cast<size_t>(-1)) {
                 std::_Xlength_error("vector<T> too long");
             }
@@ -4231,18 +4231,18 @@ namespace ns_bnet_impl_detail_FixedString_operator_assign_char_1024 {
 // Appends text to the object's fixed string after clearing its cached state.
 void bnet_impl_detail_FixedString_Append_char_1024(void* fixedString, const char* text);
 
-struct AppendState {
-    void* volatile value;
-    void* volatile cachedValue;
+struct bnet__impl__detail_FixedString {
+    void* volatile m_dynamicBuffer__Myfirst;
+    void* volatile m_dynamicBuffer__Mylast;
     void* reserved10;
-    void* tracker;
+    void* m_length;
     bool volatile dirty;
 };
 
-AppendState* bnet_impl_detail_FixedString_operator_assign_char_1024(AppendState* self, const char* text) {
-    self->tracker = 0;
+bnet__impl__detail_FixedString* bnet_impl_detail_FixedString_operator_assign_char_1024(bnet__impl__detail_FixedString* self, const char* text) {
+    self->m_length = 0;
     self->dirty = false;
-    self->cachedValue = self->value;
+    self->m_dynamicBuffer__Mylast = self->m_dynamicBuffer__Myfirst;
     bnet_impl_detail_FixedString_Append_char_1024(self, text);
     return self;
 }
@@ -4445,28 +4445,28 @@ void FixedString::bnet_impl_detail_FixedString_Append_500_uint64(const char* src
 
 // @f4 0x14263e790
 namespace ns_bnet_impl_detail_FixedString_operator_assign_char_10_1_2 {
-struct BnetBuffer;
-void bnet_impl_detail_FixedString_Append_10_uint64(BnetBuffer* self, const char* data, size_t size);
-struct BnetBuffer {
-    char* begin; char* end; char* heap; size_t size; char inlineBuf[8];
-    void Clear() { size = 0; inlineBuf[0] = 0; end = begin; }
-    const char* Data() const { return (heap - begin) ? begin : inlineBuf; }
-    BnetBuffer& Assign(const BnetBuffer& o);
+struct bnet__impl__detail_FixedString;
+void bnet_impl_detail_FixedString_Append_10_uint64(bnet__impl__detail_FixedString* self, const char* data, size_t size);
+struct bnet__impl__detail_FixedString {
+    char* m_dynamicBuffer__Myfirst; char* m_dynamicBuffer__Mylast; char* m_dynamicBuffer__Myend; size_t m_length; char inlineBuf[8];
+    void Clear() { m_length = 0; inlineBuf[0] = 0; m_dynamicBuffer__Mylast = m_dynamicBuffer__Myfirst; }
+    const char* Data() const { return (m_dynamicBuffer__Myend - m_dynamicBuffer__Myfirst) ? m_dynamicBuffer__Myfirst : inlineBuf; }
+    bnet__impl__detail_FixedString& Assign(const bnet__impl__detail_FixedString& o);
 };
-BnetBuffer& BnetBuffer::Assign(const BnetBuffer& o) { Clear(); size_t n = o.size; bnet_impl_detail_FixedString_Append_10_uint64(this, o.Data(), n); return *this; }
+bnet__impl__detail_FixedString& bnet__impl__detail_FixedString::Assign(const bnet__impl__detail_FixedString& o) { Clear(); size_t n = o.m_length; bnet_impl_detail_FixedString_Append_10_uint64(this, o.Data(), n); return *this; }
 }   // namespace ns_bnet_impl_detail_FixedString_operator_assign_char_10_1_2
 
 // @f4 0x14263e7e0
 namespace ns_bnet_impl_detail_FixedString_operator_assign_char_512_1 {
-struct BnetBuffer;
-void bnet_impl_detail_FixedString_Append_char_512_1(BnetBuffer* self, const char* data, size_t size);
-struct BnetBuffer {
-    char* begin; char* end; char* heap; size_t size; char inlineBuf[8];
-    void Clear() { size = 0; inlineBuf[0] = 0; end = begin; }
-    const char* Data() const { return (heap - begin) ? begin : inlineBuf; }
-    BnetBuffer& Assign(const BnetBuffer& o);
+struct bnet__impl__detail_FixedString;
+void bnet_impl_detail_FixedString_Append_char_512_1(bnet__impl__detail_FixedString* self, const char* data, size_t size);
+struct bnet__impl__detail_FixedString {
+    char* m_dynamicBuffer__Myfirst; char* m_dynamicBuffer__Mylast; char* m_dynamicBuffer__Myend; size_t m_length; char inlineBuf[8];
+    void Clear() { m_length = 0; inlineBuf[0] = 0; m_dynamicBuffer__Mylast = m_dynamicBuffer__Myfirst; }
+    const char* Data() const { return (m_dynamicBuffer__Myend - m_dynamicBuffer__Myfirst) ? m_dynamicBuffer__Myfirst : inlineBuf; }
+    bnet__impl__detail_FixedString& Assign(const bnet__impl__detail_FixedString& o);
 };
-BnetBuffer& BnetBuffer::Assign(const BnetBuffer& o) { Clear(); size_t n = o.size; bnet_impl_detail_FixedString_Append_char_512_1(this, o.Data(), n); return *this; }
+bnet__impl__detail_FixedString& bnet__impl__detail_FixedString::Assign(const bnet__impl__detail_FixedString& o) { Clear(); size_t n = o.m_length; bnet_impl_detail_FixedString_Append_char_512_1(this, o.Data(), n); return *this; }
 }   // namespace ns_bnet_impl_detail_FixedString_operator_assign_char_512_1
 
 // @f4 0x14263e830
@@ -4953,14 +4953,14 @@ bnet_impl_detail_FixedString_operator_assign_char_256_0::bnet_impl_detail_FixedS
 
 // @f4 0x1426466b0
 namespace ns_bnet_impl_detail_FixedString_operator_add_assign_char_256 {
-struct BnetBuffer;
-void bnet_impl_detail_FixedString_Append_256_uint64(BnetBuffer* self, const char* data, size_t size);
-struct BnetBuffer {
-    char* begin; char* end; char* heap; size_t size; char inlineBuf[8];
-    const char* Data() const { return (heap - begin) ? begin : inlineBuf; }
-    BnetBuffer& Append(const BnetBuffer& o);
+struct bnet__impl__detail_FixedString;
+void bnet_impl_detail_FixedString_Append_256_uint64(bnet__impl__detail_FixedString* self, const char* data, size_t size);
+struct bnet__impl__detail_FixedString {
+    char* m_dynamicBuffer__Myfirst; char* m_dynamicBuffer__Mylast; char* m_dynamicBuffer__Myend; size_t m_length; char inlineBuf[8];
+    const char* Data() const { return (m_dynamicBuffer__Myend - m_dynamicBuffer__Myfirst) ? m_dynamicBuffer__Myfirst : inlineBuf; }
+    bnet__impl__detail_FixedString& Append(const bnet__impl__detail_FixedString& o);
 };
-BnetBuffer& BnetBuffer::Append(const BnetBuffer& o) { size_t n = o.size; bnet_impl_detail_FixedString_Append_256_uint64(this, o.Data(), n); return *this; }
+bnet__impl__detail_FixedString& bnet__impl__detail_FixedString::Append(const bnet__impl__detail_FixedString& o) { size_t n = o.m_length; bnet_impl_detail_FixedString_Append_256_uint64(this, o.Data(), n); return *this; }
 }   // namespace ns_bnet_impl_detail_FixedString_operator_add_assign_char_256
 
 // @f4 0x1426466e0
@@ -6292,20 +6292,20 @@ void bnet_Logger_Log_bnet_BdkMemoryLogT(int level, const char* fmt, const char* 
 void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(void* buf, uint64_t cap);
 }
 
-struct Buf {
-    uint8_t* first;
-    uint8_t* last;
-    uint8_t* end;
+struct std_vector_char_bnet__impl_StdAllocator_char {
+    uint8_t* _Myfirst;
+    uint8_t* _Mylast;
+    uint8_t* _Myend;
 };
 
 // Ensures buffer capacity with threshold logging above 0x708 bytes.
 // src: PC_PDB_2019 0x142676900
-void ReserveWithLog(Buf* s, uint64_t count) {
+void ReserveWithLog(std_vector_char_bnet__impl_StdAllocator_char* s, uint64_t count) {
     if (count <= 0x708) return;
-    if ((s->end - s->first) != 0 && bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
+    if ((s->_Myend - s->_Myfirst) != 0 && bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
         bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
     }
-    if ((uint64_t)(s->end - s->first) < count) {
+    if ((uint64_t)(s->_Myend - s->_Myfirst) < count) {
         if (count > 0xffffffffffffffffULL) {
             std::_Xlength_error("vector<T> too long");
         }
@@ -6468,22 +6468,22 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const cha
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-struct Bytes {
-    char* first;
-    char* last;
-    char* end;
+struct std_vector_char_bnet__impl_StdAllocator_char {
+    char* _Myfirst;
+    char* _Mylast;
+    char* _Myend;
 };
 void bnet_Logger_Log_bnet_BdkMemoryLogT(int level, const char* file, const char* message);
-void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(Bytes* bytes, size_t count);
+void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(std_vector_char_bnet__impl_StdAllocator_char* bytes, size_t count);
 
 // Reserves count bytes, logging (level 4) when the request is above 0x14.
-void bnet_impl_detail_FixedString_reserve_char_20(Bytes* bytes, size_t count)
+void bnet_impl_detail_FixedString_reserve_char_20(std_vector_char_bnet__impl_StdAllocator_char* bytes, size_t count)
 {
     if (count > 0x14) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
         }
-        if (static_cast<size_t>(bytes->end - bytes->first) < count) {
+        if (static_cast<size_t>(bytes->_Myend - bytes->_Myfirst) < count) {
             if (count > static_cast<size_t>(-1)) {
                 std::_Xlength_error("vector<T> too long");
             }
@@ -6971,22 +6971,22 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const cha
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-struct Bytes {
-    char* first;
-    char* last;
-    char* end;
+struct std_vector_char_bnet__impl_StdAllocator_char {
+    char* _Myfirst;
+    char* _Mylast;
+    char* _Myend;
 };
 void bnet_Logger_Log_bnet_BdkMemoryLogT(int level, const char* file, const char* message);
-void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(Bytes* bytes, size_t count);
+void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(std_vector_char_bnet__impl_StdAllocator_char* bytes, size_t count);
 
 // Reserves count bytes, logging (level 4) when the request is above 0x40.
-void bnet_impl_detail_FixedString_reserve_char_64(Bytes* bytes, size_t count)
+void bnet_impl_detail_FixedString_reserve_char_64(std_vector_char_bnet__impl_StdAllocator_char* bytes, size_t count)
 {
     if (count > 0x40) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
         }
-        if (static_cast<size_t>(bytes->end - bytes->first) < count) {
+        if (static_cast<size_t>(bytes->_Myend - bytes->_Myfirst) < count) {
             if (count > static_cast<size_t>(-1)) {
                 std::_Xlength_error("vector<T> too long");
             }
@@ -7782,22 +7782,22 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const cha
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-struct Bytes {
-    char* first;
-    char* last;
-    char* end;
+struct std_vector_char_bnet__impl_StdAllocator_char {
+    char* _Myfirst;
+    char* _Mylast;
+    char* _Myend;
 };
 void bnet_Logger_Log_bnet_BdkMemoryLogT(int level, const char* file, const char* message);
-void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(Bytes* bytes, size_t count);
+void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(std_vector_char_bnet__impl_StdAllocator_char* bytes, size_t count);
 
 // Reserves count bytes, logging (level 4) when the request is above 0x10.
-void bnet_impl_detail_FixedString_reserve_char_16(Bytes* bytes, size_t count)
+void bnet_impl_detail_FixedString_reserve_char_16(std_vector_char_bnet__impl_StdAllocator_char* bytes, size_t count)
 {
     if (count > 0x10) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
         }
-        if (static_cast<size_t>(bytes->end - bytes->first) < count) {
+        if (static_cast<size_t>(bytes->_Myend - bytes->_Myfirst) < count) {
             if (count > static_cast<size_t>(-1)) {
                 std::_Xlength_error("vector<T> too long");
             }
@@ -8715,25 +8715,25 @@ SmallBufferArray* bnet_impl_detail_FixedString_operator_assign_char_300(SmallBuf
 // @f4 0x1426aa7c0
 namespace ns_bnet_impl_detail_FixedString_operator_assign_char_70 {
 // Heap storage: a vector of characters (first, last, end of allocation).
-struct CharVector {
-    char* first;
-    char* last;
-    char* end;
+struct std_vector_char_bnet__impl_StdAllocator_char {
+    char* _Myfirst;
+    char* _Mylast;
+    char* _Myend;
 
-    size_t Capacity() const { return end - first; }
-    CharVector* std_vector_char_bnet_impl_StdAllocator_char_operator_assign(CharVector* other);
+    size_t Capacity() const { return _Myend - _Myfirst; }
+    std_vector_char_bnet__impl_StdAllocator_char* std_vector_char_bnet_impl_StdAllocator_char_operator_assign(std_vector_char_bnet__impl_StdAllocator_char* other);
 };
 
 // Text buffer that keeps short contents inline and moves to the heap vector when they grow.
 struct InlineTextBuffer {
-    CharVector heap;
+    std_vector_char_bnet__impl_StdAllocator_char heap;
     size_t length;
     char local[0x48];
 
     void Clear() {
         length = 0;
         local[0] = 0;
-        heap.last = heap.first;
+        heap._Mylast = heap._Myfirst;
     }
     void bnet_impl_detail_FixedString_Append_70_uint64(const char* text, size_t count);
     InlineTextBuffer* bnet_impl_detail_FixedString_operator_assign_char_70(InlineTextBuffer* other);
@@ -9194,22 +9194,22 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const cha
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-struct Bytes {
-    char* first;
-    char* last;
-    char* end;
+struct std_vector_char_bnet__impl_StdAllocator_char {
+    char* _Myfirst;
+    char* _Mylast;
+    char* _Myend;
 };
 void bnet_Logger_Log_bnet_BdkMemoryLogT(int level, const char* file, const char* message);
-void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(Bytes* bytes, size_t count);
+void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(std_vector_char_bnet__impl_StdAllocator_char* bytes, size_t count);
 
 // Reserves count bytes, logging (level 4) when the request is above 0xa.
-void bnet_impl_detail_FixedString_reserve_char_10(Bytes* bytes, size_t count)
+void bnet_impl_detail_FixedString_reserve_char_10(std_vector_char_bnet__impl_StdAllocator_char* bytes, size_t count)
 {
     if (count > 0xa) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
         }
-        if (static_cast<size_t>(bytes->end - bytes->first) < count) {
+        if (static_cast<size_t>(bytes->_Myend - bytes->_Myfirst) < count) {
             if (count > static_cast<size_t>(-1)) {
                 std::_Xlength_error("vector<T> too long");
             }
@@ -9371,20 +9371,20 @@ void bnet_Logger_Log_bnet_BdkMemoryLogT(int level, const char* fmt, const char* 
 void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(void* buf, uint64_t cap);
 }
 
-struct _1426b92c0_Buf {
-    uint8_t* first;
-    uint8_t* last;
-    uint8_t* end;
+struct std_vector_char_bnet__impl_StdAllocator_char {
+    uint8_t* _Myfirst;
+    uint8_t* _Mylast;
+    uint8_t* _Myend;
 };
 
 // Ensures buffer capacity with threshold logging above 160 bytes.
 // src: reasoned name
-void ReserveWithLog_1426b92c0(_1426b92c0_Buf* s, uint64_t count) {
+void ReserveWithLog_1426b92c0(std_vector_char_bnet__impl_StdAllocator_char* s, uint64_t count) {
     if (count <= 0xa0) return;
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
         bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
     }
-    if ((uint64_t)(s->end - s->first) < count) {
+    if ((uint64_t)(s->_Myend - s->_Myfirst) < count) {
         if (count > 0xffffffffffffffffULL) {
             std::_Xlength_error("vector<T> too long");
         }
@@ -9499,20 +9499,20 @@ void bnet_Logger_Log_bnet_BdkMemoryLogT(int level, const char* fmt, const char* 
 void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(void* buf, uint64_t cap);
 }
 
-struct _1426b98b0_Buf {
-    uint8_t* first;
-    uint8_t* last;
-    uint8_t* end;
+struct std_vector_char_bnet__impl_StdAllocator_char {
+    uint8_t* _Myfirst;
+    uint8_t* _Mylast;
+    uint8_t* _Myend;
 };
 
 // Ensures buffer capacity with threshold logging above 40 bytes.
 // src: reasoned name
-void ReserveWithLog_1426b98b0(_1426b98b0_Buf* s, uint64_t count) {
+void ReserveWithLog_1426b98b0(std_vector_char_bnet__impl_StdAllocator_char* s, uint64_t count) {
     if (count <= 0x28) return;
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
         bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
     }
-    if ((uint64_t)(s->end - s->first) < count) {
+    if ((uint64_t)(s->_Myend - s->_Myfirst) < count) {
         if (count > 0xffffffffffffffffULL) {
             std::_Xlength_error("vector<T> too long");
         }
@@ -9580,12 +9580,12 @@ BnetBuffer& BnetBuffer::Assign(const BnetStringView& v) { Clear(); bnet_impl_det
 // @f4 0x1426bdd90
 namespace ns_bnet_impl_detail_FixedString_assign_64 {
 struct BnetStringView { const char* data; size_t size; };
-struct BnetBuffer;
-void bnet_impl_detail_FixedString_Append_64_uint64(BnetBuffer* self, const char* data, size_t size);
-struct BnetBuffer { char* begin; char* end; char* heap; size_t size; char inlineBuf[8];
-  void Clear() { size = 0; inlineBuf[0] = 0; end = begin; }
-  BnetBuffer& Assign(const BnetStringView& v); };
-BnetBuffer& BnetBuffer::Assign(const BnetStringView& v) { Clear(); bnet_impl_detail_FixedString_Append_64_uint64(this, v.data, v.size); return *this; }
+struct bnet__impl__detail_FixedString;
+void bnet_impl_detail_FixedString_Append_64_uint64(bnet__impl__detail_FixedString* self, const char* data, size_t size);
+struct bnet__impl__detail_FixedString { char* m_dynamicBuffer__Myfirst; char* m_dynamicBuffer__Mylast; char* m_dynamicBuffer__Myend; size_t m_length; char inlineBuf[8];
+  void Clear() { m_length = 0; inlineBuf[0] = 0; m_dynamicBuffer__Mylast = m_dynamicBuffer__Myfirst; }
+  bnet__impl__detail_FixedString& Assign(const BnetStringView& v); };
+bnet__impl__detail_FixedString& bnet__impl__detail_FixedString::Assign(const BnetStringView& v) { Clear(); bnet_impl_detail_FixedString_Append_64_uint64(this, v.data, v.size); return *this; }
 }   // namespace ns_bnet_impl_detail_FixedString_assign_64
 
 // @f4 0x1426be830
@@ -10166,22 +10166,22 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const cha
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-struct Bytes {
-    char* first;
-    char* last;
-    char* end;
+struct std_vector_char_bnet__impl_StdAllocator_char {
+    char* _Myfirst;
+    char* _Mylast;
+    char* _Myend;
 };
 void bnet_Logger_Log_bnet_BdkMemoryLogT(int level, const char* file, const char* message);
-void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(Bytes* bytes, size_t count);
+void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(std_vector_char_bnet__impl_StdAllocator_char* bytes, size_t count);
 
 // Reserves count bytes, logging (level 4) when the request is above 0x7d0.
-void bnet_impl_detail_FixedString_reserve_char_2000(Bytes* bytes, size_t count)
+void bnet_impl_detail_FixedString_reserve_char_2000(std_vector_char_bnet__impl_StdAllocator_char* bytes, size_t count)
 {
     if (count > 0x7d0) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
         }
-        if (static_cast<size_t>(bytes->end - bytes->first) < count) {
+        if (static_cast<size_t>(bytes->_Myend - bytes->_Myfirst) < count) {
             if (count > static_cast<size_t>(-1)) {
                 std::_Xlength_error("vector<T> too long");
             }
@@ -10195,10 +10195,10 @@ void bnet_impl_detail_FixedString_reserve_char_2000(Bytes* bytes, size_t count)
 namespace ns_bnet_impl_detail_FixedString_reserve_char_2048 {
 // A growable byte buffer with its begin, end and capacity pointers.
 // src: reasoned name
-struct GrowableBuffer {
-    char* m_begin;  // +0x00
-    char* m_end;    // +0x08
-    char* m_capacity;  // +0x10
+struct std_vector_char_bnet__impl_StdAllocator_char {
+    char* _Myfirst;  // +0x00
+    char* _Mylast;    // +0x08
+    char* _Myend;  // +0x10
 };
 
 // FixedString warning state.  src: reasoned name
@@ -10212,7 +10212,7 @@ extern "C" int32_t bnet_Logger_s_maxDetail;
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(int32_t kind, const char* format, const char* message);
 
 // Reallocates the buffer for the requested byte count.  src: reasoned name
-extern "C" void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(GrowableBuffer* self, size_t count);
+extern "C" void std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(std_vector_char_bnet__impl_StdAllocator_char* self, size_t count);
 
 // The standard library's length-error reporter.  src: CRT
 namespace std {
@@ -10221,7 +10221,7 @@ __declspec(dllimport) __declspec(noreturn) void _Xlength_error(const char*);
 
 // Grows the buffer so it can hold count bytes; small requests stay inline.
 // src: reasoned name
-void ReserveBuffer(GrowableBuffer* self, size_t count)
+void ReserveBuffer(std_vector_char_bnet__impl_StdAllocator_char* self, size_t count)
 {
     if (count <= 0x800)
         return;
@@ -10229,7 +10229,7 @@ void ReserveBuffer(GrowableBuffer* self, size_t count)
     if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
         bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
 
-    if ((size_t)(self->m_capacity - self->m_begin) < count) {
+    if ((size_t)(self->_Myend - self->_Myfirst) < count) {
         if (count > (size_t)-1)
             std::_Xlength_error("vector<T> too long");
         std_vector_char_bnet_impl_StdAllocator_char_Reallocate_BSModsManager(self, count);

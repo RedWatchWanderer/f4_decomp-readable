@@ -175,7 +175,7 @@ class TESFileArray;
 class TESForm {
 public:
     void* vtable;          // 00
-    TESFileArray* pSourceFiles;    // 08
+    TESFileArray* SourceFiles;    // 08
     uint32_t iFormFlags;   // 10
     uint32_t iFormID;      // 14
     char pad18[0x18];      // 18

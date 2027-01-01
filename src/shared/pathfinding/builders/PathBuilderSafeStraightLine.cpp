@@ -23,24 +23,24 @@ struct NiPoint3 {
     void operator*=(float scale) { x *= scale; y *= scale; z *= scale; }
 };
 struct Triangle {
-    unsigned short vertex[3], edge[3];
-    float height;
-    unsigned int flags, cover;
+    unsigned short Vertices[3], Triangles[3];
+    float fHeight;
+    unsigned int TriangleFlags, cover;
 };
 struct BSNavmesh {
     virtual ~BSNavmesh();
-    long refCount;
-    NiPoint3* vertices;
-    unsigned vertexCapacity, vertexAllocator, vertexCount;
-    Triangle* triangles;
+    long uiRefCount;
+    NiPoint3* Vertices_pBuffer;
+    unsigned Vertices_iAllocSize, vertexAllocator, Vertices_iSize;
+    Triangle* Triangles_pBuffer;
     BSNavmeshInfo* QNavmeshInfo();
 };
-struct MeshPointer {
-    BSNavmesh* mesh;
-    MeshPointer() : mesh(0) {}
+struct BSTSmartPointer_BSNavmesh {
+    BSNavmesh* pPtr;
+    BSTSmartPointer_BSNavmesh() : pPtr(0) {}
     void Release() {
-        BSNavmesh* held = mesh;
-        if (held && (_InterlockedExchangeAdd(&held->refCount, -1) - 1 == 0)) delete held;
+        BSNavmesh* held = pPtr;
+        if (held && (_InterlockedExchangeAdd(&held->uiRefCount, -1) - 1 == 0)) delete held;
     }
 };
 Filter* FindTriangleForLocationTraversableFilter_ctor(Filter*, unsigned char, float, float);
@@ -51,7 +51,7 @@ struct Location {
     void* space;
     unsigned short triangle;
     bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(Filter&);
-    bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(MeshPointer&, unsigned short&) const;
+    bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(BSTSmartPointer_BSNavmesh&, unsigned short&) const;
 };
 struct Request {
     void* vtable;
@@ -73,8 +73,8 @@ struct Request {
     unsigned char traversal;
 };
 struct TriLocation {
-    BSNavmesh* mesh;
-    unsigned short triangle;
+    BSNavmesh* pNavMesh;
+    unsigned short usTriangle;
     NiPoint3 position;
     void* context;
 };
@@ -128,20 +128,20 @@ bool PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(Request* const& req
     Filter filter;
     FindTriangleForLocationTraversableFilter_ctor(&filter, request->traversal, 0.0f, 64.0f);
     if (request->start.BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(filter)) {
-        MeshPointer spstartNavMesh;
+        BSTSmartPointer_BSNavmesh spstartNavMesh;
         unsigned short istartTri = 0xffff;
         if (request->start.BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(spstartNavMesh, istartTri)) {
             TriLocation startNode;
-            startNode.mesh = spstartNavMesh.mesh;
-            startNode.triangle = istartTri;
+            startNode.pNavMesh = spstartNavMesh.pPtr;
+            startNode.usTriangle = istartTri;
             NiPoint3 startLocation(request->start.position);
             if (request->goal.BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(filter)) {
-                MeshPointer spgoalNavMesh;
+                BSTSmartPointer_BSNavmesh spgoalNavMesh;
                 unsigned short sgoalTri = 0xffff;
                 if (request->goal.BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(spgoalNavMesh, sgoalTri)) {
                     TriLocation goalNode;
-                    goalNode.mesh = spgoalNavMesh.mesh;
-                    goalNode.triangle = sgoalTri;
+                    goalNode.pNavMesh = spgoalNavMesh.pPtr;
+                    goalNode.usTriangle = sgoalTri;
                     Lock lock;
                     ExpiredNavmeshesAutoReadLock_ctor(&lock);
                     {
@@ -157,13 +157,13 @@ bool PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(Request* const& req
                             links.Reserve(24);
                             if (NavMeshSearchSLPoint_BuildPathToSafeStraightLine(&straightLinePointSearch, startNode, goalNode, nodes, links)) {
                                 TriLocation endNode = static_cast<TriLocation*>(nodes.data)[nodes.size - 1];
-                                const Triangle& tri = endNode.mesh->triangles[endNode.triangle];
-                                NiPoint3 endLocation(endNode.mesh->vertices[tri.vertex[0]]);
-                                endLocation += endNode.mesh->vertices[tri.vertex[1]];
-                                endLocation += endNode.mesh->vertices[tri.vertex[2]];
+                                const Triangle& tri = endNode.pNavMesh->Triangles_pBuffer[endNode.usTriangle];
+                                NiPoint3 endLocation(endNode.pNavMesh->Vertices_pBuffer[tri.Vertices[0]]);
+                                endLocation += endNode.pNavMesh->Vertices_pBuffer[tri.Vertices[1]];
+                                endLocation += endNode.pNavMesh->Vertices_pBuffer[tri.Vertices[2]];
                                 endLocation *= 0.333333f;
-                                aspSolution->AddNode(startLocation, startNode.mesh);
-                                aspSolution->AddNode(endLocation, endNode.mesh);
+                                aspSolution->AddNode(startLocation, startNode.pNavMesh);
+                                aspSolution->AddNode(endLocation, endNode.pNavMesh);
                                 aspSolution->BSPathingSolution_SetLoadedVirtualNodeIndices(0, 1);
                                 result = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->BSPathing_PiecewiseSmoothPath_BSPathfind(*request, *aspSolution, startLocation, endLocation, nodes, links);
                             }

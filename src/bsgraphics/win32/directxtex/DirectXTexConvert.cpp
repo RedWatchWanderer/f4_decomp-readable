@@ -227,11 +227,11 @@ struct Image {
 };
 class ScratchImage {
 public:
-  size_t_ m_nimages;
-  size_t_ m_size;
-  TexMetadata m_metadata;
-  Image *m_image;
-  unsigned char *m_memory;
+  size_t_ _nimages;
+  size_t_ _size;
+  TexMetadata _metadata;
+  Image *_image;
+  unsigned char *_memory;
 };
 }  // namespace DirectX
 
@@ -289,11 +289,11 @@ long Convert(const Image *srcImages, size_t_ nimages, const TexMetadata &metadat
   long hr = DirectX_ScratchImage_Initialize(&result, mdata2);
   if (hr < 0)
     return hr;
-  if (nimages != result.m_nimages) {
+  if (nimages != result._nimages) {
     DirectX_ScratchImage_Release(&result);
     return 0x80004005;
   }
-  const Image *dest = result.m_image;
+  const Image *dest = result._image;
   if (!dest) {
     DirectX_ScratchImage_Release(&result);
     return 0x80004003;
@@ -795,53 +795,53 @@ extern "C" void DirectX_ScratchImage_Release(void* self);
 extern "C" bool DirectX_LoadScanline(void* a, void* b, void* c, void* d, uint32_t e);
 
 struct Image {
-    void* unk00;
-    uint64_t unk08;
-    uint32_t unk10;
+    void* width;
+    uint64_t height;
+    uint32_t format;
     uint32_t unk14;
-    uint64_t unk18;
+    uint64_t rowPitch;
     uint8_t unk20[8];
-    void* unk28;
+    void* pixels;
 };
 
-struct Src {
+struct DirectX_Image {
     uint8_t unk00[0x18];
-    uint64_t unk18;
+    uint64_t rowPitch;
     uint8_t unk20[8];
-    void* unk28;
+    void* pixels;
 };
 
 extern "C" int DirectX_ConvertToR32G32B32A32(Image* srcImage, void* image)
 {
-    if (srcImage->unk28 == nullptr) {
+    if (srcImage->pixels == nullptr) {
         return static_cast<int>(0x80004003);
     }
-    int hr = DirectX_ScratchImage_Initialize2D(image, 2, srcImage->unk00, reinterpret_cast<void*>(srcImage->unk08), 1, 1);
+    int hr = DirectX_ScratchImage_Initialize2D(image, 2, srcImage->width, reinterpret_cast<void*>(srcImage->height), 1, 1);
     if (hr < 0) {
         return hr;
     }
-    Src* img = static_cast<Src*>(DirectX_ScratchImage_GetImage(image, 0, 0, 0));
+    DirectX_Image* img = static_cast<DirectX_Image*>(DirectX_ScratchImage_GetImage(image, 0, 0, 0));
     if (img == nullptr) {
         DirectX_ScratchImage_Release(image);
         return static_cast<int>(0x80004003);
     }
-    void* pDest = img->unk28;
+    void* pDest = img->pixels;
     if (pDest == nullptr) {
         DirectX_ScratchImage_Release(image);
         return static_cast<int>(0x80004003);
     }
-    uint8_t* pSrc = static_cast<uint8_t*>(srcImage->unk28);
+    uint8_t* pSrc = static_cast<uint8_t*>(srcImage->pixels);
     uint64_t h = 0;
-    if (srcImage->unk08 > h) {
+    if (srcImage->height > h) {
         do {
-            if (!DirectX_LoadScanline(pDest, srcImage->unk00, pSrc, reinterpret_cast<void*>(srcImage->unk18), srcImage->unk10)) {
+            if (!DirectX_LoadScanline(pDest, srcImage->width, pSrc, reinterpret_cast<void*>(srcImage->rowPitch), srcImage->format)) {
                 DirectX_ScratchImage_Release(image);
                 return static_cast<int>(0x80004005);
             }
-            pSrc += srcImage->unk18;
-            pDest = static_cast<uint8_t*>(pDest) + img->unk18;
+            pSrc += srcImage->rowPitch;
+            pDest = static_cast<uint8_t*>(pDest) + img->rowPitch;
             ++h;
-        } while (h < srcImage->unk08);
+        } while (h < srcImage->height);
     }
     return 0;
 }
@@ -1000,15 +1000,15 @@ class ScratchImage
 public:
     long Initialize(const TexMetadata& mdata);
     void Release();
-    size_t GetImageCount() const { return m_nimages; }
-    const Image* GetImages() const { return m_image; }
+    size_t GetImageCount() const { return _nimages; }
+    const Image* GetImages() const { return _image; }
 
 private:
-    size_t m_nimages;
-    size_t m_size;
-    TexMetadata m_metadata;
-    Image* m_image;
-    uint8_t* m_memory;
+    size_t _nimages;
+    size_t _size;
+    TexMetadata _metadata;
+    Image* _image;
+    uint8_t* _memory;
 };
 
 bool _StoreScanline(void* pDestination, size_t size, DXGI_FORMAT format, const __m128* pSource, size_t count);

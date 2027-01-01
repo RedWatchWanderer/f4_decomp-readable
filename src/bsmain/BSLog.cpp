@@ -37,11 +37,11 @@ void time_BSLog(void)
 
 // @f4 0x141cf38f0  bsmain/BSLog.cpp:317
 namespace ns_BSLog_dtor {
-struct BSFixedString { void* data; ~BSFixedString(); };
+struct BSFixedString { void* pData; ~BSFixedString(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, PoolState*);
-struct BSSystemFile { unsigned int state; void* data; void BSSystemFile_dtor(); };
+struct BSSystemFile { unsigned int state; void* hFile; void BSSystemFile_dtor(); };
 struct Registry { void LogWriteThread_RemoveLog(void*); };
 Registry* BSTSingletonImplicit_LogWriteThread_QInstance();
 struct BSLog {
@@ -53,7 +53,7 @@ struct BSLog {
     void* pWritePos;
     void* pReadPos;
     char pad3[8];
-    BSSystemFile stream;
+    BSSystemFile kLog;
     void BSLog_WriteEntry(const char*, bool);
     void BSLog_dtor();
 };
@@ -66,7 +66,7 @@ void BSLog::BSLog_dtor() {
     pBuffer = 0;
     pWritePos = 0;
     pReadPos = 0;
-    stream.BSSystemFile_dtor();
+    kLog.BSSystemFile_dtor();
     sLogPath.~BSFixedString();
     sLogName.~BSFixedString();
 }
@@ -300,7 +300,7 @@ public:
   }
 
   unsigned int uiFlags;
-  void *pFile;
+  void *hFile;
 
 private:
   ErrorCode DoFlush() const;

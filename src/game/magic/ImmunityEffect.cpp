@@ -94,7 +94,7 @@ bool ImmunityEffect_lambda_3917b636_operator_call(lambda_3917b636* apValue, layo
 // @f4 0x140c5f850  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_ImmunityEffect_lambda_4b841932_operator_call {
 // Control word of a model database entry. // src: PDB 1.10.155
-struct ModelDBEntry
+struct BSResource_Entry
 {
     char Reserved[0xC];
     volatile uint32_t Ctrl;
@@ -102,14 +102,14 @@ struct ModelDBEntry
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* aDatabase, ModelDBEntry* aEntry);
+extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* aDatabase, BSResource_Entry* aEntry);
 
 // Force-loads the model entry when its control word is in the pending state.
 // src: PDB 1.10.155 (<lambda_4b8419320259b2f2cc53891aa22d910e>::operator())
-char ImmunityEffect_lambda_4b841932_operator_call(void* aHandle, ModelDBEntry** aEntryPtr)
+char ImmunityEffect_lambda_4b841932_operator_call(void* aHandle, BSResource_Entry** aEntryPtr)
 {
     (void)aHandle;
-    ModelDBEntry* entry = *aEntryPtr;
+    BSResource_Entry* entry = *aEntryPtr;
     unsigned __int64 databasePtr = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t state = entry->Ctrl & 0x70000000u;
     state += 0xF0000000u;
@@ -339,7 +339,7 @@ struct Setting* __fastcall ActiveEffect_QEffectSetting(void* obj);
 
 struct Form {
     uint8_t pad00[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t pad1b[5];
     uint64_t f20;
 };
@@ -373,7 +373,7 @@ void* CreateEffect(void* apCaster, void* apSpell, void* apEffect) {
         ValueModifierEffect_ctor(obj, apCaster, apSpell, apEffect);
         obj->vtbl = ImmunityEffect_vftable;
         Form* form = ActiveEffect_QEffectSetting(obj)->form;
-        if (form && form->formType == 0xc) {
+        if (form && form->cFormType == 0xc) {
             obj->f98 = form->f20;
         }
         return obj;

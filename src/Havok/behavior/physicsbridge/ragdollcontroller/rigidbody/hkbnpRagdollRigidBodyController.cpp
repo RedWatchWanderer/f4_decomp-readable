@@ -124,13 +124,13 @@ RagdollKeyFrameHierarchyController* RagdollKeyFrameHierarchyController_ctor(Ragd
 namespace ns_hkArray_dtor_ControlData {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hknpRagdollKeyFrameHierarchyUtility_ControlData {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_ControlData(hkArray48* self) {
+void hkArray_dtor_ControlData(hkArray_hknpRagdollKeyFrameHierarchyUtility_ControlData* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -173,23 +173,23 @@ void hkArray_dtor_Output(ValueBuffer* buffer)
 
 // @f4 0x1419c18c0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_dtor_WorkElem {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hknpRagdollKeyFrameHierarchyUtility_WorkElem {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_dtor_WorkElem(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_dtor_WorkElem(hkArray_hknpRagdollKeyFrameHierarchyUtility_WorkElem* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 64);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 64);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_dtor_WorkElem
 
@@ -199,9 +199,9 @@ struct ArrayAllocator;
 struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,unsigned);};
 struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
-struct hknpRagdollKeyFrameHierarchyController{unsigned char base[0x40];ArrayStorage first;unsigned char middle[0x70];ArrayStorage second,third;void hknpRagdollController_dtor();void hknpRagdollKeyFrameHierarchyController_dtor();};
-void hknpRagdollKeyFrameHierarchyController::hknpRagdollKeyFrameHierarchyController_dtor(){third.release(4);second.release(64);first.release(48);hknpRagdollController_dtor();}
+struct ArrayStorage {void* m_data;int m_size;unsigned m_capacityAndFlags;void release(unsigned elementSize){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(m_data,(cap&0x3fffffffu)*elementSize);m_data=0;m_capacityAndFlags=0x80000000u;}};
+struct hknpRagdollKeyFrameHierarchyController{unsigned char base[0x40];ArrayStorage m_controlDatas;unsigned char middle[0x70];ArrayStorage m_buffer,m_latestOutput;void hknpRagdollController_dtor();void hknpRagdollKeyFrameHierarchyController_dtor();};
+void hknpRagdollKeyFrameHierarchyController::hknpRagdollKeyFrameHierarchyController_dtor(){m_latestOutput.release(4);m_buffer.release(64);m_controlDatas.release(48);hknpRagdollController_dtor();}
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_dtor
 
 // @f4 0x1419c1a50  Havok/animation/physicsbridge/ragdoll/controller/keyframehierarchy/hknpRagdollKeyFrameHierarchyController.h:24

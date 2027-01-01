@@ -86,11 +86,11 @@ struct Source;
 struct Extra;
 
 // One playback slot: last use time and the distance score of its current source.
-struct Slot
+struct BGSImpactManager_SoundHandlePool_HandleEntry
 {
     void* handle;                            // 0x00
-    uint64_t lastUsed;                       // 0x08
-    float score;                             // 0x10
+    uint64_t uiTimestamp;                       // 0x08
+    float fSqAudibleFactor;                             // 0x10
     char pad14[4];
 
     bool BSSoundHandle_IsValid();                    // is the slot busy
@@ -110,7 +110,7 @@ float BGSSoundDescriptorForm_GetMaxAudibleDistance(Source* source);  // falloff 
 
 struct SoundHandlePool
 {
-    Slot* Entries_pBuffer;                   // 0x00
+    BGSImpactManager_SoundHandlePool_HandleEntry* Entries_pBuffer;                   // 0x00
     char pad08[8];
     uint32_t Entries_iSize;                          // 0x10
 
@@ -122,7 +122,7 @@ bool SoundHandlePool::BGSImpactManager_SoundHandlePool_PlayInstance(Source* apSo
 {
     if (!apSoundForm || !ImpactSoundDistanceTest(apSoundForm, &arLocation))
         return false;
-    Slot* best = 0;
+    BGSImpactManager_SoundHandlePool_HandleEntry* best = 0;
     NiPoint3 listener = *BSAudioManager_QInstance()->BSAudioManager_GetListenerPosition();
     float dy = listener.y - arLocation.y;
     float dx = listener.x - arLocation.x;
@@ -134,20 +134,20 @@ bool SoundHandlePool::BGSImpactManager_SoundHandlePool_PlayInstance(Source* apSo
     score /= falloff * falloff;
     for (uint32_t i = 0; i < Entries_iSize; ++i)
     {
-        Slot* data = Entries_pBuffer;
+        BGSImpactManager_SoundHandlePool_HandleEntry* data = Entries_pBuffer;
         if (!data[i].BSSoundHandle_IsValid())
         {
             best = &Entries_pBuffer[i];
             break;
         }
-        Slot* slot = &Entries_pBuffer[i];
-        if (!(score >= slot->score) && (!best || best->lastUsed > slot->lastUsed))
+        BGSImpactManager_SoundHandlePool_HandleEntry* slot = &Entries_pBuffer[i];
+        if (!(score >= slot->fSqAudibleFactor) && (!best || best->uiTimestamp > slot->uiTimestamp))
             best = slot;
     }
     if (best)
     {
-        best->lastUsed = GetTickCount64();
-        best->score = score;
+        best->uiTimestamp = GetTickCount64();
+        best->fSqAudibleFactor = score;
         best->BSSoundHandle_Stop();
         best->PlayOneShot(apSoundForm, &arLocation, apObjectToFollow, false);
     }
@@ -252,9 +252,9 @@ bool BGSImpactManager::PlayImpactDataSounds(ImpactSoundData& arSD, const ImpactS
 namespace ns_BGSImpactManager_ImpactDebugDataManager_Enable {
 struct ImpactDebugDataManager {
     char pad[0x18];
-    BSSpinLock lock;
+    BSSpinLock DebugDataLock;
     uint64_t field_20;
-    bool initialized;
+    bool bDebugEnabled;
     void Enable(uint32_t arg);
 };
 
@@ -265,13 +265,13 @@ void BSTArray_BGSImpactManagerDebugDatum_BSTArrayHeapAllocator_SetSize(ImpactDeb
 
 void ImpactDebugDataManager::Enable(uint32_t auiLogSize)
 {
-    BSSpinLock* lock = &this->lock;
+    BSSpinLock* lock = &this->DebugDataLock;
     BSSpinLock_Lock(lock, 0);
-    if (!initialized) {
+    if (!bDebugEnabled) {
         uint32_t saved = etMemContextS;
         etMemContextS = 8;
         BSTArray_BGSImpactManagerDebugDatum_BSTArrayHeapAllocator_SetSize(this, auiLogSize);
-        initialized = true;
+        bDebugEnabled = true;
         etMemContextS = saved;
     }
     lock->Unlock();
@@ -298,27 +298,27 @@ inline void LocalUnlock(BSSpinLock& lock)
     }
 }
 
-struct LeveledObject
+struct BGSImpactManager_ImpactDebugDataManager
 {
     void AdjustLevel(bool increase);
 
     char unk00[0x18];
-    BSSpinLock lock;   // 18
+    BSSpinLock DebugDataLock;   // 18
     char unk20[0x24 - 0x20];
-    int32_t level;     // 24
+    int32_t eCurrentLogLevel;     // 24
 };
 
-void LeveledObject::AdjustLevel(bool abIncrease)
+void BGSImpactManager_ImpactDebugDataManager::AdjustLevel(bool abIncrease)
 {
-    BSSpinLock_Lock(&lock, 0);
+    BSSpinLock_Lock(&DebugDataLock, 0);
     if (abIncrease) {
-        if (level < 2)
-            ++level;
+        if (eCurrentLogLevel < 2)
+            ++eCurrentLogLevel;
     } else {
-        if (level > 0)
-            --level;
+        if (eCurrentLogLevel > 0)
+            --eCurrentLogLevel;
     }
-    LocalUnlock(lock);
+    LocalUnlock(DebugDataLock);
 }
 }   // namespace ns_BGSImpactManager_ImpactDebugDataManager_ChangeDebugLogLevel
 
@@ -331,9 +331,9 @@ extern "C" void BSSpinLock_Lock(BSSpinLock* aLock, uint32_t aUnused);
 struct ImpactDebugDataManager
 {
     char pad0[0x18];
-    BSSpinLock m_lock;  // +0x18
-    unsigned int m_uiField20;  // +0x20
-    int m_iField24;            // +0x24
+    BSSpinLock DebugDataLock;  // +0x18
+    unsigned int uiTrackerIndex;  // +0x20
+    int eCurrentLogLevel;            // +0x24
     int GetDebugLogLevel();
 };
 
@@ -355,9 +355,9 @@ static __forceinline void Unlock(BSSpinLock* lock)
 // Reads the value under the lock.  src: reasoned name
 int ImpactDebugDataManager::GetDebugLogLevel()
 {
-    BSSpinLock_Lock(&m_lock, 0);
-    int value = m_iField24;
-    Unlock(&m_lock);
+    BSSpinLock_Lock(&DebugDataLock, 0);
+    int value = eCurrentLogLevel;
+    Unlock(&DebugDataLock);
     return value;
 }
 }   // namespace ns_BGSImpactManager_ImpactDebugDataManager_GetDebugLogLevel
@@ -383,23 +383,23 @@ struct TESForm {
     virtual const char* GetFormEditorID();
 };
 
-struct Entry {
-    const char* s1;
-    const char* s2;
-    const char* s3;
-    const char* s4;
+struct BGSImpactManagerDebugDatum {
+    const char* pMaterial1;
+    const char* pMaterial2;
+    const char* pImpactDataSet;
+    const char* pImpactData;
 };
 
-struct Tracker {
-    Entry* entries;
+struct BGSImpactManager_ImpactDebugDataManager {
+    BGSImpactManagerDebugDatum* DebugData_pBuffer;
     unsigned char unk8[0x8];
-    unsigned int cap;
+    unsigned int DebugData_iSize;
     unsigned char unk14[4];
-    BSSpinLock lock;
-    unsigned int idx;
-    int maxLevel;
-    unsigned char enabled;
-    unsigned char dirty;
+    BSSpinLock DebugDataLock;
+    unsigned int uiTrackerIndex;
+    int eCurrentLogLevel;
+    unsigned char bDebugEnabled;
+    unsigned char bDataChanged;
 
     void Add(TESForm* a, TESForm* b, TESForm* c, TESForm* d, int level);
 };
@@ -407,9 +407,9 @@ struct Tracker {
 extern const char* pNotSetStringC;
 extern const char* BSFixedString_QString(void* p);
 
-void Tracker::Add(TESForm* apInitiatingForm, TESForm* apImpactedMat, TESForm* apImpactDataSet, TESForm* apImpactData, int aeItemLogLevel) {
-    lock.Lock();
-    if (enabled && maxLevel >= aeItemLogLevel) {
+void BGSImpactManager_ImpactDebugDataManager::Add(TESForm* apInitiatingForm, TESForm* apImpactedMat, TESForm* apImpactDataSet, TESForm* apImpactData, int aeItemLogLevel) {
+    DebugDataLock.Lock();
+    if (bDebugEnabled && eCurrentLogLevel >= aeItemLogLevel) {
         const char* s1 = apInitiatingForm ? apInitiatingForm->GetFormEditorID() : pNotSetStringC;
         const char* s2 = apImpactedMat ? BSFixedString_QString((char*)apImpactedMat + 0x60) : pNotSetStringC;
         const char* s3 = apImpactDataSet ? apImpactDataSet->GetFormEditorID() : pNotSetStringC;
@@ -419,17 +419,17 @@ void Tracker::Add(TESForm* apInitiatingForm, TESForm* apImpactedMat, TESForm* ap
         if (!s2) s2 = def;
         if (!s3) s3 = def;
         if (!s4) s4 = def;
-        entries[idx].s1 = s1;
-        entries[idx].s2 = s2;
-        entries[idx].s3 = s3;
-        entries[idx].s4 = s4;
-        ++idx;
-        if (idx >= cap) {
-            idx = 0;
+        DebugData_pBuffer[uiTrackerIndex].pMaterial1 = s1;
+        DebugData_pBuffer[uiTrackerIndex].pMaterial2 = s2;
+        DebugData_pBuffer[uiTrackerIndex].pImpactDataSet = s3;
+        DebugData_pBuffer[uiTrackerIndex].pImpactData = s4;
+        ++uiTrackerIndex;
+        if (uiTrackerIndex >= DebugData_iSize) {
+            uiTrackerIndex = 0;
         }
-        dirty = 1;
+        bDataChanged = 1;
     }
-    lock.Unlock();
+    DebugDataLock.Unlock();
 }
 }   // namespace ns_BGSImpactManager_ImpactDebugDataManager_TrackImpact
 
@@ -459,7 +459,7 @@ class BSTArray : public Allocator {
 public:
     T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
 
-    uint32_t size;
+    uint32_t iSize;
 };
 
 // Hands every element of the array to the harvester:
@@ -511,58 +511,58 @@ extern unsigned int iCollisionSoundTimeDelta_uValue_str;
 
 struct CollisionSoundHistoryItem
 {
-    unsigned int hA;
-    unsigned int hB;
+    unsigned int MType1;
+    unsigned int MType2;
     unsigned long long uiTime;
 
     bool operator==(const CollisionSoundHistoryItem& o) const
     {
-        return (hA == o.hA && hB == o.hB) || (hA == o.hB && hB == o.hA);
+        return (MType1 == o.MType1 && MType2 == o.MType2) || (MType1 == o.MType2 && MType2 == o.MType1);
     }
 };
 
-struct ListNode
+struct BSTListNode_BGSImpactManager_CollisionSoundHistoryItem
 {
-    ListNode* pNext;
-    ListNode* pPrev;
-    CollisionSoundHistoryItem item;
+    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pNext;
+    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pPrev;
+    CollisionSoundHistoryItem Data;
 };
 
 struct ListIter
 {
-    ListNode* p;
+    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* p;
     ListIter() : p(0) {}
-    ListIter(ListNode* n) : p(n) {}
+    ListIter(BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* n) : p(n) {}
     ~ListIter() {}
     bool operator!=(const ListIter& o) const { return p != o.p; }
     bool operator==(const ListIter& o) const { return p == o.p; }
     ListIter& operator++() { p = p->pNext; return *this; }
-    CollisionSoundHistoryItem& operator*() const { return p->item; }
+    CollisionSoundHistoryItem& operator*() const { return p->Data; }
 };
 
-struct ItemList
+struct BSTList
 {
-    ListNode* pHead;
+    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pList;
 };
 
 struct BGSImpactManager
 {
     char pad[0x20];
-    ItemList list;
+    BSTList CollisionSoundHistory;
     bool BGSImpactManager_CollisionSoundPlayedRecently(const CollisionSoundHistoryItem& arSearchItem, unsigned long long auiCurrentTime);
 };
 
 bool BGSImpactManager::BGSImpactManager_CollisionSoundPlayedRecently(const CollisionSoundHistoryItem& arSearchItem, unsigned long long auiCurrentTime)
 {
-    ListIter it(list.pHead ? ListIter(list.pHead->pNext).p : 0);
-    ListIter res(list.pHead);
-    ListIter end(list.pHead);
+    ListIter it(CollisionSoundHistory.pList ? ListIter(CollisionSoundHistory.pList->pNext).p : 0);
+    ListIter res(CollisionSoundHistory.pList);
+    ListIter end(CollisionSoundHistory.pList);
     for (; it != end && res == end; ++it)
     {
         if (*it == arSearchItem)
             res = it;
     }
-    if (res != ListIter(list.pHead))
+    if (res != ListIter(CollisionSoundHistory.pList))
     {
         if (auiCurrentTime - (*res).uiTime <= iCollisionSoundTimeDelta_uValue_str)
             return true;
@@ -684,7 +684,7 @@ struct COORD_DATA {
 };
 
 struct FixedStringState {
-    uint64_t unk00;
+    uint64_t pData;
 };
 
 extern TES* tes_2;
@@ -812,7 +812,7 @@ public:
 struct BGSCollisionSoundEvent
 {
     void* pRef;
-    NiPoint3 kPos;     // +0x08
+    NiPoint3 Location;     // +0x08
     float fVelocity;   // +0x14
 };
 
@@ -822,14 +822,14 @@ public:
     struct SoundHandlePool;
     struct ImpactSoundData
     {
-        BGSImpactData* pImpactData;
-        const NiPoint3* pLocation;
-        void* pObject;
-        void* pSound1;
-        void* pSound2;
+        BGSImpactData* rImpactData;
+        const NiPoint3* rLocation;
+        void* pObjectToFollow;
+        void* pSoundHandle1;
+        void* pSoundHandle2;
         bool bPlaySound1;
         bool bPlaySound2;
-        bool bFlag;
+        bool bLowPriority;
         SoundHandlePool* pPool;
     };
     struct ImpactSoundDebugData
@@ -854,14 +854,14 @@ bool PlayCollisionSound(const BGSMaterialType& arMType1, BGSMaterialType& arMTyp
         {
             bool bplaySound2 = pData->pSound1 && !(fCollisionSoundHeavyThreshold_uValue_str > arEvt.fVelocity);
             BGSImpactManager::ImpactSoundData soundData;
-            soundData.pImpactData = pData;
-            soundData.pLocation = &arEvt.kPos;
-            soundData.pObject = 0;
-            soundData.pSound1 = 0;
-            soundData.pSound2 = 0;
+            soundData.rImpactData = pData;
+            soundData.rLocation = &arEvt.Location;
+            soundData.pObjectToFollow = 0;
+            soundData.pSoundHandle1 = 0;
+            soundData.pSoundHandle2 = 0;
             soundData.bPlaySound1 = !bplaySound2;
             soundData.bPlaySound2 = bplaySound2;
-            soundData.bFlag = true;
+            soundData.bLowPriority = true;
             soundData.pPool = &CollisionPool;
             BGSImpactManager::ImpactSoundDebugData debugData;
             return BSTSingletonSDMBase_pinstanceS_BGSImpactManager->PlayImpactDataSounds(soundData, debugData);
@@ -1132,20 +1132,20 @@ unsigned int FindIndirectPointerEntry(void* array, void* const* value, unsigned 
 
 // @f4 0x140d1c200  bscore/bstarrayalg.h:220
 struct PointerArray {
-    void* vtbl;
-    const void** items;
+    void* pScrapHeap;
+    const void** pBuffer;
     signed char pad10[8];
-    uint32_t size;
+    uint32_t iSize;
 };
 
 int Find_BGSFootstepSet_BSScrapArrayAllocator_BGSFootstepSet(PointerArray* array, LookupKey* key)
 {
     int found = -1;
-    for (unsigned int index = 0; index < array->size; ++index)
+    for (unsigned int index = 0; index < array->iSize; ++index)
     {
         if (found != -1)
             break;
-        const void** slot = array->items + index;
+        const void** slot = array->pBuffer + index;
         if (*slot == key->object)
             found = index;
     }
@@ -1166,21 +1166,21 @@ public:
     virtual uint32_t unknown008(Element* element);
 };
 
-class ElementArray
+class BSTArray_BGSImpactManagerDebugDatum
 {
 public:
     uint32_t BSTArray_ForEach_BGSImpactManagerDebugDatum(IBGSImpactHarvester* visitor) const;
 
-    Element* data;
+    Element* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_BGSImpactManagerDebugDatum(IBGSImpactHarvester* functor) const
+uint32_t BSTArray_BGSImpactManagerDebugDatum::BSTArray_ForEach_BGSImpactManagerDebugDatum(IBGSImpactHarvester* functor) const
 {
     uint32_t result = 1;
-    Element* begin = count == 0 ? 0 : data;
-    Element* end = count == 0 ? 0 : data + count;
+    Element* begin = iSize == 0 ? 0 : pBuffer;
+    Element* end = iSize == 0 ? 0 : pBuffer + iSize;
     for (Element* element = begin; element != end; ++element)
     {
         result = functor->unknown008(element);
@@ -1314,7 +1314,7 @@ struct Unknown_Array {
 
 // The lambda's capture: the array, by reference.
 struct Unknown_Lambda {
-    Unknown_Array* items;
+    Unknown_Array* footstepSetA;
 };
 
 // The objects a biped wears.  src: PC_PDB_2019 (BipedAnim)
@@ -1339,7 +1339,7 @@ void BipedAnim::ForEachBipedObject(const Unknown_Lambda& visitor) const
         if (bipObject.pArmorAddon) {
             Unknown_Item* item = bipObject.pArmorAddon->pFootstepSet;
             if (item) {
-                Unknown_Array* items = visitor.items;
+                Unknown_Array* items = visitor.footstepSetA;
                 if (items->GetItemIndex(item) == (uint32_t)-1) {
                     Unknown_Functor functor;
                     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -1455,20 +1455,20 @@ template void TESDataHandler::ForEachFormOfType<FindImpactEffectFunctor>(ENUM_FO
 namespace ns_BSScrapArray_BGSFootstepSet_ctor {
 // Stand-in for the object initialised here (its fields are anonymous in the
 // game's type information).
-struct UnkObject {
-    void* unk00;      // +0x00
-    void* unk08;      // +0x08
-    uint32_t unk10;   // +0x10
+struct BSScrapArray_BGSFootstepSet_ptr {
+    void* pScrapHeap;      // +0x00
+    void* pBuffer;      // +0x08
+    uint32_t uiAllocSize;   // +0x10
     void* unk18;      // +0x18
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-UnkObject* BSScrapArray_BGSFootstepSet_ctor(UnkObject* obj)
+BSScrapArray_BGSFootstepSet_ptr* BSScrapArray_BGSFootstepSet_ctor(BSScrapArray_BGSFootstepSet_ptr* obj)
 {
-    obj->unk00 = 0;
-    obj->unk08 = 0;
-    obj->unk10 = 0;
+    obj->pScrapHeap = 0;
+    obj->pBuffer = 0;
+    obj->uiAllocSize = 0;
     BSTArrayBase_ctor(&obj->unk18);
     return obj;
 }
@@ -1477,20 +1477,20 @@ UnkObject* BSScrapArray_BGSFootstepSet_ctor(UnkObject* obj)
 // @f4 0x140d1c5a0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSFootstepSet_BSScrapArrayAllocator_ctor {
 // Object whose fields are anonymous in the game's type information.
-struct UnkObject {
-    void* unk00;      // +0x00
-    void* unk08;      // +0x08
-    uint32_t unk10;   // +0x10
+struct BSTArray_BGSFootstepSet_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;      // +0x00
+    void* pBuffer;      // +0x08
+    uint32_t uiAllocSize;   // +0x10
     void* unk18;      // +0x18
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-UnkObject* BSTArray_BGSFootstepSet_BSScrapArrayAllocator_ctor(UnkObject* obj)
+BSTArray_BGSFootstepSet_ptr_BSScrapArrayAllocator* BSTArray_BGSFootstepSet_BSScrapArrayAllocator_ctor(BSTArray_BGSFootstepSet_ptr_BSScrapArrayAllocator* obj)
 {
-    obj->unk00 = 0;
-    obj->unk08 = 0;
-    obj->unk10 = 0;
+    obj->pScrapHeap = 0;
+    obj->pBuffer = 0;
+    obj->uiAllocSize = 0;
     BSTArrayBase_ctor(&obj->unk18);
     return obj;
 }
@@ -1528,23 +1528,23 @@ void* FindImpactEffectFunctor_ctor(void* apArg1)
 
 // @f4 0x140d1c720
 namespace ns_BSScrapArray_BGSFootstepSet_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSScrapArray_BGSFootstepSet_ptr {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSScrapArray_BGSFootstepSet_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_BGSFootstepSet_ptr* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_BGSFootstepSet_dtor()
+void BSScrapArray_BGSFootstepSet_ptr::BSScrapArray_BGSFootstepSet_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1554,23 +1554,23 @@ void AllocatorArray::BSScrapArray_BGSFootstepSet_dtor()
 
 // @f4 0x140d1c750  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSFootstepSet_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_BGSFootstepSet_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_BGSFootstepSet_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_BGSFootstepSet_ptr_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_BGSFootstepSet_BSScrapArrayAllocator_dtor()
+void BSTArray_BGSFootstepSet_ptr_BSScrapArrayAllocator::BSTArray_BGSFootstepSet_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1735,7 +1735,7 @@ class BSTListNode
 public:
     BSTListNode* pNext;   // 00
     BSTListNode* pPrev;   // 08
-    T Item;               // 10
+    T Data;               // 10
 };
 
 // src: PC_PDB_2019 (BSTListHeapAllocator<T>)
@@ -1772,7 +1772,7 @@ private:
     {
         BSTListNode<T>* pNode = this->AllocateNode();
         if (pNode)
-            new (&pNode->Item) T(aValue);
+            new (&pNode->Data) T(aValue);
         return pNode;
     }
 
@@ -1938,30 +1938,30 @@ void BGSImpactManager_SoundHandlePool_HandleEntryArray::Clear(bool abFreeMemory)
 
 // @f4 0x140d1cdb0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum {
-struct Entry
+struct BGSImpactManagerDebugDatum
 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
+    void* pMaterial1;
+    void* pMaterial2;
+    void* pImpactDataSet;
+    void* pImpactData;
 };
 
-struct Owner
+struct BSTArray_BGSImpactManagerDebugDatum
 {
-    Entry* entries;
+    BGSImpactManagerDebugDatum* pBuffer;
 };
 
-void BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_ConstructDefaultItems_BGSImpactManagerDebugDatum(BSTArray_BGSImpactManagerDebugDatum* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* ploc = &owner->entries[aiStartIndex];
+    BGSImpactManagerDebugDatum* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (ploc != 0)
         {
-            ploc->unk00 = 0;
-            ploc->unk08 = 0;
-            ploc->unk10 = 0;
-            ploc->unk18 = 0;
+            ploc->pMaterial1 = 0;
+            ploc->pMaterial2 = 0;
+            ploc->pImpactDataSet = 0;
+            ploc->pImpactData = 0;
         }
         ++ploc;
     }
@@ -1995,23 +1995,23 @@ extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t alig
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct List {
-    void** head;
+struct BSTList {
+    void** pList;
 };
 
-extern "C" bool BSTList_CreateList_BGSImpactManager(List* self)
+extern "C" bool BSTList_CreateList_BGSImpactManager(BSTList* self)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* p = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
-    self->head = (void**)p;
+    self->pList = (void**)p;
     if (p != nullptr) {
         *(void**)p = p;
-        void* q = self->head;
+        void* q = self->pList;
         *(void**)((uint8_t*)q + 8) = q;
     }
-    return self->head != nullptr;
+    return self->pList != nullptr;
 }
 }   // namespace ns_BSTList_CreateList_BGSImpactManager
 
@@ -2039,26 +2039,26 @@ inline MemoryManager& MemoryManager::GetSingleton()
 struct CollisionSoundHistoryItem
 {
     uint64_t uiData0;
-    uint64_t uiData1;
+    uint64_t uiLastCollisionTime;
 };
 
-struct HistoryNode
+struct BSTListNode_BGSImpactManager_CollisionSoundHistoryItem
 {
-    HistoryNode* pNext;
-    HistoryNode* pPrev;
-    CollisionSoundHistoryItem kItem;
+    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pNext;
+    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pPrev;
+    CollisionSoundHistoryItem Data;
 };
 
 struct HistoryList
 {
-    HistoryNode* BSTList_CreateNode_BGSImpactManager(const CollisionSoundHistoryItem& aP0);
+    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* BSTList_CreateNode_BGSImpactManager(const CollisionSoundHistoryItem& aP0);
 };
 
-HistoryNode* HistoryList::BSTList_CreateNode_BGSImpactManager(const CollisionSoundHistoryItem& aP0)
+BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* HistoryList::BSTList_CreateNode_BGSImpactManager(const CollisionSoundHistoryItem& aP0)
 {
-    HistoryNode* pNode = (HistoryNode*)MemoryManager::GetSingleton().Allocate(sizeof(HistoryNode), 0, false);
+    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pNode = (BSTListNode_BGSImpactManager_CollisionSoundHistoryItem*)MemoryManager::GetSingleton().Allocate(sizeof(BSTListNode_BGSImpactManager_CollisionSoundHistoryItem), 0, false);
     if (pNode)
-        new (&pNode->kItem) CollisionSoundHistoryItem(aP0);
+        new (&pNode->Data) CollisionSoundHistoryItem(aP0);
     return pNode;
 }
 }   // namespace ns_BSTList_CreateNode_BGSImpactManager
@@ -2129,8 +2129,8 @@ struct UnknownRecord
     int unk04;
     int unk08;
     int unk0c;
-    int unk10;
-    int unk14;
+    int iFormFlags;
+    int iFormID;
     int unk18;
     int unk1c;
     int unk20;
@@ -2145,12 +2145,12 @@ struct UnknownRecord
     int unk44;
     int unk48;
     int unk4c;
-    int unk50;
-    int unk54;
+    int Data_fEffectDuration;
+    int Data_eOrient;
 };
 int BGSImpactData_GetImpactOrientation(const UnknownRecord* record)
 {
-    return record->unk54;
+    return record->Data_eOrient;
 }
 
 // @f4 0x140d1cfb0  shared/tesforms/gameplay/BGSImpactData.h:225
@@ -2270,10 +2270,10 @@ extern int MemoryManager_Instance_uiinitFence;       // its initialization state
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-struct Node
+struct BSTListNode_BGSImpactManager_CollisionSoundHistoryItem
 {
-    Node* next;       // 0x00
-    Node* prev;       // 0x08
+    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pNext;       // 0x00
+    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pPrev;       // 0x08
 
     static void operator delete(void* memory)
     {
@@ -2283,26 +2283,26 @@ struct Node
     }
 };
 
-struct Iterator
+struct BSTListIterator_BGSImpactManager_CollisionSoundHistoryItem
 {
-    Node* node;
+    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pCurrent;
 };
 
 struct List
 {
-    Iterator* BSTList_RemoveAt(Iterator* result, Iterator* position);
+    BSTListIterator_BGSImpactManager_CollisionSoundHistoryItem* BSTList_RemoveAt(BSTListIterator_BGSImpactManager_CollisionSoundHistoryItem* result, BSTListIterator_BGSImpactManager_CollisionSoundHistoryItem* position);
 };
 
-Iterator* List::BSTList_RemoveAt(Iterator* result, Iterator* aWhere)
+BSTListIterator_BGSImpactManager_CollisionSoundHistoryItem* List::BSTList_RemoveAt(BSTListIterator_BGSImpactManager_CollisionSoundHistoryItem* result, BSTListIterator_BGSImpactManager_CollisionSoundHistoryItem* aWhere)
 {
-    Node* node = aWhere->node;
-    Node* pnext = node->next;
-    node->prev->next = pnext;
-    node->next->prev = node->prev;
-    node->prev = 0;
-    node->next = 0;
+    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* node = aWhere->pCurrent;
+    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pnext = node->pNext;
+    node->pPrev->pNext = pnext;
+    node->pNext->pPrev = node->pPrev;
+    node->pPrev = 0;
+    node->pNext = 0;
     delete node;
-    result->node = pnext;
+    result->pCurrent = pnext;
     return result;
 }
 }   // namespace ns_BSTList_RemoveAt

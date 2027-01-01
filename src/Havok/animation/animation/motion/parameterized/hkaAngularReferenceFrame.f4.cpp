@@ -19,9 +19,9 @@ class hkaDefaultAnimatedReferenceFrame : public hkaAnimatedReferenceFrame {
     char frameState[80];
 public:
     struct MotionExtractionOptions {
-        const void* transforms; int transformCount; float duration;
-        int samples; bool allowUpDown,allowFrontBack,allowRightLeft,allowTurning;
-        __m128 up,forward;
+        const void* m_referenceFrameTransforms; int m_numReferenceFrameTransforms; float m_referenceFrameDuration;
+        int m_numSamples; bool m_allowUpDown,m_allowFrontBack,m_allowRightLeft,m_allowTurning;
+        __m128 m_up,m_forward;
     };
     hkaDefaultAnimatedReferenceFrame(const MotionExtractionOptions&,hkaReferenceFrameTypeEnum);
 };
@@ -34,7 +34,7 @@ public:
 hkaAngularReferenceFrame::hkaAngularReferenceFrame(const MotionExtractionOptions& options)
     : hkaDefaultAnimatedReferenceFrame(options,Angular) {
     MotionExtractionOptions angOptions = options;
-    angOptions.allowTurning = true;
+    angOptions.m_allowTurning = true;
     hkMemoryRouter* router = static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     void* memory = router->heap->blockAlloc(sizeof(hkaDefaultAnimatedReferenceFrame));
     hkaDefaultAnimatedReferenceFrame* frame = new(memory) hkaDefaultAnimatedReferenceFrame(angOptions,Default);

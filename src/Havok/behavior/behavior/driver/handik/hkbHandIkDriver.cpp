@@ -372,24 +372,24 @@ __m128 acos(float r)
 // src: PC_PDB_2019 0x14187a640
 struct Rec {
     void* volatile vptr;
-    volatile uint32_t capacityAndFlags;
+    volatile uint32_t m_memSizeAndRefCount;
     volatile uint32_t unk0c;
-    volatile uint64_t data;
-    volatile uint32_t size;
-    volatile uint32_t flags1c;
-    volatile unsigned char isSetUp;
+    volatile uint64_t m_internalHandData_m_data;
+    volatile uint32_t m_internalHandData_m_size;
+    volatile uint32_t m_internalHandData_m_capacityAndFlags;
+    volatile unsigned char m_isSetUp;
 };
 
 extern unsigned char hkbHandIkDriver_vftable[];
 
 Rec* hkbHandIkDriver_ctor(Rec* self)
 {
-    self->capacityAndFlags = 0xffff0001;
+    self->m_memSizeAndRefCount = 0xffff0001;
     self->vptr = hkbHandIkDriver_vftable;
-    self->flags1c = 0x80000000;
-    self->data = 0;
-    self->size = 0;
-    self->isSetUp = 0;
+    self->m_internalHandData_m_capacityAndFlags = 0x80000000;
+    self->m_internalHandData_m_data = 0;
+    self->m_internalHandData_m_size = 0;
+    self->m_isSetUp = 0;
     return self;
 }
 
@@ -499,7 +499,7 @@ public:
     hkVector4f m_hingeAxisLS;
     hkReal m_cosineMaxHingeAngle;
     hkReal m_cosineMinHingeAngle;
-    hkReal m_twistGain;
+    hkReal m_maxHingeAngleDifference;
     hkReal m_firstJointIkGain;
     hkReal m_secondJointIkGain;
     hkReal m_endJointIkGain;
@@ -511,7 +511,7 @@ public:
     hkBool m_enforceEndRotation;
     __forceinline Setup()
         : m_firstJointIdx(-1), m_secondJointIdx(-1), m_endBoneIdx(-1), m_firstJointTwistIdx(-1),
-          m_secondJointTwistIdx(-1), m_cosineMaxHingeAngle(-1.0f), m_cosineMinHingeAngle(1.0f), m_twistGain(0.0f),
+          m_secondJointTwistIdx(-1), m_cosineMaxHingeAngle(-1.0f), m_cosineMinHingeAngle(1.0f), m_maxHingeAngleDifference(0.0f),
           m_firstJointIkGain(1.0f), m_secondJointIkGain(1.0f), m_endJointIkGain(1.0f), m_enforceEndPosition(true),
           m_enforceEndRotation(false) {
       m_hingeAxisLS = hkVector4f::getZero();
@@ -906,11 +906,11 @@ struct InternalHandData
 {
     void* m0;
     uint8_t pad8[0x10];
-    void* m18;
+    void* m_localFrameHandle_m_rigidBody;
     uint8_t pad20[0x10];
     void* m30;
     uint8_t pad38[0x10];
-    void* m48;
+    void* m_targetHandle_m_rigidBody;
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -941,9 +941,9 @@ static inline void HkReleaseSlot(void** slot)
 
 void hkbHandIkDriver_InternalHandData_dtor(InternalHandData* apArg1)
 {
-    HkReleaseSlot(&apArg1->m48);
+    HkReleaseSlot(&apArg1->m_targetHandle_m_rigidBody);
     ((void**)apArg1)[6] = hkBaseObject_vftable;
-    HkReleaseSlot(&apArg1->m18);
+    HkReleaseSlot(&apArg1->m_localFrameHandle_m_rigidBody);
     ((void**)apArg1)[0] = hkBaseObject_vftable;
 }
 }   // namespace ns_hkbHandIkDriver_InternalHandData_dtor
@@ -956,7 +956,7 @@ struct hkbHandle
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
+    void* m_rigidBody; // +0x18
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -982,11 +982,11 @@ static inline void HkRemoveReference(void* p)
 
 void* hkbHandle_dtor(hkbHandle* apArg1)
 {
-    if (apArg1->m18 != 0)
+    if (apArg1->m_rigidBody != 0)
     {
-        HkRemoveReference(apArg1->m18);
+        HkRemoveReference(apArg1->m_rigidBody);
     }
-    apArg1->m18 = 0;
+    apArg1->m_rigidBody = 0;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -1254,19 +1254,19 @@ struct hkRefObj {
     }
 };
 
-struct Wrapper {
+struct hkbHandle {
     void* vftable;
     uint16_t m_refCount;
     uint16_t m_memSizeAndFlags;
     uint32_t f_0c;
-    uint64_t f_pre0;
-    const hkRefObj* m_nameReg;
+    uint64_t m_frame;
+    const hkRefObj* m_rigidBody;
 
     void* hkbHandle_scalar_deleting_dtor(uint32_t flags) {
-        if (m_nameReg) {
-            m_nameReg->removeReference();
+        if (m_rigidBody) {
+            m_rigidBody->removeReference();
         }
-        m_nameReg = nullptr;
+        m_rigidBody = nullptr;
         vftable = &hkBaseObject_vftable;
         if (flags & 1) {
             int sz = (m_memSizeAndFlags == 0xFFFF) ? 48 : m_memSizeAndFlags;
@@ -1277,7 +1277,7 @@ struct Wrapper {
     }
 };
 
-void* call(Wrapper* w, uint32_t flags) {
+void* call(hkbHandle* w, uint32_t flags) {
     return w->hkbHandle_scalar_deleting_dtor(flags);
 }
 }   // namespace ns_hkbHandle_scalar_deleting_dtor
@@ -1338,15 +1338,15 @@ struct HashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
 HashSlot* hkArrayBase_hkbHandIkDriver_InternalHandData_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;

@@ -2069,8 +2069,8 @@ public:
         bool                               bSelected;
     };
 
-    CharRef* pRefs;
-    UPInt    RefCount;
+    CharRef* StaticTextCharRefs_Data_Data;
+    UPInt    StaticTextCharRefs_Data_Size;
 
     bool IsSelected(UPInt start, UPInt end) const;
     void Visit(GlyphVisitor* pvisitor, UPInt start, UPInt end) const;
@@ -2082,11 +2082,11 @@ void StaticTextSnapshotData::Visit(GlyphVisitor* pvisitor, UPInt start, UPInt en
     using namespace Render::Text;
     if (!pvisitor) return;
     UPInt glyphIdx = 0;
-    for (UPInt i = 0, n = RefCount; i < n; ++i)
+    for (UPInt i = 0, n = StaticTextCharRefs_Data_Size; i < n; ++i)
     {
         float glyphX = 0;
         float glyphY = 0;
-        StaticTextCharacter* pstchar = pRefs[i].pChar;
+        StaticTextCharacter* pstchar = StaticTextCharRefs_Data_Data[i].pChar;
         float charX = 0, charY = 0;
         const Matrix2F& matChar = pstchar->GetMatrix();
         matChar.Transform(&charX, &charY);

@@ -534,51 +534,51 @@ UI_MESSAGE_RESULTS ExamineConfirmMenu::ProcessMessage(UIMessage& arMessage)
 
 // @f4 0x140b15210  game/interface/menus/ExamineConfirmMenu.cpp:290
 namespace ns_ExamineConfirmMenu_HandleEvent_ThumbstickEvent {
-struct ExamineMenuValue;
+struct Scaleform_GFx_Value;
 
-bool Scaleform_GFx_Value_ObjectInterface_Invoke(void* objectInterface, void* data, ExamineMenuValue* result, const char* name, const ExamineMenuValue* args,
+bool Scaleform_GFx_Value_ObjectInterface_Invoke(void* objectInterface, void* data, Scaleform_GFx_Value* result, const char* name, const Scaleform_GFx_Value* args,
                    size_t count, bool isDisplayObject) throw();               // the movie's ObjectInterface::Invoke
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, ExamineMenuValue* value, void* data) throw();  // its ObjectRelease
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, Scaleform_GFx_Value* value, void* data) throw();  // its ObjectRelease
 
 // src: modding community (Scaleform GFx::Value as the game uses it: object interface, type, data). Only what this
 // function needs: a uint value, the managed-bit release, the display-object test and Invoke.
-struct ExamineMenuValue {
-    void* objectInterface;  // 00
-    uint32_t type;          // 08 4 = unsigned int; 0x40 = managed
+struct Scaleform_GFx_Value {
+    void* pObjectInterface;  // 00
+    uint32_t Type;          // 08 4 = unsigned int; 0x40 = managed
     uint32_t pad0C;
-    void* data;             // 10
+    void* mValue;             // 10
 
-    ExamineMenuValue(uint32_t value) : objectInterface(0), type(4)
+    Scaleform_GFx_Value(uint32_t value) : pObjectInterface(0), Type(4)
     {
-        *reinterpret_cast<uint32_t*>(&data) = value;
+        *reinterpret_cast<uint32_t*>(&mValue) = value;
     }
-    ~ExamineMenuValue()
+    ~Scaleform_GFx_Value()
     {
         if (IsManagedValue()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue);
         }
     }
     bool IsManagedValue() const
     {
-        return ((type >> 6) & 1) != 0;
+        return ((Type >> 6) & 1) != 0;
     }
     bool IsDisplayObject() const
     {
-        return (type & 0x8F) == 10;
+        return (Type & 0x8F) == 10;
     }
-    bool Invoke(const char* name, ExamineMenuValue* result, const ExamineMenuValue* args, size_t count)
+    bool Invoke(const char* name, Scaleform_GFx_Value* result, const Scaleform_GFx_Value* args, size_t count)
     {
-        return Scaleform_GFx_Value_ObjectInterface_Invoke(objectInterface, data, result, name, args, count, IsDisplayObject());
+        return Scaleform_GFx_Value_ObjectInterface_Invoke(pObjectInterface, mValue, result, name, args, count, IsDisplayObject());
     }
 };
 
 // src: reasoned layout from this function: the thumbstick event (its id at +0x30, the stick at +0x40, the direction at +0x44)
-struct ExamineThumbstickEvent {
+struct ThumbstickEvent {
     uint8_t unk00[0x30];
-    int eventId;        // 30
+    int iIDCode;        // 30
     uint8_t unk34[0xc];
-    int stick;          // 40 0 = left
-    uint32_t direction; // 44
+    int ePrevDir;          // 40 0 = left
+    uint32_t eCurrDir; // 44
 };
 
 // src: RTTI (.?AVExamineConfirmMenu@@, its BSInputEventUser part); fields from this function
@@ -609,15 +609,15 @@ struct ExamineConfirmMenuInputView {
     void* unk0B8;
     void* unk0C0;
     void* unk0C8;
-    ExamineMenuValue menuObject;  // D0 the menu's movie object
+    Scaleform_GFx_Value menuObject;  // D0 the menu's movie object
 };
 
 // src: modding community (BSInputEventUser::OnThumbstickEvent, slot 4) and RTTI (ExamineConfirmMenu). Passes a
 // left-thumbstick direction to the menu's movie as onLeftThumbstickInput.
-void OnThumbstickEvent(ExamineConfirmMenuInputView* menu, ExamineThumbstickEvent* apEvent)
+void OnThumbstickEvent(ExamineConfirmMenuInputView* menu, ThumbstickEvent* apEvent)
 {
-    if (apEvent->eventId == 0xb && apEvent->stick == 0 && apEvent->direction != 0) {
-        ExamineMenuValue directionVal(apEvent->direction);
+    if (apEvent->iIDCode == 0xb && apEvent->ePrevDir == 0 && apEvent->eCurrDir != 0) {
+        Scaleform_GFx_Value directionVal(apEvent->eCurrDir);
         menu->menuObject.Invoke("onLeftThumbstickInput", 0, &directionVal, 1);
     }
 }
@@ -627,8 +627,8 @@ void OnThumbstickEvent(ExamineConfirmMenuInputView* menu, ExamineThumbstickEvent
 namespace ns_ExamineConfirmMenu_Initialize {
 struct Value
 {
-    void* interfacePtr;
-    uint32_t flags;
+    void* pObjectInterface;
+    uint32_t Type;
     uint8_t unk0c[4];
     union
     {
@@ -644,14 +644,14 @@ struct ArrayElement
     uint8_t unk0c[4];
 };
 
-struct ElementArray
+struct BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal
 {
-    ArrayElement* data;
-    uint32_t capacity;
+    ArrayElement* pBuffer;
+    uint32_t iAllocSize;
     uint8_t unk0c[4];
-    uint32_t count;
-    __forceinline ArrayElement* begin() { if (!count) return 0; return data; }
-    __forceinline ArrayElement* end() { if (!count) return 0; return data + count; }
+    uint32_t iSize;
+    __forceinline ArrayElement* begin() { if (!iSize) return 0; return pBuffer; }
+    __forceinline ArrayElement* end() { if (!iSize) return 0; return pBuffer + iSize; }
 };
 
 class ExamineConfirmMenu
@@ -665,13 +665,13 @@ private:
 struct ExamineConfirmMenu::InitData
 {
     uint8_t unk00[8];
-    uint8_t confirmQuestion[8];
-    uint8_t acceptButtonText[8];
-    uint32_t kind;
-    uint8_t showCancel;
+    uint8_t ConfirmQuestion[8];
+    uint8_t ButtonLabel[8];
+    uint32_t ConfirmType;
+    uint8_t HasCancelButton;
     uint8_t unk1d[3];
-    ElementArray* arrayPtr;
-    ElementArray inlineArray;
+    BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal* arrayPtr;
+    BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal inlineArray;
 };
 typedef ExamineConfirmMenu::InitData LocalInitData;
 
@@ -692,9 +692,9 @@ struct Context
 struct Holder
 {
     Context* context;
-    void* owner;
+    void* __this;
     Holder() {}
-    Holder(Context* c, void* o) : context(c), owner(o) {}
+    Holder(Context* c, void* o) : context(c), __this(o) {}
 };
 
 static inline bool IsConfirmFlag(uint32_t flags)
@@ -715,7 +715,7 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* iface, Value* value
 bool Scaleform_GFx_Value_ObjectInterface_Invoke(void* iface, void* object, void* result, const char* name, const Value* args, uint64_t count, bool flag);
 int ExamineConfirmMenu_lambda_fb438109_operator_call(void* holder, void* pointer, uint32_t value);
 int ExamineConfirmMenu_lambda_739269c8_operator_call(void* holder, const ArrayElement* element);
-void BGSTypedFormValuePair_ForEachPair_lambda_880ec738(const Holder& holder, ElementArray* array);
+void BGSTypedFormValuePair_ForEachPair_lambda_880ec738(const Holder& holder, BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal* array);
 
 // src: PC_PDB_2019 0x140b15390
 void ExamineConfirmMenu::Initialize(InitData* apData)
@@ -723,33 +723,33 @@ void ExamineConfirmMenu::Initialize(InitData* apData)
     Menu* menu = reinterpret_cast<Menu*>(this);
     {
     Value value;
-    const char* question = BSFixedString_QString(&apData->confirmQuestion);
+    const char* question = BSFixedString_QString(&apData->ConfirmQuestion);
     void* object = menu->gfxObject;
     void* iface = menu->interfacePtr;
     value.text = question;
     bool flag = IsConfirmFlag(menu->flags);
-    value.flags = 6;
-    value.interfacePtr = 0;
+    value.Type = 6;
+    value.pObjectInterface = 0;
     Scaleform_GFx_Value_ObjectInterface_SetMember(iface, object, "confirmQuestion", value, flag);
-    if (NeedsRelease(value.flags))
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.interfacePtr, &value, value.text);
+    if (NeedsRelease(value.Type))
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, value.text);
 
     }
     {
     Value value;
-    const char* acceptText = BSFixedStringCS_QString(&apData->acceptButtonText);
+    const char* acceptText = BSFixedStringCS_QString(&apData->ButtonLabel);
     void* object = menu->gfxObject;
     void* iface = menu->interfacePtr;
     value.text = acceptText;
     bool flag = IsConfirmFlag(menu->flags);
-    value.interfacePtr = 0;
-    value.flags = 6;
+    value.pObjectInterface = 0;
+    value.Type = 6;
     Scaleform_GFx_Value_ObjectInterface_SetMember(iface, object, "acceptButtonText", value, flag);
-    if (NeedsRelease(value.flags))
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.interfacePtr, &value, value.text);
+    if (NeedsRelease(value.Type))
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, value.text);
     }
 
-    switch (apData->kind)
+    switch (apData->ConfirmType)
     {
     case 1:
     {
@@ -763,7 +763,7 @@ void ExamineConfirmMenu::Initialize(InitData* apData)
         Context pdata;
         pdata.initData = apData;
         Holder holder;
-        holder.owner = menu;
+        holder.__this = menu;
         holder.context = &pdata;
         for (ArrayElement* element = apData->inlineArray.begin(), *end = apData->inlineArray.end(); element != end; ++element)
         {
@@ -780,9 +780,9 @@ void ExamineConfirmMenu::Initialize(InitData* apData)
         Context pdata;
         pdata.initData = apData;
         Holder holder;
-        holder.owner = menu;
+        holder.__this = menu;
         holder.context = &pdata;
-        ElementArray* pArray = apData->arrayPtr;
+        BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal* pArray = apData->arrayPtr;
         if (pArray != 0)
         {
             for (ArrayElement* element = pArray->begin(), *end = pArray->end(); element != end; ++element)
@@ -800,18 +800,18 @@ void ExamineConfirmMenu::Initialize(InitData* apData)
     bool buildFlag = IsConfirmFlag(menu->flags);
     Scaleform_GFx_Value_ObjectInterface_Invoke(buildIface, buildObject, 0, "Build", 0, 0, buildFlag);
 
-    if (apData->showCancel == 0)
+    if (apData->HasCancelButton == 0)
     {
         Value value;
-        value.interfacePtr = 0;
-        value.flags = 2;
+        value.pObjectInterface = 0;
+        value.Type = 2;
         value.byteText = 0;
         buildIface = menu->interfacePtr;
         buildObject = menu->gfxObject;
         buildFlag = IsConfirmFlag(menu->flags);
         Scaleform_GFx_Value_ObjectInterface_SetMember(buildIface, buildObject, "hasCancelButton", value, buildFlag);
-        if (NeedsRelease(value.flags))
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.interfacePtr, &value, value.text);
+        if (NeedsRelease(value.Type))
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, value.text);
     }
 }
 }   // namespace ns_ExamineConfirmMenu_Initialize
@@ -819,7 +819,7 @@ void ExamineConfirmMenu::Initialize(InitData* apData)
 // @f4 0x140b15680  game/interface/menus/ExamineConfirmMenu.cpp:98
 namespace ns_ExamineConfirmMenu_lambda_880ec738_operator_call {
 struct WorkItem {
-    void* form;
+    void* First;
     char pad[8];
 };
 
@@ -834,27 +834,27 @@ struct FormHolder {
     WorkArray* work;
 };
 
-struct ExamineForm {
+struct TESForm {
     FormHolder* holder;
-    void* sourceFiles;
+    void* SourceFiles;
 };
 
 struct SearchContext {
-    void** needed;
-    void** sourceFiles;
+    void** apForm;
+    void** __this;
     int* count;
 };
 
 extern "C" int ExamineConfirmMenu_lambda_bf116c57_operator_call(SearchContext* ctx, WorkItem* item);
 
-extern "C" __int64 ExamineConfirmMenu_lambda_880ec738_operator_call(ExamineForm* apForm, void* aNeeded, int a3)
+extern "C" __int64 ExamineConfirmMenu_lambda_880ec738_operator_call(TESForm* apForm, void* aNeeded, int a3)
 {
     WorkItem* end = nullptr;
     SearchContext ctx;
     void*& apForma = aNeeded;
     WorkItem* cur = end;
-    ctx.needed = &apForma;
-    ctx.sourceFiles = &apForm->sourceFiles;
+    ctx.apForm = &apForma;
+    ctx.__this = &apForm->SourceFiles;
     int count = a3;
     ctx.count = &count;
 
@@ -894,46 +894,46 @@ extern "C" __int64 ExamineConfirmMenu_lambda_880ec738_operator_call(ExamineForm*
 
 // @f4 0x140b15df0  game/interface/menus/ExamineConfirmMenu.cpp:100
 namespace ns_ExamineConfirmMenu_lambda_bf116c57_operator_call {
-struct MovieValue;
+struct Scaleform_GFx_Value;
 struct ObjectInterface;
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, MovieValue*, void*);
-void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(ObjectInterface*, MovieValue*, void*);
-bool Scaleform_GFx_Value_ObjectInterface_Invoke(ObjectInterface*, void*, MovieValue*, const char*, const MovieValue*, size_t, bool);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Scaleform_GFx_Value*, void*);
+void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(ObjectInterface*, Scaleform_GFx_Value*, void*);
+bool Scaleform_GFx_Value_ObjectInterface_Invoke(ObjectInterface*, void*, Scaleform_GFx_Value*, const char*, const Scaleform_GFx_Value*, size_t, bool);
 
-struct MovieValue {
-    ObjectInterface* objectInterface;
+struct Scaleform_GFx_Value {
+    ObjectInterface* pObjectInterface;
     enum ValueType { Undefined, UInt = 4, String = 6, DisplayObject = 10, Mask = 0x8f };
-    ValueType type;
-    union { void* object; const char* string; uint32_t integer; } data;
-    void* movieState;
+    ValueType Type;
+    union { void* object; const char* string; uint32_t integer; } mValue;
+    void* DataAux;
 
-    MovieValue() : objectInterface(0), type(Undefined) {}
-    explicit MovieValue(const char* value) : objectInterface(0), type(String) { data.string = value; }
-    explicit MovieValue(uint32_t value) : objectInterface(0), type(UInt) { data.integer = value; }
-    bool Managed() const { return (static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0; }
+    Scaleform_GFx_Value() : pObjectInterface(0), Type(Undefined) {}
+    explicit Scaleform_GFx_Value(const char* value) : pObjectInterface(0), Type(String) { mValue.string = value; }
+    explicit Scaleform_GFx_Value(uint32_t value) : pObjectInterface(0), Type(UInt) { mValue.integer = value; }
+    bool Managed() const { return (static_cast<uint8_t>(static_cast<uint32_t>(Type) >> 6) & 1) != 0; }
     void Release() {
         if (Managed()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data.object);
-            objectInterface = 0;
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
+            pObjectInterface = 0;
         }
-        type = Undefined;
+        Type = Undefined;
     }
-    void Copy(const MovieValue& source) {
+    void Copy(const Scaleform_GFx_Value& source) {
         Release();
-        type = source.type;
-        data.object = source.data.object;
-        movieState = source.movieState;
+        Type = source.Type;
+        mValue.object = source.mValue.object;
+        DataAux = source.DataAux;
         if (Managed()) {
-            objectInterface = source.objectInterface;
-            Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(objectInterface, this, data.object);
+            pObjectInterface = source.pObjectInterface;
+            Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(pObjectInterface, this, mValue.object);
         }
     }
-    void SetArg(MovieValue& source) {
+    void SetArg(Scaleform_GFx_Value& source) {
         Copy(source);
         source.Release();
     }
-    void Invoke(const MovieValue* args) {
-        Scaleform_GFx_Value_ObjectInterface_Invoke(objectInterface, data.object, 0, "AddComponentSource", args, 4, (type & Mask) == DisplayObject);
+    void Invoke(const Scaleform_GFx_Value* args) {
+        Scaleform_GFx_Value_ObjectInterface_Invoke(pObjectInterface, mValue.object, 0, "AddComponentSource", args, 4, (Type & Mask) == DisplayObject);
     }
 };
 
@@ -943,7 +943,7 @@ struct FullName { NameMethods* methods; };
 struct ComponentArray;
 struct BaseForm {
     unsigned char formHeader[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 struct MiscItem : BaseForm {
     unsigned char modelData[0x68 - sizeof(BaseForm)];
@@ -951,40 +951,40 @@ struct MiscItem : BaseForm {
     unsigned char itemData[0x158 - 0x70];
     ComponentArray* components;
 };
-struct InventoryItem { BaseForm* object; uint32_t count; };
-struct CraftingMenu { unsigned char menuState[0xe0]; MovieValue componentList; };
-struct ComponentVisitor { BaseForm** component; CraftingMenu** menu; int32_t* remaining; };
+struct BSTTuple_TESBoundObject_ptr_unsigned_int { BaseForm* First; uint32_t Second; };
+struct ExamineConfirmMenu { unsigned char menuState[0xe0]; Scaleform_GFx_Value ConfirmObj; };
+struct ComponentVisitor { BaseForm** apForm; ExamineConfirmMenu** __this; int32_t* count; };
 const char* TESFullName_GetFullName_TESForm(BaseForm*);
 int32_t BGSTypedFormValuePair_GetFormValue(ComponentArray*, BaseForm*);
-int32_t ExamineConfirmMenu_lambda_bf116c57_operator_call(ComponentVisitor* visitor, InventoryItem* arTuple) {
-    BaseForm* requested = *visitor->component;
-    BaseForm* object = arTuple->object;
+int32_t ExamineConfirmMenu_lambda_bf116c57_operator_call(ComponentVisitor* visitor, BSTTuple_TESBoundObject_ptr_unsigned_int* arTuple) {
+    BaseForm* requested = *visitor->apForm;
+    BaseForm* object = arTuple->First;
     if (object == requested) {
-        MovieValue args[4];
-        { MovieValue name(TESFullName_GetFullName_TESForm(requested)); args[0].SetArg(name); }
-        { MovieValue count(arTuple->count); args[1].SetArg(count); }
-        { MovieValue sourceName(""); args[2].SetArg(sourceName); }
-        { MovieValue quantity(0u); args[3].SetArg(quantity); }
-        (*visitor->menu)->componentList.Invoke(args);
-        MovieValue* end = args + 4;
+        Scaleform_GFx_Value args[4];
+        { Scaleform_GFx_Value name(TESFullName_GetFullName_TESForm(requested)); args[0].SetArg(name); }
+        { Scaleform_GFx_Value count(arTuple->Second); args[1].SetArg(count); }
+        { Scaleform_GFx_Value sourceName(""); args[2].SetArg(sourceName); }
+        { Scaleform_GFx_Value quantity(0u); args[3].SetArg(quantity); }
+        (*visitor->__this)->ConfirmObj.Invoke(args);
+        Scaleform_GFx_Value* end = args + 4;
         for (int i = 3; i >= 0; --i) (--end)->Release();
-    } else if (object->formType == 0x23) {
+    } else if (object->cFormType == 0x23) {
         MiscItem* source = static_cast<MiscItem*>(object);
-        int32_t count = BGSTypedFormValuePair_GetFormValue(source->components, requested) * arTuple->count;
+        int32_t count = BGSTypedFormValuePair_GetFormValue(source->components, requested) * arTuple->Second;
         if (count) {
-            if (count > *visitor->remaining) count = *visitor->remaining;
-            MovieValue args[4];
-            { MovieValue name(source->fullName.methods->getName(&source->fullName)); args[0].SetArg(name); }
-            { MovieValue stackCount(arTuple->count); args[1].SetArg(stackCount); }
-            { MovieValue componentName(TESFullName_GetFullName_TESForm(*visitor->component)); args[2].SetArg(componentName); }
-            { MovieValue quantity(static_cast<uint32_t>(count)); args[3].SetArg(quantity); }
-            (*visitor->menu)->componentList.Invoke(args);
-            *visitor->remaining -= count;
-            MovieValue* end = args + 4;
+            if (count > *visitor->count) count = *visitor->count;
+            Scaleform_GFx_Value args[4];
+            { Scaleform_GFx_Value name(source->fullName.methods->getName(&source->fullName)); args[0].SetArg(name); }
+            { Scaleform_GFx_Value stackCount(arTuple->Second); args[1].SetArg(stackCount); }
+            { Scaleform_GFx_Value componentName(TESFullName_GetFullName_TESForm(*visitor->apForm)); args[2].SetArg(componentName); }
+            { Scaleform_GFx_Value quantity(static_cast<uint32_t>(count)); args[3].SetArg(quantity); }
+            (*visitor->__this)->ConfirmObj.Invoke(args);
+            *visitor->count -= count;
+            Scaleform_GFx_Value* end = args + 4;
             for (int i = 3; i >= 0; --i) (--end)->Release();
         }
     }
-    return *visitor->remaining != 0;
+    return *visitor->count != 0;
 }
 }   // namespace ns_ExamineConfirmMenu_lambda_bf116c57_operator_call
 
@@ -1019,7 +1019,7 @@ namespace ns_ExamineConfirmMenu_lambda_d9a41000_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1031,11 +1031,11 @@ bool ExamineConfirmMenu_lambda_d9a41000_operator_call(void* context, Entry** aHa
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1217,23 +1217,23 @@ bool BSTArray_CopyTo_ExamineConfirmMenu(const Unknown& source, Unknown& arDestAr
 
 // @f4 0x140b167e0  bscore/BSTArray.h:700
 namespace ns_BSTArray_ForEach_lambda_739269c8 {
-struct FormEntry {
-    __forceinline FormEntry(const FormEntry& other) : form(other.form), count(other.count) {}
+struct BSTTuple_TESBoundObject_ptr_unsigned_int {
+    __forceinline BSTTuple_TESBoundObject_ptr_unsigned_int(const BSTTuple_TESBoundObject_ptr_unsigned_int& other) : First(other.First), Second(other.Second) {}
 
-    void* form;
-    uint32_t count;
+    void* First;
+    uint32_t Second;
 };
 
 struct EntryVisitor;
-uint32_t ExamineConfirmMenu_lambda_739269c8_operator_call(EntryVisitor* visitor, FormEntry entry);
+uint32_t ExamineConfirmMenu_lambda_739269c8_operator_call(EntryVisitor* visitor, BSTTuple_TESBoundObject_ptr_unsigned_int entry);
 
 struct FormEntryArray {
-    FormEntry* begin() { return size == 0 ? 0 : data; }
-    FormEntry* end() { return size ? data + size : 0; }
+    BSTTuple_TESBoundObject_ptr_unsigned_int* begin() { return size == 0 ? 0 : data; }
+    BSTTuple_TESBoundObject_ptr_unsigned_int* end() { return size ? data + size : 0; }
 
     uint32_t BSTArray_ForEach_lambda_739269c8(EntryVisitor* visitor);
 
-    FormEntry* data;
+    BSTTuple_TESBoundObject_ptr_unsigned_int* data;
     uint64_t unk08;
     uint32_t size;
 };
@@ -1241,7 +1241,7 @@ struct FormEntryArray {
 // Visits each entry until the visitor stops (returns != 1).
 uint32_t FormEntryArray::BSTArray_ForEach_lambda_739269c8(EntryVisitor* functor) {
     uint32_t result = 1;
-    for (FormEntry* it = begin(), *last = end(); it != last; ++it) {
+    for (BSTTuple_TESBoundObject_ptr_unsigned_int* it = begin(), *last = end(); it != last; ++it) {
         result = ExamineConfirmMenu_lambda_739269c8_operator_call(functor, *it);
         if (result != 1) {
             break;
@@ -1255,7 +1255,7 @@ uint32_t FormEntryArray::BSTArray_ForEach_lambda_739269c8(EntryVisitor* functor)
 namespace ns_BSTArray_ForEach_lambda_bf116c57 {
 // A 16-byte element; its fields are not used by this function.
 struct Entry {
-    uint64_t field_00;
+    uint64_t First;
     uint64_t field_08;
 };
 
@@ -1335,9 +1335,9 @@ struct PairOwnerHolder
 
 struct InnerFunctor
 {
-    TESForm** ppForm;             // 0x00
-    void* const* ppCapture;                 // 0x08
-    FormValue* pValue;            // 0x10
+    TESForm** apForm;             // 0x00
+    void* const* __this;                 // 0x08
+    FormValue* count;            // 0x10
 };
 
 int ExamineConfirmMenu_lambda_bf116c57_operator_call(InnerFunctor* apFunc, const FormValuePair* apPair);
@@ -1378,63 +1378,63 @@ void BGSTypedFormValuePair::BGSTypedFormValuePair_ForEachPair_lambda_880ec738(co
 // @f4 0x140b169e0  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_fb438109 {
 extern "C" int ExamineConfirmMenu_lambda_fb438109_operator_call(void* self, void* a, uint32_t b);
-struct Pair {
-    void* first;
-    uint32_t second;
+struct BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal {
+    void* First;
+    uint32_t Second;
 };
-struct Arr {
-    Pair* data;
-    uint32_t cap;
+struct BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal {
+    BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk;
-    uint32_t size;
+    uint32_t iSize;
 };
-void BGSTypedFormValuePair_ForEachPair_lambda_fb438109(void* arFunc, Arr* apPairs) {
+void BGSTypedFormValuePair_ForEachPair_lambda_fb438109(void* arFunc, BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal* apPairs) {
     if (!apPairs) return;
-    Pair* end = 0;
-    Pair* begin = 0;
-    uint32_t n = apPairs->size;
+    BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* end = 0;
+    BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* begin = 0;
+    uint32_t n = apPairs->iSize;
     if (n) {
-        begin = apPairs->data;
+        begin = apPairs->pBuffer;
         end = begin + n;
     }
-    for (Pair* it = begin; it != end; ++it) {
-        if (!ExamineConfirmMenu_lambda_fb438109_operator_call(arFunc, it->first, it->second)) break;
+    for (BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* it = begin; it != end; ++it) {
+        if (!ExamineConfirmMenu_lambda_fb438109_operator_call(arFunc, it->First, it->Second)) break;
     }
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_fb438109
 
 // @f4 0x140b16a50  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_ExamineConfirmMenu {
-struct Entry {
-    uint64_t key;
-    uint32_t value;
+struct BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int {
+    uint64_t Key;
+    uint32_t Value;
     uint32_t pad;
-    Entry* next;
+    BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* pNext;
 };
-struct Table {
+struct BSTScatterTableKernel {
     uint32_t pad0;
-    uint32_t cap;
+    uint32_t uiSize;
     void* pad8;
-    Entry* sentinel;
+    BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* pTerminator;
 };
-bool BSTScatterTableKernel_GetAt_ExamineConfirmMenu(Table* t, Entry* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
-    Entry* found = 0;
+bool BSTScatterTableKernel_GetAt_ExamineConfirmMenu(BSTScatterTableKernel* t, BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
+    BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* found = 0;
     if (apTable) {
-        Entry* e = &apTable[auiHashValue & (t->cap - 1)];
-        if (e && e->next) {
+        BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* e = &apTable[auiHashValue & (t->uiSize - 1)];
+        if (e && e->pNext) {
             uint64_t k = *aKey;
             do {
-                if (e->key == k) {
+                if (e->Key == k) {
                     found = e;
                     break;
                 }
-                e = e->next;
-            } while (e && e != t->sentinel);
+                e = e->pNext;
+            } while (e && e != t->pTerminator);
         }
     }
     bool ok = (found != 0);
     if (ok) {
-        *aValue = found->value;
+        *aValue = found->Value;
     }
     return ok;
 }
@@ -1809,15 +1809,15 @@ extern "C" char MemoryManager_Instance_cbuffer;
 
 struct InitData {
     void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t ConfirmQuestion;
+    uint64_t ButtonLabel;
 };
 
 extern "C" InitData* ExamineConfirmMenu_InitData_scalar_deleting_dtor(InitData* self, uint32_t flags)
 {
     self->vtable = &ExamineConfirmMenu_InitData_vftable;
-    BSFixedStringCS_dtor(&self->unk10);
-    BSFixedString_dtor(&self->unk08);
+    BSFixedStringCS_dtor(&self->ButtonLabel);
+    BSFixedString_dtor(&self->ConfirmQuestion);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1965,9 +1965,9 @@ void BSTScatterTableHeapAllocator_Deallocate_ExamineConfirmMenu(void*, void* apB
 // @f4 0x140b17300  bscore/BSTScatterTable.h:301
 struct HashTable {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t unk08;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_ExamineConfirmMenu_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
@@ -1975,7 +1975,7 @@ struct HashTable {
 TableEntry* HashTable::BSTScatterTableKernel_GetAt_ExamineConfirmMenu_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+        TableEntry* entry = &table[hash & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = key;
             do {
@@ -1984,7 +1984,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_ExamineConfirmMenu_2(TableEnt
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;

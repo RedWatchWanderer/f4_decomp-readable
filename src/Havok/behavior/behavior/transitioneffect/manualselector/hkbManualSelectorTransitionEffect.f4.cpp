@@ -72,19 +72,19 @@ struct hkArray {
 
 class hkbManualSelectorTransitionEffect : public hkbGenerator {
 public:
-    hkRefPtr<hkbManualGenSub> m_generator;
+    hkRefPtr<hkbManualGenSub> m_patchedBindingInfo;
     unsigned long long m_field98[2];
-    hkArray<hkbManualGenSub*> m_generators;
+    hkArray<hkbManualGenSub*> m_transitionEffects;
     unsigned long long m_fieldb8;
-    hkRefPtr<hkbManualGenSub> m_currentGenerator;
+    hkRefPtr<hkbManualGenSub> m_indexSelector;
 
     virtual ~hkbManualSelectorTransitionEffect();
 };
 
 hkbManualSelectorTransitionEffect::~hkbManualSelectorTransitionEffect() {
-    for (int i = 0; i < m_generators.m_size; ++i) {
-        if (m_generators.m_data[i]) {
-            m_generators.m_data[i]->removeReference();
+    for (int i = 0; i < m_transitionEffects.m_size; ++i) {
+        if (m_transitionEffects.m_data[i]) {
+            m_transitionEffects.m_data[i]->removeReference();
         }
     }
 }

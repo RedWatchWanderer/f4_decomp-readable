@@ -189,7 +189,7 @@ class NiStream
 public:
     NiObject* GetObjectFromLinkID();
     virtual void Slot0();
-    unsigned int uiStreamVersion;   // 0x08
+    unsigned int m_BSStreamHeader_uiVersion;   // 0x08
 };
 
 class NiAVObject
@@ -254,7 +254,7 @@ void BSGeometry::LinkObject(NiStream& kStream)
 {
     NiAVObject::LinkObject(kStream);
     NiObject* skin = kStream.GetObjectFromLinkID();
-    if (kStream.uiStreamVersion >= 0x70)
+    if (kStream.m_BSStreamHeader_uiVersion >= 0x70)
         SetSkinInstance(static_cast<BSSkin::Instance*>(skin));
     NiObject* spNew = kStream.GetObjectFromLinkID();
     if (spNew)
@@ -362,15 +362,15 @@ public:
     unsigned char unknown010[0x120];
     NiObject* effectState;
     NiObject* shaderProperty;
-    NiObject* skinInstance;
+    NiObject* spSkinInstance;
 };
 
 bool BSGeometry::BSGeometry_RegisterStreamables(NiStream& kStream)
 {
     if (!NiAVObject::NiAVObject_RegisterStreamables(kStream))
         return false;
-    if (skinInstance)
-        skinInstance->RegisterStreamables(kStream);
+    if (spSkinInstance)
+        spSkinInstance->RegisterStreamables(kStream);
     if (shaderProperty)
         shaderProperty->RegisterStreamables(kStream);
     if (effectState)
@@ -517,9 +517,9 @@ protected:
 
 struct NiBound
 {
-	float center0;
-	float center1;
-	float center2;
+	float m_kCenter_x;
+	float m_kCenter_y;
+	float m_kCenter_z;
 	float radius;
 };
 
@@ -540,14 +540,14 @@ public:
 	void* pRendererData;  // 148
 	unsigned long long uiVertexDesc;  // 150
 	unsigned char ucType;  // 158
-	bool bRegistered;  // 159
+	bool Registered;  // 159
 };
 
 BSGeometry::BSGeometry()
 {
-	kModelBound.center0 = NiPoint3_ZERO;
-	kModelBound.center1 = NiPoint3_ZERO_y;
-	kModelBound.center2 = NiPoint3_ZERO_z;
+	kModelBound.m_kCenter_x = NiPoint3_ZERO;
+	kModelBound.m_kCenter_y = NiPoint3_ZERO_y;
+	kModelBound.m_kCenter_z = NiPoint3_ZERO_z;
 	float& radius = kModelBound.radius;
 	radius = 0;
 	spProperties[0].m_pObject = 0;
@@ -557,7 +557,7 @@ BSGeometry::BSGeometry()
 	pRendererData = 0;
 	uiVertexDesc = 0;
 	ucType = 0;
-	bRegistered = false;
+	Registered = false;
 	NiRefObject* p1 = spProperties[1].m_pObject;
 	if (p1) {
 		spProperties[1].m_pObject = 0;
@@ -575,9 +575,9 @@ BSGeometry::BSGeometry()
 // Stand-in for BSGeometry.
 struct Geometry141bb0d20 {
     char pad000[0x108];
-    uint64_t flags;      // 108
+    uint64_t m_uFlags;      // 108
     char pad110[0x30];
-    void* skinInstance;  // 140
+    void* spSkinInstance;  // 140
 
     void BSGeometry_SetSelectiveUpdateFlags(bool* bSelectiveUpdate, bool* bSelectiveUpdateTransforms, bool* bRigid);
 };
@@ -589,11 +589,11 @@ void NiAVObject_SetSelectiveUpdateFlags(Geometry141bb0d20* object, bool* first, 
 void Geometry141bb0d20::BSGeometry_SetSelectiveUpdateFlags(bool* bSelectiveUpdate, bool* bSelectiveUpdateTransforms, bool* bRigid)
 {
     NiAVObject_SetSelectiveUpdateFlags(this, bSelectiveUpdate, bSelectiveUpdateTransforms, bRigid);
-    if (skinInstance != NULL)
+    if (spSkinInstance != NULL)
     {
-        flags |= 4;
+        m_uFlags |= 4;
         *bSelectiveUpdate = true;
-        flags |= 2;
+        m_uFlags |= 2;
         *bRigid = false;
     }
 }
@@ -757,7 +757,7 @@ class BSGeometry : public NiAVObject {
 public:
     virtual void UpdateSelectedDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags);
     virtual void UpdatePropertyControllers(NiUpdateData& UpdateData);
-    unsigned char modelBound[0x10];
+    unsigned char kModelBound[0x10];
     NiPointer<NiProperty> spProperties[2];
 };
 
@@ -823,9 +823,9 @@ public:
     virtual void PostAttachUpdate();
     virtual void OnVisible(NiCullingProcess&);
 
-    uint64_t m_pkParent; uint64_t field30; uint64_t field38; uint64_t field40; uint64_t field48; uint64_t field50; uint64_t field58; uint64_t field60; uint64_t field68; uint64_t field70; uint64_t field78; uint64_t field80; uint64_t field88; uint64_t field90; uint64_t field98; uint64_t fielda0; uint64_t fielda8; uint64_t fieldb0; uint64_t fieldb8; uint64_t fieldc0; uint64_t fieldc8; uint64_t fieldd0; uint64_t fieldd8; uint64_t fielde0; uint64_t fielde8; uint64_t fieldf0; uint64_t fieldf8; uint64_t field100;
+    uint64_t m_pkParent; uint64_t field30; uint64_t field38; uint64_t field40; uint64_t field48; uint64_t field50; uint64_t field58; uint64_t field60; uint64_t field68; uint64_t field70; uint64_t field78; uint64_t field80; uint64_t field88; uint64_t field90; uint64_t field98; uint64_t fielda0; uint64_t fielda8; uint64_t fieldb0; uint64_t fieldb8; uint64_t fieldc0; uint64_t fieldc8; uint64_t fieldd0; uint64_t fieldd8; uint64_t fielde0; uint64_t fielde8; uint64_t fieldf0; uint64_t fieldf8; uint64_t m_spCollisionObject;
     NiTFlags<uint64_t, NiAVObject> m_uFlags;
-    uint64_t field110,field118;
+    uint64_t uiUserData,field118;
 };
 
 class BSShaderProperty : public NiShadeProperty {
@@ -840,7 +840,7 @@ class BSGeometry : public NiAVObject {
 public:
     virtual void UpdateRigidDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags);
     virtual void UpdatePropertyControllers(NiUpdateData& UpdateData);
-    struct Bound {float x,y,z,radius;} modelBound;
+    struct Bound {float x,y,z,radius;} kModelBound;
     NiPointer<NiProperty> spProperties[2];
 };
 
@@ -1223,13 +1223,13 @@ struct NiStream
 struct BSGeometry
 {
     uint8_t sceneObjectState[0x108];
-    uint64_t flags;
-    uintptr_t rendererState;
+    uint64_t m_uFlags;
+    uintptr_t uiUserData;
     uintptr_t vertexDescription;
     uintptr_t boundsState;
     uintptr_t geometryState;
-    GeometryProperty* properties[2];
-    GeometryData* legacyData;
+    GeometryProperty* spProperties[2];
+    GeometryData* spSkinInstance;
 
     void PostLinkObject(NiStream& stream);
 };
@@ -1240,16 +1240,16 @@ void BSGeometry_SetSkinInstance(BSGeometry* geometry, GeometryData* data);
 void BSGeometry::PostLinkObject(NiStream& kStream)
 {
     NiObjectNET_PostLinkObject(this, kStream);
-    if (legacyData && kStream.m_BSStreamHeader_uiVersion < 0x70)
+    if (spSkinInstance && kStream.m_BSStreamHeader_uiVersion < 0x70)
         BSGeometry_SetSkinInstance(this, 0);
 
     const uint64_t hasPropertyRenderData = 1ULL << 46;
-    GeometryProperty* property = properties[1];
+    GeometryProperty* property = spProperties[1];
     if (property && property->renderData)
-        flags |= hasPropertyRenderData;
-    property = properties[0];
+        m_uFlags |= hasPropertyRenderData;
+    property = spProperties[0];
     if (property && property->renderData)
-        flags |= hasPropertyRenderData;
+        m_uFlags |= hasPropertyRenderData;
 }
 }   // namespace ns_BSGeometry_PostLinkObject
 
@@ -1432,17 +1432,17 @@ void BSGeometry::SetSkinInstance(BSSkin::Instance* apSkinInstance)
 // The object whose two slots are updated.  src: reasoned name
 struct HandleHolder {
     char pad00[0x148];
-    void* handle;   // +0x148
-    void* source;   // +0x150
+    void* pRendererData;   // +0x148
+    void* uiVertexDesc;   // +0x150
 };
 
 // Stores the handle and, when present, the pointer it carries.  src: reasoned name
 void BSGeometry_SetRendererData(HandleHolder* self, void* handle)
 {
-    self->handle = handle;
+    self->pRendererData = handle;
 
     if (handle != NULL)
-        self->source = *reinterpret_cast<void**>(handle);
+        self->uiVertexDesc = *reinterpret_cast<void**>(handle);
 }
 
 // @f4 0x141bb1600  gamebryo/corelibs/nimain/BSGeometry.cpp:460
@@ -1452,14 +1452,14 @@ struct BSGeometry_SetVertexDesc_Object
     void BSGeometry_SetVertexDesc(void* value);
 
     uint8_t unk000[0x148];
-    void**  mirror; // 0x148
-    void*   value;  // 0x150
+    void**  pRendererData; // 0x148
+    void*   uiVertexDesc;  // 0x150
 };
 
 void BSGeometry_SetVertexDesc_Object::BSGeometry_SetVertexDesc(void* auiVertexDesc)
 {
-    void** m = mirror;
-    value = auiVertexDesc;
+    void** m = pRendererData;
+    uiVertexDesc = auiVertexDesc;
     if (m)
         *m = auiVertexDesc;
 }
@@ -1467,15 +1467,15 @@ void BSGeometry_SetVertexDesc_Object::BSGeometry_SetVertexDesc(void* auiVertexDe
 // @f4 0x141bb1620  gamebryo/corelibs/nimain/BSGeometry.cpp:475
 struct Obj {
     char pad[0x148];
-    void** primary;
-    void* fallback;
+    void** pRendererData;
+    void* uiVertexDesc;
 };
 
 void* BSGeometry_GetVertexDesc(Obj* self)
 {
-    if (self->primary)
-        return *self->primary;
-    return self->fallback;
+    if (self->pRendererData)
+        return *self->pRendererData;
+    return self->uiVertexDesc;
 }
 
 // @f4 0x141bb1640  gamebryo/corelibs/nimain/BSGeometry.cpp:43
@@ -1586,13 +1586,13 @@ struct NiBinaryStream {
     virtual void DoRead();
     virtual uint64_t Write(const void* buffer, uint32_t bytes);
 
-    uint64_t currentPos;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamSave_unsigned_int64(NiBinaryStream* __restrict os, const uint64_t* pValue, unsigned int uiNumEls) {
     auto pVtbl = *(uint64_t**)os;
 auto result = ((uint64_t (__fastcall*)(NiBinaryStream*, const void*, uint64_t))pVtbl[0x6])(os, pValue, 8u * uiNumEls);
-os->currentPos += result;
+os->m_uiAbsoluteCurrentPos += result;
 }
 }   // namespace ns_NiBinaryStreamSave_unsigned_int64
 
@@ -1610,7 +1610,7 @@ public:
     virtual void   Unk04();
     virtual size_t Write(const void* a_data, uint32_t a_size);  // 28
 
-    uint64_t position;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 struct Object {
@@ -1714,30 +1714,30 @@ struct Object {
     uint64_t unk2F8;  // 2F8
     uint64_t unk300;  // 300
     uint64_t unk308;  // 308
-    uint64_t unk310;  // 310
+    uint64_t m_pkSearchPath;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t m_kObjects_m_pBase;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
     uint64_t unk338;  // 338
-    uint64_t unk340;  // 340
+    uint64_t m_kObjectSizes_m_pBase;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
     uint64_t unk358;  // 358
-    uint64_t unk360;  // 360
+    uint64_t m_kTopObjects_m_pBase;  // 360
     uint64_t unk368;  // 368
     uint64_t unk370;  // 370
     uint64_t unk378;  // 378
-    uint64_t unk380;  // 380
+    uint64_t m_kFixedStrings_m_pBase;  // 380
     uint64_t unk388;  // 388
     uint64_t unk390;  // 390
-    Stream* stream;  // 398
+    Stream* m_pkIstr;  // 398
 };
 
 void Object::NiStreamLoadBinary_unsigned_int64(const void* value)
 {
-    Stream* s = stream;
-    s->position += s->Write(value, 8);
+    Stream* s = m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Write(value, 8);
 }
 
 // @f4 0x141bb17b0  gamebryo/corelibs/nimain/NiStream.inl:48
@@ -1746,8 +1746,8 @@ namespace ns_NiStreamSaveBinary_unsigned_int64 {
 class NiStream {
 public:
     uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 };
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
@@ -1767,32 +1767,32 @@ void NiBinaryStreamLoad(NiBinaryStream& stream, T* values, uint32_t count)
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamSave(*stream.output, values, count);
+    NiBinaryStreamSave(*stream.m_pkOstr, values, count);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamLoad(*stream.input, values, count);
+    NiBinaryStreamLoad(*stream.m_pkIstr, values, count);
 }
 
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamSave(*stream.output, &value, 1);
+    NiBinaryStreamSave(*stream.m_pkOstr, &value, 1);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamLoad(*stream.input, &value, 1);
+    NiBinaryStreamLoad(*stream.m_pkIstr, &value, 1);
 }
 
 // Writes one value to the object file's output stream.  src: modding community (Buffout 4 PDB)
 template <>
 void NiStreamSaveBinary<uint64_t>(NiStream& kStream, uint64_t& value)
 {
-    NiBinaryStreamSave(*kStream.output, &value, 1);
+    NiBinaryStreamSave(*kStream.m_pkOstr, &value, 1);
 }
 }   // namespace ns_NiStreamSaveBinary_unsigned_int64
 
@@ -1823,7 +1823,7 @@ public:
     virtual void Reserved();
     virtual void DeleteThis();
 
-    long referenceCount;
+    long m_uiRefCount;
 };
 
 struct Particles {
@@ -1838,10 +1838,10 @@ void BSGeometry_AttachProperty_NiAlphaProperty(Particles* particles, ParticleDat
         return;
 
     if (apProp)
-        _InterlockedIncrement(&apProp->referenceCount);
+        _InterlockedIncrement(&apProp->m_uiRefCount);
 
     particles->data = apProp;
-    if (previous && _InterlockedDecrement(&previous->referenceCount) == 0)
+    if (previous && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
         previous->DeleteThis();
 }
 
@@ -1898,13 +1898,13 @@ int BSGeometry_IsMultiIndexTriShape(const BSGeometry*)
 // A game object whose header carries a packed bitfield at offset 0x108.
 struct FlagHolder {
     char prefix[0x108];
-    uint64_t flags;
+    uint64_t m_uFlags;
 };
 
 // get_packed_flag_bit46: reads bit 46 of the packed flags word (src: reasoned name).
 uint64_t get_packed_flag_bit46(const FlagHolder* holder)
 {
-    return (holder->flags >> 46) & 1;
+    return (holder->m_uFlags >> 46) & 1;
 }
 
 // @f4 0x141bb1940  bsshader/BSShaderProperty.h:378
@@ -1948,9 +1948,9 @@ struct __declspec(align(16)) NiPoint3Temp
 
 struct NiTransform
 {
-    float m[3][4];
-    NiPoint3 translate;
-    float scale;
+    float m_Rotate[3][4];
+    NiPoint3 m_Translate;
+    float m_fScale;
 };
 
 class NiBound
@@ -1958,7 +1958,7 @@ class NiBound
 public:
     void Update(const NiBound& bound, const NiTransform& xform);
 
-    NiPoint3 center;
+    NiPoint3 m_kCenter;
     float radius;
 };
 
@@ -1966,17 +1966,17 @@ public:
 void NiBound::Update(const NiBound& bound, const NiTransform& xform)
 {
     NiPoint3Temp t;
-    t.x = bound.center.y * xform.m[1][0] + bound.center.x * xform.m[0][0] + bound.center.z * xform.m[2][0];
-    t.y = bound.center.x * xform.m[0][1] + bound.center.y * xform.m[1][1] + bound.center.z * xform.m[2][1];
-    t.z = bound.center.x * xform.m[0][2] + bound.center.y * xform.m[1][2] + bound.center.z * xform.m[2][2];
-    __m128 r = _mm_mul_ps(_mm_load_ps(&t.x), _mm_set1_ps(xform.scale));
-    center.x = _mm_cvtss_f32(r);
-    center.y = _mm_cvtss_f32(_mm_shuffle_ps(r, r, 0x55));
-    center.z = _mm_cvtss_f32(_mm_shuffle_ps(r, r, 0xaa));
-    center.x += xform.translate.x;
-    center.y += xform.translate.y;
-    center.z += xform.translate.z;
-    radius = bound.radius * xform.scale;
+    t.x = bound.m_kCenter.y * xform.m_Rotate[1][0] + bound.m_kCenter.x * xform.m_Rotate[0][0] + bound.m_kCenter.z * xform.m_Rotate[2][0];
+    t.y = bound.m_kCenter.x * xform.m_Rotate[0][1] + bound.m_kCenter.y * xform.m_Rotate[1][1] + bound.m_kCenter.z * xform.m_Rotate[2][1];
+    t.z = bound.m_kCenter.x * xform.m_Rotate[0][2] + bound.m_kCenter.y * xform.m_Rotate[1][2] + bound.m_kCenter.z * xform.m_Rotate[2][2];
+    __m128 r = _mm_mul_ps(_mm_load_ps(&t.x), _mm_set1_ps(xform.m_fScale));
+    m_kCenter.x = _mm_cvtss_f32(r);
+    m_kCenter.y = _mm_cvtss_f32(_mm_shuffle_ps(r, r, 0x55));
+    m_kCenter.z = _mm_cvtss_f32(_mm_shuffle_ps(r, r, 0xaa));
+    m_kCenter.x += xform.m_Translate.x;
+    m_kCenter.y += xform.m_Translate.y;
+    m_kCenter.z += xform.m_Translate.z;
+    radius = bound.radius * xform.m_fScale;
 }
 }   // namespace ns_NiBound_Update_BSGeometry
 

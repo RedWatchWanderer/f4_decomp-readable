@@ -47,44 +47,44 @@ public:
 }  // namespace BSScript
 
 struct ScatterEntry {
-    uint64_t key;
-    BSScript::ErrorLogger* value;
-    ScatterEntry* next;
+    uint64_t Key;
+    BSScript::ErrorLogger* Value;
+    ScatterEntry* pNext;
 };
 
 struct ScatterTable {
     bool Find(const uint64_t& key, BSScript::ErrorLogger*& out) const {
         uint32_t crc;
         BSCRC32::GenerateCRC(crc, key, 0);
-        ScatterEntry* table = entries;
+        ScatterEntry* table = pTable;
         ScatterEntry* found = nullptr;
         if (table) {
-            uint32_t idx = crc & (capacity - 1);
+            uint32_t idx = crc & (uiSize - 1);
             ScatterEntry* cur = &table[idx];
-            if (cur && cur->next != nullptr) {
+            if (cur && cur->pNext != nullptr) {
                 do {
-                    if (cur->key == key) {
+                    if (cur->Key == key) {
                         found = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != sentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != pTerminator);
             }
         }
         bool ok = (found != nullptr);
         if (ok) {
-            out = found->value;
+            out = found->Value;
         }
         return ok;
     }
 
     uint64_t m_unk00;
     uint32_t m_unk08;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_unk10;
-    ScatterEntry* sentinel;
+    ScatterEntry* pTerminator;
     uint64_t m_unk20;
-    ScatterEntry* entries;
+    ScatterEntry* pTable;
 };
 
 class LocalObjectBindPolicy {
@@ -92,15 +92,15 @@ public:
     bool PostError(const uint64_t& key, const char* msg, BSScript::ErrorLogger::Severity severity);
 
     char m_unk00[0x8750];
-    BSSpinLock m_lock;
-    ScatterTable m_loggers;
+    BSSpinLock kUserLogLock;
+    ScatterTable kUserLogs;
 };
 
 bool LocalObjectBindPolicy::PostError(const uint64_t& asLogName, const char* asMsg, BSScript::ErrorLogger::Severity aeSeverity) {
     bool posted = false;
-    BSAutoLock<BSSpinLock> guard(m_lock);
+    BSAutoLock<BSSpinLock> guard(kUserLogLock);
     BSScript::ErrorLogger* logger;
-    if (m_loggers.Find(asLogName, logger) && logger) {
+    if (kUserLogs.Find(asLogName, logger) && logger) {
         posted = true;
         BSScript::Internal::CachedErrorMessageImpl<const char*> cachedMsg(asMsg);
         logger->PostCachedError(cachedMsg, aeSeverity);

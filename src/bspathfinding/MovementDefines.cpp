@@ -52,7 +52,7 @@ void Movement_MaxSpeeds_Read(void* dest, Source* arStream)
 // @f4 0x14255ac00  bspathfinding/MovementDefines.cpp:152
 struct TypeData {
     uint8_t unk00[8];
-    float unk08[28];
+    float DefaultData[28];
     float fFloatHeight;
     float fFlightAngleGain;
 };
@@ -66,7 +66,7 @@ extern "C" void Movement_TypeData_Write(TypeData* self, Vtbl** arStream)
 {
     Vtbl* v = *arStream;
     v->unk00(arStream, self);
-    float* p = self->unk08;
+    float* p = self->DefaultData;
     for (int i = 0; i < 7; ++i) {
         for (int j = 0; j < 4; ++j) {
             Vtbl* v2 = *arStream;

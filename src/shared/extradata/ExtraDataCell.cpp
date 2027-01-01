@@ -27,11 +27,11 @@ public:
 class ExtraCell3D : public BSExtraData {
 public:
     ExtraCell3D(NiRefObject* root);
-    NiPointer<NiRefObject> root;
+    NiPointer<NiRefObject> spCellNode;
 };
 
 // src: RTTI for ExtraCell3D; retains the referenced scene object.
-ExtraCell3D::ExtraCell3D(NiRefObject* root) : BSExtraData(2), root(root)
+ExtraCell3D::ExtraCell3D(NiRefObject* root) : BSExtraData(2), spCellNode(root)
 {}
 }   // namespace ns_ExtraCell3D_ctor
 
@@ -39,14 +39,14 @@ ExtraCell3D::ExtraCell3D(NiRefObject* root) : BSExtraData(2), root(root)
 namespace ns_ExtraCell3D_dtor {
 extern "C" char ExtraCell3D_vftable[];
 extern "C" char BSExtraData_vftable[];
-struct RC { void** vtable; volatile long refs; };
-struct ExtraCell3D { void* vtbl; char pad[0x10]; RC* field18; };
+struct NiNode { void** vtable; volatile long m_uiRefCount; };
+struct ExtraCell3D { void* vtbl; char pad[0x10]; NiNode* spCellNode; };
 void* ExtraCell3D_dtor(ExtraCell3D* self)
 {
     self->vtbl = ExtraCell3D_vftable;
-    RC* p = self->field18;
-    if (p && _InterlockedDecrement(&p->refs) == 0)
-        ((void (*)(RC*))p->vtable[1])(p);
+    NiNode* p = self->spCellNode;
+    if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0)
+        ((void (*)(NiNode*))p->vtable[1])(p);
     self->vtbl = BSExtraData_vftable;
     return self->vtbl;
 }
@@ -87,11 +87,11 @@ public:
     ExtraHavok(bhkWorld* world);
     virtual ~ExtraHavok();
 
-    NiPointer<bhkWorld> world;   // 18
+    NiPointer<bhkWorld> spWorld;   // 18
     CellHfCollision* spCellHfCollision_m_pObject;                    // 20
 };
 
-ExtraHavok::ExtraHavok(bhkWorld* world) : BSExtraData(0x1), world(world), spCellHfCollision_m_pObject(0)
+ExtraHavok::ExtraHavok(bhkWorld* world) : BSExtraData(0x1), spWorld(world), spCellHfCollision_m_pObject(0)
 {
 }
 }   // namespace ns_ExtraHavok_ctor_bhkWorld
@@ -110,12 +110,12 @@ public:
 class ExtraHavok : public BSExtraData {
 public:
     ExtraHavok(NiRefObject* world);
-    bhkWorld* simulation;
-    NiPointer<NiRefObject> world;
+    bhkWorld* spWorld;
+    NiPointer<NiRefObject> spCellHfCollision;
 };
 
 // src: RTTI for ExtraHavok; retains the referenced physics world.
-ExtraHavok::ExtraHavok(NiRefObject* world) : BSExtraData(1), simulation(0), world(world)
+ExtraHavok::ExtraHavok(NiRefObject* world) : BSExtraData(1), spWorld(0), spCellHfCollision(world)
 {}
 }   // namespace ns_ExtraHavok_ctor_CellHfCollision
 
@@ -128,14 +128,14 @@ struct ExtraRegionList {
     virtual ~ExtraRegionList();
     BSExtraData* pNext;
     unsigned short usFlags;
-    unsigned char type;
+    unsigned char cEtype;
     void* pList;
     ExtraRegionList() {}
 };
 
 ExtraRegionList* ExtraRegionList_ctor(ExtraRegionList* self, TESRegionList* apList)
 {
-    self->type = 4;
+    self->cEtype = 4;
     self->pList = apList;
     self->pNext = nullptr;
     self->usFlags = 0;
@@ -149,8 +149,8 @@ namespace ns_ExtraProcessMiddleLow_ctor {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
   BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
-struct ExtraProcessMiddleLow : BSExtraData { unsigned int m18; ExtraProcessMiddleLow(); virtual ~ExtraProcessMiddleLow(); };
-ExtraProcessMiddleLow::ExtraProcessMiddleLow() : BSExtraData(9), m18(0) {}
+struct ExtraProcessMiddleLow : BSExtraData { unsigned int iRefCount; ExtraProcessMiddleLow(); virtual ~ExtraProcessMiddleLow(); };
+ExtraProcessMiddleLow::ExtraProcessMiddleLow() : BSExtraData(9), iRefCount(0) {}
 }   // namespace ns_ExtraProcessMiddleLow_ctor
 
 // @f4 0x14007f260  shared/extradata/ExtraDataCell.cpp:120
@@ -162,14 +162,14 @@ struct ExtraCellMusicType {
     virtual ~ExtraCellMusicType();
     BSExtraData* pNext;
     unsigned short usFlags;
-    unsigned char type;
+    unsigned char cEtype;
     void* pType;
     ExtraCellMusicType() {}
 };
 
 ExtraCellMusicType* ExtraCellMusicType_ctor(ExtraCellMusicType* self, BGSMusicType* apType)
 {
-    self->type = 7;
+    self->cEtype = 7;
     self->pType = apType;
     self->pNext = nullptr;
     self->usFlags = 0;
@@ -206,14 +206,14 @@ struct ExtraCellAcousticSpace {
     virtual ~ExtraCellAcousticSpace();
     BSExtraData* pNext;
     unsigned short usFlags;
-    unsigned char type;
+    unsigned char cEtype;
     void* pSpace;
     ExtraCellAcousticSpace() {}
 };
 
 ExtraCellAcousticSpace* ExtraCellAcousticSpace_ctor(ExtraCellAcousticSpace* self, BGSAcousticSpace* apSpace)
 {
-    self->type = 0x7d;
+    self->cEtype = 0x7d;
     self->pSpace = apSpace;
     self->pNext = nullptr;
     self->usFlags = 0;
@@ -250,14 +250,14 @@ struct ExtraCellSkyRegion {
     virtual ~ExtraCellSkyRegion();
     BSExtraData* pNext;
     unsigned short usFlags;
-    unsigned char type;
+    unsigned char cEtype;
     void* pSkyRegion;
     ExtraCellSkyRegion() {}
 };
 
 ExtraCellSkyRegion* ExtraCellSkyRegion_ctor(ExtraCellSkyRegion* self, TESRegion* apRegion)
 {
-    self->type = 8;
+    self->cEtype = 8;
     self->pSkyRegion = apRegion;
     self->pNext = nullptr;
     self->usFlags = 0;
@@ -294,14 +294,14 @@ struct ExtraCellImageSpace {
     virtual ~ExtraCellImageSpace();
     BSExtraData* pNext;
     unsigned short usFlags;
-    unsigned char type;
+    unsigned char cEtype;
     void* pImageSpace;
     ExtraCellImageSpace() {}
 };
 
 ExtraCellImageSpace* ExtraCellImageSpace_ctor(ExtraCellImageSpace* self, TESImageSpace* apImageSpace)
 {
-    self->type = 0x56;
+    self->cEtype = 0x56;
     self->pImageSpace = apImageSpace;
     self->pNext = nullptr;
     self->usFlags = 0;
@@ -400,11 +400,11 @@ namespace ns_ExtraSeenData_dtor {
 extern "C" char ExtraSeenData_vftable[];
 extern "C" char BSExtraData_vftable[];
 struct RC { void** vtable; volatile long refs; };
-struct ExtraSeenData { void* vtbl; char pad[0x10]; RC* field18; };
+struct ExtraSeenData { void* vtbl; char pad[0x10]; RC* pSeenData; };
 void* ExtraSeenData_dtor(ExtraSeenData* self)
 {
     self->vtbl = ExtraSeenData_vftable;
-    RC* p = self->field18;
+    RC* p = self->pSeenData;
     if (p)
         delete reinterpret_cast<SeenData*>(p);
     self->vtbl = BSExtraData_vftable;
@@ -503,14 +503,14 @@ bool ExtraCellGodRays::CompareImpl(const BSExtraData& arCompare) const
 struct RefObject
 {
     void* m_vtable;
-    long m_refCount;
+    long m_uiRefCount;
 };
 
 RefObject** NiPointer_CellHfCollision_ctor_ExtraDataCell(RefObject** slot, RefObject* apObject)
 {
     *slot = apObject;
     if (apObject)
-        _InterlockedIncrement(&apObject->m_refCount);
+        _InterlockedIncrement(&apObject->m_uiRefCount);
     return slot;
 }
 
@@ -524,13 +524,13 @@ struct bhkWorld {
     long m_uiRefCount;
 };
 
-struct RefPtr {
-    bhkWorld* ptr;
+struct NiPointer_bhkWorld {
+    bhkWorld* m_pObject;
 };
 
-RefPtr* NiPointer_bhkWorld_ctor_ExtraDataCell(RefPtr* self, bhkWorld* apObject)
+NiPointer_bhkWorld* NiPointer_bhkWorld_ctor_ExtraDataCell(NiPointer_bhkWorld* self, bhkWorld* apObject)
 {
-    self->ptr = apObject;
+    self->m_pObject = apObject;
     if (apObject)
         _InterlockedIncrement(&apObject->m_uiRefCount);
     return self;
@@ -548,13 +548,13 @@ struct CellHfCollision {
     long m_uiRefCount;
 };
 
-struct RefPtr {
-    CellHfCollision* ptr;
+struct NiPointer_CellHfCollision {
+    CellHfCollision* m_pObject;
 };
 
-void NiPointer_CellHfCollision_dtor(RefPtr* self)
+void NiPointer_CellHfCollision_dtor(NiPointer_CellHfCollision* self)
 {
-    CellHfCollision* p = self->ptr;
+    CellHfCollision* p = self->m_pObject;
     if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0)
         p->DeleteThis();
 }
@@ -568,13 +568,13 @@ struct bhkWorld {
     long m_uiRefCount;
 };
 
-struct RefPtr {
-    bhkWorld* ptr;
+struct NiPointer_bhkWorld {
+    bhkWorld* m_pObject;
 };
 
-void NiPointer_bhkWorld_dtor(RefPtr* self)
+void NiPointer_bhkWorld_dtor(NiPointer_bhkWorld* self)
 {
-    bhkWorld* p = self->ptr;
+    bhkWorld* p = self->m_pObject;
     if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0)
         p->DeleteThis();
 }
@@ -761,21 +761,21 @@ struct NiRefObject {
     long m_uiRefCount;                       // 0x08
 };
 
-struct RefCell42a {
-    NiRefObject* held;              // 0x00
+struct NiPointer_CellHfCollision {
+    NiRefObject* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CellHfCollision_operator_assign(RefCell42a* self, NiRefObject* apObject)
+NiPointer_CellHfCollision* NiPointer_CellHfCollision_operator_assign(NiPointer_CellHfCollision* self, NiRefObject* apObject)
 {
-    NiRefObject* ptmp = self->held;
+    NiRefObject* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
@@ -798,21 +798,21 @@ struct NiRefObject {
     long m_uiRefCount;                       // 0x08
 };
 
-struct RefCell42a {
-    NiRefObject* held;              // 0x00
+struct NiPointer_bhkWorld {
+    NiRefObject* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_bhkWorld_operator_assign(RefCell42a* self, NiRefObject* apObject)
+NiPointer_bhkWorld* NiPointer_bhkWorld_operator_assign(NiPointer_bhkWorld* self, NiRefObject* apObject)
 {
-    NiRefObject* ptmp = self->held;
+    NiRefObject* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
@@ -832,14 +832,14 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void MemoryManager_Deallocate(void*, void*, void*);
-struct RC { void** vtable; volatile long refs; };
-struct ExtraCell3D { void* vtbl; char pad[0x10]; RC* field18; };
+struct NiNode { void** vtable; volatile long m_uiRefCount; };
+struct ExtraCell3D { void* vtbl; char pad[0x10]; NiNode* spCellNode; };
 ExtraCell3D* ExtraCell3D_scalar_deleting_dtor(ExtraCell3D* self, uint32_t flags)
 {
     self->vtbl = ExtraCell3D_vftable;
-    RC* p = self->field18;
-    if (p && _InterlockedDecrement(&p->refs) == 0)
-        ((void (*)(RC*))p->vtable[1])(p);
+    NiNode* p = self->spCellNode;
+    if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0)
+        ((void (*)(NiNode*))p->vtable[1])(p);
     self->vtbl = BSExtraData_vftable;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1186,13 +1186,13 @@ extern "C" {
     void MemoryManager_Deallocate(void* a, void* b, int c);
 }
 
-struct Obj { void* vtbl; char pad[0x10]; void* ptr; };
+struct Obj { void* vtbl; char pad[0x10]; void* pSeenData; };
 
 Obj* ExtraSeenData_scalar_deleting_dtor(Obj* self, uint32_t b)
 {
     self->vtbl = &ExtraSeenData_vftable;
-    if (self->ptr) {
-        delete (SeenData *)self->ptr;
+    if (self->pSeenData) {
+        delete (SeenData *)self->pSeenData;
     }
     self->vtbl = &BSExtraData_vftable;
     if (b & 1) {

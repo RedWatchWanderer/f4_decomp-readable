@@ -241,13 +241,13 @@ class hkbBindable : public hkReferencedObject {
 public:
     hkbBindable(const hkbBindable& other) :
         hkReferencedObject(other), m_variableBindingSet(other.m_variableBindingSet), m_areBindablesCached(false),
-        m_hasEnableChanges(false)
+        m_hasEnableChanged(false)
     {
     }
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;              // +10
     hkArray<hkbBindable*, hkContainerHeapAllocator> m_cachedBindables;  // +18
     hkBool m_areBindablesCached;                                       // +28
-    hkBool m_hasEnableChanges;                                         // +29
+    hkBool m_hasEnableChanged;                                         // +29
 };
 
 // Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)

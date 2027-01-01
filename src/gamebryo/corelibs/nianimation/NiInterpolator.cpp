@@ -279,7 +279,7 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned int uiValue;
+	unsigned int m_fLastTime;
 };
 extern void* NiInterpolator_vftable[];
 void NiObject_ctor(Object* apThis);
@@ -288,7 +288,7 @@ Object* NiInterpolator_ctor(Object* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiInterpolator_vftable;
-	apThis->uiValue = 0xff7fffff;
+	apThis->m_fLastTime = 0xff7fffff;
 	return apThis;
 }
 

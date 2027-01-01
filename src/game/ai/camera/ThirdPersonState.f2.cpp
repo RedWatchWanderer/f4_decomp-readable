@@ -32,7 +32,7 @@ public:
     virtual bool HasIDCode() const;                   // 0x08
     virtual const BSFixedString* QUserEvent() const;  // 0x10
     int eDevice;             // 0x08
-    int iDeviceID;           // 0x0c
+    int _DeviceID;           // 0x0c
     int eEventType;          // 0x10
     char pad_014[4];         // 0x14
     InputEvent* pNext;       // 0x18

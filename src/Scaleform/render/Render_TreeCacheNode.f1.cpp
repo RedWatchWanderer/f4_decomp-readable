@@ -121,17 +121,17 @@ struct Entry {
 
 struct SnapshotPage {
     uint64_t PageHeader[5];
-    uintptr_t Entries[72];
+    uintptr_t pData[72];
 };
 
 struct EntryPage {
     uint64_t PageHeader[5];
-    const SnapshotPage* Display;
-    uint64_t PageMetadata;
+    const SnapshotPage* pDisplaySnapshotPage;
+    uint64_t pTempPage;
     Entry Entries[72];
     const NodeData* GetDisplayData(unsigned index) const
     {
-        return reinterpret_cast<const NodeData*>(Display->Entries[index] & ~uintptr_t(1));
+        return reinterpret_cast<const NodeData*>(pDisplaySnapshotPage->pData[index] & ~uintptr_t(1));
     }
 };
 
@@ -146,11 +146,11 @@ inline unsigned Entry::GetIndex(const EntryPage* page) const
 }
 
 struct EntryRef {
-    explicit EntryRef(const Entry* entry) : Page(entry->GetPage()), Index(entry->GetIndex(Page)) {}
+    explicit EntryRef(const Entry* entry) : pPage(entry->GetPage()), Index(entry->GetIndex(pPage)) {}
 
-    const NodeData* GetDisplayData() const { return Page->GetDisplayData(Index); }
+    const NodeData* GetDisplayData() const { return pPage->GetDisplayData(Index); }
 
-    const EntryPage* Page;
+    const EntryPage* pPage;
     unsigned Index;
 };
 
@@ -167,27 +167,27 @@ public:
 
 private:
     uint64_t CacheStorage[4];
-    const ContextImpl::Entry* Entry;
-    uint64_t CacheMetadata;
-    const TreeCacheNode* Parent;
+    const ContextImpl::Entry* pNode;
+    uint64_t pRenderer2D;
+    const TreeCacheNode* pParent;
 };
 
 // src: PC_PDB_2019 0x142360430
 void TreeCacheNode::CalcViewMatrix(Matrix3x4<float>* const pviewMatrix, Matrix4x4<float>* const pviewProj) const
 {
-    const NodeData* data = Entry ? Entry->GetDisplayData() : 0;
+    const NodeData* data = pNode ? pNode->GetDisplayData() : 0;
     const State* view = data && data->HasViewMatrix3D() ? data->States.GetState(State_ViewMatrix3D) : 0;
     const State* projection = data && data->HasProjectionMatrix3D() ? data->States.GetState(State_ProjectionMatrix3D) : 0;
 
     *pviewMatrix = data->Matrix;
     const TreeCacheNode* node = this;
-    while (node->Parent) {
-        node = node->Parent;
-        pviewMatrix->Append(node->Entry->GetDisplayData()->Matrix);
-        if (!view && node->Entry->GetDisplayData()->HasViewMatrix3D())
-            view = node->Entry->GetDisplayData()->States.GetState(State_ViewMatrix3D);
-        if (!projection && node->Entry->GetDisplayData()->HasProjectionMatrix3D())
-            projection = node->Entry->GetDisplayData()->States.GetState(State_ProjectionMatrix3D);
+    while (node->pParent) {
+        node = node->pParent;
+        pviewMatrix->Append(node->pNode->GetDisplayData()->Matrix);
+        if (!view && node->pNode->GetDisplayData()->HasViewMatrix3D())
+            view = node->pNode->GetDisplayData()->States.GetState(State_ViewMatrix3D);
+        if (!projection && node->pNode->GetDisplayData()->HasProjectionMatrix3D())
+            projection = node->pNode->GetDisplayData()->States.GetState(State_ProjectionMatrix3D);
     }
 
     if (view && projection)
@@ -750,7 +750,7 @@ public:
     public:
         virtual ~NodeData();
 
-        uint16_t RefCount;
+        uint16_t Type;
         uint16_t Flags;
 
         union __declspec(align(16)) {
@@ -758,9 +758,9 @@ public:
             Matrix3x4<float> Matrix3D;
         };
         StateBag States;
-        Cxform Color;
-        Rect<float> ApproxLocalBounds;
-        Rect<float> ApproxParentBounds;
+        Cxform Cx;
+        Rect<float> AproxLocalBounds;
+        Rect<float> AproxParentBounds;
 
         bool Is3D() const { return (Flags >> 9) & 1; }
         bool HasFilter() const { return (Flags >> 10) & 1; }
@@ -806,19 +806,19 @@ inline const TreeNode::NodeData* TreeNode::GetDisplayData() const
 struct TransformArgs {
     Rect<float> CullRect;
     Matrix3x4<float> Matrix3D;
-    const ViewMatrix3DState* View;
-    const ProjectionMatrix3DState* Projection;
-    Matrix4x4<float> ViewProjection;
-    bool ViewProjectionDirty;
-    __declspec(align(16)) Matrix2x4<float> Matrix2D;
-    Cxform Color;
+    const ViewMatrix3DState* viewState;
+    const ProjectionMatrix3DState* projState;
+    Matrix4x4<float> ViewProj;
+    bool bRecomputeViewProj;
+    __declspec(align(16)) Matrix2x4<float> Mat;
+    Cxform Cx;
 
     // Child transforms and color are supplied during traversal, not inherited here.
     explicit TransformArgs(const TransformArgs& source)
-        : CullRect(source.CullRect), View(source.View), Projection(source.Projection),
-          ViewProjectionDirty(source.ViewProjectionDirty)
+        : CullRect(source.CullRect), viewState(source.viewState), projState(source.projState),
+          bRecomputeViewProj(source.bRecomputeViewProj)
     {
-        ViewProjection.Set(source.ViewProjection);
+        ViewProj.Set(source.ViewProj);
     }
 
     void GetMatrix3D(TransformFlags flags, Matrix3x4<float>* result) const;
@@ -885,7 +885,7 @@ void TreeCacheContainer::UpdateTransform(const TreeNode::NodeData* pbaseData, co
 {
     TransformArgs args(t);
     flags = updateCulling(pbaseData, t, &args.CullRect, flags);
-    const Rect<float>& bounds = pbaseData->ApproxParentBounds;
+    const Rect<float>& bounds = pbaseData->AproxParentBounds;
     ParentBounds.SetRect(bounds.x1, bounds.y1, bounds.x2, bounds.y2);
     Flags &= static_cast<uint16_t>(~Cache_BoundsDirty);
 
@@ -897,9 +897,9 @@ void TreeCacheContainer::UpdateTransform(const TreeNode::NodeData* pbaseData, co
 
         if (!childData->Is3D()) {
             if (flags & Transform_Has2D) {
-                args.Matrix2D.SetToAppend(childData->Matrix2D, t.Matrix2D);
+                args.Mat.SetToAppend(childData->Matrix2D, t.Mat);
             } else {
-                args.Matrix2D.Set(childData->Matrix2D);
+                args.Mat.Set(childData->Matrix2D);
             }
             childFlags = static_cast<TransformFlags>(childFlags | Transform_Has2D);
             if (flags & Transform_Has3D) {
@@ -931,9 +931,9 @@ void TreeCacheContainer::UpdateTransform(const TreeNode::NodeData* pbaseData, co
         }
 
         if (appendParentColor) {
-            args.Color.SetToAppend(childData->Color, t.Color);
+            args.Cx.SetToAppend(childData->Cx, t.Cx);
         } else {
-            args.Color = childData->Color;
+            args.Cx = childData->Cx;
         }
         child->UpdateTransform(childData, args, childFlags);
     }

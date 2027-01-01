@@ -216,8 +216,8 @@ public:
     // src: PC_PDB_2019 0x14287c7d0
     virtual ~ImageSpaceEffectRainSplash();
 
-    NiTPrimitiveArray<bool> unkB0;
-    BSTArray<BSTArray<SplashSize, BSTArrayHeapAllocator>, BSTArrayHeapAllocator> unkC8;
+    NiTPrimitiveArray<bool> pEffectOn;
+    BSTArray<BSTArray<SplashSize, BSTArrayHeapAllocator>, BSTArrayHeapAllocator> SplashSizes;
 };
 
 // src: PC_PDB_2019 0x14287c7d0

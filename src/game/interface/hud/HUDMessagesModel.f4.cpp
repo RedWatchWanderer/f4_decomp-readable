@@ -239,7 +239,7 @@ public:
     unsigned int QLength() const;
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 
@@ -333,12 +333,12 @@ class ShowingFeaturedItemVaultBoyEvent { public: typedef bool Value; };
 
 template<class E> struct BSTValueEventSource : BSTEventSink<BSTValueRequestEvent<E> >
 {
-    BSTOptional<typename E::Value> data;
-    mutable BSSpinLock lock;
+    BSTOptional<typename E::Value> OptionalValue;
+    mutable BSSpinLock DataLock;
     bool HasValue() const
     {
-        BSAutoLock<BSSpinLock> guard(lock);
-        return data.hasValue;
+        BSAutoLock<BSSpinLock> guard(DataLock);
+        return OptionalValue.hasValue;
     }
 };
 
@@ -362,8 +362,8 @@ template<class T, class Alloc, unsigned N> struct BSTObjectArena : Alloc
 {
     struct Page
     {
-        T entries[N]; // arena page holds N objects before its next-page link
-        Page* next;
+        T cBuffer[N]; // arena page holds N objects before its next-page link
+        Page* pNext;
     };
     Page* pHead;
     Page** ppTail;
@@ -377,14 +377,14 @@ template<class T, class Alloc, unsigned N> struct BSTObjectArena : Alloc
     {
         Page* page = pHead;
         const T* entry = reinterpret_cast<const T*>(pCurrHeadPos);
-        const T* end = page->entries + N;
+        const T* end = page->cBuffer + N;
         BSContainer::ForEachResult result = BSContainer::Continue;
         for (unsigned remaining = Size; remaining-- && result == BSContainer::Continue; )
         {
             result = visit(*entry++);
-            if (entry >= end && (page = page->next))
+            if (entry >= end && (page = page->pNext))
             {
-                entry = page->entries;
+                entry = page->cBuffer;
                 end = entry + N;
             }
         }
@@ -411,9 +411,9 @@ bool HUDMessagesModel::IsThrottled(const BSFixedString& arMessageText) const
 {
     bool isThrottled = false;
     {
-        BSAutoLock<BSSpinLock> guard(NextMessageData.lock);
+        BSAutoLock<BSSpinLock> guard(NextMessageData.DataLock);
         if (NextMessageData.HasValue())
-            isThrottled = NextMessageData.data.value.messageText == arMessageText;
+            isThrottled = NextMessageData.OptionalValue.value.messageText == arMessageText;
     }
     if (!isThrottled)
     {
@@ -439,65 +439,65 @@ struct QueueElem {
     uint64_t payload[1];
 };
 
-struct QueuePage {
-    QueueElem items[8];
-    QueuePage* next;
+struct BSTObjectArena_Page {
+    QueueElem cBuffer[8];
+    BSTObjectArena_Page* pNext;
 };
 
-struct PagedQueue {
-    QueuePage* headPage;
-    QueuePage** tailNextPtr;
-    QueuePage* tailPage;
-    QueuePage* freePages;
-    QueueElem* writePtr;
-    QueueElem* readPtr;
-    uint32_t count;
+struct BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8 {
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    QueueElem* pCurrAddPos;
+    QueueElem* pCurrHeadPos;
+    uint32_t Size;
 
     void ReleaseHeadPage(bool freeMem);
 };
 
-extern void BSTObjectArenaHeapAlloc_Deallocate(PagedQueue* queue, QueuePage* page);
+extern void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8* queue, BSTObjectArena_Page* page);
 
-inline void PagedQueue::ReleaseHeadPage(bool freeMem) {
-    QueuePage* next = headPage->next;
-    if (headPage == tailPage) {
-        writePtr = 0;
-        readPtr = 0;
-        tailNextPtr = &headPage;
-        tailPage = 0;
+inline void BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8::ReleaseHeadPage(bool freeMem) {
+    BSTObjectArena_Page* next = pHead->pNext;
+    if (pHead == pCurr) {
+        pCurrAddPos = 0;
+        pCurrHeadPos = 0;
+        ppTail = &pHead;
+        pCurr = 0;
     } else {
-        readPtr = next->items;
+        pCurrHeadPos = next->cBuffer;
     }
     if (freeMem) {
-        BSTObjectArenaHeapAlloc_Deallocate(this, headPage);
+        BSTObjectArenaHeapAlloc_Deallocate(this, pHead);
     } else {
-        headPage->next = freePages;
-        freePages = headPage;
+        pHead->pNext = pAvail;
+        pAvail = pHead;
     }
-    headPage = next;
+    pHead = next;
 }
 
 // src: reasoned name (destroy dual-BSFixedString paged queue entries and release all pages)
-void DestroyPagedQueue(PagedQueue* q) {
-    while (q->count != 0) {
-        q->readPtr->~QueueElem();
-        ++q->readPtr;
-        if (q->readPtr >= q->headPage->items + 8) {
+void DestroyPagedQueue(BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8* q) {
+    while (q->Size != 0) {
+        q->pCurrHeadPos->~QueueElem();
+        ++q->pCurrHeadPos;
+        if (q->pCurrHeadPos >= q->pHead->cBuffer + 8) {
             q->ReleaseHeadPage(true);
         }
-        --q->count;
+        --q->Size;
     }
-    while (q->headPage != 0) {
+    while (q->pHead != 0) {
         q->ReleaseHeadPage(true);
     }
-    q->tailPage = 0;
-    q->writePtr = 0;
-    q->readPtr = 0;
-    q->tailNextPtr = &q->headPage;
-    while (q->freePages != 0) {
-        QueuePage* next = q->freePages->next;
-        BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
-        q->freePages = next;
+    q->pCurr = 0;
+    q->pCurrAddPos = 0;
+    q->pCurrHeadPos = 0;
+    q->ppTail = &q->pHead;
+    while (q->pAvail != 0) {
+        BSTObjectArena_Page* next = q->pAvail->pNext;
+        BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
+        q->pAvail = next;
     }
 }
 }   // namespace ns_BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8_dtor
@@ -552,7 +552,7 @@ class BSTValueEventSource : public BSTEventSink<BSTValueRequestEvent<T> >
 public:
 	virtual ~BSTValueEventSource();
 
-	BSTOptional<T> m_value;
+	BSTOptional<T> OptionalValue;
 	void* m_lock;
 };
 
@@ -600,7 +600,7 @@ private:
     void* Reserve();
 
     uint8_t unk00[0x30];
-    unsigned int uiSize;
+    unsigned int Size;
 };
 
 template <>
@@ -608,7 +608,7 @@ unsigned int BSTObjectArena<ThrottleMessageData, BSTObjectArenaHeapAlloc, 8>::Ad
 {
     void* pSlot = Reserve();
     new (pSlot) ThrottleMessageData(static_cast<ThrottleMessageData&&>(amValue));
-    return uiSize - 1;
+    return Size - 1;
 }
 }   // namespace ns_BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_Add
 
@@ -624,10 +624,10 @@ public:
 
 // Message built from two strings and three flag bytes; the strings are live only when it was filled in.
 struct HUDMessageDisplayDataEvent {
-    HUDMessageDisplayDataEvent() : valid(false) {}
+    HUDMessageDisplayDataEvent() : OptionalValue_hasValue(false) {}
     ~HUDMessageDisplayDataEvent()
     {
-        if (valid) {
+        if (OptionalValue_hasValue) {
             reinterpret_cast<BSFixedString*>(&second)->~BSFixedString();
             reinterpret_cast<BSFixedString*>(&OptionalValue_AlignedBuffer__Val)->~BSFixedString();
         }
@@ -639,7 +639,7 @@ struct HUDMessageDisplayDataEvent {
     uint8_t flag1;
     uint8_t flag2;
     uint32_t unk14;
-    bool valid;
+    bool OptionalValue_hasValue;
 };
 
 struct Object {
@@ -648,7 +648,7 @@ struct Object {
 };
 
 // The object this function runs on.
-struct Owner {
+struct BSTValueEventSource_HUDMessageDisplayDataEvent {
     uint32_t unk00;
     uint32_t unk04;
     BSFixedString first;
@@ -658,9 +658,9 @@ struct Owner {
     uint8_t flag2;
     uint8_t unk1b;
     uint32_t unk1c;
-    bool enabled;
+    bool OptionalValue_hasValue;
     uint8_t unk21[7];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 void BSTEventSource_HUDMessageDisplayDataEvent_Notify(void* sink, HUDMessageDisplayDataEvent* message);
@@ -670,17 +670,17 @@ extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDMessageDi
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern Object* BSTSingletonSDMBase_pinstanceS_EventSource_HUDMessageDisplayDataEvent;
 
-void BSTValueEventSource_HUDMessageDisplayDataEvent_BroadcastEvent(Owner* self)
+void BSTValueEventSource_HUDMessageDisplayDataEvent_BroadcastEvent(BSTValueEventSource_HUDMessageDisplayDataEvent* self)
 {
-    BSSpinLock* held = &self->lock;
+    BSSpinLock* held = &self->DataLock;
     held->Lock(0);
 
-    if (self->enabled) {
+    if (self->OptionalValue_hasValue) {
         HUDMessageDisplayDataEvent message;
         new (&message.OptionalValue_AlignedBuffer__Val) BSFixedString(self->first);
         new (&message.second) BSFixedString(self->second);
         message.flag0 = self->flag0;
-        message.valid = true;
+        message.OptionalValue_hasValue = true;
         message.flag1 = self->flag1;
         message.flag2 = self->flag2;
         Object* source = BSTSingletonSDMBase_pinstanceS_EventSource_HUDMessageDisplayDataEvent;
@@ -716,66 +716,66 @@ struct QueueElem {
     uint64_t payload[1];
 };
 
-struct QueuePage {
-    QueueElem items[8];
-    QueuePage* next;
+struct BSTObjectArena_Page {
+    QueueElem cBuffer[8];
+    BSTObjectArena_Page* pNext;
 };
 
-struct PagedQueue {
-    QueuePage* headPage;
-    QueuePage** tailNextPtr;
-    QueuePage* tailPage;
-    QueuePage* freePages;
-    QueueElem* writePtr;
-    QueueElem* readPtr;
-    uint32_t count;
+struct BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8 {
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    QueueElem* pCurrAddPos;
+    QueueElem* pCurrHeadPos;
+    uint32_t Size;
 
     void ReleaseHeadPage(bool freeMem);
 };
 
-extern void BSTObjectArenaHeapAlloc_Deallocate(PagedQueue* queue, QueuePage* page);
+extern void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8* queue, BSTObjectArena_Page* page);
 
-inline void PagedQueue::ReleaseHeadPage(bool freeMem) {
-    QueuePage* next = headPage->next;
-    if (headPage == tailPage) {
-        writePtr = 0;
-        readPtr = 0;
-        tailNextPtr = &headPage;
-        tailPage = 0;
+inline void BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8::ReleaseHeadPage(bool freeMem) {
+    BSTObjectArena_Page* next = pHead->pNext;
+    if (pHead == pCurr) {
+        pCurrAddPos = 0;
+        pCurrHeadPos = 0;
+        ppTail = &pHead;
+        pCurr = 0;
     } else {
-        readPtr = next->items;
+        pCurrHeadPos = next->cBuffer;
     }
     if (freeMem) {
-        BSTObjectArenaHeapAlloc_Deallocate(this, headPage);
+        BSTObjectArenaHeapAlloc_Deallocate(this, pHead);
     } else {
-        headPage->next = freePages;
-        freePages = headPage;
+        pHead->pNext = pAvail;
+        pAvail = pHead;
     }
-    headPage = next;
+    pHead = next;
 }
 
 // src: reasoned name (clear dual-BSFixedString paged queue entries and optionally release page pool)
-void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
-    while (q->count != 0) {
-        q->readPtr->~QueueElem();
-        ++q->readPtr;
-        if (q->readPtr >= q->headPage->items + 8) {
+void ClearPagedQueue(BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8* q, bool abFreeMemory) {
+    while (q->Size != 0) {
+        q->pCurrHeadPos->~QueueElem();
+        ++q->pCurrHeadPos;
+        if (q->pCurrHeadPos >= q->pHead->cBuffer + 8) {
             q->ReleaseHeadPage(abFreeMemory);
         }
-        --q->count;
+        --q->Size;
     }
-    while (q->headPage != 0) {
+    while (q->pHead != 0) {
         q->ReleaseHeadPage(abFreeMemory);
     }
-    q->tailPage = 0;
-    q->writePtr = 0;
-    q->readPtr = 0;
-    q->tailNextPtr = &q->headPage;
+    q->pCurr = 0;
+    q->pCurrAddPos = 0;
+    q->pCurrHeadPos = 0;
+    q->ppTail = &q->pHead;
     if (abFreeMemory) {
-        while (q->freePages != 0) {
-            QueuePage* next = q->freePages->next;
-            BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
-            q->freePages = next;
+        while (q->pAvail != 0) {
+            BSTObjectArena_Page* next = q->pAvail->pNext;
+            BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
+            q->pAvail = next;
         }
     }
 }
@@ -897,16 +897,16 @@ public:
     // BSTValueEventSource<HUDMessageDisplayDataEvent>::BroadcastEvent  // src: modding community (Buffout 4 PDB)
     void BSTValueEventSource_HUDMessageDisplayDataEvent_BroadcastEvent();
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Drops the held value and announces that there is none.  src: modding community (Buffout 4 PDB)
 template <>
 void BSTValueEventSource<HUDMessageDisplayDataEvent>::ClearValue()
 {
-    BSAutoLock locker(dataLock);
-    optionalValue.Reset();
+    BSAutoLock locker(DataLock);
+    OptionalValue.Reset();
     BSTValueEventSource_HUDMessageDisplayDataEvent_BroadcastEvent();
 }
 }   // namespace ns_BSTValueEventSource_HUDMessageDisplayDataEvent_ClearValue
@@ -1000,7 +1000,7 @@ public:
 };
 
 // The source of the current HUD message.  src: PC_PDB_2019 (BSTValueEventSource<HUDMessageDisplayDataEvent>)
-class Unknown_ValueEventSource : public BSTEventSink<BSTValueRequestEvent<HUDMessageDisplayDataEvent> > {
+class BSTValueEventSource_HUDMessageDisplayDataEvent : public BSTEventSink<BSTValueRequestEvent<HUDMessageDisplayDataEvent> > {
 public:
     // ProcessEvent.  src: PC_PDB_2019 0x140a4ca30
     BSEventNotifyControl BSTValueEventSource_HUDMessageDisplayDataEvent_ProcessEvent(const BSTValueRequestEvent<HUDMessageDisplayDataEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDMessageDisplayDataEvent> >*);
@@ -1011,7 +1011,7 @@ public:
 
 // Sends the current value, or none, to the sink that asked for it.
 // src: PC_PDB_2019 0x140a4ca30
-BSEventNotifyControl Unknown_ValueEventSource::BSTValueEventSource_HUDMessageDisplayDataEvent_ProcessEvent(const BSTValueRequestEvent<HUDMessageDisplayDataEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDMessageDisplayDataEvent> >*)
+BSEventNotifyControl BSTValueEventSource_HUDMessageDisplayDataEvent::BSTValueEventSource_HUDMessageDisplayDataEvent_ProcessEvent(const BSTValueRequestEvent<HUDMessageDisplayDataEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDMessageDisplayDataEvent> >*)
 {
     BSAutoLock<BSSpinLock> guard(DataLock);
     BSTEventSink<HUDMessageDisplayDataEvent>& rSink = arEvent.rValueEventSink;

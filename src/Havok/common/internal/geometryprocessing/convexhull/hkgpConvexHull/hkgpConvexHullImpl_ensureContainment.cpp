@@ -30,7 +30,7 @@ public:
 
     struct Vertex {
         Vertex* m_next;
-        Vertex* m_previous;
+        Vertex* m_prev;
         hkVector4f m_source;
     };
 
@@ -51,7 +51,7 @@ public:
     hkgpConvexHull::BuildConfig m_config;
     hkgpConvexHull* m_hull;
     unsigned char m_meshHeader[0x18];
-    Vertex* m_firstVertex;
+    Vertex* m_mesh_m_vertices_m_used;
     unsigned char m_meshRest[0x30];
     hkArray<hkVector4f, hkContainerHeapAllocator> m_planes;
     unsigned char m_pad78[0x168];
@@ -128,7 +128,7 @@ hkBool hkgpConvexHullImpl::ensureContainment(const hkArray<hkVector4f, hkContain
             hkVector4f direction;
             direction.setNeg<4>(plane);
 
-            Vertex* best = m_firstVertex;
+            Vertex* best = m_mesh_m_vertices_m_used;
             hkSimdFloat32 bestDot = best->m_source.dot<3>(direction);
             for (Vertex* v = best->m_next; v; v = v->m_next)
             {
@@ -158,7 +158,7 @@ hkBool hkgpConvexHullImpl::ensureContainment(const hkArray<hkVector4f, hkContain
             hkSimdFloat32 scale;
             scale.setDiv(numer, denom);
 
-            for (VertexIterator it(m_firstVertex); it; it.next())
+            for (VertexIterator it(m_mesh_m_vertices_m_used); it; it.next())
             {
                 hkVector4f& vertex = it.m_item->m_source;
                 hkVector4f p;

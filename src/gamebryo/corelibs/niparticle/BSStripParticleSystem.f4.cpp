@@ -61,13 +61,13 @@ public:
     __declspec(nothrow) BSStripParticleSystem()
         : NiParticleSystem()
     {
-        m_mode = 2;
+        ucType = 2;
     }
 
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
 
 private:
-    unsigned char m_mode;
+    unsigned char ucType;
     unsigned char m_padding159_1a0[0x1a0 - 0x159];
 };
 

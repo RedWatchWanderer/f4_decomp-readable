@@ -37,17 +37,17 @@ private:
 
 template <class T> class NiPointer {
 public:
-    NiPointer() : object(nullptr) {}
+    NiPointer() : m_pObject(nullptr) {}
     ~NiPointer()
     {
-        if (object)
-            object->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
 
-    T* get() const { return object; }
+    T* get() const { return m_pObject; }
 
 private:
-    T* object;
+    T* m_pObject;
 };
 
 template <unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHandle {
@@ -79,14 +79,14 @@ public:
 
 private:
     unsigned char packageData[0x18 - sizeof(void*)];
-    ObjectRefHandle target;
+    ObjectRefHandle Data;
 };
 
 // src: PC_PDB_2019 0x1406a9970
 const IAIWorldLocation* BGSPackageDataRefOLD::AllocateLocation(AIWorldLocationContext&) const
 {
     AutoMemContext context(kPackageLocationMemory, false, __FILE__, __LINE__);
-    const NiPointer<TESObjectREFR> spRef = GetSmartPointer(target);
+    const NiPointer<TESObjectREFR> spRef = GetSmartPointer(Data);
     const IAIWorldLocation* location = nullptr;
     if (spRef.get())
         location = BGSAIWorldLocationRefRadius::Allocate(spRef, fAIDistanceRadiusMinLocation_uValue_str);
@@ -110,10 +110,10 @@ struct Reference
 
 struct SmartPtr
 {
-    SmartPtr() throw() : ptr(0) {}
+    SmartPtr() throw() : m_pObject(0) {}
     ~SmartPtr() throw()
     {
-        Reference* p = ptr;
+        Reference* p = m_pObject;
         if (p)
         {
             HandleRefObject* o = &p->handleRefObject;
@@ -121,7 +121,7 @@ struct SmartPtr
                 o->DeleteThis();
         }
     }
-    Reference* ptr;
+    Reference* m_pObject;
 };
 
 bool ResolveHandle(const uint32_t* handle, SmartPtr& out);
@@ -139,15 +139,15 @@ public:
     virtual bool BGSPackageDataRefOLD_IsValidTarget(void* unused, Reference* target);   // slot 7
 
     uint32_t pad08, pad0c, pad10, pad14;
-    uint32_t handle;                    // 0x18
+    uint32_t Data;                    // 0x18
 };
 
 bool Pkg::BGSPackageDataRefOLD_IsValidTarget(void* unused, Reference* target)
 {
     SmartPtr sp;
-    uint32_t h = handle;
+    uint32_t h = Data;
     ResolveHandle(&h, sp);
-    return sp.ptr == target;
+    return sp.m_pObject == target;
 }
 
 // @f4 0x1406a9d90  shared/ai/BGSPackageData.cpp:332
@@ -370,7 +370,7 @@ LocalPackageLocation* PackageLocation_ctor(void* mem);
 struct LocalBGSPackageDataPointerTemplate {
     void* vtableAIWorldLocationHandle;
     void* vtablePackageData;
-    uint64_t name;
+    uint64_t NameAndFlags;
     LocalPackageLocation* Pointer;
 };
 
@@ -389,8 +389,8 @@ LocalBGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate_ctor_IPackageD
 {
     self->vtableAIWorldLocationHandle = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle;
     self->vtablePackageData = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData;
-    self->name = 1;
-    new (&self->name) LocalBSFixedString;
+    self->NameAndFlags = 1;
+    new (&self->NameAndFlags) LocalBSFixedString;
     self->vtableAIWorldLocationHandle = BGSPackageDataPointerTemplate_vftable;
     self->vtablePackageData = BGSPackageDataPointerTemplate_vftable_2;
     self->Pointer = 0;
@@ -469,12 +469,12 @@ class BGSNamedPackageData : public T, public IPackageData {
 public:
     virtual ~BGSNamedPackageData();
 
-    BSFixedString name;
+    BSFixedString NameAndFlags;
 };
 
 template <class T>
 BGSNamedPackageData<T>::~BGSNamedPackageData() {
-    reinterpret_cast<uintptr_t&>(name.data) &= ~static_cast<uintptr_t>(3);
+    reinterpret_cast<uintptr_t&>(NameAndFlags.data) &= ~static_cast<uintptr_t>(3);
 }
 
 template class BGSNamedPackageData<IAITarget>;

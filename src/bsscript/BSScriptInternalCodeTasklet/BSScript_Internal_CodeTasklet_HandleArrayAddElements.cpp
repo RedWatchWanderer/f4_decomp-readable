@@ -151,14 +151,14 @@ namespace BSScript
 
         unsigned int uiRefCount;                              // +0x00
         TypeInfo ElementType;                                 // +0x08
-        BSSpinLock kElementsLock;                             // +0x10
+        BSSpinLock ElementsLock;                             // +0x10
         BSTArray<Variable, BSTArrayHeapAllocator> Elements;   // +0x18
     };
 
     struct ArrayLockGuard
     {
-        ArrayLockGuard(Array* apArray) : pArray(apArray) { pArray->kElementsLock.Lock(); }
-        ~ArrayLockGuard() { if (pArray) pArray->kElementsLock.Unlock(); }
+        ArrayLockGuard(Array* apArray) : pArray(apArray) { pArray->ElementsLock.Lock(); }
+        ~ArrayLockGuard() { if (pArray) pArray->ElementsLock.Unlock(); }
         Array* pArray;
     };
 

@@ -70,7 +70,7 @@ void TESRaceForm_ClearDataComponent()
 
 // @f4 0x140164d20  shared/formcomponents/TESRaceForm.cpp:65
 // src: FO4 RTTI identifies BaseFormComponent and TESRaceForm.
-class TESRaceForm:public BaseFormComponent{public:void* race;void CopyComponent(BaseFormComponent*);};void TESRaceForm::CopyComponent(BaseFormComponent* value){TESRaceForm* other=dynamic_cast<TESRaceForm*>(value);if(other)race=other->race;}
+class TESRaceForm:public BaseFormComponent{public:void* pFormRace;void CopyComponent(BaseFormComponent*);};void TESRaceForm::CopyComponent(BaseFormComponent* value){TESRaceForm* other=dynamic_cast<TESRaceForm*>(value);if(other)pFormRace=other->pFormRace;}
 
 // @f4 0x140164d70  shared/formcomponents/TESRaceForm.cpp:115
 namespace ns_TESRaceForm_InitComponent {
@@ -144,11 +144,11 @@ extern "C" void* TESRaceForm_GetFormRaceEditorID(TESForm* apForm)
 struct Record
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
+    unsigned __int64 pFormRace;
 };
 bool TESRaceForm_SwitchRace(Record* record, unsigned __int64 apRace)
 {
-    record->unk08 = apRace;
+    record->pFormRace = apRace;
     return true;
 }
 

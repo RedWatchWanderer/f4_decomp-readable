@@ -93,7 +93,7 @@ struct NiPoint3;
 struct NiGeometryData
 {
     enum DataFlags { NBT_METHOD_NONE = 0 };
-    template <class T> struct TPtrAllocation { T* pointer; };
+    template <class T> struct TPtrAllocation { T* Ptr; };
 };
 
 namespace NiTriShapeData_ctor_ushort_DataFlags

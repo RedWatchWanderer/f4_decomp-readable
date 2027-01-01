@@ -11,13 +11,13 @@
 
 // @f4 0x1413a5600  game/script/bindings/BGSBGSActionBindings.cpp:18
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 6 as "Action".  src: STRING "Action"
 void GameScript_BindBGSActionTypeToScript(Holder* holder)
 {
-    holder->sink->Report(6, "Action");
+    holder->pPtr->Report(6, "Action");
 }
 
 // @f4 0x142ad63c0  bsscript/bsscriptconstants.h:46

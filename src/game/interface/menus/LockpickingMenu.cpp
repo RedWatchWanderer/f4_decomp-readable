@@ -74,16 +74,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int LockpickingMenu_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -107,8 +107,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t LockpickingMenu_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -116,7 +116,7 @@ struct Callback {
 uint32_t Callback::LockpickingMenu_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
-        *result &= checker->Unk04(a_item);
+        *bres &= __this->Unk04(a_item);
     }
     return 1;
 }
@@ -182,7 +182,7 @@ struct NiObjectVftable
 struct NiRefObject
 {
     NiObjectVftable* vftable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct LockpickingMenu
@@ -191,8 +191,8 @@ struct LockpickingMenu
     char pad008[8];
     const void* inputVftable;
     char pad018[0x168 - 0x18];
-    void* hLockModelEntry;
-    void* hPickModelEntry;
+    void* hLockModel;
+    void* hPickModel;
     NiRefObject* spLockRoot;
     char pad180[0x1b6 - 0x180];
     bool VATSWasEnabled;
@@ -221,7 +221,7 @@ LockpickingMenu::~LockpickingMenu()
     if (lockRoot != nullptr)
     {
         this->spLockRoot = nullptr;
-        unsigned int newRefCount = _InterlockedDecrement(&lockRoot->refCount);
+        unsigned int newRefCount = _InterlockedDecrement(&lockRoot->m_uiRefCount);
         if (newRefCount == 0)
             lockRoot->vftable->deleteThis(lockRoot);
     }
@@ -241,12 +241,12 @@ LockpickingMenu::~LockpickingMenu()
     NiRefObject* remainingRoot = this->spLockRoot;
     if (remainingRoot != nullptr)
     {
-        unsigned int remainingRefCount = _InterlockedDecrement(&remainingRoot->refCount);
+        unsigned int remainingRefCount = _InterlockedDecrement(&remainingRoot->m_uiRefCount);
         if (remainingRefCount == 0)
             remainingRoot->vftable->deleteThis(remainingRoot);
     }
 
-    void* pickEntry = this->hPickModelEntry;
+    void* pickEntry = this->hPickModel;
     if (pickEntry != nullptr)
     {
         EntryDB* entryDb = BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -258,7 +258,7 @@ LockpickingMenu::~LockpickingMenu()
         }
     }
 
-    void* lockEntry = this->hLockModelEntry;
+    void* lockEntry = this->hLockModel;
     if (lockEntry != nullptr)
     {
         EntryDB* entryDb = BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -429,16 +429,16 @@ extern float appTimer_fRealTimeDelta;               // pick sensitivity setting
 
 // src: modding community (MouseMoveEvent: InputEvent with the handled state at +0x24, mouse X at +0x38; slot 2
 // gives the user-event name)
-class LockpickMouseMoveEvent {
+class MouseMoveEvent {
 public:
     virtual void Slot00();
     virtual void HasIDCode();
     virtual const LockpickControlName* QUserEvent();  // slot 2
 
     uint8_t unk08[0x1c];
-    int handled;     // 24 (2 = stop)
+    int eHandled;     // 24 (2 = stop)
     uint8_t unk28[0x10];
-    int mouseInputX; // 38
+    int iMouseInputX; // 38
 };
 
 // src: RTTI (.?AVLockpickingMenu@@: its BSInputEventUser part is at +0x10); fields from this function
@@ -451,15 +451,15 @@ void LockpickingMenu_RotateLockpick(LockpickingMenu* menu, float delta);  // tur
 
 // src: modding community (BSInputEventUser::OnMouseMoveEvent, slot 6) and RTTI (LockpickingMenu). Turns the pick by
 // the horizontal mouse move when the move is the pick control and the menu is not busy; the event stops here.
-void OnMouseMoveEvent(LockpickingMenuInputView* input, LockpickMouseMoveEvent* apEvent)
+void OnMouseMoveEvent(LockpickingMenuInputView* input, MouseMoveEvent* apEvent)
 {
     if (!input->busy) {
         if (apEvent->QUserEvent()->data == strRotatePick.data) {
             LockpickingMenu_RotateLockpick(reinterpret_cast<LockpickingMenu*>(reinterpret_cast<char*>(input) - 0x10),
-                          (float)apEvent->mouseInputX * fPickMouseRotationSpeed_uValue_str * appTimer_fRealTimeDelta);
+                          (float)apEvent->iMouseInputX * fPickMouseRotationSpeed_uValue_str * appTimer_fRealTimeDelta);
         }
     }
-    apEvent->handled = 2;
+    apEvent->eHandled = 2;
 }
 }   // namespace ns_LockpickingMenu_HandleEvent_MouseMoveEvent
 
@@ -547,7 +547,7 @@ struct LockpickingMenu;
 
 struct Member168_Object
 {
-	char data[0x8];
+	char pEntry[0x8];
 };
 
 struct Member170_Object
@@ -703,15 +703,15 @@ struct LockpickingMenu
     void LockpickingMenu_PlayAnimation(void* a_lock, void* a_target);
 
     unsigned char pad000[0x138];
-    NiControllerManager* lock;
-    NiControllerSequence* target;
+    NiControllerManager* pPickAnimManager;
+    NiControllerSequence* pPickIntroAnim;
 };
 
 void LockpickingMenu::LockpickingMenu_PlayPickIntroAnimation()
 {
     void* pskeletonKey = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->alternatePick;
     if (TESObjectREFR_GetInventoryObjectCount(pPlayer_2, pLockpick) || (pskeletonKey && TESObjectREFR_GetInventoryObjectCount(pPlayer_2, pskeletonKey))) {
-        LockpickingMenu_PlayAnimation(lock, target);
+        LockpickingMenu_PlayAnimation(pPickAnimManager, pPickIntroAnim);
         UIUtils_PlayMenuSound_char("UILockpickingEnter");
         return;
     }
@@ -781,14 +781,14 @@ class LockpickingMenu
 {
 public:
     char pad000[0x128];
-    NiControllerSequence* pAnimA;      // +0x128
-    NiControllerSequence* pSeqA;       // +0x130
+    NiControllerSequence* pLockIntroAnim;      // +0x128
+    NiControllerSequence* pLockRotateAnim;       // +0x130
     char pad138[0x8];
-    NiControllerSequence* pAnimB;      // +0x140
-    NiControllerSequence* pSeqB;       // +0x148
-    NiControllerSequence* pAnimReset;  // +0x150
+    NiControllerSequence* pPickIntroAnim;      // +0x140
+    NiControllerSequence* pPickBendAnim;       // +0x148
+    NiControllerSequence* pPickBreakAnim;  // +0x150
     char pad158[0x5c];
-    bool bTutorialShown;               // +0x1b4
+    bool bTutorialMenuOpening;               // +0x1b4
 protected:
     void ResetLock();
     void OnAnimationFinished(NiControllerSequence* apAnimComplete);
@@ -796,20 +796,20 @@ protected:
 
 void LockpickingMenu::OnAnimationFinished(NiControllerSequence* apAnimComplete)
 {
-    if (apAnimComplete == pAnimA)
+    if (apAnimComplete == pLockIntroAnim)
     {
-        pSeqA->Activate(0, true, 1.0f, 0.0f, 0, false);
+        pLockRotateAnim->Activate(0, true, 1.0f, 0.0f, 0, false);
         if (BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->QUsingGamepad())
             TutorialMenu::OpenTutorialMenu(DO_HELP_LOCKPICKING_XBOX);
         else
             TutorialMenu::OpenTutorialMenu(DO_HELP_LOCKPICKING_PC);
-        bTutorialShown = true;
+        bTutorialMenuOpening = true;
     }
-    else if (apAnimComplete == pAnimB)
+    else if (apAnimComplete == pPickIntroAnim)
     {
-        pSeqB->Activate(0, true, 1.0f, 0.0f, 0, false);
+        pPickBendAnim->Activate(0, true, 1.0f, 0.0f, 0, false);
     }
-    else if (apAnimComplete == pAnimReset)
+    else if (apAnimComplete == pPickBreakAnim)
     {
         ResetLock();
     }
@@ -829,30 +829,30 @@ struct NiControllerSequence
     float  m_fBeginKeyTime;
     float  m_fEndKeyTime;
 };
-struct Forwarder
+struct BSResource_Entry
 {
     char   pad[0x20];
-    void*  target;
+    void*  Data;
 };
 struct LockpickingMenu
 {
     char       pad[0x130];
     NiControllerSequence*       pLockRotateAnim;
     char       pad2[0x168 - 0x138];
-    Forwarder* hLockModel;
+    BSResource_Entry* hLockModel;
     void RotateLockModel(float angle);
 };
 struct Request
 {
-    float    f00;
-    uint64_t f08;
+    float    fTime;
+    uint64_t pCamera;
     uint64_t f10;
-    uint32_t f18;
+    uint32_t FadeNodeDepth;
 };
 
 void LockpickingMenu::RotateLockModel(float afAngle)
 {
-    if (!hLockModel || !hLockModel->target)
+    if (!hLockModel || !hLockModel->Data)
         return;
     NiControllerSequence* seq = pLockRotateAnim;
     Request UpdateData;
@@ -865,7 +865,7 @@ void LockpickingMenu::RotateLockModel(float afAngle)
     float ratio = afAngle / fLockMaxAngle_uValue_str;
     float phase = (seq->m_fEndKeyTime - seq->m_fBeginKeyTime) * ratio + seq->m_fBeginKeyTime;
     NiControllerSequence_SetPhase(seq, phase, false);
-    NiAVObject_Update(hLockModel->target, &UpdateData);
+    NiAVObject_Update(hLockModel->Data, &UpdateData);
 }
 }   // namespace ns_LockpickingMenu_RotateLockModel
 
@@ -876,7 +876,7 @@ extern SettingT<GameSettingCollection> sLockpickingCaught;
 class TESForm {
 public:
   char formState[0x1a];
-  unsigned char formType;
+  unsigned char cFormType;
 };
 class TESBoundObject : public TESForm {};
 class TESObjectCELL {
@@ -915,16 +915,16 @@ public:
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
-  long refCount;
+  long uiRefCount;
 };
 class BGSObjectInstance {
 public:
-  TESForm *object;
-  TBO_InstanceData *instanceData;
+  TESForm *pObject;
+  TBO_InstanceData *spInstanceData;
   BGSObjectInstance(TESForm *, TBO_InstanceData *) throw();
   ~BGSObjectInstance() {
-    TBO_InstanceData *p = instanceData;
-    if (p && !_InterlockedDecrement(&p->refCount))
+    TBO_InstanceData *p = spInstanceData;
+    if (p && !_InterlockedDecrement(&p->uiRefCount))
       delete p;
   }
 };
@@ -957,7 +957,7 @@ protected:
 // src: PC_PDB_2019 0x14129eb90
 bool LockpickingMenu::CheckForLockpickingCrime() {
   TESForm *pform = LockpickingMenu_pLockTarget_S->GetOwner();
-  if (!pform && LockpickingMenu_pLockTarget_S->pObjectReference->formType == 0x20) {
+  if (!pform && LockpickingMenu_pLockTarget_S->pObjectReference->cFormType == 0x20) {
     DoorTeleportData *pTel = LockpickingMenu_pLockTarget_S->GetTeleport();
     if (pTel) {
       TESObjectCELL *pcell = pTel->GetTeleportCell();
@@ -996,16 +996,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_LocksPicked_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S20_LockpickingMenu;
-extern EventSource evtSource_LockpickingMenu;
+extern BSTEventSource_LocksPicked_Event evtSource_LockpickingMenu;
 void atexit_LocksPicked_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -1017,18 +1017,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* LocksPicked_QEventSource()
+BSTEventSource_LocksPicked_Event* LocksPicked_QEventSource()
 {
 	if (!(S20_LockpickingMenu & 1))
 	{
 		S20_LockpickingMenu |= 1;
-		evtSource_LockpickingMenu.kLock.owningThread = 0;
-		evtSource_LockpickingMenu.kLock.lockCount = 0;
-		(void)evtSource_LockpickingMenu.kLock;
+		evtSource_LockpickingMenu.mLock.owningThread = 0;
+		evtSource_LockpickingMenu.mLock.lockCount = 0;
+		(void)evtSource_LockpickingMenu.mLock;
 		InitArray(&evtSource_LockpickingMenu.kSinks);
 		InitArray(&evtSource_LockpickingMenu.kPendingRegister);
 		InitArray(&evtSource_LockpickingMenu.kPendingUnregister);
-		evtSource_LockpickingMenu.ucNotifying = 0;
+		evtSource_LockpickingMenu.cNotifying = 0;
 		atexit_atonexit(atexit_LocksPicked_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_LockpickingMenu;
@@ -1079,7 +1079,7 @@ namespace ns_LockpickingMenu_lambda_cea219aa_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1091,11 +1091,11 @@ bool LockpickingMenu_lambda_cea219aa_operator_call(void* context, Entry** aHandl
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1164,17 +1164,17 @@ int32_t Find_LocksPicked_Event_ArrayEqualFunctor(BSTPointerArray* array, void* c
 
 // @f4 0x14129f150  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_LocksPicked_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_LocksPicked_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_LocksPicked_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_LocksPicked_Event(BSTArray_BSTEventSink_LocksPicked_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -1272,18 +1272,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists14129F2A0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_LocksPicked_Event {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists14129F2A0();
+    BSTEventSource_LocksPicked_Event();
 };
 
 // Starts unlocked with empty lists.
-LockedLists14129F2A0::LockedLists14129F2A0() : flag(false)
+BSTEventSource_LocksPicked_Event::BSTEventSource_LocksPicked_Event() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_LocksPicked_Event_ctor
@@ -1582,59 +1582,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_LocksPicked_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_LocksPicked_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_LocksPicked_Event {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_LocksPicked_Event_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_LocksPicked_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_LocksPicked_Event::BSTEventSource_LocksPicked_Event_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_LocksPicked_Event_Notify
 
@@ -1682,29 +1682,29 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_LocksPicked_Event
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_LocksPicked_Event_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_LocksPicked_Event_RegisterSink(BSTEventSource_LocksPicked_Event* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	lists->lock.Unlock();
+		lists->pPendingUnregistersA.RemoveAt(index);
+	lists->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_LocksPicked_Event_RegisterSink
 
@@ -1751,27 +1751,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_LocksPicked_Event
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_RemoveFast(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_LocksPicked_Event_UnregisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_LocksPicked_Event_UnregisterSink(BSTEventSource_LocksPicked_Event* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -1790,10 +1790,10 @@ void BSTEventSource_LocksPicked_Event_UnregisterSink(EventSinkLists* source, voi
         if (found != 0xFFFFFFFF)
             BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_RemoveFast(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingRegistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_LocksPicked_Event_UnregisterSink
 

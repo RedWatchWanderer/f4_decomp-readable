@@ -58,14 +58,14 @@ struct ActorSource {
 };
 
 struct ActorRef {
-    NiPointer<Actor> held;
-    Actor *actor;
+    NiPointer<Actor> spObject;
+    Actor *pObject;
     explicit ActorRef(const ActorSource &source) {
         if (source.handle.iBits) {
-            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-            actor = held;
+            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+            pObject = spObject;
         } else {
-            actor = source.direct;
+            pObject = source.direct;
         }
     }
 };
@@ -164,36 +164,36 @@ void CombatAreaStandard::Update() {
     ActorRef spattacker(ActorSource(pCombatController->spCachedAttacker, pCombatController->hAttacker));
     ActorRef sptarget(ActorSource(pCombatController->spCachedTarget, pCombatController->hTarget));
     const bool bWasTracking = bTracking;
-    bTracking = Actor_GetProcessLevel(spattacker.actor) == PROCESS_TYPE_HIGH && !pCombatController->IsFleeing();
+    bTracking = Actor_GetProcessLevel(spattacker.pObject) == PROCESS_TYPE_HIGH && !pCombatController->IsFleeing();
 
     if (bTracking) {
         bool bRecalculate = false;
-        const float fLastAttackTime = GetGroup()->GetTargetLastAttackTime(sptarget.actor);
+        const float fLastAttackTime = GetGroup()->GetTargetLastAttackTime(sptarget.pObject);
         if (fLastAttackTime < fCombatAreaStandardAttackedUpdateTime_uValue_str || bWasTracking != bTracking || fBaseRadius <= 0.0f) {
             bRecalculate = true;
         } else {
-            float delta = Actor_CalculateViewDelta(sptarget.actor, spattacker.actor->data.Location);
+            float delta = Actor_CalculateViewDelta(sptarget.pObject, spattacker.pObject->data.Location);
             if (delta < DEG_30_CombatArea) {
                 float range = MapRangeClamped(delta, 0.0f, DEG_30_CombatArea, fCombatAreaStandardCheckViewConeDistanceMax_uValue_str, fCombatAreaStandardCheckViewConeDistanceMin_uValue_str);
-                if (CombatUtilities::CheckRange(sptarget.actor, spattacker.actor) < range)
+                if (CombatUtilities::CheckRange(sptarget.pObject, spattacker.pObject) < range)
                     bRecalculate = true;
             }
         }
         NiPoint3 center = Shape.center;
         if (bRecalculate) {
-            center = spattacker.actor->data.Location;
-            pSpace = TESObjectREFR_GetSpace(spattacker.actor);
-            if (TESObjectREFR_GetSpace(sptarget.actor) == pSpace) {
-                const unsigned flyState = spattacker.actor->nFlyState;
-                if (flyState != 0 && flyState != 5 && TESObjectREFR_GetSpace(sptarget.actor) == pSpace)
-                    center.z = sptarget.actor->data.Location.z;
-                fBaseRadius = (center - sptarget.actor->data.Location).Length();
+            center = spattacker.pObject->data.Location;
+            pSpace = TESObjectREFR_GetSpace(spattacker.pObject);
+            if (TESObjectREFR_GetSpace(sptarget.pObject) == pSpace) {
+                const unsigned flyState = spattacker.pObject->nFlyState;
+                if (flyState != 0 && flyState != 5 && TESObjectREFR_GetSpace(sptarget.pObject) == pSpace)
+                    center.z = sptarget.pObject->data.Location.z;
+                fBaseRadius = (center - sptarget.pObject->data.Location).Length();
             }
         }
         float fRadius = (fLastAttackTime < fCombatAreaStandardAttackedTime_uValue_str ? fCombatAreaStandardAttackedBufferDistance_uValue_str : fCombatAreaStandardBufferDistance_uValue_str) + fBaseRadius;
         if (!(fRadius > fCombatAreaStandardMinimumRadius_uValue_str))
             fRadius = fCombatAreaStandardMinimumRadius_uValue_str;
-        const unsigned flyState = spattacker.actor->nFlyState;
+        const unsigned flyState = spattacker.pObject->nFlyState;
         fRadius *= (flyState == 0 || flyState == 5) ? 1.0f : fCombatAreaStandardFlyingRadiusMult_uValue_str;
         if (center != Shape.center || fRadius != Shape.radius) {
             DebugSphere sphere = {0, CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType, 0, center, fRadius};

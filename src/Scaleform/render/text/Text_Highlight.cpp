@@ -54,33 +54,33 @@ namespace ns_Scaleform_Render_Text_HighlighterPosIterator_ctor {
 // src: PC_PDB_2019 0x1423e7700
 extern "C" void Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc(void* self);
 
-struct Reader
+struct Scaleform_Render_Text_HighlighterPosIterator
 {
-    volatile void* source;    // 0x00
-    volatile void* buffer;    // 0x08
-    volatile uint64_t size;   // 0x10
-    volatile int64_t position;// 0x18
-    volatile void* chunk;     // 0x20
-    volatile int64_t chunkEnd;// 0x28
+    volatile void* pManager;    // 0x00
+    volatile void* CurAdjStartPos;    // 0x08
+    volatile uint64_t NumGlyphs;   // 0x10
+    volatile int64_t CurDesc_StartPos;// 0x18
+    volatile void* CurDesc_Length;     // 0x20
+    volatile int64_t CurDesc_Offset;// 0x28
     volatile void* fields[4]; // 0x30..0x47
-    volatile uint8_t failed;  // 0x50
+    volatile uint8_t CurDesc_Info_Flags;  // 0x50
 
-    Reader* init(void* s, void* b, uint64_t n);
+    Scaleform_Render_Text_HighlighterPosIterator* init(void* s, void* b, uint64_t n);
 };
 
-Reader* Reader::init(void* pmanager, void* startPos, uint64_t len)
+Scaleform_Render_Text_HighlighterPosIterator* Scaleform_Render_Text_HighlighterPosIterator::init(void* pmanager, void* startPos, uint64_t len)
 {
-    source = pmanager;
-    buffer = startPos;
-    size = len;
-    position = -1;
-    chunkEnd = -1;
-    chunk = 0;
+    pManager = pmanager;
+    CurAdjStartPos = startPos;
+    NumGlyphs = len;
+    CurDesc_StartPos = -1;
+    CurDesc_Offset = -1;
+    CurDesc_Length = 0;
     fields[0] = 0;
     fields[1] = 0;
     fields[2] = 0;
     fields[3] = 0;
-    failed = 0;
+    CurDesc_Info_Flags = 0;
     Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc(this);
     return this;
 }
@@ -162,46 +162,46 @@ Scaleform::Render::Text::HighlighterRangeIterator::HighlighterRangeIterator(Scal
 
 // @f4 0x1423e78c0  Scaleform/render/text/Text_Highlight.cpp:492
 struct Src {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint32_t unk40;
-    uint32_t unk44;
-    uint32_t unk48;
-    uint32_t unk4c;
-    uint8_t unk50;
+    uint64_t pManager;
+    uint64_t CurTextPos;
+    uint64_t CurRangeIndex;
+    uint64_t CurDesc_StartPos;
+    uint64_t CurDesc_Length;
+    uint64_t CurDesc_Offset;
+    uint64_t CurDesc_AdjStartPos;
+    uint64_t CurDesc_GlyphNum;
+    uint32_t CurDesc_Id;
+    uint32_t CurDesc_Info_BackgroundColor;
+    uint32_t CurDesc_Info_TextColor;
+    uint32_t CurDesc_Info_UnderlineColor;
+    uint8_t CurDesc_Info_Flags;
 };
 
 struct Dst {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint8_t unk38;
+    uint64_t StartPos;
+    uint64_t Length;
+    uint64_t Offset;
+    uint64_t AdjStartPos;
+    uint64_t GlyphNum;
+    uint32_t Id;
+    uint32_t Info_BackgroundColor;
+    uint32_t Info_TextColor;
+    uint32_t Info_UnderlineColor;
+    uint8_t Info_Flags;
 };
 
 extern "C" Dst* Scaleform_Render_Text_HighlighterRangeIterator_operator_mul(Src* self, Dst* out)
 {
-    out->unk00 = self->unk18;
-    out->unk08 = self->unk20;
-    out->unk10 = self->unk28;
-    out->unk18 = self->unk30;
-    out->unk20 = self->unk38;
-    out->unk28 = self->unk40;
-    out->unk2c = self->unk44;
-    out->unk30 = self->unk48;
-    out->unk34 = self->unk4c;
-    out->unk38 = self->unk50;
+    out->StartPos = self->CurDesc_StartPos;
+    out->Length = self->CurDesc_Length;
+    out->Offset = self->CurDesc_Offset;
+    out->AdjStartPos = self->CurDesc_AdjStartPos;
+    out->GlyphNum = self->CurDesc_GlyphNum;
+    out->Id = self->CurDesc_Id;
+    out->Info_BackgroundColor = self->CurDesc_Info_BackgroundColor;
+    out->Info_TextColor = self->CurDesc_Info_TextColor;
+    out->Info_UnderlineColor = self->CurDesc_Info_UnderlineColor;
+    out->Info_Flags = self->CurDesc_Info_Flags;
     return out;
 }
 
@@ -233,22 +233,22 @@ extern "C" void Scaleform_Render_Text_HighlighterRangeIterator_InitCurDesc(void*
 
 struct TargetStruct
 {
-    void* vtable;
+    void* pManager;
     uint8_t unk08[0x08];
-    void* unk10;
+    void* CurRangeIndex;
     uint8_t unk18[0x20];
-    void* unk38;
+    void* CurDesc_GlyphNum;
 };
 
 extern "C" void Scaleform_Render_Text_HighlighterRangeIterator_operator_inc(TargetStruct* self)
 {
-    void* vtable = self->vtable;
+    void* vtable = self->pManager;
     void** vtable_ptr = (void**)vtable;
     void* val = vtable_ptr[1];
 
-    if (self->unk10 < val)
+    if (self->CurRangeIndex < val)
     {
-        if (self->unk38 != nullptr)
+        if (self->CurDesc_GlyphNum != nullptr)
         {
             Scaleform_Render_Text_HighlighterRangeIterator_InitCurDesc(self);
         }
@@ -263,19 +263,19 @@ extern "C" {
 struct Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign_Object
 {
     uint8_t unk00[0x8];
-    void* ptr_a;
-    void* ptr_b;
+    void* CurAdjStartPos;
+    void* NumGlyphs;
 };
 
 extern "C" void Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign(Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign_Object* rcx, uint64_t rdx)
 {
-    void* rax = rcx->ptr_a;
-    if (rax < rcx->ptr_b)
+    void* rax = rcx->CurAdjStartPos;
+    if (rax < rcx->NumGlyphs)
     {
         if (rdx != 0)
         {
             void* new_ptr = (void*)((uintptr_t)rax + rdx);
-            rcx->ptr_a = new_ptr;
+            rcx->CurAdjStartPos = new_ptr;
             Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc(rcx);
         }
     }
@@ -356,26 +356,26 @@ void Highlighter::Add(HighlightDesc& merge)
 // @f4 0x1423e7c50  Scaleform/render/text/Text_Highlight.cpp:123
 namespace ns_Scaleform_Render_Text_Highlighter_CreateHighlighter {
 struct HighlightDesc {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint32_t key;
-    uint32_t unk2c;
+    uint64_t StartPos;
+    uint64_t Length;
+    uint64_t Offset;
+    uint64_t AdjStartPos;
+    uint64_t GlyphNum;
+    uint32_t Id;
+    uint32_t Info_BackgroundColor;
     uint64_t unk30;
     uint64_t unk38;
 };
 
 struct Highlighter {
-    HighlightDesc* entries;
-    int64_t count;
-    uint64_t unk10;
+    HighlightDesc* Highlighters_Data_Data;
+    int64_t Highlighters_Data_Size;
+    uint64_t Highlighters_Data_Policy;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint8_t unk30;
-    uint8_t unk30_hi;
+    uint64_t CorrectionPos;
+    uint64_t CorrectionLen;
+    uint8_t Valid;
+    uint8_t HasUnderline;
     HighlightDesc* CreateHighlighter(HighlightDesc* item);
 };
 
@@ -384,17 +384,17 @@ void Scaleform_ArrayBase_InsertAt_HighlightDesc(Highlighter* container, int64_t 
 
 HighlightDesc* Highlighter::CreateHighlighter(HighlightDesc* desc)
 {
-    unk30 = 0x0; unk30_hi = 0x0;
-    uint32_t key = desc->key;
+    Valid = 0x0; HasUnderline = 0x0;
+    uint32_t key = desc->Id;
     if (!Scaleform_Render_Text_Highlighter_GetHighlighterPtr(this, key))
     {
-        int64_t count = this->count;
+        int64_t count = this->Highlighters_Data_Size;
         int64_t low = 0;
         while (count > 0)
         {
             int64_t half = count >> 1;
             int64_t mid = half + low;
-            if ((int32_t)(entries[mid].key - key) < 0)
+            if ((int32_t)(Highlighters_Data_Data[mid].Id - key) < 0)
             {
                 low = mid + 1;
                 count = count - half - 1;
@@ -405,7 +405,7 @@ HighlightDesc* Highlighter::CreateHighlighter(HighlightDesc* desc)
             }
         }
         Scaleform_ArrayBase_InsertAt_HighlightDesc(this, low, desc);
-        return &entries[low];
+        return &Highlighters_Data_Data[low];
     }
     return 0;
 }
@@ -580,7 +580,7 @@ struct HighlightDesc
     UPInt AdjStartPos;
     UPInt GlyphNum;
     unsigned Id;
-    unsigned unk2c;
+    unsigned Info_BackgroundColor;
     UPInt unk30;
     UPInt unk38;
 };
@@ -605,7 +605,7 @@ public:
 
 private:
     ArrayData<HighlightDesc, AllocatorLH<HighlightDesc, 2>, ArrayDefaultPolicy> Highlighters;
-    UPInt unk18, unk20, unk28;
+    UPInt unk18, CorrectionPos, CorrectionLen;
     bool  Valid;
     SInt8 HasUnderline;
 };
@@ -940,14 +940,14 @@ namespace ns_Scaleform_Render_Text_Highlighter_GetHighlighterPtr {
 struct HighlightDesc
 {
     uint8_t opaque00[0x28]; // +0x00
-    int32_t key;            // +0x28
+    int32_t Id;            // +0x28
     uint8_t opaque2c[0x14]; // +0x2c
 };
 
 // The table itself: a block of records and how many there are.
 struct Highlighter
 {
-    HighlightDesc* records; // +0x00
+    HighlightDesc* Highlighters_Data_Data; // +0x00
     size_t Highlighters_Data_Size;         // +0x08
     HighlightDesc* GetHighlighterPtr(int32_t key);
 };
@@ -967,7 +967,7 @@ HighlightDesc*Highlighter::GetHighlighterPtr(int32_t id)
         size_t middle = first + half;
 
         // Ordering is by the difference of the keys, which is what decides the half to keep.
-        if (records[middle].key - id < 0) {
+        if (Highlighters_Data_Data[middle].Id - id < 0) {
             first = middle + 1;
             remaining -= half + 1;
         } else {
@@ -976,8 +976,8 @@ HighlightDesc*Highlighter::GetHighlighterPtr(int32_t id)
     }
 
     // Only the record at that index can carry the key, and it does only if its key equals it.
-    if (first < Highlighters_Data_Size && records[first].key == id) {
-        return &records[first];
+    if (first < Highlighters_Data_Size && Highlighters_Data_Data[first].Id == id) {
+        return &Highlighters_Data_Data[first];
     }
     return 0;
 }
@@ -1069,19 +1069,19 @@ namespace Scaleform { namespace Render {
 class Color { public: uint32_t raw; };
 namespace Text {
 struct HighlightInfo {
-    Color background, text, underline;
-    unsigned char flags;
+    Color BackgroundColor, TextColor, UnderlineColor;
+    unsigned char Flags;
 };
 struct HighlightDesc {
-    size_t start, length;
-    ptrdiff_t offset;
-    size_t adjustedStart, glyphCount;
-    unsigned id;
-    HighlightInfo info;
+    size_t StartPos, Length;
+    ptrdiff_t Offset;
+    size_t AdjStartPos, GlyphNum;
+    unsigned Id;
+    HighlightInfo Info;
 };
 class Highlighter {
-    HighlightDesc* highlights;
-    size_t count;
+    HighlightDesc* Highlighters_Data_Data;
+    size_t Highlighters_Data_Size;
     signed char& UnderlineCache() const {
         return *reinterpret_cast<signed char*>(reinterpret_cast<char*>(const_cast<Highlighter*>(this)) + 0x31);
     }
@@ -1094,8 +1094,8 @@ bool Highlighter::HasUnderlineHighlight() const
 {
     if (!UnderlineCache()) {
         UnderlineCache() = -1;
-        for (size_t i = 0; i < count; ++i) {
-            if (highlights[i].info.flags & 7) {
+        for (size_t i = 0; i < Highlighters_Data_Size; ++i) {
+            if (Highlighters_Data_Data[i].Info.Flags & 7) {
                 UnderlineCache() = 1;
                 break;
             }
@@ -1589,47 +1589,47 @@ extern "C" void Scaleform_ArrayData_Resize_HighlightDesc(void* self, uint64_t co
 extern "C" void* memmove_2(void* dest, const void* src, uint64_t count);
 
 struct HighlightDesc {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint8_t unk38;
+    uint64_t StartPos;
+    uint64_t Length;
+    uint64_t Offset;
+    uint64_t AdjStartPos;
+    uint64_t GlyphNum;
+    uint32_t Id;
+    uint32_t Info_BackgroundColor;
+    uint32_t Info_TextColor;
+    uint32_t Info_UnderlineColor;
+    uint8_t Info_Flags;
     uint8_t unk39[7];
 };
 
-struct Cls {
-    HighlightDesc* data;
-    uint64_t size;
+struct Scaleform_ArrayBase {
+    HighlightDesc* Data_Data;
+    uint64_t Data_Size;
 };
 
-extern "C" void Scaleform_ArrayBase_InsertAt_HighlightDesc(Cls* self, uint64_t index, const HighlightDesc* val)
+extern "C" void Scaleform_ArrayBase_InsertAt_HighlightDesc(Scaleform_ArrayBase* self, uint64_t index, const HighlightDesc* val)
 {
-    Scaleform_ArrayData_Resize_HighlightDesc(self, self->size + 1);
-    uint64_t count = self->size;
+    Scaleform_ArrayData_Resize_HighlightDesc(self, self->Data_Size + 1);
+    uint64_t count = self->Data_Size;
     if (index < count - 1) {
         uint64_t n = count - index - 1;
         HighlightDesc* dest = reinterpret_cast<HighlightDesc*>(
-            reinterpret_cast<uint8_t*>(self->data) + (index << 6));
+            reinterpret_cast<uint8_t*>(self->Data_Data) + (index << 6));
         memmove_2(dest + 1, dest, n << 6);
     }
     HighlightDesc* slot = reinterpret_cast<HighlightDesc*>(
-        reinterpret_cast<uint8_t*>(self->data) + (index << 6));
+        reinterpret_cast<uint8_t*>(self->Data_Data) + (index << 6));
     if (slot != nullptr) {
-        slot->unk00 = val->unk00;
-        slot->unk08 = val->unk08;
-        slot->unk10 = val->unk10;
-        slot->unk18 = val->unk18;
-        slot->unk20 = val->unk20;
-        slot->unk28 = val->unk28;
-        slot->unk2c = val->unk2c;
-        slot->unk30 = val->unk30;
-        slot->unk34 = val->unk34;
-        slot->unk38 = val->unk38;
+        slot->StartPos = val->StartPos;
+        slot->Length = val->Length;
+        slot->Offset = val->Offset;
+        slot->AdjStartPos = val->AdjStartPos;
+        slot->GlyphNum = val->GlyphNum;
+        slot->Id = val->Id;
+        slot->Info_BackgroundColor = val->Info_BackgroundColor;
+        slot->Info_TextColor = val->Info_TextColor;
+        slot->Info_UnderlineColor = val->Info_UnderlineColor;
+        slot->Info_Flags = val->Info_Flags;
     }
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertAt_HighlightDesc
@@ -1638,28 +1638,28 @@ extern "C" void Scaleform_ArrayBase_InsertAt_HighlightDesc(Cls* self, uint64_t i
 namespace ns_Scaleform_Render_Text_Highlighter_IsAnyCharSelected {
 struct HighlightDesc
 {
-    uint64_t start;
-    uint64_t length;
+    uint64_t StartPos;
+    uint64_t Length;
     uint8_t unknown010[0x30];
 };
 
 struct Highlighter
 {
-    HighlightDesc* entries;
-    uint64_t count;
+    HighlightDesc* Highlighters_Data_Data;
+    uint64_t Highlighters_Data_Size;
     bool IsAnyCharSelected(uint64_t position, uint64_t size);
 };
 
 bool Highlighter::IsAnyCharSelected(uint64_t selectStart, uint64_t selectEnd)
 {
-    uint64_t count = this->count;
+    uint64_t count = this->Highlighters_Data_Size;
     uint64_t index = 0;
     if (count != 0)
     {
-        HighlightDesc* entry = entries;
+        HighlightDesc* entry = Highlighters_Data_Data;
         do
         {
-            uint64_t start = entry->start;
+            uint64_t start = entry->StartPos;
             if (start > selectStart)
             {
                 if (start < selectEnd)
@@ -1667,7 +1667,7 @@ bool Highlighter::IsAnyCharSelected(uint64_t selectStart, uint64_t selectEnd)
             }
             else
             {
-                uint64_t end = entry->length + start;
+                uint64_t end = entry->Length + start;
                 if (selectStart < end)
                     return true;
                 if (start >= selectStart)
@@ -1773,21 +1773,21 @@ struct Scaleform_Render_Text_HighlighterPosIterator_IsFinished_Reader
 {
     bool Scaleform_Render_Text_HighlighterPosIterator_IsFinished() const;
 
-    uint64_t       unk00;
-    const uint8_t* cursor; // 0x08
-    const uint8_t* end;    // 0x10
+    uint64_t       pManager;
+    const uint8_t* CurAdjStartPos; // 0x08
+    const uint8_t* NumGlyphs;    // 0x10
 };
 
 bool Scaleform_Render_Text_HighlighterPosIterator_IsFinished_Reader::Scaleform_Render_Text_HighlighterPosIterator_IsFinished() const
 {
-    return cursor >= end;
+    return CurAdjStartPos >= NumGlyphs;
 }
 
 // @f4 0x1423e87b0  Scaleform/render/text/Text_Highlight.cpp:506
 struct Scaleform_Render_Text_HighlighterRangeIterator_IsFinished_Data
 {
-    uint64_t unk00;
-    uint64_t size; // 0x08
+    uint64_t Highlighters_Data_Data;
+    uint64_t Highlighters_Data_Size; // 0x08
 };
 
 // Reasoned: whether the position (0x10) is at the end of the data, or nothing is pending (0x38).
@@ -1795,16 +1795,16 @@ struct Scaleform_Render_Text_HighlighterRangeIterator_IsFinished_Reader
 {
     bool Scaleform_Render_Text_HighlighterRangeIterator_IsFinished() const;
 
-    Scaleform_Render_Text_HighlighterRangeIterator_IsFinished_Data* data;     // 0x00
-    uint64_t            unk08;
-    uint64_t            position; // 0x10
+    Scaleform_Render_Text_HighlighterRangeIterator_IsFinished_Data* pManager;     // 0x00
+    uint64_t            CurTextPos;
+    uint64_t            CurRangeIndex; // 0x10
     uint8_t             unk18[0x20];
-    void*               pending;  // 0x38
+    void*               CurDesc_GlyphNum;  // 0x38
 };
 
 bool Scaleform_Render_Text_HighlighterRangeIterator_IsFinished_Reader::Scaleform_Render_Text_HighlighterRangeIterator_IsFinished() const
 {
-    if (position >= data->size || !pending)
+    if (CurRangeIndex >= pManager->Highlighters_Data_Size || !CurDesc_GlyphNum)
         return true;
     return false;
 }
@@ -1823,12 +1823,12 @@ struct Scaleform_Render_Text_IdComparator_Less_Object
     int32_t Scaleform_Render_Text_IdComparator_Less(int32_t stamp) const;
 
     uint8_t unk00[0x28];
-    int32_t current; // 0x28
+    int32_t Id; // 0x28
 };
 
 int32_t Scaleform_Render_Text_IdComparator_Less_Object::Scaleform_Render_Text_IdComparator_Less(int32_t stamp) const
 {
-    return current - stamp < 0;
+    return Id - stamp < 0;
 }
 
 // @f4 0x1423e87f0  Scaleform/render/text/Text_Highlight.cpp:54
@@ -2310,22 +2310,22 @@ namespace ns_Scaleform_ArrayBase_RemoveAt_HighlightDesc {
 extern "C" void* memmove_2(void* dest, const void* src, size_t count);
 extern "C" void Scaleform_ArrayData_Resize_HighlightDesc(void* self, uint32_t index);
 
-struct Scaleform_ArrayBase_RemoveAt_HighlightDesc_Struct {
-    uint8_t* data;
-    uint64_t count;
+struct Scaleform_ArrayBase {
+    uint8_t* Data_Data;
+    uint64_t Data_Size;
 };
 
-extern "C" void Scaleform_ArrayBase_RemoveAt_HighlightDesc(Scaleform_ArrayBase_RemoveAt_HighlightDesc_Struct* self, uint64_t index)
+extern "C" void Scaleform_ArrayBase_RemoveAt_HighlightDesc(Scaleform_ArrayBase* self, uint64_t index)
 {
-    uint64_t count = self->count;
+    uint64_t count = self->Data_Size;
     if (count == 1) {
         Scaleform_ArrayData_Resize_HighlightDesc(self, 0);
         return;
     }
-    uint8_t* dest = self->data + (index << 6);
+    uint8_t* dest = self->Data_Data + (index << 6);
     uint64_t remaining = count - index - 1;
     memmove_2(dest, dest + 0x40, remaining << 6);
-    --self->count;
+    --self->Data_Size;
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveAt_HighlightDesc
 
@@ -2968,54 +2968,54 @@ template void ArrayData<Render::Text::HighlightDesc, AllocatorLH<Render::Text::H
 // @f4 0x1423e8d20  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Text_HighlightDesc_AllocatorGH {
 extern "C" void Scaleform_ArrayDataBase_Reserve_Text_HighlightDesc_AllocatorGH(void* self, void* alloc, size_t cap);
-struct GArr {
-    void* data;
-    size_t size;
-    size_t cap;
+struct Scaleform_ArrayDataBase {
+    void* Data;
+    size_t Size;
+    size_t Policy;
     void Scaleform_ArrayDataBase_ResizeNoConstruct_Text_HighlightDesc_AllocatorGH(void* alloc, size_t newSize);
 };
-void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Text_HighlightDesc_AllocatorGH(void* pheapAddr, size_t newSize) {
-    if (newSize < size) {
-        if (newSize >= (cap >> 1)) {
-            size = newSize;
+void Scaleform_ArrayDataBase::Scaleform_ArrayDataBase_ResizeNoConstruct_Text_HighlightDesc_AllocatorGH(void* pheapAddr, size_t newSize) {
+    if (newSize < Size) {
+        if (newSize >= (Policy >> 1)) {
+            Size = newSize;
             return;
         }
         Scaleform_ArrayDataBase_Reserve_Text_HighlightDesc_AllocatorGH(this, pheapAddr, newSize);
     } else {
-        if (newSize <= cap) {
-            size = newSize;
+        if (newSize <= Policy) {
+            Size = newSize;
             return;
         }
         Scaleform_ArrayDataBase_Reserve_Text_HighlightDesc_AllocatorGH(this, pheapAddr, newSize + (newSize >> 2));
     }
-    size = newSize;
+    Size = newSize;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Text_HighlightDesc_AllocatorGH
 
 // @f4 0x1423e8d80  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Text_HighlightDesc {
 extern "C" void Scaleform_ArrayDataBase_Reserve_Render_Text_HighlightDesc(void* self, void* alloc, size_t cap);
-struct GArr {
-    void* data;
-    size_t size;
-    size_t cap;
+struct Scaleform_ArrayDataBase {
+    void* Data;
+    size_t Size;
+    size_t Policy;
     void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Text_HighlightDesc(void* alloc, size_t newSize);
 };
-void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Text_HighlightDesc(void* pheapAddr, size_t newSize) {
-    if (newSize < size) {
-        if (newSize >= (cap >> 1)) {
-            size = newSize;
+void Scaleform_ArrayDataBase::Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Text_HighlightDesc(void* pheapAddr, size_t newSize) {
+    if (newSize < Size) {
+        if (newSize >= (Policy >> 1)) {
+            Size = newSize;
             return;
         }
         Scaleform_ArrayDataBase_Reserve_Render_Text_HighlightDesc(this, pheapAddr, newSize);
     } else {
-        if (newSize <= cap) {
-            size = newSize;
+        if (newSize <= Policy) {
+            Size = newSize;
             return;
         }
         Scaleform_ArrayDataBase_Reserve_Render_Text_HighlightDesc(this, pheapAddr, newSize + (newSize >> 2));
     }
-    size = newSize;
+    Size = newSize;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Text_HighlightDesc
 
@@ -3050,13 +3050,13 @@ bool Scaleform_Render_Text_Highlighter_SetHighlighter(Highlighter* self, uint32_
 // @f4 0x1423e8e30  Scaleform/render/text/Text_Highlight.cpp:405
 // 64-byte record; the dword at +0x2C is set for every record at once.
 struct Record {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint32_t unk28;
-    uint32_t unk2C;
+    uint64_t StartPos;
+    uint64_t Length;
+    uint64_t Offset;
+    uint64_t AdjStartPos;
+    uint64_t GlyphNum;
+    uint32_t Id;
+    uint32_t Info_BackgroundColor;
     uint64_t unk30;
     uint64_t unk38;
 };
@@ -3065,24 +3065,24 @@ struct Record {
 struct RecordList {
     void Scaleform_Render_Text_Highlighter_SetSelectColor(const uint32_t& value);
 
-    Record* records;
-    size_t count;
-    uint64_t unk10;
+    Record* Highlighters_Data_Data;
+    size_t Highlighters_Data_Size;
+    uint64_t Highlighters_Data_Policy;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint8_t unk30;
-    uint8_t unk31;
+    uint64_t CorrectionPos;
+    uint64_t CorrectionLen;
+    uint8_t Valid;
+    uint8_t HasUnderline;
 };
 
 // Stores value into every record, then clears both state bytes.
 void RecordList::Scaleform_Render_Text_Highlighter_SetSelectColor(const uint32_t& value)
 {
-    size_t total = count;
+    size_t total = Highlighters_Data_Size;
     for (size_t i = 0; i < total; ++i)
-        records[i].unk2C = value;
-    unk30 = 0;
-    unk31 = 0;
+        Highlighters_Data_Data[i].Info_BackgroundColor = value;
+    Valid = 0;
+    HasUnderline = 0;
 }
 
 // @f4 0x1423e8e60  Scaleform/render/text/Text_Highlight.h:125
@@ -3093,8 +3093,8 @@ struct Color;
 struct HighlightInfo
 {
 	char pad00[0x8];
-	unsigned int u8;
-	unsigned char uc;
+	unsigned int UnderlineColor;
+	unsigned char Flags;
     void SetUnderlineColor(Color* apArg1);
 };
 
@@ -3105,9 +3105,9 @@ struct Color
 
 void HighlightInfo::SetUnderlineColor(Color* color)
 {
-	uc = uc | 0x20;
+	Flags = Flags | 0x20;
 	unsigned int v0 = color->u0;
-	u8 = v0;
+	UnderlineColor = v0;
 }
 }   // namespace ns_Scaleform_Render_Text_HighlightInfo_SetUnderlineColor
 

@@ -26,7 +26,7 @@ struct Arg1;
 
 struct Member50_Object
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct NiPSysModifierCtlr
@@ -38,13 +38,13 @@ struct NiPSysModifierCtlr
 
 struct BSFixedString
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct Arg1
 {
 	char pad00[0x50];
-	BSFixedString k50;
+	BSFixedString m_kModifierName;
 };
 
 void NiSingleInterpController_CopyMembers();
@@ -53,7 +53,7 @@ void BSFixedString_operator_assign(void*, void*);
 void NiPSysModifierCtlr::CopyMembers(Arg1* pkDest)
 {
 	NiSingleInterpController_CopyMembers();
-	BSFixedString_operator_assign(&pkDest->k50, &k50);
+	BSFixedString_operator_assign(&pkDest->m_kModifierName, &k50);
 }
 }   // namespace ns_NiPSysModifierCtlr_CopyMembers
 
@@ -70,21 +70,21 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
+	size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
 	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
+	uint32_t m_uiNifFileVersion;  // +0x200
 	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
+	NiBinaryStream* m_pkIstr;  // +0x398
 };
 
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
+	NiBinaryStream* s = stream->m_pkIstr;
+	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -93,7 +93,7 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysModifierCtlr
 {
 	char pad00[0x50];
-	BSFixedString modifierName;  // +0x50
+	BSFixedString m_kModifierName;  // +0x50
 };
 
 void NiSingleInterpController_LoadBinary(NiPSysModifierCtlr* self, NiStream* stream);
@@ -103,10 +103,10 @@ void NiStream_LoadCStringAsFixedString(NiStream* stream, BSFixedString* str);
 void NiPSysModifierCtlr_LoadBinary(NiPSysModifierCtlr* self, NiStream& kStream)
 {
 	NiSingleInterpController_LoadBinary(self, &kStream);
-	if (kStream.fileVersion < 0x14010001)
-		NiStream_LoadCStringAsFixedString(&kStream, &self->modifierName);
+	if (kStream.m_uiNifFileVersion < 0x14010001)
+		NiStream_LoadCStringAsFixedString(&kStream, &self->m_kModifierName);
 	else
-		NiStream_LoadFixedString(&kStream, &self->modifierName);
+		NiStream_LoadFixedString(&kStream, &self->m_kModifierName);
 }
 }   // namespace ns_NiPSysModifierCtlr_LoadBinary
 
@@ -134,7 +134,7 @@ struct NiPSysModifierCtlr;
 
 struct BSFixedString
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct NiPSysModifierCtlr
@@ -158,8 +158,8 @@ namespace ns_NiPSysModifierCtlr_IsEqual {
 struct NiPSysModifierCtlr
 {
 	char pad00[0x50];
-	const char* modifierName;  // +0x50
-	NiObject* interpolator;    // +0x58
+	const char* m_kModifierName;  // +0x50
+	NiObject* m_pkModifier;    // +0x58
 };
 
 bool NiSingleInterpController_IsEqual(NiPSysModifierCtlr* self, NiPSysModifierCtlr* other);
@@ -168,11 +168,11 @@ bool NiPSysModifierCtlr_IsEqual(NiPSysModifierCtlr* self, NiPSysModifierCtlr* pk
 {
 	if (!NiSingleInterpController_IsEqual(self, pkObject))
 		return false;
-	if (self->interpolator && !pkObject->interpolator || !self->interpolator && pkObject->interpolator)
+	if (self->m_pkModifier && !pkObject->m_pkModifier || !self->m_pkModifier && pkObject->m_pkModifier)
 		return false;
-	if (self->interpolator && pkObject->interpolator && !self->interpolator->IsEqual(pkObject->interpolator))
+	if (self->m_pkModifier && pkObject->m_pkModifier && !self->m_pkModifier->IsEqual(pkObject->m_pkModifier))
 		return false;
-	if (self->modifierName != pkObject->modifierName)
+	if (self->m_kModifierName != pkObject->m_kModifierName)
 		return false;
 	return true;
 }
@@ -355,14 +355,14 @@ struct NiPSysModifierCtlr;
 struct NiPSysModifierCtlr
 {
     uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
+    void* m_kModifierName; // +0x50
 };
 
 void* BSFixedString_QString(void*);
 
 void NiPSysModifierCtlr_GetCtlrID(NiPSysModifierCtlr* apArg1)
 {
-    BSFixedString_QString(&apArg1->m50);
+    BSFixedString_QString(&apArg1->m_kModifierName);
 }
 }   // namespace ns_NiPSysModifierCtlr_GetCtlrID
 
@@ -373,11 +373,11 @@ struct HashTable {
     uint32_t unknown00;     // 0x00
     uint32_t unknown04;     // 0x04
     uint32_t unknown08;     // 0x08
-    uint32_t bucketCount;   // 0x0c
+    uint32_t m_kCloneMap_uiSize;   // 0x0c
     uint64_t unknown10;     // 0x10
-    HashEntry* chainEnd;    // 0x18
+    HashEntry* m_kCloneMap_pTerminator;    // 0x18
     uint64_t unknown20;     // 0x20
-    HashEntry* buckets;     // 0x28
+    HashEntry* m_kCloneMap_pTable;     // 0x28
 };
 
 // The object looked up in the table; only the two pointer fields the function
@@ -396,8 +396,8 @@ extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_
 static inline HashEntry* HashTable_Find(HashTable* table, uint64_t key, uint32_t hash)
 {
     HashEntry* result = 0;
-    if (table->buckets != 0) {
-        HashEntry* entry = &table->buckets[(table->bucketCount - 1) & hash];
+    if (table->m_kCloneMap_pTable != 0) {
+        HashEntry* entry = &table->m_kCloneMap_pTable[(table->m_kCloneMap_uiSize - 1) & hash];
         if (entry != 0 && entry->next != 0) {
             do {
                 if (entry->key == key) {
@@ -405,7 +405,7 @@ static inline HashEntry* HashTable_Find(HashTable* table, uint64_t key, uint32_t
                     break;
                 }
                 entry = entry->next;
-            } while (entry != 0 && entry != table->chainEnd);
+            } while (entry != 0 && entry != table->m_kCloneMap_pTerminator);
         }
     }
     return result;
@@ -533,7 +533,7 @@ NiPSysModifierCtlr* NiPSysModifierCtlr_ctor_BSFixedString(NiPSysModifierCtlr* ap
 namespace ns_NiPSysModifierCtlr_ctor {
 struct BSFixedString
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct NiPSysModifierCtlr
@@ -700,7 +700,7 @@ struct NiPSysModifierCtlr
     void* m0; // +0x0
     uint8_t pad8[0x40];
     NiInterpolator* m_spInterpolator; // +0x48
-    unsigned char m50; // +0x50
+    void* m_kModifierName; // +0x50
 };
 
 struct NiInterpolator
@@ -722,7 +722,7 @@ void* NiTimeController_dtor(void*);
 void* NiPSysModifierCtlr_scalar_deleting_dtor(NiPSysModifierCtlr* apArg1, int apArg2)
 {
     apArg1->m0 = NiPSysModifierCtlr_vftable;
-    BSFixedString_dtor(&apArg1->m50, apArg2);
+    BSFixedString_dtor(&apArg1->m_kModifierName, apArg2);
     if (apArg1->m_spInterpolator != 0)
     {
         NiInterpolator* value2 = apArg1->m_spInterpolator;

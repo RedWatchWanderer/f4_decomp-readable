@@ -103,15 +103,15 @@ public:
                           float afDeceleration, float afDistanceToGoal,
                           float afSpeedAtGoal, bool abIdleRequired,
                           bool abShouldApplyMotionCorrection)
-      : pState(&arState), pPathFollowing(&arPathFollowing),
+      : rState(&arState), rPathFollowingInterface(&arPathFollowing),
         fDeceleration(afDeceleration), fDistanceToGoal(afDistanceToGoal),
         fSpeedAtGoal(afSpeedAtGoal), bIdleRequired(abIdleRequired),
-        bShouldApplyMotionCorrection(abShouldApplyMotionCorrection) {}
+        bTweenabilityRequired(abShouldApplyMotionCorrection) {}
   virtual void Filter();
-  const IMovementState *pState;
-  const IMovementQueryPathFollowing *pPathFollowing;
+  const IMovementState *rState;
+  const IMovementQueryPathFollowing *rPathFollowingInterface;
   float fDeceleration, fDistanceToGoal, fSpeedAtGoal;
-  bool bIdleRequired, bShouldApplyMotionCorrection;
+  bool bIdleRequired, bTweenabilityRequired;
 };
 
 class PathStartIdleSelector {
@@ -119,19 +119,19 @@ public:
   PathStartIdleSelector(const IMovementState &arState,
                         const IMovementQueryPathFollowing &arPathFollowing,
                         float afTargetSpeed, float afDistanceToGoal)
-      : pState(&arState), pPathFollowing(&arPathFollowing) {
-    pState->DoGetLocation(StartLocation);
-    pState->DoGetEulerAngles(StartRotation);
+      : rState(&arState), rPathFollowing(&arPathFollowing) {
+    rState->DoGetLocation(Location);
+    rState->DoGetEulerAngles(Orientation);
     fTargetSpeed = afTargetSpeed;
     fDistanceToGoal = afDistanceToGoal;
   }
   bool BuildSelectionData(IdleSelectionMovementData &arRetData);
   bool BuildCorrectionData(const IdleResultMovementData &arResultData,
                            MovementCorrection &arOutCorrection);
-  const IMovementState *pState;
-  const IMovementQueryPathFollowing *pPathFollowing;
-  NiPoint3A StartLocation;
-  NiPoint3A StartRotation;
+  const IMovementState *rState;
+  const IMovementQueryPathFollowing *rPathFollowing;
+  NiPoint3A Location;
+  NiPoint3A Orientation;
   float fTargetSpeed, fDistanceToGoal;
 };
 } // namespace MovementSelectIdleUtils
@@ -339,12 +339,12 @@ struct IdleResultMovementData {
 };
 class NiMatrix3 {
 public:
-  __m128 columns[3];
+  __m128 m_pEntry[3];
   __m128 rotate(__m128 a) const {
     return _mm_add_ps(
-        _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(a, a, 0), columns[0]),
-                   _mm_mul_ps(_mm_shuffle_ps(a, a, 85), columns[1])),
-        _mm_mul_ps(_mm_shuffle_ps(a, a, 170), columns[2]));
+        _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(a, a, 0), m_pEntry[0]),
+                   _mm_mul_ps(_mm_shuffle_ps(a, a, 85), m_pEntry[1])),
+        _mm_mul_ps(_mm_shuffle_ps(a, a, 170), m_pEntry[2]));
   }
 };
 struct IMovementState {
@@ -359,8 +359,8 @@ class MovementCorrection {
 public:
   int eCorrectionType;
   NiPoint3 Parameters[10];
-  float fCorrectionStartTime, fCorrectionEndTime, fStartRotateTime,
-      fEndRotateTime, fTotalTime;
+  float fCorrectionStartTime, fCorrectionEndTime, fCorrectionStartRotateTime,
+      fCorrectionEndRotateTime, fTotalTime;
   void SetupCorrectionFixedDelta(const IdleResultMovementData &,
                                  const NiPoint3 &, const NiPoint3 &);
   MovementCorrection();
@@ -529,28 +529,28 @@ void** MovementSelectIdleUtils_PathEventIdleSelector_ctor(void** reader, Source*
 
 // @f4 0x1424f4650  bspathfinding/MovementSelectIdleUtils.cpp:153
 struct Cls {
-    void* ptr00;
-    void* ptr08;
+    void* rState;
+    void* rPathFollowing;
     uint8_t unk10[0x10];
     uint8_t unk20[0x10];
-    float f30;
-    float f34;
+    float fTargetSpeed;
+    float fDistanceToGoal;
 };
 
 extern "C" Cls* MovementSelectIdleUtils_PathStartIdleSelector_ctor(Cls* self, void* arState, void* arPathFollowing, float afTargetSpeed, float afDistanceToGoal)
 {
-    self->ptr00 = arState;
-    self->ptr08 = arPathFollowing;
+    self->rState = arState;
+    self->rPathFollowing = arPathFollowing;
     void** vt = *reinterpret_cast<void***>(arState);
     typedef void (*Fn18)(void*, void*);
     Fn18 fn18 = reinterpret_cast<Fn18>(vt[3]);
     fn18(arState, &self->unk10);
-    void** vt2 = *reinterpret_cast<void***>(self->ptr00);
+    void** vt2 = *reinterpret_cast<void***>(self->rState);
     typedef void (*Fn20)(void*, void*);
     Fn20 fn20 = reinterpret_cast<Fn20>(vt2[4]);
-    fn20(self->ptr00, &self->unk20);
-    self->f30 = afTargetSpeed;
-    self->f34 = afDistanceToGoal;
+    fn20(self->rState, &self->unk20);
+    self->fTargetSpeed = afTargetSpeed;
+    self->fDistanceToGoal = afDistanceToGoal;
     return self;
 }
 
@@ -677,35 +677,35 @@ void* ISelectIdleFilter::MovementSelectIdleUtils_SelectClosestIdleToPath_scalar_
 namespace ns_BSTObjectArena_Begin_IdleResultMovementData {
 struct Page
 {
-    unsigned char data[0x1c00];
-    Page* next;
+    unsigned char cBuffer[0x1c00];
+    Page* pNext;
 };
 
-class PagedBuffer
+class BSTObjectArena
 {
 public:
     unsigned char* StartPosition() const
     {
-        unsigned char* where = start;
-        if (page && where >= page->data + 0x1c00 && page->next)
-            where = page->next->data;
+        unsigned char* where = pCurrAddPos;
+        if (pCurr && where >= pCurr->cBuffer + 0x1c00 && pCurr->pNext)
+            where = pCurr->pNext->cBuffer;
         return where;
     }
 
     Position BSTObjectArena_Begin_IdleResultMovementData() const;
 
     uint8_t unknown000[0x8];
-    void* owner;
+    void* pHead;
     uint8_t unknown010[0x8];
-    Page* page;
+    Page* pCurr;
     uint8_t unknown020[0x8];
-    unsigned char* start;
-    unsigned char* current;
+    unsigned char* pCurrAddPos;
+    unsigned char* pCurrHeadPos;
 };
 
-Position PagedBuffer::BSTObjectArena_Begin_IdleResultMovementData() const
+Position BSTObjectArena::BSTObjectArena_Begin_IdleResultMovementData() const
 {
-    return current == start ? Position(StartPosition(), 0) : Position(owner ? current : 0, owner);
+    return pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
 }
 }   // namespace ns_BSTObjectArena_Begin_IdleResultMovementData
 
@@ -857,16 +857,16 @@ public:
 // src: PC_PDB_2019 and movement data usage
 struct CurrentMovementData
 {
-    NiPoint3A velocity;
-    NiPoint3A angularVelocity;
+    NiPoint3A MovementSpeed;
+    NiPoint3A RotationSpeed;
 };
 
 struct DesiredMovementData
 {
-    NiPoint3A worldVelocity;
-    NiPoint3A rotationDelta;
-    NiPoint3A localVelocity;
-    NiPoint3A angularVelocity;
+    NiPoint3A Position;
+    NiPoint3A Orientation;
+    NiPoint3A MovementSpeed;
+    NiPoint3A RotationSpeed;
 };
 
 class IMovementSelectIdle
@@ -969,21 +969,21 @@ bool MovementSelectIdleUtils::PathStartIdleSelector::BuildSelectionData(IdleSele
 
     NiPoint3A movRot;
     pMovementState->DoGetMovementRotation(movRot.point);
-    MovementUtils::ComputeDirectionFromEulerAngles(movRot.point, arRetData.CurrentMovement.velocity.point);
+    MovementUtils::ComputeDirectionFromEulerAngles(movRot.point, arRetData.CurrentMovement.MovementSpeed.point);
     const float speed = pMovementState->DoGetMovementSpeed();
-    float* const velocity = arRetData.CurrentMovement.velocity.vector.m128_f32;
+    float* const velocity = arRetData.CurrentMovement.MovementSpeed.vector.m128_f32;
     _mm_store_ps(velocity, _mm_mul_ps(_mm_load_ps(velocity), _mm_set1_ps(speed)));
-    pMovementState->DoGetRotationSpeed(arRetData.CurrentMovement.angularVelocity.point);
+    pMovementState->DoGetRotationSpeed(arRetData.CurrentMovement.RotationSpeed.point);
 
-    arRetData.DesiredMovement.localVelocity.point.x = 0.0f;
-    arRetData.DesiredMovement.localVelocity.point.y = fTargetSpeed;
-    arRetData.DesiredMovement.localVelocity.point.z = 0.0f;
-    arRetData.DesiredMovement.angularVelocity.point.x = NiPoint3_ZERO;
-    arRetData.DesiredMovement.angularVelocity.point.y = NiPoint3_ZERO_y;
-    arRetData.DesiredMovement.angularVelocity.point.z = NiPoint3_ZERO_z;
-    arRetData.DesiredMovement.worldVelocity.point.x = NiPoint3_ZERO;
-    arRetData.DesiredMovement.worldVelocity.point.y = NiPoint3_ZERO_y;
-    arRetData.DesiredMovement.worldVelocity.point.z = NiPoint3_ZERO_z;
+    arRetData.DesiredMovement.MovementSpeed.point.x = 0.0f;
+    arRetData.DesiredMovement.MovementSpeed.point.y = fTargetSpeed;
+    arRetData.DesiredMovement.MovementSpeed.point.z = 0.0f;
+    arRetData.DesiredMovement.RotationSpeed.point.x = NiPoint3_ZERO;
+    arRetData.DesiredMovement.RotationSpeed.point.y = NiPoint3_ZERO_y;
+    arRetData.DesiredMovement.RotationSpeed.point.z = NiPoint3_ZERO_z;
+    arRetData.DesiredMovement.Position.point.x = NiPoint3_ZERO;
+    arRetData.DesiredMovement.Position.point.y = NiPoint3_ZERO_y;
+    arRetData.DesiredMovement.Position.point.z = NiPoint3_ZERO_z;
 
     NiPoint3A tangent;
     NiPoint3A ignorePoint3;
@@ -991,16 +991,16 @@ bool MovementSelectIdleUtils::PathStartIdleSelector::BuildSelectionData(IdleSele
     if (pPath->FindClosestPointOnPath(pathStart, pathParameter, ignorePoint3, tangent))
     {
         float heading = MovementUtils::ComputeHeadingFromVector(tangent.point);
-        arRetData.DesiredMovement.rotationDelta.point.x = 0.0f;
-        arRetData.DesiredMovement.rotationDelta.point.y = 0.0f;
-        arRetData.DesiredMovement.rotationDelta.point.z = heading;
-        arRetData.DesiredMovement.rotationDelta.point.z -= fCurrentHeading;
+        arRetData.DesiredMovement.Orientation.point.x = 0.0f;
+        arRetData.DesiredMovement.Orientation.point.y = 0.0f;
+        arRetData.DesiredMovement.Orientation.point.z = heading;
+        arRetData.DesiredMovement.Orientation.point.z -= fCurrentHeading;
     }
     else
     {
-        arRetData.DesiredMovement.rotationDelta.point.x = NiPoint3_ZERO;
-        arRetData.DesiredMovement.rotationDelta.point.y = NiPoint3_ZERO_y;
-        arRetData.DesiredMovement.rotationDelta.point.z = NiPoint3_ZERO_z;
+        arRetData.DesiredMovement.Orientation.point.x = NiPoint3_ZERO;
+        arRetData.DesiredMovement.Orientation.point.y = NiPoint3_ZERO_y;
+        arRetData.DesiredMovement.Orientation.point.z = NiPoint3_ZERO_z;
     }
     return true;
 }
@@ -1050,51 +1050,51 @@ bool ISelectIdleFilter_QTweenabilityRequired(const ISelectIdleFilter*)
 // @f4 0x1424f5e40  bspathfinding/MovementSelectIdleUtils.cpp:362
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t rState;
+    uint64_t rPathFollowingInterface;
     uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
-    uint8_t unk25;
+    uint32_t fSpeedAtGoal;
+    uint8_t bIdleRequired;
+    uint8_t bTweenabilityRequired;
 };
 
 unsigned int MovementSelectIdleUtils_SelectClosestIdleToPath_QTweenabilityRequired(UnkObject* self) {
-    return self->unk25;
+    return self->bTweenabilityRequired;
 }
 
 // @f4 0x1424f5e50  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_begin_IdleResultMovementData {
 struct Page
 {
-    unsigned char data[0x1c00];
-    Page* next;
+    unsigned char cBuffer[0x1c00];
+    Page* pNext;
 };
 
-class PagedBuffer
+class BSTObjectArena
 {
 public:
     unsigned char* StartPosition() const
     {
-        unsigned char* where = start;
-        if (page && where >= page->data + 0x1c00 && page->next)
-            where = page->next->data;
+        unsigned char* where = pCurrAddPos;
+        if (pCurr && where >= pCurr->cBuffer + 0x1c00 && pCurr->pNext)
+            where = pCurr->pNext->cBuffer;
         return where;
     }
 
     Position BSTObjectArena_begin_IdleResultMovementData() const;
 
     uint8_t unknown000[0x8];
-    void* owner;
+    void* pHead;
     uint8_t unknown010[0x8];
-    Page* page;
+    Page* pCurr;
     uint8_t unknown020[0x8];
-    unsigned char* start;
-    unsigned char* current;
+    unsigned char* pCurrAddPos;
+    unsigned char* pCurrHeadPos;
 };
 
-Position PagedBuffer::BSTObjectArena_begin_IdleResultMovementData() const
+Position BSTObjectArena::BSTObjectArena_begin_IdleResultMovementData() const
 {
-    return current == start ? Position(StartPosition(), 0) : Position(owner ? current : 0, owner);
+    return pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
 }
 }   // namespace ns_BSTObjectArena_begin_IdleResultMovementData
 

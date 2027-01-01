@@ -15,8 +15,8 @@ public:
     HullVertex *m_prev;
     hkVector4f m_source;
     int m_x[3];
-    int m_id;
-    int m_userData;
+    int m_scratch;
+    int m_refs;
     int m_index;
   };
   struct HullTriangle {
@@ -42,15 +42,15 @@ public:
     void *vtable;
     int referenceInfo[2];
     struct VertexList {
-      void *allocator;
-      HullVertex *first;
-      int count;
-    } vertices;
+      void *m_allocator;
+      HullVertex *m_used;
+      int m_numUsed;
+    } m_vertices;
     struct TriangleList {
-      void *allocator;
-      HullTriangle *first;
-      int count;
-    } triangles;
+      void *m_allocator;
+      HullTriangle *m_used;
+      int m_numUsed;
+    } m_triangles;
   } m_mesh;
   hkArray<HullVertex> m_pendings;
   hkArray<hkVector4f> m_planes;
@@ -80,10 +80,10 @@ void hkgpConvexHullImpl::generatePlanesPerVertex(hkArray<int>& startPlaneOffsetO
       __debugbreak();
   }
 
-  const int numVertices = m_mesh.vertices.count;
+  const int numVertices = m_mesh.m_vertices.m_numUsed;
   hkArray<hkArray<int> > planesPerVertex;
   planesPerVertex.setSize(numVertices);
-  for (const HullTriangle* triangle = m_mesh.triangles.first; triangle; triangle = triangle->m_next) {
+  for (const HullTriangle* triangle = m_mesh.m_triangles.m_used; triangle; triangle = triangle->m_next) {
     const int plane = triangle->m_plane.m_index;
     for (int i = 0; i < 3; ++i) {
       hkArray<int>& planes = planesPerVertex[triangle->m_vertices[i]->m_index];

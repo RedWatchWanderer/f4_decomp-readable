@@ -46,7 +46,7 @@ struct BSScaleformManager {
     BSScaleformRenderer* pRenderer;           // 0x18
     void* spTextManager;       // 0x20
     void* spImageLoader;       // 0x28
-    char* pValidNameChars;     // 0x30
+    char* ValidNameChars_pString;     // 0x30
 };
 
 // BSScaleformManager::~BSScaleformManager  // src: PDB 1.10.155
@@ -94,12 +94,12 @@ void BSScaleformManager_dtor(BSScaleformManager* self)
         BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged = 0;
     }
 
-    char* pString = self->pValidNameChars;
+    char* pString = self->ValidNameChars_pString;
     if (pString != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pString, false);
-        self->pValidNameChars = nullptr;
+        self->ValidNameChars_pString = nullptr;
     }
 
     void* pImageLoader2 = self->spImageLoader;
@@ -119,7 +119,7 @@ namespace ns_BSScaleformManager_GetTextManager {
 struct DrawTextManager
 {
     uint64_t unk00;
-    int32_t  refCount; // 0x08
+    int32_t  RefCount; // 0x08
 };
 
 void Scaleform_RefCountNTSImpl_Release(DrawTextManager* object); // releases a reference
@@ -137,7 +137,7 @@ struct BSScaleformManager
 void BSScaleformManager::BSScaleformManager_GetTextManager(DrawTextManager** aspTextManager) const
 {
     if (spTextManager)
-        ++spTextManager->refCount;
+        ++spTextManager->RefCount;
     if (*aspTextManager)
         Scaleform_RefCountNTSImpl_Release(*aspTextManager);
     *aspTextManager = spTextManager;
@@ -265,7 +265,7 @@ void Scaleform_GFx_Resource_Release(Scaleform::GFx::MovieDef* movie);
 
 struct BSScaleformManager {
     char pad[0x10];
-    Scaleform::GFx::Loader* loader;     // 0x10
+    Scaleform::GFx::Loader* pLoader;     // 0x10
 
     bool BSScaleformManager_LoadMovieDef(Scaleform::GFx::MovieDef** out, const char* path);
 };
@@ -273,7 +273,7 @@ struct BSScaleformManager {
 bool BSScaleformManager::BSScaleformManager_LoadMovieDef(Scaleform::GFx::MovieDef** aspMovieDef, const char* apMovieName)
 {
     if (apMovieName && *apMovieName) {
-        Scaleform::GFx::MovieDef* movie = loader->CreateMovie(apMovieName, 0x82, 0);
+        Scaleform::GFx::MovieDef* movie = pLoader->CreateMovie(apMovieName, 0x82, 0);
         if (movie) {
             Scaleform_GFx_Resource_AddRef(movie);
             if (*aspMovieDef)
@@ -353,7 +353,7 @@ class BSScaleformManager
 public:
 	bool IsNameValidUTF8(const char* astrName);
 	uint8_t unk00[0x30];
-	const char* pValidNameChars;  // 30
+	const char* ValidNameChars_pString;  // 30
 };
 
 // src: PC_PDB_2019 0x142111b60
@@ -366,7 +366,7 @@ bool BSScaleformManager::IsNameValidUTF8(const char* astrName)
 		if (!c)
 			break;
 		binString = false;
-		const char* pvalidChar = pValidNameChars ? pValidNameChars : "";
+		const char* pvalidChar = ValidNameChars_pString ? ValidNameChars_pString : "";
 		unsigned long v = Scaleform::UTF8Util::DecodeNextChar(&pvalidChar);
 		while (!binString && v) {
 			if (c == v)
@@ -382,17 +382,17 @@ bool BSScaleformManager::IsNameValidUTF8(const char* astrName)
 // @f4 0x142111d30  bssystem/BSStreamParser.inl:22
 namespace ns_BSStreamParser_char_ctor {
 // src: reasoned
-struct StreamInfo {
-    unsigned long long a;
-    unsigned long long size;
-    unsigned long long c, d, e, f;
+struct NiBinaryStream_BufferInfo {
+    unsigned long long pvBuffer;
+    unsigned long long uiTotalSize;
+    unsigned long long uiBufferAllocSize, uiBufferReadSize, uiBufferPos, uiStreamPos;
 };
 
 // src: reasoned
 class IStream {
 public:
     virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); virtual void Read();
-    virtual void GetBufferInfo(StreamInfo* info);  // slot 4, 0x20
+    virtual void GetBufferInfo(NiBinaryStream_BufferInfo* info);  // slot 4, 0x20
 };
 
 // src: reasoned
@@ -419,9 +419,9 @@ BSStreamParser<T>::BSStreamParser(BSStreamParserData* apParserData)
     pReadBufferA[0] = 0;
     IStream* s = pData->GetStream();
     if (s) {
-        StreamInfo info = {0, 0, 0, 0, 0, 0};
+        NiBinaryStream_BufferInfo info = {0, 0, 0, 0, 0, 0};
         s->GetBufferInfo(&info);
-        StreamSizeInBytes = info.size;
+        StreamSizeInBytes = info.uiTotalSize;
     }
 }
 
@@ -546,7 +546,7 @@ struct BSScaleformAllocatorPaged {
     const void* vtable;
     uint8_t pad08[8];
     const void* sysMemMapperVtable;
-    void* mapper;
+    void* pAllocator;
 
     BSScaleformAllocatorPaged();
 };
@@ -573,9 +573,9 @@ BSScaleformAllocatorPaged::BSScaleformAllocatorPaged()
 
     void* block = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x358u, 0u, false);
     if (block) {
-        mapper = Scaleform_SysAllocMapper_ctor(block, (uint8_t*)this + 0x10, 0x8000000u, 0x10000u, true);
+        pAllocator = Scaleform_SysAllocMapper_ctor(block, (uint8_t*)this + 0x10, 0x8000000u, 0x10000u, true);
     } else {
-        mapper = nullptr;
+        pAllocator = nullptr;
     }
 }
 }   // namespace ns_BSScaleformAllocatorPaged_ctor
@@ -652,18 +652,18 @@ void BSTScatterTableDefaultKVStorage_BSFixedStringWCS_BSFixedStringWCS_dtor(Obje
 // @f4 0x142112470  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_BSFixedStringWCS {
 
-struct Object
+struct BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS
 {
 	char pad00[0x8];
-	BSFixedStringWCS k8;
-	unsigned __int64 u10;
+	BSFixedStringWCS Value;
+	unsigned __int64 pNext;
 };
 void BSFixedStringWCS_dtor(void* apThis);
 
-void BSTScatterTableEntry_dtor_BSFixedStringWCS(Object* apThis)
+void BSTScatterTableEntry_dtor_BSFixedStringWCS(BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS* apThis)
 {
-	apThis->u10 = 0;
-	BSFixedStringWCS_dtor(&apThis->k8);
+	apThis->pNext = 0;
+	BSFixedStringWCS_dtor(&apThis->Value);
 	BSFixedStringWCS_dtor(apThis);
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_BSFixedStringWCS
@@ -704,18 +704,18 @@ struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
 
 // An owning pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_BSScaleformImageLoader {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_BSScaleformImageLoader_operator_assign_BSScaleformManager(Object* other);
+    Scaleform_Ptr_BSScaleformImageLoader* Scaleform_Ptr_BSScaleformImageLoader_operator_assign_BSScaleformManager(Object* other);
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_BSScaleformImageLoader_operator_assign_BSScaleformManager(Object* src)
+Scaleform_Ptr_BSScaleformImageLoader* Scaleform_Ptr_BSScaleformImageLoader::Scaleform_Ptr_BSScaleformImageLoader_operator_assign_BSScaleformManager(Object* src)
 {
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = src;
+    if (pObject)
+        Scaleform_RefCountImpl_Release(pObject);
+    pObject = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_BSScaleformImageLoader_operator_assign_BSScaleformManager
@@ -726,20 +726,20 @@ struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 void Scaleform_RefCountImpl_Release(Object* object);
 // A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_BSScaleformImageLoader {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_BSScaleformImageLoader_operator_assign_BSScaleformManager_2(Object* other);
+    Scaleform_Ptr_BSScaleformImageLoader* Scaleform_Ptr_BSScaleformImageLoader_operator_assign_BSScaleformManager_2(Object* other);
 };
 
 // Takes a reference to the new object and drops the old one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_BSScaleformImageLoader_operator_assign_BSScaleformManager_2(Object* psrc)
+Scaleform_Ptr_BSScaleformImageLoader* Scaleform_Ptr_BSScaleformImageLoader::Scaleform_Ptr_BSScaleformImageLoader_operator_assign_BSScaleformManager_2(Object* psrc)
 {
     if (psrc)
         Scaleform_RefCountImpl_AddRef(psrc);
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = psrc;
+    if (pObject)
+        Scaleform_RefCountImpl_Release(pObject);
+    pObject = psrc;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_BSScaleformImageLoader_operator_assign_BSScaleformManager_2
@@ -750,18 +750,18 @@ struct Object;
 void Scaleform_RefCountNTSImpl_Release(Object* object);
 
 // An owning pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_GFx_DrawTextManager {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assign_BSScaleformManager(Object* other);
+    Scaleform_Ptr_Scaleform_GFx_DrawTextManager* Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assign_BSScaleformManager(Object* other);
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assign_BSScaleformManager(Object* src)
+Scaleform_Ptr_Scaleform_GFx_DrawTextManager* Scaleform_Ptr_Scaleform_GFx_DrawTextManager::Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assign_BSScaleformManager(Object* src)
 {
-    if (object)
-        Scaleform_RefCountNTSImpl_Release(object);
-    object = src;
+    if (pObject)
+        Scaleform_RefCountNTSImpl_Release(pObject);
+    pObject = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assign_BSScaleformManager
@@ -789,23 +789,23 @@ extern "C" RefCounted* Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assi
 // @f4 0x142112790  Scaleform/src/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assign_BSScaleformManager_3 {
 
-struct Holder
+struct Scaleform_Ptr_Scaleform_GFx_DrawTextManager
 {
-    RefCounted* object;
+    RefCounted* pObject;
 };
 
 void Scaleform_RefCountNTSImpl_Release(RefCounted* object);
 
-Holder* Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assign_BSScaleformManager_3(Holder* holder, RefCounted* psrc)
+Scaleform_Ptr_Scaleform_GFx_DrawTextManager* Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assign_BSScaleformManager_3(Scaleform_Ptr_Scaleform_GFx_DrawTextManager* holder, RefCounted* psrc)
 {
     if (psrc != NULL)
         ++psrc->refCount;
 
-    RefCounted* previous = holder->object;
+    RefCounted* previous = holder->pObject;
     if (previous != NULL)
         Scaleform_RefCountNTSImpl_Release(previous);
 
-    holder->object = psrc;
+    holder->pObject = psrc;
     return holder;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_DrawTextManager_operator_assign_BSScaleformManager_3
@@ -816,18 +816,18 @@ struct Object;
 void Scaleform_GFx_Movie_Release(Object* object);
 
 // An owning pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_GFx_Movie {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_BSScaleformManager(Object* other);
+    Scaleform_Ptr_Scaleform_GFx_Movie* Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_BSScaleformManager(Object* other);
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_BSScaleformManager(Object* src)
+Scaleform_Ptr_Scaleform_GFx_Movie* Scaleform_Ptr_Scaleform_GFx_Movie::Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_BSScaleformManager(Object* src)
 {
-    if (object)
-        Scaleform_GFx_Movie_Release(object);
-    object = src;
+    if (pObject)
+        Scaleform_GFx_Movie_Release(pObject);
+    pObject = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_Movie_operator_assign_BSScaleformManager
@@ -854,18 +854,18 @@ struct Object;
 void Scaleform_GFx_Resource_Release(Object* object);
 
 // An owning pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_GFx_MovieDef {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_GFx_MovieDef_operator_assign_BSScaleformManager(Object* other);
+    Scaleform_Ptr_Scaleform_GFx_MovieDef* Scaleform_Ptr_Scaleform_GFx_MovieDef_operator_assign_BSScaleformManager(Object* other);
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_GFx_MovieDef_operator_assign_BSScaleformManager(Object* src)
+Scaleform_Ptr_Scaleform_GFx_MovieDef* Scaleform_Ptr_Scaleform_GFx_MovieDef::Scaleform_Ptr_Scaleform_GFx_MovieDef_operator_assign_BSScaleformManager(Object* src)
 {
-    if (object)
-        Scaleform_GFx_Resource_Release(object);
-    object = src;
+    if (pObject)
+        Scaleform_GFx_Resource_Release(pObject);
+    pObject = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDef_operator_assign_BSScaleformManager
@@ -928,18 +928,18 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
 
-struct Object
+struct BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS
 {
 	char pad00[0x8];
-	BSFixedStringWCS k8;
-	unsigned __int64 u10;
+	BSFixedStringWCS Value;
+	unsigned __int64 pNext;
 };
 void BSFixedStringWCS_dtor(void* apThis);
 
-Object* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringWCS(Object* apThis, unsigned int auiFlags)
+BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringWCS(BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS* apThis, unsigned int auiFlags)
 {
-	apThis->u10 = 0;
-	BSFixedStringWCS_dtor(&apThis->k8);
+	apThis->pNext = 0;
+	BSFixedStringWCS_dtor(&apThis->Value);
 	BSFixedStringWCS_dtor(apThis);
 	if (auiFlags & 1)
 	{
@@ -1444,21 +1444,21 @@ void BSScaleformAllocatorPaged::Alloc()
 
 // @f4 0x142112f00  bssystem/BSStreamParser.h:53
 namespace ns_BSStreamParser_char_BeginParse {
-struct Object;
+struct BSStreamParser_char;
 
-struct Object
+struct BSStreamParser_char
 {
     uint8_t pad0[0x100];
-    void* m100; // +0x100
-    BSStreamParserData* m108; // +0x108
+    void* pReadPosition; // +0x100
+    BSStreamParserData* pData; // +0x108
 };
 
 
 
-void BSStreamParser_char_BeginParse(Object* apArg1)
+void BSStreamParser_char_BeginParse(BSStreamParser_char* apArg1)
 {
-    apArg1->m100 = apArg1;
-    apArg1->m108->Begin();
+    apArg1->pReadPosition = apArg1;
+    apArg1->pData->Begin();
 }
 }   // namespace ns_BSStreamParser_char_BeginParse
 
@@ -1515,23 +1515,23 @@ bool BSStreamParser_char_BufferStream(Owner* owner)
 // @f4 0x142113000  Scaleform/src/gfx/gfx_player.h:292
 namespace ns_Scaleform_GFx_MovieDef_CreateInstance {
 
-struct Object2 {
-    uint32_t unk00;
+struct Scaleform_GFx_MemoryParams {
+    uint32_t Desc_Flags;
     uint32_t unk04;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;
-    float unk40;
-    uint32_t unk44;
-    uint32_t unk48;
-    uint32_t unk4c;
-    uint32_t unk50;
-    uint32_t unk54;
-    uint32_t unk58;
+    uint64_t Desc_MinAlign;
+    uint64_t Desc_Granularity;
+    uint64_t Desc_Reserve;
+    uint64_t Desc_Threshold;
+    uint64_t Desc_Limit;
+    uint64_t Desc_HeapId;
+    void* Desc_Arena;
+    float HeapLimitMultiplier;
+    uint32_t MaxCollectionRoots;
+    uint32_t FramesBetweenCollections;
+    uint32_t InitialDynamicLimit;
+    uint32_t RunsToUpgradeGen;
+    uint32_t RunsToCollectYoung;
+    uint32_t RunsToCollectOld;
 };
 
 struct MovieDef {
@@ -1559,27 +1559,27 @@ struct MovieDef {
     virtual void GetExporterInfo() = 0;
     virtual void CreateMemoryContext() = 0;
     virtual void unkb8() = 0;
-    virtual void unkc0(Object2& config, uint8_t flag, void* arg4, void* arg5) = 0;
+    virtual void unkc0(Scaleform_GFx_MemoryParams& config, uint8_t flag, void* arg4, void* arg5) = 0;
 };
 
 void Scaleform_GFx_MovieDef_CreateInstance(MovieDef* __restrict self, bool initFirstFrame, void* memoryArena, void* actionControl, void* queue)
 {
-    Object2 memParams;
-    memParams.unk00 = 0;
-    memParams.unk28 = 0;
-    memParams.unk30 = 0;
-    memParams.unk08 = 0x10;
-    memParams.unk10 = 0x2000;
-    memParams.unk18 = 0x2000;
-    memParams.unk20 = (uint64_t)-1;
-    memParams.unk40 = 0.25f;
-    memParams.unk38 = memoryArena;
-    memParams.unk44 = 0xffffffff;
-    memParams.unk48 = 0xffffffff;
-    memParams.unk4c = 0xffffffff;
-    memParams.unk50 = 0xffffffff;
-    memParams.unk54 = 0xffffffff;
-    memParams.unk58 = 0xffffffff;
+    Scaleform_GFx_MemoryParams memParams;
+    memParams.Desc_Flags = 0;
+    memParams.Desc_Limit = 0;
+    memParams.Desc_HeapId = 0;
+    memParams.Desc_MinAlign = 0x10;
+    memParams.Desc_Granularity = 0x2000;
+    memParams.Desc_Reserve = 0x2000;
+    memParams.Desc_Threshold = (uint64_t)-1;
+    memParams.HeapLimitMultiplier = 0.25f;
+    memParams.Desc_Arena = memoryArena;
+    memParams.MaxCollectionRoots = 0xffffffff;
+    memParams.FramesBetweenCollections = 0xffffffff;
+    memParams.InitialDynamicLimit = 0xffffffff;
+    memParams.RunsToUpgradeGen = 0xffffffff;
+    memParams.RunsToCollectYoung = 0xffffffff;
+    memParams.RunsToCollectOld = 0xffffffff;
     self->unkc0(memParams, initFirstFrame, actionControl, queue);
 }
 }   // namespace ns_Scaleform_GFx_MovieDef_CreateInstance
@@ -1603,21 +1603,21 @@ void BSTScatterTableHeapAllocator_Deallocate_BSFixedStringWCS(void* apArg1, void
 
 // @f4 0x1421130e0  bscore/BSTScatterTable.h:211
 namespace ns_BSTScatterTableKernel_DestructEntry_BSFixedStringWCS {
-struct Object;
+struct BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS;
 
-struct Object
+struct BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
-    void* m10; // +0x10
+    void* pNext; // +0x10
 };
 
 void BSFixedStringWCS_dtor(void*);
 
-void BSTScatterTableKernel_DestructEntry_BSFixedStringWCS(Object* apEntry)
+void BSTScatterTableKernel_DestructEntry_BSFixedStringWCS(BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS* apEntry)
 {
-    apEntry->m10 = 0;
+    apEntry->pNext = 0;
     BSFixedStringWCS_dtor(&apEntry->m8);
     BSFixedStringWCS_dtor(apEntry);
 }
@@ -1625,21 +1625,21 @@ void BSTScatterTableKernel_DestructEntry_BSFixedStringWCS(Object* apEntry)
 
 // @f4 0x142113110  bssystem/BSStreamParser.h:54
 namespace ns_BSStreamParser_char_EndParse {
-struct Object;
+struct BSStreamParser_char;
 
-struct Object
+struct BSStreamParser_char
 {
     uint8_t pad0[0x100];
-    void* m100; // +0x100
-    BSStreamParserData* m108; // +0x108
+    void* pReadPosition; // +0x100
+    BSStreamParserData* pData; // +0x108
 };
 
 
 
-void BSStreamParser_char_EndParse(Object* apArg1)
+void BSStreamParser_char_EndParse(BSStreamParser_char* apArg1)
 {
-    apArg1->m108->End();
-    apArg1->m100 = 0;
+    apArg1->pData->End();
+    apArg1->pReadPosition = 0;
 }
 }   // namespace ns_BSStreamParser_char_EndParse
 
@@ -1711,7 +1711,7 @@ unsigned int BSStreamParser<char>::GetDelimiterBit(unsigned int auiCharValue)
 // @f4 0x1421131a0  Scaleform/src/gfx/GFx_FontLib.h:114
 namespace ns_Scaleform_GFx_StateBag_GetFontLib {
 struct StateBag;
-struct Object2;
+struct Scaleform_Ptr_Scaleform_GFx_FontLib;
 
 struct StateBag
 {
@@ -1721,15 +1721,15 @@ struct StateBag
     virtual void* GetStateAddRef(int);
 };
 
-struct Object2
+struct Scaleform_Ptr_Scaleform_GFx_FontLib
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 
-void* Scaleform_GFx_StateBag_GetFontLib(StateBag* apArg1, Object2* apArg2)
+void* Scaleform_GFx_StateBag_GetFontLib(StateBag* apArg1, Scaleform_Ptr_Scaleform_GFx_FontLib* apArg2)
 {
-    apArg2->m0 = apArg1->GetStateAddRef(0x14);
+    apArg2->pObject = apArg1->GetStateAddRef(0x14);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_StateBag_GetFontLib
@@ -1737,7 +1737,7 @@ void* Scaleform_GFx_StateBag_GetFontLib(StateBag* apArg1, Object2* apArg2)
 // @f4 0x1421131c0  Scaleform/src/gfx/GFx_Loader.h:1393
 namespace ns_Scaleform_GFx_StateBag_GetFontMap {
 struct StateBag;
-struct Object2;
+struct Scaleform_Ptr_Scaleform_GFx_FontMap;
 
 struct StateBag
 {
@@ -1747,15 +1747,15 @@ struct StateBag
     virtual void* GetStateAddRef(int);
 };
 
-struct Object2
+struct Scaleform_Ptr_Scaleform_GFx_FontMap
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 
-void* Scaleform_GFx_StateBag_GetFontMap(StateBag* apArg1, Object2* apArg2)
+void* Scaleform_GFx_StateBag_GetFontMap(StateBag* apArg1, Scaleform_Ptr_Scaleform_GFx_FontMap* apArg2)
 {
-    apArg2->m0 = apArg1->GetStateAddRef(0x17);
+    apArg2->pObject = apArg1->GetStateAddRef(0x17);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_StateBag_GetFontMap
@@ -2190,11 +2190,11 @@ struct SFRendererInitializedEvent;
 template <typename T>
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> sinks;
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pendingAdd;
-    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pendingRemove;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pSinksA;
+    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pPendingRegistersA;
+    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void RegisterSink(BSTEventSink<T>* sink);
 };
@@ -2204,21 +2204,21 @@ void BSTEventSource<SFRendererInitializedEvent>::RegisterSink(BSTEventSink<SFRen
     if (!pSink) {
         return;
     }
-    lock.Lock();
-    if (notifying > 0) {
-        if (pendingAdd.Find(pSink) == 0xFFFFFFFFu) {
-            pendingAdd.Add(pSink);
+    mLock.Lock();
+    if (cNotifying > 0) {
+        if (pPendingRegistersA.Find(pSink) == 0xFFFFFFFFu) {
+            pPendingRegistersA.Add(pSink);
         }
     } else {
-        if (sinks.Find(pSink) == 0xFFFFFFFFu) {
-            sinks.Add(pSink);
+        if (pSinksA.Find(pSink) == 0xFFFFFFFFu) {
+            pSinksA.Add(pSink);
         }
     }
-    uint32_t remIdx = pendingRemove.Find(pSink);
+    uint32_t remIdx = pPendingUnregistersA.Find(pSink);
     if (remIdx != 0xFFFFFFFFu) {
-        pendingRemove.Remove(remIdx, 1);
+        pPendingUnregistersA.Remove(remIdx, 1);
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_SFRendererInitializedEvent_RegisterSink
 
@@ -2422,27 +2422,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_SFRendererInitializedEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_RemoveFast_SFRendererInitializedEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_SFRendererInitializedEvent_UnregisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_SFRendererInitializedEvent_UnregisterSink(BSTEventSource_SFRendererInitializedEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2461,10 +2461,10 @@ void BSTEventSource_SFRendererInitializedEvent_UnregisterSink(EventSinkLists* so
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_SFRendererInitializedEvent(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingRegistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_SFRendererInitializedEvent_UnregisterSink
 

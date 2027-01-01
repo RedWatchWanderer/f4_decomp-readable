@@ -34,12 +34,12 @@ public:
 
 class NiSegment {
 public:
-    NiPoint3 origin;
-    NiPoint3 direction;
+    NiPoint3 m_kOrigin;
+    NiPoint3 m_kDirection;
 
     bool operator==(const NiSegment& rhs) const
     {
-        return origin == rhs.origin && direction == rhs.direction;
+        return m_kOrigin == rhs.m_kOrigin && m_kDirection == rhs.m_kDirection;
     }
     bool operator!=(const NiSegment& rhs) const;
 };

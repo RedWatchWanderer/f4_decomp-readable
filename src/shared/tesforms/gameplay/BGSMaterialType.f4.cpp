@@ -128,7 +128,7 @@ public:
     BSFixedString(const char* string);
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 void BSFixedString_operator_assign_2(BSFixedString* destination, const BSFixedString& source);

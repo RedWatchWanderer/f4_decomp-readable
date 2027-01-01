@@ -809,76 +809,76 @@ template bool Alg::QuickSortSlicedSafe<
 // @f4 0x14217d760  Scaleform/gfx/as3/obj/as3_obj_date.cpp:251
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_AS3toDateString {
 struct Date;
-struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
+struct Scaleform_GFx_AS3_Traits;
+struct Scaleform_GFx_AS3_VM;
+struct Scaleform_GFx_AS3_StringManager;
+struct Scaleform_GFx_ASStringNode;
 struct ASString;
 struct ASStringNode;
 
 struct Date
 {
     uint8_t pad0[0x28];
-    Object2* m28;
+    Scaleform_GFx_AS3_Traits* pTraits;
     uint8_t pad30[0x18];
-    double m48;
+    double TimeValue;
     void AS3toDateString(ASString* apArg2);
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_Traits
 {
     uint8_t pad0[0x80];
-    Object3* m80;
+    Scaleform_GFx_AS3_VM* pVM;
 };
 
-struct Object3
+struct Scaleform_GFx_AS3_VM
 {
     uint8_t pad0[0x10];
-    Object4* m10;
+    Scaleform_GFx_AS3_StringManager* StringManagerRef;
 };
 
-struct Object4
+struct Scaleform_GFx_AS3_StringManager
 {
     uint8_t pad0[0x208];
-    void* m208;
+    void* pStringManager;
 };
 
-struct Object5
+struct Scaleform_GFx_ASStringNode
 {
     uint8_t pad0[0x18];
-    int m18;
+    int RefCount;
 };
 
 struct ASString
 {
-    ASStringNode* m0;
+    ASStringNode* pNode;
 };
 
 struct ASStringNode
 {
     uint8_t pad0[0x18];
-    int m18;
+    int RefCount;
 };
 
 extern "C" int Scaleform_GFx_AS3_Instances_fl_Date_GetLocalTZA(void*, void*);
 extern "C" void* Scaleform_GFx_AS3_Instances_fl_Date_formatDateTimeString(void*, uint64_t, double, int, bool, bool, bool);
-extern "C" Object5* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(void*, void*, void*);
+extern "C" Scaleform_GFx_ASStringNode* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(void*, void*, void*);
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 
 void Date::AS3toDateString(ASString* result)
 {
     char out[128];
     int localTZA = Scaleform_GFx_AS3_Instances_fl_Date_GetLocalTZA(this, result);
-    uint64_t len = (uint64_t)(Scaleform_GFx_AS3_Instances_fl_Date_formatDateTimeString(out, 0x80, m48, localTZA, true, false, false));
-    Object5* node = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(m28->m80->m10->m208, out, (void*)len);
-    node->m18 += 2;
-    ASStringNode* oldNode = result->m0;
-    if (--oldNode->m18 == 0)
+    uint64_t len = (uint64_t)(Scaleform_GFx_AS3_Instances_fl_Date_formatDateTimeString(out, 0x80, TimeValue, localTZA, true, false, false));
+    Scaleform_GFx_ASStringNode* node = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(pTraits->pVM->StringManagerRef->pStringManager, out, (void*)len);
+    node->RefCount += 2;
+    ASStringNode* oldNode = result->pNode;
+    if (--oldNode->RefCount == 0)
     {
         Scaleform_GFx_ASStringNode_ReleaseNode(oldNode);
     }
-    result->m0 = (ASStringNode*)node;
-    if (--node->m18 == 0)
+    result->pNode = (ASStringNode*)node;
+    if (--node->RefCount == 0)
     {
         Scaleform_GFx_ASStringNode_ReleaseNode(node);
     }
@@ -894,25 +894,25 @@ namespace Scaleform { namespace GFx {
 struct ASStringNode
 {
     char pad00[0x18];
-    int32_t refCount;                   // 0x18
+    int32_t RefCount;                   // 0x18
     void ReleaseNode() throw();
 };
 
 class ASString
 {
 public:
-    explicit ASString(ASStringNode* node) throw() : pNode(node) { ++pNode->refCount; }
+    explicit ASString(ASStringNode* node) throw() : pNode(node) { ++pNode->RefCount; }
     ~ASString() throw()
     {
-        if (--pNode->refCount == 0)
+        if (--pNode->RefCount == 0)
             pNode->ReleaseNode();
     }
     ASString& operator=(const ASString& other) throw()
     {
         ASStringNode* node = other.pNode;
-        ++node->refCount;
+        ++node->RefCount;
         ASStringNode* old = pNode;
-        if (--old->refCount == 0)
+        if (--old->RefCount == 0)
             old->ReleaseNode();
         pNode = node;
         return *this;
@@ -1054,7 +1054,7 @@ struct Value
 {
     unsigned long Flags;
     char flagsPad[4];
-    char bonus[8];
+    char Bonus[8];
     unsigned int VUInt;
     char valueRest[0x14];
 };
@@ -1091,10 +1091,10 @@ void Scaleform_Formatter_dtor(Scaleform::LongFormatter* formatter);
 }
 
 // A single slot reused as an Error and as the string handed to Assign.
-struct ErrorOrString
+struct Scaleform_GFx_AS3_VM_Error
 {
     void* id;
-    Scaleform::ASStringNode* message;
+    Scaleform::ASStringNode* Message;
 };
 
 // Scaleform::GFx::AS3::InstanceTraits::fl::int_::AS3toString in the 2019 PC symbols; placeholder name kept (rename did not check: static int_::AS3toString: does not build  Z:\tmp\tmp1m091t94\candidate.cpp(119) : error C2159: mor)
@@ -1107,7 +1107,7 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_int_AS3toString(const void* 
 {
     Scaleform::GFx::AS3::CheckResult check;
     unsigned int radix;
-    ErrorOrString errorOrString;
+    Scaleform_GFx_AS3_VM_Error errorOrString;
     Scaleform::StringDataPtr r;
 
     auto t1 = _this.Flags;
@@ -1117,7 +1117,7 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_int_AS3toString(const void* 
     {
         void* error = Scaleform_GFx_AS3_VM_Error_ctor(&errorOrString, ::Scaleform::GFx::AS3::VM_ErrorID::eInvokeOnIncompatibleObjectError, vm);
         Scaleform_GFx_AS3_VM_ThrowTypeError(vm, error);
-        Scaleform::ASStringNode* node = errorOrString.message;
+        Scaleform::ASStringNode* node = errorOrString.Message;
         if (--node->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(node);
         return;
@@ -1132,7 +1132,7 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_int_AS3toString(const void* 
         if ((radix - 2) > 0xE)
         {
             Scaleform_GFx_AS3_VM_ThrowRangeError(vm, (Scaleform_GFx_AS3_VM_Error_ctor(&errorOrString, ::Scaleform::GFx::AS3::VM_ErrorID::eInvalidRadixError, vm)));
-            Scaleform::ASStringNode* node = errorOrString.message;
+            Scaleform::ASStringNode* node = errorOrString.Message;
             if (--node->RefCount == 0)
                 Scaleform_GFx_ASStringNode_ReleaseNode(node);
             return;
@@ -1234,7 +1234,7 @@ struct Value
 {
     unsigned long Flags;
     char flagsPad[4];
-    char bonus[8];
+    char Bonus[8];
     unsigned int VUInt;
     char valueRest[0x14];
 };
@@ -1271,10 +1271,10 @@ void Scaleform_Formatter_dtor(Scaleform::LongFormatter* formatter);
 }
 
 // A single slot reused as an Error and as the string handed to Assign.
-struct ErrorOrString
+struct Scaleform_GFx_AS3_VM_Error
 {
     void* id;
-    Scaleform::ASStringNode* message;
+    Scaleform::ASStringNode* Message;
 };
 
 extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_uint_AS3toString(const void* ti,
@@ -1286,7 +1286,7 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_uint_AS3toString(const void*
 {
     Scaleform::GFx::AS3::CheckResult check;
     unsigned int radix;
-    ErrorOrString errorOrString;
+    Scaleform_GFx_AS3_VM_Error errorOrString;
     Scaleform::StringDataPtr r;
 
     unsigned int kind = _this.Flags & 0x1F;
@@ -1295,7 +1295,7 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_uint_AS3toString(const void*
     {
         void* error = Scaleform_GFx_AS3_VM_Error_ctor(&errorOrString, ::Scaleform::GFx::AS3::VM_ErrorID::eInvokeOnIncompatibleObjectError, vm);
         Scaleform_GFx_AS3_VM_ThrowTypeError(vm, error);
-        Scaleform::ASStringNode* node = errorOrString.message;
+        Scaleform::ASStringNode* node = errorOrString.Message;
         if (--node->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(node);
         return;
@@ -1311,7 +1311,7 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_uint_AS3toString(const void*
         {
             void* error = Scaleform_GFx_AS3_VM_Error_ctor(&errorOrString, ::Scaleform::GFx::AS3::VM_ErrorID::eInvalidRadixError, vm);
             Scaleform_GFx_AS3_VM_ThrowRangeError(vm, error);
-            Scaleform::ASStringNode* node = errorOrString.message;
+            Scaleform::ASStringNode* node = errorOrString.Message;
             if (--node->RefCount == 0)
                 Scaleform_GFx_ASStringNode_ReleaseNode(node);
             return;
@@ -1349,25 +1349,25 @@ namespace Scaleform { namespace GFx {
 struct ASStringNode
 {
     char pad00[0x18];
-    int32_t refCount;                   // 0x18
+    int32_t RefCount;                   // 0x18
     void ReleaseNode() throw();
 };
 
 class ASString
 {
 public:
-    explicit ASString(ASStringNode* node) throw() : pNode(node) { ++pNode->refCount; }
+    explicit ASString(ASStringNode* node) throw() : pNode(node) { ++pNode->RefCount; }
     ~ASString() throw()
     {
-        if (--pNode->refCount == 0)
+        if (--pNode->RefCount == 0)
             pNode->ReleaseNode();
     }
     ASString& operator=(const ASString& other) throw()
     {
         ASStringNode* node = other.pNode;
-        ++node->refCount;
+        ++node->RefCount;
         ASStringNode* old = pNode;
-        if (--old->refCount == 0)
+        if (--old->RefCount == 0)
             old->ReleaseNode();
         pNode = node;
         return *this;
@@ -1441,25 +1441,25 @@ namespace Scaleform { namespace GFx {
 struct ASStringNode
 {
     char pad00[0x18];
-    int32_t refCount;                   // 0x18
+    int32_t RefCount;                   // 0x18
     void ReleaseNode() throw();
 };
 
 class ASString
 {
 public:
-    explicit ASString(ASStringNode* node) throw() : pNode(node) { ++pNode->refCount; }
+    explicit ASString(ASStringNode* node) throw() : pNode(node) { ++pNode->RefCount; }
     ~ASString() throw()
     {
-        if (--pNode->refCount == 0)
+        if (--pNode->RefCount == 0)
             pNode->ReleaseNode();
     }
     ASString& operator=(const ASString& other) throw()
     {
         ASStringNode* node = other.pNode;
-        ++node->refCount;
+        ++node->RefCount;
         ASStringNode* old = pNode;
-        if (--old->refCount == 0)
+        if (--old->RefCount == 0)
             old->ReleaseNode();
         pNode = node;
         return *this;
@@ -1542,18 +1542,18 @@ namespace Scaleform { namespace GFx {
 struct ASStringNode
 {
     char pad00[0x18];
-    int32_t refCount;                   // 0x18
+    int32_t RefCount;                   // 0x18
     void ReleaseNode() throw();
 };
 
 class ASString
 {
 public:
-    explicit ASString(ASStringNode* node) throw() : pNode(node) { ++pNode->refCount; }
+    explicit ASString(ASStringNode* node) throw() : pNode(node) { ++pNode->RefCount; }
     ~ASString()
     {
         ASStringNode* node = pNode;
-        if (--node->refCount == 0)
+        if (--node->RefCount == 0)
             node->ReleaseNode();
     }
     ASStringNode* pNode;
@@ -1636,10 +1636,10 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_GetCurrentTimeValue {
 
 extern void ftime64(void* timeptr);
 
-struct TimeZoneInfo
+struct _TIME_ZONE_INFORMATION
 {
-    uint32_t bias;
-    uint16_t standardName[32];
+    uint32_t Bias;
+    uint16_t StandardName[32];
     void* standardDate;
     uint32_t standardBias;
     uint16_t daylightName[32];
@@ -1677,10 +1677,10 @@ public:
 void Scaleform::GFx::AS3::Instances::fl::Date::GetCurrentTimeValue(double* timeValue, int* localTZA)
 {
     void* t;
-    TimeZoneInfo tz;
+    _TIME_ZONE_INFORMATION tz;
     ftime64(&t);
-    ((uint32_t(__stdcall*)(TimeZoneInfo*))imp_GetTimeZoneInformation)(&tz);
-    int bias = tz.bias;
+    ((uint32_t(__stdcall*)(_TIME_ZONE_INFORMATION*))imp_GetTimeZoneInformation)(&tz);
+    int bias = tz.Bias;
     double value = (double)*(int64_t*)&t;
     bias = bias * 0xffff15a0;
     *localTZA = bias;
@@ -1745,15 +1745,15 @@ class Date
 {
 public:
     uint8_t unknown000[0x40];
-    uint32_t unknown040;
-    uint8_t unknown044;
+    uint32_t LocalTZA;
+    uint8_t UseDST;
     int GetLocalTZA(void) const;
 };
 
 int Scaleform_GFx_AS3_Instances_fl_Date_GetLocalTZA(Date const * object)
 {
-    uint32_t offset = object->unknown040;
-    if (object->unknown044 != 0)
+    uint32_t offset = object->LocalTZA;
+    if (object->UseDST != 0)
     {
         TIME_ZONE_INFORMATION tz;
         uint32_t result = GetTimeZoneInformation(&tz);
@@ -1851,7 +1851,7 @@ public:
 namespace InstanceTraits {
 
 // The two hops from the traits to the AS3 string manager (nothing else of them is read here).
-struct MethodIndHeap { uint8_t unk00[0x10]; struct MethodIndVM* pVM; };   // the traits' memory heap, +0x10 = its VM
+struct MethodIndHeap { uint8_t unk00[0x10]; struct MethodIndVM* StringManagerRef; };   // the traits' memory heap, +0x10 = its VM
 struct MethodIndVM { uint8_t unk00[0x208]; void* pStringManager; };       // the VM, +0x208 = GetStringManager()
 
 // Scaleform::GFx::AS3::InstanceTraits::MethodInd (240 bytes): the CTraits base holds the memory heap at +0x80.
@@ -1876,7 +1876,7 @@ ASString MethodInd::GetMethodIndName(const Value& _this) const
     methodInd[0] = _this.value.VUInt32;
     Scaleform_LongFormatter_ctor_ulong(&f, methodInd[0]);
 
-    ASStringNode* pNode = (ASStringNode*)Scaleform_GFx_ASStringManager_CreateConstStringNode(pHeap->pVM->pStringManager, "Function-", 9, 0);
+    ASStringNode* pNode = (ASStringNode*)Scaleform_GFx_ASStringManager_CreateConstStringNode(pHeap->StringManagerRef->pStringManager, "Function-", 9, 0);
     result.pNode = pNode;
     pNode->RefCount++;
 
@@ -2705,8 +2705,8 @@ class Object : public RefCountBaseGC<328>
     class UserDataHolder;
     // Inferred from the instance constructor, property lookup and SetUserData.
     Traits* pTraits;
-    void* pDynamicAttributeTable;
-    UserDataHolder* pUserData;
+    void* DynAttrs;
+    UserDataHolder* pUserDataHolder;
 };
 
 class Instance : public Object {};

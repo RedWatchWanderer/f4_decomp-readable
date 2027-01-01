@@ -198,19 +198,19 @@ extern float real_3dcccccd;
 extern const __m128 vHk2BSScaleSC_BGSSynchronizedAnimationManager;   // vHk2BSScaleSC
 
 struct CharacterData {
-    NiTransform kUnknown00;
-    NiTransform kUnknown40;
-    NiTransform kUnknown80;
-    NiTransform kUnknownC0;
-    void* pUnknown100;
+    NiTransform InitialMarkMS;
+    NiTransform CurrentOffsetMS;
+    NiTransform CurrentTransWS;
+    NiTransform UpdateDelta;
+    void* sEventName;
     BSPointerHandle<TESObjectREFR> hRefr;   // +108
     char unknown10C[0x24];
-    float fLastZ;              // +130
-    float fDeltaZ;             // +134
+    float LastFrameZTranslation;              // +130
+    float LastFrameZDelta;             // +134
     char unknown138[0xa];
-    bool bActive;              // +142
+    bool bAddedToScene;              // +142
     char bRemovedEarly;
-    bool bUnknown144;
+    bool bFlaggedForEarlyRemoval;
 };
 
 class BSTransformDeltaEvent;
@@ -246,7 +246,7 @@ void BGSSynchronizedAnimationInstance::MoveActorsPostPhysics()
     if (uiProcessEventsLockCount != CurSceneCharactersA.size && real_3dcccccd < fTotalSyncTime) {
         bool bRevert = true;
         for (CharacterData* it = CurSceneCharactersA.begin(), *end = CurSceneCharactersA.end(); it != end; ++it) {
-            if (it->bActive) {
+            if (it->bAddedToScene) {
                 NiTransform animTransform;
                 float ftime;
                 if (!GetAnimTransformForCharacter(it, animTransform, ftime)) {
@@ -261,7 +261,7 @@ void BGSSynchronizedAnimationInstance::MoveActorsPostPhysics()
                 } else {
                     bRevert = false;
                 }
-            } else if (!it->bUnknown144) {
+            } else if (!it->bFlaggedForEarlyRemoval) {
                 bRevert = true;
                 break;
             }
@@ -272,7 +272,7 @@ void BGSSynchronizedAnimationInstance::MoveActorsPostPhysics()
 
     uiProcessEventsLockCount = 0;
     for (CharacterData* it = CurSceneCharactersA.begin(), *end = CurSceneCharactersA.end(); it != end; ++it) {
-        if (it->bActive) {
+        if (it->bAddedToScene) {
             NiPointer<TESObjectREFR> spref;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(it->hRefr, spref);
             TESObjectREFR* pRef = spref.m_pObject;
@@ -291,14 +291,14 @@ void BGSSynchronizedAnimationInstance::MoveActorsPostPhysics()
                         _mm_store_ps(&nitrans.m_Translate.x, XMVectorOrInt(XMVectorAndInt(_mm_load_ps(&nitrans.m_Translate.x), g_XMMaskW), XMVectorMultiply(transf.getTranslation().m_quad, vHk2BSScaleSC_BGSSynchronizedAnimationManager)));
 
                         NiPoint3 euler;
-                        it->kUnknown80.m_Rotate.ToEulerAnglesZXY(euler.z, euler.x, euler.y);
+                        it->CurrentTransWS.m_Rotate.ToEulerAnglesZXY(euler.z, euler.x, euler.y);
                         pRef->SetAngleOnReferenceZ(euler.z);
                         NiPoint3 location;
                         pcon->GetPosition(location);
                         pRef->SetLocationOnReference(location);
                         float fZ = location.z;
-                        it->fDeltaZ = fZ - it->fLastZ;
-                        it->fLastZ = fZ;
+                        it->LastFrameZDelta = fZ - it->LastFrameZTranslation;
+                        it->LastFrameZTranslation = fZ;
                     }
                 }
             }

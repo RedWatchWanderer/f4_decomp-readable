@@ -76,12 +76,12 @@ class BGSProjectile
 public:
     unsigned char cBaseComponents[0xc0];   // TESBoundObject .. BGSDestructibleObjectForm, not used here
     BGSProjectileData Data;   // 0xc0
-    uint64_t uiUnknownF0;
+    uint64_t Data_pActiveSoundLoop;
     uint64_t uiUnknownF8;
     uint64_t uiUnknown100;
-    uint64_t uiUnknown108;
-    uint64_t uiUnknown110;
-    uint64_t uiUnknown118;
+    uint64_t Data_pCountdownSound;
+    uint64_t Data_pDeactivateSound;
+    uint64_t Data_pDefaultWeaponSource;
     float fConeSpread;   // 0x120  src: reasoned (degrees, turned into radians)
     float fCollisionRadius;   // 0x124  src: reasoned
     bool HasAltTrigger() const { return ((Data.iFlags >> 2) & 1) != 0; }
@@ -199,8 +199,8 @@ public:
     float fAlpha;   // 0x22c
     float fExplosionTimer;   // 0x230
     float fBlinkTimer;   // 0x234
-    TESForm* WeaponSourceObject;   // 0x238
-    TBO_InstanceData* WeaponSourceData;   // 0x240
+    TESForm* WeaponSource_pObject;   // 0x238
+    TBO_InstanceData* WeaponSource_spInstanceData;   // 0x240
     TESAmmo* pAmmoSource;   // 0x248
     unsigned int EquipIndex;   // 0x250
     float fDistanceMoved;   // 0x254
@@ -274,15 +274,15 @@ unsigned int CombatThreatExplosion_GetClassType();
 class CombatThreatData
 {
 public:
-    unsigned int uiClassType;   // 0x0
-    TESObjectREFR* pSource;   // 0x8
+    unsigned int uiThreatType;   // 0x0
+    TESObjectREFR* pThreat;   // 0x8
     float fDamage;   // 0x10
     float fRadius;   // 0x14
-    float fDangerTime;   // 0x18
-    float fDuration;   // 0x1c
-    float fRange;   // 0x20
-    float fUnknown24;   // 0x24
-    float fConeAngle;   // 0x28
+    float fStartTime;   // 0x18
+    float fEndTime;   // 0x1c
+    float fLength;   // 0x20
+    float fHeight;   // 0x24
+    float fAngle;   // 0x28
     float fGravity;   // 0x2c
     unsigned int uiFlags;   // 0x30
 };
@@ -382,15 +382,15 @@ void CombatThreatMap::AddThreat(Projectile* apProjectile)
         float fPadRadius = fCombatThreatBufferRadius_uValue_str;
         float fGravity = apProjectile->GetGravity();
         CombatThreatData threatData;
-        threatData.uiClassType = uiClassType;
-        threatData.pSource = pSource;
+        threatData.uiThreatType = uiClassType;
+        threatData.pThreat = pSource;
         threatData.fDamage = fDamage;
         threatData.fRadius = fPadRadius + fRadius;
-        threatData.fDangerTime = fDangerTime;
-        threatData.fDuration = fDuration;
-        threatData.fRange = fRange;
-        threatData.fUnknown24 = 0.0f;
-        threatData.fConeAngle = fConeAngle;
+        threatData.fStartTime = fDangerTime;
+        threatData.fEndTime = fDuration;
+        threatData.fLength = fRange;
+        threatData.fHeight = 0.0f;
+        threatData.fAngle = fConeAngle;
         threatData.fGravity = fGravity;
         threatData.uiFlags = 4;
         AddThreat(threatData);

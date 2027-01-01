@@ -37,10 +37,10 @@ public:
 };
 class NiObject : public NiRefObject {};
 template <class T> struct NiPointer : NiMemObject {
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old)
       old->DecRefCount();
   }

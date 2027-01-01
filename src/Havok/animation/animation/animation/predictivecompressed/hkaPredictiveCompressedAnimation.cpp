@@ -15,24 +15,24 @@
 // @f4 0x142016290  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:25
 struct FloatData
 {
-    float f00;
-    float f04;
-    float f08;
-    float f0c;
+    float m_staticTranslationTolerance;
+    float m_staticRotationTolerance;
+    float m_staticScaleTolerance;
+    float m_staticFloatTolerance;
     uint64_t f10;
-    float f18;
-    float f1c;
+    float m_dynamicScaleTolerance;
+    float m_dynamicFloatTolerance;
 };
 
 FloatData* hkaPredictiveCompressedAnimation_TrackCompressionParams_ctor(FloatData* data)
 {
-    data->f00 = 0.0001f;
-    data->f04 = 0.0001f;
-    data->f08 = 0.0001f;
-    data->f0c = 0.0001f;
+    data->m_staticTranslationTolerance = 0.0001f;
+    data->m_staticRotationTolerance = 0.0001f;
+    data->m_staticScaleTolerance = 0.0001f;
+    data->m_staticFloatTolerance = 0.0001f;
     *&data->f10 = 0x38d1b717;
-    data->f18 = 0.0001f;
-    data->f1c = 0.0001f;
+    data->m_dynamicScaleTolerance = 0.0001f;
+    data->m_dynamicFloatTolerance = 0.0001f;
     return data;
 }
 
@@ -218,7 +218,7 @@ public:
     int m_numFrames;                     // 0xa4
     int m_firstFloatBlockScaleAndOffsetIndex;   // 0xa8
     int unkAC;                           // 0xac
-    const hkaSkeleton* m_pSkeleton;             // 0xb0
+    const hkaSkeleton* m_skeleton;             // 0xb0
     int m_maxCompressedBytesPerFrame;    // 0xb8
 };
 
@@ -237,9 +237,9 @@ int hkaPredictiveCompressedAnimation::getMaxSizeOfCombinedDataChunks() const
 namespace ns_hkaPredictiveCompressedAnimation_getMaxDecompressionTempBytes {
 struct hkaSkeleton {
     char m_padding0[0x30];
-    int m_boneCount;
+    int m_bones_m_size;
     char m_padding1[0x2c];
-    int m_floatSlotCount;
+    int m_floatSlots_m_size;
 };
 
 struct hkQsTransform {
@@ -260,8 +260,8 @@ public:
 // src: PC_PDB_2019 0x142016ab0
 int hkaPredictiveCompressedAnimation::getMaxDecompressionTempBytes() const
 {
-    const int boneCount = (m_skeleton->m_boneCount + 3) & ~3;
-    const int floatSlotCount = (m_skeleton->m_floatSlotCount + 3) & ~3;
+    const int boneCount = (m_skeleton->m_bones_m_size + 3) & ~3;
+    const int floatSlotCount = (m_skeleton->m_floatSlots_m_size + 3) & ~3;
 
     const int scales = boneCount + (boneCount + 8) * 2;
     const int transforms = floatSlotCount + scales * 4;
@@ -511,20 +511,20 @@ void hkaPredictiveCompressedAnimation::sampleFullPose(hkQsTransformf* bonesOut, 
 // @f4 0x142019520  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:1046
 struct Layout {
     uint8_t unk00[0x40];
-    uint32_t field40;
+    uint32_t m_compressedData_m_size;
     uint8_t unk44[0x0c];
-    uint32_t field50;
+    uint32_t m_intData_m_size;
     uint8_t unk54[0x34];
-    uint32_t field88;
+    uint32_t m_floatData_m_size;
 };
 
 uint32_t hkaPredictiveCompressedAnimation_getSizeInBytes(const Layout* self)
 {
-    uint32_t a = self->field50;
-    uint32_t b = self->field88;
+    uint32_t a = self->m_intData_m_size;
+    uint32_t b = self->m_floatData_m_size;
     uint64_t r8 = (uint64_t)b + 0x30;
     r8 = a + r8 * 2;
-    uint32_t d = self->field40;
+    uint32_t d = self->m_compressedData_m_size;
     return (uint32_t)(d + r8 * 2);
 }
 
@@ -644,7 +644,7 @@ public:
 
     void addTimerCommand(const char* name)
     {
-        if (m_end < m_timerLimit) {
+        if (m_end < m_capacityMinus16) {
             TimerCommand* cmd = reinterpret_cast<TimerCommand*>(m_end);
             cmd->m_command = name;
             cmd->m_time0 = static_cast<hkUint32>(__rdtsc());
@@ -654,7 +654,7 @@ public:
 
     void addTimerListCommand(const char* name, const char* first)
     {
-        if (m_end < m_timerLimit) {
+        if (m_end < m_capacityMinus16) {
             TimerListCommand* cmd = reinterpret_cast<TimerListCommand*>(m_end);
             cmd->m_command = name;
             cmd->m_firstSplit = first;
@@ -679,7 +679,7 @@ private:
     char* m_start;
     char* m_end;
     char* m_capacity;
-    char* m_timerLimit;
+    char* m_capacityMinus16;
 };
 
 namespace hkaPredictiveBlockCompression
@@ -871,10 +871,10 @@ class hkLifoAllocator {
 public:
     void* vtbl;
     void* m_impl;
-    int m_maxSize;
-    void* m_lastFreedBlock;
+    int m_slabSize;
+    void* m_cur;
     void* m_end;
-    void* m_lastAllocedBlock;
+    void* m_firstNonLifoEnd;
 };
 
 // hkLifoAllocator::slowBlockFree is protected, so this toolchain mangles it under a name the
@@ -893,10 +893,10 @@ extern "C" void hkLocalBuffer_unsigned_char_dtor(hkLocalBuffer<unsigned char>* p
     hkLifoAllocator* pAllocator = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     const int iAligned = (iSize + 0x0F) & ~0x0F;
 
-    if (iSize <= pAllocator->m_maxSize &&
-        pData + iAligned == pAllocator->m_lastFreedBlock &&
-        pAllocator->m_lastAllocedBlock != pData) {
-        pAllocator->m_lastFreedBlock = pData;
+    if (iSize <= pAllocator->m_slabSize &&
+        pData + iAligned == pAllocator->m_cur &&
+        pAllocator->m_firstNonLifoEnd != pData) {
+        pAllocator->m_cur = pData;
     } else {
         hkLifoAllocator_slowBlockFree(pAllocator, pData, iAligned);
     }
@@ -905,27 +905,27 @@ extern "C" void hkLocalBuffer_unsigned_char_dtor(hkLocalBuffer<unsigned char>* p
 
 // @f4 0x14201a3a0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_pushBack_hkaPredictiveCompressedAnimation {
-struct Object;
+struct hkArrayBase;
 struct TrackCompressionParams;
 struct Object3;
 
-struct Object
+struct hkArrayBase
 {
-    void* m0;
-    int m8;
-    int mc;
+    void* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
 struct TrackCompressionParams
 {
-    int m0;
-    int m4;
-    int m8;
-    int mc;
-    int m10;
-    int m14;
-    int m18;
-    int m1c;
+    int m_staticTranslationTolerance;
+    int m_staticRotationTolerance;
+    int m_staticScaleTolerance;
+    int m_staticFloatTolerance;
+    int m_dynamicTranslationTolerance;
+    int m_dynamicRotationTolerance;
+    int m_dynamicScaleTolerance;
+    int m_dynamicFloatTolerance;
 };
 
 struct Object3
@@ -940,53 +940,53 @@ struct Object3
     int m1c;
 };
 
-void hkArrayUtil_reserveMore(void*, Object*, int);
+void hkArrayUtil_reserveMore(void*, hkArrayBase*, int);
 
-void hkArrayBase_pushBack_hkaPredictiveCompressedAnimation(Object* apArg1, void* alloc, TrackCompressionParams* t)
+void hkArrayBase_pushBack_hkaPredictiveCompressedAnimation(hkArrayBase* apArg1, void* alloc, TrackCompressionParams* t)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(alloc, apArg1, 0x20);
     }
-    if (((uint8_t*)apArg1->m0 + ((__int64)apArg1->m8 * 0x20)) != 0)
+    if (((uint8_t*)apArg1->m_data + ((__int64)apArg1->m_size * 0x20)) != 0)
     {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + ((__int64)apArg1->m8 * 0x20));
-        sub->m0 = t->m0;
-        sub->m4 = t->m4;
-        sub->m8 = t->m8;
-        sub->mc = t->mc;
-        sub->m10 = t->m10;
-        sub->m14 = t->m14;
-        sub->m18 = t->m18;
-        sub->m1c = t->m1c;
+        Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + ((__int64)apArg1->m_size * 0x20));
+        sub->m0 = t->m_staticTranslationTolerance;
+        sub->m4 = t->m_staticRotationTolerance;
+        sub->m8 = t->m_staticScaleTolerance;
+        sub->mc = t->m_staticFloatTolerance;
+        sub->m10 = t->m_dynamicTranslationTolerance;
+        sub->m14 = t->m_dynamicRotationTolerance;
+        sub->m18 = t->m_dynamicScaleTolerance;
+        sub->m1c = t->m_dynamicFloatTolerance;
     }
-    ++apArg1->m8;
+    ++apArg1->m_size;
 }
 }   // namespace ns_hkArrayBase_pushBack_hkaPredictiveCompressedAnimation
 
 // @f4 0x14201a490  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkaPredictiveCompressedAnimation {
-struct Object;
+struct hkArray_hkaPredictiveCompressedAnimation_TrackCompressionParams;
 struct TrackCompressionParams;
 struct Object3;
 
-struct Object
+struct hkArray_hkaPredictiveCompressedAnimation_TrackCompressionParams
 {
-    void* m0;
-    int m8;
-    int mc;
+    void* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
 struct TrackCompressionParams
 {
-    int m0;
-    int m4;
-    int m8;
-    int mc;
-    int m10;
-    int m14;
-    int m18;
-    int m1c;
+    int m_staticTranslationTolerance;
+    int m_staticRotationTolerance;
+    int m_staticScaleTolerance;
+    int m_staticFloatTolerance;
+    int m_dynamicTranslationTolerance;
+    int m_dynamicRotationTolerance;
+    int m_dynamicScaleTolerance;
+    int m_dynamicFloatTolerance;
 };
 
 struct Object3
@@ -1002,26 +1002,26 @@ struct Object3
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkArrayUtil_reserveMore(void*, Object*, int);
+void hkArrayUtil_reserveMore(void*, hkArray_hkaPredictiveCompressedAnimation_TrackCompressionParams*, int);
 
-void hkArray_pushBack_hkaPredictiveCompressedAnimation(Object* apArg1, TrackCompressionParams* e)
+void hkArray_pushBack_hkaPredictiveCompressedAnimation(hkArray_hkaPredictiveCompressedAnimation_TrackCompressionParams* apArg1, TrackCompressionParams* e)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, apArg1, 0x20);
     }
-    if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 32) != 0)
+    if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 32) != 0)
     {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 32);
-        sub->m0 = e->m0;
-        sub->m4 = e->m4;
-        sub->m8 = e->m8;
-        sub->mc = e->mc;
-        sub->m10 = e->m10;
-        sub->m14 = e->m14;
-        sub->m18 = e->m18;
-        sub->m1c = e->m1c;
+        Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 32);
+        sub->m0 = e->m_staticTranslationTolerance;
+        sub->m4 = e->m_staticRotationTolerance;
+        sub->m8 = e->m_staticScaleTolerance;
+        sub->mc = e->m_staticFloatTolerance;
+        sub->m10 = e->m_dynamicTranslationTolerance;
+        sub->m14 = e->m_dynamicRotationTolerance;
+        sub->m18 = e->m_dynamicScaleTolerance;
+        sub->m1c = e->m_dynamicFloatTolerance;
     }
-    ++apArg1->m8;
+    ++apArg1->m_size;
 }
 }   // namespace ns_hkArray_pushBack_hkaPredictiveCompressedAnimation

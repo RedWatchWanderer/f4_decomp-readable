@@ -120,15 +120,15 @@ struct ImageSpaceLUTData
     {
         for (unsigned int i = 0; i < 4; ++i)
         {
-            fLUTWeight[i] = 0.0f;
-            pLUTTexture[i] = 0;
+            fWeightA[i] = 0.0f;
+            pTextureA[i] = 0;
         }
     }
 
-    BSFixedString LUTName[4];
-    float fLUTWeight[4];
-    NiPointer<NiTexture> spLUTTexture[4];
-    NiTexture* pLUTTexture[4];
+    BSFixedString pFilenameA[4];
+    float fWeightA[4];
+    NiPointer<NiTexture> spTextureA[4];
+    NiTexture* pTextureA[4];
 };
 
 class TESImageSpace : public TESForm
@@ -153,14 +153,14 @@ public:
     const ImageSpaceBaseData& GetImageSpaceBaseData();
     const ImageSpaceLUTData* GetImageSpaceLUTData(ImageSpaceLUTData* apLUTData);
 
-    bool IsInterior() const { return (cCellFlags & 1) != 0; }
-    bool UsesSkyLighting() const { return (cCellFlags & 0x100) != 0; }
+    bool IsInterior() const { return (sCellFlags & 1) != 0; }
+    bool UsesSkyLighting() const { return (sCellFlags & 0x100) != 0; }
 
     uint64_t unk20;
     uint64_t strFullName_StringData_pData;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint16_t cCellFlags;  // 40
+    uint64_t GrassCreateLock;
+    uint64_t GrassTaskLock;
+    uint16_t sCellFlags;  // 40
 };
 
 class TES
@@ -230,13 +230,13 @@ extern BGSSaveLoadGame* pSaveLoadGame;
 class NiUpdateData
 {
 public:
-    NiUpdateData(float afTime, unsigned int auiFlags) : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiRenderObjects(0), uiFadeNodeDepth(0) {}
+    NiUpdateData(float afTime, unsigned int auiFlags) : fTime(afTime), pCamera(0), Flags(auiFlags), RenderObjects(0), FadeNodeDepth(0) {}
 
     float fTime;
     NiCamera* pCamera;
-    unsigned int uiFlags;
-    unsigned int uiRenderObjects;
-    unsigned int uiFadeNodeDepth;
+    unsigned int Flags;
+    unsigned int RenderObjects;
+    unsigned int FadeNodeDepth;
 };
 
 class NiAVObject
@@ -291,9 +291,9 @@ class Moon : public SkyObject
 protected:
     static bool UpdatePhase(const Sky* apSky);
 public:
-    uint64_t unk10, unk18, unk20, strFullName_StringData_pData, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t spMoonBaseNode, spMoonNode, spShadowNode, spMoonMesh, spShadowMesh, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
     uint64_t unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8, unkc0, unkc8;
-    int iUpdateMoonTexture;  // d0
+    int eUpdateMoonTexture;  // d0
 };
 
 class Precipitation
@@ -520,12 +520,12 @@ void Sky::Update(float afSecondsPassed)
             {
                 ImageSpaceBaseData::Blend(TESWeather_kImageSpaceBaseData, *pPreviousBaseData, *pCurrentBaseData, fLightingTransition);
                 ImageSpaceManager_pInstance->SetBaseData(&TESWeather_kImageSpaceBaseData);
-                TESWeather_kImageSpaceLUTData.LUTName[0] = pPreviousLUTData->LUTName[0];
-                TESWeather_kImageSpaceLUTData.LUTName[1] = pCurrentLUTData->LUTName[0];
-                TESWeather_kImageSpaceLUTData.fLUTWeight[0] = fLightingTransition;
-                TESWeather_kImageSpaceLUTData.fLUTWeight[1] = 1.0f - fLightingTransition;
-                TESWeather_kImageSpaceLUTData.fLUTWeight[2] = 0.0f;
-                TESWeather_kImageSpaceLUTData.fLUTWeight[3] = 0.0f;
+                TESWeather_kImageSpaceLUTData.pFilenameA[0] = pPreviousLUTData->pFilenameA[0];
+                TESWeather_kImageSpaceLUTData.pFilenameA[1] = pCurrentLUTData->pFilenameA[0];
+                TESWeather_kImageSpaceLUTData.fWeightA[0] = fLightingTransition;
+                TESWeather_kImageSpaceLUTData.fWeightA[1] = 1.0f - fLightingTransition;
+                TESWeather_kImageSpaceLUTData.fWeightA[2] = 0.0f;
+                TESWeather_kImageSpaceLUTData.fWeightA[3] = 0.0f;
                 // Q14: the LUT is set in each branch
                 ImageSpaceManager_pInstance->SetLUTData(&TESWeather_kImageSpaceLUTData);
             }
@@ -569,10 +569,10 @@ void Sky::Update(float afSecondsPassed)
             if (bNewDay | bLoading)
             {
                 bool bPhaseChanged = Moon::UpdatePhase(this);
-                if (pMasser && bPhaseChanged && !pMasser->iUpdateMoonTexture)
-                    pMasser->iUpdateMoonTexture = pSaveLoadGame->GetGlobalFlag(1) ? 2 : 1;
-                if (pSecunda && bPhaseChanged && !pSecunda->iUpdateMoonTexture)
-                    pSecunda->iUpdateMoonTexture = pSaveLoadGame->GetGlobalFlag(1) ? 2 : 1;
+                if (pMasser && bPhaseChanged && !pMasser->eUpdateMoonTexture)
+                    pMasser->eUpdateMoonTexture = pSaveLoadGame->GetGlobalFlag(1) ? 2 : 1;
+                if (pSecunda && bPhaseChanged && !pSecunda->eUpdateMoonTexture)
+                    pSecunda->eUpdateMoonTexture = pSaveLoadGame->GetGlobalFlag(1) ? 2 : 1;
                 uiLastMoonPhaseUpdate = BSTSingletonSDMBase_pinstanceS_Calendar->GetDaysPassed();
             }
             if (pMasser)

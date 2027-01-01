@@ -28,17 +28,17 @@ struct Value
 struct TutorialMenu
 {
     const void* vtable;
-    uint32_t referenceCount;
+    uint32_t RefCount;
     const void* inputVtable;
-    bool inputEnabled;
-    Value menuObject;
-    MovieView* movie;
-    const char* customRendererName;
-    void* shaderEffectTarget;
-    uint32_t menuFlags;
-    uint32_t inputContext;
+    bool InputEventHandlingEnabled;
+    Value MenuObj;
+    MovieView* pUIMovie;
+    const char* CustomRendererName;
+    void* MenuName;
+    uint32_t uiMenuFlags;
+    uint32_t AdvanceWithoutRenderCount;
     uint32_t advanceCount;
-    uint8_t depthPriority;
+    uint8_t ucDepthPriority;
 };
 
 extern const void* TutorialMenu_vftable_SWFToCodeFunctionHandler[];
@@ -54,10 +54,10 @@ TutorialMenu* TutorialMenu_ctor(TutorialMenu* menu)
     GameMenuBase_ctor(menu);
     menu->vtable = TutorialMenu_vftable_SWFToCodeFunctionHandler;
     menu->inputVtable = TutorialMenu_vftable_BSInputEventUser;
-    menu->menuFlags |= 0x400439;
-    if (BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, menu, &menu->movie, "TutorialMenu", "Menu_mc", Scaleform::GFx::Movie_ScaleModeType::SM_ShowAll, 0.0f))
+    menu->uiMenuFlags |= 0x400439;
+    if (BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, menu, &menu->pUIMovie, "TutorialMenu", "Menu_mc", Scaleform::GFx::Movie_ScaleModeType::SM_ShowAll, 0.0f))
     {
-        menu->depthPriority = 15;
+        menu->ucDepthPriority = 15;
     }
     return menu;
 }
@@ -405,29 +405,29 @@ int32_t SortedInsert_DEFAULT_OBJECT(SortedPointerArray* arArray, ArrayEntry* con
 
 // @f4 0x1412b5c60  bscore/bstarrayalg.inl:346
 namespace ns_SortedInsert_DEFAULT_OBJECT_BSTArrayHeapAllocator {
-struct SortedIntArray_X {
-    int* data;
-    uint32_t capacity;
+struct BSTArray_DEFAULT_OBJECT {
+    int* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-void BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_Insert(SortedIntArray_X* self, int index, const int* key);
+void BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_Insert(BSTArray_DEFAULT_OBJECT* self, int index, const int* key);
 
-int SortedInsert_DEFAULT_OBJECT_BSTArrayHeapAllocator(SortedIntArray_X* arArray, const int* arValue)
+int SortedInsert_DEFAULT_OBJECT_BSTArrayHeapAllocator(BSTArray_DEFAULT_OBJECT* arArray, const int* arValue)
 {
     int found = -1;
     int lo = 0;
-    if (arArray->size == 0) {
+    if (arArray->iSize == 0) {
         found = lo;
     } else {
-        int hi = arArray->size - 1;
+        int hi = arArray->iSize - 1;
         if (hi >= 0) {
             do {
                 if (found != -1)
                     break;
                 uint32_t mid = lo + ((hi - lo) >> 1);
-                int* data = arArray->data;
+                int* data = arArray->pBuffer;
                 int k = *arValue;
                 int v = data[mid];
                 if (k <= v) {

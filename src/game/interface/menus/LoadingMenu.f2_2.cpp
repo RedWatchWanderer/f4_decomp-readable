@@ -22,20 +22,20 @@ struct LoadingMenu {
 };
 
 struct lambda {
-    const NiPoint3& position;
-    LoadingMenu* owner;
-    LoadingMenu* const& menu;
+    const NiPoint3& testPt;
+    LoadingMenu* __this;
+    LoadingMenu* const& plmr;
     int operator()(float aDelta) const;
 };
 
 // src: PC_PDB_2019 0x14129a070
 int lambda::operator()(float aDelta) const
 {
-    NiPoint3 worldPt = NiPoint3(aDelta - owner->fOffset, 0.0f, 0.0f) + position;
+    NiPoint3 worldPt = NiPoint3(aDelta - __this->fOffset, 0.0f, 0.0f) + testPt;
     float screenX = 0.0f;
     float screenY = 0.0f;
     const float extentTest = 0.00001f;
-    menu->pCamera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
+    plmr->pCamera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
     if (!(screenX >= 0.85f))
         return -1;
     return screenX > 0.85f;
@@ -63,20 +63,20 @@ struct LoadingMenu {
 };
 
 struct lambda {
-    const NiPoint3& position;
-    LoadingMenu* owner;
-    LoadingMenu* const& menu;
+    const NiPoint3& testPt;
+    LoadingMenu* __this;
+    LoadingMenu* const& plmr;
     int operator()(float aDelta) const;
 };
 
 // src: PC_PDB_2019 0x14129a210
 int lambda::operator()(float aDelta) const
 {
-    NiPoint3 worldPt = NiPoint3(0.0f, 0.0f, aDelta - owner->fZoomOffset + owner->fHeightOffset) + position;
+    NiPoint3 worldPt = NiPoint3(0.0f, 0.0f, aDelta - __this->fZoomOffset + __this->fHeightOffset) + testPt;
     float screenX = 0.0f;
     float screenY = 0.0f;
     const float extentTest = 0.00001f;
-    menu->pCamera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
+    plmr->pCamera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
     if (!(screenY >= 0.65f))
         return -1;
     return screenY > 0.65f;
@@ -104,20 +104,20 @@ struct LoadingMenu {
 };
 
 struct lambda {
-    const NiPoint3& position;
-    LoadingMenu* owner;
-    LoadingMenu* const& menu;
+    const NiPoint3& testPt;
+    LoadingMenu* __this;
+    LoadingMenu* const& plmr;
     int operator()(float aDelta) const;
 };
 
 // src: PC_PDB_2019 0x14129a2e0
 int lambda::operator()(float aDelta) const
 {
-    NiPoint3 worldPt = NiPoint3(0.0f, 0.0f, aDelta + owner->fZoomOffset + owner->fHeightOffset) + position;
+    NiPoint3 worldPt = NiPoint3(0.0f, 0.0f, aDelta + __this->fZoomOffset + __this->fHeightOffset) + testPt;
     float screenX = 0.0f;
     float screenY = 0.0f;
     const float extentTest = 0.00001f;
-    menu->pCamera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
+    plmr->pCamera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
     if (!(screenY >= 0.35f))
         return -1;
     return screenY > 0.35f;

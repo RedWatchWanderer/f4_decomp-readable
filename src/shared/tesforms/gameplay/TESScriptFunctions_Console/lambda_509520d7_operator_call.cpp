@@ -99,7 +99,7 @@ void TESScriptFunctions_Console_lambda_093af637_operator_call(lambda_093af637cfd
 
 struct Functor
 {
-    lambda_093af637cfdd26c79d71b8c128ffd86f* pTintGeomFunc;   // 0x0
+    lambda_093af637cfdd26c79d71b8c128ffd86f* tintgeomfunc;   // 0x0
 };
 
 struct LocalNiAVObject;
@@ -220,7 +220,7 @@ BSVisit::BSVisitControl lambda_509520d738032af47490ea18c99b4db1::operator()(NiAV
             traverse:
                 {
                     Functor functor;
-                    functor.pTintGeomFunc = &tintgeomfunc;
+                    functor.tintgeomfunc = &tintgeomfunc;
                     Traverse(reinterpret_cast<LocalNiAVObject*>(pFadeNode), functor);
                     result = BSVisit::kStop;
                 }

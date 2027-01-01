@@ -75,8 +75,8 @@ struct TypeInfo
 template <class A, class B>
 struct BSTTuple
 {
-    A first;
-    B second;
+    A First;
+    B Second;
 };
 
 namespace Internal {
@@ -102,7 +102,7 @@ void VDescTable::RemoveTable()
         while (--count >= 0)
         {
             --slot;
-            slot->first.~BSFixedString();
+            slot->First.~BSFixedString();
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -318,8 +318,8 @@ struct PooledElement
 	void BSFixedString_dtor() throw();  // destructor body
 	void* BSTTuple_BSFixedString_BSScript_TypeInfo_vector_deleting_dtor(uint32_t a_flags);
 
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
+	uint64_t First;  // 00
+	uint64_t Second;  // 08
 };
 
 void* PooledElement::BSTTuple_BSFixedString_BSScript_TypeInfo_vector_deleting_dtor(uint32_t a_flags)

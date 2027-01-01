@@ -4,17 +4,17 @@
 // @f4 0x141b61c30  bssystem/BSBTar.cpp:331
 class FixedStringBuffer260 {
 public:
-  char storage[260];
-  char *text;
+  char pMemberString[260];
+  char *pString;
   unsigned length;
-  FixedStringBuffer260() : text(0), length(0) {}
-  const char *c_str() const { return text ? text : ""; }
+  FixedStringBuffer260() : pString(0), length(0) {}
+  const char *c_str() const { return pString ? pString : ""; }
 };
 extern int FormatFixedString260(FixedStringBuffer260 *, const char *, ...);
 
 class BSFixedString {
 public:
-  void *data;
+  void *pData;
   BSFixedString();
   ~BSFixedString();
   BSFixedString &operator=(const char *apString);

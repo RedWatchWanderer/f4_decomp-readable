@@ -24,8 +24,8 @@ struct hclConstraintSet
     virtual void vf();
     int m_memSizeAndRefCount;
     int unk0c;
-    Sub10 sub10; // +0x10
-    hclConstraintSet() { hkStringPtr_ctor_hkFinishLoadedObjectFlag(&sub10); }
+    Sub10 m_name; // +0x10
+    hclConstraintSet() { hkStringPtr_ctor_hkFinishLoadedObjectFlag(&m_name); }
 };
 
 // hclLocalRangeConstraintSet: local-range constraint set (// src: RTTI ??_R0?AVhclLocalRangeConstraintSet@@@8)
@@ -141,24 +141,24 @@ struct LocalConstraint {
 };
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
-struct HavokArray {
-    LocalConstraint* data;  // 00
-    int32_t size;         // 08
-    int32_t capacity;     // 0C
+struct hkArray_hclLocalRangeConstraintSet_LocalConstraint {
+    LocalConstraint* m_data;  // 00
+    int32_t m_size;         // 08
+    int32_t m_capacityAndFlags;     // 0C
 
     void hkArray_dtor_hclLocalRangeConstraintSet();
 };
 
 // hkArray::clearAndDeallocate.
-void HavokArray::hkArray_dtor_hclLocalRangeConstraintSet()
+void hkArray_hclLocalRangeConstraintSet_LocalConstraint::hkArray_dtor_hclLocalRangeConstraintSet()
 {
-    size = 0;
-    if (capacity >= 0)
+    m_size = 0;
+    if (m_capacityAndFlags >= 0)
     {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalConstraint)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalConstraint)));
     }
-    data = NULL;
-    capacity = static_cast<int32_t>(0x80000000);
+    m_data = NULL;
+    m_capacityAndFlags = static_cast<int32_t>(0x80000000);
 }
 }   // namespace ns_hkArray_dtor_hclLocalRangeConstraintSet
 
@@ -225,19 +225,19 @@ struct Allocator
 };
 struct Array
 {
-    Element* data;
-    int count;
-    int capacity;
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
     void hkArrayBase_clearAndDeallocate_hclLocalRangeConstraintSet(Allocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
 void Array::hkArrayBase_clearAndDeallocate_hclLocalRangeConstraintSet(Allocator& allocator)
 {
-    count = 0;
-    if ((capacity & 0x80000000) == 0)
-        allocator.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
-    data = 0;
-    capacity = 0x80000000;
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        allocator.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 
 // @f4 0x141dfc280  Havok/common/base/container/array/hkarray.h:343
@@ -259,24 +259,24 @@ struct LocalConstraint {
 };
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
-struct HavokArray {
-    LocalConstraint* data;  // 00
-    int32_t size;         // 08
-    int32_t capacity;     // 0C
+struct hkArray_hclLocalRangeConstraintSet_LocalConstraint {
+    LocalConstraint* m_data;  // 00
+    int32_t m_size;         // 08
+    int32_t m_capacityAndFlags;     // 0C
 
     void hkArray_clearAndDeallocate_hclLocalRangeConstraintSet();
 };
 
 // hkArray::clearAndDeallocate.
-void HavokArray::hkArray_clearAndDeallocate_hclLocalRangeConstraintSet()
+void hkArray_hclLocalRangeConstraintSet_LocalConstraint::hkArray_clearAndDeallocate_hclLocalRangeConstraintSet()
 {
-    size = 0;
-    if (capacity >= 0)
+    m_size = 0;
+    if (m_capacityAndFlags >= 0)
     {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalConstraint)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalConstraint)));
     }
-    data = NULL;
-    capacity = static_cast<int32_t>(0x80000000);
+    m_data = NULL;
+    m_capacityAndFlags = static_cast<int32_t>(0x80000000);
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclLocalRangeConstraintSet
 

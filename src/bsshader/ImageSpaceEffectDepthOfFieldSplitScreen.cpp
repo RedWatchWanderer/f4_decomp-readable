@@ -11,7 +11,7 @@
 
 // @f4 0x1428d1810  bsshader/ImageSpaceEffectDepthOfFieldSplitScreen.cpp:50
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_dtor {
-struct Object;
+struct ImageSpaceEffectDepthOfFieldSplitScreen;
 struct Object2;
 struct ImageSpaceEffectParam;
 struct Object4;
@@ -19,17 +19,17 @@ struct Object5;
 struct Object6;
 struct Object7;
 
-struct Object
+struct ImageSpaceEffectDepthOfFieldSplitScreen
 {
     void* m0;
     uint8_t pad8[0x28];
-    Object2* m30;
+    Object2* pEffectParamList_m_pBase;
     uint8_t pad38[0x2];
-    unsigned short m3a;
-    unsigned short m3c;
+    unsigned short pEffectParamList_m_usSize;
+    unsigned short pEffectParamList_m_usESize;
     uint8_t pad3e[0x72];
     void* mb0;
-    void* mb8;
+    void* pEffectOn_m_pBase;
     uint8_t padc0[0x8];
     unsigned char mc8;
     uint8_t padc9[0xc7];
@@ -78,88 +78,88 @@ void NiFree_NiMemoryDefines(void*);
 void ImageSpaceTexture_dtor(void*);
 void ImageSpaceEffect_dtor(void*);
 
-void ImageSpaceEffectDepthOfFieldSplitScreen_dtor(Object* apArg1)
+void ImageSpaceEffectDepthOfFieldSplitScreen_dtor(ImageSpaceEffectDepthOfFieldSplitScreen* apArg1)
 {
     apArg1->m0 = ImageSpaceEffectDepthOfFieldSplitScreen_vftable;
-    if (apArg1->m30->m18 != 0)
+    if (apArg1->pEffectParamList_m_pBase->m18 != 0)
     {
-        apArg1->m30->m18->vf0(4 - 3);
-        if (((unsigned short)(4 - 1)) >= apArg1->m3a)
+        apArg1->pEffectParamList_m_pBase->m18->vf0(4 - 3);
+        if (((unsigned short)(4 - 1)) >= apArg1->pEffectParamList_m_usSize)
         {
-            apArg1->m3a = 4;
+            apArg1->pEffectParamList_m_usSize = 4;
         }
         else
         {
-            if (apArg1->m30->m18 != 0)
+            if (apArg1->pEffectParamList_m_pBase->m18 != 0)
             {
-                apArg1->m3c += 0xffff;
+                apArg1->pEffectParamList_m_usESize += 0xffff;
             }
         }
-        apArg1->m30->m18 = 0;
+        apArg1->pEffectParamList_m_pBase->m18 = 0;
     }
-    if (apArg1->m30->m20 != 0)
+    if (apArg1->pEffectParamList_m_pBase->m20 != 0)
     {
-        apArg1->m30->m20->vf0(4 - 3);
-        if (4 >= apArg1->m3a)
+        apArg1->pEffectParamList_m_pBase->m20->vf0(4 - 3);
+        if (4 >= apArg1->pEffectParamList_m_usSize)
         {
-            apArg1->m3a = 5;
+            apArg1->pEffectParamList_m_usSize = 5;
         }
         else
         {
-            if (apArg1->m30->m20 != 0)
+            if (apArg1->pEffectParamList_m_pBase->m20 != 0)
             {
-                apArg1->m3c += 0xffff;
+                apArg1->pEffectParamList_m_usESize += 0xffff;
             }
         }
-        apArg1->m30->m20 = 0;
+        apArg1->pEffectParamList_m_pBase->m20 = 0;
     }
-    if (apArg1->m30->m8 != 0)
+    if (apArg1->pEffectParamList_m_pBase->m8 != 0)
     {
-        apArg1->m30->m8->vf0(4 - 3);
-        if (((unsigned short)(4 - 3)) >= apArg1->m3a)
+        apArg1->pEffectParamList_m_pBase->m8->vf0(4 - 3);
+        if (((unsigned short)(4 - 3)) >= apArg1->pEffectParamList_m_usSize)
         {
-            apArg1->m3a = 2;
+            apArg1->pEffectParamList_m_usSize = 2;
         }
         else
         {
-            if (apArg1->m30->m8 != 0)
+            if (apArg1->pEffectParamList_m_pBase->m8 != 0)
             {
-                apArg1->m3c += 0xffff;
+                apArg1->pEffectParamList_m_usESize += 0xffff;
             }
         }
-        apArg1->m30->m8 = 0;
+        apArg1->pEffectParamList_m_pBase->m8 = 0;
     }
-    if (apArg1->m30->m10 != 0)
+    if (apArg1->pEffectParamList_m_pBase->m10 != 0)
     {
-        apArg1->m30->m10->vf0(4 - 3);
-        if (2 >= apArg1->m3a)
+        apArg1->pEffectParamList_m_pBase->m10->vf0(4 - 3);
+        if (2 >= apArg1->pEffectParamList_m_usSize)
         {
-            apArg1->m3a = 4 - 1;
+            apArg1->pEffectParamList_m_usSize = 4 - 1;
         }
         else
         {
-            if (apArg1->m30->m10 != 0)
+            if (apArg1->pEffectParamList_m_pBase->m10 != 0)
             {
-                apArg1->m3c += 0xffff;
+                apArg1->pEffectParamList_m_usESize += 0xffff;
             }
         }
-        apArg1->m30->m10 = 0;
+        apArg1->pEffectParamList_m_pBase->m10 = 0;
     }
-    if (apArg1->m30->m0 != 0)
+    if (apArg1->pEffectParamList_m_pBase->m0 != 0)
     {
-        apArg1->m30->m0->vf0(4 - 3);
-        if (0 >= apArg1->m3a)
+        apArg1->pEffectParamList_m_pBase->m0->vf0(4 - 3);
+        if (0 >= apArg1->pEffectParamList_m_usSize)
         {
-            apArg1->m3a = 4 - 3;
+            apArg1->pEffectParamList_m_usSize = 4 - 3;
         }
         else
         {
-            if (apArg1->m30->m0 != 0)
+            if (apArg1->pEffectParamList_m_pBase->m0 != 0)
             {
-                apArg1->m3c += 0xffff;
+                apArg1->pEffectParamList_m_usESize += 0xffff;
             }
         }
-        apArg1->m30->m0 = 0;
+        apArg1->pEffectParamList_m_pBase->m0 = 0;
     }
     void* cur = &apArg1->m1b8;
     int cur2 = 4;
@@ -170,7 +170,7 @@ void ImageSpaceEffectDepthOfFieldSplitScreen_dtor(Object* apArg1)
         cur2 = cur2 - 1;
     } while ((cur2) >= 0);
     ImageSpaceTexture_dtor(&apArg1->mc8);
-    void* value13 = apArg1->mb8;
+    void* value13 = apArg1->pEffectOn_m_pBase;
     apArg1->mb0 = NiTArray_bool_NiTMallocInterface_bool_vftable;
     NiFree_NiMemoryDefines(value13);
     ImageSpaceEffect_dtor(apArg1);
@@ -319,7 +319,7 @@ struct ImageEffect {
     void* textureAllocator;
     EffectList<Texture> textures;
     char additionalTargets[0x60];
-    PassMode* mode;
+    PassMode* pEffectOn_m_pBase;
 };
 struct Camera { char frustum[0x170]; float nearPlane, farPlane; };
 struct FocusOverride {
@@ -337,8 +337,8 @@ struct ImageManager {
 extern ImageManager* ImageSpaceManager_pInstance;
 extern Camera* BSShaderManager_spCamera;
 extern float fRenderDepthMaxDepth_uValue_str, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio;
-struct Color { float r, g, b, a; };
-extern Color BSWaterShader_kUnderwaterFogColor, BSWaterShaderProperty_WaterColorMult;
+struct NiColorA { float r, g, b, a; };
+extern NiColorA BSWaterShader_kUnderwaterFogColor, BSWaterShaderProperty_WaterColorMult;
 extern float BSWaterShader_kUnderwaterFogParams[3];
 extern bool ImageSpaceEffectBlur_bForceBlurInComputeShaders;
 extern float ImageSpaceEffectBlur_fBlurRadius;
@@ -388,7 +388,7 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams(ImageEffect* effect, c
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, fdepth - (fdepth - frange), (frange + fdepth) - fdepth, fdepth, fRenderDepthMaxDepth_uValue_str);
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, fstrength, fblurfront, fblurback, fnosky);
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, -100000000.0f, nearPlane, ffar_near, ffarnear);
-    const Color uwfogcolor = {
+    const NiColorA uwfogcolor = {
         BSWaterShaderProperty_WaterColorMult.r * BSWaterShader_kUnderwaterFogColor.r, BSWaterShaderProperty_WaterColorMult.g * BSWaterShader_kUnderwaterFogColor.g,
         BSWaterShaderProperty_WaterColorMult.b * BSWaterShader_kUnderwaterFogColor.b, BSWaterShaderProperty_WaterColorMult.a * BSWaterShader_kUnderwaterFogColor.a
     };
@@ -621,13 +621,13 @@ struct EffectArray {
 
 struct ImageSpaceEffectDepthOfFieldSplitScreen {
     void* vtable;
-    bool isActive, paramsChanged;
-    EffectArray<void*> effects, parameters;
-    EffectArray<ImageSpaceTexture*> textures, vsTextures;
-    EffectArray<void*> inputs, outputs;
-    bool isComputeShader;
-    unsigned outputCount;
-    bool useDynamicResolution;
+    bool bIsActive, bParamsChanged;
+    EffectArray<void*> pEffectList, pEffectParamList;
+    EffectArray<ImageSpaceTexture*> pTextures, pVSTextures;
+    EffectArray<void*> pEffectInputs, pEffectOutput;
+    bool bIsComputeShader;
+    unsigned iNbOutput;
+    bool bUseDynamicResolution;
     unsigned char effectParameters[0x47];
     ImageSpaceTexture targets[4], depth;
 
@@ -637,16 +637,16 @@ struct ImageSpaceEffectDepthOfFieldSplitScreen {
 // src: RTTI class and virtual slot in ImageSpaceEffect
 void ImageSpaceEffectDepthOfFieldSplitScreen::BorrowTextures(ImageSpaceEffectParam*) {
     targets[0].SetTextureRenderTarget(70);
-    textures.setAt(2, &targets[0]);
+    pTextures.setAt(2, &targets[0]);
     targets[1].SetTextureRenderTarget(70);
-    textures.setAt(3, &targets[1]);
+    pTextures.setAt(3, &targets[1]);
     targets[2].SetTextureRenderTarget(70);
-    textures.setAt(4, &targets[2]);
+    pTextures.setAt(4, &targets[2]);
     targets[3].SetTextureRenderTarget(68);
-    textures.setAt(5, &targets[3]);
-    textures.setAt(7, 0);
+    pTextures.setAt(5, &targets[3]);
+    pTextures.setAt(7, 0);
     depth.SetTextureDepthBuffer(1);
-    textures.setAt(6, &depth);
+    pTextures.setAt(6, &depth);
 }
 }   // namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_BorrowTextures
 

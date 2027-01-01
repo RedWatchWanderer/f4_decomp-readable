@@ -72,9 +72,9 @@ struct BSNavmeshTriHandle
     BSNavmeshTriHandle() {}
     // Q14: member-wise copy; every kept copy that copies a navmesh edge handle copies these fields one by one
     // (CombatCoverReservation::CombatCoverReservation 0x141003c80, BSNavmeshEdgeHandle::BSNavmeshEdgeHandle 0x1425553f0)
-    BSNavmeshTriHandle(const BSNavmeshTriHandle& arHandle) : pNavmeshInfo(arHandle.pNavmeshInfo), usTriangle(arHandle.usTriangle) {}
+    BSNavmeshTriHandle(const BSNavmeshTriHandle& arHandle) : pNavMeshInfo(arHandle.pNavMeshInfo), usTriangle(arHandle.usTriangle) {}
 
-    const class BSNavmeshInfo* pNavmeshInfo;
+    const class BSNavmeshInfo* pNavMeshInfo;
     unsigned short usTriangle;
 };
 
@@ -103,7 +103,7 @@ public:
 class CombatCoverData
 {
 public:
-    int iType;                    // 00
+    int eCoverType;                    // 00
     unsigned short usUnknown04;   // 04
     CombatFlagsT<short> Flags;    // 06
 };
@@ -200,8 +200,8 @@ CombatCoverLocation::CombatCoverLocation(const CombatCoverEdge& arCoverEdge, con
 {
     hActor = arSearchData.hActor;
     ThreatLocation = arSearchData.ThreatLocation;
-    Flags.SetFlag(2, CoverEdgeSegment.iType == 1);
-    Flags.SetFlag(1, CoverEdgeSegment.iType != 6);
+    Flags.SetFlag(2, CoverEdgeSegment.eCoverType == 1);
+    Flags.SetFlag(1, CoverEdgeSegment.eCoverType != 6);
     Flags.SetFlag(0x200, arCoverEdge.IsDynamic());
     Flags.SetFlag(8, IsLowBitClear(afCoverOffset));
     Flags.SetFlag(0x1000, true);

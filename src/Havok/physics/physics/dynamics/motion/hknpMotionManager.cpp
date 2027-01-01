@@ -68,34 +68,34 @@ namespace ns_hknpMotionManager_MotionIterator_ctor {
 struct hknpMotionManager
 {
     uint8_t unknown000[8];
-    hknpMotion* motions;
+    hknpMotion* m_motions_m_data;
     uint8_t unknown010[0x1c];
-    uint32_t count;
+    uint32_t m_peakMotionIndex;
 };
 
 class MotionIterator
 {
 public:
-    const hknpMotionManager* motionManager;
-    uint32_t index;
+    const hknpMotionManager* m_motionManager;
+    uint32_t m_index;
 };
 
 MotionIterator* hknpMotionManager_MotionIterator_ctor(MotionIterator* object, const hknpMotionManager& manager)
 {
-    object->motionManager = &manager;
-    object->index = 1;
-    if (manager.count >= 1)
+    object->m_motionManager = &manager;
+    object->m_index = 1;
+    if (manager.m_peakMotionIndex >= 1)
     {
-        while (object->index <= manager.count)
+        while (object->m_index <= manager.m_peakMotionIndex)
         {
-            int64_t slot = static_cast<int32_t>(object->index);
-            if (manager.motions[slot].m_spaceSplitterWeight != 0)
+            int64_t slot = static_cast<int32_t>(object->m_index);
+            if (manager.m_motions_m_data[slot].m_spaceSplitterWeight != 0)
                 return object;
             uint32_t next = static_cast<uint32_t>(slot + 1);
-            object->index = next;
+            object->m_index = next;
         }
     }
-    object->index = 0x7fffffff;
+    object->m_index = 0x7fffffff;
     return object;
 }
 }   // namespace ns_hknpMotionManager_MotionIterator_ctor
@@ -103,28 +103,28 @@ MotionIterator* hknpMotionManager_MotionIterator_ctor(MotionIterator* object, co
 // @f4 0x14175eb70  Havok/physics/physics/dynamics/motion/hknpMotionManager.cpp:41
 struct Bounds
 {
-    uint64_t unk00;
+    uint64_t m_bodyManager;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint32_t m_motions_m_size;
+    uint32_t m_motions_m_capacityAndFlags;
     uint32_t unk18;
-    uint32_t unk1c;
+    uint32_t m_firstFreeMotionId;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint32_t unk38;
-    uint32_t unk3c;
+    uint64_t m_activeMotionGrid_m_data;
+    uint32_t m_activeMotionGrid_m_size;
+    uint32_t m_activeMotionGrid_m_capacityAndFlags;
 };
 
 Bounds* hknpMotionManager_ctor(Bounds* bounds)
 {
     uint32_t zero = 0;
-    bounds->unk14 = 0x80000000;
+    bounds->m_motions_m_capacityAndFlags = 0x80000000;
     memset(&bounds->unk08, zero, 12);
-    bounds->unk1c = 0x7fffffff;
+    bounds->m_firstFreeMotionId = 0x7fffffff;
     bounds->unk20 = 0x7fffffff;
     memset(&bounds->unk28, zero, 20);
-    bounds->unk3c = 0x80000000;
+    bounds->m_activeMotionGrid_m_capacityAndFlags = 0x80000000;
     return bounds;
 }
 
@@ -394,9 +394,9 @@ struct hknpMotionIdBaseDiscriminant;
 struct hknpSolverIdDiscriminant;
 struct MotionPropertiesIdTag; struct hknpMotion {
  hknpMotionId m_nextFreeId;unsigned field04;unsigned __int64 field08;
- hkQuaternionf m_orientation;unsigned __int64 field20;unsigned field28;
+ hkQuaternionf m_orientation;unsigned __int64 m_inverseInertia;unsigned m_firstAttachedBodyId;
  hkHandle<unsigned,0x7fffffff,hknpSolverIdDiscriminant> m_solverId;
- unsigned __int64 field30;hknpMotionPropertiesId m_motionPropertiesId;unsigned short field3a,field3c;
+ unsigned __int64 field30;hknpMotionPropertiesId m_motionPropertiesId;unsigned short m_maxLinearAccelerationDistancePerStep,m_maxRotationToPreventTunneling;
  unsigned char m_cellIndex,m_spaceSplitterWeight;
  hkVector4f m_linearVelocity,m_angularVelocity,m_previousStepLinearVelocity,m_previousStepAngularVelocity;
 };
@@ -990,23 +990,23 @@ namespace ns_hkDeallocateStack_hknpMotionId {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
+struct hkLifoAllocator {
     uint64_t f0[2];
-    int maxSize;
+    int m_slabSize;
     int f14;
-    char* cur;
-    char* end;
-    void* base;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
 };
 
-extern "C" void hkLifoAllocator_slowBlockFree(StackAlloc* self, void* ptr, int size);
+extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* ptr, int size);
 
 void hkDeallocateStack_hknpMotionId(void* ptr, int n) {
     int sz = (n * 4 + 0x7f) & ~0x7f;
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* s = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (sz + 0xf) & ~0xf;
-    if (sz <= s->maxSize && (static_cast<char*>(ptr) + aligned) == s->cur && s->base != ptr) {
-        s->cur = static_cast<char*>(ptr);
+    if (sz <= s->m_slabSize && (static_cast<char*>(ptr) + aligned) == s->m_cur && s->m_firstNonLifoEnd != ptr) {
+        s->m_cur = static_cast<char*>(ptr);
         return;
     }
     hkLifoAllocator_slowBlockFree(s, ptr, aligned);
@@ -1167,19 +1167,19 @@ template <typename T>
 class hkLocalBuffer
 {
 public:
-	T* m_pData;
-	int m_iSize;
+	T* m_data;
+	int m_size;
 
 	hkLocalBuffer(int iSize, const char* pName)
 	{
 		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-		m_pData = (T*)pAlloc->allocate(iSize * (int)sizeof(T));
-		m_iSize = iSize;
+		m_data = (T*)pAlloc->allocate(iSize * (int)sizeof(T));
+		m_size = iSize;
 	}
 
 	~hkLocalBuffer()
 	{
-		hkLifoAllocator::free(m_pData, m_iSize * (int)sizeof(T));
+		hkLifoAllocator::free(m_data, m_size * (int)sizeof(T));
 	}
 };
 
@@ -1193,13 +1193,13 @@ namespace ns_hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_dtor {
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 
-struct InnerArr {
+struct hknpMotionManager_CellData {
     void* m_data;
     int m_size;
     int m_capacityAndFlags;
 
 
-    ~InnerArr() {
+    ~hknpMotionManager_CellData() {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
             reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
@@ -1211,7 +1211,7 @@ struct InnerArr {
 };
 
 struct hkArray {
-    InnerArr* m_data;
+    hknpMotionManager_CellData* m_data;
     int m_size;
     int m_capacityAndFlags;
 
@@ -1219,14 +1219,14 @@ struct hkArray {
 };
 
 hkArray::~hkArray() {
-    InnerArr* p = m_data;
+    hknpMotionManager_CellData* p = m_data;
     for (int i = m_size - 1; i >= 0; --i) {
-        p[i].~InnerArr();
+        p[i].~hknpMotionManager_CellData();
     }
     m_size = 0;
     if ((m_capacityAndFlags & 0x80000000) == 0) {
         reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-            m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(InnerArr)));
+            m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(hknpMotionManager_CellData)));
     }
     m_data = nullptr;
     m_capacityAndFlags = 0x80000000;
@@ -1311,16 +1311,16 @@ void hkLifoAllocator_slowBlockFree(void* allocator, void* p, int numBytes);  // 
 
 
 
-struct Buffer {
-    hknpMotionId* m_p;  // 00
+struct hkLocalBuffer_hknpMotionId {
+    hknpMotionId* m_data;  // 00
     int m_size;       // 08
 };
 
 // src: PC_PDB_2019 0x141760410 (hkLocalBuffer<hknpMotionId>::~hkLocalBuffer<hknpMotionId>)
 // Frees the buffer's stack (LIFO) allocation: pops it when it is the top block, otherwise the slow path.
-void hkLocalBuffer_hknpMotionId_dtor(Buffer* buffer)
+void hkLocalBuffer_hknpMotionId_dtor(hkLocalBuffer_hknpMotionId* buffer)
 {
-    void* p = buffer->m_p;
+    void* p = buffer->m_data;
     int numBytes = (buffer->m_size * (int)sizeof(hknpMotionId) + 127) & ~127;
     ((hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->fastBlockFree(p, numBytes);
 }
@@ -1438,12 +1438,12 @@ namespace ns_hkArrayBase_hknpMotionManager_CellData_clearAndDeallocate {
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 
-struct Elem {
+struct hknpMotionManager_CellData {
     void* m_data;
     int m_size;
     int m_capacityAndFlags;
 
-    ~Elem() {
+    ~hknpMotionManager_CellData() {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
             reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
@@ -1455,18 +1455,18 @@ struct Elem {
 };
 
 struct hkArrayBase {
-    Elem* m_data;
+    hknpMotionManager_CellData* m_data;
     int m_size;
     int m_capacityAndFlags;
 
     void hkArrayBase_hknpMotionManager_CellData_clearAndDeallocate(hkMemoryAllocator& alloc) {
-        Elem* p = m_data;
+        hknpMotionManager_CellData* p = m_data;
         for (int i = m_size - 1; i >= 0; --i) {
-            p[i].~Elem();
+            p[i].~hknpMotionManager_CellData();
         }
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(Elem)));
+            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(hknpMotionManager_CellData)));
         }
         m_data = nullptr;
         m_capacityAndFlags = 0x80000000;
@@ -1521,7 +1521,7 @@ struct hkResult {
 
 struct MotionCellData;
 
-struct CellDataArray {
+struct hkArrayBase_hknpMotionManager_CellData {
     MotionCellData* m_data;
     int m_size;
     int m_capacityAndFlags;
@@ -1530,7 +1530,7 @@ struct CellDataArray {
 extern "C" void hkArrayUtil_reserve(hkResult* result, void* alloc, void** data, int n, int alignment);
 
 // hkArrayBase<hknpMotionManager::CellData>::_reserve  // src: PC_PDB_2019 0x141760740
-hkResult* hkArrayBase_hknpMotionManager_CellData_reserve(CellDataArray* array, hkResult* result, void* alloc, int n)
+hkResult* hkArrayBase_hknpMotionManager_CellData_reserve(hkArrayBase_hknpMotionManager_CellData* array, hkResult* result, void* alloc, int n)
 {
     int capacity = array->m_capacityAndFlags & 0x3FFFFFFF;
     if (capacity < n) {
@@ -1645,13 +1645,13 @@ namespace ns_hkArray_clearAndDeallocate_hknpMotionManager {
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 
-struct InnerArr {
+struct hknpMotionManager_CellData {
     void* m_data;
     int m_size;
     int m_capacityAndFlags;
 
 
-    ~InnerArr() {
+    ~hknpMotionManager_CellData() {
         m_size = 0;
         if ((m_capacityAndFlags & 0x80000000) == 0) {
             reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
@@ -1663,7 +1663,7 @@ struct InnerArr {
 };
 
 struct hkArray {
-    InnerArr* m_data;
+    hknpMotionManager_CellData* m_data;
     int m_size;
     int m_capacityAndFlags;
 
@@ -1671,14 +1671,14 @@ struct hkArray {
 };
 
 hkArray::~hkArray() {
-    InnerArr* p = m_data;
+    hknpMotionManager_CellData* p = m_data;
     for (int i = m_size - 1; i >= 0; --i) {
-        p[i].~InnerArr();
+        p[i].~hknpMotionManager_CellData();
     }
     m_size = 0;
     if ((m_capacityAndFlags & 0x80000000) == 0) {
         reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-            m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(InnerArr)));
+            m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(hknpMotionManager_CellData)));
     }
     m_data = nullptr;
     m_capacityAndFlags = 0x80000000;
@@ -1825,19 +1825,19 @@ namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashTable
+struct hkArray_hknpMotionId
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArray_hknpMotionId_hkContainerHeapAllocator_reserve(HashTable* table, HashSlot* slot, int size)
+HashSlot* hkArray_hknpMotionId_hkContainerHeapAllocator_reserve(hkArray_hknpMotionId* table, HashSlot* slot, int size)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < size)
     {
         const int doubled = count * 2;
@@ -1856,9 +1856,9 @@ HashSlot* hkArray_hknpMotionId_hkContainerHeapAllocator_reserve(HashTable* table
 // @f4 0x141760dc0  Havok/common/base/container/array/hkarray.inl:590
 namespace ns_hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap {
 struct CellData;
-struct hkArray_CellData { CellData* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+struct hkArray_hknpMotionManager_CellData { CellData* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
 
-void hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap(hkArray_CellData* self,hkArray_CellData* a)
+void hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap(hkArray_hknpMotionManager_CellData* self,hkArray_hknpMotionManager_CellData* a)
 {
   uint32_t value1;
   CellData* value2;
@@ -1881,12 +1881,12 @@ namespace ns_hkPadSpu_hknpMotionId_val {
 // src: PC_PDB_2019 0x141760df0  hkPadSpu<hknpMotionId*>::val
 struct hkPadSpu
 {
-    void* ptr;                // 0x00
+    void* m_storage;                // 0x00
     void* val() const;
 };
 
 void* hkPadSpu::val() const
 {
-    return ptr;
+    return m_storage;
 }
 }   // namespace ns_hkPadSpu_hknpMotionId_val

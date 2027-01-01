@@ -37,9 +37,9 @@ class BSScrapArrayAllocator {
 public:
     void Deallocate();
 
-    ScrapHeap* pAllocator;     // 00
+    ScrapHeap* pScrapHeap;     // 00
     void* pBuffer;        // 08
-    unsigned int uiCapacity;  // 10
+    unsigned int uiAllocSize;  // 10
 };
 
 template <class T>
@@ -147,13 +147,13 @@ unsigned ArrayPartitionRecursive(BSTArray<StringEntry, BSScrapArrayAllocator>& a
 // Private stand-in until include/ has the type; the field names are our own words.
 struct Float4
 {
-    float x;
-    float y;
-    float z;
-    float w;
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
 };
 
 bool NiQuaternion_operator_eq(const Float4& left, const Float4& right)
 {
-    return left.x == right.x && left.y == right.y && left.z == right.z && left.w == right.w;
+    return left.m_fW == right.m_fW && left.m_fX == right.m_fX && left.m_fY == right.m_fY && left.m_fZ == right.m_fZ;
 }

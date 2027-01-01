@@ -85,7 +85,7 @@ const void* const* getVtablehclScratchBufferDefinition()
 namespace ns_hclScratchBufferDefinition_ctor_hkFinishLoadedObjectFlag {
 struct hkStringPtr
 {
-	char data[0x8];
+	char m_stringAndFlag[0x8];
 };
 
 struct hclScratchBufferDefinition
@@ -184,7 +184,7 @@ void hclScratchBufferDefinition_operator_delete(void* p, hk_size_t nbytes)
 namespace ns_hclScratchBufferDefinition_scalar_deleting_dtor {
 // Reference: saved FNV hkxmaterialeffectclass.cpp ClearAndNotify; local task-0851 allocator/TLS helpers. Target final vtable is RTTI hkBaseObject.
 struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void bufFree(void*,unsigned);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Array {unsigned short* data;int count;unsigned capacity;void Clear(hkMemoryAllocator* allocator){unsigned cap=capacity;count=0;if((cap&0x80000000)==0)allocator->bufFree(data,(cap&0x3fffffff)*2);data=0;capacity=0x80000000;}};
+struct hkArray_unsigned_short {unsigned short* m_data;int m_size;unsigned m_capacityAndFlags;void Clear(hkMemoryAllocator* allocator){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000)==0)allocator->bufFree(m_data,(cap&0x3fffffff)*2);m_data=0;m_capacityAndFlags=0x80000000;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
 struct Callback{virtual void slot0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};
 struct ThreadData{
@@ -200,17 +200,17 @@ void* field40;
 void* field48;
 void* field50;
 Callback* callback;};
-struct Member {void* field0;void hkStringPtr_dtor();};
+struct Member {void* m_stringAndFlag;void hkStringPtr_dtor();};
 extern const unsigned char hkBaseObject_vftable[];
-struct hclScratchBufferDefinition {const void* vtable;unsigned short field8,size;unsigned fieldc;Member member;
+struct hclScratchBufferDefinition {const void* vtable;unsigned short field8,size;unsigned fieldc;Member m_name;
 void* field18;
 void* field20;
 void* field28;
 void* field30;
 void* m_bufferLayout_m_slots;
 void* field40;
-Array array;hclScratchBufferDefinition* hclScratchBufferDefinition_scalar_deleting_dtor(unsigned);};
-hclScratchBufferDefinition* hclScratchBufferDefinition::hclScratchBufferDefinition_scalar_deleting_dtor(unsigned flags){array.Clear(&hkContainerHeapAllocator_s_alloc);member.hkStringPtr_dtor();vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x60:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
+hkArray_unsigned_short m_triangleIndices;hclScratchBufferDefinition* hclScratchBufferDefinition_scalar_deleting_dtor(unsigned);};
+hclScratchBufferDefinition* hclScratchBufferDefinition::hclScratchBufferDefinition_scalar_deleting_dtor(unsigned flags){m_triangleIndices.Clear(&hkContainerHeapAllocator_s_alloc);m_name.hkStringPtr_dtor();vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x60:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
 }   // namespace ns_hclScratchBufferDefinition_scalar_deleting_dtor
 
 // @f4 0x142b0d9d0  Havok/cloth/cloth/classes/reflections/hclScratchBufferDefinitionReflection.cpp:79

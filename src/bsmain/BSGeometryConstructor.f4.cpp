@@ -24,9 +24,9 @@ class BSOrientedBoxConstructor : public BSShapeConstructor
 {
 public:
     BSOrientedBoxConstructor(const NiPoint3& arLeftVertex, const NiPoint3& arRightVertex, float afDepth, float afHeight)
-        : kLeftVertex(arLeftVertex), kRightVertex(arRightVertex), fDepth(afDepth), fHeight(afHeight) {}
-    NiPoint3 kLeftVertex;
-    NiPoint3 kRightVertex;
+        : LeftVertex(arLeftVertex), RightVertex(arRightVertex), fDepth(afDepth), fHeight(afHeight) {}
+    NiPoint3 LeftVertex;
+    NiPoint3 RightVertex;
     float fDepth;
     float fHeight;
 };
@@ -64,10 +64,10 @@ public:
 // Builds an arrow of the given head size along a direction.
 class BSArrowConstructor : public BSShapeConstructor {
 public:
-    BSArrowConstructor(float afSize, const NiPoint3& arDirection) : fSize(afSize), kDirection(arDirection) {}
+    BSArrowConstructor(float afSize, const NiPoint3& arDirection) : fSize(afSize), Vector(arDirection) {}
 
     float fSize;
-    NiPoint3 kDirection;
+    NiPoint3 Vector;
 };
 
 class BSGeometryConstructor {
@@ -181,7 +181,7 @@ protected:
     void TransformVertices(BSScrapArray<NiPoint3>& vertices, const NiPoint3& position, const NiMatrix3& rotation);
 
 private:
-    BSNiTriShapeConstructor triangles;
+    BSNiTriShapeConstructor TriShapeConstructor;
 };
 
 // src: PC_PDB_2019 0x141ce2ee0
@@ -201,7 +201,7 @@ void BSGeometryConstructor::AddShape(BSShapeConstructor& arShapeConstructor, con
                 colorArray[index] = arColor;
             }
         }
-        triangles.AddTriangles(vertexArray, colorArray, indicesArray);
+        TriShapeConstructor.AddTriangles(vertexArray, colorArray, indicesArray);
     }
 }
 }   // namespace ns_BSGeometryConstructor_AddShape

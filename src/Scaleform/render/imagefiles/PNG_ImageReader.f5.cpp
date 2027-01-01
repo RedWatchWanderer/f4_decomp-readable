@@ -92,16 +92,16 @@ struct ImageWriteArgs {
 namespace PNG {
 
 struct Context {
-    void* pPng;
-    void* pInfo;
-    uint32_t Width;
-    uint32_t Height;
-    int BitDepth;
-    int ColorType;
-    int InterlaceType;
-    int CompressionType;
-    char ErrorMessage[100];
-    char FilePath[256];
+    void* png_ptr;
+    void* info_ptr;
+    uint32_t width;
+    uint32_t height;
+    int bitDepth;
+    int colorType;
+    int interlaceType;
+    int ulRowBytes;
+    char errorMessage[100];
+    char filePath[256];
 };
 
 class FileWriter {
@@ -128,55 +128,55 @@ bool Scaleform::Render::PNG::FileWriter::Write(
 
     uint8_t** ppbRowPointers = NULL;
     Context context;
-    strcpy_s(context.FilePath, sizeof(context.FilePath), file->GetFilePath());
+    strcpy_s(context.filePath, sizeof(context.filePath), file->GetFilePath());
 
-    context.Width = imageData.pPlanes->Width;
-    context.Height = imageData.pPlanes->Height;
+    context.width = imageData.pPlanes->Width;
+    context.height = imageData.pPlanes->Height;
 
     switch (imageData.Format) {
         case Image_R8G8B8A8:
         case Image_B8G8R8A8:
-            context.ColorType = 6;
+            context.colorType = 6;
             break;
         case Image_R8G8B8:
         case Image_B8G8R8:
-            context.ColorType = 2;
+            context.colorType = 2;
             break;
         default:
             return false;
     }
 
-    context.BitDepth = 8;
-    context.pPng = png_create_write_struct("1.5.13", &context, &Scaleform_Render_PNG_png_error_handler, NULL);
-    if (!context.pPng) {
+    context.bitDepth = 8;
+    context.png_ptr = png_create_write_struct("1.5.13", &context, &Scaleform_Render_PNG_png_error_handler, NULL);
+    if (!context.png_ptr) {
         return false;
     }
 
-    context.pInfo = png_create_info_struct(context.pPng);
-    if (!context.pInfo) {
+    context.info_ptr = png_create_info_struct(context.png_ptr);
+    if (!context.info_ptr) {
         return false;
     }
 
-    png_set_write_fn(context.pPng, file, &Scaleform_Render_PNG_png_write_data, NULL);
+    png_set_write_fn(context.png_ptr, file, &Scaleform_Render_PNG_png_write_data, NULL);
 
-    if (setjmp(*png_set_longjmp_fn(context.pPng, longjmp_2, sizeof(jmp_buf)))) {
+    if (setjmp(*png_set_longjmp_fn(context.png_ptr, longjmp_2, sizeof(jmp_buf)))) {
         return false;
     }
 
     png_set_IHDR(
-        context.pPng,
-        context.pInfo,
+        context.png_ptr,
+        context.info_ptr,
         imageData.pPlanes->Width,
         imageData.pPlanes->Height,
-        context.BitDepth,
-        context.ColorType,
+        context.bitDepth,
+        context.colorType,
         0,
         0,
         0);
 
-    png_write_info(context.pPng, context.pInfo);
+    png_write_info(context.png_ptr, context.info_ptr);
 
-    if (setjmp(*png_set_longjmp_fn(context.pPng, longjmp_2, sizeof(jmp_buf)))) {
+    if (setjmp(*png_set_longjmp_fn(context.png_ptr, longjmp_2, sizeof(jmp_buf)))) {
         if (ppbRowPointers) {
             Scaleform_Memory_pGlobalHeap->Free(ppbRowPointers);
         }
@@ -186,17 +186,17 @@ bool Scaleform::Render::PNG::FileWriter::Write(
     ppbRowPointers = static_cast<uint8_t**>(
         Scaleform_Memory_pGlobalHeap->Alloc(static_cast<uint64_t>(imageData.pPlanes->Height) * sizeof(uint8_t*), NULL));
 
-    for (uint32_t i = 0; i < context.Height; ++i) {
+    for (uint32_t i = 0; i < context.height; ++i) {
         ppbRowPointers[i] = imageData.pPlanes->pData + static_cast<uint64_t>(i) * imageData.pPlanes->Pitch;
     }
 
-    png_write_image(context.pPng, ppbRowPointers);
+    png_write_image(context.png_ptr, ppbRowPointers);
     Scaleform_Memory_pGlobalHeap->Free(ppbRowPointers);
 
-    if (setjmp(*png_set_longjmp_fn(context.pPng, longjmp_2, sizeof(jmp_buf)))) {
+    if (setjmp(*png_set_longjmp_fn(context.png_ptr, longjmp_2, sizeof(jmp_buf)))) {
         return false;
     }
 
-    png_write_end(context.pPng, NULL);
+    png_write_end(context.png_ptr, NULL);
     return true;
 }

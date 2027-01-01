@@ -55,16 +55,16 @@ public:
     void Close();
 
     // remaining file state (buffers, name, handles), only touched by BSFile itself
-    void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
-    void* pUnknown28;
-    void* pUnknown30;
+    void* m_uiBufferAllocSize;
+    void* m_uiBufferReadSize;
+    void* m_uiPos;
+    void* m_uiCurrentFilePos;
+    void* m_pBuffer;
     void* pUnknown38;
-    void* pUnknown40;
+    void* m_kSystemFile_hFile;
     void* pUnknown48;
     void* pUnknown50;
-    void* pUnknown58;
+    void* m_pAuxBuffer;
     void* pUnknown60;
     void* pUnknown68;
     void* pUnknown70;
@@ -99,12 +99,12 @@ public:
     void* pUnknown158;
     void* pUnknown160;
     void* pUnknown168;
-    void* pUnknown170;
-    void* pUnknown178;
-    void* pUnknown180;
-    void* pUnknown188;
+    void* uiResult;
+    void* uiIOSize;
+    void* uiTrueFilePos;
+    void* uiFileSize;
     void* pUnknown190;
-    void* pUnknown198;
+    void* spPageCache;
     void* pUnknown1A0;
     void* pUnknown1A8;
 };
@@ -442,7 +442,7 @@ public:
         return false;
     }
     unsigned int* pData;
-    int iSize;
+    int CurrentBufferSize;
 };
 
 struct BSEventFlag {
@@ -502,25 +502,25 @@ static const unsigned int NUM_BACKGROUND_SHADOW_QUERIES = 5;
 struct BackgroundQuery {
     void CombineResult(const BackgroundQuery& arOtherQuery);
     char QueryBuffer[0x19200];
-    unsigned int* pVisibleBits;
+    unsigned int* pBitMask;
     Umbra::OcclusionBuffer* pOcclusionBuffer;
-    int eError;
+    int LastError;
     int pad19214;
-    int iObjectCount;
+    int ObjectCount;
     int pad1921c;
 };
 
 struct BackgroundShadowQuery {
     template <class T> void PrepareForQuery(T* apTome, Umbra::ShadowCullerExt* apShadowCuller);
-    Umbra::Query* QQuery() { return reinterpret_cast<Umbra::Query*>(QueryBuffer); }
+    Umbra::Query* QQuery() { return reinterpret_cast<Umbra::Query*>(QueryObject); }
     void DoQuery() {
-        Umbra_QueryExt_queryStaticShadowCasters(QQuery(), pShadowCuller, &Objects, 0, iJobIndex, NUM_BACKGROUND_SHADOW_QUERIES, 0);
+        Umbra_QueryExt_queryStaticShadowCasters(QQuery(), pShadowCuller, &StaticCasters, 0, JobIndex, NUM_BACKGROUND_SHADOW_QUERIES, 0);
     }
-    char QueryBuffer[0x19000];
+    char QueryObject[0x19000];
     Umbra::ShadowCullerExt* pShadowCuller;
-    Umbra::IndexList Objects;
+    Umbra::IndexList StaticCasters;
     int pad19028[3];
-    int iJobIndex;
+    int JobIndex;
 };
 
 class MultiCellVisibilityData {
@@ -622,8 +622,8 @@ bool MultiCellVisibilityData::DoQuery(NiCamera* apCamera, BSTArray<unsigned int,
             for (int i = 1; i < NUM_BACKGROUND_QUERIES; ++i)
                 pBackgroundQueriesA[0].CombineResult(pBackgroundQueriesA[i]);
             BackgroundQuery* pResult = pBackgroundQueriesA;
-            const unsigned int* pVisibleBits = pResult->pVisibleBits;
-            for (int i = 0; i < pResult->iObjectCount; ++i) {
+            const unsigned int* pVisibleBits = pResult->pBitMask;
+            for (int i = 0; i < pResult->ObjectCount; ++i) {
                 if (pVisibleBits[i >> 5] & (1 << (i & 31))) {
                     objects.setSize(objects.getSize() + 1);
                     int iLast = objects.getSize();
@@ -633,7 +633,7 @@ bool MultiCellVisibilityData::DoQuery(NiCamera* apCamera, BSTArray<unsigned int,
             Umbra::OcclusionBuffer* pBuffer = pBackgroundQueriesA->pOcclusionBuffer;
             pBackgroundQueriesA->pOcclusionBuffer = pUmbraOcclusionBuffer;
             pUmbraOcclusionBuffer = pBuffer;
-            eError = pBackgroundQueriesA->eError;
+            eError = pBackgroundQueriesA->LastError;
             visibility.setOutputObjects(&objects);
             visibility.setOutputBuffer(pUmbraOcclusionBuffer);
         }
@@ -692,8 +692,8 @@ bool MultiCellVisibilityData::DoQuery(NiCamera* apCamera, BSTArray<unsigned int,
                         ShadowQueryDoneEvent.Wait();
                         pShadowQueryJobList->Reset();
                         for (int i = 0; i < NUM_BACKGROUND_SHADOW_QUERIES; ++i) {
-                            int iCount = pBackgroundShadowQueriesA[i].Objects.getSize();
-                            int* pObject = pBackgroundShadowQueriesA[i].Objects.getPtr();
+                            int iCount = pBackgroundShadowQueriesA[i].StaticCasters.getSize();
+                            int* pObject = pBackgroundShadowQueriesA[i].StaticCasters.getPtr();
                             int* pEnd = pObject + iCount;
                             while (pObject != pEnd) {
                                 int iObject = *pObject++;
@@ -740,8 +740,8 @@ bool MultiCellVisibilityData::DoQuery(NiCamera* apCamera, BSTArray<unsigned int,
                         ShadowQueryDoneEvent.Wait();
                         pShadowQueryJobList->Reset();
                         for (int i = 0; i < NUM_BACKGROUND_SHADOW_QUERIES; ++i) {
-                            int iCount = pBackgroundShadowQueriesA[i].Objects.getSize();
-                            int* pObject = pBackgroundShadowQueriesA[i].Objects.getPtr();
+                            int iCount = pBackgroundShadowQueriesA[i].StaticCasters.getSize();
+                            int* pObject = pBackgroundShadowQueriesA[i].StaticCasters.getPtr();
                             int* pEnd = pObject + iCount;
                             while (pObject != pEnd) {
                                 int iObject = *pObject++;
@@ -803,9 +803,9 @@ public:
         MemoryManager_Instance_cbuffer.Deallocate(a_memory, false);
     }
 
-    volatile long refCount;   // +0x00
+    volatile long uiRefCount;   // +0x00
     uint32_t pad04;
-    void* tomes;              // +0x08
+    void* pUmbraTomeCollection;              // +0x08
 };
 }
 
@@ -817,16 +817,16 @@ public:
     const BSTSmartPointer& operator=(const BSTSmartPointer& a_other);
     void Reset()
     {
-        T* old = ptr;
+        T* old = pPtr;
         if (old) {
-            ptr = 0;
+            pPtr = 0;
             if (_InterlockedDecrement(&old->refCount) == 0) {
                 delete old;
             }
         }
     }
 
-    T* ptr;
+    T* pPtr;
 };
 
 typedef BSTSmartPointer<BSPrecomputedVisibility::TomeCollection, BSTSmartPointerIntrusiveRefCount> TomePointer;
@@ -838,12 +838,12 @@ public:
 
 
     uint8_t unk000[0x30];
-    BSSpinLock lock;                  // +0x30
+    BSSpinLock kUpdateTomeLock;                  // +0x30
     uint8_t unk038[0xe0 - 0x38];
-    TomePointer tomes;      // +0xe0
-    TomePointer pending;    // +0xe8
+    TomePointer spUmbraTomeCollection;      // +0xe0
+    TomePointer spPendingUmbraTomeCollection;    // +0xe8
     uint8_t unk0f0[0x10];
-    uint32_t busy;                    // +0x100
+    uint32_t CurrentQueryMode;                    // +0x100
 };
 }
 
@@ -851,14 +851,14 @@ public:
 // When idle: takes the pending tome collection if it has tomes (under the lock) and flags the change.
 void BSPrecomputedVisibility::MultiCellVisibilityData::TrySwapTomes()
 {
-    if (busy == 0) {
-        BSAutoLock<BSSpinLock> guard(lock);
-        if (pending.ptr && pending.ptr->tomes) {
-            tomes = pending;
-            TomeCollection* old = pending.ptr;
+    if (CurrentQueryMode == 0) {
+        BSAutoLock<BSSpinLock> guard(kUpdateTomeLock);
+        if (spPendingUmbraTomeCollection.pPtr && spPendingUmbraTomeCollection.pPtr->pUmbraTomeCollection) {
+            spUmbraTomeCollection = spPendingUmbraTomeCollection;
+            TomeCollection* old = spPendingUmbraTomeCollection.pPtr;
             if (old) {
-                pending.ptr = 0;
-                if (_InterlockedDecrement(&old->refCount) == 0) {
+                spPendingUmbraTomeCollection.pPtr = 0;
+                if (_InterlockedDecrement(&old->uiRefCount) == 0) {
                     delete old;
                 }
             }
@@ -945,10 +945,10 @@ namespace BSPrecomputedVisibility
     public:
         ~CellVisibilityData();
 
-        void IncRef() { _InterlockedIncrement(&iRefCount); }
-        long DecRef() { return _InterlockedDecrement(&iRefCount); }
+        void IncRef() { _InterlockedIncrement(&uiRefCount); }
+        long DecRef() { return _InterlockedDecrement(&uiRefCount); }
 
-        long iRefCount;   // 0x00
+        long uiRefCount;   // 0x00
     };
 
     // the data's scalar deleting destructor (delete with flag 1)
@@ -968,23 +968,23 @@ template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     BSTSmartPointer& operator=(const BSTSmartPointer& arRhs)
     {
-        T* pNew = arRhs.pObject;
-        T* pOld = pObject;
+        T* pNew = arRhs.pPtr;
+        T* pOld = pPtr;
         if (pNew != pOld)
         {
             if (pNew)
                 RefManager::Acquire(pNew);
-            pObject = pNew;
+            pPtr = pNew;
             if (pOld)
                 RefManager::Release(pOld);
         }
         return *this;
     }
 
-    T* pObject;
+    T* pPtr;
 };
 
 namespace BSPrecomputedVisibility
@@ -1003,33 +1003,33 @@ namespace BSPrecomputedVisibility
         void AddCellVisibilityData(unsigned int auiCellID, const BSTSmartPointer<CellVisibilityData>& arspData);
 
         void* pVTable;                          // 0x00
-        BSCriticalSection kLock;                // 0x08
+        BSCriticalSection kUpdateAllLock;                // 0x08
         char cData30[0x70 - 0x30];
-        BSTArray<CellEntry> kCells;             // 0x70
+        BSTArray<CellEntry> ActiveCellVisibilityDataA;             // 0x70
         char cData88[0x105 - 0x88];
-        bool bCellsChanged;                     // 0x105
+        bool bNeedsBuild;                     // 0x105
     };
 
     // Adds a cell's visibility data unless the cell already has some, and notes that the cells changed.
     // src: PC_PDB_2019 0x1427af130
     void MultiCellVisibilityData::AddCellVisibilityData(unsigned int aCellID, const BSTSmartPointer<CellVisibilityData>& arspCellVisData)
     {
-        BSAutoLock<BSCriticalSection> kAutoLock(kLock);
-        BSTArray<CellEntry>::iterator it = kCells.begin();
+        BSAutoLock<BSCriticalSection> kAutoLock(kUpdateAllLock);
+        BSTArray<CellEntry>::iterator it = ActiveCellVisibilityDataA.begin();
         BSTArray<CellEntry>::iterator& rit = it;   // Q14: the loop runs through a reference to the iterator, which keeps it in its stack slot as in the game
-        for (BSTArray<CellEntry>::iterator itEnd = kCells.end(); rit != itEnd; ++rit)
+        for (BSTArray<CellEntry>::iterator itEnd = ActiveCellVisibilityDataA.end(); rit != itEnd; ++rit)
         {
             if (rit->uiCellID == aCellID)
                 return;
         }
-        BSTArray<CellEntry>& rCells = kCells;   // Q14: the append goes through a reference to the array, which orders the functor set-up as in the game
+        BSTArray<CellEntry>& rCells = ActiveCellVisibilityDataA;   // Q14: the append goes through a reference to the array, which orders the functor set-up as in the game
         const uint32_t uiIndex = rCells.AddUninitializedItem();
         if (uiIndex != uint32_t(-1))
             new (&static_cast<CellEntry*>(rCells.data)[uiIndex]) CellEntry;
         CellEntry& rEntry = static_cast<CellEntry*>(rCells.data)[uiIndex];
         rEntry.uiCellID = aCellID;
         rEntry.spData = arspCellVisData;
-        bCellsChanged = true;
+        bNeedsBuild = true;
     }
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_AddCellVisibilityData
@@ -1475,17 +1475,17 @@ struct MultiCellVisibilityData
     : BSTSingletonSDM<MultiCellVisibilityData, BSTSingletonSDMOpStaticBuffer> {
   struct BuildResult {
     char collection[40];
-    unsigned error;
+    unsigned eBuildResult;
   };
 
   struct TomeCollectionBuildTask {
     virtual ~TomeCollectionBuildTask();
     char taskData[40];
-    long refCount;
+    long iRefCount;
     enum State { Completed = 5, Cancelled = 6 };
-    unsigned state;
+    unsigned eState;
     void *collection;
-    BuildResult *result;
+    BuildResult *spTomeCollection;
   };
 
   struct PendingDynamicObjectUpdate {
@@ -1561,7 +1561,7 @@ struct MultiCellVisibilityData
   __forceinline void DiscardTask() {
     TomeCollectionBuildTask *old = spTomeCollectionBuildTask;
     spTomeCollectionBuildTask = 0;
-    if (old && !_InterlockedDecrement(&old->refCount))
+    if (old && !_InterlockedDecrement(&old->iRefCount))
       delete old;
     bNeedsBuild = true;
   }
@@ -1592,12 +1592,12 @@ void MultiCellVisibilityData::Update(bool abImmediate) {
     if (!spPendingUmbraTomeCollection) {
       TomeCollectionBuildTask *task = spTomeCollectionBuildTask;
       if (task) {
-        if (task->state == TomeCollectionBuildTask::Completed) {
-          if (!task->result->error)
+        if (task->eState == TomeCollectionBuildTask::Completed) {
+          if (!task->spTomeCollection->eBuildResult)
             StageTomeBuildJobResult();
           else
             DiscardTask();
-        } else if (task->state == TomeCollectionBuildTask::Cancelled)
+        } else if (task->eState == TomeCollectionBuildTask::Cancelled)
           DiscardTask();
       } else if (bNeedsBuild) {
         SubmitTomeCollectionBuildJob(abImmediate);
@@ -1620,7 +1620,7 @@ template <class T, class RefManager>
 class BSTSmartPointer {
 public:
     const BSTSmartPointer& operator=(const BSTSmartPointer& a_other);
-    T* ptr;
+    T* pPtr;
 };
 
 typedef BSTSmartPointer<BSPrecomputedVisibility::TomeCollection, BSTSmartPointerIntrusiveRefCount> TomePointer;
@@ -1630,10 +1630,10 @@ public:
     virtual ~IOTask();
 
     uint8_t unk08[0x28];
-    volatile long refCount;           // +0x30
-    uint32_t unk34;
+    volatile long iRefCount;           // +0x30
+    uint32_t eState;
     uint64_t unk38;
-    TomePointer tomes;      // +0x40
+    TomePointer spTomeCollection;      // +0x40
 };
 
 namespace BSPrecomputedVisibility {
@@ -1642,11 +1642,11 @@ class MultiCellVisibilityData {
 
 public:
     uint8_t unk00[0x30];
-    BSSpinLock lock;                  // +0x30
+    BSSpinLock kUpdateTomeLock;                  // +0x30
     uint8_t unk38[0xd0 - 0x38];
-    IOTask* loader;         // +0xd0
+    IOTask* spTomeCollectionBuildTask;         // +0xd0
     uint8_t unkd8[0x10];
-    TomePointer tomes;      // +0xe8
+    TomePointer spPendingUmbraTomeCollection;      // +0xe8
 };
 }
 
@@ -1654,16 +1654,16 @@ public:
 // Takes the build job's tome collection (under the lock) when it has one, then drops the job.
 void BSPrecomputedVisibility::MultiCellVisibilityData::StageTomeBuildJobResult()
 {
-    if (loader->tomes.ptr) {
+    if (spTomeCollectionBuildTask->spTomeCollection.pPtr) {
         {
-            BSAutoLock<BSSpinLock> guard(lock);
-            tomes = loader->tomes;
+            BSAutoLock<BSSpinLock> guard(kUpdateTomeLock);
+            spPendingUmbraTomeCollection = spTomeCollectionBuildTask->spTomeCollection;
         }
     }
-    IOTask* old = this->loader;
+    IOTask* old = this->spTomeCollectionBuildTask;
     if (old) {
-        this->loader = 0;
-        const long count = _InterlockedDecrement(&old->refCount);
+        this->spTomeCollectionBuildTask = 0;
+        const long count = _InterlockedDecrement(&old->iRefCount);
         if (count == 0) {
             delete old;
         }
@@ -1791,9 +1791,9 @@ struct TomeCollectionBuildTask
     uint64_t uiParentAndBlack;
     uint64_t unk30;
     uint64_t unk38;
-    BSTSmartPointer<Node_BSPrecomputedVisibility_TomeCollection_ctor> node;
-    BSTSmartPointer<Source> source;
-    ArrayStandIn items;
+    BSTSmartPointer<Node_BSPrecomputedVisibility_TomeCollection_ctor> spTomeCollection;
+    BSTSmartPointer<Source> spPreviousTomeCollection;
+    ArrayStandIn CellVisibilityDataA;
 
     void BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_Run();
 };
@@ -1802,14 +1802,14 @@ void TomeCollectionBuildTask::BSPrecomputedVisibility_MultiCellVisibilityData_To
 {
     MemoryContextScope context(39);
     BSTSmartPointer<Node_BSPrecomputedVisibility_TomeCollection_ctor> created(new Node_BSPrecomputedVisibility_TomeCollection_ctor());
-    created->BSPrecomputedVisibility_TomeCollection_SetCellVisibilityData(&items);
-    created->BSPrecomputedVisibility_TomeCollection_Build(source);
-    if (items.allocator.data) {
-        BSTArray_DestructItems_CellVisibilityDataRecord(&items, 0, items.base.size);
-        items.allocator.Deallocate();
-        items.base.size = 0;
+    created->BSPrecomputedVisibility_TomeCollection_SetCellVisibilityData(&CellVisibilityDataA);
+    created->BSPrecomputedVisibility_TomeCollection_Build(spPreviousTomeCollection);
+    if (CellVisibilityDataA.allocator.data) {
+        BSTArray_DestructItems_CellVisibilityDataRecord(&CellVisibilityDataA, 0, CellVisibilityDataA.base.size);
+        CellVisibilityDataA.allocator.Deallocate();
+        CellVisibilityDataA.base.size = 0;
     }
-    node = created;
+    spTomeCollection = created;
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_Run
 

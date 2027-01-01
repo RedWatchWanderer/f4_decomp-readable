@@ -209,7 +209,7 @@ class BGSListForm;
 
 struct CONT_DATA
 {
-    int8_t contFlags;
+    int8_t cContFlags;
 };
 
 // src: RTTI (TESObjectCONT)
@@ -219,21 +219,21 @@ public:
     void InitializeData();
 
     unsigned char unknown000[0x149];
-    CONT_DATA data;
+    CONT_DATA Data;
     unsigned char unknown14A[0x6];
-    BGSSoundDescriptorForm* openSound;
-    BGSSoundDescriptorForm* closeSound;
-    BGSSoundDescriptorForm* takeAllSound;
-    BGSListForm* containsOnlyList;
+    BGSSoundDescriptorForm* pOpenSound;
+    BGSSoundDescriptorForm* pCloseSound;
+    BGSSoundDescriptorForm* pTakeAllSound;
+    BGSListForm* pContainsOnlyList;
 };
 
 void TESObjectCONT::InitializeData()
 {
-    data.contFlags = 0;
-    openSound = 0;
-    closeSound = 0;
-    takeAllSound = 0;
-    containsOnlyList = 0;
+    Data.cContFlags = 0;
+    pOpenSound = 0;
+    pCloseSound = 0;
+    pTakeAllSound = 0;
+    pContainsOnlyList = 0;
 }
 }   // namespace ns_TESObjectCONT_InitializeData
 
@@ -245,10 +245,10 @@ namespace ns_TESObjectCONT_Load {
 struct TESFile
 {
     uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
+    uint16_t m_currentform_sFormVersion;            // +0x2b0
     uint16_t m_currentform_sVCVersion;
     uint32_t m_currentchunkID;
-    uint32_t chunkSize;          // +0x2b8
+    uint32_t m_actualChunkSize;          // +0x2b8
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -352,13 +352,13 @@ class TESObjectCONT : public TESBoundObject, public TESFullName, public ContMode
 public:
     bool Load(TESFile* file);
 
-    uint64_t closeSound;         // +0x140
+    uint64_t pTerminal;         // +0x140
     uint8_t  unk148;
-    uint8_t  data;               // +0x149
+    uint8_t  Data;               // +0x149
     uint8_t  unk14a[6];
-    uint64_t openSound;          // +0x150
-    uint64_t lockSound;          // +0x158
-    uint64_t takeAllSound;       // +0x160
+    uint64_t pOpenSound;          // +0x150
+    uint64_t pCloseSound;          // +0x158
+    uint64_t pTakeAllSound;       // +0x160
     uint64_t pContainsOnlyList;             // +0x168
 };
 
@@ -403,7 +403,7 @@ bool TESObjectCONT::Load(TESFile* apFile)
             }
             break;
         case 'ATAD':
-            TESForm_LoadData(apFile, &data, 1);
+            TESForm_LoadData(apFile, &Data, 1);
             break;
         case 'DAMV':
             TESForm_LoadVMData(apFile);
@@ -452,9 +452,9 @@ bool TESObjectCONT::Load(TESFile* apFile)
             {
                 ContextSave context(0x62);
                 AutoScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->m_actualChunkSize, 8);
                 char* text = buffer.pPtr;
-                TESFile_GetChunkData_uint(apFile, text, apFile->chunkSize);
+                TESFile_GetChunkData_uint(apFile, text, apFile->m_actualChunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 context.Restore();
@@ -482,28 +482,28 @@ bool TESObjectCONT::Load(TESFile* apFile)
             {
                 uint32_t fval = 0;
                 TESFile_GetChunkData_uint(apFile, &fval, 4);
-                lockSound = fval;
+                pCloseSound = fval;
             }
             break;
         case 'MANS':
             {
                 uint32_t fval = 0;
                 TESFile_GetChunkData_uint(apFile, &fval, 4);
-                openSound = fval;
+                pOpenSound = fval;
             }
             break;
         case 'MANT':
             {
                 uint32_t fval = 0;
                 TESFile_GetChunkData_uint(apFile, &fval, 4);
-                takeAllSound = fval;
+                pTakeAllSound = fval;
             }
             break;
         case 'MRTN':
             {
                 uint32_t fval = 0;
                 TESFile_GetChunkData_uint(apFile, &fval, 4);
-                closeSound = fval;
+                pTerminal = fval;
             }
             break;
         case 'NRTP':
@@ -551,7 +551,7 @@ struct BGSSoundDescriptorForm;
 struct TESObjectCONT
 {
     void* vftable;                    // 0x0
-    unsigned char basePad[8];         // 0x8
+    unsigned char SourceFiles[8];         // 0x8
     union
     {
         unsigned int iFormFlags;               // 0x10
@@ -632,25 +632,25 @@ class TESObjectREFR;
 class TESFileArray;
 struct TESForm {
     void* vtable;
-    TESFileArray* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 
-    TESForm* AsActor() { return formType == 0x41 ? this : 0; }
+    TESForm* AsActor() { return cFormType == 0x41 ? this : 0; }
 };
 
-struct TargetData {
+struct REFR_LOCK {
     uint8_t unk00[8];
-    void* faction;
-    uint8_t flags;
+    void* pKey;
+    uint8_t cFlags;
 };
 
 extern TESForm* TESObjectREFR_pPlayerRefr;
 extern void* pLockpick;
 
-TargetData* TESObjectREFR_GetLock(void* target);
+REFR_LOCK* TESObjectREFR_GetLock(void* target);
 bool TESObjectREFR_IsAnOwner(void* target, TESForm* actor, bool first, bool second);
 bool Actor_HasObjects(TESForm* actor, void* faction, void* unknown, int count, int mode, uint32_t* result);
 
@@ -659,8 +659,8 @@ bool TESObjectCONT_CanActivate(TESObjectCONT* owner, TESObjectREFR* apItemActiva
     if (!form || !form->AsActor()) {
         return false;
     }
-    TargetData* pLock = TESObjectREFR_GetLock(apItemActivated);
-    if (!pLock || !(pLock->flags & 1)) {
+    REFR_LOCK* pLock = TESObjectREFR_GetLock(apItemActivated);
+    if (!pLock || !(pLock->cFlags & 1)) {
         return true;
     }
     TESForm* actor = form->AsActor();
@@ -668,7 +668,7 @@ bool TESObjectCONT_CanActivate(TESObjectCONT* owner, TESObjectREFR* apItemActiva
         return true;
     }
     uint32_t result = 0;
-    if (pLock->faction && Actor_HasObjects(actor, pLock->faction, 0, 1, 0, &result)) {
+    if (pLock->pKey && Actor_HasObjects(actor, pLock->pKey, 0, 1, 0, &result)) {
         return true;
     }
     if (abAllowLockpicking && Actor_HasObjects(actor, pLockpick, 0, 1, 0, &result)) {
@@ -703,12 +703,12 @@ extern char const *BGSLocalizedString_QString(BGSLocalizedString const *self);
 class TESForm {
 public:
   char record[20];
-  unsigned formID;
+  unsigned iFormID;
 };
 class TESKey : public TESForm {
 public:
   char properties[88];
-  BGSLocalizedString fullName;
+  BGSLocalizedString strFullName;
 };
 struct REFR_LOCK {
   unsigned char cBaseLevel;
@@ -719,7 +719,7 @@ struct REFR_LOCK {
 class ExtraLock {
 public:
   char extraData[24];
-  REFR_LOCK *lock;
+  REFR_LOCK *pLock;
 };
 class PlayerCharacter : public TESObjectREFR {};
 extern PlayerCharacter *pPlayer_2;
@@ -728,9 +728,9 @@ extern const char *sContainerActivate_uValue_str, *sTakeAll_uValue_str, *sStealF
 extern Setting *pLockLevelNames[];
 template <class T, int Max, class Policy> class BSStringT {
 public:
-  T *text;
+  T *pString;
   int SPrintF(const char *, ...);
-  const char *c_str() const { return text ? text : ""; }
+  const char *c_str() const { return pString ? pString : ""; }
 };
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 class TESObjectCONT {
@@ -745,7 +745,7 @@ public:
 bool TESObjectCONT::GetActivateText(TESObjectREFR *apItemActivated,
                                     BSString &arstrResultString) {
   REFR_LOCK *plock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated)
-                        ? TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated)->lock
+                        ? TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated)->pLock
                         : TESObjectREFR_GetLock(apItemActivated);
   bool blocked = plock && plock->IsLocked();
   int level = plock ? REFR_LOCK_GetLockLevel(plock, apItemActivated) : 9;
@@ -795,8 +795,8 @@ bool TESObjectCONT::GetActivateText(TESObjectREFR *apItemActivated,
                               sEmpty_uValue_str);
   else if (blocked) {
     const char *description =
-        plock->pKey && TESObjectREFR_HasObjectId(pPlayer_2, plock->pKey->formID, true)
-            ? BGSLocalizedString_QString(&plock->pKey->fullName)
+        plock->pKey && TESObjectREFR_HasObjectId(pPlayer_2, plock->pKey->iFormID, true)
+            ? BGSLocalizedString_QString(&plock->pKey->strFullName)
             : pLockLevelNames[level]->uValue.str;
     arstrResultString.SPrintF("%s\n[%s]", arstrResultString.c_str(),
                               description);
@@ -1031,10 +1031,10 @@ namespace ns_TESObjectCONT_lambda_acfab972_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1044,10 +1044,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool TESObjectCONT_lambda_acfab972_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1102,10 +1102,10 @@ namespace ns_TESObjectCONT_lambda_a77aeb9d_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1115,10 +1115,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool TESObjectCONT_lambda_a77aeb9d_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1461,13 +1461,13 @@ ENUM_FORM_ID GetTESObjectCONTFactoryFormID(const IFormFactory*)
 
 // @f4 0x14033abb0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESObjectCONT_31_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESObjectCONT_31 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESObjectCONT_31_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESObjectCONT_31_GetFormName(ConcreteFormFactory_TESObjectCONT_31* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectCONT_31_GetFormName
 
@@ -1485,13 +1485,13 @@ OBJECT_CATEGORY_TYPE GetTESObjectCONTFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x14033abd0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESObjectCONT_31_3_3_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESObjectCONT_31_3_3 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESObjectCONT_31_3_3_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESObjectCONT_31_3_3_GetObjectName(ConcreteObjectFormFactory_TESObjectCONT_31_3_3* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectCONT_31_3_3_GetObjectName
 
@@ -1529,12 +1529,12 @@ struct TESObjectCONT_QShowOwner_Object
     uint32_t TESObjectCONT_QShowOwner() const;
 
     uint8_t unk000[0x149];
-    char    flags; // 0x149
+    char    Data; // 0x149
 };
 
 uint32_t TESObjectCONT_QShowOwner_Object::TESObjectCONT_QShowOwner() const
 {
-    return ((uint32_t)flags & 4) >> 2;
+    return ((uint32_t)Data & 4) >> 2;
 }
 
 // @f4 0x14033ac10  shared/tesforms/objects/TESObjectCONT.h:141

@@ -93,15 +93,15 @@ public:
 class ExtraDismemberedLimbs {
 public:
   char extraData[0x1a];
-  unsigned short dismembered;
+  unsigned short AppliedTo3D;
 };
 
 
 class TESObjectARMA : public TESForm {};
 
 struct BIPOBJECT {
-  TESForm *parentObject;
-  TBO_InstanceData* instanceData;
+  TESForm *Parent_pObject;
+  TBO_InstanceData* Parent_spInstanceData;
   BGSObjectInstanceExtra* pModExtra;
   TESObjectARMA *pArmorAddon;
   TESModel *pPart;
@@ -142,7 +142,7 @@ void BipedAnim::HideShowSkinParts(BSTriShape *apTri, BIPED_OBJECT aeBipedObject,
     race = static_cast<TESNPC *>(ref->data.pObjectReference)->pRace;
     epipboyObj = TESObjectREFR_GetPipboyObject(ref);
     if (epipboyObj != BIPED_NONE &&
-        object[epipboyObj].pArmorAddon != object[epipboyObj].parentObject)
+        object[epipboyObj].pArmorAddon != object[epipboyObj].Parent_pObject)
       hasPipboy = true;
   }
 
@@ -175,7 +175,7 @@ void BipedAnim::HideShowSkinParts(BSTriShape *apTri, BIPED_OBJECT aeBipedObject,
               pactor ? ExtraDataList_GetDismembermentExtra(pactor->spExtraList.pPtr) : 0;
           bool dismembered = false;
           if (limbs)
-            dismembered = limbs->dismembered != 0;
+            dismembered = limbs->AppliedTo3D != 0;
           if (visible && dismembered &&
               Actor_IsSkinnedToDismemberedLimb(pactor, static_cast<unsigned char>(i)))
             visible = false;

@@ -61,9 +61,9 @@ inline MemoryManager& GetMemoryManager() {
 
 // A buffer prefixed with its size.
 struct Data {
-    explicit Data(uint32_t size) : size(size) {}
+    explicit Data(uint32_t size) : uiLen(size) {}
 
-    uint32_t size;
+    uint32_t uiLen;
     char data[4];
 };
 
@@ -91,8 +91,8 @@ extern "C" int BGSMod_Filter_Compiler_2048_Run(void* aRecord, void* aObject);
 // The scratch record.  src: reasoned name
 struct Scratch
 {
-    char m_auData[0x800];
-    unsigned int m_u800;  // 0x800
+    char pBuffer[0x800];
+    unsigned int uiLength;  // 0x800
 };
 
 // Runs the query when the object is present.
@@ -102,7 +102,7 @@ int BGSMod_Filter_Compile(void* apSource)
     if (apSource != NULL)
     {
         Scratch scratch;
-        scratch.m_u800 = 0;
+        scratch.uiLength = 0;
         return BGSMod_Filter_Compiler_2048_Run(&scratch, apSource);
     }
     return 0;
@@ -130,22 +130,22 @@ void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 // A byte buffer prefixed with its length.
-struct SizedBuffer {
-    SizedBuffer(uint32_t size) : size(size) {}
+struct BSTStaticPrimitiveArray_char {
+    BSTStaticPrimitiveArray_char(uint32_t size) : uiLen(size) {}
 
-    uint32_t size;
-    uint8_t data[1];
+    uint32_t uiLen;
+    uint8_t BufferA[1];
 };
 
 // src: reasoned name (allocates a length-prefixed buffer and copies the source bytes into it)
-SizedBuffer* CreateSizedBuffer(uint32_t auiSize, const void* apSource)
+BSTStaticPrimitiveArray_char* CreateSizedBuffer(uint32_t auiSize, const void* apSource)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, auiSize + sizeof(uint32_t), 0, false);
-    SizedBuffer* parray = new (memory) SizedBuffer(auiSize);
+    BSTStaticPrimitiveArray_char* parray = new (memory) BSTStaticPrimitiveArray_char(auiSize);
     if (apSource)
-        memcpy_s(parray->data, parray->size, apSource, parray->size);
+        memcpy_s(parray->BufferA, parray->uiLen, apSource, parray->uiLen);
     return parray;
 }
 }   // namespace ns_BSTStaticPrimitiveArray_char_Create
@@ -154,8 +154,8 @@ SizedBuffer* CreateSizedBuffer(uint32_t auiSize, const void* apSource)
 // An optional count together with the bound it is measured against. The count is held by
 // reference and may be absent, in which case there is nothing to measure.
 struct BoundedCount {
-    uint32_t* count;   // +0x00  the counted value, or nothing
-    uint32_t bound;    // +0x08  what the value is measured against
+    uint32_t* pData;   // +0x00  the counted value, or nothing
+    uint32_t uiDataPos;    // +0x08  what the value is measured against
 };
 
 // Whether the held count exceeds the bound. Counts are unsigned, so a count above the bound is
@@ -163,20 +163,20 @@ struct BoundedCount {
 // so the answer is no rather than a read of a value that is not there.
 bool BGSMod_Filter_Reader_HasData(BoundedCount* self)
 {
-    return self->count != 0 ? self->bound < *self->count : false;
+    return self->pData != 0 ? self->uiDataPos < *self->pData : false;
 }
 
 // @f4 0x14004f200  shared/formcomponents/BGSMod_Filter.cpp:800
 struct Object
 {
-	void* pValue;
-	unsigned int uiValue;
+	void* pData;
+	unsigned int uiDataPos;
 };
 
 void BGSMod_Filter_Reader_Init(Object* apThis, void* apData)
 {
-	apThis->pValue = apData;
-	apThis->uiValue = 0;
+	apThis->pData = apData;
+	apThis->uiDataPos = 0;
 }
 
 // @f4 0x14004f210  shared/formcomponents/BGSMod_Filter.cpp:78
@@ -191,14 +191,14 @@ struct StackItem {
 struct ItemStack {
     StackItem BGSMod_Filter_Stack_BGSMod_Filter_Value_4_Pop();
 
-    uint32_t count;
+    uint32_t uiCount;
     uint32_t pad04;
     StackItem items[1];
 };
 
 // Pops the top item (or an empty one).
 StackItem ItemStack::BGSMod_Filter_Stack_BGSMod_Filter_Value_4_Pop() {
-    return count ? items[--count] : StackItem();
+    return uiCount ? items[--uiCount] : StackItem();
 }
 
 // @f4 0x14004f340  shared/formcomponents/BGSMod_Filter.cpp:1199
@@ -211,35 +211,35 @@ struct BridgeI {
     virtual uint32_t GetPropertyIndex(const char* pName) = 0;
 };
 
-struct Context {
+struct BGSMod_Filter_TestInput {
     uint8_t m_pad000[8];
-    BridgeI* m_pBridge;
+    BridgeI* pBridge;
 };
 
-struct SizedBuffer {
-    uint32_t m_uSize;
-    char m_data[1];
+struct BGSMod_Filter_Data {
+    uint32_t uiLen;
+    char BufferA[1];
 };
 
 struct Tester {
-    SizedBuffer* m_pBuffer;
-    uint32_t m_uPos;
+    BGSMod_Filter_Data* pData;
+    uint32_t uiDataPos;
     uint8_t m_pad00c[4];
-    Context* m_pContext;
+    BGSMod_Filter_TestInput* rInput;
     uint32_t PopProperty();
 };
 
 uint32_t Tester::PopProperty()
 {
     int16_t len = 0;
-    if (m_uPos < m_pBuffer->m_uSize) {
-        const char* pLen = m_pBuffer->m_data + m_uPos;
-        m_uPos += 2;
+    if (uiDataPos < pData->uiLen) {
+        const char* pLen = pData->BufferA + uiDataPos;
+        uiDataPos += 2;
         len = *(const int16_t*)pLen;
     }
-    const char* pName = m_pBuffer->m_data + m_uPos;
-    m_uPos += len;
-    return m_pContext->m_pBridge->GetPropertyIndex(pName);
+    const char* pName = pData->BufferA + uiDataPos;
+    uiDataPos += len;
+    return rInput->pBridge->GetPropertyIndex(pName);
 }
 }   // namespace ns_BGSMod_Filter_Tester_PopProperty
 
@@ -338,35 +338,35 @@ const char* Reader::PopString()
 
 // @f4 0x14004f400  shared/formcomponents/BGSMod_Filter.cpp:302
 struct F4Buffer400 {
-    char data[0x800];
-    uint32_t pos;
+    char pBuffer[0x800];
+    uint32_t uiLength;
 };
 
 void BGSMod_Filter_Compiler_2048_Push_OP(F4Buffer400* self, uint16_t aeValue) {
-    if (self->pos < 0x800) {
-        *(uint16_t*)(self->data + self->pos) = aeValue;
-        self->pos += 2;
+    if (self->uiLength < 0x800) {
+        *(uint16_t*)(self->pBuffer + self->uiLength) = aeValue;
+        self->uiLength += 2;
     }
 }
 
 // @f4 0x14004f420  shared/formcomponents/BGSMod_Filter.cpp:376
 namespace ns_BGSMod_Filter_Compiler_2048_Push_int {
-struct F4Buffer420 {
-    char data[0x800];
-    uint32_t pos;
+struct BGSMod_Filter_Compiler_2048 {
+    char pBuffer[0x800];
+    uint32_t uiLength;
 };
 
-bool BGSMod_Filter_Compiler_2048_Push_int(F4Buffer420* self, uint32_t aiValue) {
+bool BGSMod_Filter_Compiler_2048_Push_int(BGSMod_Filter_Compiler_2048* self, uint32_t aiValue) {
     bool ok = true;
     if ((uint32_t)(aiValue + 0xffff) > 0x1fffe)
         ok = false;
-    if (self->pos < 0x800) {
-        *(uint16_t*)(self->data + self->pos) = 1;
-        self->pos += 2;
+    if (self->uiLength < 0x800) {
+        *(uint16_t*)(self->pBuffer + self->uiLength) = 1;
+        self->uiLength += 2;
     }
-    if (self->pos < 0x800) {
-        *(uint16_t*)(self->data + self->pos) = (uint16_t)aiValue;
-        self->pos += 2;
+    if (self->uiLength < 0x800) {
+        *(uint16_t*)(self->pBuffer + self->uiLength) = (uint16_t)aiValue;
+        self->uiLength += 2;
     }
     return ok;
 }
@@ -376,17 +376,17 @@ bool BGSMod_Filter_Compiler_2048_Push_int(F4Buffer420* self, uint32_t aiValue) {
 namespace ns_BGSMod_Filter_Compiler_2048_Push_float {
 // addr: 0x14004f480
 // src: reasoned from disassembly
-struct Compiler { char buffer[2048]; uint32_t uiLength; };
+struct Compiler { char pBuffer[2048]; uint32_t uiLength; };
 bool BGSMod_Filter_Compiler_2048_Push_float(Compiler* self, float afValue) {
     afValue *= 100.0f;
     bool bres = true;
     if (afValue > 65535.0f || !(afValue >= -65535.0f)) bres = false;
     if (self->uiLength < 0x800) {
-        *(int16_t*)(self->buffer + self->uiLength) = 0;
+        *(int16_t*)(self->pBuffer + self->uiLength) = 0;
         self->uiLength += 2;
     }
     if (self->uiLength < 0x800) {
-        *(int16_t*)(self->buffer + self->uiLength) = (int16_t)afValue;
+        *(int16_t*)(self->pBuffer + self->uiLength) = (int16_t)afValue;
         self->uiLength += 2;
     }
     return bres;
@@ -395,32 +395,32 @@ bool BGSMod_Filter_Compiler_2048_Push_float(Compiler* self, float afValue) {
 
 // @f4 0x14004f4e0  shared/formcomponents/BGSMod_Filter.cpp:312
 namespace ns_BGSMod_Filter_Compiler_2048_Push_char {
-struct MessageBuffer
+struct BGSMod_Filter_Compiler_2048
 {
-    char bytes[2048];
-    uint32_t used;
+    char pBuffer[2048];
+    uint32_t uiLength;
 
     void WriteWord(uint16_t value)
     {
-        if (used < sizeof(bytes))
+        if (uiLength < sizeof(pBuffer))
         {
-            *reinterpret_cast<uint16_t*>(bytes + used) = value;
-            used += sizeof(value);
+            *reinterpret_cast<uint16_t*>(pBuffer + uiLength) = value;
+            uiLength += sizeof(value);
         }
     }
 
     char* Reserve(uint32_t count)
     {
-        char* destination = bytes + used;
-        if (used >= sizeof(bytes) || used + count > sizeof(bytes))
+        char* destination = pBuffer + uiLength;
+        if (uiLength >= sizeof(pBuffer) || uiLength + count > sizeof(pBuffer))
             return 0;
 
-        used += count;
+        uiLength += count;
         return destination;
     }
 };
 
-bool BGSMod_Filter_Compiler_2048_Push_char(MessageBuffer* buffer, const char* apValue)
+bool BGSMod_Filter_Compiler_2048_Push_char(BGSMod_Filter_Compiler_2048* buffer, const char* apValue)
 {
     bool fitsLength = true;
     buffer->WriteWord(2);

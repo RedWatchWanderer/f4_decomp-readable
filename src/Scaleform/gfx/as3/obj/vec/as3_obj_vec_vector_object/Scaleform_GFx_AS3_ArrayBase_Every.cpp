@@ -10,27 +10,27 @@ namespace GFx {
 namespace AS3 {
 struct ASStringNode {
   char state[24];
-  unsigned refs;
+  unsigned RefCount;
 };
 class VM {
 public:
   enum ErrorID { eCheckTypeFailedError = 1034 };
   class Error {
-    unsigned id;
-    ASStringNode *message;
+    unsigned ID;
+    ASStringNode *Message;
 
   public:
     Error(ErrorID, VM &);
     ~Error() {
-      ASStringNode *node = message;
-      if (!--node->refs)
+      ASStringNode *node = Message;
+      if (!--node->RefCount)
         Scaleform_GFx_ASStringNode_ReleaseNode(node);
     }
   };
   char state[0x30];
-  void *heap;
+  void *MHeap;
   char runtime[0x70];
-  bool exception;
+  bool HandleException;
   void ThrowUninitializedError(const Error &);
 };
 class Object;
@@ -86,8 +86,8 @@ public:
   virtual unsigned GetSize() const = 0;
   virtual void Resize(unsigned) = 0;
   virtual void Get(unsigned, Value &) const = 0;
-  bool fixed;
-  VM *vm;
+  bool Fixed;
+  VM *VMRef;
   bool Every(const Value &callback, const Value &thisObject, Object &currObj);
 };
 // src: PC_PDB_2019 0x1422c1600
@@ -97,7 +97,7 @@ bool ArrayBase::Every(const Value &callback, const Value &thisObject,
     return false;
   int kind = callback.kind();
   if (kind <= 4 || static_cast<unsigned>(kind - 8) <= 3) {
-    VM &machine = *vm;
+    VM &machine = *VMRef;
     machine.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, machine));
     return false;
   }
@@ -108,8 +108,8 @@ bool ArrayBase::Every(const Value &callback, const Value &thisObject,
     Value argv[3] = {Value::GetUndefined(), Value(i), Value(currObj)};
     Value result;
     Get(i, argv[0]);
-    Scaleform_GFx_AS3_VM_ExecuteInternalUnsafe(vm, &callback, &_this, &result, 3, argv, false);
-    if (vm->exception)
+    Scaleform_GFx_AS3_VM_ExecuteInternalUnsafe(VMRef, &callback, &_this, &result, 3, argv, false);
+    if (VMRef->HandleException)
       break;
     if (result.kind() != 1 || !result.data.boolean)
       break;

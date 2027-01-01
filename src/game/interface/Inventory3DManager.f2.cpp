@@ -50,8 +50,8 @@ class MouseMoveEvent : public InputEvent {
     unsigned char mouseState[0x10];
 
 public:
-    int mouseX;
-    int mouseY;
+    int iMouseInputX;
+    int iMouseInputY;
 };
 
 class PlayerControls {
@@ -71,22 +71,22 @@ private:
     unsigned char inputState[0x08];
     unsigned char flags;
     unsigned char modelState[0x8f];
-    NiPoint2 previousLook;
+    NiPoint2 PreviousInput;
     unsigned char rotationState[0x91];
-    bool mouseRotationEnabled;
+    bool bMouseRotation;
 };
 
 // src: PC_PDB_2019 0x14128ba20
 void Inventory3DManager::HandleEvent(const MouseMoveEvent* apEvent)
 {
-    NiPoint2 input(static_cast<float>(apEvent->mouseX), static_cast<float>(apEvent->mouseY));
-    if (input != NiPoint2_ZERO && previousLook == NiPoint2_ZERO)
+    NiPoint2 input(static_cast<float>(apEvent->iMouseInputX), static_cast<float>(apEvent->iMouseInputY));
+    if (input != NiPoint2_ZERO && PreviousInput == NiPoint2_ZERO)
         flags |= kLookInputActive;
-    if (previousLook != NiPoint2_ZERO && input == NiPoint2_ZERO)
+    if (PreviousInput != NiPoint2_ZERO && input == NiPoint2_ZERO)
         flags &= ~kLookInputActive;
-    previousLook = input;
+    PreviousInput = input;
 
-    if (mouseRotationEnabled) {
+    if (bMouseRotation) {
         input.x = -input.x;
         const float scale = appTimer_fRealTimeDelta * fInventory3DItemRotMouseSpeed_uValue_str;
         input.x *= scale;
@@ -105,12 +105,12 @@ extern "C" void Inventory3DManager_RotateModel(void* self, void* value);
 
 struct Inventory3DManager_RotateStoredAmount_Struct {
     uint8_t unk00[0x120];
-    float unk120;
+    float fStoredXRotation;
 };
 
 extern "C" void Inventory3DManager_RotateStoredAmount(Inventory3DManager_RotateStoredAmount_Struct* self)
 {
-    float value = self->unk120;
+    float value = self->fStoredXRotation;
     if (value != 0.0f) {
         struct { float f; uint32_t pad; } local;
         local.f = value;
@@ -134,11 +134,11 @@ extern "C" long _InterlockedIncrement(long volatile *value);
 
 class NiBound {
 public:
-  NiPoint3 center;
+  NiPoint3 m_kCenter;
   float radius;
   NiBound &operator=(const NiBound &o) {
     float r = o.radius;
-    center = o.center;
+    m_kCenter = o.m_kCenter;
     radius = r;
     return *this;
   }
@@ -146,11 +146,11 @@ public:
 
 class NiUpdateData {
 public:
-  NiUpdateData() : time(0.0f), a0(0), a1(0), a2(0), a3(0), flags(0) {}
-  float time;
+  NiUpdateData() : fTime(0.0f), a0(0), a1(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
+  float fTime;
   unsigned int pad;
-  unsigned int a0, a1, a2, a3;
-  unsigned int flags;
+  unsigned int a0, a1, Flags, RenderObjects;
+  unsigned int FadeNodeDepth;
 };
 
 struct NiPoint4 {
@@ -167,7 +167,7 @@ struct NiPoint4 {
   }
 };
 struct __declspec(align(16)) NiMatrix3 {
-  NiPoint4 row[3];
+  NiPoint4 m_pEntry[3];
 };
 
 class NiNode;
@@ -226,13 +226,13 @@ public:
   virtual void a50();
   virtual void UpdateWorldBound();
   void Update(NiUpdateData &arData);
-  long refCount;
+  long m_uiRefCount;
   char pad0C[0x30 - 0x0c];
-  NiMatrix3 rotate;
-  NiPoint3 translate;
-  float scale;
+  NiMatrix3 m_kLocal_m_Rotate;
+  NiPoint3 m_kLocal_m_Translate;
+  float m_kLocal_m_fScale;
   char pad70[0xb0 - 0x70];
-  NiBound bound;
+  NiBound m_kWorldBound;
 };
 class NiNode : public NiAVObject {
 public:
@@ -252,7 +252,7 @@ public:
 class Renderer {
 public:
   char pad00[0x1b0];
-  NiCamera *camera;
+  NiCamera *spCamera_NativeAspect;
 };
 
 
@@ -262,7 +262,7 @@ struct LoadedInventoryModel {
   TESForm* spItemBase;
   TESBoundObject* pModelObj;
   NiAVObject *spModel;
-  float minX, minZ, maxX, maxZ;
+  float PanMinima_x, PanMinima_y, PanMaxima_x, PanMaxima_y;
   char pad[0xa0 - 0x28];
 };
 
@@ -270,33 +270,33 @@ extern NiPoint3 NiPoint3_ZERO;   // the zero vector NiBound starts from (no name
 extern float fInspectModeMinZoomDistance_uValue_str;
 
 
-struct Entry {
-  NiAVObject *key;
-  NiNode *value;
-  Entry *next;
+struct BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr {
+  NiAVObject *Key;
+  NiNode *Value;
+  BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *pNext;
 };
-extern Entry BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
+extern BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
 extern void BSTScatterTableBase_dtor_NiAVObject_NiNode(void *table);
 
-struct ScatterBase {
-  unsigned pad08, capacity, freeList, freeCount;
-  Entry *sentinel;
-  ScrapHeap *allocator;
-  Entry *entries;
-  ~ScatterBase() { BSTScatterTableBase_dtor_NiAVObject_NiNode(this); }
+struct BSTDefaultScrapScatterTable_NiPointer_NiAVObject_NiNode_ptr {
+  unsigned pad08, uiSize, uiFree, uiLastFree;
+  BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *pTerminator;
+  ScrapHeap *pThreadScrapHeap;
+  BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *pTable;
+  ~BSTDefaultScrapScatterTable_NiPointer_NiAVObject_NiNode_ptr() { BSTScatterTableBase_dtor_NiAVObject_NiNode(this); }
 };
 struct ScatterTable {
   void *pad00;
-  ScatterBase table;
+  BSTDefaultScrapScatterTable_NiPointer_NiAVObject_NiNode_ptr table;
 };
-static inline bool IsEmpty(Entry *p, Entry *end) { return p < end && !p->next; }
-static inline Entry *Seek(Entry *p, Entry *end) {
+static inline bool IsEmpty(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *p, BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *end) { return p < end && !p->pNext; }
+static inline BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *Seek(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *p, BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *end) {
   while (IsEmpty(p, end))
     ++p;
   return p;
 }
 struct Cursor {
-  Entry *p, *limit;
+  BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *p, *limit;
   Cursor() : p(0), limit(0) {}
 };
 struct Closure {
@@ -312,28 +312,28 @@ void CalcWorldBound(NiAVObject *apObject, NiBound &arBound) {
     return;
   if (apObject->IsNode()) {
     ScatterTable objsToIgnore;
-    objsToIgnore.table.sentinel = &BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
-    objsToIgnore.table.capacity = 0;
-    objsToIgnore.table.freeList = 0;
-    objsToIgnore.table.freeCount = 0;
-    objsToIgnore.table.allocator = MemoryManager::Instance().GetThreadScrapHeap();
-    objsToIgnore.table.entries = 0;
+    objsToIgnore.table.pTerminator = &BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
+    objsToIgnore.table.uiSize = 0;
+    objsToIgnore.table.uiFree = 0;
+    objsToIgnore.table.uiLastFree = 0;
+    objsToIgnore.table.pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
+    objsToIgnore.table.pTable = 0;
     Closure fn = {objsToIgnore};
     BSVisit_TraverseScenegraphAVObjects_lambda_e8e2c18f(apObject, fn);
-    ScatterBase &t = objsToIgnore.table;
-    if (t.capacity != t.freeList) {
-      Entry *first = 0, *bound = 0;
-      if (t.entries) {
-        bound = t.entries + t.capacity;
-        first = Seek(t.entries, bound);
+    BSTDefaultScrapScatterTable_NiPointer_NiAVObject_NiNode_ptr &t = objsToIgnore.table;
+    if (t.uiSize != t.uiFree) {
+      BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *first = 0, *bound = 0;
+      if (t.pTable) {
+        bound = t.pTable + t.uiSize;
+        first = Seek(t.pTable, bound);
       }
       Cursor iter;
       iter.p = first;
       iter.limit = bound;
-      Entry *limit = iter.limit;
-      Entry *end = t.entries ? t.entries + t.capacity : 0;
+      BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *limit = iter.limit;
+      BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *end = t.pTable ? t.pTable + t.uiSize : 0;
       for (; iter.p != end;) {
-        iter.p->value->DetachChild(iter.p->key);
+        iter.p->Value->DetachChild(iter.p->Key);
         do {
           ++iter.p;
         } while (IsEmpty(iter.p, limit));
@@ -341,29 +341,29 @@ void CalcWorldBound(NiAVObject *apObject, NiBound &arBound) {
       NiUpdateData data;
       apObject->Update(data);
       apObject->UpdateWorldBound();
-      arBound = apObject->bound;
-      Entry *first2 = 0, *bound2 = 0;
-      if (t.entries) {
-        bound2 = t.entries + t.capacity;
-        first2 = Seek(t.entries, bound2);
+      arBound = apObject->m_kWorldBound;
+      BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *first2 = 0, *bound2 = 0;
+      if (t.pTable) {
+        bound2 = t.pTable + t.uiSize;
+        first2 = Seek(t.pTable, bound2);
       }
       Cursor iter2;
       iter2.p = first2;
       iter2.limit = bound2;
-      Entry *limit2 = iter2.limit;
-      Entry *end2 = t.entries ? t.entries + t.capacity : 0;
+      BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *limit2 = iter2.limit;
+      BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr *end2 = t.pTable ? t.pTable + t.uiSize : 0;
       for (; iter2.p != end2;) {
-        iter2.p->value->AttachChild(iter2.p->key, true);
+        iter2.p->Value->AttachChild(iter2.p->Key, true);
         do {
           ++iter2.p;
         } while (IsEmpty(iter2.p, limit2));
       }
       apObject->Update(data);
     } else {
-      arBound = apObject->bound;
+      arBound = apObject->m_kWorldBound;
     }
   } else {
-    arBound = apObject->bound;
+    arBound = apObject->m_kWorldBound;
   }
 }
 }
@@ -373,20 +373,20 @@ extern Renderer *Interface3D_Renderer_GetByName(const BSFixedString &astrName);
 // The four lambdas passed to BinarySearch<lambda> (testPt, model and pcamera captured by reference); the
 // instantiations bind by address only, so the closures are plain structs here.
 struct Lam1 {
-  Lam1(NiPoint3 *t, LoadedInventoryModel *m, NiCamera **c) : testPt(t), model(m), cam(c) {}
-  NiPoint3 *testPt; LoadedInventoryModel *model; NiCamera **cam;
+  Lam1(NiPoint3 *t, LoadedInventoryModel *m, NiCamera **c) : testPt(t), rmodel(m), cam(c) {}
+  NiPoint3 *testPt; LoadedInventoryModel *rmodel; NiCamera **cam;
 };
 struct Lam2 {
-  Lam2(NiPoint3 *t, LoadedInventoryModel *m, NiCamera **c) : testPt(t), model(m), cam(c) {}
-  NiPoint3 *testPt; LoadedInventoryModel *model; NiCamera **cam;
+  Lam2(NiPoint3 *t, LoadedInventoryModel *m, NiCamera **c) : testPt(t), rmodel(m), cam(c) {}
+  NiPoint3 *testPt; LoadedInventoryModel *rmodel; NiCamera **cam;
 };
 struct Lam3 {
-  Lam3(NiPoint3 *t, LoadedInventoryModel *m, NiCamera **c) : testPt(t), model(m), cam(c) {}
-  NiPoint3 *testPt; LoadedInventoryModel *model; NiCamera **cam;
+  Lam3(NiPoint3 *t, LoadedInventoryModel *m, NiCamera **c) : testPt(t), rmodel(m), cam(c) {}
+  NiPoint3 *testPt; LoadedInventoryModel *rmodel; NiCamera **cam;
 };
 struct Lam4 {
-  Lam4(NiPoint3 *t, LoadedInventoryModel *m, NiCamera **c) : testPt(t), model(m), cam(c) {}
-  NiPoint3 *testPt; LoadedInventoryModel *model; NiCamera **cam;
+  Lam4(NiPoint3 *t, LoadedInventoryModel *m, NiCamera **c) : testPt(t), rmodel(m), cam(c) {}
+  NiPoint3 *testPt; LoadedInventoryModel *rmodel; NiCamera **cam;
 };
 extern float BinarySearch_lambda_971a2f08(float a, float b, float c, const Lam1 &f);
 extern float BinarySearch_lambda_21a0c683(float a, float b, float c, const Lam2 &f);
@@ -424,29 +424,29 @@ void Inventory3DManager::CenterOnBoundCenter() {
   LoadedInventoryModel *models = static_cast<LoadedInventoryModel *>(loadedAlloc.data);
   NiAVObject *pModel = models[loadedBase.size - 1].spModel;
   if (pModel)
-    _InterlockedIncrement(&pModel->refCount);
+    _InterlockedIncrement(&pModel->m_uiRefCount);
   NiUpdateData updateData;
   NiBound bound;
-  bound.center = NiPoint3_ZERO;
+  bound.m_kCenter = NiPoint3_ZERO;
   bound.radius = 0.0f;
   nsInventory3DManager::CalcWorldBound(pModel, bound);
-  NiPoint3 kPos = pModel->translate;
-  kPos.x = -(bound.center.x - kPos.x);
-  pModel->translate = kPos;
+  NiPoint3 kPos = pModel->m_kLocal_m_Translate;
+  kPos.x = -(bound.m_kCenter.x - kPos.x);
+  pModel->m_kLocal_m_Translate = kPos;
   pModel->Update(updateData);
   if (!bUseStoredModelPosition) {
-    InitialPosition = pModel->translate;
-    InitialRotation = pModel->rotate;
+    InitialPosition = pModel->m_kLocal_m_Translate;
+    InitialRotation = pModel->m_kLocal_m_Rotate;
   }
   LoadedInventoryModel &model = static_cast<LoadedInventoryModel *>(loadedAlloc.data)[loadedBase.size - 1];
-  NiPoint3 testPt = model.spModel->translate + NiPoint3(0.0f, fInspectModeMinZoomDistance_uValue_str * MaxZoomModifier, 0.0f);
-  NiCamera *pcamera = Interface3D_Renderer_GetByName(str3DRendererName)->camera;
-  model.maxX = BinarySearch_lambda_971a2f08(0.0f, 2048.0f, 1.0f, Lam1(&testPt, &model, &pcamera)) + testPt.x;
-  model.minX = BinarySearch_lambda_21a0c683(-2048.0f, 0.0f, 1.0f, Lam2(&testPt, &model, &pcamera)) + testPt.x;
-  model.maxZ = BinarySearch_lambda_ef5de1e7(0.0f, 2048.0f, 1.0f, Lam3(&testPt, &model, &pcamera)) + testPt.z;
-  model.minZ = BinarySearch_lambda_a2d81d79(-2048.0f, 0.0f, 1.0f, Lam4(&testPt, &model, &pcamera)) + testPt.z;
+  NiPoint3 testPt = model.spModel->m_kLocal_m_Translate + NiPoint3(0.0f, fInspectModeMinZoomDistance_uValue_str * MaxZoomModifier, 0.0f);
+  NiCamera *pcamera = Interface3D_Renderer_GetByName(str3DRendererName)->spCamera_NativeAspect;
+  model.PanMaxima_x = BinarySearch_lambda_971a2f08(0.0f, 2048.0f, 1.0f, Lam1(&testPt, &model, &pcamera)) + testPt.x;
+  model.PanMinima_x = BinarySearch_lambda_21a0c683(-2048.0f, 0.0f, 1.0f, Lam2(&testPt, &model, &pcamera)) + testPt.x;
+  model.PanMaxima_y = BinarySearch_lambda_ef5de1e7(0.0f, 2048.0f, 1.0f, Lam3(&testPt, &model, &pcamera)) + testPt.z;
+  model.PanMinima_y = BinarySearch_lambda_a2d81d79(-2048.0f, 0.0f, 1.0f, Lam4(&testPt, &model, &pcamera)) + testPt.z;
   if (pModel) {
-    unsigned int n = _InterlockedDecrement(&pModel->refCount);
+    unsigned int n = _InterlockedDecrement(&pModel->m_uiRefCount);
     if (n == 0)
       pModel->DeleteThis();
   }
@@ -493,17 +493,17 @@ public:
 class NiCamera;
 class NiUpdateData {
 public:
-  float time;
-  NiCamera* camera;
-  unsigned flags, renderObjects, fadeNodeDepth;
+  float fTime;
+  NiCamera* pCamera;
+  unsigned Flags, RenderObjects, FadeNodeDepth;
   NiUpdateData()
-      : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
+      : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 class NiAVObject {
 public:
   char sceneData[0x30];
-  NiMatrix3 rotate;
-  NiPoint3 translate;
+  NiMatrix3 m_kLocal_m_Rotate;
+  NiPoint3 m_kLocal_m_Translate;
   void Update(NiUpdateData &);
 };
 class NiBound {
@@ -516,8 +516,8 @@ public:
   NiBound() : m_kCenter(NiPoint3_ZERO), m_iRadiusAsInt(0) {}
 };
 struct RotationPositionInfo {
-  NiPoint3 position;
-  NiQuaternion rotation;
+  NiPoint3 Position;
+  NiQuaternion Rotation;
 };
 class TESForm;
 class TESBoundObject;
@@ -567,33 +567,33 @@ void Inventory3DManager::UpdateModelTransform(LoadedInventoryModel &arModel,
                                               float) {
   RotationPositionInfo start, finish;
   if (bUseStoredModelPosition) {
-    start.position = StoredPostion;
+    start.Position = StoredPostion;
     bUseStoredModelPosition = false;
-    finish.position = start.position;
-    start.rotation = StoredRotation;
-    finish.rotation = start.rotation;
+    finish.Position = start.Position;
+    start.Rotation = StoredRotation;
+    finish.Rotation = start.Rotation;
   } else {
     NiUpdateData updateData;
     arModel.spModel->Update(updateData);
     float distance = arModel.fInitialDistance;
     if (distance == FLT_MAX) {
-      distance = arModel.spModel->translate.Length();
+      distance = arModel.spModel->m_kLocal_m_Translate.Length();
       arModel.fInitialDistance = distance;
     }
     NiBound bound;
     NiPoint3 offset = NiPoint3_ZERO;
     if (bUseBoundForScale) {
       nsInventory3DManager::CalcWorldBound(arModel.spModel, bound);
-      offset = arModel.spModel->translate - bound.m_kCenter;
+      offset = arModel.spModel->m_kLocal_m_Translate - bound.m_kCenter;
     }
     if (!bUseBoundForScale && !bModelPositionInScreenCoords) {
-      NiPoint3 previous = arModel.spModel->translate;
+      NiPoint3 previous = arModel.spModel->m_kLocal_m_Translate;
       NiPoint3 startPos(0, fInventory3DItemPosYOffset_uValue_str, -fInventory3DItemPosZOffset_uValue_str);
       NiPoint3 position = startPos + ModelPosition;
-      arModel.spModel->translate = position;
-      arModel.pLightOffsetNode->translate = position;
+      arModel.spModel->m_kLocal_m_Translate = position;
+      arModel.pLightOffsetNode->m_kLocal_m_Translate = position;
       arModel.spModel->Update(updateData);
-      finish.position = start.position = previous + ModelPosition;
+      finish.Position = start.Position = previous + ModelPosition;
     } else {
       Interface3D::Renderer *p3DRenderer =
           Interface3D::Renderer::GetByName(str3DRendererName);
@@ -605,19 +605,19 @@ void Inventory3DManager::UpdateModelTransform(LoadedInventoryModel &arModel,
           p3DRenderer->GetWorldPointFromScreenPoint(
               worldLoc, screenPoint,
               bound.m_fRadius * ModelPosition.z * fInventory3DBoundRadiusMult_uValue_str, false);
-          finish.position = start.position = worldLoc + offset;
+          finish.Position = start.Position = worldLoc + offset;
         } else {
           p3DRenderer->GetWorldPointFromScreenPoint(
               worldLoc, screenPoint, distance * ModelPosition.z, false);
           nsInventory3DManager::CalcWorldBound(arModel.spModel, bound);
-          worldLoc.x += arModel.spModel->translate.x;
-          worldLoc.z += arModel.spModel->translate.z;
-          finish.position = start.position = worldLoc;
+          worldLoc.x += arModel.spModel->m_kLocal_m_Translate.x;
+          worldLoc.z += arModel.spModel->m_kLocal_m_Translate.z;
+          finish.Position = start.Position = worldLoc;
         }
       }
     }
-    finish.rotation.FromRotation(arModel.spModel->rotate);
-    start.rotation = finish.rotation;
+    finish.Rotation.FromRotation(arModel.spModel->m_kLocal_m_Rotate);
+    start.Rotation = finish.Rotation;
   }
   StartItemInterpolation(arModel, start, finish);
 }
@@ -634,8 +634,8 @@ public:
   }
 };
 struct RotationPositionInfo {
-  NiPoint3 position;
-  NiQuaternion rotation;
+  NiPoint3 Position;
+  NiQuaternion Rotation;
 };
 class EaseInEaseOutInterpolator;
 class GetCurrentRotationPositionFunctor;
@@ -668,12 +668,12 @@ protected:
 // src: PC_PDB_2019 0x14128d950
 void Inventory3DManager::StartItemInterpolation(LoadedInventoryModel &arModel, RotationPositionInfo start,
                                                 RotationPositionInfo finish) {
-  if (start.position.y < 0.0f)
-    start.position.y = -start.position.y;
-  if (finish.position.y < 0.0f)
-    finish.position.y = -finish.position.y;
-  if (NiQuaternion::Dot(start.rotation, finish.rotation) < 0.0f)
-    finish.rotation = -finish.rotation;
+  if (start.Position.y < 0.0f)
+    start.Position.y = -start.Position.y;
+  if (finish.Position.y < 0.0f)
+    finish.Position.y = -finish.Position.y;
+  if (NiQuaternion::Dot(start.Rotation, finish.Rotation) < 0.0f)
+    finish.Rotation = -finish.Rotation;
   arModel.Interpolator.StartInterpolation(start, finish, fInventory3DTransitionTime_uValue_str, 0.0f);
 }
 }   // namespace ns_Inventory3DManager_StartItemInterpolation
@@ -705,7 +705,7 @@ public:
       return *this;
     }
   };
-  __declspec(align(16)) Row row[3];
+  __declspec(align(16)) Row m_pEntry[3];
   static void TransformVertices(const NiMatrix3 &rot, const NiPoint3 &trn,
                             unsigned int uiVertexCount,
                             const NiPoint3 *pInVertex, NiPoint3 *pOutVertex);
@@ -713,7 +713,7 @@ public:
 class NiTransform {
 public:
   NiTransform() {}
-  NiMatrix3 rotate;
+  NiMatrix3 m_Rotate;
   union {
     float packed[4];
     struct {
@@ -730,7 +730,7 @@ class DynamicTriShape;
 class TriShapeDataAccess {
 public:
   char pad00[0x28];
-  unsigned char *pVertexData;
+  unsigned char *pData;
 };
 class Renderer {
 public:
@@ -757,13 +757,13 @@ public:
   virtual void IsTriStrips();
   virtual BSDynamicTriShape *IsTriShape();
   char pad08[0x68];
-  NiTransform kWorld;
+  NiTransform m_kWorld;
 };
 
 class BSDynamicTriShape {
 public:
   char pad00[0x148];
-  BSGraphics::DynamicTriShape *pDynamicData;
+  BSGraphics::DynamicTriShape *pRendererData;
   char pad150[0x14];
   unsigned short usVertexCount;
   uint64_t BSGeometry_GetVertexDesc() const;
@@ -820,13 +820,13 @@ struct Closure {
 // src: PC_PDB_2019 0x14128f200
 int Closure::Inventory3DManager_lambda_cf545824_operator_call(BSGeometry *apGeom) {
   BSDynamicTriShape *tri = apGeom->IsTriShape();
-  BSGraphics::DynamicTriShape *dyn = tri ? tri->pDynamicData : 0;
+  BSGraphics::DynamicTriShape *dyn = tri ? tri->pRendererData : 0;
   unsigned int j = 0;
   if (dyn) {
     NiTransform ktrans;
-    ktrans.rotate = apGeom->kWorld.rotate;
+    ktrans.m_Rotate = apGeom->m_kWorld.m_Rotate;
     ktrans.scale = 1.0f;
-    ktrans.setVector(apGeom->kWorld.vector());
+    ktrans.setVector(apGeom->m_kWorld.vector());
     unsigned int vertCount = tri->usVertexCount;
 
     NiPoint3 *verts = static_cast<NiPoint3 *>(
@@ -836,13 +836,13 @@ int Closure::Inventory3DManager_lambda_cf545824_operator_call(BSGeometry *apGeom
 
     BSGraphics::TriShapeDataAccess *access =
         BSGraphics_gRenderer.GetTriShapeDataAccess(dyn, true);
-    unsigned char *pvertices = access->pVertexData;
+    unsigned char *pvertices = access->pData;
     uint64_t desc = tri->BSGeometry_GetVertexDesc();
     unsigned int stride = (desc << 2) & 0x3c;
     for (unsigned int i = 0; i < vertCount; ++i) {
       StoreFloat3(&verts[i], LoadHalf4(reinterpret_cast<const unsigned short *>(pvertices + i * stride)));
     }
-    NiMatrix3::TransformVertices(ktrans.rotate, ktrans.translate, vertCount, verts, pworldVerts);
+    NiMatrix3::TransformVertices(ktrans.m_Rotate, ktrans.translate, vertCount, verts, pworldVerts);
     for (; j < vertCount; ++j) {
       float x = verts[j].x, y = verts[j].y;
       float dist = x * x + y * y;

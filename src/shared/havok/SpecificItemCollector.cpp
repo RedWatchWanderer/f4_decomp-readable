@@ -46,10 +46,10 @@ namespace ns_SpecificItemCollector_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -59,10 +59,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool SpecificItemCollector_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -76,9 +76,9 @@ struct SpecificItemCollector
     void* volatile m0;
     int m_hints;
     uint8_t padc[0x4];
-    __m128 m10;
-    __m128 m20;
-    __m128 m30;
+    __m128 m_earlyOutThreshold;
+    __m128 m_hit_m_position;
+    __m128 m_hit_m_normal;
     int m_hit_m_fraction_m_storage;
     uint8_t pad44[0x4];
     int m_hit_m_queryBodyInfo_m_bodyId_m_value;
@@ -86,7 +86,7 @@ struct SpecificItemCollector
     uint8_t pad4e[0x2];
     unsigned int m_hit_m_queryBodyInfo_m_shapeKey_m_storage;
     unsigned int m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo_m_storage;
-    void* volatile m58;
+    void* volatile m_hit_m_queryBodyInfo_m_shapeUserData;
     int m_hit_m_hitBodyInfo_m_bodyId_m_value;
     unsigned short m_hit_m_hitBodyInfo_m_shapeMaterialId_m_value;
     uint8_t pad66[0x2];
@@ -96,7 +96,7 @@ struct SpecificItemCollector
     void* m78;
     unsigned char m_hasHit_m_bool;
     uint8_t pad81[0xf];
-    volatile int m90;
+    volatile int iFilter;
     float fMinHitFraction;
 };
 
@@ -111,32 +111,32 @@ void* SpecificItemCollector_ctor(SpecificItemCollector* apThis, Actor* apMob)
     __declspec(align(8)) int ifltr;
     apThis->m0 = hknpCollisionQueryCollector_vftable;
     apThis->m_hints = 0;
-    (&apThis->m10)[0] = g_vectorfConstants_34_m128_f32_0;
+    (&apThis->m_earlyOutThreshold)[0] = g_vectorfConstants_34_m128_f32_0;
     apThis->m0 = hknpClosestHitCollector_vftable;
     apThis->m78 = 0;
-    apThis->m20 = _mm_setzero_ps();
-    apThis->m30 = _mm_setzero_ps();
+    apThis->m_hit_m_position = _mm_setzero_ps();
+    apThis->m_hit_m_normal = _mm_setzero_ps();
     (&apThis->m_hit_m_fraction_m_storage)[0] = 0x7f7fffee;
     apThis->m_hit_m_queryBodyInfo_m_bodyId_m_value = 0x7fffffff;
     (&apThis->m_hit_m_queryBodyInfo_m_shapeKey_m_storage)[0] = 0xffffffff;
     apThis->m_hit_m_queryBodyInfo_m_shapeMaterialId_m_value = 0xffff;
     (&apThis->m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo_m_storage)[0] = 0;
-    (&apThis->m58)[0] = 0;
+    (&apThis->m_hit_m_queryBodyInfo_m_shapeUserData)[0] = 0;
     apThis->m_hit_m_hitBodyInfo_m_bodyId_m_value = 0x7fffffff;
     (&apThis->m_hit_m_hitBodyInfo_m_shapeKey_m_storage)[0] = 0xffffffff;
     apThis->m_hit_m_hitBodyInfo_m_shapeMaterialId_m_value = 0xffff;
     apThis->m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo_m_storage = 0;
     apThis->m_hit_m_hitBodyInfo_m_shapeUserData_m_storage = 0;
-    (&apThis->m10)[0] = g_vectorfConstants_34_m128_f32_0;
+    (&apThis->m_earlyOutThreshold)[0] = g_vectorfConstants_34_m128_f32_0;
     apThis->m78 = 0;
-    apThis->m20 = _mm_setzero_ps();
+    apThis->m_hit_m_position = _mm_setzero_ps();
     apThis->m_hit_m_fraction_m_storage = 0x7f7fffee;
-    apThis->m30 = _mm_setzero_ps();
+    apThis->m_hit_m_normal = _mm_setzero_ps();
     (&apThis->m_hit_m_queryBodyInfo_m_bodyId_m_value)[0] = 0x7fffffff;
     (&apThis->m_hit_m_queryBodyInfo_m_shapeKey_m_storage)[0] = 0xffffffff;
     apThis->m_hit_m_queryBodyInfo_m_shapeMaterialId_m_value = 0xffff;
     (&apThis->m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo_m_storage)[0] = 0;
-    apThis->m58 = 0;
+    apThis->m_hit_m_queryBodyInfo_m_shapeUserData = 0;
     (&apThis->m_hit_m_hitBodyInfo_m_bodyId_m_value)[0] = 0x7fffffff;
     apThis->m_hit_m_hitBodyInfo_m_shapeKey_m_storage = 0xffffffff;
     (&apThis->m_hit_m_hitBodyInfo_m_shapeMaterialId_m_value)[0] = 0xffff;
@@ -144,12 +144,12 @@ void* SpecificItemCollector_ctor(SpecificItemCollector* apThis, Actor* apMob)
     apThis->m_hit_m_hitBodyInfo_m_shapeUserData_m_storage = 0;
     (&apThis->m_hasHit_m_bool)[0] = 0;
     (&apThis->m0)[0] = SpecificItemCollector_vftable;
-    apThis->m90 = 0;
+    apThis->iFilter = 0;
     if (apMob != 0)
     {
         Actor_GetCollisionFilter(apMob, &ifltr);
         apThis->fMinHitFraction = 0.0f;
-        apThis->m90 = ifltr;
+        apThis->iFilter = ifltr;
     }
     return (void*)(apThis);
 }
@@ -161,10 +161,10 @@ namespace ns_SpecificItemCollector_addHit {
 struct hknpCollisionResult {
     struct BodyInfo {
         hknpBodyId m_bodyId;
-        hknpMaterialId m_materialId;
+        hknpMaterialId m_shapeMaterialId;
         hkUint32 m_shapeKey;
-        hkUint32 m_collisionFilterInfo;
-        hkUlong m_userData;
+        hkUint32 m_shapeCollisionFilterInfo;
+        hkUlong m_shapeUserData;
     };
 
     hkVector4f m_position;
@@ -173,7 +173,7 @@ struct hknpCollisionResult {
     BodyInfo m_queryBodyInfo;
     BodyInfo m_hitBodyInfo;
     hkUint32 m_queryType;
-    hkUint32 m_hitFlags;
+    hkUint32 m_hitResult;
 };
 
 class hknpCollisionQueryCollector : public hkBaseObject {
@@ -219,18 +219,18 @@ public:
     void addHit(const hknpCollisionResult& hit) override;
 
 private:
-    CFilter m_filter;
-    float m_minFraction;
+    CFilter iFilter;
+    float fMinHitFraction;
 };
 
 // src: PC_PDB_2019 0x14063b3e0
 void SpecificItemCollector::addHit(const hknpCollisionResult& hit)
 {
-    if (!(hit.m_fraction >= m_minFraction)) {
+    if (!(hit.m_fraction >= fMinHitFraction)) {
         return;
     }
-    const CFilter ifltr(hit.m_hitBodyInfo.m_collisionFilterInfo);
-    if (ifltr.layer() == m_filter.layer() && ifltr.systemGroup() != m_filter.systemGroup()) {
+    const CFilter ifltr(hit.m_hitBodyInfo.m_shapeCollisionFilterInfo);
+    if (ifltr.layer() == iFilter.layer() && ifltr.systemGroup() != iFilter.systemGroup()) {
         return;
     }
     hknpClosestHitCollector::addHit(hit);
@@ -244,20 +244,20 @@ struct Arg1;
 struct Object
 {
 	char pad00[0x90];
-	unsigned int u90;
-	unsigned int u94;
+	unsigned int iFilter;
+	unsigned int fMinHitFraction;
 };
 
 struct Arg1
 {
-	unsigned int u0;
+	unsigned int uiFilter;
 };
 
 void SpecificItemCollector_Init(Object* apThis, Arg1* arFilter)
 {
-	apThis->u94 = 0;
-	unsigned int v0 = arFilter->u0;
-	apThis->u90 = v0;
+	apThis->fMinHitFraction = 0;
+	unsigned int v0 = arFilter->uiFilter;
+	apThis->iFilter = v0;
 }
 
 // @f4 0x14063b440  bsmain/BSQueuedResourceCollection.h:216
@@ -326,10 +326,10 @@ namespace ns_SpecificItemCollector_lambda_133fb9ab_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -339,10 +339,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool SpecificItemCollector_lambda_133fb9ab_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }

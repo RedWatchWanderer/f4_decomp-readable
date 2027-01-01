@@ -224,26 +224,26 @@ __declspec(align(16)) struct MeatCapData {
 };
 class DismembermentData : public MeatCapData {
 public:
-  XMVECTOR Transform[3];
+  XMVECTOR kRefPose_m_Rotate[3];
   char pad347040[0x3470d0 - 0x347040];
-  XMVECTOR CutPos;
-  XMVECTOR CutNormal;
-  XMVECTOR BoundsMin;
-  XMVECTOR BoundsMax;
-  BSGeometry *pGeometry;
+  XMVECTOR vCutPos;
+  XMVECTOR vCutNormal;
+  XMVECTOR vMinExtents;
+  XMVECTOR vMaxExtents;
+  BSGeometry *pOriginalTri;
   void *pad347118[2];
-  unsigned char *pVertices;
+  unsigned char *pVerts;
   unsigned short *pIndices;
   void *pad347138;
-  unsigned char *pTriFlags;
-  unsigned __int64 uiVertexDesc;
-  unsigned uiVertexSize;
+  unsigned char *pFlags;
+  unsigned __int64 uiVertDesc;
+  unsigned uiStride;
   unsigned uiSegment;
   unsigned uiSubSegment;
-  unsigned uiTriCount;
+  unsigned uiNumTris;
   void SetTriFlag(unsigned auiTri, unsigned char acFlag) {
-    if (auiTri < uiTriCount)
-      pTriFlags[auiTri] = acFlag;
+    if (auiTri < uiNumTris)
+      pFlags[auiTri] = acFlag;
   }
 };
 bool ProcessSegmentFaceCut(DismembermentData *apData, bool abForceBody,
@@ -270,7 +270,7 @@ bool BSDismember::ProcessSegmentFaceCut(DismembermentData *apData,
   const XMVECTOR vEpsilon = XMVectorReplicate(5.0f);
   bool bForceBody = abForceBody && !abForceLimb;
   bool bForceLimb = abForceLimb && !abForceBody;
-  BSGeometry *pGeometry = apData->pGeometry;
+  BSGeometry *pGeometry = apData->pOriginalTri;
   unsigned uiStart = pGeometry->GetSegmentData()->GetStartIndex(
       apData->uiSegment, apData->uiSubSegment);
   unsigned uiNumPrimitives = pGeometry->GetSegmentData()->GetNumPrimitives(
@@ -286,19 +286,19 @@ bool BSDismember::ProcessSegmentFaceCut(DismembermentData *apData,
         unsigned short usIndex0 = apData->pIndices[uiIndex++];
         unsigned short usIndex1 = apData->pIndices[uiIndex++];
         unsigned short usIndex2 = apData->pIndices[uiIndex++];
-        unsigned uiVertexSize = apData->uiVertexSize;
+        unsigned uiVertexSize = apData->uiStride;
         XMVECTOR vPos0 = XMLoadHalf4(reinterpret_cast<const XMHALF4 *>(
-            apData->pVertices + usIndex0 * uiVertexSize));
+            apData->pVerts + usIndex0 * uiVertexSize));
         XMVECTOR vPos1 = XMLoadHalf4(reinterpret_cast<const XMHALF4 *>(
-            apData->pVertices + usIndex1 * uiVertexSize));
+            apData->pVerts + usIndex1 * uiVertexSize));
         XMVECTOR vPos2 = XMLoadHalf4(reinterpret_cast<const XMHALF4 *>(
-            apData->pVertices + usIndex2 * uiVertexSize));
+            apData->pVerts + usIndex2 * uiVertexSize));
         XMVECTOR vDist0 = XMVector3Dot(
-            XMVectorSubtract(vPos0, apData->CutPos), apData->CutNormal);
+            XMVectorSubtract(vPos0, apData->vCutPos), apData->vCutNormal);
         XMVECTOR vDist1 = XMVector3Dot(
-            XMVectorSubtract(vPos1, apData->CutPos), apData->CutNormal);
+            XMVectorSubtract(vPos1, apData->vCutPos), apData->vCutNormal);
         XMVECTOR vDist2 = XMVector3Dot(
-            XMVectorSubtract(vPos2, apData->CutPos), apData->CutNormal);
+            XMVectorSubtract(vPos2, apData->vCutPos), apData->vCutNormal);
         XMVECTOR vDists = XMVectorPermute0145(
             XMVectorPermute0423(vDist0, vDist1), vDist2);
         unsigned uiGreater = XMVector3GreaterR(vDists, vZero);
@@ -313,9 +313,9 @@ bool BSDismember::ProcessSegmentFaceCut(DismembermentData *apData,
         if (!abForceNoCut) {
           if ((bBody && bLimb) || bOnPlane) {
             XMMATRIX kTransform;
-            kTransform.r[0] = apData->Transform[0];
-            kTransform.r[1] = apData->Transform[1];
-            kTransform.r[2] = apData->Transform[2];
+            kTransform.r[0] = apData->kRefPose_m_Rotate[0];
+            kTransform.r[1] = apData->kRefPose_m_Rotate[1];
+            kTransform.r[2] = apData->kRefPose_m_Rotate[2];
             kTransform.r[3] = DirectX_g_XMIdentityR3;
 
             XMVECTOR x0 = _mm_mul_ps(_mm_shuffle_ps(vPos0, vPos0, _MM_SHUFFLE(0, 0, 0, 0)), kTransform.r[0]);
@@ -324,8 +324,8 @@ bool BSDismember::ProcessSegmentFaceCut(DismembermentData *apData,
             XMVECTOR vWorld0 = _mm_add_ps(_mm_add_ps(_mm_add_ps(x0, y0), z0), kTransform.r[3]);
             XMVECTOR vWorld1 = XMVector3Transform(vPos1, kTransform);
             XMVECTOR vWorld2 = XMVector3Transform(vPos2, kTransform);
-            apData->BoundsMin = XMVectorMin(XMVectorMin(XMVectorMin(apData->BoundsMin, vWorld0), vWorld1), vWorld2);
-            apData->BoundsMax = XMVectorMax(XMVectorMax(XMVectorMax(apData->BoundsMax, vWorld0), vWorld1), vWorld2);
+            apData->vMinExtents = XMVectorMin(XMVectorMin(XMVectorMin(apData->vMinExtents, vWorld0), vWorld1), vWorld2);
+            apData->vMaxExtents = XMVectorMax(XMVectorMax(XMVectorMax(apData->vMaxExtents, vWorld0), vWorld1), vWorld2);
 
             VertexData vd0;
             BSDismember_VertexData_ctor(&vd0);
@@ -333,16 +333,16 @@ bool BSDismember::ProcessSegmentFaceCut(DismembermentData *apData,
             BSDismember_VertexData_ctor(&vd1);
             VertexData vd2;
             BSDismember_VertexData_ctor(&vd2);
-            ExtractVertexData(apData->pVertices, usIndex0, apData->uiVertexDesc,
+            ExtractVertexData(apData->pVerts, usIndex0, apData->uiVertDesc,
                           vd0);
-            ExtractVertexData(apData->pVertices, usIndex1, apData->uiVertexDesc,
+            ExtractVertexData(apData->pVerts, usIndex1, apData->uiVertDesc,
                           vd1);
-            ExtractVertexData(apData->pVertices, usIndex2, apData->uiVertexDesc,
+            ExtractVertexData(apData->pVerts, usIndex2, apData->uiVertDesc,
                           vd2);
             _mm_store_ss(&vd0.fEyeData, vDist0);
             _mm_store_ss(&vd1.fEyeData, vDist1);
             _mm_store_ss(&vd2.fEyeData, vDist2);
-            DoFacePlaneCut(apData->CutPos, apData->CutNormal, vd0, vd1, vd2,
+            DoFacePlaneCut(apData->vCutPos, apData->vCutNormal, vd0, vd1, vd2,
                           apData);
             apData->SetTriFlag(uiTri, 4);
             arbIntersected = true;
@@ -354,11 +354,11 @@ bool BSDismember::ProcessSegmentFaceCut(DismembermentData *apData,
             BSDismember_VertexData_ctor(&vd1);
             VertexData vd2;
             BSDismember_VertexData_ctor(&vd2);
-            ExtractVertexData(apData->pVertices, usIndex0, apData->uiVertexDesc,
+            ExtractVertexData(apData->pVerts, usIndex0, apData->uiVertDesc,
                           vd0);
-            ExtractVertexData(apData->pVertices, usIndex1, apData->uiVertexDesc,
+            ExtractVertexData(apData->pVerts, usIndex1, apData->uiVertDesc,
                           vd1);
-            ExtractVertexData(apData->pVertices, usIndex2, apData->uiVertexDesc,
+            ExtractVertexData(apData->pVerts, usIndex2, apData->uiVertDesc,
                           vd2);
             _mm_store_ss(&vd0.fEyeData, vDist0);
             _mm_store_ss(&vd1.fEyeData, vDist1);
@@ -901,7 +901,7 @@ public:
 class NiAVObject : public NiRefObject
 {
 public:
-    BSFixedString kName;    // 0x10
+    BSFixedString m_kName;    // 0x10
 };
 
 class BSFlattenedBoneRef;
@@ -913,7 +913,7 @@ public:
     struct FlattenedBone
     {
         unsigned char ucUnknown00[0x90];
-        BSFixedString kName;    // 0x90
+        BSFixedString Name;    // 0x90
         unsigned char ucUnknown98[8];
     };
 
@@ -949,8 +949,8 @@ public:
         if (!spBaseObj.m_pObject)
             return BSFixedString_QEmptyString_empty;
         if (iBone >= 0)
-            return ((BSFlattenedBoneTree*)spBaseObj.m_pObject)->pBoneA[iBone].kName;
-        return spBaseObj.m_pObject->kName;
+            return ((BSFlattenedBoneTree*)spBaseObj.m_pObject)->pBoneA[iBone].Name;
+        return spBaseObj.m_pObject->m_kName;
     }
 
     NiPointer<NiAVObject> spBaseObj;
@@ -962,9 +962,9 @@ public:
 // the captured name, counting the transforms of every other bone.
 struct BSBoneByTransformFinder
 {
-    const NiAVObject** ppObject;
-    const BSFixedString* pName;
-    int* piNotFound;
+    const NiAVObject** pbonetree;
+    const BSFixedString* arBoneName;
+    int* uiboneindex;
 
     BSContainer::ForEachResult operator()(const NiTransform* const& arTrans) const;
 };
@@ -974,11 +974,11 @@ BSContainer::ForEachResult BSBoneByTransformFinder::operator()(const NiTransform
 {
     BSContainer::ForEachResult eResult = BSContainer::kStop;
     BSFlattenedBoneRef kRef(0, -1);
-    BSFlattenedBoneTree::GetBoneByTransform(*ppObject, arTrans, kRef);
-    if (!kRef.spBaseObj.m_pObject || kRef.GetName() != *pName)
+    BSFlattenedBoneTree::GetBoneByTransform(*pbonetree, arTrans, kRef);
+    if (!kRef.spBaseObj.m_pObject || kRef.GetName() != *arBoneName)
     {
         eResult = BSContainer::kContinue;
-        ++*piNotFound;
+        ++*uiboneindex;
     }
     return eResult;
 }
@@ -998,9 +998,9 @@ public:
 
 // One entry of the array: a key, a list of ids and a flag.
 struct Unknown_Entry {
-    uint64_t key;
-    BSTArray<uint32_t, BSScrapArrayAllocator> ids;
-    bool flag;
+    uint64_t uiMyTriID;
+    BSTArray<uint32_t, BSScrapArrayAllocator> EdgeIndex;
+    bool bVisited;
 };
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI

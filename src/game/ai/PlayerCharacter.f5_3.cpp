@@ -158,10 +158,10 @@ inline void XMStoreFloat3x4A(NiPoint4* pDestination, const XMMATRIX& M)
 
 class __declspec(align(16)) NiMatrix3 {
 public:
-    NiPoint4 entry[3];
+    NiPoint4 m_pEntry[3];
 
-    void MakeZRotation(float afAngle) { XMStoreFloat3x4A(entry, XMMatrixRotationZ(-afAngle)); }
-    void MakeXRotation(float afAngle) { XMStoreFloat3x4A(entry, XMMatrixRotationX(-afAngle)); }
+    void MakeZRotation(float afAngle) { XMStoreFloat3x4A(m_pEntry, XMMatrixRotationZ(-afAngle)); }
+    void MakeXRotation(float afAngle) { XMStoreFloat3x4A(m_pEntry, XMMatrixRotationX(-afAngle)); }
 };
 
 class NiAVObject {
@@ -170,15 +170,15 @@ public:
     virtual void DeleteThis();
     long m_uiRefCount;
     char pad0C[0x24];
-    NiMatrix3 kLocalRotate;       // 0x30
+    NiMatrix3 m_kLocal_m_Rotate;       // 0x30
 };
 
 struct NiUpdateData {
-    explicit NiUpdateData(float afTime) : fTime(afTime), pCamera(0), uiFlags(1), uiRenderObjects(0) {}
+    explicit NiUpdateData(float afTime) : fTime(afTime), pCamera(0), uiFlags(1), FadeNodeDepth(0) {}
     float fTime;                  // 0x00
     NiCamera* pCamera;            // 0x08
     unsigned __int64 uiFlags;     // 0x10
-    unsigned int uiRenderObjects; // 0x18
+    unsigned int FadeNodeDepth; // 0x18
 };
 
 
@@ -201,9 +201,9 @@ struct LOADED_REF_DATA {
 class TESObjectCELL {
 public:
     bool IsInterior() const { return (cellFlags & 1) != 0; }
-    bool QAllowsFollowers() const { return ((formFlags >> 4) & 1) != 0; }
+    bool QAllowsFollowers() const { return ((iFormFlags >> 4) & 1) != 0; }
     char pad00[0x10];
-    unsigned int formFlags;       // 0x10
+    unsigned int iFormFlags;       // 0x10
     char pad14[0x2c];
     unsigned char cellFlags;      // 0x40
     char pad41[0x87];
@@ -212,7 +212,7 @@ public:
 
 struct bhkWorldData {
     char pad00[0x60];
-    hknpBSWorld* pWorld;
+    hknpBSWorld* spWorldNP;
 };
 
 struct SkyData {
@@ -383,9 +383,9 @@ public:
     char kMagicTarget[0x1f0];     // 0x110
     AIProcess* pCurrentProcess;   // 0x300
     char pad308[0x5b0];
-    NiPoint3 kExteriorPosition;   // 0x8b8
+    NiPoint3 ExteriorPosition;   // 0x8b8
     char pad8C4[0x2b4];
-    NiNode* pBiped;                 // 0xb78
+    NiNode* sp1stPerson3D;                 // 0xb78
     char padB80[0x10];
     float fEyeHeight;             // 0xb90
 };
@@ -419,10 +419,10 @@ void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngl
     if (bIsInterior ^ bfromInterior) {
         Sky_GetInstance()->uiFlags |= 0x1000000;
         if (!bfromInterior && bIsInterior) {
-            kExteriorPosition = kLocation;
+            ExteriorPosition = kLocation;
             TESWorldSpace* pWorldSpace = TESObjectREFR_GetWorldSpace(this);
             if (pWorldSpace)
-                TESWorldSpace_AdjustMapMarkerCoord(pWorldSpace, kExteriorPosition, false);
+                TESWorldSpace_AdjustMapMarkerCoord(pWorldSpace, ExteriorPosition, false);
         }
     }
     SetZoneAttachDetachTimes(TESObjectCELL_GetEncounterZone(apCell));
@@ -469,14 +469,14 @@ void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngl
     else
         rot.MakeXRotation(fAngleY + fAngleX);
     if (Get3D2())
-        Get3D2()->kLocalRotate = rot;
+        Get3D2()->m_kLocal_m_Rotate = rot;
 
     float fwaterHeight = -FLT_MAX;
     float fOldWaterHeight = TESObjectREFR_GetRelevantWaterHeight(pPlayer_2);
     if (pPlayer_2->pLoadedData && TESObjectCELL_GetWaterHeight(apCell, kLocation, fwaterHeight, 0))
         pPlayer_2->pLoadedData->fRelevantWaterHeight = fwaterHeight;
 
-    if (pBiped) {
+    if (sp1stPerson3D) {
         ShadowSceneNode_ProcessQueuedLights(BSShaderManager_St, 0);
         if (!pSaveLoadGame->QLoading()) {
             NiPoint3 startpos;
@@ -495,7 +495,7 @@ void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngl
             if (pParentCell) {
                 bhkWorldData* pbhkPhysicsWorld = TESObjectCELL_GetbhkWorld(pParentCell);
                 if (pbhkPhysicsWorld) {
-                    hknpBSWorld* pWorld = pbhkPhysicsWorld->pWorld;
+                    hknpBSWorld* pWorld = pbhkPhysicsWorld->spWorldNP;
                     if (pWorld) {
                         MemoryContextScope kMemoryContext(0x32);
                         WorldLock kLock(pWorld);

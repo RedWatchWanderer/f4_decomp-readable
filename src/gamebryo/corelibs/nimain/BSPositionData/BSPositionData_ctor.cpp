@@ -29,19 +29,19 @@ public:
     BSPositionData(uint32_t countA, uint32_t countB);
     virtual void v0();
 
-    uint16_t* dataA;        // 0x18
-    uint16_t* dataB;        // 0x20
-    uint32_t countA;        // 0x28
-    uint32_t countB;        // 0x2c
-    uint32_t flags;         // 0x30
+    uint16_t* pData;        // 0x18
+    uint16_t* pSkinningData;        // 0x20
+    uint32_t uiSize;        // 0x28
+    uint32_t uiSkinningDataSize;        // 0x2c
+    uint32_t uiUsers;         // 0x30
 };
 
 BSPositionData::BSPositionData(uint32_t auiSize, uint32_t auiSkinningDataSize)
     : PositionDataBase_NiExtraData_ctor_BSFixedString(&BSPositionData_TagS)
 {
-    countA = auiSize;
-    countB = auiSkinningDataSize;
-    flags = 1;
-    dataA = auiSize ? new uint16_t[auiSize] : 0;
-    dataB = auiSkinningDataSize ? new uint16_t[auiSkinningDataSize] : 0;
+    uiSize = auiSize;
+    uiSkinningDataSize = auiSkinningDataSize;
+    uiUsers = 1;
+    pData = auiSize ? new uint16_t[auiSize] : 0;
+    pSkinningData = auiSkinningDataSize ? new uint16_t[auiSkinningDataSize] : 0;
 }

@@ -172,9 +172,9 @@ extern const BSFixedString IMovementMotionDrivenControl_TypeString; // name of t
 // The moved amounts (meaning of the fields inferred from use).
 struct MovementData
 {
-    NiPoint3A Angle;           // 0x00
+    NiPoint3A MovementRotation;           // 0x00
     NiPoint3A RotationSpeed;   // 0x10
-    float fSpeed;              // 0x20
+    float fMovementSpeed;              // 0x20
 };
 
 struct MovementHandlerOutputDataSmallDelta : MovementData
@@ -184,9 +184,9 @@ struct MovementHandlerOutputDataSmallDelta : MovementData
 // The direction angles and speed of a movement.
 struct TranslationData
 {
-    TranslationData(const MovementData& arData) { fSpeed = arData.fSpeed; Angle.x = arData.Angle.x; Angle.y = arData.Angle.y; Angle.z = arData.Angle.z; }
+    TranslationData(const MovementData& arData) { fSpeed = arData.fMovementSpeed; EulerAngles.x = arData.MovementRotation.x; EulerAngles.y = arData.MovementRotation.y; EulerAngles.z = arData.MovementRotation.z; }
 
-    NiPoint3A Angle;   // 0x00
+    NiPoint3A EulerAngles;   // 0x00
     float fSpeed;      // 0x10
 };
 
@@ -215,7 +215,7 @@ public:
     virtual void unresolved_vfunc_7();
     virtual void unresolved_vfunc_8(bool abValue);
 
-    unsigned int uiUnknown08;          // meaning unknown
+    unsigned int uiRefCount;          // meaning unknown
     IMovementState* pMovementState;    // 0x10
 };
 
@@ -297,7 +297,7 @@ void MovementHandlerAgentAnimationDriven::UpdateSmallDelta(MovementHandlerAgentU
         NiPoint3 resultVec;
         if (translationSoFar.fSpeed > 0.0f)
         {
-            MovementUtils::ComputeDirectionFromEulerAngles(translationSoFar.Angle, resultVec);
+            MovementUtils::ComputeDirectionFromEulerAngles(translationSoFar.EulerAngles, resultVec);
             resultVec *= translationSoFar.fSpeed;
         }
         else
@@ -308,12 +308,12 @@ void MovementHandlerAgentAnimationDriven::UpdateSmallDelta(MovementHandlerAgentU
         resultVec += deltaVector * (1.0f / arUpdateData.rUpdateData.fTimeDelta);
         translationSoFar.fSpeed = sqrtf((resultVec.x * resultVec.x
             + resultVec.y * resultVec.y + resultVec.z * resultVec.z));
-        translationSoFar.Angle.x = -atan2f(resultVec.z, sqrtf((
+        translationSoFar.EulerAngles.x = -atan2f(resultVec.z, sqrtf((
             resultVec.x * resultVec.x + resultVec.y * resultVec.y)));
-        translationSoFar.Angle.y = 0.0f;
-        translationSoFar.Angle.z = atan2f(resultVec.x, resultVec.y);
-        arUpdateData.rOutputDataSoFar.Angle = translationSoFar.Angle;
-        arUpdateData.rOutputDataSoFar.fSpeed = translationSoFar.fSpeed;
+        translationSoFar.EulerAngles.y = 0.0f;
+        translationSoFar.EulerAngles.z = atan2f(resultVec.x, resultVec.y);
+        arUpdateData.rOutputDataSoFar.MovementRotation = translationSoFar.EulerAngles;
+        arUpdateData.rOutputDataSoFar.fMovementSpeed = translationSoFar.fSpeed;
         arUpdateData.rOutputDataSoFar.RotationSpeed += NiPoint3A(deltaRotation * (1.0f / arUpdateData.rUpdateData.fTimeDelta));
     }
 }

@@ -193,7 +193,7 @@ namespace BSScript
 		~Variable() { Cleanup(); }
 	private:
 		void Cleanup();
-		unsigned __int64 uiType;
+		unsigned __int64 VarType;
 		unsigned __int64 uiValue;
 	};
 }

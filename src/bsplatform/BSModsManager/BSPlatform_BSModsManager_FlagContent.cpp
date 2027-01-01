@@ -64,10 +64,10 @@ public:
 
 class BSModsManager {
     void FlagContentSyncCallback(BNetResult aeRes, uint64_t auiReqId, BNetResult* apOutRes);
-    bool IsReady() const { return pPlatform && pPlatform->bInitialized && pAccountMgr && pAccountMgr->IsLoggedIn(true); }
+    bool IsReady() const { return pParent && pParent->bInitialized && pAccountManager && pAccountManager->IsLoggedIn(true); }
 public:
-    BSBethesdaPlatform* pPlatform;
-    BSBNetAccountManager* pAccountMgr;
+    BSBethesdaPlatform* pParent;
+    BSBNetAccountManager* pAccountManager;
 
     uint64_t FlagContentAsync(const char* apId, BSUserContent::AbuseType aeType, const char* apReason, Fn_t aCb);
     BNetResult FlagContent(const char* apId, BSUserContent::AbuseType aeType, const char* apReason);
@@ -79,7 +79,7 @@ BNetResult BSModsManager::FlagContent(const char* apContentId, BSUserContent::Ab
     BNetResult eresult = static_cast<BNetResult>(4);
     if (IsReady()) {
         uint64_t uirequestId = FlagContentAsync(apContentId, aeAbuseType, apMessage, std::bind(&BSModsManager::FlagContentSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
-        pPlatform->FlushRequest(uirequestId);
+        pParent->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(7);

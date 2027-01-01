@@ -2631,7 +2631,7 @@ class MovieImpl
 public:
     char Stub0[0x18];
     ASMovieRootBase* pASMovieRoot;
-    char Stub1[0x8];
+    char pLoadQueueHead[0x8];
 };
 
 class LoadQueueEntryMT

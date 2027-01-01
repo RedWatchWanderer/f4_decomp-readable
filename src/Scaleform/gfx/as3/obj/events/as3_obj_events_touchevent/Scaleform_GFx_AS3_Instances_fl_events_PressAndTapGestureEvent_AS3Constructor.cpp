@@ -70,7 +70,7 @@ namespace Scaleform
             }
             ASString CreateConstString(const char* pstr) { return CreateConstString(pstr, strlen(pstr)); }
 
-            StringSetTableType* pStringSetTable;
+            StringSetTableType* StringSet;
             MemoryHeap* pHeap;
             ASStringNode* pFreeStringNodes;
             StringNodePage* pStringNodePages;
@@ -500,7 +500,7 @@ namespace Scaleform
                 unsigned __int64 FirstOwnSlotNum;
                 const Slots* Parent;
                 ArrayLH<Pair, 332> VArray;
-                SetTableType* pSetTable;
+                SetTableType* Set;
             };
 
             class Traits : public GASRefCountBase, public Slots
@@ -549,7 +549,7 @@ namespace Scaleform
                 VM& GetVM() const { return GetTraits().GetVM(); }
 
                 SPtr<Traits> pTraits;
-                DynAttrsTableType* pDynAttrsTable;
+                DynAttrsTableType* DynAttrs;
                 UserDataHolder* pUserDataHolder;
             };
 

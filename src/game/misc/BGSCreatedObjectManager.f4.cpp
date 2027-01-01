@@ -28,8 +28,8 @@ void GenerateCRC(uint32_t& crc, uint32_t val, uint32_t seed);
 
 namespace BGSCreatedObjectManager {
 struct CreatedMagicItemData {
-    uint64_t m_unk00;
-    uint32_t m_count;
+    uint64_t pCreatedItem;
+    uint32_t uiCount;
     uint32_t m_pad0C;
 };
 }
@@ -38,10 +38,10 @@ template <class T> struct BSTScatterTableDefaultHashPolicy {};
 
 template <class K, class V, class S>
 struct BSTScatterTableEntry {
-    K key;
+    K Key;
     uint32_t pad04;
-    V val;
-    BSTScatterTableEntry* next;
+    V Value;
+    BSTScatterTableEntry* pNext;
 };
 
 template <class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits {};
@@ -90,13 +90,13 @@ public:
         CreatedMagicItemEntry* found = 0;
         if (m_entries) {
             CreatedMagicItemEntry* cur = &m_entries[crc & (m_capacity - 1)];
-            if (cur && cur->next) {
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key) {
+                    if (cur->Key == key) {
                         found = cur;
                         break;
                     }
-                    cur = cur->next;
+                    cur = cur->pNext;
                 } while (cur && cur != m_sentinel);
             }
         }
@@ -159,7 +159,7 @@ public:
     virtual void IsFood(); virtual void GetNoAbsorb(); virtual void GetNoDualCastModifications(); virtual void GetSkillUsageData();
     virtual bool IsPoison();
     uint8_t m_unk08[0x14 - 0x08];
-    uint32_t m_formID;
+    uint32_t iFormID;
 };
 
 class CreatedObjectManager {
@@ -170,21 +170,21 @@ public:
     TableWrapper m_tableA;
     TableWrapper m_tableB;
     uint8_t m_unk98[0xc8 - 0x98];
-    BSSpinLock m_lock;
+    BSSpinLock DataLock;
 };
 
 void CreatedObjectManager::IncrementRef(TESForm* apAlchItem) {
     if (!apAlchItem) {
         return;
     }
-    BSAutoLock<BSSpinLock> guard(m_lock);
+    BSAutoLock<BSSpinLock> guard(DataLock);
     TableWrapper* wrapper = apAlchItem->IsPoison() ? &m_tableB : &m_tableA;
     BSTScatterTableKernel<CreatedMagicItemTraits>* table = &wrapper->m_base;
     CreatedMagicItemEntry* found;
-    if (table->FindEntry(apAlchItem->m_formID, found)) {
-        BGSCreatedObjectManager::CreatedMagicItemData createdData = found->val;
-        ++createdData.m_count;
-        table->InsertOrUpdate(apAlchItem->m_formID, createdData);
+    if (table->FindEntry(apAlchItem->iFormID, found)) {
+        BGSCreatedObjectManager::CreatedMagicItemData createdData = found->Value;
+        ++createdData.uiCount;
+        table->InsertOrUpdate(apAlchItem->iFormID, createdData);
     }
 }
 }   // namespace ns_BGSCreatedObjectManager_IncrementRef
@@ -198,24 +198,24 @@ extern void BSCRC32_GenerateCRC_2(unsigned int &aiCRC, unsigned int auiData, uns
 extern void DeferredDeleter_Add_TESBoundObject(TESBoundObject *apObject);
 
 struct CreatedMagicItemData {
-  MagicItem *createdItem;
+  MagicItem *pCreatedItem;
   union {
     unsigned int count;
     unsigned long long tail;
   };
 };
-struct MapEntry {
-  unsigned int key;
-  CreatedMagicItemData value;
-  MapEntry *next;
+struct BSTScatterTableEntry {
+  unsigned int Key;
+  CreatedMagicItemData Value;
+  BSTScatterTableEntry *pNext;
 };
 struct MapKernel {
   unsigned int flags, capacity, freeCount, freeIndex;
-  MapEntry *sentinel;
+  BSTScatterTableEntry *sentinel;
   void *allocator;
-  MapEntry *entries;
+  BSTScatterTableEntry *entries;
 };
-extern bool BSTScatterTableKernel_SetAt_BGSCreatedObjectManager_CreatedMagicItemData_NoOpPreviousValueFunctor(MapKernel *self, MapEntry *apTable, unsigned int auiHashValue, unsigned int const &aKey, CreatedMagicItemData const &aValue, NoOpPreviousValueFunctor &arPreviousValueHandler);
+extern bool BSTScatterTableKernel_SetAt_BGSCreatedObjectManager_CreatedMagicItemData_NoOpPreviousValueFunctor(MapKernel *self, BSTScatterTableEntry *apTable, unsigned int auiHashValue, unsigned int const &aKey, CreatedMagicItemData const &aValue, NoOpPreviousValueFunctor &arPreviousValueHandler);
 extern void BSTScatterTableBase_Rehash_BGSCreatedObjectManager(MapKernel *self);
 
 struct MapTable {
@@ -226,7 +226,7 @@ struct MapTable {
 struct AlchemyItem {
   void **vtbl;
   char pad[0xc];
-  unsigned int formID;
+  unsigned int iFormID;
   bool IsPoison() { return ((bool (*)(AlchemyItem *))vtbl[0x3a8 / 8])(this); }
 };
 
@@ -245,22 +245,22 @@ public:
 static __forceinline bool Find(MapKernel *k, unsigned int key, CreatedMagicItemData &out) {
   unsigned int hash;
   BSCRC32_GenerateCRC_2(hash, key, 0);
-  MapEntry *found = 0;
+  BSTScatterTableEntry *found = 0;
   if (k->entries) {
-    MapEntry *e = k->entries + (hash & (k->capacity - 1));
-    if (e && e->next) {
+    BSTScatterTableEntry *e = k->entries + (hash & (k->capacity - 1));
+    if (e && e->pNext) {
       do {
-        if (e->key == key) {
+        if (e->Key == key) {
           found = e;
           break;
         }
-        e = e->next;
+        e = e->pNext;
       } while (e && e != k->sentinel);
     }
   }
   bool valid = found != 0;
   if (valid)
-    { unsigned long long t = found->value.tail; MagicItem *i = found->value.createdItem; out.tail = t; out.createdItem = i; }
+    { unsigned long long t = found->Value.tail; MagicItem *i = found->Value.pCreatedItem; out.tail = t; out.pCreatedItem = i; }
   return valid;
 }
 
@@ -269,33 +269,33 @@ static __forceinline void Remove(MapKernel *k, unsigned int key, CreatedMagicIte
   BSCRC32_GenerateCRC_2(hash, key, 0);
   if (!k->entries)
     return;
-  MapEntry *e = k->entries + (hash & (k->capacity - 1));
-  if (!e->next)
+  BSTScatterTableEntry *e = k->entries + (hash & (k->capacity - 1));
+  if (!e->pNext)
     return;
-  MapEntry *prev = 0;
+  BSTScatterTableEntry *prev = 0;
   do {
-    if (e->key == key) {
-      MapEntry *next = e->next;
-      unsigned long long t = e->value.tail;
-      MagicItem *i = e->value.createdItem;
+    if (e->Key == key) {
+      BSTScatterTableEntry *next = e->pNext;
+      unsigned long long t = e->Value.tail;
+      MagicItem *i = e->Value.pCreatedItem;
       out.tail = t;
-      out.createdItem = i;
+      out.pCreatedItem = i;
       item = i;
       if (next == k->sentinel) {
         if (prev)
-          prev->next = k->sentinel;
-        e->next = 0;
+          prev->pNext = k->sentinel;
+        e->pNext = 0;
         ++k->freeCount;
       } else {
-        e->next = 0;
-        memcpy_s(e, sizeof(MapEntry), next, sizeof(MapEntry));
-        next->next = 0;
+        e->pNext = 0;
+        memcpy_s(e, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
+        next->pNext = 0;
         ++k->freeCount;
       }
       return;
     }
     prev = e;
-    e = e->next;
+    e = e->pNext;
   } while (e != k->sentinel);
 }
 
@@ -307,13 +307,13 @@ void BGSCreatedObjectManager::DecrementRef(AlchemyItem *apAlchItem) {
   MapTable *table = apAlchItem->IsPoison() ? &Poisons : &Potions;
   MapKernel *kernel = &table->kernel;
   CreatedMagicItemData createdData;
-  if (Find(kernel, apAlchItem->formID, createdData)) {
-    MagicItem *item = createdData.createdItem;
+  if (Find(kernel, apAlchItem->iFormID, createdData)) {
+    MagicItem *item = createdData.pCreatedItem;
     if (--createdData.count == 0) {
-      Remove(kernel, apAlchItem->formID, createdData, item);
+      Remove(kernel, apAlchItem->iFormID, createdData, item);
       DeferredDeleter_Add_TESBoundObject((TESBoundObject *)item);
     } else {
-      unsigned int key = apAlchItem->formID;
+      unsigned int key = apAlchItem->iFormID;
       unsigned int hash;
       BSCRC32_GenerateCRC_2(hash, key, 0);
       unsigned int hashValue = hash;
@@ -334,7 +334,7 @@ extern unsigned BGSLoadGameBuffer_LoadVariableSizedValue(BGSLoadGameBuffer*);
 
 struct EffectItem {
     char effectData[16];
-    EffectSetting* baseEffect;
+    EffectSetting* pEffectSetting;
     char conditions[16];
 };
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
@@ -387,9 +387,9 @@ class TESForm {
 public:
     FormDispatch* methods;
     char record[12];
-    unsigned formID;
-    unsigned short flags;
-    unsigned char formType;
+    unsigned iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
 };
 class AlchemyItem : public TESForm {
 public:
@@ -408,8 +408,8 @@ extern AlchemyItem* MagicItemCreationHelpers_CreateNewPotion(const EffectArray&,
 extern BGSSaveLoadGame* pSaveLoadGame;
 
 struct CreatedMagicItemData {
-    AlchemyItem* item;
-    unsigned useCount;
+    AlchemyItem* pCreatedItem;
+    unsigned uiCount;
 };
 struct MapKernel;
 extern bool BSTScatterTableKernel_SetAt_BGSCreatedObjectManager_CreatedMagicItemData_NoOpPreviousValueFunctor(MapKernel*, MapEntry*, unsigned, unsigned const&, CreatedMagicItemData const&, NoOpPreviousValueFunctor&);
@@ -477,11 +477,11 @@ class BGSCreatedObjectManager {
     DeleteSet QueuedDeleteMagicItems;
     __forceinline void remember(AlchemyItem* item, unsigned count, bool poison) {
         if (poison) {
-            unsigned key = item->formID;
+            unsigned key = item->iFormID;
             CreatedMagicItemData value = {item, count};
             Poisons.kernel.set(key, value);
         } else {
-            unsigned key = item->formID;
+            unsigned key = item->iFormID;
             CreatedMagicItemData value = {item, count};
             Potions.kernel.set(key, value);
         }
@@ -500,7 +500,7 @@ void BGSCreatedObjectManager::LoadPotion(BGSLoadGameBuffer* apLoadGameBuffer, bo
     BSTArray_EffectItem_BSTArrayHeapAllocator_SetSize(&effectdataA, count);
     for (unsigned i = 0; i < count; ++i) {
         EffectItem_LoadGame(effectdataA.items() + i, apLoadGameBuffer);
-        if (!effectdataA.items()[i].baseEffect) {
+        if (!effectdataA.items()[i].pEffectSetting) {
             effectdataA.erase(i);
             --i;
             --count;
@@ -508,7 +508,7 @@ void BGSCreatedObjectManager::LoadPotion(BGSLoadGameBuffer* apLoadGameBuffer, bo
     }
     TESForm* form = TESForm_GetFormByNumericID(iid);
     if (form) {
-        if (form->formType == 0x30) {
+        if (form->cFormType == 0x30) {
             AlchemyItem* potion = static_cast<AlchemyItem*>(form);
             if (effectdataA.size == potion->effectCount) {
                 bool equal = true;

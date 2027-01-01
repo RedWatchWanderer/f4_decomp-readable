@@ -556,7 +556,7 @@ struct hknpShapeCollector
 {
     unsigned char m_reserved00[0x50];
     unsigned int  m_flags;     // 0x50
-    const void*   m_shape;     // 0x58
+    const void*   m_shapeOut;     // 0x58
 };
 
 class hknpScaledConvexShapeBase
@@ -569,7 +569,7 @@ int hknpScaledConvexShapeBase::getLeafShapes(const int* keys, int numKeys,
                                              hknpShapeCollector* collector) const
 {
     collector->m_flags &= ~8u;
-    collector->m_shape = this;
+    collector->m_shapeOut = this;
     return 1;
 }
 }   // namespace ns_hknpScaledConvexShapeBase_getLeafShapes
@@ -633,7 +633,7 @@ struct FilterInput {
     hkUint64 m_body;
     hkUint64 m_rootShape;
     hkUint64 m_parentShape;
-    hkUint32 m_shapeKeyPath;
+    hkUint32 m_shapeKey;
     unsigned char pad2c[4];
     const void* m_shape;
 };
@@ -697,7 +697,7 @@ void hknpScaledConvexShapeBase::queryAabbImpl(hknpCollisionQueryContext* queryCo
     shapeFilterInputA.m_body = *(const hkUint64*)&queryShapeInfo;
     shapeFilterInputA.m_rootShape = *(const hkUint64*)((const char*)&queryShapeInfo + 8);
     shapeFilterInputA.m_parentShape = *(const hkUint64*)((const char*)&queryShapeInfo + 0x10);
-    shapeFilterInputA.m_shapeKeyPath = *(const hkUint32*)((const char*)&queryShapeInfo + 0x18);
+    shapeFilterInputA.m_shapeKey = *(const hkUint32*)((const char*)&queryShapeInfo + 0x18);
     shapeFilterInputA.m_shape = 0;
 
     shapeFilterInputB.m_materialId = targetShapeFilterData.m_materialId;
@@ -706,7 +706,7 @@ void hknpScaledConvexShapeBase::queryAabbImpl(hknpCollisionQueryContext* queryCo
     shapeFilterInputB.m_body = *(const hkUint64*)&targetShapeInfo;
     shapeFilterInputB.m_rootShape = *(const hkUint64*)((const char*)&targetShapeInfo + 8);
     shapeFilterInputB.m_parentShape = *(const hkUint64*)((const char*)&targetShapeInfo + 0x10);
-    shapeFilterInputB.m_shapeKeyPath = *(const hkUint32*)((const char*)&targetShapeInfo + 0x18);
+    shapeFilterInputB.m_shapeKey = *(const hkUint32*)((const char*)&targetShapeInfo + 0x18);
     shapeFilterInputB.m_shape = this;
 
     if (!dispatcher->isCollisionEnabled(5, true, shapeFilterInputA, shapeFilterInputB))
@@ -982,7 +982,7 @@ void hknpScaledConvexShapeBase::buildMassProperties(const MassConfig& massConfig
 
 // @f4 0x1416e2a40  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:625
 struct BuildConfig {
-    unsigned int flags;
+    unsigned int m_enum;
 };
 
 struct Geometry {
@@ -1029,7 +1029,7 @@ public:
     int64_t m_userData;
     int64_t m_properties;
     int64_t unk28;
-    hknpConvexShape* m_childShape;
+    hknpConvexShape* m_coreShape;
     int64_t unk38;
     int64_t unk40;
     int64_t unk48;
@@ -1050,7 +1050,7 @@ hknpScaledConvexShape::hknpScaledConvexShape(const hknpConvexShape* childShape, 
     : hknpScaledConvexShapeBase(childShape, scale, mode)
     , m_mutationSignals()
 {
-    m_childShape->addReference();
+    m_coreShape->addReference();
 }
 }   // namespace ns_hknpScaledConvexShape_ctor_hknpConvexShape
 
@@ -1703,7 +1703,7 @@ struct hknpShape
     unsigned __int64 field28;
 };
 
-struct hknpRelArrayVertex
+struct hkRelArray_hkcdVertex
 {
     unsigned short m_size;
     unsigned short m_offset;
@@ -1716,7 +1716,7 @@ struct hknpRelArrayVertex
 
 struct hknpConvexShape : hknpShape
 {
-    hknpRelArrayVertex m_vertices;
+    hkRelArray_hkcdVertex m_vertices;
 };
 
 struct hknpDecoratorShape : hknpShape
@@ -1828,9 +1828,9 @@ public:
 
     void* unk08;
     uint32_t unk10;
-    float radius;
-    void* unk18;
-    void* unk20;
+    float m_convexRadius;
+    void* m_userData;
+    void* m_properties;
     void* unk28;
     ItemHeader header;
 };
@@ -1855,12 +1855,12 @@ public:
     void* unk08;
     uint32_t unk10;
     float radius;
-    void* unk18;
-    void* unk20;
+    void* m_userData;
+    void* m_properties;
     void* unk28;
-    ShapeData* data;
+    ShapeData* m_coreShape;
     void* unk38;
-    __m128 scale;
+    __m128 m_scale;
     void* unk50;
     void* unk58;
 
@@ -1876,16 +1876,16 @@ static inline bool AllEqualXYZ(const __m128& v)
 // Sets the shape's scale, recomputes its radius and bounds, and marks a uniform scale in the scale's w.
 void ScaledShape::hknpScaledConvexShapeBase_setScale(const __m128& newScale, uint32_t mode)
 {
-    ShapeData* source = data;
-    scale = newScale;
-    radius = source->radius;
-    __m128* scaleOut = &scale;
+    ShapeData* source = m_coreShape;
+    m_scale = newScale;
+    radius = source->m_convexRadius;
+    __m128* scaleOut = &m_scale;
     float* radiusOut = &radius;
     uint32_t count = source->header.count;
     const void* items = source->header.GetItems();
     hknpShapeUtil_calcScalingParameters(source->getType(), items, count, mode, scaleOut, radiusOut, &unk50);
-    uint32_t uniform = AllEqualXYZ(scale) ? 1 : 0;
-    reinterpret_cast<uint32_t*>(&scale)[3] = uniform | 0x3f000000;
+    uint32_t uniform = AllEqualXYZ(m_scale) ? 1 : 0;
+    reinterpret_cast<uint32_t*>(&m_scale)[3] = uniform | 0x3f000000;
     if (GetBody())
         hkSignal1_unsigned_char_fire(GetBody(), 3);
 }

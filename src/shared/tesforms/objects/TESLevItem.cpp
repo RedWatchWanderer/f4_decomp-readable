@@ -29,15 +29,15 @@
 // @f4 0x14031c630  bsmain/Setting.h:704
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
-    void* first;
-    void* second;
+    void* bres;
+    void* __this;
 };
 
 // Initializes the record from the two arguments and returns it.
 PairB220* TESLevItem_lambda_b4f61d57_ctor(PairB220* self, void* first, void* second)
 {
-    self->first = first;
-    self->second = second;
+    self->bres = first;
+    self->__this = second;
     return self;
 }
 
@@ -50,16 +50,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int TESLevItem_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -83,8 +83,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t TESLevItem_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -92,7 +92,7 @@ struct Callback {
 uint32_t Callback::TESLevItem_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
-        *result &= checker->Unk04(a_item);
+        *bres &= __this->Unk04(a_item);
     }
     return 1;
 }
@@ -263,9 +263,9 @@ struct MemoryContext {
 class TESFile {
 public:
   char fileState[0x2b0];
-  unsigned short formVersion, formVersionFlags;
-  unsigned currentChunk;
-  unsigned uiChunkSize;
+  unsigned short m_currentform_sFormVersion, m_currentform_sVCVersion;
+  unsigned m_currentchunkID;
+  unsigned m_actualChunkSize;
 };
 class TESForm;
 extern void TESForm_SetInitialized(TESForm *self, bool abInit) throw();
@@ -355,14 +355,14 @@ public:
 class TESGlobal;
 class ContainerItemExtra {
 public:
-  TESForm *ownerForm;
+  TESForm *pOwnerForm;
   void *ownerData;
-  float healthMult;
+  float fHealthMult;
   ContainerItemExtra() throw();
 };
 struct LEVELED_OBJECT {
-  TESForm *form;
-  ContainerItemExtra *itemExtra;
+  TESForm *pForm;
+  ContainerItemExtra *pItemExtra;
 };
 class TESBoundObject : public TESForm {
   char boundObjectData[0x48];
@@ -385,11 +385,11 @@ class TESLevItem : public TESBoundObject, public TESLeveledList {
 public:
   virtual bool Load(TESFile *apFile) throw();
 };
-struct FileLeveledObject {
-  unsigned short level;
-  unsigned formID;
-  unsigned short count;
-  unsigned char chanceNone;
+struct LEVELED_OBJECT_FILE {
+  unsigned short sLevel;
+  unsigned iFormID;
+  unsigned short sCount;
+  unsigned char cChanceNone;
 };
 extern LEVELED_OBJECT *plastload_TESLevItem;
 extern void BGSTypedFormValuePair_Load(void *arpPairs, class TESFile *apFile) throw();
@@ -445,9 +445,9 @@ bool TESLevItem::Load(TESFile *apFile) throw() {
     switch (TESFile_GetTESChunk(apFile)) {
     case 'DIDE': {
       MemoryContext context(0x62);
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = static_cast<char *>(scrap.pPtr);
-      TESFile_GetChunkData_uint(apFile, buffer, apFile->uiChunkSize);
+      TESFile_GetChunkData_uint(apFile, buffer, apFile->m_actualChunkSize);
       SetFormEditorID(buffer);
       break;
     }
@@ -516,13 +516,13 @@ bool TESLevItem::Load(TESFile *apFile) throw() {
         break;
       }
       case 'OLVL': {
-        FileLeveledObject fileLevObj = {};
+        LEVELED_OBJECT_FILE fileLevObj = {};
         TESFile_GetChunkData_uint(apFile, &fileLevObj, sizeof(fileLevObj));
-        if (apFile->formVersion < 69)
-          fileLevObj.chanceNone = 0;
+        if (apFile->m_currentform_sFormVersion < 69)
+          fileLevObj.cChanceNone = 0;
         plastload_TESLevItem = AddLeveledObject(
-            fileLevObj.level, fileLevObj.count, fileLevObj.chanceNone,
-            reinterpret_cast<TESForm *>(static_cast<uintptr_t>(fileLevObj.formID)), 0);
+            fileLevObj.sLevel, fileLevObj.sCount, fileLevObj.cChanceNone,
+            reinterpret_cast<TESForm *>(static_cast<uintptr_t>(fileLevObj.iFormID)), 0);
         break;
       }
       case 'DEOC':
@@ -531,7 +531,7 @@ bool TESLevItem::Load(TESFile *apFile) throw() {
           void *memory = MemoryManager::Instance().Allocate(sizeof(ContainerItemExtra), 0, false);
           ContainerItemExtra *extra = memory ? new (memory) ContainerItemExtra : 0;
           ContainerItemExtra_Load(extra, apFile);
-          plastload_TESLevItem->itemExtra = extra;
+          plastload_TESLevItem->pItemExtra = extra;
         }
         break;
       }
@@ -636,14 +636,14 @@ uint32_t BSCRC32_CRC_TESLevItem_BSIntToType(Key** aData, int aInitialValue, Cont
 // @f4 0x14031cf30  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESLevItem_BGSLocalizedString {
 // Entry value with an out-of-line destructor.  src: reasoned (layout from use)
-struct ScatterTableValue { void* data; };
+struct ScatterTableValue { void* StringData; };
 extern void BSFixedStringCS_dtor(ScatterTableValue* value);
 
-struct ScatterTableEntry
+struct BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString
 {
-    uint64_t key;
-    ScatterTableValue value;
-    ScatterTableEntry* next;
+    uint64_t Key;
+    ScatterTableValue Value;
+    BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* pNext;
 };
 
 struct ScatterTable
@@ -652,36 +652,36 @@ struct ScatterTable
     uint32_t capacity;
     uint32_t free;
     uint32_t good;
-    ScatterTableEntry* sentinel;
+    BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* sentinel;
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, unlinks and destroys the entry)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey)
+bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* apTable, uint32_t auiHashValue, const uint64_t* arKey)
 {
     bool bresult = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry* previous = 0;
+        BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* entry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (entry->pNext) {
+            BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (entry->Key == *arKey) {
                     bresult = true;
-                    ScatterTableEntry* next = entry->next;
+                    BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* next = entry->pNext;
                     if (next == table->sentinel) {
                         if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
-                        BSFixedStringCS_dtor(&entry->value);
+                            previous->pNext = table->sentinel;
+                        entry->pNext = 0;
+                        BSFixedStringCS_dtor(&entry->Value);
                     } else {
-                        entry->next = 0;
-                        BSFixedStringCS_dtor(&entry->value);
+                        entry->pNext = 0;
+                        BSFixedStringCS_dtor(&entry->Value);
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
+                        next->pNext = 0;
                     }
                     ++table->free;
                 } else {
                     previous = entry;
-                    entry = entry->next;
+                    entry = entry->pNext;
                 }
             } while (!bresult && entry != table->sentinel);
         }
@@ -732,54 +732,54 @@ void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
 void BSFixedStringCS_dtor(BGSLocalizedString* a_key);
 
-struct NameEntry
+struct BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString
 {
-    void* value;
-    BGSLocalizedString key;
-    NameEntry* next;
+    void* Key;
+    BGSLocalizedString Value;
+    BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* pNext;
 };
 
-typedef void (*EntryVisitor)(NameEntry* a_entry, BGSLocalizedString* a_key);
+typedef void (*EntryVisitor)(BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* a_entry, BGSLocalizedString* a_key);
 
-struct NameMap
+struct BSTScatterTableBase
 {
     unsigned int unk00;
-    unsigned int capacity;
-    unsigned int free;
-    unsigned int good;
-    void* sentinel;
+    unsigned int uiSize;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
+    void* pTerminator;
     void* unk18;
-    NameEntry* entries;
+    BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* pTable;
 };
 
-void BSTScatterTableBase_KillTable_TESLevItem_BGSLocalizedString(NameMap* a_map, EntryVisitor aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_TESLevItem_BGSLocalizedString(BSTScatterTableBase* a_map, EntryVisitor aFunctor, bool abFreeMemory)
 {
-    NameEntry* pentry = a_map->entries;
+    BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* pentry = a_map->pTable;
     if (pentry) {
-        unsigned int uisize = a_map->capacity;
+        unsigned int uisize = a_map->uiSize;
         while (uisize) {
             --uisize;
-            if (pentry->next) {
-                aFunctor(pentry, &pentry->key);
-                pentry->next = 0;
-                BSFixedStringCS_dtor(&pentry->key);
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
+                BSFixedStringCS_dtor(&pentry->Value);
             }
             ++pentry;
         }
         if (abFreeMemory) {
-            NameEntry* block = a_map->entries;
+            BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* block = a_map->pTable;
             if (MemoryManager_Instance_uiinitFence.state != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            a_map->capacity = 0;
-            a_map->entries = 0;
+            a_map->uiSize = 0;
+            a_map->pTable = 0;
         }
     } else {
-        a_map->capacity = 0;
+        a_map->uiSize = 0;
     }
-    a_map->free = a_map->capacity;
-    a_map->good = a_map->capacity;
+    a_map->uiFree = a_map->uiSize;
+    a_map->uiLastFree = a_map->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_TESLevItem_BGSLocalizedString
 
@@ -794,23 +794,23 @@ void BSFixedStringCS_ctor_2(BGSLocalizedString* dst, const BGSLocalizedString* s
 void BSFixedStringCS_operator_assign(BGSLocalizedString* dst, const BGSLocalizedString* src);
 }
 
-struct ScatterEntry;
-extern "C" void BSTScatterTableKernel_ConstructEntry_TESLevItem(ScatterEntry* dst, ScatterEntry* next, const uint64_t* key, const BGSLocalizedString* value);
+struct BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString;
+extern "C" void BSTScatterTableKernel_ConstructEntry_TESLevItem(BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* dst, BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* next, const uint64_t* key, const BGSLocalizedString* value);
 
-struct ScatterEntry {
-    uint64_t key;
-    BGSLocalizedString value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString {
+    uint64_t Key;
+    BGSLocalizedString Value;
+    BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* pNext;
 
-    ScatterEntry(ScatterEntry* nextEntry, const uint64_t& newKey, const BGSLocalizedString& newValue) {
-        key = newKey;
-        BSFixedStringCS_ctor_2(&value, &newValue);
-        next = nextEntry;
+    BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString(BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* nextEntry, const uint64_t& newKey, const BGSLocalizedString& newValue) {
+        Key = newKey;
+        BSFixedStringCS_ctor_2(&Value, &newValue);
+        pNext = nextEntry;
     }
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_TESLevItem_BGSLocalizedString(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* BSTScatterTableKernel_GetNewEntry_TESLevItem_BGSLocalizedString(ScatterTable* table, BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -818,44 +818,44 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const BGSLocalizedString* value);
+    BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* sentinel;
+    bool SetAt(BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* entries, uint32_t hash, const uint64_t* key, const BGSLocalizedString* value);
 };
 
 // src: PC_PDB_2019 0x14031d180
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const BGSLocalizedString* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* entries, uint32_t auiHashValue, const uint64_t* aKey, const BGSLocalizedString* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(sentinel, *aKey, *aValue);
+        BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    BSFixedStringCS_operator_assign(&cur->value, aValue);
+                if (cur->Key == *aKey) {
+                    BSFixedStringCS_operator_assign(&cur->Value, aValue);
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESLevItem_BGSLocalizedString(this, entries);
+                BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* freeEntry = BSTScatterTableKernel_GetNewEntry_TESLevItem_BGSLocalizedString(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
+                    BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_TESLevItem(freeEntry, entry->next, aKey, aValue);
-                        entry->next = freeEntry;
+                        BSTScatterTableKernel_ConstructEntry_TESLevItem(freeEntry, entry->pNext, aKey, aValue);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString), entry, sizeof(BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString));
+                        home->pNext = freeEntry;
                         BSTScatterTableKernel_ConstructEntry_TESLevItem(entry, sentinel, aKey, aValue);
                     }
                     result = true;
@@ -889,14 +889,14 @@ namespace ns_BSTScatterTableDefaultKVStorage_TESLevItem_BGSLocalizedString_ctor 
 void BSFixedStringCS_ctor_2(RefPtr* self, const RefPtr* rhs);
 
 struct RefCountedHolder {
-    int64_t unk00;
-    RefPtr unk08;
+    int64_t Key;
+    RefPtr Value;
 };
 
 RefCountedHolder* BSTScatterTableDefaultKVStorage_TESLevItem_BGSLocalizedString_ctor(RefCountedHolder* self, const RefCountedHolder* aKey, const RefPtr* aValue)
 {
-    self->unk00 = aKey->unk00;
-    BSFixedStringCS_ctor_2(&self->unk08, aValue);
+    self->Key = aKey->Key;
+    BSFixedStringCS_ctor_2(&self->Value, aValue);
     return self;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESLevItem_BGSLocalizedString_ctor
@@ -906,16 +906,16 @@ namespace ns_BSTScatterTableEntry_ctor_TESLevItem {
 extern "C" void BSFixedStringCS_ctor_2(void* self, void* src);
 
 struct Result {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Key;
+    uint64_t Value;
+    uint64_t pNext;
 };
 
 extern "C" Result* BSTScatterTableEntry_ctor_TESLevItem(Result* self, uint64_t apNext, uint64_t* aKey, void* aValue)
 {
-    self->unk00 = *aKey;
+    self->Key = *aKey;
     BSFixedStringCS_ctor_2(reinterpret_cast<uint8_t*>(self) + 8, aValue);
-    self->unk10 = apNext;
+    self->pNext = apNext;
     return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_TESLevItem
@@ -1237,22 +1237,22 @@ void* TESLevItemBGSLocalizedStringEntryAllocator::BSTScatterTableHeapAllocator_A
 
 // @f4 0x14031d940  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_TESLevItem {
-struct DataNode
+struct BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString
 {
-    uint64_t unknown000;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    uint64_t Key;
+    uint64_t Value;
+    uint64_t pNext;
 };
 
 void BSFixedStringCS_ctor_2(uint64_t* field, uint64_t value, const uint64_t* source);
 
-void BSTScatterTableKernel_ConstructEntry_TESLevItem(DataNode* apEntry, uint64_t apNext, const uint64_t* aKey, uint64_t aValue)
+void BSTScatterTableKernel_ConstructEntry_TESLevItem(BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* apEntry, uint64_t apNext, const uint64_t* aKey, uint64_t aValue)
 {
     if (apEntry)
     {
-        apEntry->unknown000 = *aKey;
-        BSFixedStringCS_ctor_2(&apEntry->unknown008, aValue, aKey);
-        apEntry->unknown010 = apNext;
+        apEntry->Key = *aKey;
+        BSFixedStringCS_ctor_2(&apEntry->Value, aValue, aKey);
+        apEntry->pNext = apNext;
     }
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_TESLevItem
@@ -1278,19 +1278,19 @@ void BSTScatterTableHeapAllocator_Deallocate_TESLevItem_BGSLocalizedString(void*
 
 // @f4 0x14031da80  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_TESLevItem_2 {
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_TESLevItem_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_TESLevItem_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
+TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_TESLevItem_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
+        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = aKey;
             do {
@@ -1299,7 +1299,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_TESLevItem_2(TableEntry* apTa
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -1308,27 +1308,27 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_TESLevItem_2(TableEntry* apTa
 
 // @f4 0x14031dae0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_TESLevItem {
-struct HashTable {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    HashEntry* sentinel;
+    HashEntry* pTerminator;
     uint64_t field_18;
-    HashEntry* entries;
+    HashEntry* pTable;
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSFixedStringCS_operator_assign(void* destination, void* source);
 
 // Looks up a key in a chained hash table and copies the found value to the destination.
-bool BSTScatterTableBase_GetAtImpl_TESLevItem(HashTable* table, uint64_t* aKey, void* aValue)
+bool BSTScatterTableBase_GetAtImpl_TESLevItem(BSTScatterTableBase* table, uint64_t* aKey, void* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
 
     HashEntry* found = 0;
-    if (table->entries) {
-        HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
+    if (table->pTable) {
+        HashEntry* entry = &table->pTable[hash & (table->uiSize - 1)];
         if (entry && entry->next) {
             do {
                 if (entry->key == *aKey) {
@@ -1336,7 +1336,7 @@ bool BSTScatterTableBase_GetAtImpl_TESLevItem(HashTable* table, uint64_t* aKey, 
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != table->sentinel);
+            } while (entry && entry != table->pTerminator);
         }
     }
 
@@ -1361,49 +1361,49 @@ ENUM_FORM_ID GetTESLevItemFactoryFormID(const IFormFactory*)
 
 // @f4 0x14031db90  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESLevItem_56_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESLevItem_56 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESLevItem_56_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESLevItem_56_GetFormName(ConcreteFormFactory_TESLevItem_56* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESLevItem_56_GetFormName
 
 // @f4 0x14031dba0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_TESLevItem_BGSLocalizedString {
 // BSTScatterTableEntry<TESLevItem*, BGSLocalizedString>: one slot of the hash table.
-struct TESLevItemBGSLocalizedStringEntry {
-    void* key;
-    void* value;
-    TESLevItemBGSLocalizedStringEntry* next;
+struct BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString {
+    void* Key;
+    void* Value;
+    BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* pNext;
 };
 
 // BSTScatterTableKernel for keys TESLevItem* and values BGSLocalizedString: the counts of a hash table.
-struct TESLevItemBGSLocalizedStringEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    TESLevItemBGSLocalizedStringEntry* BSTScatterTableKernel_GetNewEntry_TESLevItem_BGSLocalizedString(TESLevItemBGSLocalizedStringEntry* entries);
+    BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* BSTScatterTableKernel_GetNewEntry_TESLevItem_BGSLocalizedString(BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-TESLevItemBGSLocalizedStringEntry* TESLevItemBGSLocalizedStringEntryKernel::BSTScatterTableKernel_GetNewEntry_TESLevItem_BGSLocalizedString(TESLevItemBGSLocalizedStringEntry* apTable)
+BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_TESLevItem_BGSLocalizedString(BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* apTable)
 {
-    TESLevItemBGSLocalizedStringEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry_TESLevItem_ptr_BGSLocalizedString* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -1494,12 +1494,12 @@ void* BSTScatterTableDefaultKVStorage_TESLevItem_BGSLocalizedString_QValue(void*
 // @f4 0x14031dd10  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_TESLevItem_BGSLocalizedString {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_TESLevItem_BGSLocalizedString(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_TESLevItem_BGSLocalizedString
 
@@ -1631,9 +1631,9 @@ class BSTScatterTable {
 public:
     // src: modding community
     struct Entry {
-        uint64_t key;
-        uint64_t value;
-        Entry* next;
+        uint64_t Key;
+        uint64_t Value;
+        Entry* pNext;
     };
 
     uint32_t tableFlags;
@@ -1657,27 +1657,27 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESLevItem_BGSLocalizedString_
     bool result = false;
     if (entries) {
         Entry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
+        if (!phead->pNext) {
             memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-            phead->next = sentinel;
+            phead->pNext = sentinel;
             --freeCount;
         } else {
             Entry* pentry = BSTScatterTableKernel_GetNewEntry_TESLevItem_BGSLocalizedString(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
             Entry* pcoll = &entries[existingHash & (capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
-                pentry->next = phead->next;
-                phead->next = pentry;
+                pentry->pNext = phead->pNext;
+                phead->pNext = pentry;
             } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
+                while (pcoll->pNext != phead) {
+                    pcoll = pcoll->pNext;
                 }
                 memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
-                pcoll->next = pentry;
+                pcoll->pNext = pentry;
                 memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-                phead->next = sentinel;
+                phead->pNext = sentinel;
             }
         }
         result = true;
@@ -1705,14 +1705,14 @@ inline uint32_t HashKey(const uint64_t& key)
 
 // BSTScatterTable<uint64_t, uint64_t, ...> (src: the symbol map's name of the grow function); a private stand-in
 // until include/ has the type.
-class ScatterTable
+class BSTScatterTableBase
 {
 public:
     struct Entry
     {
-        uint64_t key;
-        uint64_t value;
-        Entry* next;
+        uint64_t Key;
+        uint64_t Value;
+        Entry* pNext;
     };
 
     // Inserts into a table with room; false when it has none. The last argument is a one-byte out flag that
@@ -1722,14 +1722,14 @@ public:
     void BSTScatterTableBase_SetAtImpl_TESLevItem_BGSLocalizedString_BSTScatterTableHeapAllocator(const uint64_t& key, const uint64_t& value);
 
     unsigned char unknown000[0x20];
-    Entry* entries;
+    Entry* pTable;
 };
 
-void ScatterTable::BSTScatterTableBase_SetAtImpl_TESLevItem_BGSLocalizedString_BSTScatterTableHeapAllocator(const uint64_t& aKey, const uint64_t& aValue)
+void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_TESLevItem_BGSLocalizedString_BSTScatterTableHeapAllocator(const uint64_t& aKey, const uint64_t& aValue)
 {
     uint32_t hash = HashKey(aKey);
     bool functor;
-    while (!BSTScatterTableKernel_SetAt_TESLevItem_BGSLocalizedString_NoOpPreviousValueFunctor(entries, hash, aKey, aValue, functor))
+    while (!BSTScatterTableKernel_SetAt_TESLevItem_BGSLocalizedString_NoOpPreviousValueFunctor(pTable, hash, aKey, aValue, functor))
         BSTScatterTableBase_Rehash_TESLevItem_BGSLocalizedString();
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESLevItem_BGSLocalizedString_BSTScatterTableHeapAllocator

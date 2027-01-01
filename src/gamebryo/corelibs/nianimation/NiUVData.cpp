@@ -351,18 +351,18 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned int u10;
+	unsigned int m_uiNumUOffsetKeys;
 	char pad14[0x4];
-	unsigned __int64 u18;
+	unsigned __int64 m_pkUOffsetKeys;
 	unsigned __int64 u20;
-	unsigned __int64 u28;
+	unsigned __int64 m_pkVOffsetKeys;
 	unsigned __int64 u30;
-	unsigned __int64 u38;
+	unsigned __int64 m_pkUTilingKeys;
 	unsigned __int64 u40;
-	unsigned __int64 u48;
+	unsigned __int64 m_pkVTilingKeys;
 	unsigned __int64 u50;
-	unsigned int u58;
-	unsigned int u5c;
+	unsigned int m_fLastVOffset;
+	unsigned int m_fLastUTiling;
 	unsigned __int64 u60;
 };
 extern void* NiUVData_vftable[];
@@ -372,17 +372,17 @@ Object* NiUVData_ctor(Object* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiUVData_vftable;
-	apThis->u5c = 0x3f800000;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
+	apThis->m_fLastUTiling = 0x3f800000;
+	apThis->m_uiNumUOffsetKeys = 0;
+	apThis->m_pkUOffsetKeys = 0;
 	apThis->u20 = 0;
-	apThis->u28 = 0;
+	apThis->m_pkVOffsetKeys = 0;
 	apThis->u30 = 0;
-	apThis->u38 = 0;
+	apThis->m_pkUTilingKeys = 0;
 	apThis->u40 = 0;
-	apThis->u48 = 0;
+	apThis->m_pkVTilingKeys = 0;
 	apThis->u50 = 0;
-	apThis->u58 = 0;
+	apThis->m_fLastVOffset = 0;
 	apThis->u60 = 0x3f800000;
 	return apThis;
 }
@@ -696,59 +696,59 @@ uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, 
 
 struct ObservedLayout1 {
     uint8_t unknown0[16];
-    uint32_t field10;
+    uint32_t m_uiNumUOffsetKeys;
     uint8_t unknown14[4];
-    uint64_t field18;
-    uint32_t field20;
-    uint32_t field24;
-    uint64_t field28;
-    uint32_t field30;
-    uint32_t field34;
-    uint64_t field38;
-    uint32_t field40;
-    uint32_t field44;
-    uint64_t field48;
-    uint32_t field50;
+    uint64_t m_pkUOffsetKeys;
+    uint32_t m_eUOffsetType;
+    uint32_t m_uiNumVOffsetKeys;
+    uint64_t m_pkVOffsetKeys;
+    uint32_t m_eVOffsetType;
+    uint32_t m_uiNumUTilingKeys;
+    uint64_t m_pkUTilingKeys;
+    uint32_t m_eUTilingType;
+    uint32_t m_uiNumVTilingKeys;
+    uint64_t m_pkVTilingKeys;
+    uint32_t m_eVTilingType;
 };
 
 void NiUVData_GuaranteeKeysAtStartAndEnd(ObservedLayout1* typed1, float fStartTime, float fEndTime)
 {
     uint64_t pkKeys;
-    const uint32_t value61 = typed1->field10;
+    const uint32_t value61 = typed1->m_uiNumUOffsetKeys;
     if (!(value61 == 0)) {
-        const uint64_t value351 = typed1->field18;
-        const uint32_t value391 = typed1->field20;
+        const uint64_t value351 = typed1->m_pkUOffsetKeys;
+        const uint32_t value391 = typed1->m_eUOffsetType;
         pkKeys = value351;
         NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value391, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x10, fStartTime, fEndTime);
         const uint64_t value711 = pkKeys;
-        typed1->field18 = value711;
+        typed1->m_pkUOffsetKeys = value711;
     }
-    const uint32_t value801 = typed1->field24;
+    const uint32_t value801 = typed1->m_uiNumVOffsetKeys;
     if (!(value801 == 0)) {
-        const uint64_t value901 = typed1->field28;
-        const uint32_t value941 = typed1->field30;
+        const uint64_t value901 = typed1->m_pkVOffsetKeys;
+        const uint32_t value941 = typed1->m_eVOffsetType;
         pkKeys = value901;
         NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value941, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x24, fStartTime, fEndTime);
         const uint64_t value1261 = pkKeys;
-        typed1->field28 = value1261;
+        typed1->m_pkVOffsetKeys = value1261;
     }
-    const uint32_t value1351 = typed1->field34;
+    const uint32_t value1351 = typed1->m_uiNumUTilingKeys;
     if (!(value1351 == 0)) {
-        const uint64_t value1451 = typed1->field38;
-        const uint32_t value1491 = typed1->field40;
+        const uint64_t value1451 = typed1->m_pkUTilingKeys;
+        const uint32_t value1491 = typed1->m_eUTilingType;
         pkKeys = value1451;
         NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value1491, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x34, fStartTime, fEndTime);
         const uint64_t value1811 = pkKeys;
-        typed1->field38 = value1811;
+        typed1->m_pkUTilingKeys = value1811;
     }
-    const uint32_t value1901 = typed1->field44;
+    const uint32_t value1901 = typed1->m_uiNumVTilingKeys;
     if (!(value1901 == 0)) {
-        const uint64_t value2001 = typed1->field48;
-        const uint32_t value2041 = typed1->field50;
+        const uint64_t value2001 = typed1->m_pkVTilingKeys;
+        const uint32_t value2041 = typed1->m_eVTilingType;
         pkKeys = value2001;
         NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value2041, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x44, fStartTime, fEndTime);
         const uint64_t value2361 = pkKeys;
-        typed1->field48 = value2361;
+        typed1->m_pkVTilingKeys = value2361;
     }
 }
 

@@ -31,22 +31,22 @@ public:
 	{
 		DisplayObjectInit();
 		uint8_t unk00[0x60];
-		Matrix3x4F matrix3D;    // 60
-		Matrix4F projection;    // 90
-		uint32_t unkD0;
-		uint16_t flags;         // D4
+		Matrix3x4F initDisplayInfo_ViewMatrix3D;    // 60
+		Matrix4F initDisplayInfo_ProjectionMatrix3D;    // 90
+		uint32_t initDisplayInfo_EdgeAAMode;
+		uint16_t initDisplayInfo_VarsSet;         // D4
 		uint8_t unkD6[0xe0 - 0xd6];
-		BSFixedStringCS name;   // E0
-		BSFixedStringCS path;   // E8
-		int32_t index;          // F0
-		uint64_t unkF8;
-		uint64_t unk100;
-		struct Ptr { Ptr() : p(0) {} void* p; } unk108;
+		BSFixedStringCS symbolName;   // E0
+		BSFixedStringCS instanceName;   // E8
+		int32_t depth;          // F0
+		uint64_t initArgs_Data_Data;
+		uint64_t initArgs_Data_Size;
+		struct Ptr { Ptr() : p(0) {} void* p; } initArgs_Data_Policy;
 	};
 };
 
 // src: PC_PDB_2019 0x14210cf40
-BSGFxDisplayObject::DisplayObjectInit::DisplayObjectInit() : flags(0), index(-1), unkF8(0), unk100(0)
+BSGFxDisplayObject::DisplayObjectInit::DisplayObjectInit() : initDisplayInfo_VarsSet(0), depth(-1), initArgs_Data_Data(0), initArgs_Data_Size(0)
 {
 }
 }   // namespace ns_BSGFxDisplayObject_DisplayObjectInit_ctor
@@ -60,13 +60,13 @@ namespace Render
 template <class T>
 struct __declspec(align(16)) Matrix3x4
 {
-    T m[3][4];
+    T M[3][4];
 };
 
 template <class T>
 struct __declspec(align(16)) Matrix4x4
 {
-    T m[4][4];
+    T M[4][4];
 };
 
 enum EdgeAAMode
@@ -129,14 +129,14 @@ public:
         DisplayInfo()
         {
             memset(&ViewMatrix3D, 0, sizeof(ViewMatrix3D));
-            ViewMatrix3D.m[0][0] = 1.0f;
-            ViewMatrix3D.m[1][1] = 1.0f;
-            ViewMatrix3D.m[2][2] = 1.0f;
+            ViewMatrix3D.M[0][0] = 1.0f;
+            ViewMatrix3D.M[1][1] = 1.0f;
+            ViewMatrix3D.M[2][2] = 1.0f;
             memset(&ProjectionMatrix3D, 0, sizeof(ProjectionMatrix3D));
-            ProjectionMatrix3D.m[0][0] = 1.0f;
-            ProjectionMatrix3D.m[1][1] = 1.0f;
-            ProjectionMatrix3D.m[2][2] = 1.0f;
-            ProjectionMatrix3D.m[3][3] = 1.0f;
+            ProjectionMatrix3D.M[0][0] = 1.0f;
+            ProjectionMatrix3D.M[1][1] = 1.0f;
+            ProjectionMatrix3D.M[2][2] = 1.0f;
+            ProjectionMatrix3D.M[3][3] = 1.0f;
             VarsSet = 0;
         }
     };
@@ -202,8 +202,8 @@ struct BSGFxDisplayObject
 {
 	void** pVtable;
 	Member8 k8;
-	unsigned __int64 u40;
-	unsigned __int64 u48;
+	unsigned __int64 pParentDisplayObject;
+	unsigned __int64 InitialState;
 };
 void BSGFxObject_ctor(void* apThis);
 extern void* BSGFxDisplayObject_vftable[];
@@ -212,8 +212,8 @@ BSGFxDisplayObject* BSGFxDisplayObject_ctor(BSGFxDisplayObject* apThis)
 {
 	BSGFxObject_ctor(&apThis->k8);
 	apThis->pVtable = BSGFxDisplayObject_vftable;
-	apThis->u40 = 0;
-	apThis->u48 = 0;
+	apThis->pParentDisplayObject = 0;
+	apThis->InitialState = 0;
 	return apThis;
 }
 }   // namespace ns_BSGFxDisplayObject_ctor
@@ -231,8 +231,8 @@ struct BSGFxDisplayObject {
     void* vtable;      // +0x00
     char object[0x38]; // +0x08
     BSGFxDisplayObject* pParentDisplayObject;       // +0x40
-    float width;       // +0x48
-    float height;      // +0x4c
+    float InitialState_OriginalWidth;       // +0x48
+    float InitialState_OriginalHeight;      // +0x4c
 
     BSGFxDisplayObject();
 };
@@ -244,8 +244,8 @@ BSGFxDisplayObject::BSGFxDisplayObject()
     this->pParentDisplayObject = nullptr;
     float height = BSGFxObject_GetMemberFloat(this->object, "height");
     float width = BSGFxObject_GetMemberFloat(this->object, "width");
-    this->height = height;
-    this->width = width;
+    this->InitialState_OriginalHeight = height;
+    this->InitialState_OriginalWidth = width;
 }
 
 // @f4 0x14210d240  bsmenu/components/BSGFxDisplayObject.cpp:79
@@ -317,16 +317,16 @@ struct BSGFxDisplayObject
     uint64_t unk30;
     uint64_t unk38;
     void* pParentDisplayObject;
-    float width;
-    float height;
+    float InitialState_OriginalWidth;
+    float InitialState_OriginalHeight;
 };
 
-struct ValueHolder
+struct Scaleform_GFx_Value
 {
-    void* map_;
-    uint32_t flags;
+    void* pObjectInterface;
+    uint32_t Type;
     uint32_t unk0c;
-    void* unk10;
+    void* mValue;
 };
 
 void* BSGFxDisplayObject_CreateChildDisplayObject(void* out, void* source);
@@ -336,7 +336,7 @@ float BSGFxObject_GetMemberFloat(void* target, const char* name);
 
 BSGFxDisplayObject* BSGFxDisplayObject_ctor_DisplayObjectInit(BSGFxDisplayObject* object, void* arParentObject)
 {
-    ValueHolder holder;
+    Scaleform_GFx_Value holder;
     void* src = arParentObject;
     if (src != 0)
         src = (char*)src + 8;
@@ -344,9 +344,9 @@ BSGFxDisplayObject* BSGFxDisplayObject_ctor_DisplayObjectInit(BSGFxDisplayObject
     void* value = BSGFxDisplayObject_CreateChildDisplayObject(&holder, src);
     BSGFxObject_ctor_Scaleform_Value(&object->pObjectInterface, value);
 
-    uint32_t flags = holder.flags;
+    uint32_t flags = holder.Type;
     if ((uint8_t)((flags >> 6) & 1))
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(holder.map_, &holder, holder.unk10);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(holder.pObjectInterface, &holder, holder.mValue);
 
     object->vtable = BSGFxDisplayObject_vftable;
     object->pParentDisplayObject = arParentObject;
@@ -354,8 +354,8 @@ BSGFxDisplayObject* BSGFxDisplayObject_ctor_DisplayObjectInit(BSGFxDisplayObject
     float height = BSGFxObject_GetMemberFloat(&object->pObjectInterface, "height");
     float width = BSGFxObject_GetMemberFloat(&object->pObjectInterface, "width");
 
-    object->height = height;
-    object->width = width;
+    object->InitialState_OriginalHeight = height;
+    object->InitialState_OriginalWidth = width;
     return object;
 }
 }   // namespace ns_BSGFxDisplayObject_ctor_DisplayObjectInit
@@ -480,18 +480,18 @@ void BSGFxDisplayObject::BSGFxDisplayObject_GotoAndStopI(uint32_t frame)
 // @f4 0x14210d680  bsmenu/components/BSGFxDisplayObject.cpp:537
 namespace ns_BSGFxDisplayObject_SetText {
 
-struct TextBuffer {
-    void* data;
-    uint32_t flags;
+struct Scaleform_GFx_Value {
+    void* pObjectInterface;
+    uint32_t Type;
     uint32_t unk0C;
-    void* owner;
+    void* mValue;
 };
 
-struct TextSource {
-    void* heap;
-    uint32_t flags;
+struct BSGFxObject {
+    void* pObjectInterface;
+    uint32_t Type;
     uint32_t unk0C;
-    void* context;
+    void* mValue;
 };
 
 class BSGFxDisplayObject {
@@ -499,26 +499,26 @@ public:
     bool BSGFxDisplayObject_SetText(const char* text);
 
     uint64_t unk00;
-    TextSource source;
+    BSGFxObject source;
 };
 
-void* BSGFxObject_CreateManagedString(TextSource* source, TextBuffer* out, const char* text);
+void* BSGFxObject_CreateManagedString(BSGFxObject* source, Scaleform_GFx_Value* out, const char* text);
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* heap, void* context, const char* tag, void* value, bool flag);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* data, TextBuffer* buffer, void* owner);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* data, Scaleform_GFx_Value* buffer, void* owner);
 bool Scaleform_GFx_Value_ObjectInterface_SetText(void* heap, void* context, const char* tag, int flags);
 
 bool BSGFxDisplayObject::BSGFxDisplayObject_SetText(const char* ptext)
 {
     if (ptext && *ptext) {
-        TextSource* src = &source;
-        TextBuffer buffer;
+        BSGFxObject* src = &source;
+        Scaleform_GFx_Value buffer;
         void* converted = BSGFxObject_CreateManagedString(src, &buffer, ptext);
-        bool result = Scaleform_GFx_Value_ObjectInterface_SetMember(src->heap, src->context, "text", converted, (src->flags & 0x8f) == 0xa);
-        if ((bool)((buffer.flags >> 6) & 1))
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(buffer.data, &buffer, buffer.owner);
+        bool result = Scaleform_GFx_Value_ObjectInterface_SetMember(src->pObjectInterface, src->mValue, "text", converted, (src->Type & 0x8f) == 0xa);
+        if ((bool)((buffer.Type >> 6) & 1))
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(buffer.pObjectInterface, &buffer, buffer.mValue);
         return result;
     }
-    return Scaleform_GFx_Value_ObjectInterface_SetText(source.heap, source.context, " ", 0);
+    return Scaleform_GFx_Value_ObjectInterface_SetText(source.pObjectInterface, source.mValue, " ", 0);
 }
 }   // namespace ns_BSGFxDisplayObject_SetText
 
@@ -550,12 +550,12 @@ struct Object3
     void* m10; // +0x10
 };
 
-struct StackObj30
+struct Scaleform_GFx_Value
 {
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
+    void* pObjectInterface; // +0x0
+    unsigned int Type; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* mValue; // +0x10
 };
 
 void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, void*, void*);
@@ -566,15 +566,15 @@ void* BSGFxObject_CreateManagedString(void*, void*, Object*);
 int BSGFxDisplayObject::SetTextHTML(Object* ptext)
 {
     {
-        StackObj30 tmp;
+        Scaleform_GFx_Value tmp;
         if (ptext != 0 && ptext->m0 != 0)
         {
             void* result = BSGFxObject_CreateManagedString(&pObjectInterface, &tmp, ptext);
             Object3* sub = (Object3*)&pObjectInterface;
             unsigned char result2 = Scaleform_GFx_Value_ObjectInterface_SetMember(sub->m0, sub->m10, "htmlText", result, ((sub->m8 & 0x8f) == 0xa));
-            if ((((uint8_t)(tmp.m8 >> 6) & 1)) != 0)
+            if ((((uint8_t)(tmp.Type >> 6) & 1)) != 0)
             {
-                Scaleform_GFx_Value_ObjectInterface_ObjectRelease(tmp.m0, &tmp, tmp.m10);
+                Scaleform_GFx_Value_ObjectInterface_ObjectRelease(tmp.pObjectInterface, &tmp, tmp.mValue);
             }
             return result2;
         }
@@ -596,13 +596,13 @@ struct BSGFxDisplayObject
     void* BSGFxDisplayObject_GetDisplayObject() const;
 
     uint8_t unk00[0x18];
-    Inner* inner; // 0x18
+    Inner* mValue; // 0x18
 };
 
 // Returns the inner object's value.
 void* BSGFxDisplayObject::BSGFxDisplayObject_GetDisplayObject() const
 {
-    return inner->value;
+    return mValue->value;
 }
 }   // namespace ns_BSGFxDisplayObject_GetDisplayObject
 
@@ -625,9 +625,9 @@ extern "C" float* Scaleform_GFx_DisplayObjectBase_GetCxform(void* self);
 struct Node {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pWeakProxy;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pASRoot;
     uint64_t unk28;
     uint64_t unk30;
     Node* unk38;
@@ -826,16 +826,16 @@ void BSGFxDisplayObjectScopedUpdate::SetRotation(float degrees)
 struct BSGFxDisplayObjectScopedUpdate_SetVisible_Target
 {
     uint8_t unk00[0x1c4];
-    uint16_t unk1c4;
-    uint8_t unk1c6;
+    uint16_t DisplayInfoUpdate_VarsSet;
+    uint8_t DisplayInfoUpdate_Visible;
 };
 
 extern "C" void BSGFxDisplayObjectScopedUpdate_SetVisible(BSGFxDisplayObjectScopedUpdate_SetVisible_Target* self, uint8_t val)
 {
     if (val != self->unk00[0xe6])
     {
-        self->unk1c4 |= 0x40;
-        self->unk1c6 = val;
+        self->DisplayInfoUpdate_VarsSet |= 0x40;
+        self->DisplayInfoUpdate_Visible = val;
     }
 }
 
@@ -955,21 +955,21 @@ public:
         void ObjectRelease(Value* value, void* object);
     };
 
-    bool IsManaged() const { return ((type >> 6) & 1) != 0; }
+    bool IsManaged() const { return ((Type >> 6) & 1) != 0; }
 
     void Reset()
     {
         if (IsManaged())
         {
-            objectInterface->ObjectRelease(this, object);
-            objectInterface = 0;
+            pObjectInterface->ObjectRelease(this, mValue);
+            pObjectInterface = 0;
         }
-        type = 0;
+        Type = 0;
     }
 
-    ObjectInterface* objectInterface;
-    uint32_t type;
-    void* object;
+    ObjectInterface* pObjectInterface;
+    uint32_t Type;
+    void* mValue;
 };
 }
 }
@@ -1011,8 +1011,8 @@ public:
 private:
     const void* const* displayVtable;
     Scaleform::GFx::Value value;
-    uint64_t objectState;
-    BSTArray<std::unique_ptr<BSGFxFunctionBase>, BSTArrayHeapAllocator> functions;
+    uint64_t DataAux;
+    BSTArray<std::unique_ptr<BSGFxFunctionBase>, BSTArrayHeapAllocator> pFunctionsA;
     BSGFxDisplayObject* pParentDisplayObject;
 };
 
@@ -1022,7 +1022,7 @@ void* BSGFxDisplayObject::Destroy(unsigned int flags)
     displayVtable = BSGFxDisplayObject_vftable;
     if (pParentDisplayObject)
         pParentDisplayObject->RemoveChild(*this);
-    functions.~BSTArray();
+    pFunctionsA.~BSTArray();
     value.Reset();
 
     if ((flags & 1) != 0)

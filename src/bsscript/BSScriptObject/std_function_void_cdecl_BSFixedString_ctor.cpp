@@ -19,9 +19,9 @@ struct Allocator
 };
 struct Lambda
 {
-	void* f0;
+	void* __this;
 	void* f8;
-	void* f10;
+	void* apLinePrefix;
 };
 struct FuncImpl
 {

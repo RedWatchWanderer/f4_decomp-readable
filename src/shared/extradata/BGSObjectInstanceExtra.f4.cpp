@@ -41,8 +41,8 @@ public:
   virtual NiNode *IsFadeNode();
   long refCount;
   char pad[0xfc];
-  uint64_t flags;
-  bool GetFlagBit14() const { return ((flags >> 14) & 1) != 0; }
+  uint64_t m_uFlags;
+  bool GetFlagBit14() const { return ((m_uFlags >> 14) & 1) != 0; }
 };
 class NiNode : public NiAVObject {};
 template <class T> class NiPointer {
@@ -71,7 +71,7 @@ class HandleListHead;
 class TESObjectREFR {
 public:
   char pad[0xf0];
-  BSModelDB::HandleListHead *handles;
+  BSModelDB::HandleListHead *pLoadedData;
 };
 class QueuedReference {
 public:
@@ -80,30 +80,30 @@ public:
 };
 struct QueueData {
   TESObjectREFR *pRef;
-  QueuedReference *pHolder;
+  QueuedReference *pQueue;
   const BSModelDB::DBTraits::ArgsType *pArgs;
 };
-struct ModelLoadData {
-  const BSModelDB::DBTraits::ArgsType &args;
-  NiPointer<NiAVObject> nodes[100];
-  BSModelDB::HandleListHead *handles;
-  TESObjectREFR *owner;
-  NiPointer<NiNode> parent;
-  unsigned count, flags;
-  ModelLoadData(const BSModelDB::DBTraits::ArgsType &args,
+struct BGSMod_Attachment_LoadData {
+  const BSModelDB::DBTraits::ArgsType &Args;
+  NiPointer<NiAVObject> spStackA[100];
+  BSModelDB::HandleListHead *pHandleList;
+  TESObjectREFR *pOwner;
+  NiPointer<NiNode> spParent;
+  unsigned uiStackCount, uiIterator;
+  BGSMod_Attachment_LoadData(const BSModelDB::DBTraits::ArgsType &args,
                 BSModelDB::HandleListHead *handles, TESObjectREFR *owner,
                 NiNode *parent)
-      : args(args), handles(handles), owner(owner), parent(parent), count(0),
-        flags(0) {}
+      : Args(args), pHandleList(handles), pOwner(owner), spParent(parent), uiStackCount(0),
+        uiIterator(0) {}
 };
 struct LoadMod {
   QueueData &data;
   unsigned &reqIndex;
-  ModelLoadData &loadData;
+  BGSMod_Attachment_LoadData &loadData;
 };
 struct AttachMod {
   unsigned &attached;
-  ModelLoadData &data;
+  BGSMod_Attachment_LoadData &data;
 };
 template <class T> struct ModVisitor {
   const T &visitor;
@@ -125,9 +125,9 @@ public:
 unsigned BGSObjectInstanceExtra::Attach3D(QueueData &arData) const {
   unsigned uiattached = 0;
   if (arData.pArgs) {
-    NiAVObject *p3D = arData.pHolder->spCloned3D;
+    NiAVObject *p3D = arData.pQueue->spCloned3D;
     if (p3D) {
-      ModelLoadData loadData(*arData.pArgs, arData.pRef->handles, arData.pRef,
+      BGSMod_Attachment_LoadData loadData(*arData.pArgs, arData.pRef->pLoadedData, arData.pRef,
                              p3D->GetFlagBit14() ? p3D->IsFadeNode() : 0);
       unsigned uireqIndex = 0;
       {
@@ -475,8 +475,8 @@ class BGSKeyword;
 
 // src: PC_PDB_2019 (layout)
 struct BGSTypedKeywordValueArrayBase {
-    void* array;
-    uint32_t size;
+    void* pArray;
+    uint32_t uiSize;
 };
 
 // src: PC_PDB_2019 (layout)
@@ -507,25 +507,25 @@ extern "C" {
 }
 
 // src: PC_PDB_2019 (BSTScatterTableBase<BGSKeyword*, const BGSAttachParentArray*> layout)
-struct AttachParentMapBase {
+struct BSTScatterTableBase {
     uint32_t pad00;
-    uint32_t size;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    const void* sentinel;
-    ScrapHeap* scrapHeap;
-    void* entries;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    const void* pTerminator;
+    ScrapHeap* pThreadScrapHeap;
+    void* pTable;
 
-    AttachParentMapBase()
-        : size(0)
-        , freeCount(0)
-        , freeOffset(0)
-        , sentinel(&BSTScatterTableKernel_deadbeef_BGSKeyword_BGSAttachParentArray)
-        , scrapHeap(MemoryManager::Instance().GetThreadScrapHeap())
-        , entries(0)
+    BSTScatterTableBase()
+        : uiSize(0)
+        , uiFree(0)
+        , uiLastFree(0)
+        , pTerminator(&BSTScatterTableKernel_deadbeef_BGSKeyword_BGSAttachParentArray)
+        , pThreadScrapHeap(MemoryManager::Instance().GetThreadScrapHeap())
+        , pTable(0)
     {}
 
-    ~AttachParentMapBase() {
+    ~BSTScatterTableBase() {
         BSTScatterTableBase_dtor_BGSKeyword_BGSAttachParentArray(this);
     }
 };
@@ -533,7 +533,7 @@ struct AttachParentMapBase {
 // src: PC_PDB_2019 (BSTScrapHashMap<BGSKeyword*, const BGSAttachParentArray*> layout)
 struct AttachParentMap {
     uint64_t pad00;
-    AttachParentMapBase base;
+    BSTScatterTableBase base;
 };
 
 // src: PC_PDB_2019 (BGSObjectInstanceExtra::ModIndexData layout)
@@ -551,15 +551,15 @@ struct ModDataHeader {
 };
 
 // src: PC_PDB_2019 (BGSMod::Template::Items data buffer)
-struct ModDataBuffer {
-    char* buffer;
-    uint32_t size;
+struct BSTDataBuffer_1_BSDataBufferHeapAllocator {
+    char* pBuffer;
+    uint32_t uiSize;
 };
 
-static inline void GetIndexData(const ModDataBuffer* values, const ModIndexData*& outData, uint32_t& outCount) {
-    char* buf = values->buffer;
+static inline void GetIndexData(const BSTDataBuffer_1_BSDataBufferHeapAllocator* values, const ModIndexData*& outData, uint32_t& outCount) {
+    char* buf = values->pBuffer;
     if (buf) {
-        const ModDataHeader* hdr = reinterpret_cast<const ModDataHeader*>(buf + values->size);
+        const ModDataHeader* hdr = reinterpret_cast<const ModDataHeader*>(buf + values->uiSize);
         if (hdr) {
             uint32_t offset = 0;
             for (uint32_t i = 0; i < 1; ++i) {
@@ -584,15 +584,15 @@ static inline void GetIndexData(const ModDataBuffer* values, const ModIndexData*
 // src: PC_PDB_2019 (layout)
 class BGSObjectInstanceExtra : public BSExtraData {
 public:
-    ModDataBuffer* values;
+    BSTDataBuffer_1_BSDataBufferHeapAllocator* pValues;
 
     unsigned int RemoveInvalidMods(const BGSAttachParentArray* apBaseParents);
 };
 
 struct CollectParentsFunctor {
-    BSScrapArray<BGSKeyword*>& keywords;
-    const BGSAttachParentArray*& currentParent;
-    AttachParentMap& parentMap;
+    BSScrapArray<BGSKeyword*>& parentA;
+    const BGSAttachParentArray*& pcurrarray;
+    AttachParentMap& ownermap;
 };
 
 struct VisitModFunctor {
@@ -605,11 +605,11 @@ struct VisitModWrapper {
 };
 
 struct RemoveInvalidFunctor {
-    BSScrapArray<BGSKeyword*>& keywords;
-    BGSObjectInstanceExtra* self;
-    unsigned int& removedCount;
-    bool& removedAny;
-    AttachParentMap& parentMap;
+    BSScrapArray<BGSKeyword*>& parentA;
+    BGSObjectInstanceExtra* __this;
+    unsigned int& removed;
+    bool& bcheckagain;
+    AttachParentMap& ownermap;
 };
 
 // Removes invalid object mods whose attach parents are no longer satisfied.
@@ -639,10 +639,10 @@ unsigned int BGSObjectInstanceExtra::RemoveInvalidMods(const BGSAttachParentArra
         BGSObjectInstanceExtra_ForEachModIndexData_lambda_2ce7cdb6(this, &visitModWrapper);
 
         RemoveInvalidFunctor removeFunctor = { parentA, this, removed, bcheckagain, ownermap };
-        if (values) {
+        if (pValues) {
             const ModIndexData* items;
             uint32_t count;
-            GetIndexData(values, items, count);
+            GetIndexData(pValues, items, count);
             for (uint32_t i = 0; i < count; ++i) {
                 if (!BGSObjectInstanceExtra_lambda_77bb5691_operator_call(&removeFunctor, &items[i])) {
                     break;
@@ -690,12 +690,12 @@ public:
 class BSExtraData
 {
 public:
-    BSExtraData(uint8_t aeType) : pNext(0), usFlags(0), eType(aeType) {}
+    BSExtraData(uint8_t aeType) : pNext(0), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t eType;
+    uint8_t cEtype;
 };
 
 class BaseExtraList
@@ -715,24 +715,24 @@ class ExtraDataList
 public:
     BSExtraData* GetByType(uint8_t aeType)
     {
-        BSAutoReadLock lock(&ExtraReadWriteLock);
+        BSAutoReadLock lock(&ExtraRWLock);
         return ExtraData.GetExtraData(aeType);
     }
     BSExtraData* AddExtra(BSExtraData* apNewExtra)
     {
-        BSAutoWriteLock lock(&ExtraReadWriteLock);
+        BSAutoWriteLock lock(&ExtraRWLock);
         return ExtraData.AddExtra(apNewExtra);
     }
     bool RemoveExtra(uint8_t aeType)
     {
-        BSAutoWriteLock lock(&ExtraReadWriteLock);
+        BSAutoWriteLock lock(&ExtraRWLock);
         return ExtraData.RemoveExtra(aeType);
     }
     TBO_InstanceData* CreateInstanceData(TESBoundObject* apObject, bool abGenerateName);
 
     void* pVTable;
     BaseExtraList ExtraData;
-    BSReadWriteLock ExtraReadWriteLock;
+    BSReadWriteLock ExtraRWLock;
 };
 
 class BGSObjectInstanceExtra : public BSExtraData
@@ -810,7 +810,7 @@ public:
     uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;
     uint32_t iFormID;
-    uint16_t usInGameFormFlags;
+    uint16_t sInGameFormFlags;
     uint8_t cFormType;
     uint8_t unk1b;
     uint8_t unk1c[0xb8 - 0x1c];
@@ -860,7 +860,7 @@ bool BGSObjectInstanceExtra::AttachModToReference(TESObjectREFR& arRef, BGSMod::
         arRef.spExtraList->AddExtra(pinstanceExtra);
     }
     {
-        BSAutoWriteLock lock(&arRef.spExtraList->ExtraReadWriteLock);
+        BSAutoWriteLock lock(&arRef.spExtraList->ExtraRWLock);
         pinstanceExtra->AddMod(arNewMod, (uint8_t)uiAttachIndex, (uint8_t)auiRank, true);
         pinstanceExtra->RemoveInvalidMods(pobj->GetFormComponent<BGSAttachParentArray>());
     }
@@ -993,9 +993,9 @@ extern BSExtraData* BaseExtraList_GetExtraData(BaseExtraList* list, uint8_t type
 
 class ExtraDataList {
 public:
-    uint32_t referenceCount;
-    BaseExtraList list;
-    BSReadWriteLock lock;
+    uint32_t uiRefCount;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
     BSExtraData* GetByType(uint8_t type);
 };
 
@@ -1010,8 +1010,8 @@ private:
 // src: reasoned name; obtains the extra-data entry of the requested type under a read lock.
 BSExtraData* ExtraDataList::GetByType(uint8_t acType)
 {
-    ExtraDataReadGuard guard(&lock);
-    return BaseExtraList_GetExtraData(&list, acType);
+    ExtraDataReadGuard guard(&ExtraRWLock);
+    return BaseExtraList_GetExtraData(&ExtraData, acType);
 }
 }   // namespace ns_ExtraDataList_GetExtraData
 

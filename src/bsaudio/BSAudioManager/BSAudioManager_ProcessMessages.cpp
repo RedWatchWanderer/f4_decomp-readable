@@ -64,9 +64,9 @@ extern unsigned S11_BSAudioManager;
 extern uint64_t uilastUpdateTime;
 
 struct SoundNode {
-  BSGameSound *entries[6];
-  SoundNode *children[7];
-  unsigned count;
+  BSGameSound *Entries[6];
+  SoundNode *pNodes[7];
+  unsigned uiUsedEntries;
 };
 class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase {
@@ -76,23 +76,23 @@ struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;
 };
 struct SoundSet : BSTObjectArenaScrapAlloc {
-  unsigned size, capacity;
-  SoundNode *root;
-  void *arena;
+  unsigned Map_uiActiveEntry, Map_uiAllocatedSize;
+  SoundNode *Map_pRoot;
+  void *Map_pAvailNodes;
 };
 struct FadeTable;
 struct UpdateFade {
-  BSAudioManager *manager;
-  uint64_t *elapsed;
+  BSAudioManager *__this;
+  uint64_t *uideltaMS;
 };
 struct UpdateCategory {
-  uint64_t *elapsed;
-  BSAudioManager *manager;
-  SoundSet *sounds;
+  uint64_t *uideltaMS;
+  BSAudioManager *__this;
+  SoundSet *soundsToTouch;
 };
 struct RefreshSoundVolume {};
 struct RefreshEach {
-  const RefreshSoundVolume *functor;
+  const RefreshSoundVolume *rFunctor;
 };
 extern FadeTable VolumeFadeMap_at_8, CategoryFadeMap_at_8, CategoryChangeCrossfadeM_at_8;
 // Each fade table receives a callback with references to its update state.
@@ -173,25 +173,25 @@ void BSAudioManager::ProcessMessages() {
   BSTScatterTableBase_ConditionalRemoveImpl_VolumeFadeDesc(&VolumeFadeMap_at_8, fade);
   SoundSet soundsToTouch;
   BSTObjectArenaScrapAllocBase_ctor(&soundsToTouch);
-  soundsToTouch.size = 0;
-  soundsToTouch.capacity = 6;
-  soundsToTouch.root = 0;
-  soundsToTouch.arena = 0;
+  soundsToTouch.Map_uiActiveEntry = 0;
+  soundsToTouch.Map_uiAllocatedSize = 6;
+  soundsToTouch.Map_pRoot = 0;
+  soundsToTouch.Map_pAvailNodes = 0;
   SoundNode *node = static_cast<SoundNode *>(soundsToTouch.Allocate(128));
-  node->count = 0;
-  node->children[0] = 0;
-  soundsToTouch.root = node;
+  node->uiUsedEntries = 0;
+  node->pNodes[0] = 0;
+  soundsToTouch.Map_pRoot = node;
   UpdateCategory category = {&uideltaMS, this, &soundsToTouch};
   BSTScatterTableBase_ConditionalRemoveImpl_BSISoundCategory(&CategoryFadeMap_at_8, category);
   UpdateCategory sound = {&uideltaMS, this, &soundsToTouch};
   BSTScatterTableBase_ConditionalRemoveImpl_CategoryChangeCrossfade(&CategoryChangeCrossfadeM_at_8, sound);
   const RefreshSoundVolume refresh = {};
   RefreshEach visitor = {&refresh};
-  node = soundsToTouch.root;
-  if (node && node->count) {
-    unsigned remaining = node->count;
-    BSGameSound **entry = node->entries;
-    SoundNode **child = node->children;
+  node = soundsToTouch.Map_pRoot;
+  if (node && node->uiUsedEntries) {
+    unsigned remaining = node->uiUsedEntries;
+    BSGameSound **entry = node->Entries;
+    SoundNode **child = node->pNodes;
     do {
       if (*child && BSTBTreePolicy_IterateNode_BSGameSound(*child, visitor) != BSContainer::Continue)
         goto finishedRefresh; // A stopped visitor skips the last child but still releases the tree.

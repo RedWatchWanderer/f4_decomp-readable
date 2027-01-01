@@ -253,9 +253,9 @@ struct NiPoint3 {
 extern const NiPoint3 NiPoint3_ZERO;
 
 struct NiBound {
-    NiPoint3 center;
+    NiPoint3 m_kCenter;
     float radius;
-    NiBound() : center(NiPoint3_ZERO), radius(0.0f) {}
+    NiBound() : m_kCenter(NiPoint3_ZERO), radius(0.0f) {}
 };
 
 class NiLight : public NiAVObject {
@@ -281,7 +281,7 @@ NiLight::NiLight()
     m_kSpec.r = 1.0f;
     m_kSpec.g = 1.0f;
     m_kSpec.b = 1.0f;
-    ModelBound.center = NiPoint3_ZERO;
+    ModelBound.m_kCenter = NiPoint3_ZERO;
     ModelBound.radius = -1.0f;
 }
 }   // namespace ns_NiLight_ctor

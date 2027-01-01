@@ -24,7 +24,7 @@ extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void * apEntry);
 extern void BSResource_EntryQueue_Push_NiTexture(void *self, void * apEntry);
 
 struct MemoryManagerFile {
-    void *streamState[2];
+    void *File[2];
     MemoryManagerFile(const char *);
     virtual ~MemoryManagerFile();
 };
@@ -36,8 +36,8 @@ class BSSystemFile {
 public:
     enum AccessMode { Write = 1 };
     enum OpenMode { CreateAlways = 2 };
-    unsigned flags;
-    void *handle;
+    unsigned uiFlags;
+    void *hFile;
     BSSystemFile(const char *, AccessMode, OpenMode, bool, size_t, bool);
     ~BSSystemFile();
 };
@@ -57,18 +57,18 @@ public:
 };
 class OutputInfoStream : public OutputStreamBase {
 public:
-    char buffer[512];
-    BSSystemFile file;
-    unsigned used;
+    char cBuffer[512];
+    BSSystemFile File;
+    unsigned uiPos;
     OutputInfoStream(const char *name)
-      : file(name, BSSystemFile::Write, BSSystemFile::CreateAlways, false, 0, false), used(0) {}
+      : File(name, BSSystemFile::Write, BSSystemFile::CreateAlways, false, 0, false), uiPos(0) {}
     ~OutputInfoStream() {
         vft = OutputInfoStream_vftable;
-        if (used) {
+        if (uiPos) {
             size_t written = 0;
-            unsigned err = BSSystemFile_DoWrite(&file, buffer, used, written);
-            file.flags = (file.flags & 0x80000000) | err;
-            used = 0;
+            unsigned err = BSSystemFile_DoWrite(&File, cBuffer, uiPos, written);
+            File.uiFlags = (File.uiFlags & 0x80000000) | err;
+            uiPos = 0;
         }
     }
 };
@@ -84,8 +84,8 @@ struct FaceModelMap {
 };
 extern FaceModelMap *BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 struct OutputFaceGenModelsToFile {
-    char line[520];
-    NiBinaryStream *stream;
+    char cOutputBuffer[520];
+    NiBinaryStream *pFile;
 };
 struct NiRTTI {
     const char *name;
@@ -126,12 +126,12 @@ struct TextureRef : NiPointer<NiTexture> {
         if (old) old->DecRefCount();
     }
 };
-struct TextureEntry { unsigned id[3], ctrl; };
+struct TextureEntry { unsigned NameID[3], Ctrl; };
 struct TextureDatabase {
     char cache[0x22700];
     struct ReleaseQueue {
         unsigned __int64 lock;
-        TextureEntry *head, **tail;
+        TextureEntry *pHead, **ppTail;
     };
     struct EntryBucketQueue {
         ReleaseQueue buckets[64];
@@ -179,7 +179,7 @@ bool Script::OutputMemStats(const SCRIPT_PARAMETER *apParameters, const char *ap
         OutputInfoStream outfile(buf);
         ModelLoader_OutputModelMapContents(BSTSingletonSDMBase_pinstanceS_ModelLoader, &outfile, 0);
         OutputFaceGenModelsToFile fileFunctor;
-        fileFunctor.stream = &outfile;
+        fileFunctor.pFile = &outfile;
         NiBinaryStream_PutS(&outfile, "BSFaceGenModelMap contents\n");
         FaceModelMap *map = BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
         FaceReadGuard guard(&map->lock);
@@ -235,7 +235,7 @@ bool Script::OutputMemStats(const SCRIPT_PARAMETER *apParameters, const char *ap
         unsigned handleCount = 0;
         if (tex->m_kName.QString()) {
             cached = BSTextureDB_GetCached(tex->m_kName.QString(), &texHandle);
-            if (cached) handleCount = texHandle.entry->ctrl & 0x7ffffff;
+            if (cached) handleCount = texHandle.entry->Ctrl & 0x7ffffff;
         }
         unsigned uiheight = 0, uiwidth = 0;
         BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer(BSGraphics_gRenderer, tex->pRendererTexture, uiwidth, uiheight);

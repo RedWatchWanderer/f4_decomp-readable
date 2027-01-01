@@ -502,7 +502,7 @@ public:
     float fCenterOffset;                     // 0x1a8
     char cBody3[0x2a0 - 0x1ac];
     hknpCharacterContext Context;            // 0x2a0
-    unsigned int uiFlags;                    // 0x300
+    unsigned int iFlags;                    // 0x300
     hknpCharacterState::hknpCharacterStateType eWantState;   // 0x304
     float fVelocityTime;                     // 0x308
     float fRotMod;
@@ -628,7 +628,7 @@ class TESRace
 {
 public:
     char cRace[0x1c0];
-    int eWeaponBipedObject;
+    int Data_eShieldObject;
 };
 
 enum ACTOR_ACTION_TYPE
@@ -675,11 +675,11 @@ enum SIT_SLEEP_STATE
 // The lambdas this update hands to the equipped-item walks.
 struct EnterWaterItemLambda
 {
-    Actor* pActor;
+    Actor* __this;
 };
 struct LeaveWaterItemLambda
 {
-    Actor* pActor;
+    Actor* __this;
 };
 struct EquippedWeaponResult
 {
@@ -691,7 +691,7 @@ struct EquippedWeaponLambda
 };
 struct EquippedWeaponItemLambda
 {
-    EquippedWeaponLambda* pLambda;
+    EquippedWeaponLambda* arFunctor;
 };
 
 // src: PC_PDB_2019 (VATS: its mode at 0x40, its target at 0x90)
@@ -1177,7 +1177,7 @@ void Actor::Update(float afDelta)
             if (((bool (__fastcall*)(Actor*))GetVtable(this)[0x2d0 / 8])(this)
                 && GetState(&pcontroller->Context) != hknpCharacterState::HK_CHARACTER_USER_STATE_0)
                 pcontroller->eWantState = hknpCharacterState::HK_CHARACTER_USER_STATE_0;
-            SetBit(pcontroller->uiFlags, 23, bshouldersInWater);
+            SetBit(pcontroller->iFlags, 23, bshouldersInWater);
 
             bool bwasUnderWater = TestBit(this->uiFlags, FLAG_UNDER_WATER_BIT);
             if (this == TESObjectREFR_pPlayerRefr && !bwasUnderWater && bneckInWater)
@@ -1475,7 +1475,7 @@ void Actor::Update(float afDelta)
                         }
                     }
                 }
-                else if (!TestBit(pcontroller->uiFlags, 8) && GetState(&pcontroller->Context) != hknpCharacterState::HK_CHARACTER_IN_AIR)
+                else if (!TestBit(pcontroller->iFlags, 8) && GetState(&pcontroller->Context) != hknpCharacterState::HK_CHARACTER_IN_AIR)
                 {
                     if (!bfeetInWater)
                         pcontroller->eWantState = hknpCharacterState::HK_CHARACTER_IN_AIR;
@@ -1488,7 +1488,7 @@ void Actor::Update(float afDelta)
                     AIProcess_ForEachEquippedItem_lambda_67fe10fa(this->pCurrentProcess, BIPED_FORM_ARMOR, lambda);
                     bool bweaponEquipped = this->pCurrentProcess && this->pInventoryList
                         && static_cast<EquippedReference*>(static_cast<TESObjectREFR*>(this))->TESObjectREFR_GetEquippedObject(
-                               static_cast<BIPED_OBJECT>(this->pRace->eWeaponBipedObject), static_cast<ENUM_FORM_ID>(FORM_ID_WEAPON)).pObject;
+                               static_cast<BIPED_OBJECT>(this->pRace->Data_eShieldObject), static_cast<ENUM_FORM_ID>(FORM_ID_WEAPON)).pObject;
                     if (bweaponEquipped)
                         AIProcess_Set3DUpdateFlag(this->pCurrentProcess, RESET_3D_MODEL);
                 }

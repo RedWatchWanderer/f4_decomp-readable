@@ -439,17 +439,17 @@ namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_AngularMotor1D {
 
 struct hkpConstraintInfo {
     unsigned char pad_0000[0x04];
-    unsigned int m_uiMaxSchemaSize;     // +0x04
-    unsigned int m_uiSchemaSize;        // +0x08
-    unsigned int m_uiNumSolverResults;  // +0x0C
+    unsigned int m_sizeOfSchemas;     // +0x04
+    unsigned int m_numSolverResults;        // +0x08
+    unsigned int m_numSolverElemTemps;  // +0x0C
     void add();
 };
 
 void hkpConstraintInfo::add()
 {
-    m_uiMaxSchemaSize += 0x40;
-    m_uiSchemaSize += 2;
-    m_uiNumSolverResults += 2;
+    m_sizeOfSchemas += 0x40;
+    m_numSolverResults += 2;
+    m_numSolverElemTemps += 2;
 }
 }   // namespace ns_hkpConstraintInfo_add_hkpJacobianSchemaInfo_AngularMotor1D
 
@@ -737,27 +737,27 @@ char* hkAddByteOffsetConst_hkpConstraintAtom(char* a, size_t b) {
 // src: PC_PDB_2019 0x1419c8720  hkEnum<hkpConstraintAtom::AtomType,unsigned short>::operator hkpConstraintAtom::AtomType() const
 struct hkEnum_operator_enum_hkpConstraintAtom_AtomType
 {
-    uint16_t value;           // 0x00
+    uint16_t m_storage;           // 0x00
     unsigned int get() const;
 };
 
 unsigned int hkEnum_operator_enum_hkpConstraintAtom_AtomType::get() const
 {
-    return value;
+    return m_storage;
 }
 
 // @f4 0x1419c8730  Havok/physics/constraint/atom/hkpConstraintAtom.h:709
 struct AllocationStats {
     uint32_t pad0;
-    uint32_t bytes;
-    uint32_t countA;
-    uint32_t countB;
+    uint32_t m_sizeOfSchemas;
+    uint32_t m_numSolverResults;
+    uint32_t m_numSolverElemTemps;
 };
 
 void hkp2dAngConstraintAtom_addToConstraintInfo(void*, AllocationStats* stats) {
-    stats->bytes += 0x40;
-    stats->countA += 2;
-    stats->countB += 2;
+    stats->m_sizeOfSchemas += 0x40;
+    stats->m_numSolverResults += 2;
+    stats->m_numSolverElemTemps += 2;
 }
 
 // @f4 0x1419c8740  Havok/physics/constraint/atom/hkpConstraintAtom.h:235
@@ -859,9 +859,9 @@ namespace ns_hkpAngMotorConstraintAtom_addToConstraintInfo {
 
 struct hkpConstraintInfo {
     unsigned char pad_0000[0x04];
-    unsigned int m_uiMaxSchemaSize;     // +0x04
-    unsigned int m_uiSchemaSize;        // +0x08
-    unsigned int m_uiNumSolverResults;  // +0x0C
+    unsigned int m_sizeOfSchemas;     // +0x04
+    unsigned int m_numSolverResults;        // +0x08
+    unsigned int m_numSolverElemTemps;  // +0x0C
 };
 
 class hkpAngMotorConstraintAtom {
@@ -871,9 +871,9 @@ public:
 
 void hkpAngMotorConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const
 {
-    infoOut.m_uiMaxSchemaSize += 0x40;
-    infoOut.m_uiSchemaSize += 2;
-    infoOut.m_uiNumSolverResults += 2;
+    infoOut.m_sizeOfSchemas += 0x40;
+    infoOut.m_numSolverResults += 2;
+    infoOut.m_numSolverElemTemps += 2;
 }
 }   // namespace ns_hkpAngMotorConstraintAtom_addToConstraintInfo
 
@@ -940,17 +940,17 @@ void hkpDeformableAngConstraintAtom::addToConstraintInfo(hkpConstraintInfo& info
 // The counter block the update touches: three words at +0x04, +0x08 and +0x0c.
 struct CounterBlock {
     int m_reserved;   // +0x00
-    int m_a;          // +0x04
-    int m_b;          // +0x08
-    int m_c;          // +0x0c
+    int m_sizeOfSchemas;          // +0x04
+    int m_numSolverResults;          // +0x08
+    int m_numSolverElemTemps;          // +0x0c
 };
 
 // src: no development-build name is bound to this address
 void hkpDeformableLinConstraintAtom_addToConstraintInfo(void* owner, CounterBlock* counters)
 {
-    counters->m_a += 128;
-    counters->m_b += 3;
-    counters->m_c += 3;
+    counters->m_sizeOfSchemas += 128;
+    counters->m_numSolverResults += 3;
+    counters->m_numSolverElemTemps += 3;
 }
 
 // @f4 0x1419c8800  Havok/physics/constraint/atom/hkpConstraintAtom.h:617

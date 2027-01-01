@@ -121,26 +121,26 @@ extern float AITimer_fTimer;
 
 struct CombatState {
     uint8_t unk00[0x58];
-    AITimeStamp lastHit;
+    AITimeStamp fLastAttackTimeStamp;
 };
 
-struct CombatProcess {
+struct CombatController {
     uint8_t unk00[0x48];
-    CombatState* state;
+    CombatState* pCombatState;
 };
 
-struct CombatActor {
+struct Actor {
     float CombatAIFormulas_CalcRangedBowAttackChance();
 
     uint8_t unk000[0x328];
-    CombatProcess* process;
+    CombatController* pCombatController;
 };
 
 // The actor's aggression, raised while recently hit.
-float CombatActor::CombatAIFormulas_CalcRangedBowAttackChance() {
+float Actor::CombatAIFormulas_CalcRangedBowAttackChance() {
     float fbaseChance = LerpByFactor(CombatAIFormulas_CalcRangedModifiedOffensiveMult(this), fCombatRangedBowAttackChanceMin_uValue_str, fCombatRangedBowAttackChanceMax_uValue_str);
-    if (process) {
-        AITimeStamp hit = process->state->lastHit;
+    if (pCombatController) {
+        AITimeStamp hit = pCombatController->pCombatState->fLastAttackTimeStamp;
         float flastAttackTime = AITimer_fTimer - hit.fTimeStamp;
         float limit = fCombatRangedBowAttackChanceLastAttackBonusTime_uValue_str;
         if (flastAttackTime >= limit) {
@@ -171,8 +171,8 @@ namespace ns_CombatAIFormulas_CalcRangedGunFireWaitTime {
 class TESRace {
 public:
   char raceComponents[0x1d8];
-  unsigned flags;
-  bool HasFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
+  unsigned Data_uiFlags2;
+  bool HasFlag(unsigned bit) const { return ((Data_uiFlags2 >> bit) & 1) != 0; }
 };
 
 class IMovementState {
@@ -201,8 +201,8 @@ extern const float TESObjectWEAP_fDefaultFireSeconds;
 class TESObjectWEAP {
 public:
   struct RangedData {
-    char projectileSettings[8];
-    float chargeTime;
+    char pOverrideProjectile[8];
+    float fFireSeconds;
   };
   struct InstanceData {
     char audioAndImpact[0x98];
@@ -221,7 +221,7 @@ public:
     float result = TESObjectWEAP_fDefaultFireSeconds;
     RangedData *ranged = GetRangedData(data);
     if (ranged)
-      result = ranged->chargeTime;
+      result = ranged->fFireSeconds;
     return result;
   }
   float Speed(const InstanceData *data) const {
@@ -235,17 +235,17 @@ public:
 };
 template <class T> class BGSObjectInstanceT {
 public:
-  T *object;
-  typename T::InstanceData *data;
+  T *pObject;
+  typename T::InstanceData *spInstanceData;
   float ChargeTime() const {
-    T *weapon = object;
-    return weapon->ChargeTime(data);
+    T *weapon = pObject;
+    return weapon->ChargeTime(spInstanceData);
   }
   float Speed() const {
-    T *weapon = object; return weapon->Speed(data);
+    T *weapon = pObject; return weapon->Speed(spInstanceData);
   }
   float AttackDelay() const {
-    T *weapon = object; return weapon->AttackDelay(data);
+    T *weapon = pObject; return weapon->AttackDelay(spInstanceData);
   }
 };
 typedef BGSObjectInstanceT<TESObjectWEAP> Weapon;
@@ -300,8 +300,8 @@ public:
 // src: PC_PDB_2019 0x14123f790
 float CombatAIFormulas::CalcRangedGunFireWaitTime(Actor *apActor,
                                                   const Weapon &arWeapon) {
-  TESObjectWEAP *weapon = arWeapon.object;
-  const TESObjectWEAP::InstanceData *data = arWeapon.data;
+  TESObjectWEAP *weapon = arWeapon.pObject;
+  const TESObjectWEAP::InstanceData *data = arWeapon.spInstanceData;
   float time = weapon->AttackDelay(data) / weapon->Speed(data) -
                weapon->ChargeTime(data) / weapon->Speed(data);
   time = time > 0.0f ? time : 0.0f;
@@ -335,8 +335,8 @@ namespace ns_CombatAIFormulas_CalcRangedGunSuppressionFireWaitTime {
 class TESRace {
 public:
   char raceComponents[0x1d8];
-  unsigned flags;
-  bool HasFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
+  unsigned Data_uiFlags2;
+  bool HasFlag(unsigned bit) const { return ((Data_uiFlags2 >> bit) & 1) != 0; }
 };
 
 class IMovementState {
@@ -365,8 +365,8 @@ extern const float TESObjectWEAP_fDefaultFireSeconds;
 class TESObjectWEAP {
 public:
   struct RangedData {
-    char projectileSettings[8];
-    float chargeTime;
+    char pOverrideProjectile[8];
+    float fFireSeconds;
   };
   struct InstanceData {
     char audioAndImpact[0x98];
@@ -385,7 +385,7 @@ public:
     float result = TESObjectWEAP_fDefaultFireSeconds;
     RangedData *ranged = GetRangedData(data);
     if (ranged)
-      result = ranged->chargeTime;
+      result = ranged->fFireSeconds;
     return result;
   }
   float Speed(const InstanceData *data) const {
@@ -399,17 +399,17 @@ public:
 };
 template <class T> class BGSObjectInstanceT {
 public:
-  T *object;
-  typename T::InstanceData *data;
+  T *pObject;
+  typename T::InstanceData *spInstanceData;
   float ChargeTime() const {
-    T *weapon = object;
-    return weapon->ChargeTime(data);
+    T *weapon = pObject;
+    return weapon->ChargeTime(spInstanceData);
   }
   float Speed() const {
-    T *weapon = object; return weapon->Speed(data);
+    T *weapon = pObject; return weapon->Speed(spInstanceData);
   }
   float AttackDelay() const {
-    T *weapon = object; return weapon->AttackDelay(data);
+    T *weapon = pObject; return weapon->AttackDelay(spInstanceData);
   }
 };
 typedef BGSObjectInstanceT<TESObjectWEAP> Weapon;
@@ -464,8 +464,8 @@ public:
 // src: PC_PDB_2019 0x14123f980
 float CombatAIFormulas::CalcRangedGunSuppressionFireWaitTime(Actor *apActor,
                                                   const Weapon &arWeapon) {
-  TESObjectWEAP *weapon = arWeapon.object;
-  const TESObjectWEAP::InstanceData *data = arWeapon.data;
+  TESObjectWEAP *weapon = arWeapon.pObject;
+  const TESObjectWEAP::InstanceData *data = arWeapon.spInstanceData;
   float time = weapon->AttackDelay(data) / weapon->Speed(data) -
                weapon->ChargeTime(data) / weapon->Speed(data);
   time = time > 0.0f ? time : 0.0f;
@@ -578,14 +578,14 @@ public:
     AIProcess* pCurrentProcess;               // +0x300
     ActorMover* pActorMover;                  // +0x308
     BGSKeyword* pSpeakingAnimArchType;        // +0x310
-    uint64_t uiUnknown318;                    // meaning unknown
+    uint64_t spMovementController;                    // meaning unknown
     TESPackage* pInitialPackage;              // +0x320
     CombatController* pCombatController;      // +0x328
     TESFaction* pVendorFaction;               // +0x330
-    uint64_t uiUnknown338, uiUnknown340, uiUnknown348, uiUnknown350, uiUnknown358, uiUnknown360,
-        uiUnknown368;                         // meaning unknown
+    uint64_t AVStorage_BaseValuesA_pBuffer, uiUnknown340, uiUnknown348, AVStorage_ModifiersA_pBuffer, uiUnknown358, uiUnknown360,
+        AVStorage_AVLock;                         // meaning unknown
     BGSDialogueBranch* pExclusiveBranch;      // +0x370
-    uint32_t uiUnknown378;                    // meaning unknown
+    uint32_t eCriticalStage;                    // meaning unknown
     BSPointerHandle<TESObjectREFR> hDialogueItemTarget;   // +0x37C
     BSPointerHandle<Actor> hCurrentCombatTarget;          // +0x380
     BSPointerHandle<Actor> hMyKiller;                     // +0x384
@@ -643,7 +643,7 @@ public:
 // Race record data; only the flags word is named (name is a guess).
 struct RACE_DATA
 {
-    uint64_t uiUnknown0;   // meaning unknown
+    uint64_t fHeight;   // meaning unknown
     uint64_t uiUnknown8;   // meaning unknown
     uint64_t uiUnknown10;  // meaning unknown
     uint64_t uiUnknown18;  // meaning unknown
@@ -654,7 +654,7 @@ struct RACE_DATA
     uint64_t uiUnknown40;  // meaning unknown
     uint64_t uiUnknown48;  // meaning unknown
     uint64_t uiUnknown50;  // meaning unknown
-    uint32_t uiFlags;      // +0x58 guess
+    uint32_t uiFlags2;      // +0x58 guess
 };
 
 class TESRace : public TESForm, public TESFullName, public TESDescription, public TESSpellList,
@@ -921,7 +921,7 @@ float CombatAIFormulas::CalcRangedGunBurstFireTime(Actor* apActor, Actor* apTarg
         fMaxDistance * fMaxDistance, fCombatRangedGunBurstFireTimeDistanceMult.uValue.f,
         -fCombatRangedGunBurstFireTimeDistanceMult.uValue.f);
 
-    const bool bCanBeCrippled = ((apActor->pRace->Data.uiFlags >> 19) & 1) != 0;  // name is a guess
+    const bool bCanBeCrippled = ((apActor->pRace->Data.uiFlags2 >> 19) & 1) != 0;  // name is a guess
     if (bCanBeCrippled)
     {
         unsigned int uicrippledAttackCount = CombatFormulas::GetNumCrippledAttackConditions(*apActor);
@@ -944,8 +944,8 @@ namespace ns_CombatAIFormulas_CalcRangedGunSuppressionBurstFireTime {
 class TESRace {
 public:
   char raceComponents[0x1d8];
-  unsigned flags;
-  bool HasFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
+  unsigned Data_uiFlags2;
+  bool HasFlag(unsigned bit) const { return ((Data_uiFlags2 >> bit) & 1) != 0; }
 };
 
 class TESObjectREFR {};
@@ -960,15 +960,15 @@ class TESAmmo;
 class BGSProjectile {
 public:
   char formData[0xc0];
-  unsigned flags;
-  bool IsContinuous() const { return ((flags >> 12) & 1) != 0; }
+  unsigned Data_iFlags;
+  bool IsContinuous() const { return ((Data_iFlags >> 12) & 1) != 0; }
 };
 
 class TESObjectWEAP {
 public:
   struct RangedData {
-    char projectileSettings[8];
-    float chargeTime;
+    char pOverrideProjectile[8];
+    float fFireSeconds;
   };
   struct InstanceData {
     char audioAndImpact[0x68];
@@ -990,7 +990,7 @@ public:
     float result = TESObjectWEAP_fDefaultFireSeconds;
     RangedData *ranged = GetRangedData(data);
     if (ranged)
-      result = ranged->chargeTime;
+      result = ranged->fFireSeconds;
     return result;
   }
   char formComponents[0x198];
@@ -998,17 +998,17 @@ public:
 };
 template <class T> class BGSObjectInstanceT {
 public:
-  T *object;
-  typename T::InstanceData *data;
+  T *pObject;
+  typename T::InstanceData *spInstanceData;
   float ChargeTime() const {
-    T *weapon = object;
-    return weapon->ChargeTime(data);
+    T *weapon = pObject;
+    return weapon->ChargeTime(spInstanceData);
   }
   float Range() const {
-    return data ? data->fMinRange : object->WeaponData.fMinRange;
+    return spInstanceData ? spInstanceData->fMinRange : pObject->WeaponData.fMinRange;
   }
   bool HasFlag(unsigned bit) const {
-    return data ? data->HasFlag(bit) : object->WeaponData.HasFlag(bit);
+    return spInstanceData ? spInstanceData->HasFlag(bit) : pObject->WeaponData.HasFlag(bit);
   }
 };
 typedef BGSObjectInstanceT<TESObjectWEAP> Weapon;
@@ -1064,9 +1064,9 @@ float CombatAIFormulas::CalcRangedGunSuppressionBurstFireTime(
     Actor *apActor, Actor *apTarget, const Weapon &arWeapon) {
   float frecoil = CombatAIFormulas_CalcRangedGunRecoil(apActor, arWeapon);
   const TESAmmo *ammo =
-      arWeapon.data ? arWeapon.data->pAmmo : arWeapon.object->WeaponData.pAmmo;
+      arWeapon.spInstanceData ? arWeapon.spInstanceData->pAmmo : arWeapon.pObject->WeaponData.pAmmo;
   BGSProjectile *projectile =
-      TESObjectWEAP_GetProjectile(arWeapon.object, ammo, arWeapon.data);
+      TESObjectWEAP_GetProjectile(arWeapon.pObject, ammo, arWeapon.spInstanceData);
   float time;
   if (frecoil > 0.0f && (!projectile || !projectile->IsContinuous()))
     time = CombatAIFormulas_Interpolate_4(frecoil, fCombatRangedGunAutomaticRecoilMin.uValue.f,
@@ -1159,11 +1159,11 @@ class TESRace : public TESForm {
     uint64_t : 64; uint64_t : 64; uint64_t : 64; uint64_t : 64;
     uint64_t : 64; uint64_t : 64; uint64_t : 64;
 public:
-    unsigned int raceFlags;
+    unsigned int Data_uiFlags2;
 
     bool UsesCrippledAttackCooldown() const  // src: reasoned from the cooldown calculation
     {
-        return ((raceFlags >> 19) & 1u) != 0;
+        return ((Data_uiFlags2 >> 19) & 1u) != 0;
     }
 };
 
@@ -1415,15 +1415,15 @@ extern SettingT<GameSettingCollection> fAimModelRecoilMaxDegSingleCrippledLimbMu
 class BGSAimModel {
 public:
     uint8_t pad000[0x40];
-    float fRecoilMaxDegPerShot;   // +0x40
+    float AimModelData_fAimModelRecoilMaxDegPerShot;   // +0x40
     uint8_t pad044[4];
-    float fRecoilHipMult;         // +0x48
+    float AimModelData_fAimModelRecoilHipMult;         // +0x48
 };
 
 class TESRace {
 public:
     uint8_t pad000[0x1D8];
-    uint32_t uiFlags;   // +0x1D8
+    uint32_t Data_uiFlags2;   // +0x1D8
 };
 
 class Actor {
@@ -1463,10 +1463,10 @@ public:
 template <class T>
 class BGSObjectInstanceT {
 public:
-    BGSAimModel* GetAimModel() const { return pInstanceData ? pInstanceData->pAimModel : pObject->WeaponData.pAimModel; }
-    bool IsAutomatic() const { return pInstanceData ? pInstanceData->IsAutomatic() : pObject->WeaponData.IsAutomatic(); }
+    BGSAimModel* GetAimModel() const { return spInstanceData ? spInstanceData->pAimModel : pObject->WeaponData.pAimModel; }
+    bool IsAutomatic() const { return spInstanceData ? spInstanceData->IsAutomatic() : pObject->WeaponData.IsAutomatic(); }
     T* pObject;                            // +0x00
-    typename T::InstanceData* pInstanceData;   // +0x08
+    typename T::InstanceData* spInstanceData;   // +0x08
 };
 
 class CombatAIFormulas {
@@ -1482,7 +1482,7 @@ float CombatAIFormulas::CalcRangedGunRecoil(Actor* apActor, const BGSObjectInsta
         return 0.0f;
 
     float crippledMult;
-    if ((uint8_t)(apActor->pRace->uiFlags >> 19) & 1) {
+    if ((uint8_t)(apActor->pRace->Data_uiFlags2 >> 19) & 1) {
         const uint32_t crippled = CombatFormulas::GetNumCrippledAttackConditions(*apActor);
         if (crippled > 1)
             crippledMult = fAimModelRecoilMaxDegMultipleCrippledLimbMult.uValue.f;
@@ -1493,13 +1493,13 @@ float CombatAIFormulas::CalcRangedGunRecoil(Actor* apActor, const BGSObjectInsta
     } else {
         crippledMult = 1.0f;
     }
-    const float frecoilMaxDeg = crippledMult * paimModel->fRecoilMaxDegPerShot;
+    const float frecoilMaxDeg = crippledMult * paimModel->AimModelData_fAimModelRecoilMaxDegPerShot;
 
-    const float stanceMult = apActor->IsSighted() ? 1.0f : paimModel->fRecoilHipMult;
+    const float stanceMult = apActor->IsSighted() ? 1.0f : paimModel->AimModelData_fAimModelRecoilHipMult;
 
     float rate = 1.0f;
     if (arWeapon.IsAutomatic())
-        rate = arWeapon.pObject->GetShotsPerSecond(arWeapon.pInstanceData);
+        rate = arWeapon.pObject->GetShotsPerSecond(arWeapon.spInstanceData);
 
     return stanceMult * frecoilMaxDeg * rate;
 }
@@ -1531,7 +1531,7 @@ struct MinimumCaptures
 
 struct MinimumVisitor
 {
-    MinimumCaptures* captures;
+    MinimumCaptures* arFunctor;
 };
 
 
@@ -1541,7 +1541,7 @@ class Actor
 {
 public:
     char pad000[0x300];
-    AIProcess* manager;              // 0x300
+    AIProcess* pCurrentProcess;              // 0x300
 };
 
 // The smallest value the visitor finds among the manager's type-0x2B entries (FLT_MAX when none).
@@ -1549,7 +1549,7 @@ float CombatAIFormulas_CalcTimeUntilReload_CombatAIFormulas_Ranged(Actor* apActo
 {
     float ftime = FLT_MAX;
     MinimumCaptures captures = { &apActor, &ftime };
-    void* manager = apActor->manager;
+    void* manager = apActor->pCurrentProcess;
     MinimumVisitor visitor = { &captures };
     AIProcess_ForEachEquippedItem_lambda_4a42bf54(manager, 0x2B, &visitor);
     return ftime;
@@ -1562,8 +1562,8 @@ extern const float TESObjectWEAP_fDefaultFireSeconds;
 class TESObjectWEAP {
 public:
   struct RangedData {
-    char projectileData[8];
-    float chargeTime;
+    char pOverrideProjectile[8];
+    float fFireSeconds;
   };
   struct InstanceData {
     char equipment[0x98];
@@ -1583,9 +1583,9 @@ public:
   float ChargeTime(const InstanceData *data) const {
     float result = TESObjectWEAP_fDefaultFireSeconds;
     if (data && data->pRangedData)
-      return data->pRangedData->chargeTime;
+      return data->pRangedData->fFireSeconds;
     if (WeaponData.pRangedData)
-      return WeaponData.pRangedData->chargeTime;
+      return WeaponData.pRangedData->fFireSeconds;
     return result;
   }
 };
@@ -1760,11 +1760,11 @@ int CombatAIFormulas_Ranged_lambda_a298c9eb_operator_call(Target** slot)
 
 // @f4 0x141240a90  game/ai/combat/CombatAIFormulas_Ranged.cpp:266
 namespace ns_ShouldUseBurstFire {
-struct Target
+struct BGSProjectile
 {
     char pad000[0xc0];
-    uint32_t flags;             // 0xc0
-    bool IsFlagSet() const { return (flags >> 12) & 1; }
+    uint32_t Data_iFlags;             // 0xc0
+    bool IsFlagSet() const { return (Data_iFlags >> 12) & 1; }
 };
 
 struct Source
@@ -1779,18 +1779,18 @@ struct Provider
     void* value;                // 0x68
 };
 
-struct Holder
+struct BGSObjectInstanceT_TESObjectWEAP
 {
-    void* GetValue() const { Provider* p = provider; if (p) return p->value; return source->defaultValue; }
-    Source* source;       // 0x00
-    Provider* provider;   // 0x08
+    void* GetValue() const { Provider* p = spInstanceData; if (p) return p->value; return pObject->defaultValue; }
+    Source* pObject;       // 0x00
+    Provider* spInstanceData;   // 0x08
 };
 
-Target* TESObjectWEAP_GetProjectile(Source* source, void* value, Provider* provider);
+BGSProjectile* TESObjectWEAP_GetProjectile(Source* source, void* value, Provider* provider);
 
-bool ShouldUseBurstFire(Holder* arWeapon, float afRecoil)
+bool ShouldUseBurstFire(BGSObjectInstanceT_TESObjectWEAP* arWeapon, float afRecoil)
 {
-    Target* pprojectile = TESObjectWEAP_GetProjectile(arWeapon->source, arWeapon->GetValue(), arWeapon->provider);
+    BGSProjectile* pprojectile = TESObjectWEAP_GetProjectile(arWeapon->pObject, arWeapon->GetValue(), arWeapon->spInstanceData);
     if (afRecoil > 0.0f && (!pprojectile || !pprojectile->IsFlagSet()))
         return true;
     return false;
@@ -1858,7 +1858,7 @@ namespace ns_CombatAIFormulas_Ranged_lambda_3f71f6ae_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1870,11 +1870,11 @@ bool CombatAIFormulas_Ranged_lambda_3f71f6ae_operator_call(void* context, Entry*
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1958,23 +1958,23 @@ namespace ns_CombatAIFormulas_Ranged_lambda_0ace15a6_operator_call {
 struct TESForm
 {
     char unk00[0x1a];
-    uint8_t formType;   // 1a
+    uint8_t cFormType;   // 1a
 };
 
-struct FormEntry
+struct EquippedItem
 {
-    TESForm* form;          // 00
+    TESForm* Item_pObject;          // 00
     char unk08[0x18 - 0x08];
-    uint32_t value;         // 18
+    uint32_t EquipIndex;         // 18
 };
 
 struct Evaluator;
-float CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(Evaluator* evaluator, FormEntry* entry, uint32_t value);
+float CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(Evaluator* evaluator, EquippedItem* entry, uint32_t value);
 
 struct MinimumState
 {
-    Evaluator** evaluator;
-    float* minimum;
+    Evaluator** apActor;
+    float* ftime;
 };
 
 enum ForEachResult
@@ -1985,21 +1985,21 @@ enum ForEachResult
 
 struct FormTypeMinimumFunctor
 {
-    const uint8_t* formType;
-    MinimumState** state;
+    const uint8_t* aeFormType;
+    MinimumState** arFunctor;
 
-    ForEachResult operator()(FormEntry& entry);
+    ForEachResult operator()(EquippedItem& entry);
 };
 
-ForEachResult FormTypeMinimumFunctor::operator()(FormEntry& entry)
+ForEachResult FormTypeMinimumFunctor::operator()(EquippedItem& entry)
 {
-    if (entry.form->formType == *formType) {
-        MinimumState* s = *state;
-        float value = CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(*s->evaluator, &entry, entry.value);
-        float current = *s->minimum;
+    if (entry.Item_pObject->cFormType == *aeFormType) {
+        MinimumState* s = *arFunctor;
+        float value = CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(*s->apActor, &entry, entry.EquipIndex);
+        float current = *s->ftime;
         if (current >= value)
             current = value;
-        *s->minimum = current;
+        *s->ftime = current;
     }
     return kContinue;
 }

@@ -59,9 +59,9 @@ public:
         void Load(const void* data, int size);
 
         uint8_t unk00[0x10];
-        hkArray<hkResource*> m_resources;   // 10
+        hkArray<hkResource*> m_loadedData;   // 10
         uint64_t unk20;
-        hkRootLevelContainer* m_root;       // 28
+        hkRootLevelContainer* pContainer;       // 28
     };
 };
 
@@ -72,8 +72,8 @@ void BShkbHkxDB::hkxDBData::Load(const void* apPackfileData, int aiDataSize)
     if (presource) {
         hkRootLevelContainer* pcontents = presource->getContents<hkRootLevelContainer>();
         if (pcontents) {
-            m_resources.pushBack(presource);
-            m_root = pcontents;
+            m_loadedData.pushBack(presource);
+            pContainer = pcontents;
         }
     }
 }

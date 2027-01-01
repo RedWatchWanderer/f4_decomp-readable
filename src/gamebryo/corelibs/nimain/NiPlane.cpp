@@ -18,7 +18,7 @@ struct Point
     float x;          // 0x00
     float y;          // 0x04
     float z;          // 0x08
-    volatile int w;   // 0x0c
+    volatile int m_fConstant;   // 0x0c
 
     Point* init();
 };
@@ -28,13 +28,13 @@ Point* Point::init()
     x = NiPoint3_ZERO;
     y = NiPoint3_ZERO_y;
     z = NiPoint3_ZERO_z;
-    w = 0;
+    m_fConstant = 0;
     return this;
 }
 
 // @f4 0x141baaca0  gamebryo/corelibs/nimain/NiPlane.cpp:27
-struct Plane { Vector3 normal; float constant; Plane(const Vector3& kNormal,float fConstant); };
-Plane::Plane(const Vector3& kNormal,float fConstant):normal(kNormal),constant(fConstant) {}
+struct Plane { Vector3 m_kNormal; float m_fConstant; Plane(const Vector3& kNormal,float fConstant); };
+Plane::Plane(const Vector3& kNormal,float fConstant):m_kNormal(kNormal),m_fConstant(fConstant) {}
 
 // @f4 0x141baacc0  gamebryo/corelibs/nimain/NiPlane.cpp:33
 struct Vec4

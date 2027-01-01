@@ -221,11 +221,11 @@ class TESObjectCELL : public TESForm {
 public:
     int GetDataX() const;
     int GetDataY() const;
-    TESWorldSpace* GetWorldSpace() const { return (cellFlags & 1) ? nullptr : worldSpace; }
+    TESWorldSpace* GetWorldSpace() const { return (sCellFlags & 1) ? nullptr : worldSpace; }
 
 private:
     uint8_t cellComponents[0x20];
-    uint16_t cellFlags;
+    uint16_t sCellFlags;
     uint8_t cellData[0x86];
     TESWorldSpace* worldSpace;
 };
@@ -240,28 +240,28 @@ private:
     enum { kBlockCount = 4, kBlockWidth = 17, kVertexCount = kBlockWidth * kBlockWidth, kTextureCount = 12 };
 
     struct LoadedLandData {
-        uint8_t state[0x20];
-        float vertexHeights[kBlockCount][kVertexCount];
-        uint8_t textureWeights[kBlockCount][kVertexCount][kTextureCount];
+        uint8_t ppMesh[0x20];
+        float pfHeights[kBlockCount][kVertexCount];
+        uint8_t pPercentArrays[kBlockCount][kVertexCount][kTextureCount];
         uint8_t geometryData[0x63e0 - 0x4860];
-        TESLandTexture* textures[kBlockCount][kTextureCount];
-        int gridX;
-        int gridY;
-        float baseHeight;
+        TESLandTexture* pQuadTextureArray[kBlockCount][kTextureCount];
+        int iCellX;
+        int iCellY;
+        float fBaseHeight;
     };
 
     TESLandTexture* GetTexture(uint8_t block, uint16_t layer) const
     {
-        if (block >= kBlockCount || layer >= kTextureCount || !loadedData)
+        if (block >= kBlockCount || layer >= kTextureCount || !pLoadedData)
             return nullptr;
-        return loadedData->textures[block][layer];
+        return pLoadedData->pQuadTextureArray[block][layer];
     }
 
     void GetVertex(unsigned int block, int vertex, NiPoint3& point) const
     {
-        if (!loadedData) {
+        if (!pLoadedData) {
             float height = real_c5000000;
-            TESWorldSpace* world = parentCell ? parentCell->GetWorldSpace() : nullptr;
+            TESWorldSpace* world = pParentCell ? pParentCell->GetWorldSpace() : nullptr;
             if (world)
                 height = world->GetDefaultLandHeight();
             point.x = 0.0f;
@@ -270,23 +270,23 @@ private:
         } else {
             point.x = static_cast<float>((vertex % kBlockWidth) * 128) + pXOffsetBLOCK[block];
             point.y = static_cast<float>((vertex / kBlockWidth) * 128) + pYOffsetBLOCK[block];
-            point.z = loadedData->vertexHeights[block][vertex];
-            point.z += loadedData->baseHeight;
+            point.z = pLoadedData->pfHeights[block][vertex];
+            point.z += pLoadedData->fBaseHeight;
         }
     }
 
     float GetTexturePercent(uint8_t block, uint16_t vertex, uint16_t layer)
     {
         float weight = 0.0f;
-        if (block < kBlockCount && vertex < kVertexCount && layer < kTextureCount && loadedData)
-            weight = loadedData->textureWeights[block][vertex][layer] * (1.0f / 255.0f);
+        if (block < kBlockCount && vertex < kVertexCount && layer < kTextureCount && pLoadedData)
+            weight = pLoadedData->pPercentArrays[block][vertex][layer] * (1.0f / 255.0f);
         return weight;
     }
 
     uint8_t landState[0x10];
-    TESObjectCELL* parentCell;
-    uint8_t cellState[8];
-    LoadedLandData* loadedData;
+    TESObjectCELL* pParentCell;
+    uint8_t spQueuedTextures[8];
+    LoadedLandData* pLoadedData;
 };
 
 static_assert(sizeof(BSFile) == 0x1b0, "BSFile layout");
@@ -306,7 +306,7 @@ void TESObjectLAND::OutputToFile(const char* apLabel)
     char pname[260];
     const int suffixEmpty = IsEmpty(apLabel);
     const int separatorEmpty = IsEmpty(apLabel);
-    TESObjectCELL* cell = parentCell;
+    TESObjectCELL* cell = pParentCell;
     const uint32_t landID = formID;
     const uint32_t cellID = cell->formID;
     FormatTextBuffer(pname, sizeof(pname), "Land_%08X_%08X_%d_%d%s%s.txt", cellID, landID,
@@ -475,7 +475,7 @@ protected:
 public:
   void *m_kName;
   NiTimeController* m_spControllers;
-  NiExtraDataContainer* m_pExtra;
+  NiExtraDataContainer* pExtra;
 };
 
 class NiProperty : public NiObjectNET {
@@ -506,8 +506,8 @@ class NiUpdateData {
 public:
   float fTime;
   NiCamera* pCamera;
-  unsigned int uiFlags, uiRenderObjects, uiFadeNodeDepth;
-  NiUpdateData() : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
+  unsigned int Flags, RenderObjects, FadeNodeDepth;
+  NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 
 class BSGeometry;
@@ -933,12 +933,12 @@ public:
 
 class NiNode : public NiAVObject {
 public:
-    NiAVObject* GetAt(uint16_t ausIndex) const { return ausIndex < usSize ? ppChildren[ausIndex] : 0; }
+    NiAVObject* GetAt(uint16_t ausIndex) const { return ausIndex < m_kChildren_m_usSize ? m_kChildren_m_pBase[ausIndex] : 0; }
 
     uint8_t pad10[0x118];
-    NiAVObject** ppChildren;
-    uint16_t usCapacity;
-    uint16_t usSize;
+    NiAVObject** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
 };
 
 class BSGeometry;
@@ -1005,13 +1005,13 @@ public:
     void SetRendererData(BSGraphics::TriShape* apShape);
 
     void SetShaderProperty(BSShaderProperty* apProperty) {
-        spShaderProperty = apProperty;
-        if (spShaderProperty && spShaderProperty->pOwner != this)
-            spShaderProperty->SetupGeometry(this);
+        m_spCollisionObject = apProperty;
+        if (m_spCollisionObject && m_spCollisionObject->pOwner != this)
+            m_spCollisionObject->SetupGeometry(this);
     }
 
     uint8_t pad00[0x100];
-    NiPointer<BSShaderProperty> spShaderProperty;
+    NiPointer<BSShaderProperty> m_spCollisionObject;
     uint8_t pad108[0x30];
     NiPointer<NiProperty> spAlphaProperty;
     uint8_t pad140[0x8];
@@ -1109,7 +1109,7 @@ public:
 };
 
 struct OBJ_LAND {
-    uint32_t uiFlags;
+    uint32_t iFlags;
 };
 
 namespace BSPreCulledObjects {
@@ -1130,14 +1130,14 @@ extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pin
 class TESObjectLAND : public TESForm, public TESChildCell {
 public:
     struct LoadedLandData {
-        NiAVObject* pMesh[4];
+        NiAVObject* ppMesh[4];
         uint8_t pad20[0x6370];
-        BSGeometry* pGeometry[4];
-        NiPointer<BSMultiBoundNode> spMultiBound;
+        BSGeometry* spGeom[4];
+        NiPointer<BSMultiBoundNode> spBorder;
     };
 
     void Detach3D();
-    bool GetParentCellFlag() const { return (Data.uiFlags >> 10) & 1; }
+    bool GetParentCellFlag() const { return (Data.iFlags >> 10) & 1; }
 
     OBJ_LAND Data;
     uint32_t pad2c;
@@ -1155,30 +1155,30 @@ void TESObjectLAND::Detach3D()
         uint32_t cullingID = GetParentCellFlag() ? pParentCell->formID : formID;
         BSPreCulledObjects::UpdateIDto3DMap(cullingID, 0);
         BSPreCulledObjects::RemoveVisibilityCallBackForID(cullingID);
-        if (pLoadedData->pMesh[0]) {
+        if (pLoadedData->ppMesh[0]) {
             NiNode* p3D = pParentCell->Get3D();
             NiAVObject* pobj = p3D ? p3D->GetAt(2) : 0;
             BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->UnregisterDynamicObject(pobj);
             BSPreCulledObjects::RemoveVisibilityCallBackForObj(pobj);
         }
         for (int i = 0; i < 4; ++i) {
-            if (pLoadedData->pMesh[i])
-                pLoadedData->pMesh[i]->SetAppCulled(false);
-            pLoadedData->pMesh[i] = 0;
-            if (pLoadedData->pGeometry[i] && pLoadedData->pGeometry[i]->pRendererData) {
-                pLoadedData->pGeometry[i]->spAlphaProperty = 0;
-                BSGraphics_gRenderer.DecRef(pLoadedData->pGeometry[i]->pRendererData);
-                pLoadedData->pGeometry[i]->SetRendererData(0);
-                if (pLoadedData->pGeometry[i]->spShaderProperty) {
-                    pLoadedData->pGeometry[i]->spShaderProperty->SetupGeometry(0);
-                    pLoadedData->pGeometry[i]->SetShaderProperty(0);
+            if (pLoadedData->ppMesh[i])
+                pLoadedData->ppMesh[i]->SetAppCulled(false);
+            pLoadedData->ppMesh[i] = 0;
+            if (pLoadedData->spGeom[i] && pLoadedData->spGeom[i]->pRendererData) {
+                pLoadedData->spGeom[i]->spAlphaProperty = 0;
+                BSGraphics_gRenderer.DecRef(pLoadedData->spGeom[i]->pRendererData);
+                pLoadedData->spGeom[i]->SetRendererData(0);
+                if (pLoadedData->spGeom[i]->m_spCollisionObject) {
+                    pLoadedData->spGeom[i]->m_spCollisionObject->SetupGeometry(0);
+                    pLoadedData->spGeom[i]->SetShaderProperty(0);
                 }
             }
         }
-        if (pLoadedData->spMultiBound) {
-            if (pLoadedData->spMultiBound->pBlock)
-                pLoadedData->spMultiBound->pBlock->DetachChild(pLoadedData->spMultiBound);
-            pLoadedData->spMultiBound = 0;
+        if (pLoadedData->spBorder) {
+            if (pLoadedData->spBorder->pBlock)
+                pLoadedData->spBorder->pBlock->DetachChild(pLoadedData->spBorder);
+            pLoadedData->spBorder = 0;
         }
     }
 }
@@ -1403,7 +1403,7 @@ public:
     virtual void UpdateWorldData(int arg);
 };
 
-class LandMesh : public BSGeometry
+class BSTriShape : public BSGeometry
 {
 public:
     char pad_0008[0x58];
@@ -1416,7 +1416,7 @@ class LoadedLandData
 {
 public:
     uint8_t pad0[0x6390];
-    LandMesh* pMeshes[4];
+    BSTriShape* spGeom[4];
 };
 
 class TESObjectLAND
@@ -1445,13 +1445,13 @@ void TESObjectLAND::MakeLandTriStrips(unsigned char aiBlock)
         TESObjectLAND_GetWorldOffsetForBlock(this, &blockcenter, aiBlock);
         float x = blockcenter.x;
         float y = blockcenter.y;
-        LandMesh* pMesh = pLoadedData->pMeshes[aiBlock];
+        BSTriShape* pMesh = pLoadedData->spGeom[aiBlock];
         pMesh->x = x;
         float z = blockcenter.z;
         pMesh->y = y;
         pMesh->z = z;
-        pLoadedData->pMeshes[aiBlock]->UpdateWorldData(0);
-        pLoadedData->pMeshes[aiBlock]->UpdateWorldData(0);
+        pLoadedData->spGeom[aiBlock]->UpdateWorldData(0);
+        pLoadedData->spGeom[aiBlock]->UpdateWorldData(0);
     }
 }
 }   // namespace ns_TESObjectLAND_MakeLandTriStrips
@@ -1473,7 +1473,7 @@ struct TLSAutoTag {
 
 struct LoadedLandData {
     uint8_t unk0[0x6570];
-    LoadedLandData* next;
+    LoadedLandData* pNext;
 };
 
 extern "C" {
@@ -1497,7 +1497,7 @@ LoadedLandData* __fastcall LoadedLandData_Request() {
         ++uiCurrentOutstanding;
         if (head) {
             res = head;
-            LoadedLandData* next = head->next;
+            LoadedLandData* next = head->pNext;
             --uiCurrentCacheSize;
             pLoadedLandDataFreeHead = next;
         }

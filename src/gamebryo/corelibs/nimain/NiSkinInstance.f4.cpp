@@ -81,9 +81,9 @@ NiObject* NiSkinInstance::CreateObject()
 // src: PC_PDB_2019 (anonymous namespace) FindFlattenedBoneReferenceFromWorldPointer
 struct FindFlattenedBoneReferenceFromWorldPointer
 {
-    const NiTransform* pkWorldTrans;
-    NiAVObject* pkSkipNode;
-    BSFlattenedBoneRef* pkOutBoneRef;
+    const NiTransform* pWorldTransform;
+    NiAVObject* pFromChild;
+    BSFlattenedBoneRef* rOutBoneRef;
 };
 
 // BSVisit::TraverseScenegraphAVObjects<(anonymous namespace)::FindFlattenedBoneReferenceFromWorldPointer>

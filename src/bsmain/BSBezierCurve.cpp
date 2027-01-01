@@ -37,16 +37,16 @@ struct ArrayPairMember
 
 struct BSBezierCurve
 {
-    ArrayPairMember first;
-    ArrayPairMember second;
+    ArrayPairMember PointsA;
+    ArrayPairMember SamplesA;
 
     BSBezierCurve* BSBezierCurve_ctor();
 };
 
 BSBezierCurve* BSBezierCurve::BSBezierCurve_ctor()
 {
-    first.Init();
-    second.Init();
+    PointsA.Init();
+    SamplesA.Init();
     return this;
 }
 }   // namespace ns_BSBezierCurve_ctor
@@ -138,18 +138,18 @@ NiPoint3 BSBezierCurve::GetPosition(float afTime) const
 
 // @f4 0x141cf7e00  bsmain/BSBezierCurve.cpp:251
 namespace ns_BSBezierCurve_GetTangentAtDistance {
-struct Object2
+struct BSBezierCurve_Sample
 {
     float x;
     float y;
     float z;
-    float time;
+    float fApproximateDistance;
 };
 
 struct BSBezierCurve
 {
     uint8_t unk00[0x18];
-    Object2* SamplesA_pBuffer;
+    BSBezierCurve_Sample* SamplesA_pBuffer;
     uint8_t unk20[0x8];
     uint32_t SamplesA_iSize;
 };
@@ -160,7 +160,7 @@ void BSBezierCurve_GetTangentAtDistance(const BSBezierCurve* object, float afDis
     uint32_t count = object->SamplesA_iSize;
     float limit = 0.0f;
     if (count != 0)
-        limit = object->SamplesA_pBuffer[count - 1].time;
+        limit = object->SamplesA_pBuffer[count - 1].fApproximateDistance;
 
     if (afDistance > limit)
         afDistance = limit;
@@ -171,10 +171,10 @@ void BSBezierCurve_GetTangentAtDistance(const BSBezierCurve* object, float afDis
     if (count <= 1)
         return;
 
-    Object2* point = &object->SamplesA_pBuffer[1];
+    BSBezierCurve_Sample* point = &object->SamplesA_pBuffer[1];
     while (index < count)
     {
-        if (afDistance > point->time)
+        if (afDistance > point->fApproximateDistance)
         {
             ++index;
             ++point;
@@ -303,7 +303,7 @@ struct NiPoint3 {
 };
 
 // One key sample of a spline: its position and its approximate distance.  src: PDB 1.10.155
-struct BSBezierCurveSample {
+struct BSBezierCurve_Sample {
     NiPoint3 Position;
     float fApproximateDistance;
 };
@@ -312,7 +312,7 @@ struct BSBezierCurveSample {
 // Fills the given range of the array with default samples.
 void BSTArray_ConstructDefaultItems_BSBezierCurve(BSTArrayHeapAllocator* pArray, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BSBezierCurveSample* ploc = (BSBezierCurveSample*)pArray->data + aiStartIndex;
+    BSBezierCurve_Sample* ploc = (BSBezierCurve_Sample*)pArray->data + aiStartIndex;
 
     if (aiCount != 0) {
         for (uint64_t i = aiCount; i != 0; --i) {

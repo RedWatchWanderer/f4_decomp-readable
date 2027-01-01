@@ -101,7 +101,7 @@ public:
 
     void* hkbEvaluateExpressionModifierInternalState_scalar_deleting_dtor(unsigned int auiFlags);
 
-    hkArray<Element_10, hkContainerHeapAllocator> m_array10;
+    hkArray<Element_10, hkContainerHeapAllocator> m_internalExpressionsData;
 };
 
 // The compiler-generated vector deleting destructor, written out under the placeholder name.

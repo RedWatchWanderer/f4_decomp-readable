@@ -237,7 +237,7 @@ public:
 class BGSTerrainManager {
 public:
     void* unk000;
-    TESWorldSpace* pWorldSpace;
+    TESWorldSpace* pWorld;
 };
 
 class BGSTerrainNode {
@@ -257,7 +257,7 @@ namespace BGSBtrDB {
 // src: PC_PDB_2019 0x1407b8e10
 BSResource::ErrorCode BGSBtrDB::Request(BGSBtrDB::ChunkHandle& arResult, BGSTerrainNode* apNode, int aiLevel, short asCellX, short asCellY) {
     char name[0x104];
-    BGSTerrainUtils::BuildMeshFileName(name, 0x104, apNode->pManager->pWorldSpace->GetFormEditorID(), asCellX, asCellY, aiLevel);
+    BGSTerrainUtils::BuildMeshFileName(name, 0x104, apNode->pManager->pWorld->GetFormEditorID(), asCellX, asCellY, aiLevel);
     BSResource::EntryDB<BGSBtrDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
     BSResource::ErrorCode err;
     (err = pDB->Request(name + 5, BSResource::ID(name + 5), arResult, false, 0, BGSBtrDB::DBTraits::ArgsType(apNode, aiLevel, asCellX, asCellY))) == BSResource::ERR_PENDING ? BSResource_IEntryDB_QRequestQueuedCB_instance() : (void)0;
@@ -316,7 +316,7 @@ public:
 
     BSFixedString m_kName;
     NiTimeController* m_spControllers;
-    NiExtraDataContainer* m_pkExtra;
+    NiExtraDataContainer* pExtra;
 };
 
 
@@ -355,10 +355,10 @@ public:
 
 class BSMultiBoundNode : public NiNode {
 public:
-    void SetCullingMode(uint32_t auiMode) { uiCullingMode = auiMode; }
+    void SetCullingMode(uint32_t auiMode) { CullingMode = auiMode; }
 
     BSMultiBound* spMultiBound;
-    uint32_t uiCullingMode;
+    uint32_t CullingMode;
 };
 
 class NiStream {
@@ -773,14 +773,14 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
     uint8_t pad00[0x18];
-    StreamRequest* pNextDead;
+    StreamRequest* pRight; // here a list link: next dead
     uint8_t pad20[0x10];
-    StreamRequest** ppSlot;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -824,13 +824,13 @@ extern void BSResource_Streamer_ScheduleRequest_BGSTerrainChunk(void* streamer, 
 namespace BSResource {
 
 struct Streamer {
-    StreamRequest* aTable[0x400];
+    StreamRequest* pTableA[0x400];
     uint8_t padTable[0x8000];
     uint8_t kQueue[0x9400];
-    LightLock kLock;
+    LightLock SchedProtect;
     uint8_t padLock[0x94];
-    StreamRequest* pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pTombstone;
+    uint32_t TableActive;
 
     bool ConsumeToSchedule(StreamRequest** appDeadHead);
 };
@@ -838,14 +838,14 @@ struct Streamer {
 // Drains pending stream requests from the lockless queue and schedules active entries.
 // src: PC_PDB_2019 0x1407bdd20
 bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
-    AutoLightLock guard(kLock);
+    AutoLightLock guard(SchedProtect);
     bool bScheduled = false;
 
     for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainChunk(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSTerrainChunk(kQueue)) {
         _mm_mfence();
         Entry* pEntry = preq->pEntry;
         if (pEntry) {
-            uint32_t state = pEntry->uiState & 0x70000000;
+            uint32_t state = pEntry->Ctrl & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
                 BSResource_Streamer_ScheduleRequest_BGSTerrainChunk(this, preq);
                 uint32_t idx = (uint32_t)(((uintptr_t)preq->pEntry >> 4) & 0x3ff);
@@ -855,22 +855,22 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
                     if (probes == 0) {
                         break;
                     }
-                    StreamRequest* cur = aTable[idx];
-                    if (!cur || cur == pSentinel) {
+                    StreamRequest* cur = pTableA[idx];
+                    if (!cur || cur == pTombstone) {
                         slot = idx;
                     }
                     idx = (idx * 5 + 1) & 0x3ff;
                     --probes;
                 } while (slot == 0x400);
                 bScheduled = true;
-                StreamRequest** ppSlot = &aTable[slot];
-                preq->ppSlot = ppSlot;
+                StreamRequest** ppSlot = &pTableA[slot];
+                preq->ppTableSlot = ppSlot;
                 *ppSlot = preq;
-                ++uiActiveCount;
+                ++TableActive;
                 continue;
             }
         }
-        preq->pNextDead = *appDeadHead;
+        preq->pRight = *appDeadHead;
         *appDeadHead = preq;
     }
 
@@ -910,8 +910,8 @@ class EntryDB {};
 template <class DBTraitsT, class EntryDBT>
 struct EntryDBTraits {
     struct CArgs {
-        BGSBtrDB::DBTraits::ArgsType userArgs;
-        BSFixedString name;
+        BGSBtrDB::DBTraits::ArgsType UserArgs;
+        BSFixedString NameText;
     };
 };
 
@@ -946,11 +946,11 @@ public:
 
 template <class EntryT, unsigned int N>
 struct EntryBucketQueue {
-    EntryQueue<EntryT> buckets[N];
+    EntryQueue<EntryT> Buckets[N];
     volatile uint32_t uiStep;
     __forceinline void Push(EntryT* pEntry) {
         uint32_t s = uiStep + (N - 1U);
-        buckets[static_cast<size_t>(s) & (N - 1U)].Push(pEntry);
+        Buckets[static_cast<size_t>(s) & (N - 1U)].Push(pEntry);
     }
 };
 
@@ -1010,8 +1010,8 @@ namespace BSResource {
 
     template <class D, class DB> struct EntryDBTraits {
         struct CArgs {
-            typename D::ArgsType kArgs;
-            BSFixedString strName;
+            typename D::ArgsType UserArgs;
+            BSFixedString NameText;
         };
     };
 
@@ -1104,7 +1104,7 @@ public:
     BSFixedString();
     ~BSFixedString();
     const char* QString() const;
-    void* data;
+    void* pData;
 };
 
 
@@ -1120,14 +1120,14 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : _p(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        if (_p) {
-            RefManager::Release(_p);
+        if (pPtr) {
+            RefManager::Release(pPtr);
         }
     }
-    T* operator->() const { return _p; }
-    T* _p;
+    T* operator->() const { return pPtr; }
+    T* pPtr;
 };
 
 namespace BSResource {
@@ -1256,8 +1256,8 @@ struct DBTraits {
         BGSTerrainNode* pNode;
         int32_t iCellX;
         int32_t iCellY;
-        void* hDiffuse;
-        void* hNormal;
+        void* Diffuse;
+        void* Normal;
     };
     static void Create(
         BSTSmartPointer<BSResource::Stream>& aspStream,
@@ -1274,7 +1274,7 @@ struct EntryDBBase : public EntryDBBaseUtil, public Traits::UDBTraits {
 
     __declspec(align(128)) uint64_t ECache[16];
     uint64_t EStreamer[9888];
-    EntryBucketQueue<EntryType, 128> LoadQueue;
+    EntryBucketQueue<EntryType, 128> ReleaseQueue;
 
 private:
     bool LoadEntryFromQueue(EntryType* apEntry, const typename Traits::CArgs& arArgs, bool abSkipIfBusy);
@@ -1293,7 +1293,7 @@ bool BSResource::EntryDBBase<
     bool bLoaded = false;
     LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
     if (eaction == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
-        LoadQueue.Push(apEntry);
+        ReleaseQueue.Push(apEntry);
     } else if (eaction == kLoad) {
         BSFixedString streamName;
         if (!pName && pcurr->DoGetName(streamName)) {
@@ -1301,7 +1301,7 @@ bool BSResource::EntryDBBase<
         }
         BGSBtrDB::DBTraits::Create(pcurr, pName, arArgs.UserArgs, apEntry->Data);
         if (PostLoadEntryFromQueueAction(apEntry) == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
-            LoadQueue.Push(apEntry);
+            ReleaseQueue.Push(apEntry);
         }
         bLoaded = true;
     }
@@ -1319,21 +1319,21 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint64_t pad08;
     StreamRequest* pLeft;
     StreamRequest* pRight;
     uint64_t pad20;
-    uintptr_t uParent;
-    StreamRequest** ppSlot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 
     inline StreamRequest* GetRight() { return pRight; }
-    inline StreamRequest* GetParent() { return (StreamRequest*)(uParent & ~uintptr_t(1)); }
+    inline StreamRequest* GetParent() { return (StreamRequest*)(ParentAndBlack & ~uintptr_t(1)); }
     inline bool HasLeft() { return pLeft != 0; }
     inline StreamRequest* GetLeft() { return pLeft; }
 };
@@ -1386,11 +1386,11 @@ namespace BSResource {
 
 struct Streamer {
     uint8_t pad00[0x13400];
-    LightLock kLock;
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopBestRequest(CArgs* apArgs);
 };
@@ -1404,11 +1404,11 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
     BSResource_Streamer_ConsumeToSchedule_BGSTerrainChunk(this, &pdead);
     do {
         {
-            AutoLightLock guard(kLock);
+            AutoLightLock guard(SchedProtect);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSTerrainChunk(this, &pdead);
             if (pReq) {
                 pResult = BSResource_Streamer_AcquireEntry_BGSTerrainChunk(this, pReq, arArgsResult);
-                if (pReq == pBestNode) {
+                if (pReq == pLowest) {
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
                     if (pReq->GetRight()) {
@@ -1427,14 +1427,14 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                             }
                         }
                     }
-                    pBestNode = next;
+                    pLowest = next;
                 }
                 BSTIntrusiveRBTree_Remove_BGSTerrainChunk(pReq);
-                StreamRequest** ppSlot = pReq->ppSlot;
-                *ppSlot = pSentinel;
+                StreamRequest** ppSlot = pReq->ppTableSlot;
+                *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppSlot = 0;
-                --uiActiveCount;
+                pReq->ppTableSlot = 0;
+                --TableActive;
                 pdead = pReq;
                 pReq->pRight = oldHead;
             }
@@ -1458,21 +1458,21 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint64_t pad08;
     StreamRequest* pLeft;
     StreamRequest* pRight;
     uint64_t pad20;
-    uintptr_t uParent;
-    StreamRequest** ppSlot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 
     inline StreamRequest* GetRight() { return pRight; }
-    inline StreamRequest* GetParent() { return (StreamRequest*)(uParent & ~uintptr_t(1)); }
+    inline StreamRequest* GetParent() { return (StreamRequest*)(ParentAndBlack & ~uintptr_t(1)); }
     inline bool HasLeft() { return pLeft != 0; }
     inline StreamRequest* GetLeft() { return pLeft; }
 };
@@ -1525,11 +1525,11 @@ namespace BSResource {
 
 struct Streamer {
     uint8_t pad00[0x13400];
-    LightLock kLock;
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs);
 };
@@ -1543,11 +1543,11 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
     BSResource_Streamer_ConsumeToSchedule_BGSTerrainChunk(this, &pdead);
     do {
         {
-            AutoLightLock guard(kLock);
+            AutoLightLock guard(SchedProtect);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSTerrainChunk(this, &pdead);
-            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= aPriority) {
+            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
                 pentry = BSResource_Streamer_AcquireEntry_BGSTerrainChunk(this, pReq, arArgsResult);
-                if (pReq == pBestNode) {
+                if (pReq == pLowest) {
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
                     if (pReq->GetRight()) {
@@ -1566,14 +1566,14 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                             }
                         }
                     }
-                    pBestNode = next;
+                    pLowest = next;
                 }
                 BSTIntrusiveRBTree_Remove_BGSTerrainChunk(pReq);
-                StreamRequest** ppSlot = pReq->ppSlot;
-                *ppSlot = pSentinel;
+                StreamRequest** ppSlot = pReq->ppTableSlot;
+                *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppSlot = 0;
-                --uiActiveCount;
+                pReq->ppTableSlot = 0;
+                --TableActive;
                 pdead = pReq;
                 pReq->pRight = oldHead;
             }
@@ -1623,9 +1623,9 @@ template <class HandleT, uint32_t M>
 struct StreamerTraits {
     struct StreamRequest {
         uint8_t unk00[0x18];
-        StreamRequest* pNext;
+        StreamRequest* pRight; // here a list link: next
         uint8_t unk20[0x18];
-        HandleT hEntry;
+        HandleT pEntry;
     };
 };
 typedef Entry<BGSTerrainChunk*, EntryDBTraits<BGSBtrDB::DBTraits, EntryDB<BGSBtrDB::DBTraits> >::CArgs> TargetEntry;
@@ -1677,8 +1677,8 @@ public:
 
     __forceinline void ReleaseRequestImpl(ReqT* apReq) {
         BSResource::TargetHandle hTmp;
-        hTmp.pEntry = apReq->hEntry.pEntry;
-        apReq->hEntry.pEntry = 0;
+        hTmp.pEntry = apReq->pEntry.pEntry;
+        apReq->pEntry.pEntry = 0;
         uint32_t uiIdx = static_cast<uint32_t>(apReq - aRequests);
         aArgs[uiIdx].~RequestArgs();
         kFreeQueue.Add(apReq);
@@ -1696,7 +1696,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 512>::ReleaseRequestList(
     typedef BSResource::StreamerTraits<BSResource::TargetHandle, 512>::StreamRequest ReqT;
     ReqT* pCur = apHead;
     while (pCur) {
-        ReqT* pNext = pCur->pNext;
+        ReqT* pNext = pCur->pRight;
         ReleaseRequestImpl(pCur);
         pCur = pNext;
     }

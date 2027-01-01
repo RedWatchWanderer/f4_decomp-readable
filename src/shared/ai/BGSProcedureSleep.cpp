@@ -117,10 +117,10 @@ bool BGSProcedureSleep_lambda_3917b636_operator_call(lambda_3917b636* key, layou
 namespace ns_BGSProcedureSleep_lambda_4b841932_operator_call {
 // A record whose top flag bits give its kind.
 struct Record {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 
@@ -134,10 +134,10 @@ bool BGSProcedureSleep_lambda_4b841932_operator_call(void* unused, Record** aHan
 {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -191,13 +191,13 @@ void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffe
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
-class LocalBSFixedString
+class BSFixedString
 {
 public:
-    LocalBSFixedString() { BSFixedString_ctor(this); }
-    ~LocalBSFixedString() { BSFixedString_dtor(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
+    ~BSFixedString() { BSFixedString_dtor(this); }
 
-    const char* m_pData;
+    const char* pData;
 };
 
 class IProcedureTreeExecState
@@ -221,7 +221,7 @@ struct LocalIBSTCreator
 
 struct FactoryEntry
 {
-    LocalBSFixedString key;
+    BSFixedString key;
     LocalIBSTCreator* value;
     FactoryEntry* next;
 };
@@ -229,9 +229,9 @@ struct FactoryEntry
 class LocalBSTFactoryManager
 {
 public:
-    const FactoryEntry* FindEntry(const LocalBSFixedString& arKey, unsigned int& uiHash) const
+    const FactoryEntry* FindEntry(const BSFixedString& arKey, unsigned int& uiHash) const
     {
-        BSCRC32_GenerateCRC_uint64(uiHash, (unsigned __int64)arKey.m_pData, 0);
+        BSCRC32_GenerateCRC_uint64(uiHash, (unsigned __int64)arKey.pData, 0);
         const FactoryEntry* pEntry = 0;
         if (m_pTable)
         {
@@ -242,7 +242,7 @@ public:
                 {
                     do
                     {
-                        if (pEntry->key.m_pData == arKey.m_pData)
+                        if (pEntry->key.pData == arKey.pData)
                             return pEntry;
                         pEntry = pEntry->next;
                     }
@@ -270,7 +270,7 @@ public:
 // BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<IProcedureTreeExecState>,256,BSTSingletonImplicit>>::QInstance
 LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState() throw();
 
-extern LocalBSFixedString BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
+extern BSFixedString BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
 
 struct BGSProcedureSit { void* pad[7]; IProcedureTreeExecState* BGSProcedureSit_CreateExecState(); };
 IProcedureTreeExecState* BGSProcedureSit::BGSProcedureSit_CreateExecState()
@@ -344,7 +344,7 @@ public:
 class BGSProcessContext {
 public:
     TESPackage* package;
-    IProcedureTreeExecState* execState;
+    IProcedureTreeExecState* rExecState;
 };
 
 void* PackageDataArray_GetAt(void* parameters, unsigned int index, void* packageData);
@@ -374,7 +374,7 @@ public:
 // src: PC_PDB_2019 0x1406ff200
 void BGSProcedureSit::InitExecState(BGSProcessContext& arContext) const
 {
-    BGSProcedureSitSleepExecState& state = static_cast<BGSProcedureSitSleepExecState&>(*arContext.execState);
+    BGSProcedureSitSleepExecState& state = static_cast<BGSProcedureSitSleepExecState&>(*arContext.rExecState);
     if (!state.target) {
         state.target = GetParam<IAITarget>(arContext, 0);
         state.sleep = false;
@@ -538,7 +538,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -589,7 +589,7 @@ void RegisterProcedureSitFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -647,13 +647,13 @@ void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffe
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
-class LocalBSFixedString
+class BSFixedString
 {
 public:
-    LocalBSFixedString() { BSFixedString_ctor(this); }
-    ~LocalBSFixedString() { BSFixedString_dtor(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
+    ~BSFixedString() { BSFixedString_dtor(this); }
 
-    const char* m_pData;
+    const char* pData;
 };
 
 class IProcedureTreeExecState
@@ -677,7 +677,7 @@ struct LocalIBSTCreator
 
 struct FactoryEntry
 {
-    LocalBSFixedString key;
+    BSFixedString key;
     LocalIBSTCreator* value;
     FactoryEntry* next;
 };
@@ -685,9 +685,9 @@ struct FactoryEntry
 class LocalBSTFactoryManager
 {
 public:
-    const FactoryEntry* FindEntry(const LocalBSFixedString& arKey, unsigned int& uiHash) const
+    const FactoryEntry* FindEntry(const BSFixedString& arKey, unsigned int& uiHash) const
     {
-        BSCRC32_GenerateCRC_uint64(uiHash, (unsigned __int64)arKey.m_pData, 0);
+        BSCRC32_GenerateCRC_uint64(uiHash, (unsigned __int64)arKey.pData, 0);
         const FactoryEntry* pEntry = 0;
         if (m_pTable)
         {
@@ -698,7 +698,7 @@ public:
                 {
                     do
                     {
-                        if (pEntry->key.m_pData == arKey.m_pData)
+                        if (pEntry->key.pData == arKey.pData)
                             return pEntry;
                         pEntry = pEntry->next;
                     }
@@ -726,7 +726,7 @@ public:
 // BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<IProcedureTreeExecState>,256,BSTSingletonImplicit>>::QInstance
 LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState() throw();
 
-extern LocalBSFixedString BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
+extern BSFixedString BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
 
 struct BGSProcedureSleep { void* pad[7]; IProcedureTreeExecState* BGSProcedureSleep_CreateExecState(); };
 IProcedureTreeExecState* BGSProcedureSleep::BGSProcedureSleep_CreateExecState()
@@ -943,7 +943,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -994,7 +994,7 @@ void RegisterProcedureSleepFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -1008,9 +1008,9 @@ void RegisterProcedureSleepFactory() // src: RTTI
 namespace ns_BGSProcedureSitSleepExecState_ctor {
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 // src: RTTI
-struct BGSProcedureSitSleepExecState { virtual ~BGSProcedureSitSleepExecState(); W<unsigned __int64> m8; W<unsigned __int64> m10; W<unsigned __int64> m18; W<unsigned char> m20; W<unsigned char> m21; BGSProcedureSitSleepExecState(); };
+struct BGSProcedureSitSleepExecState { virtual ~BGSProcedureSitSleepExecState(); W<unsigned __int64> pFurniture; W<unsigned __int64> pActivateExecState; W<unsigned __int64> spPathRequest; W<unsigned char> bSleep; W<unsigned char> bIgnoreReservations; BGSProcedureSitSleepExecState(); };
 // src: RTTI
-BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState() : m8(0), m10(0), m18(0), m20(1), m21(0) {}
+BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState() : pFurniture(0), pActivateExecState(0), spPathRequest(0), bSleep(1), bIgnoreReservations(0) {}
 }   // namespace ns_BGSProcedureSitSleepExecState_ctor
 
 // @f4 0x1406ffdd0  shared/ai/BGSProcedureSleep.cpp:1122
@@ -1024,11 +1024,11 @@ struct BSPathingRequest;
 struct BGSProcedureSitSleepExecState
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    BGSProcedureActivateExecState* m10; // +0x10
-    BSPathingRequest* m18; // +0x18
-    uint8_t m20;
-    uint8_t m20_hi; // +0x20
+    void* pFurniture; // +0x8
+    BGSProcedureActivateExecState* pActivateExecState; // +0x10
+    BSPathingRequest* spPathRequest; // +0x18
+    uint8_t bSleep;
+    uint8_t bIgnoreReservations; // +0x20
     void InitSit(IAITarget* apArg2);
 };
 
@@ -1061,11 +1061,11 @@ void* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 
 void BGSProcedureSitSleepExecState::InitSit(IAITarget* apFurniture)
 {
-    void* value6 = m10;
-    if (m10 != 0)
+    void* value6 = pActivateExecState;
+    if (pActivateExecState != 0)
     {
-        void* value = m10;
-        void* result = m10->QType(apFurniture);
+        void* value = pActivateExecState;
+        void* result = pActivateExecState->QType(apFurniture);
         void* result2 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
         Object3* result3 = (Object3*)(BSTFactoryManager_GetFactory_IProcedureTreeExecState(result2, result));
         if (result3 != 0)
@@ -1074,20 +1074,20 @@ void BGSProcedureSitSleepExecState::InitSit(IAITarget* apFurniture)
         }
         value6 = value;
     }
-    m8 = apFurniture;
-    (&m10)[0] = 0;
-    if (m18 != 0)
+    pFurniture = apFurniture;
+    (&pActivateExecState)[0] = 0;
+    if (spPathRequest != 0)
     {
-        BSPathingRequest* value7 = m18;
-        m18 = 0;
+        BSPathingRequest* value7 = spPathRequest;
+        spPathRequest = 0;
         if (_InterlockedDecrement((long*)&value7->uiRefCount) == 0)
         {
             value7->vf0(1);
-            m20 = 0x0; m20_hi = 0x0;
+            bSleep = 0x0; bIgnoreReservations = 0x0;
             return;
         }
     }
-    m20 = 0x0; m20_hi = 0x0;
+    bSleep = 0x0; bIgnoreReservations = 0x0;
 }
 }   // namespace ns_BGSProcedureSitSleepExecState_InitSit
 
@@ -1118,16 +1118,16 @@ public:
 };
 
 
-struct RefPointer
+struct BSTSmartPointer_BSPathingRequest
 {
-    RefCountedObject* object;
+    RefCountedObject* pPtr;
 
     void Reset()
     {
-        RefCountedObject* current = object;
+        RefCountedObject* current = pPtr;
         if (current)
         {
-            object = 0;
+            pPtr = 0;
             if (_InterlockedDecrement(&current->refCount) == 0)
                 delete current;
         }
@@ -1137,11 +1137,11 @@ struct RefPointer
 struct BGSProcedureSitSleepExecState
 {
     void* unk00;              // 00
-    void* owner;              // 08
-    BGSProcedureActivateExecState* object;      // 10
-    RefPointer reference;     // 18
-    bool unk20;               // 20
-    bool unk21;               // 21
+    void* pFurniture;              // 08
+    BGSProcedureActivateExecState* pActivateExecState;      // 10
+    BSTSmartPointer_BSPathingRequest spPathRequest;     // 18
+    bool bSleep;               // 20
+    bool bIgnoreReservations;               // 21
 
     void BGSProcedureSitSleepExecState_InitSleep(IAITarget* newOwner);
 };
@@ -1149,7 +1149,7 @@ struct BGSProcedureSitSleepExecState
 // Hands the held object back to its handler, then resets the slot for a new owner.
 void BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_InitSleep(IAITarget* apFurniture)
 {
-    BGSProcedureActivateExecState* current = object;
+    BGSProcedureActivateExecState* current = pActivateExecState;
     if (current)
     {
         const uint64_t& key = current->GetKey();
@@ -1157,11 +1157,11 @@ void BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_InitSleep(IAIT
         if (handler)
             handler->Destroy(current);
     }
-    owner = apFurniture;
-    object = 0;
-    reference.Reset();
-    unk20 = true;
-    unk21 = false;
+    pFurniture = apFurniture;
+    pActivateExecState = 0;
+    spPathRequest.Reset();
+    bSleep = true;
+    bIgnoreReservations = false;
 }
 }   // namespace ns_BGSProcedureSitSleepExecState_InitSleep
 
@@ -1174,14 +1174,14 @@ extern "C" void* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void* a, v
 
 struct BGSProcedureSitSleepExecState {
     uint8_t unk00[8];
-    void* unk08;
-    void* unk10;
+    void* pFurniture;
+    void* pActivateExecState;
 };
 
 extern "C" void BGSProcedureSitSleepExecState_SetExternalTarget(BGSProcedureSitSleepExecState* self, IAITarget* apFurniture)
 {
-    void* rdi = self->unk10;
-    self->unk08 = apFurniture;
+    void* rdi = self->pActivateExecState;
+    self->pFurniture = apFurniture;
     if (rdi != nullptr) {
         if (apFurniture != nullptr) {
             BGSProcedureActivateExecState_SetExternalTarget(rdi, apFurniture);
@@ -1193,7 +1193,7 @@ extern "C" void BGSProcedureSitSleepExecState_SetExternalTarget(BGSProcedureSitS
             void** vtbl2 = *reinterpret_cast<void***>(rax);
             reinterpret_cast<void(*)(void*, void*)>(vtbl2[2])(rax, rdi);
         }
-        self->unk10 = nullptr;
+        self->pActivateExecState = nullptr;
     }
 }
 }   // namespace ns_BGSProcedureSitSleepExecState_SetExternalTarget
@@ -1210,13 +1210,13 @@ public:
 template <class T>
 struct SmartPointer {
     SmartPointer& operator=(const SmartPointer& other) {
-        T* incoming = other.object;
-        T* old = object;
+        T* incoming = other.pPtr;
+        T* old = pPtr;
         if (incoming != old) {
             if (incoming) {
                 _InterlockedIncrement(&incoming->refCount);
             }
-            object = incoming;
+            pPtr = incoming;
             if (old && _InterlockedDecrement(&old->refCount) == 0) {
                 delete old;
             }
@@ -1224,7 +1224,7 @@ struct SmartPointer {
         return *this;
     }
 
-    T* object;
+    T* pPtr;
 };
 
 struct Listener;
@@ -1234,15 +1234,15 @@ struct BGSProcedureSitSleepExecState {
     void BGSProcedureSitSleepExecState_SetPathRequest(const SmartPointer<BSPathingRequest>* value);
 
     uint8_t unk00[0x10];
-    Listener* listener;
-    SmartPointer<BSPathingRequest> value;
+    Listener* pActivateExecState;
+    SmartPointer<BSPathingRequest> spPathRequest;
 };
 
 // Stores value and notifies the listener.
 void BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_SetPathRequest(const SmartPointer<BSPathingRequest>* arNewPath) {
-    value = *arNewPath;
-    if (listener) {
-        BGSProcedureActivateExecState_SetPathRequest(listener, arNewPath);
+    spPathRequest = *arNewPath;
+    if (pActivateExecState) {
+        BGSProcedureActivateExecState_SetPathRequest(pActivateExecState, arNewPath);
     }
 }
 }   // namespace ns_BGSProcedureSitSleepExecState_SetPathRequest
@@ -1284,7 +1284,7 @@ public:
     void BGSProcedureSitSleepExecState_dtor();
 
     unsigned char pad08[0x10];
-    ObjectRef furniture;
+    ObjectRef spPathRequest;
 };
 
 void BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_dtor()
@@ -1318,10 +1318,10 @@ struct Entry {
 // The manager whose current object is being dropped.  src: reasoned name
 struct BGSProcedureSitSleepExecState {
     char     pad00[0x08];
-    void*    field08;    // +0x08
-    BGSProcedureActivateExecState* current;   // +0x10
+    void*    pFurniture;    // +0x08
+    BGSProcedureActivateExecState* pActivateExecState;   // +0x10
     char     pad18[0x08];
-    uint8_t  field20;    // +0x20
+    uint8_t  bSleep;    // +0x20
 };
 
 void* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
@@ -1331,9 +1331,9 @@ Entry* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void* map, void* key
 // table.  src: reasoned name
 void BGSProcedureSitSleepExecState_RecycleChildren(BGSProcedureSitSleepExecState* self)
 {
-    BGSProcedureActivateExecState* owner = self->current;
-    self->field08 = NULL;
-    self->field20 = 1;
+    BGSProcedureActivateExecState* owner = self->pActivateExecState;
+    self->pFurniture = NULL;
+    self->bSleep = 1;
 
     if (owner) {
         void* key = owner->vtbl->getKey(owner);
@@ -1342,7 +1342,7 @@ void BGSProcedureSitSleepExecState_RecycleChildren(BGSProcedureSitSleepExecState
             entry->vtbl->finish(entry, owner);
     }
 
-    self->current = NULL;
+    self->pActivateExecState = NULL;
 }
 }   // namespace ns_BGSProcedureSitSleepExecState_RecycleChildren
 
@@ -1835,57 +1835,57 @@ public:
 };
 
 // One registry entry (24 bytes): its key, factory and chain link.
-struct D1050Entry {
-    const void* key;            // 00
-    D1050Factory* factory;      // 08
-    D1050Entry* next;           // 10
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const void* Key;            // 00
+    D1050Factory* Value;      // 08
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;           // 10
 };
 
 // The factory registry.
-struct D1050Registry {
+struct BSTFactoryManager {
     char unk0000[0x0C];          // 0000
-    uint32_t capacity;           // 000C
+    uint32_t Factories_uiSize;           // 000C
     char unk0010[0x08];          // 0010
-    D1050Entry* sentinel;        // 0018
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;        // 0018
     char unk0020[0x1800];        // 0020
-    D1050Entry* entries;         // 1820
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;         // 1820
 };
 
 extern void* BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes;   // the first registered type name (pooled text)
 extern void* BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes;   // the second registered type name (pooled text)
 
-D1050Registry* BSTSingletonImplicit_QInstance_IProcedure();                                        // the factory registry
+BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();                                        // the factory registry
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, const void* key, uint32_t seed);  // hashes a key
 
 // The registry entry filed under a key, or NULL.
-__forceinline D1050Entry* D1050Find(D1050Registry* registry, void* const& key)
+__forceinline BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* D1050Find(BSTFactoryManager* registry, void* const& key)
 {
-    D1050Entry* found = NULL;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = NULL;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-    D1050Entry* entries = registry->entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* entries = registry->Factories_pTable;
     if (entries) {
-        D1050Entry* entry = &entries[hash & (registry->capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* entry = &entries[hash & (registry->Factories_uiSize - 1)];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == key) {
+                if (entry->Key == key) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != registry->sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != registry->Factories_pTerminator);
         }
     }
     return found;
 }
 
 // Makes an object through the factory registered under a name, or returns NULL.
-__forceinline IProcedure* D1050Make(D1050Registry* registry, void* const& name)
+__forceinline IProcedure* D1050Make(BSTFactoryManager* registry, void* const& name)
 {
     IProcedure* object = NULL;
-    D1050Entry* entry = D1050Find(registry, name);
-    if (entry && entry->factory) {
-        object = entry->factory->Create();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* entry = D1050Find(registry, name);
+    if (entry && entry->Value) {
+        object = entry->Value->Create();
     }
     return object;
 }
@@ -2308,7 +2308,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -2368,7 +2368,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -2803,23 +2803,23 @@ extern "C" char MemoryManager_Instance_cbuffer;
 
 struct BSPathingRequest {
     void (__fastcall **vtable)(BSPathingRequest*, uint32_t);
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct BGSProcedureSitSleepExecState {
     void* vtable;
     uint64_t pFurniture;
     uint64_t pActivateExecState;
-    BSPathingRequest* ref18;
+    BSPathingRequest* spPathRequest;
 };
 
 extern "C" BGSProcedureSitSleepExecState* BGSProcedureSitSleepExecState_scalar_deleting_dtor(BGSProcedureSitSleepExecState* self, uint32_t flags)
 {
     self->vtable = &BGSProcedureSitSleepExecState_vftable;
     BGSProcedureSitSleepExecState_RecycleChildren(self);
-    BSPathingRequest* ref = self->ref18;
+    BSPathingRequest* ref = self->spPathRequest;
     if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
+        if (_InterlockedDecrement(&ref->uiRefCount) == 0) {
             ref->vtable[0](ref, 1);
         }
     }
@@ -3156,10 +3156,10 @@ void PathingRequestFlyLand::PathingRequestFlyLand_SetLandingRef(const uint32_t& 
 // @f4 0x140702030  shared/pathfinding/searches/PathingRequestFlyLand.h:136
 struct Obj {
     char m_pad[0x170];
-    int m_value;
+    int eLandingType;
 };
 
-void PathingRequestFlyLand_SetLandingType(Obj* self, int v) { self->m_value = v; }
+void PathingRequestFlyLand_SetLandingType(Obj* self, int v) { self->eLandingType = v; }
 
 // @f4 0x142a5f9a0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureSleep {

@@ -64,13 +64,13 @@ class BGSKeyword : public TESForm {
 };
 // The table stores two pointers and a link in each 24-byte entry.
 struct RuleEntry {
-    const BGSKeyword *key;
-    BGSAttractionRule *value;
-    RuleEntry *next;
+    const BGSKeyword *Key;
+    BGSAttractionRule *Value;
+    RuleEntry *pNext;
     void Set(const BGSKeyword *const &aKey, BGSAttractionRule *const &aValue, RuleEntry *apNext) {
-        key = aKey;
-        value = aValue;
-        next = apNext;
+        Key = aKey;
+        Value = aValue;
+        pNext = apNext;
     }
 };
 // SetAt reads the capacity and sentinel here. Load passes the entries separately.
@@ -98,34 +98,34 @@ bool BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_NoOpPreviousValueF
     bool result = false;
     if (apTable) {
         RuleEntry *slot = &apTable[(self->capacity - 1) & size_t(auiHashValue)];
-        if (!slot->next) {
+        if (!slot->pNext) {
             slot->Set(aKey, aValue, self->sentinel);
             --self->freeCount;
             result = true;
         } else {
             RuleEntry *current = slot;
             do {
-                if (current->key == aKey) {
-                    current->value = aValue;
+                if (current->Key == aKey) {
+                    current->Value = aValue;
                     result = true;
                     break;
                 }
-                current = current->next;
+                current = current->pNext;
             } while (current != self->sentinel);
             if (!result) {
                 RuleEntry *available = BSTScatterTableKernel_GetNewEntry_BGSAttractionRule(self, apTable);
                 if (available) {
                     unsigned hash;
-                    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(slot->key), 0);
+                    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(slot->Key), 0);
                     RuleEntry *head = &apTable[(self->capacity - 1) & size_t(hash)];
                     if (slot == head) {
-                        available->Set(aKey, aValue, slot->next);
-                        slot->next = available;
+                        available->Set(aKey, aValue, slot->pNext);
+                        slot->pNext = available;
                     } else {
-                        while (head->next != slot)
-                            head = head->next;
+                        while (head->pNext != slot)
+                            head = head->pNext;
                         memcpy_s(available, sizeof(RuleEntry), slot, sizeof(RuleEntry));
-                        head->next = available;
+                        head->pNext = available;
                         slot->Set(aKey, aValue, self->sentinel);
                     }
                     result = true;

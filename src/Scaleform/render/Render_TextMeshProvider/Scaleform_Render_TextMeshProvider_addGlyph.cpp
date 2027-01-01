@@ -58,7 +58,7 @@ struct TextFieldParam
 struct TextureGlyph
 {
     void*    vt;
-    unsigned refCount;
+    unsigned RefCount;
     void*    pImage;
 };
 

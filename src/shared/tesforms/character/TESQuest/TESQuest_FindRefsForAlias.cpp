@@ -353,13 +353,13 @@ public:
     static __int64 GetTimer();
 
     __int64 iStartTime;                 // 0x0
-    __int64 iInterval;                  // 0x8
+    __int64 iTargetTime;                  // 0x8
 };
 
 class PeriodicUpdateTimer : public BSPrecisionTimer
 {
 public:
-    bool QTimedOut() const { return GetTimer() - iStartTime > iInterval; }
+    bool QTimedOut() const { return GetTimer() - iStartTime > iTargetTime; }
 
     unsigned int uiUpdateCount;         // 0x10
     bool bStopped;                      // 0x14
@@ -671,8 +671,8 @@ public:
 struct UniqueNPCData
 {
     TESNPC* pNPC;                       // 0x0
-    unsigned int uiFormID;              // 0x8
-    BGSLocation* pEditorLocation;       // 0x10
+    unsigned int iRefID;              // 0x8
+    BGSLocation* pEditorLoc;       // 0x10
 };
 
 struct SPECIAL_REF_DATA
@@ -690,8 +690,8 @@ struct ConditionCheckParams
 
     TESObjectREFR* pActionRef;          // 0x0
     uint64_t Unk08[11];                 // 0x8
-    unsigned int uiUnk60;               // 0x60
-    bool bUnk64;                        // 0x64
+    unsigned int uiExtraFormCount;               // 0x60
+    bool bOutDispFailure;                        // 0x64
 };
 
 class TESConditionItem;
@@ -708,15 +708,15 @@ public:
 
 struct INSTANCE_FILTER
 {
-    INSTANCE_FILTER() : uiUnk00(0), bUnk04(false), bUnk05(false), bUnk06(false) {}
+    INSTANCE_FILTER() : uiLevelOverride(0), cTierStartLevel(false), cAltLevelsPerTier(false), bEpic(false) {}
     const INSTANCE_FILTER& operator=(const INSTANCE_FILTER& arFilter);
-    bool IsEmpty() const { return uiUnk00 == 0 && !bUnk04 && !bUnk05 && KeywordsA.QEmpty(); }
+    bool IsEmpty() const { return uiLevelOverride == 0 && !cTierStartLevel && !cAltLevelsPerTier && KeywordChanceA.QEmpty(); }
 
-    unsigned int uiUnk00;               // 0x0
-    bool bUnk04;                        // 0x4
-    bool bUnk05;                        // 0x5
-    bool bUnk06;                        // 0x6
-    BSScrapArray<BGSKeyword*> KeywordsA;   // 0x8
+    unsigned int uiLevelOverride;               // 0x0
+    bool cTierStartLevel;                        // 0x4
+    bool cAltLevelsPerTier;                        // 0x5
+    bool bEpic;                        // 0x6
+    BSScrapArray<BGSKeyword*> KeywordChanceA;   // 0x8
 };
 
 class ContainerItemExtra
@@ -732,7 +732,7 @@ struct CALCED_OBJECT
     TESBoundObject* pObject;            // 0x0
     const char* pOverrideName;          // 0x8
     uint64_t Unk10;                     // 0x10
-    ContainerItemExtra Extra;           // 0x18
+    ContainerItemExtra ItemExtra;           // 0x18
     INSTANCE_FILTER Filter;             // 0x30
 };
 
@@ -793,10 +793,10 @@ public:
         return eResult;
     }
     bool GetDeleted() const { return (iFormFlags & 0x20) != 0; }
-    ObjectRefHandle QWorldRef() const { return hWorldRef; }
+    ObjectRefHandle QWorldRef() const { return hWorldLocMarker; }
 
     unsigned char Data20[0x50];         // 0x20
-    ObjectRefHandle hWorldRef;          // 0x70
+    ObjectRefHandle hWorldLocMarker;          // 0x70
     unsigned char Data74[0x24];         // 0x74
     BSTArray<UniqueNPCData, BSTArrayHeapAllocator> UniqueNPCsA;   // 0x98
 };
@@ -887,11 +887,11 @@ public:
     bool QClosest() const { return (uiFlags & ALIAS_CLOSEST) != 0; }
     bool QActorsOnly() const { return (uiFlags & ALIAS_ACTORS_ONLY) != 0; }
 
-    const char* pName;                  // 0x8
-    TESQuest* pOwnerQuest;              // 0x10
+    const char* AliasName;                  // 0x8
+    TESQuest* pOwningQuest;              // 0x10
     unsigned int uiAliasID;             // 0x18
     unsigned int uiFlags;               // 0x1c
-    unsigned short usFillType;          // 0x20
+    unsigned short eFillType;          // 0x20
 };
 
 class BGSRefAlias : public BGSBaseAlias
@@ -927,33 +927,33 @@ public:
         struct { unsigned int uiEventIndex; unsigned int uiPad; unsigned int uiMember; } Event;
         struct { TESBoundObject* pObject; unsigned int uiAliasID : 31; unsigned int bInAlias : 1; } Created;
         struct { const TESQuest* pQuest; unsigned int uiAliasID; } External;
-        struct { TESNPC* pNPC; } UniqueActor;
+        struct { TESNPC* pNPC; } iData1;
         struct { unsigned int uiAliasID; uint64_t eNearType; } Near;
         uint64_t Data[3];
     };
 
     // Each of these reads one member of the fill data; an alias that is filled another way gives the default.
-    unsigned int QClosestAliasID() const { return usFillType == FILL_CONDITIONS ? FillData.Conditions.uiClosestAliasID : NO_ALIAS; }
+    unsigned int QClosestAliasID() const { return eFillType == FILL_CONDITIONS ? FillData.Conditions.uiClosestAliasID : NO_ALIAS; }
     const ObjectRefHandle& QForcedRef() const
     {
-        return usFillType == FILL_FORCED ? reinterpret_cast<const ObjectRefHandle&>(FillData.Forced.hRefBits) : BSUntypedPointerHandle_21_5_hNull;
+        return eFillType == FILL_FORCED ? reinterpret_cast<const ObjectRefHandle&>(FillData.Forced.hRefBits) : BSUntypedPointerHandle_21_5_hNull;
     }
-    unsigned int QLocationAliasID() const { return usFillType == FILL_LOCATION ? FillData.Location.uiLocAliasID : NO_ALIAS; }
+    unsigned int QLocationAliasID() const { return eFillType == FILL_LOCATION ? FillData.Location.uiLocAliasID : NO_ALIAS; }
     // The reference type a location fill looks for.
     // @f4-second-body 0x1405856c0
-    BGSLocationRefType* QForcedRefType() const { return usFillType == FILL_LOCATION ? FillData.Location.pRefType : 0; }
-    unsigned int QEventIndex() const { return usFillType == FILL_EVENT ? FillData.Event.uiEventIndex : NO_ALIAS; }
-    unsigned int QEventMember() const { return usFillType == FILL_EVENT ? FillData.Event.uiMember : NO_ALIAS; }
+    BGSLocationRefType* QForcedRefType() const { return eFillType == FILL_LOCATION ? FillData.Location.pRefType : 0; }
+    unsigned int QEventIndex() const { return eFillType == FILL_EVENT ? FillData.Event.uiEventIndex : NO_ALIAS; }
+    unsigned int QEventMember() const { return eFillType == FILL_EVENT ? FillData.Event.uiMember : NO_ALIAS; }
     // The object a created fill places.
     // @f4-second-body 0x140585660
-    TESBoundObject* QCreateObject() const { return usFillType == FILL_CREATED ? FillData.Created.pObject : 0; }
-    unsigned int QCreateAtAliasID() const { return usFillType == FILL_CREATED ? FillData.Created.uiAliasID : NO_ALIAS; }
-    unsigned int QExternalAliasID() const { return usFillType == FILL_EXTERNAL ? FillData.External.uiAliasID : NO_ALIAS; }
-    TESNPC* QUniqueActor() const { return usFillType == FILL_UNIQUE_ACTOR ? FillData.UniqueActor.pNPC : 0; }
-    unsigned int QNearAliasID() const { return usFillType == FILL_NEAR ? FillData.Near.uiAliasID : NO_ALIAS; }
+    TESBoundObject* QCreateObject() const { return eFillType == FILL_CREATED ? FillData.Created.pObject : 0; }
+    unsigned int QCreateAtAliasID() const { return eFillType == FILL_CREATED ? FillData.Created.uiAliasID : NO_ALIAS; }
+    unsigned int QExternalAliasID() const { return eFillType == FILL_EXTERNAL ? FillData.External.uiAliasID : NO_ALIAS; }
+    TESNPC* QUniqueActor() const { return eFillType == FILL_UNIQUE_ACTOR ? FillData.iData1.pNPC : 0; }
+    unsigned int QNearAliasID() const { return eFillType == FILL_NEAR ? FillData.Near.uiAliasID : NO_ALIAS; }
     // Q14: written as a choice with a default, like the accessors above
-    bool QNearLinkedChild() const { return usFillType == FILL_NEAR ? FillData.Near.eNearType == NEAR_LINKED_CHILD : false; }
-    bool QNearLinkedRef() const { return usFillType == FILL_NEAR ? FillData.Near.eNearType == NEAR_LINKED_REF : false; }
+    bool QNearLinkedChild() const { return eFillType == FILL_NEAR ? FillData.Near.eNearType == NEAR_LINKED_CHILD : false; }
+    bool QNearLinkedRef() const { return eFillType == FILL_NEAR ? FillData.Near.eNearType == NEAR_LINKED_REF : false; }
 
     TESCondition* QConditions() const { return pConditions; }
     bool QHasConditions() const { return pConditions && !pConditions->IsEmpty(); }
@@ -967,24 +967,24 @@ struct QUEST_DATA
     enum { QUEST_CACHE_CONDITIONS = 1 << 12 };
     bool QCacheConditions() const { return (usFlags & QUEST_CACHE_CONDITIONS) != 0; }
 
-    float fDelay;                       // 0x0
+    float fQuestDelayTime;                       // 0x0
     unsigned short usFlags;             // 0x4
     unsigned char ucPriority;           // 0x6
-    unsigned char ucType;               // 0x7
+    unsigned char ucQuestType;               // 0x7
 };
 
 // Looks for one reference among the aliased ones.
 struct FindAliasedRef
 {
-    FindAliasedRef(bool& arbFound, unsigned int auiFormID) : bFound(arbFound), uiFormID(auiFormID) {}
+    FindAliasedRef(bool& arbFound, unsigned int auiFormID) : bretval(arbFound), uiFormID(auiFormID) {}
     BSContainer::ForEachResult operator()(TESObjectREFR* apRef) const
     {
         if (apRef && apRef->iFormID == uiFormID)
-            bFound = true;
-        return bFound ? BSContainer::FOR_EACH_STOP : BSContainer::FOR_EACH_CONTINUE;
+            bretval = true;
+        return bretval ? BSContainer::FOR_EACH_STOP : BSContainer::FOR_EACH_CONTINUE;
     }
 
-    bool& bFound;                       // 0x0
+    bool& bretval;                       // 0x0
     unsigned int uiFormID;              // 0x8
 };
 
@@ -1071,7 +1071,7 @@ class CheckRefAgainstConditionsFunc : public TESObjectREFRDef::ILinkedReferenceF
 {
 public:
     CheckRefAgainstConditionsFunc()
-        : pGoodRefsA(0), pTimer(0), pConditions(0), pTimedOutRef(0), uiTimedOutRefID(0), bAllowDead(false), bAllowDisabled(false),
+        : pGoodRefsA(0), pTimer(0), pConditions(0), pTimeOutRef(0), uiTimeOutID(0), bAllowDead(false), bAllowDisabled(false),
           bAllowReserved(false), bAllowDestroyed(false), bContinued(false) {}
     virtual BSContainer::ForEachResult operator()(BGSKeyword* apKeyword, TESObjectREFR* apRef) const;
 
@@ -1084,8 +1084,8 @@ public:
         bAllowDisabled = abAllowDisabled;
         bAllowReserved = abAllowReserved;
         bAllowDestroyed = abAllowDestroyed;
-        uiTimedOutRefID = 0;
-        pTimedOutRef = 0;
+        uiTimeOutID = 0;
+        pTimeOutRef = 0;
         bContinued = false;
         ParamData.InitFromForm(apForm);
     }
@@ -1095,8 +1095,8 @@ public:
     ObjectRefHandleArray* pGoodRefsA;   // 0x70
     PeriodicUpdateTimer* pTimer;        // 0x78
     TESCondition* pConditions;          // 0x80
-    TESObjectREFR* pTimedOutRef;        // 0x88
-    unsigned int uiTimedOutRefID;       // 0x90
+    TESObjectREFR* pTimeOutRef;        // 0x88
+    unsigned int uiTimeOutID;       // 0x90
     bool bAllowDead;                    // 0x94
     bool bAllowDisabled;                // 0x95
     bool bAllowReserved;                // 0x96
@@ -1107,9 +1107,9 @@ public:
 // @f4-second-body 0x1405f5d90
 void CheckRefAgainstConditionsFunc::ReGetTimedOutRef(NiPointer<TESObjectREFR>& arspRef)
 {
-    TESForm* pform = TESForm_GetFormByNumericID(uiTimedOutRefID);
+    TESForm* pform = TESForm_GetFormByNumericID(uiTimeOutID);
     arspRef = pform ? pform->IsReference() : 0;
-    pTimedOutRef = arspRef;
+    pTimeOutRef = arspRef;
 }
 
 // Keeps the references of an event that an alias may take.
@@ -1147,10 +1147,10 @@ class FindUnloadedSpecialRefsForRefTypeVisitor
 {
 public:
     FindUnloadedSpecialRefsForRefTypeVisitor(SpecialRefArray& arGoodDataA, BGSRefAlias* apAlias)
-        : GoodDataA(arGoodDataA), pRefType(apAlias->QForcedRefType()), pAlias(apAlias), bAllowDead(apAlias->QAllowDead()),
+        : pGoodDataArray(arGoodDataA), pRefType(apAlias->QForcedRefType()), pAlias(apAlias), bAllowDead(apAlias->QAllowDead()),
           bAllowDisabled(apAlias->QAllowDisabled()), bAllowReserved(apAlias->QAllowReserved()), bAllowDestroyed(apAlias->QAllowDestroyed()) {}
 
-    SpecialRefArray& GoodDataA;         // 0x0
+    SpecialRefArray& pGoodDataArray;         // 0x0
     BGSLocationRefType* pRefType;       // 0x8
     BGSRefAlias* pAlias;                // 0x10
     bool bAllowDead;                    // 0x18
@@ -1162,24 +1162,24 @@ public:
 class FindUnloadedUniqueActorForAliasVisitor
 {
 public:
-    FindUnloadedUniqueActorForAliasVisitor(UNLOADED_NPC_DATA& arData, BGSRefAlias* apAlias) : Data(arData), pAlias(apAlias), bFound(false) {}
+    FindUnloadedUniqueActorForAliasVisitor(UNLOADED_NPC_DATA& arData, BGSRefAlias* apAlias) : pOutData(arData), pAlias(apAlias), bFound(false) {}
     // @f4-second-body 0x1405f0680
     BSContainer::ForEachResult operator()(const UniqueNPCData& arData)
     {
         if (arData.pNPC == pAlias->QUniqueActor())
         {
-            if ((pAlias->QAllowDead() || !tes->GetDeadCount(arData.pNPC)) && (pAlias->QAllowDisabled() || !BGSLocation::IsRefDisabled(arData.uiFormID))
-                && (pAlias->QAllowReserved() || !TESQuest::IsFormReserved(arData.uiFormID)))
+            if ((pAlias->QAllowDead() || !tes->GetDeadCount(arData.pNPC)) && (pAlias->QAllowDisabled() || !BGSLocation::IsRefDisabled(arData.iRefID))
+                && (pAlias->QAllowReserved() || !TESQuest::IsFormReserved(arData.iRefID)))
             {
-                Data.uiFormID = arData.uiFormID;
-                Data.pEditorLocation = arData.pEditorLocation;
+                pOutData.uiFormID = arData.iRefID;
+                pOutData.pEditorLocation = arData.pEditorLoc;
             }
             bFound = true;
         }
         return bFound ? BSContainer::FOR_EACH_STOP : BSContainer::FOR_EACH_CONTINUE;
     }
 
-    UNLOADED_NPC_DATA& Data;            // 0x0
+    UNLOADED_NPC_DATA& pOutData;            // 0x0
     BGSRefAlias* pAlias;                // 0x8
     bool bFound;                        // 0x10
 };
@@ -1213,10 +1213,10 @@ public:
     BSContainer::ForEachResult FindUnloadedUniqueNPCRefsForAliasVisitor_operator_call(const UniqueNPCData& arData);   // operator()
     BSContainer::ForEachResult operator()(const UniqueNPCData& arData) { return FindUnloadedUniqueNPCRefsForAliasVisitor_operator_call(arData); }
 
-    UnloadedNPCArray* pDataA;           // 0x0
+    UnloadedNPCArray* pGoodRefArray;           // 0x0
     BGSRefAlias* pAlias;                // 0x8
     const TESQuest* pQuest;             // 0x10
-    BGSLocation* pLocation;             // 0x18
+    BGSLocation* pThisLoc;             // 0x18
     NiPointer<TESObjectREFR> spTestRef; // 0x20
     ConditionCheckParams ParamData;     // 0x28
 };
@@ -1237,31 +1237,31 @@ struct FindRefConditionalStateData
 struct CheckUnloadedRefsFunctor
 {
     CheckUnloadedRefsFunctor(FindRefConditionalStateData& arState, BGSRefAlias* apAlias, const TESQuest* apQuest, PeriodicUpdateTimer* apTimer)
-        : State(arState), pAlias(apAlias), pQuest(apQuest), pTimer(apTimer) {}
+        : rStateData(arState), pAlias(apAlias), pQuest(apQuest), pTimer(apTimer) {}
     // @f4-second-body 0x1405f0450
     BSContainer::ForEachResult operator()(TESForm* apForm)
     {
         BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
         BGSLocation* plocation = static_cast<BGSLocation*>(apForm);
-        if (State.pTimedOutLocation)
+        if (rStateData.pTimedOutLocation)
         {
-            if (State.pTimedOutLocation == plocation)
-                State.pTimedOutLocation = 0;
+            if (rStateData.pTimedOutLocation == plocation)
+                rStateData.pTimedOutLocation = 0;
         }
         else if (!plocation->GetDeleted())
         {
-            FindUnloadedUniqueNPCRefsForAliasVisitor visitor(&State.GoodUnloadedDataA, pAlias, plocation, pQuest);
+            FindUnloadedUniqueNPCRefsForAliasVisitor visitor(&rStateData.GoodUnloadedDataA, pAlias, plocation, pQuest);
             plocation->ForEachUniqueNPC(visitor);
             if (pTimer && pTimer->QTimedOut())
             {
-                State.pTimedOutLocation = plocation;
+                rStateData.pTimedOutLocation = plocation;
                 eResult = BSContainer::FOR_EACH_STOP;
             }
         }
         return eResult;
     }
 
-    FindRefConditionalStateData& State;   // 0x0
+    FindRefConditionalStateData& rStateData;   // 0x0
     BGSRefAlias* pAlias;                // 0x8
     const TESQuest* pQuest;             // 0x10
     PeriodicUpdateTimer* pTimer;        // 0x18
@@ -1270,8 +1270,8 @@ struct CheckUnloadedRefsFunctor
 struct SharedConditionCache
 {
     TESCondition* pConditions;          // 0x0
-    ObjectRefHandleArray GoodRefsA;     // 0x8
-    UnloadedNPCArray GoodUnloadedDataA;   // 0x20
+    ObjectRefHandleArray ValidLoadedRefA;     // 0x8
+    UnloadedNPCArray ValidUnloadedRefA;   // 0x20
 };
 }
 
@@ -1291,7 +1291,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
     arbTimedOut = false;
     if (apAlias)
     {
-        switch (apAlias->usFillType)
+        switch (apAlias->eFillType)
         {
         case BGSRefAlias::FILL_FORCED:
             {
@@ -1617,8 +1617,8 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                     SharedConditionCache* pcache = FindCacheForConditions(apAlias->pConditions);
                     if (pcache)
                     {
-                        pcache->GoodRefsA.CopyTo(state.GoodRefsA);
-                        pcache->GoodUnloadedDataA.CopyTo(state.GoodUnloadedDataA);
+                        pcache->ValidLoadedRefA.CopyTo(state.GoodRefsA);
+                        pcache->ValidUnloadedRefA.CopyTo(state.GoodUnloadedDataA);
                         state.bCheckedAttached = true;
                         state.bCheckedLoaded = true;
                         state.bCheckedUnloaded = true;
@@ -1635,7 +1635,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                     TESObjectCELL* pfirstcell = 0;
                     TESWorldSpace* pfirstworld = 0;
                     unsigned int uistartkey = 0x7fff7fff;
-                    if (state.ConditionChecker.uiTimedOutRefID)
+                    if (state.ConditionChecker.uiTimeOutID)
                     {
                         NiPointer<TESObjectREFR> sptimeoutref;
                         state.ConditionChecker.ReGetTimedOutRef(sptimeoutref);
@@ -1677,7 +1677,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                         state.ConditionChecker.SetEvalData(apAlias->pConditions, this, apAlias->QAllowDead(), apAlias->QAllowDisabled(), apAlias->QAllowReserved(), apAlias->QAllowDestroyed());
                         continue;
                     }
-                    if (state.ConditionChecker.uiTimedOutRefID != 0)
+                    if (state.ConditionChecker.uiTimeOutID != 0)
                         break;
                     if (!state.bCheckedAttached)
                     {

@@ -14,11 +14,11 @@ class TBO_InstanceData
 public:
     virtual void DeleteThis(unsigned int auiFlags);   // slot 0: the deleting destructor
 
-    long iRefCount;   // 0x8
+    long uiRefCount;   // 0x8
 
     void DecRef()
     {
-        if (_InterlockedDecrement(&iRefCount) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             DeleteThis(1);
     }
 };
@@ -35,12 +35,12 @@ public:
     BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
     ~BGSObjectInstance()
     {
-        if (pInstanceData)
-            pInstanceData->DecRef();
+        if (spInstanceData)
+            spInstanceData->DecRef();
     }
 
     TESForm* pObject;                  // 0x0
-    TBO_InstanceData* pInstanceData;   // 0x8
+    TBO_InstanceData* spInstanceData;   // 0x8
 };
 
 class MagicItem
@@ -161,10 +161,10 @@ public:
 // The captures of the stack visitor that totals the item count.
 struct CountStacksFunctor
 {
-    BGSObjectInstance* pObjInstance;
-    float* pCost;
-    unsigned int* pCount;
-    CombatInventory* pInventory;
+    BGSObjectInstance* arItem;
+    float* fenchantmentCost;
+    unsigned int* uicount;
+    CombatInventory* __this;
 };
 
 void BGSInventoryItem_ForEachStack_lambda_50067714(BGSInventoryItem* apItem, CountStacksFunctor* apVisitor);   // BGSInventoryItem::ForEachStack<lambda>
@@ -206,7 +206,7 @@ struct AddStacksFunctor
 {
     BSContainer::ForEachResult CombatInventory_lambda_26edd084_operator_call(BGSInventoryItem::Stack& arStack) const;
 
-    bool* pbFound;
+    bool* bnullInstanceData;
     BGSInventoryItem* pItem;
     AddItemFunctor* pAddItem;
 };
@@ -215,12 +215,12 @@ struct AddStacksFunctor
 BSContainer::ForEachResult AddStacksFunctor::CombatInventory_lambda_26edd084_operator_call(BGSInventoryItem::Stack& arStack) const
 {
     TBO_InstanceData* pInstanceData = arStack.spExtra->GetInstanceData();
-    if (pInstanceData || !*pbFound)
+    if (pInstanceData || !*bnullInstanceData)
     {
         BGSObjectInstance objInstance(pItem->pObject, pInstanceData);
         (*pAddItem)(objInstance, *pItem);
     }
-    *pbFound = *pbFound || !pInstanceData;
+    *bnullInstanceData = *bnullInstanceData || !pInstanceData;
     return BSContainer::Continue;
 }
 }   // namespace ns_CombatInventory_lambda_26edd084_operator_call
@@ -232,11 +232,11 @@ class TBO_InstanceData
 public:
     virtual void DeleteThis(unsigned int auiFlags);   // slot 0: the deleting destructor; src: reasoned
 
-    long iRefCount;   // 0x8
+    long uiRefCount;   // 0x8
 
     void DecRef()
     {
-        if (_InterlockedDecrement(&iRefCount) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             DeleteThis(1);
     }
 };
@@ -253,12 +253,12 @@ public:
     BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
     ~BGSObjectInstance()
     {
-        if (pInstanceData)
-            pInstanceData->DecRef();
+        if (spInstanceData)
+            spInstanceData->DecRef();
     }
 
     TESForm* pObject;                  // 0x0
-    TBO_InstanceData* pInstanceData;   // 0x8
+    TBO_InstanceData* spInstanceData;   // 0x8
 };
 
 class MagicItem
@@ -390,10 +390,10 @@ class CombatInventory;
 // The stack visitor of CombatInventory::StoreItemData that totals the item count.
 struct lambda_50067714015d3baec1dc0fb693f381d2
 {
-    const BGSObjectInstance* pObjInstance;
-    float* pCost;
-    unsigned int* pCount;
-    CombatInventory* pThis;
+    const BGSObjectInstance* arItem;
+    float* fenchantmentCost;
+    unsigned int* uicount;
+    CombatInventory* __this;
 };
 
 BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_50067714(const BGSInventoryItem* apItem, lambda_50067714015d3baec1dc0fb693f381d2& arFunctor);
@@ -413,21 +413,21 @@ protected:
         float fCost = (pWeapon->cFormType == WEAP_ID && pWeapon->cWeaponType == 8) ? pWeapon->pEnchantment->GetCost(nullptr) : 0.0f;
         lambda_50067714015d3baec1dc0fb693f381d2 kCountStacks = { &arObjInstance, &fCost, &uiCount, this };
         BGSInventoryItem_ForEachStack_lambda_50067714(&arItem, kCountStacks);
-        kItemData.SetCount(arObjInstance, uiCount);
+        ItemDataMap.SetCount(arObjInstance, uiCount);
     }
 
 public:
     unsigned char unk000[0xe8];
-    CombatInventoryItemDataMap kItemData;   // 0xe8
+    CombatInventoryItemDataMap ItemDataMap;   // 0xe8
 };
 
 // The stack visitor that adds each stack of an item to the combat inventory.
 struct lambda_be1f6e86120b40297901aae7a89ec023
 {
-    bool* pbFound;
+    bool* bnullInstanceData;
     BGSInventoryItem* pItem;
-    ObjectInstanceSet_141045e10* pRemaining;
-    CombatInventory** ppInventory;
+    ObjectInstanceSet_141045e10* currentItemSet;
+    CombatInventory** __this;
 
     BSContainer::ForEachResult operator()(BGSInventoryItem::Stack& arStack) const;
 };
@@ -436,22 +436,22 @@ struct lambda_be1f6e86120b40297901aae7a89ec023
 BSContainer::ForEachResult lambda_be1f6e86120b40297901aae7a89ec023::operator()(BGSInventoryItem::Stack& arStack) const
 {
     TBO_InstanceData* pInstanceData = arStack.spExtra->GetInstanceData();
-    if (pInstanceData || !*pbFound)
+    if (pInstanceData || !*bnullInstanceData)
     {
         BGSObjectInstance objInstance(pItem->pObject, pInstanceData);
-        if (!pRemaining->kKernel.Remove(objInstance))
+        if (!currentItemSet->kKernel.Remove(objInstance))
         {
             BGSInventoryItem* pInvItem = pItem;
-            CombatInventory* pInventory = *ppInventory;
+            CombatInventory* pInventory = *__this;
             if ((pInvItem->pObject->cFormType != 0x30 || !pInvItem->IsQuestObject(0)) && pInventory->AddItem(objInstance))
                 pInventory->StoreItemData(objInstance, *pInvItem);
         }
         else
         {
-            (*ppInventory)->StoreItemData(objInstance, *pItem);
+            (*__this)->StoreItemData(objInstance, *pItem);
         }
     }
-    *pbFound = *pbFound || !pInstanceData;
+    *bnullInstanceData = *bnullInstanceData || !pInstanceData;
     return BSContainer::Continue;
 }
 }   // namespace ns_CombatInventory_lambda_be1f6e86_operator_call
@@ -463,11 +463,11 @@ class TBO_InstanceData
 public:
     virtual void DeleteThis(unsigned int auiFlags);   // slot 0: the deleting destructor
 
-    long iRefCount;   // 0x8
+    long uiRefCount;   // 0x8
 
     void DecRef()
     {
-        if (_InterlockedDecrement(&iRefCount) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             DeleteThis(1);
     }
 };
@@ -484,12 +484,12 @@ public:
     BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
     ~BGSObjectInstance()
     {
-        if (pInstanceData)
-            pInstanceData->DecRef();
+        if (spInstanceData)
+            spInstanceData->DecRef();
     }
 
     TESForm* pObject;                  // 0x0
-    TBO_InstanceData* pInstanceData;   // 0x8
+    TBO_InstanceData* spInstanceData;   // 0x8
 };
 
 class MagicItem
@@ -610,10 +610,10 @@ public:
 // The captures of the stack visitor that totals the item count.
 struct CountStacksFunctor
 {
-    BGSObjectInstance* pObjInstance;
-    float* pCost;
-    unsigned int* pCount;
-    CombatInventory* pInventory;
+    BGSObjectInstance* arItem;
+    float* fenchantmentCost;
+    unsigned int* uicount;
+    CombatInventory* __this;
 };
 
 void BGSInventoryItem_ForEachStack_lambda_50067714(BGSInventoryItem* apItem, CountStacksFunctor* apVisitor);   // BGSInventoryItem::ForEachStack<lambda>
@@ -687,11 +687,11 @@ class TBO_InstanceData
 public:
     virtual void DeleteThis(unsigned int auiFlags);   // slot 0: the deleting destructor
 
-    long iRefCount;   // 0x8
+    long uiRefCount;   // 0x8
 
     void DecRef()
     {
-        if (_InterlockedDecrement(&iRefCount) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             DeleteThis(1);
     }
 };
@@ -708,12 +708,12 @@ public:
     BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
     ~BGSObjectInstance()
     {
-        if (pInstanceData)
-            pInstanceData->DecRef();
+        if (spInstanceData)
+            spInstanceData->DecRef();
     }
 
     TESForm* pObject;                  // 0x0
-    TBO_InstanceData* pInstanceData;   // 0x8
+    TBO_InstanceData* spInstanceData;   // 0x8
 };
 
 class MagicItem
@@ -838,10 +838,10 @@ public:
 // The captures of the stack visitor that totals the item count.
 struct CountStacksFunctor
 {
-    BGSObjectInstance* pObjInstance;
-    float* pCost;
-    unsigned int* pCount;
-    CombatInventory* pInventory;
+    BGSObjectInstance* arItem;
+    float* fenchantmentCost;
+    unsigned int* uicount;
+    CombatInventory* __this;
 };
 
 void BGSInventoryItem_ForEachStack_lambda_50067714(BGSInventoryItem* apItem, CountStacksFunctor* apVisitor);   // BGSInventoryItem::ForEachStack<lambda>

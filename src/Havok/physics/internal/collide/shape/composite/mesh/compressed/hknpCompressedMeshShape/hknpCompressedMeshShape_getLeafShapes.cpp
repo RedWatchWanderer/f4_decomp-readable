@@ -45,8 +45,8 @@ public:
     inline int get(int index) const { return (m_words[index >> 5] >> (index & 0x1f)) & 1; }
 
     hkUint32* m_words;
-    int m_wordsSize;
-    int m_wordsCapacityAndFlags;
+    int m_storage_m_words_m_size;
+    int m_storage_m_words_m_capacityAndFlags;
     int m_numBits;
 };
 

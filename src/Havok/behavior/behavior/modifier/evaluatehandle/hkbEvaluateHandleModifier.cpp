@@ -29,8 +29,8 @@ struct hkbEvaluateHandleModifier
     unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
     hkbHandle* m_handle; // +0x58
-    __m128 m60; // +0x60
-    __m128 m70; // +0x70
+    __m128 m_handlePositionOut; // +0x60
+    __m128 m_handleRotationOut; // +0x70
     unsigned char m_isValidOut; // +0x80
     uint8_t pad81[0x3];
     int m_extrapolationTimeStep; // +0x84
@@ -56,8 +56,8 @@ void* hkbEvaluateHandleModifier_ctor(hkbEvaluateHandleModifier* apArg1)
     apArg1->m_enable = 1;
     apArg1->m0 = hkbEvaluateHandleModifier_vftable;
     (&apArg1->m_handle)[0] = 0;
-    apArg1->m60 = g_vectorfConstants_2_m128_f32_0;
-    (&apArg1->m70)[0] = g_vectorfConstants_32_m128_f32_0;
+    apArg1->m_handlePositionOut = g_vectorfConstants_2_m128_f32_0;
+    (&apArg1->m_handleRotationOut)[0] = g_vectorfConstants_32_m128_f32_0;
     apArg1->m_isValidOut = 0;
     (&apArg1->m_extrapolationTimeStep)[0] = 0;
     apArg1->m_handleChangeSpeed = 0x3f800000;
@@ -102,7 +102,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 class hkbNode : public hkbBindable {

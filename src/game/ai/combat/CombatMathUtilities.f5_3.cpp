@@ -96,10 +96,10 @@ inline NiPoint3 CalculateSupport(const Cone &cone, const NiPoint3 &dir) {
 class Sphere : public Shape {
 public:
   NiPoint3 Center;
-  float Radius;
+  float fRadius;
   NiPoint3 Support(NiPoint3 direction) const {
     direction.normalize();
-    return Center + direction * Radius;
+    return Center + direction * fRadius;
   }
 };
 } // namespace CombatMathUtilities

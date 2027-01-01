@@ -14,25 +14,25 @@ struct hknpManifold
     float m_minimumDistance;                        // 0x04
     hkUint64 m_unk08;                               // 0x08
     hkVector4f m_normal;                            // 0x10
-    hkVector4f m_unk20;                             // 0x20
+    hkVector4f m_weldNormal;                             // 0x20
     float m_distances[4];                           // 0x30
     hkVector4f m_positions[4];                      // 0x40
-    hkVector4f m_unk80;                             // 0x80
+    hkVector4f m_gskPosition;                             // 0x80
     hkUint8 m_manifoldType;                         // 0x90
     hkUint8 m_useIncreasedIterations;               // 0x91
     bool m_isNewManifold;                           // 0x92
     hkUint8 m_unk93;                                // 0x93
-    hkUint32 m_unk94;                               // 0x94
-    hkUint64 m_unk98;                               // 0x98
+    hkUint32 m_numVerticesOfQuad;                               // 0x94
+    hkUint64 m_materialB;                               // 0x98
     hkUint32 m_shapeKeyA;                           // 0xa0
     hkUint32 m_shapeKeyB;                           // 0xa4
     hknpManifoldCollisionCache* m_collisionCache;   // 0xa8
-    hknpManifoldCollisionCache* m_manifoldCache;    // 0xb0
+    hknpManifoldCollisionCache* m_collisionCacheInMainMemory;    // 0xb0
     hkUint64 m_unkB8;                               // 0xb8
-    hkVector4f m_unkC0;                             // 0xc0
-    hkVector4f m_unkD0;                             // 0xd0
-    hkVector4f m_massChangerA;                      // 0xe0
-    hkVector4f m_massChangerB;                      // 0xf0
+    hkVector4f m_comAOffset;                             // 0xc0
+    hkVector4f m_comBOffset;                             // 0xd0
+    hkVector4f m_invInertiaAndMassFactorA;                      // 0xe0
+    hkVector4f m_invInertiaAndMassFactorB;                      // 0xf0
 };
 
 class hknpModifierManager;

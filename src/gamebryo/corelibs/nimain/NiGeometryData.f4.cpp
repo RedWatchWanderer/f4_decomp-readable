@@ -192,7 +192,7 @@ class BSReadWriteLock
 public:
     BSReadWriteLock();
 };
-template<class T> class NiPointer { T* m_pointer; public: NiPointer(T* pointer=0) : m_pointer(pointer) {} operator T*() const {return m_pointer;} T* operator->() const {return m_pointer;} };
+template<class T> class NiPointer { T* m_pObject; public: NiPointer(T* pointer=0) : m_pObject(pointer) {} operator T*() const {return m_pObject;} T* operator->() const {return m_pObject;} };
 class NiPoint2;
 class NiGeometryData : public NiObject
 {

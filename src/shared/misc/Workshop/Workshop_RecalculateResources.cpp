@@ -10,14 +10,14 @@
 class ActorValueInfo {
 public:
     uint8_t unk00[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 struct ActorValueSingleton {
     uint8_t unk000[0x358];
-    ActorValueInfo* pInfo358;
-    ActorValueInfo* pInfo360;
-    ActorValueInfo* pInfo368;
+    ActorValueInfo* pRESOURCE_FOOD;
+    ActorValueInfo* pRESOURCE_WATER;
+    ActorValueInfo* pRESOURCE_SAFETY;
 };
 
 struct DefaultObjects {
@@ -27,9 +27,9 @@ struct DefaultObjects {
 
 struct DataCandidate {
     uint8_t unk000[0x16c];
-    uint32_t flags;
-    uint32_t formType;
-    bool TestFlag(unsigned int bit) const { return ((flags >> bit) & 1) != 0; }
+    uint32_t uFlags;
+    uint32_t eAVType;
+    bool TestFlag(unsigned int bit) const { return ((uFlags >> bit) & 1) != 0; }
 };
 
 struct DataIter {
@@ -115,23 +115,23 @@ struct ReadLocker {
 };
 
 struct SearchLambda {
-    TESObjectREFR* pRef;
+    TESObjectREFR* arWorkshop;
 };
 
 struct VisitorLambda {
-    TESObjectREFR* pRef;
+    TESObjectREFR* rWorkshop;
 };
 
 struct InventoryLambda {
-    ActorValueInfo*& pFirstInfo;
-    uint32_t& uiFirst;
-    ActorValueInfo*& pSecondInfo;
-    uint32_t& uiSecond;
+    ActorValueInfo*& pfoodKeyword;
+    uint32_t& storedFood;
+    ActorValueInfo*& pwaterKeyword;
+    uint32_t& storedWater;
 };
 
 struct ContainerLambda {
-    void* pScratch;
-    InventoryLambda* pInner;
+    void* ritem;
+    InventoryLambda* arFunctor;
 };
 
 __declspec(noalias) int Workshop_lambda_4ff8b408_operator_call(SearchLambda* lambda, DataCandidate* entry);
@@ -146,7 +146,7 @@ ActorValueSingleton* BSTSingletonImplicit_ActorValue_QInstance();
 
 static inline ActorValueInfo* CastInfo(ActorValueInfo* form, uint8_t expected)
 {
-    return (form && form->formType == expected) ? form : 0;
+    return (form && form->cFormType == expected) ? form : 0;
 }
 
 namespace Workshop {
@@ -160,7 +160,7 @@ void RecalculateResources(TESObjectREFR& arWorkshop)
     DataIter* pit = &it0;
     for (; *pit != itEnd; ++*pit) {
         DataCandidate* entry = **pit;
-        if (entry && entry->formType == 9 && !entry->TestFlag(1)) {
+        if (entry && entry->eAVType == 9 && !entry->TestFlag(1)) {
             if (!Workshop_lambda_4ff8b408_operator_call(&search, entry))
                 break;
         }
@@ -215,7 +215,7 @@ void RecalculateResources(TESObjectREFR& arWorkshop)
         delta = zero;
     }
 
-    ActorValueInfo* pAV0 = BSTSingletonImplicit_ActorValue_QInstance()->pInfo358;
+    ActorValueInfo* pAV0 = BSTSingletonImplicit_ActorValue_QInstance()->pRESOURCE_FOOD;
     float first = arWorkshop.GetActorValue(*pAV0);
     float partA = delta - (static_cast<float>(storedFood) + first);
     if (pInfo0) {
@@ -223,7 +223,7 @@ void RecalculateResources(TESObjectREFR& arWorkshop)
         arWorkshop.SetActorValue(*pInfo0, partA);
     }
 
-    ActorValueInfo* pAV1 = BSTSingletonImplicit_ActorValue_QInstance()->pInfo360;
+    ActorValueInfo* pAV1 = BSTSingletonImplicit_ActorValue_QInstance()->pRESOURCE_WATER;
     float second = arWorkshop.GetActorValue(*pAV1);
     delta = delta - (static_cast<float>(storedWater) + second);
     if (pInfo1) {
@@ -231,7 +231,7 @@ void RecalculateResources(TESObjectREFR& arWorkshop)
         arWorkshop.SetActorValue(*pInfo1, delta);
     }
 
-    ActorValueInfo* pAV2 = BSTSingletonImplicit_ActorValue_QInstance()->pInfo368;
+    ActorValueInfo* pAV2 = BSTSingletonImplicit_ActorValue_QInstance()->pRESOURCE_SAFETY;
     float third = arWorkshop.GetActorValue(*pAV2);
     acc = acc - third;
     if (pInfo2) {

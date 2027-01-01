@@ -133,9 +133,9 @@ extern void TESObjectREFR_Events_SendTranslationEvent(const MovingReference&, in
 extern unsigned BSTArray_Add_NiPointer_TESObjectREFR_BSScrapArrayAllocator(MovedRefs*, MovingReference);
 
 struct lambda_ecfda5c3102a05b11775d84485693087 {
-    TESObjectCELL* cell;
-    const float* time;
-    MovedRefs* moved;
+    TESObjectCELL* __this;
+    const float* fdeltaTime;
+    MovedRefs* arOutRefsToMoveToNewSpacesA;
 
     // The visitor returns the full 32-bit continuation code.
     int operator()(const RefHandle& href, bool& abRemove) const;
@@ -145,7 +145,7 @@ struct lambda_ecfda5c3102a05b11775d84485693087 {
 int lambda_ecfda5c3102a05b11775d84485693087::operator()(const RefHandle& href, bool& abRemove) const {
     MovingReference spref;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(href, spref);
-    if (spref.m_pObject && spref->pParentCell == cell) {
+    if (spref.m_pObject && spref->pParentCell == __this) {
         ExtraDataList* extras = spref->spExtraList.pPtr;
         ExtraRefrPath* path;
         {
@@ -159,7 +159,7 @@ int lambda_ecfda5c3102a05b11775d84485693087::operator()(const RefHandle& href, b
             NiPoint3 prevRefEuler(spref->data.Angle);
             NiPoint3 newRefEuler(prevRefEuler);
             bool balmostDoneMoving = false;
-            doneMoving = path->ComputeNextPosition(prevRefEuler, *time, newRefPos, newRefEuler, balmostDoneMoving);
+            doneMoving = path->ComputeNextPosition(prevRefEuler, *fdeltaTime, newRefPos, newRefEuler, balmostDoneMoving);
             TESObjectREFR_SetLocationOnReference(spref.m_pObject, newRefPos);
             if (spref.m_pObject != TESObjectREFR_pPlayerRefr)
                 TESObjectREFR_SetAngleOnReference(spref.m_pObject, newRefEuler);
@@ -170,14 +170,14 @@ int lambda_ecfda5c3102a05b11775d84485693087::operator()(const RefHandle& href, b
                 abRemove = true;
                 Methods(spref.m_pObject)->Update3DPosition(spref.m_pObject, false);
                 TESObjectREFR_Events_SendTranslationEvent(spref, 1);
-                WorldLock lock(cell->GetHavokWorld());
+                WorldLock lock(__this->GetHavokWorld());
                 BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(Methods(spref.m_pObject)->Get3D(spref.m_pObject), ClearVelocity());
             }
         }
         Methods(spref.m_pObject)->Update3DPosition(spref.m_pObject, doneMoving);
-        if (!cell->IsInterior() && cell->pWorldSpace && !cell->IsPersistent() &&
-            cell->GetWorldSpace()->GetCellFromWorldCoord(spref->data.Location) != cell)
-            BSTArray_Add_NiPointer_TESObjectREFR_BSScrapArrayAllocator(moved, spref);
+        if (!__this->IsInterior() && __this->pWorldSpace && !__this->IsPersistent() &&
+            __this->GetWorldSpace()->GetCellFromWorldCoord(spref->data.Location) != __this)
+            BSTArray_Add_NiPointer_TESObjectREFR_BSScrapArrayAllocator(arOutRefsToMoveToNewSpacesA, spref);
     } else {
         abRemove = true;
     }

@@ -42,11 +42,11 @@ extern WaterUV ImageSpaceEffectWaterDisplacement_fTextureOffset;
 extern float TESWaterSystem_fWadingWaterQuadSize_uValue_str;
 
 struct WaterUpdateData {
-  float time;
-  void *camera;
-  unsigned flags, renderObjects, fadeNodeDepth;
+  float fTime;
+  void *pCamera;
+  unsigned Flags, RenderObjects, FadeNodeDepth;
   WaterUpdateData()
-      : time(0), camera(0), flags(0x200), renderObjects(0), fadeNodeDepth(0) {}
+      : fTime(0), pCamera(0), Flags(0x200), RenderObjects(0), FadeNodeDepth(0) {}
 };
 struct WaterSurfaceNode;
 struct WaterSurfaceMethods {
@@ -56,24 +56,24 @@ struct WaterSurfaceMethods {
 struct WaterSurfaceNode {
   WaterSurfaceMethods *methods;
   char sceneData[0x60 - 8];
-  WaterPosition translation;
+  WaterPosition m_kLocal_m_Translate;
 };
 extern void NiAVObject_Update(WaterSurfaceNode *, WaterUpdateData &);
 struct WaterSurface {
   char surfaceData[0x20];
-  float elevation;
-  unsigned material;
-  unsigned char flags;
-  WaterSurfaceNode *node;
+  float fHeight;
+  unsigned uiStencilBit;
+  unsigned char ucFlags;
+  WaterSurfaceNode *spDisplacementGeometry;
 };
 struct WaterSystem {
   char waterState[0x60];
-  WaterSurface **surfaces;
-  unsigned capacity;
+  WaterSurface **WaterDisplacements_pBuffer;
+  unsigned WaterDisplacements_iAllocSize;
   unsigned allocatorState;
-  unsigned count;
+  unsigned WaterDisplacements_iSize;
   char reflectionState[0xcc - 0x74];
-  float distance;
+  float fTimeSinceLastRipplePlaced;
 };
 
 // src: Reasoned from the player position, water surface height and shader
@@ -89,17 +89,17 @@ void TESWaterSystem_UpdateWaterDisplacementGeometry(WaterSystem *water) {
     current.y = floorf(current.y * 0.25f) * 4.0f;
     TESWaterDisplacement_vLastValidPosition = current;
   }
-  for (unsigned i = 0; i < water->count; ++i) {
-    WaterSurface *pwaterdisp = water->surfaces[i];
-    if (water->distance < 10.0f && (pwaterdisp->flags & 1)) {
-      pwaterdisp->node->methods->SetAppCulled(pwaterdisp->node, false);
-      pwaterdisp->flags &= 0xfe;
+  for (unsigned i = 0; i < water->WaterDisplacements_iSize; ++i) {
+    WaterSurface *pwaterdisp = water->WaterDisplacements_pBuffer[i];
+    if (water->fTimeSinceLastRipplePlaced < 10.0f && (pwaterdisp->ucFlags & 1)) {
+      pwaterdisp->spDisplacementGeometry->methods->SetAppCulled(pwaterdisp->spDisplacementGeometry, false);
+      pwaterdisp->ucFlags &= 0xfe;
     }
     if (moved) {
-      pwaterdisp->node->translation =
-          WaterPosition(current.x, current.y, pwaterdisp->elevation);
+      pwaterdisp->spDisplacementGeometry->m_kLocal_m_Translate =
+          WaterPosition(current.x, current.y, pwaterdisp->fHeight);
       WaterUpdateData update;
-      NiAVObject_Update(pwaterdisp->node, update);
+      NiAVObject_Update(pwaterdisp->spDisplacementGeometry, update);
       float fhalfSize = TESWaterSystem_fWadingWaterQuadSize_uValue_str * 0.5f;
       float minimum = -fhalfSize;
       float inverseWidth = 1.0f / (fhalfSize - minimum);

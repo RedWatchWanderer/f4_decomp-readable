@@ -82,15 +82,15 @@ extern int MemoryManager_Instance_uiinitFence;       // its initialization state
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 void NiFree(void* p);
 
-struct SharedBlock
+struct NiObjectGroup
 {
     char pad00[0x18];
-    int refCount;                   // 0x18
+    int m_uiRefCount;                   // 0x18
 };
 
 class NiTriStripsData;
-SharedBlock* NiObject_GetGroup(NiTriStripsData* data) throw();
-void NiObjectGroup_dtor(SharedBlock* block) throw();
+NiObjectGroup* NiObject_GetGroup(NiTriStripsData* data) throw();
+void NiObjectGroup_dtor(NiObjectGroup* block) throw();
 
 class NiGeometryData_NiTriBasedGeomData_dtor
 {
@@ -109,9 +109,9 @@ public:
     virtual ~NiTriStripsData();
 };
 
-static inline void ReleaseBlock(SharedBlock* block)
+static inline void ReleaseBlock(NiObjectGroup* block)
 {
-    if (--block->refCount == 0)
+    if (--block->m_uiRefCount == 0)
     {
         NiObjectGroup_dtor(block);
         if (MemoryManager_Instance_uiinitFence != 2)

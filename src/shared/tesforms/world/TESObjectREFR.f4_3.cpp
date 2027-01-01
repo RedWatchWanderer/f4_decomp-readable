@@ -30,21 +30,21 @@ public:
 
 class NiTransform {
 public:
-  NiMatrix3 rotate;
-  NiPoint3 translate;
-  float scale;
+  NiMatrix3 m_Rotate;
+  NiPoint3 m_Translate;
+  float m_fScale;
 };
 
 class NiQuaternion {
 public:
   void FromRotation(const NiMatrix3 &rot);
-  float w, x, y, z;
+  float m_fW, m_fX, m_fY, m_fZ;
 };
 
 class NiAVObject {
 public:
   char pad00[0x30];
-  NiTransform local;
+  NiTransform m_kLocal;
 };
 
 class hknpBody {
@@ -63,17 +63,17 @@ public:
 
   void *vtbl;
   void *pad08;
-  NiAVObject *pSceneObject;
-  unsigned short uFlags;
-  bool IsKeyframed() const { return (uFlags >> 7) & 1; }
-  bool IsSyncOnUpdate() const { return (uFlags >> 10) & 1; }
+  NiAVObject *m_pkSceneObject;
+  unsigned short m_uFlags;
+  bool IsKeyframed() const { return (m_uFlags >> 7) & 1; }
+  bool IsSyncOnUpdate() const { return (m_uFlags >> 10) & 1; }
 };
 
 class bhkCharacterController {
 public:
   char pad000[0x334];
-  float fRoll;
-  float fPitch;
+  float fPitchAngle;
+  float fRollAngle;
 };
 
 class Actor {
@@ -118,8 +118,8 @@ template <class T, class Alloc, unsigned N>
 class BSTObjectArena : public Alloc {
 public:
   struct Page {
-    T entries[N];
-    Page *next;
+    T cBuffer[N];
+    Page *pNext;
   };
   struct iterator {
     T *cur;
@@ -131,56 +131,56 @@ public:
     T &operator*() const { return *cur; }
     void operator++() {
       ++cur;
-      if (cur >= page->entries + N) {
-        page = page->next;
+      if (cur >= page->cBuffer + N) {
+        page = page->pNext;
         if (page)
-          cur = page->entries;
+          cur = page->cBuffer;
       }
     }
   };
-  Page *head, **tailLink, *tail, *freePages;
-  T *write, *read;
-  unsigned count;
+  Page *pHead, **ppTail, *pCurr, *pAvail;
+  T *pCurrAddPos, *pCurrHeadPos;
+  unsigned Size;
   BSTObjectArena()
-      : head(0), tailLink(&head), tail(0), freePages(0), write(0), read(0),
-        count(0) {}
+      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0),
+        Size(0) {}
   ~BSTObjectArena();
   T *EndCursor() {
-    T *e = write;
-    if (tail && e >= tail->entries + N) {
-      Page *n = tail->next;
+    T *e = pCurrAddPos;
+    if (pCurr && e >= pCurr->cBuffer + N) {
+      Page *n = pCurr->pNext;
       if (n)
-        e = n->entries;
+        e = n->cBuffer;
     }
     return e;
   }
   iterator end() { return iterator(EndCursor(), 0); }
   iterator begin() {
-    return read == write ? iterator(EndCursor(), 0)
-                         : iterator(head ? read : 0, head);
+    return pCurrHeadPos == pCurrAddPos ? iterator(EndCursor(), 0)
+                         : iterator(pHead ? pCurrHeadPos : 0, pHead);
   }
 };
 
 struct BGSHavokSaveData {
-  BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32> objects;
-  void *pFirstRoot;
-  void *pSecondRoot;
-  bhkNPCollisionObject *pRootObject;
-  BGSSaveFormBuffer *pSaveBuffer;
-  unsigned uiFirst;
-  unsigned uiSecond;
-  unsigned uiThird;
-  unsigned uiFourth;
-  unsigned char cFlags;
+  BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32> TraversedCollisionObjectsA;
+  void *pRef;
+  void *pObj3D;
+  bhkNPCollisionObject *pCollisionRoot;
+  BGSSaveFormBuffer *pSaveLoadBuffer;
+  unsigned ActiveBodyCount;
+  unsigned InactiveBodyCount;
+  unsigned KeyframedBodyCount;
+  unsigned DismemberedBodyCount;
+  unsigned char Flags;
 
   BGSHavokSaveData()
-      : pFirstRoot(0), pSecondRoot(0), pRootObject(0), uiFirst(0), uiSecond(0),
-        uiThird(0), uiFourth(0), cFlags(0) {}
+      : pRef(0), pObj3D(0), pCollisionRoot(0), ActiveBodyCount(0), InactiveBodyCount(0),
+        KeyframedBodyCount(0), DismemberedBodyCount(0), Flags(0) {}
 };
 
 struct LOADED_REF_DATA {
   void *pad00;
-  NiAVObject *p3D;
+  NiAVObject *m_spData3D;
   char pad10[0x10];
   unsigned char cFlags;
   bool IsHavokLoaded() const { return (cFlags & 1) != 0; }
@@ -213,7 +213,7 @@ public:
     if (this == TESObjectREFR_pBackgroundLoadingRef)
       object = TESObjectREFR_pBackgroundLoading3D;
     else if (pLoadedData)
-      object = pLoadedData->p3D;
+      object = pLoadedData->m_spData3D;
     return object;
   }
 
@@ -233,33 +233,33 @@ void TESObjectREFR::SaveHavokData(BGSSaveFormBuffer *apSaveGameBuffer) {
     return;
 
   BGSHavokSaveData havokSaveData;
-  havokSaveData.pSaveBuffer = apSaveGameBuffer;
+  havokSaveData.pSaveLoadBuffer = apSaveGameBuffer;
   GatherHavokSaveData(*this, havokSaveData);
 
-  apSaveGameBuffer->SaveData(&havokSaveData.cFlags, sizeof(havokSaveData.cFlags));
-  apSaveGameBuffer->SaveVariableSizedValue(havokSaveData.uiFirst +
-                                           havokSaveData.uiSecond);
-  if (havokSaveData.cFlags & 0x20)
-    apSaveGameBuffer->SaveVariableSizedValue(havokSaveData.uiFourth);
+  apSaveGameBuffer->SaveData(&havokSaveData.Flags, sizeof(havokSaveData.Flags));
+  apSaveGameBuffer->SaveVariableSizedValue(havokSaveData.ActiveBodyCount +
+                                           havokSaveData.InactiveBodyCount);
+  if (havokSaveData.Flags & 0x20)
+    apSaveGameBuffer->SaveVariableSizedValue(havokSaveData.DismemberedBodyCount);
 
-  if (havokSaveData.cFlags & 0x10) {
+  if (havokSaveData.Flags & 0x10) {
     const bhkCharacterController *controller =
         (cFormType == ACHR_ID ? reinterpret_cast<Actor *>(this) : 0)
             ->GetCharController();
-    float fpitch = controller->fRoll;
-    float froll = controller->fPitch;
+    float fpitch = controller->fPitchAngle;
+    float froll = controller->fRollAngle;
     apSaveGameBuffer->SaveData(&fpitch, sizeof(fpitch));
     apSaveGameBuffer->SaveData(&froll, sizeof(froll));
   }
 
-  for (auto it = havokSaveData.objects.begin(),
-            end = havokSaveData.objects.end();
+  for (auto it = havokSaveData.TraversedCollisionObjectsA.begin(),
+            end = havokSaveData.TraversedCollisionObjectsA.end();
        it != end; ++it) {
     bhkNPCollisionObject *object = *it;
     const hknpBody *body = object->GetBody();
     bool bhavokDriven = !object->IsSyncOnUpdate();
 
-    if (object != havokSaveData.pRootObject) {
+    if (object != havokSaveData.pCollisionRoot) {
       NiQuaternion rotation;
       NiPoint3 position;
       if (bhavokDriven) {
@@ -267,14 +267,14 @@ void TESObjectREFR::SaveHavokData(BGSSaveFormBuffer *apSaveGameBuffer) {
         HavokToWorld(position, bodyTransf.getTranslation());
         hkQuaternionf bodyRot;
         bodyRot.set(bodyTransf.getRotation());
-        rotation.x = bodyRot.m_vec(0);
-        rotation.y = bodyRot.m_vec(1);
-        rotation.z = bodyRot.m_vec(2);
-        rotation.w = bodyRot.m_vec(3);
+        rotation.m_fX = bodyRot.m_vec(0);
+        rotation.m_fY = bodyRot.m_vec(1);
+        rotation.m_fZ = bodyRot.m_vec(2);
+        rotation.m_fW = bodyRot.m_vec(3);
       } else {
-        const NiTransform &transf = object->pSceneObject->local;
-        position = transf.translate;
-        rotation.FromRotation(transf.rotate);
+        const NiTransform &transf = object->m_pkSceneObject->m_kLocal;
+        position = transf.m_Translate;
+        rotation.FromRotation(transf.m_Rotate);
       }
       apSaveGameBuffer->SaveData(&position, sizeof(position));
       apSaveGameBuffer->SaveData(&rotation, sizeof(rotation));
@@ -282,7 +282,7 @@ void TESObjectREFR::SaveHavokData(BGSSaveFormBuffer *apSaveGameBuffer) {
 
     unsigned char boneFlags = 0;
     bool bdynamic = body->isDynamic();
-    if (havokSaveData.cFlags & 4) {
+    if (havokSaveData.Flags & 4) {
       if (bdynamic)
         boneFlags |= 1;
       if (body->m_flags & 4)

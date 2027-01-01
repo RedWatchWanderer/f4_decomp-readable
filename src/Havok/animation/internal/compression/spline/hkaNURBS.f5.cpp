@@ -941,8 +941,8 @@ public:
     void SetAll(const T& val);
 
     hkArray<T, hkContainerHeapAllocator> m_data;
-    int m_rows;
-    int m_cols;
+    int m_m;
+    int m_n;
 };
 
 // Sparse matrix of the least-squares system (coordinate list).  src: PC_PDB_2019 class name; members reasoned
@@ -959,10 +959,10 @@ public:
     void MultiplyAdd(hkaMatrix<T>& y, const hkaMatrix<T>& x, hkaMatrix<T>& s) const;
 
     hkArray<T, hkContainerHeapAllocator> m_values;
-    hkArray<int, hkContainerHeapAllocator> m_rowIndices;
-    hkArray<int, hkContainerHeapAllocator> m_colIndices;
-    int m_rows;
-    int m_cols;
+    hkArray<int, hkContainerHeapAllocator> row;
+    hkArray<int, hkContainerHeapAllocator> col;
+    int m_m;
+    int m_n;
 };
 
 // Conjugate gradient solver of the normal equations.  src: PC_PDB_2019 class name
@@ -1276,7 +1276,7 @@ float hkaNURBS::OneBasisFun(int p, int m, const hkArray<float, hkContainerHeapAl
 // @f4-second-body 0x141fc74b0
 template <typename T>
 hkaMatrix<T>::hkaMatrix(int m, int n)
-    : m_rows(m), m_cols(n)
+    : m_m(m), m_n(n)
 {
     m_data.setSize(m * n);
 }
@@ -1285,7 +1285,7 @@ hkaMatrix<T>::hkaMatrix(int m, int n)
 // @f4-second-body 0x141fc7530
 template <typename T>
 hkaMatrix<T>::hkaMatrix(int m, int n, T val)
-    : m_rows(m), m_cols(n)
+    : m_m(m), m_n(n)
 {
     m_data.setSize(m * n);
     for (int i = 0; i < m * n; i++)
@@ -1296,10 +1296,10 @@ hkaMatrix<T>::hkaMatrix(int m, int n, T val)
 // @f4-second-body 0x141fc73f0
 template <typename T>
 hkaMatrix<T>::hkaMatrix(const hkaMatrix& other)
-    : m_rows(other.m_rows), m_cols(other.m_cols)
+    : m_m(other.m_m), m_n(other.m_n)
 {
     m_data.setSize(Size());
-    for (int i = 0; i < m_rows * m_cols; i++)
+    for (int i = 0; i < m_m * m_n; i++)
         m_data[i] = other.m_data[i];
 }
 
@@ -1315,7 +1315,7 @@ hkaMatrix<T>::~hkaMatrix()
 template <typename T>
 int hkaMatrix<T>::Height() const
 {
-    return m_rows;
+    return m_m;
 }
 
 // src: PC_PDB_2019 0x141fc83a0
@@ -1323,7 +1323,7 @@ int hkaMatrix<T>::Height() const
 template <typename T>
 int hkaMatrix<T>::Width() const
 {
-    return m_cols;
+    return m_n;
 }
 
 // src: PC_PDB_2019 0x141fc7fa0
@@ -1331,7 +1331,7 @@ int hkaMatrix<T>::Width() const
 template <typename T>
 int hkaMatrix<T>::Size() const
 {
-    return m_rows * m_cols;
+    return m_m * m_n;
 }
 
 // src: PC_PDB_2019 0x141fc78e0
@@ -1347,7 +1347,7 @@ T& hkaMatrix<T>::operator()(int i)
 template <typename T>
 T& hkaMatrix<T>::operator()(int i, int j)
 {
-    return m_data[i * m_cols + j];
+    return m_data[i * m_n + j];
 }
 
 // src: PC_PDB_2019 0x141fc7910
@@ -1363,7 +1363,7 @@ T hkaMatrix<T>::operator()(int i) const
 template <typename T>
 T hkaMatrix<T>::operator()(int i, int j) const
 {
-    return m_data[i * m_cols + j];
+    return m_data[i * m_n + j];
 }
 
 // operator-=  src: reasoned name (kept copy 0x141fc7940, no map name)
@@ -1371,7 +1371,7 @@ T hkaMatrix<T>::operator()(int i, int j) const
 template <typename T>
 hkaMatrix<T>& hkaMatrix<T>::hkaMatrix_float_operator_sub_assign(const hkaMatrix& other)
 {
-    for (int i = 0; i < m_rows * m_cols; i++)
+    for (int i = 0; i < m_m * m_n; i++)
         m_data[i] -= other.m_data[i];
     return *this;
 }
@@ -1391,7 +1391,7 @@ hkaMatrix<T> hkaMatrix<T>::operator-(const hkaMatrix& other) const
 template <typename T>
 void hkaMatrix<T>::SetAll(const T& val)
 {
-    const int size = m_rows * m_cols;
+    const int size = m_m * m_n;
     for (int i = 0; i < size; i++)
         m_data[i] = val;
 }
@@ -1400,7 +1400,7 @@ void hkaMatrix<T>::SetAll(const T& val)
 // @f4-second-body 0x141fc7610
 template <typename T>
 hkaSparseLSQMatrix<T>::hkaSparseLSQMatrix(int m, int n)
-    : m_rows(m), m_cols(n)
+    : m_m(m), m_n(n)
 {
 }
 
@@ -1416,7 +1416,7 @@ hkaSparseLSQMatrix<T>::~hkaSparseLSQMatrix()
 template <typename T>
 int hkaSparseLSQMatrix<T>::hkaSparseLSQMatrix_float_Height() const
 {
-    return m_rows;
+    return m_m;
 }
 
 // src: PC_PDB_2019 0x141fc7e30
@@ -1426,8 +1426,8 @@ void hkaSparseLSQMatrix<T>::Set(int i, int j, T v)
 {
     if (v != 0.0f)
     {
-        m_rowIndices.pushBack(i);
-        m_colIndices.pushBack(j);
+        row.pushBack(i);
+        col.pushBack(j);
         m_values.pushBack(v);
     }
 }
@@ -1461,12 +1461,12 @@ void hkaSparseLSQMatrix<T>::MultiplyAdd(hkaMatrix<T>& y, const hkaMatrix<T>& x, 
     for (int j = 0; j < y.Width(); j++)
     {
         for (int k = 0; k < m_values.getSize(); k++)
-            s(m_rowIndices[k], j) += x(m_colIndices[k], j) * m_values[k];
+            s(row[k], j) += x(col[k], j) * m_values[k];
     }
     for (int j = 0; j < y.Width(); j++)
     {
         for (int k = 0; k < m_values.getSize(); k++)
-            y(m_colIndices[k], j) += m_values[k] * s(m_rowIndices[k], j);
+            y(col[k], j) += m_values[k] * s(row[k], j);
     }
 }
 

@@ -86,8 +86,8 @@ bool HUDRadiationModel_lambda_4b841932_operator_call(void* context, ManagedObjec
 // @f4 0x140aa9f70  game/interface/hud/HUDRadiationModel.cpp:85
 namespace ns_PlayerRadiationDamageData_IsRadsEffect {
 struct PlayerRadiationDamageData;
-struct Object2;
-struct Object3;
+struct EffectSetting;
+struct ActorValue;
 
 class ActiveEffect;
 struct PlayerRadiationDamageData
@@ -96,36 +96,36 @@ struct PlayerRadiationDamageData
     bool IsRadsEffect();
 };
 
-struct Object2
+struct EffectSetting
 {
     uint8_t pad0[0xd8];
-    void* md8; // +0xd8
+    void* data_pPrimaryAV; // +0xd8
     uint8_t pade0[0x18];
-    void* mf8; // +0xf8
+    void* data_pSecondaryAV; // +0xf8
 };
 
-struct Object3
+struct ActorValue
 {
     uint8_t pad0[0x1d0];
-    void* m1d0; // +0x1d0
+    void* pRADS; // +0x1d0
 };
 
-Object3* BSTSingletonImplicit_ActorValue_QInstance();
-Object2* ActiveEffect_QEffectSetting(void*);
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
+EffectSetting* ActiveEffect_QEffectSetting(void*);
 
 bool PlayerRadiationDamageData::IsRadsEffect()
 {
     if (spEffect != 0)
     {
-        Object2* result = ActiveEffect_QEffectSetting(spEffect);
-        void* value2 = result->md8;
-        Object3* result2 = BSTSingletonImplicit_ActorValue_QInstance();
+        EffectSetting* result = ActiveEffect_QEffectSetting(spEffect);
+        void* value2 = result->data_pPrimaryAV;
+        ActorValue* result2 = BSTSingletonImplicit_ActorValue_QInstance();
         void* value6 = value2;
-        if (result2->m1d0 != value2)
+        if (result2->pRADS != value2)
         {
-            void* value4 = result->mf8;
-            Object3* result3 = BSTSingletonImplicit_ActorValue_QInstance();
-            if (result3->m1d0 != value4)
+            void* value4 = result->data_pSecondaryAV;
+            ActorValue* result3 = BSTSingletonImplicit_ActorValue_QInstance();
+            if (result3->pRADS != value4)
             {
                 return false;
             }
@@ -467,7 +467,7 @@ struct ReferenceSmallArray {
         TESObjectREFR** heapItems;
         TESObjectREFR* localItems[16];
     };
-    uint32_t size;
+    uint32_t iSize;
 
 };
 
@@ -475,22 +475,22 @@ void BSTArray_RemoveFast_PlayerRadiationDamageData(ReferenceSmallArray* array, u
 
 // Reasoned names: the caller handles reference add/remove events and calls this one for removals (its sibling
 // 0x140aaa960 for additions), keyed by an NiPointer to the reference.
-class ReferenceTracker {
+class HUDRadiationModel {
 public:
     void RemoveReference(TESObjectREFR* const& ref);
 
     uint8_t unk00[0xf8];
-    ReferenceSmallArray references;  // 0xf8
+    ReferenceSmallArray EnvironmentalDamageA;  // 0xf8
     uint8_t unk188[0x26c - 0x188];
-    BSSpinLock lock;                 // 0x26c
+    BSSpinLock RadiationDamageArrayLock;                 // 0x26c
 };
 
-void ReferenceTracker::RemoveReference(TESObjectREFR* const& arDamageData)
+void HUDRadiationModel::RemoveReference(TESObjectREFR* const& arDamageData)
 {
-    BSAutoLock locker(&lock);
-    ReferenceSmallArray& refs = references;
+    BSAutoLock locker(&RadiationDamageArrayLock);
+    ReferenceSmallArray& refs = EnvironmentalDamageA;
     int32_t index = -1;
-    for (uint32_t i = 0; i < refs.size; ++i) {
+    for (uint32_t i = 0; i < refs.iSize; ++i) {
         if (index != -1)
             break;
         TESObjectREFR** items = (refs.capacity & 0x80000000) ? refs.localItems : refs.heapItems;
@@ -529,7 +529,7 @@ struct HUDRadiationModel {
         } Buffer;
         unsigned char InternalTail[0x60];
         BSTArrayBase base;
-    } thresholds;
+    } RadSoundTierThresholds;
 };
 
 typedef HUDRadiationModel::Thresholds Thresholds;
@@ -561,14 +561,14 @@ void InitializeRadSoundTierThreshholds(HUDRadiationModel* self)
     char* token = strtok_s(text, ",", &ptokContext);
     if (token != nullptr) {
         while (token != nullptr) {
-            if (self->thresholds.base.size >= 0x1Au)
+            if (self->RadSoundTierThresholds.base.size >= 0x1Au)
                 break;
 
             char* pstopChar = nullptr;
             float value = (float)strtod(token, &pstopChar);
             if (value > 0.0f || token != pstopChar) {
-                unsigned int capacity = self->thresholds.uiAllocSize;
-                Thresholds* array = &self->thresholds;
+                unsigned int capacity = self->RadSoundTierThresholds.uiAllocSize;
+                Thresholds* array = &self->RadSoundTierThresholds;
                 ThresholdFunctor functor;
                 functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_vftable;
                 functor.allocator = array;
@@ -594,7 +594,7 @@ void InitializeRadSoundTierThreshholds(HUDRadiationModel* self)
         }
     }
 
-    QuickSort_float_BSTSmallArrayHeapAllocator_104(&self->thresholds);
+    QuickSort_float_BSTSmallArrayHeapAllocator_104(&self->RadSoundTierThresholds);
     MemoryManager_AutoScrapBuffer_dtor(&buf);
 }
 }   // namespace ns_HUDRadiationModel_InitializeRadSoundTierThreshholds
@@ -618,37 +618,37 @@ class HUDRadiationModel {
     void UpdateRadsSound();
 
     char modelPrefix[0x10];
-    BSStringT<char, 22, FixedLengthMemoryManagementPol> soundName;
+    BSStringT<char, 22, FixedLengthMemoryManagementPol> CurrentRadiationSoundString;
     char modelData[0x218 - 0x38];
-    uint64_t soundTimerStart;
-    uint64_t soundTimerEnd;
-    bool soundTimerActive;
+    uint64_t RadsSoundTimer_StartTime;
+    uint64_t RadsSoundTimer_EndTime;
+    bool RadsSoundTimer_IsActive;
     char soundData[0x260 - 0x229];
-    BSSoundHandle radsSound;
-    unsigned int soundTier;
+    BSSoundHandle RadsSoundHndl;
+    unsigned int CurrSoundTier;
 };
 
 // src: PC_PDB_2019 0x140aaad50
 void HUDRadiationModel::UpdateRadsSound()
 {
     const unsigned int tier = GetTierForRads();
-    if (tier != soundTier) {
-        radsSound.FadeOutAndRelease(uRadRadiationSoundFadeMS_uValue_str);
+    if (tier != CurrSoundTier) {
+        RadsSoundHndl.FadeOutAndRelease(uRadRadiationSoundFadeMS_uValue_str);
         if (!tier)
-            soundTimerActive = false;
+            RadsSoundTimer_IsActive = false;
     }
 
-    if (tier != soundTier || (soundTimerActive && appTimer_uiLastTime >= soundTimerEnd)) {
-        soundTier = tier;
-        if (tier && !radsSound.IsPaused()) {
-            soundName.SPrintF("UIPipboyRadiation%cSD", static_cast<char>('A' + soundTier - 1));
-            const char* name = soundName.c_str();
-            BSAudioManager_QInstance()->GetSoundHandleByName(radsSound, name, 0.0f, 0x10, nullptr);
-            radsSound.Play();
+    if (tier != CurrSoundTier || (RadsSoundTimer_IsActive && appTimer_uiLastTime >= RadsSoundTimer_EndTime)) {
+        CurrSoundTier = tier;
+        if (tier && !RadsSoundHndl.IsPaused()) {
+            CurrentRadiationSoundString.SPrintF("UIPipboyRadiation%cSD", static_cast<char>('A' + CurrSoundTier - 1));
+            const char* name = CurrentRadiationSoundString.c_str();
+            BSAudioManager_QInstance()->GetSoundHandleByName(RadsSoundHndl, name, 0.0f, 0x10, nullptr);
+            RadsSoundHndl.Play();
             const uint32_t duration = uRadiationSoundDurationMS_uValue_str;
-            soundTimerStart = appTimer_uiLastTime;
-            soundTimerEnd = appTimer_uiLastTime + duration;
-            soundTimerActive = true;
+            RadsSoundTimer_StartTime = appTimer_uiLastTime;
+            RadsSoundTimer_EndTime = appTimer_uiLastTime + duration;
+            RadsSoundTimer_IsActive = true;
         }
     }
 }
@@ -800,33 +800,33 @@ bool HUDRadiationModel_lambda_30cf0868_helper_func_cdecl()
 namespace ns_HUDRadiationModel_lambda_96e7210c_operator_call {
 struct Object;
 struct Object2;
-struct Object3;
+struct HUDRadiationModel;
 struct Object4;
 
 struct Object
 {
-    Object2* m0; // +0x0
-    Object4* m8; // +0x8
+    Object2* hasEnvironmentalRadiation; // +0x0
+    Object4* suppressShowingEnvironmentalDamage; // +0x8
 };
 
 struct Object2
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    Object3* m8; // +0x8
+    HUDRadiationModel* Functor; // +0x8
 };
 
-struct Object3
+struct HUDRadiationModel
 {
     uint8_t pad0[0x180];
-    int m180; // +0x180
+    int EnvironmentalDamageA_iSize; // +0x180
 };
 
 struct Object4
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyManager;
@@ -836,20 +836,20 @@ unsigned char PipboyManager_QPipboyActive(void*, void*);
 
 bool HUDRadiationModel_lambda_96e7210c_operator_call(Object* apArg1)
 {
-    Object2* value3 = apArg1->m0;
-    if (apArg1->m0->m1 == 0)
+    Object2* value3 = apArg1->hasEnvironmentalRadiation;
+    if (apArg1->hasEnvironmentalRadiation->hasValue == 0)
     {
-        Object2* value = apArg1->m0;
-        apArg1->m0->m0 = (apArg1->m0->m8->m180 != 0);
-        value->m1 = 1;
+        Object2* value = apArg1->hasEnvironmentalRadiation;
+        apArg1->hasEnvironmentalRadiation->AlignedBuffer = (apArg1->hasEnvironmentalRadiation->Functor->EnvironmentalDamageA_iSize != 0);
+        value->hasValue = 1;
         value3 = value;
     }
-    if (value3->m0 != 0)
+    if (value3->AlignedBuffer != 0)
     {
-        Object4* value6 = apArg1->m8;
-        if (apArg1->m8->m1 == 0)
+        Object4* value6 = apArg1->suppressShowingEnvironmentalDamage;
+        if (apArg1->suppressShowingEnvironmentalDamage->hasValue == 0)
         {
-            Object4* value4 = apArg1->m8;
+            Object4* value4 = apArg1->suppressShowingEnvironmentalDamage;
             unsigned char value5;
             if ((PipboyManager_QPipboyActive(BSTSingletonSDMBase_pinstanceS_PipboyManager, value3)) != 0 && PowerArmor_QActorInPowerArmor(pPlayer_2) == 0)
             {
@@ -859,14 +859,14 @@ bool HUDRadiationModel_lambda_96e7210c_operator_call(Object* apArg1)
             {
                 value5 = 0;
             }
-            value4->m0 = value5;
-            if (value4->m1 == 0)
+            value4->AlignedBuffer = value5;
+            if (value4->hasValue == 0)
             {
-                value4->m1 = 1;
+                value4->hasValue = 1;
             }
             value6 = value4;
         }
-        if (value6->m0 == 0)
+        if (value6->AlignedBuffer == 0)
         {
             return true;
         }
@@ -908,63 +908,63 @@ extern "C" uint32_t HUDRadiationModel_lambda_1d8ce31a_operator_call(void* self)
 namespace ns_HUDRadiationModel_lambda_39c2a02e_operator_call {
 struct Object;
 struct Object2;
-struct Object3;
+struct HUDRadiationModel;
 struct Object4;
 
 struct Object
 {
-    Object2* m0; // +0x0
-    Object4* m8; // +0x8
+    Object2* hasInstantDamage; // +0x0
+    Object4* showEnvironmentalDamage; // +0x8
 };
 
 struct Object2
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    Object3* m8; // +0x8
+    HUDRadiationModel* Functor; // +0x8
 };
 
-struct Object3
+struct HUDRadiationModel
 {
     uint8_t pad0[0x210];
-    int m210; // +0x210
+    int IngestionDamageA_iSize; // +0x210
 };
 
 struct Object4
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    unsigned char m8; // +0x8
+    unsigned char Functor[0x10]; // +0x8
 };
 
 unsigned char HUDRadiationModel_lambda_96e7210c_operator_call(void*, void*);
 
 bool HUDRadiationModel_lambda_39c2a02e_operator_call(Object* apArg1)
 {
-    Object2* value3 = apArg1->m0;
-    if (apArg1->m0->m1 == 0)
+    Object2* value3 = apArg1->hasInstantDamage;
+    if (apArg1->hasInstantDamage->hasValue == 0)
     {
-        Object2* value = apArg1->m0;
-        apArg1->m0->m0 = (apArg1->m0->m8->m210 != 0);
-        value->m1 = 1;
+        Object2* value = apArg1->hasInstantDamage;
+        apArg1->hasInstantDamage->AlignedBuffer = (apArg1->hasInstantDamage->Functor->IngestionDamageA_iSize != 0);
+        value->hasValue = 1;
         value3 = value;
     }
-    if (value3->m0 == 0)
+    if (value3->AlignedBuffer == 0)
     {
-        Object4* value5 = apArg1->m8;
-        if (apArg1->m8->m1 == 0)
+        Object4* value5 = apArg1->showEnvironmentalDamage;
+        if (apArg1->showEnvironmentalDamage->hasValue == 0)
         {
-            Object4* value4 = apArg1->m8;
-            value4->m0 = HUDRadiationModel_lambda_96e7210c_operator_call(&apArg1->m8->m8, value3);
-            if (value4->m1 == 0)
+            Object4* value4 = apArg1->showEnvironmentalDamage;
+            value4->AlignedBuffer = HUDRadiationModel_lambda_96e7210c_operator_call(apArg1->showEnvironmentalDamage->Functor, value3);
+            if (value4->hasValue == 0)
             {
-                value4->m1 = 1;
+                value4->hasValue = 1;
             }
             value5 = value4;
         }
-        if (value5->m0 == 0)
+        if (value5->AlignedBuffer == 0)
         {
             return false;
         }
@@ -977,31 +977,31 @@ bool HUDRadiationModel_lambda_39c2a02e_operator_call(Object* apArg1)
 namespace ns_HUDRadiationModel_lambda_caf07508_operator_call {
 struct Object;
 struct Object2;
-struct Object3;
+struct HUDRadiationModel;
 struct Object4;
 struct Object5;
 struct Object6;
 
 struct Object
 {
-    Object2* m0;
-    Object4* m8;
-    Object5* m10;
-    Object6* m18;
+    Object2* hasInstantDamage;
+    Object4* instantDamageValue;
+    Object5* showEnvironmentalDamage;
+    Object6* environmentalDamage;
 };
 
 struct Object2
 {
-    unsigned char m0;
-    unsigned char m1;
+    unsigned char AlignedBuffer;
+    unsigned char hasValue;
     uint8_t pad2[0x6];
-    Object3* m8;
+    HUDRadiationModel* Functor;
 };
 
-struct Object3
+struct HUDRadiationModel
 {
     uint8_t pad0[0x210];
-    int m210;
+    int IngestionDamageA_iSize;
 };
 
 struct Object4
@@ -1014,10 +1014,10 @@ struct Object4
 
 struct Object5
 {
-    unsigned char m0;
-    unsigned char m1;
+    unsigned char AlignedBuffer;
+    unsigned char hasValue;
     uint8_t pad2[0x6];
-    unsigned char m8;
+    unsigned char Functor[0x10];
 };
 
 struct Object6
@@ -1035,21 +1035,21 @@ unsigned char HUDRadiationModel_lambda_96e7210c_operator_call(void*);
 float HUDRadiationModel_lambda_caf07508_operator_call(Object* apArg1)
 {
     float value6 = 0.0f;
-    Object2* value3 = apArg1->m0;
-    if (apArg1->m0->m1 == 0)
+    Object2* value3 = apArg1->hasInstantDamage;
+    if (apArg1->hasInstantDamage->hasValue == 0)
     {
-        Object2* value = apArg1->m0;
-        apArg1->m0->m0 = (apArg1->m0->m8->m210 != 0);
-        value->m1 = 1;
+        Object2* value = apArg1->hasInstantDamage;
+        apArg1->hasInstantDamage->AlignedBuffer = (apArg1->hasInstantDamage->Functor->IngestionDamageA_iSize != 0);
+        value->hasValue = 1;
         value3 = value;
     }
-    if (value3->m0 != 0)
+    if (value3->AlignedBuffer != 0)
     {
-        Object4* value5 = apArg1->m8;
-        if (apArg1->m8->m4 == 0)
+        Object4* value5 = apArg1->instantDamageValue;
+        if (apArg1->instantDamageValue->m4 == 0)
         {
-            Object4* value4 = apArg1->m8;
-            value4->m0 = HUDRadiationModel_CalculateIngestionDamage(apArg1->m8->m8, value3);
+            Object4* value4 = apArg1->instantDamageValue;
+            value4->m0 = HUDRadiationModel_CalculateIngestionDamage(apArg1->instantDamageValue->m8, value3);
             if (value4->m4 == 0)
             {
                 value4->m4 = 1;
@@ -1058,26 +1058,26 @@ float HUDRadiationModel_lambda_caf07508_operator_call(Object* apArg1)
         }
         value6 = value5->m0;
     }
-    Object5* value8 = apArg1->m10;
-    if (apArg1->m10->m1 == 0)
+    Object5* value8 = apArg1->showEnvironmentalDamage;
+    if (apArg1->showEnvironmentalDamage->hasValue == 0)
     {
-        Object5* value7 = apArg1->m10;
-        value7->m0 = HUDRadiationModel_lambda_96e7210c_operator_call(&apArg1->m10->m8);
-        if (value7->m1 == 0)
+        Object5* value7 = apArg1->showEnvironmentalDamage;
+        value7->AlignedBuffer = HUDRadiationModel_lambda_96e7210c_operator_call(apArg1->showEnvironmentalDamage->Functor);
+        if (value7->hasValue == 0)
         {
-            value7->m1 = 1;
+            value7->hasValue = 1;
         }
         value8 = value7;
     }
     float value11 = value6;
     void* value12 = value8;
-    if (value8->m0 != 0)
+    if (value8->AlignedBuffer != 0)
     {
-        Object6* value10 = apArg1->m18;
-        if (apArg1->m18->m4 == 0)
+        Object6* value10 = apArg1->environmentalDamage;
+        if (apArg1->environmentalDamage->m4 == 0)
         {
-            Object6* value9 = apArg1->m18;
-            value9->m0 = HUDRadiationModel_CalculateEnvironmentalDamage(apArg1->m18->m8);
+            Object6* value9 = apArg1->environmentalDamage;
+            value9->m0 = HUDRadiationModel_CalculateEnvironmentalDamage(apArg1->environmentalDamage->m8);
             if (value9->m4 == 0)
             {
                 value9->m4 = 1;
@@ -1096,11 +1096,11 @@ namespace ns_HUDRadiationModel_lambda_dccd9040_operator_call {
 extern "C" float PlayerRadiationDamageData_GetDamageAmount(void* self);
 
 struct Cls {
-    void* unk00;
+    void* environmentalDamage;
 };
 
-struct Cls_arg2 {
-    void* vtable;
+struct PlayerRadiationDamageData {
+    void* spEffect;
 };
 
 struct Cls_arg2_inner {
@@ -1108,10 +1108,10 @@ struct Cls_arg2_inner {
     uint32_t flags;
 };
 
-extern "C" int HUDRadiationModel_lambda_dccd9040_operator_call(Cls* self, Cls_arg2* arData, uint8_t* abRemove)
+extern "C" int HUDRadiationModel_lambda_dccd9040_operator_call(Cls* self, PlayerRadiationDamageData* arData, uint8_t* abRemove)
 {
     float xmm0 = PlayerRadiationDamageData_GetDamageAmount(arData);
-    Cls_arg2_inner* inner = static_cast<Cls_arg2_inner*>(arData->vtable);
+    Cls_arg2_inner* inner = static_cast<Cls_arg2_inner*>(arData->spEffect);
     uint32_t edx = inner->flags;
     edx >>= 0xf;
     uint8_t dl = static_cast<uint8_t>(~edx);
@@ -1123,7 +1123,7 @@ extern "C" int HUDRadiationModel_lambda_dccd9040_operator_call(Cls* self, Cls_ar
     }
     *abRemove = static_cast<uint8_t>(eax);
     if (static_cast<uint8_t>(eax) == 0) {
-        float* rcx = static_cast<float*>(self->unk00);
+        float* rcx = static_cast<float*>(self->environmentalDamage);
         *rcx = *rcx + xmm0;
     }
     return BSContainer::Continue;
@@ -1203,7 +1203,7 @@ namespace ns_HUDRadiationModel_lambda_9407f8ff_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1215,11 +1215,11 @@ bool HUDRadiationModel_lambda_9407f8ff_operator_call(void* context, Entry** aHan
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1433,23 +1433,23 @@ namespace ns_ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104 {
 class SortCompareA;
 
 // src: reasoned name. A sorted array whose 32-bit count is at +0x70.
-struct SortedArray70 {
+struct BSTArray_float_BSTSmallArrayHeapAllocator_104 {
     char unk00[0x70];
-    uint32_t count;  // 70
+    uint32_t iSize;  // 70
 };
 
-uint32_t ArrayPartitionRecursive_BSTSmallArrayHeapAllocator_104(SortedArray70* array, SortCompareA* compare, uint32_t low, uint32_t high);  // partitions
+uint32_t ArrayPartitionRecursive_BSTSmallArrayHeapAllocator_104(BSTArray_float_BSTSmallArrayHeapAllocator_104* array, SortCompareA* compare, uint32_t low, uint32_t high);  // partitions
 
 // src: reasoned name (one instance of a quicksort template). Sorts [low, high]: partitions, sorts the lower part
 // recursively and continues with the upper part in place.
-void ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104(SortedArray70* arArray, SortCompareA* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
+void ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104(BSTArray_float_BSTSmallArrayHeapAllocator_104* arArray, SortCompareA* arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex)
 {
     while (aiLowIndex < aiHighIndex) {
         uint32_t pivotPosition = ArrayPartitionRecursive_BSTSmallArrayHeapAllocator_104(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (pivotPosition > 0) {
             ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
-        if (pivotPosition >= arArray->count - 1) {
+        if (pivotPosition >= arArray->iSize - 1) {
             break;
         }
         aiLowIndex = pivotPosition + 1;
@@ -1459,27 +1459,27 @@ void ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104(SortedArray70* arArr
 
 // @f4 0x140aabf90  bscore/BSTOptional.h:106
 namespace ns_ConditionalClearValue_BSTValueEventSource_CurrentRadsDisplayMagnitude {
-struct RefCountedOwner {
+struct BSTValueEventSource_CurrentRadsDisplayMagnitude {
     char pad0[0xc];
-    bool flag;              // 0xc
-    BSSpinLock lock;        // 0x10
+    bool OptionalValue_hasValue;              // 0xc
+    BSSpinLock DataLock;        // 0x10
 };
 
 extern "C" {
     void BSSpinLock_Lock(BSSpinLock* lock, uint32_t arg);
-    void BSTValueEventSource_CurrentRadsDisplayMagnitude_ClearValue(RefCountedOwner* owner);
+    void BSTValueEventSource_CurrentRadsDisplayMagnitude_ClearValue(BSTValueEventSource_CurrentRadsDisplayMagnitude* owner);
 }
 
 // ConditionalClearValue_BSTValueEventSource_CurrentRadsDisplayMagnitude: real name unknown.
-bool ConditionalClearValue_BSTValueEventSource_CurrentRadsDisplayMagnitude(RefCountedOwner* arContainer, uint32_t aeCondition)
+bool ConditionalClearValue_BSTValueEventSource_CurrentRadsDisplayMagnitude(BSTValueEventSource_CurrentRadsDisplayMagnitude* arContainer, uint32_t aeCondition)
 {
     bool release;
     if (!aeCondition) {
         release = true;
     } else {
-        BSSpinLock* lock = &arContainer->lock;
+        BSSpinLock* lock = &arContainer->DataLock;
         BSSpinLock_Lock(lock, 0);
-        release = arContainer->flag;
+        release = arContainer->OptionalValue_hasValue;
         if (lock) {
             lock->Unlock();
         }
@@ -1560,17 +1560,17 @@ int32_t Find_CurrentRadiationSourceCount_ArrayEqualFunctor(BSTPointerArray* arAr
 
 // @f4 0x140aac450  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_CurrentRadiationSourceCount {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_CurrentRadiationSourceCount__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_CurrentRadiationSourceCount(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_CurrentRadiationSourceCount(BSTArray_BSTEventSink_CurrentRadiationSourceCount__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -1598,17 +1598,17 @@ int32_t Find_BSTValueRequestEvent_CurrentRadiationSourceCount_ArrayEqualFunctor(
 
 // @f4 0x140aac4f0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_CurrentRadiationSourceCount {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_CurrentRadiationSourceCount(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_CurrentRadiationSourceCount(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -1634,7 +1634,7 @@ uint32_t Find_PlayerRadiationDamageData_ArrayEqualFunctor_BSTSmallArrayHeapAlloc
 
 // @f4 0x140aac5a0  bscore/bstarrayalg.h:220
 namespace ns_Find_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_BSTArray {
-struct ListenerArray {
+struct BSTArray {
     uint32_t unk00;
     uint32_t unk04;
     void** unk08;
@@ -1668,13 +1668,13 @@ struct ListenerArray {
     uint32_t unk7c;
     uint32_t unk80;
     uint32_t unk84;
-    uint32_t count;
+    uint32_t iSize;
 };
 
-uint32_t Find_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_BSTArray(ListenerArray* arArray, layout::PlayerRadiationDamageData* arValue)
+uint32_t Find_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_BSTArray(BSTArray* arArray, layout::PlayerRadiationDamageData* arValue)
 {
     uint32_t found = UINT32_MAX;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = 0; i < count && found == UINT32_MAX; ++i) {
         void** storage = (arArray->unk00 & 0x80000000) ? (void**)&arArray->unk08 : arArray->unk08;
         if (storage[i] == arValue->spEffect.pPtr)
@@ -1822,9 +1822,9 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_5cc831d3()
 // @f4 0x140aac7b0  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_5cc831d3 {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -1837,19 +1837,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_5cc831d3(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_5cc831d3(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_5cc831d3(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_5cc831d3
@@ -1942,18 +1942,18 @@ bool IsInArray(BSTEventSinkCurrentRadiationSourceCountPtrArray& arArray, BSTEven
 // @f4 0x140aac910  bscore/bstarrayalg.h:310
 // IsInArray<BSTEventSink<CurrentRadiationSourceCount>*>  // src: PDB 1.10.155
 struct LocalA {
-    void** data;
+    void** pBuffer;
     unsigned long long pad;
-    unsigned int count;
+    unsigned int iSize;
 };
 
 bool IsInArray_CurrentRadiationSourceCount(LocalA* arArray, void** arValue)
 {
-    unsigned int n = arArray->count;
+    unsigned int n = arArray->iSize;
     int idx = -1;
     unsigned int i = 0;
     for (; i < n && idx == -1; ++i) {
-        if (arArray->data[i] == *arValue)
+        if (arArray->pBuffer[i] == *arValue)
             idx = (int)i;
     }
     return idx != -1;
@@ -2111,18 +2111,18 @@ struct SortableArray
 	uint64_t unk58;  // 58
 	uint64_t unk60;  // 60
 	uint64_t unk68;  // 68
-	uint32_t size;   // 70
+	uint32_t iSize;   // 70
 };
 
 void SortableArray::QuickSort_BSTSmallArrayHeapAllocator_104(void* arFunctor)
 {
-	if (size > 1) {
-		uint32_t high = size - 1;
+	if (iSize > 1) {
+		uint32_t high = iSize - 1;
 		if (high) {
 			uint32_t pivot = ArrayPartitionRecursive_BSTSmallArrayHeapAllocator_104(arFunctor, 0, high);
 			if (pivot)
 				ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104(arFunctor, 0, pivot - 1);
-			if (pivot < size - 1)
+			if (pivot < iSize - 1)
 				ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104(arFunctor, pivot + 1, high);
 		}
 	}
@@ -2277,18 +2277,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AAD010 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_CurrentRadiationSourceCount {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AAD010();
+    BSTEventSource_CurrentRadiationSourceCount();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AAD010::LockedLists140AAD010() : flag(false)
+BSTEventSource_CurrentRadiationSourceCount::BSTEventSource_CurrentRadiationSourceCount() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_CurrentRadiationSourceCount_ctor
@@ -2320,18 +2320,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AAD080 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AAD080();
+    BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AAD080::LockedLists140AAD080() : flag(false)
+BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount::BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount_ctor
@@ -2404,21 +2404,21 @@ SmallArray80* BSTSmallArray_PlayerRadiationDamageData_16_ctor(SmallArray80* arra
 namespace ns_BSTValueEventSource_CurrentRadiationSourceCount_ctor {
 extern const void* const BSTValueEventSource_CurrentRadiationSourceCount_vftable[];
 
-struct RadiationSourceCountEventSource
+struct BSTValueEventSource_CurrentRadiationSourceCount
 {
     const void* const* dispatch;
-    uint32_t eventState;
+    uint32_t OptionalValue_AlignedBuffer;
     volatile bool hasValue;
-    struct Counts { uint32_t active; uint32_t pending; };
+    struct Counts { uint32_t OwningThread; uint32_t uiLockCount; };
     union { volatile Counts counts; volatile uint64_t countState; };
 
-    RadiationSourceCountEventSource* BSTValueEventSource_CurrentRadiationSourceCount_ctor();
+    BSTValueEventSource_CurrentRadiationSourceCount* BSTValueEventSource_CurrentRadiationSourceCount_ctor();
     void Initialize()
     {
         dispatch = BSTValueEventSource_CurrentRadiationSourceCount_vftable;
         hasValue = false;
-        counts.active = 0;
-        counts.pending = 0;
+        counts.OwningThread = 0;
+        counts.uiLockCount = 0;
         // Read back the shared counters after resetting both halves.
         countState;
     }
@@ -2433,10 +2433,10 @@ extern RegistryStorage BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEven
 extern RegistryOwner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 RadiationSourceRegistry* BSTGlobalEvent_EventSource_ctor_CurrentRadiationSourceCount(RegistryStorage*, void*);
-void BSTEventSource_RegisterSink_CurrentRadiationSourceCount(void*, RadiationSourceCountEventSource*);
-void BSTValueEventSource_CurrentRadiationSourceCount_BroadcastEvent(RadiationSourceCountEventSource*);
+void BSTEventSource_RegisterSink_CurrentRadiationSourceCount(void*, BSTValueEventSource_CurrentRadiationSourceCount*);
+void BSTValueEventSource_CurrentRadiationSourceCount_BroadcastEvent(BSTValueEventSource_CurrentRadiationSourceCount*);
 
-RadiationSourceCountEventSource* RadiationSourceCountEventSource::BSTValueEventSource_CurrentRadiationSourceCount_ctor()
+BSTValueEventSource_CurrentRadiationSourceCount* BSTValueEventSource_CurrentRadiationSourceCount::BSTValueEventSource_CurrentRadiationSourceCount_ctor()
 {
     Initialize();
     RadiationSourceRegistry* registry = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadiationSourceCount;
@@ -2495,8 +2495,8 @@ public:
     BSTValueEventSource();
     virtual int ProcessEvent(const BSTValueRequestEvent<T>& event, void* source);
 
-    BSTValueState<T> state;
-    ValueLock lock;
+    BSTValueState<T> OptionalValue;
+    ValueLock DataLock;
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude;
@@ -2615,9 +2615,9 @@ struct ActiveEffect
     long uiRefCount;
 };
 
-struct SubArray
+struct BSTArrayBase
 {
-    uint32_t size;
+    uint32_t iSize;
 };
 
 struct Owner
@@ -2625,11 +2625,11 @@ struct Owner
     uint32_t flags;
     ActiveEffect** items;
     uint8_t unk10[0x78];
-    SubArray subArray;
+    BSTArrayBase subArray;
 };
 
 void BSTSmallArrayHeapAllocatorCore_Deallocate(Owner* owner);
-void BSTArrayBase_dtor(SubArray* array);
+void BSTArrayBase_dtor(BSTArrayBase* array);
 
 void BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_dtor(Owner* owner)
 {
@@ -2639,7 +2639,7 @@ void BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_dtor(Owne
     ActiveEffect** data = inlineStorage ? (ActiveEffect**)&owner->items : owner->items;
     if (data != 0)
     {
-        uint32_t count = owner->subArray.size;
+        uint32_t count = owner->subArray.iSize;
         ActiveEffect** slot = inlineStorage ? (ActiveEffect**)&owner->items : owner->items;
         for (uint32_t i = 0; i < count; ++i)
         {
@@ -2649,7 +2649,7 @@ void BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_dtor(Owne
             ++slot;
         }
         BSTSmallArrayHeapAllocatorCore_Deallocate(owner);
-        owner->subArray.size = 0;
+        owner->subArray.iSize = 0;
     }
     BSTArrayBase_dtor(&owner->subArray);
 }
@@ -2662,20 +2662,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_CurrentRadiationSourceCount {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_CurrentRadiationSourceCount_dtor(Object* object) {
+void BSTEventSource_CurrentRadiationSourceCount_dtor(BSTEventSource_CurrentRadiationSourceCount* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -2685,7 +2685,7 @@ void BSTEventSource_CurrentRadiationSourceCount_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -2695,7 +2695,7 @@ void BSTEventSource_CurrentRadiationSourceCount_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -2713,20 +2713,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount_dtor(Object* object) {
+void BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount_dtor(BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -2736,7 +2736,7 @@ void BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount_dtor(Object
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -2746,7 +2746,7 @@ void BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount_dtor(Object
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -2915,26 +2915,26 @@ struct EventSink {
     }
 };
 
-struct EventSource : EventSink {
+struct BSTValueEventSource_CurrentRadsDisplayMagnitude : EventSink {
     uint8_t pad08[0x4];
-    FlagWrap flag28;
+    FlagWrap OptionalValue_hasValue;
     uint8_t padMid[0x3];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 
-    ~EventSource();
+    ~BSTValueEventSource_CurrentRadsDisplayMagnitude();
 };
 
 // Unregisters and clears the UCurrentRadsDisplayMagnitude value event source under spin-lock.
 // src: reasoned name
-EventSource::~EventSource()
+BSTValueEventSource_CurrentRadsDisplayMagnitude::~BSTValueEventSource_CurrentRadsDisplayMagnitude()
 {
     vtbl = BSTValueEventSource_CurrentRadsDisplayMagnitude_vftable;
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude) {
         BSTEventSource_UnregisterSink_CurrentRadsDisplayMagnitude(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude + 0x10, this);
     }
     {
-        AutoSpinLock guard(&lock);
-        if (flag28.val) flag28.val = 0;
+        AutoSpinLock guard(&DataLock);
+        if (OptionalValue_hasValue.val) OptionalValue_hasValue.val = 0;
         BSTValueEventSource_CurrentRadsDisplayMagnitude_BroadcastEvent(this);
     }
 }
@@ -3129,24 +3129,24 @@ struct BSTCachedCalculation_Bool
     }
 };
 
-struct Target
+struct HUDRadiationModel
 {
     char pad000[0x180];
-    unsigned int uiAmount;      // 0x180
+    unsigned int EnvironmentalDamageA_iSize;      // 0x180
 };
 
 struct LocalLambda
 {
-    BSTCachedCalculation_Bool<Lambda>* pFlag;   // 0x08
-    Target* pTarget;                              // 0x10
+    BSTCachedCalculation_Bool<Lambda>* showEnvironmentalDamage;   // 0x08
+    HUDRadiationModel* __this;                              // 0x10
 
-    unsigned int operator()() const { return (*pFlag)() ? pTarget->uiAmount : 0; }
+    unsigned int operator()() const { return (*showEnvironmentalDamage)() ? __this->EnvironmentalDamageA_iSize : 0; }
 };
 
 struct LocalBSTCachedCalculation
 {
     BSTOptional<unsigned int> Cache;    // 0x00
-    LocalLambda Calculation;       // 0x08
+    LocalLambda Functor;       // 0x08
 
     unsigned int& BSTCachedCalculation_lambda_1d8ce31a_operator_call();
 };
@@ -3156,7 +3156,7 @@ unsigned int& LocalBSTCachedCalculation::BSTCachedCalculation_lambda_1d8ce31a_op
 {
     if (!Cache.bHasValue)
     {
-        unsigned int value = Calculation();
+        unsigned int value = Functor();
         Cache = value;
     }
     return Cache.Value;
@@ -3172,22 +3172,22 @@ namespace PowerArmor { bool QActorInPowerArmor(const Actor& a); }
 extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern Actor* pPlayer_2;
 struct Cached {
-    bool value;
-    bool computed;
+    bool AlignedBuffer;
+    bool hasValue;
 };
 bool& BSTCachedCalculation_lambda_30cf0868_operator_call(Cached* self)
 {
-    if (!self->computed) {
+    if (!self->hasValue) {
         bool result;
         if (BSTSingletonSDMBase_pinstanceS_PipboyManager->QPipboyActive() && !PowerArmor::QActorInPowerArmor(*pPlayer_2))
             result = true;
         else
             result = false;
-        self->value = result;
-        if (!self->computed)
-            self->computed = true;
+        self->AlignedBuffer = result;
+        if (!self->hasValue)
+            self->hasValue = true;
     }
-    return self->value;
+    return self->AlignedBuffer;
 }
 }   // namespace ns_BSTCachedCalculation_lambda_30cf0868_operator_call
 
@@ -3200,8 +3200,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -3213,10 +3213,10 @@ uint8_t HUDRadiationModel_lambda_39c2a02e_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_39c2a02e_operator_call()
 {
-    if (!ready) {
-        value = HUDRadiationModel_lambda_39c2a02e_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDRadiationModel_lambda_39c2a02e_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -3289,9 +3289,9 @@ struct Calculation96e7210c7f41e1c5837e7c8a343bafaa {
 
 // BSTCachedCalculation<_lambda_96e7210c7f41e1c5837e7c8a343bafaa_>: a value computed on first use.
 struct CachedCalculation96e7210c7f41e1c5837e7c8a343bafaa {
-    bool value;
-    bool cached;
-    Calculation96e7210c7f41e1c5837e7c8a343bafaa calculation;
+    bool AlignedBuffer;
+    bool hasValue;
+    Calculation96e7210c7f41e1c5837e7c8a343bafaa Functor_hasEnvironmentalRadiation;
 
     // BSTCachedCalculation::operator()  // src: modding community (Buffout 4 PDB)
     bool& BSTCachedCalculation_lambda_96e7210c_operator_call();
@@ -3300,13 +3300,13 @@ struct CachedCalculation96e7210c7f41e1c5837e7c8a343bafaa {
 // Computes the value the first time and returns it.
 bool& CachedCalculation96e7210c7f41e1c5837e7c8a343bafaa::BSTCachedCalculation_lambda_96e7210c_operator_call()
 {
-    if (!cached) {
-        value = calculation.HUDRadiationModel_lambda_96e7210c_operator_call();
-        if (!cached) {
-            cached = true;
+    if (!hasValue) {
+        AlignedBuffer = Functor_hasEnvironmentalRadiation.HUDRadiationModel_lambda_96e7210c_operator_call();
+        if (!hasValue) {
+            hasValue = true;
         }
     }
-    return value;
+    return AlignedBuffer;
 }
 
 // @f4 0x140aae120  bscore/bstcachedcalculation.h:54
@@ -3877,24 +3877,24 @@ uint32_t BSTArray_AddUninitialized_PlayerRadiationDamageData(SmallArray80* array
 
 // @f4 0x140aae8c0  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Allocate {
-struct Obj {
+struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104 {
     char m_pad_0x0[0x8];
-    void* m_value;
+    void* pAllocator;
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 104); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 104); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Allocate
 
 // @f4 0x140aae8d0  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Allocate {
-struct Obj {
+struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128 {
     char m_pad_0x0[0x8];
-    void* m_value;
+    void* pAllocator;
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 128); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 128); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Allocate
 
 // @f4 0x140aae8e0  bscore/BSTSmallArray.inl:36
@@ -4210,23 +4210,23 @@ public:
 
 // src: reasoned name. A BSTValueEventSource<Event> seen as its fields: a 0x4-byte held value, its flag at
 // +0xc and the lock at +0x10.
-struct ValueSourceFieldsFCL10 {
+struct BSTValueEventSource_CurrentRadiationSourceCount {
     void* vtable;            // 00
-    char value[0x4];        // 08
-    bool present;            // c
+    char OptionalValue_AlignedBuffer[0x4];        // 08
+    bool OptionalValue_hasValue;            // c
     char padd[0x3];     // d
-    BSSpinLock lock;         // 10
+    BSSpinLock DataLock;         // 10
 };
 
-void BSTValueEventSource_CurrentRadiationSourceCount_BroadcastEvent(ValueSourceFieldsFCL10* source) throw();  // sends the (now empty) value to the sinks
+void BSTValueEventSource_CurrentRadiationSourceCount_BroadcastEvent(BSTValueEventSource_CurrentRadiationSourceCount* source) throw();  // sends the (now empty) value to the sinks
 
 // src: reasoned name (one instance of the BSTValueEventSource<Event> template; which event is not recorded where
 // it can be read). Under the lock, forgets the held value and tells the sinks.
-void BSTValueEventSource_CurrentRadiationSourceCount_ClearValue(ValueSourceFieldsFCL10* source)
+void BSTValueEventSource_CurrentRadiationSourceCount_ClearValue(BSTValueEventSource_CurrentRadiationSourceCount* source)
 {
-    BSAutoSpinLock locker(&source->lock);
-    if (source->present) {
-        source->present = false;
+    BSAutoSpinLock locker(&source->DataLock);
+    if (source->OptionalValue_hasValue) {
+        source->OptionalValue_hasValue = false;
     }
     BSTValueEventSource_CurrentRadiationSourceCount_BroadcastEvent(source);
 }
@@ -4260,23 +4260,23 @@ public:
 
 // src: reasoned name. A BSTValueEventSource<Event> seen as its fields: a 0x4-byte held value, its flag at
 // +0xc and the lock at +0x10.
-struct ValueSourceFieldsFCL10 {
+struct BSTValueEventSource_CurrentRadsDisplayMagnitude {
     void* vtable;            // 00
-    char value[0x4];        // 08
-    bool present;            // c
+    char OptionalValue_AlignedBuffer[0x4];        // 08
+    bool OptionalValue_hasValue;            // c
     char padd[0x3];     // d
-    BSSpinLock lock;         // 10
+    BSSpinLock DataLock;         // 10
 };
 
-void BSTValueEventSource_CurrentRadsDisplayMagnitude_BroadcastEvent(ValueSourceFieldsFCL10* source) throw();  // sends the (now empty) value to the sinks
+void BSTValueEventSource_CurrentRadsDisplayMagnitude_BroadcastEvent(BSTValueEventSource_CurrentRadsDisplayMagnitude* source) throw();  // sends the (now empty) value to the sinks
 
 // src: reasoned name (one instance of the BSTValueEventSource<Event> template; which event is not recorded where
 // it can be read). Under the lock, forgets the held value and tells the sinks.
-void BSTValueEventSource_CurrentRadsDisplayMagnitude_ClearValue(ValueSourceFieldsFCL10* source)
+void BSTValueEventSource_CurrentRadsDisplayMagnitude_ClearValue(BSTValueEventSource_CurrentRadsDisplayMagnitude* source)
 {
-    BSAutoSpinLock locker(&source->lock);
-    if (source->present) {
-        source->present = false;
+    BSAutoSpinLock locker(&source->DataLock);
+    if (source->OptionalValue_hasValue) {
+        source->OptionalValue_hasValue = false;
     }
     BSTValueEventSource_CurrentRadsDisplayMagnitude_BroadcastEvent(source);
 }
@@ -4310,23 +4310,23 @@ public:
 
 // src: reasoned name. A BSTValueEventSource<Event> seen as its fields: a 0x4-byte held value, its flag at
 // +0xc and the lock at +0x10.
-struct ValueSourceFieldsFCL10 {
+struct BSTValueEventSource_CurrentRadsPercentOfLethal {
     void* vtable;            // 00
-    char value[0x4];        // 08
-    bool present;            // c
+    char OptionalValue_AlignedBuffer[0x4];        // 08
+    bool OptionalValue_hasValue;            // c
     char padd[0x3];     // d
-    BSSpinLock lock;         // 10
+    BSSpinLock DataLock;         // 10
 };
 
-void BSTValueEventSource_CurrentRadsPercentOfLethal_BroadcastEvent(ValueSourceFieldsFCL10* source) throw();  // sends the (now empty) value to the sinks
+void BSTValueEventSource_CurrentRadsPercentOfLethal_BroadcastEvent(BSTValueEventSource_CurrentRadsPercentOfLethal* source) throw();  // sends the (now empty) value to the sinks
 
 // src: reasoned name (one instance of the BSTValueEventSource<Event> template; which event is not recorded where
 // it can be read). Under the lock, forgets the held value and tells the sinks.
-void BSTValueEventSource_CurrentRadsPercentOfLethal_ClearValue(ValueSourceFieldsFCL10* source)
+void BSTValueEventSource_CurrentRadsPercentOfLethal_ClearValue(BSTValueEventSource_CurrentRadsPercentOfLethal* source)
 {
-    BSAutoSpinLock locker(&source->lock);
-    if (source->present) {
-        source->present = false;
+    BSAutoSpinLock locker(&source->DataLock);
+    if (source->OptionalValue_hasValue) {
+        source->OptionalValue_hasValue = false;
     }
     BSTValueEventSource_CurrentRadsPercentOfLethal_BroadcastEvent(source);
 }
@@ -4339,15 +4339,15 @@ class ForwardTarget;
 void* BSTSmallArrayHeapAllocatorCore_Deallocate(ForwardTarget* target);  // the forwarded call
 
 // src: reasoned name. An owner holding the target pointer at +0x8.
-struct ForwardOwner8 {
+struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104 {
     char unk00[0x8];
-    ForwardTarget* target;  // 8
+    ForwardTarget* pAllocator;  // 8
 };
 
 // src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Deallocate(ForwardOwner8* owner)
+void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104* owner)
 {
-    return BSTSmallArrayHeapAllocatorCore_Deallocate(owner->target);
+    return BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Deallocate
 
@@ -4358,15 +4358,15 @@ class ForwardTarget;
 void* BSTSmallArrayHeapAllocatorCore_Deallocate(ForwardTarget* target);  // the forwarded call
 
 // src: reasoned name. An owner holding the target pointer at +0x8.
-struct ForwardOwner8 {
+struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128 {
     char unk00[0x8];
-    ForwardTarget* target;  // 8
+    ForwardTarget* pAllocator;  // 8
 };
 
 // src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Deallocate(ForwardOwner8* owner)
+void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128* owner)
 {
-    return BSTSmallArrayHeapAllocatorCore_Deallocate(owner->target);
+    return BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Deallocate
 
@@ -4718,59 +4718,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_CurrentRadiationSourceCount;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_CurrentRadiationSourceCount* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_CurrentRadiationSourceCount {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_CurrentRadiationSourceCount_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_CurrentRadiationSourceCount_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_CurrentRadiationSourceCount::BSTEventSource_CurrentRadiationSourceCount_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_CurrentRadiationSourceCount_Notify
 
@@ -4860,59 +4860,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_CurrentRadsDisplayMagnitude;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_CurrentRadsDisplayMagnitude* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_CurrentRadsDisplayMagnitude {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_CurrentRadsDisplayMagnitude_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_CurrentRadsDisplayMagnitude_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_CurrentRadsDisplayMagnitude::BSTEventSource_CurrentRadsDisplayMagnitude_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_CurrentRadsDisplayMagnitude_Notify
 
@@ -5002,59 +5002,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_CurrentRadsPercentOfLethal;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_CurrentRadsPercentOfLethal* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_CurrentRadsPercentOfLethal {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_CurrentRadsPercentOfLethal_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_CurrentRadsPercentOfLethal_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_CurrentRadsPercentOfLethal::BSTEventSource_CurrentRadsPercentOfLethal_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_CurrentRadsPercentOfLethal_Notify
 
@@ -5373,18 +5373,18 @@ public:
 };
 
 // src: reasoned name. An object with a flag at +0xc guarded by the lock at +0x10.
-struct LockedFlagFcL10 {
+struct BSTValueEventSource_CurrentRadsDisplayMagnitude {
     char unk00[0xc];
-    bool flag;            // c
+    bool OptionalValue_hasValue;            // c
     char pad[0x3];
-    BSSpinLock lock;      // 10
+    BSSpinLock DataLock;      // 10
 };
 
 // src: reasoned name (one instance of a template). Reads the flag under the lock.
-bool BSTValueEventSource_CurrentRadsDisplayMagnitude_QHasValue(LockedFlagFcL10* object)
+bool BSTValueEventSource_CurrentRadsDisplayMagnitude_QHasValue(BSTValueEventSource_CurrentRadsDisplayMagnitude* object)
 {
-    BSAutoSpinLock locker(&object->lock);
-    return object->flag;
+    BSAutoSpinLock locker(&object->DataLock);
+    return object->OptionalValue_hasValue;
 }
 }   // namespace ns_BSTValueEventSource_CurrentRadsDisplayMagnitude_QHasValue
 
@@ -5397,15 +5397,15 @@ void BSTSmallArrayHeapAllocatorCore_Reallocate(BlockStore* store, void* first, v
                    uint32_t elementSize);
 
 // src: reasoned name. An owner holding the block store at +8.
-struct BlockStoreOwner {
+struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104 {
     void* unk00;        // 00
-    BlockStore* store;  // 08
+    BlockStore* pAllocator;  // 08
 };
 
 // src: reasoned name (one instance of a typed wrapper). Forwards to the store with 0x68-byte elements.
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Reallocate(BlockStoreOwner* owner, void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Reallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104* owner, void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
 {
-    BSTSmallArrayHeapAllocatorCore_Reallocate(owner->store, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x68);
+    BSTSmallArrayHeapAllocatorCore_Reallocate(owner->pAllocator, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x68);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_Reallocate
 
@@ -5418,15 +5418,15 @@ void BSTSmallArrayHeapAllocatorCore_Reallocate(BlockStore* store, void* first, v
                    uint32_t elementSize);
 
 // src: reasoned name. An owner holding the block store at +8.
-struct BlockStoreOwner {
+struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128 {
     void* unk00;        // 00
-    BlockStore* store;  // 08
+    BlockStore* pAllocator;  // 08
 };
 
 // src: reasoned name (one instance of a typed wrapper). Forwards to the store with 0x80-byte elements.
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Reallocate(BlockStoreOwner* owner, void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Reallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128* owner, void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
 {
-    BSTSmallArrayHeapAllocatorCore_Reallocate(owner->store, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x80);
+    BSTSmallArrayHeapAllocatorCore_Reallocate(owner->pAllocator, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x80);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_Reallocate
 
@@ -5526,11 +5526,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
     void RegisterSink(BSTEventSink* sink);
@@ -5541,24 +5541,24 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingRegistersA.Push(pSink);
         }
     } else {
-        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(pSink);
+        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pSinksA.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(pSink);
+    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingUnregisters.RemoveFast(unregIdx);
+        pPendingUnregistersA.RemoveFast(unregIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_RegisterSink_CurrentRadiationSourceCount
 
@@ -5606,38 +5606,38 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_RegisterSink_CurrentRadsDisplayMagnitude(RegistrationLists* lists, void* pSink)
+void BSTEventSource_RegisterSink_CurrentRadsDisplayMagnitude(BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	uint32_t count = lists->lock.lockCount;
+		lists->pPendingUnregistersA.RemoveAt(index);
+	uint32_t count = lists->mLock.lockCount;
 	if (count - 1 == 0)
 	{
-		lists->lock.owningThread = 0;
+		lists->mLock.owningThread = 0;
 		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, count);
+		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
 	}
 	else
 	{
-		_InterlockedDecrement((long*)&lists->lock.lockCount);
+		_InterlockedDecrement((long*)&lists->mLock.lockCount);
 	}
 }
 }   // namespace ns_BSTEventSource_RegisterSink_CurrentRadsDisplayMagnitude
@@ -5686,38 +5686,38 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_RegisterSink_CurrentRadsPercentOfLethal(RegistrationLists* lists, void* pSink)
+void BSTEventSource_RegisterSink_CurrentRadsPercentOfLethal(BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	uint32_t count = lists->lock.lockCount;
+		lists->pPendingUnregistersA.RemoveAt(index);
+	uint32_t count = lists->mLock.lockCount;
 	if (count - 1 == 0)
 	{
-		lists->lock.owningThread = 0;
+		lists->mLock.owningThread = 0;
 		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, count);
+		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
 	}
 	else
 	{
-		_InterlockedDecrement((long*)&lists->lock.lockCount);
+		_InterlockedDecrement((long*)&lists->mLock.lockCount);
 	}
 }
 }   // namespace ns_BSTEventSource_RegisterSink_CurrentRadsPercentOfLethal
@@ -5785,12 +5785,12 @@ void BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Remove(Ar
 // @f4 0x140ab0510  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_RemoveAt_PlayerRadiationDamageData {
 struct Listener;
-struct ListenerIterator
+struct BSTArrayIterator_PlayerRadiationDamageData
 {
-    Listener** entry;
+    Listener** pCurrent;
 
-    ListenerIterator(Listener** value) : entry(value) {}
-    ListenerIterator(const ListenerIterator& other) : entry(other.entry) {}
+    BSTArrayIterator_PlayerRadiationDamageData(Listener** value) : pCurrent(value) {}
+    BSTArrayIterator_PlayerRadiationDamageData(const BSTArrayIterator_PlayerRadiationDamageData& other) : pCurrent(other.pCurrent) {}
 };
 
 struct ListenerArray
@@ -5808,23 +5808,23 @@ struct ListenerArray
         return (capacityAndFlags & 0x80000000) ? storage.inlineEntries : storage.allocated;
     }
 
-    uint32_t IndexOf(ListenerIterator position)
+    uint32_t IndexOf(BSTArrayIterator_PlayerRadiationDamageData position)
     {
-        return static_cast<uint32_t>(position.entry - Entries());
+        return static_cast<uint32_t>(position.pCurrent - Entries());
     }
 
-    ListenerIterator BSTArray_RemoveAt_PlayerRadiationDamageData(const ListenerIterator& position);
+    BSTArrayIterator_PlayerRadiationDamageData BSTArray_RemoveAt_PlayerRadiationDamageData(const BSTArrayIterator_PlayerRadiationDamageData& position);
 };
 
 void BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Remove(ListenerArray* array, uint32_t index, uint32_t count);
 
-ListenerIterator ListenerArray::BSTArray_RemoveAt_PlayerRadiationDamageData(const ListenerIterator& aWhere)
+BSTArrayIterator_PlayerRadiationDamageData ListenerArray::BSTArray_RemoveAt_PlayerRadiationDamageData(const BSTArrayIterator_PlayerRadiationDamageData& aWhere)
 {
     uint32_t index = IndexOf(aWhere);
     BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Remove(this, index, 1);
     if (!count)
-        return ListenerIterator(0);
-    return ListenerIterator(Entries() + index);
+        return BSTArrayIterator_PlayerRadiationDamageData(0);
+    return BSTArrayIterator_PlayerRadiationDamageData(Entries() + index);
 }
 }   // namespace ns_BSTArray_RemoveAt_PlayerRadiationDamageData
 
@@ -6000,10 +6000,10 @@ void BSStringT_char_22_FixedLengthMemoryManagementPol_SPrintF(void* target, cons
 
 // @f4 0x140ab07f0  bscore/bsstring.h:717
 struct StaticString {
-    char buf[0x16];
-    char* data;
-    uint16_t len;
-    uint16_t cap;
+    char pMemberString[0x16];
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 
     // Copies up to maxLen characters into fixed inline buffer storage.
     // src: reasoned name
@@ -6018,9 +6018,9 @@ bool StaticString::Set(const char* src, size_t maxLen) {
     } else {
         ++maxLen;
     }
-    if (maxLen > cap) {
-        data = buf;
-        cap = 0x16;
+    if (maxLen > sMaxLen) {
+        pString = pMemberString;
+        sMaxLen = 0x16;
         if (maxLen > 0x16) {
             maxLen = 0x16;
         }
@@ -6028,27 +6028,27 @@ bool StaticString::Set(const char* src, size_t maxLen) {
     if (maxLen <= slen) {
         slen = maxLen - 1;
     }
-    if (data) {
+    if (pString) {
         if (src) {
-            if (cap >= 1) {
-                size_t copyCap = (cap < slen) ? cap : slen;
-                if (src + slen > data && data + copyCap > src) {
-                    memmove_s(data, copyCap, src, slen);
+            if (sMaxLen >= 1) {
+                size_t copyCap = (sMaxLen < slen) ? sMaxLen : slen;
+                if (src + slen > pString && pString + copyCap > src) {
+                    memmove_s(pString, copyCap, src, slen);
                 } else {
-                    memcpy_s(data, copyCap, src, slen);
+                    memcpy_s(pString, copyCap, src, slen);
                 }
-                data[slen] = '\0';
-                len = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
+                pString[slen] = '\0';
+                sLen = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
             } else {
-                len = 0;
+                sLen = 0;
             }
         } else if (maxLen) {
-            *data = '\0';
-            len = 0;
+            *pString = '\0';
+            sLen = 0;
         } else {
-            data = 0;
-            len = 0;
-            cap = 0;
+            pString = 0;
+            sLen = 0;
+            sMaxLen = 0;
         }
     }
     return slen != 0;
@@ -6082,26 +6082,26 @@ public:
 
 // src: reasoned name. An object keeping an optional 32-bit value at +8 (flag at +0xc) under its spin lock at
 // +0x10.
-struct LockedWordSource_10_c {
+struct BSTValueEventSource_CurrentRadiationSourceCount {
     char unk000[0x8];
-    uint32_t value;  // 8
-    bool present;  // C
+    uint32_t OptionalValue_AlignedBuffer;  // 8
+    bool OptionalValue_hasValue;  // C
     char unk00D[0x3];
-    BSSpinLock lock;  // 10
+    BSSpinLock DataLock;  // 10
 };
 
-void BSTValueEventSource_CurrentRadiationSourceCount_BroadcastEvent(LockedWordSource_10_c* source) throw();  // tells the sinks
+void BSTValueEventSource_CurrentRadiationSourceCount_BroadcastEvent(BSTValueEventSource_CurrentRadiationSourceCount* source) throw();  // tells the sinks
 
 // src: reasoned name (one instance of a template). Under the lock, stores the value (constructing the optional when it
 // was empty) and tells the sinks.
-void BSTValueEventSource_CurrentRadiationSourceCount_SetValue(LockedWordSource_10_c* source, const uint32_t* arValue)
+void BSTValueEventSource_CurrentRadiationSourceCount_SetValue(BSTValueEventSource_CurrentRadiationSourceCount* source, const uint32_t* arValue)
 {
-    BSAutoSpinLock locker(&source->lock);
-    if (source->present) {
-        source->value = *arValue;
+    BSAutoSpinLock locker(&source->DataLock);
+    if (source->OptionalValue_hasValue) {
+        source->OptionalValue_AlignedBuffer = *arValue;
     } else {
-        source->value = *arValue;
-        source->present = true;
+        source->OptionalValue_AlignedBuffer = *arValue;
+        source->OptionalValue_hasValue = true;
     }
     BSTValueEventSource_CurrentRadiationSourceCount_BroadcastEvent(source);
 }
@@ -6135,26 +6135,26 @@ public:
 
 // src: reasoned name. An object keeping an optional 32-bit value at +8 (flag at +0xc) under its spin lock at
 // +0x10.
-struct LockedWordSource_10_c {
+struct BSTValueEventSource_CurrentRadsDisplayMagnitude {
     char unk000[0x8];
-    uint32_t value;  // 8
-    bool present;  // C
+    uint32_t OptionalValue_AlignedBuffer;  // 8
+    bool OptionalValue_hasValue;  // C
     char unk00D[0x3];
-    BSSpinLock lock;  // 10
+    BSSpinLock DataLock;  // 10
 };
 
-void BSTValueEventSource_CurrentRadsDisplayMagnitude_BroadcastEvent(LockedWordSource_10_c* source) throw();  // tells the sinks
+void BSTValueEventSource_CurrentRadsDisplayMagnitude_BroadcastEvent(BSTValueEventSource_CurrentRadsDisplayMagnitude* source) throw();  // tells the sinks
 
 // src: reasoned name (one instance of a template). Under the lock, stores the value (constructing the optional when it
 // was empty) and tells the sinks.
-void BSTValueEventSource_CurrentRadsDisplayMagnitude_SetValue(LockedWordSource_10_c* source, const uint32_t* arValue)
+void BSTValueEventSource_CurrentRadsDisplayMagnitude_SetValue(BSTValueEventSource_CurrentRadsDisplayMagnitude* source, const uint32_t* arValue)
 {
-    BSAutoSpinLock locker(&source->lock);
-    if (source->present) {
-        source->value = *arValue;
+    BSAutoSpinLock locker(&source->DataLock);
+    if (source->OptionalValue_hasValue) {
+        source->OptionalValue_AlignedBuffer = *arValue;
     } else {
-        source->value = *arValue;
-        source->present = true;
+        source->OptionalValue_AlignedBuffer = *arValue;
+        source->OptionalValue_hasValue = true;
     }
     BSTValueEventSource_CurrentRadsDisplayMagnitude_BroadcastEvent(source);
 }
@@ -6188,26 +6188,26 @@ public:
 
 // src: reasoned name. An object keeping an optional 32-bit value at +8 (flag at +0xc) under its spin lock at
 // +0x10.
-struct LockedWordSource_10_c {
+struct BSTValueEventSource_CurrentRadsPercentOfLethal {
     char unk000[0x8];
-    uint32_t value;  // 8
-    bool present;  // C
+    uint32_t OptionalValue_AlignedBuffer;  // 8
+    bool OptionalValue_hasValue;  // C
     char unk00D[0x3];
-    BSSpinLock lock;  // 10
+    BSSpinLock DataLock;  // 10
 };
 
-void BSTValueEventSource_CurrentRadsPercentOfLethal_BroadcastEvent(LockedWordSource_10_c* source) throw();  // tells the sinks
+void BSTValueEventSource_CurrentRadsPercentOfLethal_BroadcastEvent(BSTValueEventSource_CurrentRadsPercentOfLethal* source) throw();  // tells the sinks
 
 // src: reasoned name (one instance of a template). Under the lock, stores the value (constructing the optional when it
 // was empty) and tells the sinks.
-void BSTValueEventSource_CurrentRadsPercentOfLethal_SetValue(LockedWordSource_10_c* source, const uint32_t* arValue)
+void BSTValueEventSource_CurrentRadsPercentOfLethal_SetValue(BSTValueEventSource_CurrentRadsPercentOfLethal* source, const uint32_t* arValue)
 {
-    BSAutoSpinLock locker(&source->lock);
-    if (source->present) {
-        source->value = *arValue;
+    BSAutoSpinLock locker(&source->DataLock);
+    if (source->OptionalValue_hasValue) {
+        source->OptionalValue_AlignedBuffer = *arValue;
     } else {
-        source->value = *arValue;
-        source->present = true;
+        source->OptionalValue_AlignedBuffer = *arValue;
+        source->OptionalValue_hasValue = true;
     }
     BSTValueEventSource_CurrentRadsPercentOfLethal_BroadcastEvent(source);
 }
@@ -6241,27 +6241,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadiationSourceCount(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_UnregisterSink_CurrentRadiationSourceCount(EventSinkLists* source, void* pSink)
+void BSTEventSource_UnregisterSink_CurrentRadiationSourceCount(BSTEventSource_BSTValueRequestEvent_CurrentRadiationSourceCount* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -6280,19 +6280,19 @@ void BSTEventSource_UnregisterSink_CurrentRadiationSourceCount(EventSinkLists* s
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadiationSourceCount(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    uint32_t count = source->lock.lockCount;
+        source->pPendingRegistersA.RemoveAt(index);
+    uint32_t count = source->mLock.lockCount;
     if (count - 1 == 0)
     {
-        source->lock.owningThread = 0;
+        source->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->lock.lockCount, 0, count);
+        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
     }
     else
     {
-        _InterlockedDecrement((long*)&source->lock.lockCount);
+        _InterlockedDecrement((long*)&source->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_CurrentRadiationSourceCount
@@ -6325,27 +6325,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_UnregisterSink_CurrentRadsDisplayMagnitude(EventSinkLists* source, void* pSink)
+void BSTEventSource_UnregisterSink_CurrentRadsDisplayMagnitude(BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -6364,19 +6364,19 @@ void BSTEventSource_UnregisterSink_CurrentRadsDisplayMagnitude(EventSinkLists* s
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    uint32_t count = source->lock.lockCount;
+        source->pPendingRegistersA.RemoveAt(index);
+    uint32_t count = source->mLock.lockCount;
     if (count - 1 == 0)
     {
-        source->lock.owningThread = 0;
+        source->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->lock.lockCount, 0, count);
+        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
     }
     else
     {
-        _InterlockedDecrement((long*)&source->lock.lockCount);
+        _InterlockedDecrement((long*)&source->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_CurrentRadsDisplayMagnitude
@@ -6409,27 +6409,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadsPercentOfLethal(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_UnregisterSink_CurrentRadsPercentOfLethal(EventSinkLists* source, void* pSink)
+void BSTEventSource_UnregisterSink_CurrentRadsPercentOfLethal(BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -6448,31 +6448,31 @@ void BSTEventSource_UnregisterSink_CurrentRadsPercentOfLethal(EventSinkLists* so
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_BSTValueRequestEvent_CurrentRadsPercentOfLethal(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingRegistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_CurrentRadsPercentOfLethal
 
 // @f4 0x140ab1220  bscore/bsstring.h:779
 namespace ns_BSStringT_char_22_FixedLengthMemoryManagementPol_VSPrintF {
-struct FixedString {
+struct BSStringT_char_22_FixedLengthMemoryManagementPol {
     uint64_t b000;
     uint64_t b008;
     uint32_t b010;
     uint8_t b014;
     uint8_t b015;
-    char* data;
-    uint16_t size;
-    uint16_t capacity;
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 
     int BSStringT_char_22_FixedLengthMemoryManagementPol_VSPrintF(char* fmt, va_list args);
 };
 
 // Formats a va_list string into a 4KB stack buffer and assigns it to the fixed-capacity string.
 // src: reasoned name
-int FixedString::BSStringT_char_22_FixedLengthMemoryManagementPol_VSPrintF(char* apFormat, va_list aList) {
+int BSStringT_char_22_FixedLengthMemoryManagementPol::BSStringT_char_22_FixedLengthMemoryManagementPol_VSPrintF(char* apFormat, va_list aList) {
     char pstring[4096];
     if (strlen(apFormat) > 4096) {
         apFormat[4095] = '\0';
@@ -6480,10 +6480,10 @@ int FixedString::BSStringT_char_22_FixedLengthMemoryManagementPol_VSPrintF(char*
     int res = vsprintf_s(pstring, sizeof(pstring), apFormat, aList);
     size_t len = strlen(pstring);
     size_t needed = len + 1;
-    size_t curCap = capacity;
+    size_t curCap = sMaxLen;
     if (needed > curCap) {
-        data = reinterpret_cast<char*>(this);
-        capacity = 22;
+        pString = reinterpret_cast<char*>(this);
+        sMaxLen = 22;
         if (needed > 22) {
             needed = 22;
         }
@@ -6491,20 +6491,20 @@ int FixedString::BSStringT_char_22_FixedLengthMemoryManagementPol_VSPrintF(char*
     if (needed <= len) {
         len = needed - 1;
     }
-    if (data) {
-        uint16_t cap16 = capacity;
+    if (pString) {
+        uint16_t cap16 = sMaxLen;
         if (cap16 >= 1) {
             size_t capSz = cap16;
             size_t copyLen = (capSz < len) ? capSz : len;
-            if (pstring + len > data && data + copyLen > pstring) {
-                memmove_s(data, copyLen, pstring, len);
+            if (pstring + len > pString && pString + copyLen > pstring) {
+                memmove_s(pString, copyLen, pstring, len);
             } else {
-                memcpy_s(data, copyLen, pstring, len);
+                memcpy_s(pString, copyLen, pstring, len);
             }
-            data[len] = '\0';
-            size = static_cast<uint16_t>(len <= 0xffff ? len : 0xffff);
+            pString[len] = '\0';
+            sLen = static_cast<uint16_t>(len <= 0xffff ? len : 0xffff);
         } else {
-            size = 0;
+            sLen = 0;
         }
     }
     return res;

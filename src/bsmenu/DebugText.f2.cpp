@@ -168,24 +168,24 @@ struct DrawText {
 };
 
 struct MatchTarget {
-    float value0;
-    float value1;
-    int32_t value2;
+    float fX;
+    float fY;
+    int32_t iJustify;
     uint32_t unk0c;
-    uint64_t unk10;
+    uint64_t spNode;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    DrawText* callback;
+    DrawText* pDrawText;
 };
 
 struct Source {
-    int32_t* value0;
-    int32_t* value1;
-    int32_t* value2;
-    uint8_t* flag;
+    int32_t* aiXPos;
+    int32_t* aiYPos;
+    int32_t* aeJustify;
+    uint8_t* btextCleared;
 };
 
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* obj, const char* id, uint64_t value);
@@ -194,18 +194,18 @@ bool DebugText_lambda_dd3fcfe4_operator_call(Source* source, MatchTarget** apPri
 {
     MatchTarget* target = *apPrint;
     if (target != 0 &&
-        static_cast<float>(*source->value0) == target->value0 &&
-        static_cast<float>(*source->value1) == target->value1 &&
-        target->value2 == *source->value2)
+        static_cast<float>(*source->aiXPos) == target->fX &&
+        static_cast<float>(*source->aiYPos) == target->fY &&
+        target->iJustify == *source->aeJustify)
     {
-        if (target->callback != 0)
-            target->callback->SetText("", -1);
+        if (target->pDrawText != 0)
+            target->pDrawText->SetText("", -1);
 
         BSStringT_char_1_DynamicMemoryManagementPol_Set(&(*apPrint)->unk18, "", 0);
-        *source->flag = 1;
+        *source->btextCleared = 1;
     }
 
-    return *source->flag == 0;
+    return *source->btextCleared == 0;
 }
 }   // namespace ns_DebugText_lambda_dd3fcfe4_operator_call
 

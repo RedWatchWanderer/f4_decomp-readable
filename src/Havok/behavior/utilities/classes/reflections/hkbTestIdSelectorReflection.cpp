@@ -119,7 +119,7 @@ struct hkbTestIdSelector
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    unsigned char m18; // +0x18
+    void* m_string; // +0x18
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -127,7 +127,7 @@ void hkStringPtr_dtor(void*);
 
 void* hkbTestIdSelector_dtor(hkbTestIdSelector* apArg1)
 {
-    hkStringPtr_dtor(&apArg1->m18);
+    hkStringPtr_dtor(&apArg1->m_string);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

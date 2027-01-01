@@ -185,7 +185,7 @@ public:
     NiObject* NiStream_GetObjectFromLinkID();   // the next linked object of the stream being loaded
 
     unsigned char unknown008[0x398];
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // src: RTTI (NiTimeController)
@@ -203,13 +203,13 @@ public:
     void NiLookAtController_LinkObject(NiStream& stream);
 
     unsigned char unknown010[0x40];
-    NiAVObject* lookAt;
+    NiAVObject* m_pkLookAt;
 };
 
 void NiLookAtController::NiLookAtController_LinkObject(NiStream& kStream)
 {
     NiTimeController::NiTimeController_LinkObject(kStream);
-    lookAt = static_cast<NiAVObject*>(kStream.NiStream_GetObjectFromLinkID());
+    m_pkLookAt = static_cast<NiAVObject*>(kStream.NiStream_GetObjectFromLinkID());
 }
 }   // namespace ns_NiLookAtController_LinkObject
 
@@ -245,15 +245,15 @@ public:
     bool NiLookAtController_RegisterStreamables(NiStream& stream);
 
     unsigned char unknown010[0x40];
-    NiAVObject* lookAt;
+    NiAVObject* m_pkLookAt;
 };
 
 bool NiLookAtController::NiLookAtController_RegisterStreamables(NiStream& kStream)
 {
     if (!NiTimeController::NiTimeController_RegisterStreamables(kStream))
         return false;
-    if (lookAt)
-        lookAt->RegisterStreamables(kStream);
+    if (m_pkLookAt)
+        m_pkLookAt->RegisterStreamables(kStream);
     return true;
 }
 }   // namespace ns_NiLookAtController_RegisterStreamables
@@ -264,23 +264,23 @@ extern "C" void NiTimeController_SaveBinary(void* self);
 struct Cls_141c3d440 {
     uint8_t unk00[0x48];
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_pkLookAt;
 };
 
 struct Cls_141c3d440_arg2 {
     uint8_t unk00[0x3a0];
-    void* ptr3a0;
+    void* m_pkOstr;
 };
 
 extern "C" void NiLookAtController_SaveBinary(Cls_141c3d440* self, Cls_141c3d440_arg2* arg)
 {
     NiTimeController_SaveBinary(self);
-    void* rbx = arg->ptr3a0;
+    void* rbx = arg->m_pkOstr;
     void** vtable = *reinterpret_cast<void***>(rbx);
     typedef uint64_t (*Fn30)(void*, uint64_t*, uint32_t);
     uint64_t result = reinterpret_cast<Fn30>(vtable[6])(rbx, &self->unk48, 2);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(rbx) + 8) += result;
-    reinterpret_cast<NiStream*>(arg)->SaveLinkID(reinterpret_cast<const NiObject*>(self->unk50));
+    reinterpret_cast<NiStream*>(arg)->SaveLinkID(reinterpret_cast<const NiObject*>(self->m_pkLookAt));
 }
 
 // @f4 0x141c3d4a0  gamebryo/corelibs/nianimation/NiLookAtController.cpp:205
@@ -440,11 +440,11 @@ struct NiObject;
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiTimeController_ProcessClone(NiObject* self, void* cloning);
 
-struct CloneMap {
+struct NiCloningProcess_TableType_NiObject_ptr_NiObject_ptr {
     struct Entry {
-        NiObject* key;
-        NiObject* value;
-        Entry* next;
+        NiObject* Key;
+        NiObject* Value;
+        Entry* pNext;
     };
 
     bool Lookup(NiObject* k, NiObject*& v) const
@@ -452,41 +452,41 @@ struct CloneMap {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        if (pTable) {
+            Entry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == k) {
+                    if (e->Key == k) {
                         result = e;
                         break;
                     }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         Entry* e = result;
         bool ok = e != 0;
         if (ok)
-            v = e->value;
+            v = e->Value;
         return ok;
     }
 
     uint32_t pad00;
-    uint32_t capacity;  // +0x04
+    uint32_t uiSize;  // +0x04
     uint64_t pad08;
-    Entry* sentinel;    // +0x10
+    Entry* pTerminator;    // +0x10
     uint64_t pad18;
-    Entry* entries;     // +0x20
+    Entry* pTable;     // +0x20
 };
 
 struct NiCloningProcess {
     void* pad00;
-    CloneMap cloneMap;  // +0x08
+    NiCloningProcess_TableType_NiObject_ptr_NiObject_ptr cloneMap;  // +0x08
 };
 
 struct NiLookAtController {
     char pad00[0x50];
-    NiObject* lookAt;   // +0x50
+    NiObject* m_pkLookAt;   // +0x50
 };
 
 void NiLookAtController_ProcessClone(NiLookAtController* self, NiCloningProcess& kCloning)
@@ -495,10 +495,10 @@ void NiLookAtController_ProcessClone(NiLookAtController* self, NiCloningProcess&
     NiObject* clone = 0;
     kCloning.cloneMap.Lookup((NiObject*)self, clone);
     NiLookAtController* dest = (NiLookAtController*)clone;
-    if (self->lookAt) {
+    if (self->m_pkLookAt) {
         NiObject* lookAtClone;
-        bool cloned = kCloning.cloneMap.Lookup(self->lookAt, lookAtClone);
-        dest->lookAt = cloned ? lookAtClone : self->lookAt;
+        bool cloned = kCloning.cloneMap.Lookup(self->m_pkLookAt, lookAtClone);
+        dest->m_pkLookAt = cloned ? lookAtClone : self->m_pkLookAt;
     }
 }
 }   // namespace ns_NiLookAtController_ProcessClone
@@ -546,12 +546,12 @@ public:
 
     void NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtController(const void* pValue, uint32_t uiNumEls);
 
-    uint64_t total;     // 0x08
+    uint64_t m_uiAbsoluteCurrentPos;     // 0x08
 };
 
 void Stream_141c3dd60::NiBinaryStreamSave_NiTFlags_unsigned_short_NiLookAtController(const void* pValue, uint32_t uiNumEls)
 {
-    total += Write(pValue, uiNumEls * 2);
+    m_uiAbsoluteCurrentPos += Write(pValue, uiNumEls * 2);
 }
 
 // @f4 0x141c3dd80  gamebryo/corelibs/nimain/NiStream.inl:22
@@ -568,17 +568,17 @@ struct NiBinaryStream {
 };
 
 // The reader's stream sits at +0x398.  src: reasoned name
-struct Reader {
+struct NiStream {
     char unknown000[0x398];
-    NiBinaryStream* stream;
+    NiBinaryStream* m_pkIstr;
 
     void NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtController(void* buffer);
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtController(void* value)
+void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtController(void* value)
 {
-    NiBinaryStream* s = stream;
+    NiBinaryStream* s = m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiLookAtController
@@ -598,17 +598,17 @@ struct NiBinaryStream {
 };
 
 // The reader's stream sits at +0x3a0.  src: reasoned name
-struct Reader {
+struct NiStream {
     char unknown000[0x3a0];
-    NiBinaryStream* stream;
+    NiBinaryStream* m_pkOstr;
 
     void NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtController(void* buffer);
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtController(void* value)
+void NiStream::NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtController(void* value)
 {
-    NiBinaryStream* s = stream;
+    NiBinaryStream* s = m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiLookAtController
@@ -681,14 +681,14 @@ namespace ns_NiLookAtController_SetAxis {
 struct NiLookAtController
 {
     char reserved[0x48];
-    unsigned short flags;
+    unsigned short m_uFlags;
     void SetAxis(unsigned short axis);
 };
 
 void NiLookAtController::SetAxis(unsigned short eAxis)
 {
-    flags &= 0xfff9u;
-    flags |= (unsigned short)(eAxis * 2u);
+    m_uFlags &= 0xfff9u;
+    m_uFlags |= (unsigned short)(eAxis * 2u);
 }
 }   // namespace ns_NiLookAtController_SetAxis
 
@@ -723,25 +723,25 @@ class BitFieldMerge_141c3df30
 public:
     BitFieldMerge_141c3df30* Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos);
 
-    unsigned short m_field;   // +0x00
+    unsigned short Flags;   // +0x00
 };
 
 BitFieldMerge_141c3df30* BitFieldMerge_141c3df30::Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos)
 {
-    m_field = (unsigned short)((m_field & ~aMask) | (aVal << aPos));
+    Flags = (unsigned short)((Flags & ~aMask) | (aVal << aPos));
     return this;
 }
 
 // @f4 0x141c3df50  gamebryo/corelibs/nianimation/NiLookAtController.h:40
 struct Object_141c3df50 {
     char unk00[0x48];
-    unsigned short flags;  // 48
+    unsigned short m_uFlags;  // 48
 };
 
 // src: reasoned; replaces the masked bits of the +0x48 flags with value << shift, returning the object. Name unknown.
 Object_141c3df50* NiLookAtController_SetField(Object_141c3df50* object, unsigned short uVal, unsigned short uMask, unsigned char uPos)
 {
-    object->flags = (uVal << uPos) | (object->flags & ~uMask);
+    object->m_uFlags = (uVal << uPos) | (object->m_uFlags & ~uMask);
     return object;
 }
 
@@ -773,14 +773,14 @@ void NiLookAtController::SetFlip(bool bFlip)
 
 // @f4 0x141c3df90  gamebryo/corelibs/nianimation/NiLookAtController.inl:26
 struct C {
-    long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48;
-    long long value;
+    long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, m_pkTarget, m_spNext, unk48;
+    long long m_pkLookAt;
 };
 
 // src: reasoned - trivial 8-byte field setter at offset 0x50
 void NiLookAtController_SetLookAt(C* self, long long pkLookAt)
 {
-    self->value = pkLookAt;
+    self->m_pkLookAt = pkLookAt;
 }
 
 // @f4 0x141c3dfa0  gamebryo/corelibs/nianimation/NiLookAtController.inl:56
@@ -796,7 +796,7 @@ struct Child
 struct Object
 {
     uint8_t unknown000[0x38];
-    Child* unknown038;
+    Child* m_pkTarget;
 };
 
 struct Node
@@ -809,7 +809,7 @@ extern Node NiAVObject_ms_RTTI;
 
 bool NiLookAtController_TargetIsRequiredType(Object* object)
 {
-    Child* child = object->unknown038;
+    Child* child = object->m_pkTarget;
     if (child == nullptr)
         return false;
     Node* node = child->GetRTTI();

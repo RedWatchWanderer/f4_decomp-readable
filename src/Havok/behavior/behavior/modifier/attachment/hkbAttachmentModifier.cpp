@@ -44,38 +44,38 @@ public:
 
 struct hkbEventProperty
 {
-    hkbEventProperty() : unk00((uint32_t)0xffffffff), unk08(0) {}
+    hkbEventProperty() : m_id((uint32_t)0xffffffff), m_payload(0) {}
 
-    uint32_t unk00;   // 00
+    uint32_t m_id;   // 00
     uint8_t pad04[0x4];
-    uint64_t unk08;   // 08
+    uint64_t m_payload;   // 08
 };
 
 struct hkbEventProperty_68
 {
-    hkbEventProperty_68() : unk00((uint32_t)0xffffffff), unk08(0) {}
+    hkbEventProperty_68() : m_id((uint32_t)0xffffffff), m_payload(0) {}
 
-    uint32_t unk00;   // 00
+    uint32_t m_id;   // 00
     uint8_t pad04[0x4];
-    uint64_t unk08;   // 08
+    uint64_t m_payload;   // 08
 };
 
 struct hkbEventProperty_78
 {
-    hkbEventProperty_78() : unk00((uint32_t)0xffffffff), unk08(0) {}
+    hkbEventProperty_78() : m_id((uint32_t)0xffffffff), m_payload(0) {}
 
-    uint32_t unk00;   // 00
+    uint32_t m_id;   // 00
     uint8_t pad04[0x4];
-    uint64_t unk08;   // 08
+    uint64_t m_payload;   // 08
 };
 
 struct hkbEventProperty_88
 {
-    hkbEventProperty_88() : unk00((uint32_t)0xffffffff), unk08(0) {}
+    hkbEventProperty_88() : m_id((uint32_t)0xffffffff), m_payload(0) {}
 
-    uint32_t unk00;   // 00
+    uint32_t m_id;   // 00
     uint8_t pad04[0x4];
-    uint64_t unk08;   // 08
+    uint64_t m_payload;   // 08
 };
 
 struct hkRefPtr_hkbAttachmentSetup
@@ -438,13 +438,13 @@ struct hkbAttachmentInstance {
     uint64_t unk10;
     uint64_t m_targets_m_attacherHandle_m_frame;
     uint64_t m_targets_m_attacherHandle_m_rigidBody_m_pntr;
-    hkbCharacter* m_attacher;
+    hkbCharacter* m_targets_m_attacherHandle_m_character;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t m_targets_m_attacheeHandle_m_frame;
     uint64_t m_targets_m_attacheeHandle_m_rigidBody_m_pntr;
-    hkbCharacter* m_attachee;
+    hkbCharacter* m_targets_m_attacheeHandle_m_character;
 };
 
 class hkbAttachmentManager {
@@ -516,7 +516,7 @@ void hkbAttachmentModifier::detach(const hkbContext& context)
     hkbPhysicsInterface* physics = context.getPhysicsInterface();
     if (physics && m_attacheeRB) {
         // Q14: the character is read through a reference to its field
-        hkbCharacter*& character = m_attachment->m_attachee;
+        hkbCharacter*& character = m_attachment->m_targets_m_attacheeHandle_m_character;
         if (character) {
             hkbRagdollDriver* driver = character->m_ragdollDriver;
             if (driver)
@@ -534,8 +534,8 @@ void hkbAttachmentModifier::detach(const hkbContext& context)
         m_attacheeRB = 0;
     }
 
-    hkbCharacter* attachee = m_attachment->m_attachee;
-    hkbCharacter* attacher = m_attachment->m_attacher;
+    hkbCharacter* attachee = m_attachment->m_targets_m_attacheeHandle_m_character;
+    hkbCharacter* attacher = m_attachment->m_targets_m_attacherHandle_m_character;
     if (context.getAttachmentManager()->detach(m_attachment, true)) {
         hkbSymbolIdMap* eventIdMap = context.m_behavior->m_eventIdMap;
         if (m_sendToAttacheeOnDetach.m_id != -1 && attachee)
@@ -751,25 +751,25 @@ class hkbAttachmentModifier;
 class hkbCharacter;
 
 
-struct StackObj20
+struct hkbEvent
 {
-    int m0; // +0x0
+    int m_id; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* m_payload; // +0x8
+    void* m_sender; // +0x10
 };
 
 void hkbContext_sendEventToCharacter(void*, void*, void*, void*);
 
 void hkbAttachmentModifier_sendEventToCharacter(hkbAttachmentModifier* apArg1, void* context, const hkbEventProperty& ep, hkbSymbolIdMap* eventIdMap, hkbCharacter* character)
 {
-    StackObj20 tmp;
+    hkbEvent tmp;
     if (ep.m_id != -1 && character != 0)
     {
         void* value = ep.m_payload;
-        tmp.m0 = ep.m_id;
-        tmp.m10 = 0;
-        tmp.m8 = value;
+        tmp.m_id = ep.m_id;
+        tmp.m_sender = 0;
+        tmp.m_payload = value;
         hkbContext_sendEventToCharacter(context, &tmp, character, eventIdMap);
     }
 }

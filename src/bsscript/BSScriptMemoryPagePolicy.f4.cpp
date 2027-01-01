@@ -37,7 +37,7 @@ namespace BSScript {
 class MemoryPage;
 template <class T, class Alloc> class BSTSmartPointer {
 public:
-    T* ptr;
+    T* pPtr;
 };
 }
 struct BSTSmartPointerAutoPtr {};

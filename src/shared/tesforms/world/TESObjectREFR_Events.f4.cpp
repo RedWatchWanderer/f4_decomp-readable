@@ -353,9 +353,9 @@ public:
     uint64_t unk38;
     BSPointerHandle<TESObjectREFR> hAggressor;  // +0x40
     BSPointerHandle<TESObjectREFR> hTarget;     // +0x44
-    BSPointerHandle<TESObjectREFR> hSource;     // +0x48
-    BGSAttackData* pAttackData;                          // +0x50
-    BGSObjectInstanceT<TESObjectWEAP> SourceWeapon;  // +0x58
+    BSPointerHandle<TESObjectREFR> hSourceRef;     // +0x48
+    BGSAttackData* spAttackData;                          // +0x50
+    BGSObjectInstanceT<TESObjectWEAP> Weapon;  // +0x58
     uint64_t pCriticalEffect;
     uint64_t pHitEffect;
     uint64_t spVATSCommand_pPtr;
@@ -392,8 +392,8 @@ public:
 unsigned int TESHitEvent::GetSourceFormID() const
 {
     if (bUsesHitData && uiSourceFormID == 0) {
-        if (HitData.SourceWeapon.pObject) {
-            uiSourceFormID = HitData.SourceWeapon.pObject->iFormID;
+        if (HitData.Weapon.pObject) {
+            uiSourceFormID = HitData.Weapon.pObject->iFormID;
         } else {
             NiPointer<Actor> spaggressor;
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(HitData.hAggressor, spaggressor);
@@ -990,7 +990,7 @@ class BSFixedString
 public:
     BSFixedString();
     ~BSFixedString();
-    const char* pString;
+    const char* pData;
 };
 
 class BSHandleRefObject
@@ -998,7 +998,7 @@ class BSHandleRefObject
 public:
     virtual void slot0();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 };
 
 class TESObjectREFR
@@ -1008,21 +1008,21 @@ public:
     BSHandleRefObject handleRefObject;   // 0x20
 };
 
-class TESObjectREFRPtr
+class NiPointer_TESObjectREFR
 {
 public:
-    TESObjectREFRPtr() : pObject(0) {}
-    ~TESObjectREFRPtr()
+    NiPointer_TESObjectREFR() : m_pObject(0) {}
+    ~NiPointer_TESObjectREFR()
     {
-        if (pObject)
+        if (m_pObject)
         {
-            BSHandleRefObject* h = &pObject->handleRefObject;
-            long count = _InterlockedExchangeAdd(&h->refCount, -1) - 1;
+            BSHandleRefObject* h = &m_pObject->handleRefObject;
+            long count = _InterlockedExchangeAdd(&h->m_uiRefCount, -1) - 1;
             if ((count & 0x3ff) == 0)
                 h->DeleteThis();
         }
     }
-    TESObjectREFR* pObject;
+    TESObjectREFR* m_pObject;
 };
 
 class HitData
@@ -1036,13 +1036,13 @@ public:
 class TESHitEvent
 {
 public:
-    TESHitEvent(const HitData& d) : Data(d), spTarget(), spCause(), Material(), iSourceFormID(0), iProjectileFormID(0), bUsesHitData(true) {}
+    TESHitEvent(const HitData& d) : Data(d), spTarget(), spCause(), Material(), uiSourceFormID(0), uiProjectileFormID(0), bUsesHitData(true) {}
     HitData Data;                   // 0x00
-    TESObjectREFRPtr spTarget;      // 0xE0
-    TESObjectREFRPtr spCause;       // 0xE8
+    NiPointer_TESObjectREFR spTarget;      // 0xE0
+    NiPointer_TESObjectREFR spCause;       // 0xE8
     BSFixedString Material;         // 0xF0
-    uint32_t iSourceFormID;         // 0xF8
-    uint32_t iProjectileFormID;     // 0xFC
+    uint32_t uiSourceFormID;         // 0xF8
+    uint32_t uiProjectileFormID;     // 0xFC
     bool bUsesHitData;              // 0x100
 };
 

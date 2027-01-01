@@ -315,9 +315,9 @@ public:
 
     uint8_t pad00[8];
     void* vtblPad;                  // 0x08
-    CombatGroup** groupData;        // 0x10
-    uint16_t groupMax;              // 0x18
-    uint16_t groupCount;            // 0x1a
+    CombatGroup** CombatGroups_m_pBase;        // 0x10
+    uint16_t CombatGroups_m_usMaxSize;              // 0x18
+    uint16_t CombatGroups_m_usSize;            // 0x1a
     uint8_t pad1c[0x14];
     BSReadWriteLock CombatGroupLock; // 0x30
 };
@@ -328,8 +328,8 @@ bool CombatManager::AddMemberToGroup(Actor& arActor, CombatGroup* apGroup)
     bool result = false;
     if (apGroup) {
         BSAutoWriteLock guard(&CombatGroupLock);
-        for (unsigned i = 0; i < groupCount && !result; i++)
-            result = groupData[i] == apGroup;
+        for (unsigned i = 0; i < CombatGroups_m_usSize && !result; i++)
+            result = CombatGroups_m_pBase[i] == apGroup;
         if (result && !apGroup->IsMember(&arActor))
             result = apGroup->AddMember(&arActor);
     }
@@ -351,10 +351,10 @@ class Actor : public TESObjectREFR {};
 template <unsigned, unsigned> class BSUntypedPointerHandle;
 template <class T, class H> class BSPointerHandle {
 public:
-  unsigned value;
-  BSPointerHandle() : value(0) {}
-  BSPointerHandle(unsigned v) : value(v) {}
-  BSPointerHandle(const BSPointerHandle &v) : value(v.value) {}
+  unsigned iBits;
+  BSPointerHandle() : iBits(0) {}
+  BSPointerHandle(unsigned v) : iBits(v) {}
+  BSPointerHandle(const BSPointerHandle &v) : iBits(v.iBits) {}
 };
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
@@ -387,9 +387,9 @@ extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
 
 struct ActorTargetTable {
   struct Entry {
-    ActorHandle key;
-    __int64 value;
-    Entry *next;
+    ActorHandle Key;
+    __int64 Value;
+    Entry *pNext;
   };
   unsigned storagePolicy, capacity, freeCount, freeIndex;
   Entry *sentinel;
@@ -398,7 +398,7 @@ struct ActorTargetTable {
   struct Iterator {
     Entry *pEntry;
     __forceinline bool IsValid() const { return pEntry != 0; }
-    __forceinline __int64 GetValue() const { return pEntry->value; }
+    __forceinline __int64 GetValue() const { return pEntry->Value; }
   };
   __forceinline Iterator Find(ActorHandle key) const {
     Iterator it;
@@ -407,17 +407,17 @@ struct ActorTargetTable {
   }
   __forceinline Entry *FindEntry(ActorHandle key) const {
     unsigned h;
-    BSCRC32_GenerateCRC_2(h, key.value, 0);
+    BSCRC32_GenerateCRC_2(h, key.iBits, 0);
     Entry *pResult = 0;
     if (entries) {
       Entry *p = entries + (static_cast<size_t>(h) & (capacity - 1));
-      if (p && p->next) {
+      if (p && p->pNext) {
         do {
-          if (p->key.value == key.value) {
+          if (p->Key.iBits == key.iBits) {
             pResult = p;
             break;
           }
-          p = p->next;
+          p = p->pNext;
         } while (p && p != sentinel);
       }
     }
@@ -457,7 +457,7 @@ public:
 void CombatManager::AddLocalActor(Actor *apActor) {
   BSAutoWriteLock lock(&LocalActorLock);
   ActorHandle hactor = MakeHandle(apActor);
-  unsigned uiKey = hactor.value;
+  unsigned uiKey = hactor.iBits;
   if (!pLocalActorTargetingMap->table.FindEntry(hactor)) {
     __int64 value = 0;
     pLocalActorTargetingMap->table.SetAt(hactor, uiKey, value);
@@ -838,10 +838,10 @@ class BSPointerHandle : public Handle
 class Actor
 {
 public:
-    unsigned int GetHandleRefCount() const { return uiRefCount; }
+    unsigned int GetHandleRefCount() const { return m_uiRefCount; }
 
     char cData00[0x28];
-    unsigned int uiRefCount;   // 0x28: the low 10 bits count handle references
+    unsigned int m_uiRefCount;   // 0x28: the low 10 bits count handle references
 };
 
 
@@ -1053,10 +1053,10 @@ class Actor : public TESObjectREFR {};
 template <unsigned, unsigned> class BSUntypedPointerHandle;
 template <class T, class H> class BSPointerHandle {
 public:
-  unsigned value;
-  BSPointerHandle() : value(0) {}
-  BSPointerHandle(unsigned v) : value(v) {}
-  BSPointerHandle(const BSPointerHandle &v) : value(v.value) {}
+  unsigned iBits;
+  BSPointerHandle() : iBits(0) {}
+  BSPointerHandle(unsigned v) : iBits(v) {}
+  BSPointerHandle(const BSPointerHandle &v) : iBits(v.iBits) {}
 };
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
@@ -1089,9 +1089,9 @@ extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
 
 struct ActorTargetTable {
   struct Entry {
-    ActorHandle key;
-    __int64 value;
-    Entry *next;
+    ActorHandle Key;
+    __int64 Value;
+    Entry *pNext;
   };
   unsigned storagePolicy, capacity, freeCount, freeIndex;
   Entry *sentinel;
@@ -1100,7 +1100,7 @@ struct ActorTargetTable {
   struct Iterator {
     Entry *pEntry;
     __forceinline bool IsValid() const { return pEntry != 0; }
-    __forceinline __int64 GetValue() const { return pEntry->value; }
+    __forceinline __int64 GetValue() const { return pEntry->Value; }
   };
   __forceinline Iterator Find(ActorHandle key) const {
     Iterator it;
@@ -1109,17 +1109,17 @@ struct ActorTargetTable {
   }
   __forceinline Entry *FindEntry(ActorHandle key) const {
     unsigned h;
-    BSCRC32_GenerateCRC_2(h, key.value, 0);
+    BSCRC32_GenerateCRC_2(h, key.iBits, 0);
     Entry *pResult = 0;
     if (entries) {
       Entry *p = entries + (static_cast<size_t>(h) & (capacity - 1));
-      if (p && p->next) {
+      if (p && p->pNext) {
         do {
-          if (p->key.value == key.value) {
+          if (p->Key.iBits == key.iBits) {
             pResult = p;
             break;
           }
-          p = p->next;
+          p = p->pNext;
         } while (p && p != sentinel);
       }
     }
@@ -1166,10 +1166,10 @@ public:
 void CombatManager::UntargetLocalActor(Actor *apActor, CombatGroup *apGroup) {
   BSAutoWriteLock lock(&LocalActorLock);
   ActorHandle hactor = MakeHandle(apActor);
-  unsigned uiKey = hactor.value;
+  unsigned uiKey = hactor.iBits;
   ActorTargetTable::Entry *pFound;
   if (pLocalActorTargetingMap->table.Lookup(hactor, pFound)) {
-    __int64 itargetingBitfield = pFound->value;
+    __int64 itargetingBitfield = pFound->Value;
     __int64 iGroupBit = (__int64)1 << apGroup->uiGroupNum;
     if ((itargetingBitfield & iGroupBit) != 0) {
       itargetingBitfield &= ~iGroupBit;
@@ -1674,18 +1674,18 @@ public:
     template <class T>
     void WriteValue(T value)
     {
-        const uint32_t size = m_size + sizeof(T);
-        if (size > m_capacity)
+        const uint32_t size = iBufferPosition + sizeof(T);
+        if (size > iBufferSize)
             ExpandBuffer(size);
-        *(T*)(m_buffer + m_size) = value;
-        m_size = size;
+        *(T*)(Buffer + iBufferPosition) = value;
+        iBufferPosition = size;
     }
 
     void ExpandBuffer(uint32_t size);
 
-    char* m_buffer;         // 08
-    uint32_t m_capacity;    // 10
-    uint32_t m_size;        // 14
+    char* Buffer;         // 08
+    uint32_t iBufferSize;    // 10
+    uint32_t iBufferPosition;        // 14
 };
 // src: reasoned layout (CombatGroup: the two dwords CombatManager::SaveGame writes before CombatGroup::SaveGame)
 class CombatGroup
@@ -1696,7 +1696,7 @@ public:
 };
 
 // src: PC_PDB_2019 (NiTPrimitiveArray<CombatGroup*>)
-struct CombatGroupArray
+struct NiTPrimitiveArray_CombatGroup_ptr
 {
     void* pVtbl;                    // 00
     CombatGroup** m_pBase;          // 08
@@ -1722,7 +1722,7 @@ public:
     void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
 
     uint64_t uiSingletonPad;                            // 00
-    CombatGroupArray CombatGroups;                      // 08
+    NiTPrimitiveArray_CombatGroup_ptr CombatGroups;                      // 08
     LocalActorTargetingMap* pLocalActorTargetingMap;    // 20
     uint8_t* pCombatBlackboard;                         // 28
     uint64_t CombatGroupLock;                           // 30
@@ -1782,7 +1782,7 @@ class NiPointer;
 
 class BSPointerHandle {
 public:
-    uint32_t handle;
+    uint32_t iBits;
 };
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(BSPointerHandle& handle, NiPointer<Actor>& actor);
@@ -1804,25 +1804,25 @@ public:
     T* raw;
 };
 
-struct CombatGroupMember {
-    BSPointerHandle handle;
+struct CombatMember {
+    BSPointerHandle hActor;
     uint8_t rest[20];
 };
 
 class CombatGroup {
     uint8_t beforeMembers[0x20];
 public:
-    CombatGroupMember* members;
+    CombatMember* MemberArray_pBuffer;
     uint8_t gap[8];
-    uint32_t memberCount;
+    uint32_t MemberArray_iSize;
 };
 
 class CombatManager {
     uint8_t beforeGroups[0x10];
 public:
-    CombatGroup** groupData;
+    CombatGroup** CombatGroups_m_pBase;
     uint8_t gap[2];
-    uint16_t groupCount;
+    uint16_t CombatGroups_m_usSize;
     uint8_t afterCount[0x38];
     uint32_t uiCombatantCount;
 
@@ -1834,22 +1834,22 @@ public:
 void CombatManager::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer) {
     uiCombatantCount = 0;
 
-    for (uint32_t i = 0; i < groupCount; ++i) {
-        CombatGroup* group = groupData[i];
+    for (uint32_t i = 0; i < CombatGroups_m_usSize; ++i) {
+        CombatGroup* group = CombatGroups_m_pBase[i];
         if (group) {
             CombatGroup_FinishLoadGame(group, apLoadGameBuffer);
-            uiCombatantCount += group->memberCount;
+            uiCombatantCount += group->MemberArray_iSize;
         }
     }
 
-    for (uint32_t j = 0; j < groupCount; ++j) {
-        CombatGroup* group = groupData[j];
+    for (uint32_t j = 0; j < CombatGroups_m_usSize; ++j) {
+        CombatGroup* group = CombatGroups_m_pBase[j];
         if (!group) {
             continue;
         }
-        for (uint32_t k = 0; k < group->memberCount; ++k) {
+        for (uint32_t k = 0; k < group->MemberArray_iSize; ++k) {
             BSPointerHandle handle;
-            handle.handle = group->members[k].handle.handle;
+            handle.iBits = group->MemberArray_pBuffer[k].hActor.iBits;
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, NiPointer<Actor>());
         }
     }
@@ -1873,11 +1873,11 @@ template<class T>
 class NiTPrimitiveArray {
 public:
     virtual ~NiTPrimitiveArray();
-    T* pData;
-    unsigned short usMaxSize;
-    unsigned short usSize;
-    unsigned short usESize;
-    unsigned short usGrowBy;
+    T* m_pBase;
+    unsigned short m_usMaxSize;
+    unsigned short m_usSize;
+    unsigned short m_usESize;
+    unsigned short m_usGrowBy;
 };
 
 class CombatManager {
@@ -1893,8 +1893,8 @@ public:
 // src: PC_PDB_2019 0x141086e90
 CombatGroup* CombatManager::GetCombatGroup(unsigned int auiGroupID) {
     BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> guard(CombatGroupLock);
-    for (unsigned int index = 0; index < CombatGroups.usSize; ++index) {
-        CombatGroup* group = CombatGroups.pData[index];
+    for (unsigned int index = 0; index < CombatGroups.m_usSize; ++index) {
+        CombatGroup* group = CombatGroups.m_pBase[index];
         if (group && group->uiGroupID == auiGroupID) {
             return group;
         }
@@ -2324,13 +2324,13 @@ struct Unknown_Lambda {
     // Saves the actor of one targeting entry.
     BSContainer::ForEachResult CombatManager_lambda_a850e8a2_operator_call(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& hactor, uint32_t itargetingBitfield) const;
 
-    BGSSaveGameBuffer*& rpBuffer;
+    BGSSaveGameBuffer*& apSaveGameBuffer;
 };
 
 // src: PC_PDB_2019 0x141087600 (a lambda's operator())
 BSContainer::ForEachResult Unknown_Lambda::CombatManager_lambda_a850e8a2_operator_call(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& hactor, uint32_t itargetingBitfield) const
 {
-    rpBuffer->SaveFormID(hactor, 0);
+    apSaveGameBuffer->SaveFormID(hactor, 0);
     return BSContainer::FOR_EACH_CONTINUE;
 }
 }   // namespace ns_CombatManager_lambda_a850e8a2_operator_call
@@ -2479,8 +2479,8 @@ class ActorHandleTable
 public:
     struct Entry
     {
-        ActorHandle kKey;    // 0x00
-        __int64 iValue;      // 0x08
+        ActorHandle Key;    // 0x00
+        __int64 Value;      // 0x08
         Entry* pNext;        // 0x10
     };
 
@@ -2515,7 +2515,7 @@ void ActorHandleTable::BSTScatterTableBase_ForEachImpl_int64(const SaveActorForm
     const Entry* pStop = pEntries ? pEntries + uiCapacity : 0;
     for (; pEntry != pStop; )
     {
-        aFunctor(pEntry->kKey, pEntry->iValue);
+        aFunctor(pEntry->Key, pEntry->Value);
         do
             ++pEntry;
         while (pEntry < pEnd && !pEntry->pNext);

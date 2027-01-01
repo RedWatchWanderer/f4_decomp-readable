@@ -64,7 +64,7 @@ public:
     virtual void getRuntimeInfo(hkBool wantRuntime, RuntimeInfo& info) const;
 
 private:
-    float m_breakingThreshold;
+    float m_threshold;
 };
 
 namespace hkpConstraintDataUtils

@@ -25,9 +25,9 @@ template <class T>
 class BSTSmartPointer
 {
 public:
-    T* get() const { return pPointer; }
+    T* get() const { return pPtr; }
 
-    T* pPointer;
+    T* pPtr;
 };
 
 namespace
@@ -43,8 +43,8 @@ public:
     public:
         TESBoundObject* pObject;        // 0x00
         TESForm* pOwner;                // 0x08
-        Stack* pNext;                   // 0x10
-        ExtraDataList* pExtraData;      // 0x18
+        Stack* spNextStack;                   // 0x10
+        ExtraDataList* spExtra;      // 0x18
     };
 
     TESBoundObject* pObject;            // 0x00
@@ -66,7 +66,7 @@ namespace
             const TESBoundObject* pObject = pItem->pObject;
             if (PowerArmor_IsPowerArmorBattery(pObject))
             {
-                float fHealth = ExtraDataList_GetHealthPerc(arStack.pExtraData);
+                float fHealth = ExtraDataList_GetHealthPerc(arStack.spExtra);
                 if (fHealth < 0.0f)
                     fHealth = PowerArmor_fNewBatteryCapacity_uValue_str;
 
@@ -102,7 +102,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack(Functor& arFunctor) co
             break;
 
         eResult = arFunctor(*pstack);
-        pstack = pstack->pNext;
+        pstack = pstack->spNextStack;
     } while (eResult == BSContainer::kContinue);
     return eResult;
 }

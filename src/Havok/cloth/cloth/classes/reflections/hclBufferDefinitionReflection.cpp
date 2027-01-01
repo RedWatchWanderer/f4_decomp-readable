@@ -135,7 +135,7 @@ struct hclBufferDefinition
 	char pad08[0x2];
 	unsigned short ua;
 	char pad0c[0x4];
-	Member10_Object k10;
+	Member10_Object m_name;
 };
 
 struct Result1
@@ -160,7 +160,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 hclBufferDefinition* hclBufferDefinition_scalar_deleting_dtor(hclBufferDefinition* apThis, unsigned int auiArg1)
 {
-	hkStringPtr_dtor(&apThis->k10);
+	hkStringPtr_dtor(&apThis->m_name);
 	apThis->pVtable = hkBaseObject_vftable;
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{

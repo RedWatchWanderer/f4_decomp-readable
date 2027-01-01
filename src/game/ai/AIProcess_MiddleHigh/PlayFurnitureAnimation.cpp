@@ -76,9 +76,9 @@ public:
 
 class BSFurnitureMarker {
 public:
-    NiPoint3 offset;
-    BGSKeyword* actorMustHaveKeyword;
-    float heading;
+    NiPoint3 Position;
+    BGSKeyword* pActorMustHaveKeyword;
+    float Heading;
 };
 class TESIdleForm {
 public:
@@ -195,8 +195,8 @@ bool PlayFurnitureAnimation(AIProcess& arProcess, Actor& arActor, const TESObjec
                 XMMATRIX furnRotation = RotationZ(arFurnitureRef.data.Angle.z);
                 tweenXForm.m_Translate = arFurnitureRef.data.Location;
                 tweenXForm.m_fScale = 1.f;
-                markerXForm.m_Translate = marker->offset;
-                XMMATRIX markerRotation = RotationZ(marker->heading);
+                markerXForm.m_Translate = marker->Position;
+                XMMATRIX markerRotation = RotationZ(marker->Heading);
                 markerXForm.m_fScale = 1.f;
                 Compose(tweenXForm, furnRotation, markerRotation, markerXForm);
                 NiPoint3 tweenRotation = TweenRotation(tweenXForm);

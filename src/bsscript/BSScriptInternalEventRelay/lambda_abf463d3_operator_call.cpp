@@ -29,11 +29,11 @@ public:
 template <class CharT, uint32_t Size, class Policy>
 class BSStringT : public Policy {
 public:
-    BSStringT() : pData(0), size(0) {}
+    BSStringT() : pString(0), size(0) {}
     int SPrintF(const char* fmt, ...);
-    operator const char*() const { return pData ? pData : ""; }
+    operator const char*() const { return pString ? pString : ""; }
 
-    CharT* pData;
+    CharT* pString;
     uint32_t size;
 };
 
@@ -239,14 +239,14 @@ namespace BSContainer {
 static inline bool TraceEnabled() { return false; }
 
 struct lambda_abf463d387a6ff67dfaaf71451f5c192 {
-    const std::function<bool(const BSTSmartPointer<BSScript::Object>&)>& filter;
-    BSTSmartPointer<BSScript::ObjectTypeInfo>& aspObjType;
-    BSScript::Internal::VirtualMachine* vm;
-    const uint64_t& handle;
-    const BSFixedString& funcName;
-    BSFixedString& eventName;
-    BSTSmartPointer<BSScript::Object>& obj;
-    const std::function<bool(BSScrapArray<BSScript::Variable>&)>& argBuilder;
+    const std::function<bool(const BSTSmartPointer<BSScript::Object>&)>& apFilter;
+    BSTSmartPointer<BSScript::ObjectTypeInfo>& sprootType;
+    BSScript::Internal::VirtualMachine* arVM;
+    const uint64_t& aEventSource;
+    const BSFixedString& aEventName;
+    BSFixedString& fullEventName;
+    BSTSmartPointer<BSScript::Object>& spsourceObject;
+    const std::function<bool(BSScrapArray<BSScript::Variable>&)>& aArguments;
     const BSTSmartPointer<BSScript::IStackCallbackFunctor>& callback;
 
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BSScript::Object>& aspTargetObj) const;
@@ -256,25 +256,25 @@ struct lambda_abf463d387a6ff67dfaaf71451f5c192 {
 BSContainer::ForEachResult lambda_abf463d387a6ff67dfaaf71451f5c192::operator()(const BSTSmartPointer<BSScript::Object>& aspTargetObj) const {
     if (TraceEnabled() && BSTSmartPointer<BSScript::ObjectTypeInfo>().ptr) {
     }
-    if (!filter || filter(aspTargetObj)) {
-        if (!aspObjType) {
+    if (!apFilter || apFilter(aspTargetObj)) {
+        if (!sprootType) {
             uint32_t handleType = 0;
-            if (vm->GetObjectHandlePolicy()->GetHandleType(handle, handleType)) {
+            if (arVM->GetObjectHandlePolicy()->GetHandleType(aEventSource, handleType)) {
                 BSTSmartPointer<BSScript::ObjectTypeInfo> sphandleObjType;
-                if (vm->GetScriptObjectType(handleType, sphandleObjType) && sphandleObjType) {
-                    if (BSScript::Internal::FindTypeForFunctionDefinition(sphandleObjType, funcName, aspObjType) && aspObjType) {
+                if (arVM->GetScriptObjectType(handleType, sphandleObjType) && sphandleObjType) {
+                    if (BSScript::Internal::FindTypeForFunctionDefinition(sphandleObjType, aEventName, sprootType) && sprootType) {
                         BSStringT<char, 1024, FixedLengthMemoryManagementPol> nameBuffer;
-                        nameBuffer.SPrintF("::remote_%s_%s", aspObjType.ptr->name.QString(), funcName.QString());
-                        eventName = nameBuffer;
+                        nameBuffer.SPrintF("::remote_%s_%s", sprootType.ptr->name.QString(), aEventName.QString());
+                        fullEventName = nameBuffer;
                     }
                 }
             }
         }
-        if (aspObjType) {
-            lambda_52f4adbee5e1ab1b20c95afc65b99ad1 buildArgs = { obj, vm, handle, aspObjType, argBuilder };
+        if (sprootType) {
+            lambda_52f4adbee5e1ab1b20c95afc65b99ad1 buildArgs = { spsourceObject, arVM, aEventSource, sprootType, aArguments };
             BuildArgsCallable::Allocator allocator = BSTThreadScrapSTLAllocator<void>();
             void* pmemory = allocator.allocate(1);
-            vm->SendEvent(aspTargetObj, eventName,
+            arVM->SendEvent(aspTargetObj, fullEventName,
                 ArgumentFunction(reinterpret_cast<ArgumentCallableBase*>(::new (pmemory) BuildArgsCallable(buildArgs, allocator))),
                 callback);
         }

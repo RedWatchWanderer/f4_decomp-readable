@@ -89,7 +89,7 @@ public:
     void generateGeometry(Inputs inputs, hkGeometry& geometry, int material, bool planarTwoSided) const;
 
 private:
-    hkgpConvexHullImpl* m_impl;
+    hkgpConvexHullImpl* m_data;
     void* m_userData;
     hkBaseObject* m_userObject;
 };

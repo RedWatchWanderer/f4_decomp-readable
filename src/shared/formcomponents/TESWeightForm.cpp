@@ -74,10 +74,10 @@ void ConstructBaseFormComponent(BaseFormComponent* object)
 // @f4 0x14016a220  shared/formcomponents/TESWeightForm.cpp:55
 struct ObjectWithValue8 {
   void *unk00;
-  uint32_t value08;
+  uint32_t fWeight;
 };
 
-void TESWeightForm_InitializeDataComponent(ObjectWithValue8 *object) { object->value08 = 0; }
+void TESWeightForm_InitializeDataComponent(ObjectWithValue8 *object) { object->fWeight = 0; }
 
 // @f4 0x14016a230  shared/formcomponents/TESWeightForm.cpp:63
 // Does nothing (an empty override or callback).
@@ -92,13 +92,13 @@ namespace ns_TESWeightForm_CopyComponent {
 
 class TESWeightForm : public BaseFormComponent {
 public:
-    float weight;
+    float fWeight;
 };
 
 class AlchemyItem {
 public:
     void* component;
-    float weight;
+    float fWeight;
 
     void CopyWeightFromComponent(BaseFormComponent* component);
 };
@@ -106,7 +106,7 @@ public:
 void AlchemyItem::CopyWeightFromComponent(BaseFormComponent* apCopyFC) {
     TESWeightForm* pCopy = dynamic_cast<TESWeightForm*>(apCopyFC);
     if (pCopy) {
-        weight = pCopy->weight;
+        fWeight = pCopy->fWeight;
     }
 }
 }   // namespace ns_TESWeightForm_CopyComponent

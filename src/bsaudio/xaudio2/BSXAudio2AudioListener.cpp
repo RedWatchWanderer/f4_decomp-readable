@@ -117,51 +117,51 @@ struct Arg2;
 
 struct Arg1
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
+	unsigned int x;
+	unsigned int y;
+	unsigned int z;
 };
 
 struct Object
 {
 	char pad00[0x14];
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
+	unsigned int FrontOrientation_x;
+	unsigned int FrontOrientation_y;
+	unsigned int FrontOrientation_z;
+	unsigned int TopOrientation_x;
+	unsigned int TopOrientation_y;
+	unsigned int TopOrientation_z;
 	char pad2c[0x1c];
-	unsigned int u48;
-	unsigned int u4c;
-	unsigned int u50;
-	unsigned int u54;
-	unsigned int u58;
-	unsigned int u5c;
+	unsigned int X3DListener_OrientFront_x;
+	unsigned int X3DListener_OrientFront_y;
+	unsigned int X3DListener_OrientFront_z;
+	unsigned int X3DListener_OrientTop_x;
+	unsigned int X3DListener_OrientTop_y;
+	unsigned int X3DListener_OrientTop_z;
 };
 
 struct Arg2
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
+	unsigned int x;
+	unsigned int y;
+	unsigned int z;
 };
 
 void BSXAudio2AudioListener_SetOrientation(Object* apThis, Arg1* arFront, Arg2* arTop)
 {
-	apThis->u14 = arFront->u0;
-	apThis->u18 = arFront->u4;
-	apThis->u1c = arFront->u8;
-	apThis->u20 = arTop->u0;
-	apThis->u24 = arTop->u4;
-	apThis->u28 = arTop->u8;
-	apThis->u48 = arFront->u0;
-	apThis->u4c = arFront->u8;
-	apThis->u50 = arFront->u4;
-	apThis->u54 = arTop->u0;
-	apThis->u58 = arTop->u8;
-	unsigned int v0 = arTop->u4;
-	apThis->u5c = v0;
+	apThis->FrontOrientation_x = arFront->x;
+	apThis->FrontOrientation_y = arFront->y;
+	apThis->FrontOrientation_z = arFront->z;
+	apThis->TopOrientation_x = arTop->x;
+	apThis->TopOrientation_y = arTop->y;
+	apThis->TopOrientation_z = arTop->z;
+	apThis->X3DListener_OrientFront_x = arFront->x;
+	apThis->X3DListener_OrientFront_y = arFront->z;
+	apThis->X3DListener_OrientFront_z = arFront->y;
+	apThis->X3DListener_OrientTop_x = arTop->x;
+	apThis->X3DListener_OrientTop_y = arTop->z;
+	unsigned int v0 = arTop->y;
+	apThis->X3DListener_OrientTop_z = v0;
 }
 
 // @f4 0x141af5730  sdk/directx/include/d3dx9math.inl:303

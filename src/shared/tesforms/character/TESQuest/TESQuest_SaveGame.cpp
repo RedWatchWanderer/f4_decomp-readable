@@ -43,7 +43,7 @@ public:
 
 #pragma pack(push, 1)
 struct BGSSaveLoadFormHeader {
-    uint8_t cFormID[3];
+    uint8_t FormIDIndex[3];
     uint32_t iChangeFlags;
     uint8_t FormInfo;
     uint8_t cVersion;
@@ -52,10 +52,10 @@ struct BGSSaveLoadFormHeader {
 
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 public:
-    BGSSaveLoadFormHeader kHeader;
+    BGSSaveLoadFormHeader Header;
 
     bool HasChangeFlag(uint32_t auiBit) const {
-        return ((kHeader.iChangeFlags >> auiBit) & 1u) != 0;
+        return ((Header.iChangeFlags >> auiBit) & 1u) != 0;
     }
 };
 
@@ -94,7 +94,7 @@ template <class T> struct BSTScatterTableDefaultHashPolicy {};
 template <class K, class V, class S, class H, class A, unsigned int N> struct BSTScatterTableTraits {};
 
 struct lambda_5b4d7653ebb31ef07cbd58b968724462 {
-    BGSSaveFormBuffer* pBuffer;
+    BGSSaveFormBuffer* apSaveGameBuffer;
 };
 
 template <class Traits>
@@ -137,30 +137,30 @@ struct ObjectiveArray : BSTArray<BGSQuestObjective*, BSTArrayHeapAllocator> {
 class TESQuest : public TESForm {
 public:
     struct SaveAliasFunctor {
-        BGSSaveFormBuffer* pBuffer;
-        uint32_t* pIndex;
+        BGSSaveFormBuffer* apSaveGameBuffer;
+        uint32_t* uicount;
     };
 
     uint8_t cPad20[0x38 - sizeof(TESForm)];
-    BSTArray<BGSQuestInstanceText*, BSTArrayHeapAllocator> kInstanceText;
-    uint32_t uiInstanceData;
+    BSTArray<BGSQuestInstanceText*, BSTArrayHeapAllocator> InstanceDataA;
+    uint32_t uiCurrentInstanceID;
     uint8_t cPad54[0x90 - 0x54];
     LocationMapBase kLocationMap;
     uint8_t cPadC0[0xd0 - (0x90 + sizeof(LocationMapBase))];
-    BSReadWriteLock kAliasLock;
+    BSReadWriteLock AliasAccessLock;
     uint8_t cPadD8[0xf0 - 0xd8];
     float fDelayTime;
     uint16_t usFlags;
     uint8_t cPadF6[0x100 - 0xf6];
-    BSTArray<TESQuestStage*, BSTArrayHeapAllocator> kExecutedStages;
-    ObjectiveArray kObjectives;
+    BSTArray<TESQuestStage*, BSTArrayHeapAllocator> m_listStages;
+    ObjectiveArray m_listObjectives;
     uint8_t cPad130[0x2b0 - 0x130];
-    uint32_t uiField2B0;
-    uint16_t usPad2B4;
-    uint8_t cAlreadyRun;
+    uint32_t uiTotalRefsAliased;
+    uint16_t usCurrentStage;
+    uint8_t bAlreadyRun;
     uint8_t cPad2B7[0x2c8 - 0x2b7];
-    BGSStoryEvent* pStoryEvent;
-    QueuedPromoteQuestTask* pField2D0;
+    BGSStoryEvent* pStartEventData;
+    QueuedPromoteQuestTask* spPromoteTask;
 
     void ForEachAliasedRef(const SaveAliasFunctor& arFunc) const;
     void SaveLocations(BGSSaveFormBuffer* apBuffer, uint32_t& ruiCount) const {
@@ -186,9 +186,9 @@ void TESQuest::SaveGame(BGSSaveFormBuffer* apBuffer) {
         apBuffer->SaveData(&fDelayTime);
     }
 
-    if ((apBuffer->kHeader.iChangeFlags & 0x80000000u) != 0) {
-        const BSTArray<TESQuestStage*, BSTArrayHeapAllocator>* pStages = &kExecutedStages;
-        uint32_t uiCount = pStages ? kExecutedStages.size : 0;
+    if ((apBuffer->Header.iChangeFlags & 0x80000000u) != 0) {
+        const BSTArray<TESQuestStage*, BSTArrayHeapAllocator>* pStages = &m_listStages;
+        uint32_t uiCount = pStages ? m_listStages.size : 0;
         apBuffer->SaveVariableSizedValue(uiCount);
         for (uint32_t i = 0; i < uiCount; ++i) {
             TESQuestStage* const* ppStages = static_cast<TESQuestStage* const*>(pStages->data);
@@ -202,7 +202,7 @@ void TESQuest::SaveGame(BGSSaveFormBuffer* apBuffer) {
     if (apBuffer->HasChangeFlag(29)) {
         uint32_t uiStart = apBuffer->StartVariableSizedValue();
         uint32_t uiCount = 0;
-        for (ObjectiveConstIterator kIt = kObjectives.begin(), kEnd = kObjectives.end(); kIt != kEnd; ++kIt) {
+        for (ObjectiveConstIterator kIt = m_listObjectives.begin(), kEnd = m_listObjectives.end(); kIt != kEnd; ++kIt) {
             BGSQuestObjective* pObj = *kIt;
             int32_t iState = pObj->cState;
             if (iState != 0) {
@@ -216,30 +216,30 @@ void TESQuest::SaveGame(BGSSaveFormBuffer* apBuffer) {
     }
 
     if (apBuffer->HasChangeFlag(28)) {
-        BSAutoReadLock kLock(kAliasLock);
-        bool bHasData = (pField2D0 != 0);
+        BSAutoReadLock kLock(AliasAccessLock);
+        bool bHasData = (spPromoteTask != 0);
         apBuffer->SaveData(&bHasData);
         uint32_t uiCount = 0;
-        apBuffer->SaveData(&uiField2B0);
+        apBuffer->SaveData(&uiTotalRefsAliased);
         {
             SaveAliasFunctor kFunc = { apBuffer, &uiCount };
             ForEachAliasedRef(kFunc);
         }
         SaveLocations(apBuffer, uiCount);
         bool bHasEvent = false;
-        if (pStoryEvent) {
+        if (pStartEventData) {
             bHasEvent = true;
             apBuffer->SaveData(&bHasEvent);
-            pStoryEvent->SaveGame(apBuffer);
+            pStartEventData->SaveGame(apBuffer);
         } else {
             apBuffer->SaveData(&bHasEvent);
         }
     }
 
     if (apBuffer->HasChangeFlag(27)) {
-        apBuffer->SaveData(&uiInstanceData);
-        const BSTArray<BGSQuestInstanceText*, BSTArrayHeapAllocator>* pText = &kInstanceText;
-        uint32_t uiCount = pText ? kInstanceText.size : 0;
+        apBuffer->SaveData(&uiCurrentInstanceID);
+        const BSTArray<BGSQuestInstanceText*, BSTArrayHeapAllocator>* pText = &InstanceDataA;
+        uint32_t uiCount = pText ? InstanceDataA.size : 0;
         apBuffer->SaveVariableSizedValue(uiCount);
         for (uint32_t i = 0; i < uiCount; ++i) {
             static_cast<BGSQuestInstanceText* const*>(pText->data)[i]->SaveGame(apBuffer);
@@ -247,6 +247,6 @@ void TESQuest::SaveGame(BGSSaveFormBuffer* apBuffer) {
     }
 
     if (apBuffer->HasChangeFlag(26)) {
-        apBuffer->SaveData(&cAlreadyRun);
+        apBuffer->SaveData(&bAlreadyRun);
     }
 }
