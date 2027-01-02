@@ -764,16 +764,6 @@ class TESBoundAnimObject : public TESBoundObject {};
 
 class TESFullName : public BaseFormComponent { BGSLocalizedString fullName; };
 namespace BSResource { struct ID; }
-class TESModel : public BaseFormComponent {
-    BSFixedString model;
-    BSResource::ID* textures;
-    BSResource::ID* materials;
-    uint32_t* addons;
-    uint8_t textureCount, alternateTextureCount, addonCount, materialCount;
-    uint8_t flags;
-};
-class TESTexture : public BaseFormComponent { BSFixedString textureName; };
-class TESIcon : public TESTexture {};
 class TESWeightForm : public BaseFormComponent { float weight; };
 class TESValueForm : public BaseFormComponent { int value; };
 struct DestructibleObjectData;

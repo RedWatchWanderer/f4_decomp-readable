@@ -3297,10 +3297,6 @@ struct BSResource_REntryCache {
     uint32_t TableSize;
 };
 
-struct BGSTerrainNode {
-    void* pManager;
-};
-
 struct BGSTerrainChunk {
     BGSTerrainNode* pNode;
 };
@@ -4730,10 +4726,7 @@ extern "C" void BSResource_Streamer_dtor_BGSTerrainChunk(uint8_t* self)
 
 // @f4 0x1407bcd20  bsresource/BSResourceEntryDB.h:442
 namespace ns_BSResource_EntryDBTraits_CArgs_dtor_BGSBtrDB {
-struct Object {
-    uint8_t pad0[0x20];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedString_dtor(Object* obj);
 void BGSBtrDB_DBTraits_ArgsType_dtor(Object* obj);
@@ -6766,10 +6759,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;

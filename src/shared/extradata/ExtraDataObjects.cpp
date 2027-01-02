@@ -3712,7 +3712,7 @@ public:
     virtual void Func50();
     virtual TESObjectREFR* IsReference();   // 0x198
 };
-class BGSKeyword : public TESForm {};
+class BGSKeyword;
 
 extern BGSKeyword* WorkshopStackedItemParentObject_pForm;
 extern BGSKeyword* WorkshopAcousticSpaceKeyword_DO_pForm;
@@ -3868,15 +3868,6 @@ class BGSKeyword;
 extern BGSKeyword* WorkshopStackedItemParentObject_pForm;
 extern BGSKeyword* WorkshopAcousticSpaceKeyword_DO_pForm;
 
-class BGSSaveGameBuffer {
-public:
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-    void SaveFormID(unsigned int auiFormID, unsigned int auiFlags);
-    void SaveVariableSizedValue(unsigned int auiValue);
-
-    uint8_t pad00[0x18];
-};
-
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 public:
     uint8_t Header[0x10];
@@ -3951,11 +3942,6 @@ void ExtraLinkedRef::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
 
 // @f4 0x1400ba2c0  shared/extradata/ExtraDataObjects.cpp:2015
 namespace ns_ExtraLinkedRef_LoadGame {
-class TESForm {
-public:
-    virtual ~TESForm();
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-};
 
 class BGSKeyword : public TESForm {};
 
@@ -10059,8 +10045,7 @@ struct __declspec(align(8)) BSStringT : DynamicMemoryManagementPol {  // src: PD
     unsigned __int16 sMaxLen;
 };
 
-struct TESQuest {};  // src: PDB 1.10.155
-struct TESBoundObject {};  // src: PDB 1.10.155
+class TESBoundObject;
 
 struct __declspec(align(8)) ExtraTextDisplayData : BSExtraData {  // src: PDB 1.10.155
     BSFixedStringCS DisplayName;       // offset 0x18
@@ -11054,14 +11039,6 @@ void DataItem::FadeOut()
 // @f4 0x1400c1da0  shared/extradata/ExtraDataObjects.cpp:4295
 namespace ns_ExtraAttachedArrows3D_DataItem_SaveGame {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
-
-
-// src: PC_PDB_2019 (NiPoint4)
-class __declspec(align(16)) NiPoint4
-{
-public:
-    float x, y, z, w;
-};
 
 
 // src: PC_PDB_2019
@@ -13510,11 +13487,6 @@ namespace ns_ExtraBendableSplineParams_LoadGame {
 extern NiPoint3 NiPoint3_ZERO;    // the default spline half extents (a global NiPoint3)
 
 
-class BGSLoadFormData {
-public:
-    void* pUnknown;
-};
-
 // src: PC_PDB_2019 (class key and bases)
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {
 };
@@ -13828,12 +13800,6 @@ inline void ArrayQuickSort(BSTArray<T, Allocator>& arArray, const Compare& aComp
     }
 }
 
-
-class TESForm : public BaseFormComponent
-{
-public:
-    static TESForm* GetFormByNumericID(uint32_t auiFormID);
-};
 
 class BGSKeyword : public TESForm
 {
@@ -16502,14 +16468,6 @@ public:
     bool SetSize(unsigned int auiSize);
 
     T& operator[](unsigned int auiIndex) { T* pData = (T*)this->data; return pData[auiIndex]; }
-};
-
-// src: PC_PDB_2019 (BGSLoadGameBuffer, reduced)
-class BGSLoadGameBuffer
-{
-public:
-    unsigned int LoadVariableSizedValue();
-    bool LoadFormID(unsigned int& auiFormID);
 };
 
 class BGSLoadFormBuffer : public BGSLoadGameBuffer

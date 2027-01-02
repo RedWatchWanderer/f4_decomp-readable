@@ -258,7 +258,7 @@ namespace ns_BGSProcedureHeadtrackExecState_LoadGame {
 extern "C" void AITimeStamp_LoadGame(void*);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
-struct BGSProcedureHeadtrackExecState { char pad[0xc]; uint8_t val; };
+class BGSProcedureHeadtrackExecState;
 
 void BGSProcedureHeadtrackExecState_LoadGame(BGSProcedureHeadtrackExecState* src, void* apLoadGameBuffer)
 {

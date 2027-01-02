@@ -1043,13 +1043,6 @@ struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
-};
-
-
 struct OBJ_REFR {
     __m128 angles;
     __m128 position;

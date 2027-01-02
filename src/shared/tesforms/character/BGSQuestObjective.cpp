@@ -559,7 +559,7 @@ void BGSQuestObjective::BGSQuestObjective_UpdateCurrentTargetList(void* arTarget
 
 // @f4 0x1405779c0  shared/tesforms/character/BGSQuestObjective.cpp:261
 namespace ns_BGSQuestObjective_UpdateCurrentTargetList_BSScrapArray {
-struct TESQuest {};
+class TESQuest;
 
 template <class T>
 struct BSScrapArray
@@ -1473,8 +1473,7 @@ template BSTObjectArena<BGSQuestObjective*, BSTObjectArenaScrapAlloc, 32>::~BSTO
 
 // @f4 0x140578b40  shared/tesforms/character/BGSQuestObjective.cpp:212
 namespace ns_TargetListUpdater_TESQuestTarget_BSScrapArrayAllocator_operator_call {
-class TESQuest {};
-struct REF_DATA {};
+class TESQuest;
 
 namespace BSContainer {
 enum ForEachResult {

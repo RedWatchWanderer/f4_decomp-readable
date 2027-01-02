@@ -502,7 +502,7 @@ extern "C" void BGSDestructibleObjectForm_dtor(void*);
 extern "C" void BGSModelMaterialSwap_dtor(void*);
 extern "C" void SpellItem_dtor(void*);
 
-struct ScrollItem { char pad[0x200]; };
+class ScrollItem;
 
 void* ScrollItem_scalar_deleting_dtor(ScrollItem* self, uint32_t flags)
 {

@@ -114,12 +114,6 @@ struct TESForm
     virtual Ref* IsReference();
 };
 
-struct IMovementState
-{
-    virtual void V00();
-    virtual uint32_t DoGetNumericID();
-};
-
 struct MovementHandlerAgentAnimationDriven
 {
     char pad00[0x10];

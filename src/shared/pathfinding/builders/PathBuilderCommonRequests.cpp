@@ -524,9 +524,7 @@ struct BSTSmartPointer_PathingRequestStopMoving { PathingRequestStopMoving* pPtr
 extern "C" bool BuildZeroLengthPath(void* self, void* arg);
 
 
-struct PathBuilderStopMovingPath {
-    RefCounted* ptr;
-};
+struct PathBuilderStopMovingPath;
 
 extern "C" uint8_t PathBuilderStopMovingPath_BuildPath(PathBuilderStopMovingPath* self, BSTSmartPointer_PathingRequestStopMoving* arg, void* aspRetSolution)
 {

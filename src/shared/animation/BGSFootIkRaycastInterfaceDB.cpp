@@ -496,11 +496,7 @@ struct BSTTuple
 template <class Key, class Value, class ScatterTable>
 class BSTHashMap
 {
-    struct Entry
-    {
-        BSTTuple<Key, Value> item;
-        Entry* next;
-    };
+    struct Entry;
 
     uint64_t unknownTableState;
     uint32_t capacity;

@@ -1991,14 +1991,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 }
 
 namespace Workshop {
-    // src: PC_PDB_2019 Workshop::ContextData
-    struct ContextData {
-        NiPoint3 LookPos;
-        NiPoint3 LookDir;
-        float fZAngle;
-        TESObjectCELL* pParentCell;
-        TESWorldSpace* pWorldSpace;
-    };
+    struct ContextData;
 
     // src: PC_PDB_2019 0x140213720
     bool CanStoreRef(TESObjectREFR& arRef);
@@ -2137,13 +2130,6 @@ public:
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
     FormType cFormType;
-};
-
-
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* keyword, const TBO_InstanceData* instanceData) const;
 };
 
 
@@ -3674,23 +3660,6 @@ enum ForEachResult
 
 namespace SplineUtils
 {
-struct FindOtherEndpointFunc
-{
-    // Keeps the first link that is not the start point (and its value); stops once one is found.
-    BSContainer::ForEachResult operator()(const BSPointerHandle<TESObjectREFR>& ahLink, unsigned int auiValue)
-    {
-        if (!(ahLink == hEndpoint))
-        {
-            hOtherEndpoint = ahLink;
-            uiValue = auiValue;
-        }
-        return (hOtherEndpoint == BSUntypedPointerHandle_21_5_hNull) ? BSContainer::Continue : BSContainer::Stop;
-    }
-
-    BSPointerHandle<TESObjectREFR> hEndpoint;
-    BSPointerHandle<TESObjectREFR> hOtherEndpoint;
-    unsigned int uiValue;
-};
 }
 
 
@@ -7361,14 +7330,7 @@ int FormatTextBuffer(char* apBuffer, unsigned __int64 auiSize, const char* apFor
 namespace Workshop {
 bool FreeBuild();
 
-struct ContextData
-{
-    float LookPos[3];
-    float LookDir[3];
-    float fZAngle;
-    void* pParentCell;
-    void* pWorldSpace;
-};
+struct ContextData;
 
 class RequestScrapCallback;
 RequestScrapCallback* Workshop_RequestScrapCallback_ctor(void* apMemory, TESObjectREFR& arRef, const ContextData& arContext,

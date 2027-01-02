@@ -89,27 +89,6 @@ public:
     uint8_t formType;   // +1A
     uint8_t pad1B[5];
 };
-// A form with bounds.  src: PC_PDB_2019 (class name)
-class TESBoundObject : public TESForm {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundObject();
-    virtual ~TESBoundObject();
-    uint8_t pad20[0x48];
-};
-// A form with bounds and animations.  src: PC_PDB_2019 (class name)
-class TESBoundAnimObject : public TESBoundObject {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundAnimObject();
-    virtual ~TESBoundAnimObject();
-};
-// A form's name.  src: PC_PDB_2019 (class name and field name)
-class TESFullName : public BaseFormComponent {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString fullName;   // +08
-};
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
 // A form's terminal.  src: PC_PDB_2019 (class name)
@@ -256,12 +235,6 @@ public:
 
 struct TESCondition {
     TESConditionItem* pHead;
-};
-
-
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString cFullName;
 };
 
 
@@ -2107,7 +2080,6 @@ public:
 };
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager; // MenuTopicManager::pinstanceS
 
-class IPostAnimationChannelUpdateFunctor { public: virtual ~IPostAnimationChannelUpdateFunctor(); };
 class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
 class BSSubGraphActivationUpdate;
@@ -2126,7 +2098,6 @@ class MagicItem;
 class CastPowerItem;
 class TESRace;
 class Perks;
-struct Modifiers { float fModifiers[3]; };
 
 
 template <class Key, class Value> class BSTDefaultScatterTable;
@@ -3938,11 +3909,6 @@ public:
 template <class Handle>
 class BSPointerHandleManager {
 public:
-    // src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::Entry
-    struct Entry {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
 };
 
 

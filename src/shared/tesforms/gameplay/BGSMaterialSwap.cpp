@@ -1520,10 +1520,7 @@ template BSTArray<char const*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x1402d7ef0
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMaterialSwap_Entry_dtor {
-struct Object {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedString_dtor(Object* obj);
 

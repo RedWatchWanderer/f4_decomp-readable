@@ -6045,11 +6045,6 @@ bhkWorld* ExtraDataList::GetbhkWorld() const
 
 // @f4 0x140095130  shared/extradata/ExtraDataList.cpp:7604
 namespace ns_ExtraDataList_GetCellHfCollision {
-// src: PDB 1.10.155 (base)
-// src: PDB 1.10.155 (base)
-class bhkWorld : public NiObject
-{
-};
 
 // src: PDB 1.10.155 (base)
 class CellHfCollision : public NiRefObject
@@ -8233,14 +8228,6 @@ class NiNode;
 class NiCollisionObject;
 
 // Only the parts of the scene graph classes this function reads.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();                  // name is a guess
-
-    unsigned int uiRefCount;
-};
 
 class NiObject : public NiRefObject
 {
@@ -8258,8 +8245,6 @@ public:
     uint64_t uiUnknown20;   // meaning unknown
 };
 
-struct NiPoint4 { float x, y, z, w; };   // field names are guesses
-struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 
 class NiAVObject : public NiObjectNET
 {

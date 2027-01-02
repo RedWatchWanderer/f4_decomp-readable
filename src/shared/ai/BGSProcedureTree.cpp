@@ -1537,22 +1537,6 @@ void BGSProcedureTreeBranch_SetParameterListToPointerMode(BGSProcedureTreeBranch
 
 // @f4 0x140706450  shared/ai/BGSProcedureTree.cpp:536
 namespace ns_BGSProcedureTreeBranch_GetCanSucceed {
-class IProcedureTreeItem
-{
-public:
-    virtual void unknown000();
-    virtual void Copy();
-    virtual void InitItem();
-    virtual void Load();
-    virtual void Process();
-    virtual void SetParameterListToPointerMode();
-    virtual void QType();
-    virtual void CreateExecState();
-    virtual void GetSuccessCompletesPackage();
-    virtual void GetCombatProcedure();
-    virtual void Validate();
-    virtual bool GetCanSucceed();
-};
 
 struct BGSProcedureTreeBranch
 {

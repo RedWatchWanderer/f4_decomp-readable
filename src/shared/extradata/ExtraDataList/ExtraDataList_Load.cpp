@@ -292,13 +292,6 @@ public:
     class ActionArray;
 };
 
-// BSFile holds the nested types the type table names
-class BSFile
-{
-public:
-    class PageCache;
-};
-
 // BSStringPool holds the nested types the type table names
 class BSStringPool
 {
@@ -810,11 +803,7 @@ public:
     float kOffset_z;
     ExtraInteriorLODWorldspace() throw() : BSExtraData(0xca), pWorldSpace(0) { kOffset_x = NiPoint3_ZERO; kOffset_y = NiPoint3_ZERO_y; kOffset_z = NiPoint3_ZERO_z; }
 };
-class TESRegion
-{
-public:
-    void Initialize();
-};
+class TESRegion;
 class TESRegionList
 {
 public:

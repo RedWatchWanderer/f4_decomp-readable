@@ -1238,11 +1238,6 @@ void BGSDistantObjectBlock::SetMapMode(bool abSet)
 
 // @f4 0x1407a81f0  shared/distantterrain/BGSDistantObjectBlock.cpp:60
 namespace ns_BGSDistantObjectBlock_UpdateInstanceBlockVisibility {
-struct BGSTerrainNode
-{
-    char pad[0x40];
-    uint32_t uiNodeState;             // 0x40
-};
 
 struct Manager;
 
@@ -4224,10 +4219,7 @@ void BSResource_Streamer_dtor_BGSDistantObjectBlock(BSResource_Streamer* self)
 
 // @f4 0x1407ab1c0  bsresource/BSResourceEntryDB.h:442
 namespace ns_BSResource_EntryDBTraits_CArgs_dtor_BGSBtoDB {
-struct Object {
-    uint8_t pad0[0x28];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedString_dtor(Object* obj);
 void BGSBtoDB_DBTraits_ArgsType_dtor(Object* obj);
@@ -6316,10 +6308,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;

@@ -274,20 +274,11 @@ class BGSExplosion;
 
 
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
-
-
-
 class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
 class BaseFormComponent { public: virtual ~BaseFormComponent(); };
-struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 class TESBoundObject : public TESForm {};

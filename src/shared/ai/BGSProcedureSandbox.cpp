@@ -1205,12 +1205,6 @@ public:
 };
 
 
-// src: RTTI (PathingRequest)
-class PathingRequest : public BSPathingRequest
-{
-};
-
-
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
 struct BSTSmartPointer
@@ -2157,10 +2151,7 @@ int Find_SandBoxTarget_BSTArrayHeapAllocator_SandBoxTarget(BSTArray_SandBoxTarge
 
 // @f4 0x1406fbe20  shared/tesforms/gameplay/BGSListForm.h:75
 namespace ns_BGSListForm_ForEachInList_lambda_b3b0934e {
-struct Element
-{
-    uint8_t unknown000[0x8];
-};
+struct Element;
 
 bool IsTargetRefAllowed(void* context, Element* element, uint32_t flags);
 

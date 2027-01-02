@@ -1158,11 +1158,6 @@ template BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTabl
 namespace ns_BGSRefAlias_HasKeyword {
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 template <class Key, class Value> struct BSTScatterTableTraits {};
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const = 0;
-};
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
     BGSKeyword** pKeywordsA;
     uint32_t uiNumKeywords;
@@ -3059,11 +3054,6 @@ struct Arg2
 {
 	char pad00[0xc];
 	Memberc_Arg2 kc;
-};
-
-struct NiPoint3
-{
-	char data[0x8];
 };
 
 struct BSPathingSplineKey

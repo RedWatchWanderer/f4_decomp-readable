@@ -133,7 +133,7 @@ void TESRegionPointList::SetDistanceInsideAtMax(unsigned int aiDistance) { this-
 
 // @f4 0x140297670  shared/regions/TESRegionPointList.cpp:309
 namespace ns_TESRegionPointList_RemoveRPL {
-class TESRegionPoint{public:NiPoint2 Point;};
+class TESRegionPoint;
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Heap MemoryManager_Instance_cbuffer;
 void BSSimpleList_TESRegionPoint_RemoveAll(BSSimpleList<TESRegionPoint*>*,bool,bool);void operator_delete_BGSAIWorldLocation(void*);
 class TESRegionPointList:public BSSimpleList<TESRegionPoint*>{public:void*pLastScaleResult;bool bOwnsPointMemory;NiPoint2 Minimums,Maximums;unsigned iDistanceInsideAtMax,iCount;TESRegionPoint*Find(TESRegionPoint*,float);bool RemoveRPL(TESRegionPoint*,float);};

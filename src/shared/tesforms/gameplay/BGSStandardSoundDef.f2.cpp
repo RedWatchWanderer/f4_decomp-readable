@@ -116,10 +116,7 @@ public:
 
     struct ExtraResolutionData;
 
-    struct BSIPlaybackCharacteristics
-    {
-        virtual ~BSIPlaybackCharacteristics();
-    };
+    struct BSIPlaybackCharacteristics;
 
     struct Resolution
     {

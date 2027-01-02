@@ -10763,12 +10763,6 @@ class TESBoundObject;
 
 
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const = 0;
-};
-
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:
     virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
@@ -12495,10 +12489,7 @@ uint32_t BSTBTreePolicy_IterateNode_lambda_da5f5823(Node * apNode, Functor & arF
 namespace ns_BSTBTreePolicy_IterateNode_lambda_e48c2df3 {
 int Workshop_lambda_e48c2df3_operator_call(void* a, void* b);
 
-struct Node {
-    void* Entries[6];
-    Node* kids[1];
-};
+struct Node;
 
 int BSTBTreePolicy_IterateNode_lambda_e48c2df3(Node* apNode, void** arFunctor)
 {
@@ -18674,12 +18665,7 @@ struct hknpCollisionQuery
     hkUint8 m_levelOfDetail;
 };
 
-struct hknpClosestPointsQuery : public hknpCollisionQuery
-{
-    hkPadSpu<const hknpShape*> m_shape;
-    hkPadSpu<float> m_maxDistance;
-    hkPadSpu<const hknpBody*> m_body;
-};
+struct hknpClosestPointsQuery;
 
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
@@ -18892,12 +18878,7 @@ struct hknpCollisionQuery
     hkUint8 m_levelOfDetail;
 };
 
-struct hknpClosestPointsQuery : public hknpCollisionQuery
-{
-    hkPadSpu<const hknpShape*> m_shape;
-    hkPadSpu<float> m_maxDistance;
-    hkPadSpu<const hknpBody*> m_body;
-};
+struct hknpClosestPointsQuery;
 
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
@@ -19174,15 +19155,6 @@ public:
     hkVector4f m_translation;
 };
 
-// A shape that exposes only the keys its mask enables.
-class hknpMaskedShape : public hknpShape
-{
-public:
-    __declspec(align(16)) const hknpShape* m_shape;
-    const void* m_maskOwner; // not read by these functions
-    const hknpShapeKeyMask* m_mask;
-};
-
 namespace
 {
 __forceinline void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::DispatchTable<ClosestPointsFunc>& dispatchTable,
@@ -19439,15 +19411,6 @@ public:
     hkVector4f m_translation;
 };
 
-// A shape that exposes only the keys its mask enables.
-class hknpMaskedShape : public hknpShape
-{
-public:
-    __declspec(align(16)) const hknpShape* m_shape;
-    const void* m_maskOwner; // not read by these functions
-    const hknpShapeKeyMask* m_mask;
-};
-
 namespace
 {
 __forceinline void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::DispatchTable<ClosestPointsFunc>& dispatchTable,
@@ -19651,12 +19614,7 @@ struct hknpCollisionQuery
     hkUint8 m_levelOfDetail;
 };
 
-struct hknpClosestPointsQuery : public hknpCollisionQuery
-{
-    hkPadSpu<const hknpShape*> m_shape;
-    hkPadSpu<float> m_maxDistance;
-    hkPadSpu<const hknpBody*> m_body;
-};
+struct hknpClosestPointsQuery;
 
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
@@ -19711,15 +19669,6 @@ public:
     int m_coreShapeSize;
     hkVector4f m_scale;
     hkVector4f m_translation;
-};
-
-// A shape that exposes only the keys its mask enables.
-class hknpMaskedShape : public hknpShape
-{
-public:
-    __declspec(align(16)) const hknpShape* m_shape;
-    const void* m_maskOwner; // not read by these functions
-    const hknpShapeKeyMask* m_mask;
 };
 
 namespace
@@ -19882,12 +19831,7 @@ struct hknpCollisionQuery
     hkUint8 m_levelOfDetail;
 };
 
-struct hknpClosestPointsQuery : public hknpCollisionQuery
-{
-    hkPadSpu<const hknpShape*> m_shape;
-    hkPadSpu<float> m_maxDistance;
-    hkPadSpu<const hknpBody*> m_body;
-};
+struct hknpClosestPointsQuery;
 
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
@@ -19942,15 +19886,6 @@ public:
     int m_coreShapeSize;
     hkVector4f m_scale;
     hkVector4f m_translation;
-};
-
-// A shape that exposes only the keys its mask enables.
-class hknpMaskedShape : public hknpShape
-{
-public:
-    __declspec(align(16)) const hknpShape* m_shape;
-    const void* m_maskOwner; // not read by these functions
-    const hknpShapeKeyMask* m_mask;
 };
 
 namespace

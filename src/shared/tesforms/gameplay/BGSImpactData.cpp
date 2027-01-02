@@ -114,10 +114,6 @@ uint64_t * BGSImpactData_ctor(uint64_t *self)
 
 // @f4 0x1404ab970  shared/tesforms/gameplay/BGSImpactData.cpp:49
 namespace ns_BGSImpactData_dtor {
-struct DecalData
-{
-	char data[0x8];
-};
 
 struct BGSImpactData
 {

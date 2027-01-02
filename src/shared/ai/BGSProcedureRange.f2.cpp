@@ -25,13 +25,6 @@
 
 // @f4 0x1400178d0  shared/ai/BGSProcedureRange.cpp:1434
 namespace ns_BGSProcedureRange_UpdateSpeed {
-class IMovementState {
-public:
-  virtual ~IMovementState() throw();
-  virtual unsigned DoGetNumericID() const throw();
-  virtual void DoGetPathingLocation(void *arLocation) const throw();
-  virtual void DoGetLocation(NiPoint3 &arLocation) const throw();
-};
 
 class Actor {
 public:

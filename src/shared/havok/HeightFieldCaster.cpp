@@ -835,11 +835,6 @@ struct hknpCollisionQuery {
     hkUint8 m_pad19[7];                        // 0x19
 };
 
-struct hknpShapeKeyPath {
-    hkUint32 m_key;  // 0x00
-    hkInt32 m_size;  // 0x04
-};
-
 class hknpBody {
 public:
     hkTransformf m_transform;                 // 0x00
@@ -2781,13 +2776,6 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_HeightFieldCaster(
 namespace ns_hkAllocateStack_hkcdVertex {
 // src: PC_PDB_2019 0x140064450
 
-class hkMemoryAllocator
-{
-public:
-	virtual void* blockAlloc(int numBytes) = 0;
-	virtual void blockFree(void* p, int numBytes) = 0;
-};
-
 class hkcdVertex;
 
 template <typename T>
@@ -2842,13 +2830,6 @@ template hkcdVertex* hkAllocateStack<hkcdVertex>(int n, const char* what);
 // @f4 0x1400644a0  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkcdVertex {
 // src: PC_PDB_2019 0x1400644a0
-
-class hkMemoryAllocator
-{
-public:
-	virtual void* blockAlloc(int numBytes) = 0;
-	virtual void blockFree(void* p, int numBytes) = 0;
-};
 
 class hkcdVertex;
 
@@ -3129,12 +3110,7 @@ struct Node {
     Node* next;
 };
 
-struct Block {
-    char pad[0x30];
-    Node* slots[8];
-    char pad2[0x68 - 0x70 + 0x40];
-    unsigned int count;
-};
+struct Block;
 
 struct BSTBTreePolicy {
     void* pScrapHeap;

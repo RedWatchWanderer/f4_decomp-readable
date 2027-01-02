@@ -400,12 +400,7 @@ public:
 class BSISoundDescriptor
 {
 public:
-    struct ExtraResolutionData
-    {
-        unsigned int uiTypeID;
-        unsigned char unknown004[4];
-        void* pPayload;
-    };
+    struct ExtraResolutionData;
 
     struct BSIPlaybackCharacteristics;
 

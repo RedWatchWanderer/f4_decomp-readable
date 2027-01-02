@@ -1352,17 +1352,6 @@ extern __declspec(thread) const BGSStoryEvent* Script_pScopeEvent;
 extern __declspec(thread) Actor* Script_pScopeActor;
 extern __declspec(thread) const BGSPackageDataList* Script_pScopePackageDataList;
 
-// src: modding community
-struct CONDITION_ITEM_DATA {
-    float fComparisonValue;
-    uint32_t pad04;
-    uint32_t hRunOnRef;
-    uint32_t uiDataID;
-    FUNCTION_DATA FunctionData;
-    uint8_t iFlags;
-    uint8_t eObject;
-};
-
 // src: PC_PDB_2019
 class TESConditionItem {
 public:
@@ -1457,17 +1446,6 @@ extern __declspec(thread) const BGSStoryEvent* Script_pScopeEvent;
 extern __declspec(thread) Actor* Script_pScopeActor;
 extern __declspec(thread) const BGSPackageDataList* Script_pScopePackageDataList;
 
-// src: modding community
-struct CONDITION_ITEM_DATA {
-    float fComparisonValue;
-    uint32_t pad04;
-    uint32_t hRunOnRef;
-    uint32_t uiDataID;
-    FUNCTION_DATA FunctionData;
-    uint8_t iFlags;
-    uint8_t eObject;
-};
-
 // src: PC_PDB_2019
 class TESConditionItem {
 public:
@@ -1475,11 +1453,6 @@ public:
 
     TESConditionItem* pNext;
     CONDITION_ITEM_DATA Data;
-};
-
-// src: PC_PDB_2019
-struct ConditionItemIsTrue {
-    bool operator()(const TESConditionItem& arItem, ConditionCheckParams& aParamData) const { return arItem.IsTrue(aParamData); }
 };
 
 // The condition test of TESCondition::IsTrueForAllButFunction (a lambda in the original): the excluded function

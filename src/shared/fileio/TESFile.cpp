@@ -2466,20 +2466,6 @@ namespace ns_TESFile_NextChunk {
 extern uint32_t formEnumString_2_iFormString;
 extern const int NiFile_ms_iSeekSet;  // NiFile::ms_iSeekSet (src: PDB 1.10.155)
 
-// src: RTTI (NiFile); slots 01-06 named by their offset, Seek (07) from the PDB 1.10.155
-class NiFile
-{
-public:
-    virtual ~NiFile();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual void DoWrite();
-    virtual void Seek(int64_t offset, int origin);
-};
-
 // src: RTTI (BSFile)
 class BSFile : public NiFile
 {
@@ -4047,17 +4033,7 @@ bool TESFile::ReadFormHeader()
 namespace ns_TESFile_ReadChunkHeader {
 extern unsigned int formEnumString_2_iFormString;
 
-class BSFile {
-public:
-    virtual ~BSFile();
-    virtual void UnknownVirtual08();
-    virtual void UnknownVirtual10();
-    virtual void UnknownVirtual18();
-    virtual void UnknownVirtual20();
-    virtual unsigned long long DoRead(void* pBuffer, unsigned long long uiBytes);
-
-    unsigned long long m_uiAbsoluteCurrentPos;   // advanced by every read
-};
+class BSFile;
 
 struct CHUNK_HEADER {
     unsigned int uiID;
@@ -4257,18 +4233,7 @@ void TESFile::ClearMasterLists()
 namespace ns_TESFile_EasyWrite {
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 
-class BSFile
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* buffer, uint64_t size);   // 0x30
-    uint64_t m_uiAbsoluteCurrentPos;      // 0x08
-};
+class BSFile;
 
 struct TESFile
 {
@@ -5642,17 +5607,7 @@ struct _FILETIME
     uint32_t dwHighDateTime;  // 0x04
 };
 
-struct _SYSTEMTIME
-{
-    uint16_t wYear;          // 0x00
-    uint16_t wMonth;         // 0x02
-    uint16_t wDayOfWeek;     // 0x04
-    uint16_t wDay;           // 0x06
-    uint16_t wHour;          // 0x08
-    uint16_t wMinute;        // 0x0a
-    uint16_t wSecond;        // 0x0c
-    uint16_t wMilliseconds;  // 0x0e
-};
+struct _SYSTEMTIME;
 
 extern "C" __declspec(dllimport) int FileTimeToLocalFileTime(const _FILETIME* fileTime, _FILETIME* localTime);
 extern "C" __declspec(dllimport) int FileTimeToSystemTime(const _FILETIME* fileTime, _SYSTEMTIME* systemTime);
@@ -5738,12 +5693,7 @@ template const BSTDefaultScatterTable<unsigned int, TESFile*>::TableEntry* BSTDe
 namespace ns_NiTMapBase_GetAt_uint_TESFile {
 // src: New Vegas Hash-map lookup by key reference.
 
-struct TESFile
-{
-    void* m_pThreatActor;
-    float fRadius;
-    void* m_fStartTime;
-};
+class TESFile;
 
 struct NiTMapItem
 {

@@ -570,16 +570,6 @@ public:
 
 namespace BGSCharacterMorph
 {
-    // src: PC_PDB_2019 (BGSCharacterMorph::FacialBoneRegion: its bones at 0x48; layout from its use)
-    class FacialBoneRegion
-    {
-    public:
-        unsigned int GetEffectiveAxes() const;
-
-        char cData00[0x40];
-        unsigned __int64 uiMapPad40;                                  // 0x40 (the map's first 8 bytes)
-        BSTHashMap<BSFixedString, TransformMinMax*> BoneMinMaxMap;    // 0x48 (the map's scatter table; the PDB map starts at 0x40)
-    };
 
     namespace
     {

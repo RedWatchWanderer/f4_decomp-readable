@@ -1227,42 +1227,6 @@ bool Cmd_IsRunning_Eval(ConditionCheckParams& arData, void* apParam1, void* apPa
 
 // @f4 0x1404cf050  shared/tesforms/gameplay/TESConditionFunctions.cpp:5428
 namespace ns_Script_IsSprintingConditionFunction {
-// stand-in: ActorState (the movement state of an actor)
-class ActorState {
-public:
-    virtual void vf000();
-    virtual void DoGetNumericID();
-    virtual void DoGetPathingLocation();
-    virtual void DoGetLocation();
-    virtual void DoGetEulerAngles();
-    virtual void DoGetMovementSpeed();
-    virtual void DoGetAnimationSpeed();
-    virtual void DoGetCurrentSpeed();
-    virtual void DoGetRotationSpeed();
-    virtual void DoGetMovementRotation();
-    virtual void DoGetCurrentMaxSpeeds();
-    virtual void DoGetMovementRadius();
-    virtual void DoGetMovementWidth();
-    virtual void DoGetMovementLength();
-    virtual void DoGetMovementHeight();
-    virtual void DoGetMovementPitch();
-    virtual void DoGetLookingHeight();
-    virtual void DoGetPathingRadius();
-    virtual void DoMakeDefaultMovementParameters();
-    virtual void DoGetDefaultMovementParameters();
-    virtual void DoGetFlightAngleGain();
-    virtual void DoGetCharacterState();
-    virtual void DoGetUseVelocityObstacles();
-    virtual void DoGetCollisionFilter();
-    virtual void DoCanRotate();
-    virtual void DoUpdatePathingRequest();
-    virtual void DoGetFaceTargetSource();
-    virtual void DoGetFaceTargetAllowRoll();
-    virtual void DoShouldDecelerateToStop();
-    virtual void DoGetMaxAngles();
-    virtual void DoGetLookingLocation();
-    virtual bool DoGetSprinting();               // f8 whether the actor is sprinting
-};
 
 class Actor;
 
@@ -1909,12 +1873,6 @@ bool Cmd_GetActorAggroRadiusViolated_Eval(ConditionCheckParams& arData, void* ap
 
 // @f4 0x1404d0a90  shared/tesforms/gameplay/TESConditionFunctions.cpp:6677
 namespace ns_Script_IsCarryableConditionFunction {
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;                 // 1a
-};
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {

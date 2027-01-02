@@ -555,12 +555,7 @@ struct BoundAnimationData {  // src: PDB 1.10.155
     float Duration;
 };
 
-struct UtilsClipData {  // src: PDB 1.10.155
-    AnimationData* pClipData;
-    BoundAnimationData* pAnimData;
-    float fPlaybackSpeed;
-    char pad1[0x0C];
-};
+struct UtilsClipData;
 
 struct BSScrapArray_AnimationSystemUtils_UtilsClipData {  // src: PDB 1.10.155
     char pad0[8];

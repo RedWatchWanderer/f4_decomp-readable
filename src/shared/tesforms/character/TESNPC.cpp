@@ -6534,9 +6534,7 @@ float TESNPC::TESNPC_GetActorValue(Actor* arInfo)
 
 // @f4 0x1405bb160  shared/tesforms/character/TESNPC.cpp:3677
 namespace ns_TESNPC_SetActorValue {
-struct TESNPC {
-    void* vtable;
-};
+class TESNPC;
 
 extern "C" void TESNPC_SetActorValue(TESNPC* self, uint8_t* arInfo)
 {
@@ -9579,13 +9577,6 @@ class PlayerCharacter : public Actor {};
 
 extern PlayerCharacter* pPlayer;
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-
-    uint32_t uiRefCount;
-};
-
 class TESNPC {
 public:
     class InstanceData : public TBO_InstanceData {
@@ -10071,18 +10062,6 @@ int Reader::TESNPC_lambda_6cba09bc_operator_call(void* arInfo)
 
 // @f4 0x1405c1740  shared/tesforms/character/TESNPC.cpp:1585
 namespace ns_PresetIndexSortFunction {
-class TESFullName {
-public:
-    virtual void Slot0();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual const char* GetString();   // 0x30? placeholder
-    virtual const char* GetFullName();     // 0x40
-};
 
 class TESNPC {
 public:
@@ -11303,10 +11282,7 @@ public:
     char formHead[0x58];
     BGSBodyPart* pPartArray[26];   // 0x58
 };
-class TESRace {
-public:
-    BGSBodyPartData* GetBodyPartData() const;
-};
+class TESRace;
 extern BSFixedString BSConnectPoint_ChildOrigin_TagS;
 
 namespace BSVisit {

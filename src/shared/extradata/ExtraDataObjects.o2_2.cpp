@@ -1232,7 +1232,7 @@ namespace ns_ExtraDataObjects_lambda_ffaf301c_operator_call {
 extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const void* handle, void** out);
 extern "C" bool Actor_IsFollowing_2(const void* self, const void* other);
 
-struct Handle { void* opaque; };
+struct Handle;
 struct RefHeader { void** vtable; std::atomic<long> refCount; };
 struct Actor { char pad[0x20]; RefHeader hdr; };
 struct BSPointerHandleSmartPointer { Actor* m_pObject; };

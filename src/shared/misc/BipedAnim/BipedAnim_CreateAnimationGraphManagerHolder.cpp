@@ -298,14 +298,6 @@ public:
     unsigned char unknown0f0[0x20];
 };
 
-// src: PDB 1.10.155 (base, the virtual destructor)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
-
-
 namespace BSModelDB
 {
 // src: PDB 1.10.155 (member)

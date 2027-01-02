@@ -538,9 +538,7 @@ class Actor;
 extern "C" void* Actor_GetActorHandle(void* self, void* out);
 extern "C" void BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(void* self, void* out, uint32_t value);
 
-struct BGSQuestPerkEntry {
-    uint8_t unk00[0x220];
-};
+class BGSQuestPerkEntry;
 
 extern "C" void BGSQuestPerkEntry_RemovePerkEntry(BGSQuestPerkEntry* self, Actor* apActor)
 {

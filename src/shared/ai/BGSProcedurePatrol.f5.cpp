@@ -250,13 +250,7 @@ public:
     BSPathingGoal Goal;
 };
 
-// The world location a target resolves to.  src: PC_PDB_2019 AIWorldLocationContext
-class AIWorldLocationContext {
-public:
-    TESObjectREFR& rUser;
-    const BGSPackageDataList& rPackageData;
-    const TESQuest* pQuest;
-};
+class AIWorldLocationContext;
 
 // Who a target is resolved for.  src: PC_PDB_2019 AITargetContext (0x1406c38a0, QUser 0x1406c3890)
 class AITargetContext {

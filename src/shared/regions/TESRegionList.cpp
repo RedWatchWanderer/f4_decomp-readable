@@ -275,10 +275,7 @@ namespace ns_TESRegionList_Clear {
 
 extern "C" void BSSimpleList_TESRegion_RemoveAll(void* a1, void* a2, void* a3);
 
-struct TESRegion
-{
-    void** vtable;
-};
+class TESRegion;
 
 struct BSSimpleList_TESRegion_ptr
 {

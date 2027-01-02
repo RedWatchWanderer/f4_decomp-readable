@@ -4890,13 +4890,7 @@ namespace BSVisit
     };
 }
 
-// src: PDB 1.10.155 (members)
-class NiRTTI
-{
-private:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
+class NiRTTI;
 
 template <class T>
 class NiTNewInterface;
@@ -5218,15 +5212,6 @@ class BGSTextureSet;
 class TESObjectARMA;
 class ModelReferenceEffect;
 class WeaponAnimationGraphManagerHolder;
-
-// src: PDB 1.10.155 (base, the virtual destructor)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
-
-
 
 namespace BSModelDB
 {

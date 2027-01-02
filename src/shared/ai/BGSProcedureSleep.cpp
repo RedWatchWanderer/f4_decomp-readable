@@ -193,18 +193,7 @@ void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffe
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
-class IProcedureTreeExecState
-{
-public:
-    virtual void Unk00();
-    virtual void CleanUp();
-    virtual void RecycleChildren();
-    virtual void GetDialogueTopicSelection();
-    virtual void GetHoldPositionLocation();
-    virtual void QType();
-    virtual void SaveGame();
-    virtual void LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData) throw();
-};
+class IProcedureTreeExecState;
 
 struct LocalIBSTCreator
 {
@@ -640,18 +629,7 @@ void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffe
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
-class IProcedureTreeExecState
-{
-public:
-    virtual void Unk00();
-    virtual void CleanUp();
-    virtual void RecycleChildren();
-    virtual void GetDialogueTopicSelection();
-    virtual void GetHoldPositionLocation();
-    virtual void QType();
-    virtual void SaveGame();
-    virtual void LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData) throw();
-};
+class IProcedureTreeExecState;
 
 struct LocalIBSTCreator
 {
@@ -1441,19 +1419,6 @@ public:
     virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
 };
 
-// src: symbol map (PathingStreamSaveGame); constructor and destructor are out of line
-struct PathingStreamSaveGame
-{
-    void PathingStreamSaveGame_ctor(BGSSaveGameBuffer* buffer);                // constructor
-    void PathingStreamSaveGame_dtor();                                         // destructor
-
-    BSPathingStreamWrite& Stream() { return *reinterpret_cast<BSPathingStreamWrite*>(this); }
-
-    void* m_vtable;                 // 00
-    BGSSaveGameBuffer* m_buffer;    // 08
-};
-
-
 // stand-in: the base of IAITarget ahead of its IPackageData part
 class IAITargetBase
 {
@@ -1470,10 +1435,6 @@ public:
     void* m_vtable;                     // 00 (ActorPackageData)
     BGSPackageDataList PackageData;     // 08
     IProcedureTreeExecState* pProcedureExecState;          // 20
-};
-
-class TESBoundObject : public TESForm
-{
 };
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)

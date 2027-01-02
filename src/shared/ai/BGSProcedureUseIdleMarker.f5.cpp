@@ -102,7 +102,7 @@ public:
   unsigned formFlags, formID;
   char end[8];
 };
-class TESBoundObject {};
+class TESBoundObject;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceData[0xb8 - 0x30];
@@ -185,7 +185,6 @@ public:
   virtual void DeleteThis(unsigned int auiFlags) throw();
   long refCount;
 };
-class BSPathingSolution : public BSIntrusiveRefCounted {};
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
   char start[0x48 - 0x10];

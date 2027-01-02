@@ -2578,7 +2578,7 @@ namespace ns_GrassType_scalar_deleting_dtor {
 class NiNode;
 struct BSInstanceTriShape;
 namespace BSResource {
-struct EntryBase {};
+struct EntryBase;
 struct EntryDBBaseUtil { static bool ReleaseEntryAction(EntryBase*); };
 }
 
@@ -2715,11 +2715,7 @@ struct DBTraits {};
 
 namespace BSResource {
 
-struct ID {
-    uint32_t uiFile;
-    uint32_t uiExt;
-    uint32_t uiDir;
-};
+struct ID;
 
 struct DAP {};
 

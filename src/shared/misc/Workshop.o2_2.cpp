@@ -5716,7 +5716,6 @@ class PowerGrid;
 }
 
 namespace std {
-struct _Nil {};
 }
 
 struct GridAdjacencyMapNode {
@@ -8359,12 +8358,6 @@ struct hknpCollisionResult
 	hknpCollisionQueryType::Enum m_queryType;
 	hkPadSpu<unsigned int> m_hitResult;
 };
-struct hknpBodyIdBaseDiscriminant
-{
-};
-struct hknpMaterialIdBaseDiscriminant
-{
-};
 void hknpFlippedShapeCastQueryCollector::addHit(hknpCollisionResult const & flippedHit)
 {
     hkSimdFloat32 fraction = hkSimdFloat32::fromFloat(flippedHit.m_fraction);
@@ -9169,14 +9162,6 @@ struct hknpQueryFilterData
     hkPadSpu<hkUlong> m_userData;
 };
 
-struct hknpCollisionQuery
-{
-    hkPadSpu<const hknpCollisionFilter*> m_filter;
-    hknpQueryFilterData m_filterData;
-    hkPadSpu<hkUint8> m_levelOfDetail;
-};
-
-
 struct hknpShapeCastQuery : hknpCollisionQuery
 {
     hkPadSpu<const hknpShape*> m_shape;
@@ -9779,11 +9764,7 @@ private:
 };
 }
 
-class hknpCollisionFilter
-{
-public:
-    unsigned char m_pad_0000[24];
-};
+class hknpCollisionFilter;
 
 class hknpModifierManager
 {

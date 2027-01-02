@@ -2002,10 +2002,7 @@ int BGSProcedurePatrol_lambda_e1aab458_operator_call(TypeMatcher* matcher, Form*
 namespace ns_BSTArray_ConstructItems_BSPathingLocation_BSScrapArrayAllocator {
 void BSPathingLocation_ctor_2(void* item, void* context);
 
-struct Item
-{
-    uint8_t unk00[0x30];
-};
+struct Item;
 
 struct BSTArray_BSPathingLocation_BSScrapArrayAllocator
 {

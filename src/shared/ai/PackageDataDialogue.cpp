@@ -128,21 +128,7 @@ struct Object;
 struct TESDialoguePackageData;
 struct PackageLocation;
 
-struct Object
-{
-    uint8_t pad0[0x8];
-    int fFov; // +0x8
-    uint8_t padc[0x4];
-    void* ptopic; // +0x10
-    void* pTargetLocation; // +0x18
-    unsigned char bNOHeadtracking; // +0x20
-    unsigned char bDoNotControlTarget; // +0x21
-    uint8_t pad22[0x2];
-    int fDistanceStartTalking; // +0x24
-    unsigned char bSayTo; // +0x28
-    uint8_t pad29[0x3];
-    int eTriggerType; // +0x2c
-};
+struct Object;
 
 class TESTopic;
 struct TESDialoguePackageData

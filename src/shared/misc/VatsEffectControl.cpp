@@ -3506,11 +3506,6 @@ extern "C" char BSTScatterTableKernel_deadbeef_uint_BSFixedString[];
 extern "C" void* BSFixedString_ctor(void* result);
 extern "C" void BSGeometrySegmentFlagData_operator_assign(void* self, const void* other);
 
-struct BSFixedString
-{
-    uint8_t m_auPad00[0x40];
-};
-
 struct BSGeometrySegmentFlagData
 {
     uint8_t m_auPad00[0x0c];

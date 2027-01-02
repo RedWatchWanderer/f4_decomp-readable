@@ -394,11 +394,6 @@ class DynamicIdleDataSingletonHelper : public BSTSingletonSDM<DynamicIdleDataSin
 public:
     virtual ~DynamicIdleDataSingletonHelper();
 
-    struct FileInfo
-    {
-        char pad00[0x10];
-    };
-
     struct FileInfoArray
     {
         ~FileInfoArray() { DestroyArrayStorage((ArrayStorage*)this); }

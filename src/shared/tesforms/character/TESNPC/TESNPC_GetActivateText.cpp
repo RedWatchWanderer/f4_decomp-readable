@@ -237,16 +237,6 @@ namespace FixedStrings
     extern BSFixedString FixedStrings_strEnglish;
 }
 
-// src: PDB 1.10.155 (class, the member, the destructor)
-class BSFixedStringCS
-{
-public:
-    ~BSFixedStringCS();
-
-    BSStringPool::Entry* pData;
-};
-
-
 // src: PDB 1.10.155 (class template, members, the handle type)
 
 

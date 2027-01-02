@@ -342,14 +342,7 @@ namespace BSFaceGenDB
 
         struct DBTraits
         {
-            struct ArgsType
-            {
-                BSFixedString WrinkleMapPath;
-                unsigned int uiBaseVertexCount;
-                bool bHair;
-                bool bOverrideBaseVertexCount;
-                bool bHasWrinkleData;
-            };
+            struct ArgsType;
         };
     }
 }
@@ -5552,12 +5545,6 @@ extern "C" void BSResource_Streamer_dtor_CoordData(void* self)
 namespace ns_BSResource_Streamer_dtor_TRI {
 extern "C" void BSFixedString_dtor(void* self);
 
-struct Element {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
 extern "C" void BSResource_Streamer_dtor_TRI(uint8_t* self)
 {
     uint8_t* p = self + 0x11400;
@@ -9379,10 +9366,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t uiState;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t uiKey;

@@ -22,7 +22,6 @@ inline void operator delete[](void* ptr)
 class TESFileArray;
 
 class BSStringPool { public: class Entry; };
-class BSFixedStringCS { BSStringPool::Entry* pData; };
 
 class TESQuest;
 class BGSKeyword;

@@ -7294,10 +7294,7 @@ int BSEventFlag_dtor(BSEventFlag* apThis)
 
 // @f4 0x1400eaae0  bsresource/BSResourceEntryDB.h:442
 namespace ns_BSResource_EntryDBTraits_CArgs_dtor_BGSCombinedCellGeometryDB {
-struct Object {
-    uint8_t pad0[0x18];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedString_dtor(Object* obj);
 void BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_dtor(Object* obj);
@@ -11953,10 +11950,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -12066,10 +12060,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -12179,10 +12170,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -12651,11 +12639,7 @@ inline void* LocalMemoryManager::Alloc(unsigned char size, unsigned char align)
     return MemoryManager_Instance_cbuffer_address.Allocate(size, align, true);
 }
 
-struct SysAllocMalloc
-{
-    void* vtbl;
-    void* pad;
-};
+struct SysAllocMalloc;
 
 void* Scaleform_SysAllocMalloc_Realloc(SysAllocMalloc* self, void* oldPtr, unsigned __int64 oldSize, unsigned __int64 newSize, unsigned __int64 align)
 {

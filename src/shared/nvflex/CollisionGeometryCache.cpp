@@ -4450,12 +4450,6 @@ namespace ns_BSTScatterTableBase_SetAtImpl_CollisionGeometryCache_2 {
 struct hknpShape;                            // src: PDB 1.10.155
 struct FlexTriangleMesh;                     // src: PDB 1.10.155
 
-// src: PDB 1.10.155 (NVFlex::CollisionGeometryCache::ShapeRef)
-struct ShapeRef
-{
-    const hknpShape* shape;
-};
-
 // src: PDB 1.10.155 (BSTScatterTableBase for ShapeRef keys)
 struct BSTScatterTableBase
 {

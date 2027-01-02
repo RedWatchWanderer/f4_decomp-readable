@@ -1069,7 +1069,7 @@ public:
     }
 };
 
-class TESBoundObject : public TESForm {};
+class TESBoundObject;
 struct OBJ_REFR {
     NiPoint3A angle;
     NiPoint3A location;

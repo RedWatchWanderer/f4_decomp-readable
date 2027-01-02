@@ -1542,10 +1542,7 @@ struct BSTTuple {
 
 template <class Key, class Value>
 class BSTHashMap {
-    struct Entry {
-        BSTTuple<Key, Value> value;
-        Entry* next;
-    };
+    struct Entry;
 
     unsigned int size;
     unsigned int freeCount;
@@ -5894,10 +5891,7 @@ extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void TESObjectREFR_GetHandle(void* self, void* out);
 extern "C" void TESQuest_ForEachAliasedRef_lambda_cd9b20f1(void* self, void* args);
 
-struct TESQuest {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
+class TESQuest;
 
 extern "C" uint32_t TESQuest_GetFormIDAliasID(TESQuest* self, uint32_t aiFormID)
 {
@@ -7124,14 +7118,6 @@ enum DIALOGUE_TYPE
 {
 };
 
-// src: PC_PDB_2019
-struct DIALOGUE_DATA
-{
-    uint8_t cFlags;             // 00
-    uint8_t type;              // 01
-    uint16_t iSubtype;          // 02
-};
-
 // One entry of the dialogue subtype table.  src: reasoned name
 struct DialogueSubtypeInfo
 {
@@ -7419,14 +7405,6 @@ struct BranchTopicsHashMap
 // src: PC_PDB_2019
 enum DIALOGUE_TYPE
 {
-};
-
-// src: PC_PDB_2019
-struct DIALOGUE_DATA
-{
-    uint8_t cFlags;             // 00
-    uint8_t type;              // 01
-    uint16_t iSubtype;          // 02
 };
 
 // src: PC_PDB_2019
@@ -9295,10 +9273,7 @@ struct BSTTuple {
 // src: reasoned names for the scatter table's allocation and bucket state
 template <class Key, class Value>
 struct BSTHashMap {
-    struct Entry {
-        BSTTuple<Key, Value> value;
-        Entry* next;
-    };
+    struct Entry;
 
     uintptr_t tableState;
     uint32_t allocatorState;
@@ -14722,11 +14697,6 @@ namespace BSContainer {
 enum ForEachResult { Stop, Continue };
 }
 
-struct DIALOGUE_DATA {
-    uint8_t cFlags;
-    uint8_t type;
-    uint16_t iSubtype;
-};
 class TESTopic {
 public:
     uint8_t storage[0x30];
@@ -16738,14 +16708,6 @@ void BSTScatterTableBase<BranchTopicTableTraits>::ForEachImpl<TESQuest::ForEachT
 // @f4 0x1405e9df0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_ContainsDialogueOfSubtypeFunctor {
 struct BSTScatterTableDefaultKVStorage {};
-
-// src: RTTI
-class TESFullName {
-public:
-    virtual ~TESFullName();
-
-    const char* fullName;  // src: reasoned name
-};
 
 // src: RTTI. Field names describe dialogue topic data.
 class TESTopic : public TESForm, public TESFullName {

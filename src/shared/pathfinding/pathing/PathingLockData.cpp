@@ -285,10 +285,7 @@ struct BSPointerHandle_Actor
     uint32_t iBits;
 };
 
-struct Object
-{
-    uint64_t unk00;
-};
+struct Object;
 
 
 

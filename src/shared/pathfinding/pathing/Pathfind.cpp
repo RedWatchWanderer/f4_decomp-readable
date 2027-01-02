@@ -2294,15 +2294,6 @@ public:
     uint8_t cFormType;
 };
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-protected:
-    long refCount;
-};
-
-
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
@@ -4886,9 +4877,7 @@ struct NavMeshPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     NavMeshPtr* end() { if (!size) return 0; return static_cast<NavMeshPtr*>(data) + size; }
 };
 
-struct FetchNavmeshPtrIntoScrapMap {
-    void* rMap;
-};
+struct FetchNavmeshPtrIntoScrapMap;
 
 struct NonDeletedWrapper {
     FetchNavmeshPtrIntoScrapMap* rFunctor;

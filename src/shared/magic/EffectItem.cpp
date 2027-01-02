@@ -217,7 +217,6 @@ EffectItem* EffectItem_ctor(EffectItem* state, const EffectItem* apEffect)
 
 // @f4 0x14006cce0  shared/magic/EffectItem.cpp:83
 namespace ns_EffectItem_ctor_EffectSetting {
-struct TESCondition { char pad00[0x8]; };   // the members used here
 
 extern "C" {
 void TESCondition_ctor(void* state);

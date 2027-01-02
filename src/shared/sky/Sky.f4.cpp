@@ -1815,12 +1815,6 @@ public:
     }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > ObjectRefHandle;
-class BGSStoryEvent {
-public:
-    unsigned int uiID,uiIndex;
-    unsigned __int64 MemberArray[6];
-    ObjectRefHandle QRef(unsigned int) const;
-};
 template<class A,class B> struct BSTTuple { A first; B second; };
 template<class T,class Allocator> class BSTArray : public Allocator,public BSTArrayBase { public: template<class A> unsigned int Add(A aP0); T& operator[](unsigned int index){return static_cast<T*>(data)[index];} };
 class Sky {
@@ -1855,11 +1849,6 @@ class TESBoundObject;
 class ExtraDataList;
 class BGSInventoryList;
 struct LOADED_REF_DATA;
-
-// A NiPoint3 aligned to 16 bytes.  src: PC_PDB_2019 NiPoint3A
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {
-};
-
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator> layout)
 template <class T>

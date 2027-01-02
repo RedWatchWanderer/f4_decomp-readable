@@ -489,11 +489,6 @@ NamedEntry*TESIdleManager::AddIdleAnimRoot(const char* apBehaviorGraphName)
 namespace ns_TESIdleManager_AddIdleAnimRoot_TESIdleForm {
 struct TESIdleForm;
 
-struct BSFixedString
-{
-	char pData[0x8];
-};
-
 struct TESIdleForm
 {
 	char pad00[0x48];
@@ -1652,9 +1647,7 @@ extern "C" int TESIdleManager_lambda_88342bdd_helper_func_cdecl(TESIdleForm** pi
 
 // @f4 0x1405abc60  shared/tesforms/character/TESIdleManager.cpp:237
 namespace ns_TESIdleManager_lambda_eb0f7f22_operator_call {
-struct Object
-{
-};
+struct Object;
 
 bool TESIdleForm_InitParents(Object* object, void* arg) throw();
 

@@ -1158,11 +1158,6 @@ namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_aac
 class TESFile;
 
 
-// src: RTTI
-class TESQuest : public TESForm {};
-
-
-
 // src: reasoned from the traversal result
 namespace BSContainer {
 enum ForEachResult { Stop, Continue };
@@ -1260,7 +1255,6 @@ BSContainer::ForEachResult BSTArray<TESQuestStageItem*, BSTArrayHeapAllocator>::
 // @f4 0x1405fa010  bscore/BSTArray.h:712
 namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_fd7e2e76 {
 struct TESQuestStage { char pad[0x18]; unsigned short m_Data_usIndex; };
-struct TESQuest { char pad[0x14]; unsigned int iFormID; };
 struct TESQuestStageItem { char pad[0x15]; unsigned char ucIndex; };
 
 struct Args {

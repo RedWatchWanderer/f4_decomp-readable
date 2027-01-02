@@ -102,12 +102,6 @@ public:
     virtual IMovementMotionDrivenControl* GetInterface(void* key);
 };
 
-class IMovementState {
-public:
-    virtual void V0();
-    virtual uint32_t DoGetNumericID();
-};
-
 extern "C" char IMovementMotionDrivenControl_TypeString[];
 extern "C" BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;
 

@@ -384,11 +384,6 @@ public:
     char pad84[0x140 - 0x84];
 };
 
-class PathingRequestFly : public PathingRequest {
-public:
-};
-
-
 template <class T, class Policy>
 class BSTSmartPointer {
 public:

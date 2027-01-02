@@ -522,19 +522,7 @@ namespace BSResource {
 
 // src: PC_PDB_2019 (class and member names)
 class TESWorldSpace;
-class BGSTerrainManager {
-public:
-    bool bMapMode;
-    TESWorldSpace* pWorld;
-    void* pRootNode;
-    short sMinCellX;
-    short sMinCellY;
-    unsigned int iMaxLevel;
-    unsigned int iMinLevel;
-    unsigned int iRootLevel;
-    unsigned int iSegmentedBlockLevel;
-    unsigned int iTreeLevel;
-};
+class BGSTerrainManager;
 
 // src: PC_PDB_2019 (class and member names)
 class BGSTerrainNode {
@@ -1064,29 +1052,6 @@ namespace BSResource {
     };
 }
 
-// src: PC_PDB_2019 (class name)
-class BGSTerrainChunk {
-public:
-    void Attach();
-    void Hide();
-    void Show();
-
-    uint8_t pNode[0x21];
-    bool bAttached;
-};
-
-
-// src: PC_PDB_2019 (class name)
-class BGSDistantObjectBlock {
-public:
-    void Attach();
-
-    void* pNode;
-    NiAVObject* spNode;
-    uint8_t unk10[0x29 - 0x10];
-    bool bAttached;
-};
-
 class BGSTerrainNode;
 
 // BGSBtrDB::Request / BGSBtoDB::Request (bound in the shared symbol map)
@@ -1599,10 +1564,7 @@ struct TerrainSettings {  // BGSTerrainNode::TerrainSettings  // src: PDB 1.10.1
     unsigned int uGridsToLoad;
 };
 
-struct TES {
-    char pad0[0xd8];
-    TESWorldSpace* pWorldSpace;  // +0xd8, returned by TES::GetWorldSpace
-};
+class TES;
 
 extern "C" TES* tes_2;
 extern "C" PlayerRegionState* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;  // PlayerRegionState::QInstancePtr::pinstanceS  // src: PDB 1.10.155

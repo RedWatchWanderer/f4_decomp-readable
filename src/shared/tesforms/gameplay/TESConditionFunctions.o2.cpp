@@ -2285,9 +2285,7 @@ int ObjectTally::GetItemCountFunctor_operator_call_BGSInventoryItem(TrackedObjec
 // @f4 0x1404dd900  shared/tesforms/gameplay/TESConditionFunctions.cpp:1443
 namespace ns_GetItemCountFunctor_operator_call_TESForm {
 
-struct Item {
-    void* vtbl;
-};
+struct Item;
 
 struct Container {
     void* DataA_pScrapHeap;

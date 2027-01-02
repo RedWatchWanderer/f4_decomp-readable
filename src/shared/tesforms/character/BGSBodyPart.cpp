@@ -609,7 +609,7 @@ void BGSBodyPart::ShowLimb(uint8_t auIndex, NiAVObject* apObj)
 
 // @f4 0x14055d120  shared/tesforms/character/BGSBodyPart.cpp:900
 namespace ns_BGSBodyPart_HideShowMeatcap {
-struct NiAVObject { char pad[8]; };
+class NiAVObject;
 
 void BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad(NiAVObject* self, void** args);
 

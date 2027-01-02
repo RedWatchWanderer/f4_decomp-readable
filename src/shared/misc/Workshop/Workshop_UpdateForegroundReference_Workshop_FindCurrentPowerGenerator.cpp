@@ -219,15 +219,7 @@ public:
         TYPE_USER = 4
     };
 
-    struct FilterInput
-    {
-        hknpQueryFilterData m_filterData;
-        const hknpBody* m_body;
-        const hknpShape* m_rootShape;
-        const hknpShape* m_parentShape;
-        unsigned int m_shapeKey;
-        const hknpShape* m_shape;
-    };
+    struct FilterInput;
 
     hknpCollisionFilter(Type type) : m_type(type) {}
     virtual ~hknpCollisionFilter() {}
