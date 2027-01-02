@@ -1,5 +1,8 @@
 // Functions of game/interface/menus/MessageBoxMenu in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -24,6 +27,8 @@
 #include "enums/WARNING_TYPES.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1412ad040  game/interface/menus/MessageBoxMenu.cpp:53
 // src: modding community (BSReadWriteLock)
@@ -1255,37 +1260,14 @@ void MessageBoxData_dtor(MessageBoxData* thisPtr)
 
 // @f4 0x1412af590  bssystem/BSTSmartPointer.h:194
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct RefCounted : public BSIntrusiveRefCounted {
     virtual ~RefCounted();
-    long uiRefCount;  // 08
 };
 
-// NiPointer / BSTSmartPointer.
-struct SmartPointer {
-    RefCounted* pPtr;
+template const BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>&);
 
-    SmartPointer* BSTSmartPointer_operator_assign_IMessageBoxCallback(const SmartPointer& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_IMessageBoxCallback(const SmartPointer& other)
-{
-    RefCounted* newObject = other.pPtr;
-    RefCounted* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 
 // @f4 0x1412af650  bscore/bstarrayalg.h:114
 int BSContainer_ArrayElementDeleter_MessageBoxData_operator_call(void* owner, Interface* apThing)

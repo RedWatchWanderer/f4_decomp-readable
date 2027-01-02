@@ -34,6 +34,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
 #include "ACTOR_VALUE_MODIFIER.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14065c0c0  shared/formulas/AiFormulas.cpp:1039
 namespace ns_AiFormulas_GetDetectionDistance {
@@ -513,8 +514,7 @@ int AiFormulas_ComputePickpocketSuccess(float first, float afTargetSkill, uint32
     if (aPlacingItem)
         value *= fPickPocketPlaceChanceMult_uValue_str;
 
-    value = value > fPickPocketMaxChance_uValue_str ? fPickPocketMaxChance_uValue_str
-          : (value >= fPickPocketMinChance_uValue_str ? value : fPickPocketMinChance_uValue_str);
+    BSClamp(value, fPickPocketMinChance_uValue_str, fPickPocketMaxChance_uValue_str);
 
     int truncated = static_cast<int>(value);
     int adjusted = truncated + (value - static_cast<float>(truncated) >= 0.5f ? 1 : 0);

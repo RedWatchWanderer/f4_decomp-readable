@@ -7061,6 +7061,10 @@ int Actor_Combat_lambda_5eaa2077_operator_call(Self* self, void* arItem)
 }
 
 // @f4 0x140e08900  game/ai/Actor_Combat.cpp:4123
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 namespace ns_StopActorAttack {
 enum ATTACK_STATE_ENUM { ATTACK_STATE_NONE = 0 };
 
@@ -7083,6 +7087,9 @@ public:
     };
 
     virtual ~ActionInput() throw();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apRef, BGSAction* apAction, TESObjectREFR* apTargetRef, Data aData) throw();
@@ -7109,6 +7116,8 @@ struct ActionOutput
 class BGSActionData : public ActionInput, public ActionOutput
 {
 public:
+    virtual BGSActionData* CreateCopy() const;
+    virtual bool DoIt();
     BGSActionData(ACTIONPRIORITY aePriority, TESObjectREFR* apRef, BGSAction* apAction, TESObjectREFR* apTargetRef, Data aData) throw()
         : ActionInput(aePriority, apRef, apAction, apTargetRef, aData), uiFlags(0)
     {
@@ -7127,6 +7136,10 @@ public:
     {
     }
 
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt() throw();
 };
 

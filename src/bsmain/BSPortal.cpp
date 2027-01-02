@@ -324,31 +324,31 @@ class BSPortal : public Base_BSOcclusionPlane_ctor
 {
 public:
     BSPortal() throw() { shared.object = 0; second = 0; first = 0; shared.reset(); }
-    virtual void GetRTTI() {}
-    virtual void v2() {}
-    virtual void v3() {}
-    virtual void IsSwitchNode() {}
-    virtual void IsFadeNode() {}
-    virtual void IsMultiBoundNode() {}
-    virtual void IsGeometry() {}
-    virtual void IsTriStrips() {}
-    virtual void IsTriShape() {}
-    virtual void IsDynamicTriShape() {}
-    virtual void IsSegmentedTriShape() {}
-    virtual void IsSubIndexTriShape() {}
-    virtual void IsNiGeometry() {}
-    virtual void IsNiTriBasedGeom() {}
-    virtual void IsNiTriShape() {}
-    virtual void IsParticlesGeom() {}
-    virtual void IsParticleSystem() {}
-    virtual void IsLinesGeom() {}
-    virtual void IsLight() {}
-    virtual void IsBhkNiCollisionObject() {}
-    virtual void IsBhkBlendCollisionObject() {}
-    virtual void IsBhkRigidBody() {}
-    virtual void IsBhkLimitedHingeConstraint() {}
-    virtual void IsbhkNPCollisionObject() {}
-    virtual void CreateClone() {}
+    virtual void GetRTTI();
+    virtual const class NiNode* IsNode() const { return 0; }
+    virtual class NiNode* IsNode() { return 0; }
+    virtual class NiSwitchNode* IsSwitchNode() { return 0; }
+    virtual class BSFadeNode* IsFadeNode() { return 0; }
+    virtual class BSMultiBoundNode* IsMultiBoundNode() { return 0; }
+    virtual class BSGeometry* IsGeometry() { return 0; }
+    virtual class NiTriStrips* IsTriStrips() { return 0; }
+    virtual class BSTriShape* IsTriShape() { return 0; }
+    virtual class BSDynamicTriShape* IsDynamicTriShape() { return 0; }
+    virtual class BSSegmentedTriShape* IsSegmentedTriShape() { return 0; }
+    virtual class BSSubIndexTriShape* IsSubIndexTriShape() { return 0; }
+    virtual class NiGeometry* IsNiGeometry() { return 0; }
+    virtual class NiTriBasedGeom* IsNiTriBasedGeom() { return 0; }
+    virtual class NiTriShape* IsNiTriShape() { return 0; }
+    virtual class NiParticles* IsParticlesGeom() { return 0; }
+    virtual class NiParticleSystem* IsParticleSystem() { return 0; }
+    virtual class BSLines* IsLinesGeom() { return 0; }
+    virtual class NiLight* IsLight() { return 0; }
+    virtual class bhkNiCollisionObject* IsBhkNiCollisionObject() { return 0; }
+    virtual class bhkBlendCollisionObject* IsBhkBlendCollisionObject() { return 0; }
+    virtual class bhkRigidBody* IsBhkRigidBody() const { return 0; }
+    virtual class bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint() { return 0; }
+    virtual class bhkNPCollisionObject* IsbhkNPCollisionObject() { return 0; }
+    virtual void CreateClone();
     virtual BSPortal* Clone();
 
     void* first;

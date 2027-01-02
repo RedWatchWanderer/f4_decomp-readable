@@ -494,7 +494,7 @@ struct Object2
 
 struct PowerArmorGeometry
 {
-    virtual void* vf0(int);
+    virtual ~PowerArmorGeometry();
 };
 
 struct Object4
@@ -505,7 +505,6 @@ struct Object4
 };
 
 extern Object2* BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent;
-extern PowerArmorGeometry* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 extern unsigned char BSTEventSink_UserEventEnabledEvent_vftable[];
 extern unsigned char BSTEventSink_RequestHUDModesEvent_vftable[];
 extern unsigned char HUDMenu_vftable_SWFToCodeFunctionHandler[];
@@ -534,11 +533,7 @@ HUDMenu::~HUDMenu()
     {
         BSTEventSource_RequestHUDModesEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent->m10, &this->me8);
     }
-    if (BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry != 0)
-    {
-        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->vf0(0);
-        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry = 0;
-    }
+    BSTSingletonSDM<PowerArmorGeometry, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     BSInputEnableManager_UnregisterForUserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &this->me0);
     if (this->eHUDShowMenuState == ::HUDMenu::SMS_RESHOW_ON_DESTRUCTOR)
     {
@@ -12125,7 +12120,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<RequestHUDModesEvent >* BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -12133,10 +12127,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<RequestHUDModesEvent >::Process
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent) {
-        BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_RequestHUDModesEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<RequestHUDModesEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_RequestHUDModesEvent_ProcessEvent
@@ -12183,7 +12174,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -12191,10 +12181,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLigh
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PipboyLightEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PipboyLightEvent

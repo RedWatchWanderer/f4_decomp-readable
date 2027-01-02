@@ -17,6 +17,7 @@
 #include "shared/BSEventFlag.h"
 #include "types/BSResource_LocationTraverser.h"
 #include "enums/BSResource_ErrorCode.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141b83b20  bsresource/BSResourceLooseFiles.cpp:37
 namespace ns_BSResource_EnableSignalOnPrefetch {
@@ -2730,7 +2731,7 @@ BSResource::ErrorCode BSResource::LooseFileStream::DoRead(void* apBuffer, uint64
         result = kSuccess;
         if (streamID != invalidID && BSSystemFileStreamer::ReadAt(&file, id, apBuffer, auiBytes, uiPosition,
                 auiRead, 0, true, 0) == ::BSSystemFile::EC_NONE) {
-            auiRead = auiRead < auiBytes ? auiRead : auiBytes;
+            auiRead = BSMIN(auiRead, auiBytes);
         } else {
             BSSystemFile::ErrorCode error = file.DoRead(apBuffer, auiBytes, auiRead);
             file.uiFlags = (file.uiFlags & 0x80000000u) | error;

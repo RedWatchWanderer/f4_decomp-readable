@@ -2,6 +2,9 @@
 // src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
 #pragma once
 #include "f4_common.h"
+#if defined(BGSSAVELOADGAMEBUFFER_SPECIAL_MEMBERS)
+#include "BSPointerHandle.h"
+#endif
 #include "shared/BGSSaveLoadScrapBuffer.h"
 
 class BGSSaveLoadFile;
@@ -40,17 +43,30 @@ public:
     void LoadData(hkQuaternionf *, unsigned int);
     void LoadData(NiQuaternion *, unsigned int);
     void LoadData(hkVector4f *, unsigned int);
+#if defined(BGSSAVELOADGAMEBUFFER_SPECIAL_MEMBERS)
+    template<class T, class Base> bool LoadFormID(BSPointerHandle<T, Base> &);
+    void LoadData(NiPoint3 *apData, unsigned int auiSize) { LoadDataEndian(apData, auiSize, sizeof(float)); }   // opt-in: the game's code inlines it
+#else
     void LoadData(NiPoint3 *, unsigned int);
+#endif
     void LoadData(NiPoint2 *, unsigned int);
     void LoadData(double *, unsigned int);
+#if defined(BGSSAVELOADGAMEBUFFER_SPECIAL_MEMBERS)
+    void LoadData(float *apData, unsigned int auiSize) { LoadDataEndian(apData, auiSize, sizeof(float)); }   // opt-in: the game's code inlines it
+#else
     void LoadData(float *, unsigned int);
+#endif
     void LoadData(unsigned __int64 *, unsigned int);
     void LoadData(__int64 *, unsigned int);
     void LoadData(unsigned int *, unsigned int);
     void LoadData(int *, unsigned int);
     void LoadData(unsigned short *, unsigned int);
     void LoadData(short *, unsigned int);
+#if defined(BGSSAVELOADGAMEBUFFER_SPECIAL_MEMBERS)
+    void LoadData(unsigned char *apData, unsigned int auiSize) { LoadDataEndian(apData, auiSize, sizeof(unsigned char)); }   // opt-in: the game's code inlines it
+#else
     void LoadData(unsigned char *, unsigned int);
+#endif
     void LoadData(char *, unsigned int);
     void LoadData(bool *, unsigned int);
     void LoadDataHalf(NiMatrix3 *, unsigned int);

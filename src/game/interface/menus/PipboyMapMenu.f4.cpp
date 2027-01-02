@@ -494,9 +494,8 @@ public:
     }
     TESObjectREFRPtr& operator=(TESObjectREFR* apObject)
     {
-        TESObjectREFR* pPrevious = m_pObject;
-        if (pPrevious != apObject)
-        {
+        if (m_pObject != apObject) {
+            TESObjectREFR* pPrevious = m_pObject;
             if (apObject)
                 apObject->handleRefObject.IncRefCount();
             m_pObject = apObject;

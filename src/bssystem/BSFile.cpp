@@ -1,4 +1,6 @@
 // Functions of bssystem/BSFile in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -19,6 +21,8 @@
 #include "types/BSCriticalSection.h"
 #include "layout/BSFile.h"
 #include "layout/BSTSmartPointer_PageCache.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x141b544c0  bssystem/BSFile.cpp:1944
 namespace ns_BSFile_PageCache_dtor {
@@ -1677,9 +1681,7 @@ void* BSStringT_wchar_t_1_DynamicMemoryManagementPol_operator_assign(void* apArg
 
 // @f4 0x141b561f0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSFile {
-struct BSFile_PageCache {
-    uint32_t uiRefCount;
-};
+struct BSFile_PageCache : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_BSFile_PageCache {
     BSFile_PageCache* pPtr;
@@ -1693,9 +1695,7 @@ BSTSmartPointer_BSFile_PageCache* BSTSmartPointer_operator_assign_BSFile(BSTSmar
     BSFile_PageCache* incoming = aRhs->pPtr;
     BSFile_PageCache* previous = handle->pPtr;
     if (incoming != previous) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<BSFile_PageCache>::Acquire(incoming);
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BSFile_PageCache_dtor(previous);
             MemoryManager::Instance().Deallocate(previous, false);

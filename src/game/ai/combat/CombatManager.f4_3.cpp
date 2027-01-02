@@ -125,31 +125,39 @@ public:
       m_pObject->DecRefCount();
   }
   void Set(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        _InterlockedIncrement(&apObject->m_uiRefCount);
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              _InterlockedIncrement(&apObject->m_uiRefCount);
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
   }
   operator T *() const { return m_pObject; }
 };
 template <class T, class Manager>
 inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
-    BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) {
-  if (aHandle.hHandle.iBits) {
-    unsigned uiIndex = aHandle.hHandle.iBits & 0x1fffff;
-    unsigned uiAge = aHandle.hHandle.iBits & 0x3e00000;
-    BSHandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-    spSmartPointerOut.Set(static_cast<T *>(rEntry.pPointer));
-    if (!(rEntry.uiEntryData & 0x4000000) || (rEntry.uiEntryData & 0x3e00000) != uiAge ||
-        (static_cast<unsigned>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != uiIndex)
-      spSmartPointerOut.Set(0);
-  } else
-    spSmartPointerOut.Set(0);
-  return spSmartPointerOut.m_pObject != 0;
+    BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut)
+{
+    const unsigned int bits = aHandle.hHandle.iBits;
+    if (bits)
+    {
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
+        BSHandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+        spSmartPointerOut.Set(static_cast<T*>(rEntry.pPointer));
+        if (!(rEntry.uiEntryData & 0x4000000) || (rEntry.uiEntryData & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != index)
+        {
+            aHandle.hHandle.iBits = 0;
+            spSmartPointerOut.Set(0);
+        }
+    }
+    else
+    {
+        spSmartPointerOut.Set(0);
+    }
+    return spSmartPointerOut.m_pObject != 0;
 }
 struct CombatHandlePtr_Actor {
   NiPointer<Actor> spObject;

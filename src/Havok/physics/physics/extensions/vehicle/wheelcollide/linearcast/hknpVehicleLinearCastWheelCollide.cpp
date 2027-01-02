@@ -50,7 +50,7 @@ class hknpUnaryAction
 {
 public:
     char m_pad00[0x18];
-    hknpBodyId m_body;          // 0x18
+    hknpBodyId m_bodyId;          // 0x18
 };
 
 class hknpVehicleInstance : public hknpUnaryAction
@@ -107,7 +107,7 @@ void hknpVehicleLinearCastWheelCollide::init(const hknpVehicleInstance* vehicle)
         updateWheelState(vehicle, i);
     }
 
-    m_chassisBody = vehicle->m_body;
+    m_chassisBody = vehicle->m_bodyId;
 }
 }   // namespace ns_hknpVehicleLinearCastWheelCollide_init
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

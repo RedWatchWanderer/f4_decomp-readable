@@ -62,15 +62,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -264,7 +262,7 @@ public:
             unsigned int uiAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
-            if (!rEntry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
+            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
             {
                 aHandle.SetBitwiseNull();
                 spSmartPointerOut = 0;
@@ -487,15 +485,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -2209,22 +2205,24 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& pointer)
 {
-    uint32_t value = handle.handle;
-    if (value == 0) {
-        pointer = 0;
-        return false;
+    const unsigned int bits = handle.handle;
+    if (bits)
+    {
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
+        HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+        pointer = static_cast<T*>(entry.object);
+        if (!(entry.bits & 0x4000000) || (entry.bits & 0x3e00000) != age || (static_cast<unsigned int>(pointer->refCount) >> 11) != index)
+        {
+            handle.handle = 0;
+            pointer = 0;
+        }
     }
-
-    uint32_t index = value & 0x1fffff;
-    HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-    pointer = entry.object ? static_cast<T*>(entry.object) : 0;
-    if ((entry.bits & 0x4000000) != 0 && (entry.bits & 0x3e00000) == (value & 0x3e00000) &&
-        (pointer->refCount >> 11) == index)
-        return true;
-
-    handle.handle = 0;
-    pointer = 0;
-    return false;
+    else
+    {
+        pointer = 0;
+    }
+    return pointer != 0;
 }
 
 // A reference pointer filled from a handle that is only read.
@@ -2620,11 +2618,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();

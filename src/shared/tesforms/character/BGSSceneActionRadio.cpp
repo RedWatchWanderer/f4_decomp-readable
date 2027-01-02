@@ -324,14 +324,14 @@ public:
   T *m_pObject;
   explicit NiPointer(ObjectHandle &h) throw();
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (value != old) {
-      if (value)
-        value->IncRefCount();
-      m_pObject = value;
-      if (old)
-        old->release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              value->IncRefCount();
+          m_pObject = value;
+          if (old)
+              old->release();
+      }
   }
   ~NiPointer() throw() {
     if (m_pObject)
@@ -348,18 +348,26 @@ class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> H;
-  static bool GetSmartPointer(H &h, NiPointer<T> &out) throw() {
-    if (h.value) {
-      unsigned index = h.value & 0x1fffff;
-      unsigned age = h.value & 0x3e00000;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      out.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (out.m_pObject->m_uiRefCount >> 11) != index)
-        out.Set(0);
-    } else
-      out.Set(0);
-    return out.m_pObject != 0;
+  static bool GetSmartPointer(H &h, NiPointer<T> &out) throw()
+  {
+      const unsigned int bits = h.value;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          out.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(out.m_pObject->m_uiRefCount) >> 11) != index)
+          {
+              h.value = 0;
+              out.Set(0);
+          }
+      }
+      else
+      {
+          out.Set(0);
+      }
+      return out.m_pObject != 0;
   }
 };
 

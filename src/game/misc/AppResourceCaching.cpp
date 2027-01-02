@@ -1,6 +1,9 @@
 // Functions of game/misc/AppResourceCaching in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NewOverloads.h"
@@ -32,6 +35,9 @@
 #include "layout/BSTScatterTableBase_ID_unsigned_int.h"
 #include "BSTEventSource.inl"
 #include "BSFixedString.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSTSingletonSDM.h"
 
 class BSFixedString;
 namespace BSResource { class Location; }
@@ -201,16 +207,12 @@ void AppResourceCaching_Exit()
 namespace ns_AppResourceCaching_KillSDM {
 class Manager {
 public:
-    virtual void Destroy(bool releaseStorage);
+    virtual ~Manager();
 };
-extern Manager* BSTSingletonSDMBase_pinstanceS_AppResourceCaching;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void AppResourceCaching_KillSDM() {
-    if (BSTSingletonSDMBase_pinstanceS_AppResourceCaching) {
-        BSTSingletonSDMBase_pinstanceS_AppResourceCaching->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_AppResourceCaching = nullptr;
-    }
+    BSTSingletonSDM<Manager, BSTSingletonSDMOpStaticBuffer>::KillSDM();   // AppResourceCaching::Manager
 }
 }   // namespace ns_AppResourceCaching_KillSDM
 
@@ -725,18 +727,6 @@ void BSResource_TraverseNameTextList_lambda_37352df0(const char* apNameTextList)
 }
 }   // namespace ns_BSResource_TraverseNameTextList_lambda_37352df0
 
-// @f4 0x140d0da10  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_LooseFileLocation {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_ctor_LooseFileLocation(void* apArg1)
-{
-    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x48);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_ctor_LooseFileLocation
-
 // @f4 0x140d0dd70  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_BSTTuple_BSFixedString_BSResource_LooseFileLocation_4_ctor {
 void BSTArrayBase_ctor(void*);
@@ -1177,26 +1167,14 @@ Op::~Op() throw()
 }   // namespace ns_BSResource_CacheDrive_Op_dtor
 
 // @f4 0x140d0e660  bssystem/BSTSmartPointer.h:175
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* pPtr;
-
-    RefPtr* BSTSmartPointer_operator_assign_Task(RefObject* other);
+struct Task : public BSIntrusiveRefCounted
+{
+    virtual ~Task();
 };
 
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_Task(RefObject* other)
-{
-    RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+template const BSTSmartPointer<Task, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<Task, BSTSmartPointerIntrusiveRefCount>::operator=(Task*);
+
 
 // @f4 0x140d0e704
 namespace ns_AppResourceCaching_Manager_vector_deleting_dtor {
@@ -1421,57 +1399,6 @@ void* BSTScatterTableHeapAllocator_Allocate_BSResource_ID_BSTSetKeyValuePolicy(A
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSResource_ID_BSTSetKeyValuePolicy
 
-// @f4 0x140d0ef20  bscore/BSTArray.inl:1188
-extern "C" {
-void BSFixedString_dtor(void* elem);
-void BSTSmallArrayHeapAllocatorCore_Deallocate(void* arr);
-}
-
-struct Elem {
-    uint8_t raw[0x10];
-    ~Elem() { BSFixedString_dtor(this); }
-};
-
-struct SmallArr {
-    uint32_t cap : 31;
-    uint32_t local : 1;
-    uint32_t pad04;
-    union {
-        void* heapPtr;
-        uint8_t inlineBuf[0x40];
-    };
-    uint32_t size;
-
-    Elem* Data() {
-        return local ? (Elem*)inlineBuf : (Elem*)heapPtr;
-    }
-
-    static __forceinline void DestroyItems(Elem* p, uint32_t count) {
-        for (size_t i = count; i > 0; --i) {
-            p->~Elem();
-            ++p;
-        }
-    }
-
-    void ClearElements(bool freeMem);
-};
-
-// Destroys elements in inline-or-heap small array storage and optionally frees buffer.
-// src: reasoned name
-void SmallArr::ClearElements(bool freeMem) {
-    if (Data()) {
-        uint32_t n = size;
-        Elem* p = Data();
-        if (n) {
-            DestroyItems(p, n);
-        }
-        if (freeMem) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-        }
-        size = 0;
-    }
-}
-
 // @f4 0x140d0f090  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSResource_ID_uint {
 void BSTScatterTableHeapAllocator_Deallocate_BSResource_ID_uint(void*, void* apBlock)
@@ -1487,42 +1414,6 @@ void BSTScatterTableHeapAllocator_Deallocate_BSResource_ID_BSTSetKeyValuePolicy(
     ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSResource_ID_BSTSetKeyValuePolicy
-
-// @f4 0x140d0f150  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_LooseFileLocation {
-struct BSFixedString
-{
-    ~BSFixedString();
-    uint8_t unknown000[0x10];
-};
-
-struct StringArray
-{
-    uint32_t flags;
-    uint8_t unknown004[4];
-    BSFixedString* strings;
-};
-
-void BSTArray_DestructItems_LooseFileLocation(StringArray* object, uint32_t aiStartIndex, uint32_t aiCount)
-{
-    BSFixedString* base;
-    if (object->flags & 0x80000000)
-        base = (BSFixedString*)&object->strings;
-    else
-        base = object->strings;
-    BSFixedString* current = base + aiStartIndex;
-    if (aiCount != 0)
-    {
-        uint64_t remaining = aiCount;
-        do
-        {
-            current->BSFixedString::~BSFixedString();
-            ++current;
-            --remaining;
-        } while (remaining != 0);
-    }
-}
-}   // namespace ns_BSTArray_DestructItems_LooseFileLocation
 
 // @f4 0x140d0f1a0  game/misc/AppResourceCaching.cpp:277
 namespace ns_AppResourceCaching_Manager_Enable {
@@ -1631,7 +1522,6 @@ template <class Entry> struct HashTable {
         freeCount = 0;
     }
 };
-
 
 class Manager {
 public:
@@ -2149,8 +2039,6 @@ enum BSEventNotifyControl
     Stop = 1
 };
 
-
-
 namespace BSResource
 {
     struct FileID
@@ -2569,8 +2457,6 @@ enum BSEventNotifyControl
     Continue = 0,
     Stop = 1
 };
-
-
 
 namespace BSResource
 {
@@ -3371,7 +3257,6 @@ __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __in
     __int64 ps;
     __int64 pd;
     bool bcontinue;
-
 
     unsigned char v1015;
     unsigned char pathSeparator;

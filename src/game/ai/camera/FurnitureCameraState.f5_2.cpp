@@ -16,6 +16,7 @@
 #include "NiPointer.h"
 #include "types/NiCamera.h"
 #include "BSFixedString.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1412461e0  game/ai/camera/FurnitureCameraState.cpp:101
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -121,29 +122,34 @@ public:
     float m_fZ;   // 0xc
 };
 
+inline void SetEntry(NiMatrix3& arMatrix, unsigned int auiEntry, float afX, float afY, float afZ)
+{
+    auto& rEntry = arMatrix.m_pEntry[auiEntry];
+    rEntry.x = afX;
+    rEntry.y = afY;
+    rEntry.z = afZ;
+    rEntry.w = 0.0f;
+}
+
 void NiQuaternion_ToRotation(const NiQuaternion* apQuat, NiMatrix3& arMatrix)
 {
-    const float fX2 = apQuat->m_fX + apQuat->m_fX;
-    const float fY2 = apQuat->m_fY + apQuat->m_fY;
-    const float fZ2 = apQuat->m_fZ + apQuat->m_fZ;
-    const float fWX = apQuat->m_fW * fX2;
-    const float fWY = apQuat->m_fW * fY2;
-    const float fWZ = apQuat->m_fW * fZ2;
-    const float fXX = apQuat->m_fX * fX2;
-    const float fXY = apQuat->m_fX * fY2;
-    const float fXZ = apQuat->m_fX * fZ2;
-    const float fYY = apQuat->m_fY * fY2;
-    const float fYZ = apQuat->m_fY * fZ2;
-    const float fZZ = apQuat->m_fZ * fZ2;
-    arMatrix.m_pEntry[0].x = 1.0f - (fYY + fZZ);
-    arMatrix.m_pEntry[0].y = fXY - fWZ;
-    arMatrix.m_pEntry[0].z = fXZ + fWY;
-    arMatrix.m_pEntry[1].x = fXY + fWZ;
-    arMatrix.m_pEntry[1].y = 1.0f - (fXX + fZZ);
-    arMatrix.m_pEntry[1].z = fYZ - fWX;
-    arMatrix.m_pEntry[2].x = fXZ - fWY;
-    arMatrix.m_pEntry[2].y = fYZ + fWX;
-    arMatrix.m_pEntry[2].z = 1.0f - (fXX + fYY);
+    const float fX2 = 2.0f * apQuat->m_fX;
+    const float fY2 = 2.0f * apQuat->m_fY;
+    const float fZ2 = 2.0f * apQuat->m_fZ;
+    const float fWX = fX2 * apQuat->m_fW;
+    const float fWY = fY2 * apQuat->m_fW;
+    const float fWZ = fZ2 * apQuat->m_fW;
+    const float fXX = fX2 * apQuat->m_fX;
+    const float fXY = fY2 * apQuat->m_fX;
+    const float fXZ = fZ2 * apQuat->m_fX;
+    const float fYY = fY2 * apQuat->m_fY;
+    const float fYZ = fZ2 * apQuat->m_fY;
+    const float fZZ = fZ2 * apQuat->m_fZ;
+
+    // every entry of the matrix holds one column
+    SetEntry(arMatrix, 0, 1.0f - (fYY + fZZ), fXY + fWZ, fXZ - fWY);
+    SetEntry(arMatrix, 1, fXY - fWZ, 1.0f - (fXX + fZZ), fYZ + fWX);
+    SetEntry(arMatrix, 2, fXZ + fWY, fYZ - fWX, 1.0f - (fXX + fYY));
 }
 
 inline NiPoint3 UnitCross(const NiPoint3& arLeft, const NiPoint3& arRight)
@@ -456,10 +462,7 @@ void FurnitureCameraState::Update(BSTSmartPointer<TESCameraState>&)
                     pparent->m_kLocal.m_Translate = NiPoint3_ZERO;
                 } else {
                     float fPercent = PlayerCamera::GetSingleton()->fCollisionDistPercent;
-                    if (fPercent > 1.0f)
-                        fPercent = 1.0f;
-                    else if (fPercent < 0.5f)
-                        fPercent = 0.5f;
+                    BSClamp(fPercent, 0.5f, 1.0f);
                     fPercent -= 1.0f;
                     NiPoint3 offset(ptargetBone->m_kLocal.m_Translate.x, ptargetBone->m_kLocal.m_Translate.y, 0.0f);
                     offset.x *= fPercent;

@@ -40,6 +40,7 @@
 #include "enums/BUMP_TYPE.h"
 #include "ActorValueOwner.h"
 #include "enums/DETECTION_TYPE.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140e3bf70  game/ai/AIProcess_High.cpp:7154
 struct Node
@@ -63,11 +64,9 @@ void AIProcess_DelayPackAndProcEval(Container* object, float value)
     {
         float fpackEvalTimer = node->fPackageEvalTimer;
         float fprocEvalTimer = node->fProcedureEvalTimer;
-        if (fpackEvalTimer <= value)
-            fpackEvalTimer = value;
+        fpackEvalTimer = BSMAX(fpackEvalTimer, value);
         object->pHigh->fPackageEvalTimer = fpackEvalTimer;
-        if (fprocEvalTimer <= value)
-            fprocEvalTimer = value;
+        fprocEvalTimer = BSMAX(fprocEvalTimer, value);
         object->pHigh->fProcedureEvalTimer = fprocEvalTimer;
     }
 }
@@ -726,10 +725,7 @@ bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(AIProcess *tracker, const 
         } else {
           float fmaxRotThisFrame = dt * TWOPI_AIProcess_High;
           float lower = -fmaxRotThisFrame;
-          if (turn > fmaxRotThisFrame)
-            turn = fmaxRotThisFrame;
-          else if (turn < lower)
-            turn = lower;
+          BSClamp(turn, lower, fmaxRotThisFrame);
         }
         out.fSpeed = fspeed;
         out.fDirection = turn + sample.fPreviousDirection;
@@ -769,15 +765,15 @@ public:
       m_pObject->ReleaseHandle();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->ReleaseHandle();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->ReleaseHandle();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }

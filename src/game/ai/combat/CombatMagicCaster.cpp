@@ -50,6 +50,7 @@
 #include "enums/MagicSystem.h"
 #include "types/CombatInventoryItem.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141053a70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatMagicCaster_lambda_3917b636_operator_call {
@@ -504,7 +505,7 @@ void CombatMagicItemData::AddEffect(EffectItem* apEffect, CombatMagicEffectData*
     else
     {
         weight = (float)EffectItem_GetDuration(apEffect);
-        weight = (weight > 1.0f) ? weight : 1.0f;
+        weight = BSMAX(weight, 1.0f);
     }
 
     MagicItem* setting = apEffect->pEffectSetting;
@@ -2061,14 +2062,14 @@ public:
       m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(reinterpret_cast<long *>(&value->m_uiRefCount));
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(reinterpret_cast<long *>(&value->m_uiRefCount));
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 
@@ -4482,14 +4483,14 @@ public:
       m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 

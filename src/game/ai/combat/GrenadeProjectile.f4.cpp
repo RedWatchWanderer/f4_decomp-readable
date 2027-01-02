@@ -1095,8 +1095,8 @@ public:
     virtual __forceinline ~hknpAllHitsCollector() { reset(); }
     virtual __forceinline void reset()
     {
-        m_hits.clear();
         m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+        m_hits.clear();
     }
     virtual bool hasHit() const;
     virtual int getNumHits() const;

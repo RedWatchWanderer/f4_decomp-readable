@@ -60,21 +60,26 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   // Resolves a handle; a stale handle is cleared.
-  static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) {
-    unsigned int uiValue = aHandle.uiHandle;
-    if (!uiValue) {
-      spSmartPointerOut = 0;
-    } else {
-      unsigned int uiIndex = uiValue & 0x1fffff;
-      HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-      spSmartPointerOut = static_cast<T *>(rEntry.pObject);
-      if (!(rEntry.uiState & 0x4000000) || ((rEntry.uiState ^ uiValue) & 0x3e00000) != 0 ||
-          (static_cast<unsigned int>(spSmartPointerOut->uiRefCount) >> 11) != uiIndex) {
-        aHandle.uiHandle = 0;
-        spSmartPointerOut = 0;
+  static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut)
+  {
+      const unsigned int bits = aHandle.uiHandle;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          spSmartPointerOut = static_cast<T*>(rEntry.pObject);
+          if (!(rEntry.uiState & 0x4000000) || (rEntry.uiState & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut->uiRefCount) >> 11) != index)
+          {
+              aHandle.uiHandle = 0;
+              spSmartPointerOut = 0;
+          }
       }
-    }
-    return spSmartPointerOut != 0;
+      else
+      {
+          spSmartPointerOut = 0;
+      }
+      return spSmartPointerOut != 0;
   }
 };
 

@@ -16,6 +16,7 @@ struct MovementTweenerAgentOutputData;
 class MovementTweenerAgentNodeFollower : public MovementTweenerAgent, public ITweenerNodeFollowerSetup
 {
 public:
+    MovementTweenerAgentNodeFollower();
     virtual ~MovementTweenerAgentNodeFollower();
     static const BSFixedString &QClassAgentType();
     virtual void Update(const MovementHandlerOutputDataSmallDelta &, MovementTweenerAgentOutputData &);

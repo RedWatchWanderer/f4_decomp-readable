@@ -368,8 +368,8 @@ class hkBaseObject {
 public:
     virtual ~hkBaseObject() {}
     virtual void v1() {}
-    virtual void v2() {}
-    virtual void destroy() {}
+    virtual void v2();
+    virtual void destroy();
 };
 
 class hkReferencedObject : public hkBaseObject {

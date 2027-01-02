@@ -556,7 +556,7 @@ BSPCGamepadDevice* BSPCGamepadDevice_scalar_deleting_dtor(BSPCGamepadDevice* sel
 // src: RTTI (??_7BSInputDevice@@6B@ vtable reference in the target).
 // The input device base object; only the fields the initializer touches are named.
 struct BSInputDevice {
-    virtual void vfunc() {}
+    virtual void vfunc();
     void* unk08;
     void* unk10;
     void* field18;

@@ -273,16 +273,14 @@ class CursorMoveEvent;        // src: modding community
 class DeviceConnectEvent;    // src: modding community
 class KinectEvent;            // src: modding community
 
-enum BSEventNotifyControl { Continue, Stop }; // src: reasoned from event dispatch
+enum BSEventNotifyControl { kContinue, kStop }; // src: reasoned from event dispatch
 
 
 template <class Event>
 class BSTEventSink { // src: RTTI
 public:
     virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event&, BSTEventSource<Event>*) {
-        return Continue;
-    }
+    virtual BSEventNotifyControl ProcessEvent(const Event&, BSTEventSource<Event>*);
 };
 
 class BSInputEventUser { // src: RTTI
@@ -424,7 +422,7 @@ protected:
     virtual void HandleEvent(const MouseMoveEvent*);
 
 private:
-    enum LOWER_REASON { LR_NONE }; // src: PC_PDB_2019 0x140c1eef0
+    enum LOWER_REASON { kLowerDefault }; // src: PC_PDB_2019 0x140c1eef0
     // src: PC_PDB_2019 0x140c1eef0
     BSSoundHandle hPipboyHumSound;
     BSTPoint2<float, BSTPointDefaultOps<float> > InputVector;

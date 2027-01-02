@@ -1303,7 +1303,7 @@ struct hknpDeactivationManager {
 };
 
 struct hknpBody {
-    uint8_t unk00[0x40];
+    uint8_t m_transform[0x40];
     uint32_t m_flags;         // 0x40
     uint8_t unk44[0x34];
     int32_t m_indexIntoActiveListOrDeactivatedIslandId;       // 0x78
@@ -3991,7 +3991,7 @@ struct hknpActivationMode
 
 struct hknpBody
 {
-    hkUint8 pad0[0x40];
+    hkUint8 m_transform[0x40];
     hkFlags<int, hkUint32> m_flags;
     hkUint8 pad44[0x28];
     hkUint32 m_motionId;
@@ -10501,7 +10501,7 @@ public:
 class hknpMaskedShape : public hknpShape
 {
 public:
-    __declspec(align(16)) const hknpShape* m_childShape;
+    __declspec(align(16)) const hknpShape* m_coreShape;
     hknpShapeKeyMask* m_childShapeKeyMask;
     const hknpShapeKeyMask* m_shapeKeyMask;
 };
@@ -10663,7 +10663,7 @@ void unwrapMaskedShapeShapeCastFunc<1>(
 
     const hknpMaskedShape* maskedTargetShape = static_cast<const hknpMaskedShape*>(targetShape);
     updatedTargetShapeInfo.m_shapeKeyMask = maskedTargetShape->m_shapeKeyMask;
-    targetShape = maskedTargetShape->m_childShape;
+    targetShape = maskedTargetShape->m_coreShape;
 
     const hknpCollisionQueryDispatcherBase* dispatcher = queryContext->m_dispatcher;
     if (updatedQuery.m_filter)

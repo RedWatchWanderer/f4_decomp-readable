@@ -389,108 +389,6 @@ bool PathingRequestFly_lambda_5d3de27a_helper_func_cdecl(void* const& aHandle)
 }
 }   // namespace ns_PathingRequestFly_lambda_5d3de27a_helper_func_cdecl
 
-// @f4 0x140792b80  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_PathingRequestFly {
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class PathingRequestFly;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<PathingRequestFly, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > : public BSTDerivedCreator<PathingRequestFly, BSPathingRequest > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<BSPathingRequest>* creator = this;
-        BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<PathingRequestFly, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<PathingRequestFly, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<PathingRequestFly, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<PathingRequestFly, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_PathingRequestFly
-
-// @f4 0x140792bd0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_PathingRequestFly {
-// vftable (src: RTTI): the AutoRegisterFactory.
-extern const void* const AutoRegisterFactory_vftable_PathingRequestFly[];
-
-struct Key;
-
-struct FactoryManager {
-    void* vftable;       // 00
-    char factories[1];   // 08 (map key -> creator)
-};
-// The factory manager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
-// Register a creator under a key.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(void* factories, const Key& key, void* const& creator);
-
-// Stand-in for the AutoRegisterFactory.
-struct LocalAutoRegisterFactory {
-    const void* const* vftable;
-
-    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_PathingRequestFly(const Key& key);
-};
-
-// src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_PathingRequestFly(const Key& aIdentifier)
-{
-    vftable = AutoRegisterFactory_vftable_PathingRequestFly;
-    void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(BSTSingletonImplicit_QInstance_BSPathingRequest()->factories, aIdentifier, self);
-    return this;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_PathingRequestFly
-
 // @f4 0x140792c20  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFly {
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestFly;
@@ -662,20 +560,6 @@ Result1* BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Create()
 	return r1;
 }
 }   // namespace ns_BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Create
-
-// @f4 0x140792f70  bssystem/bstcreatefactory.h:111
-#pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSPathingRequest_DESTRUCTOR_DECLARED
-#define BSPathingRequest_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Destroy(void*, BSPathingRequest* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x140792f90  shared/pathfinding/searches/PathingRequestFly.h:121
 class TESIdleForm;

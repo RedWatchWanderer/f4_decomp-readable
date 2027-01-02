@@ -6,6 +6,10 @@
 #include "BSTArray.h"
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 
 namespace BSStringPool
 {
@@ -44,6 +48,9 @@ protected:
 
 public:
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
     TESObjectREFR* spRef;
     TESObjectREFR* spTargetRef;
@@ -89,6 +96,7 @@ public:
     {
     }
 
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt()
     {
         return false;
@@ -105,6 +113,10 @@ public:
     {
     }
 
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 };
 

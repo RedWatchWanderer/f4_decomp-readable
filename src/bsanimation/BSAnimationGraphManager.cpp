@@ -1,5 +1,8 @@
 // Functions of bsanimation/BSAnimationGraphManager in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -2037,38 +2040,13 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_BSAnimationGraphLoadScrapper(
 // @f4 0x14160c420  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSAnimationGraphManager {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct BShkbAnimationGraph {
+struct BShkbAnimationGraph : public BSIntrusiveRefCounted {
     virtual ~BShkbAnimationGraph();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_BShkbAnimationGraph {
-    BShkbAnimationGraph* pPtr;
-
-    BSTSmartPointer_BShkbAnimationGraph* BSTSmartPointer_operator_assign_BSAnimationGraphManager(const BSTSmartPointer_BShkbAnimationGraph& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_BShkbAnimationGraph* BSTSmartPointer_BShkbAnimationGraph::BSTSmartPointer_operator_assign_BSAnimationGraphManager(const BSTSmartPointer_BShkbAnimationGraph& aRhs)
-{
-    BShkbAnimationGraph* newObject = aRhs.pPtr;
-    BShkbAnimationGraph* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_BSAnimationGraphManager
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSAnimationGraphManager::BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSAnimationGraphManager::BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSAnimationGraphManager::BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x14160c610
 void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(void*, int);

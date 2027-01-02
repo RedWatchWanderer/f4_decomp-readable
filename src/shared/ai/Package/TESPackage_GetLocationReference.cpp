@@ -31,8 +31,7 @@ public:
 class BSHandleRefObject : public NiRefObject {
 public:
   void ReleaseHandleRef() throw() {
-    long count = _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 0x3ff))
+    if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff) == 0)
       DeleteThis();
   }
 };
@@ -89,14 +88,14 @@ struct SmartPtr {
       m_pObject->ReleaseHandleRef();
   }
   void Set(TESObjectREFR *value) {
-    TESObjectREFR *old = m_pObject;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      m_pObject = value;
-      if (old)
-        old->ReleaseHandleRef();
-    }
+      if (m_pObject != value) {
+          TESObjectREFR *old = m_pObject;
+          if (value)
+              value->IncRefCount();
+          m_pObject = value;
+          if (old)
+              old->ReleaseHandleRef();
+      }
   }
 };
 

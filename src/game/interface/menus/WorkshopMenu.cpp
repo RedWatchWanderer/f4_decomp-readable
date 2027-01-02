@@ -1621,14 +1621,12 @@ public:
     NiPointer& operator=(T* object) throw()
     {
         if (m_pObject != object) {
-            if (object) {
-                object->IncRefCount();
-            }
             T* old = m_pObject;
+            if (object)
+                object->IncRefCount();
             m_pObject = object;
-            if (old) {
+            if (old)
                 old->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1866,14 +1864,12 @@ public:
     NiPointer& operator=(T* object) throw()
     {
         if (m_pObject != object) {
-            if (object) {
-                object->IncRefCount();
-            }
             T* old = m_pObject;
+            if (object)
+                object->IncRefCount();
             m_pObject = object;
-            if (old) {
+            if (old)
                 old->DecRefCount();
-            }
         }
         return *this;
     }

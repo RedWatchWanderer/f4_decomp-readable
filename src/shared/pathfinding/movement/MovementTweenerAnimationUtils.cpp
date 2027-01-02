@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140285a90  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -188,7 +189,7 @@ void GetSplitAnimationTweenerData(UnkValueReader* arClipDataC, float afDurationC
     if (!AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &FixedStrings_strTweenEndEvent, arfOutTweenEnd, 0))
     {
         float value = afDurationC - fTweenerAnimDurationOffsetS_uValue_str;
-        *arfOutTweenEnd = value > 0.0f ? value : 0.0f;
+        *arfOutTweenEnd = BSMAX(value, 0.0f);
     }
     if (!AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &FixedStrings_strTweenRotateStartEvent, arfOutTweenRotateStart, 0))
     {

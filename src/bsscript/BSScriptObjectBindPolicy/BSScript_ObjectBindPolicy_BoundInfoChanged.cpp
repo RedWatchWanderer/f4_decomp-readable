@@ -269,50 +269,59 @@ template <class TFunctor>
 bool BSTScatterTableKernel<TTraits>::SetAt(EntryType* apEntries, unsigned int auiHash, const typename TTraits::LookupType& aKey,
                                            const typename TTraits::StoredType& aValue, TFunctor& aFunctor)
 {
+    bool result = false;
     if (apEntries)
     {
-        EntryType* pEntry = HashToEntry(apEntries, auiHash);
-        if (!pEntry->pNext)
+        EntryType* head = HashToEntry(apEntries, auiHash);
+        if (!head->pNext)
         {
-            ConstructEntry(pEntry, pTerminator, aKey, aValue);
+            ConstructEntry(head, pTerminator, aKey, aValue);
             --uiFree;
-            return true;
+            result = true;
         }
-        EntryType* pCurr = pEntry;
-        do
+        else
         {
-            if (pCurr->QKey() == aKey)
+            EntryType* entry = head;
+            do
             {
-                aFunctor(pCurr->QKey(), pCurr->QValue());
-                pCurr->QValue() = aValue;
-                return true;
-            }
-            pCurr = pCurr->pNext;
-        } while (pCurr != pTerminator);
-
-        EntryType* pNewEntry = GetNewEntry(apEntries);
-        if (pNewEntry)
-        {
-            EntryType* pHead = HashToEntry(apEntries, this->Hash(pEntry->QKey()));
-            if (pEntry == pHead)
+                if (entry->QKey() == aKey)
+                {
+                    aFunctor(entry->QKey(), entry->QValue());
+                    entry->QValue() = aValue;
+                    result = true;
+                }
+                else
+                {
+                    entry = entry->pNext;
+                }
+            } while (!result && entry != pTerminator);
+            if (!result)
             {
-                ConstructEntry(pNewEntry, pEntry->pNext, aKey, aValue);
-                pEntry->pNext = pNewEntry;
+                entry = GetNewEntry(apEntries);
+                if (entry)
+                {
+                    EntryType* home = HashToEntry(apEntries, this->Hash(head->QKey()));
+                    if (head == home)
+                    {
+                        // the slot holds the head of this key's own chain: the new entry becomes its second
+                        ConstructEntry(entry, head->pNext, aKey, aValue);
+                        head->pNext = entry;
+                    }
+                    else
+                    {
+                        // the slot holds an entry of another chain: that one moves to the free slot
+                        while (home->pNext != head)
+                            home = home->pNext;
+                        memcpy_s(entry, sizeof(EntryType), head, sizeof(EntryType));
+                        home->pNext = entry;
+                        ConstructEntry(head, pTerminator, aKey, aValue);
+                    }
+                    result = true;
+                }
             }
-            else
-            {
-                EntryType* pPrev = pHead;
-                while (pPrev->pNext != pEntry)
-                    pPrev = pPrev->pNext;
-                memcpy_s(pNewEntry, sizeof(EntryType), pEntry, sizeof(EntryType));
-                pPrev->pNext = pNewEntry;
-                ConstructEntry(pEntry, pTerminator, aKey, aValue);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class TTraits>

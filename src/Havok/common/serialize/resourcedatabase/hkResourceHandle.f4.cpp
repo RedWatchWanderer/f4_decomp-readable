@@ -296,8 +296,8 @@ class hkBaseObject {
 public:
     virtual ~hkBaseObject() {}
     virtual void vfunc1() {}
-    virtual void getClassType() {}
-    virtual void deleteThis() {}
+    virtual void getClassType();
+    virtual void deleteThis();
 
     union {
         volatile long m_refCountAndFlags;

@@ -12,6 +12,7 @@ class BSFaceGenNiNode;
 class BGShkPhonemeController : public BShkFloatController
 {
 public:
+    BGShkPhonemeController();
     virtual ~BGShkPhonemeController();
     virtual void Sync(const hkbGeneratorOutput &);
     virtual bool FindTarget(const char *, NiAVObject *);

@@ -78,6 +78,7 @@
 #include "enums/RESET_3D_FLAGS.h"
 #include "enums/ActorValue_AVType.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1409cb1f0  game/ai/PowerArmor.cpp:1132
 namespace ns_PowerArmor_OccupiedFurnitureIsPowerArmor {
@@ -2591,11 +2592,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -3142,11 +3142,6 @@ namespace BSContainer
 }
 
 // src: PDB 1.10.155 (the overload and its parameters), with the body of the game's own copy 0x140014400
-inline unsigned int BSMAX(unsigned int iA, unsigned int iB)
-{
-    return iA > iB ? iA : iB;
-}
-
 
 
 
@@ -3538,14 +3533,14 @@ public:
       m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 struct HandleEntry {
@@ -5120,11 +5115,10 @@ public:
     }
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -5329,7 +5323,7 @@ public:
 // One slot of the handle manager's table: the handle's age and in-use bits, and the object it stands for.
 struct HandleEntry
 {
-    bool IsInUse() const { return (uiBits >> 26) & 1; }
+    unsigned int IsInUse() const { return uiBits & 0x4000000; }
     unsigned int QAge() const { return uiBits & 0x3e00000; }
 
     unsigned int uiBits;

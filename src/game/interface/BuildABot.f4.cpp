@@ -1805,8 +1805,7 @@ public:
   virtual void DeleteThis();
   void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&refCount)); }
   void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(reinterpret_cast<long *>(&refCount));
-    if ((newRefCount & 0x3ff) == 0)
+    if ((_InterlockedDecrement(reinterpret_cast<long *>(&refCount)) & 0x3ff) == 0)
       DeleteThis();
   }
   unsigned refCount;
@@ -1842,14 +1841,14 @@ public:
       pObject->DecRefCount();
   }
   void Set(T *value) {
-    T *old = pObject;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      pObject = value;
-      if (old)
-        old->DecRefCount();
-    }
+      if (pObject != value) {
+          T *old = pObject;
+          if (value)
+              value->IncRefCount();
+          pObject = value;
+          if (old)
+              old->DecRefCount();
+      }
   }
   operator T *() const { return pObject; }
   T *operator->() const { return pObject; }
@@ -1872,18 +1871,25 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
-  static bool GetSmartPointer(const BSPointerHandle<T> &aHandle, NiPointer<T> &spSmartPointerOut) {
-    if (aHandle.iHandle) {
-      unsigned index = aHandle.iHandle & 0x1fffff;
-      unsigned age = aHandle.iHandle & 0x3e00000;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      spSmartPointerOut.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (spSmartPointerOut.pObject->refCount >> 11) != index)
-        spSmartPointerOut.Set(0);
-    } else
-      spSmartPointerOut.Set(0);
-    return spSmartPointerOut.pObject != 0;
+  static bool GetSmartPointer(const BSPointerHandle<T> &aHandle, NiPointer<T> &spSmartPointerOut)
+  {
+      const unsigned int bits = aHandle.iHandle;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          spSmartPointerOut.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.pObject->refCount) >> 11) != index)
+          {
+              spSmartPointerOut.Set(0);
+          }
+      }
+      else
+      {
+          spSmartPointerOut.Set(0);
+      }
+      return spSmartPointerOut.pObject != 0;
   }
 };
 

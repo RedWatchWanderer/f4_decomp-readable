@@ -1,6 +1,7 @@
 // Functions of game/ai/camera/VATSCamera in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "shared/bscoremath.h"
 
 // @f4 0x14083d820  game/ai/camera/VATSCamera.cpp:48
 struct NiPoint3 {
@@ -115,8 +116,7 @@ void BaseCamera::VATSCamera_BaseCamera_Update(float afTimeDelta) {
     if (fTransitionElapsedSec < fTransitionDurationSec) {
         const float next = fTransitionElapsedSec + afTimeDelta;
         float end = fTransitionDurationSec;
-        if (end >= next)
-            end = next;
+        end = BSMIN(end, next);
         fTransitionElapsedSec = end;
     } else {
         fTransitionDurationSec = 0;

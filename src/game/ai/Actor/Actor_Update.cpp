@@ -204,6 +204,10 @@ inline void** GetVtable(T* apObject)
 #include "enums/ArchetypePendingChangeType.h"
 #include "enums/DIALOGUE_SUBTYPE.h"
 #include "enums/SIT_SLEEP_STATE.h"
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 
 template<class Handle>
 class BSPointerHandleManager
@@ -320,6 +324,9 @@ public:
     };
 
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apRef, BGSAction* apAction, TESObjectREFR* apTargetRef, Data aData);
@@ -368,6 +375,7 @@ public:
     {
     }
     virtual ~BGSActionData() {}
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 
     unsigned int uiFlags;   // 0x58
@@ -381,6 +389,10 @@ public:
         : BGSActionData(aePriority, apRef, apAction, apTargetRef, aData)
     {
     }
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 };
 

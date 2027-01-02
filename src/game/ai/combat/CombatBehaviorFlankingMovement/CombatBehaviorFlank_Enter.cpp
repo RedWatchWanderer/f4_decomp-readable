@@ -56,7 +56,7 @@ public:
 		IN_USE_BIT = 1 << (IndexBits + AgeBits)
 	};
 
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
+	unsigned int IsInUse() const { return iBits & IN_USE_BIT; }
 	unsigned int QAge() const { return iBits & AGE_MASK; }
 
 	unsigned int iBits;

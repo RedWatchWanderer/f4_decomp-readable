@@ -32,9 +32,9 @@ struct hknpDefaultExternMeshShapeGeometry : public hknpExternMeshShapeGeometry {
     hkRefPtr<hkGeometry> m_geometry;
 
     hknpDefaultExternMeshShapeGeometry(const hknpExternMeshShapeGeometry* other);
-    virtual int getNumTriangles() const { return 0; }
-    virtual void getTriangleVertices(int triangleIndex, hkVector4f* verticesOut) const {}
-    virtual unsigned short getTriangleShapeTag(int triangleIndex) const { return 0; }
+    virtual int getNumTriangles() const;
+    virtual void getTriangleVertices(int triangleIndex, hkVector4f* verticesOut) const;
+    virtual unsigned short getTriangleShapeTag(int triangleIndex) const;
 };
 
 // src: PC_PDB_2019 0x141e25ae0

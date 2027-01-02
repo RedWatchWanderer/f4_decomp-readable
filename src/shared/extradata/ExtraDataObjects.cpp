@@ -1,4 +1,11 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -124,6 +131,8 @@
 #include "BSTScatterTable.h"
 #include "types/SubGraphData.h"
 #include "BSTObjectArena.h"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "BSTArrayAllocatorFunctor.inl"
 #include "types/ExtraAnimGraphManager.h"
 #include "types/ExtraAttachRef.h"
 #include "types/ExtraForcedLandingMarker.h"
@@ -16576,26 +16585,10 @@ void ExtraInteriorLODWorldspace::LoadFrom(ScrapStreamer* arStreamer)
 }   // namespace ns_ExtraInteriorLODWorldspace_LoadFrom
 
 // @f4 0x1400d8870  bscore/BSTArray.h:838
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_40_Allocate {
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_40 {
-    char m_pad_0x0[0x8];
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_40_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_40* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 40); }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_40_Allocate
+template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<40>>::Allocate(unsigned int, unsigned int) const;
 
 // @f4 0x1400d8880  bscore/BSTArray.h:838
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_Allocate {
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112 {
-    char m_pad_0x0[0x8];
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 112); }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_Allocate
+template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<112>>::Allocate(unsigned int, unsigned int) const;
 
 // @f4 0x1400d8890  bscore/BSTScatterTable.h:1665
 class BSMagicShaderParticles;

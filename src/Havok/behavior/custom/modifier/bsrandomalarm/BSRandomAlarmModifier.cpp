@@ -211,15 +211,15 @@ struct BSRandomAlarmModifier
     char pad08[0x30 - 0x08];
     unsigned long long m_userData;  // +0x30
     char pad38[0x50 - 0x38];
-    unsigned char m_uc50;            // +0x50
+    unsigned char m_enable;            // +0x50
     char pad51[0x58 - 0x51];
-    int m_i58;                       // +0x58
-    int m_i5C;                       // +0x5C
+    int m_alarmTimeSecondsMin;                       // +0x58
+    int m_alarmTimeSecondsMax;                       // +0x5C
     int m_i60;                       // +0x60
     hkbEventPayload* m_p68;                // +0x68
-    unsigned char m_uc70;            // +0x70
+    unsigned char m_resetAlarm;            // +0x70
     char pad71[0x74 - 0x71];
-    int m_i74;                       // +0x74
+    int m_secondsRemaining;                       // +0x74
 };
 
 // Copies the modifier.
@@ -228,15 +228,15 @@ BSRandomAlarmModifier* BSRandomAlarmModifier_ctor_2(BSRandomAlarmModifier* self,
 {
     hkbNode_ctor(self, mod);
     self->m_pVtable = hkbModifier_vftable;
-    self->m_uc50 = mod->m_uc50;
+    self->m_enable = mod->m_enable;
     self->m_pVtable = BSRandomAlarmModifier_vftable;
-    self->m_i58 = mod->m_i58;
-    self->m_i5C = mod->m_i5C;
+    self->m_alarmTimeSecondsMin = mod->m_alarmTimeSecondsMin;
+    self->m_alarmTimeSecondsMax = mod->m_alarmTimeSecondsMax;
     self->m_i60 = mod->m_i60;
     self->m_p68 = NULL;
     AssignPtr(&self->m_p68, mod->m_p68);
-    self->m_uc70 = mod->m_uc70;
-    self->m_i74 = mod->m_i74;
+    self->m_resetAlarm = mod->m_resetAlarm;
+    self->m_secondsRemaining = mod->m_secondsRemaining;
     self->m_userData |= 2;
     return self;
 }

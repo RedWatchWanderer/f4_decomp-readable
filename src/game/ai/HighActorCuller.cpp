@@ -21,6 +21,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "NiPoint3.h"
+#include "NiPointer.h"
 
 // @f4 0x140e92af0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HighActorCuller_lambda_3917b636_operator_call {
@@ -374,39 +375,8 @@ void AccessLockedKeyTable(LoadedReferenceMap* collection, uintptr_t arFunctor)
 }   // namespace ns_LoadedReferenceMap_ForEachRef_lambda_524687b9
 
 // @f4 0x140e936a0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSMultiBoundSphere>& NiPointer<BSMultiBoundSphere>::operator=(BSMultiBoundSphere*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSMultiBoundSphere_operator_assign(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140e93710
 namespace ns_HighActorCuller_scalar_deleting_dtor {

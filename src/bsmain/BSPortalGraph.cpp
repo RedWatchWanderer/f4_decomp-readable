@@ -160,16 +160,12 @@ void BSPortalGraphEntry_dtor(BSPortalGraphEntry* apArg1)
 // @f4 0x141cbbe70  bsmain/BSPortalGraph.cpp:178
 namespace ns_BSPortalGraphEntry_SetRoomRoot {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct BSMultiBoundRoom {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct BSMultiBoundRoom : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct BSPortalGraphEntry {
     char unknown000[0x30];
-    BSMultiBoundRoom* spMultiBoundRoomRoot;
+    NiPointer<BSMultiBoundRoom> spMultiBoundRoomRoot;
 
     void BSPortalGraphEntry_SetRoomRoot(BSMultiBoundRoom* other);
 };
@@ -177,14 +173,7 @@ struct BSPortalGraphEntry {
 // Takes a reference to the new object and releases the old one.
 void BSPortalGraphEntry::BSPortalGraphEntry_SetRoomRoot(BSMultiBoundRoom* apRoom)
 {
-    BSMultiBoundRoom* old = spMultiBoundRoomRoot;
-    if (old != apRoom) {
-        if (apRoom)
-            _InterlockedIncrement(&apRoom->m_uiRefCount);
-        spMultiBoundRoomRoot = apRoom;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spMultiBoundRoomRoot = apRoom;
 }
 }   // namespace ns_BSPortalGraphEntry_SetRoomRoot
 

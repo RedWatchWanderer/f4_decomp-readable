@@ -94,8 +94,8 @@ public:
             m_pObject->DecRefCount();
     }
     void Set(T* value) throw() {
-        T* old = m_pObject;
-        if (old != value) {
+        if (m_pObject != value) {
+            T* old = m_pObject;
             if (value)
                 _InterlockedIncrement(&value->uiRefCount);
             m_pObject = value;

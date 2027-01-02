@@ -1,12 +1,15 @@
 // Functions of shared/ai/BGSProcedureTravel in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "NewOverloads.h"
+#include "MemoryManager.h"
 #include <stdint.h>
-#include "shared/BSTDerivedCreator.h"
 #include "shared/EntryManager.h"
 #include "shared/Form.h"
 #include "shared/IPackageData.h"
@@ -23,7 +26,6 @@
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include "shared/BGSPackageDataList.h"
-#include "shared/BSPathingRequest.h"
 #include "shared/RefCounted.h"
 #include "TESForm.h"
 #include "shared/IBSTCreator.h"
@@ -43,6 +45,10 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTCreateFactory.h"
+#include "NewOverloads.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140702040  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -156,6 +162,13 @@ uint32_t BGSProcedureTravel::GetNumParamsExpected()
 
 // @f4 0x140702160  shared/ai/BGSProcedureTravel.cpp:218
 namespace ns_BGSProcedureTravel_Process {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 class TESQuest;
 class TESFile;
 class TESWorldSpace;
@@ -548,6 +561,7 @@ bool BGSProcedureTravel_GetContinueWhenDone(const BGSProcedureTravel*)
 
 // @f4 0x140702510  shared/ai/BGSProcedureTravel.cpp:95
 namespace ns_BGSProcedureTravel_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureTravel; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -605,12 +619,20 @@ extern "C" uint64_t      autoRegBGSProcedureTravel;
 extern "C" uint32_t      S14_BGSProcedureTravel;
 extern "C" void          atexit_BGSProcedureTravel_InitSDM_autoRegBGSProcedureTravel();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -672,6 +694,13 @@ BGSProcedureTravelExecState* BGSProcedureTravelExecState_ctor(BGSProcedureTravel
 
 // @f4 0x140702670  shared/ai/BGSProcedureTravel.cpp:1136
 namespace ns_BGSProcedureTravelExecState_dtor {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 extern "C" void* BGSProcedureTravelExecState_vftable;
 extern "C" void* IProcedureTreeExecState_vftable;
 extern "C" void BGSProcedureTravelExecState_RecycleChildren(void* self);
@@ -864,6 +893,13 @@ unsigned __int64 BGSProcedureTravelExecState_Process(unsigned __int64 auiArg0, B
 
 // @f4 0x140702830  shared/ai/BGSProcedureTravel.cpp:1061
 namespace ns_BGSProcedureTravelExecState_SaveGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -1051,6 +1087,13 @@ void BGSProcedureTravelExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, 
 
 // @f4 0x140702a00  shared/ai/BGSProcedureTravel.cpp:1090
 namespace ns_BGSProcedureTravelExecState_LoadGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 // src: symbol map (BSFixedString); constructor and destructor are out of line
 class BSFixedString
 {
@@ -1721,20 +1764,17 @@ int BGSProcedureTravel_lambda_3b1bb199_operator_call(TypeMatcher* matcher, Form*
 
 // @f4 0x140704e00  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFlyLand {
-struct PathingRequest
+struct PathingRequest : public BSIntrusiveRefCounted
 {
 	virtual ~PathingRequest();
-	long uiRefCount;
 };
 
 PathingRequest** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFlyLand(PathingRequest** apThis, PathingRequest* const* aRhs)
 {
 	PathingRequest* pNew = *aRhs;
 	PathingRequest* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
-	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+	*apThis = BSTSmartPointerIntrusiveRefCount<PathingRequest>::Acquire(pNew);
+	if (ptmp && !ptmp->DecRef())
 		delete ptmp;
 	return apThis;
 }
@@ -2274,18 +2314,8 @@ void* BGSProcedureTravelExecState_scalar_deleting_dtor(BGSProcedureTravelExecSta
 }   // namespace ns_BGSProcedureTravelExecState_scalar_deleting_dtor
 
 // @f4 0x1407055e0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureTravel_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureTravel;
+template void BSTDerivedCreator<BGSProcedureTravel, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x140705600  shared/ai/Package.h:137
 // Stand-in for the object whose flags word sits at +0x20.

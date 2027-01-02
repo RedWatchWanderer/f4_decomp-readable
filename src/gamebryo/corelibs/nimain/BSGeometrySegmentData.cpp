@@ -28,6 +28,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141b9a610  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1155
 namespace ns_BSGeometrySegmentFlagData_EnableAll {
@@ -2730,7 +2731,7 @@ void BSGeometrySegmentData::AddRangeToDrawData(uint32_t auiStartIndex, uint32_t 
                 if (uinewStartPrimitive >= drawStart && uinewEndPrimitive <= drawEnd) {
                     return;
                 }
-                const uint32_t firstIndex = draw.uiStartIndex < auiStartIndex ? draw.uiStartIndex : auiStartIndex;
+                const uint32_t firstIndex = BSMIN(draw.uiStartIndex, auiStartIndex);
                 const uint32_t last = uinewEndPrimitive > drawEnd ? uinewEndPrimitive : drawEnd;
                 draw.uiStartIndex = firstIndex;
                 draw.uiNumPrimitives = last - firstIndex / 3;

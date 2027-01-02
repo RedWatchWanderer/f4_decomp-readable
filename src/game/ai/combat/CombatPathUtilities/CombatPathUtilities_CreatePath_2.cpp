@@ -131,8 +131,8 @@ public:
     ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
     NiPointer& operator=(T* apObject)   // src: reasoned (holds the new object, lets go of the old)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
             m_pObject = apObject;

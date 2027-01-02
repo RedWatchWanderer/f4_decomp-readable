@@ -13,6 +13,7 @@
 #include "types/MovementHandlerUpdateDataSmallDelta.h"
 #include "types/MovementAgent.h"
 #include "enums/MovementHandlerAgentStandard_STATE.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x142552c30  bspathfinding/MovementHandlerAgentStandard.cpp:714
 namespace ns_MovementHandlerAgentStandard_UpdateCurrentState {
@@ -215,7 +216,7 @@ void MovementHandlerAgentStandard::UpdateCurrentState(const MovementHandlerAgent
         float maxAccelAndDeceleration = pMovementState->DenormalizeAcceleration(fAcceleration);
         if (maxAccelAndDeceleration > 0.0f)
         {
-            float fStartSpeed = afCurrentAnimationSpeedC > afCurrentRequestedSpeedC ? afCurrentAnimationSpeedC : afCurrentRequestedSpeedC;
+            float fStartSpeed = BSMAX(afCurrentAnimationSpeedC, afCurrentRequestedSpeedC);
             MovementUtils::EstimateTransitionDistance(fStartSpeed, speedToCheck, maxAccelAndDeceleration, maxAccelAndDeceleration, distanceNeededToAdjustSpeed, unusedTimeToStop);
         }
         if (!(distanceToCheck >  distanceNeededToAdjustSpeed * 1.333f ))

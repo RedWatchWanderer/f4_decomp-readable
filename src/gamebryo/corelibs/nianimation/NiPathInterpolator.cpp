@@ -1723,39 +1723,14 @@ NiPosData* NiPosData_ctor(NiPosData* apThis)
 }   // namespace ns_NiPosData_ctor
 
 // @f4 0x141c23720  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+namespace ns_NiPointer_NiPosData_operator_assign {
+// Only the counted base of the class matters here.
+class NiPosData : public NiRefObject {};
+}   // namespace ns_NiPointer_NiPosData_operator_assign
+template NiPointer<ns_NiPointer_NiPosData_operator_assign::NiPosData>&
+    NiPointer<ns_NiPointer_NiPosData_operator_assign::NiPosData>::operator=(
+        ns_NiPointer_NiPosData_operator_assign::NiPosData*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiPosData_operator_assign_NiPathInterpolator(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141c23790
 extern int MemoryManager_Instance_uiinitFence;

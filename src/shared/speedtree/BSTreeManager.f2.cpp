@@ -17,6 +17,7 @@
 #include "types/BSTreeNode.h"
 #include "types/BSCullingProcess.h"
 #include "enums/etWindType.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140695b50  shared/speedtree/BSTreeManager.cpp:128
 namespace ns_BSTreeManager_Update {
@@ -93,7 +94,7 @@ void BSTreeManager_SetWindMagnitude(BSTreeManager *treeManager, float afWindStre
 {
     float windMagnitude = afWindStrength * 0.1f * 0.1f;
     float clamped = windMagnitude > 0.1f ? 0.1f : windMagnitude;
-    treeManager->fWindStrength = clamped < 0.0f ? 0.0f : clamped;
+    treeManager->fWindStrength = BSMAX(0.0f, clamped);
     BSShaderManager_St->fWindMagnitude = afWindStrength;
 }
 
@@ -187,8 +188,7 @@ void UpdateBranchAnimations_Impl(BSTreeNode *apTreeNode, const OBJ_TREE &arData,
     float blend = (1.0f - apTreeNode->fCurrentShaderLODLevel - 0.85f) * 10.000004f;
     if (blend > 1.0f)
       blend = 1.0f;
-    else if (blend < 0.0f)
-      blend = 0.0f;
+    else blend = BSMAX(0.0f, blend);
     count = static_cast<unsigned>(count * blend);
   }
   if (!count)

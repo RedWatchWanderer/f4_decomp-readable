@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSProcedureGuard in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
@@ -7,7 +11,6 @@
 #include <intrin.h>
 #include "shared/AutoRegisterFactory.h"
 #include "shared/BGSProcedureParamInfo.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/EntryManager.h"
 #include "shared/FactoryBase.h"
 #include "shared/Form.h"
@@ -23,7 +26,6 @@
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/IBSTCreator.h"
 #include "BSTSingletonImplicit.h"
-#include "shared/BSPathingRequest.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "TESForm.h"
 #include "Actor.h"
@@ -36,6 +38,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTCreateFactory.h"
 #include "types/BGSProcessContext.h"
 #include "MemoryManager.h"
 #include "NewOverloads.h"
@@ -482,6 +485,7 @@ bool BGSProcedureGuard_CheckGuardWarnTargets(BGSProcedureGuard* object, BGSProce
 
 // @f4 0x1406e1ea0  shared/ai/BGSProcedureGuard.cpp:108
 namespace ns_BGSProcedureGuard_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureGuard; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -539,12 +543,20 @@ extern "C" uint64_t      autoRegBGSProcedureGuard;
 extern "C" uint32_t      S31_BGSProcedureGuard;
 extern "C" void          atexit_BGSProcedureGuard_InitSDM_autoRegBGSProcedureGuard();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -895,6 +907,7 @@ bool BGSProcedureGuardArea_CheckGuardWarnTargets(BGSProcedureGuardArea* object, 
 
 // @f4 0x1406e2290  shared/ai/BGSProcedureGuard.cpp:290
 namespace ns_BGSProcedureGuardArea_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureGuardArea; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -952,12 +965,20 @@ extern "C" uint64_t      autoRegBGSProcedureGuardArea;
 extern "C" uint32_t      S32_BGSProcedureGuard;
 extern "C" void          atexit_BGSProcedureGuardArea_InitSDM_autoRegBGSProcedureGuardArea();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -2850,33 +2871,15 @@ BGSProcedureGuardExecState_scalar_deleting_dtor::BGSProcedureGuardExecState_scal
 
 // @f4 0x1406e3be0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureGuard_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureGuard;
+template void BSTDerivedCreator<BGSProcedureGuard, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x1406e3c00  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_BGSProcedureGuardArea_IProcedure_Destroy {
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureGuardArea_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureGuardArea_IProcedure_Destroy
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureGuardArea;
+template void BSTDerivedCreator<BGSProcedureGuardArea, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x1406e3c20  shared/ai/BGSProcedureGuard.h:62
 namespace ns_BGSProcedureGuard_GetMentalOnly {

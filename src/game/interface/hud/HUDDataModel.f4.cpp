@@ -2159,7 +2159,7 @@ template <class T>
 struct BSTEventSink
 {
     virtual ~BSTEventSink() {}
-    virtual void ProcessEvent(const T& a_event) {}
+    virtual void ProcessEvent(const T& a_event);
 };
 
 typedef BSTOptional<unsigned int> BSTOptionalHandle;

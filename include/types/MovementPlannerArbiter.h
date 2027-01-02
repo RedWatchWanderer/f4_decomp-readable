@@ -18,6 +18,7 @@ class MovementVector;
 class MovementPlannerArbiter : public MovementArbiter, public IMovementPlannerSetArbitration
 {
 public:
+    MovementPlannerArbiter();
     virtual ~MovementPlannerArbiter();
     static const BSFixedString &QClassArbiterType();
     void UpdateSmallDelta(const MovementPlannerUpdateDataSmallDelta &, MovementHandlerUpdateDataSmallDelta &);

@@ -256,8 +256,8 @@ class CachedErrorMessageImpl : public ErrorMessageBase_BSScript_ICachedErrorMess
 {
 public:
     CachedErrorMessageImpl(T v) throw() : value(v) { BSFixedString_ctor(&text); }
-    virtual void Dummy0() {}
-    virtual void Dummy1() {}
+    virtual void Dummy0();
+    virtual void Dummy1();
     T value;
     FixedString text;
 };
@@ -2115,8 +2115,8 @@ class CachedErrorMessageImpl : public ErrorMessageBase_BSScript_ICachedErrorMess
 {
 public:
     CachedErrorMessageImpl(T v) throw() : value(v) { BSFixedString_ctor(&text); }
-    virtual void Dummy0() {}
-    virtual void Dummy1() {}
+    virtual void Dummy0();
+    virtual void Dummy1();
     T value;
     FixedString text;
 };
@@ -2718,8 +2718,8 @@ class CachedErrorMessageImpl : public ErrorMessageBase_BSScript_ICachedErrorMess
 {
 public:
     CachedErrorMessageImpl(T v) throw() : value(v) { BSFixedString_ctor(&text); }
-    virtual void Dummy0() {}
-    virtual void Dummy1() {}
+    virtual void Dummy0();
+    virtual void Dummy1();
     T value;
     FixedString text;
 };
@@ -9355,7 +9355,7 @@ template <class T>
 class CachedErrorMessageImpl : public ICachedErrorMessage, public MessageValue<T> {
 public:
     __forceinline explicit CachedErrorMessageImpl(T text) : MessageValue<T>(text) {}
-    void GetMessage() override {}
+    void GetMessage() override;
 };
 
 }  // namespace Internal

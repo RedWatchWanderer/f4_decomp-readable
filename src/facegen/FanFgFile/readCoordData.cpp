@@ -1,11 +1,8 @@
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include <vector>
 #include "MemoryManager.h"
 #include "types/FutBinaryFileC.h"
-inline void operator delete(void *p) throw() {
-  if (!p)
-    return;
-  MemoryManager::Instance().Deallocate(p, false);
-}
+#include "NewOverloads.h"
 struct CoordMatrix {
   std::vector<float> data;
   unsigned nrows, ncols;

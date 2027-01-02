@@ -570,36 +570,38 @@ private:
     }
     void Append(const Character* apText, size_t auiLength)
     {
-        if (apText == nullptr)
+        if (apText)
         {
-            Assert(auiLength == 0, "Appending FixedString with nullptr");
-            return;
-        }
-        if (auiLength == 0)
-            return;
-
-        const bool wasUsingDynamicBuffer = IsUsingDynamicBuffer();
-        const size_t newLength = m_length + auiLength;
-        if (wasUsingDynamicBuffer || newLength > capacity())
-        {
-            m_dynamicBuffer.resize(newLength + 1);
-            if (!wasUsingDynamicBuffer)
+            if (auiLength)
             {
-                Assert(false, "FixedString size exceeded original capacity, memory will be allocated");
-                memcpy(m_dynamicBuffer.data(), m_buffer, (m_length + 1) * sizeof(Character));
-                m_buffer[0] = 0;
+                const size_t newLength = m_length + auiLength;
+                const bool wasUsingDynamicBuffer = IsUsingDynamicBuffer();
+                if (wasUsingDynamicBuffer || newLength > capacity())
+                {
+                    m_dynamicBuffer.resize(newLength + 1);
+                    if (!wasUsingDynamicBuffer)
+                    {
+                        Assert(false, "FixedString size exceeded original capacity, memory will be allocated");
+                        memcpy(m_dynamicBuffer.data(), m_buffer, (m_length + 1) * sizeof(Character));
+                        m_buffer[0] = 0;
+                    }
+                    memcpy(m_dynamicBuffer.data() + m_length, apText, auiLength * sizeof(Character));
+                    m_dynamicBuffer.data()[newLength] = 0;
+                    m_length = newLength;
+                }
+                else
+                {
+                    Assert(capacity() >= newLength, "Source is bigger than available space on buffer");
+                    const size_t count = (std::min)(capacity() - m_length, auiLength);
+                    memcpy(m_buffer + m_length, apText, count * sizeof(Character));
+                    m_length += count;
+                    m_buffer[m_length] = 0;
+                }
             }
-            memcpy(m_dynamicBuffer.data() + m_length, apText, auiLength * sizeof(Character));
-            m_dynamicBuffer.data()[newLength] = 0;
-            m_length = newLength;
         }
         else
         {
-            Assert(capacity() >= newLength, "Source is bigger than available space on buffer");
-            const size_t count = (std::min)(capacity() - m_length, auiLength);
-            memcpy(m_buffer + m_length, apText, count * sizeof(Character));
-            m_length += count;
-            m_buffer[m_length] = 0;
+            Assert(auiLength == 0, "Appending FixedString with nullptr");
         }
     }
     void Assert(bool abCondition, const char* apMessage)

@@ -8,6 +8,7 @@
 #include "havok_base.h"
 #include "types/hkStepInfo.h"
 #include "types/bhkNPCollisionObject.h"
+#include "shared/bscoremath.h"
 extern "C" {
 extern __declspec(align(16)) const int HK_MASKTOCMP_F[64];
 }
@@ -140,7 +141,7 @@ void bhkCharacterStateFloating::Update(bhkCharacterController &arInput) {
       if (factorDepth > 0.0f) {
         NiPoint3 actorLinearVelocity;
         arInput.GetLinearVelocity(actorLinearVelocity);
-        float rise = (actorLinearVelocity.z < 0.0f ? 0.0f : actorLinearVelocity.z) + factorDepth;
+        float rise = (BSMAX(0.0f, actorLinearVelocity.z)) + factorDepth;
         hkVector4f velocity;
         velocity(0) = actorLinearVelocity.x * fBS2HkScaleSC_bhkCharacterStateFloating;
         velocity(1) = actorLinearVelocity.y * fBS2HkScaleSC_bhkCharacterStateFloating;

@@ -31,11 +31,13 @@ public:
     { if (m_pObject) m_pObject->IncRefCount(); }
     ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
     NiPointer& operator=(T* apObject) {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) apObject->IncRefCount();
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
             m_pObject = apObject;
-            if (pOld) pOld->DecRefCount();
+            if (pOld)
+                pOld->DecRefCount();
         }
         return *this;
     }

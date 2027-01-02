@@ -10,10 +10,16 @@
 #include "BSFixedString.h"
 
 // @f4 0x140f1e760  game/ai/TESActionData.cpp:58
+class ActionQueue;
+class ActorState;
+class BGSAnimationSequencer;
 namespace ns_TESActionData_CreateCopy {
 class ActionInput {
 public:
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 protected:
     void CopyTo(ActionInput&) const;
 public:
@@ -49,6 +55,9 @@ public:
 };
 class TESActionData : public BGSActionData {
 public:
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
     virtual BGSActionData* CreateCopy() const;
 };
 // src: PC_PDB_2019 0x140f1e760

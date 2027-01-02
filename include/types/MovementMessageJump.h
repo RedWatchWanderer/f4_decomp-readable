@@ -8,6 +8,7 @@
 class MovementMessageJump : public MovementMessage, public IPathFollowerAction
 {
 public:
+    MovementMessageJump();
     virtual ~MovementMessageJump();
     static unsigned int GetClassType();
 

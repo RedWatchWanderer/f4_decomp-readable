@@ -3521,6 +3521,10 @@ class RefCountImplCore
 };
 class RefCountNTSImplCore
 {
+protected:
+    mutable int    RefCount;
+public:
+     virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
 {
@@ -3531,7 +3535,7 @@ public:
 class RefCountNTSImpl : public RefCountNTSImplCore
 {
 public:
-    inline void    AddRef() const ;
+    inline void    AddRef() const { RefCount++; }
      void    Release() const;
 };
 template<class Base, int StatType>
@@ -3715,8 +3719,10 @@ protected:
     Ptr<HTMLImageTagDesc>           pImageDesc;
     Ptr<FontHandle>                 pFontHandle;
     UInt32                          ColorV;
-    float                           LetterSpacing;
+    short                           LetterSpacing;
     UInt16                          FontSize;
+    unsigned char                   FormatFlags;
+    UInt16                          PresentMask;
 public:
     TextFormat(MemoryHeap* pheap = 0);
     TextFormat(const TextFormat& srcfmt, Allocator* allocator = 0);
@@ -6828,7 +6834,7 @@ public:
 class RefCountNTSImpl : public RefCountNTSImplCore
 {
 public:
-    inline void    AddRef() const ;
+    inline void    AddRef() const { RefCount++; }
      void    Release() const;
 };
 template<class Base, int StatType>

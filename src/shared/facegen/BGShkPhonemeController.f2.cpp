@@ -3,6 +3,7 @@
 #include "BSFixedString.h"
 #include "hkbGeneratorOutput.h"
 #include "NiAVObject.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140666820  shared/facegen/BGShkPhonemeController.cpp:108
 
@@ -63,8 +64,7 @@ void BGShkPhonemeController::Sync(const hkbGeneratorOutput& arOutput)
             if (value != 3.40282e+38f)
             {
                 value *= 0.01f;
-                if (value >= 1.0f)
-                    value = 1.0f;
+                value = BSMIN(value, 1.0f);
                 PhonemeMorphTarget* pdata = ((PhonemeRoot*)root)->morph;
                 if (pdata != nullptr)
                 {

@@ -5,6 +5,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSPerk.h"
 #include "enums/MagicSystem.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140c50190  game/magic/ActiveEffect.cpp:403
 
@@ -417,8 +418,7 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
                 effect->fElapsedSeconds + afSecondsElapsed > duration)
             {
                 afSecondsElapsed = duration - effect->fElapsedSeconds;
-                if (afSecondsElapsed < 0.0f)
-                    afSecondsElapsed = 0.0f;
+                afSecondsElapsed = BSMAX(0.0f, afSecondsElapsed);
                 effect->fElapsedSeconds = duration;
             }
             else

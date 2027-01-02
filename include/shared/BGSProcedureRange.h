@@ -4,5 +4,6 @@
 class BGSProcedureRange
 {
 public:
+    BGSProcedureRange();
     virtual ~BGSProcedureRange();
 };

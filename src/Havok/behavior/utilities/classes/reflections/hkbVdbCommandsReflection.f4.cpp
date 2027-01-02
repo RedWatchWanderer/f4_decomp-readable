@@ -29,11 +29,11 @@ class hkbAuxiliaryNodeInfo
 public:
     virtual ~hkbAuxiliaryNodeInfo();
 
-    hkbAuxiliaryNodeInfo(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
+    hkbAuxiliaryNodeInfo(hkFinishLoadedObjectFlag flag) : m_referenceBehaviorName(flag) {}
 
 private:
     unsigned char m_reserved[16];
-    hkStringPtr m_name;
+    hkStringPtr m_referenceBehaviorName;
 };
 
 void finishLoadedObjecthkbAuxiliaryNodeInfo(void* p, bool finishing)
@@ -67,11 +67,11 @@ class hkbEventRaisedInfo
 public:
     virtual ~hkbEventRaisedInfo();
 
-    hkbEventRaisedInfo(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
+    hkbEventRaisedInfo(hkFinishLoadedObjectFlag flag) : m_eventName(flag) {}
 
 private:
     unsigned char m_reserved[16];
-    hkStringPtr m_name;
+    hkStringPtr m_eventName;
 };
 
 void finishLoadedObjecthkbEventRaisedInfo(void* p, bool finishing)

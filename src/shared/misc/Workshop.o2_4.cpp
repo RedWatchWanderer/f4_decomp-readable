@@ -105,6 +105,7 @@
 #include "BSTEventSource.inl"
 #include "shared/BSTTuple.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1401ee010  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Workshop_lambda_3917b636_operator_call {
@@ -13491,11 +13492,7 @@ void Workshop_UpdateItemZRot(bool abClockwiseRotation, float afGain, bool aJump)
         }
     }
 
-    if (afGain > 1.0f) {
-        afGain = 1.0f;
-    } else if (!(afGain >= 0.0f)) {
-        afGain = 0.0f;
-    }
+    BSClamp(afGain, 0.0f, 1.0f);
     if (Workshop_bSnapMode) {
         afGain = 1.0f;
     }

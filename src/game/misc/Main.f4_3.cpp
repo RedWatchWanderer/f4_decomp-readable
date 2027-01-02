@@ -15,6 +15,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSSaveDataSystemUtilityImage.h"
 #include "MemoryManager.h"
+#include "BSTSingletonSDM.h"
 #include "types/ArchiveManager.h"
 #include "types/TaskQueueInterface.h"
 #include "NewOverloads.h"
@@ -416,14 +417,8 @@ Main::~Main()
     Main_pObjectLOD = 0;
     Main_pWaterLOD = 0;
     BSTSingletonSDMBase_pinstanceS_BGSFootstepManager->FootstepEventSource.UnregisterSink(BSTSingletonSDMBase_pinstanceS_BGSImpactManager);
-    if (BSTSingletonSDMBase_pinstanceS_BGSFootstepManager) {
-        BSTSingletonSDMBase_pinstanceS_BGSFootstepManager->~BGSFootstepManager();
-        BSTSingletonSDMBase_pinstanceS_BGSFootstepManager = 0;
-    }
-    if (BSTSingletonSDMBase_pinstanceS_BGSImpactManager) {
-        BSTSingletonSDMBase_pinstanceS_BGSImpactManager->~BGSImpactManager();
-        BSTSingletonSDMBase_pinstanceS_BGSImpactManager = 0;
-    }
+    BSTSingletonSDM<BGSFootstepManager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+    BSTSingletonSDM<BGSImpactManager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     BGSAnimSoundStateManager::KillSDM();
     Main_spWorldRoot = 0;
     Main_spSkyRoot = 0;

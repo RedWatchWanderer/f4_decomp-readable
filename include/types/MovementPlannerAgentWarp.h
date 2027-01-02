@@ -17,6 +17,7 @@ class BSFixedString;
 class MovementPlannerAgentWarp : public MovementPlannerAgent, public IMovementSetWarp
 {
 public:
+    MovementPlannerAgentWarp();
     // src: PC_PDB_2019
     enum STATE
     {

@@ -3,6 +3,7 @@
 #include <math.h>
 #include "SEX.h"
 #include "types/LipSynchAnim.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1401d51f0  shared/misc/LipSynchAnim.cpp:326
 namespace ns_LipSynchUtility_UpdateOldModifier {
@@ -74,11 +75,7 @@ bool LipSynchAnim::GetPhonemesForTime(float afTime, float* apDest, unsigned int 
     float fblend;
     if (uiframe >= iNumFrames) {
         fblend = 1.0f - (afTime - fTotalTime) * LIP_FADE_RATE;
-        if (fblend > 1.0f) {
-            fblend = 1.0f;
-        } else if (fblend < 0.0f) {
-            fblend = 0.0f;
-        }
+        BSClamp(fblend, 0.0f, 1.0f);
         uiframe = iNumFrames > 1 ? iNumFrames - 1 : 0;
         bOnLastFrame = true;
     } else {

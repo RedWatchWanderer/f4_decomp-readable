@@ -18,6 +18,7 @@ class BSFixedString;
 class MovementAgentActorState : public MovementPlannerAgent, public IMovementSetState, public IMovementQueryState
 {
 public:
+    MovementAgentActorState();
     // src: PC_PDB_2019
     enum STATE
     {

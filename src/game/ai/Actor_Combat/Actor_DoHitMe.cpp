@@ -24,6 +24,10 @@
 #include "enums/BGSBodyPartDefs_CAUSE_OF_DEATH.h"
 #include "enums/BGSBodyPartDefs_LIMB_ENUM.h"
 #include "enums/STAGGER_MAGNITUDE.h"
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 
 class Actor;
 class ActorValueInfo;
@@ -682,6 +686,9 @@ public:
         float fValue;
     };
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 protected:
     ActionInput(ACTIONPRIORITY, TESObjectREFR*, BGSAction*, TESObjectREFR*, Data);
     uint64_t spRef_m_pObject;   // 0x8
@@ -706,12 +713,18 @@ public:
     BGSActionData(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget, Data aData)
         : ActionInput(aePriority, apSource, apAction, apTarget, aData), uiFlags(0) {}
     virtual ~BGSActionData() {}
+    virtual BGSActionData* CreateCopy() const;
+    virtual bool DoIt();
     unsigned int uiFlags;          // 0x58
 };
 class TESActionData : public BGSActionData {
 public:
     TESActionData(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget, Data aData)
         : BGSActionData(aePriority, apSource, apAction, apTarget, aData) {}
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 };
 namespace Rumble {

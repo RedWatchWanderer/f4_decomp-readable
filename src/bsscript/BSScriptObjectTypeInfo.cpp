@@ -1,5 +1,8 @@
 // Functions of bsscript/BSScriptObjectTypeInfo in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
@@ -3878,51 +3881,25 @@ void BSScript_MemberArrayBuilderFunctor_dtor(MemberArrayBuilderFunctor* self)
 
 // @f4 0x1426fa2c0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_BSScript_IFunction {
-    RefObject* pPtr;
-
-    BSTSmartPointer_BSScript_IFunction* BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_BSScript_IFunction* BSTSmartPointer_BSScript_IFunction::BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo(RefObject* apRhs)
+struct IFunction : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~IFunction();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo::IFunction, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo::IFunction, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo::IFunction*);
 
 // @f4 0x1426fa300  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_BSScript_ObjectTypeInfo {
-    RefObject* pPtr;
-
-    BSTSmartPointer_BSScript_ObjectTypeInfo* BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_BSScript_ObjectTypeInfo* BSTSmartPointer_BSScript_ObjectTypeInfo::BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo(RefObject* apRhs)
+struct ObjectTypeInfo : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~ObjectTypeInfo();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_BSScript_ObjectTypeInfo_BSScriptObjectTypeInfo::ObjectTypeInfo*);
 
 // @f4 0x1426fa360  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo_BSScriptObjectTypeInfo {

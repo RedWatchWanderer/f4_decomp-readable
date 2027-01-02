@@ -412,7 +412,6 @@ extern "C" char HasSpellVisitor_vftable;
 extern "C" char AddSpellPermanentMagicSuccessCallback;
 extern "C" char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
 
-
 bool Actor::AddSpell(SpellItem* apSpellIn)
 {
     if (!apSpellIn)
@@ -710,7 +709,6 @@ float Actor_GetAlpha(Actor* self)
 // @f4 0x140e10e10  game/ai/Actor_Magic.cpp:1618
 namespace ns_Actor_GetAlphaMult {
 extern "C" float AIProcess_GetAlphaMult(void* rcx);
-
 
 class AIProcess;
 struct Actor {
@@ -3476,7 +3474,6 @@ public:
     void ApplySpell(SpellItem* apSpell, Actor* apCaster, TESBoundObject* apSource);
 };
 
-
 // src: PC_PDB_2019 0x140e13ba0
 void Actor::ApplySpell(SpellItem* apSpell, Actor* apCaster, TESBoundObject* apSource)
 {
@@ -4850,7 +4847,6 @@ namespace ns_Actor_InitCommandedActor {
 class ActiveEffect;
 class Actor;
 class TESPackage;
-
 
 class TESFileArray;
 class TESForm : public BaseFormComponent {
@@ -8271,51 +8267,6 @@ int32_t Find_SpellsLearned(BSTArray_BSTEventSink_SpellsLearned_Event__ptr* arArr
 }
 }   // namespace ns_Find_BSTEventSink_SpellsLearned_Event
 
-// @f4 0x140e17420  bscore/bstarrayalg.h:197
-uint32_t Find_SpellItem(uint8_t* arr, const uint64_t* key, uint32_t start, const ArrayEqualFunctor<SpellItem*,SpellItem*>& arFunctor)
-{
-    uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 16);
-    uint32_t idx = static_cast<uint32_t>(-1);
-    for (uint32_t i = start; i < isize && idx == static_cast<uint32_t>(-1); ++i) {
-        const uint64_t* buf = (*reinterpret_cast<uint32_t*>(arr) & 0x80000000)
-            ? reinterpret_cast<const uint64_t*>(arr + 8)
-            : *reinterpret_cast<const uint64_t* const*>(arr + 8);
-        if (buf[i] == *key) {
-            idx = i;
-        }
-    }
-    return idx;
-}
-
-// @f4 0x140e17480  bscore/bstarrayalg.h:220
-typedef uint64_t Elem;
-struct SmallArr {
-    uint32_t capFlags;
-    uint32_t pad04;
-    union {
-        Elem inlineBuf[1];
-        Elem* heapPtr;
-    };
-    uint32_t iSize;
-
-    int32_t Find(const uint64_t* key) {
-        int32_t idx = -1;
-        for (uint32_t i = 0; i < iSize && idx == -1; ++i) {
-            Elem* data = (capFlags & 0x80000000) ? inlineBuf : heapPtr;
-            if (data[i] == *key) {
-                idx = i;
-            }
-        }
-        return idx;
-    }
-};
-
-// Scans inline-or-heap array storage linearly for *key and returns its index or -1.
-// src: reasoned name
-int32_t FindKey(SmallArr* arr, const uint64_t* key) {
-    return arr->Find(key);
-}
-
 // @f4 0x140e174e0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_CanCastWornEnchantmentVisitor {
 struct EffectItem;
@@ -9559,7 +9510,6 @@ namespace BSContainer {
     };
 }
 
-
 // src: PC_PDB_2019 (class and member names)
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -9964,7 +9914,6 @@ struct ForEachContainerLambda {
         return eResult;
     }
 };
-
 
 class TESContainer : public BaseFormComponent {
 public:
@@ -11268,7 +11217,6 @@ struct BSTSmartPointer {
     LocalActiveEffect* pPtr;
 };
 
-
 // ActiveEffect::QEffectSetting
 EffectSetting* ActiveEffect_QEffectSetting(LocalActiveEffect* effect) throw();
 // EffectArchetypes::GetAssociatedFormType
@@ -12471,14 +12419,6 @@ template void BSTArray<BSTEventSink<SoulsTrapped::Event>*, BSTArrayHeapAllocator
 namespace SpellsLearned { struct Event; }
 template void BSTArray<BSTEventSink<SpellsLearned::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
-// @f4 0x140e1a470  bscore/BSTArray.inl:1478
-// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): chooses inline or heap data using the storage flag, then moves the requested elements.
-void BSTArray_SpellItem_ptr_BSTSmallArrayHeapAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
-    void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
-        ? array + 8 : *reinterpret_cast<void**>(array + 8);
-    reinterpret_cast<BSTArrayBase*>(array + 0x10)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x8);
-}
-
 // @f4 0x140e1a4b0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ActorCPMEvent_Notify {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
@@ -13209,22 +13149,6 @@ template void BSTArray<BSTEventSink<SoulsTrapped::Event>*, BSTArrayHeapAllocator
 // @f4 0x140e1b2b0  bscore/BSTArray.inl:1146
 namespace SpellsLearned { struct Event; }
 template void BSTArray<BSTEventSink<SpellsLearned::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
-
-// @f4 0x140e1b310  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_RemoveFast {
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseInlineRangeByMovingTailOfItemSize8(uint8_t* fields, uint32_t aiIndex, uint32_t aiHowMany) {
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    uint32_t oldCount = entries->size;
-    uint32_t remaining = oldCount - aiIndex - aiHowMany;
-    uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    uint32_t from = oldCount - moved;
-    void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
-        ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
-    entries->MoveItems(items, aiIndex, from, moved, 0x8);
-    entries->size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_RemoveFast
 
 // @f4 0x140e1b370  game/ai/Actor_Magic.cpp:174
 namespace ns_CastPowerItem_SaveGame {

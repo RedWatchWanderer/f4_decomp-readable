@@ -15,6 +15,7 @@ class BSFixedString;
 class BGSPackageDataLocationWrapper : public IPackageDataAIWorldLocationHandle
 {
 public:
+    BGSPackageDataLocationWrapper();
     virtual ~BGSPackageDataLocationWrapper();
     virtual void InitItem(TESForm *);
     virtual void Load(TESFile *);

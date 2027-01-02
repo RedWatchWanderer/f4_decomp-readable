@@ -1,6 +1,8 @@
 // Functions of shared/tesforms/objects/BGSStaticCollection in the original source (src: PDB 1.10.155).
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSReadWriteLock.h"
@@ -63,6 +65,8 @@
 #include "NiAVObject.h"
 #include "enums/COL_LAYER.h"
 #include "BSTObjectArena.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1402fc770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStaticCollection_lambda_3917b636_operator_call {
@@ -1402,51 +1406,54 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(entry_type* apEntries, unsigned int auiHash, const key_type& akKey, const value_type& akValue, F& arFunctor)
 {
-    if (!apEntries)
-        return false;
-    entry_type* pBucket = &apEntries[auiHash & (this->uiCapacity - 1)];
-    if (!pBucket->pNext)
-    {
-        pBucket->kKey = akKey;
-        pBucket->kValue = akValue;
-        pBucket->pNext = this->pSentinel;
-        --this->uiFree;
-        return true;
-    }
-    entry_type* pEntry = pBucket;
-    do
-    {
-        if (pEntry->kKey == akKey)
-        {
-            pEntry->kValue = akValue;
-            return true;
+    bool result = false;
+    if (apEntries) {
+        entry_type* head = &apEntries[auiHash & (this->uiCapacity - 1)];
+        if (!head->pNext) {
+            entry_type* const next = this->pSentinel;
+            head->kKey = akKey;
+            head->kValue = akValue;
+            head->pNext = next;
+            --this->uiFree;
+            result = true;
+        } else {
+            entry_type* entry = head;
+            do {
+                if (entry->kKey == akKey) {
+                    entry->kValue = akValue;
+                    result = true;
+                } else {
+                    entry = entry->pNext;
+                }
+            } while (!result && entry != this->pSentinel);
+            if (!result) {
+                entry = GetNewEntry(apEntries);
+                if (entry) {
+                    entry_type* home = &apEntries[typename Traits::hash_policy()(head->kKey) & (this->uiCapacity - 1)];
+                    if (head == home) {
+                        // the slot holds the head of this key's own chain: the new entry becomes its second
+                        entry_type* const next = head->pNext;
+                        entry->kKey = akKey;
+                        entry->kValue = akValue;
+                        entry->pNext = next;
+                        head->pNext = entry;
+                    } else {
+                        // the slot holds an entry of another chain: that one moves to the free slot
+                        while (home->pNext != head)
+                            home = home->pNext;
+                        memcpy_s(entry, sizeof(entry_type), head, sizeof(entry_type));
+                        home->pNext = entry;
+                        entry_type* const next = this->pSentinel;
+                        head->kKey = akKey;
+                        head->kValue = akValue;
+                        head->pNext = next;
+                    }
+                    result = true;
+                }
+            }
         }
-        pEntry = pEntry->pNext;
-    } while (pEntry != this->pSentinel);
-
-    entry_type* pFree = GetNewEntry(apEntries);
-    if (!pFree)
-        return false;
-    entry_type* pHome = &apEntries[typename Traits::hash_policy()(pBucket->kKey) & (this->uiCapacity - 1)];
-    if (pBucket == pHome)
-    {
-        pFree->kKey = akKey;
-        pFree->kValue = akValue;
-        pFree->pNext = pBucket->pNext;
-        pBucket->pNext = pFree;
     }
-    else
-    {
-        entry_type* pPrev = pHome;
-        while (pPrev->pNext != pBucket)
-            pPrev = pPrev->pNext;
-        memcpy_s(pFree, sizeof(entry_type), pBucket, sizeof(entry_type));
-        pPrev->pNext = pFree;
-        pBucket->pNext = this->pSentinel;
-        pBucket->kKey = akKey;
-        pBucket->kValue = akValue;
-    }
-    return true;
+    return result;
 }
 
 template <class Key, class Value>
@@ -3725,31 +3732,13 @@ void std_Func_class_dtor_TESBoundObject(std__Func_class* self)
 }   // namespace ns_std_Func_class_dtor_TESBoundObject
 
 // @f4 0x140302900  VC/functional:637
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+namespace ns_std_function_dtor_TESBoundObject {
+class TESBoundObject;
+namespace BGSStaticCollection { class REF_COL_DATA; }
+}   // namespace ns_std_function_dtor_TESBoundObject
+template std::function<void(ns_std_function_dtor_TESBoundObject::TESBoundObject*,
+    const ns_std_function_dtor_TESBoundObject::BGSStaticCollection::REF_COL_DATA&)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_TESBoundObject();
-};
-
-void ObjectStub::std_function_dtor_TESBoundObject()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
 
 // @f4 0x140302b10
 namespace ns_BSMeshCombiner_dtor {
@@ -3925,10 +3914,8 @@ void BGSStaticCollection_RootFacade_dtor(RootFacade* self) {
 
 // @f4 0x140302da0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BGSStaticCollection {
-struct BGSStaticCollection_RootFacade_HandleArray
-{
-    long uiRefCount;
-};
+struct BGSStaticCollection_RootFacade_HandleArray : public BSIntrusiveRefCounted
+{};
 
 struct BSTSmartPointer_BGSStaticCollection_RootFacade_HandleArray
 {
@@ -3943,9 +3930,7 @@ BSTSmartPointer_BGSStaticCollection_RootFacade_HandleArray* BSTSmartPointer_oper
     BGSStaticCollection_RootFacade_HandleArray* oldObject = self->pPtr;
     if (newObject != oldObject)
     {
-        if (newObject != NULL)
-            _InterlockedIncrement(&newObject->uiRefCount);
-        self->pPtr = newObject;
+        self->pPtr = BSTSmartPointerIntrusiveRefCount<BGSStaticCollection_RootFacade_HandleArray>::Acquire(newObject);
         BSTSmartPointerIntrusiveRefCount_Release_BGSStaticCollection(oldObject);
     }
     return self;
@@ -6079,37 +6064,12 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESBoundObject_BSSimple
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection_2
 
 // @f4 0x140305ba0  VC/functional:516
-namespace ns_std_Func_class_Tidy_TESBoundObject {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
+class TESBoundObject;
+class BGSStaticCollection {
+public:
+    struct REF_COL_DATA;
 };
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_TESBoundObject(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_Tidy_TESBoundObject
+template void std::_Func_class<void,TESBoundObject *,BGSStaticCollection::REF_COL_DATA const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x140305bd0  bscore/BSTObjectArena.h:555
 template BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::begin() const;

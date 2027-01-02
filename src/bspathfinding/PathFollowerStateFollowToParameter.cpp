@@ -16,6 +16,7 @@
 #include "fields/PathFollowerStateFollowPathToParameter.h"
 #include "types/ICheckEndReachedFunctor.h"
 #include "MemoryManager.h"
+#include "shared/bscoremath.h"
 #include "NewOverloads.h"
 
 // @f4 0x1425680a0  bspathfinding/PathFollowerStateFollowToParameter.cpp:56
@@ -660,10 +661,7 @@ contributing:
             float fdistFromPathForFollowingRadiusMult = fDistFromPathForFollowingRadiusMultSC_uValue_str;
             XMVECTOR vDirection = XMVectorMultiply(XMVectorReciprocal(XMVectorReplicate(fDistanceToPath)), actorToPathVector);
             float fRatio = fDistanceToPath / (reinterpret_cast<const IMovementState&>(arData.rMovementState).DoGetPathingRadius() * fdistFromPathForFollowingRadiusMult);
-            if (fRatio > 1.0f)
-                fRatio = 1.0f;
-            else if (!(fRatio >= 0.0f))
-                fRatio = 0.0f;
+            BSClamp(fRatio, 0.0f, 1.0f);
             XMVECTOR vPathTerm = XMVectorMultiply(XMVectorReplicate(1.0f - fRatio), pathDirection);
             vDirection = XMVectorMultiply(vDirection, XMVectorReplicate(fRatio));
             if (bret)

@@ -152,7 +152,7 @@ class hkbNode {
 public:
   virtual ~hkbNode();
   char pad[0x3b];
-  char m_flagByte; // 0x43
+  char m_type; // 0x43
   char pad2[0xc];
   hkbNode(hkFinishLoadedObjectFlag f);
 };
@@ -170,7 +170,7 @@ public:
 hkbGetWorldFromModelModifier::hkbGetWorldFromModelModifier(hkFinishLoadedObjectFlag f)
   : hkbModifier(f)
 {
-  if (f.m_finishing) m_flagByte = 0x4d;
+  if (f.m_finishing) m_type = 0x4d;
 }
 
 // @f4 0x141edefe0  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifier.h:21

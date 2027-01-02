@@ -17,6 +17,8 @@
 #include "NewOverloads.h"
 
 // @f4 0x1403eb590  shared/tesforms/world/TESObjectREFR.cpp:567
+class BaseFormComponent;
+class TESForm;
 namespace ns_TESObjectREFR_ctor {
 extern long NiRefObject_ms_uiObjects;
 class MemoryManager;
@@ -32,6 +34,13 @@ class TESForm {
 public:
   TESForm() throw();
   virtual ~TESForm();
+  virtual unsigned int GetFormComponentType() const;
+  virtual void InitializeDataComponent();
+  virtual void ClearDataComponent();
+  virtual void InitComponent(TESForm*);
+  virtual void CopyComponent(BaseFormComponent*, TESForm*);
+  virtual void CopyComponent(BaseFormComponent*);
+  virtual void InitializeData();
   TESFileArray* SourceFiles;
   unsigned int iFormFlags, iFormID;
   unsigned short sInGameFormFlags;
@@ -174,6 +183,13 @@ class TESForm {
 public:
   TESForm() throw();
   virtual ~TESForm();
+  virtual unsigned int GetFormComponentType() const;
+  virtual void InitializeDataComponent();
+  virtual void ClearDataComponent();
+  virtual void InitComponent(TESForm*);
+  virtual void CopyComponent(BaseFormComponent*, TESForm*);
+  virtual void CopyComponent(BaseFormComponent*);
+  virtual void InitializeData();
   TESFileArray* SourceFiles;
   unsigned int iFormFlags, iFormID;
   unsigned short sInGameFormFlags;

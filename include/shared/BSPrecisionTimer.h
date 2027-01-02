@@ -9,6 +9,7 @@ public:
     static __int64 GetTimer();
     void Reset(float);
     bool Check() const;
+    bool IsSet() const;
     float RemainingTime() const;
     void Clear();
 

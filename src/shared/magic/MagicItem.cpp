@@ -1,4 +1,12 @@
 // Functions of shared/magic/MagicItem in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
@@ -9,7 +17,6 @@
 #include <atomic>
 #include <type_traits>
 #include "MemoryManager.h"
-#include "NewOverloads.h"
 #include "TESForm.h"
 #include <new>
 #include "shared/EffectItemData.h"
@@ -37,6 +44,9 @@
 #include "enums/MagicSystem.h"
 #include "types/MagicItem.h"
 #include "BSTArray.inl"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "NewOverloads.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1400775e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicItem_lambda_3917b636_operator_call {
@@ -3163,7 +3173,7 @@ TESQueuedHandles* ConstructTESModelDB_TESQueuedHandles(TESQueuedHandles* handles
 namespace ns_BSAutoQueuedResourceCollection_dtor_AnimationSystemUtils {
 // src: RTTI vtable ??_7?$BSAutoQueuedResourceCollection@VTESModelAndAnimationHandles@AnimationSystemUtils@@@@6B@
 namespace AnimationSystemUtils { class TESModelAndAnimationHandles {}; }
-template<class T> class BSAutoQueuedResourceCollection { public: virtual void f() {} };
+template<class T> class BSAutoQueuedResourceCollection { public: virtual void f();};
 typedef BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> Type;
 extern void QueuedFile_QueueMe(void*);
 void BSAutoQueuedResourceCollection_dtor_AnimationSystemUtils(Type* self)
@@ -3522,8 +3532,7 @@ uint32_t LargestAreaFunctor::operator()(const EffectItem* apItem)
 {
     int32_t largest = area;
     int32_t current = EffectItem_GetArea(apItem);
-    if (current > largest)
-        largest = current;
+    largest = BSMAX(current, largest);
     area = largest;
     return 1;
 }
@@ -3546,8 +3555,7 @@ uint32_t LongestDurationFunctor::operator()(const EffectItem* apItem)
 {
     int32_t largest = duration;
     int32_t current = EffectItem_GetDuration(apItem);
-    if (current > largest)
-        largest = current;
+    largest = BSMAX(current, largest);
     duration = largest;
     return 1;
 }
@@ -3570,7 +3578,7 @@ int MagicItemFindFunctor_operator_call(S* self)
 namespace ns_BSAutoQueuedResourceCollection_scalar_deleting_dtor_AnimationSystemUtils {
 // src: RTTI vtable ??_7?$BSAutoQueuedResourceCollection@VTESModelAndAnimationHandles@AnimationSystemUtils@@@@6B@
 namespace AnimationSystemUtils { class TESModelAndAnimationHandles {}; }
-template<class T> class BSAutoQueuedResourceCollection { public: virtual void f() {} };
+template<class T> class BSAutoQueuedResourceCollection { public: virtual void f();};
 typedef BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> Type;
 extern void QueuedFile_QueueMe(void*);
 void* BSAutoQueuedResourceCollection_scalar_deleting_dtor_AnimationSystemUtils(Type* self, uint32_t flags)
@@ -4255,23 +4263,7 @@ int LargestAreaFunctor_QArea(const ValueHolder* object)
 }
 
 // @f4 0x14007b4d0  bscore/BSTSmallArray.inl:68
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls {
-public:
-    uint32_t f00;           // +0x00 flag word (0x80000000 = embedded form)
-    uint32_t unk04;         // +0x04 (Q4 debt)
-    void* f08;              // +0x08 embedded base or pointer
-
-    void* BSTSmallArrayHeapAllocator_48_QBuffer();
-};
-
-void* Cls::BSTSmallArrayHeapAllocator_48_QBuffer()
-{
-    if (f00 & 0x80000000u) {
-        return &f08;
-    }
-    return f08;
-}
+template void* BSTSmallArrayHeapAllocator<48>::QBuffer();
 
 // @f4 0x14007b4f0  shared/magic/EffectSetting.h:395
 namespace ns_EffectSetting_QCastingArt {

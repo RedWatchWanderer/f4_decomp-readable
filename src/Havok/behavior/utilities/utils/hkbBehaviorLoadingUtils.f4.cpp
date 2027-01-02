@@ -338,7 +338,7 @@ public:
 
 class hkaAnimationBinding : public hkReferencedObject {
 public:
-  char m_pad[0x08];
+  char m_originalSkeletonName[0x08];
   hkaAnimation *m_animation;
 };
 

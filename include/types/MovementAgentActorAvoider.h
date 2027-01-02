@@ -20,6 +20,7 @@ class BSFixedString;
 class MovementAgentActorAvoider : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent, public IMovementQueryActorAvoidance
 {
 public:
+    MovementAgentActorAvoider();
     // src: PC_PDB_2019
     enum STATE
     {

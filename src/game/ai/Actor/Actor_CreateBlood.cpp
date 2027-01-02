@@ -934,11 +934,11 @@ public:
 
     virtual void reset()
     {
-        m_hits.clear();
         m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+        m_hits.clear();
     }
     virtual void addHit(const hknpCollisionResult& hit);
-    virtual bool hasHit() const { return m_hits.getSize() > 0; }
+    virtual bool hasHit() const { return m_hits.getSize() ? true : false; }
     virtual int getNumHits() const { return m_hits.getSize(); }
     virtual const hknpCollisionResult* getHits() const { return m_hits.begin(); }
 

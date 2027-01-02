@@ -31,6 +31,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTSmartPointer.h"
 
 namespace GameScript { class SingleActorArgument; }
 namespace GameScript { class SingleObjectRefrHandleArgument; }
@@ -4557,37 +4558,12 @@ void BSTThreadScrapFunction_dtor_bool_BSScript(std::function<void()>* callback)
 }   // namespace ns_BSTThreadScrapFunction_dtor_bool_BSScript
 
 // @f4 0x14130f470  VC/functional:515
-namespace ns_std_Func_class_dtor_BSTSmartPointer_Object {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSTSmartPointer_Object(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+template<class T0, template<class> class T1> class BSTSmartPointer;
+namespace BSScript {
+    class Object;
 }
-}   // namespace ns_std_Func_class_dtor_BSTSmartPointer_Object
+template<class T0> struct BSTSmartPointerIntrusiveRefCount;
+template std::_Func_class<bool,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x14130f570  VC/functional:239
 namespace ns_std_Func_impl_dtor_SingleActorArgument {
@@ -7981,19 +7957,12 @@ void* std_Func_impl_Get_TopicInfoEventArguments(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_TopicInfoEventArguments
 
 // @f4 0x141311510  VC/functional:515
-class std___Func_class {
-public:
-    bool std_Func_class_Local_BSTSmartPointer_Object();
-
-    void* unk00;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std___Func_class::std_Func_class_Local_BSTSmartPointer_Object()
-{
-    return _Impl == this;
+template<class T0, template<class> class T1> class BSTSmartPointer;
+namespace BSScript {
+    class Object;
 }
+template<class T0> struct BSTSmartPointerIntrusiveRefCount;
+template bool std::_Func_class<bool,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x141311520  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_099db766 {
@@ -8822,37 +8791,12 @@ void* std_Func_impl_Target_type_TopicInfoEventArguments()
 }
 
 // @f4 0x141311e90  VC/functional:515
-namespace ns_std_Func_class_Tidy_BSTSmartPointer_Object {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSTSmartPointer_Object(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
+template<class T0, template<class> class T1> class BSTSmartPointer;
+namespace BSScript {
+    class Object;
 }
-}   // namespace ns_std_Func_class_Tidy_BSTSmartPointer_Object
+template<class T0> struct BSTSmartPointerIntrusiveRefCount;
+template void std::_Func_class<bool,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x141311ec0  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_099db766 {

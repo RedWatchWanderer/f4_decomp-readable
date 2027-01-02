@@ -21,6 +21,7 @@ struct MovementHandlerUpdateDataLargeDelta;
 class MovementHandlerArbiter : public MovementArbiter
 {
 public:
+    MovementHandlerArbiter();
     virtual ~MovementHandlerArbiter();
     static const BSFixedString &QClassArbiterType();
     virtual void Init(BSPathingStreamRead &);

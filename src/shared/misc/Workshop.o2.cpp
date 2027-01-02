@@ -1,6 +1,9 @@
 // Functions of shared/misc/Workshop in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -82,6 +85,8 @@
 #include "BSTSet.h"
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140235c90  bscore/BSTScatterTable.h:851
 namespace PowerUtils { struct GridConnection; }
@@ -137,7 +142,6 @@ struct FilterInput
 	unsigned int m_filterData_m_collisionFilterInfo;
 	unsigned __int64 m_filterData_m_userData;
 };
-
 
 FilterInput* hknpCollisionFilter_FilterInput_ctor(FilterInput* apThis)
 {
@@ -226,7 +230,6 @@ struct hknpCollisionResult
     }
 };
 
-
 struct ForwardCastCollector
 {
     void* vftable;                              // 0x00
@@ -293,7 +296,6 @@ namespace ns_Workshop_GroundInfo_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-
 // BSTArray<TESObjectREFR*, BSTArrayHeapAllocator>
 struct RefArray {
     RefArray()
@@ -305,7 +307,6 @@ struct RefArray {
     BSTArrayHeapAllocator allocator;  // 00
     BSTArrayBase base;                // 10
 };
-
 
 struct hknpBodyId {
     hknpBodyId() : m_serialAndIndex(0x7fffffff) {}
@@ -1036,8 +1037,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-
-
 // A box in 16-bit integer coordinates.  src: modding community (Havok headers)
 struct hkAabb16 {
     // Copies the box as one 16-byte block.  src: reasoned
@@ -1654,8 +1653,6 @@ public:
     T* pPtr;
 };
 
-
-
 template <class T, class A, unsigned int N>
 class BSTObjectArena;
 
@@ -1902,9 +1899,6 @@ HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)
     hkMemoryRouter::getInstance().stack().fastBlockFree(p, (n * (int)sizeof(T) + 127) & ~127);
 }
 
-
-
-
 template <class T> struct hkIsPodType { typedef hkTypeIsClass type; };
 template <> struct hkIsPodType<char> { typedef hkTypeIsPod type; };
 template <> struct hkIsPodType<unsigned char> { typedef hkTypeIsPod type; };
@@ -1921,11 +1915,6 @@ struct hkIsPodType<hkHandle<TYPE, INVALID_VALUE, DISCRIMINANT> > { typedef hkTyp
 
 // src: modding community (Havok headers)
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
-
-
-
-
-
 
 // The physics world.  src: modding community (Buffout 4 PDB); the signal's name and offset src: reasoned
 class hknpWorld : public hkReferencedObject {
@@ -2134,7 +2123,6 @@ protected:
     m_hasHit = false;
   }
 };
-
 
 class hknpAnyHitCollector : public hknpClosestHitCollector {
 public:
@@ -3201,7 +3189,6 @@ struct Workshop_BuildableAreaEventSinkPtrArray : BSTArrayHeapAllocator, BSTArray
     }
 };
 
-
 // BSTEventSource<Workshop::BuildableAreaEvent>
 struct BSTEventSource_Workshop_BuildableAreaEvent {
     BSSpinLock mLock;
@@ -3255,7 +3242,6 @@ struct Workshop_ItemDestroyedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArray
         BSTArrayHeapAllocator_dtor();
     }
 };
-
 
 // BSTEventSource<Workshop::ItemDestroyedEvent>
 struct BSTEventSource_Workshop_ItemDestroyedEvent {
@@ -3311,7 +3297,6 @@ struct Workshop_ItemGrabbedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBa
     }
 };
 
-
 // BSTEventSource<Workshop::ItemGrabbedEvent>
 struct BSTEventSource_Workshop_ItemGrabbedEvent {
     BSSpinLock mLock;
@@ -3365,7 +3350,6 @@ struct Workshop_ItemMovedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase
         BSTArrayHeapAllocator_dtor();
     }
 };
-
 
 // BSTEventSource<Workshop::ItemMovedEvent>
 struct BSTEventSource_Workshop_ItemMovedEvent {
@@ -3421,7 +3405,6 @@ struct Workshop_ItemPlacedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
     }
 };
 
-
 // BSTEventSource<Workshop::ItemPlacedEvent>
 struct BSTEventSource_Workshop_ItemPlacedEvent {
     BSSpinLock mLock;
@@ -3475,7 +3458,6 @@ struct Workshop_ItemRepairedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayB
         BSTArrayHeapAllocator_dtor();
     }
 };
-
 
 // BSTEventSource<Workshop::ItemRepairedEvent>
 struct BSTEventSource_Workshop_ItemRepairedEvent {
@@ -3531,7 +3513,6 @@ struct Workshop_ItemScrappedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayB
     }
 };
 
-
 // BSTEventSource<Workshop::ItemScrappedEvent>
 struct BSTEventSource_Workshop_ItemScrappedEvent {
     BSSpinLock mLock;
@@ -3585,7 +3566,6 @@ struct PickRefUpdateEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
         BSTArrayHeapAllocator_dtor();
     }
 };
-
 
 // BSTEventSource<PickRefUpdateEvent>
 struct BSTEventSource_PickRefUpdateEvent {
@@ -3641,7 +3621,6 @@ struct Workshop_PlacementStatusEventSinkPtrArray : BSTArrayHeapAllocator, BSTArr
     }
 };
 
-
 // BSTEventSource<Workshop::PlacementStatusEvent>
 struct BSTEventSource_Workshop_PlacementStatusEvent {
     BSSpinLock mLock;
@@ -3695,7 +3674,6 @@ struct Workshop_PowerOffEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase 
         BSTArrayHeapAllocator_dtor();
     }
 };
-
 
 // BSTEventSource<Workshop::PowerOffEvent>
 struct BSTEventSource_Workshop_PowerOffEvent {
@@ -3751,7 +3729,6 @@ struct Workshop_PowerOnEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-
 // BSTEventSource<Workshop::PowerOnEvent>
 struct BSTEventSource_Workshop_PowerOnEvent {
     BSSpinLock mLock;
@@ -3805,7 +3782,6 @@ struct Workshop_WorkshopModeEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayB
         BSTArrayHeapAllocator_dtor();
     }
 };
-
 
 // BSTEventSource<Workshop::WorkshopModeEvent>
 struct BSTEventSource_Workshop_WorkshopModeEvent {
@@ -4005,97 +3981,30 @@ void BSTSmallArray_unsigned_int_4::BSTSmallArray_unsigned_int_4_dtor()
 }   // namespace ns_BSTSmallArray_unsigned_int_4_dtor
 
 // @f4 0x140239d30  VC/functional:515
-namespace ns_std_Func_class_dtor_GridAdjacencyMapNode {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_GridAdjacencyMapNode(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-}   // namespace ns_std_Func_class_dtor_GridAdjacencyMapNode
+namespace PowerUtils {
+    struct GridAdjacencyMapNode;
+}
+template std::_Func_class<enum BSContainer::ForEachResult,PowerUtils::GridAdjacencyMapNode &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x140239d60  VC/functional:515
-namespace ns_std_Func_class_dtor_GridConnection {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_GridConnection(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSContainer {
+    enum ForEachResult : int;
 }
-}   // namespace ns_std_Func_class_dtor_GridConnection
+namespace PowerUtils {
+    struct GridConnection;
+}
+template std::_Func_class<enum BSContainer::ForEachResult,PowerUtils::GridConnection const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x140239e50  VC/functional:637
-struct ObjectStub
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
+namespace ns_std_function_dtor_GridAdjacencyMapNode {
+namespace BSContainer { enum ForEachResult {}; }
+namespace PowerUtils { class GridAdjacencyMapNode; }
+}   // namespace ns_std_function_dtor_GridAdjacencyMapNode
+template std::function<ns_std_function_dtor_GridAdjacencyMapNode::BSContainer::ForEachResult(ns_std_function_dtor_GridAdjacencyMapNode::PowerUtils::GridAdjacencyMapNode&)>::~function();
 
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_GridAdjacencyMapNode();
-};
-
-void ObjectStub::std_function_dtor_GridAdjacencyMapNode()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
 
 // @f4 0x140239ea0  VC/functional:637
 namespace ns_std_function_dtor_GridConnection {
@@ -4119,8 +4028,6 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 inline hkMemoryAllocator& hkContainerHeapAllocator_get() { return hkContainerHeapAllocator_s_alloc; }
-
-
 
 struct hknpShapeInstance
 {
@@ -4165,7 +4072,6 @@ hkArray<hknpShapeInstance, hkContainerHeapAllocator>::~hkArray()
 namespace ns_hkArray_hkAabb_hkContainerHeapAllocator_dtor {
 // Empties an hkArray of 32-byte elements and gives its buffer back to the container allocator, unless the array
 // does not own its buffer.
-
 
 // src: CommonLibF4 (RE/Havok/hkMemoryAllocator.h); a private stand-in until include/ has the type.
 class hkMemoryAllocator
@@ -5191,34 +5097,37 @@ struct hknpClosestConnectPointCollector
     ~hknpClosestConnectPointCollector();
     void* m0; // +0x0
     uint8_t pad8[0x418];
-    unsigned char CandidatesA; // +0x420
+    unsigned char m420; // +0x420
     uint8_t pad421[0x1f];
-    unsigned char ClosestConnectPoint; // +0x440
+    unsigned char m440; // +0x440
     uint8_t pad441[0x6f];
-    unsigned char SmallestZRotationConnectPoint; // +0x4b0
+    unsigned char m4b0; // +0x4b0
     uint8_t pad4b1[0xaf];
-    BSConnectPoint_Parent* spParentConnectPoint; // +0x560
+    BSConnectPoint_Parent* m560; // +0x560
 };
 
 struct Object2
 {
-    void* pBuffer; // +0x0
+    void* m0; // +0x0
     uint8_t pad8[0x8];
-    int iSize; // +0x10
+    int m10; // +0x10
 };
 
 struct BSConnectPoint_Parent
 {
     int uiRefCount; // +0x0
     uint8_t pad4[0x4];
-    unsigned char ParentName; // +0x8
+    unsigned char m8; // +0x8
     uint8_t pad9[0x7];
     void* Name; // +0x10
 };
 
-
+extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char Workshop_hknpClosestConnectPointCollector_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
 void* Workshop_MatchingConnectPoint_dtor(void*);
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(Object2*);
 void* BSTArrayHeapAllocator_dtor(Object2*);
@@ -5229,32 +5138,36 @@ void hknpUniqueBodyIdHitCollector_dtor(hknpClosestConnectPointCollector*);
 hknpClosestConnectPointCollector::~hknpClosestConnectPointCollector()
 {
     this->m0 = Workshop_hknpClosestConnectPointCollector_vftable;
-    Object2* sub = (Object2*)&this->CandidatesA;
-    if (sub->pBuffer != 0)
+    Object2* sub = (Object2*)&this->m420;
+    if (sub->m0 != 0)
     {
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->iSize = 0;
+        sub->m10 = 0;
     }
-    void* value8 = this->spParentConnectPoint;
-    if (this->spParentConnectPoint != 0)
+    void* value8 = this->m560;
+    if (this->m560 != 0)
     {
-        BSConnectPoint_Parent* value3 = this->spParentConnectPoint;
-        if (_InterlockedDecrement((long*)&this->spParentConnectPoint->uiRefCount) == 0)
+        BSConnectPoint_Parent* value3 = this->m560;
+        if (_InterlockedDecrement((long*)&this->m560->uiRefCount) == 0)
         {
             BSFixedString_dtor(&value3->Name);
-            BSFixedString_dtor(&value3->ParentName);
-            MemoryManager::Instance().Deallocate(value3, false);
+            BSFixedString_dtor(&value3->m8);
+            if (MemoryManager_Instance_uiinitFence != 2)
+            {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
         }
         value8 = value3;
     }
-    Workshop_MatchingConnectPoint_dtor(&this->SmallestZRotationConnectPoint);
-    Workshop_MatchingConnectPoint_dtor(&this->ClosestConnectPoint);
-    if (sub->pBuffer != 0)
+    Workshop_MatchingConnectPoint_dtor(&this->m4b0);
+    Workshop_MatchingConnectPoint_dtor(&this->m440);
+    if (sub->m0 != 0)
     {
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->iSize = 0;
+        sub->m10 = 0;
     }
-    BSTArrayBase_dtor(&sub->iSize);
+    BSTArrayBase_dtor(&sub->m10);
     BSTArrayHeapAllocator_dtor(sub);
     hknpUniqueBodyIdHitCollector_dtor(this);
 }
@@ -5351,13 +5264,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hknpDynamicCompoundShape_operator_new(hk_size_t nbytes)
@@ -5379,13 +5286,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void Workshop_CheckBuildRadiusCollector_operator_delete(void* p)
@@ -5410,13 +5311,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void Workshop_ForwardCastCollector_operator_delete(void* p)
@@ -5441,13 +5336,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void Workshop_GroundIntersectCollector_operator_delete(void* p)
@@ -5472,13 +5361,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hknpAnyHitCollector_operator_delete(void* p)
@@ -5530,7 +5413,6 @@ void Cls::hknpCapsuleShape_operator_delete(uint64_t nbytes)
 // @f4 0x14023b210  shared/misc/Workshop.cpp:6822
 namespace ns_Workshop_hknpCheckShelterHitsCollector_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
 
 // Per-thread memory router; its heap allocator sits at 0x58.
 struct hkMemoryRouter
@@ -5621,13 +5503,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hknpFlippedShapeCastQueryCollector_operator_delete(void* p)
@@ -5652,13 +5528,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hknpShapeInstance_operator_delete(void* p)
@@ -5683,13 +5553,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hknpUniqueBodyIdHitCollector_operator_delete(void* p)
@@ -5714,13 +5578,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void Workshop_hknpWorkshopCastCollector_operator_delete(void* p)
@@ -5745,13 +5603,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void Workshop_hknpWorkshopIntersectCollector_operator_delete(void* p)
@@ -5765,9 +5617,8 @@ void Workshop_hknpWorkshopIntersectCollector_operator_delete(void* p)
 
 // @f4 0x14023b410  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_Workshop {
-struct NamedData
+struct NamedData : public BSIntrusiveRefCounted
 {
-    long uiRefCount;
     int pad;
     BSFixedString_dtor_ ParentName;
     BSFixedString_dtor_ Name;
@@ -5791,12 +5642,10 @@ BSTSmartPointer_BSConnectPoint_Parent* BSTSmartPointer_BSConnectPoint_Parent::BS
     NamedData* ptmp = pPtr;
     if (newObj != ptmp)
     {
-        if (newObj)
-            _InterlockedIncrement(&newObj->uiRefCount);
-        pPtr = newObj;
+        pPtr = BSTSmartPointerIntrusiveRefCount<NamedData>::Acquire(newObj);
         if (ptmp)
         {
-            if (_InterlockedDecrement(&ptmp->uiRefCount) == 0)
+            if (ptmp->DecRef() == 0)
                 delete ptmp;
         }
     }
@@ -6384,7 +6233,6 @@ struct PickRefUpdateEvent
     unsigned char ConnectionTypeChange; // +0x6
 };
 
-
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int Workshop_CurrentPowerConnectionType;
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(BSPointerHandle_TESObjectREFR*, void*);
@@ -6432,7 +6280,6 @@ void Workshop_FindWorkshopEditItem_operator_call(void* apThis, BSPointerHandle_T
 namespace ns_SplineUtils_GatherDirectlyConnectedSplines_operator_call {
 // addr: 0x14023cac0
 // src: reasoned from disassembly; PC_PDB_2019 0x14023cac0 (SplineUtils::GatherDirectlyConnectedSplines call operator)
-
 
 struct BSHandleRefObject {
     virtual void V00();
@@ -6619,7 +6466,6 @@ public:
     }
 };
 
-
 // src: RTTI and modding community
 template <class Event>
 class BSTEventSource {
@@ -6642,9 +6488,6 @@ struct Event;
 namespace ActorValueEvents {
 struct ActorValueChangedEvent;
 }
-
-
-
 
 class TESBoundObject;
 class BGSInventoryList;
@@ -6695,7 +6538,6 @@ public:
 private:
     T* m_pObject;
 };
-
 
 template <unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
@@ -7185,12 +7027,15 @@ struct Parent
 {
     int uiRefCount; // +0x0
     uint8_t pad4[0x4];
-    unsigned char ParentName; // +0x8
+    unsigned char m8; // +0x8
     uint8_t pad9[0x7];
     void* Name; // +0x10
 };
 
-
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
 BSTSmartPointer_BSConnectPoint_Parent* BSTSmartPointer_scalar_deleting_dtor_BSConnectPoint(BSTSmartPointer_BSConnectPoint_Parent* apArg1, int apArg2)
@@ -7202,14 +7047,22 @@ BSTSmartPointer_BSConnectPoint_Parent* BSTSmartPointer_scalar_deleting_dtor_BSCo
         if (_InterlockedDecrement((long*)&apArg1->pPtr->uiRefCount) == 0)
         {
             BSFixedString_dtor(&value->Name);
-            BSFixedString_dtor(&value->ParentName);
-            MemoryManager::Instance().Deallocate(value, false);
+            BSFixedString_dtor(&value->m8);
+            if (MemoryManager_Instance_uiinitFence != 2)
+            {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
         }
         value6 = value;
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -7746,8 +7599,11 @@ struct NiRefObject
     int m_uiRefCount; // +0x8
 };
 
-
+extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IMessageBoxCallback_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 
 void* Workshop_RequestStoreCallback_scalar_deleting_dtor(RequestStoreCallback* apArg1, int apArg2)
 {
@@ -7763,7 +7619,11 @@ void* Workshop_RequestStoreCallback_scalar_deleting_dtor(RequestStoreCallback* a
     apArg1->m0 = IMessageBoxCallback_vftable;
     if ((apArg2 & 1) != 0)
     {
-        operator delete(apArg1);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -7913,7 +7773,6 @@ namespace ns_Workshop_hknpClosestConnectPointCollector_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-
 struct hkMemoryRouter {
     uint8_t pad00[0x58];
     hkMemoryAllocator* m_heap;
@@ -7943,7 +7802,6 @@ void* Workshop_hknpClosestConnectPointCollector_scalar_deleting_dtor(Workshop::h
 namespace ns_hknpConvexPolytopeShape_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
 
 struct hkMemoryRouter {
     uint8_t pad00[0x58];
@@ -8178,43 +8036,6 @@ hknpWorkshopCastCollector* Workshop_hknpWorkshopCastCollector_scalar_deleting_dt
 }
 }   // namespace ns_Workshop_hknpWorkshopCastCollector_scalar_deleting_dtor
 
-// @f4 0x14023e610  bscore/BSTArray.inl:584
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Add {
-// The block of a BSTSmallArray: N bytes stored inline while the top bit of capacity is set.  src: RTTI
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
-
-    uint32_t capacity;  // 00
-    uint32_t pad04;
-    union {
-        void* heap;     // 08
-        char local[N];
-    };
-};
-
-// A BSTSmallArray of 4-byte items.
-struct SmallArray {
-    BSTSmallArrayHeapAllocator<16> allocator;  // 00
-    BSTArrayBase base;                        // 18
-
-    uint32_t BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Add(const uint32_t& item);
-};
-
-// BSTSmallArray<T>::push_back: append a copy of `item`; returns its index, or -1 when the array could not grow.
-uint32_t SmallArray::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Add(const uint32_t& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > functor(&allocator);
-    uint32_t iindex = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
-    if (iindex != 0xffffffff)
-    {
-        new (static_cast<uint32_t*>(allocator.GetData()) + iindex) uint32_t(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Add
-
 // @f4 0x14023e690  bscore/BSTArray.inl:602
 namespace Workshop { struct DeletedItemInfo; }
 template unsigned int BSTArray<Workshop::DeletedItemInfo*, BSTArrayHeapAllocator>::Add(Workshop::DeletedItemInfo*&&);
@@ -8356,9 +8177,6 @@ template unsigned int BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHan
 // @f4 0x14023ef20  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager {
 
-
-
-
 template <class Interface>
 class BSPointerHandleSmartPointer;
 
@@ -8461,7 +8279,6 @@ struct Arg2
 	unsigned int iFormID;
 };
 
-
 void PowerUtils_PowerGrid_AddEdgeToNode(unsigned __int64, unsigned int, unsigned int, unsigned int);
 
 void PowerUtils_PowerGrid_AddEdge_TESObjectREFR(unsigned __int64 auiArg0, TESObjectREFR* apNode0, Arg2* apNode1, Arg3* apConnection)
@@ -8484,33 +8301,6 @@ void PowerUtils_PowerGrid_AddEdge_TESObjectREFR(unsigned __int64 auiArg0, TESObj
 	}
 }
 }   // namespace ns_PowerUtils_PowerGrid_AddEdge_TESObjectREFR
-
-// @f4 0x14023f450  bscore/BSTArray.inl:731
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_AddUninitialized {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x10>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x10> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 4);
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_AddUninitialized
 
 // @f4 0x14023f490  bscore/BSTArray.inl:731
 namespace Workshop { struct DeletedItemInfo; }
@@ -8787,7 +8577,6 @@ namespace PowerUtils {
     };
 }
 
-
 struct NiRefObject {
     virtual void ReleaseRef() {}
     virtual void DeleteThis() {}
@@ -8885,43 +8674,6 @@ bool PowerUtils::TraverseConnectionsOptions::CheckConnection(unsigned int aRoot,
     return result;
 }
 }   // namespace ns_PowerUtils_TraverseConnectionsOptions_CheckConnection
-
-// @f4 0x1402404b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Clear {
-// BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
-// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
-
-// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
-struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? &local : heap; }
-    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
-
-    uint32_t flags;  // 00
-    uint32_t unk04;  // 04
-    union {
-        void*    heap;   // 08
-        uint64_t local;  // 08, the start of the inline buffer
-    };
-    uint64_t buffer10;  // 10
-};
-
-struct BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16 {
-    void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Clear(bool a_freeMemory);
-
-    SmallArrayAllocator ExtendedBuffer;  // 00
-    BSTArrayBase              base;       // 18
-};
-
-void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Clear(bool abFreeMemory)
-{
-    if (ExtendedBuffer.Data()) {
-        if (abFreeMemory) {
-            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
-        }
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Clear
 
 // @f4 0x1402404f0  bscore/BSTArray.inl:1188
 namespace Workshop { struct MatchingConnectPoint; }
@@ -11444,8 +11196,6 @@ public:
     // src: PC_PDB_2019
     bool SetSize(uint32_t newSize);
 };
-
-
 
 namespace PowerUtils
 {

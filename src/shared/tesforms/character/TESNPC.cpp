@@ -116,6 +116,7 @@
 #include "TESObjectREFR.h"
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class MenuOpenCloseEvent;
@@ -11268,7 +11269,7 @@ BSVisit::BSVisitControl TESNPC_lambda_20415c28_operator_call(const SegmentVisito
                         if (isBodyPartRoot)
                             CheckUpSceneGraph_lambda_9a560339(pNode->m_pkParent, finder);
                         if (isegment >= 0)
-                            psourceData->uiSegToZeroMap = isegment > 0 ? isegment : 0;
+                            psourceData->uiSegToZeroMap = BSMAX(isegment, 0);
                     }
                 }
             }

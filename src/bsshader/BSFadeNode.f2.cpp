@@ -13,6 +13,7 @@
 #include "types/NiCamera.h"
 #include "types/NiUpdateData.h"
 #include "enums/ENUM_LOD_MULT.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1427d0ba0  bsshader/BSFadeNode.cpp:584
 namespace ns_BSFadeNode_OnVisible_NiCullingProcess {
@@ -285,8 +286,7 @@ void BSFadeNode::OnVisible(const NiCamera &aCamera, bool abLockLightAdd) {
         float step = BSShaderManager_St_fTimerValues_1 / BSFadeNode_fFadeInTime;
         float next =
             fCurrentDecalFade + (step < BSFadeNode_maxFadeIncrement ? step : BSFadeNode_maxFadeIncrement);
-        if (next > 1.0f)
-          next = 1.0f;
+        next = BSMIN(1.0f, next);
         fCurrentDecalFade = next;
       }
     }
@@ -308,8 +308,7 @@ void BSFadeNode::OnVisible(const NiCamera &aCamera, bool abLockLightAdd) {
         float step = BSShaderManager_St_fTimerValues_1 / BSFadeNode_fFadeInTime;
         float next =
             fCurrentFade + (step < BSFadeNode_maxFadeIncrement ? step : BSFadeNode_maxFadeIncrement);
-        if (next > 1.0f)
-          next = 1.0f;
+        next = BSMIN(1.0f, next);
         fCurrentFade = next;
         if (fCurrentFade >= 1.0f)
           m_uFlags |= 1ull << 37;
@@ -399,7 +398,7 @@ bool BSFadeNode::UpdateFadeAmount(float afMaxAlpha, const FadeUpdateData &arData
         fCurrentFade = afMaxAlpha - 2.0f;
       } else if (afMaxAlpha < fPreviousMaxA) {
         float next = fPreviousMaxA - fstep;
-        fCurrentFade = next > afMaxAlpha ? next : afMaxAlpha;
+        fCurrentFade = BSMAX(next, afMaxAlpha);
       } else {
         float next = fPreviousMaxA + fstep;
         fCurrentFade = next < afMaxAlpha ? next : afMaxAlpha;
@@ -412,8 +411,7 @@ bool BSFadeNode::UpdateFadeAmount(float afMaxAlpha, const FadeUpdateData &arData
                     (fCurrentFade > 0.0f && fCurrentFade < 1.0f &&
                      ffadeperc > BSFadeNode_fFadeOutAlphaThreshold))) {
     float next = fCurrentFade + fadeStep(BSFadeNode_fFadeInTime);
-    if (next > 1.0f)
-      next = 1.0f;
+    next = BSMIN(1.0f, next);
     fCurrentFade = next;
     if (fCurrentFade >= 1.0f)
       m_uFlags |= visible;
@@ -421,8 +419,7 @@ bool BSFadeNode::UpdateFadeAmount(float afMaxAlpha, const FadeUpdateData &arData
              (fCurrentFade > 0.0f && fCurrentFade < 1.0f &&
               (flag(38) || ffadeperc < BSFadeNode_fFadeInAlphaThreshold))) {
     float next = fCurrentFade - fadeStep(BSFadeNode_fFadeOutTime);
-    if (next < 0.0f)
-      next = 0.0f;
+    next = BSMAX(0.0f, next);
     fCurrentFade = next;
     if (fCurrentFade <= 0.0f)
       m_uFlags &= ~visible;
@@ -491,8 +488,7 @@ void BSFadeNode::DetermineMeshLODLevel(float afDist)
         if (meshLODFadingLevel > 2) {
             meshLODFadingLevel = 3;
             float meshLODFadeAmount = this->meshLODFadeAmount + BSShaderManager_St_fTimerValues_1 / BSFadeNode_fMeshLODFadeTime;
-            if (meshLODFadeAmount > 1.0f)
-                meshLODFadeAmount = 1.0f;
+            meshLODFadeAmount = BSMIN(1.0f, meshLODFadeAmount);
             this->meshLODFadeAmount = meshLODFadeAmount;
             if (this->meshLODFadeAmount == 1.0f) {
                 flags.set(0x80000000ULL);
@@ -502,8 +498,7 @@ void BSFadeNode::DetermineMeshLODLevel(float afDist)
         } else if (meshLODFadingLevel < 2) {
             meshLODFadingLevel = 1;
             float meshLODFadeAmount = this->meshLODFadeAmount - BSShaderManager_St_fTimerValues_1 / BSFadeNode_fMeshLODFadeTime;
-            if (meshLODFadeAmount < 0.0f)
-                meshLODFadeAmount = 0.0f;
+            meshLODFadeAmount = BSMAX(0.0f, meshLODFadeAmount);
             this->meshLODFadeAmount = meshLODFadeAmount;
             if (this->meshLODFadeAmount == 0.0f) {
                 flags.set(0x80000000ULL);
@@ -681,7 +676,7 @@ bool BSFadeNode::ShouldUpdate(NiCamera* apCamera, float afDistMult)
         }
         const NiPoint3 kDiff = m_kWorld_m_Translate - apCamera->m_kWorld_m_Translate;
         const float fRawDistance = SquareRoot(kDiff.x * kDiff.x + kDiff.y * kDiff.y + kDiff.z * kDiff.z) * afDistMult;
-        const float fDistance = fRawDistance > 0.0f ? fRawDistance : 0.0f;
+        const float fDistance = BSMAX(fRawDistance, 0.0f);
         if (BSFadeNode_fDistanceMultiplier * fFarDistSqr >= fDistance * fLODAdjust)
             return true;
         return false;

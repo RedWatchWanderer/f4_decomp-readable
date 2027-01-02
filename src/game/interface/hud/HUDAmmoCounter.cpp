@@ -44,6 +44,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class PlayerCrosshairModeEvent;
@@ -8681,7 +8682,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmoCountEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -8689,10 +8689,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmo
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmoCountEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerAmmoCountEvent
@@ -8743,7 +8740,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -8751,10 +8747,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCros
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerCrosshairModeEvent
@@ -8805,7 +8798,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerSetWeaponStateEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -8813,10 +8805,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerSetW
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerSetWeaponStateEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerSetWeaponStateEvent
@@ -8867,7 +8856,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerWeaponReloadEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -8875,10 +8863,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerWeap
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerWeaponReloadEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerWeaponReloadEvent
@@ -8927,7 +8912,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<PlayerAmmoCountEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -8935,10 +8919,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerAmmoCountEvent >::Process
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<PlayerAmmoCountEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ProcessEvent
@@ -8987,7 +8968,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -8995,10 +8975,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent >::Pro
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ProcessEvent
@@ -9047,7 +9024,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -9055,10 +9031,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent >::Pr
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ProcessEvent
@@ -9107,7 +9080,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -9115,10 +9087,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent >::Proc
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ProcessEvent

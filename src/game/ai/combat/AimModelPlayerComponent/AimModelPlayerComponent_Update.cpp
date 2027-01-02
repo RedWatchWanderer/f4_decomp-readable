@@ -198,10 +198,10 @@ struct hknpCollisionResult {
 class hknpCollisionQueryCollector : public hkBaseObject {
 public:
   hknpCollisionQueryCollector() : m_hints(0) {}
-  virtual void addHit(const hknpCollisionResult &);
+  virtual void reset() = 0;
+  virtual void addHit(const hknpCollisionResult &) = 0;
   unsigned m_hints;
   hkSimdFloat32 m_earlyOutThreshold;
-  virtual void reset() = 0;
 };
 class hknpAllHitsCollector : public hknpCollisionQueryCollector {
 public:
@@ -211,8 +211,8 @@ public:
   __forceinline hknpAllHitsCollector() { reset(); }
   ~hknpAllHitsCollector() { reset(); }
   void reset() {
-    m_hits.clear();
     m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+    m_hits.clear();
   }
 };
 

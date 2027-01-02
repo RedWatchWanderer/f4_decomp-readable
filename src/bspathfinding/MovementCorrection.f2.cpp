@@ -13,6 +13,7 @@
 #include <xmmintrin.h>
 #include "BSPathingLocation.h"
 #include "types/MovementCorrectionData.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x142537360  bspathfinding/MovementCorrection.cpp:205
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -129,19 +130,9 @@ bool MovementCorrection::ComputeCorrectionTargetPosVelAndIdle(const IMovementSta
     // Use the shorter angular correction on each axis.
     const float fPi = 3.14159265358979323846f;
     const float fMinusPi = -fPi;
-    const float fTwoPi = fPi - fMinusPi;
-    if (arOutCorrection.RotationCorrection.x > fPi)
-        arOutCorrection.RotationCorrection.x = fmodf(arOutCorrection.RotationCorrection.x - fMinusPi, fTwoPi) + fMinusPi;
-    else if (arOutCorrection.RotationCorrection.x < fMinusPi)
-        arOutCorrection.RotationCorrection.x = fmodf(arOutCorrection.RotationCorrection.x - fMinusPi, fTwoPi) + fPi;
-    if (arOutCorrection.RotationCorrection.y > fPi)
-        arOutCorrection.RotationCorrection.y = fmodf(arOutCorrection.RotationCorrection.y - fMinusPi, fTwoPi) + fMinusPi;
-    else if (arOutCorrection.RotationCorrection.y < fMinusPi)
-        arOutCorrection.RotationCorrection.y = fmodf(arOutCorrection.RotationCorrection.y - fMinusPi, fTwoPi) + fPi;
-    if (arOutCorrection.RotationCorrection.z > fPi)
-        arOutCorrection.RotationCorrection.z = fmodf(arOutCorrection.RotationCorrection.z - fMinusPi, fTwoPi) + fMinusPi;
-    else if (arOutCorrection.RotationCorrection.z < fMinusPi)
-        arOutCorrection.RotationCorrection.z = fmodf(arOutCorrection.RotationCorrection.z - fMinusPi, fTwoPi) + fPi;
+    BSWrap(arOutCorrection.RotationCorrection.x, fMinusPi, fPi);
+    BSWrap(arOutCorrection.RotationCorrection.y, fMinusPi, fPi);
+    BSWrap(arOutCorrection.RotationCorrection.z, fMinusPi, fPi);
 
     arOutCorrection.TargetLocation = Parameters[0];
     arOutCorrection.TranslationCorrection = Parameters[0] - Transform(currentCCXForm, Parameters[3]);
@@ -300,25 +291,9 @@ bool MovementCorrection_ComputeCorrectionFixedDelta(const MovementCorrection *sa
   arOutCorrection.RotationCorrection = sample->angles;
   const float upperAngle = 3.14159265358979323846f;
   const float lowerAngle = -upperAngle;
-  const float revolution = upperAngle - lowerAngle;
-  if (arOutCorrection.RotationCorrection.x > upperAngle)
-    arOutCorrection.RotationCorrection.x =
-        fmodf(arOutCorrection.RotationCorrection.x - lowerAngle, revolution) + lowerAngle;
-  else if (arOutCorrection.RotationCorrection.x < lowerAngle)
-    arOutCorrection.RotationCorrection.x =
-        fmodf(arOutCorrection.RotationCorrection.x - lowerAngle, revolution) + upperAngle;
-  if (arOutCorrection.RotationCorrection.y > upperAngle)
-    arOutCorrection.RotationCorrection.y =
-        fmodf(arOutCorrection.RotationCorrection.y - lowerAngle, revolution) + lowerAngle;
-  else if (arOutCorrection.RotationCorrection.y < lowerAngle)
-    arOutCorrection.RotationCorrection.y =
-        fmodf(arOutCorrection.RotationCorrection.y - lowerAngle, revolution) + upperAngle;
-  if (arOutCorrection.RotationCorrection.z > upperAngle)
-    arOutCorrection.RotationCorrection.z =
-        fmodf(arOutCorrection.RotationCorrection.z - lowerAngle, revolution) + lowerAngle;
-  else if (arOutCorrection.RotationCorrection.z < lowerAngle)
-    arOutCorrection.RotationCorrection.z =
-        fmodf(arOutCorrection.RotationCorrection.z - lowerAngle, revolution) + upperAngle;
+  BSWrap(arOutCorrection.RotationCorrection.x, lowerAngle, upperAngle);
+  BSWrap(arOutCorrection.RotationCorrection.y, lowerAngle, upperAngle);
+  BSWrap(arOutCorrection.RotationCorrection.z, lowerAngle, upperAngle);
 
   arOutCorrection.TargetRotation = (currentRot + sample->localAngles) + sample->angles;
   for (unsigned i = 0; i < 5; ++i)

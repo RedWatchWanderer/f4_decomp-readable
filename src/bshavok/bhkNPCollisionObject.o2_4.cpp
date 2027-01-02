@@ -10,6 +10,8 @@
 #include "layout/NiTFlags_unsigned_short_bhkNPCollisionObjectBase.h"
 #include "layout/bhkNPCollisionObject.h"
 #include "shared/NiBinaryStream.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141d7e8b0  bshavok/bhkNPCollisionObject.cpp:156
 uint64_t NiCollisionObject_CopyMembers();
@@ -141,11 +143,7 @@ struct FlagValue {
 };
 
 // Reference-counted object: vtable at 0, count at 8.
-struct RefObject {
-    virtual void First();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;  // 0x08
-};
+struct RefObject : public NiRefObject {};
 
 // First argument: owns a flags object at 0x10 and a reference at 0x20.
 struct FlagOwner {
@@ -153,7 +151,7 @@ struct FlagOwner {
     uint64_t reserved1;      // 0x08
     FlagValue* m_pkSceneObject;    // 0x10
     uint64_t reserved2;      // 0x18
-    RefObject* spSystem;       // 0x20
+    NiPointer<RefObject> spSystem;       // 0x20
 };
 
 // Second argument: has a 32-bit count at offset 8.
@@ -181,19 +179,7 @@ void bhkNPCollisionObject_LinkObject(FlagOwner* owner, Counted* counted) {
     }
     RefObject* newValue = NiStream_GetObjectFromLinkID(counted);
 
-    RefObject* oldValue = owner->spSystem;
-    if (oldValue != newValue) {
-        if (newValue) {
-            _InterlockedIncrement(&newValue->m_uiRefCount);
-        }
-        owner->spSystem = newValue;
-        if (oldValue) {
-            long remaining = _InterlockedDecrement(&oldValue->m_uiRefCount);
-            if (remaining == 0) {
-                oldValue->DeleteThis();
-            }
-        }
-    }
+    owner->spSystem = newValue;
 }
 
 // @f4 0x141d7ea60  bshavok/bhkNPCollisionObject.cpp:229

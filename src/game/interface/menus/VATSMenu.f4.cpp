@@ -2048,10 +2048,12 @@ public:
     ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
     NiPointer& operator=(T* apObject) {
         if (m_pObject != apObject) {
-            if (apObject) apObject->IncRefCount();
             T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
             m_pObject = apObject;
-            if (pOld) pOld->DecRefCount();
+            if (pOld)
+                pOld->DecRefCount();
         }
         return *this;
     }

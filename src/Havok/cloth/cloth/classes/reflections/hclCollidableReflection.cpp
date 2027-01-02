@@ -45,7 +45,7 @@ void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object, int flags);
 class hclCollidable
 {
 public:
-    virtual void unknown000() {}
+    virtual void unknown000();
     uint8_t unknown008[8];
     uint8_t unknown010[0x80];
 

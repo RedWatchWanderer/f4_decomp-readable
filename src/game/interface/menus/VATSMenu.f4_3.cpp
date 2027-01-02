@@ -34,7 +34,11 @@ namespace BSStringPool {
     class Entry;
 }
 
-class BSFixedStringCS : public BSFixedString {
+class BSFixedStringCS {
+public:
+    ~BSFixedStringCS();
+
+    BSStringPool::Entry* pData;
 };
 
 template <class T>

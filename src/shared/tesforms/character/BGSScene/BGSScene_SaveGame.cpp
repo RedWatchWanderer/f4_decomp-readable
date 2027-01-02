@@ -52,8 +52,8 @@ public:
       m_pObject->Release();
   }
   void Set(T *const &value) throw() {
-    T *old = m_pObject;
-    if (old != value) {
+    if (m_pObject != value) {
+      T* old = m_pObject;
       if (value)
         _InterlockedIncrement(&value->refCount);
       m_pObject = value;

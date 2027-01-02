@@ -25,6 +25,7 @@
 #include "shared/MovementMessage.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14249f730  bspathfinding/BSPathingSolution.cpp:1606
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -391,8 +392,7 @@ void BSPathingSolution::SmoothHeights(const BSPathingRequest *apRequest)
         fMinHeight += factorFloatHeight;
         NiPoint2 navMeshZRange;
         editLoc.GetNavMeshZRange(navMeshZRange);
-        if (navMeshZRange.x + factorFloatHeight > fMinHeight)
-            fMinHeight = navMeshZRange.x + factorFloatHeight;
+        fMinHeight = BSMAX(navMeshZRange.x + factorFloatHeight, fMinHeight);
         float fMaxHeight = navMeshZRange.y;
         if (fMaxHeight < FLT_MAX)
         {

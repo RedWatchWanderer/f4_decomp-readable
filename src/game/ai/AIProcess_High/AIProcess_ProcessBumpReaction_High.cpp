@@ -346,12 +346,13 @@ public:
     }
     void reset(T* apObject)
     {
-        T* pOld = pPtr;
-        if (pOld != apObject)
-        {
-            if (apObject) RefManager<T>::Acquire(apObject);
+        if (pPtr != apObject) {
+            T* pOld = pPtr;
+            if (apObject)
+                RefManager<T>::Acquire(apObject);
             pPtr = apObject;
-            if (pOld) RefManager<T>::Release(pOld);
+            if (pOld)
+                RefManager<T>::Release(pOld);
         }
     }
     void reset()
@@ -632,23 +633,22 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arspObject)
     {
-        unsigned int uiBits = arHandle.iBits;
-        if (!uiBits)
+        const unsigned int bits = arHandle.iBits;
+        if (bits)
         {
-            arspObject = (T*)0;
-            return false;
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
+            HandleEntry* pEntry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+            arspObject = static_cast<T*>(pEntry->pObj);
+            if (!(pEntry->uiFlags & 0x4000000) || (pEntry->uiFlags & 0x3e00000) != age || (static_cast<unsigned int>(arspObject->m_uiRefCount) >> 11) != index)
+            {
+                arHandle.iBits = 0;
+                arspObject = 0;
+            }
         }
-        unsigned int uiIdx = uiBits & 0x1fffff;
-        unsigned int uiAge = uiBits & 0x3e00000;
-        HandleEntry* pEntry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIdx];
-        BSHandleRefObject* pRaw = pEntry->pObj;
-        T* pObj = pRaw ? static_cast<T*>(pRaw) : 0;
-        arspObject = pObj;
-        unsigned int uiCur = pEntry->uiFlags;
-        if (!(uiCur & 0x4000000) || (uiCur & 0x3e00000) != uiAge || ((arspObject->m_uiRefCount >> 11) != uiIdx))
+        else
         {
-            arHandle.iBits = 0;
-            arspObject = (T*)0;
+            arspObject = 0;
         }
         return arspObject != 0;
     }

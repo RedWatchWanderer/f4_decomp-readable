@@ -253,14 +253,14 @@ struct NiPointer_TESObjectREFR {
       m_pObject->DecRefCount();
   }
   void Set(TESObjectREFR *value) throw() {
-    TESObjectREFR *old = m_pObject;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      m_pObject = value;
-      if (old)
-        old->DecRefCount();
-    }
+      if (m_pObject != value) {
+          TESObjectREFR *old = m_pObject;
+          if (value)
+              value->IncRefCount();
+          m_pObject = value;
+          if (old)
+              old->DecRefCount();
+      }
   }
 };
 

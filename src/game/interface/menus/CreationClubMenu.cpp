@@ -7586,438 +7586,118 @@ void BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_dtor(BSTArrayHeap
 }   // namespace ns_BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140b5acb0  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_CreationClubMenu {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_CreationClubMenu(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_CreationClubMenu
+template<class T0, class T1> class BSTArray;
+template<class T0, int N1, template<class> class T2> class BSStringT;
+template<class T0> class DynamicMemoryManagementPol;
+class BSTArrayHeapAllocator;
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSStringT<char,-1,DynamicMemoryManagementPol>,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x140b5ace0  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_CreationClubMenu {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_CreationClubMenu(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSCreation;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_CreationClubMenu
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x140b5ad10  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_CreationClubMenu {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_CreationClubMenu(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSLegalDocument;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_CreationClubMenu
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x140b5ad40  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSCreation_CreationClubMenu {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSCreation_CreationClubMenu(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSCreation;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSCreation_CreationClubMenu
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSCreation const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x140b5ad70  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_int_CreationClubMenu {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_int_CreationClubMenu(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_int_CreationClubMenu
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x140b5ada0  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_char_CreationClubMenu {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_char_CreationClubMenu(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_char_CreationClubMenu
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,char const *,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x140b5add0  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_CreationClubMenu {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_CreationClubMenu(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_CreationClubMenu
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x140b5ae70  VC/functional:637
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_dtor {
-struct std_function_void_BSPlatform_BNetResult_unsigned___int64
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_dtor();
-};
-
-void std_function_void_BSPlatform_BNetResult_unsigned___int64::std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSPlatform { enum BNetResult : int; }
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_dtor
+template std::function<void(ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_dtor::BSPlatform::BNetResult,
+    unsigned __int64)>::~function();
+
 
 // @f4 0x140b5aec0  VC/functional:637
-namespace ns_std_function_dtor_BSStringT {
-struct std_function
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_BSStringT();
-};
-
-void std_function::std_function_dtor_BSStringT()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_function_dtor_BSStringT
+template<class T0, class T1> class BSTArray;
+template<class T0, int N1, template<class> class T2> class BSStringT;
+template<class T0> class DynamicMemoryManagementPol;
+class BSTArrayHeapAllocator;
+template std::function<void(enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSStringT<char,-1,DynamicMemoryManagementPol>,BSTArrayHeapAllocator> const &)>::~function(void);
 
 // @f4 0x140b5af10  VC/functional:637
-namespace ns_std_function_dtor_BSTArray_BSCreation {
-struct std_function
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_BSTArray_BSCreation();
-};
-
-void std_function::std_function_dtor_BSTArray_BSCreation()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSCreation;
 }
-}   // namespace ns_std_function_dtor_BSTArray_BSCreation
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template std::function<void(enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator> const &)>::~function(void);
 
 // @f4 0x140b5af60  VC/functional:637
-namespace ns_std_function_dtor_BSLegalDocument {
-struct std_function
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_BSLegalDocument();
-};
-
-void std_function::std_function_dtor_BSLegalDocument()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSLegalDocument;
 }
-}   // namespace ns_std_function_dtor_BSLegalDocument
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template std::function<void(enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator> const &)>::~function(void);
 
 // @f4 0x140b5afb0  VC/functional:637
 namespace ns_std_function_dtor_BSPlatform_BSCreation {
-struct std_function
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_BSPlatform_BSCreation();
-};
-
-void std_function::std_function_dtor_BSPlatform_BSCreation()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSPlatform { enum BNetResult : int; }
+namespace BSPlatform { class BSCreation; }
 }   // namespace ns_std_function_dtor_BSPlatform_BSCreation
+template std::function<void(ns_std_function_dtor_BSPlatform_BSCreation::BSPlatform::BNetResult,
+    unsigned __int64, const ns_std_function_dtor_BSPlatform_BSCreation::BSPlatform::BSCreation&)>::~function();
+
 
 // @f4 0x140b5b000  VC/functional:637
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_dtor {
-struct std_function_void_BSPlatform_BNetResult_unsigned___int64_int
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_dtor();
-};
-
-void std_function_void_BSPlatform_BNetResult_unsigned___int64_int::std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSPlatform { enum BNetResult : int; }
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_dtor
+template std::function<void(ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_dtor::BSPlatform::BNetResult,
+    unsigned __int64, int)>::~function();
+
 
 // @f4 0x140b5b050  VC/functional:637
 namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_dtor {
-struct std_function_void_BSPlatform_BNetResult_unsigned___int64_char
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_dtor();
-};
-
-void std_function_void_BSPlatform_BNetResult_unsigned___int64_char::std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_dtor()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSPlatform { enum BNetResult : int; }
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_dtor
+template std::function<void(ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_dtor::BSPlatform::BNetResult,
+    unsigned __int64, const char*)>::~function();
+
 
 // @f4 0x140b5b0a0  VC/Memory:1555
 namespace ns_std_unique_ptr_char_0_std_default_delete_char_0_dtor {
@@ -10862,19 +10542,10 @@ void BNetStringCallbackFuncImpl::_Delete_this(bool _Deallocate)
 }   // namespace ns_std_Func_impl_Delete_this_Callable_fun_char
 
 // @f4 0x140b5e510  VC/functional:239
-// Reasoned: a stored callback (function pointer at 0x08); calls it with the dereferenced arguments.
-struct std_Func_impl_Do_call_Callable_fun_BSPlatform_Callback
-{
-    void* unk00;
-    void* (*function)(uint32_t id, void* object); // 0x08
-
-    void std_Func_impl_Do_call_Callable_fun_BSPlatform(const uint32_t* id, void* const* object) const;
-};
-
-void std_Func_impl_Do_call_Callable_fun_BSPlatform_Callback::std_Func_impl_Do_call_Callable_fun_BSPlatform(const uint32_t* id, void* const* object) const
-{
-    function(*id, *object);
+namespace BSPlatform {
+    enum BNetResult : int;
 }
+template void std::_Func_impl<std::_Callable_fun<void (*const)(enum BSPlatform::BNetResult,unsigned __int64),0>,std::allocator<std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil> >,void,enum BSPlatform::BNetResult,unsigned __int64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Do_call(BSPlatform::BNetResult &&, unsigned __int64 &&);
 
 // @f4 0x140b5e520  VC/functional:239
 void std_Func_impl_Do_call_BSStringT_char_DynamicMemoryManagementPol(Thunk* apThis, int* apA, void** apB, void* apC)
@@ -10901,34 +10572,16 @@ void std_Func_impl_Do_call_Callable_fun_BSPlatform_BSCreation(Thunk* apThis, int
 }
 
 // @f4 0x140b5e5a0  VC/functional:239
-// Reasoned: a stored callback (function pointer at 0x08); calls it with the dereferenced arguments.
-struct std_Func_impl_Do_call_Callable_fun_int_Callback
-{
-    void* unk00;
-    void* (*function)(uint32_t id, void* object, uint32_t value); // 0x08
-
-    void std_Func_impl_Do_call_Callable_fun_int(const uint32_t* id, void* const* object, const uint32_t* value) const;
-};
-
-void std_Func_impl_Do_call_Callable_fun_int_Callback::std_Func_impl_Do_call_Callable_fun_int(const uint32_t* id, void* const* object, const uint32_t* value) const
-{
-    function(*id, *object, *value);
+namespace BSPlatform {
+    enum BNetResult : int;
 }
+template void std::_Func_impl<std::_Callable_fun<void (*const)(enum BSPlatform::BNetResult,unsigned __int64,int),0>,std::allocator<std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil> >,void,enum BSPlatform::BNetResult,unsigned __int64,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Do_call(BSPlatform::BNetResult &&, unsigned __int64 &&, int &&);
 
 // @f4 0x140b5e5c0  VC/functional:239
-// Reasoned: a stored callback (function pointer at 0x08); calls it with the dereferenced arguments.
-struct std_Func_impl_Do_call_Callable_fun_char_Callback
-{
-    void* unk00;
-    void* (*function)(uint32_t id, void* object, void* value); // 0x08
-
-    void std_Func_impl_Do_call_Callable_fun_char(const uint32_t* id, void* const* object, void* const* value) const;
-};
-
-void std_Func_impl_Do_call_Callable_fun_char_Callback::std_Func_impl_Do_call_Callable_fun_char(const uint32_t* id, void* const* object, void* const* value) const
-{
-    function(*id, *object, *value);
+namespace BSPlatform {
+    enum BNetResult : int;
 }
+template void std::_Func_impl<std::_Callable_fun<void (*const)(enum BSPlatform::BNetResult,unsigned __int64,char const *),0>,std::allocator<std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,char const *,std::_Nil,std::_Nil,std::_Nil,std::_Nil> >,void,enum BSPlatform::BNetResult,unsigned __int64,char const *,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Do_call(BSPlatform::BNetResult &&, unsigned __int64 &&, const char *&&);
 
 // @f4 0x140b5e5e0  VC/xrefwrap:321
 // Returns the object itself: an accessor that hands back its own address.
@@ -11079,123 +10732,57 @@ void* std_Func_impl_Get_Callable_fun_char(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_Callable_fun_char
 
 // @f4 0x140b5e6c0  VC/functional:516
-namespace ns_std_Func_class_Local_BSStringT {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_BSStringT();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_BSStringT()
-{
-    return _Impl == this;
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_Local_BSStringT
+template<class T0, class T1> class BSTArray;
+template<class T0, int N1, template<class> class T2> class BSStringT;
+template<class T0> class DynamicMemoryManagementPol;
+class BSTArrayHeapAllocator;
+template bool std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSStringT<char,-1,DynamicMemoryManagementPol>,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x140b5e6d0  VC/functional:516
-namespace ns_std_Func_class_Local_BSTArray_BSCreation {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_BSTArray_BSCreation();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_BSTArray_BSCreation()
-{
-    return _Impl == this;
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSCreation;
 }
-}   // namespace ns_std_Func_class_Local_BSTArray_BSCreation
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template bool std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x140b5e6e0  VC/functional:516
-namespace ns_std_Func_class_Local_BSLegalDocument {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_BSLegalDocument();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_BSLegalDocument()
-{
-    return _Impl == this;
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSLegalDocument;
 }
-}   // namespace ns_std_Func_class_Local_BSLegalDocument
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template bool std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x140b5e6f0  VC/functional:516
-namespace ns_std_Func_class_Local_BSPlatform_BSCreation {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_BSPlatform_BSCreation();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_BSPlatform_BSCreation()
-{
-    return _Impl == this;
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSCreation;
 }
-}   // namespace ns_std_Func_class_Local_BSPlatform_BSCreation
+template bool std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSCreation const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x140b5e700  VC/functional:516
-namespace ns_std_Func_class_Local_BSPlatform_int {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_BSPlatform_int();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_BSPlatform_int()
-{
-    return _Impl == this;
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_Local_BSPlatform_int
+template bool std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x140b5e710  VC/functional:516
-namespace ns_std_Func_class_Local_CreationClubMenu {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_CreationClubMenu();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_CreationClubMenu()
-{
-    return _Impl == this;
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_Local_CreationClubMenu
+template bool std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,char const *,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x140b5e720  VC/functional:516
-namespace ns_std_Func_class_Local_BSPlatform_BNetResult {
-class std__Func_class {
-public:
-    bool std_Func_class_Local_BSPlatform_BNetResult();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool std__Func_class::std_Func_class_Local_BSPlatform_BNetResult()
-{
-    return _Impl == this;
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_Local_BSPlatform_BNetResult
+template bool std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x140b5e730  VC/functional:239
 namespace ns_std_Func_impl_Move_Callable_fun_BSPlatform {
@@ -11478,235 +11065,57 @@ const void* std___Func_impl::std_Func_impl_Target_type_Callable_fun_char() const
 }   // namespace ns_std_Func_impl_Target_type_Callable_fun_char
 
 // @f4 0x140b5eb20  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_CreationClubMenu {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_CreationClubMenu(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_CreationClubMenu
+template<class T0, class T1> class BSTArray;
+template<class T0, int N1, template<class> class T2> class BSStringT;
+template<class T0> class DynamicMemoryManagementPol;
+class BSTArrayHeapAllocator;
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSStringT<char,-1,DynamicMemoryManagementPol>,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x140b5eb50  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_CreationClubMenu {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_CreationClubMenu(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSCreation;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_CreationClubMenu
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x140b5eb80  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_CreationClubMenu {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_CreationClubMenu(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSLegalDocument;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_CreationClubMenu
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x140b5ebb0  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSCreation_CreationClubMenu {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSCreation_CreationClubMenu(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSCreation;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSCreation_CreationClubMenu
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSCreation const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x140b5ebe0  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_CreationClubMenu {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_CreationClubMenu(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_CreationClubMenu
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x140b5ec10  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_char_CreationClubMenu {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_char_CreationClubMenu(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_char_CreationClubMenu
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,char const *,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x140b5ec40  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_CreationClubMenu {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_CreationClubMenu(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_CreationClubMenu
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x140b5ec70  VC/xmemory0:590
 namespace ns_std_allocator_allocate_Callable_fun_BNetResult {

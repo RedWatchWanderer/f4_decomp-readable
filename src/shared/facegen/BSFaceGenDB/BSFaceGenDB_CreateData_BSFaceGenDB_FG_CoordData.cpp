@@ -1,3 +1,4 @@
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include "NewOverloads.h"
 #include "BSFixedString.h"
@@ -33,6 +34,16 @@ class FutBinaryFileC
 {
 public:
 	virtual ~FutBinaryFileC();
+	virtual bool openForRead(const std::basic_string<char,std::char_traits<char>,std::allocator<char> >&);
+	virtual bool openForOverwrite(const std::basic_string<char,std::char_traits<char>,std::allocator<char> >&);
+	virtual bool openForUpdate(const std::basic_string<char,std::char_traits<char>,std::allocator<char> >&);
+	virtual bool openForAppend(const std::basic_string<char,std::char_traits<char>,std::allocator<char> >&);
+	virtual bool writeHeader(const void*, unsigned int, unsigned int);
+	virtual bool readHeader(void*, unsigned int, unsigned int);
+	virtual bool write(const void*, unsigned int, unsigned int);
+	virtual bool read(void*, unsigned int, unsigned int);
+	virtual bool seek(long);
+	virtual void close();
 
 	std::string m_fname;    // 08
 	char m_pad28[0x38];    // 28
@@ -44,6 +55,10 @@ public:
 	virtual ~BSResourceFaceGenBinaryFile() { close(); }
 
 	bool openForRead(const std::string& arName, const BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>& arspStream);
+	virtual bool openForRead(const std::basic_string<char,std::char_traits<char>,std::allocator<char> >&);
+	virtual bool readHeader(void*, unsigned int, unsigned int);
+	virtual bool read(void*, unsigned int, unsigned int);
+	virtual bool seek(long);
 	virtual void close();
 };
 

@@ -10,6 +10,7 @@ class BSPathingRequest;
 class PathingRequestCover : public PathingRequest
 {
 public:
+    PathingRequestCover();
     virtual ~PathingRequestCover();
     virtual unsigned int GetType() const;
     virtual void CopyTo(BSPathingRequest *) const;

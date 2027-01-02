@@ -11,6 +11,7 @@ class NiBinaryStream;
 class IndividualClipAnimationSpeedContour : public AnimationSpeedContour
 {
 public:
+    IndividualClipAnimationSpeedContour();
     virtual ~IndividualClipAnimationSpeedContour();
     virtual void LoadBinaryImpl(NiBinaryStream &, const unsigned int);
 

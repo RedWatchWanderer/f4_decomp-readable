@@ -11,6 +11,7 @@ class BSPathingStreamWrite;
 class MovementMessageBlocked : public MovementMessage
 {
 public:
+    MovementMessageBlocked();
     virtual ~MovementMessageBlocked();
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();

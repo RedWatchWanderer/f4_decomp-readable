@@ -9,6 +9,7 @@
 #include "Actor.h"
 #include "enums/BSContainer.h"
 #include "types/BGSEntryPoint.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14065c080  shared/formulas/AiFormulas.cpp:806
 extern "C" float BSRandom_Float(float, float);
@@ -74,7 +75,7 @@ void AiFormulas::CalculateDetectionEventFormula(DetectionFormulaData &arDetectio
   float fmodPerception = (1.0f + alert + sleep + combat) * detection.fBasePerception;
   float exterior = detection.bExterior ? fSneakExteriorDistanceMult.uValue.f : 1.0f;
   float range = detection.fSoundDetectionDistance * fDetectEventMaxDistanceMult.uValue.f;
-  range = range < fSneakMaxDistance.uValue.f ? range : fSneakMaxDistance.uValue.f;
+  range = BSMIN(range, fSneakMaxDistance.uValue.f);
   float distance = attenuation(range * exterior, detection.fTargetDistance);
   float ftargetActionValue = detection.iTargetActionSound * fSneakActionMult.uValue.f;
   detection.fSoundDetectionLevel = fSneakSoundBaseValue.uValue.f;

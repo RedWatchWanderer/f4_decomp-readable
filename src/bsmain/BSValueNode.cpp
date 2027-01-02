@@ -654,16 +654,12 @@ void BSValueNode::BSValueNode_SetAppCulled(bool bAppCulled)
 // @f4 0x141cae580  bsmain/BSValueNode.cpp:61
 namespace ns_BSValueNode_ReserveAssociatedObject {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct NiObject {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct NiObject : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct BSValueNode {
     char unknown000[0x148];
-    NiObject* spReservedObject;
+    NiPointer<NiObject> spReservedObject;
 
     void BSValueNode_ReserveAssociatedObject(NiObject* other);
 };
@@ -671,14 +667,7 @@ struct BSValueNode {
 // Takes a reference to the new object and releases the old one.
 void BSValueNode::BSValueNode_ReserveAssociatedObject(NiObject* apObject)
 {
-    NiObject* old = spReservedObject;
-    if (old != apObject) {
-        if (apObject)
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        spReservedObject = apObject;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spReservedObject = apObject;
 }
 }   // namespace ns_BSValueNode_ReserveAssociatedObject
 

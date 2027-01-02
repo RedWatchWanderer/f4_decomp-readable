@@ -22,6 +22,7 @@
 #include "types/NiNode.h"
 #include "types/NiCamera.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1400178d0  shared/ai/BGSProcedureRange.cpp:1434
 namespace ns_BGSProcedureRange_UpdateSpeed {
@@ -756,7 +757,7 @@ float CalculateRangingSpeed(RangeActor *arActor, RangeActor *arLeader, float aDe
   } else {
     result = larger(ftargetSpeed, profile.playerMinimum);
   }
-  return result > 1.0f ? result : 1.0f;
+  return BSMAX(result, 1.0f);
 }
 }   // namespace ns_CalculateRangingSpeed
 

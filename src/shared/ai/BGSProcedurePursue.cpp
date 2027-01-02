@@ -100,8 +100,6 @@ struct Record {
     volatile uint32_t Ctrl;
 };
 
-
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -271,7 +269,6 @@ inline uint32_t HashKey(const BSFixedString& key)
     BSCRC32_GenerateCRC_uint64(&hash, key.pData, 0);
     return hash;
 }
-
 
 struct FactoryEntry
 {
@@ -802,8 +799,6 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedurePursueParamTypes>::BGSPro
 namespace ns_BGSProcedurePursue_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedurePursue)
 
-
-
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -939,20 +934,6 @@ void* BGSProcedurePursue_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace ns_BGSProcedurePursue_scalar_deleting_dtor
-
-// @f4 0x1406f2f10  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedurePursue_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x1406f2f30  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedurePursueParamTypes {

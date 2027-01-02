@@ -16,7 +16,7 @@ public:
  hkArray<hkbBindable*> m_cachedBindables;
  hkBool m_areBindablesCached,m_hasEnableChanged;
 };
-enum hkbNodeType { NODE_BS_LOOK_AT_MODIFIER=116 };
+enum hkbNodeType { HKB_NODE_TYPE_BS_LOOK_AT=116 };
 class hkbNodeInfo;
 class hkbNode : public hkbBindable {
 public:
@@ -64,8 +64,8 @@ public:
 class hkbEventProperty : public hkbEventBase {};
 class BSLookAtModifier : public hkbModifier {
 public:
- enum TARGET { TARGET_DEFAULT=0 };
- enum CHARACTER_TYPE { CHARACTER_DEFAULT=0 };
+ enum TARGET { Default=0 };
+ enum CHARACTER_TYPE { Generic=0 };
  BSLookAtModifier();
  virtual ~BSLookAtModifier();
  hkBool m_additive,m_clampAdditive;
@@ -98,9 +98,9 @@ public:
 static_assert(sizeof(BSLookAtModifierBoneData)==528,"bone layout");
 static_assert(sizeof(BSLookAtModifier)==816,"modifier layout");
 // src: PC_PDB_2019 0x141f6cae0
-BSLookAtModifier::BSLookAtModifier():hkbModifier(NODE_BS_LOOK_AT_MODIFIER),
- m_additive(false),m_clampAdditive(false),m_target(TARGET_DEFAULT),
- m_HeadTrackingOn1(true),m_HeadTrackingOn2(true),m_characterType(CHARACTER_DEFAULT),
+BSLookAtModifier::BSLookAtModifier():hkbModifier(HKB_NODE_TYPE_BS_LOOK_AT),
+ m_additive(false),m_clampAdditive(false),m_target(Default),
+ m_HeadTrackingOn1(true),m_HeadTrackingOn2(true),m_characterType(Generic),
  m_useIndividualLimitAngles(false),m_limitAngleThresholdDegrees(0),m_continueLookOutsideOfLimit(false),
  m_onGain(0.05f),m_offGain(0.05f),m_onLeadIn(1),m_offLeadIn(1),m_useBoneGains(false),
  m_refPoseBlendGain(0.05f),m_restoreDefaultRefPosEventId(-1),m_targetLocation(hkVector4f(0.0f,0.0f,0.0f,0.0f)),m_targetOutsideLimits(false),

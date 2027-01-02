@@ -28,7 +28,7 @@ extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* p);
 class hclConstraintSet {
 public:
     hclConstraintSet() {}
-    virtual void update() {}
+    virtual void update();
     uint64_t m_padding;
 };
 
@@ -43,7 +43,7 @@ public:
 class hclStretchLinkConstraintSetMx : public hclConstraintSet, public EmptyBase {
 public:
     hclStretchLinkConstraintSetMx();
-    virtual void update() {}
+    virtual void update();
     uint32_t m_linkCount;
 };
 

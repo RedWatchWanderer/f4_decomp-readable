@@ -12,6 +12,7 @@ class CustomActorPackageData;
 class BGSProcedureFlightGrabExecState : public BGSTypedItem<BGSProcedureFlightGrabExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedureFlightGrabExecState();
     virtual ~BGSProcedureFlightGrabExecState();
     virtual void RecycleChildren();
     virtual void SaveGame(BGSSaveFormBuffer *, CustomActorPackageData *);

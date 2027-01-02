@@ -22,6 +22,7 @@
 #include "types/BSCompanionConnection.h"
 #include "types/IRendererResourceManager.h"
 #include "enums/BSEventNotifyControl.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x1409fd020  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyCompanionService_lambda_3917b636_operator_call {
@@ -1260,10 +1261,7 @@ void BSCompanionService_PipboyCompanionService_Shutdown(PipboyCompanionService* 
 void BSCompanionService_PipboyCompanionService_KillSDM()
 {
     BSCompanionService_PipboyCompanionService_Shutdown(BSTSingletonSDMBase_pinstanceS_PipboyCompanionService);
-    if (BSTSingletonSDMBase_pinstanceS_PipboyCompanionService) {
-        BSTSingletonSDMBase_pinstanceS_PipboyCompanionService->~PipboyCompanionService();
-        BSTSingletonSDMBase_pinstanceS_PipboyCompanionService = 0;
-    }
+    BSTSingletonSDM<PipboyCompanionService, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 }
 }   // namespace ns_BSCompanionService_PipboyCompanionService_KillSDM
 

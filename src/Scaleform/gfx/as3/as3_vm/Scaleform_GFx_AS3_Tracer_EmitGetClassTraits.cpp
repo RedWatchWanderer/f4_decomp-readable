@@ -1163,6 +1163,8 @@ namespace InstanceTraits {
   };
   class VTableInd : public CTraits {
   };
+  class ThunkFunction;
+  class MethodInd;
   class Function : public CTraits {
   };
 }
@@ -1177,6 +1179,8 @@ namespace ClassTraits {
     }
   private:
     SPtr<InstanceTraits::Thunk>         ThunkTraits;
+    SPtr<InstanceTraits::ThunkFunction> ThunkFunctionTraits;
+    SPtr<InstanceTraits::MethodInd>     MethodIndTraits;
     SPtr<InstanceTraits::VTableInd>     VTableTraits;
   };
 }

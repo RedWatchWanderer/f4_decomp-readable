@@ -64,6 +64,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141d097b0  bsgraphics/win32/BSGraphicsRenderer.cpp:4431
 namespace ns_BSGraphics_WaitBufferUntilReady_bool {
@@ -6300,7 +6301,7 @@ uint32_t BSGraphics_Renderer_UpdateIndexBufferForInstancing(const InstanceBatch*
     const uint32_t maxIndexCount = UINT16_MAX;
     const uint32_t indexLimit = maxIndexCount / (apTrishape->TriangleCount * 3);
     const uint32_t vertexLimit = maxIndexCount / apTrishape->VertexCount;
-    return vertexLimit < indexLimit ? vertexLimit : indexLimit;
+    return BSMIN(vertexLimit, indexLimit);
 }
 
 // @f4 0x141d0e040  bsgraphics/win32/BSGraphicsRenderer.cpp:4757
@@ -9056,8 +9057,7 @@ bool Renderer::CreateStreamingTextureArraySlice(Texture* apTexture, const BSText
     unsigned int uilastChunk = arInDesc.ucChunkCount - 1;
     unsigned int mips = apTexture->Header.ucMipCount - 1;
     unsigned int level = const_cast<BSTextureStreamer::TextureDescHeader&>(arInDesc).QChunkA()[uilastChunk].usMipLast;
-    if (level < mips)
-        mips = level;
+    mips = BSMIN(level, mips);
     while (uilastChunk != 0)
     {
         if (const_cast<BSTextureStreamer::TextureDescHeader&>(arInDesc).QChunkA()[uilastChunk - 1].usMipLast < mips)

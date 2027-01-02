@@ -24,7 +24,11 @@ public:
     bool Allocate(uint32_t count, uint32_t itemSize) BSTARRAY_NOTHROW;                                     // 0x141b112d0
     bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize) BSTARRAY_NOTHROW;   // 0x141b11360
     void Deallocate() BSTARRAY_NOTHROW;                                                                     // 0x141b114b0
+#if defined(BSTARRAYTEMPLATES_SPECIAL_MEMBERS)
+    const void* QBuffer() const { return data; }                                                            // 0x140036310
+#else
     const void* QBuffer() const;                                                                            // 0x140036310
+#endif
 
     ScrapHeap* heap;
     void* data;

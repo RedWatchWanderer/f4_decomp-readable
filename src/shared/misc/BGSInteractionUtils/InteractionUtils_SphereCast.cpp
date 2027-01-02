@@ -308,7 +308,12 @@ class hknpCollisionQueryCollector
 public:
     hknpCollisionQueryCollector() : m_hints(0) {}
     virtual ~hknpCollisionQueryCollector() {}
+    virtual void __first_virtual_table_function__();
     virtual void reset() { m_earlyOutHitFraction = hkSimdReal::getConstant<HK_QUADREAL_HIGH>(); }
+    virtual void addHit(const hknpCollisionResult& arHit) = 0;
+    virtual bool hasHit() const = 0;
+    virtual int getNumHits() const = 0;
+    virtual const hknpCollisionResult* getHits() const = 0;
 
     hkUint32 m_hints;
     hkSimdReal m_earlyOutHitFraction;
@@ -322,10 +327,12 @@ public:
     __forceinline virtual ~hknpAllHitsCollector() { reset(); }
     virtual void reset()
     {
-        m_hits.clear();
         hknpCollisionQueryCollector::reset();
+        m_hits.clear();
     }
 
+    virtual void addHit(const hknpCollisionResult& arHit);
+    virtual bool hasHit() const;
     virtual int getNumHits() const { return m_hits.getSize(); }
     virtual const hknpCollisionResult* getHits() const { return m_hits.begin(); }
 

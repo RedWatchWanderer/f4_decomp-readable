@@ -26,6 +26,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/FaceEmotionalIdles_InstanceData.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140667cf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenAnimationData_lambda_3917b636_operator_call {
@@ -841,8 +842,7 @@ UpdateFromLipResult UpdateChannelsFromLip(UpdateChannelsFromLipFile &arData,
         float elapsed = ftotalTime - fstartingDelay;
         float weight = elapsed / fblendInTime;
         float lips = elapsed / fBlendInTimeAtStartOfLineGeneratedLips_uValue_str;
-        if (lips > 1.0f) lips = 1.0f;
-        else if (!(lips >= 0.0f)) lips = 0.0f;
+        BSClamp(lips, 0.0f, 1.0f);
         BlendInLipFile_float_uint(weight, lips, arData.pSpeechChannelData, arData.uiNumChannels, pdata->IsOldVersion());
         if (arData.pEmotionalData && bBlendPCapEmotions_uValue_str) {
           float emotional = 1.0f - weight;

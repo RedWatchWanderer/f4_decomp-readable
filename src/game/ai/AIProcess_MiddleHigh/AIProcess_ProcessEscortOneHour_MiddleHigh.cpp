@@ -59,9 +59,8 @@ template <class T> class NiPointer
     }
     NiPointer &operator=(T *incoming)
     {
-        T *previous = m_pObject;
-        if (previous != incoming)
-        {
+        if (m_pObject != incoming) {
+            T *previous = m_pObject;
             if (incoming)
                 incoming->IncRefCount();
             m_pObject = incoming;

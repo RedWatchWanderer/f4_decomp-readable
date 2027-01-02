@@ -2319,6 +2319,10 @@ void Actor::WeaponSwingCallBack(BGSEquipIndex aEquipIndex)
 }   // namespace ns_Actor_WeaponSwingCallBack
 
 // @f4 0x140e00590  game/ai/Actor_Combat.cpp:1220
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 namespace ns_Actor_AnticipateHit {
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -2347,6 +2351,9 @@ protected:
 
 public:
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 private:
     BSTSmartPointer<TESObjectREFR, BSTSmartPointerIntrusiveRefCount> ref;
@@ -2388,6 +2395,10 @@ class TESActionData : public BGSActionData {
 public:
     TESActionData(ACTIONPRIORITY priority, TESObjectREFR* subject, BGSAction* action, TESObjectREFR* target, Data data)
         : BGSActionData(priority, subject, action, target, data) {}
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 };
 
@@ -3067,6 +3078,9 @@ public:
  enum ACTIONPRIORITY {kNormal=2};
  struct Data {union{float floatValue;unsigned int intValue;};explicit Data(float value=0):floatValue(value){}};
  virtual ~ActionInput();
+ virtual ActorState* GetActorState() const;
+ virtual ActionQueue* GetActionQueue() const;
+ virtual BGSAnimationSequencer* GetAnimationSequencer() const;
  void* spRef;void* spTargetRef;BGSAction* pAction;ACTIONPRIORITY ePriority;Data ActionData;
 protected:ActionInput(ACTIONPRIORITY,TESObjectREFR*,BGSAction*,TESObjectREFR*,Data);
 };
@@ -3078,11 +3092,16 @@ class BGSActionData:public ActionInput,public ActionOutput {
 public:unsigned int uiFlags;
  BGSActionData(ACTIONPRIORITY priority,TESObjectREFR* ref,BGSAction* action,TESObjectREFR* target,Data data):ActionInput(priority,ref,action,target,data),uiFlags(0){}
  virtual ~BGSActionData(){}
+ virtual BGSActionData* CreateCopy() const;
  virtual bool DoIt()=0;
 };
 class TESActionData:public BGSActionData {
 public:TESActionData(ACTIONPRIORITY priority,TESObjectREFR* ref,BGSAction* action,TESObjectREFR* target,Data data):BGSActionData(priority,ref,action,target,data){}
  virtual ~TESActionData(){}
+ virtual ActorState* GetActorState() const;
+ virtual ActionQueue* GetActionQueue() const;
+ virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+ virtual BGSActionData* CreateCopy() const;
  virtual bool DoIt();
 };
 }   // namespace ns_Actor_PerformAction_BGSAction
@@ -3340,7 +3359,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     unsigned uiAge = uiHandle & 0x3e00000;
     BSHandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
     spSmartPointerOut =
-        rEntry.pPointer ? (T *)(rEntry.pPointer - 0x20) : 0;
+        rEntry.pPointer ? reinterpret_cast<T *>(reinterpret_cast<char *>(rEntry.pPointer) - 0x20) : 0;
     unsigned uiEntryData = rEntry.uiEntryData;
     if (!((uiEntryData >> 26) & 1) || (uiEntryData & 0x3e00000) != uiAge ||
         ((unsigned)spSmartPointerOut.m_pObject->handleRef.m_uiRefCount >> 11) !=
@@ -4945,9 +4964,9 @@ public:
     NiPointer& operator=(T* apObject)
     {
         if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();

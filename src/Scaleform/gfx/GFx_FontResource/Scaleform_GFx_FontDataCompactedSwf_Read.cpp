@@ -525,7 +525,7 @@ class ConstShapeNoStyles : public ShapeDataBase
 {
 public:
     inline ConstShapeNoStyles() {}
-    virtual unsigned GetFillStyleCount() const { return 0; }
+    virtual unsigned GetFillStyleCount() const;
     virtual bool Read(LoadProcess* p, TagType tagType, unsigned lenInBytes, bool withStyle);
 };
 

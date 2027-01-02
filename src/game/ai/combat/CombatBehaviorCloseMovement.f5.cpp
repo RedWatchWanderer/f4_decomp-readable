@@ -18,6 +18,7 @@
 #include "types/CombatTargetMap.h"
 #include "types/CombatPath.h"
 #include "NiPointer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1410f9cc0  game/ai/combat/CombatBehaviorCloseMovement.cpp:668
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -232,8 +233,7 @@ void CombatBehaviorCircle::Enter() {
           continue;
         float minimum = fCombatCircleMinMovementDistance_uValue_str;
         float radius = Actor_GetRadius(attacker);
-        if (!(radius > minimum))
-          radius = minimum;
+        radius = BSMAX(radius, minimum);
         float fspeed = CombatPath_CalculateSpeed_DIRECTION(attacker, ::CombatPath::SPEED_FAST_WALK, bleft ? ::CombatPath::LEFT : ::CombatPath::RIGHT);
         if (!c->CheckStraightPath(newLocation, fspeed, radius,
                                   c->pCombatState->bTarget360LOS ? 9 : 1))

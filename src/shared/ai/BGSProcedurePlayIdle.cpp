@@ -242,12 +242,20 @@ extern "C" uint64_t      autoRegBGSProcedurePlayIdle;
 extern "C" uint32_t      S14_BGSProcedurePlayIdle;
 extern "C" void          atexit_BGSProcedurePlayIdle_InitSDM_autoRegBGSProcedurePlayIdle();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -957,8 +965,6 @@ void *ActionOutput::InitializeMembers()
 namespace ns_BGSProcedurePlayIdle_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedurePlayIdle)
 
-
-
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -1123,7 +1129,6 @@ public:
 
     unsigned char m_pad_0000[8];
 };
-
 
 class ActionOutput
 {
@@ -1424,27 +1429,6 @@ void BGSActionData::CopyTo(BGSActionData& arDest) const
     ActionOutput::CopyTo(arDest);
 }
 }   // namespace ns_BGSActionData_CopyTo
-
-// @f4 0x140014630  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_BGSProcedurePlayIdle_IProcedure_Destroy {
-class BGSProcedurePlayIdle;
-
-template <class Derived, class Base>
-struct BSTDerivedCreator;
-
-template <>
-struct BSTDerivedCreator<BGSProcedurePlayIdle, IProcedure> {
-    virtual ~BSTDerivedCreator();
-    virtual BGSProcedurePlayIdle* Create();
-    virtual void Destroy(IProcedure* object);
-};
-
-// src: RTTI identifies the creator specialization. Destroy is named for the virtual deletion.
-void BSTDerivedCreator<BGSProcedurePlayIdle, IProcedure>::Destroy(IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedurePlayIdle_IProcedure_Destroy
 
 // @f4 0x140014650  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -1819,7 +1803,7 @@ void BGSProcedureTyped_QExpectedParamTypeName_kProcedurePlayIdleParamTypes(unsig
 namespace ns_BGSPackageDataTypeCheck_QInstanceS_BGSPackageDataTargetSelector {
 // src: RTTI vtable ??_7?$BGSPackageDataTypeCheck@VBGSPackageDataTargetSelector@@V1@@@6B@
 class BGSPackageDataTargetSelector {};
-template<class A, class B> class BGSPackageDataTypeCheck { public: virtual void f() {} };
+template<class A, class B> class BGSPackageDataTypeCheck { public: virtual void f();};
 typedef BGSPackageDataTypeCheck<BGSPackageDataTargetSelector, BGSPackageDataTargetSelector> T;
 extern int BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataTargetSelector;
 extern char atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataTargetSelector;

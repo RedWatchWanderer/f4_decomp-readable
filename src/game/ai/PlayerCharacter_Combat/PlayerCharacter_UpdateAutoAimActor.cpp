@@ -6,6 +6,7 @@
 #define HKVOLATILE_SPECIAL_MEMBERS
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS
+#define NDEBUG    // the game was built without the checks of DirectXMath.h
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"

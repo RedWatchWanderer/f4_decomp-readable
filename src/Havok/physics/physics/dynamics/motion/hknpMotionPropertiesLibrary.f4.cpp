@@ -68,7 +68,7 @@ public:
         static __forceinline void setEmpty(hknpMotionProperties* properties, int nextFree)
         {
             new (properties) hknpMotionProperties;
-            properties->m_deactivationStrategy = 0xff;
+            properties->m_numDeactivationFrequencyPasses = 0xff;
             properties->m_flags = nextFree;
         }
     };
@@ -76,7 +76,7 @@ public:
 private:
     hkUint32 m_flags;
     unsigned char m_motionParameters[0x34];
-    hkUint8 m_deactivationStrategy;
+    hkUint8 m_numDeactivationFrequencyPasses;
 };
 
 template <class T, class Id, int GrowSize, class Operations>
@@ -177,11 +177,11 @@ public:
 
     struct FreeListArrayOperations
     {
-        static bool isEmpty(const hknpMotionProperties& entry) { return entry.m_deactivationStrategy == 0xff; }
+        static bool isEmpty(const hknpMotionProperties& entry) { return entry.m_numDeactivationFrequencyPasses == 0xff; }
 
         static void setEmpty(hknpMotionProperties& entry, int nextFree)
         {
-            entry.m_deactivationStrategy = 0xff;
+            entry.m_numDeactivationFrequencyPasses = 0xff;
             entry.m_nextFree = nextFree;
         }
     };
@@ -193,7 +193,7 @@ private:
         int m_nextFree;
     };
     char m_dynamicsAndDeactivationSettings[0x34];
-    hkUint8 m_deactivationStrategy;
+    hkUint8 m_numDeactivationFrequencyPasses;
     char m_otherDeactivationSettings[7];
 };
 
@@ -223,7 +223,7 @@ struct __declspec(align(16)) hknpMotion
     char m_transformAndMass[0x38];
     hkUint16 m_motionPropertiesId;
     char m_motionState[5];
-    hkUint8 m_isValid;
+    hkUint8 m_spaceSplitterWeight;
     char m_velocitiesAndSolverState[0x40];
 };
 
@@ -243,7 +243,7 @@ public:
             if (static_cast<unsigned int>(++m_motionIndex) <= m_manager->m_peakMotionIndex) {
                 int nextIndex;
                 do {
-                    if (m_manager->m_motions[m_motionIndex].m_isValid) {
+                    if (m_manager->m_motions[m_motionIndex].m_spaceSplitterWeight) {
                         return;
                     }
                     nextIndex = m_motionIndex + 1;
@@ -572,7 +572,7 @@ struct hknpMotionPropertiesId:hkHandle<unsigned short,0xffff,MotionPropertiesIdT
 class hknpMotionProperties {public:
  struct FreeListArrayOperations;
  unsigned m_nextFree,field04;unsigned __int64 field08,field10,field18,field20,field28,field30;
- unsigned char m_emptyMarker,field39;unsigned short field3a;unsigned field3c;
+ unsigned char m_numDeactivationFrequencyPasses,field39;unsigned short field3a;unsigned field3c;
  void setPreset(hknpMotionPropertiesId::Preset,float,float);
  __forceinline hknpMotionProperties():m_nextFree(0){setPreset(hknpMotionPropertiesId::PRESET_DYNAMIC,9.81f,1.0f);}
 };
@@ -580,7 +580,7 @@ struct hknpMotionProperties::FreeListArrayOperations {
  __forceinline static void setEmpty(hknpMotionProperties& value,int next) {
   new(&value)hknpMotionProperties;
   value.m_nextFree=next;
-  value.m_emptyMarker=0xff;
+  value.m_numDeactivationFrequencyPasses=0xff;
  }
 };
 template<class T,class ID,int BLOCK,class OPS> class hkFreeListArray {public:
