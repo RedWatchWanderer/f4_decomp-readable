@@ -28099,7 +28099,7 @@
 },
 {
 "address":"0x1424ec5a0",
-"symbol":"?UpdateSmallDelta@MovementControllerAI@ns_MovementControllerAI_UpdateSmallDelta@@UEAAXMAEAUMovementHandlerOutputDataSmallDelta@2@AEAUMovementTweenerOutputData@2@@Z",
+"symbol":"?UpdateSmallDelta@MovementControllerAI@ns_MovementControllerAI_UpdateSmallDelta@@UEAAXMAEAUMovementHandlerOutputDataSmallDelta@2@AEAUMovementTweenerOutputData@@@Z",
 "size":373
 },
 {
@@ -28204,7 +28204,7 @@
 "?MovementControllerAI_Activate_MovementControllerAI_ActiveArbiterSmartPtr@ns_MovementControllerAI_ActivateSet@@YA?AW4ForEachResult@BSContainer@1@AEAVActiveArbiterSmartPtr@MovementControllerAI@1@@Z":"0x1424ef2b0",
 "?MovementControllerAI_SetActive@ns_MovementControllerAI_ActivateSet@@YA?AW4ForEachResult@BSContainer@1@AEAVActiveArbiterSmartPtr@MovementControllerAI@1@@Z":"0x1424f02a0",
 "?MovementControllerAI_SetActive_MovementControllerAI_ActiveAgentSmartPtr@ns_MovementControllerAI_ActivateSet@@YA?AW4ForEachResult@BSContainer@1@AEAVActiveAgentSmartPtr@MovementControllerAI@1@@Z":"0x1424f0290",
-"?QInstance@?$BSTSingletonImplicit@VMovementControllerNullDataTracker@ns_MovementControllerAI_ctor@@@@SAAEAVMovementControllerNullDataTracker@ns_MovementControllerAI_ctor@@XZ":"0x1424f2bd0",
+"?QInstance@?$BSTSingletonImplicit@VMovementControllerNullDataTracker@@@@SAAEAVMovementControllerNullDataTracker@@XZ":"0x1424f2bd0",
 "?QInstance@?$BSTSingletonImplicit@VMovementControllerNullDataTracker@ns_MovementControllerAI_ctor@@@ns_MovementControllerAI_ctor@@SAAEAVMovementControllerNullDataTracker@2@XZ":"0x1424f2bd0",
 "?QString@BSFixedString@@QEBAPEBDXZ":"0x141b41fe0",
 "?RemoveFast@?$BSTArray@VActiveArbiterSmartPtr@MovementControllerAI@ns_MovementControllerAI_LoadSet@@V?$BSTSmallArrayHeapAllocator@$0BA@@3@@ns_MovementControllerAI_LoadSet@@QEAAXII@Z":"0x1424f2f50",
@@ -35555,7 +35555,7 @@
 },
 {
 "address":"0x1424e7f20",
-"symbol":"?MovementHandlerArbiter_UnregisterWithController@ns_MovementHandlerArbiter_UnregisterWithController@@YAXPEAUMovementHandlerArbiter@1@@Z",
+"symbol":"?MovementHandlerArbiter_UnregisterWithController@ns_MovementHandlerArbiter_UnregisterWithController@@YAXPEAVMovementHandlerArbiter@@@Z",
 "size":17
 },
 {
@@ -35605,12 +35605,12 @@
 },
 {
 "address":"0x1424e8300",
-"symbol":"?SetInDataTracker@MovementHandlerArbiter@ns_MovementHandlerArbiter_SetInDataTracker@@QEAAXPEAX@Z",
+"symbol":"?SetInDataTracker@MovementHandlerArbiter@@QEAAXAEAV?$IMovementAgentDataTracker@VIMovementHandlerAgent@@UMovementHandlerUpdateDataSmallDelta@@@@@Z",
 "size":5
 },
 {
 "address":"0x1424e8310",
-"symbol":"?SetOutDataTracker@MovementHandlerArbiter@ns_MovementHandlerArbiter_SetOutDataTracker@@QEAAXPEAX@Z",
+"symbol":"?SetOutDataTracker@MovementHandlerArbiter@@QEAAXAEAV?$IMovementAgentDataTracker@VIMovementHandlerAgent@@UMovementHandlerOutputDataSmallDelta@@@@@Z",
 "size":5
 },
 {
@@ -203832,12 +203832,12 @@
 },
 {
 "address":"0x14285c300",
-"symbol":"?GetLuminanceToBound@BSLight@ns_BSLight_GetLuminanceToBound@@QEAAMPEAVNiBound@@@Z",
+"symbol":"?GetLuminanceToBound@BSLight@@QEAAMPEAVNiBound@@@Z",
 "size":87
 },
 {
 "address":"0x14285c360",
-"symbol":"?CalculateLuminanceToBound@BSLight@ns_BSLight_CalculateLuminanceToBound@@QEBAMPEBVNiBound@@@Z",
+"symbol":"?CalculateLuminanceToBound@BSLight@@QEBAMPEBVNiBound@@@Z",
 "size":82
 },
 {
@@ -203873,7 +203873,7 @@
 "?BSPortalSharedNode_ms_RTTI@ns_BSLight_ParseObjectAddRadiusRec@@3VNiRTTI@@B":"0x146098dd0",
 "?BSShaderManager_St@ns_BSLight_BoundWithinLightRadius@@3PEAUBSGraphicsState@1@EA":"0x146721b70",
 "?BoundWithinLightRadius@BSLight@ns_BSLight_ParseObjectAddRadiusRec@@QEBA_NAEBVNiBound@2@PEAVNiLight@2@M@Z":"0x14285ba90",
-"?BoundWithinLightRadius@BSLight@ns_BSLight_ParseObjectAddRadiusRec@@QEBA_NAEBVNiBound@@PEAVNiLight@2@M@Z":"0x14285ba90",
+"?BoundWithinLightRadius@BSLight@ns_BSLight_ParseObjectAddRadiusRec@@QEBA_NAEBVNiBound@@PEAVNiLight@@M@Z":"0x14285ba90",
 "?ComputeProjection@BSLight@ns_BSLight_UpdateGoboProjection@@QEBAXAEAUXMFLOAT4X4A@DirectX@2@PEBVNiCamera@2@AEBVNiFrustum@2@_N@Z":"0x14285c740",
 "?CreateConeGeometry@BSLight@ns_BSLight_TestFrustumCull@@QEAAXXZ":"0x14285d360",
 "?DEG_TO_RAD_BSLight@ns_BSLight_CreateConeGeometry@@3MA":"0x1438c9510",

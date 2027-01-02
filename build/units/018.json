@@ -128951,7 +128951,7 @@
 },
 {
 "address":"0x140379b50",
-"symbol":"?RemoveReference@LoadedReferenceMap@ns_LoadedReferenceMap_RemoveReference@@QEAA_NPEAVTESObjectREFR@2@@Z",
+"symbol":"?RemoveReference@LoadedReferenceMap@ns_LoadedReferenceMap_RemoveReference@@QEAA_NPEAVTESObjectREFR@@@Z",
 "size":208
 },
 {
@@ -128998,12 +128998,10 @@
 "?BGSObjectInstance_ctor@@YAXPEAXPEBUObjectRecord@@@Z":"0x1402f7bf0",
 "?BGSObjectInstance_ctor@ns_BSTArray_ConstructItems_FindObjectIterator@@YAXPEAXPEBUObjectRecord@1@@Z":"0x1402f7bf0",
 "?BSCRC32_GenerateCRC_2@ns_LoadedReferenceMap_RemoveReference@@YAXPEAXHH@Z":"0x141b107a0",
-"?BSReadWriteLock_LockForRead@ns_TESObjectREFR_ForEachInventoryItem_FindObjectIterator@@YAXPEAUBSReadWriteLock@1@@Z":"0x141b10930",
 "?BSReadWriteLock_LockForRead@ns_TESObjectREFR_ForEachInventoryItem_FindObjectIterator@@YAXPEAULock@1@@Z":"0x141b10930",
-"?BSReadWriteLock_LockForWrite@ns_LoadedReferenceMap_RemoveReference@@YAXPEAX@Z":"0x141b109b0",
-"?BSReadWriteLock_UnlockRead@ns_TESObjectREFR_ForEachInventoryItem_FindObjectIterator@@YAXPEAUBSReadWriteLock@1@@Z":"0x141b10bf0",
+"?BSReadWriteLock_LockForRead@ns_TESObjectREFR_ForEachInventoryItem_FindObjectIterator@@YAXPEAVBSReadWriteLock@@@Z":"0x141b10930",
 "?BSReadWriteLock_UnlockRead@ns_TESObjectREFR_ForEachInventoryItem_FindObjectIterator@@YAXPEAULock@1@@Z":"0x141b10bf0",
-"?BSReadWriteLock_UnlockWrite@ns_LoadedReferenceMap_RemoveReference@@YAXPEAX@Z":"0x141b10c00",
+"?BSReadWriteLock_UnlockRead@ns_TESObjectREFR_ForEachInventoryItem_FindObjectIterator@@YAXPEAVBSReadWriteLock@@@Z":"0x141b10bf0",
 "?BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable@ns_BSTArray_Add_FindObjectIterator@@3PAPEBXA":"0x142c49db8",
 "?BSTArrayBase_IAllocatorFunctor_vftable@ns_BSTArray_Add_FindObjectIterator@@3PAPEBXA":"0x142c496c8",
 "?BSTArray_ForEach_FindObjectIterator@ns_TESObjectREFR_ForEachInventoryItem_FindObjectIterator@@YAXPEAUInner@1@PEAX@Z":"0x14037b710",

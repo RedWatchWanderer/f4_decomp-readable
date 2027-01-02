@@ -18,18 +18,17 @@ public:
     hkVector4f m_col0; hkVector4f m_col1; hkVector4f m_col2;
     void set(const hkQuaternionf& q);
 };
-class hkMatrix4f {
-public:
-    hkVector4f m_col0; hkVector4f m_col1; hkVector4f m_col2; hkVector4f m_col3;
-    void set(const hkQsTransformf& qst);
-};
 
 static inline __m128 clearW(__m128 v) {
     return _mm_castsi128_ps(_mm_srli_si128(_mm_slli_si128(_mm_castps_si128(v), 4), 4));
 }
 
+}   // namespace ns_hkMatrix4f_set_hkQsTransformf
+
 void hkMatrix4f::set(const hkQsTransformf& qst)
 {
+    using namespace ns_hkMatrix4f_set_hkQsTransformf;
+    using ns_hkMatrix4f_set_hkQsTransformf::hkRotationf;
     hkRotationf rotMatrix; rotMatrix.set(qst.m_rotation);
 
     __m128 sx = _mm_shuffle_ps(_mm_load_ps((const float*)&qst.m_scale), _mm_load_ps((const float*)&qst.m_scale), 0);
@@ -44,34 +43,19 @@ void hkMatrix4f::set(const hkQsTransformf& qst)
     __m128 hi = _mm_unpackhi_ps(t, g_vectorfConstants_3_m128_f32_0);
     m_col3.m_quad = _mm_shuffle_ps(t, hi, 0xc4);
 }
-}   // namespace ns_hkMatrix4f_set_hkQsTransformf
+
 
 // @f4 0x14197da10  Havok/common/base/math/matrix/hkMatrix4f.cpp:216
-namespace ns_hkMatrix4f_set4x4ColumnMajor_float {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-struct hkVector4f
-{
-    __m128 m_quad;
-};
-
-struct hkMatrix4f
-{
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-    hkVector4f m_col3;
-    void set4x4ColumnMajor(const float *source);
-};
-
-void hkMatrix4f::set4x4ColumnMajor(const float *p)
+void hkMatrix4f::set4x4ColumnMajor(const float* p)
 {
     m_col0.m_quad = _mm_load_ps(p);
     m_col1.m_quad = _mm_load_ps(p + 4);
     m_col2.m_quad = _mm_load_ps(p + 8);
     m_col3.m_quad = _mm_load_ps(p + 12);
 }
-}   // namespace ns_hkMatrix4f_set4x4ColumnMajor_float
+
 
 // @f4 0x14197da40  Havok/common/base/math/matrix/hkMatrix4f.cpp:232
 namespace ns_hkMatrix4f_set4x4ColumnMajor_double {
@@ -192,30 +176,13 @@ void* hkMatrix4f_setInverse(void* apArg1, void* apArg2, void* apArg3)
 }
 
 // @f4 0x14197dc70  Havok/common/base/math/matrix/hkMatrix4f.cpp:39
-namespace ns_hkMatrix4f_transpose {
-class hkVector4f
-{
-public:
-    __m128 m_quad;
-};
-
-class hkMatrix4f
-{
-public:
-    void transpose();
-
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-    hkVector4f m_col3;
-};
 
 // src: PC_PDB_2019 0x14197dc70
 void hkMatrix4f::transpose()
 {
     _MM_TRANSPOSE4_PS(m_col0.m_quad, m_col1.m_quad, m_col2.m_quad, m_col3.m_quad);
 }
-}   // namespace ns_hkMatrix4f_transpose
+
 
 // @f4 0x14197dcc0  Havok/common/base/math/matrix/hkMatrix4f.cpp:45
 namespace ns_hkMatrix4f_add {
@@ -279,25 +246,6 @@ void hkMatrix4f::add(const hkMatrix4f& a)
 }   // namespace ns_hkMatrix4f_add
 
 // @f4 0x14197dd00  Havok/common/base/math/matrix/hkMatrix4f.cpp:53
-namespace ns_hkMatrix4f_sub {
-class hkVector4f
-{
-public:
-    void sub(const hkVector4f& v) { m_quad = _mm_sub_ps(m_quad, v.m_quad); }
-
-    __m128 m_quad;
-};
-
-class hkMatrix4f
-{
-public:
-    void sub(const hkMatrix4f& a);
-
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-    hkVector4f m_col3;
-};
 
 // src: PC_PDB_2019 0x14197dd00
 void hkMatrix4f::sub(const hkMatrix4f& a)
@@ -307,7 +255,7 @@ void hkMatrix4f::sub(const hkMatrix4f& a)
     m_col2.sub(a.m_col2);
     m_col3.sub(a.m_col3);
 }
-}   // namespace ns_hkMatrix4f_sub
+
 
 // @f4 0x14197dd40  Havok/common/base/math/matrix/hkMatrix4f.cpp:13
 struct Float4 {
@@ -416,14 +364,6 @@ const hkSimdFloat32 hkMatrix4f::getElement() const
 namespace ns_hkMatrix4f_getElement_3_3 {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
-struct hkVector4f {
-    __m128 value;
-};
-
-struct hkSimdFloat32 {
-    __m128 value;
-};
-
 class hkMatrix4f {
 public:
     hkVector4f m_col0;
@@ -435,9 +375,9 @@ public:
 
 const hkSimdFloat32 hkMatrix4f::getElement() const
 {
-    __m128 column = m_col3.value;
+    __m128 column = m_col3.m_quad;
     hkSimdFloat32 result;
-    result.value = _mm_shuffle_ps(column, column, 0xff);
+    result.m_real = _mm_shuffle_ps(column, column, 0xff);
     return result;
 }
 }   // namespace ns_hkMatrix4f_getElement_3_3

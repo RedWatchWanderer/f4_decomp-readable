@@ -1,7 +1,3 @@
+// MovementAgent: see types/MovementAgent.h, which has the whole class.
 #pragma once
-#include "f4_common.h"
-
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
+#include "types/MovementAgent.h"

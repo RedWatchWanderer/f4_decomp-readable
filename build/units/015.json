@@ -22460,7 +22460,7 @@
 },
 {
 "address":"0x14231fb80",
-"symbol":"??1?$Array@UStrokeStyleType@Render@Scaleform@ns_Scaleform_Array_dtor_Render_StrokeStyleType@@$01UArrayDefaultPolicy@34@@Scaleform@ns_Scaleform_Array_dtor_Render_StrokeStyleType@@QEAA@XZ",
+"symbol":"??1?$Array@UStrokeStyleType@Render@Scaleform@ns_Scaleform_Array_dtor_Render_StrokeStyleType@@$01UArrayDefaultPolicy@3@@Scaleform@ns_Scaleform_Array_dtor_Render_StrokeStyleType@@QEAA@XZ",
 "size":5
 },
 {
@@ -22470,7 +22470,7 @@
 },
 {
 "address":"0x14231fba0",
-"symbol":"??1?$ArrayBase@U?$ArrayData@UStrokeStyleType@Render@Scaleform@ns_Scaleform_ArrayBase_dtor_StrokeStyleType_AllocatorGH@@U?$AllocatorGH@UStrokeStyleType@Render@Scaleform@ns_Scaleform_ArrayBase_dtor_StrokeStyleType_AllocatorGH@@$01@34@UArrayDefaultPolicy@34@@Scaleform@ns_Scaleform_ArrayBase_dtor_StrokeStyleType_AllocatorGH@@@Scaleform@ns_Scaleform_ArrayBase_dtor_StrokeStyleType_AllocatorGH@@QEAA@XZ",
+"symbol":"??1?$ArrayBase@U?$ArrayData@UStrokeStyleType@Render@Scaleform@ns_Scaleform_ArrayBase_dtor_StrokeStyleType_AllocatorGH@@U?$AllocatorGH@UStrokeStyleType@Render@Scaleform@ns_Scaleform_ArrayBase_dtor_StrokeStyleType_AllocatorGH@@$01@34@UArrayDefaultPolicy@3@@Scaleform@ns_Scaleform_ArrayBase_dtor_StrokeStyleType_AllocatorGH@@@Scaleform@ns_Scaleform_ArrayBase_dtor_StrokeStyleType_AllocatorGH@@QEAA@XZ",
 "size":5
 },
 {
@@ -22550,12 +22550,12 @@
 },
 {
 "address":"0x142321cb0",
-"symbol":"?Reserve@?$ArrayDataBase@UFillStyleType@Render@Scaleform@ns_Scaleform_ArrayDataBase_Reserve_FillStyleType_AllocatorGH@@U?$AllocatorGH@UFillStyleType@Render@Scaleform@ns_Scaleform_ArrayDataBase_Reserve_FillStyleType_AllocatorGH@@$01@34@UArrayDefaultPolicy@34@@Scaleform@ns_Scaleform_ArrayDataBase_Reserve_FillStyleType_AllocatorGH@@QEAAXPEBX_K@Z",
+"symbol":"?Reserve@?$ArrayDataBase@UFillStyleType@Render@Scaleform@@U?$AllocatorGH@UFillStyleType@Render@Scaleform@@$01@3ns_Scaleform_ArrayDataBase_Reserve_FillStyleType_AllocatorGH@@UArrayDefaultPolicy@35@@Scaleform@ns_Scaleform_ArrayDataBase_Reserve_FillStyleType_AllocatorGH@@QEAAXPEBX_K@Z",
 "size":154
 },
 {
 "address":"0x142321d50",
-"symbol":"?Reserve@?$ArrayDataBase@UStrokeStyleType@Render@Scaleform@ns_Scaleform_ArrayDataBase_Reserve_StrokeStyleType_AllocatorGH@@U?$AllocatorGH@UStrokeStyleType@Render@Scaleform@ns_Scaleform_ArrayDataBase_Reserve_StrokeStyleType_AllocatorGH@@$01@34@UArrayDefaultPolicy@34@@Scaleform@ns_Scaleform_ArrayDataBase_Reserve_StrokeStyleType_AllocatorGH@@QEAAXPEBX_K@Z",
+"symbol":"?Reserve@?$ArrayDataBase@UStrokeStyleType@Render@Scaleform@@U?$AllocatorGH@UStrokeStyleType@Render@Scaleform@@$01@3ns_Scaleform_ArrayDataBase_Reserve_StrokeStyleType_AllocatorGH@@UArrayDefaultPolicy@35@@Scaleform@ns_Scaleform_ArrayDataBase_Reserve_StrokeStyleType_AllocatorGH@@QEAAXPEBX_K@Z",
 "size":156
 },
 {
@@ -22580,8 +22580,8 @@
 }
 ],
 "symbols":{
-"??1?$ArrayDataBase@UStrokeStyleType@Render@Scaleform@ns_Scaleform_ArrayBase_dtor_StrokeStyleType_AllocatorGH@@U?$AllocatorGH@UStrokeStyleType@Render@Scaleform@ns_Scaleform_ArrayBase_dtor_StrokeStyleType_AllocatorGH@@$01@34@UArrayDefaultPolicy@34@@Scaleform@ns_Scaleform_ArrayBase_dtor_StrokeStyleType_AllocatorGH@@QEAA@XZ":"0x14231fc50",
-"??1?$ArrayDataBase@UStrokeStyleType@Render@Scaleform@ns_Scaleform_Array_dtor_Render_StrokeStyleType@@U?$AllocatorGH@UStrokeStyleType@Render@Scaleform@ns_Scaleform_Array_dtor_Render_StrokeStyleType@@$01@34@UArrayDefaultPolicy@34@@Scaleform@ns_Scaleform_Array_dtor_Render_StrokeStyleType@@QEAA@XZ":"0x14231fc50",
+"??1?$ArrayDataBase@UStrokeStyleType@Render@Scaleform@ns_Scaleform_ArrayBase_dtor_StrokeStyleType_AllocatorGH@@U?$AllocatorGH@UStrokeStyleType@Render@Scaleform@ns_Scaleform_ArrayBase_dtor_StrokeStyleType_AllocatorGH@@$01@34@UArrayDefaultPolicy@3@@Scaleform@ns_Scaleform_ArrayBase_dtor_StrokeStyleType_AllocatorGH@@QEAA@XZ":"0x14231fc50",
+"??1?$ArrayDataBase@UStrokeStyleType@Render@Scaleform@ns_Scaleform_Array_dtor_Render_StrokeStyleType@@U?$AllocatorGH@UStrokeStyleType@Render@Scaleform@ns_Scaleform_Array_dtor_Render_StrokeStyleType@@$01@34@UArrayDefaultPolicy@3@@Scaleform@ns_Scaleform_Array_dtor_Render_StrokeStyleType@@QEAA@XZ":"0x14231fc50",
 "?PopulateBuffer1@Stream@GFx@Scaleform@ns_Scaleform_GFx_SkipButtonSoundDef@@AEAA_NXZ":"0x1422fa580",
 "?PopulateBuffer@Stream@GFx@Scaleform@ns_Scaleform_GFx_SkipButtonSoundDef@@AEAA_NH@Z":"0x1422fa590",
 "?ReadUInt@Stream@GFx@Scaleform@ns_Scaleform_GFx_SkipButtonSoundDef@@QEAAII@Z":"0x1422fbc20",

@@ -230297,7 +230297,7 @@
 },
 {
 "address":"0x140b85e40",
-"symbol":"?CheckFastTravel@PipboyMapMenu@ns_PipboyMapMenu_CheckFastTravel@@QEAA_NI@Z",
+"symbol":"?CheckFastTravel@PipboyMapMenu@@QEAA_NI@Z",
 "size":232
 },
 {
@@ -230317,7 +230317,7 @@
 },
 {
 "address":"0x140b86fa0",
-"symbol":"?UpdateQuestMarkers@PipboyMapMenu@ns_PipboyMapMenu_UpdateQuestMarkers@@QEAAXAEAVValue@GFx@Scaleform@2@PEAVMovie@452@W4MARKER_SCOPE@MapMarker@2@@Z",
+"symbol":"?UpdateQuestMarkers@PipboyMapMenu@ns_PipboyMapMenu_UpdateQuestMarkers@@QEAAXAEAVValue@GFx@Scaleform@2@PEAVMovie@452@W4MARKER_SCOPE@MapMarker@@@Z",
 "size":408
 },
 {
@@ -231329,7 +231329,7 @@
 "?PipboyMapMenu_lambda_8c8900bb_operator_call@ns_PipboyMapMenu_UpdateDoorMarkers@@YAHPEAUCtx@1@PEAUEntry@1@@Z":"0x140b89b70",
 "?PipboyMapMenu_lambda_8f66fd66_operator_call@ns_BSTScatterTableBase_ForEachImpl_lambda_8f66fd66@@YAHPEAX00@Z":"0x140b89f40",
 "?PipboyMapMenu_lambda_de7ec03b_operator_call@ns_BSTScatterTableBase_ForEachImpl_lambda_de7ec03b@@YAHPEAX00@Z":"0x140b89cd0",
-"?PipboyMapMenu_lambda_de7ec03b_operator_call@ns_PipboyMapMenu_UpdateQuestMarkers@@YAHPEAUQuestMarkerLambda@1@PEAW4MARKER_SCOPE@MapMarker@1@PEAX@Z":"0x140b89cd0",
+"?PipboyMapMenu_lambda_de7ec03b_operator_call@ns_PipboyMapMenu_UpdateQuestMarkers@@YAHPEAUQuestMarkerLambda@1@PEAW4MARKER_SCOPE@MapMarker@@PEAX@Z":"0x140b89cd0",
 "?PipboyMapMenu_vftable@ns_PipboyMapMenu_ctor@@3PAEA":"0x142d221c8",
 "?PipboySubMenu_ctor@ns_PipboyInventoryMenu_ctor@@YAXPEAUVtableObject@1@@Z":"0x140b9ff90",
 "?PipboySubMenu_ctor@ns_PipboyMapMenu_ctor@@YAXXZ":"0x140b9ff90",
@@ -231337,7 +231337,7 @@
 "?PipboyValue_GetId@ns_PipboyMapMenu_lambda_e1e330ed_operator_call@@YAIPEAX@Z":"0x140c47b10",
 "?PlayerCharacter_RemovePlayerMapMarker@ns_PipboyMapMenu_ClearPlayerMarker@@YAXPEAX@Z":"0x140ea7250",
 "?PushBack@ObjectInterface@Value@GFx@Scaleform@ns_PipboyMapMenu_lambda_de7ec03b_operator_call@@QEAA_NPEAXAEBV2345@@Z":"0x1420c2970",
-"?QGamebryoTexture@BSScaleformExternalTexture@ns_PipboyMapMenu_CheckForMapTexturesLoaded@@QEBAPEAVNiTexture@2@XZ":"0x142114570",
+"?QGamebryoTexture@BSScaleformExternalTexture@ns_PipboyMapMenu_CheckForMapTexturesLoaded@@QEBAPEAVNiTexture@@XZ":"0x142114570",
 "?QQuitToDesktop_QuitToDesktopStr@ns_atexit_QQuitToDesktop_QuitToDesktopStr@@3DA":"0x145a67df0",
 "?S20_PipboyMapMenu@ns_LocalMapCameraUpdate_QEventSource@@3IA":"0x145a67f98",
 "?S21_PipboyMapMenu@ns_LocalMapRendered_QEventSource@@3IA":"0x145a67ff8",
