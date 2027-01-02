@@ -227,13 +227,13 @@ namespace ns_BGSPrimitivePlane_SetColor {
 
 extern NiColorA BGSPrimitive_Color;
 
-class BGSPrimitiveSphere
+class BGSPrimitivePlane
 {
 public:
     void BGSPrimitivePlane_SetColor(const NiColorA& color);
 };
 
-void BGSPrimitiveSphere::BGSPrimitivePlane_SetColor(const NiColorA& aColor)
+void BGSPrimitivePlane::BGSPrimitivePlane_SetColor(const NiColorA& aColor)
 {
     BGSPrimitive_Color = aColor;
 }
@@ -302,13 +302,13 @@ namespace ns_BGSPrimitiveBox_SetColor {
 
 extern NiColorA BGSPrimitive_Color;
 
-class BGSPrimitiveSphere
+class BGSPrimitiveBox
 {
 public:
     void BGSPrimitiveBox_SetColor(const NiColorA& color);
 };
 
-void BGSPrimitiveSphere::BGSPrimitiveBox_SetColor(const NiColorA& aColor)
+void BGSPrimitiveBox::BGSPrimitiveBox_SetColor(const NiColorA& aColor)
 {
     BGSPrimitive_Color = aColor;
 }

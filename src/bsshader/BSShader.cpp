@@ -170,6 +170,12 @@ BSShader::BSShader(const char* apFXPFilename) :
 
 // @f4 0x142890d10  bsshader/BSShader.cpp:196
 namespace ns_BSShader_dtor {
+struct BSShader
+{
+    char pad0[0x110];
+    uint64_t pFXPFilename; // +0x110
+};
+
 uint64_t BSShader_DeleteShaders(uint64_t);
 uint64_t BSTScatterTableBase_dtor_ComputeShader(uint64_t);
 uint64_t BSTScatterTableBase_dtor_PixelShader(uint64_t);
@@ -187,7 +193,7 @@ uint64_t BSShader_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSShader_vftable_NiRefObject);
     *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSShader_vftable_BSReloadShaderI);
-    const uint64_t fxpFilename = *reinterpret_cast<const uint64_t*>(self + 0x110);
+    const uint64_t fxpFilename =reinterpret_cast<BSShader*>(self)->pFXPFilename;
     if (fxpFilename == 0) {
         const uint64_t callResult1 = BSShader_DeleteShaders(self);
         const uint64_t callResult2 = BSTScatterTableBase_dtor_ComputeShader(self + 0xe8);
@@ -460,7 +466,7 @@ public:
     const char *pVertexConstants, *pPixelConstants;
     BSGraphics::CommandBufferTexture *pTextures;
     BSGraphics::CommandBufferShaderResource *pShaderResources;
-    BSGraphics::VertexShader *pVertexShader;
+    BSGraphics::VertexShader *pVShader;
     BSGraphics::AlphaBlendMode eAlphaBlendMode;
     BSGraphics::AlphaBlendWriteMode eWriteMode;
     unsigned eRasterMode, uiStencilRef, uiWorldOffset, uiPreviousWorldOffset, uiInstanceCount;
@@ -524,7 +530,7 @@ void *BSShader::BuildCommandBuffer(BuildCommandBufferParam &aParam) {
   memcpy(ptexdata, aParam.pTextures, aParam.uiTextureCount * sizeof(BSGraphics::CommandBufferTexture));
   memcpy(psrdata, aParam.pShaderResources,
          aParam.uiShaderResourceCount * sizeof(BSGraphics::CommandBufferShaderResource));
-  BSGraphics_gRenderer.BuildDrawCommandBuffer(aParam.pGeometry->pRendererData, pplatdata, aParam.pVertexShader,
+  BSGraphics_gRenderer.BuildDrawCommandBuffer(aParam.pGeometry->pRendererData, pplatdata, aParam.pVShader,
                                        aParam.eAlphaBlendMode, aParam.eWriteMode,
                                        aParam.pVertexConstants, aParam.uiVertexConstantCount * 16,
                                        aParam.pPixelConstants, pixelBytes, pbuf->boneBytes);
@@ -1134,6 +1140,12 @@ void BSShader::DeleteShaders()
 
 // @f4 0x142891db0  bsshader/BSShader.cpp:811
 namespace ns_BSShader_BeginTechnique {
+struct BSShader
+{
+    char pad0[0x48];
+    __int64 VertexShaderMap_pTable; // +0x48
+};
+
 extern unsigned char BSGraphics_gRenderer[];
 extern unsigned char BSShader_pCurrentVertexShader[];
 extern unsigned char BSShader_pCurrentHullShader[];
@@ -1187,7 +1199,7 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
     __int64 t21;
     uint64_t hsFound;
     uint64_t dsFound;
-    vertexShaderMapTable = *(__int64*)((char*)(self) + 72);
+    vertexShaderMapTable = reinterpret_cast<BSShader *>(self)->VertexShaderMap_pTable;
     v1006 = (unsigned int)0;
     v1008 = auiDsID;
     v1009 = (unsigned int)(v1006);
@@ -2117,7 +2129,7 @@ struct HashTable {
 	int unk00;
 	uint32_t count;     // 04
 	uint32_t limit;     // 08
-	uint32_t unk0C;     // 0C
+	uint32_t uiLastFree;     // 0C
 	void* end;          // 10
 	int m_version;
 	BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* buckets; // 20
@@ -2151,7 +2163,7 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 		table->count = 0;
 	}
 	table->limit = table->count;
-	table->unk0C = table->count;
+	table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSContainer
 
@@ -2170,7 +2182,7 @@ struct HashTable {
 	int unk00;
 	uint32_t count;     // 04
 	uint32_t limit;     // 08
-	uint32_t unk0C;     // 0C
+	uint32_t uiLastFree;     // 0C
 	void* end;          // 10
 	int m_version;
 	BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* buckets; // 20
@@ -2204,7 +2216,7 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 		table->count = 0;
 	}
 	table->limit = table->count;
-	table->unk0C = table->count;
+	table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSContainer
 
@@ -2222,7 +2234,7 @@ struct HashTable {
 	int unk00;
 	uint32_t count;     // 04
 	uint32_t limit;     // 08
-	uint32_t unk0C;     // 0C
+	uint32_t uiLastFree;     // 0C
 	void* end;          // 10
 	int m_version;
 	BSTScatterTableEntry* buckets; // 20
@@ -2256,7 +2268,7 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 		table->count = 0;
 	}
 	table->limit = table->count;
-	table->unk0C = table->count;
+	table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSContainer
 
@@ -2274,7 +2286,7 @@ struct HashTable {
 	int unk00;
 	uint32_t count;     // 04
 	uint32_t limit;     // 08
-	uint32_t unk0C;     // 0C
+	uint32_t uiLastFree;     // 0C
 	void* end;          // 10
 	int m_version;
 	BSTScatterTableEntry* buckets; // 20
@@ -2308,7 +2320,7 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 		table->count = 0;
 	}
 	table->limit = table->count;
-	table->unk0C = table->count;
+	table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSContainer
 

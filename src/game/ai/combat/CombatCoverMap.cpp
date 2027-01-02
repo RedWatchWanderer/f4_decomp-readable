@@ -1924,8 +1924,8 @@ template const unsigned int& BSTScatterTableEntry<unsigned int, CombatCoverReser
 // @f4 0x141007760  game/ai/combat/CombatCoverUtilities.h:114
 // CombatCoverData_QLeftEdgeOpen: low bit of the signed word at 0x6.
 // src: reasoned â€” movsx of a signed short field (Q4).
-int CombatCoverData_QLeftEdgeOpen(void* self) {
-    return (*(short*)((char*)self + 6)) & 1;
+int CombatCoverData_QLeftEdgeOpen(CombatCoverData* self) {
+    return (reinterpret_cast<short&>(self->Flags)) & 1;
 }
 
 // @f4 0x141007770  game/ai/combat/CombatCoverUtilities.h:173

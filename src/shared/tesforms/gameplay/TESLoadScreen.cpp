@@ -497,11 +497,11 @@ void TESLoadScreen::InitItemImpl()
 
 // @f4 0x1404dff40  shared/tesforms/gameplay/TESLoadScreen.cpp:219
 extern unsigned __int64 pPlayer;
-void TESCondition_IsTrue_TESObjectREFR(unsigned __int64, unsigned __int64, unsigned __int64);
+bool TESCondition_IsTrue_TESObjectREFR(unsigned __int64, unsigned __int64, unsigned __int64);
 
-void TESLoadScreen_CanDisplay(unsigned __int64 auiArg0)
+bool TESLoadScreen_CanDisplay(unsigned __int64 auiArg0)
 {
-	TESCondition_IsTrue_TESObjectREFR(auiArg0 + 0x20, pPlayer, pPlayer);
+	return TESCondition_IsTrue_TESObjectREFR(auiArg0 + 0x20, pPlayer, pPlayer);
 }
 
 // @f4 0x1404dff60  shared/tesforms/gameplay/TESLoadScreen.cpp:226
@@ -548,14 +548,14 @@ struct TESLoadScreen
 {
     uint8_t pad0[0x30];
     void* LoadingText; // +0x30
-    void GetLoadingText();
+    const char* GetLoadingText();
 };
 
-void BGSLocalizedString_QString(void*);
+const char* BGSLocalizedString_QString(void*);
 
-void TESLoadScreen::GetLoadingText()
+const char* TESLoadScreen::GetLoadingText()
 {
-    BGSLocalizedString_QString(&LoadingText);
+    return BGSLocalizedString_QString(&LoadingText);
 }
 
 // @f4 0x1404dffb0  bsmain/BSQueuedResourceCollection.h:216
@@ -705,8 +705,8 @@ struct LoadNIFData
 	char pad0c[0x4];
 	TESModel CameraPath;
 	unsigned __int64 pTransform;
-	unsigned int u48;
-	unsigned int u4c;
+	unsigned int pZoomConstraintsA_0;
+	unsigned int pZoomConstraintsA_1;
 };
 void TESModel_ctor(void* apThis);
 
@@ -716,8 +716,8 @@ LoadNIFData* TESLoadScreen_LoadNIFData_ctor(LoadNIFData* apThis)
 	TESModel_ctor(&apThis->CameraPath);
 	apThis->pTransform = 0;
 	apThis->pRotationConstraintsA = 0xb4ff4c;
-	apThis->u48 = 0xbf800000;
-	apThis->u4c = 0x3f800000;
+	apThis->pZoomConstraintsA_0 = 0xbf800000;
+	apThis->pZoomConstraintsA_1 = 0x3f800000;
 	return apThis;
 }
 }   // namespace ns_TESLoadScreen_LoadNIFData_ctor

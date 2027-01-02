@@ -1765,13 +1765,13 @@ struct NiTriIntersect {
     const NiPoint3 *m_rkV1;
     NiPoint3 m_kD, m_kW;
     unsigned char axes[0xa0];
-    NiPoint3 m_kM;
+    NiPoint3 m_kN;
     unsigned char projections[0x28];
     float edgeProjection[2];
     unsigned char remainingProjections[0x48];
     NiPoint3 firstEdge, secondEdge, normal;
     unsigned char sideAxes[0x24];
-    float m_fNdN;
+    float m_fMdM;
     unsigned char intervalState[0x88];
     float m_fIntrTime;
     NiPoint3 m_kIntrPt;
@@ -1786,7 +1786,7 @@ void NiTriIntersect::PEdgeQFaceIntersect(const NiPoint3 &rkP0, const NiPoint3 &r
     float u = -normal.Dot(secondEdge.Cross(diff0));
     if (u >= 0.0f) {
         float v = normal.Dot(firstEdge.Cross(diff0));
-        if (v >= 0.0f && u + v <= m_fNdN) {
+        if (v >= 0.0f && u + v <= m_fMdM) {
             m_kIntrPt = rkP0 + *m_rkV0 * m_fIntrTime;
             return;
         }
@@ -1795,20 +1795,20 @@ void NiTriIntersect::PEdgeQFaceIntersect(const NiPoint3 &rkP0, const NiPoint3 &r
     u = -normal.Dot(secondEdge.Cross(diff1));
     if (u >= 0.0f) {
         float v = normal.Dot(firstEdge.Cross(diff1));
-        if (v >= 0.0f && u + v <= m_fNdN) {
+        if (v >= 0.0f && u + v <= m_fMdM) {
             m_kIntrPt = rkP1 + *m_rkV0 * m_fIntrTime;
             return;
         }
     }
     if (edgeProjection[0] > NiTriIntersect_ms_fEpsilon) {
-        float p = diff0.Dot(m_kM);
+        float p = diff0.Dot(m_kN);
         if (p >= 0.0f && p <= edgeProjection[0]) {
             m_kIntrPt = *m_apkQ[0] + *m_rkV1 * m_fIntrTime +
                        firstEdge * (p / edgeProjection[0]);
             return;
         }
     } else if (edgeProjection[0] < -NiTriIntersect_ms_fEpsilon) {
-        float p = diff0.Dot(m_kM);
+        float p = diff0.Dot(m_kN);
         if (edgeProjection[0] <= p && p <= 0.0f) {
             m_kIntrPt = *m_apkQ[0] + *m_rkV1 * m_fIntrTime +
                        firstEdge * (p / edgeProjection[0]);
@@ -1816,14 +1816,14 @@ void NiTriIntersect::PEdgeQFaceIntersect(const NiPoint3 &rkP0, const NiPoint3 &r
         }
     }
     if (edgeProjection[1] > NiTriIntersect_ms_fEpsilon) {
-        float p = diff0.Dot(m_kM);
+        float p = diff0.Dot(m_kN);
         if (p >= 0.0f && p <= edgeProjection[1]) {
             m_kIntrPt = *m_apkQ[0] + *m_rkV1 * m_fIntrTime +
                        secondEdge * (p / edgeProjection[1]);
             return;
         }
     } else if (edgeProjection[1] < -NiTriIntersect_ms_fEpsilon) {
-        float p = diff0.Dot(m_kM);
+        float p = diff0.Dot(m_kN);
         if (edgeProjection[1] <= p && p <= 0.0f) {
             m_kIntrPt = *m_apkQ[0] + *m_rkV1 * m_fIntrTime +
                        secondEdge * (p / edgeProjection[1]);

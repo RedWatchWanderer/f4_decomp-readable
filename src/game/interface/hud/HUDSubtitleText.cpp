@@ -1000,14 +1000,14 @@ BSTValueEventSink_HUDSubtitleDisplayEvent_BSTEventValueData* BSTValueEventSink_B
 
 // @f4 0x140ad6c30
 namespace ns_HUDSubtitleDisplayData_ctor_HUDSubtitleText {
-void BSFixedStringCS_ctor_2(NiObject* object1, NiObject* object2);
+void BSFixedStringCS_ctor_2(BSFixedStringCS* self, BSFixedStringCS* aRhs);
 
-NiObject* HUDSubtitleDisplayData_ctor_HUDSubtitleText(NiObject* object1, NiObject* object2)
+HUDSubtitleDisplayData* HUDSubtitleDisplayData_ctor_HUDSubtitleText(HUDSubtitleDisplayData* self, HUDSubtitleDisplayData* object2)
 {
-    BSFixedStringCS_ctor_2(object1, object2);
-    BSFixedStringCS_ctor_2(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object1) + 8),
-                   reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object2) + 8));
-    return object1;
+    BSFixedStringCS_ctor_2(reinterpret_cast<BSFixedStringCS*>(self), reinterpret_cast<BSFixedStringCS*>(object2));
+    BSFixedStringCS_ctor_2(reinterpret_cast<BSFixedStringCS*>(reinterpret_cast<uintptr_t>(self) + 8),
+                   reinterpret_cast<BSFixedStringCS*>(reinterpret_cast<uintptr_t>(object2) + 8));
+    return self;
 }
 }   // namespace ns_HUDSubtitleDisplayData_ctor_HUDSubtitleText
 

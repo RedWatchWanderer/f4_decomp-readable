@@ -5,6 +5,8 @@
 #include "shared/FactoryBase.h"
 #include "shared/MovementAgent.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
+#include "types/MovementHandlerAgentUpdateDataSmallDelta.h"
 #include "NewOverloads.h"
 
 // @f4 0x142547a30  bspathfinding/MovementHandlerAgentSpeedPassThrough.cpp:24
@@ -75,7 +77,7 @@ class MovementHandlerAgentSpeedPassThrough;
 // 32-bit value at +0x90 of the context's first record into +0x20 of its second record.
 void MovementHandlerAgentSpeedPassThrough_UpdateSmallDelta(MovementHandlerAgentSpeedPassThrough* object, char** context)
 {
-    *reinterpret_cast<unsigned int*>(context[1] + 0x20) = *reinterpret_cast<unsigned int*>(context[0] + 0x90);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*&>(reinterpret_cast<MovementHandlerAgentUpdateDataSmallDelta*>(context)->rOutputDataSoFar) + 0x20) = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*&>(reinterpret_cast<MovementHandlerAgentUpdateDataSmallDelta*>(context)->rUpdateData) + 0x90);
 }
 
 // @f4 0x142547b70  bspathfinding/MovementHandlerAgentSpeedPassThrough.cpp:73

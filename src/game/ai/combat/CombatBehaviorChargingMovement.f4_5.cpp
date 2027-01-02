@@ -155,7 +155,7 @@ class CombatPath : public CombatObject {
 public:
   virtual void Update();
   virtual void Stop();
-  virtual void Begin();
+  virtual void Start();
   struct RequestMethods {
     void *pathMethods[17];
     CombatPathParameters *(*GetParameters)(CombatPath *);
@@ -237,7 +237,7 @@ void CombatBehaviorSprintAway::Enter() {
       CombatPathParameters *parameters = path->GetParameters();
       CombatPath *currentPath = spPath.ptr;
       parameters->fNormalizedSpeed = speed;
-      currentPath->Begin();
+      currentPath->Start();
       spAimController.Set(new CombatDisableAimController(CombatBehaviorController_pCurrentThread->pController->pCombatController, CombatAimController::CRITICAL, CommandFlag(0)));
       CombatBehaviorContextChargingMovement *ctx = CombatBehaviorContextChild_GetContext_CombatBehaviorContextChargingMovement(this);
       ctx->hMoveTarget = GetHandle(sptarget.pObject);

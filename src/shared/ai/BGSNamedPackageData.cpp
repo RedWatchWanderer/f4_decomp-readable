@@ -512,7 +512,7 @@ public:
     virtual void LoadGame();
     virtual void InitLoadGame();
     virtual void GetDescription();
-    virtual const BSFixedString& GetTypeName() const;
+    virtual const BSFixedString& QType() const;
 };
 
 // src: PC_PDB_2019
@@ -545,9 +545,9 @@ void BGSPackageDataList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, const BGS
     for (uint32_t i = 0; i < uiDataSize; ++i) {
         IPackageData* pdata = pDataA[i];
         uint8_t uID = pUIDsA[i];
-        const BSFixedString& typeID = pdata->GetTypeName();
+        const BSFixedString& typeID = pdata->QType();
         IPackageData* pBaseline = apBaselineData->GetByUID(uID);
-        if (!(pBaseline->GetTypeName() == typeID) || pdata->Compare(pBaseline)) {
+        if (!(pBaseline->QType() == typeID) || pdata->Compare(pBaseline)) {
             ++ialteredData;
             apSaveGameBuffer->SaveData(uID);
             apSaveGameBuffer->SaveString(typeID.QString(), 0);

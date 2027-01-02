@@ -4391,7 +4391,7 @@ extern void* BSFixedString_ctor_2(void* dest, const uintptr_t* source);
 // src: REASONED retains the source name and initializes the accompanying fields.
 uint8_t* InitializeRetainedNameAndMetadataAt8(uint8_t* fields, const uintptr_t* arFirst, const uint32_t* arSecond) {
     BSFixedString_ctor_2(fields, arFirst);
-    *reinterpret_cast<uint32_t*>(fields + 8) = *arSecond;
+    reinterpret_cast<uint32_t&>(reinterpret_cast<BSTTuple<BSFixedString,float>*>(fields)->Second) = *arSecond;
     return fields;
 }
 }   // namespace ns_BSTTuple_BSFixedString_float_ctor_BShkbUtils
@@ -7601,7 +7601,7 @@ void* BSTObjectArenaScrapAlloc_Allocate(PoolAllocator* allocator, uint32_t size)
 
 // A growing pool of 48-byte items, allocated 32 at a time; emptied blocks are kept for reuse.
 struct BSTObjectArena {
-    PoolItem* Allocate();
+    PoolItem* Reserve();
 
     PoolAllocator allocator;
     void* pHead;
@@ -7615,7 +7615,7 @@ struct BSTObjectArena {
 
 // src: reasoned name (hands out the next free item of the arena)
 // Returns the next unused item, starting a new block when the current one is full.
-PoolItem* BSTObjectArena::Allocate()
+PoolItem* BSTObjectArena::Reserve()
 {
     if (!pCurr || pCurrAddPos == pCurr->items + 32) {
         PoolBlock* pallocAddr;

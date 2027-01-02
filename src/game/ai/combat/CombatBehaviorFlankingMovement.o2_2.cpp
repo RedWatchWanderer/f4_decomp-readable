@@ -388,12 +388,12 @@ class CombatBehaviorChase;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChase>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChase>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChase>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChase>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -404,12 +404,12 @@ class CombatBehaviorDistract;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorDistract>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorDistract_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorDistract>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorDistract>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorDistract_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorDistract>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -420,12 +420,12 @@ class CombatBehaviorFlank;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlank>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlank>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlank>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlank>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -436,12 +436,12 @@ class CombatBehaviorFlankDistant;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlankDistant>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlankDistant_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlankDistant>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlankDistant>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlankDistant_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlankDistant>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -452,12 +452,12 @@ class CombatBehaviorStalk;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorStalk>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorStalk>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorStalk>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorStalk>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -468,12 +468,12 @@ class CombatBehaviorWatchTarget;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorWatchTarget>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarget_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorWatchTarget>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorWatchTarget>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorWatchTarget_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorWatchTarget>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }

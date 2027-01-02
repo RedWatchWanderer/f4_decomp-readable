@@ -428,7 +428,7 @@ public:
     virtual void GetBehaviorRootNameReplacement(); virtual void GetBehaviorRootData(); virtual void OnHeadInitialized(); virtual void InitNonNPCAnimation();
     virtual void CheckAndFixSkinAndBoneOrder(); virtual void ModifyAnimationUpdateData(); virtual void ShouldSaveAnimationOnUnloading(); virtual void ShouldSaveAnimationOnSaving();
     virtual void ShouldPerformRevert(); virtual void UpdateAnimation(); virtual void CollectPickNodes(); virtual void vfunc508();
-    virtual const BSTSmartPointer<BipedAnim>& GetCurrentBiped() const;
+    virtual const BSTSmartPointer<BipedAnim>& GetBiped() const;
 
     unsigned long long SourceFiles;
     unsigned long long unk010;
@@ -687,8 +687,8 @@ void EquippedWeaponData::GenerateFireLocationData(
         arWeapon.pObject->IsRangedWeapon())
     {
         NiPoint3 fireLocationOffset = NiPoint3::ZERO;
-        BGSEquipIndex equipIdx = aEquipIndex; // Q14: local copy keeps equip index in register across GetCurrentBiped/GetVisualsRace
-        const BSTSmartPointer<BipedAnim>& spBiped = arActor.GetCurrentBiped();
+        BGSEquipIndex equipIdx = aEquipIndex; // Q14: local copy keeps equip index in register across GetBiped/GetVisualsRace
+        const BSTSmartPointer<BipedAnim>& spBiped = arActor.GetBiped();
         const BSFixedString& weaponBoneName = ActorUtils::GetWeaponBoneName(*arActor.GetVisualsRace(), equipIdx);
         NiAVObject* pWeaponNode = spBiped ? BSUtilities::GetObjectByName(spBiped->pRoot, weaponBoneName, true, true) : 0;
         NiAVObject* pFire = pFireNode;
@@ -734,7 +734,7 @@ static_assert(sizeof(BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPo
 
 // @f4 0x140e6f170  game/ai/AIProcess_MiddleHigh.cpp:793
 namespace ns_EquippedWeaponData_PreloadWeapon {
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_HIGH = 0, IO_TASK_PRIORITY_MID = 3 };
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_CRITICAL, IO_TASK_PRIORITY_MID = 3 };
 
 class QueuedFile {
 public:
@@ -829,7 +829,7 @@ public:
 // src: PC_PDB_2019 0x140e6f170
 void EquippedWeaponData::PreloadWeapon(Actor *apActor, const BGSObjectInstanceT<TESObjectWEAP> &arWeapon) {
   if (arWeapon.pObject) {
-    IO_TASK_PRIORITY ePriority = apActor == TESObjectREFR_pPlayerRefr ? IO_TASK_PRIORITY_HIGH : IO_TASK_PRIORITY_MID;
+    IO_TASK_PRIORITY ePriority = apActor == TESObjectREFR_pPlayerRefr ? IO_TASK_PRIORITY_CRITICAL : IO_TASK_PRIORITY_MID;
     spWeaponPreload = new QueuedFile(ePriority, 0, true);
     BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> queued(ePriority, spWeaponPreload.ptr);
     arWeapon.pObject->preloadable.QueueModelsImpl(queued, ePriority, spWeaponPreload.ptr, arWeapon.spInstanceData);

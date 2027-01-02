@@ -746,7 +746,7 @@ public:
     int m_numSections;
 };
 
-class hkTypeInfoRegistry {
+class hkClassNameRegistry {
 public:
     virtual void unused0();
     virtual void unused1();
@@ -772,7 +772,7 @@ struct hkPackfileObject {
 
 extern const char* hkBinaryPackfileWriter_SECTION_TAG_CLASSNAMES;
 
-bool& classSignaturesUpToDate(bool& result, const void* packfileHeader, hkTypeInfoRegistry* classReg)
+bool& classSignaturesUpToDate(bool& result, const void* packfileHeader, hkClassNameRegistry* classReg)
 {
     int offset = 0;
     int i = 0;

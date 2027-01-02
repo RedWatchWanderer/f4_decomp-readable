@@ -37,6 +37,7 @@
 #include "types/NiBoolKey.h"
 #include "types/NiFloatKey.h"
 #include "layout/NiBlendInterpolator.h"
+#include "types/NiPSysEmitterCtlr.h"
 
 // @f4 0x141c5d0f0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:914
 // NiPSysEmitterCtlr::LoadBinary (vtable slot 27): loads the base modifier-controller data, then reads
@@ -600,10 +601,10 @@ public:
     virtual uint64_t ProcessClone(uint64_t) = 0;
 };
 
-void NiPSysEmitterCtlr_ProcessClone(uint64_t self, uint64_t kCloning)
+void NiPSysEmitterCtlr_ProcessClone(NiPSysEmitterCtlr* self, uint64_t kCloning)
 {
     NiPSysModifierCtlr_ProcessClone();
-    const uint64_t emitterActiveInterpolator = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t emitterActiveInterpolator =reinterpret_cast<const uint64_t&>(self->m_spEmitterActiveInterpolator);
     if (emitterActiveInterpolator == 0) {
         return;
     }

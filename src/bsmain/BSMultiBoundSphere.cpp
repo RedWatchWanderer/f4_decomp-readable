@@ -224,19 +224,19 @@ BSMultiBoundSphere* CreateBSMultiBoundSphere()
 
 // @f4 0x141cc7520  bsmain/BSMultiBoundSphere.cpp:31
 namespace ns_BSMultiBoundSphere_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of BSMultiBoundSphere.  src: RTTI
 extern const void* const BSMultiBoundSphere_vftable[];
 
-struct CombatInventoryItem {
+struct BSMultiBoundSphere {
     const void* const* vftable;
 
-    CombatInventoryItem* BSMultiBoundSphere_ctor();
+    BSMultiBoundSphere* BSMultiBoundSphere_ctor();
 };
 // Base class constructor.
-void BSMultiBoundShape_ctor(CombatInventoryItem* item);
+void BSMultiBoundShape_ctor(BSMultiBoundSphere* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSMultiBoundSphere_ctor()
+// src: RTTI - BSMultiBoundSphere constructor.
+BSMultiBoundSphere* BSMultiBoundSphere::BSMultiBoundSphere_ctor()
 {
     BSMultiBoundShape_ctor(this);
     vftable = BSMultiBoundSphere_vftable;

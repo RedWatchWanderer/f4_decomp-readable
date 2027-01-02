@@ -439,27 +439,35 @@ float GetVerticalPlaneAngleToTarget(const hkVector4f& arBoneUpMSC, const hkVecto
 }   // namespace ns_GetVerticalPlaneAngleToTarget
 
 // @f4 0x14200b890  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:94
+struct BSLookAtModifier
+{
+    char pad0[0x270];
+    int64_t m_bones_m_data; // +0x270
+    int m_bones_m_size; // +0x278
+};
+
 int64_t GetBoneParent(int64_t arModifierC,short *arBoneC)
 {
+  BSLookAtModifier* pBSLookAtModifier = reinterpret_cast<BSLookAtModifier*>(arModifierC);
   int64_t index2;
 
   int value1 = -1;
   int index = 0;
-  if (0 < *(int *)(arModifierC + 0x278)) {
+  if (0 < pBSLookAtModifier->m_bones_m_size) {
     index2 = 0;
     do {
       if (value1 != -1) break;
-      if (*(short *)(index2 + *(int64_t *)(arModifierC + 0x270)) == *arBoneC) {
+      if (*(short *)(index2 + pBSLookAtModifier->m_bones_m_data) == *arBoneC) {
         value1 = index;
       }
       ++index;
       index2 += 0x210;
-    } while (index < *(int *)(arModifierC + 0x278));
+    } while (index < pBSLookAtModifier->m_bones_m_size);
     if (value1 == 0) {
       return arModifierC + 0x60;
     }
   }
-  return (int64_t)(value1 - 1) * 0x210 + *(int64_t *)(arModifierC + 0x270);
+  return (int64_t)(value1 - 1) * 0x210 + pBSLookAtModifier->m_bones_m_data;
 }
 
 // @f4 0x14200be10  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:195

@@ -1570,14 +1570,16 @@ Registration* TMenuFactory_TerminalHolotapeMenu_g_pTerminalHolotapeMenuNameA_cto
 }   // namespace ns_TMenuFactory_TerminalHolotapeMenu_g_pTerminalHolotapeMenuNameA_ctor
 
 // @f4 0x140b84250
-void BSFixedString_ctor_2(NiObject* object1, NiObject* object2);
+struct BSFixedString;
+struct HolotapeSaveData;
+void BSFixedString_ctor_2(BSFixedString* self, BSFixedString* aRhs);
 
-NiObject* HolotapeSaveData_ctor_HolotapeMenu(NiObject* object1, NiObject* object2)
+HolotapeSaveData* HolotapeSaveData_ctor_HolotapeMenu(HolotapeSaveData* self, HolotapeSaveData* object2)
 {
-    BSFixedString_ctor_2(object1, object2);
-    BSFixedString_ctor_2(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object1) + 8),
-                   reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object2) + 8));
-    return object1;
+    BSFixedString_ctor_2(reinterpret_cast<BSFixedString*>(self), reinterpret_cast<BSFixedString*>(object2));
+    BSFixedString_ctor_2(reinterpret_cast<BSFixedString*>(reinterpret_cast<uintptr_t>(self) + 8),
+                   reinterpret_cast<BSFixedString*>(reinterpret_cast<uintptr_t>(object2) + 8));
+    return self;
 }
 
 // @f4 0x140b84280

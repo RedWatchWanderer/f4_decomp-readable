@@ -468,13 +468,13 @@ public:
 
 class TESBoundObject;
 
-struct BGSInventoryList
+struct BGSInventoryInterface
 {
     BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(TESBoundObject* object);
     void SetPlayerHasTakenStack(TESBoundObject* object, uint32_t stackID);
 };
 
-void BGSInventoryList::SetPlayerHasTakenStack(TESBoundObject* arHandleID, uint32_t aStackID)
+void BGSInventoryInterface::SetPlayerHasTakenStack(TESBoundObject* arHandleID, uint32_t aStackID)
 {
     BGSInventoryItem* pitem = BGSInventoryInterface_RequestInventoryItem(arHandleID);
     if (pitem) {

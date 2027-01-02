@@ -108,6 +108,16 @@ MovementTweenerArbiter::MovementTweenerArbiter()
 
 // @f4 0x1424f6580  bspathfinding/MovementTweenerArbiter.cpp:88
 namespace ns_MovementTweenerArbiter_dtor {
+struct MovementTweenerArbiter
+{
+    char pad0[0xE8];
+    uint64_t pAgentsA_pBuffer; // +0xE8
+    char padF0[0x8];
+    unsigned int pAgentsA_iSize; // +0xF8
+    char padFC[0x4];
+    uint64_t pRegisterInterface; // +0x100
+};
+
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t IMovementQueryTweener_vftable[];
 extern uint8_t IMovementSetTweener_vftable[];
@@ -133,18 +143,19 @@ struct IMovementControllerRegisterInterface {
 
 void MovementTweenerArbiter_dtor(uint64_t *self)
 {
+  MovementTweenerArbiter* pThis = reinterpret_cast<MovementTweenerArbiter*>(self);
   *self = reinterpret_cast<uint64_t>(MovementTweenerArbiter_vftable_MovementArbiter);
   self[3] = reinterpret_cast<uint64_t>(MovementTweenerArbiter_vftable_IMovementSetTweener);
   self[4] = reinterpret_cast<uint64_t>(MovementTweenerArbiter_vftable_IMovementQueryTweener);
-  int64_t *oldRegisterInterface = (int64_t *)self[0x20];
+  int64_t *oldRegisterInterface = (int64_t *)pThis->pRegisterInterface;
   if (oldRegisterInterface != nullptr) {
     reinterpret_cast<IMovementControllerRegisterInterface*>(oldRegisterInterface)->UnregisterInterface((uint64_t)(IMovementSetTweener_TypeString));
-    reinterpret_cast<IMovementControllerRegisterInterface*>(self[0x20])->UnregisterInterface((uint64_t)(IMovementQueryTweener_TypeString));
-    self[0x20] = 0;
+    reinterpret_cast<IMovementControllerRegisterInterface*>(pThis->pRegisterInterface)->UnregisterInterface((uint64_t)(IMovementQueryTweener_TypeString));
+    pThis->pRegisterInterface = 0;
   }
-  if (self[0x1d] != 0) {
+  if (pThis->pAgentsA_pBuffer != 0) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0x1d));
-    *(uint32_t *)(self + 0x1f) = 0;
+    pThis->pAgentsA_iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(self + 0x1f));
   BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x1d));
@@ -161,13 +172,13 @@ void MovementTweenerArbiter_dtor(uint64_t *self)
 namespace ns_MovementTweenerArbiter_GetPipelineStage {
 extern char IMovementTweenerAgent_StageString;
 
-class BGSProcedureRangeExecState
+class MovementTweenerArbiter
 {
 public:
     const void* MovementTweenerArbiter_GetPipelineStage() const;
 };
 
-const void* BGSProcedureRangeExecState::MovementTweenerArbiter_GetPipelineStage() const
+const void* MovementTweenerArbiter::MovementTweenerArbiter_GetPipelineStage() const
 {
     return &IMovementTweenerAgent_StageString;
 }
@@ -552,10 +563,11 @@ class MovementTweenerArbiter;
 // +0x20 into the point it is given and the value at +0x2C into *afRetRotationSpeed; answers true.
 bool MovementTweenerArbiter_GetSpeeds(MovementTweenerArbiter* object, uint32_t* arRetSpeedVector, uint32_t* afRetRotationSpeed)
 {
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arRetSpeedVector);
     const uint32_t* fields = reinterpret_cast<const uint32_t*>(object);
-    arRetSpeedVector[0] = fields[8];
-    arRetSpeedVector[1] = fields[9];
-    arRetSpeedVector[2] = fields[10];
+    reinterpret_cast<uint32_t&>(pNiPoint3->x) = fields[8];
+    reinterpret_cast<uint32_t&>(pNiPoint3->y) = fields[9];
+    reinterpret_cast<uint32_t&>(pNiPoint3->z) = fields[10];
     *afRetRotationSpeed = fields[11];
     return true;
 }

@@ -4308,18 +4308,18 @@ void BSTOptional_BSTOptional_BGSLocalizedString_ClearValue(TargetObject* self) {
 
 // @f4 0x140acb590  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_BGSLocalizedString_ClearValue {
-class NiAVObject {
+class BSTOptional {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedStringCS_dtor(NiAVObject* object);
+void BSFixedStringCS_dtor(BSFixedStringCS* self);
 
-void BSTOptional_BGSLocalizedString_ClearValue(NiAVObject* apArg1)
+void BSTOptional_BGSLocalizedString_ClearValue(BSTOptional* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedStringCS_dtor(apArg1);
+        BSFixedStringCS_dtor(reinterpret_cast<BSFixedStringCS*>(apArg1));
         apArg1->unk08 = 0;
     }
 }

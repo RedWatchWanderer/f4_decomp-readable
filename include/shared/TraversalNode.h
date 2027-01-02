@@ -7,5 +7,5 @@ struct TraversalNode {
     virtual void slot1();
     virtual void slot2();
     virtual void slot3();
-    virtual TraversalChildren* GetChildren();
+    virtual TraversalChildren* IsNode();
 };

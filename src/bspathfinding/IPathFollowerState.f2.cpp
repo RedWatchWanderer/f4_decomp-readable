@@ -4,8 +4,17 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "fields/BSPathingSolution.h"
 
 // @f4 0x142567960  bspathfinding/IPathFollowerState.cpp:105
+
+struct PathFollowerStateUpdateData
+{
+    char pad0[0x28];
+    char* spPath; // +0x28
+    char pad30[0x18];
+    float fCurrentParameter; // +0x48
+};
 
 float BSPathingSolution_ComputeDistanceBetweenParameters(void* path, float start, float end);
 
@@ -13,13 +22,14 @@ float BSPathingSolution_ComputeDistanceBetweenParameters(void* path, float start
 // last point. Returns 0 when the position is already past the end.
 float IPathFollowerStateUtils_GetDistanceToParameter(char* arDataC, float afNextNodeParameter)
 {
-    char* path = *reinterpret_cast<char**>(arDataC + 0x28);
+    PathFollowerStateUpdateData* pPathFollowerStateUpdateData = reinterpret_cast<PathFollowerStateUpdateData*>(arDataC);
+    char* path = pPathFollowerStateUpdateData->spPath;
     if (afNextNodeParameter == FLT_MAX) {
-        afNextNodeParameter = static_cast<float>(*reinterpret_cast<uint32_t*>(path + 0xA0) - 1);
+        afNextNodeParameter = static_cast<float>(reinterpret_cast<fields::BSPathingSolution*>(path)->CurrentPathingNodes_iSize - 1);
     }
-    float start = *reinterpret_cast<float*>(arDataC + 0x48);
+    float start = pPathFollowerStateUpdateData->fCurrentParameter;
     if (start < afNextNodeParameter) {
-        return BSPathingSolution_ComputeDistanceBetweenParameters(*reinterpret_cast<char**>(arDataC + 0x28), start, afNextNodeParameter);
+        return BSPathingSolution_ComputeDistanceBetweenParameters(pPathFollowerStateUpdateData->spPath, start, afNextNodeParameter);
     }
     return 0.0f;
 }

@@ -205,17 +205,31 @@ void VelocityObstacle_Polygon_dtor(char* object)
 
 // @f4 0x1425633e0  bspathfinding/VelocityObstacle.cpp:84
 namespace ns_VelocityObstacle_Polygon_ctor_2 {
+namespace VelocityObstacle
+{
+struct Polygon
+{
+    uint32_t BoundsMin_x; // +0x0
+    uint32_t BoundsMin_y; // +0x4
+    uint32_t BoundsMin_z; // +0x8
+    uint32_t BoundsMax_x; // +0xC
+    uint32_t BoundsMax_y; // +0x10
+    uint32_t BoundsMax_z; // +0x14
+};
+}
+
 void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_ctor_VelocityObstacle(void* target, const void* source);
 
 // Copies the record: its six 32-bit values, then the part at +0x18 with BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_ctor_VelocityObstacle; returns the target.
 uint32_t* VelocityObstacle_Polygon_ctor_2(uint32_t* target, const uint32_t* arPoly)
 {
-    target[0] = arPoly[0];
-    target[1] = arPoly[1];
-    target[2] = arPoly[2];
-    target[3] = arPoly[3];
-    target[4] = arPoly[4];
-    target[5] = arPoly[5];
+    VelocityObstacle::Polygon* pThis = reinterpret_cast<VelocityObstacle::Polygon*>(target);
+    pThis->BoundsMin_x = arPoly[0];
+    pThis->BoundsMin_y = arPoly[1];
+    pThis->BoundsMin_z = arPoly[2];
+    pThis->BoundsMax_x = arPoly[3];
+    pThis->BoundsMax_y = arPoly[4];
+    pThis->BoundsMax_z = arPoly[5];
     BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_120_ctor_VelocityObstacle(target + 6, arPoly + 6);
     return target;
 }
@@ -584,6 +598,15 @@ bool ObstaclePolygon::CheckVelocity(const NiPoint3 &arActorPos,
 }   // namespace ns_VelocityObstacle_ObstaclePolygon_CheckVelocity
 
 // @f4 0x142564060  bspathfinding/VelocityObstacle.cpp:404
+namespace VelocityObstacle
+{
+struct ObstaclePolygon
+{
+    char pad0[0x98];
+    unsigned int PolygonData_Vertices_iSize; // +0x98
+};
+}
+
 struct Item {
     char bytes[0xC];
 };
@@ -594,7 +617,7 @@ void VelocityObstacle_Polygon_AddVertex(void* object, Item* item);
 // value at +0xA0.
 void VelocityObstacle_ObstaclePolygon_ClosePolygon(char* object)
 {
-    uint32_t count = *reinterpret_cast<uint32_t*>(object + 0x98);
+    uint32_t count = reinterpret_cast<VelocityObstacle::ObstaclePolygon*>(object)->PolygonData_Vertices_iSize;
     Item* items;
     if (*reinterpret_cast<uint32_t*>(object + 0x18) & 0x80000000) {
         items = reinterpret_cast<Item*>(object + 0x20);

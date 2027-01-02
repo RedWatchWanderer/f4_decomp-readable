@@ -220,14 +220,26 @@ void UpdateGains(BSDirectAtModifier& arMod, hkBool aDirectAt, float aTimeStep)
 }   // namespace ns_UpdateGains
 
 // @f4 0x142008140  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:242
+struct BSDirectAtModifier
+{
+    char pad0[0xB0];
+    uint8_t m_drawDebugInfo; // +0xB0
+    char padB1[0xB];
+    float m_currentGain; // +0xBC
+    char padC0[0x4];
+    float m_headingOffset; // +0xC4
+    float m_pitchOffset; // +0xC8
+};
+
 void UpdateAngles(int64_t arMod,float aYawTargetOffset,float aPitchTargetOffset)
 {
-  *(float *)(arMod + 0xc4) =
-       (aYawTargetOffset - *(float *)(arMod + 0xc4)) * *(float *)(arMod + 0xbc) +
-       *(float *)(arMod + 0xc4);
-  *(float *)(arMod + 200) =
-       (aPitchTargetOffset - *(float *)(arMod + 200)) * *(float *)(arMod + 0xbc) +
-       *(float *)(arMod + 200);
+  BSDirectAtModifier* pBSDirectAtModifier = reinterpret_cast<BSDirectAtModifier*>(arMod);
+  pBSDirectAtModifier->m_headingOffset =
+       (aYawTargetOffset - pBSDirectAtModifier->m_headingOffset) * pBSDirectAtModifier->m_currentGain +
+       pBSDirectAtModifier->m_headingOffset;
+  pBSDirectAtModifier->m_pitchOffset =
+       (aPitchTargetOffset - pBSDirectAtModifier->m_pitchOffset) * pBSDirectAtModifier->m_currentGain +
+       pBSDirectAtModifier->m_pitchOffset;
 }
 
 // @f4 0x142008190  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:255
@@ -235,6 +247,7 @@ extern unsigned char real_3c23d70a[];
 
 void ApplyHeuristics(__int64 arMod, unsigned char aDirectAt, float aYawTargetOffset, float aPitchTargetOffset)
 {
+    BSDirectAtModifier* pBSDirectAtModifier = reinterpret_cast<BSDirectAtModifier*>(arMod);
     float t1001;
     float v_lh1;
     __m128 t5001;
@@ -265,7 +278,7 @@ void ApplyHeuristics(__int64 arMod, unsigned char aDirectAt, float aYawTargetOff
     float t1004 = *(float*)real_3c23d70a;
     unsigned int t1006 = (unsigned int)0;
     if (aDirectAt == (unsigned char)0) {
-        t1001 = *(float*)((char*)(arMod) + 196);
+        t1001 = pBSDirectAtModifier->m_headingOffset;
         v_lh1 = t1001;
         t5001 = _mm_load_ss((float*)((__int64)&v_lh1));
         t1002 = _mm_castps_si128(t5001);
@@ -274,9 +287,9 @@ void ApplyHeuristics(__int64 arMod, unsigned char aDirectAt, float aYawTargetOff
         t5002 = _mm_castsi128_ps(t1005);
         t5003 = _mm_cvtss_f32(t5002);
         if (!(t5003 >= t1004)) {
-            *(int*)((char*)(arMod) + 196) = (int)(t1006);
+            reinterpret_cast<int&>(pBSDirectAtModifier->m_headingOffset) = (int)(t1006);
         }
-        t1007 = *(float*)((char*)(arMod) + 200);
+        t1007 = pBSDirectAtModifier->m_pitchOffset;
         v_lh1 = t1007;
         t5004 = _mm_load_ss((float*)((__int64)&v_lh1));
         t1008 = _mm_castps_si128(t5004);
@@ -285,10 +298,10 @@ void ApplyHeuristics(__int64 arMod, unsigned char aDirectAt, float aYawTargetOff
         t5005 = _mm_castsi128_ps(t1010);
         t5006 = _mm_cvtss_f32(t5005);
         if (!(t5006 >= t1004)) {
-            *(int*)((char*)(arMod) + 200) = (int)(t1006);
+            reinterpret_cast<int&>(pBSDirectAtModifier->m_pitchOffset) = (int)(t1006);
         }
     }
-    float t1011 = aYawTargetOffset - *(float*)((char*)(arMod) + 196);
+    float t1011 = aYawTargetOffset - pBSDirectAtModifier->m_headingOffset;
     v_lh1 = t1011;
     t5007 = _mm_load_ss((float*)((__int64)&v_lh1));
     t1012 = _mm_castps_si128(t5007);
@@ -297,7 +310,7 @@ void ApplyHeuristics(__int64 arMod, unsigned char aDirectAt, float aYawTargetOff
     t5008 = _mm_castsi128_ps(t1014);
     float t5009 = _mm_cvtss_f32(t5008);
     if (!(t5009 >= t1004)) {
-        t1015 = aPitchTargetOffset - *(float*)((char*)(arMod) + 200);
+        t1015 = aPitchTargetOffset - pBSDirectAtModifier->m_pitchOffset;
         v_lh1 = t1015;
         t5010 = _mm_load_ss((float*)((__int64)&v_lh1));
         t1016 = _mm_castps_si128(t5010);
@@ -306,7 +319,7 @@ void ApplyHeuristics(__int64 arMod, unsigned char aDirectAt, float aYawTargetOff
         t5011 = _mm_castsi128_ps(t1018);
         t5012 = _mm_cvtss_f32(t5011);
         if (!(t5012 >= t1004)) {
-            *(int*)((char*)(arMod) + 188) = (int)(t1006);
+            reinterpret_cast<int&>(pBSDirectAtModifier->m_currentGain) = (int)(t1006);
         }
     }
 }
@@ -350,7 +363,7 @@ void BSCustomUtils_DrawDebugTripod(void* arg, float value);
 
 void DrawDebugVisuals(uint8_t* object, void* arg)
 {
-    if (object[0xb0] != 0)
+    if (reinterpret_cast<BSDirectAtModifier*>(object)->m_drawDebugInfo != 0)
         BSCustomUtils_DrawDebugTripod(arg, 15.0f);
 }
 

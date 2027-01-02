@@ -156,27 +156,28 @@ uint64_t *
 TrespassPackage_ctor_Actor(uint64_t *self,uint64_t apCriminal,uint64_t apOwner,uint32_t aiwarninglevel)
 
 {
+  fields::TrespassPackage* pThis = reinterpret_cast<fields::TrespassPackage*>(self);
   uint8_t newtarget [24];
   uint8_t loc [40];
 
   TESPackage_ctor();
   self[0x19] = 0;
   *self = (uint64_t)TrespassPackage_vftable;
-  self[0x1a] = apOwner;
+  reinterpret_cast<uint64_t&>(pThis->pOwner) = apOwner;
   TESPackage_SetPackType((uint64_t)(self),(uint64_t)(0x17));
-  *(uint32_t *)(self + 4) |= 6;
+  pThis->PackData_iPackFlags |= 6;
   PackageLocation_ctor((uint64_t)(loc));
   PackageLocation_SetLocReference((uint64_t)(loc),apCriminal);
   TESPackage_SetPackageLocation((uint64_t)(self),(uint64_t)(loc));
   PackageTarget_ctor((uint64_t)(newtarget));
   TESPackage_SetPackageTarget((uint64_t)(self),(uint64_t)(newtarget));
   *(uint32_t *)(self + 0x18) = 0x12;
-  PackageTarget_SetTargType(self[8],(uint64_t)(0));
-  PackageTarget_SetTargReference(self[8],apCriminal);
-  PackageTarget_SetTargValue(self[8],(uint32_t)(400));
-  *(uint32_t *)(self + 0x1b) = 0xffffffff;
+  PackageTarget_SetTargType(reinterpret_cast<uint64_t&>(pThis->pPackTarg),(uint64_t)(0));
+  PackageTarget_SetTargReference(reinterpret_cast<uint64_t&>(pThis->pPackTarg),apCriminal);
+  PackageTarget_SetTargValue(reinterpret_cast<uint64_t&>(pThis->pPackTarg),(uint32_t)(400));
+  pThis->iCrimeNumber = 0xffffffff;
   *(uint32_t *)&((fields::TrespassPackage *)self)->iwarninglevel = aiwarninglevel;
-  *(uint32_t *)(self + 0x1c) = 0;
+  pThis->iNumberActors = 0;
   PackageTarget_dtor((uint64_t)(newtarget));
   PackageLocation_dtor((uint64_t)(loc));
   return self;

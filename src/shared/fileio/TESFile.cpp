@@ -2551,7 +2551,7 @@ public:
     virtual void VirtualFunction04();
     virtual uint64_t DoRead(void* buffer, uint64_t size);
     virtual void VirtualFunction06();
-    virtual void DoSeek(uint32_t offset, uint32_t whence);
+    virtual void Seek(uint32_t offset, uint32_t whence);
 
     uint64_t Read(void* buffer, uint64_t size)
     {
@@ -2606,7 +2606,7 @@ bool TESFile::GetChunkData(void* apData, uint32_t auiMaxSize)
 
     if (m_chunkoffset > 0) {
         if (!bcomp) {
-            m_pFile->DoSeek(m_formoffset + 0x1E + m_fileoffset, NiFile_ms_iSeekSet);
+            m_pFile->Seek(m_formoffset + 0x1E + m_fileoffset, NiFile_ms_iSeekSet);
         }
         m_chunkoffset = 0;
     }
@@ -3284,9 +3284,9 @@ namespace ns_TESFile_SetOptimizedFile {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt334Mask10(uint32_t* fields, bool abVal) {
     if (abVal) {
-        fields[205] |= 0x10;
+        reinterpret_cast<fields::TESFile*>(fields)->m_Flags |= 0x10;
     } else {
-        fields[205] &= ~0x10;
+        reinterpret_cast<fields::TESFile*>(fields)->m_Flags &= ~0x10;
     }
 }
 }   // namespace ns_TESFile_SetOptimizedFile
@@ -3341,9 +3341,9 @@ namespace ns_TESFile_SetAltered {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt334Mask2(uint32_t* fields, bool altered) {
     if (altered) {
-        fields[205] |= 0x2;
+        reinterpret_cast<fields::TESFile*>(fields)->m_Flags |= 0x2;
     } else {
-        fields[205] &= ~0x2;
+        reinterpret_cast<fields::TESFile*>(fields)->m_Flags &= ~0x2;
     }
 }
 }   // namespace ns_TESFile_SetAltered
@@ -3368,9 +3368,9 @@ bool TESFile::GetAltered() const
 // src: PDB 1.10.155 name TESFile::SetActive; description (ours): sets or clears one field bit according to the requested state.
 void TESFile_SetActive(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[205] |= 0x8;
+        reinterpret_cast<fields::TESFile*>(fields)->m_Flags |= 0x8;
     } else {
-        fields[205] &= ~0x8;
+        reinterpret_cast<fields::TESFile*>(fields)->m_Flags &= ~0x8;
     }
 }
 
@@ -4359,9 +4359,9 @@ bool TESFile_AddAuxBuffer()
 // src: PDB 1.10.155 name TESFile::SetTempIDOwner; description (ours): sets or clears one field bit according to the requested state.
 void TESFile_SetTempIDOwner(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[205] |= 0x20;
+        reinterpret_cast<fields::TESFile*>(fields)->m_Flags |= 0x20;
     } else {
-        fields[205] &= ~0x20;
+        reinterpret_cast<fields::TESFile*>(fields)->m_Flags &= ~0x20;
     }
 }
 

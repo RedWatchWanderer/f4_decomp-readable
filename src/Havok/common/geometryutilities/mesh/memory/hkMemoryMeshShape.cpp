@@ -656,13 +656,13 @@ void* hkMemoryMeshShape::getMesh() const
 }   // namespace ns_hkMemoryMeshShape_getName
 
 // @f4 0x141f5cce0  Havok/common/geometryutilities/mesh/hkMeshShape.h:277
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkMeshShape virtual slot 7: returns zero.
+class hkMeshShape {
 public:
     virtual int hkMeshShape_getName();
 };
 
-int BGSActionData::hkMeshShape_getName() {
+int hkMeshShape::hkMeshShape_getName() {
     return 0;
 }
 

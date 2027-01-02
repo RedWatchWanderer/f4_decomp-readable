@@ -5611,23 +5611,23 @@ LocalHkVector4Comparison hkSimdFloat32::hkSimdFloat32_greater(const hkSimdFloat3
 }   // namespace ns_hkSimdFloat32_greater
 
 // @f4 0x1401a3100  Havok/physics/physics/collide/shape/convex/hknpConvexShape.inl:74
-void hknpConvexShape_init(uint64_t self, uint64_t numVertices, float radius, uint64_t sizeOfBaseClass)
+void hknpConvexShape_init(hknpConvexShape* self, uint64_t numVertices, float radius, uint64_t sizeOfBaseClass)
 {
-    *reinterpret_cast<uint16_t*>(self + 0x10) = (*reinterpret_cast<const uint16_t*>(self + 0x10) | 1);
-    *reinterpret_cast<float*>(self + 0x14) = radius;
-    *reinterpret_cast<uint16_t*>(self + 0x30) = static_cast<uint16_t>(numVertices);
-    *reinterpret_cast<uint16_t*>(self + 0x32) = (((static_cast<uint16_t>(sizeOfBaseClass) + 15) & static_cast<uint16_t>(0xfff0)) - 0x30);
+    reinterpret_cast<uint16_t&>(self->m_flags) = (reinterpret_cast<const uint16_t&>(self->m_flags) | 1);
+    self->m_convexRadius = radius;
+    self->m_vertices.m_size = static_cast<uint16_t>(numVertices);
+    self->m_vertices.m_offset = (((static_cast<uint16_t>(sizeOfBaseClass) + 15) & static_cast<uint16_t>(0xfff0)) - 0x30);
 }
 
 // @f4 0x1401a3130  Havok/physics/physics/collide/shape/hknpShape.inl:60
 // src: REASONED initializes selected object fields from the argument and defaults.
-void InitializeFieldsFromArgumentAt13And20And12And18And14And10(uint8_t* fields, uint8_t dispatchType) {
-    fields[19] = dispatchType;
-    *reinterpret_cast<uint64_t*>(fields + 32) = 0;
-    fields[18] = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 20) = 0;
-    *reinterpret_cast<uint16_t*>(fields + 16) = 0;
+void InitializeFieldsFromArgumentAt13And20And12And18And14And10(hknpShape* fields, uint8_t dispatchType) {
+    reinterpret_cast<uint8_t&>(fields->m_dispatchType) = dispatchType;
+    reinterpret_cast<uint64_t&>(fields->m_properties) = 0;
+    fields->m_numShapeKeyBits = 0;
+    fields->m_userData = 0;
+    reinterpret_cast<uint32_t&>(fields->m_convexRadius) = 0;
+    reinterpret_cast<uint16_t&>(fields->m_flags) = 0;
 }
 
 // @f4 0x1401a3150  Havok/physics/physics/collide/shape/convex/sphere/hknpSphereShape.inl:20

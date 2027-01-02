@@ -654,7 +654,7 @@ public:
     virtual void Vf60();
     virtual void ReadUInt(unsigned int& aruiValue);  // +0x68
     virtual void Vf70();
-    virtual void ReadString(BSFixedString& arValue); // +0x78
+    virtual void ReadImpl(BSFixedString& arValue); // +0x78
 };
 
 class BSAnimationGraphLoadScrapper
@@ -784,7 +784,7 @@ bool BSAnimationGraphManager::Load(IAnimationStreamRead& arReadFrom)
     for (unsigned int uigraph = 0; uigraph < uinumGraphToLoad; ++uigraph) {
         const bool bshouldLoadGraph = uinumGraphToLoad == spGraphA.uiSize;
         BSFixedString graphType;
-        arReadFrom.ReadString(graphType);
+        arReadFrom.ReadImpl(graphType);
         if (bshouldLoadGraph && graphType == spGraphA[uigraph]->BShkbAnimationGraph_GetGraphTypeImpl()) {
             if (spGraphA[uigraph]->LoadImpl(arReadFrom) && bResult)
                 bResult = true;

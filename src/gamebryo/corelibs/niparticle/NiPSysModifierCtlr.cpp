@@ -168,6 +168,12 @@ bool NiPSysModifierCtlr_IsEqual(NiPSysModifierCtlr* self, NiPSysModifierCtlr* pk
 
 // @f4 0x141c64950  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:34
 namespace ns_NiPSysModifierCtlr_dtor {
+struct NiPSysModifierCtlr
+{
+    char pad0[0x48];
+    uint64_t m_spInterpolator; // +0x48
+};
+
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t NiTimeController_dtor(uint64_t);
 class NiRefObject {
@@ -182,7 +188,7 @@ uint64_t NiPSysModifierCtlr_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>((self + 0x50) - 0x50) = reinterpret_cast<uintptr_t>(NiPSysModifierCtlr_vftable);
     BSFixedString_dtor((self + 0x50));
-    const uint64_t oldInterpolator = *reinterpret_cast<const uint64_t*>(self + 0x48);
+    const uint64_t oldInterpolator =reinterpret_cast<NiPSysModifierCtlr*>(self)->m_spInterpolator;
     if (oldInterpolator == 0) {
         return NiTimeController_dtor(self);
     }

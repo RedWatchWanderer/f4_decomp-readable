@@ -93,6 +93,8 @@
 #include "BSTHashMap.h"
 #include "types/HavokBodySaveLoad.h"
 #include "BSTObjectArena.h"
+#include "Actor.h"
+#include "types/BSValueNode.h"
 
 template <class T0, class T1> class BSPointerHandle;
 template <int V0, int V1> class BSUntypedPointerHandle;
@@ -4282,22 +4284,22 @@ template void BSTArray<BSTTuple<bhkNPCollisionObject*,bhkNPCollisionObject*>, BS
 
 // @f4 0x14042a2b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ColObjSaveLoad_BSScrapArrayAllocator_Clear {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_ColObjSaveLoad_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_ColObjSaveLoad_BSScrapArrayAllocator_Clear(bool abFreeMemory)
+void BSTArray::BSTArray_ColObjSaveLoad_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -4308,22 +4310,22 @@ void NiCamera::BSTArray_ColObjSaveLoad_BSScrapArrayAllocator_Clear(bool abFreeMe
 
 // @f4 0x14042a2e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_BSPointerHandle_Actor(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_BSPointerHandle_Actor(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_BSPointerHandle_Actor(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -8883,11 +8885,11 @@ void UpdateByteBitsAt0(uint8_t* fields, bool abTF, uint8_t aMask) {
 // @f4 0x14042ed80  bsmain/BSValueNode.h:42
 namespace ns_BSValueNode_SetBit {
 // src: REASONED sets or clears the bits selected by the caller.
-void UpdateByteBitsAt140(uint8_t* fields, bool bVal, uint8_t uMask) {
+void UpdateByteBitsAt140(BSValueNode* fields, bool bVal, uint8_t uMask) {
     if (bVal) {
-        fields[320] |= uMask;
+        reinterpret_cast<uint8_t&>(fields->m_uFlags) |= uMask;
     } else {
-        fields[320] &= ~uMask;
+        reinterpret_cast<uint8_t&>(fields->m_uFlags) &= ~uMask;
     }
 }
 }   // namespace ns_BSValueNode_SetBit
@@ -8976,9 +8978,9 @@ void MenuTopicManager::SetDialogueMenuSlow(bool abflag) { bMenuSlow = abflag; }
 // src: PDB 1.10.155 name Actor::SetDisableQueued; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetDisableQueued(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[272] |= 0x400;
+        reinterpret_cast<Actor*>(fields)->uiMoreFlags |= 0x400;
     } else {
-        fields[272] &= ~0x400;
+        reinterpret_cast<Actor*>(fields)->uiMoreFlags &= ~0x400;
     }
 }
 

@@ -1163,7 +1163,7 @@ class Op {
 public:
     virtual ~Op();
     virtual void v08();
-    virtual void Begin(LocalCacheDrive* apDrive);                           // +0x10
+    virtual void OnInit(LocalCacheDrive* apDrive);                           // +0x10
     virtual void OnPacketWrite(LocalCacheDrive* apDrive, uint64_t auiBytes);     // +0x18
     virtual void Finish(LocalCacheDrive* apDrive);                          // +0x20
 
@@ -1229,7 +1229,7 @@ int Task::CopyStreamASync(CacheContext& arCtx, const BSTSmartPointer_BSResource_
     pbuffers[0] = arCtx.pBuffer;
     pbuffers[1] = arCtx.pBuffer + uihalfSize;
 
-    arspOp->Begin(arCtx.rCacheDrive);
+    arspOp->OnInit(arCtx.rCacheDrive);
     result = arFunctor.spSource->StartRead(pbuffers[0], uihalfSize, arFunctor.uiStreamPos);
     if (result == 0) {
         while (remaining) {

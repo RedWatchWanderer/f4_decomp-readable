@@ -79,14 +79,14 @@ public:
 void BSMultiBoundNode_CopyMembers(BSMultiBoundNode* self, uint64_t pDest, uint64_t arCloneData)
 {
     BSNiNode_CopyMembers();
-    const uint64_t multiBound = *reinterpret_cast<const uint64_t*>(reinterpret_cast<char*>(self) + 0x140);
+    const uint64_t multiBound =reinterpret_cast<const uint64_t&>(self->spMultiBound);
     const uint64_t callResult421 = reinterpret_cast<BSMultiBound*>(multiBound)->CreateClone(arCloneData);
-    const uint64_t oldMultiBound = *reinterpret_cast<const uint64_t*>(pDest + 0x140);
+    const uint64_t oldMultiBound =reinterpret_cast<const uint64_t&>(reinterpret_cast<BSMultiBoundNode*>(pDest)->spMultiBound);
     if (oldMultiBound != callResult421) {
         if (callResult421 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult421)->value);
         }
-        *reinterpret_cast<uint64_t*>(pDest + 0x140) = callResult421;
+reinterpret_cast<uint64_t&>(reinterpret_cast<BSMultiBoundNode*>(pDest)->spMultiBound) = callResult421;
         if (oldMultiBound != 0) {
             const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldMultiBound)->value));
             if (atomicValue811 == 0) {

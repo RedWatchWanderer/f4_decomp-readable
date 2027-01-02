@@ -91,11 +91,11 @@ void BSNiAlphaPropertyTestRefController_SaveBinary(void)
 }
 
 // @f4 0x1428c6830  bsshader/BSNiAlphaPropertyTestRefController.cpp:65
-void NiFloatInterpController_IsEqual();
+bool NiFloatInterpController_IsEqual();
 
-void BSNiAlphaPropertyTestRefController_IsEqual(void)
+bool BSNiAlphaPropertyTestRefController_IsEqual(void)
 {
-    NiFloatInterpController_IsEqual();
+    return NiFloatInterpController_IsEqual();
 }
 
 // @f4 0x1428c6840  bsshader/BSNiAlphaPropertyTestRefController.cpp:22

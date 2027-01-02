@@ -8,6 +8,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "TESForm.h"
 
 // @f4 0x140e8f480  game/ai/BGSFootstepManager.cpp:85
 // The engine's thread-local state word at .tls offset 0x9c0.  src: data in the executable
@@ -38,20 +39,20 @@ int BGSFootstepManager_ProcessEvent(void* self, uint32_t* arEvent)
 // @f4 0x140e8f4d0  game/ai/BGSFootstepManager.cpp:99
 namespace ns_BGSFootstepManager_IsFootstepEvent {
 extern char ValidFootstepTags[];
-void BSTSetBase_GetIsElement_BSFixedString(void*, unsigned __int64);
+bool BSTSetBase_GetIsElement_BSFixedString(void*, unsigned __int64);
 
-void BGSFootstepManager_IsFootstepEvent(void*, unsigned __int64 arEvtC)
+bool BGSFootstepManager_IsFootstepEvent(void*, unsigned __int64 arEvtC)
 {
-	BSTSetBase_GetIsElement_BSFixedString(ValidFootstepTags, arEvtC + 8);
+	return BSTSetBase_GetIsElement_BSFixedString(ValidFootstepTags, arEvtC + 8);
 }
 }   // namespace ns_BGSFootstepManager_IsFootstepEvent
 
 // @f4 0x140e8f4f0  game/ai/BGSFootstepManager.cpp:107
 namespace ns_BGSFootstepManager_IsValidMidairFootstep {
 extern uint8_t ValidMidairTags;
-void* BSTSetBase_GetIsElement_BSFixedString(void*);
+bool BSTSetBase_GetIsElement_BSFixedString(void*);
 
-void* BGSFootstepManager_IsValidMidairFootstep(void) {
+bool BGSFootstepManager_IsValidMidairFootstep(void) {
     return BSTSetBase_GetIsElement_BSFixedString(&ValidMidairTags);
 }
 }   // namespace ns_BGSFootstepManager_IsValidMidairFootstep
@@ -84,7 +85,7 @@ extern unsigned char ValidFootstepTags_at_8[];
 
 uint32_t BGSFootstepManager_lambda_c1bcd173_helper_func_cdecl(uint64_t apForm)
 {
-    const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
+    const uint32_t formFlags =reinterpret_cast<TESForm*>(apForm)->iFormFlags;
     if ((static_cast<uint8_t>((formFlags >> 5)) & 1) == 0) {
         const uint64_t callResult261 = BSFixedString_QLength(apForm + 0x20);
         if (static_cast<uint32_t>(callResult261) != 0) {

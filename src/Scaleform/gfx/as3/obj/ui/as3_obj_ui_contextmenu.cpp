@@ -1463,16 +1463,16 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_vftable[];
 
-struct CombatInventoryItem {
+struct ContextMenu {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_ctor(Scaleform::GFx::AS3::InstanceTraits::Traits& t);
+    ContextMenu* Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_ctor(Scaleform::GFx::AS3::InstanceTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::InstanceTraits::Traits&);
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(ContextMenu* self, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_ctor(Scaleform::GFx::AS3::InstanceTraits::Traits& t)
+ContextMenu* ContextMenu::Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_ctor(Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_vftable;
@@ -2009,16 +2009,16 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Mouse_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_ui_Mouse_vftable[];
 
-struct CombatInventoryItem {
+struct Mouse {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_ui_Mouse_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
+    Mouse* Scaleform_GFx_AS3_Classes_fl_ui_Mouse_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
+void Scaleform_GFx_AS3_Class_ctor(Mouse* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_ui_Mouse_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
+Mouse* Mouse::Scaleform_GFx_AS3_Classes_fl_ui_Mouse_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_ui_Mouse_vftable;
@@ -2108,16 +2108,16 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_vftable[];
 
-struct CombatInventoryItem {
+struct Multitouch {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
+    Multitouch* Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
+void Scaleform_GFx_AS3_Class_ctor(Multitouch* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
+Multitouch* Multitouch::Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_vftable;

@@ -162,13 +162,15 @@ bool CombatBehaviorContextBlock::CheckShouldParry() const
 
 // @f4 0x1410f2100  game/ai/combat/CombatBehaviorBlock.cpp:199
 namespace ns_CombatBehaviorBlockAttack_SaveGame {
+struct AITimer;
+struct CombatBehaviorBlockAttack;
 class BGSSaveFormBuffer;
-void AITimer_SaveGame(NiObject* object, void* arg);
+void AITimer_SaveGame(AITimer* self, void* arg);
 
-void CombatBehaviorBlockAttack_SaveGame(NiObject* object, BGSSaveFormBuffer* apSaveGameBuffer)
+void CombatBehaviorBlockAttack_SaveGame(CombatBehaviorBlockAttack* self, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    AITimer_SaveGame(object, apSaveGameBuffer);
-    AITimer_SaveGame(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object) + 8), apSaveGameBuffer);
+    AITimer_SaveGame(reinterpret_cast<AITimer*>(self), apSaveGameBuffer);
+    AITimer_SaveGame(reinterpret_cast<AITimer*>(reinterpret_cast<uintptr_t>(self) + 8), apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorBlockAttack_SaveGame
 
@@ -186,13 +188,15 @@ void CombatBehaviorBlockAttack_LoadGame(NiObject* object, BGSLoadFormBuffer* apL
 
 // @f4 0x1410f2510  game/ai/combat/CombatBehaviorBlock.cpp:276
 namespace ns_CombatBehaviorBlockThreat_SaveGame {
+struct AITimer;
+struct CombatBehaviorBlockThreat;
 class BGSSaveFormBuffer;
-void AITimer_SaveGame(NiObject* object, void* arg);
+void AITimer_SaveGame(AITimer* self, void* arg);
 
-void CombatBehaviorBlockThreat_SaveGame(NiObject* object, BGSSaveFormBuffer* apSaveGameBuffer)
+void CombatBehaviorBlockThreat_SaveGame(CombatBehaviorBlockThreat* self, BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    AITimer_SaveGame(object, apSaveGameBuffer);
-    AITimer_SaveGame(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object) + 8), apSaveGameBuffer);
+    AITimer_SaveGame(reinterpret_cast<AITimer*>(self), apSaveGameBuffer);
+    AITimer_SaveGame(reinterpret_cast<AITimer*>(reinterpret_cast<uintptr_t>(self) + 8), apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorBlockThreat_SaveGame
 
@@ -1970,19 +1974,19 @@ extern "C" CombatBehaviorTreeCreateContextNode2* CombatBehaviorTreeCreateContext
 
 // @f4 0x1410f5370
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBlock>.  src: RTTI
 extern const void* const CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeCreateContextNode {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_ctor();
+    CombatBehaviorTreeCreateContextNode* CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeCreateContextNode* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_ctor()
+// src: RTTI - CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBlock> constructor.
+CombatBehaviorTreeCreateContextNode* CombatBehaviorTreeCreateContextNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_vftable;
@@ -2005,19 +2009,19 @@ DispatchObject* CombatBehaviorTreeNodeObject_CombatBehaviorBash_ctor(DispatchObj
 
 // @f4 0x1410f53d0
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorBlock_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorBlock>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorBlock_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorBlock_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorBlock_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorBlock_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorBlock> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorBlock_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorBlock_vftable;
@@ -2053,19 +2057,19 @@ DispatchObject* CombatBehaviorTreeNodeObject_CombatBehaviorBlockThreat_ctor(Disp
 
 // @f4 0x1410f5460
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorParry_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorParry>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorParry_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorParry_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorParry_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorParry_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorParry> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorParry_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorParry_vftable;
@@ -2075,19 +2079,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1410f5490
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBash_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorBash>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorBash_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBash_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBash_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorBash_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorBash> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorBash_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorBash_vftable;
@@ -2097,19 +2101,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 
 // @f4 0x1410f54c0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlock>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlock> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_vftable;
@@ -2119,19 +2123,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 
 // @f4 0x1410f54f0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockAttack_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockAttack>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockAttack_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockAttack_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockAttack_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockAttack_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockAttack> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockAttack_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockAttack_vftable;
@@ -2141,19 +2145,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 
 // @f4 0x1410f5520
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockThreat>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockThreat> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_vftable;
@@ -2163,19 +2167,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 
 // @f4 0x1410f5550
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorParry>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorParry> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_vftable;
@@ -2780,13 +2784,13 @@ public:
 };
 }
 
-struct CombatBehaviorContext;
-void CombatBehaviorThread_Ascend(CombatBehaviorContext* context);
-void CombatBehaviorThread_Descend_uint(CombatBehaviorContext* context, uint32_t child);
+struct CombatBehaviorThread;
+void CombatBehaviorThread_Ascend(CombatBehaviorThread* self);
+void CombatBehaviorThread_Descend_uint(CombatBehaviorThread* context, uint32_t child);
 
 // A node that runs its child when a predicate of a two-actor value holds.
 struct CombatBehaviorTreeConditionalNode {
-    void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc2_CombatBehaviorTarget(CombatBehaviorContext* context);
+    void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc2_CombatBehaviorTarget(CombatBehaviorThread* apThread);
 
     void* vtable;
     uint64_t Name;
@@ -2803,12 +2807,12 @@ struct CombatBehaviorTreeConditionalNode {
     bool bFail;
 };
 
-inline uint32_t& NodeStatus(CombatBehaviorContext* context) {
+inline uint32_t& NodeStatus(CombatBehaviorThread* context) {
     return *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(context) + 0x148);
 }
 
 // Runs the child when the predicate holds; otherwise finishes, marking failure when configured to.
-void CombatBehaviorTreeConditionalNode::CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc2_CombatBehaviorTarget(CombatBehaviorContext* apThread) {
+void CombatBehaviorTreeConditionalNode::CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc2_CombatBehaviorTarget(CombatBehaviorThread* apThread) {
     if (Condition_Value_Function(Condition_Value_Data1_Value_Function(Condition_Value_Data1_Value_Data1.CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(), Condition_Value_Data1_Value_Data2.CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor()))) {
         CombatBehaviorThread_Descend_uint(apThread, 0);
         return;
@@ -4268,12 +4272,12 @@ class CombatBehaviorBash;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorBash>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorBash_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorBash>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorBash>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorBash_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorBash>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -4285,12 +4289,12 @@ class CombatBehaviorBlock;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorBranch_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 1
+bool CombatBehaviorBranch_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 1
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlock>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 1.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlock>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlock>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 1.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlock_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlock>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorBranch_Validate(apNode);
 }
@@ -4302,12 +4306,12 @@ class CombatBehaviorBlockAttack;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorBranch_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 1
+bool CombatBehaviorBranch_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 1
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockAttack>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 1.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockAttack_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockAttack>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockAttack>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 1.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockAttack_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockAttack>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorBranch_Validate(apNode);
 }
@@ -4319,12 +4323,12 @@ class CombatBehaviorBlockThreat;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockThreat>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockThreat>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockThreat>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlockThreat>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -4335,12 +4339,12 @@ class CombatBehaviorParry;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorParry>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorParry>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorParry>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorParry>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }

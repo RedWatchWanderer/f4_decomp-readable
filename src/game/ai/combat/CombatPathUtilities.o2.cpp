@@ -6446,7 +6446,7 @@ struct CombatPathT
     uint64_t Destination_pSpace;
     float fRadius;
     uint32_t unk64;
-    uint32_t unk68;
+    uint32_t hRef;
     float UpdateRefTimer_fStartTime;
     float UpdateRefTimer_fTargetTime;
     uint32_t unk74;
@@ -6473,7 +6473,7 @@ CombatPathT* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDes
     object->Destination_Point_z = NiPoint3_ZERO_z;
     object->Destination_pSpace = 0;
     object->fRadius = CombatPath_DEFAULT_RADIUS;
-    (&object->unk68)[0] = 0;
+    (&object->hRef)[0] = 0;
     object->UpdateRefTimer_fStartTime = -3.4028234663852886e38f;
     (&object->UpdateRefTimer_fTargetTime)[0] = -3.4028234663852886e38f;
 
@@ -9591,6 +9591,8 @@ void CombatPathT_CoveredPath_RequestFlight_DestinationActor_Destructor(CombatPat
 // @f4 0x141210b20  game/ai/combat/CombatPath.h:257
 namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 // vftable of CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation>.  src: RTTI
+struct CombatCoveredPath;
+struct CombatPath;
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation[];
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
@@ -9599,7 +9601,7 @@ struct CombatPathingRequest {
     volatile long uiRefCount;  // 08
 };
 
-struct CombatPath {
+struct CombatPathT {
     const void* const* vftable;  // 00
     char pad08[0xc];
     uint32_t eState;              // 14
@@ -9611,22 +9613,22 @@ struct CombatPath {
 // Stop the path while it is pending or running.
 void CombatPath_Fail(CombatPath* path);
 // Base class destructor.
-void CombatCoveredPath_dtor(CombatPath* path);
+void CombatCoveredPath_dtor(CombatCoveredPath* path);
 
 // src: RTTI - CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation> destructor.
-void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation()
+void CombatPathT::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation()
 {
     vftable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation;
     if (eState >= 1 && eState <= 4)
     {
-        CombatPath_Fail(this);
+        CombatPath_Fail(reinterpret_cast<CombatPath*>(this));
     }
     CombatPathingRequest* object = spRequest;
     if (object != NULL && _InterlockedDecrement(&object->uiRefCount) == 0)
     {
         delete object;
     }
-    CombatCoveredPath_dtor(this);
+    CombatCoveredPath_dtor(reinterpret_cast<CombatCoveredPath*>(this));
 }
 }   // namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
@@ -9672,6 +9674,8 @@ void CombatPathT_dtor_CombatPathRequestFlight_CombatPathDestinationRef(CombatPat
 // @f4 0x141210bd0  game/ai/combat/CombatPath.h:257
 namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone {
 // vftable of CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation>.  src: RTTI
+struct CombatCoveredPath;
+struct CombatPath;
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone[];
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
@@ -9680,7 +9684,7 @@ struct CombatPathingRequest {
     volatile long uiRefCount;  // 08
 };
 
-struct CombatPath {
+struct CombatPathT {
     const void* const* vftable;  // 00
     char pad08[0xc];
     uint32_t eState;              // 14
@@ -9692,22 +9696,22 @@ struct CombatPath {
 // Stop the path while it is pending or running.
 void CombatPath_Fail(CombatPath* path);
 // Base class destructor.
-void CombatCoveredPath_dtor(CombatPath* path);
+void CombatCoveredPath_dtor(CombatCoveredPath* path);
 
 // src: RTTI - CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation> destructor.
-void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone()
+void CombatPathT::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone()
 {
     vftable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone;
     if (eState >= 1 && eState <= 4)
     {
-        CombatPath_Fail(this);
+        CombatPath_Fail(reinterpret_cast<CombatPath*>(this));
     }
     CombatPathingRequest* object = spRequest;
     if (object != NULL && _InterlockedDecrement(&object->uiRefCount) == 0)
     {
         delete object;
     }
-    CombatCoveredPath_dtor(this);
+    CombatCoveredPath_dtor(reinterpret_cast<CombatCoveredPath*>(this));
 }
 }   // namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone
 
@@ -9800,6 +9804,8 @@ void CombatPathT::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestHover_Comb
 // @f4 0x141210c80  game/ai/combat/CombatPath.h:257
 namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation {
 // vftable of CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation>.  src: RTTI
+struct CombatCoveredPath;
+struct CombatPath;
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation[];
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
@@ -9808,7 +9814,7 @@ struct CombatPathingRequest {
     volatile long uiRefCount;  // 08
 };
 
-struct CombatPath {
+struct CombatPathT {
     const void* const* vftable;  // 00
     char pad08[0xc];
     uint32_t eState;              // 14
@@ -9820,22 +9826,22 @@ struct CombatPath {
 // Stop the path while it is pending or running.
 void CombatPath_Fail(CombatPath* path);
 // Base class destructor.
-void CombatCoveredPath_dtor(CombatPath* path);
+void CombatCoveredPath_dtor(CombatCoveredPath* path);
 
 // src: RTTI - CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation> destructor.
-void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation()
+void CombatPathT::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation()
 {
     vftable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation;
     if (eState >= 1 && eState <= 4)
     {
-        CombatPath_Fail(this);
+        CombatPath_Fail(reinterpret_cast<CombatPath*>(this));
     }
     CombatPathingRequest* object = spRequest;
     if (object != NULL && _InterlockedDecrement(&object->uiRefCount) == 0)
     {
         delete object;
     }
-    CombatCoveredPath_dtor(this);
+    CombatCoveredPath_dtor(reinterpret_cast<CombatCoveredPath*>(this));
 }
 }   // namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation
 
@@ -9961,6 +9967,8 @@ void CombatPathT_dtor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDes
 // @f4 0x141210e00  game/ai/combat/CombatPath.h:257
 namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation {
 // vftable of CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation>.  src: RTTI
+struct CombatCoveredPath;
+struct CombatPath;
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation[];
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
@@ -9969,7 +9977,7 @@ struct CombatPathingRequest {
     volatile long uiRefCount;  // 08
 };
 
-struct CombatPath {
+struct CombatPathT {
     const void* const* vftable;  // 00
     char pad08[0xc];
     uint32_t eState;              // 14
@@ -9981,28 +9989,30 @@ struct CombatPath {
 // Stop the path while it is pending or running.
 void CombatPath_Fail(CombatPath* path);
 // Base class destructor.
-void CombatCoveredPath_dtor(CombatPath* path);
+void CombatCoveredPath_dtor(CombatCoveredPath* path);
 
 // src: RTTI - CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation> destructor.
-void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation()
+void CombatPathT::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation()
 {
     vftable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation;
     if (eState >= 1 && eState <= 4)
     {
-        CombatPath_Fail(this);
+        CombatPath_Fail(reinterpret_cast<CombatPath*>(this));
     }
     CombatPathingRequest* object = spRequest;
     if (object != NULL && _InterlockedDecrement(&object->uiRefCount) == 0)
     {
         delete object;
     }
-    CombatCoveredPath_dtor(this);
+    CombatCoveredPath_dtor(reinterpret_cast<CombatCoveredPath*>(this));
 }
 }   // namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation
 
 // @f4 0x141210e50  game/ai/combat/CombatPath.h:257
 namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation {
 // vftable of CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation>.  src: RTTI
+struct CombatCoveredPath;
+struct CombatPath;
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation[];
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
@@ -10011,7 +10021,7 @@ struct CombatPathingRequest {
     volatile long uiRefCount;  // 08
 };
 
-struct CombatPath {
+struct CombatPathT {
     const void* const* vftable;  // 00
     char pad08[0xc];
     uint32_t eState;              // 14
@@ -10023,22 +10033,22 @@ struct CombatPath {
 // Stop the path while it is pending or running.
 void CombatPath_Fail(CombatPath* path);
 // Base class destructor.
-void CombatCoveredPath_dtor(CombatPath* path);
+void CombatCoveredPath_dtor(CombatCoveredPath* path);
 
 // src: RTTI - CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation> destructor.
-void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation()
+void CombatPathT::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation()
 {
     vftable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation;
     if (eState >= 1 && eState <= 4)
     {
-        CombatPath_Fail(this);
+        CombatPath_Fail(reinterpret_cast<CombatPath*>(this));
     }
     CombatPathingRequest* object = spRequest;
     if (object != NULL && _InterlockedDecrement(&object->uiRefCount) == 0)
     {
         delete object;
     }
-    CombatCoveredPath_dtor(this);
+    CombatCoveredPath_dtor(reinterpret_cast<CombatCoveredPath*>(this));
 }
 }   // namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation
 
@@ -10079,6 +10089,8 @@ void CombatPathT_CoveredPath_RequestStandard_DestinationActor_Destructor(CombatP
 // @f4 0x141210f00  game/ai/combat/CombatPath.h:257
 namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation {
 // vftable of CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation>.  src: RTTI
+struct CombatCoveredPath;
+struct CombatPath;
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation[];
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
@@ -10087,7 +10099,7 @@ struct CombatPathingRequest {
     volatile long uiRefCount;  // 08
 };
 
-struct CombatPath {
+struct CombatPathT {
     const void* const* vftable;  // 00
     char pad08[0xc];
     uint32_t eState;              // 14
@@ -10099,22 +10111,22 @@ struct CombatPath {
 // Stop the path while it is pending or running.
 void CombatPath_Fail(CombatPath* path);
 // Base class destructor.
-void CombatCoveredPath_dtor(CombatPath* path);
+void CombatCoveredPath_dtor(CombatCoveredPath* path);
 
 // src: RTTI - CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation> destructor.
-void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation()
+void CombatPathT::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation()
 {
     vftable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation;
     if (eState >= 1 && eState <= 4)
     {
-        CombatPath_Fail(this);
+        CombatPath_Fail(reinterpret_cast<CombatPath*>(this));
     }
     CombatPathingRequest* object = spRequest;
     if (object != NULL && _InterlockedDecrement(&object->uiRefCount) == 0)
     {
         delete object;
     }
-    CombatCoveredPath_dtor(this);
+    CombatCoveredPath_dtor(reinterpret_cast<CombatCoveredPath*>(this));
 }
 }   // namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation
 

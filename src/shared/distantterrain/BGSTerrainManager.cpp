@@ -40,6 +40,7 @@
 #include "layout/TESObjectCELL.h"
 #include "NewOverloads.h"
 #include "BSTArray.inl"
+#include "types/TESObjectCELL.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1041,7 +1042,7 @@ void* ResolveEffectiveObjectReference(layout::TESObjectCELL* apCurrentCell)
         layout::TESObjectCELL* state = apCurrentCell;
         pworld = 0;
         if (!(*reinterpret_cast<char*>(&state->sCellFlags) & 1))
-            pworld = *reinterpret_cast<void**>(reinterpret_cast<char*>(state) + 0xc8);
+            pworld = reinterpret_cast<void*&>(reinterpret_cast<TESObjectCELL*>(state)->pWorldSpace);
         if (!pworld)
             pworld = ExtraDataList_GetInteriorLODWorldSpace(state->spExtraList.pPtr);
     } else {

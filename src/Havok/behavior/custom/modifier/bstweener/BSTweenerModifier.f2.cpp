@@ -4,6 +4,7 @@
 #include "hkbContext.h"
 #include "shared/hkbVariableBindingSet.h"
 #include "types/hkbNodeInfo.h"
+#include "fields/BSTweenerModifier.h"
 
 // @f4 0x141f76470  Havok/behavior/custom/modifier/bstweener/BSTweenerModifier.cpp:97
 class BSTweenerModifier;
@@ -13,13 +14,14 @@ class BSTweenerModifier;
 void BSTweenerModifier_modifySyncInfo(BSTweenerModifier* object, void* unused, const char* context)
 {
     char* bytes = reinterpret_cast<char*>(object);
+    fields::BSTweenerModifier* pBSTweenerModifier = reinterpret_cast<fields::BSTweenerModifier*>(bytes);
     if (bytes[0x5A]) {
-        *reinterpret_cast<uint32_t*>(bytes + 0x80) = *reinterpret_cast<uint32_t*>(bytes + 0x5C);
+        reinterpret_cast<uint32_t&>(pBSTweenerModifier->m_duration) = reinterpret_cast<uint32_t&>(pBSTweenerModifier->m_tweenDuration);
         return;
     }
     float duration = *reinterpret_cast<const float*>(context + 0x80);
     if (duration != 0.0f) {
-        *reinterpret_cast<float*>(bytes + 0x80) = duration;
+        pBSTweenerModifier->m_duration = duration;
     }
 }
 

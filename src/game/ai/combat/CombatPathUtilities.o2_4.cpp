@@ -1321,7 +1321,8 @@ extern int CombatPathRequestStraightPath_GetClassType_uiclassType;
 int CombatObjectBase_GenerateClassType(const char* name);
 
 // Stand-in for CombatPathT<...>; only the requested sub-object field is needed.
-struct CombatPath {
+// The original class is not known: the object is bigger than a CombatPath (0x40 bytes).
+struct UnknownObject_0xa0 {
     char reserved[0x98];
     void* straightPathRequest;
 };
@@ -1344,7 +1345,7 @@ void* GetStraightPathRequest(void* self, int auiType)
     if (typeId != auiType || self == NULL) {
         return NULL;
     }
-    return &((CombatPath*)self)->straightPathRequest;
+    return &((UnknownObject_0xa0*)self)->straightPathRequest;
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath
 

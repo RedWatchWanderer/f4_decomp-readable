@@ -62,6 +62,7 @@
 #include "BSTArray.inl"
 #include "BSTSet.h"
 #include "BSTScatterTable.h"
+#include "fields/ShadowSceneNode.h"
 
 // @f4 0x140549c10
 namespace ns_BSScrapArray_BSScript_Variable_dtor {
@@ -3962,22 +3963,22 @@ template void BSTArray<BSTriShape*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14054df50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear(bool abFreeMemory)
+void BSTArray::BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -3988,22 +3989,22 @@ void NiCamera::BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear(bool 
 
 // @f4 0x14054df80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTTuple_float_BSPointerHandle_TESObjectREFR {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_BSTTuple_float(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_BSTTuple_float(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_BSTTuple_float(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -4965,13 +4966,13 @@ struct Variable
     void BSScript_Variable_FromFloat(float value);
 
     uint64_t unk00;
-    uint64_t VarType; // 0x08
+    uint64_t uiValue; // 0x08
 };
 
 void Variable::BSScript_Variable_FromFloat(float afValue)
 {
     if (BSScript_TypeInfo_GetRawType(this) == BSScript::TypeInfo_RawType::FLOAT)
-        VarType = *(uint32_t*)&afValue;
+        uiValue = *(uint32_t*)&afValue;
 }
 }   // namespace ns_BSScript_Variable_FromFloat
 
@@ -5644,7 +5645,7 @@ float BSGraphics_RenderTargetManager_QDecreaseSpeed(layout::BSGraphics_RenderTar
 
 // @f4 0x14054f960  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_QEmpty_BSInputEnableManager {
-class NiAVObject {
+class BSTObjectArena {
 public:
     bool BSTObjectArena_QEmpty_BSInputEnableManager();
 
@@ -5653,7 +5654,7 @@ public:
     uint32_t Size;
 };
 
-bool NiAVObject::BSTObjectArena_QEmpty_BSInputEnableManager()
+bool BSTObjectArena::BSTObjectArena_QEmpty_BSInputEnableManager()
 {
     return Size == 0;
 }
@@ -5835,10 +5836,19 @@ uint32_t BGSDialogueEvent_QIndex()
 }
 
 // @f4 0x14054faa0  bsscript/BSScriptObjectTypeInfo.h:368
+namespace BSScript
+{
+struct ObjectTypeInfo
+{
+    char pad0[0x50];
+    uint64_t pData; // +0x50
+};
+}
+
 uint64_t BSScript_ObjectTypeInfo_QInitialValues(uint64_t self)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x40);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x50);
+    const uint64_t value2 = reinterpret_cast<BSScript::ObjectTypeInfo*>(self)->pData;
     return value2 + ((static_cast<uint64_t>((static_cast<uint32_t>((static_cast<uint64_t>(value1) >> 8)) & 0x3ff)) + (static_cast<uint64_t>((static_cast<uint32_t>((static_cast<uint64_t>(value1) >> 8)) & 0x3ff)) * 2) + static_cast<uint64_t>((static_cast<uint32_t>((static_cast<uint64_t>(value1) >> 3)) & 0x1f))) * 8);
 }
 
@@ -7895,11 +7905,10 @@ extern uint8_t bEnableWetnessMaterials_uValue_str;
 
 void ShadowSceneNode_SetWetnessLevel(uint64_t self, float afWetnessLevel)
 {
-    if (bEnableWetnessMaterials_uValue_str != 0) {
-        *reinterpret_cast<float*>(self + 0x2f8) = afWetnessLevel;
+    if (bEnableWetnessMaterials_uValue_str != 0) {reinterpret_cast<fields::ShadowSceneNode*>(self)->fWorldWetnessLevel = afWetnessLevel;
         return;
     }
-    *reinterpret_cast<float*>(self + 0x2f8) = _mm_cvtss_f32(_mm_setzero_ps());
+    reinterpret_cast<fields::ShadowSceneNode*>(self)->fWorldWetnessLevel = _mm_cvtss_f32(_mm_setzero_ps());
 }
 
 // @f4 0x140551670  shared/speedtree/BSTreeManager.h:101

@@ -10638,10 +10638,10 @@ struct Object;
 struct Object
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
+	unsigned __int64 Size;
+	unsigned __int64 NumPages;
+	unsigned __int64 MaxPages;
+	unsigned __int64 Pages;
 	Member28_Object k28;
 };
 
@@ -10649,10 +10649,10 @@ void Scaleform_GFx_AS3_CallFrame_ctor_AS3_All(void*, const Scaleform::GFx::AS3::
 
 Object* Scaleform_ArrayPagedCC_Scaleform_GFx_AS3_CallFrame_6_64_329_ctor(Object* apThis, const Scaleform::GFx::AS3::CallFrame& v)
 {
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
+	apThis->Size = 0;
+	apThis->NumPages = 0;
+	apThis->MaxPages = 0;
+	apThis->Pages = 0;
 	Scaleform_GFx_AS3_CallFrame_ctor_AS3_All(&apThis->k28, v);
 	return apThis;
 }
@@ -10719,7 +10719,7 @@ struct Value
     uint32_t Flags;             // 0x00
     uint8_t pad[12];
     uint64_t volatile p10;      // 0x10
-    uint64_t volatile p18;      // 0x18
+    uint64_t volatile value_VS__2;      // 0x18
 };
 struct SrcObj
 {
@@ -10739,14 +10739,14 @@ void* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_ASString(void* ret, Value* to, S
         to->Flags &= 0xffffffec;
         to->Flags |= 0xc;
         to->p10 = 0;
-        to->p18 = v;
+        to->value_VS__2 = v;
     }
     else
     {
         to->Flags &= 0xffffffea;
         to->Flags |= 0xa;
         to->p10 = (uint64_t)(*from);
-        to->p18 = vu.q[1];
+        to->value_VS__2 = vu.q[1];
         ++*(uint32_t*)(to->p10 + 0x18);
     }
     return ret;
@@ -17774,11 +17774,30 @@ PropRef* Scaleform_GFx_AS3_PropRef_ctor_Object_SlotInfo(PropRef* self, Object* _
 
 // @f4 0x142062100  Scaleform/gfx/as3/as3_object.h:281
 // src: PDB 1.10.155 name Scaleform::GFx::AS3::PropRef::PropRef; description (ours): initializes the selected object fields to their observed default values.
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct PropRef
+{
+    char pad0[0x8];
+    unsigned __int64 SlotIndex; // +0x8
+    unsigned long This_Flags; // +0x10
+    char pad14[0x4];
+    uint64_t This_Bonus; // +0x18
+};
+}
+}
+}
+
 uint8_t* Scaleform_GFx_AS3_PropRef_ctor(uint8_t* fields) {
+    Scaleform::GFx::AS3::PropRef* pThis = reinterpret_cast<Scaleform::GFx::AS3::PropRef*>(fields);
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
+    pThis->SlotIndex = 0;
+    pThis->This_Flags = 0;
+    pThis->This_Bonus = 0;
     return fields;
 }
 
@@ -18903,6 +18922,21 @@ uint64_t Scaleform_GFx_AS3_TR_ReadValueMn_ctor(uint64_t self, uint64_t file, uin
 // @f4 0x142062dc0  Scaleform/gfx/as3/as3_vmread.h:413
 namespace Scaleform
 {
+namespace GFx
+{
+namespace AS3
+{
+struct VMFile
+{
+    char pad0[0x28];
+    __int64 VMRef; // +0x28
+};
+}
+}
+}
+
+namespace Scaleform
+{
     namespace GFx
     {
         namespace AS3
@@ -18922,7 +18956,7 @@ void Scaleform_GFx_AS3_StackReader_Read(__int64, __int64);
 
 __int64 Scaleform_GFx_AS3_ReadValueMnObject_ctor(__int64 obj, __int64 obj2, __int64 value)
 {
-    __int64 ptr = *(__int64*)(obj2 + 0x28);
+    __int64 ptr = reinterpret_cast<Scaleform::GFx::AS3::VMFile*>(obj2)->VMRef;
     *(__int64*)obj = ptr;
     __int64 ptr2 = ptr + 64;
     __int64 ptr3 = obj + 48;
@@ -19117,6 +19151,22 @@ StateSnapshot* StateSnapshot::Scaleform_GFx_AS3_TR_ReadValueObject_ctor(void* a_
 
 // @f4 0x142063290  Scaleform/gfx/as3/as3_avmdisplayobj.cpp:791
 namespace ns_Scaleform_GFx_AS3_ShapeObject_ctor {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct ShapeObject
+{
+    char pad0[0xC8];
+    uint8_t * pDef; // +0xC8
+    uint64_t pDrawing; // +0xD0
+};
+}
+}
+}
+
 namespace Scaleform {
 namespace GFx {
 class Resource;
@@ -19162,8 +19212,8 @@ uint8_t * Scaleform_GFx_AS3_ShapeObject_ctor(uint8_t *self,uint8_t *pdef,uint64_
     if (pdef != nullptr) {
         ((Scaleform::GFx::Resource *)(pdef))->AddRef();
     }
-    *(uint8_t **)(self + 200) = pdef;
-    *(uint64_t *)(self + 0xd0) = 0;
+    reinterpret_cast<Scaleform::GFx::AS3::ShapeObject*>(self)->pDef = pdef;
+    reinterpret_cast<Scaleform::GFx::AS3::ShapeObject*>(self)->pDrawing = 0;
     return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ShapeObject_ctor

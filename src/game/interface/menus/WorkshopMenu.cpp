@@ -65,6 +65,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_TESForm.h"
 #include "BSTArray.inl"
+#include "types/WorkshopMenuGeometry.h"
 
 // @f4 0x140beddf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_WorkshopMenu_lambda_3917b636_operator_call {
@@ -1297,7 +1298,7 @@ class Inner050
 {
 public:
     virtual void unknown000();
-    virtual bool GetFormComponentType(uint64_t value, bool flag);
+    virtual bool HasKeyword(uint64_t value, bool flag);
 };
 
 class TESObjectREFR
@@ -1321,7 +1322,7 @@ bool nsWorkshopMenu_ItemCanBeRepaired(TESObjectREFR* apItem)
         if (checked && !Workshop_IsTurret(apItem))
             return false;
         uint64_t value = WorkshopNoRepairKeyword_DO_pForm;
-        if (!value || !apItem->unknown050.GetFormComponentType(value, false))
+        if (!value || !apItem->unknown050.HasKeyword(value, false))
             return true;
     }
     return false;
@@ -6938,11 +6939,11 @@ void SimpleAnimationGraphManagerHolder_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void WorkshopMenuGeometry_dtor(char* self)
 {
-    char* display3DRoot = *reinterpret_cast<char**>((self + 0x28));
+    char* display3DRoot =reinterpret_cast<char*&>(reinterpret_cast<WorkshopMenuGeometry*>(self)->spDisplay3DRoot);
     if (display3DRoot != 0) {
         reinterpret_cast<NiRefObject*>(display3DRoot)->DecRefCount();
     }
-    char* spdbGlass = *reinterpret_cast<char**>((self + 0x20));
+    char* spdbGlass =reinterpret_cast<char*&>(reinterpret_cast<WorkshopMenuGeometry*>(self)->spdbGlass);
     if (spdbGlass != 0) {
         reinterpret_cast<NiRefObject*>(spdbGlass)->DecRefCount();
     }

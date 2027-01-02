@@ -91,16 +91,17 @@ extern unsigned char ValueModifierEffect_vftable[];
 
 uint64_t ValueModifierEffect_ctor_ActorValueInfo(uint64_t self, uint64_t apCaster, uint64_t apSpell, EffectItem* apEffect, uint64_t arActorValue)
 {
+    ValueModifierEffect* pThis = reinterpret_cast<ValueModifierEffect*>(self);
     ActiveEffect_ctor();
-    *reinterpret_cast<uint32_t*>(self + 0xa0) = 0;
+    reinterpret_cast<uint32_t&>(pThis->fLastAVDelta) = 0;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ValueModifierEffect_vftable);
-    *reinterpret_cast<uint64_t*>(self + 0x98) = arActorValue;
+reinterpret_cast<uint64_t&>(pThis->pWhichActorValue) = arActorValue;
     const uint64_t effectSetting = reinterpret_cast<uint64_t>(apEffect->pEffectSetting);
     const uint32_t flags = *reinterpret_cast<const uint32_t*>(effectSetting + 0x70);
     if ((static_cast<uint8_t>((flags >> 10)) & 1) == 0) {
         return self;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x80) = 0x3f800000;
+    reinterpret_cast<uint32_t&>(pThis->fMagnitude) = 0x3f800000;
     return self;
 }
 }   // namespace ns_ValueModifierEffect_ctor_ActorValueInfo
@@ -583,7 +584,7 @@ struct MagicItem {
 // src: PC_PDB_2019 0x140c8abe0 (ValueModifierEffect, fields read only)
 struct ValueModifierEffect {
     uint8_t pad00[0x48];        // src: reasoned
-    MagicItem* pTarget;  // src: reasoned
+    MagicItem* pSpell;  // src: reasoned
     uint8_t pad50[0x34];        // src: reasoned
     uint32_t uiFlags;           // src: reasoned
     bool GetFlag8() const { return (uiFlags >> 8) & 1; }  // src: reasoned
@@ -595,10 +596,10 @@ bool ValueModifierEffect::ValueModifierEffect_IsZeroDurationException() const {
     bool result = false;
     if (GetFlag8()) {
         result = true;
-    } else if (pTarget->vtbl->GetCastingType(pTarget) == 2) {
+    } else if (pSpell->vtbl->GetCastingType(pSpell) == 2) {
         result = true;
     } else {
-        switch (pTarget->vtbl->GetSpellType(pTarget)) {
+        switch (pSpell->vtbl->GetSpellType(pSpell)) {
         case 1:
         case 4:
             result = true;

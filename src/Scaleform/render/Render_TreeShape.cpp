@@ -1300,22 +1300,46 @@ uint64_t Scaleform_Render_TreeCacheNode_GetNodeData(layout::Render_TreeCacheNode
 }
 
 // @f4 0x1421e10d0  Scaleform/render/Render_TreeCacheNode.h:515
+namespace Scaleform
+{
+namespace Render
+{
+struct TreeCacheRoot
+{
+    char pad0[0x20];
+    uint64_t pNode; // +0x20
+};
+}
+}
+
 uint64_t Scaleform_Render_TreeCacheRoot_GetNodeData(int64_t self)
 {
-  uint64_t value1 = *(uint64_t *)(self + 0x20) & 0xfffffffffffff000;
+  uint64_t value1 = reinterpret_cast<Scaleform::Render::TreeCacheRoot*>(self)->pNode & 0xfffffffffffff000;
   return *(uint64_t *)
           (*(int64_t *)(value1 + 0x28) + 0x28 +
-          ((int64_t)((*(uint64_t *)(self + 0x20) - value1) - 0x38) / 0x38 & 0xffffffffU) * 8) &
+          ((int64_t)((reinterpret_cast<Scaleform::Render::TreeCacheRoot*>(self)->pNode - value1) - 0x38) / 0x38 & 0xffffffffU) * 8) &
          0xfffffffffffffffe;
 }
 
 // @f4 0x1421e1110  Scaleform/render/Render_TreeShape.cpp:45
+namespace Scaleform
+{
+namespace Render
+{
+struct TreeCacheShape
+{
+    char pad0[0x20];
+    uint64_t pNode; // +0x20
+};
+}
+}
+
 uint64_t Scaleform_Render_TreeCacheShape_GetNodeData(int64_t self)
 {
-  uint64_t value1 = *(uint64_t *)(self + 0x20) & 0xfffffffffffff000;
+  uint64_t value1 = reinterpret_cast<Scaleform::Render::TreeCacheShape*>(self)->pNode & 0xfffffffffffff000;
   return *(uint64_t *)
           (*(int64_t *)(value1 + 0x28) + 0x28 +
-          ((int64_t)((*(uint64_t *)(self + 0x20) - value1) - 0x38) / 0x38 & 0xffffffffU) * 8) &
+          ((int64_t)((reinterpret_cast<Scaleform::Render::TreeCacheShape*>(self)->pNode - value1) - 0x38) / 0x38 & 0xffffffffU) * 8) &
          0xfffffffffffffffe;
 }
 

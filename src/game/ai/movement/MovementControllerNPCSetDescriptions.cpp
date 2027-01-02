@@ -3070,7 +3070,7 @@ public:
     virtual void v08();
     virtual void v10();
     virtual void v18();
-    virtual void Begin(uint32_t count);
+    virtual void DoWrite(uint32_t count);
 };
 
 // A small array of 8-byte elements: stored inline while the high bit of the first word is set.
@@ -3088,7 +3088,7 @@ struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40
 bool BSPathingStream_Trait_Write_BSFixedString_40(BSPathingStreamWrite* arStream, BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40* arVal)
 {
     uint32_t isize = arVal->iSize;
-    arStream->Begin(isize);
+    arStream->DoWrite(isize);
     for (uint32_t i = 0; i < isize; ++i)
     {
         uint64_t* data = (arVal->flags & 0x80000000) ? (uint64_t*)&arVal->heapData : arVal->heapData;

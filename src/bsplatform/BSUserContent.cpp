@@ -3137,7 +3137,7 @@ struct BNetImage;
 
 struct BNetImage
 {
-	unsigned __int64 u0;
+	unsigned __int64 sImageURL_pString;
 	unsigned int u8;
 	char pad0c[0x4];
 	unsigned __int64 uiImageSize;
@@ -3147,7 +3147,7 @@ void BSStringT_char_1_DynamicMemoryManagementPol_Set(BNetImage*, unsigned __int6
 
 BNetImage* BSPlatform_BNetImage_ctor_char(BNetImage* apThis, unsigned __int64 apImageURL, unsigned __int64 auiImageSize)
 {
-	apThis->u0 = 0;
+	apThis->sImageURL_pString = 0;
 	apThis->u8 = 0;
 	BSStringT_char_1_DynamicMemoryManagementPol_Set(apThis, apImageURL, 0);
 	apThis->uiImageSize = auiImageSize;
@@ -4862,17 +4862,17 @@ void* BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_BSUserContent
 // @f4 0x142571b30  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_10_1 {
 struct StandInStruct {
-    void* field0;
+    void* m_dynamicBuffer__Myfirst;
     uint8_t pad8[0x8];
-    void* field10;
+    void* m_dynamicBuffer__Myend;
     uint8_t pad18[0x8];
     void* field20;
 };
 
 void* bnet_impl_detail_FixedString_c_str_10_1(StandInStruct* obj)
 {
-    void* rax = obj->field0;
-    if (obj->field10 != rax) {
+    void* rax = obj->m_dynamicBuffer__Myfirst;
+    if (obj->m_dynamicBuffer__Myend != rax) {
         return rax;
     }
     return &obj->field20;
@@ -4882,17 +4882,17 @@ void* bnet_impl_detail_FixedString_c_str_10_1(StandInStruct* obj)
 // @f4 0x142571b40  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_256_1 {
 struct StandInStruct {
-    void* field0;
+    void* m_dynamicBuffer__Myfirst;
     uint8_t pad8[0x8];
-    void* field10;
+    void* m_dynamicBuffer__Myend;
     uint8_t pad18[0x8];
     void* field20;
 };
 
 void* bnet_impl_detail_FixedString_c_str_256_1(StandInStruct* obj)
 {
-    void* rax = obj->field0;
-    if (obj->field10 != rax) {
+    void* rax = obj->m_dynamicBuffer__Myfirst;
+    if (obj->m_dynamicBuffer__Myend != rax) {
         return rax;
     }
     return &obj->field20;
@@ -4902,17 +4902,17 @@ void* bnet_impl_detail_FixedString_c_str_256_1(StandInStruct* obj)
 // @f4 0x142571b50  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_300_1 {
 struct StandInStruct {
-    void* field0;
+    void* m_dynamicBuffer__Myfirst;
     uint8_t pad8[0x8];
-    void* field10;
+    void* m_dynamicBuffer__Myend;
     uint8_t pad18[0x8];
     void* field20;
 };
 
 void* bnet_impl_detail_FixedString_c_str_300_1(StandInStruct* obj)
 {
-    void* rax = obj->field0;
-    if (obj->field10 != rax) {
+    void* rax = obj->m_dynamicBuffer__Myfirst;
+    if (obj->m_dynamicBuffer__Myend != rax) {
         return rax;
     }
     return &obj->field20;
@@ -4922,17 +4922,17 @@ void* bnet_impl_detail_FixedString_c_str_300_1(StandInStruct* obj)
 // @f4 0x142571b60  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_512_0 {
 struct StandInStruct {
-    void* field0;
+    void* m_dynamicBuffer__Myfirst;
     uint8_t pad8[0x8];
-    void* field10;
+    void* m_dynamicBuffer__Myend;
     uint8_t pad18[0x8];
     void* field20;
 };
 
 void* bnet_impl_detail_FixedString_c_str_512_0(StandInStruct* obj)
 {
-    void* rax = obj->field0;
-    if (obj->field10 != rax) {
+    void* rax = obj->m_dynamicBuffer__Myfirst;
+    if (obj->m_dynamicBuffer__Myend != rax) {
         return rax;
     }
     return &obj->field20;
@@ -4942,17 +4942,17 @@ void* bnet_impl_detail_FixedString_c_str_512_0(StandInStruct* obj)
 // @f4 0x142571b70  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_33_1 {
 struct StandInStruct {
-    void* field0;
+    void* m_dynamicBuffer__Myfirst;
     uint8_t pad8[0x8];
-    void* field10;
+    void* m_dynamicBuffer__Myend;
     uint8_t pad18[0x8];
     void* field20;
 };
 
 void* bnet_impl_detail_FixedString_c_str_33_1(StandInStruct* obj)
 {
-    void* rax = obj->field0;
-    if (obj->field10 != rax) {
+    void* rax = obj->m_dynamicBuffer__Myfirst;
+    if (obj->m_dynamicBuffer__Myend != rax) {
         return rax;
     }
     return &obj->field20;
@@ -4962,17 +4962,17 @@ void* bnet_impl_detail_FixedString_c_str_33_1(StandInStruct* obj)
 // @f4 0x142571b80  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_64_1 {
 struct StandInStruct {
-    void* field0;
+    void* m_dynamicBuffer__Myfirst;
     uint8_t pad8[0x8];
-    void* field10;
+    void* m_dynamicBuffer__Myend;
     uint8_t pad18[0x8];
     void* field20;
 };
 
 void* bnet_impl_detail_FixedString_c_str_64_1(StandInStruct* obj)
 {
-    void* rax = obj->field0;
-    if (obj->field10 != rax) {
+    void* rax = obj->m_dynamicBuffer__Myfirst;
+    if (obj->m_dynamicBuffer__Myend != rax) {
         return rax;
     }
     return &obj->field20;
@@ -4982,17 +4982,17 @@ void* bnet_impl_detail_FixedString_c_str_64_1(StandInStruct* obj)
 // @f4 0x142571b90  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_80_1 {
 struct StandInStruct {
-    void* field0;
+    void* m_dynamicBuffer__Myfirst;
     uint8_t pad8[0x8];
-    void* field10;
+    void* m_dynamicBuffer__Myend;
     uint8_t pad18[0x8];
     void* field20;
 };
 
 void* bnet_impl_detail_FixedString_c_str_80_1(StandInStruct* obj)
 {
-    void* rax = obj->field0;
-    if (obj->field10 != rax) {
+    void* rax = obj->m_dynamicBuffer__Myfirst;
+    if (obj->m_dynamicBuffer__Myend != rax) {
         return rax;
     }
     return &obj->field20;
@@ -5002,17 +5002,17 @@ void* bnet_impl_detail_FixedString_c_str_80_1(StandInStruct* obj)
 // @f4 0x142571ba0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_128_1 {
 struct StandInStruct {
-    void* field0;
+    void* m_dynamicBuffer__Myfirst;
     uint8_t pad8[0x8];
-    void* field10;
+    void* m_dynamicBuffer__Myend;
     uint8_t pad18[0x8];
     void* field20;
 };
 
 void* bnet_impl_detail_FixedString_c_str_128_1(StandInStruct* obj)
 {
-    void* rax = obj->field0;
-    if (obj->field10 != rax) {
+    void* rax = obj->m_dynamicBuffer__Myfirst;
+    if (obj->m_dynamicBuffer__Myend != rax) {
         return rax;
     }
     return &obj->field20;
@@ -5133,14 +5133,14 @@ struct Object;
 
 struct Object
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
+	unsigned __int64 m_array;
+	unsigned __int64 m_size;
 };
 
 unsigned __int64 bnet_ArrayView_bnet_VCCS_Price_cend(Object* apThis)
 {
 
-	return (apThis->u8 * 0x710) + apThis->u0;
+	return (apThis->m_size * 0x710) + apThis->m_array;
 }
 }   // namespace ns_bnet_ArrayView_bnet_VCCS_Price_cend
 
@@ -5440,14 +5440,14 @@ struct Object;
 
 struct Object
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
+	unsigned __int64 m_array;
+	unsigned __int64 m_size;
 };
 
 unsigned __int64 bnet_ArrayView_bnet_VCCS_Price_end(Object* apThis)
 {
 
-	return (apThis->u8 * 0x710) + apThis->u0;
+	return (apThis->m_size * 0x710) + apThis->m_array;
 }
 }   // namespace ns_bnet_ArrayView_bnet_VCCS_Price_end
 

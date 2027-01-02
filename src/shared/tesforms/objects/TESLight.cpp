@@ -620,7 +620,7 @@ struct Context;
 
 void BGSOpenCloseForm_HandleActivate(Actor* actor, Target* target);
 
-struct CombatController {
+struct TESObjectLIGH {
     bool TESObjectLIGH_Activate(Actor* actor, Target* target, Context* context, uint32_t flags);
     bool TESBoundObject_Activate(Actor* actor, Target* target, Context* context, uint32_t flags);
 
@@ -631,7 +631,7 @@ struct CombatController {
 };
 
 // Prepares the target and evaluates it when enabled.
-bool CombatController::TESObjectLIGH_Activate(Actor* actor, Target* target, Context* context, uint32_t flags) {
+bool TESObjectLIGH::TESObjectLIGH_Activate(Actor* actor, Target* target, Context* context, uint32_t flags) {
     BGSOpenCloseForm_HandleActivate(actor, target);
     if (!IsEnabled()) {
         return false;

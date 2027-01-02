@@ -1793,16 +1793,16 @@ void* std_Func_impl_Get_lambda_d82ec403(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_d82ec403
 
 // @f4 0x141445c40  VC/functional:515
-class NiPointer {
+class std___Func_class {
 public:
     bool std_Func_class_Local_ExtraDataList();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_ExtraDataList()
+bool std___Func_class::std_Func_class_Local_ExtraDataList()
 {
     return _Impl == this;
 }

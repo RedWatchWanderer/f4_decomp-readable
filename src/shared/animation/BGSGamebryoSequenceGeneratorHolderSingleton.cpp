@@ -320,7 +320,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_bbf62e76(TraversalNode* apAVObjec
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
+            TraversalChildren* group = apAVObject->IsNode();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {

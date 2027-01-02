@@ -3784,18 +3784,18 @@ void BSTOptional_ShowHUDMessageEvent_dtor(BSTOptional_ShowHUDMessageEvent* optio
 
 // @f4 0x140a42400  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_BSFixedString_dtor {
-class NiAVObject {
+class BSTOptional {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTOptional_BSFixedString_dtor(NiAVObject* apArg1)
+void BSTOptional_BSFixedString_dtor(BSTOptional* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk08 = 0;
     }
 }
@@ -4345,18 +4345,26 @@ void LocalEventSource::BSTGlobalEvent_EventSource_ShowingFeaturedItemVaultBoyEve
 
 // @f4 0x140a42a90
 namespace ns_BSGFxObject_dtor {
+struct BSGFxObject
+{
+    uint64_t pObjectInterface; // +0x0
+    char pad8[0x8];
+    uint64_t mValue; // +0x10
+};
+
 uint64_t BSTArray_dtor_BSGFxFunctionBase(uint64_t);
 uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, uint64_t);
 
 uint32_t BSGFxObject_dtor(uint64_t self)
 {
+    BSGFxObject* pThis = reinterpret_cast<BSGFxObject*>(self);
     BSTArray_dtor_BSGFxFunctionBase((self + 0x20));
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     if ((static_cast<uint8_t>((value2 >> 6)) & 1) != 0) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        const uint64_t oldObjectInterface = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t value3 = pThis->mValue;
+        const uint64_t oldObjectInterface = pThis->pObjectInterface;
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(oldObjectInterface, self, value3);
-        *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
+        pThis->pObjectInterface = static_cast<uint64_t>(0);
         *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
         return 0;
     }
@@ -4391,18 +4399,18 @@ void BSTValueEventSink_BSTEventValueData_dtor_HUDMessageDisplayDataEvent(BSTValu
 
 // @f4 0x140a42b20
 namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDQuestVaultBoySwfName {
-class NiAVObject {
+class BSTEventValueData {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTValueEventSink_BSTEventValueData_dtor_HUDQuestVaultBoySwfName(NiAVObject* apArg1)
+void BSTValueEventSink_BSTEventValueData_dtor_HUDQuestVaultBoySwfName(BSTEventValueData* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk08 = 0;
     }
 }
@@ -5277,18 +5285,18 @@ void BSTOptional_ShowHUDMessageEvent_ClearValue(BSTOptional_ShowHUDMessageEvent*
 
 // @f4 0x140a444f0  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_BSFixedString_ClearValue {
-class NiAVObject {
+class BSTOptional {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTOptional_BSFixedString_ClearValue(NiAVObject* apArg1)
+void BSTOptional_BSFixedString_ClearValue(BSTOptional* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk08 = 0;
     }
 }

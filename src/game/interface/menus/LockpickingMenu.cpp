@@ -521,14 +521,14 @@ extern char* uiUnlockDoorDelayTimer;
 extern uint32_t UserEvents_QCancel_local_static_guard;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-bool LockpickingMenu_OnButtonEventRelease(char* self, char* arEventName)
+bool LockpickingMenu_OnButtonEventRelease(char* self, BSFixedString* arEventName)
 {
     if ((UserEvents_QCancel_local_static_guard & 1) == 0) {
         UserEvents_QCancel_local_static_guard = UserEvents_QCancel_local_static_guard | 1;
         BSFixedString_ctor_char(&UserEvents_QCancel_CancelStr, "Cancel");
         atexit_atonexit(atexit_UserEvents_QCancel_CancelStr);
     }
-    char* eventName = *reinterpret_cast<char**>(arEventName);
+    char* eventName =reinterpret_cast<char*&>(arEventName->pData);
     if (eventName == UserEvents_QCancel_CancelStr) {
         if (uiUnlockDoorDelayTimer == 0) {
             char* uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -1423,10 +1423,20 @@ template void BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>
 
 // @f4 0x14129f680  bsgraphics/BSGraphicsState.h:140
 
+namespace BSGraphics
+{
+struct State
+{
+    char pad0[0x78];
+    unsigned int uiBackBufferWidth; // +0x78
+    unsigned int uiBackBufferHeight; // +0x7C
+};
+}
+
 bool BSGraphics_State_GetWideScreen(uint64_t self)
 {
-    const uint32_t backBufferWidth = *reinterpret_cast<const uint32_t*>(self + 0x78);
-    const uint32_t backBufferHeight = *reinterpret_cast<const uint32_t*>(self + 0x7c);
+    const uint32_t backBufferWidth =reinterpret_cast<BSGraphics::State*>(self)->uiBackBufferWidth;
+    const uint32_t backBufferHeight =reinterpret_cast<BSGraphics::State*>(self)->uiBackBufferHeight;
     const float value3 = 1.3333334f;
     return (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(backBufferWidth))) / static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(backBufferHeight)))) > value3;
 }

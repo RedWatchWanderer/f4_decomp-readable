@@ -4620,23 +4620,23 @@ extern "C" void BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPag
 
 // A 0x3a70-byte block header; the fields below are the ones this unit touches.
 struct Block {
-    uint64_t unk00;
+    uint64_t pHead;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
+    uint64_t pCurrHeadPos;
+    uint32_t Size;
 };
 
 void BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_ClearFront(Block* self, bool abFreeMemory) {
-    uint64_t base = self->unk00;
-    self->unk28 += 0x3a70;
+    uint64_t base = self->pHead;
+    self->pCurrHeadPos += 0x3a70;
     uint64_t limit = base + 0x3a70;
-    if (self->unk28 >= limit) {
+    if (self->pCurrHeadPos >= limit) {
         BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(self, abFreeMemory);
     }
-    --self->unk30;
+    --self->Size;
 }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_ClearFront
 
@@ -4838,13 +4838,13 @@ namespace ns_BSCullingProcess_GetRTTI {
 class NiRTTI;
 extern char BSCullingProcess_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class BSCullingProcess
 {
 public:
     const void* BSCullingProcess_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::BSCullingProcess_GetRTTI() const
+const void* BSCullingProcess::BSCullingProcess_GetRTTI() const
 {
     return &BSCullingProcess_ms_RTTI;
 }

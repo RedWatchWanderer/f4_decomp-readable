@@ -13,7 +13,7 @@ struct Elem;
 struct Scaleform_GFx_AS3_VectorBase_long
 {
     uint8_t pad0[0x18];
-    uint32_t* volatile m18;
+    uint32_t* volatile ValueA_Data_Data;
     uint64_t ValueA_Data_Size;
     uint64_t ValueA_Data_Policy;
 };
@@ -54,7 +54,7 @@ void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_long(Scaleform_GFx_AS3_Vector
         {
             if (i + pos >= (&apArg1->ValueA_Data_Size)[0])
                 break;
-            uint32_t* data = (&apArg1->m18)[0];
+            uint32_t* data = (&apArg1->ValueA_Data_Data)[0];
             Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_PushBack(deleted, *(uint32_t*)((uint8_t*)data + byteOffset));
             i++;
             byteOffset += 4;
@@ -66,11 +66,11 @@ void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_long(Scaleform_GFx_AS3_Vector
     {
         if (size != 0 && ((&apArg1->ValueA_Data_Policy)[0] & ~1ULL) > 0)
         {
-            uint32_t* data = (&apArg1->m18)[0];
+            uint32_t* data = (&apArg1->ValueA_Data_Data)[0];
             if (data != 0)
             {
                 Help_1(Scaleform_Memory_pGlobalHeap, data);
-                (&apArg1->m18)[0] = 0;
+                (&apArg1->ValueA_Data_Data)[0] = 0;
             }
             (&apArg1->ValueA_Data_Policy)[0] = 0;
         }
@@ -85,7 +85,7 @@ void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_long(Scaleform_GFx_AS3_Vector
     }
 
     uint64_t tail = size - pos;
-    uint32_t* data = (&apArg1->m18)[0];
+    uint32_t* data = (&apArg1->ValueA_Data_Data)[0];
     tail -= count;
     memmove(data + pos, data + (pos + count), tail * 4);
     (&apArg1->ValueA_Data_Size)[0] = size - count;
@@ -102,7 +102,7 @@ struct Elem;
 struct Scaleform_GFx_AS3_VectorBase_unsigned_long
 {
     uint8_t pad0[0x18];
-    uint32_t* volatile m18;
+    uint32_t* volatile ValueA_Data_Data;
     uint64_t ValueA_Data_Size;
     uint64_t ValueA_Data_Policy;
 };
@@ -143,7 +143,7 @@ void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_ulong(Scaleform_GFx_AS3_Vecto
         {
             if (i + pos >= (&apArg1->ValueA_Data_Size)[0])
                 break;
-            uint32_t* data = (&apArg1->m18)[0];
+            uint32_t* data = (&apArg1->ValueA_Data_Data)[0];
             Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_PushBack(deleted, *(uint32_t*)((uint8_t*)data + byteOffset));
             i++;
             byteOffset += 4;
@@ -155,11 +155,11 @@ void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_ulong(Scaleform_GFx_AS3_Vecto
     {
         if (size != 0 && ((&apArg1->ValueA_Data_Policy)[0] & ~1ULL) > 0)
         {
-            uint32_t* data = (&apArg1->m18)[0];
+            uint32_t* data = (&apArg1->ValueA_Data_Data)[0];
             if (data != 0)
             {
                 Help_1(Scaleform_Memory_pGlobalHeap, data);
-                (&apArg1->m18)[0] = 0;
+                (&apArg1->ValueA_Data_Data)[0] = 0;
             }
             (&apArg1->ValueA_Data_Policy)[0] = 0;
         }
@@ -174,7 +174,7 @@ void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_ulong(Scaleform_GFx_AS3_Vecto
     }
 
     uint64_t tail = size - pos;
-    uint32_t* data = (&apArg1->m18)[0];
+    uint32_t* data = (&apArg1->ValueA_Data_Data)[0];
     tail -= count;
     memmove(data + pos, data + (pos + count), tail * 4);
     (&apArg1->ValueA_Data_Size)[0] = size - count;

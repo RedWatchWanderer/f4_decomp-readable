@@ -13,6 +13,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x140b9fef0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboySubMenu_lambda_3917b636_operator_call {

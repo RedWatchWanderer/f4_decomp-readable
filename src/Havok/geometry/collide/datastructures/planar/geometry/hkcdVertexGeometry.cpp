@@ -554,6 +554,16 @@ void hkDeallocateStack_hkcdVertexGeometryImpl_VertexPlanePair(void* ptr, int n) 
 }   // namespace ns_hkDeallocateStack_hkcdVertexGeometryImpl_VertexPlanePair
 
 // @f4 0x141fe51b0  Havok/common/base/algorithm/sort/hkSort.inl:143
+namespace hkcdVertexGeometryImpl
+{
+struct VertexPlanePairLess
+{
+    char pad0[0x8];
+    uint64_t m_edgePlane1; // +0x8
+    uint64_t m_geomPlanes; // +0x10
+};
+}
+
 extern void hkAlgorithm_quickSortRecursive_hkcdVertexGeometryImpl(uint64_t, uint64_t, uint32_t, uint64_t);
 
 void hkAlgorithm_quickSort_hkcdVertexGeometryImpl(uint64_t pArr,int iSize,uint64_t *cmpLess)
@@ -562,8 +572,8 @@ void hkAlgorithm_quickSort_hkcdVertexGeometryImpl(uint64_t pArr,int iSize,uint64
 
   if (1 < iSize) {
     frame28[0] = *cmpLess;
-    frame28[1] = cmpLess[1];
-    frame28[2] = cmpLess[2];
+    frame28[1] = reinterpret_cast<hkcdVertexGeometryImpl::VertexPlanePairLess*>(cmpLess)->m_edgePlane1;
+    frame28[2] = reinterpret_cast<hkcdVertexGeometryImpl::VertexPlanePairLess*>(cmpLess)->m_geomPlanes;
     hkAlgorithm_quickSortRecursive_hkcdVertexGeometryImpl(pArr, (uint64_t)(0), (uint32_t)(iSize - 1), (uint64_t)(frame28));
   }
 }

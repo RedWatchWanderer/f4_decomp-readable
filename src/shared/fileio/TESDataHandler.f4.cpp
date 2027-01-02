@@ -6671,7 +6671,7 @@ class BSLensFlareSpriteRenderData {
 public:
     virtual void Unk_00();
     virtual void DeleteThis();
-    virtual void LoadTexture();    // +0x10
+    virtual void StartTextureLoad();    // +0x10
 };
 
 class BSLensFlareRenderData {
@@ -6691,7 +6691,7 @@ void BSLensFlareRenderData::LoadTextures()
     BSAutoLock<BSSpinLock> guard(Lock);
     if (uiRefCount == 0) {
         for (BSLensFlareSpriteRenderData* sprite : Sprites) {
-            sprite->LoadTexture();
+            sprite->StartTextureLoad();
         }
     }
     ++uiRefCount;

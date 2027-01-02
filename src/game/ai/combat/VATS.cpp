@@ -3328,6 +3328,12 @@ void VATS::ClearCurrentCamera()
 
 // @f4 0x140fe6f70  game/ai/combat/VATS.cpp:2461
 namespace ns_VATS_ExecuteCommandAction {
+struct VATSCommand
+{
+    char pad0[0x108];
+    float fActionPointCost; // +0x108
+};
+
 unsigned char Actor_IsSneaking(__int64);
 unsigned char ActionPoints_IsAttackAction(int);
 unsigned char ActionPoints_IsMeleeAttackAction(int);
@@ -3341,8 +3347,8 @@ void VATS_ExecuteCommandAction(__int64 obj, __int64 arActor, __int64 arCommand, 
     unsigned char flag;
     __int64 ptr;
     __int64 value;
-    if (*(__int64*)(arActionData + 0x18) != 0) {
-        *(int*)(arActionData + 0x58) = 2;
+    if (reinterpret_cast<__int64&>(reinterpret_cast<TESActionData*>(arActionData)->pAction) != 0) {
+        reinterpret_cast<TESActionData*>(arActionData)->uiFlags = 2;
         *(unsigned char*)(arCommand + 0x121) &= (unsigned char)247;
         flag = ((TESActionData *)arActionData)->DoIt();
         *(unsigned char*)(arCommand + 0x121) &= (unsigned char)239;
@@ -3366,7 +3372,7 @@ void VATS_ExecuteCommandAction(__int64 obj, __int64 arActor, __int64 arCommand, 
                     }
                 }
             }
-            ((ActorValueOwner *)(arActor + 88))->ModActorValue((ACTOR_VALUE_MODIFIER)2, *(const ActorValueInfo *)Actor_GetActionCostActorValue(arActor), -*(float*)(arCommand + 0x108));
+            ((ActorValueOwner *)(arActor + 88))->ModActorValue((ACTOR_VALUE_MODIFIER)2, *(const ActorValueInfo *)Actor_GetActionCostActorValue(arActor), -reinterpret_cast<VATSCommand*>(arCommand)->fActionPointCost);
             BSTEventSource_VATSCommand_Notify(QVATSCommandSource(), arCommand);
         }
     }

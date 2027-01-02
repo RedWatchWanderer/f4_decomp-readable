@@ -3034,7 +3034,7 @@ public:
     virtual void GetSize();
     virtual void GetPosition();
     virtual void Seek();
-    virtual int Query(uint32_t id, void** out);     // 0x20
+    virtual int Read(uint32_t id, void** out);     // 0x20
 };
 
 class IHandleReaderWriter
@@ -3054,7 +3054,7 @@ bool BSScript_ObjectBindPolicy_ReadObjectHandle(BSStorage* akStorage, IHandleRea
     {
         void* value;
         void* object = 0;
-        int hr = akStorage->Query(8, &value);
+        int hr = akStorage->Read(8, &value);
         if (hr == 0)
             object = value;
         *arhHandle = object;

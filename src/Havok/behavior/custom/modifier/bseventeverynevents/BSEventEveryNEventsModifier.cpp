@@ -9,6 +9,7 @@
 #include "shared/RefCounted.h"
 #include "fields/BSEventEveryNEventsModifier.h"
 #include "types/hkbEventQueue.h"
+#include "hkbContext.h"
 
 // @f4 0x141f66970  Havok/behavior/custom/modifier/bseventeverynevents/BSEventEveryNEventsModifier.cpp:32
 namespace ns_BSEventEveryNEventsModifier_ctor {
@@ -306,7 +307,7 @@ void BSEventEveryNEventsModifier_ChooseNewRandomNumber(uint64_t self, uint64_t *
   uint32_t span;
   uint64_t scratch;
 
-  uint64_t* context = arContext[1] ? (uint64_t*)arContext[1] : *(uint64_t * *)((uint8_t*)*arContext + 0x80);
+  uint64_t* context = reinterpret_cast<uint64_t&>(reinterpret_cast<hkbContext*>(arContext)->m_rootBehavior) ? (uint64_t*)reinterpret_cast<uint64_t&>(reinterpret_cast<hkbContext*>(arContext)->m_rootBehavior) : *(uint64_t * *)((uint8_t*)*arContext + 0x80);
   uint64_t* data = context ? ((ContextNode*)context)->getContextData() : 0;
 
   if ((data != 0) && (count = *(char *)&((fields::BSEventEveryNEventsModifier *)self)->m_numberOfEventsBeforeSend, '\0' < count)) {

@@ -121,6 +121,18 @@ void GFx_SetBackgroundColorLoader(LoadProcess* p, const TagInfo& tagInfo)
 
 // @f4 0x14212fa10  Scaleform/gfx/GFx_TagLoaders.cpp:263
 namespace ns_Scaleform_GFx_GFx_JpegTablesLoader {
+namespace Scaleform
+{
+namespace GFx
+{
+struct LoadProcess
+{
+    char pad0[0x18];
+    __int64 pLoadStates; // +0x18
+};
+}
+}
+
 struct MemoryHeap {
     virtual void s0();
     virtual void s1();
@@ -160,7 +172,7 @@ void Scaleform_GFx_GFx_JpegTablesLoader(__int64 p, __int64 tagInfo)
     unsigned int v1029;
     __int64 oldJpegTables;
     __int64 v1036;
-    loadStates = *(__int64*)((char*)(p) + 24);
+    loadStates = reinterpret_cast<Scaleform::GFx::LoadProcess *>(p)->pLoadStates;
     oldImageFileHandlerRegistry = *(__int64*)((char*)(loadStates) + 56);
     if (oldImageFileHandlerRegistry != (__int64)0) {
         Scaleform_RefCountImpl_AddRef(oldImageFileHandlerRegistry);
@@ -1947,7 +1959,7 @@ struct TimelineIODef
 struct LoadProcess
 {
     uint8_t unk00[0x18];
-    LoadStates* unk18;
+    LoadStates* pLoadStates;
     OutParam unk20;
     LoadTaskData* pLoadData;
     uint8_t unk40[0x10];
@@ -1975,7 +1987,7 @@ void Scaleform_GFx_GFx_FrameLabelLoader(LoadProcess* p, const Scaleform::GFx::Ta
         target = &p->unk50;
     Scaleform_GFx_Stream_ReadString(target, &name);
 
-    LoadStates* holder = p->unk18;
+    LoadStates* holder = p->pLoadStates;
     void* extra = holder->unk18;
     if (p->unk3b8 == 1)
         p->pTimelineDef->dispatch(&name, extra);
@@ -6195,13 +6207,13 @@ void LoadProcess::GetResourceHandle(void* phandle, Scaleform_GFx_ResourceId* rid
 
 // @f4 0x142136150  Scaleform/gfx/GFx_ShapeSwf.h:120
 namespace ns_Scaleform_GFx_ShapeDataBase_GetStartingPos {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class ShapeDataBase {
 public:
     virtual int Scaleform_GFx_ShapeDataBase_GetStartingPos();
 };
 
-int BGSActionData::Scaleform_GFx_ShapeDataBase_GetStartingPos() {
+int ShapeDataBase::Scaleform_GFx_ShapeDataBase_GetStartingPos() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_ShapeDataBase_GetStartingPos
@@ -6255,17 +6267,17 @@ struct LoadProcess {
     char pad00[0x50];
     char inlineStorage[0x418 - 0x50];
     void* pData;
-    void GetTagEndPosition();
+    int GetTagEndPosition();
 };
 
-void Scaleform_GFx_Stream_GetTagEndPosition(void* data);
+int Scaleform_GFx_Stream_GetTagEndPosition(void* data);
 
-void LoadProcess::GetTagEndPosition()
+int LoadProcess::GetTagEndPosition()
 {
     void* data = pData;
     if (data == 0)
         data = &inlineStorage;
-    Scaleform_GFx_Stream_GetTagEndPosition(data);
+    return Scaleform_GFx_Stream_GetTagEndPosition(data);
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_GetTagEndPosition
 
@@ -9091,13 +9103,13 @@ void Scaleform_GFx_PlaceObject2Taga_Unpack(void* apArg1, void* apArg2)
 
 // @f4 0x142137420  Scaleform/gfx/GFx_MovieDef.h:1766
 namespace ns_Scaleform_GFx_GFxPlaceObjectBase_UnpackEventHandlers {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class GFxPlaceObjectBase {
 public:
     virtual int Scaleform_GFx_GFxPlaceObjectBase_UnpackEventHandlers();
 };
 
-int BGSActionData::Scaleform_GFx_GFxPlaceObjectBase_UnpackEventHandlers() {
+int GFxPlaceObjectBase::Scaleform_GFx_GFxPlaceObjectBase_UnpackEventHandlers() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_GFxPlaceObjectBase_UnpackEventHandlers

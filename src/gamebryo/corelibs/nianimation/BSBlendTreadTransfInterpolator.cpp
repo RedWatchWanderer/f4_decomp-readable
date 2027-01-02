@@ -40,11 +40,11 @@ void BSBlendTreadTransfInterpolator_SaveBinary(void)
 }
 
 // @f4 0x141c2b600  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:86
-void NiBlendInterpolator_IsEqual();
+bool NiBlendInterpolator_IsEqual();
 
-void BSBlendTreadTransfInterpolator_IsEqual(void)
+bool BSBlendTreadTransfInterpolator_IsEqual(void)
 {
-    NiBlendInterpolator_IsEqual();
+    return NiBlendInterpolator_IsEqual();
 }
 
 // @f4 0x141c2b7a0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:97

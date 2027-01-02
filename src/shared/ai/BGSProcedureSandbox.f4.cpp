@@ -1944,7 +1944,7 @@ public:
     virtual void GetRefDistanceSqFrom() const;
     virtual bool IsRefAt(const TESObjectREFR* apRef) const;     // 05
     virtual void GetOrientation() const;
-    virtual const NiPoint3& GetLocation() const;                        // 07
+    virtual const NiPoint3& GetLocationCoord() const;                        // 07
     virtual void GetParentCell() const; virtual void GetWorldSpace() const; virtual void Virtual0A() const;
     virtual void Virtual0B() const; virtual void Virtual0C() const; virtual void Virtual0D() const;
     virtual void Virtual0E() const; virtual void Virtual0F() const; virtual void GetWorldLocation() const;
@@ -1984,7 +1984,7 @@ bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor& arActor)
     bool bAtLocation = bActorAtLocation || bfurnitureWithinSandbox;
     if (bAtLocation && pLocation->IsSpherical() && !arActor.IsFlying() && !(arActor.GetFloatHeight() > 0.0f))
     {
-        const NiPoint3& rLocation = pLocation->GetLocation();
+        const NiPoint3& rLocation = pLocation->GetLocationCoord();
         float fDelta = arActor.kLocation.z - rLocation.z;
         if (fDelta > HeightUp || !(fDelta >= HeightDown))
         {
@@ -2952,7 +2952,7 @@ public:
   virtual void Method4();
   virtual void Method5();
   virtual void Method6();
-  virtual const NiPoint3 &GetLocation() const;
+  virtual const NiPoint3 &GetLocationCoord() const;
   virtual TESObjectCELL *GetParentCell() const;
   virtual TESWorldSpace *GetWorldSpace() const;
   virtual float GetOuterBoundRadius() const;
@@ -3121,7 +3121,7 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor &arActor, TESQuest *apQuest,
     eState = BGSSandbox::STATE_GETTING_UP;
   TESObjectCELL *pcell = pLocation->GetParentCell();
   TESWorldSpace *world = pLocation->GetWorldSpace();
-  NiPoint3 packageLoc = pLocation->GetLocation();
+  NiPoint3 packageLoc = pLocation->GetLocationCoord();
   float fsearchDist = pLocation->GetOuterBoundRadius();
   if (!(fsearchDist > 0))
     fsearchDist = fSandBoxSearchRadius_uValue_str;

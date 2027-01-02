@@ -241,7 +241,7 @@ void TESQuest_RemoveRefFromCollectionAlias(char*, char*, char*);
 void GameScript_mem_RefCollectionAlias_RemoveRef(char* apVM, uint32_t auiStackID, char* apSelf, char* arg1)
 {
     if (arg1 != 0) {
-        char* pquest = *reinterpret_cast<char**>((apSelf + 0x10));
+        char* pquest = reinterpret_cast<char*&>(reinterpret_cast<BGSRefCollectionAlias*>(apSelf)->pOwningQuest);
         if (pquest != 0) {
             TESQuest_RemoveRefFromCollectionAlias(pquest, apSelf, arg1);
         }

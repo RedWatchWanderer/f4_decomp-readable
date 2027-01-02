@@ -2289,8 +2289,8 @@ struct BSTScatterTableEntry {
 struct HashMap {
     uint32_t unk00;                // 0x00
     uint32_t count;                // 0x04
-    uint32_t unk08;                // 0x08
-    uint32_t unk0c;                // 0x0c
+    uint32_t uiFree;                // 0x08
+    uint32_t uiLastFree;                // 0x0c
     uint32_t unk10;                // 0x10
     uint32_t unk14;                // 0x14
     void* allocator;               // 0x18
@@ -2320,8 +2320,8 @@ void BSTScatterTableBase_KillTable_BSPathingRequest_PathingTaskData(HashMap* map
     } else {
         map->count = 0;
     }
-    map->unk08 = map->count;
-    map->unk0c = map->count;
+    map->uiFree = map->count;
+    map->uiLastFree = map->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSPathingRequest_PathingTaskData
 
@@ -2343,8 +2343,8 @@ struct BSTScatterTableEntry {
 struct HashMap {
     uint32_t unk00;                // 0x00
     uint32_t count;                // 0x04
-    uint32_t unk08;                // 0x08
-    uint32_t unk0c;                // 0x0c
+    uint32_t uiFree;                // 0x08
+    uint32_t uiLastFree;                // 0x0c
     uint32_t unk10;                // 0x10
     uint32_t unk14;                // 0x14
     void* allocator;               // 0x18
@@ -2372,8 +2372,8 @@ void BSTScatterTableBase_KillTable_ClearDataMapFunctor(HashMap* map, void* aFunc
     } else {
         map->count = 0;
     }
-    map->unk08 = map->count;
-    map->unk0c = map->count;
+    map->uiFree = map->count;
+    map->uiLastFree = map->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_ClearDataMapFunctor
 

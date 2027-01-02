@@ -1946,9 +1946,9 @@ public:
 class hclSimClothInstance;
 class hclCollidable;
 class hclConvexHeightFieldShape;
-class hclRegularContactHandler;
+class hclPinchedContactHandlerCPU;
 extern void collideAndSolveSingleCollidable_hclCapsuleShape(const hclCollidable*, const hkLocalArray<unsigned short>&,
-    const hkLocalArray<float>&, const hkLocalArray<float>&, hclSimClothInstance*, float, hclRegularContactHandler&);
+    const hkLocalArray<float>&, const hkLocalArray<float>&, hclSimClothInstance*, float, hclPinchedContactHandlerCPU&);
 
 template <class Shape, class Handler>
 void iterateParticles(int numCollectedParticles,
@@ -1958,10 +1958,10 @@ void iterateParticles(int numCollectedParticles,
 
 // src: PC_PDB_2019 0x1420322a0
 template <>
-void iterateParticles<hclConvexHeightFieldShape,hclRegularContactHandler>(int numCollectedParticles,
+void iterateParticles<hclConvexHeightFieldShape,hclPinchedContactHandlerCPU>(int numCollectedParticles,
     const hkLocalArray<unsigned short>& collectedParticles, const hclCollidable *pCollidable,
     hclSimClothInstance *simClothInstance, float timestep,
-    const hkArray<hclSimClothData::ParticleData>& particleDatas, hclRegularContactHandler& contactHandler) {
+    const hkArray<hclSimClothData::ParticleData>& particleDatas, hclPinchedContactHandlerCPU& contactHandler) {
     hkLocalArray<float> radii(numCollectedParticles);
     float* const radiusData = radii.m_localMemory;
     const int capacityAndFlags = radii.m_capacityAndFlags;
@@ -2090,9 +2090,9 @@ public:
 class hclSimClothInstance;
 class hclCollidable;
 class hclConvexHeightFieldShape;
-class hclRegularContactHandler;
+class hclPinchedContactHandlerCPU;
 extern void collideAndSolveSingleCollidable_hclConvexGeometryShape_hclPinchedContactHandlerCPU(const hclCollidable*, const hkLocalArray<unsigned short>&,
-    const hkLocalArray<float>&, const hkLocalArray<float>&, hclSimClothInstance*, float, hclRegularContactHandler&);
+    const hkLocalArray<float>&, const hkLocalArray<float>&, hclSimClothInstance*, float, hclPinchedContactHandlerCPU&);
 
 template <class Shape, class Handler>
 void iterateParticles(int numCollectedParticles,
@@ -2102,10 +2102,10 @@ void iterateParticles(int numCollectedParticles,
 
 // src: PC_PDB_2019 0x142032760
 template <>
-void iterateParticles<hclConvexHeightFieldShape,hclRegularContactHandler>(int numCollectedParticles,
+void iterateParticles<hclConvexHeightFieldShape,hclPinchedContactHandlerCPU>(int numCollectedParticles,
     const hkLocalArray<unsigned short>& collectedParticles, const hclCollidable *pCollidable,
     hclSimClothInstance *simClothInstance, float timestep,
-    const hkArray<hclSimClothData::ParticleData>& particleDatas, hclRegularContactHandler& contactHandler) {
+    const hkArray<hclSimClothData::ParticleData>& particleDatas, hclPinchedContactHandlerCPU& contactHandler) {
     hkLocalArray<float> radii(numCollectedParticles);
     float* const radiusData = radii.m_localMemory;
     const int capacityAndFlags = radii.m_capacityAndFlags;
@@ -2234,9 +2234,9 @@ public:
 class hclSimClothInstance;
 class hclCollidable;
 class hclConvexHeightFieldShape;
-class hclRegularContactHandler;
+class hclPinchedContactHandlerCPU;
 extern void collideAndSolveSingleCollidable_hclConvexHeightFieldShape_hclPinchedContactHandlerCPU(const hclCollidable*, const hkLocalArray<unsigned short>&,
-    const hkLocalArray<float>&, const hkLocalArray<float>&, hclSimClothInstance*, float, hclRegularContactHandler&);
+    const hkLocalArray<float>&, const hkLocalArray<float>&, hclSimClothInstance*, float, hclPinchedContactHandlerCPU&);
 
 template <class Shape, class Handler>
 void iterateParticles(int numCollectedParticles,
@@ -2246,10 +2246,10 @@ void iterateParticles(int numCollectedParticles,
 
 // src: PC_PDB_2019 0x142032c20
 template <>
-void iterateParticles<hclConvexHeightFieldShape,hclRegularContactHandler>(int numCollectedParticles,
+void iterateParticles<hclConvexHeightFieldShape,hclPinchedContactHandlerCPU>(int numCollectedParticles,
     const hkLocalArray<unsigned short>& collectedParticles, const hclCollidable *pCollidable,
     hclSimClothInstance *simClothInstance, float timestep,
-    const hkArray<hclSimClothData::ParticleData>& particleDatas, hclRegularContactHandler& contactHandler) {
+    const hkArray<hclSimClothData::ParticleData>& particleDatas, hclPinchedContactHandlerCPU& contactHandler) {
     hkLocalArray<float> radii(numCollectedParticles);
     float* const radiusData = radii.m_localMemory;
     const int capacityAndFlags = radii.m_capacityAndFlags;

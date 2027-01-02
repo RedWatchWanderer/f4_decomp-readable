@@ -105,19 +105,19 @@ bool DispelEffect_lambda_4b841932_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140c5c090  game/magic/DispelEffect.cpp:50
 namespace ns_DispelEffect_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of DispelEffect.  src: RTTI
 extern const void* const DispelEffect_vftable[];
 
-struct CombatInventoryItem {
+struct DispelEffect {
     const void* const* vftable;
 
-    CombatInventoryItem* DispelEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+    DispelEffect* DispelEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 // Base class constructor.
-void ActiveEffect_ctor(CombatInventoryItem* item, Actor*, MagicItem*, EffectItem*);
+void ActiveEffect_ctor(DispelEffect* self, Actor*, MagicItem*, EffectItem*);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::DispelEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+// src: RTTI - DispelEffect constructor.
+DispelEffect* DispelEffect::DispelEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ActiveEffect_ctor(this, apCaster, apSpell, apEffect);
     vftable = DispelEffect_vftable;
@@ -164,6 +164,14 @@ void* DispelEffect_Instantiate(void* a, void* b, void* c) {
 }
 
 // @f4 0x140c5c320  game/magic/DispelEffect.cpp:37
+namespace ActiveEffectFactory
+{
+struct CheckTargetArgs
+{
+    char* pTarget; // +0x0
+};
+}
+
 char* RTDynamicCast(char*, uint32_t, char*, char*, uint32_t);
 extern char Actor_RTTI_Type_Descriptor[];
 extern char MagicTarget_RTTI_Type_Descriptor[];
@@ -171,7 +179,7 @@ extern char MagicTarget_RTTI_Type_Descriptor[];
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool CheckDispelEffectTarget(char* arArgs)
 {
-    char* target = *reinterpret_cast<char**>(arArgs);
+    char* target =reinterpret_cast<ActiveEffectFactory::CheckTargetArgs*>(arArgs)->pTarget;
     char* result2 = RTDynamicCast(target, 0, MagicTarget_RTTI_Type_Descriptor, Actor_RTTI_Type_Descriptor, 0);
     return result2 != 0;
 }

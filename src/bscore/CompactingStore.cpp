@@ -2326,9 +2326,33 @@ HeapBlock *CompactingStore_Store_MergeBlockList(CompactHeap *heap, HeapBlock *&h
 
 // @f4 0x141b192e0  bscore/CompactingStore.cpp:376
 namespace ns_CompactingStore_Store_QBlockIsValid {
+namespace CompactingStore
+{
+struct Store
+{
+    char pad0[0x10];
+    __int64 pAllocBase; // +0x10
+    char pad18[0x8];
+    __int64 pAllocEnd; // +0x20
+    __int64 pStoreEnd; // +0x28
+    char pad30[0x228];
+    __int64 pStoreBlockMin; // +0x258
+    char pad260[0x28];
+    unsigned __int64 uiFree; // +0x288
+};
+}
+
+namespace CompactingStore
+{
+struct BlockHeader
+{
+    unsigned __int64 uiSize; // +0x0
+};
+}
+
 unsigned char CompactingStore_Store_QBlockIsValid(__int64 self, __int64 apBlock)
 {
-    __int64 size;
+    CompactingStore::Store* pThis = reinterpret_cast<CompactingStore::Store*>(self);    __int64 size;
     __int64 v1003;
     __int64 v1004;
     __int64 storeBlockMin;
@@ -2345,32 +2369,32 @@ unsigned char CompactingStore_Store_QBlockIsValid(__int64 self, __int64 apBlock)
     unsigned char t13;
     unsigned char t23;
     unsigned char t25;
-    size = *(__int64*)((char*)(apBlock));
+    size = reinterpret_cast<CompactingStore::BlockHeader *>(apBlock)->uiSize;
     t1 = (unsigned char)((unsigned char)(size) & (unsigned char)1);
     if (t1 != (unsigned char)0) {
-        if ((unsigned __int64)(apBlock) < (unsigned __int64)*(__int64*)((char*)(self) + 16)) goto LocalL;
-        v1003 = *(__int64*)((char*)(self) + 32);
+        if ((unsigned __int64)(apBlock) < (unsigned __int64)pThis->pAllocBase) goto LocalL;
+        v1003 = pThis->pAllocEnd;
         if ((unsigned __int64)(apBlock) > (unsigned __int64)(v1003)) goto LocalL;
         v1004 = *(__int64*)((char*)(apBlock) + 8);
-        storeBlockMin = *(__int64*)((char*)(self) + 600);
+        storeBlockMin = pThis->pStoreBlockMin;
         v1007 = (unsigned char)((unsigned char)(v1004) - (unsigned char)(storeBlockMin));
         t5 = (unsigned char)(v1007 & (unsigned char)15);
         if (t5 != (unsigned char)0) goto LocalL;
         if ((unsigned __int64)(v1004) < (unsigned __int64)(storeBlockMin)) goto LocalL;
-        if ((unsigned __int64)(v1004) >= (unsigned __int64)*(__int64*)((char*)(self) + 40)) goto LocalL;
+        if ((unsigned __int64)(v1004) >= (unsigned __int64)pThis->pStoreEnd) goto LocalL;
         v1008 = *(__int64*)((char*)(v1004));
         if ((v1008 - (__int64)16) != apBlock) goto LocalL;
         v1010 = (unsigned int)(-4);
         if ((unsigned __int64)((size & v1010) + apBlock) > (unsigned __int64)(v1003)) goto LocalL;
     } else {
-        allocBase = *(__int64*)((char*)(self) + 16);
+        allocBase = pThis->pAllocBase;
         if ((unsigned __int64)(apBlock) < (unsigned __int64)(allocBase)) goto LocalL;
-        v1014 = *(__int64*)((char*)(self) + 32);
+        v1014 = pThis->pAllocEnd;
         if ((unsigned __int64)(apBlock) > (unsigned __int64)(v1014)) goto LocalL;
         t13 = (unsigned char)((unsigned char)(size) & (unsigned char)3);
         if (t13 != (unsigned char)0) goto LocalL;
         if ((unsigned __int64)(size) < (unsigned __int64)24) goto LocalL;
-        if ((unsigned __int64)(size) > (unsigned __int64)*(__int64*)((char*)(self) + 648)) goto LocalL;
+        if ((unsigned __int64)(size) > (unsigned __int64)pThis->uiFree) goto LocalL;
         v1015 = *(__int64*)((char*)(apBlock) + 16);
         if ((unsigned __int64)(v1015) < (unsigned __int64)(allocBase)) goto LocalL;
         if ((unsigned __int64)(v1015) > (unsigned __int64)(v1014)) goto LocalL;

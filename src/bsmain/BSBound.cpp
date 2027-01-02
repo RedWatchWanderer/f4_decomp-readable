@@ -7,6 +7,8 @@
 #include "Setting.h"
 #include "types/NiStream.h"
 #include "NiPoint3.h"
+#include "types/BSBound.h"
+#include "MemoryManager.h"
 #include "NewOverloads.h"
 
 // @f4 0x141cd76e0  bsmain/BSBound.cpp:39
@@ -340,9 +342,10 @@ extern "C" void BSBound_SetCenter(TargetStruct* dest, SourceStruct* arCenter)
 // @f4 0x141cd7b00  bsmain/BSBound.h:69
 // src: PDB 1.10.155 name BSBound::SetExtents; description (ours): copies the observed fields in order.
 void BSBound_SetExtents(uint32_t* dest, const uint32_t* arExtents) {
-    dest[9] = arExtents[0];
-    dest[10] = arExtents[1];
-    dest[11] = arExtents[2];
+    BSBound* pThis = reinterpret_cast<BSBound*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->Extents.x) = arExtents[0];
+    reinterpret_cast<uint32_t&>(pThis->Extents.y) = arExtents[1];
+    reinterpret_cast<uint32_t&>(pThis->Extents.z) = arExtents[2];
 }
 
 // @f4 0x142af4d80  bsmain/BSBound.cpp:29

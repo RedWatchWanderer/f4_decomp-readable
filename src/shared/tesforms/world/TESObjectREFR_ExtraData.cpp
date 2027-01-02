@@ -2899,16 +2899,16 @@ struct TESObjectREFR
 	unsigned __int64 data_pObjectReference;
 	char pade8[0x18];
 	unsigned __int64 spExtraList;
-    void GetValue();
+    int GetValue();
 };
 
 unsigned __int64 ExtraDataList_GetInstanceData(unsigned __int64);
-void TESValueForm_GetFormValue(unsigned __int64, unsigned __int64);
+int TESValueForm_GetFormValue(unsigned __int64, unsigned __int64);
 
-void TESObjectREFR::GetValue()
+int TESObjectREFR::GetValue()
 {
 	unsigned __int64 u1002 = ExtraDataList_GetInstanceData(spExtraList);
-	TESValueForm_GetFormValue(data_pObjectReference, u1002);
+	return TESValueForm_GetFormValue(data_pObjectReference, u1002);
 }
 }   // namespace ns_TESObjectREFR_GetValue
 
@@ -2926,11 +2926,11 @@ float GetActorWidthOrRefDiameter(const TESObjectREFR* reference)
 }   // namespace ns_TESObjectREFR_GetActorWidthOrRefDiameter
 
 // @f4 0x14047fb10  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1306
-void TESObjectREFR_GetModelBoundHeight();
+float TESObjectREFR_GetModelBoundHeight();
 
-void TESObjectREFR_GetActorHeightOrRefBound(void)
+float TESObjectREFR_GetActorHeightOrRefBound(void)
 {
-    TESObjectREFR_GetModelBoundHeight();
+    return TESObjectREFR_GetModelBoundHeight();
 }
 
 // @f4 0x14047fb20  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1711
@@ -4429,15 +4429,15 @@ namespace ns_TESObjectREFR_GetEmittanceSource {
 struct TESObjectREFR {
     uint8_t unk000[0x100];
     ExtraDataList* spExtraList;
-    void GetEmittanceSource();
+    TESForm* GetEmittanceSource();
 };
 
-void ExtraDataList_GetEmittanceSource(void* object);
+TESForm* ExtraDataList_GetEmittanceSource(void* object);
 
 // Forwards the object held at +0x100 to the shared helper.
-void TESObjectREFR::GetEmittanceSource()
+TESForm* TESObjectREFR::GetEmittanceSource()
 {
-    ExtraDataList_GetEmittanceSource(spExtraList);
+    return ExtraDataList_GetEmittanceSource(spExtraList);
 }
 }   // namespace ns_TESObjectREFR_GetEmittanceSource
 
@@ -4669,6 +4669,7 @@ void TESObjectREFR::SetLinkedRef(TESObjectREFR * apRef, BGSKeyword * apKeyword)
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)apRef;
+    ::TESObjectREFR* pTESObjectREFR = reinterpret_cast<::TESObjectREFR*>(a1);
     uint8_t * a2 = (uint8_t *)apKeyword;
     bool v1;
 
@@ -4688,9 +4689,9 @@ void TESObjectREFR::SetLinkedRef(TESObjectREFR * apRef, BGSKeyword * apKeyword)
                     ((BGSDynamicPersistenceManager *)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager))->DemoteReference((TESObjectREFR *)(this_00), (TESForm *)(self), false);
                 }
             }
-            if ((a1 != nullptr) && (!bit_14(*(uint32_t *)(a1 + 0x10)) || (*(int64_t *)(a1 + 0xe0) == pSplineEndpointMarker))) {
+            if ((a1 != nullptr) && (!bit_14(pTESObjectREFR->iFormFlags) || (reinterpret_cast<int64_t&>(pTESObjectREFR->data.pObjectReference) == pSplineEndpointMarker))) {
                 home_10 = hthis;
-                ExtraDataList_AddLinkedRefChild(*(uint8_t **)(a1 + 0x100),(uint8_t)(&home_10),a2);
+                ExtraDataList_AddLinkedRefChild(reinterpret_cast<uint8_t *&>(pTESObjectREFR->spExtraList),(uint8_t)(&home_10),a2);
                 v1 = ((TESObjectREFR *)(a1))->GetPermanentlyPersistent();
                 if (!v1) {
                     v1 = ExtraLinkedRef::IsTransientLinkedRefKeyword((BGSKeyword const *)(a2));

@@ -109,13 +109,13 @@ uint64_t IndividualClipAnimationSpeedContour_dtor(uint64_t self)
 namespace ns_IndividualClipAnimationSpeedContour_GetContourTypeImpl {
 extern char IndividualClipAnimationSpeedContourNameSC;
 
-class BGSProcedureRangeExecState
+class IndividualClipAnimationSpeedContour
 {
 public:
     const void* IndividualClipAnimationSpeedContour_GetContourTypeImpl() const;
 };
 
-const void* BGSProcedureRangeExecState::IndividualClipAnimationSpeedContour_GetContourTypeImpl() const
+const void* IndividualClipAnimationSpeedContour::IndividualClipAnimationSpeedContour_GetContourTypeImpl() const
 {
     return &IndividualClipAnimationSpeedContourNameSC;
 }
@@ -288,13 +288,13 @@ SpeedSampledAnimationSpeedContour::~SpeedSampledAnimationSpeedContour()
 namespace ns_SpeedSampledAnimationSpeedContour_GetContourTypeImpl {
 extern char SpeedSampledAnimationSpeedContourNameSC;
 
-class BGSProcedureRangeExecState
+class SpeedSampledAnimationSpeedContour
 {
 public:
     const void* SpeedSampledAnimationSpeedContour_GetContourTypeImpl() const;
 };
 
-const void* BGSProcedureRangeExecState::SpeedSampledAnimationSpeedContour_GetContourTypeImpl() const
+const void* SpeedSampledAnimationSpeedContour::SpeedSampledAnimationSpeedContour_GetContourTypeImpl() const
 {
     return &SpeedSampledAnimationSpeedContourNameSC;
 }
@@ -531,13 +531,13 @@ bool Evaluate(CollectionAnimationSpeedContour* collection, float afDirectionC, v
 namespace ns_CollectionAnimationSpeedContour_GetContourTypeImpl {
 extern char CollectionAnimationSpeedContourNameSC;
 
-class BGSProcedureRangeExecState
+class CollectionAnimationSpeedContour
 {
 public:
     const void* CollectionAnimationSpeedContour_GetContourTypeImpl() const;
 };
 
-const void* BGSProcedureRangeExecState::CollectionAnimationSpeedContour_GetContourTypeImpl() const
+const void* CollectionAnimationSpeedContour::CollectionAnimationSpeedContour_GetContourTypeImpl() const
 {
     return &CollectionAnimationSpeedContourNameSC;
 }

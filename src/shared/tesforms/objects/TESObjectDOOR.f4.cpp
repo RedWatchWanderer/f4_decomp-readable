@@ -2242,7 +2242,7 @@ public:
     bool IsFileQueuedForCell(TESObjectCELL* apCell, bool abCheckAll);
 };
 
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_HIGH = 5 };
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_VERY_LOW = 5 };
 
 class IOManager {
 public:
@@ -2324,18 +2324,18 @@ void TESObjectDOOR::AttachTransitionCell(TESObjectREFR& arDoorRef)
     if (tes->pInteriorCell != pcell) {
         if (!tes->IsCellLoaded(pcell, false) || BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell(pcell, true)) {
             tes->PreloadInterior(pcell);
-            pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_HIGH);
+            pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_VERY_LOW);
         }
     } else {
         TESObjectCELL* ptargetcell = arDoorRef.pParentCell;
         if (!ptargetcell || !tes->IsCellLoaded(ptargetcell, false) || BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell(ptargetcell, true)) {
             if (ptargetcell && ptargetcell->IsInterior()) {
                 tes->PreloadInterior(ptargetcell);
-                pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_HIGH);
+                pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_VERY_LOW);
             } else if (TESWorldSpace* pworld = arDoorRef.GetWorldSpace()) {
                 tes->PreloadWorld(pworld, static_cast<int>(FloorCoordinate(arDoorRef.data.Location.x)) >> 12,
                                             static_cast<int>(FloorCoordinate(arDoorRef.data.Location.y)) >> 12, false);
-                pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_HIGH);
+                pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_VERY_LOW);
             }
         }
     }

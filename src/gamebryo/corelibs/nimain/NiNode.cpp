@@ -2874,13 +2874,13 @@ namespace ns_NiNode_GetRTTI {
 class NiRTTI;
 extern char NiNode_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class NiNode
 {
 public:
     const void* NiNode_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::NiNode_GetRTTI() const
+const void* NiNode::NiNode_GetRTTI() const
 {
     return &NiNode_ms_RTTI;
 }

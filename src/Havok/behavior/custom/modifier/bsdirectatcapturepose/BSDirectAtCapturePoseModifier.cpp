@@ -6,6 +6,7 @@
 #include <atomic>
 #include <xmmintrin.h>
 #include "havok_base.h"
+#include "hkbContext.h"
 
 // @f4 0x141f65200  Havok/behavior/custom/modifier/bsdirectatcapturepose/BSDirectAtCapturePoseModifier.cpp:25
 namespace ns_BSDirectAtCapturePoseModifier_ctor {
@@ -153,19 +154,27 @@ void BSDirectAtCapturePoseModifier_getActiveEvents(BSDirectAtCapturePoseModifier
 }
 
 // @f4 0x141f65310  Havok/behavior/custom/modifier/bsdirectatcapturepose/BSDirectAtCapturePoseModifier.cpp:85
+struct BSDirectAtCapturePoseModifier
+{
+    char pad0[0x58];
+    int m_capturePoseEventId; // +0x58
+    char pad5C[0x1];
+    char m_capturePose; // +0x5D
+};
+
 class BSDirectAtCapturePoseModifier;
 
 extern uint8_t hkbContextConstants_cEventChangedNodeStateFlagC;  // the "pose captured" flag bits
 
 // src: RTTI (slot 9 of BSDirectAtCapturePoseModifier's vtable). When the event is
 // the one the modifier waits for (+0x58, not -1), marks it captured (+0x5D) and sets the capture bits in the context.
-void BSDirectAtCapturePoseModifier_handleEvent(BSDirectAtCapturePoseModifier* object, char* context, const int* event)
+void BSDirectAtCapturePoseModifier_handleEvent(BSDirectAtCapturePoseModifier* object, hkbContext* context, const int* event)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    int id = *reinterpret_cast<int*>(bytes + 0x58);
+    int id = reinterpret_cast<BSDirectAtCapturePoseModifier*>(bytes)->m_capturePoseEventId;
     if (id != -1 && id == *event) {
-        bytes[0x5D] = 1;
-        context[0x40] |= hkbContextConstants_cEventChangedNodeStateFlagC;
+        reinterpret_cast<BSDirectAtCapturePoseModifier*>(bytes)->m_capturePose = 1;
+        reinterpret_cast<char&>(context->m_eventTriggeredTransition) |= hkbContextConstants_cEventChangedNodeStateFlagC;
     }
 }
 

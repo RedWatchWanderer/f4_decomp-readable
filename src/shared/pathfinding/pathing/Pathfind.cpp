@@ -1009,6 +1009,7 @@ void Pathing_FindClosestPointOnNavmesh_Pathfind(unsigned __int64 auiArg0, unsign
 
 // @f4 0x140768e70  shared/pathfinding/pathing/Pathfind.cpp:104
 namespace ns_Pathing_FindClosePoint {
+struct Pathing;
 struct WorldSpace;
 struct HeightProvider;
 
@@ -1021,7 +1022,7 @@ struct PositionRecord
     float maximumDistance;
 };
 
-bool Pathing_FindClosePointViaNavMesh(CombatState* state, PositionRecord* const* source, Point3* destination);
+bool Pathing_FindClosePointViaNavMesh(Pathing* self, PositionRecord* const* source, Point3* destination);
 float BSRandom_FloatTwoPi();
 float cosf_2(float heading); // Cosine
 float sinf_2(float heading); // Sine
@@ -1030,9 +1031,9 @@ WorldSpace* const* BSPathingLocation_GetCell(const Point3* position);
 HeightProvider* PathingCell_GetCell(WorldSpace* world);
 bool TESObjectCELL_GetLandHeight(HeightProvider* provider, const Point3* position, float* height);
 
-void Pathing_FindClosePoint(CombatState* state, PositionRecord* const* aspRequest, Point3* apRetPt)
+void Pathing_FindClosePoint(Pathing* self, PositionRecord* const* aspRequest, Point3* apRetPt)
 {
-    if (!Pathing_FindClosePointViaNavMesh(state, aspRequest, apRetPt))
+    if (!Pathing_FindClosePointViaNavMesh(self, aspRequest, apRetPt))
     {
         const float fRandAzimuth = BSRandom_FloatTwoPi();
         const float fRandomRadius = BSRandom_Float((*aspRequest)->minimumDistance, (*aspRequest)->maximumDistance);

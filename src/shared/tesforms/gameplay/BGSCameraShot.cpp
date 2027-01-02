@@ -28,6 +28,8 @@
 #include "shared/TESCondition.h"
 #include "layout/BGSCameraShot.h"
 #include "layout/BGSCameraShot_CAMERA_SHOT_DATA.h"
+#include "types/NiTransformData.h"
+#include "types/NiTransformInterpolator.h"
 
 // @f4 0x1404a2b30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSCameraShot_lambda_3917b636_operator_call {
@@ -2201,9 +2203,10 @@ void NiAVObject::SetWorldRotate(const NiMatrix3& kRot)
 // @f4 0x1404a6880  gamebryo/corelibs/nimain/NiAVObject.inl:289
 // src: PDB 1.10.155 name NiAVObject::SetWorldTranslate; description (ours): copies the observed fields in order.
 void NiAVObject_SetWorldTranslate(uint32_t* dest, const uint32_t* kTrn) {
-    dest[40] = kTrn[0];
-    dest[41] = kTrn[1];
-    dest[42] = kTrn[2];
+    NiAVObject* pThis = reinterpret_cast<NiAVObject*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->m_kWorld.m_Translate.x) = kTrn[0];
+    reinterpret_cast<uint32_t&>(pThis->m_kWorld.m_Translate.y) = kTrn[1];
+    reinterpret_cast<uint32_t&>(pThis->m_kWorld.m_Translate.z) = kTrn[2];
 }
 
 // @f4 0x1429cf6b0  bsmain/bspointerhandlemanager.h:615

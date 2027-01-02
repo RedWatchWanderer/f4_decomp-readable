@@ -4362,10 +4362,10 @@ void BSSystemFile_Truncate(int32_t* out_val, unsigned __int64 auiBytes) {
     int32_t result = BSSystemFile_DoTruncate(out_val, auiBytes);
 
 
-    out_val[0] &= 0x80000000;
+    reinterpret_cast<BSSystemFile*>(out_val)->uiFlags &= 0x80000000;
 
 
-    out_val[0] |= result;
+    reinterpret_cast<BSSystemFile*>(out_val)->uiFlags |= result;
 }
 
 // @f4 0x141b87b90  bsresource/BSResourceLooseFiles.cpp:451

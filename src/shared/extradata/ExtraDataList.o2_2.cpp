@@ -5590,14 +5590,14 @@ struct TESTexture
 {
     uint8_t pad0[0x8];
     void* TextureName; // +0x8
-    void GetTextureName();
+    const char* GetTextureName();
 };
 
-void* BSFixedString_QString(void*);
+const char* BSFixedString_QString(void*);
 
-void TESTexture::GetTextureName()
+const char* TESTexture::GetTextureName()
 {
-    BSFixedString_QString(&TextureName);
+    return BSFixedString_QString(&TextureName);
 }
 }   // namespace ns_TESTexture_GetTextureName_ExtraDataList
 
@@ -7636,7 +7636,7 @@ void BGSSaveGameBuffer_SaveData_char(BGSSaveGameBuffer* buffer, const uint8_t* a
         }
 
         const uint32_t index = size;
-        uint8_t* const data = *reinterpret_cast<uint8_t**>(reinterpret_cast<char*>(buffer) + 0x08);
+        uint8_t* const data = reinterpret_cast<uint8_t*&>(buffer->Buffer);
         data[index] = value;
         size = newSize;
     } else {

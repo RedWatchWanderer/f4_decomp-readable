@@ -696,9 +696,9 @@ struct BSLightingShaderProperty
     int volatile kProjectedUVColor_g;
     int volatile kProjectedUVColor_b;
     int volatile kProjectedUVColor_a;
-    void* volatile m90;
-    void* volatile m98;
-    void* volatile ma0;
+    void* volatile kDepthMapRenderPassListA_0;
+    void* volatile kDepthMapRenderPassListA_1;
+    void* volatile kDepthMapRenderPassListA_2;
     void* volatile pDepthRenderPass;
     void* volatile kForwardPassList;
     void* volatile pEmitColor;
@@ -741,9 +741,9 @@ void* BSLightingShaderProperty_ctor(BSLightingShaderProperty* apArg1)
     apArg1->m0 = BSLightingShaderProperty_vftable;
     apArg1->m70 = 0;
     apArg1->m78 = 0;
-    apArg1->m90 = 0;
-    apArg1->m98 = 0;
-    apArg1->ma0 = 0;
+    apArg1->kDepthMapRenderPassListA_0 = 0;
+    apArg1->kDepthMapRenderPassListA_1 = 0;
+    apArg1->kDepthMapRenderPassListA_2 = 0;
     apArg1->kProjectedUVColor_r = 0x3f19999a;
     apArg1->kProjectedUVColor_g = 0x3f333333;
     apArg1->kProjectedUVColor_b = 0x3f4ccccd;
@@ -855,7 +855,7 @@ extern uint32_t NiColor_WHITE_b;
 
 void BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t self)
 {
-    const uint64_t plightMat = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t plightMat = reinterpret_cast<const uint64_t&>(reinterpret_cast<BSLightingShaderProperty*>(self)->pMaterial);
     const uint8_t value211 = *reinterpret_cast<const uint8_t*>(self + 0x30);
     if (!((value211 & 1) > 0)) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(plightMat + 0x60);
@@ -873,7 +873,7 @@ void BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t self)
             }
         }
     }
-    const uint64_t flags = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    const uint64_t flags =reinterpret_cast<BSLightingShaderProperty*>(self)->ulFlags;
     if (!((flags & 0x8000) > 0)) {
         if (!((static_cast<uint8_t>(flags) & 4) > 0)) {
             *reinterpret_cast<uint32_t*>(plightMat + 0x84) = 0;
@@ -1144,10 +1144,10 @@ BSLightingShaderProperty* BSLightingShaderProperty_GetRootName(const BSLightingS
 // @f4 0x1427cd3f0  bsshader/shaders/BSLightingShaderProperty.cpp:2697
 namespace ns_BSLightingShaderProperty_SetRefractionRecurse {
 struct Type;extern Type BSLightingShaderProperty_ms_RTTI;struct Node;struct Object;
-struct Property{virtual void v0();virtual void DeleteThis();virtual Type* GetType();void* p8;void* m_kName;void* m_spControllers;void* pExtra;void* p28;unsigned __int64 flags:32;void BSShaderProperty_SetFlag(unsigned,bool);void BSShaderProperty_MakeUnique();void BSLightingShaderProperty_SetRefractionPower(float);unsigned __int64 GetFlags(){return flags;}};
+struct Property{virtual void v0();virtual void DeleteThis();virtual Type* GetRTTI();void* p8;void* m_kName;void* m_spControllers;void* pExtra;void* p28;unsigned __int64 flags:32;void BSShaderProperty_SetFlag(unsigned,bool);void BSShaderProperty_MakeUnique();void BSLightingShaderProperty_SetRefractionPower(float);unsigned __int64 GetFlags(){return flags;}};
 struct Object{virtual void v0();virtual void DeleteThis();virtual void GetRTTI();virtual void v3();virtual Node* AsNode();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void IsMultiBoundNode();virtual void IsGeometry();virtual void IsTriStrips();virtual Object* AsGeometry();void* p8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* p118;void* p120;void* p128;void* p130;Property* property;};
 struct Node{void* p0;void* p8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* p118;void* p120;Object** m_kChildren_m_pBase;unsigned short m_kChildren_m_usMaxSize,m_kChildren_m_usSize;};
-void BSLightingShaderProperty_SetRefractionRecurse(Object*apObject,bool abEnable,float afRefractionPower,bool abTinted){if(!apObject)return;if(apObject->AsGeometry()){Property*pproperty=apObject->AsGeometry()->property;if(pproperty){pproperty->BSShaderProperty_SetFlag(2,abEnable);if(pproperty->GetType()==&BSLightingShaderProperty_ms_RTTI&&(pproperty->GetFlags()&0x8000ui64)<=0){pproperty->BSShaderProperty_MakeUnique();pproperty->BSShaderProperty_SetFlag(13,abEnable);pproperty->BSLightingShaderProperty_SetRefractionPower(afRefractionPower);}}}else{Node*pnode=apObject->AsNode();if(pnode){unsigned ucount=pnode->m_kChildren_m_usSize;for(unsigned i=0;i<ucount;++i){Object*pchild=pnode->m_kChildren_m_pBase[i];if(pchild)BSLightingShaderProperty_SetRefractionRecurse(pchild,abEnable,afRefractionPower,abTinted);}}}}
+void BSLightingShaderProperty_SetRefractionRecurse(Object*apObject,bool abEnable,float afRefractionPower,bool abTinted){if(!apObject)return;if(apObject->AsGeometry()){Property*pproperty=apObject->AsGeometry()->property;if(pproperty){pproperty->BSShaderProperty_SetFlag(2,abEnable);if(pproperty->GetRTTI()==&BSLightingShaderProperty_ms_RTTI&&(pproperty->GetFlags()&0x8000ui64)<=0){pproperty->BSShaderProperty_MakeUnique();pproperty->BSShaderProperty_SetFlag(13,abEnable);pproperty->BSLightingShaderProperty_SetRefractionPower(afRefractionPower);}}}else{Node*pnode=apObject->AsNode();if(pnode){unsigned ucount=pnode->m_kChildren_m_usSize;for(unsigned i=0;i<ucount;++i){Object*pchild=pnode->m_kChildren_m_pBase[i];if(pchild)BSLightingShaderProperty_SetRefractionRecurse(pchild,abEnable,afRefractionPower,abTinted);}}}}
 }   // namespace ns_BSLightingShaderProperty_SetRefractionRecurse
 
 // @f4 0x1427cd520  bsshader/shaders/BSLightingShaderProperty.cpp:1117

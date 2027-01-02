@@ -595,8 +595,13 @@ bool MovementMessageActivateDoor_Prepare(MovementMessageActivateDoor* slot, cons
 
 // @f4 0x142535140  bspathfinding/MovementMessageActivateDoor.cpp:261
 // src: PDB 1.10.155 name MovementMessageActivateDoor::Execute; description (ours): copies the selected field to the output and reports success.
+struct PathFollowerActionExecuteData
+{
+    uint32_t fNextParameter; // +0x0
+};
+
 bool MovementMessageActivateDoor_Execute(const void*, const uint32_t* arUpdateData, uint32_t* arOutExecuteData) {
-    arOutExecuteData[0] = arUpdateData[18];
+    reinterpret_cast<PathFollowerActionExecuteData*>(arOutExecuteData)->fNextParameter = arUpdateData[18];
     return true;
 }
 

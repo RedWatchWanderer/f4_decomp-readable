@@ -261,12 +261,18 @@ void ButtonHintData::SetButtonText()
 }   // namespace ns_ButtonHintData_SetButtonText
 
 // @f4 0x140b050d0  game/interface/menus/ButtonBarMenu.cpp:298
+struct ButtonHintData
+{
+    char pad0[0x91];
+    char bButtonDisabled; // +0x91
+};
+
 void BSGFxObject_SetMemberBool(char*, const char*, uint8_t);
 
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ButtonHintData_SetButtonDisabled(char* self, uint8_t abDisabled)
 {
-    *((self + 0x91)) = abDisabled;
+    reinterpret_cast<ButtonHintData*>(self)->bButtonDisabled = abDisabled;
     BSGFxObject_SetMemberBool(self, "ButtonDisabled", abDisabled);
 }
 

@@ -2192,8 +2192,8 @@ typedef void (*EntryCallback)(BSTScatterTableEntry* entry, QuestStageFragments**
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     void* EntryPages_Root_pVoidPrev;
     void* EntryPages_Root_pVoidNext;
     BSTScatterTableEntry* entries;
@@ -2231,8 +2231,8 @@ void BSTScatterTableBase_KillTable_QuestStageFragments(EntryTable* table, EntryC
     } else {
         table->count = 0;
     }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
+    table->uiFree = table->count;
+    table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_QuestStageFragments
 
@@ -3377,9 +3377,9 @@ void BSScript_BoundScript_ClearProperties(char*);
 void BSFixedString_dtor(void* member);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableDefaultKVStorage_dtor_uint_BoundScript(char* self)
+void BSTScatterTableDefaultKVStorage_dtor_uint_BoundScript(BSTScatterTableDefaultKVStorage<unsigned int,BSTSmartPointer<BSScript::BoundScript,BSTSmartPointerIntrusiveRefCount> >* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x8));
+    char* value1 = reinterpret_cast<char*&>(self->Value);
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {

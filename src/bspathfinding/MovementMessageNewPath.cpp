@@ -48,6 +48,12 @@ int MovementMessage_GetPathFollowerActionInterface(const MovementMessage*)
 }   // namespace ns_MovementMessage_GetPathFollowerActionInterface
 
 // @f4 0x142554100  bspathfinding/MovementMessageNewPath.cpp:69
+struct MovementMessagePathEvent
+{
+    char pad0[0x10];
+    char* spRequest; // +0x10
+};
+
 extern char MovementMessage_vftable[];
 extern char MovementMessagePathEvent_vftable[];
 
@@ -55,7 +61,7 @@ extern char MovementMessagePathEvent_vftable[];
 void MovementMessagePathEvent_dtor(char* self)
 {
     *reinterpret_cast<char**>(self) = MovementMessagePathEvent_vftable;
-    char* oldRequest = *reinterpret_cast<char**>((self + 0x10));
+    char* oldRequest =reinterpret_cast<MovementMessagePathEvent*>(self)->spRequest;
     if (oldRequest != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldRequest + 0x8)));
         if (interlockedDecrement == 0) {

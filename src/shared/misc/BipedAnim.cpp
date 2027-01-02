@@ -4247,7 +4247,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(TraversalNode* node, Tra
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = node->GetChildren();
+            TraversalChildren* pnode = node->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -4332,7 +4332,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b(TraversalNode* apAVObjec
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -4905,7 +4905,7 @@ OwnedController::OwnedController(TESObjectREFR* apTarget, BGSArtObject* apArt, T
     }
     hTarget.value = 0;
     uint32_t handleValue;
-    if (apFacingTarget && (*(uint32_t*)((uint8_t*)apFacingTarget + 0x28) & 0x3ff) == 0) {
+    if (apFacingTarget && (apFacingTarget->m_uiRefCount & 0x3ff) == 0) {
         handleValue = BSUntypedPointerHandle_21_5_hNull;
     }
     else {
@@ -6252,7 +6252,7 @@ public:
     virtual void ClearDataComponent();
     virtual void InitComponent();
     virtual void Unk05();
-    virtual void Unk06();    virtual void Run();
+    virtual void Unk06();    virtual void FillsBipedSlot();
 };
 
 // Reasoned: forwards to the interface member at 0x68.
@@ -6266,7 +6266,7 @@ struct TESRace
 
 void TESRace::TESRace_UseBipedObjectFor1stPerson()
 {
-    part.Run();
+    part.FillsBipedSlot();
 }
 }   // namespace ns_TESRace_UseBipedObjectFor1stPerson
 

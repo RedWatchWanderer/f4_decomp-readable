@@ -111,7 +111,7 @@ namespace ns_GetCameraShakeMult {
 extern float fCameraShakeMult;  // a float setting or constant
 
 // src: reasoned name (one instance of a value getter). Returns the float.
-float GetCameraShakeCurrentTime()
+float GetCameraShakeMult()
 {
     return fCameraShakeMult;
 }

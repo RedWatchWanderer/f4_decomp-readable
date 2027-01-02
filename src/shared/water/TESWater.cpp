@@ -2087,7 +2087,7 @@ TESWaterNormals* TESWaterSystem::FindWaterNormals(const TESWaterForm* value)
 namespace ns_TESWaterSystem_AddLODWater {
 class NiAVObject;
 class TESWaterSystem;
-struct ExtraData;
+struct BSMultiBoundNode;
 struct Handler;
 struct Queue;
 
@@ -2106,7 +2106,7 @@ struct TESWorldSpace
 };
 
 bool TESWorldSpace_GetNoLODWater(TESWorldSpace* target);
-void NiAVObject_Update(ExtraData* extra, NiUpdateData* data);
+void NiAVObject_Update(BSMultiBoundNode* self, NiUpdateData* data);
 
 struct VTableBase
 {
@@ -2172,7 +2172,7 @@ struct VTableBase
 
 struct NiNode : VTableBase
 {
-    virtual void AttachChild(ExtraData* extra, bool flag) = 0;
+    virtual void AttachChild(BSMultiBoundNode* extra, bool flag) = 0;
 };
 
 struct TESObjectACTI : VTableBase
@@ -2212,10 +2212,10 @@ TESWaterReflections* TESWaterSystem_FindWaterReflectionSkyOnly(void* output);
 
 extern Queue* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
-void BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(Queue* queue, ExtraData* extra);
+void BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(Queue* queue, BSMultiBoundNode* ap3D);
 void TESWaterSystem_EnableWaterSystem(void* output);
 
-void TESWaterSystem_AddLODWater(TESWaterSystem* output, NiAVObject* apLODWater, TESWorldSpace* apWorldSpace, NiNode* apWaterLODRoot, ExtraData* apBound, bool abLODWaterHeight)
+void TESWaterSystem_AddLODWater(TESWaterSystem* output, NiAVObject* apLODWater, TESWorldSpace* apWorldSpace, NiNode* apWaterLODRoot, BSMultiBoundNode* apBound, bool abLODWaterHeight)
 {
     if (!apWorldSpace)
         return;
@@ -3657,7 +3657,7 @@ public:
 struct hknpShapeCastQuery : public hknpCollisionQuery {
     const hknpConvexShape* m_shape;           // 0x20
     hkUint8 m_pad28[0x18];                    // 0x28
-    hkVector4f m_ray;                         // 0x40
+    hkVector4f m_ray_m_direction;                         // 0x40
     hkUint8 m_pad50[0x10];                    // 0x50
     hkFloat32 m_maxExtraPenetration;          // 0x60
     hkFloat32 m_startFraction;                // 0x64
@@ -4100,7 +4100,7 @@ void hknpCastShapeFuncs_castShapeConvex_TESWater(
             hitFound = true;
             break;
         }
-        curBToA.getTranslation() = query.m_ray;
+        curBToA.getTranslation() = query.m_ray_m_direction;
         hkSimdFloat32 proj = curBToA.getTranslation().dot3(hitNormal);
         if (proj >= zero) {
             break;
@@ -4467,7 +4467,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoAddWater(TraversalNode* apAVObject, Do
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -4497,7 +4497,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(TraversalNode* apAVObject,
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {

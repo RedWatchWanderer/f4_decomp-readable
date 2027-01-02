@@ -17,7 +17,7 @@ struct hkbCharacterControllerControlData {
 
 class hkbCharacterController : public hkReferencedObject {
 public:
-    virtual void integrate(hkbContext& context, const hkbGeneratorOutput& inOut,
+    virtual void applyVelocityModifiers(hkbContext& context, const hkbGeneratorOutput& inOut,
                            const hkVector4f& desiredVelocity, unsigned int controllerParameter,
                            float timestep, hkVector4f* modifiedVelocity);
     virtual void step(const hkVector4f& velocity, float timestep);
@@ -154,7 +154,7 @@ void hkbCharacterControllerDriver::drive(float timestep, hkbContext& context, co
                 unsigned int bits;
             } controllerParameter;
             controllerParameter.value = controlData.m_applyGravity;
-            controller->integrate(context, inOut, desiredVelocity, controllerParameter.bits, timestep, &modifiedVelocity);
+            controller->applyVelocityModifiers(context, inOut, desiredVelocity, controllerParameter.bits, timestep, &modifiedVelocity);
             m_controller->getPosition(oldPosition);
             m_controller->step(modifiedVelocity, timestep);
 

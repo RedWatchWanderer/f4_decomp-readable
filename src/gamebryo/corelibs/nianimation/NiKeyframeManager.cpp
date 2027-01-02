@@ -73,11 +73,11 @@ void NiKeyframeManager_SaveBinary(void)
 
 // @f4 0x141c3b440  gamebryo/corelibs/nianimation/NiKeyframeManager.cpp:152
 namespace ns_NiKeyframeManager_IsEqual {
-void NiTimeController_IsEqual();
+bool NiTimeController_IsEqual();
 
-void NiKeyframeManager_IsEqual(void)
+bool NiKeyframeManager_IsEqual(void)
 {
-    NiTimeController_IsEqual();
+    return NiTimeController_IsEqual();
 }
 }   // namespace ns_NiKeyframeManager_IsEqual
 

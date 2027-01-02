@@ -640,7 +640,7 @@ uint64_t BGSImpactDataSet_GetImpactData_uint(uint64_t, unsigned int);
 
 uint64_t BGSHazard_GetDecalTextureSet(uint64_t self, unsigned int aehkMatType)
 {
-    const uint64_t impactDataSet = *reinterpret_cast<const uint64_t*>(self + 0xe8);
+    const uint64_t impactDataSet =reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::BGSHazard*>(self)->Data_pImpactDataSet);
     if (impactDataSet != 0) {
         const uint64_t callResult1 = BGSImpactDataSet_GetImpactData_uint(impactDataSet, aehkMatType);
         if (callResult1 != 0) {

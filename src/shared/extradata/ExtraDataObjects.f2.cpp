@@ -119,15 +119,15 @@ bool ExtraScale_CompareImpl(FloatCmp* self, FloatCmp* arCompare) {
 }   // namespace ns_ExtraScale_CompareImpl
 
 // @f4 0x1400bd3b0  shared/extradata/ExtraDataObjects.cpp:3114
-struct ExtraTimeLeft
+struct ExtraRadius
 {
     uint8_t unk00[0x18];
-    float value;
+    float fRadius;
 };
 
-bool ExtraRadius_CompareImpl(ExtraTimeLeft* a, ExtraTimeLeft* arCompare)
+bool ExtraRadius_CompareImpl(ExtraRadius* a, ExtraRadius* arCompare)
 {
-    return arCompare->value != a->value;
+    return arCompare->fRadius != a->fRadius;
 }
 
 // @f4 0x1400c08d0  shared/extradata/ExtraDataObjects.cpp:4052

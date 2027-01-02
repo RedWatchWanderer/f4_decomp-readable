@@ -186,17 +186,43 @@ void hkBlockStreamBase_Writer_setToStartOfStream(hkBlockStreamBase::Writer* writ
 }   // namespace ns_hkBlockStreamBase_Writer_setToStartOfStream
 
 // @f4 0x14175e650  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.cpp:250
+namespace hkBlockStreamBase
+{
+struct Writer
+{
+    char pad0[0x8];
+    int64_t m_currentBlock; // +0x8
+    int m_currentByteLocation; // +0x10
+    char pad14[0x4];
+    int64_t m_tlAllocator; // +0x18
+};
+}
+
+namespace hkBlockStreamBase
+{
+struct Stream
+{
+    char pad0[0x8];
+    int m_numTotalElements; // +0x8
+    char padC[0x14];
+    int64_t m_blocks_m_data; // +0x20
+    int m_blocks_m_size; // +0x28
+};
+}
+
 void hkBlockStreamBase_Writer_setToEndOfStream(int64_t *self,int64_t allocator,int64_t blockStream)
 {
-  uint16_t *value2 = *(uint16_t **)(*(int64_t *)(blockStream + 0x20) - 8 + (int64_t)*(int *)(blockStream + 0x28) * 8)
+  hkBlockStreamBase::Stream* pStream = reinterpret_cast<hkBlockStreamBase::Stream*>(blockStream);
+  hkBlockStreamBase::Writer* pThis = reinterpret_cast<hkBlockStreamBase::Writer*>(self);
+  uint16_t *value2 = *(uint16_t **)(pStream->m_blocks_m_data - 8 + (int64_t)pStream->m_blocks_m_size * 8)
   ;
-  self[3] = allocator;
+  pThis->m_tlAllocator = allocator;
   *self = blockStream;
-  *(uint32_t *)(self + 2) = (uint32_t)value2[1];
+  pThis->m_currentByteLocation = (uint32_t)value2[1];
   uint16_t value1 = *value2;
   *(uint32_t *)((int64_t)self + 0x14) = (uint32_t)value1;
-  *(int *)(blockStream + 8) -= (uint32_t)value1;
-  self[1] = (int64_t)value2;
+  pStream->m_numTotalElements -= (uint32_t)value1;
+  pThis->m_currentBlock = (int64_t)value2;
 }
 
 // @f4 0x14175e690  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.cpp:287

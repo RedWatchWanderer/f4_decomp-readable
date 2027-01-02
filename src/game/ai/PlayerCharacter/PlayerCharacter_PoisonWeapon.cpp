@@ -365,7 +365,7 @@ class BGSEntryPoint
 public:
     enum ENTRY_POINT
     {
-        SET_RUN_WHILE_OVER_ENCUMBERED = 0x53
+        MOD_POISON_DOSE_COUNT = 83
     };
 
     static bool HandleEntryPoint(ENTRY_POINT aePoint, Actor* apActor, ...);
@@ -528,7 +528,7 @@ void PlayerCharacter::PoisonWeapon(char acButtonPressed)
         {
             float fcount = 1.0f;
             BGSObjectInstance poisonInstance(pPlayer->pPendingPoison, 0);
-            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::SET_RUN_WHILE_OVER_ENCUMBERED, pPlayer, &weaponInstance, &poisonInstance, &fcount);
+            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_POISON_DOSE_COUNT, pPlayer, &weaponInstance, &poisonInstance, &fcount);
             if (pPlayer->pInventoryList)
             {
                 const float fPoisonCount = floorf(fcount); // Q14: clamped with a ternary at the call (an if-assign keeps 1.0f out of a register)

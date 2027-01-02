@@ -57,11 +57,11 @@ void BSMultiTargetTreadTransfController_SaveBinary(void)
 }
 
 // @f4 0x141c1a770  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:113
-void NiInterpController_IsEqual();
+bool NiInterpController_IsEqual();
 
-void BSMultiTargetTreadTransfController_IsEqual(void)
+bool BSMultiTargetTreadTransfController_IsEqual(void)
 {
-    NiInterpController_IsEqual();
+    return NiInterpController_IsEqual();
 }
 
 // @f4 0x141c1a840  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:124
@@ -246,9 +246,9 @@ BSBlendTreadTransfInterpolator* BSMultiTargetTreadTransfController_GetBlendInter
 }
 
 // @f4 0x141c1aae0  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:414
-uint64_t BSMultiTargetTreadTransfController_GetInterpolatorTarget(uint64_t self, uint64_t ausIndex)
+uint64_t BSMultiTargetTreadTransfController_GetInterpolatorTarget(BSMultiTargetTreadTransfController* self, uint64_t ausIndex)
 {
-    const uint64_t links = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t links =reinterpret_cast<const uint64_t&>(self->pLinksA);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(links + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausIndex))) * 8));
     return *reinterpret_cast<const uint64_t*>(value2 + 0x8);
 }
@@ -286,13 +286,13 @@ void BSMultiTargetTreadTransfController::SetInterpolatorTarget(uint16_t ausIndex
 // @f4 0x141c1ab50  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:441
 void BSMultiTargetTreadTransfController_SetInterpolatorTarget(uint64_t self, uint64_t ausIndex, uint64_t apTarget)
 {
-    const uint64_t links = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t links =reinterpret_cast<const uint64_t&>(reinterpret_cast<BSMultiTargetTreadTransfController*>(self)->pLinksA);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(links + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausIndex))) * 8));
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = apTarget;
     if (apTarget == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(apTarget + 0x108) = (*reinterpret_cast<const uint64_t*>(apTarget + 0x108) | 0x80);
+    reinterpret_cast<uint64_t&>(reinterpret_cast<NiAVObject*>(apTarget)->m_uFlags) = (reinterpret_cast<const uint64_t&>(reinterpret_cast<NiAVObject*>(apTarget)->m_uFlags) | 0x80);
 }
 
 // @f4 0x141c1ab80  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:455

@@ -2739,9 +2739,21 @@ void hkbInternal_hks_MemoryAllocationsByType_pre_CallStack(layout::hks_MemoryAll
 }   // namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_CallStack
 
 // @f4 0x141a5bb50  Havok/script/vm/virtualmachine/visitors/MemoryAllocationsByType.h:109
+namespace hkbInternal
+{
+namespace hks
+{
+struct GarbageCollector
+{
+    char pad0[0x98];
+    unsigned __int64 m_remarkStack_m_numAllocated; // +0x98
+};
+}
+}
+
 void hkbInternal_hks_MemoryAllocationsByType_pre_GarbageCollector(layout::hks_MemoryAllocationsByType* self,int64_t obj)
 {
-  int64_t value1 = *(int64_t *)(obj + 0x98) * 8;
+  int64_t value1 = reinterpret_cast<hkbInternal::hks::GarbageCollector*>(obj)->m_remarkStack_m_numAllocated * 8;
   if (value1 != 0) {
     self->m_bytes[5] += value1;
     ++self->m_count[5];
@@ -2955,17 +2967,44 @@ void MemoryAllocationsByType::hkbInternal_hks_MemoryAllocationsByType_pre_LuaPlu
 
 // @f4 0x141a5bd20  Havok/script/vm/virtualmachine/visitors/MemoryAllocationsByType.h:96
 namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_StructInst {
+namespace hkbInternal
+{
+namespace hks
+{
+struct StructInst
+{
+    char pad0[0x18];
+    uint64_t m_slotStorage_1; // +0x18
+};
+}
+}
+
+namespace hkbInternal
+{
+namespace hks
+{
+struct MemoryAllocationsByType
+{
+    char pad0[0x78];
+    unsigned __int64 m_bytes_12; // +0x78
+    char pad80[0xB0];
+    unsigned __int64 m_count_12; // +0x130
+};
+}
+}
+
 void hkbInternal_hks_MemoryAllocationsByType_pre_StructInst(int64_t self,uint64_t *obj)
 {
+  hkbInternal::hks::MemoryAllocationsByType* pThis = reinterpret_cast<hkbInternal::hks::MemoryAllocationsByType*>(self);
   if ((obj != nullptr) && ((*obj >> 10) != 0)){
-    *(int64_t *)(self + 0x78) += (*obj >> 10);
-    ++*(int64_t *)(self + 0x130);
+    pThis->m_bytes_12 += (*obj >> 10);
+    ++pThis->m_count_12;
   }
-  int64_t value1 = (uint64_t)*(uint8_t *)((int64_t)obj[3] + *(int64_t *)obj[3] * 0x18 + 0x19) * 8 +
+  int64_t value1 = (uint64_t)*(uint8_t *)((int64_t)reinterpret_cast<hkbInternal::hks::StructInst*>(obj)->m_slotStorage_1 + *(int64_t *)reinterpret_cast<hkbInternal::hks::StructInst*>(obj)->m_slotStorage_1 * 0x18 + 0x19) * 8 +
           0x18;
   if (value1 != 0) {
-    *(int64_t *)(self + 0x78) += value1;
-    ++*(int64_t *)(self + 0x130);
+    pThis->m_bytes_12 += value1;
+    ++pThis->m_count_12;
   }
 }
 }   // namespace ns_hkbInternal_hks_MemoryAllocationsByType_pre_StructInst
@@ -5810,7 +5849,7 @@ void settable_event_outofline_string(lua_State* s, HksObject table, const HksObj
                    const HksObject* value, const hksInstruction* PC, unsigned int counter);
 
 // src: PC_PDB_2019 0x141a5ce60
-void settable_event(lua_State* s, HksObject table, const HksObject* key,
+void settable_event_string(lua_State* s, HksObject table, const HksObject* key,
                    const HksObject* value, const hksInstruction* PC, unsigned int counter)
 {
     if (getType(table) == HKS_TYPE_TABLE) {

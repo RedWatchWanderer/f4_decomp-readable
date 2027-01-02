@@ -249,7 +249,7 @@ struct Target_141ba3950 : NiRefObject_141ba3950
     virtual void Slot32(); virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36();
     virtual void Slot37(); virtual void Slot38(); virtual void Slot39(); virtual void Slot40(); virtual void Slot41();
     virtual void Slot42();
-    virtual void Apply(uint32_t value, uint32_t flag);
+    virtual void Convert(uint32_t value, uint32_t flag);
 };
 
 struct Node_141ba3950
@@ -285,7 +285,7 @@ void Obj_141ba3950::NiAVObject_LinkObject(Node_141ba3950* src)
             old->DeleteThis();
     }
     if (m_spCollisionObject)
-        m_spCollisionObject->Apply(src->m_uiNifFileVersion, 0);
+        m_spCollisionObject->Convert(src->m_uiNifFileVersion, 0);
 }
 
 // @f4 0x141ba39d0  gamebryo/corelibs/nimain/NiAVObject.cpp:549

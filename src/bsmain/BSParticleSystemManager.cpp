@@ -1862,7 +1862,7 @@ int BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_BSParticleSystem
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
+            TraversalChildren* group = apAVObject->IsNode();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {
@@ -2282,7 +2282,7 @@ public:
     virtual void SetGroup();
     virtual void IsNiControllerManager();
     virtual void SetActiveVertexCount();
-    virtual uint16_t GetCount();
+    virtual uint16_t GetActiveVertexCount();
 };
 
 struct NiParticles
@@ -2306,7 +2306,7 @@ uint32_t BSMasterParticleSystem::BSMasterParticleSystem_GetChildParticleCount()
 {
     uint32_t uicount = 0;
     for (uint32_t i = 0; i < ChildParticles_iSize; ++i)
-        uicount += ChildParticles_pBuffer[i]->m_spModelData->GetCount();
+        uicount += ChildParticles_pBuffer[i]->m_spModelData->GetActiveVertexCount();
     return uicount;
 }
 }   // namespace ns_BSMasterParticleSystem_GetChildParticleCount

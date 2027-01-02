@@ -5,6 +5,7 @@
 #include <string.h>
 #include "types/BGSSaveLoadFile.h"
 #include "enums/BSStorageDefs.h"
+#include "types/LoadStorageWrapper.h"
 
 // @f4 0x140d0a4a0  game/savegame/buffers/BGSSaveLoadStorageWrappers.cpp:33
 namespace ns_SaveStorageWrapper_dtor {

@@ -67,7 +67,7 @@ namespace hkbInternal {
     int luaL_loadstring(hkbInternal::lua_State * s, char const * str);   // callee 0x141a0fe90
 }
 namespace hkbInternal {
-    void lua_rawget(hkbInternal::lua_State * s, int index);   // callee 0x141a56460
+    void lua_pushvalue(hkbInternal::lua_State * s, int index);   // callee 0x141a56460
 }
 namespace hkbInternal {
     void lua_rawgeti(hkbInternal::lua_State * s, int index, int n);   // callee 0x141a56490
@@ -114,7 +114,7 @@ int hkbLuaBase::callLua(const hkbLuaBase::LuaOptions* options, bool createRef, b
         hkbInternal::luaL_loadstring(L, script);
         if (createRef)
         {
-            hkbInternal::lua_rawget(L, -1);
+            hkbInternal::lua_pushvalue(L, -1);
             ref = hkbInternal_luaL_ref(L, -10000);
         }
     }
@@ -195,7 +195,7 @@ namespace hkbInternal
 
     int lua_gettop(lua_State* L);
     void lua_getglobal(lua_State* L, const char* name);
-    void lua_rawget(lua_State* L, int index);
+    void lua_pushvalue(lua_State* L, int index);
     const char* lua_tostring(lua_State* L, int index);
     void lua_pop(lua_State* L, int n);
 }
@@ -253,8 +253,8 @@ int hkbLuaBase::hklua_hkbPrint(hkbInternal::lua_State* L)
     hkStringBuf out;
     for (int i = 1; i <= numArgs; i++)
     {
-        hkbInternal::lua_rawget(L, -1);
-        hkbInternal::lua_rawget(L, i);
+        hkbInternal::lua_pushvalue(L, -1);
+        hkbInternal::lua_pushvalue(L, i);
         hkbInternal_lua_call(L, 1, 1);
         const char* s = hkbInternal::lua_tostring(L, -1);
         hklua_error(L, s != 0, "\"tostring\" must return a string to \"print\"");

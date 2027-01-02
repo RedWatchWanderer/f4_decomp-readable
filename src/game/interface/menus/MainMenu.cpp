@@ -4308,13 +4308,13 @@ void std_Func_class_Reset_Func_class(std__Func_class* self, std__Func_class* _Ri
 // @f4 0x1412a75f0  VC/functional:239
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSExternalServerStatusInfo_const_ptr;
 
-class BGSProcedureRangeExecState
+class std___Func_impl
 {
 public:
     const void* std_Func_impl_Target_type_Callable_fun_BSExternalServerStatusInfo() const;
 };
 
-const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_BSExternalServerStatusInfo() const
+const void* std___Func_impl::std_Func_impl_Target_type_Callable_fun_BSExternalServerStatusInfo() const
 {
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSExternalServerStatusInfo_const_ptr;
 }

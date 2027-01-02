@@ -466,7 +466,7 @@ public:
     void AddFlickeringLight(BSPointerHandle_TESObjectREFR ahRef);
 
     uint8_t unk000[0xd0];
-    LOADED_CELL_DATA* pCellData;
+    LOADED_CELL_DATA* pLoadedData;
 };
 
 // src: PC_PDB_2019 0x1403e19d0
@@ -476,8 +476,8 @@ void TESObjectCELL::AddFlickeringLight(BSPointerHandle_TESObjectREFR ahRef)
     TESObjectREFR* spref = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, spref);
     NiPointer<TESObjectREFR> spRef(spref, NiPointer<TESObjectREFR>::Adopt());
-    if (pCellData && spRef && spRef->Get3D() && spRef->Get3D()->IsNode()) {
-        BSTArray_Add_BGSProcedureStayAway(reinterpret_cast<ObjectRefHandleArray*>(pCellData->FlickeringLightA), ahRef);
+    if (pLoadedData && spRef && spRef->Get3D() && spRef->Get3D()->IsNode()) {
+        BSTArray_Add_BGSProcedureStayAway(reinterpret_cast<ObjectRefHandleArray*>(pLoadedData->FlickeringLightA), ahRef);
     }
 }
 }   // namespace ns_TESObjectCELL_AddFlickeringLight

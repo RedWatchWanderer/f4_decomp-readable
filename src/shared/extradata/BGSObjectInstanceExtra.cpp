@@ -868,7 +868,7 @@ struct Thing {
     virtual void Set3D() = 0;
     virtual void ShouldBackgroundClone() = 0;
     virtual void IsReadyForAttach() = 0;
-    virtual void* getPart(void* arg) = 0;
+    virtual void* Get3D(void* arg) = 0;
     uint8_t pad08[0x12];
     uint8_t type;
     uint8_t pad1b[0x35];
@@ -918,7 +918,7 @@ void BGSObjectInstanceExtra_RecreateSubsegmentDamage(Thing* self, Thing* arRef, 
         if (testFlag(pactor->flags2d0, 26)) return;
         if (pactor->sub.HasKeyword(ppreventSubsegmentDamage, nullptr)) return;
     }
-    result = pactor->getPart(nullptr);
+    result = pactor->Get3D(nullptr);
     if (!result) return;
     void* pbodyPartData = Actor_GetBodyPartData(pactor);
     if (!pbodyPartData) return;

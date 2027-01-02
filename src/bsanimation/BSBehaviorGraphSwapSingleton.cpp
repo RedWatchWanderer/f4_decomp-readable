@@ -5424,13 +5424,13 @@ bool BSTScatterTableBase_GetAtImpl_BSBehaviorGraphSwapSingleton(BSTScatterTableB
 // @f4 0x1416faf30  bssystem/IDeferredDeleter.h:579
 namespace ns_CleanupQueue_GetName_GlobalTransitionDataQueuePolicy {
 
-class BGSProcedureRangeExecState
+class CleanupQueue
 {
 public:
     const void* CleanupQueue_GetName_GlobalTransitionDataQueuePolicy() const;
 };
 
-const void* BGSProcedureRangeExecState::CleanupQueue_GetName_GlobalTransitionDataQueuePolicy() const
+const void* CleanupQueue::CleanupQueue_GetName_GlobalTransitionDataQueuePolicy() const
 {
     return "DeferredDeleter:hkbBehaviorGraph::GlobalTransitionData";
 }

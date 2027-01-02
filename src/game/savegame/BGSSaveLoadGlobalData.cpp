@@ -42,6 +42,7 @@
 #include "BSTScatterTable.h"
 #include "types/BGSSaveLoadGlobalData.h"
 #include "types/TES.h"
+#include "types/TES.h"
 
 // @f4 0x140ce4470  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadGlobalData_lambda_3917b636_operator_call {
@@ -1226,19 +1227,12 @@ public:
     unsigned transformFlags;
     Position position;
 };
-struct TES {
-    char state[0x48];
-    int iCurrentGridX, iCurrentGridY;
-    char gridState[8];
-    void* pInteriorCell;
-};
 struct SaveGameManager { char state[0x360]; unsigned flags; };
 struct CellEvent { unsigned playerHandle, cellId, flags; };
 struct BGSPlayerMusicChanger {
     virtual void Destroy();
     virtual void ProcessEvent(CellEvent* event, unsigned flags);
 };
-struct BGSLoadGameBuffer;
 struct DataHandler;
 struct LocationManager;
 extern TES* tes;

@@ -115,6 +115,17 @@ DebrisRenderer* NVFlex_DebrisRenderer_ctor(DebrisRenderer* self, void* sim)
 
 // @f4 0x140266210  shared/nvflex/DebrisRenderer.cpp:45
 namespace ns_NVFlex_DebrisRenderer_dtor {
+namespace NVFlex
+{
+struct DebrisRenderer
+{
+    char pad0[0x1C];
+    unsigned int m_debrisNodes_uiSize; // +0x1C
+    char pad20[0x18];
+    __int64 m_debrisNodes_pTable; // +0x38
+};
+}
+
 struct NiRefObject {
     virtual void s0();
     virtual void DeleteThis();
@@ -136,7 +147,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(__i
 
 __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
 {
-    __int64 debrisNodesTable;
+    NVFlex::DebrisRenderer* pThis = reinterpret_cast<NVFlex::DebrisRenderer*>(self);    __int64 debrisNodesTable;
     __int64 v1008;
     unsigned int v1009;
     __int64 v1010;
@@ -152,10 +163,10 @@ __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
     __int64 t24;
     *(__int64*)((char*)(self)) = (__int64)NVFlex_DebrisRenderer_vftable_global;
     if (*bNVFlexInstanceDebris_uValue_str == (unsigned char)0) {
-        debrisNodesTable = *(__int64*)((char*)(self) + 56);
+        debrisNodesTable = pThis->m_debrisNodes_pTable;
         v1008 = (unsigned int)0;
         if (debrisNodesTable != (__int64)0) {
-            v1009 = (unsigned int)(*(int*)((char*)(self) + 28));
+            v1009 = (unsigned int)(pThis->m_debrisNodes_uiSize);
             if (v1009 != (unsigned int)0) {
                 v1010 = debrisNodesTable + (__int64)8;
                 do {
@@ -191,7 +202,7 @@ __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
             *(int*)((char*)(self) + 28) = (int)((unsigned int)(v1008));
             *(__int64*)((char*)(self) + 56) = v1008;
         } else {
-            *(int*)((char*)(self) + 28) = (int)((unsigned int)(v1008));
+            pThis->m_debrisNodes_uiSize = (int)((unsigned int)(v1008));
         }
         *(int*)((char*)(self) + 32) = 0;
         *(int*)((char*)(self) + 36) = 0;
@@ -1241,7 +1252,7 @@ void BSTScatterTableBase_Rehash_DebrisNode(unsigned char* table)
 {
     typedef ScatterGrowSlot<uint64_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
+    Slot*& entries = reinterpret_cast<Slot*&>(reinterpret_cast<BSTScatterTableBase<BSTScatterTableTraits<TESObjectCELL *,NiPointer<NVFlex::DebrisNode>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESObjectCELL *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectCELL *,NiPointer<NVFlex::DebrisNode>,BSTScatterTableDefaultKVStorage> >,8> >*>(table)->pTable);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;

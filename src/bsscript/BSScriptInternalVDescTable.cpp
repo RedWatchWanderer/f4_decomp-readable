@@ -132,7 +132,7 @@ namespace BSCRC32
 {
     enum ForceCaseMode
     {
-        FORCE_CASE_LOWER = 2
+        FORCE_CASE_UPPER = 2
     };
 
     unsigned int GenerateCRC(unsigned int& aruiCRC, const char* __restrict apString, ForceCaseMode aeForceCase, unsigned int auiInitialValue);
@@ -235,7 +235,7 @@ namespace BSScript
                 unsigned int uimask = uiSize - 1;
                 unsigned int uiCRC;
                 const char* pKey = arKey.QString();
-                BSCRC32::GenerateCRC(uiCRC, pKey, BSCRC32::FORCE_CASE_LOWER, 0);
+                BSCRC32::GenerateCRC(uiCRC, pKey, BSCRC32::FORCE_CASE_UPPER, 0);
                 unsigned int uiStart = uiCRC & uimask;
                 uiCRC = uiStart;
                 unsigned int uiSlotIdx = uiStart;

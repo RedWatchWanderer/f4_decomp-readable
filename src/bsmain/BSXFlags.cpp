@@ -62,11 +62,11 @@ void BSXFlags_SaveBinary(void)
 }
 
 // @f4 0x141cadd70  bsmain/BSXFlags.cpp:124
-void NiIntegerExtraData_IsEqual();
+bool NiIntegerExtraData_IsEqual();
 
-void BSXFlags_IsEqual(void)
+bool BSXFlags_IsEqual(void)
 {
-    NiIntegerExtraData_IsEqual();
+    return NiIntegerExtraData_IsEqual();
 }
 
 // @f4 0x141cadd80  bsmain/BSXFlags.cpp:135

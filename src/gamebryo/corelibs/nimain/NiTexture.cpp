@@ -617,13 +617,13 @@ namespace ns_NiTexture_GetRTTI {
 class NiRTTI;
 extern char NiTexture_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class NiTexture
 {
 public:
     const void* NiTexture_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::NiTexture_GetRTTI() const
+const void* NiTexture::NiTexture_GetRTTI() const
 {
     return &NiTexture_ms_RTTI;
 }

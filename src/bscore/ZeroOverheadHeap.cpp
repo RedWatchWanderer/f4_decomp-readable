@@ -280,7 +280,7 @@ typedef volatile long interlocked_long;
 class ZeroOverheadHeap {
 public:
     // ZeroOverheadHeap vtable slot 4.  src: RTTI
-    void* Allocate(uint64_t size, uint32_t alignment);
+    void* AllocateAlignImpl(uint64_t size, uint32_t alignment);
 
 private:
     void* vtablePtr;
@@ -292,7 +292,7 @@ private:
     BSSpinLock Lock;
 };
 
-void* ZeroOverheadHeap::Allocate(uint64_t auiSize, uint32_t auiAlignment) {
+void* ZeroOverheadHeap::AllocateAlignImpl(uint64_t auiSize, uint32_t auiAlignment) {
     void* result = nullptr;
     if (pHeap != 0) {
         if (auiAlignment == 0)

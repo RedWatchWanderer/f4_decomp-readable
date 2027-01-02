@@ -94,11 +94,11 @@ void NiPSysInitialRotAngleCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c74060  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:96
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysInitialRotAngleCtlr_IsEqual(void)
+bool NiPSysInitialRotAngleCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c74120  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:25

@@ -15,6 +15,8 @@
 #include "BSPathingLocation.h"
 #include "layout/BSTSmartPointer_IValidateGoalFunctor.h"
 #include "layout/PathingRequestClosePoint.h"
+#include "fields/PathingRequestClosePoint.h"
+#include "MemoryManager.h"
 #include "NewOverloads.h"
 
 // @f4 0x14078e5e0  shared/pathfinding/searches/PathingRequestClosePoint.cpp:35

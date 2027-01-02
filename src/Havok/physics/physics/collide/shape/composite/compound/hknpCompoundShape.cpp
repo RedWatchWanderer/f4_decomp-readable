@@ -862,6 +862,7 @@ hkMassElement* hkAllocateStack<hkMassElement>(int n, const char* what)
 }   // namespace ns_hkAllocateStack_hkMassElement
 
 // @f4 0x14165b300  Havok/common/base/memory/router/hkMemoryRouter.h:385
+struct hkMassElement;
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);
 
 
@@ -871,7 +872,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;  // src: reasoned
 
 
 // src: PC_PDB_2019 0x14165b300
-void hkDeallocateStack_hkMassElement(hkbGeneratorOutput* ptr, int n) {
+void hkDeallocateStack_hkMassElement(hkMassElement* ptr, int n) {
     int bytes = (n * 144 + 127) & ~127;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     stack->fastBlockFree(ptr, bytes);

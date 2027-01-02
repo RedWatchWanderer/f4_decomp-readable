@@ -305,10 +305,10 @@ struct BSFixedString
     const char* pData;
 };
 
-struct ToggleRunHandler
+struct MenuOpenCloseEvent
 {
-    const char* name;
-    uint8_t InputEventHandlingEnabled;
+    const char* MenuName;
+    uint8_t bOpening;
 };
 
 struct ButtonEvent
@@ -344,10 +344,10 @@ struct PlayerControls
     uint8_t field00[0x78];
     uint8_t field78;
     uint8_t field79[0x18f];
-    ToggleRunHandler* pToggleRunHandler;
+    MenuOpenCloseEvent* pToggleRunHandler;
     ActivateHandler* pActivateHandler;
 
-    int ProcessEvent(const ToggleRunHandler& arEvent, void* source);
+    int ProcessEvent(const MenuOpenCloseEvent& arEvent, void* source);
 };
 
 class PlayerCharacter;
@@ -371,10 +371,10 @@ extern "C" void BSFixedString_operator_assign(BSFixedString* string, const void*
 extern "C" void BSFixedString_dtor(BSFixedString* string);
 
 // src: PC_PDB_2019 0x140f42820
-int PlayerControls::ProcessEvent(const ToggleRunHandler& arEvent, void*)
+int PlayerControls::ProcessEvent(const MenuOpenCloseEvent& arEvent, void*)
 {
     BSFixedString* dialogueMenu = InterfaceStrings_QDialogueMenu();
-    if (arEvent.name == dialogueMenu->pData && arEvent.InputEventHandlingEnabled != 0)
+    if (arEvent.MenuName == dialogueMenu->pData && arEvent.bOpening != 0)
     {
         if (Actor_GetWantSprinting(pPlayer))
             PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_SPRINT_STOP, ActionInput::AP_TRY);
@@ -415,8 +415,8 @@ int PlayerControls::ProcessEvent(const ToggleRunHandler& arEvent, void*)
     }
 
     BSFixedString* sitWaitMenu = InterfaceStrings_QSitWaitMenu();
-    if (arEvent.name == sitWaitMenu->pData)
-        pToggleRunHandler->InputEventHandlingEnabled = (arEvent.InputEventHandlingEnabled == 0);
+    if (arEvent.MenuName == sitWaitMenu->pData)
+        pToggleRunHandler->bOpening = (arEvent.bOpening == 0);
     return Continue;
 }
 }   // namespace ns_PlayerControls_ProcessEvent_MenuOpenCloseEvent
@@ -1175,15 +1175,16 @@ uint64_t PlayerControls_SetupHeldStatesForForceRelease(uint64_t);
 
 void PlayerControls_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
+    PlayerControls* pThis = reinterpret_cast<PlayerControls*>(self);
     bool bflag;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&bflag), 1, 1);
-    const uint64_t sprintHandler = *reinterpret_cast<const uint64_t*>(self + 0x1f0);
+    const uint64_t sprintHandler =reinterpret_cast<const uint64_t&>(pThis->pSprintHandler);
     reinterpret_cast<HeldStateHandler*>(sprintHandler)->SetHeldStateActive(static_cast<uint32_t>(bflag));
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&bflag), 1, 1);
-    const uint64_t attackHandler = *reinterpret_cast<const uint64_t*>(self + 0x220);
+    const uint64_t attackHandler =reinterpret_cast<const uint64_t&>(pThis->pAttackHandler);
     reinterpret_cast<AttackBlockHandler*>(attackHandler)->SetHeldStateActive(static_cast<uint32_t>(bflag));
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&bflag), 1, 1);
-    const uint64_t runHandler = *reinterpret_cast<const uint64_t*>(self + 0x228);
+    const uint64_t runHandler =reinterpret_cast<const uint64_t&>(pThis->pRunHandler);
     reinterpret_cast<DispatchInterface_85*>(runHandler)->SetHeldStateActive(static_cast<uint32_t>(bflag));
     PlayerControls_SetupHeldStatesForForceRelease(self);
 }

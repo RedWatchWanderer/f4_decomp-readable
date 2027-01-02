@@ -377,14 +377,14 @@ struct BSBoneMap
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
-    void GetBone();
+    bool GetBone();
 };
 
-void BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(void*);
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(void*);
 
-void BSBoneMap::GetBone()
+bool BSBoneMap::GetBone()
 {
-    BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(&m20);
+    return BSTScatterTableBase_GetAtImpl_BSFixedString_NiAVObject(&m20);
 }
 }   // namespace ns_BSBoneMap_GetBone
 
@@ -652,7 +652,7 @@ int BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(TraversalNode* apAVOb
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {

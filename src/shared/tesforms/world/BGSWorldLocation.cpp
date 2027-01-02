@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "types/BGSWorldLocation.h"
+#include "BSPathingLocation.h"
 
 // @f4 0x140390c00  shared/tesforms/world/BGSWorldLocation.cpp:30
 uint64_t BSPathingLocation_GetCell(uint64_t);

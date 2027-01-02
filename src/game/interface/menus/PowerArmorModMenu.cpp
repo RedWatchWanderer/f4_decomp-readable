@@ -116,6 +116,12 @@ bool PowerArmorModMenu_lambda_4b841932_operator_call(void* context, Entry** aHan
 
 // @f4 0x140ba2e10  game/interface/menus/PowerArmorModMenu.cpp:60
 namespace ns_PowerArmorModMenu_ctor {
+struct PowerArmorModMenu
+{
+    char pad0[0x848];
+    char bQueuedPreviewedPieceAttach; // +0x848
+};
+
 void ExamineMenu_ctor_WorkbenchMenuBase(char*, uint32_t);
 void WorkbenchMenuBase_ModChoiceData_ctor_TESBoundObject(char*, uint32_t, uint32_t, uint32_t);
 extern char PowerArmorModMenu_vftable_SWFToCodeFunctionHandler[];
@@ -128,7 +134,7 @@ char* PowerArmorModMenu_ctor(char* self, const UIMessage&)
     *reinterpret_cast<char**>(self) = PowerArmorModMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>((self + 0x10)) = PowerArmorModMenu_vftable_BSInputEventUser;
     WorkbenchMenuBase_ModChoiceData_ctor_TESBoundObject((self + 0x810), 0, 0, 0);
-    *((self + 0x848)) = 0x0;
+    reinterpret_cast<PowerArmorModMenu*>(self)->bQueuedPreviewedPieceAttach = 0x0;
     return self;
 }
 }   // namespace ns_PowerArmorModMenu_ctor

@@ -106,11 +106,11 @@ void NiParticleMeshes_SaveBinary(void)
 }
 
 // @f4 0x141bd41e0  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:163
-void NiParticles_IsEqual();
+bool NiParticles_IsEqual();
 
-void NiParticleMeshes_IsEqual(void)
+bool NiParticleMeshes_IsEqual(void)
 {
-    NiParticles_IsEqual();
+    return NiParticles_IsEqual();
 }
 
 // @f4 0x141bd42b0  gamebryo/corelibs/nimain/NiParticleMeshes.cpp:24

@@ -778,8 +778,8 @@ public:
     virtual void UpdateSelectedDownwardPass(NiUpdateData&, unsigned int);
     virtual void UpdateRigidDownwardPass(NiUpdateData&, unsigned int);
     virtual void UpdateWorldBound();
-    virtual void UpdateWorldData(NiUpdateData*);
-    virtual void UpdateTransformAndBounds(NiUpdateData&);
+    virtual void UpdateWorldBound(NiUpdateData*);
+    virtual void UpdateWorldData(NiUpdateData&);
 
     NiNode* m_pkParent;
     NiTransform m_kLocal;
@@ -834,7 +834,7 @@ void ApplyRotationToFirstChild(NiAVObject& arObject, const NiMatrix3& arRot)
         if (pchild) {
             pchild->m_kLocal.m_Rotate = arRot;
             NiUpdateData UpdateData;
-            pchild->UpdateTransformAndBounds(UpdateData);
+            pchild->UpdateWorldData(UpdateData);
         }
     }
 }

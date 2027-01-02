@@ -227,12 +227,19 @@ void BSGFxShaderFXTarget_EnableVerticalGradient_Object::BSGFxShaderFXTarget_Enab
 
 // @f4 0x1420f1d10  bsmenu/components/BSGFxShaderFXTarget.cpp:231
 namespace ns_BSGFxShaderFXTarget_SetBackgroundEnabled {
+struct BSGFxShaderFXTarget
+{
+    char pad0[0x8C];
+    int ShaderFX_EnabledStates; // +0x8C
+};
+
 uint64_t BSGFxShaderFXTarget_ApplyBackgroundColorFromType();
 
 void BSGFxShaderFXTarget_SetBackgroundEnabled(uint64_t self, uint64_t aEnabled)
 {
+    BSGFxShaderFXTarget* pThis = reinterpret_cast<BSGFxShaderFXTarget*>(self);
     if (static_cast<uint8_t>(aEnabled) != 0) {
-        *reinterpret_cast<uint32_t*>(self + 0x8c) = (*reinterpret_cast<const uint32_t*>(self + 0x8c) | 1);
+        pThis->ShaderFX_EnabledStates = (pThis->ShaderFX_EnabledStates | 1);
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0xac);
         if (value2 != 4) {
             BSGFxShaderFXTarget_ApplyBackgroundColorFromType();
@@ -240,7 +247,7 @@ void BSGFxShaderFXTarget_SetBackgroundEnabled(uint64_t self, uint64_t aEnabled)
         }
         return;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x8c) = (*reinterpret_cast<const uint32_t*>(self + 0x8c) & 0xfffffffeu);
+    pThis->ShaderFX_EnabledStates = (pThis->ShaderFX_EnabledStates & 0xfffffffeu);
 }
 }   // namespace ns_BSGFxShaderFXTarget_SetBackgroundEnabled
 

@@ -42,6 +42,7 @@
 #include "layout/BSTList_CollisionSoundHistoryItem.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "fields/BGSImpactData.h"
 #include "MemoryManager.h"
 #include "NewOverloads.h"
 
@@ -1835,7 +1836,7 @@ float BGSImpactData_GetDecalMinHeight(const BGSImpactData* self)
 // Returns the float at offset 0x50 of the object, its twenty-first float slot.
 float BGSImpactData_GetEffectDuration(float* fields)
 {
-    return fields[20];
+    return reinterpret_cast<fields::BGSImpactData*>(fields)->Data_fEffectDuration;
 }
 
 // @f4 0x140d1cfa0  shared/tesforms/gameplay/BGSImpactData.h:202

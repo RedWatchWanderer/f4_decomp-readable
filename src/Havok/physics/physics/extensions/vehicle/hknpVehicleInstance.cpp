@@ -5311,6 +5311,7 @@ void* hkAllocateStack_hknpVehicleWheelCollide_CollisionDetectionWheelOutput(int 
 }   // namespace ns_hkAllocateStack_hknpVehicleWheelCollide_CollisionDetectionWheelOutput
 
 // @f4 0x141f9b280  Havok/common/base/memory/router/hkMemoryRouter.h:385
+struct CollisionDetectionWheelOutput;
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);
 
 
@@ -5320,7 +5321,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;  // src: reasoned
 
 
 // src: PC_PDB_2019 0x141f9b280
-void hkDeallocateStack_hknpVehicleWheelCollide_CollisionDetectionWheelOutput(hkbGeneratorOutput* ptr, int n) {
+void hkDeallocateStack_hknpVehicleWheelCollide_CollisionDetectionWheelOutput(CollisionDetectionWheelOutput* ptr, int n) {
     int bytes = (n * 64 + 127) & ~127;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     stack->fastBlockFree(ptr, bytes);

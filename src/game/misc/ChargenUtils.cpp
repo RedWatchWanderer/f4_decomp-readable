@@ -84,6 +84,7 @@
 #include "layout/BSTArray_Group.h"
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
+#include "fields/TESNPC.h"
 
 namespace BSResource { struct ID; }
 
@@ -538,7 +539,7 @@ void BGSChargenUtils_CopyToNPC(BGSChargenUtils* self, uint64_t arCopyTo)
         TESNPC_CopyMorphAndHeadDataFromNPC(arCopyTo, targetNPC);
         const uint64_t callResult2 = Actor_GetNPC(pPlayer);
         if (arCopyTo == callResult2) {
-            const uint64_t oldTintingData = *reinterpret_cast<const uint64_t*>(arCopyTo + 0x300);
+            const uint64_t oldTintingData =reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::TESNPC*>(arCopyTo)->pTintingData);
             const uint64_t player = pPlayer;
             if (oldTintingData != 0) {
                 BGSCharacterTint_Entries_CopyFrom(*reinterpret_cast<const uint64_t*>(player + 0xd00), oldTintingData);
@@ -4852,9 +4853,9 @@ class BGSChargenUtils {
     char pad1[0x2d0];
     BSTArray_BGSCharacterTint_Template_Entry_ptr** pGroups;
     char pad2[8];
-    unsigned int groupCount;
+    unsigned int FacePartCustomizationGroupEntriesA_iSize;
     char pad3[0x1c8];
-    bool bNeedsFaceUpdate;
+    bool bNeedsCustomizationUpdate;
 public:
     void SetFacePartCustomizationEntryValue(unsigned int auiGroupIndex,
         unsigned int auiEntryIndex, float afValue);
@@ -4863,7 +4864,7 @@ public:
 void BGSChargenUtils::SetFacePartCustomizationEntryValue(unsigned int auiGroupIndex,
     unsigned int auiEntryIndex, float afValue)
 {
-    if (auiGroupIndex >= groupCount)
+    if (auiGroupIndex >= FacePartCustomizationGroupEntriesA_iSize)
         return;
 
     BSTArray_BGSCharacterTint_Template_Entry_ptr* group = pGroups[auiGroupIndex];
@@ -4901,7 +4902,7 @@ void BGSChargenUtils::SetFacePartCustomizationEntryValue(unsigned int auiGroupIn
     pTargetNPC->SetTintingData(entry->usUniqueID, afValue, uicolor);
 
     ((::TESNPC *)pTargetNPC)->AddChange(0x800);
-    bNeedsFaceUpdate = true;
+    bNeedsCustomizationUpdate = true;
 }
 }   // namespace ns_BGSChargenUtils_SetFacePartCustomizationEntryValue
 
@@ -12137,7 +12138,7 @@ int BGSCharacterTint_Template_Palette_QDefaultIndex(BGSCharacterTint::Template::
 
 // @f4 0x140cb9f00  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_QEmpty_NiTexture {
-class NiAVObject {
+class BSTObjectArena {
 public:
     bool BSTObjectArena_QEmpty_NiTexture();
 
@@ -12146,7 +12147,7 @@ public:
     uint32_t Size;
 };
 
-bool NiAVObject::BSTObjectArena_QEmpty_NiTexture()
+bool BSTObjectArena::BSTObjectArena_QEmpty_NiTexture()
 {
     return Size == 0;
 }
@@ -12289,24 +12290,24 @@ struct Entry
 {
     uint8_t pad0[0x8];
     void* Name; // +0x8
-    void QName();
+    const char* QName();
 };
 
-void BGSLocalizedString_QString(void*);
+const char* BGSLocalizedString_QString(void*);
 
-void Entry::QName()
+const char* Entry::QName()
 {
-    BGSLocalizedString_QString(&Name);
+    return BGSLocalizedString_QString(&Name);
 }
 }   // namespace ns_BGSCharacterTint_Template_Entry_QName
 
 // @f4 0x140cba040  shared/tesforms/character/BGSCharacterTint.h:436
 namespace ns_BGSCharacterTint_Template_Group_QName {
-void BGSLocalizedString_QString();
+const char* BGSLocalizedString_QString();
 
-void BGSCharacterTint_Template_Group_QName(void)
+const char* BGSCharacterTint_Template_Group_QName(void)
 {
-    BGSLocalizedString_QString();
+    return BGSLocalizedString_QString();
 }
 }   // namespace ns_BGSCharacterTint_Template_Group_QName
 

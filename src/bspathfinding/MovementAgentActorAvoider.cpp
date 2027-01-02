@@ -274,6 +274,12 @@ void* MovementAgentActorAvoider_GetPathManagerAgentType()
 }   // namespace ns_MovementAgentActorAvoider_GetPathManagerAgentType
 
 // @f4 0x142543fb0  bspathfinding/MovementAgentActorAvoider.cpp:308
+struct MovementPlannerAgentReturnDataSmallDelta
+{
+    char pad0[0x50];
+    void* rMovingSphereObstacles; // +0x50
+};
+
 struct Owner {
     virtual void Unused0();
     virtual void Unused1();
@@ -312,7 +318,7 @@ void MovementAgentActorAvoider_UpdateSmallDelta(char* base, void* unused, char* 
 {
     Owner* owner = *reinterpret_cast<Owner**>(base - 8);
     if (owner->DoGetUseVelocityObstacles()) {
-        reinterpret_cast<Avoider*>(base + 0x10)->GetSphereObstacles(*reinterpret_cast<void**>(arRetData + 0x50));
+        reinterpret_cast<Avoider*>(base + 0x10)->GetSphereObstacles(reinterpret_cast<MovementPlannerAgentReturnDataSmallDelta*>(arRetData)->rMovingSphereObstacles);
     }
 }
 

@@ -102,6 +102,14 @@ bool BGSStaticCollection_lambda_4b841932_operator_call(void* context, ManagedObj
 
 // @f4 0x1402fc810  shared/tesforms/objects/BGSStaticCollection.cpp:146
 namespace ns_BGSStaticCollection_ctor {
+struct BGSStaticCollection
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+    char pad1B[0x8D];
+    uint64_t pDataMap; // +0xA8
+};
+
 uint64_t TESBoundObject_ctor();
 uint64_t BGSModelMaterialSwap_ctor(uint64_t);
 
@@ -113,9 +121,9 @@ uint64_t BGSStaticCollection_ctor(uint64_t self)
     TESBoundObject_ctor();
     BGSModelMaterialSwap_ctor(self + 0x68);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSStaticCollection_vftable_TESBoundObject);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x25;
+    reinterpret_cast<BGSStaticCollection*>(self)->cFormType = 0x25;
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(BGSStaticCollection_vftable_BGSModelMaterialSwap);
-    *reinterpret_cast<uint64_t*>(self + 0xa8) = 0;
+    reinterpret_cast<BGSStaticCollection*>(self)->pDataMap = 0;
     return self;
 }
 }   // namespace ns_BGSStaticCollection_ctor

@@ -1556,7 +1556,7 @@ struct Object
 
 struct Object2
 {
-    ActorKnowledge* m0;
+    ActorKnowledge* m_pObject;
 };
 
 struct Object3
@@ -1584,19 +1584,19 @@ bool BSTPriorityQueue_Peek_NiPointer(Object* arElement, Object2* apArg1)
         return false;
     }
     Object3* value3 = arElement->HeapArray_pBuffer;
-    if (apArg1->m0 != (void*)value3->m0)
+    if (apArg1->m_pObject != (void*)value3->m0)
     {
         void* value4 = value3->m0;
-        ActorKnowledge* value5 = apArg1->m0;
+        ActorKnowledge* value5 = apArg1->m_pObject;
         if (value3->m0 != 0)
         {
-            void* value2 = apArg1->m0;
+            void* value2 = apArg1->m_pObject;
             void* value6 = value3->m0;
             _InterlockedIncrement((long*)&value3->m0->m8);
             value4 = value6;
             value5 = (ActorKnowledge*)value2;
         }
-        apArg1->m0 = (ActorKnowledge*)value4;
+        apArg1->m_pObject = (ActorKnowledge*)value4;
         if (value5 != 0)
         {
             long result = _InterlockedExchangeAdd((long*)&value5->m_uiRefCount, -1);
@@ -1628,7 +1628,7 @@ struct Object
 
 struct Object2
 {
-    ActorKnowledge* m0;
+    ActorKnowledge* m_pObject;
 };
 
 struct Object3
@@ -1657,19 +1657,19 @@ bool BSTBinaryHeap_PeekImpl_NiPointer(Object* arElement, Object2* apArg1)
         return false;
     }
     Object3* value3 = arElement->HeapArray_pBuffer;
-    if (apArg1->m0 != (void*)value3->m0)
+    if (apArg1->m_pObject != (void*)value3->m0)
     {
         void* value4 = value3->m0;
-        ActorKnowledge* value5 = apArg1->m0;
+        ActorKnowledge* value5 = apArg1->m_pObject;
         if (value3->m0 != 0)
         {
-            void* value2 = apArg1->m0;
+            void* value2 = apArg1->m_pObject;
             void* value6 = value3->m0;
             _InterlockedIncrement((long*)&value3->m0->m8);
             value4 = value6;
             value5 = (ActorKnowledge*)value2;
         }
-        apArg1->m0 = (ActorKnowledge*)value4;
+        apArg1->m_pObject = (ActorKnowledge*)value4;
         if (value5 != 0)
         {
             long result = _InterlockedExchangeAdd((long*)&value5->m_uiRefCount, -1);

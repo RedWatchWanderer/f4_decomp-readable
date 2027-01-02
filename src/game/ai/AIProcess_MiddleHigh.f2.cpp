@@ -10,6 +10,7 @@
 #include "types/MiddleLowProcessData.h"
 #include "BSFaceGenAnimationData.h"
 #include "enums/BGSBodyPartDefs.h"
+#include "Actor.h"
 
 // @f4 0x140e725c0  game/ai/AIProcess_MiddleHigh.cpp:2196
 namespace ns_AIProcess_GenerateStanceData {
@@ -675,7 +676,7 @@ void AIProcess_UpdateTimers(uint8_t* self, uint8_t* arActor, float afDelta)
             t2 = *(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh;
             if (!(0.0f < ((MiddleHighProcessData*)t2)->fKillMoveTimer)) {
                 ((MiddleHighProcessData*)t2)->fKillMoveTimer = 0;
-                *(uint32_t*)(arActor + 0x43c) = (*(uint32_t*)(arActor + 0x43c) & 0xffffbfffu);
+                reinterpret_cast<Actor*>(arActor)->uiFlags = (reinterpret_cast<Actor*>(arActor)->uiFlags & 0xffffbfffu);
             }
             v0 = (t1 - afDelta);
         } else {

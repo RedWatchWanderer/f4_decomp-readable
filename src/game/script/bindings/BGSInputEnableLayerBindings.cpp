@@ -1785,6 +1785,14 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BSInputEnableLayer(void* apA
 
 // @f4 0x1413d28b0  bsscript/bsscriptnativefunctionimpl.inl:100
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_BSInputEnableLayer {
+namespace BSScript
+{
+struct Variable
+{
+    uint64_t VarType; // +0x0
+};
+}
+
 typedef uint64_t (*HelperCallback_15)(uint64_t, uint32_t, uint32_t);
 uint64_t BSScript_Internal_CreateVarFromValue(uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_Variable_Cleanup(uint64_t, uint64_t);
@@ -1799,8 +1807,8 @@ uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_BSInputE
     const uint64_t callResult1 = reinterpret_cast<HelperCallback_15>(apStub)(apVM, static_cast<uint32_t>(auiStackID), 0);
     BSScript_Internal_CreateVarFromValue(reinterpret_cast<uintptr_t>(&localState1), callResult1, apVM);
     const uint64_t value12 = localState1.value1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arRetValue);
-    *reinterpret_cast<uint64_t*>(arRetValue) = value12;
+    const uint64_t value4 = reinterpret_cast<BSScript::Variable*>(arRetValue)->VarType;
+    reinterpret_cast<BSScript::Variable*>(arRetValue)->VarType = value12;
     const uint64_t value6 = arRetValue->uiValue;
     localState1.value1 = value4;
     const uint64_t value22 = localState1.value2;

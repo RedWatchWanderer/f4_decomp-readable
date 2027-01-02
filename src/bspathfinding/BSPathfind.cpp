@@ -485,11 +485,11 @@ bool BSPathing::FindIntersectingOpenEdges(const BSTSmartPointer<BSNavmesh, BSTSm
 }   // namespace ns_BSPathing_FindIntersectingOpenEdges
 
 // @f4 0x14248ddb0  bspathfinding/BSPathfind.cpp:896
-void BSPathing_ComputeApproximatePathingDistance(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
+bool BSPathing_ComputeApproximatePathingDistance(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void BSPathing_CanCreatePath(unsigned __int64 auiArg0, unsigned __int64 aStartLocation, unsigned __int64 aGoalLocation, unsigned __int64 apAvoidNodeArray)
+bool BSPathing_CanCreatePath(unsigned __int64 auiArg0, unsigned __int64 aStartLocation, unsigned __int64 aGoalLocation, unsigned __int64 apAvoidNodeArray)
 {
-	BSPathing_ComputeApproximatePathingDistance(auiArg0, aStartLocation, aGoalLocation, apAvoidNodeArray, 0, 0);
+	return BSPathing_ComputeApproximatePathingDistance(auiArg0, aStartLocation, aGoalLocation, apAvoidNodeArray, 0, 0);
 }
 
 // @f4 0x14248ddd0  bspathfinding/BSPathfind.cpp:956
@@ -4799,6 +4799,21 @@ template unsigned int BSTArray<ns_BSTArray_CrossedTriangle_BSScrapArrayAllocator
 
 // @f4 0x14249ab90  bscore/BSTArray.inl:584
 namespace ns_BSTArray_FastNavMeshEdgeLocationProxy_BSScrapArrayAllocator_Add {
+struct FastNavMeshEdgeLocationProxy
+{
+    char pad0[0x8];
+    unsigned short Edge_usTriangle; // +0x8
+    char padA[0x6];
+    int Edge_iEdgeIndex; // +0x10
+    char pad14[0x4];
+    uint32_t Edge_Location_x; // +0x18
+    uint32_t Edge_Location_y; // +0x1C
+    uint32_t Edge_Location_z; // +0x20
+    char pad24[0x4];
+    uint32_t fSqrDistToLocation; // +0x28
+    uint32_t fzDelta; // +0x2C
+};
+
 extern uint8_t BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 uint32_t BSTArrayBase_AddUninitialized(uint8_t *, uint8_t *, uint32_t, uint32_t);
 
@@ -4806,6 +4821,7 @@ inline uint32_t acc_0x10_0(uint8_t *r) { return *(uint32_t *)(r + 0x10); }
 
 uint32_t BSTArray_FastNavMeshEdgeLocationProxy_BSScrapArrayAllocator_Add(uint8_t *self, uint8_t *aValue)
 {
+    FastNavMeshEdgeLocationProxy* pFastNavMeshEdgeLocationProxy = reinterpret_cast<FastNavMeshEdgeLocationProxy*>(aValue);
     uint64_t *v2;
     struct { uint8_t **f0; uint8_t *f1; } m_s18;
 
@@ -4814,13 +4830,13 @@ uint32_t BSTArray_FastNavMeshEdgeLocationProxy_BSScrapArrayAllocator_Add(uint8_t
     uint32_t iindex = BSTArrayBase_AddUninitialized(self + 0x18,(uint8_t *)&m_s18.f0, acc_0x10_0(self),0x30);
     if ((iindex != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)iindex * 0x30 + *(int64_t *)(self + 8)), v2 != nullptr)) {
         *v2 = *(uint64_t *)aValue;
-        *(uint16_t *)(v2 + 1) = *(uint16_t *)(aValue + 8);
-        *(uint32_t *)(v2 + 2) = *(uint32_t *)(aValue + 0x10);
-        *(uint32_t *)(v2 + 3) = *(uint32_t *)(aValue + 0x18);
-        *(uint32_t *)((int64_t)v2 + 0x1c) = *(uint32_t *)(aValue + 0x1c);
-        *(uint32_t *)(v2 + 4) = *(uint32_t *)(aValue + 0x20);
-        *(uint32_t *)(v2 + 5) = *(uint32_t *)(aValue + 0x28);
-        *(uint32_t *)((int64_t)v2 + 0x2c) = *(uint32_t *)(aValue + 0x2c);
+        *(uint16_t *)(v2 + 1) = pFastNavMeshEdgeLocationProxy->Edge_usTriangle;
+        *(uint32_t *)(v2 + 2) = pFastNavMeshEdgeLocationProxy->Edge_iEdgeIndex;
+        *(uint32_t *)(v2 + 3) = pFastNavMeshEdgeLocationProxy->Edge_Location_x;
+        *(uint32_t *)((int64_t)v2 + 0x1c) = pFastNavMeshEdgeLocationProxy->Edge_Location_y;
+        *(uint32_t *)(v2 + 4) = pFastNavMeshEdgeLocationProxy->Edge_Location_z;
+        *(uint32_t *)(v2 + 5) = pFastNavMeshEdgeLocationProxy->fSqrDistToLocation;
+        *(uint32_t *)((int64_t)v2 + 0x2c) = pFastNavMeshEdgeLocationProxy->fzDelta;
     }
     return iindex;
 }

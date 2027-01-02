@@ -4404,7 +4404,7 @@ namespace ns_BSTScatterTableBase_KillTable_BSTTuple_BSPointerHandle {
 void BSTScatterTableBase_KillTable_BSTTuple_BSPointerHandle(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
 {
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
+    unsigned char*& entries = reinterpret_cast<unsigned char*&>(reinterpret_cast<BSTScatterTableBase<BSTScatterTableTraits<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>,unsigned int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int> >,BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>,unsigned int,BSTScatterTableDefaultKVStorage> >,8> >*>(table)->pTable);
     if (entries) {
         unsigned char* entry = entries;
         for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
@@ -6877,7 +6877,7 @@ void BSTScatterTableBase_Rehash_BSTTuple_BSPointerHandle(unsigned char* table)
 {
     typedef ScatterGrowSlot<uint64_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
+    Slot*& entries = reinterpret_cast<Slot*&>(reinterpret_cast<BSTScatterTableBase<BSTScatterTableTraits<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>,unsigned int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int> >,BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>,unsigned int,BSTScatterTableDefaultKVStorage> >,8> >*>(table)->pTable);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;

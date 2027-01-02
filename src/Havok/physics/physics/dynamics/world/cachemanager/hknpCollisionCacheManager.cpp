@@ -395,7 +395,7 @@ template <class T> class hknpGrid { public:
 
 class hknpSimulationThreadContext { public:
     char pad[0x278];
-    hkThreadLocalBlockStreamAllocator* m_tempAllocator;
+    hkThreadLocalBlockStreamAllocator* m_heapAllocator;
 };
 
 class hknpCollisionCacheSorter { public:
@@ -427,10 +427,10 @@ void hknpCollisionCacheManager::sortNewCaches(const hknpSimulationThreadContext&
             r.m_numBlocks = 0;
         }
         hknpCollisionCacheSorter::sortCaches(threadContext, &m_newCacheStream, &m_newChildCacheStream, &grid, 0);
-        m_mergeCacheStream.append(threadContext.m_tempAllocator, &m_newCacheStream);
-        m_mergeChildCacheStream.append(threadContext.m_tempAllocator, &m_newChildCacheStream);
-        m_newCacheStream.reset(threadContext.m_tempAllocator);
-        m_newChildCacheStream.reset(threadContext.m_tempAllocator);
+        m_mergeCacheStream.append(threadContext.m_heapAllocator, &m_newCacheStream);
+        m_mergeChildCacheStream.append(threadContext.m_heapAllocator, &m_newChildCacheStream);
+        m_newCacheStream.reset(threadContext.m_heapAllocator);
+        m_newChildCacheStream.reset(threadContext.m_heapAllocator);
     }
 }
 }   // namespace ns_hknpCollisionCacheManager_sortNewCaches

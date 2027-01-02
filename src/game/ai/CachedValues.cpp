@@ -473,8 +473,8 @@ bool CachedValues::GetCachedActorValue(ActorValueInfo& arInfo, float& arfValue)
 }   // namespace ns_CachedValues_GetCachedActorValue_float
 
 // @f4 0x140e92430  game/ai/CachedValues.cpp:242
-void CachedValues_SetCachedActorValue(char* self, const char* info, float val) {
-    int32_t idx = *(const int32_t*)(info + 0x17C);
+void CachedValues_SetCachedActorValue(char* self, const ActorValueInfo* info, float val) {
+    int32_t idx = info->iFullCacheIndex;
     if (idx >= 0) {
         *(float*)(*(char* *)&((fields::CachedValues *)self)->pActorValueCache_pBuffer + (uint32_t)idx * 8ULL) = val;
         (*(char* *)&((fields::CachedValues *)self)->pActorValueCache_pBuffer)[(uint32_t)idx * 8ULL + 4] = 0;
@@ -546,6 +546,12 @@ bool CachedValues::GetCachedPermanentActorValue(ActorValueInfo& arInfo, float& a
 
 // @f4 0x140e924b0  game/ai/CachedValues.cpp:316
 namespace ns_CachedValues_SetCachedPermanentActorValue {
+struct ActorValueInfo
+{
+    char pad0[0x180];
+    int iPermanentCacheIndex; // +0x180
+};
+
 struct CachedValue
 {
   float value;
@@ -556,7 +562,7 @@ void CachedValues_SetCachedPermanentActorValue(int64_t self,int64_t arInfo,float
 {
   uint8_t* flag;
 
-  uint32_t iindex = *(uint32_t *)(arInfo + 0x180);
+  uint32_t iindex = reinterpret_cast<ActorValueInfo *>(arInfo)->iPermanentCacheIndex;
   if ((int)iindex < 0) return;
   CachedValue* slot = *(CachedValue * *)&((fields::CachedValues *)self)->pPermanentActorValueCache_pBuffer + iindex;
   flag = &slot->flag;

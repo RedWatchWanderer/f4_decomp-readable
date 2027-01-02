@@ -408,11 +408,11 @@ void SaveBinary(BSAnimNotes* notes, NiStream& arStream)
 }   // namespace ns_BSAnimNotes_SaveBinary
 
 // @f4 0x141c480c0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:292
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSAnimNotes_IsEqual(void)
+bool BSAnimNotes_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 
 // @f4 0x141c480d0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:165
@@ -658,9 +658,9 @@ void NiBinaryStreamSave_BSAnimNote_AnimNoteType(NiBinaryStream& os, uint32_t* pV
 
 // @f4 0x141c48320  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_BSAnimNote_AnimNoteType {
-void NiStreamLoadBinary_BSAnimNote_AnimNoteType(char* kStream, void* value)
+void NiStreamLoadBinary_BSAnimNote_AnimNoteType(NiStream* kStream, void* value)
 {
-	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
+	NiBinaryStream* pStream = kStream->m_pkIstr;
 	pStream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_BSAnimNote_AnimNoteType

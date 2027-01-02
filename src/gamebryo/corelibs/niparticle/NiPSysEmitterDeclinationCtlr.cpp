@@ -68,23 +68,23 @@ void NiPSysEmitterDeclinationCtlr_LinkObject(void)
 // @f4 0x141c70390  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationCtlr.cpp:86
 namespace ns_NiPSysEmitterDeclinationCtlr_RegisterStreamables {
 // src: PC_PDB_2019 0x141c70390
-class NiObject;
+class NiStream;
 
 // src: PC_PDB_2019 0x141c7ffc0
 class NiPSysModifierFloatCtlr
 {
 public:
-    virtual bool NiPSysModifierFloatCtlr_RegisterStreamables(NiObject& pkObject);
+    virtual bool NiPSysModifierFloatCtlr_RegisterStreamables(NiStream& pkObject);
 };
 
 class NiPSysEmitterDeclinationCtlr : public NiPSysModifierFloatCtlr
 {
 public:
-    virtual bool NiPSysModifierFloatCtlr_RegisterStreamables(NiObject& pkObject) override;
+    virtual bool NiPSysModifierFloatCtlr_RegisterStreamables(NiStream& pkObject) override;
 };
 
 // src: PC_PDB_2019 0x141c70390
-bool NiPSysEmitterDeclinationCtlr::NiPSysModifierFloatCtlr_RegisterStreamables(NiObject& kStream)
+bool NiPSysEmitterDeclinationCtlr::NiPSysModifierFloatCtlr_RegisterStreamables(NiStream& kStream)
 {
     return NiPSysModifierFloatCtlr::NiPSysModifierFloatCtlr_RegisterStreamables(kStream);
 }
@@ -99,28 +99,28 @@ void NiPSysEmitterDeclinationCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c703b0  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationCtlr.cpp:96
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysEmitterDeclinationCtlr_IsEqual(void)
+bool NiPSysEmitterDeclinationCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c70470  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationCtlr.cpp:25
 namespace ns_NiPSysEmitterDeclinationCtlr_ctor_char {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysEmitterDeclinationCtlr.  src: RTTI
 extern const void* const NiPSysEmitterDeclinationCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysEmitterDeclinationCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysEmitterDeclinationCtlr_ctor_char(const char* pcModifierName);
+    NiPSysEmitterDeclinationCtlr* NiPSysEmitterDeclinationCtlr_ctor_char(const char* pcModifierName);
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item, const char*);
+void NiPSysModifierFloatCtlr_ctor_char(NiPSysEmitterDeclinationCtlr* self, const char*);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysEmitterDeclinationCtlr_ctor_char(const char* pcModifierName)
+// src: RTTI - NiPSysEmitterDeclinationCtlr constructor.
+NiPSysEmitterDeclinationCtlr* NiPSysEmitterDeclinationCtlr::NiPSysEmitterDeclinationCtlr_ctor_char(const char* pcModifierName)
 {
     NiPSysModifierFloatCtlr_ctor_char(this, pcModifierName);
     vftable = NiPSysEmitterDeclinationCtlr_vftable;
@@ -130,19 +130,19 @@ CombatInventoryItem* CombatInventoryItem::NiPSysEmitterDeclinationCtlr_ctor_char
 
 // @f4 0x141c704a0  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationCtlr.cpp:29
 namespace ns_NiPSysEmitterDeclinationCtlr_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysEmitterDeclinationCtlr.  src: RTTI
 extern const void* const NiPSysEmitterDeclinationCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysEmitterDeclinationCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysEmitterDeclinationCtlr_ctor();
+    NiPSysEmitterDeclinationCtlr* NiPSysEmitterDeclinationCtlr_ctor();
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor(CombatInventoryItem* item);
+void NiPSysModifierFloatCtlr_ctor(NiPSysEmitterDeclinationCtlr* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysEmitterDeclinationCtlr_ctor()
+// src: RTTI - NiPSysEmitterDeclinationCtlr constructor.
+NiPSysEmitterDeclinationCtlr* NiPSysEmitterDeclinationCtlr::NiPSysEmitterDeclinationCtlr_ctor()
 {
     NiPSysModifierFloatCtlr_ctor(this);
     vftable = NiPSysEmitterDeclinationCtlr_vftable;

@@ -30,6 +30,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "types/GatherKeysFunctor.h"
 #include "MemoryManager.h"
 #include "NewOverloads.h"
 

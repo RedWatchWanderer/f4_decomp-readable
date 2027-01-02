@@ -2163,6 +2163,15 @@ void Scaleform_MemoryFile_dtor(MemoryFile* owner)
 
 // @f4 0x142116a20  bsmenu/BSScaleformFileOpener.cpp:130
 namespace ns_ScaleformFile_MemoryFile_dtor {
+namespace ScaleformFile
+{
+struct MemoryFile
+{
+    char pad0[0x30];
+    __int64 Handle; // +0x30
+};
+}
+
 struct MemoryHeap {
     virtual void s0();
     virtual void s1();
@@ -2202,7 +2211,7 @@ void ScaleformFile_MemoryFile_dtor(__int64 self)
     __int64 t5;
     __int64 t8;
     __int64 t10;
-    v1004 = *(__int64*)((char*)(self) + 48);
+    v1004 = reinterpret_cast<ScaleformFile::MemoryFile *>(self)->Handle;
     *(__int64*)((char*)(self)) = (__int64)ScaleformFile_MemoryFile_vftable;
     if (v1004 != (__int64)0) {
         v1008 = *(__int64*)BSTSingletonSDMBase_pinstanceS_ScaleformFile;
@@ -4164,13 +4173,13 @@ bool BSResource_EntryDBBase_GetEntry_ScaleformFile(uint8_t *self,uint8_t *arName
 
 // @f4 0x142118260  Scaleform/src/kernel/SF_File.h:427
 namespace ns_Scaleform_MemoryFile_GetErrorCode {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Scaleform::MemoryFile virtual slot 8: returns zero.
+class MemoryFile {
 public:
     virtual int Scaleform_MemoryFile_GetErrorCode();
 };
 
-int BGSActionData::Scaleform_MemoryFile_GetErrorCode() {
+int MemoryFile::Scaleform_MemoryFile_GetErrorCode() {
     return 0;
 }
 }   // namespace ns_Scaleform_MemoryFile_GetErrorCode
@@ -4468,12 +4477,12 @@ namespace ns_Scaleform_MemoryFile_LGetLength {
 struct MemoryFile
 {
     char pad[32];
-    int FileIndex;
+    int FileSize;
 };
 
 __int64 Scaleform_MemoryFile_LGetLength(MemoryFile* p)
 {
-    return p->FileIndex;
+    return p->FileSize;
 }
 }   // namespace ns_Scaleform_MemoryFile_LGetLength
 

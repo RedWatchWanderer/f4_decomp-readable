@@ -879,11 +879,11 @@ namespace ns_hkaSplineCompressedAnimation_getMin {
 
 class hkaSplineCompressedAnimation {
 private:
-    static hkVector4f getMax(const hkArray<hkVector4f, hkContainerHeapAllocator>& P);
+    static hkVector4f getMin(const hkArray<hkVector4f, hkContainerHeapAllocator>& P);
 };
 
 // src: PC_PDB_2019 0x141ec9a80
-hkVector4f hkaSplineCompressedAnimation::getMax(const hkArray<hkVector4f, hkContainerHeapAllocator>& P) {
+hkVector4f hkaSplineCompressedAnimation::getMin(const hkArray<hkVector4f, hkContainerHeapAllocator>& P) {
     hkVector4f r = P[0];
     for (int i = 1; i < P.getSize(); i++) {
         r.setMin(r, P[i]);

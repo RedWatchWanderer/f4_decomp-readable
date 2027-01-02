@@ -835,7 +835,7 @@ public:
 class hkbScriptAssetLoader : public hkReferencedObject {
 public:
   virtual void loadScripts();
-  virtual void clear();
+  virtual void clearEntries();
 };
 class hkbCharacter;
 class hkbProjectAssetManager : public hkReferencedObject {
@@ -898,7 +898,7 @@ void hkbProjectAssetManager::clearAssets() {
        m_projectDependencies.valid(it); it = m_projectDependencies.getNext(it))
     delete reinterpret_cast<ProjectDependencies *>(
         m_projectDependencies.getValue(it));
-  m_scriptLoader->clear();
+  m_scriptLoader->clearEntries();
 }
 }   // namespace ns_hkbProjectAssetManager_clearAssets
 

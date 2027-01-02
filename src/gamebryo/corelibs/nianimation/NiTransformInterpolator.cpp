@@ -40,6 +40,7 @@
 #include "types/NiPosKey.h"
 #include "types/NiFloatKey.h"
 #include "shared/NiAnimationKey.h"
+#include "types/NiTransformInterpolator.h"
 
 // @f4 0x141c1fc00  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:521
 namespace ns_NiTransformInterpolator_CreateClone {

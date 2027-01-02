@@ -1492,7 +1492,7 @@ struct bnet__impl_FixedString_256_0_0_bnet__impl_StdAllocator_char {
 struct Destination {
     uint8_t pad00[8];    // 0x00
     uint64_t m_length;     // 0x08
-    uint8_t field10;     // 0x10
+    uint8_t m_buffer_0;     // 0x10
 };
 
 // Transfers the source's subobject into the destination, clearing the source.
@@ -1500,7 +1500,7 @@ struct Destination {
 Destination* bnet_impl_FixedString_256_0_0_bnet_impl_StdAllocator_char_ctor_BSBethesdaPlatform(Destination* out, bnet__impl_FixedString_256_0_0_bnet__impl_StdAllocator_char* other)
 {
     out->m_length = 0;
-    out->field10 = 0;
+    out->m_buffer_0 = 0;
     bnet_impl_detail_FixedString_Append_char_256_0_uint64(out, (uint8_t*)other + 0x10, other->m_length);
     other->m_length = 0;
     other->field10 = 0;

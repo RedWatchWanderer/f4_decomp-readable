@@ -1157,7 +1157,7 @@ namespace ns_BSBatchRenderer_BeginPass {
 struct BSShader {
     virtual void v0();
     virtual void DeleteThis();
-    virtual bool Accept(uint32_t id);
+    virtual bool SetupTechnique(uint32_t id);
     virtual void RestoreTechnique(uint32_t id);
 };
 
@@ -1177,7 +1177,7 @@ void BSBatchRenderer_BeginPass(uint32_t auiPass, BSShader* apShader) {
     BSBatchRenderer_pLastShader = 0;
     BSBatchRenderer_uiLastPass = 0;
     BSBatchRenderer_pLastMaterial = 0;
-    if (apShader->Accept(auiPass)) {
+    if (apShader->SetupTechnique(auiPass)) {
         BSBatchRenderer_pLastShader = apShader;
         BSBatchRenderer_uiLastPass = auiPass;
     } else {

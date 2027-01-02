@@ -1978,14 +1978,14 @@ struct TESPackage
 {
     uint8_t pad0[0x78];
     unsigned char m78; // +0x78
-    void GetOnBeginTopicInfo();
+    TESTopicInfo* GetOnBeginTopicInfo();
 };
 
-void PackageEventAction_GetTopicInfo(void*);
+TESTopicInfo* PackageEventAction_GetTopicInfo(void*);
 
-void TESPackage::GetOnBeginTopicInfo()
+TESTopicInfo* TESPackage::GetOnBeginTopicInfo()
 {
-    PackageEventAction_GetTopicInfo(&m78);
+    return PackageEventAction_GetTopicInfo(&m78);
 }
 }   // namespace ns_TESPackage_GetOnBeginTopicInfo
 
@@ -1997,14 +1997,14 @@ struct TESPackage
 {
     uint8_t pad0[0x90];
     unsigned char m90; // +0x90
-    void GetOnEndTopicInfo();
+    TESTopicInfo* GetOnEndTopicInfo();
 };
 
-void PackageEventAction_GetTopicInfo(void*);
+TESTopicInfo* PackageEventAction_GetTopicInfo(void*);
 
-void TESPackage::GetOnEndTopicInfo()
+TESTopicInfo* TESPackage::GetOnEndTopicInfo()
 {
-    PackageEventAction_GetTopicInfo(&m90);
+    return PackageEventAction_GetTopicInfo(&m90);
 }
 }   // namespace ns_TESPackage_GetOnEndTopicInfo
 
@@ -2016,14 +2016,14 @@ struct TESPackage
 {
     uint8_t pad0[0xa8];
     unsigned char m8; // +0x8
-    void GetOnChangeTopicInfo();
+    TESTopicInfo* GetOnChangeTopicInfo();
 };
 
-void PackageEventAction_GetTopicInfo(void*);
+TESTopicInfo* PackageEventAction_GetTopicInfo(void*);
 
-void TESPackage::GetOnChangeTopicInfo()
+TESTopicInfo* TESPackage::GetOnChangeTopicInfo()
 {
-    PackageEventAction_GetTopicInfo(&m8);
+    return PackageEventAction_GetTopicInfo(&m8);
 }
 }   // namespace ns_TESPackage_GetOnChangeTopicInfo
 

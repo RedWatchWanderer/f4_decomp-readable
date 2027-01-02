@@ -14,6 +14,8 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_BSGeometry.h"
 #include "layout/TESEffectShader.h"
+#include "fields/BSEffectShaderData.h"
+#include "MemoryManager.h"
 #include "NewOverloads.h"
 
 // @f4 0x14030fe40  bsmain/BSModelDB.h:365
@@ -2145,10 +2147,11 @@ void BSEffectShaderData::SetRimAlpha(float afAlpha) { RimColor_a = afAlpha; }
 // @f4 0x140313480  bsshader/shaders/BSEffectShaderData.h:160
 // src: PDB 1.10.155 name BSEffectShaderData::SetRimColor; description (ours): copies the observed fields in order.
 void BSEffectShaderData_SetRimColor(uint32_t* dest, const uint32_t* aColor) {
-    dest[15] = aColor[0];
-    dest[16] = aColor[1];
-    dest[17] = aColor[2];
-    dest[18] = aColor[3];
+    fields::BSEffectShaderData* pThis = reinterpret_cast<fields::BSEffectShaderData*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->RimColor_r) = aColor[0];
+    reinterpret_cast<uint32_t&>(pThis->RimColor_g) = aColor[1];
+    reinterpret_cast<uint32_t&>(pThis->RimColor_b) = aColor[2];
+    reinterpret_cast<uint32_t&>(pThis->RimColor_a) = aColor[3];
 }
 
 // @f4 0x1403134a0  bsshader/shaders/BSEffectShaderData.h:190

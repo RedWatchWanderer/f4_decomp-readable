@@ -697,13 +697,13 @@ void RenderCompanionLocalMap();
 
 namespace DrawWorld
 {
-BSGeometryListCullingProcess* QGeometryListCullingProcess();
+BSGeometryListCullingProcess* QWorldAccum();
 void Set1stPersonCameraLocation(const NiPoint3& arLocation);
 void SetSunQueryGeom(BSTriShape* apGeom);
 void SetWeatherRoot(NiNode* apRoot);
 void SetPathingDebugZBiasRoot(NiNode* apRoot);
 void Set1stPerson(NiAVObject* apObject);
-void SetCombatDebugRoot(NiAVObject* apObject);
+void SetInterior(NiAVObject* apObject);
 void SetWaterRoot(NiAVObject* apObject);
 void SetScreenSplatterRoot(NiAVObject* apObject);
 void SetScreenSplatterCamera(NiCamera* apCamera);
@@ -856,7 +856,7 @@ void Main::DrawWorld_PreRender(int auiDestination)
     NiNode* pCellRoot = 0;
     if (tes->pInteriorCell)
         pCellRoot = tes->pInteriorCell->Get3D();
-    DrawWorld::SetCombatDebugRoot(reinterpret_cast<NiAVObject*>(pCellRoot));
+    DrawWorld::SetInterior(reinterpret_cast<NiAVObject*>(pCellRoot));
     DrawWorld::SetWaterRoot(reinterpret_cast<NiAVObject*>(BSTSingletonSDMBase_pinstanceS_TESWaterSystem->GetWaterRoot()));
     DrawWorld::SetScreenSplatterRoot(reinterpret_cast<NiAVObject*>(ScreenSplatter_spRoot));
     DrawWorld::SetScreenSplatterCamera(ScreenSplatter_spCamera);
@@ -898,7 +898,7 @@ void Main::DrawWorld_PreRender(int auiDestination)
     float fRainDistance = Precipitation_fCurrentCubeSize * 0.5f;
     DrawWorld::SetRainDistance(fRainDistance);
     Sun* pSun = Main_pSky->pSun;
-    pSun->SetAccumulator(reinterpret_cast<BSShaderAccumulator*>(DrawWorld::QGeometryListCullingProcess()));
+    pSun->SetAccumulator(reinterpret_cast<BSShaderAccumulator*>(DrawWorld::QWorldAccum()));
 
     if (BSShaderManager_St_uiFrameCount > BSShaderManager_St_uiForceDisableFrame + 240) {
         BSShaderManager_St_PendingForceDisableSSR.bFlag0 = false;

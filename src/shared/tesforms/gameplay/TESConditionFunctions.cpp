@@ -17104,7 +17104,7 @@ public:
     virtual void vf000(); virtual void InitItem(); virtual void Load(); virtual void Copy();
     virtual void Compare(); virtual void Validate(); virtual void RemapInterruptData(); virtual void SaveGame();
     virtual void LoadGame(); virtual void InitLoadGame(); virtual void GetDescription();
-    virtual const BSFixedString& GetTypeName() const;
+    virtual const BSFixedString& QType() const;
 };
 
 // stand-in: the int / float package data (the value follows the base)
@@ -17143,7 +17143,7 @@ bool Cmd_GetNumericPackageData_Eval(ConditionCheckParams& arData, void* apParam1
     if (Script_pScopePackageDataList) {
         BGSPackageDataNumeric* ppackageData = (BGSPackageDataNumeric*)Script_pScopePackageDataList->BGSPackageDataList_GetByUID((uint32_t)(uintptr_t)apParam1);
         if (ppackageData) {
-            const BSFixedString& ctype = ppackageData->GetTypeName();
+            const BSFixedString& ctype = ppackageData->QType();
             if (ctype == kPackageDataIntTypeName)
                 afReturnValue = (float)ppackageData->m_int;
             else if (ctype == kPackageDataFloatTypeName)
@@ -21535,6 +21535,11 @@ bool Cmd_IsMyDialogueTargetPlayer_Eval(ConditionCheckParams& arData, void* apPar
 
 // @f4 0x1404d9150  shared/tesforms/gameplay/TESConditionFunctions.cpp:13370
 namespace ns_Script_IsMyDialogueTargetActorConditionFunction {
+struct ConditionCheckParams
+{
+    __int64 pActionRef; // +0x0
+};
+
 struct NiRefObject {
     virtual void s0();
     virtual void DeleteThis();
@@ -21563,7 +21568,7 @@ unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 arData, __
     char v_lh0;
     __int64 t10;
     unsigned int t12;
-    actionRef = *(__int64*)((char*)(arData));
+    actionRef = reinterpret_cast<ConditionCheckParams *>(arData)->pActionRef;
     (*(__int64*)((char*)(actionRef)));
     pscene = (__int64)((TESObjectREFR*)(actionRef))->GetCurrentScene();
     if (pscene != (__int64)0) {

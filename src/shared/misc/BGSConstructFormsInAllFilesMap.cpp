@@ -2859,6 +2859,12 @@ BGSConstructedForms* BGSConstructedForms::BGSConstructedForms_ctor()
 
 // @f4 0x14017c4f0  shared/misc/BGSConstructFormsInAllFilesMap.cpp:568
 namespace ns_BGSOffsetDataArray_ctor {
+struct BGSOffsetDataArray
+{
+    char pad0[0x18];
+    unsigned int iSize; // +0x18
+};
+
 uint64_t BSTArrayBase_ctor(uint64_t);
 uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
 
@@ -2876,7 +2882,7 @@ uint64_t BGSOffsetDataArray_ctor(uint64_t self)
     *reinterpret_cast<uint32_t*>((self + 0x18) - 0x8) = 0;
     BSTArrayBase_ctor((self + 0x18));
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = 0;
+    reinterpret_cast<BGSOffsetDataArray*>(self)->iSize = 0;
     localState1.value2 = self;
     BSTArrayBase_InitialReserve(self + 0x18, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x20), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10));
     return self;

@@ -813,18 +813,18 @@ void BSTEventSource_HUDEnemyHealthDisplayEvent::BSTEventSource_HUDEnemyHealthDis
 
 // @f4 0x140a2ca20  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_HUDEnemyHealthDisplayData_dtor {
-class NiAVObject {
+class BSTOptional {
 public:
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTOptional_HUDEnemyHealthDisplayData_dtor(NiAVObject* apArg1)
+void BSTOptional_HUDEnemyHealthDisplayData_dtor(BSTOptional* apArg1)
 {
     if (apArg1->unk18 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk18 = 0;
     }
 }
@@ -950,18 +950,18 @@ void LocalEventSource::BSTGlobalEvent_EventSource_HUDEnemyHealthDisplayEvent_dto
 
 // @f4 0x140a2cb60
 namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDEnemyHealthDisplayEvent {
-class NiAVObject {
+class BSTEventValueData {
 public:
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTValueEventSink_BSTEventValueData_dtor_HUDEnemyHealthDisplayEvent(NiAVObject* apArg1)
+void BSTValueEventSink_BSTEventValueData_dtor_HUDEnemyHealthDisplayEvent(BSTEventValueData* apArg1)
 {
     if (apArg1->unk18 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk18 = 0;
     }
 }
@@ -1249,18 +1249,18 @@ template void BSTArray<BSTEventSink<HUDEnemyHealthDisplayEvent>*, BSTArrayHeapAl
 
 // @f4 0x140a2d160  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_HUDEnemyHealthDisplayData_ClearValue {
-class NiAVObject {
+class BSTOptional {
 public:
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTOptional_HUDEnemyHealthDisplayData_ClearValue(NiAVObject* apArg1)
+void BSTOptional_HUDEnemyHealthDisplayData_ClearValue(BSTOptional* apArg1)
 {
     if (apArg1->unk18 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk18 = 0;
     }
 }

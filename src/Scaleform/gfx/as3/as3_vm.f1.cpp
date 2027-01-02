@@ -3195,7 +3195,8 @@ public:
 
 }}
 
-class LoadQueueEntryMT : public LoadQueueEntry
+// The original class is not known: the object is bigger than a LoadQueueEntryMT (0x28 bytes).
+class UnknownObject_0x40 : public LoadQueueEntry
 {
 public:
     char pad28[8];
@@ -3212,7 +3213,7 @@ public:
 // src: PC_PDB_2019 0x1420c0270
 void MovieRoot::ProcessLoadBinaryMT(LoadQueueEntry* pentry, LoadStates*, const ArrayPOD<unsigned char, 2, ArrayDefaultPolicy>& data, unsigned __int64 fileLen, bool succeeded)
 {
-    LoadQueueEntryMT* entry = (LoadQueueEntryMT*)pentry;
+    UnknownObject_0x40* entry = (UnknownObject_0x40*)pentry;
     if (!succeeded)
     {
         char buf[1024];

@@ -1105,7 +1105,7 @@ void ActorSounds_PauseAwakeSound(uint8_t* arActor)
 {
     uint64_t l28[4];
     float t0 = 1.0f;
-    uint64_t t1 = *(uint64_t*)(arActor + 0x100);
+    uint64_t t1 = reinterpret_cast<uint64_t&>(reinterpret_cast<Actor*>(arActor)->spExtraList);
     *(uint32_t*)(l28) = 0xffffffffu;
     *(float*)((uint8_t*)l28 + 0xc) = t0;
     *((uint8_t*)l28 + 0x4) = (uint8_t)0x0; *(((uint8_t*)l28 + 0x4) + 1) = (uint8_t)0x0;
@@ -1119,7 +1119,7 @@ void ActorSounds_PauseAwakeSound(uint8_t* arActor)
     }
     *(uint32_t*)((uint8_t*)l28 + 0x10) = 1;
     ((Actor *)arActor)->AddChange(0x80000000u);
-    ExtraDataList_SetCreatureAwakeSound((uint8_t*)*(uint64_t*)(arActor + 0x100), ((uint8_t*)l28));
+    ExtraDataList_SetCreatureAwakeSound((uint8_t*)reinterpret_cast<uint64_t&>(reinterpret_cast<Actor*>(arActor)->spExtraList), ((uint8_t*)l28));
 }
 
 // @f4 0x140d6e610  game/ai/Actor.cpp:35844
@@ -9534,11 +9534,11 @@ void Actor_SaveGameTest(Actor* apArg1)
 
 // @f4 0x140d74d60  game/ai/Actor.cpp:2588
 namespace ns_Actor_ShouldActorReset {
-void Actor_ShouldReset();
+bool Actor_ShouldReset();
 
-void Actor_ShouldActorReset(void)
+bool Actor_ShouldActorReset(void)
 {
-    Actor_ShouldReset();
+    return Actor_ShouldReset();
 }
 }   // namespace ns_Actor_ShouldActorReset
 
@@ -12527,7 +12527,7 @@ unsigned int Actor::GetActorBaseEnergyLevel()
 namespace ns_Actor_GetIntelligenceLevel {
 struct Callable {
     virtual void unk00();
-    virtual float GetFormComponentType(void* context);
+    virtual float GetActorValue(void* context);
 };
 
 struct Actor {
@@ -12552,7 +12552,7 @@ int Actor::GetIntelligenceLevel()
         return ACTOR_INTELLIGENCE_HIGH;
     }
     ActorValue* engine = BSTSingletonImplicit_ActorValue_QInstance();
-    return AiFormulas_GetIntelligenceLevel((int64_t)callable.GetFormComponentType(engine->pINTELLIGENCE));
+    return AiFormulas_GetIntelligenceLevel((int64_t)callable.GetActorValue(engine->pINTELLIGENCE));
 }
 }   // namespace ns_Actor_GetIntelligenceLevel
 
@@ -13039,16 +13039,21 @@ void Actor_UpdateMovement_ResetBumpTimer(Actor* self)
 }
 
 // @f4 0x140d7d550  game/ai/Actor.cpp:6538
+struct bhkCharacterController
+{
+    char pad0[0x300];
+    unsigned int iFlags; // +0x300
+};
+
 extern uint32_t Main_iSceneIsComplex;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_UpdateCharacterControllerSimulationSettings(char* self, char* arCharController)
 {
-    if (Main_iSceneIsComplex != 0) {
-        *reinterpret_cast<uint32_t*>((arCharController + 0x300)) |= 0x100000;
+    if (Main_iSceneIsComplex != 0) {reinterpret_cast<bhkCharacterController*>(arCharController)->iFlags |= 0x100000;
         return;
     }
-    *reinterpret_cast<uint32_t*>((arCharController + 0x300)) &= 0xFFEFFFFF;
+    reinterpret_cast<bhkCharacterController*>(arCharController)->iFlags &= 0xFFEFFFFF;
 }
 
 // @f4 0x140d7d780  game/ai/Actor.cpp:36963
@@ -16748,11 +16753,11 @@ float Actor_GetActorWidthOrRefDiameter(Actor* self)
 
 // @f4 0x140d86610  game/ai/Actor.cpp:24876
 namespace ns_Actor_GetActorHeightOrRefBound {
-void Actor_GetHeight();
+float Actor_GetHeight();
 
-void Actor_GetActorHeightOrRefBound(void)
+float Actor_GetActorHeightOrRefBound(void)
 {
-    Actor_GetHeight();
+    return Actor_GetHeight();
 }
 }   // namespace ns_Actor_GetActorHeightOrRefBound
 
@@ -20614,7 +20619,7 @@ class AIProcess {
 public:
     bool CheckforNewPackage(Actor *, bool);
     void SetCurrentActionComplete(bool);
-    void SetPCapLineFired(bool);
+    void SetDoingCommand(bool);
     float GetAwarePlayerTimer() const;
     void ModAwarePlayerTimer(float);
     void SetAwarePlayerTimer(float);
@@ -20664,7 +20669,7 @@ void Actor::UpdateCommandState()
         if (!(0.0f < awarePlayerTimer)) {
             ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SetCommandPackage((TESPackage *)((uint8_t *)0x0));
             ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SetCommandType((COMMAND_TYPE)(0));
-            ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SetPCapLineFired(false);
+            ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SetDoingCommand(false);
             ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearCurrentDataforProcess((Actor *)(self));
             ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SetCurrentActionComplete(true);
             v1 = ((AIProcess *)(*(uint8_t **)(self + 0x300)))->CheckforNewPackage((Actor *)(self), true);
@@ -27024,9 +27029,9 @@ namespace ns_Actor_GetDamageLocation {
 namespace BGSBodyPartDefs {
     enum LIMB_ENUM {
         LIMB_NONE = -1,
-        kTorso = 0,
+        LIMB_TORSO = 0,
         LIMB_HEAD_1 = 1,
-        kCount = 26
+        LIMB_COUNT = 26
     };
 }
 
@@ -27106,7 +27111,7 @@ LIMB_ENUM Actor::GetDamageLocation(NiNode* node) {
         NiAVObject* proot = Get3D();
         if (pCurrentProcess->ucProcessLevel <= AIProcess::kMiddleHigh) {
             while (node && node != proot && eretVal == BGSBodyPartDefs::LIMB_NONE) {
-                for (int elimbIndex = BGSBodyPartDefs::kTorso; elimbIndex < BGSBodyPartDefs::kCount; ++elimbIndex) {
+                for (int elimbIndex = BGSBodyPartDefs::LIMB_TORSO; elimbIndex < BGSBodyPartDefs::LIMB_COUNT; ++elimbIndex) {
                     if (eretVal != BGSBodyPartDefs::LIMB_NONE) {
                         break;
                     }
@@ -27119,7 +27124,7 @@ LIMB_ENUM Actor::GetDamageLocation(NiNode* node) {
         } else if (GetEditorDead()) {
             BGSBodyPartData* pbodyPartData = GetBodyPartData();
             if (pbodyPartData) {
-                for (LIMB_ENUM elimbIndex = BGSBodyPartDefs::LIMB_HEAD_1; elimbIndex < BGSBodyPartDefs::kCount;
+                for (LIMB_ENUM elimbIndex = BGSBodyPartDefs::LIMB_HEAD_1; elimbIndex < BGSBodyPartDefs::LIMB_COUNT;
                      elimbIndex = static_cast<LIMB_ENUM>(elimbIndex + 1)) {
                     if (eretVal != BGSBodyPartDefs::LIMB_NONE) {
                         break;
@@ -30092,7 +30097,7 @@ namespace BGSBodyPartDefs
 {
     enum LIMB_ENUM
     {
-        LIMB_NONE = 0,
+        LIMB_NONE = -1,
         LIMB_HEAD_1 = 1
     };
 }

@@ -620,7 +620,7 @@ public:
     float unk17C;
     NiPoint3 LastPointOnPath;
     float unk18C;
-    float fLastParameter;
+    float LastPointOnPath_x;
     unsigned int MyID;
     class IMovementControllerRegisterInterface* pRegisterInterface;
     uint64_t Lock;
@@ -638,7 +638,7 @@ public:
 BSPathingNode const* MovementAgentPathFollowerStandard::GetNextNode() const
 {
     if (IsUsingDetailedPath()) {
-        unsigned int index = static_cast<unsigned int>(ceilf(fLastParameter + 0.0001f));
+        unsigned int index = static_cast<unsigned int>(ceilf(LastPointOnPath_x + 0.0001f));
         return spPath->GetNode(index);
     }
     return 0;
@@ -682,7 +682,7 @@ public:
     float unk17C;
     NiPoint3 LastPointOnPath;
     float unk18C;
-    float fLastParameter;
+    float LastPointOnPath_x;
     unsigned int MyID;
     class IMovementControllerRegisterInterface* pRegisterInterface;
     uint64_t Lock;
@@ -700,7 +700,7 @@ public:
 BSPathingNode const* MovementAgentPathFollowerStandard::GetLastNode() const
 {
     if (IsUsingDetailedPath()) {
-        unsigned int index = static_cast<unsigned int>(floorf(fLastParameter + 0.0001f));
+        unsigned int index = static_cast<unsigned int>(floorf(LastPointOnPath_x + 0.0001f));
         return spPath->GetNode(index);
     }
     return 0;

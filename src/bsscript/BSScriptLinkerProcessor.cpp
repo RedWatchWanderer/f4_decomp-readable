@@ -7129,12 +7129,20 @@ Object* BSTScatterTableDefaultKVStorage_ctor_PropertyTypeInfo(Object* object, vo
 
 // @f4 0x1427a4ec0  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BSScript_TypeInfo_ctor {
+namespace BSScript
+{
+struct TypeInfo
+{
+    void* pComplexTypeInfo; // +0x0
+};
+}
+
 void BSFixedString_ctor_2(void*, void*, void*);
 
 void* BSTScatterTableDefaultKVStorage_BSFixedString_BSScript_TypeInfo_ctor(void* apArg1, void* aKey, void* aValue)
 {
     BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
+    reinterpret_cast<void*&>(reinterpret_cast<BSTScatterTableDefaultKVStorage<BSFixedString,BSScript::TypeInfo>*>(apArg1)->Value) = reinterpret_cast<BSScript::TypeInfo*>(aValue)->pComplexTypeInfo;
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BSScript_TypeInfo_ctor

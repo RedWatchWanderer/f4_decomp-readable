@@ -1759,9 +1759,9 @@ public:
 class ActorValueInfo;
 struct TESLimbCrippleEvent {
   TESForm *pActor;
-  ActorValueInfo* pLimbValue;
-  unsigned char eLimb;
-  bool bCrippled;
+  ActorValueInfo* pActorValue;
+  unsigned char bCrippled;
+  bool bPartial;
 };
 
 struct HandlePolicy {
@@ -1933,7 +1933,7 @@ BSEventNotifyControl BasicEventHandler::ProcessEvent(const TESLimbCrippleEvent &
     Filter filter;
     CrippleCaptures captures = {&arEvt, this};
     Arguments args(captures);
-    GameVM_SendEventToObjectAndRelated(&rGameVM, handle, arEvt.bCrippled ? sOnPartialCrippleEventC : sOnCrippleEventC, args, filter, BSTSmartPointer_BSScript_IStackCallbackFunctor());
+    GameVM_SendEventToObjectAndRelated(&rGameVM, handle, arEvt.bPartial ? sOnPartialCrippleEventC : sOnCrippleEventC, args, filter, BSTSmartPointer_BSScript_IStackCallbackFunctor());
   }
   return Continue;
 }

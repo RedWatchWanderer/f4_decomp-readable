@@ -3120,7 +3120,7 @@ struct PlayerCharacter
 struct Actor
 {
     uint8_t pad0[0xd0];
-    __m128 md0;
+    __m128 data_Location;
 };
 
 struct TESPackage
@@ -3185,7 +3185,7 @@ void PlayerCharacter::PlayerCharacter_InitiateCannibalPackage(Actor* apArg2)
             BSTSingletonSDMBase_pinstanceS_PlayerControls->m88 = 0;
             this->mdfe |= 2;
             PlayerCamera_StartTempForced3rdPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
-            tmp = _mm_sub_ps(apArg2->md0, this->md0);
+            tmp = _mm_sub_ps(apArg2->data_Location, this->md0);
             float result7 = NiPoint3_GetZAngleFromVector(&tmp);
             tmp2.m0 = 0;
             tmp2.z = result7;
@@ -13849,7 +13849,7 @@ Actor * PlayerCharacter::GetBumpedActor()
 // @f4 0x140eb2010  game/ai/PlayerCharacter.cpp:3866
 // src: PDB 1.10.155 name PlayerCharacter::StartPivotToFaceCamera; description (ours): sets the field to the observed constant.
 void PlayerCharacter_StartPivotToFaceCamera(uint32_t* fields) {
-    fields[745] = 0x3f000000;
+    reinterpret_cast<uint32_t&>(reinterpret_cast<fields::PlayerCharacter*>(fields)->fPivotToFaceCamera) = 0x3f000000;
 }
 
 // @f4 0x140eb2030  game/ai/PlayerCharacter.cpp:3872
@@ -21708,15 +21708,15 @@ void PlayerCharacter::AddRumorInfo(TESTopicInfo* apInfo)
 }   // namespace ns_PlayerCharacter_AddRumorInfo
 
 // @f4 0x140eb8a10  game/ai/PlayerCharacter.cpp:14783
-class MovementHandlerArbiter;
+class PlayerCharacter;
 
-// src: RTTI (slot 17 of MovementHandlerArbiter's vtable). Resets the 32-bit value at
+// src: PDB 1.10.155 (the name). Resets the 32-bit value at
 // +0x9e8 when the pointer at +0x9d8 is set.
-void PlayerCharacter_ClearRumorInfos(MovementHandlerArbiter* object)
+void PlayerCharacter_ClearRumorInfos(PlayerCharacter* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    if (*reinterpret_cast<void**>(bytes + 0x9d8)) {
-        *reinterpret_cast<unsigned int*>(bytes + 0x9e8) = 0;
+    if (reinterpret_cast<fields::PlayerCharacter*>(bytes)->RumorTopicInfoList_pBuffer) {
+        reinterpret_cast<fields::PlayerCharacter*>(bytes)->RumorTopicInfoList_iSize = 0;
     }
 }
 

@@ -620,14 +620,14 @@ struct Object {
     uint8_t pad0[0x8];
     uintptr_t vtable;
     uint8_t pad10[0x8];
-    uintptr_t field18;
+    uintptr_t pNext;
 };
 
 void BSFixedString_dtor(Object* obj);
 
 void BSTScatterTableEntry_dtor_ClipGeneratorSaveData(Object* obj)
 {
-    obj->field18 = 0;
+    obj->pNext = 0;
     BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
     BSFixedString_dtor(obj);
 }
@@ -639,14 +639,14 @@ struct Object {
     uint8_t pad0[0x8];
     uintptr_t vtable;
     uint8_t pad10[0x8];
-    uintptr_t field18;
+    uintptr_t pNext;
 };
 
 void BSFixedString_dtor(Object* obj);
 
 void BSTScatterTableEntry_dtor_SavedManualSelectorGeneratorData(Object* obj)
 {
-    obj->field18 = 0;
+    obj->pNext = 0;
     BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
     BSFixedString_dtor(obj);
 }
@@ -8509,14 +8509,14 @@ struct Object {
     uint8_t pad0[0x8];
     uintptr_t vtable;
     uint8_t pad10[0x8];
-    uintptr_t field18;
+    uintptr_t pNext;
 };
 
 void BSFixedString_dtor(Object* obj);
 
 void BSTScatterTableKernel_DestructEntry_ClipGeneratorSaveData(Object* apEntry)
 {
-    apEntry->field18 = 0;
+    apEntry->pNext = 0;
     BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(apEntry) + 8));
     BSFixedString_dtor(apEntry);
 }
@@ -8528,14 +8528,14 @@ struct Object {
     uint8_t pad0[0x8];
     uintptr_t vtable;
     uint8_t pad10[0x8];
-    uintptr_t field18;
+    uintptr_t pNext;
 };
 
 void BSFixedString_dtor(Object* obj);
 
 void BSTScatterTableKernel_DestructEntry_SavedManualSelectorGeneratorData(Object* apEntry)
 {
-    apEntry->field18 = 0;
+    apEntry->pNext = 0;
     BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(apEntry) + 8));
     BSFixedString_dtor(apEntry);
 }

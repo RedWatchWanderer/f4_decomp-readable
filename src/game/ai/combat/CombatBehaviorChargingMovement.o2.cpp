@@ -54,6 +54,7 @@
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
 #include "BSTScatterTable.h"
+#include "types/CombatDelegateBase.h"
 
 // @f4 0x140860af0  game/ai/combat/combatdelegate.h:31
 namespace ns_CombatDelegateBase_ctor_CombatBehaviorThread {
@@ -63,7 +64,7 @@ void CombatPtr_ctor_CombatBehaviorThread(void* apThis, void* apA, void* apB);
 void** CombatDelegateBase_ctor_CombatBehaviorThread(void** apThis, CombatBehaviorThread* apThread, void* apObject, void* apFunction)
 {
 	CombatPtr_ctor_CombatBehaviorThread(apThis, apThread, apObject);
-	apThis[2] = apFunction;
+	reinterpret_cast<void*&>(reinterpret_cast<CombatDelegateBase*>(apThis)->pFunction) = apFunction;
 	return apThis;
 }
 }   // namespace ns_CombatDelegateBase_ctor_CombatBehaviorThread
@@ -1676,6 +1677,8 @@ void ActorChargePath::CombatPathT_dtor_CombatPathingGoalPolicyCharge()
 // @f4 0x140862af0  game/ai/combat/CombatPath.h:257
 namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw {
 // vftable of CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation>.  src: RTTI
+struct CombatCoveredPath;
+struct CombatPath;
 extern const void* const CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw[];
 
 // A reference-counted object (BSIntrusiveRefCounted with a virtual destructor).
@@ -1684,7 +1687,7 @@ struct CombatPathingRequest {
     volatile long uiRefCount;  // 08
 };
 
-struct CombatPath {
+struct CombatPathT {
     const void* const* vftable;  // 00
     char pad08[0xc];
     uint32_t eState;              // 14
@@ -1696,22 +1699,22 @@ struct CombatPath {
 // Stop the path while it is pending or running.
 void CombatPath_Fail(CombatPath* path);
 // Base class destructor.
-void CombatCoveredPath_dtor(CombatPath* path);
+void CombatCoveredPath_dtor(CombatCoveredPath* path);
 
 // src: RTTI - CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation> destructor.
-void CombatPath::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw()
+void CombatPathT::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw()
 {
     vftable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw;
     if (eState >= 1 && eState <= 4)
     {
-        CombatPath_Fail(this);
+        CombatPath_Fail(reinterpret_cast<CombatPath*>(this));
     }
     CombatPathingRequest* object = spRequest;
     if (object != NULL && _InterlockedDecrement(&object->uiRefCount) == 0)
     {
         delete object;
     }
-    CombatCoveredPath_dtor(this);
+    CombatCoveredPath_dtor(reinterpret_cast<CombatCoveredPath*>(this));
 }
 }   // namespace ns_CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
@@ -7677,7 +7680,7 @@ uint32_t BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Add(uint8_t *
         if (v2 != nullptr) {
             *(uint64_t *)v2 = *(uint64_t *)aValue;
             *(uint64_t *)(v2 + 8) = *(uint64_t *)(aValue + 8);
-            *(uint64_t *)(v2 + 0x10) = *(uint64_t *)(aValue + 0x10);
+            *(uint64_t *)(v2 + 0x10) = reinterpret_cast<uint64_t&>(reinterpret_cast<CombatDelegateBase*>(aValue)->pFunction);
         }
     }
     return iindex;
@@ -9206,22 +9209,22 @@ template void BSTArray<BSTTuple<float,BSTTuple<unsigned int,bool>>, BSScrapArray
 
 // @f4 0x14086c4f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_BSTTuple_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }

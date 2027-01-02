@@ -244,11 +244,11 @@ void BSPSysArrayEmitter_SaveBinary(void)
 }
 
 // @f4 0x141cc1870  bsmain/BSPSysArrayEmitter.cpp:297
-void NiPSysVolumeEmitter_IsEqual();
+bool NiPSysVolumeEmitter_IsEqual();
 
-void BSPSysArrayEmitter_IsEqual(void)
+bool BSPSysArrayEmitter_IsEqual(void)
 {
-    NiPSysVolumeEmitter_IsEqual();
+    return NiPSysVolumeEmitter_IsEqual();
 }
 
 // @f4 0x141cc1880  bsmain/BSPSysArrayEmitter.cpp:230

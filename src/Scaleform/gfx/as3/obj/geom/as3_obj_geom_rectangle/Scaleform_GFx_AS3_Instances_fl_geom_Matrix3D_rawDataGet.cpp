@@ -53,7 +53,7 @@ public:
         Scaleform_GFx_ASStringNode_ReleaseNode(node);
     }
   };
-  void ThrowSecurityError(const Error &);
+  void ThrowRangeError(const Error &);
 };
 struct Traits {
   char traitData[128];
@@ -107,12 +107,12 @@ public:
                                 const ClassTraits::Traits &tr) {
     if (Fixed && unsigned(i) >= unsigned(Values.Size)) {
       VM &avm = *pVM;
-      avm.ThrowSecurityError(VM::Error(VM::OutOfRange, avm));
+      avm.ThrowRangeError(VM::Error(VM::OutOfRange, avm));
       return false;
     }
     if (unsigned(i) > unsigned(Values.Size)) {
       VM &avm = *pVM;
-      avm.ThrowSecurityError(VM::Error(VM::OutOfRange, avm));
+      avm.ThrowRangeError(VM::Error(VM::OutOfRange, avm));
       return false;
     }
     if (unsigned(i) == unsigned(Values.Size)) {

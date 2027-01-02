@@ -704,6 +704,7 @@ void CombatCoveredPath_SetSpeed_float(CombatCoveredPath* object, float afSpeed)
 // @f4 0x1408ab760  game/ai/combat/CombatCoveredPath.cpp:628
 namespace ns_CombatCoveredPath_SetAccelerationDecelerationMult {
 struct CombatPath;
+struct CombatCoveredPath;
 
 struct PathFollower
 {
@@ -716,7 +717,7 @@ struct PathFollower
     const Dispatch* dispatch;
 };
 
-struct CombatPath
+struct CombatCoveredPath
 {
     uint8_t pathState[0x48];
     PathFollower* spCoveredPath;
@@ -724,9 +725,9 @@ struct CombatPath
 
 void CombatPath_SetAccelerationDecelerationMult(CombatPath* path, float elapsed, float movement);
 
-void CombatCoveredPath_SetAccelerationDecelerationMult(CombatPath* path, float afAccelerationMult, float afDecelerationMult)
+void CombatCoveredPath_SetAccelerationDecelerationMult(CombatCoveredPath* path, float afAccelerationMult, float afDecelerationMult)
 {
-    CombatPath_SetAccelerationDecelerationMult(path, afAccelerationMult, afDecelerationMult);
+    CombatPath_SetAccelerationDecelerationMult(reinterpret_cast<CombatPath*>(path), afAccelerationMult, afDecelerationMult);
     PathFollower* follower = path->spCoveredPath;
     if (follower)
         follower->dispatch->SetAccelerationDecelerationMult(follower, afAccelerationMult, afDecelerationMult);
@@ -6119,7 +6120,7 @@ VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyStandard(VtableObje
 
 // @f4 0x1408b2b40  game/ai/combat/CombatPath.h:256
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPathRequestCovered_CombatPathDestinationNone {
-struct CombatController;
+struct Actor;
 struct CombatPathContext;
 
 struct CoverReference
@@ -6183,10 +6184,10 @@ struct CombatCoveredPath
 };
 
 extern const char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered;
-void CombatSharedPathT_CombatCoveredPath_ctor_Actor(CombatCoveredPath* path, CombatController* controller,
+void CombatSharedPathT_CombatCoveredPath_ctor_Actor(CombatCoveredPath* path, Actor* apActor,
                    CombatPathContext* context);
 
-CombatCoveredPath* CombatPathT_ctor_CombatSharedPathT_CombatPathRequestCovered_CombatPathDestinationNone(CombatCoveredPath* path, CombatController* apActor,
+CombatCoveredPath* CombatPathT_ctor_CombatSharedPathT_CombatPathRequestCovered_CombatPathDestinationNone(CombatCoveredPath* path, Actor* apActor,
                                 const CombatPathRequestCovered* arRequest,
                                 const CombatPathDestinationNone* arDestination,
                                 CombatPathContext* aParameters)
@@ -12607,6 +12608,7 @@ namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatCoveredPath_Combat
 // A reference-counted handle: the count lives at +8 and the first vtable slot
 // destroys the handle (with a dispose flag) when the count reaches zero.
 // src: PDB 1.10.155 (name) (count at +8, first vtable slot call).
+struct CombatPath;
 class BSPathingRequest {
 public:
     virtual ~BSPathingRequest();
@@ -12614,7 +12616,7 @@ public:
 };
 
 // The combat path keeps the held handle at +0xd0.  src: reasoned name.
-struct CombatPath {
+struct CombatPathT {
     unsigned char pad[0xd0];
     BSPathingRequest* spRequest;         // +0xd0
 };
@@ -12627,13 +12629,13 @@ extern "C" long _InterlockedDecrement(long volatile* value);
 // Keeps the held handle alive across the helper call, then balances the
 // reference taken above.  CombatPathT_QueueRequest_CombatSharedPathT_CombatPathRequestCovered_CombatPathDestinationNone is virtual slot 26 of CombatPathT
 // (src: RTTI owner); the slot's own name is unknown.
-bool CombatPathT_QueueRequest_CombatSharedPathT_CombatPathRequestCovered_CombatPathDestinationNone(CombatPath* path)
+bool CombatPathT_QueueRequest_CombatSharedPathT_CombatPathRequestCovered_CombatPathDestinationNone(CombatPathT* path)
 {
     BSPathingRequest* handle = path->spRequest;
     if (handle)
         _InterlockedIncrement(&handle->uiRefCount);
 
-    bool result = CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, path, &handle);
+    bool result = CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, reinterpret_cast<CombatPath*>(path), &handle);
 
     BSPathingRequest* held = handle;
     if (held)

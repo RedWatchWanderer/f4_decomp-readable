@@ -24,7 +24,7 @@ void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
 namespace BGSAudio {
-float QDefaultSpeedOfSound();
+float QRadioFuzzyRange();
 }
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -651,7 +651,7 @@ struct ReceiverUpdateFunctor {
             } else {
                 fdistance = fabsf(fdelta);
             }
-            if (fdistance <= BGSAudio::QDefaultSpeedOfSound()) {
+            if (fdistance <= BGSAudio::QRadioFuzzyRange()) {
                 if ((__int64)preceiver < 0) {
                     float fcurrent;
                     if (preceiver->fTunedFreq == kInvalidFreq) {

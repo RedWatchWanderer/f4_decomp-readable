@@ -215,11 +215,11 @@ void Record::BSEffectShaderPropertyColorController_SaveBinary(File* file)
 }
 
 // @f4 0x1428c6310  bsshader/BSEffectShaderPropertyColorController.cpp:90
-void NiPoint3InterpController_IsEqual();
+bool NiPoint3InterpController_IsEqual();
 
-void BSEffectShaderPropertyColorController_IsEqual(void)
+bool BSEffectShaderPropertyColorController_IsEqual(void)
 {
-    NiPoint3InterpController_IsEqual();
+    return NiPoint3InterpController_IsEqual();
 }
 
 // @f4 0x1428c6320  bsshader/BSEffectShaderPropertyColorController.cpp:24

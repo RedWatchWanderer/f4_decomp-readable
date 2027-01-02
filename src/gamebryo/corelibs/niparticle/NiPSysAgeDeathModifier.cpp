@@ -9,6 +9,7 @@
 #include "types/NiPSysSpawnModifier.h"
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
+#include "types/NiPSysAgeDeathModifier.h"
 #include "MemoryManager.h"
 #include "NewOverloads.h"
 
@@ -326,9 +327,9 @@ NiPSysAgeDeathModifier_ctor_char(uint64_t *self,uint64_t pcName,uint8_t bSpawnOn
   uint64_t value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
   NiPSysModifier_ctor_BSFixedString((uint64_t)(self),value1,(uint64_t)(0));
   BSFixedString_dtor((uint64_t)(auStackX_8));
-  *(uint8_t *)(self + 6) = bSpawnOnDeath;
+  reinterpret_cast<uint8_t&>(reinterpret_cast<NiPSysAgeDeathModifier*>(self)->m_bSpawnOnDeath) = bSpawnOnDeath;
   *self = (uint64_t)NiPSysAgeDeathModifier_vftable;
-  self[7] = pkSpawnModifier;
+  reinterpret_cast<uint64_t&>(reinterpret_cast<NiPSysAgeDeathModifier*>(self)->m_pkSpawnModifier) = pkSpawnModifier;
   return self;
 }
 

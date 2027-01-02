@@ -34,6 +34,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "types/BSPathingGoal.h"
+#include "MemoryManager.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NewOverloads.h"
 
 // @f4 0x140714c10  bsmain/BSModelDB.h:365
@@ -1209,7 +1211,6 @@ struct ScopedMemoryContext
     __forceinline ~ScopedMemoryContext() throw() { etMemContextS = previous; }
 };
 
-struct BSIntrusiveRefCounted { long refCount; };
 class BSPathingRequest : public BSIntrusiveRefCounted
 {
 public:
@@ -1232,10 +1233,10 @@ class BSTSmartPointer
 {
 public:
     T* pPtr;
-    __forceinline BSTSmartPointer(T* p = 0) throw() : pPtr(p) { if (p) _InterlockedIncrement(&p->refCount); }
+    __forceinline BSTSmartPointer(T* p = 0) throw() : pPtr(p) { if (p) _InterlockedIncrement(&p->uiRefCount); }
     template <class U>
-    __forceinline BSTSmartPointer(const BSTSmartPointer<U>& p) throw() : pPtr(p.pPtr) { if (pPtr) _InterlockedIncrement(&pPtr->refCount); }
-    __forceinline ~BSTSmartPointer() throw() { T* old = pPtr; if (old && !_InterlockedDecrement(&old->refCount)) delete old; }
+    __forceinline BSTSmartPointer(const BSTSmartPointer<U>& p) throw() : pPtr(p.pPtr) { if (pPtr) _InterlockedIncrement((long*)&pPtr->uiRefCount); }
+    __forceinline ~BSTSmartPointer() throw() { T* old = pPtr; if (old && !_InterlockedDecrement((long*)&old->uiRefCount)) delete old; }
     __forceinline T* operator->() const throw() { return pPtr; }
     void BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(T* p) throw();
 };

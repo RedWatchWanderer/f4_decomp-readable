@@ -35,6 +35,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/NiStream.h"
 #include "types/NiColorKey.h"
+#include "types/NiColorInterpolator.h"
 
 // @f4 0x141c1ed20  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:230
 namespace ns_NiColorInterpolator_CopyMembers {
@@ -362,17 +363,18 @@ void NiKeyBasedInterpolator_ctor();
 uint64_t * NiColorInterpolator_ctor_NiColorData(uint64_t *self,int64_t pkColorData)
 
 {
+  fields::NiColorInterpolator* pThis = reinterpret_cast<fields::NiColorInterpolator*>(self);
   NiKeyBasedInterpolator_ctor();
   *self = (uint64_t)NiColorInterpolator_vftable;
-  *(uint32_t *)(self + 3) = NiInterpolator_INVALID_COLORA;
+  reinterpret_cast<uint32_t&>(pThis->m_kColorValue_r) = NiInterpolator_INVALID_COLORA;
   *(uint32_t *)&((fields::NiColorInterpolator *)self)->m_kColorValue_g = NiInterpolator_INVALID_COLORA_g;
-  *(uint32_t *)(self + 4) = NiInterpolator_INVALID_COLORA_b;
+  reinterpret_cast<uint32_t&>(pThis->m_kColorValue_b) = NiInterpolator_INVALID_COLORA_b;
   *(uint32_t *)&((fields::NiColorInterpolator *)self)->m_kColorValue_a = NiInterpolator_INVALID_COLORA_a;
   self[5] = pkColorData;
   if (pkColorData != 0) {
         _InterlockedIncrement((long *)((int *)(pkColorData + 8)));
   }
-  *(uint32_t *)(self + 6) = 0;
+  pThis->m_uiLastIdx = 0;
   return self;
 }
 

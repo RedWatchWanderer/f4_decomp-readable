@@ -2330,22 +2330,22 @@ void* BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopin
 
 // @f4 0x1402e3e50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_Clear {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_Clear(bool abFreeMemory)
+void BSTArray::BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -2356,22 +2356,22 @@ void NiCamera::BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_Clear(bool 
 
 // @f4 0x1402e3e80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSAddonNodeSoundHandleExtra {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_BGSAddonNodeSoundHandleExtra(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_BGSAddonNodeSoundHandleExtra(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_BGSAddonNodeSoundHandleExtra(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }

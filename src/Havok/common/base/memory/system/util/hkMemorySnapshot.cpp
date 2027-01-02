@@ -220,6 +220,11 @@ void hkMemorySnapshot_swap(State* dest, State* source)
 
 // @f4 0x141a7c870  Havok/common/base/memory/system/util/hkMemorySnapshot.cpp:61
 namespace ns_hkMemorySnapshot_clear {
+struct hkMemorySnapshot
+{
+    __int64 m_mem; // +0x0
+};
+
 struct VolAt___int64 { volatile __int64 v; }; struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -266,7 +271,7 @@ void hkMemorySnapshot_clear(__int64 self)
     __int64 v1056;
     __int64 v1057;
     unsigned int v1059;
-    v1008 = *(__int64*)((char*)(self));
+    v1008 = reinterpret_cast<hkMemorySnapshot *>(self)->m_mem;
     v1009 = (unsigned int)0;
     oldAllocationsCapacityAndFlags = (unsigned int)(*(int*)((char*)(self) + 20));
     *(int*)((char*)(self) + 16) = (int)((unsigned int)(v1009));
@@ -380,11 +385,17 @@ hkMemorySnapshot::ProviderId hkMemorySnapshot::addProvider(const char* name, Pro
 
 // @f4 0x141a7ca90  Havok/common/base/memory/system/util/hkMemorySnapshot.cpp:87
 namespace ns_hkMemorySnapshot_addParentProvider {
+struct hkMemorySnapshot
+{
+    char pad0[0x18];
+    uint64_t m_providers_m_data; // +0x18
+};
+
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
 void hkMemorySnapshot_addParentProvider(uint64_t *self,int provider,int parent)
 {
-  int64_t value1 = (int64_t)provider * 0x30 + self[3];
+  int64_t value1 = (int64_t)provider * 0x30 + reinterpret_cast<hkMemorySnapshot*>(self)->m_providers_m_data;
   if (*(uint32_t *)(value1 + 0x28) == (*(uint32_t *)(value1 + 0x2c) & 0x3fffffff)) {
     hkArrayUtil_reserveMore(*self, (uint64_t)(value1 + 0x20), (uint64_t)(4));
   }

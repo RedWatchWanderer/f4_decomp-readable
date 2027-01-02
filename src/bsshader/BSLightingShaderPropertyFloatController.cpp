@@ -224,11 +224,11 @@ void BSLightingShaderPropertyFloatController_SaveBinary(BSLightingShaderProperty
 }   // namespace ns_BSLightingShaderPropertyFloatController_SaveBinary
 
 // @f4 0x1428c4920  bsshader/BSLightingShaderPropertyFloatController.cpp:90
-void NiFloatInterpController_IsEqual();
+bool NiFloatInterpController_IsEqual();
 
-void BSLightingShaderPropertyFloatController_IsEqual(void)
+bool BSLightingShaderPropertyFloatController_IsEqual(void)
 {
-    NiFloatInterpController_IsEqual();
+    return NiFloatInterpController_IsEqual();
 }
 
 // @f4 0x1428c4930  bsshader/BSLightingShaderPropertyFloatController.cpp:24

@@ -16,6 +16,7 @@
 #include "types/NiBSplineBasisData.h"
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
+#include "types/NiStream.h"
 
 // @f4 0x141c558f0  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:118
 namespace ns_NiBSplineInterpolator_CopyMembers {
@@ -132,9 +133,9 @@ void NiBSplineInterpolator_LoadBinary(uint8_t* self, uint8_t* kStream)
     uint8_t* v0;
     uint8_t* v1;
     NiInterpolator_LoadBinary(self, kStream);
-    uint64_t t0 = *(uint64_t*)(kStream + 0x398);
+    uint64_t t0 = reinterpret_cast<uint64_t&>(reinterpret_cast<NiStream*>(kStream)->m_pkIstr);
     reinterpret_cast<NiBinaryStream*>(t0)->Read(reinterpret_cast<void*>(self + 0x18), 4);
-    uint64_t t3 = *(uint64_t*)(kStream + 0x398);
+    uint64_t t3 = reinterpret_cast<uint64_t&>(reinterpret_cast<NiStream*>(kStream)->m_pkIstr);
     reinterpret_cast<NiBinaryStream*>(t3)->Read(reinterpret_cast<void*>(self + 0x1c), 4);
     uint8_t* resolveLinkID = NiStream_ResolveLinkID(kStream);
     uint64_t t7 = *(uint64_t *)&((fields::NiBSplineInterpolator *)self)->m_spData_m_pObject;
@@ -402,10 +403,10 @@ uint32_t NiBSplineInterpolator_GetControlPointCount(int64_t *self,uint16_t usCha
   uint32_t *degree3Basis;
 
   uint16_t channelCount = reinterpret_cast<NiBSplineInterpolator*>(self)->GetChannelCount();
-  if ((usChannel < channelCount) && (self[4] != 0)) {
+  if ((usChannel < channelCount) && (reinterpret_cast<int64_t&>(reinterpret_cast<NiBSplineInterpolator*>(self)->m_spData) != 0)) {
     controlHandle = (int)(reinterpret_cast<NiBSplineInterpolator*>(self)->GetControlHandle(usChannel));
     if (controlHandle != 0xffff) {
-      degree3Basis = (uint32_t *)NiBSplineBasisData_GetDegree3Basis((uint64_t)(self[5]));
+      degree3Basis = (uint32_t *)NiBSplineBasisData_GetDegree3Basis((uint64_t)(reinterpret_cast<int64_t&>(reinterpret_cast<NiBSplineInterpolator*>(self)->m_spBasisData)));
       return *degree3Basis;
     }
   }

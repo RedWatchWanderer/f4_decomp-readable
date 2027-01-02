@@ -130,11 +130,11 @@ namespace ns_hkbnpSerializedRagdollInterface_setSkeleton {
 class hkbnpSerializedRagdollInterface
 {
 public:
-    virtual void setPoseWorldSpace(hkQsTransformf const* pose);
+    virtual void setSkeleton(hkaSkeleton const* pose);
 };
 
 // src: PC_PDB_2019 0x141734c70
-void hkbnpSerializedRagdollInterface::setPoseWorldSpace(hkQsTransformf const* pose)
+void hkbnpSerializedRagdollInterface::setSkeleton(hkaSkeleton const* pose)
 {
 }
 }   // namespace ns_hkbnpSerializedRagdollInterface_setSkeleton
@@ -159,11 +159,11 @@ namespace ns_hkbnpSerializedRagdollInterface_setPoseWorldSpace {
 class hkbnpSerializedRagdollInterface
 {
 public:
-    virtual void removeFromWorld() const;
+    virtual void setPoseWorldSpace() const;
 };
 
 // src: PC_PDB_2019 0x141734c90
-void hkbnpSerializedRagdollInterface::removeFromWorld() const
+void hkbnpSerializedRagdollInterface::setPoseWorldSpace() const
 {
 }
 }   // namespace ns_hkbnpSerializedRagdollInterface_setPoseWorldSpace

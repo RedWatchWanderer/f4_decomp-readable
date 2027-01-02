@@ -300,7 +300,7 @@ public:
 	virtual void Start();                                      // slot 7
 	virtual void vf08(); virtual void vf09(); virtual void GetPathDistance(); virtual void CheckFinalPathSegment();
 	virtual void CalculatePathLocation(); virtual void vf13(); virtual void vf14(); virtual void SetAccelerationDecelerationMult(); virtual void GetPathRequest();
-	virtual BSPathingRequest* GetPathingRequest();             // slot 17
+	virtual BSPathingRequest* GetRequest();             // slot 17
 	enum SPEED {};
 };
 
@@ -363,10 +363,10 @@ void CombatBehaviorSearchWander::Enter()
 	iFlags = (iFlags & 0xFFFFFFFFFFFFll) | ((__int64)(unsigned int)fCombatSearchWanderFindPartnerDistance_uValue_str << 48);
 	spPath = CombatPathUtilities::CreateGenericPath(spattacker.pPointer, goalPolicy, CombatFlagsT<__int64>(iFlags));
 	bool bCantOpenDoors = (spattacker.pPointer->pRace->Data_iFlags >> 20) & 1;
-	spPath->GetPathingRequest()->SetActorLockData(!bCantOpenDoors
+	spPath->GetRequest()->SetActorLockData(!bCantOpenDoors
 		? BSTSmartPointer<BSPathingLockData>(new CombatSearchLockData(CombatBehaviorController_pCurrentThread->GetCombatController()->hAttacker))
 		: BSTSmartPointer<BSPathingLockData>());
-	spPath->GetPathingRequest()->usFlags |= 1;
+	spPath->GetRequest()->usFlags |= 1;
 	spPath->Start();
 }
 }   // namespace ns_CombatBehaviorSearchWander_Enter

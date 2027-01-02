@@ -577,11 +577,11 @@ struct CombatPathRequestData {
 };
 
 
-struct CombatPathRequest : CombatPathRequestData, CombatPathingSearchPolicy {
+struct CombatNavmeshSearchT : CombatPathRequestData, CombatPathingSearchPolicy {
 };
 
 // src: reasoned name (returns the "CombatPathingSearchPolicyStandard" base when asked for that type id)
-CombatPathingSearchPolicy* GetSearchPolicy(CombatPathRequest* request, uint32_t typeID)
+CombatPathingSearchPolicy* GetSearchPolicy(CombatNavmeshSearchT* self, uint32_t typeID)
 {
     if (!(CombatPathingSearchPolicyStandard_GetClassType_local_static_guard & 1)) {
         CombatPathingSearchPolicyStandard_GetClassType_local_static_guard |= 1;
@@ -590,7 +590,7 @@ CombatPathingSearchPolicy* GetSearchPolicy(CombatPathRequest* request, uint32_t 
         CombatPathingSearchPolicyStandard_GetClassType_uiclassType = hash;
     }
     CombatPathingSearchPolicy* policy = 0;
-    if (CombatPathingSearchPolicyStandard_GetClassType_uiclassType == typeID) policy = request;
+    if (CombatPathingSearchPolicyStandard_GetClassType_uiclassType == typeID) policy = self;
     return policy;
 }
 }   // namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard
@@ -2557,13 +2557,12 @@ uint8_t BSPathingStream_Trait_BSNavmeshEdgeHandle_Read(uint64_t arStream, uint64
     const uint32_t value4 = outputValue1;
     if (value4 != 0) {
         const uint64_t instanceS = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
-        const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(instanceS)->GetNavmeshInfo(value4);
-        *reinterpret_cast<uint64_t*>(arVal) = callResult2;
+        const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(instanceS)->GetNavmeshInfo(value4);reinterpret_cast<uint64_t&>(reinterpret_cast<BSNavmeshEdgeHandle*>(arVal)->pNavMeshInfo) = callResult2;
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(arVal + 0x8);
         reinterpret_cast<DispatchInterface_5b*>(arStream)->DoRead(arVal + 0x10);
         return 1;
     }
-    *reinterpret_cast<uint64_t*>(arVal) = 0;
+reinterpret_cast<uint64_t&>(reinterpret_cast<BSNavmeshEdgeHandle*>(arVal)->pNavMeshInfo) = 0;
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(arVal + 0x8);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5b*>(arStream)->DoRead(arVal + 0x10);
     return 1;

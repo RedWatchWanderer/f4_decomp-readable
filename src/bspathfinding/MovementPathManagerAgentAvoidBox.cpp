@@ -357,11 +357,11 @@ struct MovementPathManagerAgentAvoidBox {
     char path[0x8];
     bool active;
 
-    void Update(const BSTSmartPointer_BSPathingRequest& ref, void* source) throw();
+    void SetNewPath(const BSTSmartPointer_BSPathingRequest& ref, void* source) throw();
 };
 
 // src: RTTI (MovementPathManagerAgentAvoidBox, virtual function slot 2), reasoned name
-void MovementPathManagerAgentAvoidBox::Update(const BSTSmartPointer_BSPathingRequest& aspRequest, void* aspSolution) throw()
+void MovementPathManagerAgentAvoidBox::SetNewPath(const BSTSmartPointer_BSPathingRequest& aspRequest, void* aspSolution) throw()
 {
     if (bUseActorAvoidBox_uValue_str) {
         BSWriteLocker locker(&lock);

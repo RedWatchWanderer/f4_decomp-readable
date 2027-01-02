@@ -1271,7 +1271,7 @@ struct NiInterpolator
     virtual void pad148();
     virtual void pad150();
     virtual void pad158();
-    virtual bool GetValue(float fTime, uint32_t index, float& fValue);
+    virtual bool Update(float fTime, uint32_t index, float& fValue);
 };
 
 class BSProceduralLightningController
@@ -1293,11 +1293,11 @@ public:
 void BSProceduralLightningController::UpdateGenerationParams(float afScaledTime)
 {
     float finterpolatorVal = 0.0f;
-    if (interp0 && interp0->GetValue(afScaledTime, 0, finterpolatorVal))
+    if (interp0 && interp0->Update(afScaledTime, 0, finterpolatorVal))
         GenParams_usSubdivisions = (uint16_t)(int64_t)finterpolatorVal;
-    if (interp1 && interp1->GetValue(afScaledTime, 0, finterpolatorVal))
+    if (interp1 && interp1->Update(afScaledTime, 0, finterpolatorVal))
         GenParams_usNumBranches = (uint16_t)(int64_t)finterpolatorVal;
-    if (interp2 && interp2->GetValue(afScaledTime, 0, finterpolatorVal))
+    if (interp2 && interp2->Update(afScaledTime, 0, finterpolatorVal))
         GenParams_usNumBranchesVar = (uint16_t)(int64_t)finterpolatorVal;
 }
 }   // namespace ns_BSProceduralLightningController_UpdateGenerationParams
@@ -1386,11 +1386,17 @@ void BSProceduralLightningController::UpdateProcessParams(float afScaledTime)
 
 // @f4 0x141cf6490  bsmain/BSProceduralLightningController.cpp:421
 namespace ns_BSProceduralLightningController_SendGeomEvent {
+struct BSProceduralLightningController
+{
+    char pad0[0xA0];
+    uint64_t spShape; // +0xA0
+};
+
 uint64_t BSTEventSource_BSProceduralGeomEvent_Notify(uint64_t, uint64_t);
 
 void BSProceduralLightningController_SendGeomEvent(uint64_t self)
 {
-    uint64_t geomEvent = *reinterpret_cast<const uint64_t*>(self + 0xa0);
+    uint64_t geomEvent =reinterpret_cast<BSProceduralLightningController*>(self)->spShape;
     BSTEventSource_BSProceduralGeomEvent_Notify((self + 0x48), reinterpret_cast<uintptr_t>(&geomEvent));
 }
 }   // namespace ns_BSProceduralLightningController_SendGeomEvent

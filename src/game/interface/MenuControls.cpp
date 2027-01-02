@@ -323,7 +323,7 @@ void MenuControls_ForcePauseGame(__int64 self)
             ButtonEvent_Init((void*)&pauseEvent, (int)(v1086), (int)(0), (int)(0), (float)0, (float)0);
             pause = UserEvents_QPause();
             BSFixedString_operator_assign((__int64)&pauseEvent + (__int64)40, pause);
-            menuOpenHandler = *(__int64*)((char*)(self) + 80);
+            menuOpenHandler = reinterpret_cast<__int64&>(reinterpret_cast<MenuControls *>(self)->pMenuOpenHandler);
             ((MenuOpenHandler*)(menuOpenHandler))->HandleEvent((__int64)&pauseEvent);
             BSFixedString_dtor((__int64)&pauseEvent + (__int64)40);
             goto LocalL;

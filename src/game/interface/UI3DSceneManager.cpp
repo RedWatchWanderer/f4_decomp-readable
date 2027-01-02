@@ -378,6 +378,7 @@ void NiCamera_SetViewFrustum(uint8_t*, uint8_t*);
 
 void UI3DSceneManager_RestoreCamera(uint8_t* self)
 {
+    UI3DSceneManager* pThis = reinterpret_cast<UI3DSceneManager*>(self);
     uint64_t l28[4];
     float t1;
     float t2;
@@ -426,9 +427,9 @@ void UI3DSceneManager_RestoreCamera(uint8_t* self)
         ((fields::UI3DSceneManager *)self)->kLastCameraTranslate_z = NiPoint3_ZERO_z;
         t10 = DirectX_g_XMIdentityR1;
         t11 = DirectX_g_XMIdentityR2;
-        *(__m128*)(self + 0xd0) = DirectX_g_XMIdentityR0;
-        *(__m128*)(self + 0xe0) = t10;
-        *(__m128*)(self + 0xf0) = t11;
+        reinterpret_cast<__m128&>(pThis->kLastCameraRotate.m_pEntry[0]) = DirectX_g_XMIdentityR0;
+        reinterpret_cast<__m128&>(pThis->kLastCameraRotate.m_pEntry[1]) = t10;
+        reinterpret_cast<__m128&>(pThis->kLastCameraRotate.m_pEntry[2]) = t11;
         t12 = ((uint64_t*)(self + 0x18))[0];
         *(float*)(l28) = 0.0f;
         NiAVObject_Update((uint8_t*)t12, ((uint8_t*)l28));

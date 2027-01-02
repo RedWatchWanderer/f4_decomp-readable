@@ -5844,14 +5844,14 @@ struct TESNPC
 {
 	char pad00[0x2e9];
 	unsigned char ucSoundLevel;
-    void GetSoundLevelValue();
+    int GetSoundLevelValue();
 };
 
-void AiFormulas_GetSoundLevelValue(unsigned int, float);
+int AiFormulas_GetSoundLevelValue(unsigned int, float);
 
-void TESNPC::GetSoundLevelValue()
+int TESNPC::GetSoundLevelValue()
 {
-	AiFormulas_GetSoundLevelValue(ucSoundLevel, 1.0f);
+	return AiFormulas_GetSoundLevelValue(ucSoundLevel, 1.0f);
 }
 }   // namespace ns_TESNPC_GetSoundLevelValue
 
@@ -6055,9 +6055,10 @@ float TESNPC::GetRaceHeight(TESRace* apOverrideRace) {
 namespace ns_TESNPC_SetMorphWeight {
 // src: REASONED copies the observed fields in order.
 void CopyDword0To278And4To27CAnd8To280(uint32_t* dest, const uint32_t* arkWeight) {
-    dest[158] = arkWeight[0];
-    dest[159] = arkWeight[1];
-    dest[160] = arkWeight[2];
+    fields::TESNPC* pThis = reinterpret_cast<fields::TESNPC*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->MorphWeight_x) = arkWeight[0];
+    reinterpret_cast<uint32_t&>(pThis->MorphWeight_y) = arkWeight[1];
+    reinterpret_cast<uint32_t&>(pThis->MorphWeight_z) = arkWeight[2];
 }
 }   // namespace ns_TESNPC_SetMorphWeight
 
@@ -18288,6 +18289,16 @@ void CreatureSounds_dtor(CreatureSounds* self)
 
 // @f4 0x1405cc700  shared/tesforms/character/BGSCharacterTint.h:58
 namespace ns_BGSCharacterTint_Entries_dtor {
+namespace BGSCharacterTint
+{
+struct Entries
+{
+    uint64_t EntriesA_pBuffer; // +0x0
+    char pad8[0x8];
+    unsigned int EntriesA_iSize; // +0x10
+};
+}
+
 uint64_t BGSCharacterTint_Entries_Clear();
 uint64_t BSTArrayBase_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
@@ -18296,10 +18307,10 @@ uint64_t BSTArrayHeapAllocator_Deallocate(uint64_t);
 uint64_t BGSCharacterTint_Entries_dtor(uint64_t self)
 {
     BGSCharacterTint_Entries_Clear();
-    const uint64_t entriesBuffer = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t entriesBuffer =reinterpret_cast<BGSCharacterTint::Entries*>(self)->EntriesA_pBuffer;
     if (entriesBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate(self);
-        *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
+        reinterpret_cast<BGSCharacterTint::Entries*>(self)->EntriesA_iSize = 0;
     }
     BSTArrayBase_dtor(self + 0x10);
     return BSTArrayHeapAllocator_dtor(self);

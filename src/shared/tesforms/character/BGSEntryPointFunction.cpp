@@ -300,7 +300,7 @@ class ActorValueOwner
 {
 public:
     virtual void v0();
-    virtual float GetValue(const ActorValueInfo* akInfo) const;
+    virtual float GetActorValue(const ActorValueInfo* akInfo) const;
 };
 
 class TESObjectREFR
@@ -354,7 +354,7 @@ void BGSEntryPointFunction::AddActorValueMultFunction(TESObjectREFR* apPerkOwner
     ActorValueInfo* pinfo = h->pActorValue;
     if (actor && pinfo)
     {
-        *pvalue += actor->actorValueOwner.GetValue(pinfo) * fmult;
+        *pvalue += actor->actorValueOwner.GetActorValue(pinfo) * fmult;
         h->Run(0, (TargetObj*)apPerkOwner);
     }
 }
@@ -562,7 +562,7 @@ class ActorValueOwner
 {
 public:
     virtual void Slot0();
-    virtual float GetValue(const ActorValueInfo* av) const;
+    virtual float GetActorValue(const ActorValueInfo* av) const;
 };
 
 class TESObjectREFR
@@ -616,7 +616,7 @@ void BGSEntryPointFunction::MultiplyOnePlusActorValueMultFunction(TESObjectREFR*
     const ActorValueInfo* pinfo = holder->pActorValue;
     if (actor && pinfo)
     {
-        float value = actor->avOwner.GetValue(pinfo);
+        float value = actor->avOwner.GetActorValue(pinfo);
         *pvalue = (value * fmult + 1.0f) * *pvalue;
         holder->Run(0, (TargetObj*)apPerkOwner);
     }
@@ -1190,6 +1190,12 @@ bool BGSEntryPointFunctionDataTwoValue_LoadImpl(BGSEntryPointFunctionDataTwoValu
 
 // @f4 0x1405624f0  shared/tesforms/character/BGSEntryPointFunction.cpp:706
 namespace ns_BGSEntryPointFunctionDataAVAndValue_InitItem {
+struct BGSEntryPointFunctionDataAVAndValue
+{
+    char pad0[0x18];
+    uint64_t pActorValue; // +0x18
+};
+
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -1208,7 +1214,7 @@ void BGSEntryPointFunctionDataAVAndValue_InitItem(uint64_t self, uint64_t apOwne
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult341);
             const uint64_t callResult561 = TESForm_GetFormByNumericID(outputValue1);
             const uint64_t callResult881 = RTDynamicCast(callResult561, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(ActorValueInfo_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(self + 0x18) = callResult881;
+            reinterpret_cast<BGSEntryPointFunctionDataAVAndValue*>(self)->pActorValue = callResult881;
         }
     }
 }
@@ -1374,6 +1380,12 @@ uint8_t BGSEntryPointFunctionDataLeveledList_LoadImpl(Object* object, Object* so
 
 // @f4 0x1405626b0  shared/tesforms/character/BGSEntryPointFunction.cpp:819
 namespace ns_BGSEntryPointFunctionDataSpellItem_InitItem {
+struct BGSEntryPointFunctionDataSpellItem
+{
+    char pad0[0x18];
+    uint64_t pSpell; // +0x18
+};
+
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -1392,7 +1404,7 @@ void BGSEntryPointFunctionDataSpellItem_InitItem(uint64_t self, uint64_t apOwner
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult341);
             const uint64_t callResult561 = TESForm_GetFormByNumericID(outputValue1);
             const uint64_t callResult881 = RTDynamicCast(callResult561, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(SpellItem_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(self + 0x18) = callResult881;
+            reinterpret_cast<BGSEntryPointFunctionDataSpellItem*>(self)->pSpell = callResult881;
         }
     }
 }
@@ -2758,14 +2770,14 @@ struct BGSEntryPointFunctionDataText
 {
     uint8_t pad0[0x18];
     void* cText; // +0x18
-    void QText();
+    const char* QText();
 };
 
-void BGSLocalizedString_QString(void*);
+const char* BGSLocalizedString_QString(void*);
 
-void BGSEntryPointFunctionDataText::QText()
+const char* BGSEntryPointFunctionDataText::QText()
 {
-    BGSLocalizedString_QString(&cText);
+    return BGSLocalizedString_QString(&cText);
 }
 }   // namespace ns_BGSEntryPointFunctionDataText_QText
 

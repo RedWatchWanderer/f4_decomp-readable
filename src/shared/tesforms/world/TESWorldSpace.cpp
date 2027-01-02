@@ -1119,11 +1119,19 @@ bool TESWorldSpace::CantTravelFrom() const
 
 // @f4 0x140493180  shared/tesforms/world/TESWorldSpace.cpp:2399
 // src: PDB 1.10.155 name TESWorldSpace::SetCantTravelFrom; description (ours): sets or clears one field bit according to the requested state.
+struct TESWorldSpace
+{
+    char pad0[0x88];
+    unsigned char cFlags; // +0x88
+    char pad89[0x3];
+    unsigned char cWorldFlags; // +0x8C
+};
+
 void TESWorldSpace_SetCantTravelFrom(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[136] |= 0x2;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags |= 0x2;
     } else {
-        fields[136] &= ~0x2;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags &= ~0x2;
     }
 }
 
@@ -1181,9 +1189,9 @@ bool TESWorldSpace::TESWorldSpace_PlayerFollowersCantWarpHere() const
 // src: PDB 1.10.155 name TESWorldSpace::SetPlayerFollowersCantWarpHere; description (ours): sets or clears one field bit according to the requested state.
 void TESWorldSpace_SetPlayerFollowersCantWarpHere(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[140] |= 0x1;
+        reinterpret_cast<TESWorldSpace*>(fields)->cWorldFlags |= 0x1;
     } else {
-        fields[140] &= ~0x1;
+        reinterpret_cast<TESWorldSpace*>(fields)->cWorldFlags &= ~0x1;
     }
 }
 
@@ -1347,9 +1355,9 @@ bool TESWorldSpace::GetNoLODWater() const
 // src: PDB 1.10.155 name TESWorldSpace::SetNoLODWater; description (ours): sets or clears one field bit according to the requested state.
 void TESWorldSpace_SetNoLODWater(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[136] |= 0x8;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags |= 0x8;
     } else {
-        fields[136] &= ~0x8;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags &= ~0x8;
     }
 }
 
@@ -1374,9 +1382,9 @@ uint32_t TESWorldSpace::TESWorldSpace_GetNoLand() const
 // src: PDB 1.10.155 name TESWorldSpace::SetNoLand; description (ours): sets or clears one field bit according to the requested state.
 void TESWorldSpace_SetNoLand(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[136] |= 0x10;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags |= 0x10;
     } else {
-        fields[136] &= ~0x10;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags &= ~0x10;
     }
 }
 
@@ -1401,9 +1409,9 @@ uint32_t TESWorldSpace::TESWorldSpace_GetNoSky() const
 // src: PDB 1.10.155 name TESWorldSpace::SetNoSky; description (ours): sets or clears one field bit according to the requested state.
 void TESWorldSpace_SetNoSky(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[136] |= 0x20;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags |= 0x20;
     } else {
-        fields[136] &= ~0x20;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags &= ~0x20;
     }
 }
 
@@ -1417,9 +1425,9 @@ uint32_t TESWorldSpace_GetNoGrass(const layout::TESWorldSpace* fields) {
 // src: PDB 1.10.155 name TESWorldSpace::SetNoGrass; description (ours): sets or clears one field bit according to the requested state.
 void TESWorldSpace_SetNoGrass(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[136] |= 0x80;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags |= 0x80;
     } else {
-        fields[136] &= ~0x80;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags &= ~0x80;
     }
 }
 
@@ -5254,10 +5262,10 @@ struct TESWorldSpace {
 
     // Locks the perch table spinlock and iterates occupied perch entries with the perch visitor functor.
     // src: PC_PDB_2019 0x140499130
-    void ForEachPerch(void* functor);
+    void ForEachDragonLandZone(void* functor);
 };
 
-void TESWorldSpace::ForEachPerch(void* aFunc) {
+void TESWorldSpace::ForEachDragonLandZone(void* aFunc) {
     AutoSpinLock guard(&TESWorldSpace_PersistentDataLock);
     void* functor = aFunc;
     PerchIter it(FixedPersistentRefMap_pTable, FixedPersistentRefMap_uiSize);
@@ -7301,22 +7309,22 @@ void* DFALL_NiTMapItem_TESFile_TESWorldSpace_OFFSET_DATA_Allocate()
 
 // @f4 0x14049c690  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_Clear {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
+void BSTArray::BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }

@@ -528,7 +528,7 @@ protected:
 
 private:
     RefAttachTechniqueInput HitEffectArtData;
-    BGSLoadGameSubBuffer LoadedDataSubBuffer;
+    BGSLoadGameSubBuffer HitEffectArtData_TechniqueSuffix;
     BGSArtObject* pArtObject;
     NiPointer<BGSArtObjectCloneTask> spCloneTask;
     NiPointer<NiAVObject> spArtObject3D;

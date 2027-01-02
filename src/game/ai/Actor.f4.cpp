@@ -14415,7 +14415,7 @@ public:
     void SetEvalTimer(float afTime);
     void ClearScriptHeadTrackTarget(Actor* apActor);
     COMMAND_TYPE QCommandType();
-    void SetPCapLineFired(bool abFired);
+    void SetDoingCommand(bool abFired);
     bool FindSpecialIdletoPlay(Actor& arActor, DEFAULT_OBJECT aeIdle, TESBoundObject* apObject, TESObjectREFR* apTarget);
     TESPackage* GetCommandPackage() const;
     void SetCommandPackage(TESPackage* apPackage);
@@ -14904,7 +14904,7 @@ void Actor::DoCommand(TESObjectREFR* apRef)
     REFR_LOCK* pLock = apRef->GetLock();
     TESBoundObject* pnewDogMouthItem = 0;
     DropDogItems();
-    pCurrentProcess->SetPCapLineFired(false);
+    pCurrentProcess->SetDoingCommand(false);
     TESBoundObject* pBase = apRef->pObjectReference;
     switch (pBase->cFormType) {
     case NPC__ID:
@@ -15022,7 +15022,7 @@ void Actor::DoCommand(TESObjectREFR* apRef)
                 SetAlerted(false);
                 pCurrentProcess->ProcessGreet(this, (DIALOGUE_TYPE)DT_FAVORS, (DIALOGUE_SUBTYPE)0x14, pPlayer, 0, false, false, true, false);
                 pCurrentProcess->SetCommandPackage(0);
-                pCurrentProcess->SetPCapLineFired(false);
+                pCurrentProcess->SetDoingCommand(false);
                 ClearPath();
             }
         }
@@ -17140,7 +17140,7 @@ public:
     bool GetPickNewIdle() const;
     unsigned short GetTryTalkAmount();
     void SetTryTalkTimer(float afTimer);
-    void SetPlayingPCap(bool abPlaying);
+    void SetPCapLineFired(bool abPlaying);
     void AIProcess_SetPlayingPCap(bool abValue);
     void SetPCapLineFailed(bool abValue);
 };
@@ -17254,7 +17254,7 @@ bool Actor::PlayTalkIdle(TESIdleForm* apResponseSpeakerIdle, const char* arSound
         } else {
             pCurrentProcess->SetupSpecialIdle(*this, DO_ACTION_IDLE_TALKING, apResponseSpeakerIdle, true, ptarget);
             if (!IsTalkingToPlayer())
-                pCurrentProcess->SetPlayingPCap(false);
+                pCurrentProcess->SetPCapLineFired(false);
         }
     }
     pCurrentProcess->AIProcess_SetPlayingPCap(bResult);
@@ -30033,7 +30033,7 @@ unsigned int* CopyExtraData7BValue(void* list, unsigned int* handle);
 
 namespace InteractionUtils {
 BGSKeyword* GetVehicleLinkedRefKeyword();
-const BGSKeyword* GetPassengerSeatKeyword();
+const BGSKeyword* GetPassengerMountKeyword();
 }
 
 extern "C" Actor* TESObjectREFR_pPlayerRefr;
@@ -30092,11 +30092,11 @@ bool Actor::InitiateMountPackage(Actor* requestedMount)
                         BSTSmartPointer<RefrInteraction> spinteraction;
                         CreateAndAssignInteraction(*pmount, spinteraction);
                         Mount(pmount, true);
-                        if (pmount->keywordForm.HasKeyword(InteractionUtils::GetPassengerSeatKeyword(), nullptr))
+                        if (pmount->keywordForm.HasKeyword(InteractionUtils::GetPassengerMountKeyword(), nullptr))
                             initiated = true;
                     } else if (pCurrentProcess->CalculateMountPosition(*this, *pmount, 0.0f, 0.0f, 0.0f)) {
                         if (this == TESObjectREFR_pPlayerRefr) {
-                            if (pmount->keywordForm.HasKeyword(InteractionUtils::GetPassengerSeatKeyword(), nullptr))
+                            if (pmount->keywordForm.HasKeyword(InteractionUtils::GetPassengerMountKeyword(), nullptr))
                                 BSTSingletonSDMBase_pinstanceS_PlayerCamera->StartFurnitureMode(pmount);
                             pPlayer->GetCurrentActorMover()->IsPathingComplete();
                             pPlayer->SetAIControlledToPosition(true);
@@ -41689,13 +41689,13 @@ struct PathingStreamScrapMaps
     BSTArray<BSTTuple<IMovementPlayIdleResult*, BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount> >, BSScrapArrayAllocator> idleResults;   // 0x40
 };
 
-struct PathingStreamLoadGameScrapMaps : PathingStreamScrapMaps
+struct PathingStreamSaveGameScrapMaps : PathingStreamScrapMaps
 {
-    ~PathingStreamLoadGameScrapMaps();
+    ~PathingStreamSaveGameScrapMaps();
 };
 
 // src: PC_PDB_2019 0x140de4ce0
-PathingStreamLoadGameScrapMaps::~PathingStreamLoadGameScrapMaps()
+PathingStreamSaveGameScrapMaps::~PathingStreamSaveGameScrapMaps()
 {
     PathingStreamScrapMaps_pInstance = 0;
 }

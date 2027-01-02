@@ -126,6 +126,12 @@ hclBuffer* hclSimClothInstance_createCurrentPositionsPlug(hclSimClothInstance* s
 }   // namespace ns_hclSimClothInstance_createCurrentPositionsPlug
 
 // @f4 0x141dda970  Havok/cloth/cloth/simcloth/hclSimClothInstance.cpp:200
+struct hclSimClothInstance
+{
+    char pad0[0x28];
+    void* m_particlePositionsPrevious_m_data; // +0x28
+};
+
 char* hclSimClothInstance_createCurrentPositionsPlug(void* object);
 
 // Creates the object's entry with hclSimClothInstance_createCurrentPositionsPlug and initialises it: the owner pointer (from +0x28) and cleared state;
@@ -133,7 +139,7 @@ char* hclSimClothInstance_createCurrentPositionsPlug(void* object);
 char* hclSimClothInstance_createPreviousPositionsPlug(char* object)
 {
     char* entry = hclSimClothInstance_createCurrentPositionsPlug(object);
-    *reinterpret_cast<void**>(entry + 0x10) = *reinterpret_cast<void**>(object + 0x28);
+    *reinterpret_cast<void**>(entry + 0x10) = reinterpret_cast<hclSimClothInstance*>(object)->m_particlePositionsPrevious_m_data;
     *reinterpret_cast<void**>(entry + 0x38) = 0;
     *reinterpret_cast<uint32_t*>(entry + 0x40) = 0;
     entry[0x44] = 0;

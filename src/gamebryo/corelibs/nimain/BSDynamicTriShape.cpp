@@ -233,7 +233,7 @@ struct Stream {
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
+    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -258,7 +258,7 @@ void Record::BSDynamicTriShape_SaveBinary(File* file)
 {
     BSTriShape_SaveBinary(this, file);
     Stream* s = file->m_pkOstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(&uiDynamicDataSize, 4);
+    s->m_uiAbsoluteCurrentPos += s->DoWrite(&uiDynamicDataSize, 4);
 }
 
 // @f4 0x141bc3190  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:343

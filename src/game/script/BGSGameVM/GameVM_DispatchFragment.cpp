@@ -4,6 +4,7 @@
 #include "NewOverloads.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "BSIntrusiveRefCounted.h"
 
 class BSFixedString
 {
@@ -36,19 +37,13 @@ template <class T> class BSScrapArray;
 template <class T> class BSTThreadScrapFunction;
 
 template <class T0, template <class> class T1> class BSTSmartPointer;
-// A reference count kept inside the object.
-class BSIntrusiveRefCounted
-{
-public:
-    volatile long uiRefCount;
-};
 
 template <class T> struct BSTSmartPointerIntrusiveRefCount
 {
-    static void Acquire(T* apPtr) { _InterlockedIncrement(&apPtr->uiRefCount); }
+    static void Acquire(T* apPtr) { _InterlockedIncrement((long*)&apPtr->uiRefCount); }
     static void Release(T* apPtr)
     {
-        if (_InterlockedDecrement(&apPtr->uiRefCount) == 0)
+        if (_InterlockedDecrement((long*)&apPtr->uiRefCount) == 0)
             delete apPtr;
     }
 };

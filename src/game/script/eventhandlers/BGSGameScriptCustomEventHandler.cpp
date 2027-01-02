@@ -123,6 +123,15 @@ CustomEventHandler::CustomEventHandler() {
 
 // @f4 0x141312a60  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:485
 namespace ns_GameScript_CustomEventHandler_dtor {
+namespace GameScript
+{
+struct CustomEventHandler
+{
+    char pad0[0x10];
+    char* pVM; // +0x10
+};
+}
+
 void BSTScatterTableBase_dtor_CustomEventRelay(char*);
 extern char GameScript_CustomEventHandler_vftable[];
 extern char* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
@@ -132,7 +141,7 @@ void GameScript_CustomEventHandler_dtor(char* self)
 {
     *reinterpret_cast<char**>(((self + 0x28) - 0x28)) = GameScript_CustomEventHandler_vftable;
     BSTScatterTableBase_dtor_CustomEventRelay((self + 0x28));
-    char* oldVm = *reinterpret_cast<char**>((self + 0x10));
+    char* oldVm =reinterpret_cast<GameScript::CustomEventHandler*>(self)->pVM;
     if (oldVm != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldVm + 0x8)));
         if (interlockedDecrement == 0) {
@@ -3787,8 +3796,8 @@ struct TableEntry {
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint64_t EntryPages_Root_pVoidPrev;
     uint64_t EntryPages_Root_pVoidNext;
     TableEntry* entries;
@@ -3831,8 +3840,8 @@ void BSTScatterTableBase_KillTable_CustomEventTargets(EntryTable* table, EntryCa
     } else {
         table->count = 0;
     }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
+    table->uiFree = table->count;
+    table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_CustomEventTargets
 

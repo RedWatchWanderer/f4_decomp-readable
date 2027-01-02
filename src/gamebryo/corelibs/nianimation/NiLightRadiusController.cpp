@@ -86,11 +86,11 @@ void NiLightRadiusController_SaveBinary(void)
 }
 
 // @f4 0x141c3ce90  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:107
-void NiFloatInterpController_IsEqual();
+bool NiFloatInterpController_IsEqual();
 
-void NiLightRadiusController_IsEqual(void)
+bool NiLightRadiusController_IsEqual(void)
 {
-    NiFloatInterpController_IsEqual();
+    return NiFloatInterpController_IsEqual();
 }
 
 // @f4 0x141c3cea0  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:15
@@ -142,19 +142,19 @@ void* Create_NiLightRadiusController()
 
 // @f4 0x141c3cf50  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:19
 namespace ns_NiLightRadiusController_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiLightRadiusController.  src: RTTI
 extern const void* const NiLightRadiusController_vftable[];
 
-struct CombatInventoryItem {
+struct NiLightRadiusController {
     const void* const* vftable;
 
-    CombatInventoryItem* NiLightRadiusController_ctor();
+    NiLightRadiusController* NiLightRadiusController_ctor();
 };
 // Base class constructor.
-void NiFloatInterpController_ctor(CombatInventoryItem* item);
+void NiFloatInterpController_ctor(NiLightRadiusController* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiLightRadiusController_ctor()
+// src: RTTI - NiLightRadiusController constructor.
+NiLightRadiusController* NiLightRadiusController::NiLightRadiusController_ctor()
 {
     NiFloatInterpController_ctor(this);
     vftable = NiLightRadiusController_vftable;

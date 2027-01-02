@@ -51,7 +51,7 @@ BGSSaveLoadFile* BGSSaveLoadFile_ctor(BGSSaveLoadFile* holder, Source* apFileNam
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSSaveLoadFile_dtor(char* self)
 {
-    char* file = *reinterpret_cast<char**>((self + 0x108));
+    char* file =reinterpret_cast<char*&>(reinterpret_cast<BGSSaveLoadFile*>(self)->pFile);
     if (file != 0) {
         delete reinterpret_cast<NiFile*>(file);
     }
@@ -132,7 +132,7 @@ bool BGSSaveLoadFile_Open(char* self)
     if (value2 != 0) {
         return true;
     }
-    char* file = *reinterpret_cast<char**>((self + 0x108));
+    char* file =reinterpret_cast<char*&>(reinterpret_cast<BGSSaveLoadFile*>(self)->pFile);
     return (*reinterpret_cast<bool (***)(char*, uint32_t, uint32_t)>(file))[9](file, 0, 0);
 }
 }   // namespace ns_BGSSaveLoadFile_Open
@@ -274,7 +274,7 @@ void BGSSaveLoadFile::SeekCurrent(int aiPosition)
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* BGSSaveLoadFile_GetFileName(char* self)
 {
-    char* file = *reinterpret_cast<char**>((self + 0x108));
+    char* file =reinterpret_cast<char*&>(reinterpret_cast<BGSSaveLoadFile*>(self)->pFile);
     if (file != 0) {
         return (file + 0x6C);
     }
@@ -350,6 +350,7 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 uint64_t BGSSaveLoadFileEntry_ctor(uint8_t* self, uint8_t* apFileName, uint32_t aiDeviceID)
 {
+    fields::BGSSaveLoadFileEntry* pThis = reinterpret_cast<fields::BGSSaveLoadFileEntry*>(self);
     *(uint32_t*)((self + 0x34) + 4) = 0xffffffff; ((fields::BGSSaveLoadFileEntry *)self)->uiSaveGameNumber = 0xffffffff;
     *(uint32_t *)&((fields::BGSSaveLoadFileEntry *)self)->iDeviceID = aiDeviceID;
     *(uint64_t *)&((fields::BGSSaveLoadFileEntry *)self)->pPlayerName = (uint64_t)0;
@@ -370,7 +371,7 @@ uint64_t BGSSaveLoadFileEntry_ctor(uint8_t* self, uint8_t* apFileName, uint32_t 
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
     uint8_t* allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (ilength + (uint64_t)1), 0, false);
-    *(uint64_t*)(self) = (uint64_t)allocate;
+    reinterpret_cast<uint64_t&>(pThis->pFileName) = (uint64_t)allocate;
     strcpy_s((char*)allocate, (ilength + (uint64_t)1), (const char*)apFileName);
     return (uint64_t)self;
 }
@@ -789,42 +790,42 @@ extern "C" uint32_t BGSSaveLoadFileEntry_GetScreenShotsSize(void* self)
 // @f4 0x140cdad10  game/savegame/BGSSaveLoadFile.cpp:298
 namespace ns_BGSSaveLoadFileEntry_IsExitsave {
 class BGSSaveLoadFileEntry;
-void BGSSaveLoadManager_IsSaveFileNameExitsave(void*);
+bool BGSSaveLoadManager_IsSaveFileNameExitsave(void*);
 
-void BGSSaveLoadFileEntry_IsExitsave(BGSSaveLoadFileEntry* apArg1)
+bool BGSSaveLoadFileEntry_IsExitsave(BGSSaveLoadFileEntry* apArg1)
 {
-    BGSSaveLoadManager_IsSaveFileNameExitsave(*(void**)apArg1);
+    return BGSSaveLoadManager_IsSaveFileNameExitsave(*(void**)apArg1);
 }
 }   // namespace ns_BGSSaveLoadFileEntry_IsExitsave
 
 // @f4 0x140cdad20  game/savegame/BGSSaveLoadFile.cpp:303
 namespace ns_BGSSaveLoadFileEntry_IsQuicksave {
 class BGSSaveLoadFileEntry;
-void BGSSaveLoadManager_IsSaveFileNameQuicksave(void*);
+bool BGSSaveLoadManager_IsSaveFileNameQuicksave(void*);
 
-void BGSSaveLoadFileEntry_IsQuicksave(BGSSaveLoadFileEntry* apArg1)
+bool BGSSaveLoadFileEntry_IsQuicksave(BGSSaveLoadFileEntry* apArg1)
 {
-    BGSSaveLoadManager_IsSaveFileNameQuicksave(*(void**)apArg1);
+    return BGSSaveLoadManager_IsSaveFileNameQuicksave(*(void**)apArg1);
 }
 }   // namespace ns_BGSSaveLoadFileEntry_IsQuicksave
 
 // @f4 0x140cdad30  game/savegame/BGSSaveLoadFile.cpp:308
 namespace ns_BGSSaveLoadFileEntry_IsAutosave {
 class BGSSaveLoadFileEntry;
-void BGSSaveLoadManager_IsSaveFileNameAutosave(void*);
+bool BGSSaveLoadManager_IsSaveFileNameAutosave(void*);
 
-void BGSSaveLoadFileEntry_IsAutosave(BGSSaveLoadFileEntry* apArg1)
+bool BGSSaveLoadFileEntry_IsAutosave(BGSSaveLoadFileEntry* apArg1)
 {
-    BGSSaveLoadManager_IsSaveFileNameAutosave(*(void**)apArg1);
+    return BGSSaveLoadManager_IsSaveFileNameAutosave(*(void**)apArg1);
 }
 }   // namespace ns_BGSSaveLoadFileEntry_IsAutosave
 
 // @f4 0x140cdad40  game/savegame/BGSSaveLoadFile.cpp:313
-void BGSSaveLoadManager_IsSaveFileNameModded(void*);
+bool BGSSaveLoadManager_IsSaveFileNameModded(void*);
 
-void BGSSaveLoadFileEntry_IsModded(void* apArg1)
+bool BGSSaveLoadFileEntry_IsModded(void* apArg1)
 {
-    BGSSaveLoadManager_IsSaveFileNameModded(*(void**)apArg1);
+    return BGSSaveLoadManager_IsSaveFileNameModded(*(void**)apArg1);
 }
 
 // @f4 0x140cdad50  game/savegame/BGSSaveLoadFile.cpp:318

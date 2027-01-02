@@ -570,11 +570,11 @@ void BSGeometrySegmentData::SaveBinary(NiStream& kStream) {
 }   // namespace ns_BSGeometrySegmentData_SaveBinary
 
 // @f4 0x141b9c3d0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:686
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSGeometrySegmentData_IsEqual(void)
+bool BSGeometrySegmentData_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 
 // @f4 0x141b9c4b0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:55

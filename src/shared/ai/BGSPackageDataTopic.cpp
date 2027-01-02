@@ -162,14 +162,14 @@ struct BGSPackageDataTopic
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
-    void GetTopicInfo();
+    TESTopicInfo* GetTopicInfo();
 };
 
-void BGSTopicSubtypeUnion_GetTopicInfo(void*);
+TESTopicInfo* BGSTopicSubtypeUnion_GetTopicInfo(void*);
 
-void BGSPackageDataTopic::GetTopicInfo()
+TESTopicInfo* BGSPackageDataTopic::GetTopicInfo()
 {
-    BGSTopicSubtypeUnion_GetTopicInfo(&m10);
+    return BGSTopicSubtypeUnion_GetTopicInfo(&m10);
 }
 }   // namespace ns_BGSPackageDataTopic_GetTopicInfo
 

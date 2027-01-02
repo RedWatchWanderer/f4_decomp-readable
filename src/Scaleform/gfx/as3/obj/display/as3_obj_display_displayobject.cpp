@@ -12948,7 +12948,7 @@ struct Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_long_long
 
 struct Scaleform_GFx_AS3_DefArgs2_long_long
 {
-    int m0; // +0x0
+    int _0; // +0x0
     long _1; // +0x4
 };
 
@@ -12986,7 +12986,7 @@ Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_long_long* Scaleform_GFx_AS
     apArg1->r = result;
     apArg1->Vm = vm;
     Object3* sub = (Object3*)&apArg1->m10;
-    sub->m0 = da->m0;
+    sub->m0 = da->_0;
     if (apArg4 != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(argv, &tmp, sub);
@@ -13183,7 +13183,7 @@ struct Scaleform_GFx_AS3_UnboxArgV2
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* _0; // +0x0
     void* _1; // +0x8
 };
 
@@ -13221,7 +13221,7 @@ Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Val
     apArg1->r = result;
     apArg1->Vm = vm;
     Object3* sub = (Object3*)&apArg1->m10;
-    sub->m0 = da->m0;
+    sub->m0 = da->_0;
     if (apArg4 != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &tmp, sub);
@@ -14086,9 +14086,9 @@ struct Object6;
 
 struct Object
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    int m10; // +0x10
+    void* Vm; // +0x0
+    void* Result; // +0x8
+    int r; // +0x10
     uint8_t pad14[0x4];
     unsigned char m18; // +0x18
     uint8_t pad19[0x7];
@@ -14097,7 +14097,7 @@ struct Object
 
 struct Object2
 {
-    int m0; // +0x0
+    int _0; // +0x0
     long _1; // +0x4
 };
 
@@ -14132,11 +14132,11 @@ void Scaleform_GFx_AS3_Value_Convert2Int32(void*, void*, void*);
 Object* Scaleform_GFx_AS3_UnboxArgV2_unsigned_long_long_long_ctor(Object* vm, VM* a_result, void* result, int argv, Object6* da, Object2* apArg6)
 {
     StackObj58 tmp;
-    vm->m8 = result;
-    vm->m0 = a_result;
-    vm->m10 = 0;
+    vm->Result = result;
+    vm->Vm = a_result;
+    vm->r = 0;
     Object3* sub = (Object3*)&vm->m18;
-    sub->m0 = apArg6->m0;
+    sub->m0 = apArg6->_0;
     if (argv != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(da, &tmp, sub);
@@ -14402,7 +14402,7 @@ struct Scaleform_GFx_AS3_UnboxArgV2
 
 struct Scaleform_GFx_AS3_DefArgs2_unsigned_long_unsigned_long
 {
-    int m0; // +0x0
+    int _0; // +0x0
     unsigned long _1; // +0x4
 };
 
@@ -14441,7 +14441,7 @@ Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Rectangle_ulong(
     apArg1->Vm = vm;
     apArg1->r = 0;
     Object3* sub = (Object3*)&apArg1->m18;
-    sub->m0 = da->m0;
+    sub->m0 = da->_0;
     if (apArg4 != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2UInt32(argv, &tmp, sub);
@@ -14649,7 +14649,7 @@ struct Scaleform_GFx_AS3_UnboxArgV2_bool_double_double
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* _0; // +0x0
     void* _1; // +0x8
 };
 
@@ -14688,7 +14688,7 @@ Scaleform_GFx_AS3_UnboxArgV2_bool_double_double* Scaleform_GFx_AS3_UnboxArgV2_bo
     apArg1->Vm = vm;
     apArg1->r = 0;
     Object3* sub = (Object3*)&apArg1->m18;
-    sub->m0 = da->m0;
+    sub->m0 = da->_0;
     if (apArg4 != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &tmp, sub);
@@ -15774,7 +15774,7 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_Point_ulong {
 struct Scaleform_GFx_AS3_UnboxArgV3
 {
     uint8_t unk00[0x28];
-    void* unk28;
+    void* a2;
 };
 
 void Scaleform_GFx_AS3_UnboxArgV2_ctor_bool_Point(Scaleform_GFx_AS3_UnboxArgV3* self, void* arg1, void* arg2, uint32_t mode, void* arg4, void* arg5);
@@ -15789,7 +15789,7 @@ Scaleform_GFx_AS3_UnboxArgV3* Scaleform_GFx_AS3_UnboxArgV3_ctor_Point_ulong(Scal
     else
         result = (uint8_t*)da + 0x10;
 
-    self->unk28 = result;
+    self->a2 = result;
     return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_Point_ulong

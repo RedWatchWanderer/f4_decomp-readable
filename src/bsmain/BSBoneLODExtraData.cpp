@@ -219,11 +219,11 @@ extern "C" void __fastcall BSBoneLODExtraData_SaveBinary(BSBoneLODExtraData *sel
 }   // namespace ns_BSBoneLODExtraData_SaveBinary
 
 // @f4 0x141cf8f80  bsmain/BSBoneLODExtraData.cpp:156
-void NiExtraData_IsEqual();
+bool NiExtraData_IsEqual();
 
-void BSBoneLODExtraData_IsEqual(void)
+bool BSBoneLODExtraData_IsEqual(void)
 {
-    NiExtraData_IsEqual();
+    return NiExtraData_IsEqual();
 }
 
 // @f4 0x141cf9070  bsmain/BSBoneLODExtraData.cpp:31

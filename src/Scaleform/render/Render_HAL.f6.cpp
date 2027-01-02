@@ -100,7 +100,7 @@ public:
     virtual void unk10() = 0;
     virtual void unk18() = 0;
     virtual void unk20() = 0;
-    virtual Viewport GetViewport(const Viewport& vp) const = 0;
+    virtual Viewport SetOrientation(const Viewport& vp) const = 0;
 };
 
 enum EventType
@@ -261,7 +261,7 @@ void HAL::beginDisplay(BeginDisplayData* data)
         unk290();
 
         const Viewport& vp = data->VP;
-    VP = Matrices->GetViewport(vp);
+    VP = Matrices->SetOrientation(vp);
         if (VP.GetClippedRect(&ViewRect, false))
             HALState |= 0x20;
         else

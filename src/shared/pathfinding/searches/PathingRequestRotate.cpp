@@ -400,11 +400,17 @@ void BSTDerivedCreator_PathingRequestRotate_BSPathingRequest_Destroy(void*, BSPa
 
 // @f4 0x1407985b0  bspathfinding/BSPathingActorAttributes.h:186
 // src: PDB 1.10.155 name BSPathingActorAttributes::SetSkipRepathRestrictions; description (ours): sets or clears one field bit according to the requested state.
+struct BSPathingActorAttributes
+{
+    char pad0[0x18];
+    unsigned int uiData; // +0x18
+};
+
 void BSPathingActorAttributes_SetSkipRepathRestrictions(uint32_t* fields, bool abSkip) {
     if (abSkip) {
-        fields[6] |= 0x200;
+        reinterpret_cast<BSPathingActorAttributes*>(fields)->uiData |= 0x200;
     } else {
-        fields[6] &= ~0x200;
+        reinterpret_cast<BSPathingActorAttributes*>(fields)->uiData &= ~0x200;
     }
 }
 

@@ -838,8 +838,8 @@ namespace BSGraphics
         SRTM_CLEAR,
         SRTM_CLEAR_DEPTH,
         SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
         SRTM_NO_CLEAR,
+        SRTM_RESTORE = SRTM_NO_CLEAR,
         SRTM_FORCE_COPY_RESTORE,
         SRTM_INIT
     };
@@ -1138,8 +1138,8 @@ namespace BSGraphics
         SRTM_CLEAR,
         SRTM_CLEAR_DEPTH,
         SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
         SRTM_NO_CLEAR,
+        SRTM_RESTORE = SRTM_NO_CLEAR,
         SRTM_FORCE_COPY_RESTORE,
         SRTM_INIT
     };
@@ -1571,8 +1571,8 @@ namespace BSGraphics
         SRTM_CLEAR,
         SRTM_CLEAR_DEPTH,
         SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
         SRTM_NO_CLEAR,
+        SRTM_RESTORE = SRTM_NO_CLEAR,
         SRTM_FORCE_COPY_RESTORE,
         SRTM_INIT
     };
@@ -1878,8 +1878,8 @@ namespace BSGraphics
         SRTM_CLEAR,
         SRTM_CLEAR_DEPTH,
         SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
         SRTM_NO_CLEAR,
+        SRTM_RESTORE = SRTM_NO_CLEAR,
         SRTM_FORCE_COPY_RESTORE,
         SRTM_INIT
     };
@@ -2271,8 +2271,8 @@ namespace BSGraphics
         SRTM_CLEAR,
         SRTM_CLEAR_DEPTH,
         SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
         SRTM_NO_CLEAR,
+        SRTM_RESTORE = SRTM_NO_CLEAR,
         SRTM_FORCE_COPY_RESTORE,
         SRTM_INIT
     };
@@ -2656,8 +2656,8 @@ namespace BSGraphics
         SRTM_CLEAR,
         SRTM_CLEAR_DEPTH,
         SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
         SRTM_NO_CLEAR,
+        SRTM_RESTORE = SRTM_NO_CLEAR,
         SRTM_FORCE_COPY_RESTORE,
         SRTM_INIT
     };
@@ -3094,8 +3094,8 @@ namespace BSGraphics
         SRTM_CLEAR,
         SRTM_CLEAR_DEPTH,
         SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
         SRTM_NO_CLEAR,
+        SRTM_RESTORE = SRTM_NO_CLEAR,
         SRTM_FORCE_COPY_RESTORE,
         SRTM_INIT
     };
@@ -3490,8 +3490,8 @@ namespace BSGraphics
         SRTM_CLEAR,
         SRTM_CLEAR_DEPTH,
         SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
         SRTM_NO_CLEAR,
+        SRTM_RESTORE = SRTM_NO_CLEAR,
         SRTM_FORCE_COPY_RESTORE,
         SRTM_INIT
     };
@@ -4098,8 +4098,8 @@ namespace BSGraphics
         SRTM_CLEAR,
         SRTM_CLEAR_DEPTH,
         SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
         SRTM_NO_CLEAR,
+        SRTM_RESTORE = SRTM_NO_CLEAR,
         SRTM_FORCE_COPY_RESTORE,
         SRTM_INIT
     };
@@ -4513,8 +4513,8 @@ namespace BSGraphics
         SRTM_CLEAR,
         SRTM_CLEAR_DEPTH,
         SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
         SRTM_NO_CLEAR,
+        SRTM_RESTORE = SRTM_NO_CLEAR,
         SRTM_FORCE_COPY_RESTORE,
         SRTM_INIT
     };
@@ -6913,8 +6913,8 @@ namespace BSGraphics
         SRTM_CLEAR,
         SRTM_CLEAR_DEPTH,
         SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
         SRTM_NO_CLEAR,
+        SRTM_RESTORE = SRTM_NO_CLEAR,
         SRTM_FORCE_COPY_RESTORE,
         SRTM_INIT
     };
@@ -7367,8 +7367,8 @@ namespace BSGraphics
         SRTM_CLEAR,
         SRTM_CLEAR_DEPTH,
         SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
         SRTM_NO_CLEAR,
+        SRTM_RESTORE = SRTM_NO_CLEAR,
         SRTM_FORCE_COPY_RESTORE,
         SRTM_INIT
     };
@@ -12546,8 +12546,8 @@ namespace BSGraphics
         SRTM_CLEAR,
         SRTM_CLEAR_DEPTH,
         SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
         SRTM_NO_CLEAR,
+        SRTM_RESTORE = SRTM_NO_CLEAR,
         SRTM_FORCE_COPY_RESTORE,
         SRTM_INIT
     };
@@ -12862,8 +12862,8 @@ namespace BSGraphics
         SRTM_CLEAR,
         SRTM_CLEAR_DEPTH,
         SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
         SRTM_NO_CLEAR,
+        SRTM_RESTORE = SRTM_NO_CLEAR,
         SRTM_FORCE_COPY_RESTORE,
         SRTM_INIT
     };
@@ -15432,8 +15432,8 @@ namespace BSGraphics
         SRTM_CLEAR,
         SRTM_CLEAR_DEPTH,
         SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
         SRTM_NO_CLEAR,
+        SRTM_RESTORE = SRTM_NO_CLEAR,
         SRTM_FORCE_COPY_RESTORE,
         SRTM_INIT
     };
@@ -15801,8 +15801,8 @@ namespace BSGraphics
         SRTM_CLEAR,
         SRTM_CLEAR_DEPTH,
         SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
         SRTM_NO_CLEAR,
+        SRTM_RESTORE = SRTM_NO_CLEAR,
         SRTM_FORCE_COPY_RESTORE,
         SRTM_INIT
     };
@@ -16236,8 +16236,8 @@ namespace BSGraphics
         SRTM_CLEAR,
         SRTM_CLEAR_DEPTH,
         SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
         SRTM_NO_CLEAR,
+        SRTM_RESTORE = SRTM_NO_CLEAR,
         SRTM_FORCE_COPY_RESTORE,
         SRTM_INIT
     };

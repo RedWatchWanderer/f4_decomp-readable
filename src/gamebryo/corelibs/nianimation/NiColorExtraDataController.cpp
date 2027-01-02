@@ -94,11 +94,11 @@ void NiColorExtraDataController_SaveBinary(void)
 }
 
 // @f4 0x141c39e90  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:146
-void NiExtraDataController_IsEqual();
+bool NiExtraDataController_IsEqual();
 
-void NiColorExtraDataController_IsEqual(void)
+bool NiColorExtraDataController_IsEqual(void)
 {
-    NiExtraDataController_IsEqual();
+    return NiExtraDataController_IsEqual();
 }
 
 // @f4 0x141c39ea0  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:122
@@ -370,19 +370,19 @@ ColorInterpolator* NiColorExtraDataController_CreateBlendInterpolator(NiColorExt
 
 // @f4 0x141c3a190  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:34
 namespace ns_NiColorExtraDataController_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiColorExtraDataController.  src: RTTI
 extern const void* const NiColorExtraDataController_vftable[];
 
-struct CombatInventoryItem {
+struct NiColorExtraDataController {
     const void* const* vftable;
 
-    CombatInventoryItem* NiColorExtraDataController_ctor();
+    NiColorExtraDataController* NiColorExtraDataController_ctor();
 };
 // Base class constructor.
-void NiExtraDataController_ctor(CombatInventoryItem* item);
+void NiExtraDataController_ctor(NiColorExtraDataController* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiColorExtraDataController_ctor()
+// src: RTTI - NiColorExtraDataController constructor.
+NiColorExtraDataController* NiColorExtraDataController::NiColorExtraDataController_ctor()
 {
     NiExtraDataController_ctor(this);
     vftable = NiColorExtraDataController_vftable;

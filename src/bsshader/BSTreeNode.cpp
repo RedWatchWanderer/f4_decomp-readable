@@ -371,11 +371,11 @@ void BSTreeNode::SaveBinary(NiStream& arStream)
 }   // namespace ns_BSTreeNode_SaveBinary
 
 // @f4 0x1427d41c0  bsshader/BSTreeNode.cpp:258
-void BSLeafAnimNode_IsEqual();
+bool BSLeafAnimNode_IsEqual();
 
-void BSTreeNode_IsEqual(void)
+bool BSTreeNode_IsEqual(void)
 {
-    BSLeafAnimNode_IsEqual();
+    return BSLeafAnimNode_IsEqual();
 }
 
 // @f4 0x1427d41d0  bsshader/BSTreeNode.cpp:75
@@ -868,7 +868,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoFindBones(TraversalNode* apAVObject, T
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {

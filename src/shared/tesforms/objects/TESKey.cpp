@@ -8,6 +8,12 @@
 
 // @f4 0x14031b1a0  shared/tesforms/objects/TESKey.cpp:22
 namespace ns_TESKey_ctor {
+struct TESKey
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+};
+
 uint64_t TESObjectMISC_ctor();
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 
@@ -30,7 +36,7 @@ uint64_t TESKey_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESBoundObject);
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESFullName);
     *reinterpret_cast<uint64_t*>(self + 0x78) = reinterpret_cast<uintptr_t>(TESKey_vftable_BGSModelMaterialSwap);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x2f;
+    reinterpret_cast<TESKey*>(self)->cFormType = 0x2f;
     *reinterpret_cast<uint64_t*>(self + 0xb8) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESIcon);
     *reinterpret_cast<uint64_t*>(self + 0xc8) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESValueForm);
     *reinterpret_cast<uint64_t*>(self + 0xd8) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESWeightForm);

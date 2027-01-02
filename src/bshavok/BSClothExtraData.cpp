@@ -54,11 +54,11 @@ void BSClothExtraData_RegisterStreamables(void)
 }
 
 // @f4 0x141da6230  bshavok/BSClothExtraData.cpp:123
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSClothExtraData_IsEqual(void)
+bool BSClothExtraData_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 
 // @f4 0x141da6240  bshavok/BSClothExtraData.cpp:101

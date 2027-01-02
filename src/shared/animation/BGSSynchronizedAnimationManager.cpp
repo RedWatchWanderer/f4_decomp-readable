@@ -73,6 +73,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
+#include "Actor.h"
 
 class hkbCharacter;
 template <class L, class R> struct ArrayEqualFunctor;
@@ -529,7 +530,7 @@ void BGSSynchronizedAnimationInstance_PrepareActorForSyncAnim(uint64_t self, uin
         uint8_t value3;
     };
     LocalHelperState1 moveRegisterFunctor;
-    *reinterpret_cast<uint32_t*>(arActor + 0x43c) = (*reinterpret_cast<const uint32_t*>(arActor + 0x43c) | 0x800000);
+    reinterpret_cast<Actor*>(arActor)->uiFlags = (reinterpret_cast<Actor*>(arActor)->uiFlags | 0x800000);
     moveRegisterFunctor.value1 = self;
     moveRegisterFunctor.value2 = arActor;
     uint64_t hkbgraphVisitor = reinterpret_cast<uintptr_t>(&moveRegisterFunctor);

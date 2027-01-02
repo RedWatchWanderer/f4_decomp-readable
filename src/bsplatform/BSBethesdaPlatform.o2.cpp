@@ -3527,19 +3527,19 @@ void BSPlatform::BSBethesdaPlatform::LogClientErrorToBNet(Logger::ClientModule a
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_LogClientErrorToBNet
 
 // @f4 0x142576d70  bsplatform/BSBethesdaPlatform.cpp:3498
-void BSPlatform_GetBNetResultString();
+const char* BSPlatform_GetBNetResultString();
 
-void BSPlatform_BSBethesdaPlatform_GetBNetResultString(void)
+const char* BSPlatform_BSBethesdaPlatform_GetBNetResultString(void)
 {
-    BSPlatform_GetBNetResultString();
+    return BSPlatform_GetBNetResultString();
 }
 
 // @f4 0x142576d80  bsplatform/BSBethesdaPlatform.cpp:3508
-void BSPlatform_GetBNetResultUserMessage();
+const char* BSPlatform_GetBNetResultUserMessage();
 
-void BSPlatform_BSBethesdaPlatform_GetBNetResultUserMessage(void)
+const char* BSPlatform_BSBethesdaPlatform_GetBNetResultUserMessage(void)
 {
-    BSPlatform_GetBNetResultUserMessage();
+    return BSPlatform_GetBNetResultUserMessage();
 }
 
 // @f4 0x142576d90  bsplatform/BSBethesdaPlatform.cpp:3539

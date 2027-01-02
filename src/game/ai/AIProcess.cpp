@@ -71,6 +71,7 @@
 #include "layout/AIProcess.h"
 #include "layout/BGSInventoryItem.h"
 #include "BSTArray.inl"
+#include "types/ObjectstoAcquire.h"
 
 // @f4 0x140e27ec0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_lambda_3917b636_operator_call {
@@ -270,32 +271,33 @@ void ActorPackage_NullOut(uint8_t*);
 
 uint64_t AIProcess_ctor(uint64_t self)
 {
+    fields::AIProcess* pThis = reinterpret_cast<fields::AIProcess*>(self);
     *(uint64_t*)((uint8_t*)(self + (uint64_t)0x18) - 0x18) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)(self + (uint64_t)0x18) - 0x10) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)(self + (uint64_t)0x18) - 0x8) = (uint64_t)0;
     ActorPackage_ctor((uint8_t*)(self + (uint64_t)0x18));
-    *(uint32_t*)((uint8_t*)self + 0x48) = 0xbf800000u;
+    reinterpret_cast<uint32_t&>(pThis->fHourLastProcessed) = 0xbf800000u;
     *(uint64_t*)((uint8_t*)self + 0x4c) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)self + 0x58) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)self + 0x60) = 0;
-    *(uint64_t*)((uint8_t*)self + 0x68) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)self + 0x70) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)self + 0x78) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)self + 0x80) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)self + 0x88) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)self + 0x90) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(pThis->pCachedValues) = (uint64_t)0;
+    pThis->iNumberItemsActivate = 0;
+    reinterpret_cast<uint64_t&>(pThis->ObjectList_m_item) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(pThis->ObjectList_m_pkNext) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(pThis->GenericLocationsList_m_item) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(pThis->GenericLocationsList_m_pkNext) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(pThis->pAcquireObject) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(pThis->pSavedAcquireObject) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)self + 0x98) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)self + 0xa0) = 0;
-    *(uint64_t*)((uint8_t*)self + 0xa8) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)self + 0xb0) = 0xff7fffffu;
-    *(uint32_t*)((uint8_t*)self + 0xb4) = 0xff7fffffu;
+    reinterpret_cast<uint32_t&>(pThis->fTrackedDamage) = 0;
+    reinterpret_cast<uint64_t&>(pThis->pItemBeingUsed) = (uint64_t)0;
+    reinterpret_cast<uint32_t&>(pThis->fCombatDelayTimer_fStartTime) = 0xff7fffffu;
+    reinterpret_cast<uint32_t&>(pThis->fCombatDelayTimer_fTargetTime) = 0xff7fffffu;
     *(uint64_t*)((uint8_t*)self + 0xb8) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)self + 0xc0) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)self + 0xc8) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(pThis->pTargetFormList) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)self + 0xd0) = (uint64_t)0;
     ((uint32_t*)((uint8_t*)self + 0xd8))[0] = 0;
     *(uint64_t*)((uint8_t*)self + 0xde) = (uint64_t)0x300;
-    *((uint8_t*)self + 0xe6) = (uint8_t)0x0;
+    pThis->InitializingPosition = (uint8_t)0x0;
     ActorPackage_NullOut((uint8_t*)(self + (uint64_t)0x18));
     return self;
 }
@@ -1610,9 +1612,9 @@ uint32_t AIProcess::AIProcess_GetIsAggressor() const
 // src: PDB 1.10.155 name AIProcess::SetIsAggressor; description (ours): sets or clears one field bit according to the requested state.
 void AIProcess_SetIsAggressor(uint8_t* fields, bool abFlag) {
     if (abFlag) {
-        fields[222] |= 0x4;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags |= 0x4;
     } else {
-        fields[222] &= ~0x4;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags &= ~0x4;
     }
 }
 
@@ -2490,9 +2492,9 @@ uint32_t AIProcess::AIProcess_GetAlert() const
 // src: PDB 1.10.155 name AIProcess::SetAlert; description (ours): sets or clears one field bit according to the requested state.
 void AIProcess_SetAlert(uint8_t* fields, bool abFlag) {
     if (abFlag) {
-        fields[222] |= 0x8;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags |= 0x8;
     } else {
-        fields[222] &= ~0x8;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags &= ~0x8;
     }
 }
 
@@ -2611,9 +2613,9 @@ uint32_t AIProcess::AIProcess_IsAFollower() const
 // src: PDB 1.10.155 name AIProcess::SetFollower; description (ours): sets or clears one field bit according to the requested state.
 void AIProcess_SetFollower(uint8_t* fields, bool abFlag) {
     if (abFlag) {
-        fields[222] |= 0x10;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags |= 0x10;
     } else {
-        fields[222] &= ~0x10;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags &= ~0x10;
     }
 }
 
@@ -2878,9 +2880,9 @@ uint32_t AIProcess_IsTargetActivated(const layout::AIProcess* fields) {
 // src: PDB 1.10.155 name AIProcess::SetTargetActivated; description (ours): sets or clears one field bit according to the requested state.
 void AIProcess_SetTargetActivated(uint8_t* fields, bool abFlag) {
     if (abFlag) {
-        fields[222] |= 0x1;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags |= 0x1;
     } else {
-        fields[222] &= ~0x1;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags &= ~0x1;
     }
 }
 
@@ -3216,9 +3218,9 @@ uint32_t AIProcess::AIProcess_IsPackageDoneOnce() const
 // src: PDB 1.10.155 name AIProcess::SetPackageDoneOnce; description (ours): sets or clears one field bit according to the requested state.
 void AIProcess_SetPackageDoneOnce(uint8_t* fields, bool abFlag) {
     if (abFlag) {
-        fields[222] |= 0x20;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags |= 0x20;
     } else {
-        fields[222] &= ~0x20;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags &= ~0x20;
     }
 }
 
@@ -3916,9 +3918,9 @@ void AIProcess::ResetTarget(Actor* apActor)
 // src: PDB 1.10.155 name AIProcess::SetPackageIdleDone; description (ours): sets or clears one field bit according to the requested state.
 void AIProcess_SetPackageIdleDone(uint8_t* fields, bool abFlag) {
     if (abFlag) {
-        fields[222] |= 0x40;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags |= 0x40;
     } else {
-        fields[222] &= ~0x40;
+        reinterpret_cast<fields::AIProcess*>(fields)->ucLowProcessFlags &= ~0x40;
     }
 }
 
@@ -7134,9 +7136,9 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void ExtraDataList_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ObjectstoAcquire_dtor(char* self)
+void ObjectstoAcquire_dtor(ObjectstoAcquire* self)
 {
-    char* oldExtra = *reinterpret_cast<char**>((self + 0x18));
+    char* oldExtra =reinterpret_cast<char*&>(self->spExtra);
     if (oldExtra != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(oldExtra));
         if (interlockedDecrement == 0) {

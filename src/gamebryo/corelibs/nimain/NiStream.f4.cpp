@@ -1390,7 +1390,7 @@ public:
     virtual void P29(); virtual void P30(); virtual void P31(); virtual void P32();
     virtual void P33();
     virtual bool IsStreamedAsPointer() const;
-    virtual const NiRTTI* GetRTTI() const;
+    virtual const NiRTTI* GetStreamableRTTI() const;
 };
 
 class NiBinaryStream
@@ -1435,7 +1435,7 @@ void NiStream::SaveRTTI()
     unsigned short usVal;
     for (i = 0; i < m_kObjects_m_uiSize; i++)
     {
-        const char* pcRTTI = m_kObjects_m_pBase[i]->GetRTTI()->m_pcName;
+        const char* pcRTTI = m_kObjects_m_pBase[i]->GetStreamableRTTI()->m_pcName;
         unsigned short usRTTI;
         if (!kRTTIMap.GetAt(pcRTTI, usRTTI))
             kRTTIMap.SetAt(pcRTTI, (unsigned short)kRTTIMap.GetCount());
@@ -1465,7 +1465,7 @@ void NiStream::SaveRTTI()
     {
         NiObject* pkObject = m_kObjects_m_pBase[i];
         unsigned short usRTTI;
-        kRTTIMap.GetAt(pkObject->GetRTTI()->m_pcName, usRTTI);
+        kRTTIMap.GetAt(pkObject->GetStreamableRTTI()->m_pcName, usRTTI);
         if (pkObject->IsStreamedAsPointer())
             usRTTI |= 0x8000;
         NiStreamSaveBinary(*m_pkOstr, usRTTI);

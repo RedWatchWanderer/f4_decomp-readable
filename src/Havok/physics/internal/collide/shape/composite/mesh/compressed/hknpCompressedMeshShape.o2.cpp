@@ -27,6 +27,7 @@
 #include "types/hknpShapeKeyMask.h"
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpCollisionQueryType.h"
+#include "types/hknpRayCastQuery.h"
 
 // @f4 0x1415df270  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:916
 namespace ns_hkcdSimdTree_clear {
@@ -3311,13 +3312,13 @@ void hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize(__int64 self, 
     *(int*)((char*)(self) + 144) = (int)(v1012);
     *(__int64*)((char*)(self) + 168) = query;
     *(__int64*)((char*)(self) + 176) = targetShape;
-    shapeTagCodec = *(__int64*)((char*)(queryContext) + 8);
+    shapeTagCodec = reinterpret_cast<__int64&>(reinterpret_cast<hknpCollisionQueryContext *>(queryContext)->m_shapeTagCodec);
     *(__int64*)((char*)(self) + 192) = targetShapeInfo;
     *(__int64*)((char*)(self) + 184) = shapeTagCodec;
     *(__int64*)((char*)(self) + 200) = targetShapeFilterData;
     *(__int64*)((char*)(self) + 208) = collector;
     unsigned int flags;
-    flags = (unsigned int)(*(int*)((char*)(query) + 80));
+    flags = (unsigned int)(reinterpret_cast<int&>(reinterpret_cast<hknpRayCastQuery*>(query)->m_flags));
     *(int*)((char*)(self) + 216) = (int)(flags);
 }
 
@@ -4599,11 +4600,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };
@@ -5112,11 +5113,11 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
+        UNDEFINED,
         RAY_CAST,
-        GET_CLOSEST_POINTS,
         SHAPE_CAST,
         POINT_QUERY,
-        UNDEFINED4,
+        GET_CLOSEST_POINTS,
         QUERY_AABB
     };
 };

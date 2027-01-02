@@ -88,6 +88,7 @@
 #include "BSTScatterTable.h"
 #include "BSTSet.h"
 #include "BSTHashMap.h"
+#include "fields/BGSSaveLoadFileEntry.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class BGSSaveLoadFileEntry;
@@ -2454,9 +2455,8 @@ char* BSSaveDataSystemUtility_QInstance();
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void BGSSaveLoadManager_ChangeDisplayPlayerID(char* self, char* aNewID)
 {
-    char* oldDisplayPlayerID = *reinterpret_cast<char**>((self + 0xD8));
-    if (aNewID != oldDisplayPlayerID) {
-        *reinterpret_cast<char**>((self + 0xD8)) = aNewID;
+    char* oldDisplayPlayerID =reinterpret_cast<char*&>(reinterpret_cast<fields::BGSSaveLoadManager*>(self)->DisplayPlayerID);
+    if (aNewID != oldDisplayPlayerID) {reinterpret_cast<char*&>(reinterpret_cast<fields::BGSSaveLoadManager*>(self)->DisplayPlayerID) = aNewID;
         char* saveDataSystemUtility = BSSaveDataSystemUtility_QInstance();
         *reinterpret_cast<char**>((saveDataSystemUtility + 0x18)) = aNewID;
     }

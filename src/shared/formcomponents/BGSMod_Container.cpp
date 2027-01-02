@@ -3251,12 +3251,23 @@ struct Instance {
 template unsigned int BSTArray<ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Add::Instance, BSScrapArrayAllocator>::Add(const ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Add::Instance&);
 
 // @f4 0x14004e1b0  bscore/BSTObjectArena.h:176
+namespace BGSMod
+{
+namespace Attachment
+{
+struct Instance
+{
+    uint64_t pMod; // +0x0
+};
+}
+}
+
 extern "C" void* BSTObjectArena_Reserve_Instance(void*);
 struct S { char pad[0x38]; uint32_t Size; };
 uint32_t BSTObjectArena_Add_Instance(S* self, uint64_t* arElem)
 {
     uint64_t* p = (uint64_t*)BSTObjectArena_Reserve_Instance(self);
-    if (p) { p[0] = arElem[0]; p[1] = arElem[1]; }
+    if (p) { p[0] = reinterpret_cast<BGSMod::Attachment::Instance*>(arElem)->pMod; p[1] = arElem[1]; }
     return self->Size - 1;
 }
 

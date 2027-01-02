@@ -2071,7 +2071,7 @@ void* UnpackScriptForm(const void* akVar) {
 // @f4 0x1413f6f30  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESNPC_int_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESNPC_int_HasStub();
 
@@ -2081,7 +2081,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESNPC_int_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESNPC_int_HasStub()
 {
     return pStub != 0;
 }
@@ -2090,7 +2090,7 @@ bool TESFile::BSScript_NativeFunction0_TESNPC_int_HasStub()
 // @f4 0x1413f6f40  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESNPC_unsigned_int_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESNPC_unsigned_int_HasStub();
 
@@ -2100,7 +2100,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESNPC_unsigned_int_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESNPC_unsigned_int_HasStub()
 {
     return pStub != 0;
 }
@@ -2124,7 +2124,7 @@ bool BSScript_NativeFunction0_TESNPC_Actor_HasStub(BSScript_NativeFunction0_TESN
 // @f4 0x1413f6f60  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESNPC_BGSListForm_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESNPC_BGSListForm_HasStub();
 
@@ -2134,7 +2134,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESNPC_BGSListForm_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESNPC_BGSListForm_HasStub()
 {
     return pStub != 0;
 }
@@ -2158,7 +2158,7 @@ bool BSScript_NativeFunction0_TESNPC_TESClass_HasStub(BSScript_NativeFunction0_T
 // @f4 0x1413f6f80  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESNPC_TESRace_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESNPC_TESRace_HasStub();
 
@@ -2168,7 +2168,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESNPC_TESRace_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESNPC_TESRace_HasStub()
 {
     return pStub != 0;
 }
@@ -2177,7 +2177,7 @@ bool TESFile::BSScript_NativeFunction0_TESNPC_TESRace_HasStub()
 // @f4 0x1413f6f90  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESNPC_bool_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESNPC_bool_HasStub();
 
@@ -2187,7 +2187,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESNPC_bool_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESNPC_bool_HasStub()
 {
     return pStub != 0;
 }
@@ -2196,7 +2196,7 @@ bool TESFile::BSScript_NativeFunction0_TESNPC_bool_HasStub()
 // @f4 0x1413f6fa0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESNPC_void_bool_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction1 {
 public:
     bool BSScript_NativeFunction1_TESNPC_void_bool_HasStub();
 
@@ -2206,7 +2206,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction1_TESNPC_void_bool_HasStub()
+bool NativeFunction1::BSScript_NativeFunction1_TESNPC_void_bool_HasStub()
 {
     return pStub != 0;
 }
@@ -2215,7 +2215,7 @@ bool TESFile::BSScript_NativeFunction1_TESNPC_void_bool_HasStub()
 // @f4 0x1413f6fb0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_TESNPC_void_BGSOutfit_bool_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_TESNPC_void_BGSOutfit_bool_HasStub();
 
@@ -2225,7 +2225,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_TESNPC_void_BGSOutfit_bool_HasStub()
+bool NativeFunction2::BSScript_NativeFunction2_TESNPC_void_BGSOutfit_bool_HasStub()
 {
     return pStub != 0;
 }

@@ -330,6 +330,12 @@ void MovementPlannerAgentNavmeshBounds_GetPathManagerAgentType(LocalBSTArray* se
 
 // @f4 0x1425493b0  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:184
 namespace ns_MovementPlannerAgentNavmeshBounds_UpdateSmallDelta {
+struct MovementPlannerAgentReturnDataSmallDelta
+{
+    char pad0[0x58];
+    void* rPolygonObstacles; // +0x58
+};
+
 struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
@@ -364,7 +370,7 @@ void MovementPlannerAgentNavmeshBounds_UpdateSmallDelta(char* base, void* unused
 {
     IMovementState* owner = *reinterpret_cast<IMovementState**>(base - 8);
     if (owner->DoGetUseVelocityObstacles()) {
-        BSTArray_AppendTo_VelocityObstacle(base + 0x40, *reinterpret_cast<void**>(arRetData + 0x58));
+        BSTArray_AppendTo_VelocityObstacle(base + 0x40, reinterpret_cast<MovementPlannerAgentReturnDataSmallDelta*>(arRetData)->rPolygonObstacles);
     }
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_UpdateSmallDelta

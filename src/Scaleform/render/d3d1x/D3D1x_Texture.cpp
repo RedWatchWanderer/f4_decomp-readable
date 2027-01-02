@@ -1256,18 +1256,43 @@ void Texture::ApplyTexture(unsigned int stageIndex, const ImageFillMode& fm)
 
 // @f4 0x142143460  Scaleform/render/d3d1x/D3D1x_Texture.cpp:726
 namespace ns_Scaleform_Render_D3D1x_TextureManager_BeginScene {
+namespace Scaleform
+{
+namespace Render
+{
+namespace D3D1x
+{
+struct TextureManager
+{
+    char pad0[0xB8];
+    ID3D11DeviceContext * pDeviceContext; // +0xB8
+    char padC0[0x128];
+    uint64_t CurrentSamplers_0; // +0x1E8
+    uint64_t CurrentSamplers_1; // +0x1F0
+    uint64_t CurrentSamplers_2; // +0x1F8
+    uint64_t CurrentSamplers_3; // +0x200
+    uint64_t CurrentTextures_0; // +0x208
+    uint64_t CurrentTextures_1; // +0x210
+    uint64_t CurrentTextures_2; // +0x218
+    uint64_t CurrentTextures_3; // +0x220
+};
+}
+}
+}
+
 void Scaleform_Render_D3D1x_TextureManager_BeginScene(int64_t self)
 {
+  Scaleform::Render::D3D1x::TextureManager* pThis = reinterpret_cast<Scaleform::Render::D3D1x::TextureManager*>(self);
   uint64_t states[8];
 
-  *(uint64_t *)(self + 0x1e8) = 0;
-  *(uint64_t *)(self + 0x1f0) = 0;
-  *(uint64_t *)(self + 0x1f8) = 0;
-  *(uint64_t *)(self + 0x200) = 0;
-  *(uint64_t *)(self + 0x208) = 0;
-  *(uint64_t *)(self + 0x210) = 0;
-  *(uint64_t *)(self + 0x218) = 0;
-  *(uint64_t *)(self + 0x220) = 0;
+  pThis->CurrentSamplers_0 = 0;
+  pThis->CurrentSamplers_1 = 0;
+  pThis->CurrentSamplers_2 = 0;
+  pThis->CurrentSamplers_3 = 0;
+  pThis->CurrentTextures_0 = 0;
+  pThis->CurrentTextures_1 = 0;
+  pThis->CurrentTextures_2 = 0;
+  pThis->CurrentTextures_3 = 0;
   states[4] = 0;
   states[5] = 0;
   states[6] = 0;
@@ -1276,8 +1301,8 @@ void Scaleform_Render_D3D1x_TextureManager_BeginScene(int64_t self)
   states[1] = 0;
   states[2] = 0;
   states[3] = 0;
-  (*(ID3D11DeviceContext **)(self + 0xb8))->PSSetSamplers(0, 4, (ID3D11SamplerState *const *)states);
-  (*(ID3D11DeviceContext **)(self + 0xb8))->PSSetShaderResources(0, 4, (ID3D11ShaderResourceView *const *)&states[4]);
+  (pThis->pDeviceContext)->PSSetSamplers(0, 4, (ID3D11SamplerState *const *)states);
+  (pThis->pDeviceContext)->PSSetShaderResources(0, 4, (ID3D11ShaderResourceView *const *)&states[4]);
 }
 }   // namespace ns_Scaleform_Render_D3D1x_TextureManager_BeginScene
 
@@ -2123,13 +2148,13 @@ void* Scaleform_Render_D3D1x_TextureFormat_GetScanlineUncopyFn(TextureFormat* ap
 
 // @f4 0x142143be0  Scaleform/render/Render_Image.h:1852
 namespace ns_Scaleform_Render_TextureFormat_GetScanlineUncopyFn {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class TextureFormat {
 public:
     virtual int Scaleform_Render_TextureFormat_GetScanlineUncopyFn();
 };
 
-int BGSActionData::Scaleform_Render_TextureFormat_GetScanlineUncopyFn() {
+int TextureFormat::Scaleform_Render_TextureFormat_GetScanlineUncopyFn() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_TextureFormat_GetScanlineUncopyFn

@@ -420,7 +420,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Vf139();
-    virtual NiAVObject* GetCurrent3D() const;
+    virtual NiAVObject* Get3D() const;
     uint8_t pad08[0xc];
     uint32_t formID;
     uint8_t pad18[0x8];
@@ -489,7 +489,7 @@ void Projectile::ImpactData::FinishLoadGame(BGSLoadFormBuffer* __formal)
             short scurrentWorldObjectCount = 0;
             NiPointer<bhkNPCollisionObject> spcolObjFound;
             TraverseLambda kFn = { this, &scurrentWorldObjectCount, &spcolObjFound };
-            BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5(spcollidee->GetCurrent3D(), kFn);
+            BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5(spcollidee->Get3D(), kFn);
             if (sTargetWorldObjectCount != scurrentWorldObjectCount)
             {
             {
@@ -8469,7 +8469,7 @@ private:
 public:
     virtual void Unk000();
     uint8_t unk008[0xb0];
-    TESObjectCELL* pLoadedData;
+    TESObjectCELL* pParentCell;
     uint8_t unkc0[0x20];
     TESBoundObject_140fd7850* pObjectReference;
     uint8_t unke8[0x38];
@@ -8494,7 +8494,7 @@ void Projectile::RequestArt()
         return;
     if (!pObjectReference)
         return;
-    if (!pLoadedData)
+    if (!pParentCell)
         return;
     if (Bit_140fd7850(uiFlags, 25))
     {

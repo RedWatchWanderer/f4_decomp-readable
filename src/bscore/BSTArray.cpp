@@ -251,7 +251,7 @@ void** BSTAlignedHeapArrayAllocatorBase_ctor(BSTAlignedHeapArrayAllocatorBase* a
 {
 	apThis->pBuffer = nullptr;
 	apThis->iAllocSize = 0;
-	return reinterpret_cast<void**>(apThis);
+	return &apThis->pBuffer;
 }
 
 // @f4 0x141b11510  bscore/BSTArray.cpp:284

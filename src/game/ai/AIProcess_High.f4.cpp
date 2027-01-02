@@ -8592,13 +8592,13 @@ public:
 
 struct MiddleHighProcessData {
   char pad000[0x3a4];
-  ObjectRefHandle hOccupiedFurniture;
   ObjectRefHandle hCurrentFurniture;
+  ObjectRefHandle hOccupiedFurniture;
   char pad3ac[0x46c - 0x3ac];
-  int iIdleMarker;
+  int iReservationSlot;
   char pad470[0x478 - 0x470];
-  unsigned int uiOccupiedFurnitureMarker;
-  unsigned int uiCurrentFurnitureMarker;
+  unsigned int iCurrentFurnitureMarkerId;
+  unsigned int iOccupiedFurnitureMarkerId;
 };
 
 template <class T> class BSPointerHandleSmartPointer : public NiPointer<T> {
@@ -8616,18 +8616,18 @@ void ClearReservation(AIProcess &arProcess, MiddleHighProcessData &arData);
 void MiddleHighUtil::ClearReservation(AIProcess &arProcess, MiddleHighProcessData &arData) {
   if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData) {
     BSPointerHandleSmartPointer<TESObjectREFR> sptarget(arProcess.GetTarget());
-    if (sptarget && arData.iIdleMarker >= 0) {
-      sptarget->SetMarkerReserved(arData.iIdleMarker, 0, false, true);
-      arData.iIdleMarker = -1;
+    if (sptarget && arData.iReservationSlot >= 0) {
+      sptarget->SetMarkerReserved(arData.iReservationSlot, 0, false, true);
+      arData.iReservationSlot = -1;
     }
     NiPointer<TESObjectREFR> spcurrentFurniture;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arData.hOccupiedFurniture, spcurrentFurniture);
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arData.hCurrentFurniture, spcurrentFurniture);
     if (spcurrentFurniture && !pSaveLoadGame->TestFlag(1))
-      spcurrentFurniture->SetMarkerReserved(arData.uiOccupiedFurnitureMarker, 0, false, false);
+      spcurrentFurniture->SetMarkerReserved(arData.iCurrentFurnitureMarkerId, 0, false, false);
     NiPointer<TESObjectREFR> spoccupiedFurniture;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arData.hCurrentFurniture, spoccupiedFurniture);
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arData.hOccupiedFurniture, spoccupiedFurniture);
     if (spoccupiedFurniture && !pSaveLoadGame->TestFlag(1))
-      spoccupiedFurniture->SetMarkerReserved(arData.uiCurrentFurnitureMarker, 0, false, true);
+      spoccupiedFurniture->SetMarkerReserved(arData.iOccupiedFurnitureMarkerId, 0, false, true);
   }
 }
 }   // namespace ns_MiddleHighUtil_ClearReservation

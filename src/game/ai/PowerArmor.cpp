@@ -4302,7 +4302,7 @@ int64_t GetPowerArmorConditionProtectedByArmor(int64_t *arWearer,uint64_t arArmo
   int64_t result = 0;
   uint64_t value2 = (uint64_t)((Actor *)arWearer)->GetVisualsRace();
   value2 = TESRace_GetBodyPartData(value2);
-  uint64_t bodyPartData = TESRace_GetBodyPartData((uint64_t)(arWearer[0x83]));
+  uint64_t bodyPartData = TESRace_GetBodyPartData((uint64_t)(reinterpret_cast<int64_t&>(reinterpret_cast<Actor*>(arWearer)->pRace)));
   uint32_t i = 0;
   int64_t *value5 = (int64_t *)pModLimbConditionActorValuesA;
   do {

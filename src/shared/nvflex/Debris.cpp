@@ -684,7 +684,7 @@ int BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes(TraversalNode* apAV
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -1932,20 +1932,35 @@ __m128 DirectX_XMLoadFloat4(const float* pSource)
 }
 
 // @f4 0x140261d40  WindowsKits/8.0/include/um/directxpackedvector.inl:703
+namespace DirectX
+{
+namespace PackedVector
+{
+struct XMHALF4
+{
+    unsigned short x; // +0x0
+    unsigned short y; // +0x2
+    unsigned short z; // +0x4
+    unsigned short w; // +0x6
+};
+}
+}
+
 float DirectX_PackedVector_XMConvertHalfToFloat(uint32_t);
 
 __m128 DirectX_PackedVector_XMLoadHalf4(uint64_t pSource)
 {
+    DirectX::PackedVector::XMHALF4* pXMHALF4 = reinterpret_cast<DirectX::PackedVector::XMHALF4*>(pSource);
     __m128 vectorValue1;
-    const uint16_t value91 = *reinterpret_cast<const uint16_t*>(pSource);
+    const uint16_t value91 = pXMHALF4->x;
     const float callResult121 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value91));
-    const uint16_t value171 = *reinterpret_cast<const uint16_t*>(pSource + 0x2);
+    const uint16_t value171 = pXMHALF4->y;
     *reinterpret_cast<float*>(reinterpret_cast<uintptr_t>(&vectorValue1)) = callResult121;
     const float callResult271 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value171));
-    const uint16_t value321 = *reinterpret_cast<const uint16_t*>(pSource + 0x4);
+    const uint16_t value321 = pXMHALF4->z;
     *reinterpret_cast<float*>(reinterpret_cast<uintptr_t>(&vectorValue1) + 4) = callResult271;
     const float callResult421 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value321));
-    const uint16_t value471 = *reinterpret_cast<const uint16_t*>(pSource + 0x6);
+    const uint16_t value471 = pXMHALF4->w;
     *reinterpret_cast<float*>(reinterpret_cast<uintptr_t>(&vectorValue1) + 8) = callResult421;
     const float callResult571 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value471));
     *reinterpret_cast<float*>(reinterpret_cast<uintptr_t>(&vectorValue1) + 12) = callResult571;

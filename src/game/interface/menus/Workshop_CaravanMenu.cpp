@@ -1298,7 +1298,7 @@ class TESObjectREFR
 {
 public:
     virtual void unknown000();
-    virtual bool GetFormComponentType(Item* item, uint8_t flags);
+    virtual bool HasKeyword(Item* item, uint8_t flags);
 };
 
 struct Container
@@ -1330,7 +1330,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_2a8c18b8(Output* arFunc)
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*arFunc->spownedWorkshop)->worker.GetFormComponentType(*element, 0))
+        if ((*arFunc->spownedWorkshop)->worker.HasKeyword(*element, 0))
             *arFunc->hasKeyword = true;
         if (*arFunc->hasKeyword)
             break;
@@ -1349,7 +1349,7 @@ class TESObjectREFR
 {
 public:
     virtual void unknown000();
-    virtual bool GetFormComponentType(Item* item, uint8_t flags);
+    virtual bool HasKeyword(Item* item, uint8_t flags);
 };
 
 struct Container
@@ -1381,7 +1381,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_b032e544(Output* arFunc)
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*arFunc->spownedWorkshop)->worker.GetFormComponentType(*element, 0))
+        if ((*arFunc->spownedWorkshop)->worker.HasKeyword(*element, 0))
             *arFunc->hasKeyword = true;
         if (*arFunc->hasKeyword)
             break;
@@ -1400,7 +1400,7 @@ class TESObjectREFR
 {
 public:
     virtual void unknown000();
-    virtual bool GetFormComponentType(Item* item, uint8_t flags);
+    virtual bool HasKeyword(Item* item, uint8_t flags);
 };
 
 struct Container
@@ -1432,7 +1432,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_e7c2bb6b(Output* arFunc)
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*arFunc->spownedWorkshop)->worker.GetFormComponentType(*element, 0))
+        if ((*arFunc->spownedWorkshop)->worker.HasKeyword(*element, 0))
             *arFunc->hasKeyword = true;
         if (*arFunc->hasKeyword)
             break;
@@ -1451,7 +1451,7 @@ class TESObjectREFR
 {
 public:
     virtual void unknown000();
-    virtual bool GetFormComponentType(Item* item, uint8_t flags);
+    virtual bool HasKeyword(Item* item, uint8_t flags);
 };
 
 struct Container
@@ -1483,7 +1483,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_e850dae1(Output* arFunc)
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*arFunc->spownedWorkshop)->worker.GetFormComponentType(*element, 0))
+        if ((*arFunc->spownedWorkshop)->worker.HasKeyword(*element, 0))
             *arFunc->hasKeyword = true;
         if (*arFunc->hasKeyword)
             break;
@@ -1645,6 +1645,19 @@ Registration* TMenuFactory_Workshop_CaravanMenu_g_pWorkshop_CaravanMenuNameA_cto
 
 // @f4 0x140c03aa0  game/interface/menus/Workshop_CaravanMenu.h:35
 namespace ns_nsWS_Caravan_MessageData_ctor {
+namespace nsWS_Caravan
+{
+struct MessageData
+{
+    char pad0[0x18];
+    uint32_t hScriptRef; // +0x18
+    char pad1C[0x24];
+    char* spVM; // +0x40
+    char pad48[0x8];
+    char* strConfirmMessage_pString; // +0x50
+};
+}
+
 void nsWS_Caravan_MessageData_Clear(char*);
 void UIMessage_ctor(char*);
 extern char nsWS_Caravan_MessageData_vftable[];
@@ -1652,11 +1665,12 @@ extern char nsWS_Caravan_MessageData_vftable[];
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* nsWS_Caravan_MessageData_ctor(char* self)
 {
+    nsWS_Caravan::MessageData* pThis = reinterpret_cast<nsWS_Caravan::MessageData*>(self);
     UIMessage_ctor(self);
     *reinterpret_cast<char**>(self) = nsWS_Caravan_MessageData_vftable;
-    *reinterpret_cast<uint32_t*>((self + 0x18)) = 0;
-    *reinterpret_cast<char**>((self + 0x40)) = 0;
-    *reinterpret_cast<char**>((self + 0x50)) = 0;
+    pThis->hScriptRef = 0;
+    pThis->spVM = 0;
+    pThis->strConfirmMessage_pString = 0;
     *reinterpret_cast<uint32_t*>((self + 0x58)) = 0;
     nsWS_Caravan_MessageData_Clear(self);
     return self;

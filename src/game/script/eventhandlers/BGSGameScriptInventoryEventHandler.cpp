@@ -176,6 +176,15 @@ namespace GameScript
 
 // @f4 0x141326a50  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:306
 namespace ns_GameScript_InventoryEventHandler_dtor {
+namespace GameScript
+{
+struct InventoryEventHandler
+{
+    char pad0[0x38];
+    uint64_t pVM; // +0x38
+};
+}
+
 uint64_t BSTScatterTableBase_dtor_InventoryFilter(uint64_t);
 class IVirtualMachine {
 public:
@@ -200,7 +209,7 @@ uint64_t GameScript_InventoryEventHandler_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>((self + 0x50) - 0x40) = reinterpret_cast<uintptr_t>(GameScript_InventoryEventHandler_vftable_TESContainerChangedEvent);
     *reinterpret_cast<uint64_t*>((self + 0x50) - 0x38) = reinterpret_cast<uintptr_t>(GameScript_InventoryEventHandler_vftable_TESEquipEvent);
     BSTScatterTableBase_dtor_InventoryFilter((self + 0x50));
-    const uint64_t vm = *reinterpret_cast<const uint64_t*>(self + 0x38);
+    const uint64_t vm =reinterpret_cast<GameScript::InventoryEventHandler*>(self)->pVM;
     if (vm == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(BSTEventSink_TESEquipEvent_vftable);
         *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_TESContainerChangedEvent_vftable);

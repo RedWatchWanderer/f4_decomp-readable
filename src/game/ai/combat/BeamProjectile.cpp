@@ -60,6 +60,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "types/ProjectileLaunchData.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 

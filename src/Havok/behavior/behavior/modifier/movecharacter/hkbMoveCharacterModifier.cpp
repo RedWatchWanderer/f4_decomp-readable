@@ -257,7 +257,7 @@ class hkbGeneratorOutput;
 // A modifier that moves the character by an offset that integrates over time.
 class hkbMoveCharacterModifier {
 public:
-    virtual void predictiveModify(const hkbContext& context, hkbGeneratorOutput& inOut, float timeOffset);
+    virtual void modify(const hkbContext& context, hkbGeneratorOutput& inOut, float timeOffset);
 };
 
 // The shared implementation the move-character modifiers delegate to.
@@ -267,7 +267,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141ef17c0
-void hkbMoveCharacterModifier::predictiveModify(const hkbContext& context, hkbGeneratorOutput& inOut,
+void hkbMoveCharacterModifier::modify(const hkbContext& context, hkbGeneratorOutput& inOut,
                                                 float timeOffset)
 {
     hkbMoveCharacterModifierUtils::modifyInternal(*this, inOut, 0.0f);

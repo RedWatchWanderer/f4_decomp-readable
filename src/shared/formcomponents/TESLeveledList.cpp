@@ -483,12 +483,13 @@ void TESLeveledList_dtor(void** apThis)
 // @f4 0x14015b670  shared/formcomponents/TESLeveledList.cpp:87
 // src: PDB 1.10.155 name TESLeveledList::InitializeDataComponent; description (ours): initializes the selected object fields to their observed default values.
 void TESLeveledList_InitializeDataComponent(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
+    TESLeveledList* pThis = reinterpret_cast<TESLeveledList*>(fields);
+    reinterpret_cast<uint64_t&>(pThis->pLeveledListA) = 0;
     *reinterpret_cast<uint32_t*>(fields + 40) = 0;
-    fields[44] = 0;
-    *reinterpret_cast<uint64_t*>(fields + 32) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
+    pThis->cMaxUseAllCount = 0;
+    reinterpret_cast<uint64_t&>(pThis->pScriptAddedListA) = 0;
+    reinterpret_cast<uint64_t&>(pThis->pChanceGlobal) = 0;
+    reinterpret_cast<uint64_t&>(pThis->pKeywordChanceA) = 0;
 }
 
 // @f4 0x14015b690  shared/formcomponents/TESLeveledList.cpp:105
@@ -640,11 +641,11 @@ bool TESLeveledList_GetCalcAllBelow(Self* self)
 
 // @f4 0x14015b7b0  shared/formcomponents/TESLeveledList.cpp:147
 // src: PDB 1.10.155 name TESLeveledList::SetCalcAllBelow; description (ours): sets or clears one field bit according to the requested state.
-void TESLeveledList_SetCalcAllBelow(uint8_t* fields, bool abAllBelow) {
+void TESLeveledList_SetCalcAllBelow(TESLeveledList* fields, bool abAllBelow) {
     if (abAllBelow) {
-        fields[43] |= 0x1;
+        fields->cLLFlags |= 0x1;
     } else {
-        fields[43] &= ~0x1;
+        fields->cLLFlags &= ~0x1;
     }
 }
 
@@ -684,11 +685,11 @@ bool TESLeveledList::GetMultCalc() const
 
 // @f4 0x14015b7e0  shared/formcomponents/TESLeveledList.cpp:169
 // src: PDB 1.10.155 name TESLeveledList::SetMultCalc; description (ours): sets or clears one field bit according to the requested state.
-void TESLeveledList_SetMultCalc(uint8_t* fields, bool abVal) {
+void TESLeveledList_SetMultCalc(TESLeveledList* fields, bool abVal) {
     if (abVal) {
-        fields[43] |= 0x2;
+        fields->cLLFlags |= 0x2;
     } else {
-        fields[43] &= ~0x2;
+        fields->cLLFlags &= ~0x2;
     }
 }
 
@@ -707,11 +708,11 @@ bool TESLeveledList_GetUseAll(const Flags* apThis)
 
 // @f4 0x14015b810  shared/formcomponents/TESLeveledList.cpp:190
 // src: PDB 1.10.155 name TESLeveledList::SetUseAll; description (ours): sets or clears one field bit according to the requested state.
-void TESLeveledList_SetUseAll(uint8_t* fields, bool abVal) {
+void TESLeveledList_SetUseAll(TESLeveledList* fields, bool abVal) {
     if (abVal) {
-        fields[43] |= 0x4;
+        fields->cLLFlags |= 0x4;
     } else {
-        fields[43] &= ~0x4;
+        fields->cLLFlags &= ~0x4;
     }
 }
 
@@ -989,10 +990,10 @@ void TESLeveledList::SetSpecialGlobal(TESGlobal* apGlobal)
 // @f4 0x14015ba20  shared/formcomponents/TESLeveledList.cpp:428
 uint64_t BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(uint64_t, uint64_t);
 
-void TESLeveledList_AddKeywordChancesToInstanceFilter(uint64_t self, uint64_t arFilter)
+void TESLeveledList_AddKeywordChancesToInstanceFilter(TESLeveledList* self, uint64_t arFilter)
 {
     uint64_t outputValue1 = arFilter;
-    const uint64_t keywordChance = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t keywordChance =reinterpret_cast<const uint64_t&>(self->pKeywordChanceA);
     BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(reinterpret_cast<uintptr_t>(&outputValue1), keywordChance);
 }
 

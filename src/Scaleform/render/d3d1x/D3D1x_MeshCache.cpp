@@ -1549,7 +1549,7 @@ namespace Scaleform
 
                 MemoryHeap* pHeap;
                 char pad10[0x38 - 0x10];
-                UPInt StagingBufferSize;
+                UPInt Params_LRUTailSize;
                 char pad40[0x60 - 0x40];
                 MeshStagingBuffer StagingBuffer;
                 MeshCacheListSet CacheList;
@@ -1568,7 +1568,7 @@ namespace Scaleform
                 destroyBuffers(MeshBuffer::AT_Chunk);
                 ChunkBuffers.Clear();
                 StagingBuffer.Reset();
-                StagingBuffer.Initialize(pHeap, StagingBufferSize);
+                StagingBuffer.Initialize(pHeap, Params_LRUTailSize);
             }
         }
     }

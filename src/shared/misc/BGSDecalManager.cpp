@@ -59,6 +59,8 @@
 #include "layout/BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR.h"
 #include "layout/TESObjectREFR.h"
 #include "BSTArray.inl"
+#include "types/DECAL_CREATION_DATA.h"
+#include "types/DecalData.h"
 
 // @f4 0x140180530  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDecalManager_lambda_3917b636_operator_call {
@@ -1285,6 +1287,7 @@ inline uint32_t decref_43(int64_t * v2, int64_t * v3)
 
 void BGSDecalManager_InitializeSkinnedDecal(uint8_t *self,uint8_t *arDecalData,uint8_t *apDecalNode, uint8_t *apGeom)
 {
+    DECAL_CREATION_DATA* pDECAL_CREATION_DATA = reinterpret_cast<DECAL_CREATION_DATA*>(arDecalData);
     uint8_t *dATA;
     uint8_t *this_01;
 
@@ -1299,16 +1302,16 @@ void BGSDecalManager_InitializeSkinnedDecal(uint8_t *self,uint8_t *arDecalData,u
     else {
         dATA = nullptr;
     }
-    if (*(int64_t *)(arDecalData + 0xa8) == 0) {
+    if (reinterpret_cast<int64_t&>(pDECAL_CREATION_DATA->pSkinnedDecalNode) == 0) {
         this_01 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x140, 0x10, true)));
         if (this_01 != nullptr) {
             v5 = NiNode_ctor(this_01,0);
         }
-        *(uint64_t *)(arDecalData + 0xa8) = v5;
+        reinterpret_cast<uint64_t&>(pDECAL_CREATION_DATA->pSkinnedDecalNode) = v5;
         NiObjectNET_SetName(v5,(uint64_t *)(&FixedStrings_strSkinnedDecalNode));
-        ((BGSDecalNode *)apDecalNode)->AttachChild((NiAVObject *)(*(uint64_t *)(arDecalData + 0xa8)), true);
+        ((BGSDecalNode *)apDecalNode)->AttachChild((NiAVObject *)(reinterpret_cast<uint64_t&>(pDECAL_CREATION_DATA->pSkinnedDecalNode)), true);
     }
-    int64_t *v2 = *(int64_t **)(arDecalData + 0xa8);
+    int64_t *v2 = reinterpret_cast<int64_t *&>(pDECAL_CREATION_DATA->pSkinnedDecalNode);
     int64_t *v3 = *(int64_t **)(dATA + 0x60);
     if (v3 != v2) {
         if (v2 != nullptr) {
@@ -3091,7 +3094,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoAddDecal(TraversalNode* apAVObject, Tr
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -3814,7 +3817,7 @@ uint64_t DoAddDecal_ctor(uint64_t self, uint64_t arDecalData, uint64_t abForceAd
     *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
     const uint8_t forceAllDecals = BGSDecalManager_bForceAllDecals_uValue_str;
     *reinterpret_cast<uint8_t*>(self + 0x10) = (static_cast<uint8_t>(static_cast<uint32_t>(forceAllDecals)) | static_cast<uint8_t>(abForceAdd));
-    const uint32_t sceneGraphIndex = *reinterpret_cast<const uint32_t*>(arDecalData + 0xd8);
+    const uint32_t sceneGraphIndex =reinterpret_cast<DECAL_CREATION_DATA*>(arDecalData)->uiSceneGraphIndex;
     *reinterpret_cast<uint8_t*>(self + 0x11) = static_cast<uint8_t>(sceneGraphIndex > 0);
     return self;
 }
@@ -5579,7 +5582,7 @@ float BGSImpactData::GetDecalParallaxScale()
 // Returns the float stored at offset 0x18 of the object.
 float DecalData_GetDecalParallaxScale(float* self)
 {
-    return self[6];
+    return reinterpret_cast<DecalData*>(self)->Data.fParallaxScale;
 }
 
 // @f4 0x1401875f0  shared/tesforms/gameplay/BGSImpactData.h:160
@@ -5598,7 +5601,7 @@ namespace ns_DecalData_GetDecalShininess {
 // Returns the float stored at offset 0x14 of the object.
 float DecalData_GetDecalShininess(float* self)
 {
-    return self[5];
+    return reinterpret_cast<DecalData*>(self)->Data.fShininess;
 }
 }   // namespace ns_DecalData_GetDecalShininess
 
@@ -5789,7 +5792,7 @@ NiAVObject* BSTempEffectParticle::GetParticleObject() {
 // Returns the float stored at offset 0x5c of the object.
 float BGSImpactData_GetPlacementRadius(float* self)
 {
-    return self[23];
+    return reinterpret_cast<fields::BGSImpactData*>(self)->Data_fPlacementRadius;
 }
 
 // @f4 0x140187730  bsmain/BSMultiBoundAABB.h:42
@@ -6071,8 +6074,8 @@ bool BSTempEffect::BSTempEffect_IsExactKindOf_BGSDecalManager(const TypeInfo* pk
 
 // @f4 0x140187890  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsExactKindOf_BGSDecalManager_2 {
-struct TypeInfo; struct BSTempEffect { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType() const; };
-bool BSTempEffect_IsExactKindOf_BGSDecalManager_2(const TypeInfo* pkRTTI,const BSTempEffect* pkObject) { if(!pkObject) return false; return pkObject->GetType()==pkRTTI; }
+struct TypeInfo; struct BSTempEffect { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetRTTI() const; };
+bool BSTempEffect_IsExactKindOf_BGSDecalManager_2(const TypeInfo* pkRTTI,const BSTempEffect* pkObject) { if(!pkObject) return false; return pkObject->GetRTTI()==pkRTTI; }
 }   // namespace ns_BSTempEffect_IsExactKindOf_BGSDecalManager_2
 
 // @f4 0x1401878c0  shared/tempeffects/BSTempEffect.h:121

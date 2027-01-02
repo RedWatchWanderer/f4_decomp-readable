@@ -1615,7 +1615,7 @@ bool BSScript_NativeFunction0_TESForm_int_HasStub(BSScript_NativeFunction0_TESFo
 // @f4 0x1413efcf0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESForm_unsigned_int_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESForm_unsigned_int_HasStub();
 
@@ -1625,7 +1625,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESForm_unsigned_int_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESForm_unsigned_int_HasStub()
 {
     return pStub != 0;
 }
@@ -1649,7 +1649,7 @@ bool BSScript_NativeFunction0_TESForm_void_HasStub(BSScript_NativeFunction0_TESF
 // @f4 0x1413efd10  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESForm_bool_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESForm_bool_HasStub();
 
@@ -1659,7 +1659,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESForm_bool_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESForm_bool_HasStub()
 {
     return pStub != 0;
 }
@@ -1668,7 +1668,7 @@ bool TESFile::BSScript_NativeFunction0_TESForm_bool_HasStub()
 // @f4 0x1413efd20  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESForm_bool_BGSKeyword_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction1 {
 public:
     bool BSScript_NativeFunction1_TESForm_bool_BGSKeyword_HasStub();
 
@@ -1678,7 +1678,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction1_TESForm_bool_BGSKeyword_HasStub()
+bool NativeFunction1::BSScript_NativeFunction1_TESForm_bool_BGSKeyword_HasStub()
 {
     return pStub != 0;
 }
@@ -1687,7 +1687,7 @@ bool TESFile::BSScript_NativeFunction1_TESForm_bool_BGSKeyword_HasStub()
 // @f4 0x1413efd30  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESForm_bool_BGSListForm_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction1 {
 public:
     bool BSScript_NativeFunction1_TESForm_bool_BGSListForm_HasStub();
 
@@ -1697,7 +1697,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction1_TESForm_bool_BGSListForm_HasStub()
+bool NativeFunction1::BSScript_NativeFunction1_TESForm_bool_BGSListForm_HasStub()
 {
     return pStub != 0;
 }

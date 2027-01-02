@@ -618,7 +618,7 @@ public:
 class BSShadowLight : public BSLight {
 public:
     void SetGodrayEmitter(bool abEmitter);
-    void SetGodrayNearClipDistance(float afDistance);
+    void SetGodrayIntensity(float afDistance);
 };
 
 void BSShadowLight_SetGodrayNearClipDistance(BSShadowLight* apLight, float afValue);
@@ -733,7 +733,7 @@ ShadowSceneNode::ShadowSceneNode(unsigned int auiLightQueueAddSize, unsigned int
     pSunShadowLight = new BSShadowDirectionalLight(splits);
     pSunShadowLight->SetLight(pdefaultsun);
     pSunShadowLight->SetGodrayEmitter(true);
-    pSunShadowLight->SetGodrayNearClipDistance(1.0f);
+    pSunShadowLight->SetGodrayIntensity(1.0f);
     BSShadowLight_SetGodrayNearClipDistance(pSunShadowLight, 0.0f);
     BSShadowLight_SetGodrayGridResolution(pSunShadowLight, 0x40);
 

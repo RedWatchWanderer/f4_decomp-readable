@@ -24,6 +24,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "types/hknpContactSolverEvent.h"
 
 // @f4 0x140630aa0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1175,16 +1176,16 @@ namespace ns_hknpContactSolverEvent_getShapeKeyA {
 uint64_t hknpStreamContactJacobianUtil_getJacModHdr(uint64_t);
 uint64_t hknpStreamContactJacobianUtil_getJacModMfoldData(uint64_t);
 
-uint32_t hknpContactSolverEvent_getShapeKeyA(uint64_t self)
+uint32_t hknpContactSolverEvent_getShapeKeyA(hknpContactSolverEvent* self)
 {
-    const uint8_t contactSolverType = *reinterpret_cast<const uint8_t*>(self + 0x19);
+    const uint8_t contactSolverType =reinterpret_cast<const uint8_t&>(self->m_contactSolverType);
     if (contactSolverType == 1) {
-        const uint8_t manifoldIndex = *reinterpret_cast<const uint8_t*>(self + 0x18);
-        const uint64_t contactJacobian = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        const uint8_t manifoldIndex =self->m_manifoldIndex;
+        const uint64_t contactJacobian =reinterpret_cast<const uint64_t&>(self->m_contactJacobian);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(contactJacobian + ((static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) * 2)) * 8) + 0x10);
         return value4;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(self->m_contactJacobian);
     const uint64_t callResult1 = hknpStreamContactJacobianUtil_getJacModHdr(value2);
     const uint64_t jm = hknpStreamContactJacobianUtil_getJacModMfoldData(callResult1);
     return *reinterpret_cast<const uint32_t*>(jm);
@@ -1196,16 +1197,16 @@ namespace ns_hknpContactSolverEvent_getShapeKeyB {
 uint64_t hknpStreamContactJacobianUtil_getJacModHdr(uint64_t);
 uint64_t hknpStreamContactJacobianUtil_getJacModMfoldData(uint64_t);
 
-uint32_t hknpContactSolverEvent_getShapeKeyB(uint64_t self)
+uint32_t hknpContactSolverEvent_getShapeKeyB(hknpContactSolverEvent* self)
 {
-    const uint8_t contactSolverType = *reinterpret_cast<const uint8_t*>(self + 0x19);
+    const uint8_t contactSolverType =reinterpret_cast<const uint8_t&>(self->m_contactSolverType);
     if (contactSolverType == 1) {
-        const uint8_t manifoldIndex = *reinterpret_cast<const uint8_t*>(self + 0x18);
-        const uint64_t contactJacobian = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        const uint8_t manifoldIndex =self->m_manifoldIndex;
+        const uint64_t contactJacobian =reinterpret_cast<const uint64_t&>(self->m_contactJacobian);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(contactJacobian + ((static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) * 2)) * 8) + 0x14);
         return value4;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(self->m_contactJacobian);
     const uint64_t callResult1 = hknpStreamContactJacobianUtil_getJacModHdr(value2);
     const uint64_t jm = hknpStreamContactJacobianUtil_getJacModMfoldData(callResult1);
     return *reinterpret_cast<const uint32_t*>(jm + 0x4);

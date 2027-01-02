@@ -14503,7 +14503,7 @@ bool BSWin32TaskletManager::AttachTaskData(BSTaskletGroupData* apGroupData, BSTa
             *(void**)((uint8_t*)apTaskData + 0x10) == nullptr)
         {
             *(void**)((uint8_t*)apTaskData + 0x10) = apGroupData;
-            *((uint8_t*)apTaskData + 8) = 0;
+            apTaskData->bYielding = 0;
             if (abLastTask)
                 *((uint8_t*)apGroupData + 0x41) = 0;
             bResult = BSWin32TaskletManager_QueueTaskData(this, *(BSWin32TaskletData*)apTaskData);
@@ -14573,10 +14573,10 @@ bool BSWin32TaskletManager::CloseTaskGroupData(BSWin32TaskletManager* apGroupDat
 class BGSProcedureRangeCreator
 {
 public:
-    void BSWin32TaskletManager_DestroyTaskGroupData(BGSProcedureRange* apData);
+    void BSWin32TaskletManager_DestroyTaskGroupData(BSTaskletGroupData* apData);
 };
 
-void BGSProcedureRangeCreator::BSWin32TaskletManager_DestroyTaskGroupData(BGSProcedureRange* apData)
+void BGSProcedureRangeCreator::BSWin32TaskletManager_DestroyTaskGroupData(BSTaskletGroupData* apData)
 {
     delete apData;
 }

@@ -40,7 +40,7 @@ struct BSIMusicTrack
     virtual void ReservedSlot5();
     virtual void ReservedSlot6();
     virtual void ReservedSlot7();
-    virtual MusicStatus GetStatus();
+    virtual MusicStatus GetMusicStatus();
 };
 
 struct BGSMusicType
@@ -73,7 +73,7 @@ void BGSMusicType::BGSMusicType_DoUpdate()
     }
 
     if (status != MusicStopping && status != MusicStopped &&
-        tracks[currentTrack]->GetStatus() == MusicStopped)
+        tracks[currentTrack]->GetMusicStatus() == MusicStopped)
     {
         if ((reinterpret_cast<const uint8_t&>(uiFlags) & repeatFlag) == 0)
         {
@@ -87,7 +87,7 @@ void BGSMusicType::BGSMusicType_DoUpdate()
     }
     else if (status == MusicStopping)
     {
-        status = tracks[currentTrack]->GetStatus();
+        status = tracks[currentTrack]->GetMusicStatus();
     }
 
     tracks[currentTrack]->DoUpdate();
@@ -241,7 +241,7 @@ public:
     virtual void Unk006();
     virtual void Unk007();
     virtual void Unk008();
-    virtual void Run(void* value); // 0x48
+    virtual void DoSetDuckingAttenuation(void* value); // 0x48
 };
 
 // Reasoned: runs the item at the cursor (0x14) when it is in range (items at 0x30, count at 0x40).
@@ -260,7 +260,7 @@ struct BGSMusicType_DoApplyDuckingAttenuation_List
 void BGSMusicType_DoApplyDuckingAttenuation_List::BGSMusicType_DoApplyDuckingAttenuation(void* value)
 {
     if (cursor < count)
-        items[cursor]->Run(value);
+        items[cursor]->DoSetDuckingAttenuation(value);
 }
 
 // @f4 0x1404bb800  shared/tesforms/gameplay/BGSMusicType.cpp:119

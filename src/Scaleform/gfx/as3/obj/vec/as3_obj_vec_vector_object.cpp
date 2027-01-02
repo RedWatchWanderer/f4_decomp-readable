@@ -8172,7 +8172,7 @@ struct Scaleform_GFx_AS3_UnboxArgV2_long_long_long
 
 struct Scaleform_GFx_AS3_DefArgs2_long_long
 {
-    int m0; // +0x0
+    int _0; // +0x0
     long _1; // +0x4
 };
 
@@ -8211,7 +8211,7 @@ Scaleform_GFx_AS3_UnboxArgV2_long_long_long* Scaleform_GFx_AS3_UnboxArgV2_long_l
     apArg1->Vm = vm;
     apArg1->r = 0;
     Object3* sub = (Object3*)&apArg1->m18;
-    sub->m0 = da->m0;
+    sub->m0 = da->_0;
     if (apArg4 != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(argv, &tmp, sub);
@@ -9013,6 +9013,29 @@ void* Scaleform_GFx_AS3_Classes_fl_vec_Vector_object_ctor(Vector_object* apArg1,
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_vec_Vector_object_ctor
 
 // @f4 0x1422b9890  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:472
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace InstanceTraits
+{
+namespace fl_vec
+{
+struct Vector_object
+{
+    char pad0[0x68];
+    unsigned int MemSize; // +0x68
+    char pad6C[0x4];
+    __int64 Flags; // +0x70
+};
+}
+}
+}
+}
+}
+
 extern unsigned char Scaleform_GFx_AS3_fl_vec_Vector_objectCI[];
 extern __int64 Scaleform_GFx_AS3_fl_vec_Vector_objectCI_InstanceMethod;
 extern unsigned char Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_vftable[];
@@ -9025,9 +9048,9 @@ __int64 Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ctor(__int64 obj, 
     __int64 value6;
     __int64 value8;
     Scaleform_GFx_AS3_InstanceTraits_RTraits_ctor(obj, value, value2, value3, value4, (unsigned char)(unsigned int)flag, (unsigned char)(unsigned int)flag2);
-    *(__int64*)(obj + 0x70) |= (__int64)1;
+    reinterpret_cast<Scaleform::GFx::AS3::InstanceTraits::fl_vec::Vector_object*>(obj)->Flags |= (__int64)1;
     *(int*)(obj + 0x78) = 11;
-    *(int*)(obj + 0x68) = 120;
+    reinterpret_cast<Scaleform::GFx::AS3::InstanceTraits::fl_vec::Vector_object*>(obj)->MemSize = 120;
     *(__int64*)obj = (__int64)Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_vftable;
     __int64 ptr = *(__int64*)Scaleform_GFx_AS3_fl_vec_Vector_objectCI;
     unsigned char flag3 = 0;
@@ -10211,7 +10234,7 @@ struct Value
 };
 struct UnboxArgV2
 {
-    VM* vm;
+    VM* Vm;
     Value* pResult;
     int Result;
     ASStringNode* pArg;
@@ -10223,7 +10246,7 @@ void UnboxArgV2::Scaleform_GFx_AS3_UnboxArgV2_long_Scaleform_GFx_ASString_long_d
     ASStringNode* n = pArg;
     if (--n->RefCount == 0)
         n->ReleaseNode();
-    if (!vm->HandleException)
+    if (!Vm->HandleException)
     {
         Value* p = pResult;
         int r = Result;
@@ -17115,7 +17138,7 @@ void Scaleform_GFx_AS3_VectorBase_Slice_Ptr(void* pVectorBase, Scaleform::GFx::A
                    const Scaleform::GFx::AS3::Value* argv, void* pVector);
 
 // src: PC_PDB_2019 0x1422be020
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3map(void* pVector, Scaleform::GFx::AS3::Value& result, unsigned int argc,
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_AS3slice(void* pVector, Scaleform::GFx::AS3::Value& result, unsigned int argc,
                    const Scaleform::GFx::AS3::Value* argv)
 {
     Scaleform_GFx_AS3_VectorBase_Slice_Ptr((char*)pVector + 0x40, result, argc, argv, pVector);

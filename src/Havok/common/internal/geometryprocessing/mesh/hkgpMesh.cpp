@@ -18172,14 +18172,14 @@ struct List {
     hkGeometryProcessing_PoolAllocator_hkgpMeshBase_Vertex_32_Pool* m_allocator;
     Node* m_used;
     int32_t m_numUsed;
-    void Remove(Node* n);
+    void release(Node* n);
 };
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
 typedef void (*FreeFn)(Allocator*, hkGeometryProcessing_PoolAllocator_hkgpMeshBase_Vertex_32_Pool*, uint32_t);
 
-void List::Remove(Node* item)
+void List::release(Node* item)
 {
     Node* p = item->prev;
     Node* nx = item->next;

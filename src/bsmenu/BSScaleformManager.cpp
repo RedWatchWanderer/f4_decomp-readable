@@ -1575,13 +1575,13 @@ void BSScaleformAllocatorPaged::Free()
 }   // namespace ns_BSScaleformAllocatorPaged_Free
 
 // @f4 0x142113150  Scaleform/src/gfx/GFx_Loader.h:285
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Scaleform::GFx::Translator virtual slot 1: returns zero.
+class Translator {
 public:
     virtual int Scaleform_GFx_Translator_GetCaps();
 };
 
-int BGSActionData::Scaleform_GFx_Translator_GetCaps() {
+int Translator::Scaleform_GFx_Translator_GetCaps() {
     return 0;
 }
 

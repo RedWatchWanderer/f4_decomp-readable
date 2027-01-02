@@ -83,11 +83,11 @@ void NiPSysGravityStrengthCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c73630  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:96
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysGravityStrengthCtlr_IsEqual(void)
+bool NiPSysGravityStrengthCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c736f0  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:25
@@ -103,19 +103,19 @@ DispatchObject* NiPSysGravityStrengthCtlr_ctor_char(DispatchObject* self, const 
 
 // @f4 0x141c73720  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:29
 namespace ns_NiPSysGravityStrengthCtlr_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysGravityStrengthCtlr.  src: RTTI
 extern const void* const NiPSysGravityStrengthCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysGravityStrengthCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysGravityStrengthCtlr_ctor();
+    NiPSysGravityStrengthCtlr* NiPSysGravityStrengthCtlr_ctor();
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor(CombatInventoryItem* item);
+void NiPSysModifierFloatCtlr_ctor(NiPSysGravityStrengthCtlr* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysGravityStrengthCtlr_ctor()
+// src: RTTI - NiPSysGravityStrengthCtlr constructor.
+NiPSysGravityStrengthCtlr* NiPSysGravityStrengthCtlr::NiPSysGravityStrengthCtlr_ctor()
 {
     NiPSysModifierFloatCtlr_ctor(this);
     vftable = NiPSysGravityStrengthCtlr_vftable;

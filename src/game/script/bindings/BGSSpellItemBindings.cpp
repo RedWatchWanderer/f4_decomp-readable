@@ -1419,7 +1419,7 @@ bool BSScript_NativeFunction0_SpellItem_bool_HasStub(BSScript_NativeFunction0_Sp
 
 // @f4 0x1413e8c90  bsscript/bsscriptnativefunctionimpl.inl:160
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_HasStub_SpellItem();
 
@@ -1429,7 +1429,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_HasStub_SpellItem()
+bool NativeFunction2::BSScript_NativeFunction2_HasStub_SpellItem()
 {
     return pStub != 0;
 }

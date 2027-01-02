@@ -47,6 +47,13 @@ TESCamera::TESCamera() : RotationInput_x(BSTPoint2_float_BSTPointDefaultOps_floa
 
 // @f4 0x14082e6b0  shared/camera/TESCamera.cpp:20
 namespace ns_TESCamera_dtor {
+struct TESCamera
+{
+    char pad0[0x20];
+    uint64_t spCameraRoot; // +0x20
+    uint64_t spCurrentState; // +0x28
+};
+
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -71,14 +78,14 @@ extern unsigned char TESCamera_vftable[];
 void TESCamera_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESCamera_vftable);
-    const uint64_t oldCurrentState = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t oldCurrentState =reinterpret_cast<TESCamera*>(self)->spCurrentState;
     if (oldCurrentState != 0) {
         const uint32_t atomicValue321 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At10*>(oldCurrentState)->value));
         if (atomicValue321 == 0) {
             delete reinterpret_cast<TESCameraState*>(oldCurrentState);
         }
     }
-    const uint64_t oldCameraRoot = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t oldCameraRoot =reinterpret_cast<TESCamera*>(self)->spCameraRoot;
     if (oldCameraRoot != 0) {
         const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldCameraRoot)->value));
         if (atomicValue571 == 0) {

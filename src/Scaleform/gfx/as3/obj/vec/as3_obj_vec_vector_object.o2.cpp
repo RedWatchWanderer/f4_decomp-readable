@@ -637,13 +637,13 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_Ptr_GFx_ASStringNode_AS3_Obj_Vec_Al
 }
 
 // @f4 0x1422c87d0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:356
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class VectorBase {
 public:
     virtual int Scaleform_GFx_AS3_VectorBase_long_GetDefaultValue();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_VectorBase_long_GetDefaultValue() {
+int VectorBase::Scaleform_GFx_AS3_VectorBase_long_GetDefaultValue() {
     return 0;
 }
 
@@ -1073,11 +1073,32 @@ void Vector_uint::GetDynamicProperty(AbsoluteIndex ind, Value& value) {
 
 // @f4 0x1422c8970  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.h:434
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_GetEnclosedClassTraits {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_vec
+{
+struct Vector_object
+{
+    char pad0[0x28];
+    uint64_t pTraits; // +0x28
+};
+}
+}
+}
+}
+}
+
 extern uint64_t Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All_2(uint64_t);
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_GetEnclosedClassTraits(int64_t self)
 {
-  int64_t all = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All_2(*(uint64_t *)(self + 0x28));
+  int64_t all = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All_2(reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_vec::Vector_object*>(self)->pTraits);
   return *(uint64_t *)(*(int64_t *)(all + 0x28) + 0xd0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_GetEnclosedClassTraits

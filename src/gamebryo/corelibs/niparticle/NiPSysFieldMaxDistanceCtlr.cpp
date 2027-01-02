@@ -86,11 +86,11 @@ void NiPSysFieldMaxDistanceCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c724c0  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:96
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysFieldMaxDistanceCtlr_IsEqual(void)
+bool NiPSysFieldMaxDistanceCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c72580  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:25

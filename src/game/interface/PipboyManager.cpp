@@ -2337,10 +2337,10 @@ namespace ns_PipboyManager_GetLoadMenuImmediate {
 char* InterfaceStrings_QPipboyMenu();
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-bool PipboyManager_GetLoadMenuImmediate(char* self, char* arMenuName)
+bool PipboyManager_GetLoadMenuImmediate(char* self, BSFixedString* arMenuName)
 {
     char* value2 = *reinterpret_cast<char**>(InterfaceStrings_QPipboyMenu());
-    char* menuName = *reinterpret_cast<char**>(arMenuName);
+    char* menuName =reinterpret_cast<char*&>(arMenuName->pData);
     return menuName == value2;
 }
 }   // namespace ns_PipboyManager_GetLoadMenuImmediate

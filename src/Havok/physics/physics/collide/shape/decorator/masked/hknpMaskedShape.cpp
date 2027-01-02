@@ -769,13 +769,13 @@ class hknpMaskedShape : public hknpDecoratorShape
 public:
     virtual void castRayImpl(hknpCollisionQueryContext* queryContext, const hknpRayCastQuery& query, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, hknpCollisionQueryCollector* collector) const;
     char pad38[8];
-    const hknpShapeKeyMask* m_maskWrapper; // +0x40
+    const hknpShapeKeyMask* m_mask; // +0x40
 };
 
 void hknpMaskedShape::castRayImpl(hknpCollisionQueryContext* queryContext, const hknpRayCastQuery& query, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, hknpCollisionQueryCollector* collector) const
 {
     hknpShapeQueryInfo maskedTargetShapeInfo(targetShapeInfo);
-    maskedTargetShapeInfo.m_shapeKeyMask = m_maskWrapper;
+    maskedTargetShapeInfo.m_shapeKeyMask = m_mask;
     m_coreShape->castRayImpl(queryContext, query, targetShapeFilterData, maskedTargetShapeInfo, collector);
 }
 }   // namespace ns_hknpMaskedShape_castRayImpl

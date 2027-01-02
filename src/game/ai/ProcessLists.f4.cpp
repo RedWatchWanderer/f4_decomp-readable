@@ -12473,8 +12473,8 @@ struct hknpActivationBehavior
 {
     enum Enum
     {
-        ACTIVATE = 0,
-        DO_NOT_ACTIVATE = 1
+        KEEP_DEACTIVATED,
+        ACTIVATE
     };
 };
 
@@ -12775,7 +12775,7 @@ void UpdatePoseBounds(const BSScrapArray<BSTTuple<Actor*, bhkNPCollisionObject*>
             hkVector4f poseBoundScale;
             ragdollPoseAABB.getHalfExtents(poseBoundScale);
             pphysicsWorld->setScaledConvexShapeScale(pBody->m_id, pposeBoundShape, poseBoundScale, hknpShape::SCALE_VERTICES);
-            pphysicsWorld->setBodyPosition(pBody->m_id, poseBoundCenter, hknpActivationBehavior::ACTIVATE);
+            pphysicsWorld->setBodyPosition(pBody->m_id, poseBoundCenter, hknpActivationBehavior::KEEP_DEACTIVATED);
         }
     }
     hknpBSWorld::DeferPhysicsCommands(false);

@@ -132,7 +132,7 @@ public:
   virtual void vf14();
   virtual void SetAccelerationDecelerationMult();
   virtual void GetPathRequest();
-  virtual PathState *GetState();
+  virtual PathState *GetRequest();
 };
 struct CombatPathingSearchPolicyStandard {
   void *pSearch, *pRequest;
@@ -248,10 +248,10 @@ void CombatBehaviorFlee::Enter() {
         destination, parameters);
     spPath = path;
     CombatBehaviorContextFlee_AddFleeAvoidNodes(spPath, fAvoidNodeCost);
-    spPath->GetState()->pathFlags |= 1;
+    spPath->GetRequest()->pathFlags |= 1;
     CombatPath *fleePath = spPath;
     bool walk = Actor_DoesSwim(spattacker.pObject);
-    PathState *movement = fleePath->GetState();
+    PathState *movement = fleePath->GetRequest();
     if (walk)
       movement->movementFlags |= 2;
     else

@@ -72,6 +72,7 @@
 #include "NiPointer.h"
 #include "enums/BGSBodyPartDefs.h"
 #include "BSTObjectArena.h"
+#include "types/Crime.h"
 
 template <class T> struct IBSTCreator;
 class BSPathingRequest;
@@ -2646,15 +2647,15 @@ struct Object2;
 struct Object
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int uiRefCount; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0x7];
-    int m18; // +0x18
+    int iValue; // +0x18
     uint8_t pad1c[0x4];
     void* m20; // +0x20
     uint8_t pad28[0x20];
-    void* m48; // +0x48
+    void* rotObject; // +0x48
 };
 
 struct Object2
@@ -2670,15 +2671,15 @@ void BSFixedString_ctor_2(void*, void*, void*, void*);
 
 void* BSTAnimationGraphDataChannel_Actor_float_ActorSpeedSmoothedChannel_ctor(Object* arChannelName, void* arObject, void* arInitialVal, Object2* apArg1)
 {
-    arChannelName->m8 = 0;
+    arChannelName->uiRefCount = 0;
     (&arChannelName->m0)[0] = BSAnimationGraphChannel_vftable;
     BSFixedString_ctor_2(&arChannelName->m10, arObject, arInitialVal, apArg1);
-    arChannelName->m18 = 0;
+    arChannelName->iValue = 0;
     ActorSpeedSmoothedChannel_Actor_float_ctor(&arChannelName->m20);
-    arChannelName->m48 = arInitialVal;
+    arChannelName->rotObject = arInitialVal;
     arChannelName->m0 = BSTAnimationGraphDataChannel_vftable_ActorSpeedSmoothedChannel_BSAnimationGraphChannel;
     arChannelName->m20 = BSTAnimationGraphDataChannel_vftable_ActorSpeedSmoothedChannel;
-    arChannelName->m18 = apArg1->m0;
+    arChannelName->iValue = apArg1->m0;
     return arChannelName;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorSpeedSmoothedChannel_ctor
@@ -2792,15 +2793,15 @@ struct Object2;
 struct Object
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int uiRefCount; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0x7];
-    int m18; // +0x18
+    int iValue; // +0x18
     uint8_t pad1c[0x4];
     void* m20; // +0x20
     uint8_t pad28[0x18];
-    void* m40; // +0x40
+    void* rotObject; // +0x40
 };
 
 struct Object2
@@ -2816,15 +2817,15 @@ void BSFixedString_ctor_2(void*, void*, void*, void*);
 
 void* BSTAnimationGraphDataChannel_ctor_ActorTurnDeltaSmoothedChannel(Object* arChannelName, void* arObject, void* arInitialVal, Object2* apArg1)
 {
-    arChannelName->m8 = 0;
+    arChannelName->uiRefCount = 0;
     (&arChannelName->m0)[0] = BSAnimationGraphChannel_vftable;
     BSFixedString_ctor_2(&arChannelName->m10, arObject, arInitialVal, apArg1);
-    arChannelName->m18 = 0;
+    arChannelName->iValue = 0;
     ActorTurnDeltaSmoothedChannel_Actor_float_ctor(&arChannelName->m20);
-    arChannelName->m40 = arInitialVal;
+    arChannelName->rotObject = arInitialVal;
     arChannelName->m0 = BSTAnimationGraphDataChannel_vftable_ActorTurnDeltaSmoothedChannel_BSAnimationGraphChannel;
     arChannelName->m20 = BSTAnimationGraphDataChannel_vftable_ActorTurnDeltaSmoothedChannel;
-    arChannelName->m18 = apArg1->m0;
+    arChannelName->iValue = apArg1->m0;
     return arChannelName;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_ctor_ActorTurnDeltaSmoothedChannel
@@ -4752,13 +4753,13 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(uint32_t*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* FindActorsToRespondToCrimeinHighListVisitor_ctor(char* self, char* arOutActorArray, char* arCrime)
+char* FindActorsToRespondToCrimeinHighListVisitor_ctor(char* self, char* arOutActorArray, Crime* arCrime)
 {
     *reinterpret_cast<char**>(self) = arOutActorArray;
-    uint32_t l30 = *reinterpret_cast<uint32_t*>((arCrime + 0xC));
+    uint32_t l30 =reinterpret_cast<uint32_t&>(arCrime->hCriminal);
     *reinterpret_cast<char**>((self + 0x8)) = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&l30, (self + 0x8));
-    l30 = *reinterpret_cast<uint32_t*>((arCrime + 0x8));
+    l30 =reinterpret_cast<uint32_t&>(arCrime->hCrimetarget);
     *reinterpret_cast<char**>((self + 0x10)) = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&l30, (self + 0x10));
     return self;
@@ -4893,23 +4894,36 @@ void* PathingStreamSaveGameScrapMaps_ctor(PathingStreamSaveGameScrapMaps* apThis
 
 // @f4 0x140de2930  game/ai/movement/PathingStreamSaveLoadGame.h:86
 namespace ns_PathingStreamScrapMaps_ctor {
+struct PathingStreamScrapMaps
+{
+    char pad0[0x20];
+    uint64_t PathingSolutionMap_PointerTupleArray_pScrapHeap; // +0x20
+    uint64_t PathingSolutionMap_PointerTupleArray_pBuffer; // +0x28
+    unsigned int PathingSolutionMap_PointerTupleArray_uiAllocSize; // +0x30
+    char pad34[0xC];
+    uint64_t PlayIdleResultMap_PointerTupleArray_pScrapHeap; // +0x40
+    uint64_t PlayIdleResultMap_PointerTupleArray_pBuffer; // +0x48
+    unsigned int PlayIdleResultMap_PointerTupleArray_uiAllocSize; // +0x50
+};
+
 uint64_t BSTArrayBase_ctor(uint64_t);
 
 extern __declspec(thread) uint64_t PathingStreamScrapMaps_pInstance;
 
 uint64_t PathingStreamScrapMaps_ctor(uint64_t self)
 {
+    PathingStreamScrapMaps* pThis = reinterpret_cast<PathingStreamScrapMaps*>(self);
     *reinterpret_cast<uint64_t*>((self + 0x18) - 0x18) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>((self + 0x18) - 0x10) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>((self + 0x18) - 0x8) = 0;
     BSTArrayBase_ctor((self + 0x18));
-    *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0x30) = 0;
+    pThis->PathingSolutionMap_PointerTupleArray_pScrapHeap = static_cast<uint64_t>(0);
+    pThis->PathingSolutionMap_PointerTupleArray_pBuffer = static_cast<uint64_t>(0);
+    pThis->PathingSolutionMap_PointerTupleArray_uiAllocSize = 0;
     BSTArrayBase_ctor(self + 0x38);
-    *reinterpret_cast<uint64_t*>(self + 0x40) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x48) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0x50) = 0;
+    pThis->PlayIdleResultMap_PointerTupleArray_pScrapHeap = static_cast<uint64_t>(0);
+    pThis->PlayIdleResultMap_PointerTupleArray_pBuffer = static_cast<uint64_t>(0);
+    pThis->PlayIdleResultMap_PointerTupleArray_uiAllocSize = 0;
     BSTArrayBase_ctor(self + 0x58);
     PathingStreamScrapMaps_pInstance = self;
     return self;

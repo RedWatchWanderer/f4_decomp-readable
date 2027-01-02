@@ -2140,7 +2140,7 @@ struct BGSBipedObjectForm {
     virtual void a4();
     virtual void a5();
     virtual void a6();
-    virtual void target();
+    virtual void FillsBipedSlot();
 };
 struct TESObjectARMO {
     char m_pad_0[0x1e0];
@@ -2148,7 +2148,7 @@ struct TESObjectARMO {
     void GetShield();
 };
 
-void TESObjectARMO::GetShield() { m_base.target(); }
+void TESObjectARMO::GetShield() { m_base.FillsBipedSlot(); }
 }   // namespace ns_TESObjectARMO_GetShield
 
 // @f4 0x140332e80  shared/tesforms/objects/TESObjectARMO.cpp:493

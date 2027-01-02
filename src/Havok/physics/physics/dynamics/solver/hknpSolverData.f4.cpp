@@ -25,6 +25,8 @@
 #include "types/hknpIdxRange.h"
 #include "types/hknpShapeTagCodec.h"
 #include "types/hknpSpaceSplitterData.h"
+#include "types/hknpImmediateConstraintIdDiscriminant.h"
+#include "types/hkpConstraintAtom.h"
 
 // @f4 0x1418f3df0  Havok/physics/physics/dynamics/solver/hknpSolverData.cpp:35
 namespace ns_hknpSolverData_ctor {
@@ -321,7 +323,6 @@ class hknpDeactivationManager;
 struct hknpDeactivationState;
 struct hknpDeactivationThreadData;
 class hknpEventDispatcher;
-struct hknpImmediateConstraintIdDiscriminant;
 class hknpInternalCommandProcessor;
 class hknpMaterialLibrary;
 struct hknpMotionCinfo;
@@ -348,7 +349,6 @@ class hknpTriangleShape;
 class hknpWorld;
 struct hknpWorldCinfo;
 struct hknpWorldSignals;
-struct hkpConstraintAtom;
 class hkpConstraintData;
 struct hkpConstraintRuntime;
 namespace hkBlockStreamBase {
@@ -994,9 +994,6 @@ public:
     enum ConstraintType {};
     unsigned __int64 m_userData;   // 0x10
 };
-struct hknpImmediateConstraintIdDiscriminant
-{
-};
 class hknpConstraint
 {
 public:
@@ -1020,11 +1017,6 @@ public:
     unsigned short m_runtimeSize;   // 0x26
     hkpConstraintRuntime* m_runtime;   // 0x28
     unsigned __int64 m_userData;   // 0x30
-};
-struct hkpConstraintAtom
-{
-    enum AtomType {};
-    hkEnum<hkpConstraintAtom::AtomType,unsigned short> m_type;   // 0x0
 };
 namespace hknpConstraintAtomSolverSetup {
     void buildJacobianMt(hknpSimulationThreadContext const & tl, hknpWorld * world, hknpConstraint * constraint, hknpCsAtomJacGrid & grid, hkBlockStream<unsigned char> * stream, hkBlockStream<unsigned char> * tempsStream, hknpCdPairStream * activeStream);   // callee 0x1418f83f0

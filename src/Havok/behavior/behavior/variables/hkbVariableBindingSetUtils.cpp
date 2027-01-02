@@ -12,37 +12,54 @@
 #include "types/hkaMirroredSkeleton.h"
 #include "enums/hkbVariableBindingSet_Binding_BindingType.h"
 #include "enums/hkbVariableBindingSet_Binding_InternalBindingFlags.h"
+#include "fields/hkbBehaviorGraph.h"
 
 // @f4 0x1418d1690  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.cpp:24
+struct hkbBehaviorGraphData
+{
+    char pad0[0x20];
+    uint64_t m_variableInfos_m_data; // +0x20
+    int m_variableInfos_m_size; // +0x28
+    char pad2C[0x4];
+    uint64_t m_characterPropertyInfos_m_data; // +0x30
+    int m_characterPropertyInfos_m_size; // +0x38
+    char pad3C[0x14];
+    uint64_t m_variableBounds_m_data; // +0x50
+    int m_variableBounds_m_size; // +0x58
+};
+
 void hkbSyncVariableSetup_setRootBehavior(uint64_t *self,int64_t rootBehavior)
 {
-  *self = *(uint64_t *)(rootBehavior + 0x110);
+  fields::hkbSyncVariableSetup* pThis = reinterpret_cast<fields::hkbSyncVariableSetup*>(self);
+  *self = reinterpret_cast<uint64_t&>(reinterpret_cast<fields::hkbBehaviorGraph*>(rootBehavior)->m_variableValueSet);
   int64_t value1 = *(int64_t *)(rootBehavior + 200);
   if (value1 == 0) {
-    self[6] = 0;
-    *(uint32_t *)(self + 8) = 0;
+    reinterpret_cast<uint64_t&>(pThis->m_variableBounds) = 0;
+    pThis->m_numMinMaxVariableValues = 0;
     return;
   }
-  self[6] = *(uint64_t *)(value1 + 0x50);
-  *(uint32_t *)(self + 8) = *(uint32_t *)(value1 + 0x58);
+  reinterpret_cast<uint64_t&>(pThis->m_variableBounds) = reinterpret_cast<hkbBehaviorGraphData*>(value1)->m_variableBounds_m_data;
+  pThis->m_numMinMaxVariableValues = reinterpret_cast<hkbBehaviorGraphData*>(value1)->m_variableBounds_m_size;
 }
 
 // @f4 0x1418d16d0  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.cpp:41
 void hkbSyncVariableSetup_setCurrentBehavior(int64_t self,int64_t currentBehavior)
 {
-  *(uint64_t *)&((fields::hkbSyncVariableSetup *)self)->m_variableIdMap = *(uint64_t *)(currentBehavior + 0x178);
-  *(uint64_t *)&((fields::hkbSyncVariableSetup *)self)->m_characterPropertyIdMap = *(uint64_t *)(currentBehavior + 0x188);
+  fields::hkbBehaviorGraph* pHkbBehaviorGraph = reinterpret_cast<fields::hkbBehaviorGraph*>(currentBehavior);
+  *(uint64_t *)&((fields::hkbSyncVariableSetup *)self)->m_variableIdMap = reinterpret_cast<uint64_t&>(pHkbBehaviorGraph->m_internalToRootVariableIdMap_m_data);
+  *(uint64_t *)&((fields::hkbSyncVariableSetup *)self)->m_characterPropertyIdMap = reinterpret_cast<uint64_t&>(pHkbBehaviorGraph->m_internalToCharacterCharacterPropertyIdMap_m_data);
   int64_t value1 = *(int64_t *)(currentBehavior + 200);
+  hkbBehaviorGraphData* pHkbBehaviorGraphData = reinterpret_cast<hkbBehaviorGraphData*>(value1);
   if (value1 == 0) {
     *(uint64_t *)&((fields::hkbSyncVariableSetup *)self)->m_variableInfos = 0;
     *(uint64_t *)&((fields::hkbSyncVariableSetup *)self)->m_characterPropertyInfos = 0;
     *(uint64_t *)(self + 0x38) = 0;
     return;
   }
-  *(uint64_t *)&((fields::hkbSyncVariableSetup *)self)->m_variableInfos = *(uint64_t *)(value1 + 0x20);
-  *(uint64_t *)&((fields::hkbSyncVariableSetup *)self)->m_characterPropertyInfos = *(uint64_t *)(value1 + 0x30);
-  *(uint32_t *)&((fields::hkbSyncVariableSetup *)self)->m_numVariableInfos = *(uint32_t *)(value1 + 0x28);
-  *(uint32_t *)&((fields::hkbSyncVariableSetup *)self)->m_numCharacterPropertyInfos = *(uint32_t *)(value1 + 0x38);
+  *(uint64_t *)&((fields::hkbSyncVariableSetup *)self)->m_variableInfos = pHkbBehaviorGraphData->m_variableInfos_m_data;
+  *(uint64_t *)&((fields::hkbSyncVariableSetup *)self)->m_characterPropertyInfos = pHkbBehaviorGraphData->m_characterPropertyInfos_m_data;
+  *(uint32_t *)&((fields::hkbSyncVariableSetup *)self)->m_numVariableInfos = pHkbBehaviorGraphData->m_variableInfos_m_size;
+  *(uint32_t *)&((fields::hkbSyncVariableSetup *)self)->m_numCharacterPropertyInfos = pHkbBehaviorGraphData->m_characterPropertyInfos_m_size;
 }
 
 // @f4 0x1418d1730  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.cpp:63
@@ -837,14 +854,14 @@ unsigned int hkFlags<hkbVariableBindingSet::Binding::InternalBindingFlags, signe
 
 // @f4 0x1418d24d0  Havok/common/base/container/array/hkarray.inl:468
 namespace ns_hkArrayBase_hkbVariableBounds_begin {
-// src: PC_PDB_2019 0x1418d24d0  hkbVariableBindingSetUtils::MemberTypeToVariableTypeConverter
-struct hkbVariableBindingSetUtils
+// src: PC_PDB_2019 0x1418d24d0  (the name)
+struct hkArrayBase
 {
     void* m_data;                // 0x00
     void* getPtr() const;
 };
 
-void* hkbVariableBindingSetUtils::getPtr() const
+void* hkArrayBase::getPtr() const
 {
     return m_data;
 }

@@ -663,9 +663,9 @@ public:
 // src: PC_PDB_2019 (ATTACK_STATE_ENUM; the bow states assumed)
 enum ATTACK_STATE_ENUM
 {
-    ATTACK_STATE_BOW_ATTACHED = 8,
-    ATTACK_STATE_BOW_DRAWN = 9,
-    ATTACK_STATE_BOW_RELEASING = 10
+    ATTACK_STATE_BOW_ATTACHED = 9,
+    ATTACK_STATE_BOW_DRAWN,
+    ATTACK_STATE_BOW_RELEASING
 };
 
 
@@ -5009,16 +5009,16 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorGunFire_ctor(VtableObje
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunFire_ctor
 
 // @f4 0x140895410
-struct CombatBehaviorNode {
+struct CombatBehaviorTreeNodeObject {
     const void* const* dispatch;
 };
 
 extern "C" {
     extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorGunFireCharge_vftable[];
-    void CombatBehaviorTreeNode_ctor(CombatBehaviorNode*);
+    void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject*);
 }
 
-CombatBehaviorNode* CombatBehaviorTreeNodeObject_CombatBehaviorGunFireCharge_ctor(CombatBehaviorNode* node)
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorGunFireCharge_ctor(CombatBehaviorTreeNodeObject* node)
 {
     CombatBehaviorTreeNode_ctor(node);
     node->dispatch = CombatBehaviorTreeNodeObject_CombatBehaviorGunFireCharge_vftable;

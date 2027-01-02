@@ -76,14 +76,14 @@ void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHan
         ((TESForm *)(this_00))->SetTemporary();
     }
     *(uint32_t *)(this_00 + 0xd0) = *arLocation;
-    *(uint32_t *)(this_00 + 0xd4) = arLocation[1];
-    *(uint32_t *)(this_00 + 0xd8) = arLocation[2];
+    *(uint32_t *)(this_00 + 0xd4) = reinterpret_cast<uint32_t&>(reinterpret_cast<NiPoint3*>(arLocation)->y);
+    *(uint32_t *)(this_00 + 0xd8) = reinterpret_cast<uint32_t&>(reinterpret_cast<NiPoint3*>(arLocation)->z);
     if (apSpace != nullptr) {
-        if (apSpace[0x1a] == (uint8_t)0x3f) {
+        if (reinterpret_cast<TESForm*>(apSpace)->cFormType == (uint8_t)0x3f) {
             *(uint8_t **)(this_00 + 0xb8) = apSpace;
             v6 = true;
         }
-        else if (apSpace[0x1a] == (uint8_t)0x4a) {
+        else if (reinterpret_cast<TESForm*>(apSpace)->cFormType == (uint8_t)0x4a) {
             persistentCell = ((uint8_t *)(((TESWorldSpace *)(apSpace))->GetPersistentCell()));
             if (persistentCell != nullptr) {
                 *(uint8_t **)(this_00 + 0xb8) = persistentCell;

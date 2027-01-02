@@ -5604,6 +5604,15 @@ void* BGSCombinedCellGeometryDB_CDX_Pager_ctor(void* apArg1, void* aPageCount)
 
 // @f4 0x140364430  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:1652
 namespace ns_BGSCombinedCellGeometryDB_PreloadTask_ctor {
+namespace BGSCombinedCellGeometryDB
+{
+struct PreloadTask
+{
+    char pad0[0xE500];
+    uint64_t Queue_pLLQueue; // +0xE500
+};
+}
+
 uint64_t IOSystemTask_ctor();
 uint64_t BSTLocklessQueue_ObjQueueBase_ctor_PreloadTask(uint64_t);
 
@@ -5617,10 +5626,10 @@ uint64_t BGSCombinedCellGeometryDB_PreloadTask_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x80) = reinterpret_cast<uintptr_t>(BSTCommonStaticMessageQueue_vftable_PreloadTask);
     if (self + 0x100 != 0) {
         BSTLocklessQueue_ObjQueueBase_ctor_PreloadTask(self + 0x100);
-        *reinterpret_cast<uint64_t*>(self + 0xe500) = self + 0x100;
+        reinterpret_cast<BGSCombinedCellGeometryDB::PreloadTask*>(self)->Queue_pLLQueue = self + 0x100;
         return self;
     }
-    *reinterpret_cast<uint64_t*>(self + 0xe500) = 0;
+    reinterpret_cast<BGSCombinedCellGeometryDB::PreloadTask*>(self)->Queue_pLLQueue = 0;
     return self;
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_PreloadTask_ctor
@@ -13998,7 +14007,7 @@ struct Type4_8;
 
 struct Object
 {
-	unsigned __int64 u0;
+	unsigned __int64 pFPol;
 	Type4_8* pRoot;
 	char pad10[0xc];
 	unsigned int uiDepth;
@@ -14040,7 +14049,7 @@ void BSBTreeFile_BPTree_NewRoot_BGSCombinedCellGeometryDB(Object* apThis, BGSCom
 {
 	Local8 kLocal8;
 	Local20 uinewPage;
-	unsigned __int64 v0 = apThis->u0;
+	unsigned __int64 v0 = apThis->pFPol;
 	uinewPage.u0 = 0;
 	kLocal8.u0 = 0;
 	unsigned char r0 = BSBTreeFile_MemoryPager_AllocatePage(v0, &kLocal8, &uinewPage);
@@ -15572,52 +15581,52 @@ uint64_t ShiftRightQwordAt8By20(const layout::BGSCombinedCellGeometryDB_CDXInfoK
 
 // @f4 0x14036d310  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_QEmpty_Data {
-class NiAVObject {
+class BSTObjectArena {
 public:
     bool BSTObjectArena_QEmpty_Data();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x30];
-    uint32_t flags;
+    uint32_t Size;
 };
 
-bool NiAVObject::BSTObjectArena_QEmpty_Data()
+bool BSTObjectArena::BSTObjectArena_QEmpty_Data()
 {
-    return flags == 0;
+    return Size == 0;
 }
 }   // namespace ns_BSTObjectArena_QEmpty_Data
 
 // @f4 0x14036d320  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_QEmpty_ModelDB {
-class NiAVObject {
+class BSTObjectArena {
 public:
     bool BSTObjectArena_QEmpty_ModelDB();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x30];
-    uint32_t flags;
+    uint32_t Size;
 };
 
-bool NiAVObject::BSTObjectArena_QEmpty_ModelDB()
+bool BSTObjectArena::BSTObjectArena_QEmpty_ModelDB()
 {
-    return flags == 0;
+    return Size == 0;
 }
 }   // namespace ns_BSTObjectArena_QEmpty_ModelDB
 
 // @f4 0x14036d330  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_QEmpty_CDXInfoKey {
-class NiAVObject {
+class BSTObjectArena {
 public:
     bool BSTObjectArena_QEmpty_CDXInfoKey();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x30];
-    uint32_t flags;
+    uint32_t Size;
 };
 
-bool NiAVObject::BSTObjectArena_QEmpty_CDXInfoKey()
+bool BSTObjectArena::BSTObjectArena_QEmpty_CDXInfoKey()
 {
-    return flags == 0;
+    return Size == 0;
 }
 }   // namespace ns_BSTObjectArena_QEmpty_CDXInfoKey
 
@@ -15633,11 +15642,11 @@ struct TESObjectCELL {
     uint64_t GrassCreateLock;
     uint64_t GrassTaskLock;
     uint64_t unk40;
-    void* unk48;
+    void* spExtraList;
 };
 
 void* TESObjectCELL_QExtra(TESObjectCELL* self) {
-    return self->unk48;
+    return self->spExtraList;
 }
 }   // namespace ns_TESObjectCELL_QExtra
 
@@ -15675,16 +15684,16 @@ uint64_t GetUpperDword(const layout::BGSCombinedCellGeometryDB_CDXInfoKey* value
 
 // @f4 0x14036d390  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:378
 namespace ns_BGSCombinedCellGeometryDB_CDXInfoKey_QHighMatch {
-class NiObject {
+class CDXInfoKey {
 public:
-    bool BGSCombinedCellGeometryDB_CDXInfoKey_QHighMatch(const NiObject* other);
+    bool BGSCombinedCellGeometryDB_CDXInfoKey_QHighMatch(const CDXInfoKey* other);
 
-    void* vtable;
+    void* unk00;
 };
 
-bool NiObject::BGSCombinedCellGeometryDB_CDXInfoKey_QHighMatch(const NiObject* aRhs)
+bool CDXInfoKey::BGSCombinedCellGeometryDB_CDXInfoKey_QHighMatch(const CDXInfoKey* aRhs)
 {
-    return vtable == aRhs->vtable;
+    return unk00 == aRhs->unk00;
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_CDXInfoKey_QHighMatch
 

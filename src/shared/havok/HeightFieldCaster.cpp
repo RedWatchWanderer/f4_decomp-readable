@@ -886,7 +886,7 @@ public:
 struct hknpShapeCastQuery : public hknpCollisionQuery {
     const hknpConvexShape* m_shape;           // 0x20
     hkUint8 m_pad28[0x18];                    // 0x28
-    hkVector4f m_ray;                         // 0x40
+    hkVector4f m_ray_m_direction;                         // 0x40
     hkUint8 m_pad50[0x10];                    // 0x50
     hkFloat32 m_maxExtraPenetration;          // 0x60
     hkFloat32 m_startFraction;                // 0x64
@@ -1329,7 +1329,7 @@ void hknpCastShapeFuncs_castShapeConvex_HeightFieldCaster(
             hitFound = true;
             break;
         }
-        curBToA.getTranslation() = query.m_ray;
+        curBToA.getTranslation() = query.m_ray_m_direction;
         hkSimdFloat32 proj = curBToA.getTranslation().dot3(hitNormal);
         if (proj >= zero) {
             break;
@@ -2240,7 +2240,7 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int uiActiveEntry; // +0x8
     unsigned int uiAllocatedSize; // +0xc
     uint8_t pad10[0x8];
     Object3* pAvailNodes; // +0x18
@@ -2314,7 +2314,7 @@ int BSTBTreePolicy_InsertEntry_TESObjectREFR_BSTScrapSet(Object2* arpNode, Objec
         value5->m38 = accum.pNode;
         arKey->m0 = value5;
     }
-    arpNode->m8 += pvhid.uiUniqueKey;
+    arpNode->uiActiveEntry += pvhid.uiUniqueKey;
     return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_TESObjectREFR_BSTScrapSet

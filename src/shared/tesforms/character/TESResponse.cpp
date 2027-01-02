@@ -792,11 +792,11 @@ void TESResponse::InitItem(TESForm* apOwner)
 }   // namespace ns_TESResponse_InitItem
 
 // @f4 0x1406123a0  shared/tesforms/character/TESResponse.cpp:114
-void BGSLocalizedStringIL_QString();
+const char* BGSLocalizedStringIL_QString();
 
-void TESResponse_GetResponseText(void)
+const char* TESResponse_GetResponseText(void)
 {
-    BGSLocalizedStringIL_QString();
+    return BGSLocalizedStringIL_QString();
 }
 
 // @f4 0x1406123b0  shared/tesforms/character/TESResponse.cpp:396
@@ -901,14 +901,14 @@ struct TESResponse
 {
 	char pad00[0x14];
 	unsigned short FaceArchetype;
-    void GetAnimFaceArchType();
+    BGSKeyword* GetAnimFaceArchType();
 };
 
-void BGSKeyword_GetTypedKeywordByIndex(unsigned int, unsigned int);
+BGSKeyword* BGSKeyword_GetTypedKeywordByIndex(unsigned int, unsigned int);
 
-void TESResponse::GetAnimFaceArchType()
+BGSKeyword* TESResponse::GetAnimFaceArchType()
 {
-	BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AnimFaceArchetype, FaceArchetype);
+	return BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AnimFaceArchetype, FaceArchetype);
 }
 }   // namespace ns_TESResponse_GetAnimFaceArchType
 

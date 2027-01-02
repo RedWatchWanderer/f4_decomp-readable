@@ -16,7 +16,7 @@
 namespace ns_hkbVariableBindingSet_copyVariablesToMembers {
 class hkbBindable { public: char pad[0x29]; bool m_hasEnableChanged; };
 struct hkbSyncVariableSetup { char pad[8]; };
-struct hkbBehaviorGraph { char pad0[0xc8]; void* m_rootGenerator; char pad1[0x1ac - 0xd0]; bool m_hasChanged; bool m_changed2; };
+struct hkbBehaviorGraph { char pad0[0xc8]; void* m_rootGenerator; char pad1[0x1ac - 0xd0]; bool m_updateActiveNodes; bool m_updateActiveNodesForEnable; };
 
 struct hkbVariableBindingSet {
 	struct Binding { char pad[0x10]; int m_offsetInObjectPlusOne; char pad2[0x28 - 0x14]; };
@@ -40,11 +40,11 @@ void hkbVariableBindingSet::copyVariablesToMembers(hkbSyncVariableSetup& syncVar
 			}
 		}
 		bool c;
-		auto t1 = rootBehavior->m_changed2;
+		auto t1 = rootBehavior->m_updateActiveNodesForEnable;
 		if (t1 || (&bindable->m_hasEnableChanged)[0]) c = true; else c = false;
-		rootBehavior->m_changed2 = c;
-		if ((&rootBehavior->m_hasChanged)[0] || c) c = true;
-		rootBehavior->m_hasChanged = c;
+		rootBehavior->m_updateActiveNodesForEnable = c;
+		if ((&rootBehavior->m_updateActiveNodes)[0] || c) c = true;
+		rootBehavior->m_updateActiveNodes = c;
 	}
 }
 }   // namespace ns_hkbVariableBindingSet_copyVariablesToMembers

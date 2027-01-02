@@ -6013,16 +6013,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatM
 
 // @f4 0x141076290  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterBoundItem_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterBoundItem_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterBoundItem(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterBoundItem(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterBoundItem_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterBoundItem_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6032,16 +6032,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatM
 
 // @f4 0x1410762e0  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterChameleon {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterChameleon_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterChameleon_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterChameleon(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterChameleon(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterChameleon_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterChameleon_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6051,16 +6051,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatM
 
 // @f4 0x141076330  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterCloak {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterCloak_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterCloak_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterCloak(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterCloak(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterCloak_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterCloak_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6070,16 +6070,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatM
 
 // @f4 0x141076380  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterDisarm {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterDisarm_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterDisarm_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterDisarm(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterDisarm(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterDisarm_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterDisarm_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6089,16 +6089,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatM
 
 // @f4 0x1410763d0  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterInvisibility_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterInvisibility_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterInvisibility(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterInvisibility(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterInvisibility_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterInvisibility_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6108,16 +6108,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatM
 
 // @f4 0x141076420  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterLight {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterLight_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterLight_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterLight(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterLight(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterLight_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterLight_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6140,16 +6140,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatM
 
 // @f4 0x1410764a0  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterParalyze {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterParalyze_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterParalyze_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterParalyze(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterParalyze(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterParalyze_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterParalyze_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6159,16 +6159,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatM
 
 // @f4 0x1410764f0  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterReanimate {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterReanimate_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterReanimate_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterReanimate(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterReanimate(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterReanimate_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterReanimate_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6178,16 +6178,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatM
 
 // @f4 0x141076540  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterRestore {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterRestore_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterRestore_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterRestore(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterRestore(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterRestore_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterRestore_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6197,16 +6197,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatM
 
 // @f4 0x141076590  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterScript {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterScript_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterScript_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterScript(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterScript(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterScript_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterScript_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6245,16 +6245,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatM
 
 // @f4 0x141076640  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterSummon {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterSummon_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterSummon_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterSummon(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterSummon(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterSummon_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterSummon_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6264,16 +6264,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatM
 
 // @f4 0x141076690  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterTargetEffect {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterTargetEffect_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterTargetEffect_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterTargetEffect_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterTargetEffect_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6283,16 +6283,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatM
 
 // @f4 0x1410766e0  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterWard {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterWard_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterWard_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterWard(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterWard(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterWard_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterWard_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6302,16 +6302,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatM
 
 // @f4 0x141076730  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterArmor {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterArmor_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterArmor_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterArmor(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterArmor(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterArmor_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterArmor_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6321,16 +6321,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_Combat
 
 // @f4 0x141076780  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterBoundItem_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterBoundItem_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterBoundItem(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterBoundItem(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterBoundItem_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterBoundItem_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6340,16 +6340,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_Combat
 
 // @f4 0x1410767d0  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterChameleon {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterChameleon_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterChameleon_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterChameleon(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterChameleon(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterChameleon_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterChameleon_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6359,16 +6359,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_Combat
 
 // @f4 0x141076820  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterCloak {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterCloak_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterCloak_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterCloak(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterCloak(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterCloak_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterCloak_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6378,16 +6378,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_Combat
 
 // @f4 0x141076870  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterDisarm {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterDisarm_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterDisarm_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterDisarm(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterDisarm(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterDisarm_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterDisarm_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6397,16 +6397,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_Combat
 
 // @f4 0x1410768c0  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterInvisibility_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterInvisibility_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterInvisibility(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterInvisibility(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterInvisibility_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterInvisibility_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6416,16 +6416,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_Combat
 
 // @f4 0x141076910  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterLight {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterLight_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterLight_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterLight(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterLight(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterLight_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterLight_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6448,16 +6448,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_Combat
 
 // @f4 0x141076990  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterParalyze {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterParalyze_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterParalyze_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterParalyze(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterParalyze(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterParalyze_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterParalyze_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6467,16 +6467,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_Combat
 
 // @f4 0x1410769e0  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterReanimate {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterReanimate_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterReanimate_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterReanimate(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterReanimate(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterReanimate_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterReanimate_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6486,16 +6486,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_Combat
 
 // @f4 0x141076a30  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterRestore {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterRestore_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterRestore_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterRestore(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterRestore(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterRestore_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterRestore_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6505,16 +6505,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_Combat
 
 // @f4 0x141076a80  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterScript {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterScript_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterScript_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterScript(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterScript(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterScript_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterScript_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6570,16 +6570,16 @@ bool ActorCheck::CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemP
 
 // @f4 0x141076b30  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterSummon {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterSummon_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterSummon_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterSummon(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterSummon(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterSummon_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterSummon_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6605,16 +6605,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_Combat
 
 // @f4 0x141076bd0  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterWard {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterWard_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterWard_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterWard(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterWard(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterWard_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterWard_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6639,16 +6639,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_Combat
 
 // @f4 0x141076c70  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterBoundItem_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterBoundItem_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterBoundItem(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterBoundItem(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterBoundItem_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterBoundItem_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6658,16 +6658,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_Combat
 
 // @f4 0x141076cc0  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterChameleon {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterChameleon_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterChameleon_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterChameleon(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterChameleon(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterChameleon_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterChameleon_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6677,16 +6677,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_Combat
 
 // @f4 0x141076d10  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterCloak {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterCloak_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterCloak_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterCloak(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterCloak(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterCloak_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterCloak_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6696,16 +6696,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_Combat
 
 // @f4 0x141076d60  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterDisarm {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterDisarm_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterDisarm_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterDisarm(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterDisarm(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterDisarm_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterDisarm_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6715,16 +6715,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_Combat
 
 // @f4 0x141076db0  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterInvisibility_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterInvisibility_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterInvisibility(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterInvisibility(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterInvisibility_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterInvisibility_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6734,16 +6734,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_Combat
 
 // @f4 0x141076e00  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterLight {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterLight_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterLight_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterLight(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterLight(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterLight_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterLight_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6766,16 +6766,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_Combat
 
 // @f4 0x141076e80  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterParalyze {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterParalyze_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterParalyze_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterParalyze(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterParalyze(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterParalyze_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterParalyze_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6785,16 +6785,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_Combat
 
 // @f4 0x141076ed0  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterReanimate {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterReanimate_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterReanimate_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterReanimate(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterReanimate(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterReanimate_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterReanimate_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6804,16 +6804,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_Combat
 
 // @f4 0x141076f20  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterRestore {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterRestore_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterRestore_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterRestore(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterRestore(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterRestore_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterRestore_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6897,16 +6897,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_Combat
 
 // @f4 0x141077020  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterSummon {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterSummon_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterSummon_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterSummon(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterSummon(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterSummon_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterSummon_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6916,16 +6916,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_Combat
 
 // @f4 0x141077070  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterTargetEffect_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterTargetEffect_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterTargetEffect_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterTargetEffect_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6935,16 +6935,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_Combat
 
 // @f4 0x1410770c0  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterWard {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterWard_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterWard_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterWard(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterWard(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterWard_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterWard_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6954,16 +6954,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_Combat
 
 // @f4 0x141077110  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterArmor {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterArmor_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterArmor_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterArmor(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterArmor(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterArmor_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterArmor_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6973,16 +6973,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatM
 
 // @f4 0x141077160  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterBoundItem_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterBoundItem_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterBoundItem(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterBoundItem(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterBoundItem_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterBoundItem_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -6992,16 +6992,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatM
 
 // @f4 0x1410771b0  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterChameleon {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterChameleon_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterChameleon_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterChameleon(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterChameleon(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterChameleon_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterChameleon_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -7011,16 +7011,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatM
 
 // @f4 0x141077200  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterCloak {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterCloak_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterCloak_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterCloak(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterCloak(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterCloak_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterCloak_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -7030,16 +7030,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatM
 
 // @f4 0x141077250  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterDisarm {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterDisarm_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterDisarm_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterDisarm(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterDisarm(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterDisarm_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterDisarm_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -7049,16 +7049,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatM
 
 // @f4 0x1410772a0  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterInvisibility_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterInvisibility_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterInvisibility(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterInvisibility(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterInvisibility_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterInvisibility_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -7068,16 +7068,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatM
 
 // @f4 0x1410772f0  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterLight {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterLight_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterLight_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterLight(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterLight(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterLight_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterLight_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -7100,16 +7100,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatM
 
 // @f4 0x141077370  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterParalyze {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterParalyze_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterParalyze_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterParalyze(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterParalyze(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterParalyze_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterParalyze_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -7119,19 +7119,19 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatM
 
 // @f4 0x1410773c0  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterReanimate {
-struct CombatActor;
+struct CombatController;
 
 // Staff item that casts a reanimate spell in combat.
 struct CombatReanimateStaffItem
 {
-    bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterReanimate(CombatActor* actor);
+    bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterReanimate(CombatController* apCombatController);
 };
 
-bool CombatInventoryItemMagic_CheckShouldEquip(CombatReanimateStaffItem* item, CombatActor* actor);
-bool CombatMagicCasterReanimate_CheckShouldEquip(CombatActor* actor, CombatReanimateStaffItem* item);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatReanimateStaffItem* item, CombatController* actor);
+bool CombatMagicCasterReanimate_CheckShouldEquip(CombatController* apCombatController, CombatReanimateStaffItem* item);
 
 // The item is usable when the base staff checks pass and the reanimate caster accepts the actor.
-bool CombatReanimateStaffItem::CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterReanimate(CombatActor* apCombatController)
+bool CombatReanimateStaffItem::CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterReanimate(CombatController* apCombatController)
 {
     return CombatInventoryItemMagic_CheckShouldEquip(this, apCombatController) && CombatMagicCasterReanimate_CheckShouldEquip(apCombatController, this);
 }
@@ -7139,16 +7139,16 @@ bool CombatReanimateStaffItem::CombatInventoryItemMagicT_CheckShouldEquip_Combat
 
 // @f4 0x141077410  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterRestore {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterRestore_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterRestore_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterRestore(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterRestore(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterRestore_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterRestore_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -7158,16 +7158,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatM
 
 // @f4 0x141077460  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterScript {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterScript_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterScript_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterScript(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterScript(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterScript_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterScript_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -7237,16 +7237,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatM
 
 // @f4 0x141077560  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterTargetEffect_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterTargetEffect_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterTargetEffect_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterTargetEffect_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }
@@ -7256,16 +7256,16 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatM
 
 // @f4 0x1410775b0  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterWard {
-struct TESForm;
-struct BGSListForm;
+struct CombatInventoryItemMagicT;
+struct CombatController;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(TESForm* form, BGSListForm* list);
-bool CombatMagicCasterWard_CheckShouldEquip(BGSListForm* list, TESForm* form);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItemMagicT* self, CombatController* list);
+bool CombatMagicCasterWard_CheckShouldEquip(CombatController* apCombatController, CombatInventoryItemMagicT* apMagicItem);
 
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterWard(TESForm* form, BGSListForm* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterWard(CombatInventoryItemMagicT* self, CombatController* apCombatController)
 {
-    if (CombatInventoryItemMagic_CheckShouldEquip(form, apCombatController)) {
-        if (CombatMagicCasterWard_CheckShouldEquip(apCombatController, form)) {
+    if (CombatInventoryItemMagic_CheckShouldEquip(self, apCombatController)) {
+        if (CombatMagicCasterWard_CheckShouldEquip(apCombatController, self)) {
             return true;
         }
     }

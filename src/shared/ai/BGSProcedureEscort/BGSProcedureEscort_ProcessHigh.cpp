@@ -346,7 +346,7 @@ public:
     void ClearDefaultHeadTrackTarget(Actor* apActor);
     void ClearActionHeadTrackTarget(Actor* apActor, bool abFlag);
     void SetCurrentActionComplete(bool abComplete);
-    void SetUpdateEditorDeadActorModel(bool abUpdate);
+    void SetEscortingPlayer(bool abUpdate);
     bool StopCurrentIdle(Actor& arActor, bool abA, bool abB);
     ActorPackage* GetActorPackageThatIsRunning();
     int CalculateMoveMode(Actor* apActor, float afA, float afB, float afC, bool abA, bool abB);
@@ -878,7 +878,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
                     state.spRequest = static_cast<PathingRequest*>(sprequest.get());
                     return;
                 }
-                pproc->SetUpdateEditorDeadActorModel(bforceWalkForEscortedActor);
+                pproc->SetEscortingPlayer(bforceWalkForEscortedActor);
                 if (!state.bEscorterArrived && !(brequestIsCurrent && Actor_IsPathing(ractor)))
                 {
                     if (ractor->IsInSittingSleepingState(false))

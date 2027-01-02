@@ -40,13 +40,13 @@
 namespace ns_BSXAudio2Audio_GetSystemName {
 extern char XAudio2Name;
 
-class BGSProcedureRangeExecState
+class BSXAudio2Audio
 {
 public:
     const void* BSXAudio2Audio_GetSystemName() const;
 };
 
-const void* BGSProcedureRangeExecState::BSXAudio2Audio_GetSystemName() const
+const void* BSXAudio2Audio::BSXAudio2Audio_GetSystemName() const
 {
     return &XAudio2Name;
 }

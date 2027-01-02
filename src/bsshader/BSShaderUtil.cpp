@@ -2538,7 +2538,7 @@ struct Object2;
 struct BSGeometry
 {
     uint8_t pad0[0x138];
-    Object2* m138; // +0x138
+    Object2* spProperties_1; // +0x138
 };
 
 struct Object2
@@ -2550,7 +2550,7 @@ struct Object2
 
 bool GeomTestFuncs_IsDecal(BSGeometry& arGeom)
 {
-    if (arGeom.m138 != 0 && (unsigned __int64)(arGeom.m138->m30 & 0x4000000) > 0)
+    if (arGeom.spProperties_1 != 0 && (unsigned __int64)(arGeom.spProperties_1->m30 & 0x4000000) > 0)
     {
         return true;
     }
@@ -3758,7 +3758,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoEnableWeaponBlood(TraversalNode* apAVO
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -5597,7 +5597,7 @@ NiCullingProcess* NiCullingProcess::QCustomCullPlanes() { return this + 0xac; }
 
 // @f4 0x142824cd0  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_QEmpty_BSShaderUtil {
-class NiAVObject {
+class BSTObjectArena {
 public:
     bool IsHidden();
 
@@ -5606,7 +5606,7 @@ public:
     uint32_t Size;
 };
 
-bool NiAVObject::IsHidden()
+bool BSTObjectArena::IsHidden()
 {
     return Size == 0;
 }

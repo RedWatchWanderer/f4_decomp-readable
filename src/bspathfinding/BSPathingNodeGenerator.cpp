@@ -30,6 +30,7 @@
 #include "types/BSPathSmootherPOV.h"
 #include "types/GenerateNodeForArcParameters.h"
 #include "enums/ANGLE_DIRECTION.h"
+#include "types/WaterPathPathingNodeGenerator.h"
 #include "MemoryManager.h"
 #include "NewOverloads.h"
 
@@ -425,9 +426,9 @@ void WaterPathPathingNodeGenerator_GenerateNodesForArc(uint64_t self, uint64_t a
     LocalHelperState2 nodeAndTangentFunctor;
     waterModifier.value1 = self + 0x20;
     waterModifier.value2 = self + 0x2c;
-    nodeAndTangentFunctor.value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    nodeAndTangentFunctor.value1 =reinterpret_cast<const uint64_t&>(reinterpret_cast<WaterPathPathingNodeGenerator*>(self)->rOutNodes);
     nodeAndTangentFunctor.value2 = reinterpret_cast<uintptr_t>(&waterModifier);
-    const uint64_t arcParameters = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t arcParameters =reinterpret_cast<const uint64_t&>(reinterpret_cast<WaterPathPathingNodeGenerator*>(self)->rArcParameters);
     GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(arArc, arPOV, arEntryLocation, arExitLocation, arcParameters, reinterpret_cast<uintptr_t>(&nodeAndTangentFunctor));
 }
 

@@ -3180,7 +3180,7 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetResult(BSAnimationGraphManager** ppResult, BSTSmartPointer_BSAnimationGraphManager* pBlock);  // 0x20
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** ppResult, BSTSmartPointer_BSAnimationGraphManager* pBlock);  // 0x20
 };
 
 // The object holding the result source.  src: reasoned name
@@ -3212,7 +3212,7 @@ void ApplyResultToBlocks(ActorMagicCaster* pThis, BSTSmartPointer_BSAnimationGra
 {
     BSAnimationGraphManager* pResult = NULL;
     SourceHolder* pHolder = pThis->m_pHolder;
-    if (pHolder != NULL && pHolder->m_kSource.GetResult(&pResult, arspOldAnimGraphMgr))
+    if (pHolder != NULL && pHolder->m_kSource.GetAnimationGraphManagerImpl(&pResult, arspOldAnimGraphMgr))
     {
         if (arspNewAnimGraphMgr->pPtr != NULL)
             BSAnimationGraphManager_AddDependentManager(pResult, arspNewAnimGraphMgr, true);
@@ -3445,7 +3445,7 @@ typedef uint64_t vfunc_t(...);
 namespace BSISoundDescriptor {
 struct ExtraResolutionData;
 }
-namespace BGSAnimSoundStateManager { BSFixedString const & QStopTag(); }
+namespace BGSAnimSoundStateManager { BSFixedString const & QPlayTag(); }
 uint32_t ActorMagicCaster_ProcessEvent(uint8_t *self,uint8_t *a1, uint8_t *a2);
 
 extern int64_t FixedStrings_strImod;
@@ -3469,7 +3469,7 @@ uint32_t ActorMagicCaster_ProcessEvent(uint8_t *self,BSAnimationGraphEvent* arEv
     char *v5;
     float fdistance;
 
-    uint8_t *v2 = ((uint8_t *)&(BGSAnimSoundStateManager::QStopTag()));
+    uint8_t *v2 = ((uint8_t *)&(BGSAnimSoundStateManager::QPlayTag()));
     if ((*(int64_t *)v2 == reinterpret_cast<int64_t>(arEventC->TagC.pData)) && (length = ((BSFixedString *)((uint8_t *)(&arEventC->PayloadC)))->QLength(), length != 0)) {
         v3 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(**(int64_t * *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject + 0x460)))(*(int64_t * *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject);
         if (!((v3 == nullptr) || (*(int64_t *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject == TESObjectREFR_pPlayerRefr))) {

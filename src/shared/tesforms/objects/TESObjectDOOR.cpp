@@ -262,6 +262,17 @@ void DoorLockpick_UnregisterSink(Object* apSink)
 
 // @f4 0x14033ae70  shared/tesforms/objects/TESObjectDOOR.cpp:183
 namespace ns_TESObjectDOOR_ctor {
+struct TESObjectDOOR
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+    char pad1B[0xFD];
+    uint64_t pOpenSound; // +0x118
+    uint64_t pCloseSound; // +0x120
+    uint64_t pLoopSound; // +0x128
+    unsigned char cFlags; // +0x130
+};
+
 uint64_t TESBoundAnimObject_ctor();
 uint64_t BGSLocalizedString_ctor(uint64_t);
 uint64_t BGSModelMaterialSwap_ctor(uint64_t);
@@ -284,6 +295,7 @@ extern unsigned char TESObjectDOOR_vftable_BGSNativeTerminalForm[];
 
 uint64_t TESObjectDOOR_ctor(uint64_t self)
 {
+    TESObjectDOOR* pThis = reinterpret_cast<TESObjectDOOR*>(self);
     TESBoundAnimObject_ctor();
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
     BGSLocalizedString_ctor(self + 0x70);
@@ -304,17 +316,25 @@ uint64_t TESObjectDOOR_ctor(uint64_t self)
     BGSLocalizedString_ctor(self + 0x110);
     BSTArrayHeapAllocator_ctor(self + 0x138);
     BSTArrayBase_ctor(self + 0x148);
-    *reinterpret_cast<uint64_t*>(self + 0x118) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x120) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x128) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint8_t*>(self + 0x130) = static_cast<uint8_t>(0);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x20;
+    pThis->pOpenSound = static_cast<uint64_t>(0);
+    pThis->pCloseSound = static_cast<uint64_t>(0);
+    pThis->pLoopSound = static_cast<uint64_t>(0);
+    pThis->cFlags = static_cast<uint8_t>(0);
+    pThis->cFormType = 0x20;
     return self;
 }
 }   // namespace ns_TESObjectDOOR_ctor
 
 // @f4 0x14033afc0  shared/tesforms/objects/TESObjectDOOR.cpp:192
 namespace ns_TESObjectDOOR_dtor {
+struct TESObjectDOOR
+{
+    char pad0[0x138];
+    uint64_t RandomTeleports_pBuffer; // +0x138
+    char pad140[0x8];
+    unsigned int RandomTeleports_iSize; // +0x148
+};
+
 extern uint8_t BaseFormComponent_vftable[];
 extern uint8_t BGSOpenCloseForm_vftable[];
 extern uint8_t TESObjectDOOR_vftable_TESBoundAnimObject[];
@@ -346,9 +366,9 @@ void TESObjectDOOR_dtor(uint64_t *self)
   self[0x1b] = reinterpret_cast<uint64_t>(TESObjectDOOR_vftable_IKeywordFormBase);
   self[0x1e] = reinterpret_cast<uint64_t>(TESObjectDOOR_vftable_BGSNativeTerminalForm);
   TESObjectDOOR_ClearData();
-  if (self[0x27] != 0) {
+  if (reinterpret_cast<TESObjectDOOR*>(self)->RandomTeleports_pBuffer != 0) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0x27));
-    *(uint32_t *)(self + 0x29) = 0;
+    reinterpret_cast<TESObjectDOOR*>(self)->RandomTeleports_iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(self + 0x29));
   BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x27));

@@ -5607,7 +5607,7 @@ struct Object3;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int iAllocSize; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
 };
@@ -5639,7 +5639,7 @@ int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 int BSTArray_BSTTuple3_unsigned_int_float_NiPoint3_BSTArrayHeapAllocator_Add(Object* aValue, Object2* apArg1)
 {
     StackObj20 tmp;
-    unsigned int value = aValue->m8;
+    unsigned int value = aValue->iAllocSize;
     tmp.m8 = aValue;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     unsigned int iindex = BSTArrayBase_AddUninitialized(&aValue->m10, &tmp, value, 0x14);

@@ -184,16 +184,17 @@ void Actor_GetActorHandle(uint64_t, uint64_t);
 uint64_t * CombatTunnelPathController_ctor(uint64_t *self,uint64_t apActor)
 
 {
+  fields::CombatTunnelPathController* pThis = reinterpret_cast<fields::CombatTunnelPathController*>(self);
   *self = (uint64_t)NiRefObject_vftable;
-  *(uint32_t *)(self + 1) = 0;
+  pThis->m_uiRefCount = 0;
   _InterlockedIncrement((long *)(&NiRefObject_ms_uiObjects));
   self[2] = 0;
   *self = (uint64_t)CombatTunnelPathController_vftable;
   Actor_GetActorHandle(apActor,(uint64_t)(self + 3));
-  *(uint32_t *)(self + 6) = 0xff7fffff;
+  reinterpret_cast<uint32_t&>(pThis->TunnelTimer_fStartTime) = 0xff7fffff;
   *(uint32_t *)&((fields::CombatTunnelPathController *)self)->TunnelTimer_fTargetTime = 0xff7fffff;
   self[4] = 0;
-  *(uint32_t *)(self + 7) = 0xff7fffff;
+  reinterpret_cast<uint32_t&>(pThis->UpdateTimer_fStartTime) = 0xff7fffff;
   *(uint32_t *)&((fields::CombatTunnelPathController *)self)->UpdateTimer_fTargetTime = 0xff7fffff;
   self[5] = 0;
   *(uint32_t *)(self + 8) = 0;
@@ -2053,9 +2054,15 @@ uint32_t CombatEventT_CombatPathTeleportEvent_QEventID()
 }   // namespace ns_CombatEventT_CombatPathTeleportEvent_QEventID
 
 // @f4 0x1409bbc20  game/ai/combat/CombatTunnelPath.h:64
+struct CombatTunnelPathController
+{
+    char pad0[0x40];
+    unsigned Flags; // +0x40
+};
+
 bool CombatTunnelPathController_QFlag(unsigned* flags, uint32_t aFlags)
 {
-    return (flags[16] & aFlags) != 0;
+    return (reinterpret_cast<CombatTunnelPathController*>(flags)->Flags & aFlags) != 0;
 }
 
 // @f4 0x1409bbc30  game/ai/combat/CombatEvents.h:114

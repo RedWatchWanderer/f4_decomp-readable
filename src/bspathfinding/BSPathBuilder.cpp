@@ -487,7 +487,7 @@ void BSPathingSolution_ClearCurrentDetailedPath(void* target);
 // Calls BSPathingSolution_ClearCurrentDetailedPath on the object's pointer at offset 0x40 and returns 1.
 uint32_t BSPathBuilder_UpdatePathMoveToLow(char* object)
 {
-    BSPathingSolution_ClearCurrentDetailedPath(*reinterpret_cast<void**>(object + 0x40));
+    BSPathingSolution_ClearCurrentDetailedPath(reinterpret_cast<void*&>(reinterpret_cast<BSPathBuilder*>(object)->spSolution));
     return BSPathing_UPDATE_DETAILED_PATH_RESULT::CLEARED_DETAILED_PATH;
 }
 
@@ -1530,8 +1530,8 @@ void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginIn
     __int64 t18;
     __int64 t19;
     __int64 t25;
-    v1008 = (unsigned int)(*(unsigned short*)((char*)(arOriginInfo) + 58));
-    if (*(unsigned short*)((char*)(arOriginInfo) + 88) < (unsigned short)(v1008)) {
+    v1008 = (unsigned int)(reinterpret_cast<BSNavmeshInfo*>(arOriginInfo)->usAdjacentMeshCount);
+    if (reinterpret_cast<BSNavmeshInfo*>(arOriginInfo)->usPreferredStartIndex < (unsigned short)(v1008)) {
         v1013 = (unsigned int)0;
         v1014 = (__int64)&lframe + (__int64)40;
         *(__int64*)((char*)((__int64)&lframe) + 16) = v1013;
@@ -2908,22 +2908,22 @@ bool CheckLineOfSightTriangleFlagFiltersAdapter::CanCrossEdge(const BSFastNavmes
 
 // @f4 0x142529530  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_NodeData {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_NodeData(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_NodeData(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_NodeData(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -2983,22 +2983,22 @@ template void BSTArray<ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArray
 
 // @f4 0x142529600  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_WaveSettings {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_WaveSettings(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_WaveSettings(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_WaveSettings(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }

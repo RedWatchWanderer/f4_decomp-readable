@@ -63,12 +63,12 @@ void cleanupLoadedObjecthkbAiControlControlDataNonBlendable() {
 
 // @f4 0x141de8af0  Havok/behavior/behavior/modifier/aicontrol/hkbAiControlControlData.h:71
 namespace ns_hkbAiControlControlData_ctor {
-class hkbAiControlControlDataNonBlendable {
+class hkbAiControlControlData {
 public:
-    hkbAiControlControlDataNonBlendable(class hkFinishLoadedObjectFlag);
+    hkbAiControlControlData(class hkFinishLoadedObjectFlag);
 };
 
-hkbAiControlControlDataNonBlendable::hkbAiControlControlDataNonBlendable(class hkFinishLoadedObjectFlag)
+hkbAiControlControlData::hkbAiControlControlData(class hkFinishLoadedObjectFlag)
 {
 }
 }   // namespace ns_hkbAiControlControlData_ctor

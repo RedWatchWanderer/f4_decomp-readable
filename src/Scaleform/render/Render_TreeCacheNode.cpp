@@ -2459,14 +2459,14 @@ bool TreeCacheNode::Scaleform_Render_TreeCacheNode_HasMask() const
 }   // namespace ns_Scaleform_Render_TreeCacheNode_HasMask
 
 // @f4 0x142361b70  Scaleform/render/Render_Bundle.h:362
-class NiObject {
+class BundleEntry {
 public:
     bool Scaleform_Render_BundleEntry_HasNextPattern();
 
     void* pNextPattern;
 };
 
-bool NiObject::Scaleform_Render_BundleEntry_HasNextPattern()
+bool BundleEntry::Scaleform_Render_BundleEntry_HasNextPattern()
 {
     return pNextPattern != 0;
 }

@@ -99,11 +99,11 @@ void NiShadeProperty_SaveBinary(void)
 }
 
 // @f4 0x141bcf460  gamebryo/corelibs/nimain/NiShadeProperty.cpp:69
-void NiProperty_IsEqual();
+bool NiProperty_IsEqual();
 
-void NiShadeProperty_IsEqual(void)
+bool NiShadeProperty_IsEqual(void)
 {
-    NiProperty_IsEqual();
+    return NiProperty_IsEqual();
 }
 
 // @f4 0x141bcf470  gamebryo/corelibs/nimain/NiShadeProperty.cpp:39

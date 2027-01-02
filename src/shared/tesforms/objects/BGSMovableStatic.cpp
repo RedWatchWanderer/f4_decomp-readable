@@ -52,7 +52,7 @@ uint64_t * BGSMovableStatic_ctor(uint64_t *self)
   self[0x20] = (uint64_t)BGSMovableStatic_vftable_IKeywordFormBase;
   *(uint8_t *)(self + 0x24) = 0;
   ((fields::BGSMovableStatic *)self)->cFormType = 0x26;
-  self[0x23] = 0;
+  reinterpret_cast<uint64_t&>(reinterpret_cast<fields::BGSMovableStatic*>(self)->pSoundLoop) = 0;
   return self;
 }
 }   // namespace ns_BGSMovableStatic_ctor

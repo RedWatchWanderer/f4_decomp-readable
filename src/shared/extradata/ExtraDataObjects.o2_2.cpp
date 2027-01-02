@@ -107,6 +107,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
+#include "types/ExtraVoiceType.h"
 
 // @f4 0x1400b9d40  shared/extradata/ExtraDataObjects.cpp:2042
 namespace ns_ExtraLocationRefType_ctor {
@@ -1149,13 +1150,13 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSVoiceType_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-void ExtraVoiceType_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void ExtraVoiceType_LoadGame(ExtraVoiceType* self, uint64_t apLoadGameBuffer)
 {
     uint32_t outputValue1 = 0;
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t callResult2 = TESForm_GetFormByNumericID(outputValue1);
     const uint64_t callResult3 = RTDynamicCast(callResult2, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSVoiceType_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint64_t*>(self + 0x18) = callResult3;
+    reinterpret_cast<uint64_t&>(self->pVoiceType) = callResult3;
 }
 }   // namespace ns_ExtraVoiceType_LoadGame
 

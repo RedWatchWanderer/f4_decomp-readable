@@ -1757,14 +1757,14 @@ struct TESRegionDataWeather
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
-    void GetRandomWeather();
+    TESWeather* GetRandomWeather();
 };
 
-void TESWeatherList_GetRandomWeather(void*);
+TESWeather* TESWeatherList_GetRandomWeather(void*);
 
-void TESRegionDataWeather::GetRandomWeather()
+TESWeather* TESRegionDataWeather::GetRandomWeather()
 {
-    TESWeatherList_GetRandomWeather(&m10);
+    return TESWeatherList_GetRandomWeather(&m10);
 }
 }   // namespace ns_TESRegionDataWeather_GetRandomWeather
 
@@ -1818,14 +1818,14 @@ struct TESRegionDataWeather
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
-    void GetWeatherOfType(unsigned int auiFlagNum);
+    TESWeather* GetWeatherOfType(unsigned int auiFlagNum);
 };
 
-void TESWeatherList_GetWeatherOfType(void*, unsigned int);
+TESWeather* TESWeatherList_GetWeatherOfType(void*, unsigned int);
 
-void TESRegionDataWeather::GetWeatherOfType(unsigned int auiFlagNum)
+TESWeather* TESRegionDataWeather::GetWeatherOfType(unsigned int auiFlagNum)
 {
-    TESWeatherList_GetWeatherOfType(&m10, auiFlagNum);
+    return TESWeatherList_GetWeatherOfType(&m10, auiFlagNum);
 }
 }   // namespace ns_TESRegionDataWeather_GetWeatherOfType
 

@@ -287,7 +287,7 @@ struct SysAllocMapper;
 struct SysAllocMapper
 {
     uint8_t pad0[0x38];
-    void* m38; // +0x38
+    void* Segments_0_Memory; // +0x38
     uint8_t pad40[0x2f8];
     void* NumSegments; // +0x338
 };
@@ -297,7 +297,7 @@ void* Scaleform_SysAllocMapper_GetBase(SysAllocMapper* apArg1)
 {
     if (apArg1->NumSegments != 0)
     {
-        return apArg1->m38;
+        return apArg1->Segments_0_Memory;
     }
     return 0;
 }
@@ -315,13 +315,13 @@ public:
     unsigned __int64 SegmSize;     // 32
     unsigned __int64 Granularity;  // 40
     unsigned __int64 Footprint;    // 48
-    virtual unsigned __int64 GetUsedSpace() const;
+    virtual unsigned __int64 GetFootprint() const;
 };
 
 } // namespace Scaleform
 
 // src: PC_PDB_2019 0x1422ef400
-unsigned __int64 Scaleform::SysAllocMapper::GetUsedSpace() const {
+unsigned __int64 Scaleform::SysAllocMapper::GetFootprint() const {
     return Footprint;
 }
 }   // namespace ns_Scaleform_SysAllocMapper_GetFootprint

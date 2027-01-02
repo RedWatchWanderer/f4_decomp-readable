@@ -386,19 +386,19 @@ void BSPCGamepadDeviceHandler_ResetDeviceLight(BSPCGamepadDeviceHandler* handler
 
 // @f4 0x141b31fa0
 namespace ns_BSPCGamepadDevice_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of BSPCGamepadDevice.  src: RTTI
 extern const void* const BSPCGamepadDevice_vftable[];
 
-struct CombatInventoryItem {
+struct BSPCGamepadDevice {
     const void* const* vftable;
 
-    CombatInventoryItem* BSPCGamepadDevice_ctor();
+    BSPCGamepadDevice* BSPCGamepadDevice_ctor();
 };
 // Base class constructor.
-void BSGamepadDevice_ctor(CombatInventoryItem* item);
+void BSGamepadDevice_ctor(BSPCGamepadDevice* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSPCGamepadDevice_ctor()
+// src: RTTI - BSPCGamepadDevice constructor.
+BSPCGamepadDevice* BSPCGamepadDevice::BSPCGamepadDevice_ctor()
 {
     BSGamepadDevice_ctor(this);
     vftable = BSPCGamepadDevice_vftable;
@@ -419,19 +419,19 @@ DispatchObject* BSPCGamepadDeviceDelegate_ctor(DispatchObject* self)
 
 // @f4 0x141b32000
 namespace ns_BSPCOrbisGamepadDevice_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of BSPCOrbisGamepadDevice.  src: RTTI
 extern const void* const BSPCOrbisGamepadDevice_vftable[];
 
-struct CombatInventoryItem {
+struct BSPCOrbisGamepadDevice {
     const void* const* vftable;
 
-    CombatInventoryItem* BSPCOrbisGamepadDevice_ctor();
+    BSPCOrbisGamepadDevice* BSPCOrbisGamepadDevice_ctor();
 };
 // Base class constructor.
-void BSGamepadDevice_ctor(CombatInventoryItem* item);
+void BSGamepadDevice_ctor(BSPCOrbisGamepadDevice* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSPCOrbisGamepadDevice_ctor()
+// src: RTTI - BSPCOrbisGamepadDevice constructor.
+BSPCOrbisGamepadDevice* BSPCOrbisGamepadDevice::BSPCOrbisGamepadDevice_ctor()
 {
     BSGamepadDevice_ctor(this);
     vftable = BSPCOrbisGamepadDevice_vftable;
