@@ -27,6 +27,7 @@
 #include "types/NiNode.h"
 #include "shared/BSPathingStreamRead.h"
 #include "BSTArray.inl"
+#include "types/MovementHandlerArbiter.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -237,11 +238,6 @@ void MovementHandlerArbiter_RegisterWithController(MovementHandlerArbiter* self,
 
 // @f4 0x1424e7f20  bspathfinding/MovementHandlerArbiter.cpp:158
 namespace ns_MovementHandlerArbiter_UnregisterWithController {
-class IMovementControllerRegisterInterface;
-struct MovementHandlerArbiter {
-    char m_pad_0x0[0x60];
-    IMovementControllerRegisterInterface* pRegisterInterface;
-};
 
 void MovementHandlerArbiter_UnregisterWithController(MovementHandlerArbiter* self) { if (self->pRegisterInterface) self->pRegisterInterface = 0; }
 }   // namespace ns_MovementHandlerArbiter_UnregisterWithController
@@ -537,57 +533,20 @@ void MovementHandlerArbiter_LoadGame(MovementHandlerArbiter*)
 }   // namespace ns_MovementHandlerArbiter_LoadGame
 
 // @f4 0x1424e8300  bspathfinding/MovementHandlerArbiter.cpp:470
-namespace ns_MovementHandlerArbiter_SetInDataTracker {
-struct MovementHandlerArbiter {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pMovementState;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t pAgentsA_pBuffer;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t pRegisterInterface;
-    uint64_t spDebugGeometry;
-    void* pInDataTracker;
-    void SetInDataTracker(void* value);
-};
 
-void MovementHandlerArbiter::SetInDataTracker(void* arTracker) {
-    pInDataTracker = arTracker;
+void MovementHandlerArbiter::SetInDataTracker(IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta>& arTracker)
+{
+    pInDataTracker = &arTracker;
 }
-}   // namespace ns_MovementHandlerArbiter_SetInDataTracker
+
 
 // @f4 0x1424e8310  bspathfinding/MovementHandlerArbiter.cpp:477
-namespace ns_MovementHandlerArbiter_SetOutDataTracker {
-struct MovementHandlerArbiter {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pMovementState;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t pAgentsA_pBuffer;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t pRegisterInterface;
-    uint64_t spDebugGeometry;
-    uint64_t pInDataTracker;
-    void* pOutDataTracker;
-    void SetOutDataTracker(void* value);
-};
 
-void MovementHandlerArbiter::SetOutDataTracker(void* arTracker) {
-    pOutDataTracker = arTracker;
+void MovementHandlerArbiter::SetOutDataTracker(IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerOutputDataSmallDelta>& arTracker)
+{
+    pOutDataTracker = &arTracker;
 }
-}   // namespace ns_MovementHandlerArbiter_SetOutDataTracker
+
 
 // @f4 0x1424e8320  bspathfinding/MovementHandlerArbiter.cpp:242
 namespace ns_MovementHandlerArbiter_UpdateSmallDelta_MovementHandlerUpdateDataSmallDelta {
@@ -652,13 +611,6 @@ class IMovementAgentDataTracker
 public:
 	virtual ~IMovementAgentDataTracker();
 	virtual void TrackData(Agent* apAgent, Data* apData) = 0;
-};
-
-class MovementArbiter
-{
-public:
-	virtual ~MovementArbiter();
-	char pad08[0x10];
 };
 
 class MovementHandlerArbiter : public MovementArbiter

@@ -25,9 +25,12 @@
 #include "f4_common.h"
 #include <intrin.h>
 
+
 // gamebryo/corelibs/nimain/nirefobject.h:48  (size 0x10)
 class NiRefObject
 {
+public:
+    static unsigned int GetTotalObjectCount();
 public:
     // virtual functions in vftable order (the overrides and new slots of this class)
 #if defined(NIREFOBJECT_SPECIAL_MEMBERS)

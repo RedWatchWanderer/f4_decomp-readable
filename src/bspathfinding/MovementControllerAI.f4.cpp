@@ -30,6 +30,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BSPathingStreamWrite.h"
 #include "NiPoint3.h"
+#include "types/MovementControllerNullDataTracker.h"
 
 // @f4 0x1424ec480  bspathfinding/MovementControllerAI.cpp:178
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -83,9 +84,6 @@ public:
 private:
     volatile uint64_t lockState;  // src: reasoned name for the packed lock state
 };
-
-
-class MovementControllerNullDataTracker : public IMovementControllerDataTracker {};
 
 
 // src: PC_PDB_2019, controller layout and virtual methods
@@ -156,11 +154,6 @@ struct MovementHandlerOutputDataSmallDelta {
         fTimeDelta = other.fTimeDelta;
         return *this;
     }
-};
-
-struct MovementTweenerOutputData {
-    NiPoint3 Velocity;
-    NiPoint3 RotationSpeed;
 };
 
 namespace VelocityObstacle {

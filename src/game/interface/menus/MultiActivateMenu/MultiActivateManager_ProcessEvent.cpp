@@ -20,6 +20,7 @@
 #include "types/BSInputEventReceiver.h"
 #include "types/HUDModeType.h"
 #include "types/MenuModeChangeEvent.h"
+#include "types/MultiActivateUseRolloverEvent.h"
 
 enum MEM_CONTEXT
 {
@@ -228,16 +229,6 @@ public:
 template <class T, int Count>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<Count * sizeof(T)> >
 {
-};
-
-class MultiActivateUseRolloverEvent
-{
-public:
-    enum ValueType
-    {
-        kSingle = 0,
-        kPair = 1
-    };
 };
 
 template <class T>

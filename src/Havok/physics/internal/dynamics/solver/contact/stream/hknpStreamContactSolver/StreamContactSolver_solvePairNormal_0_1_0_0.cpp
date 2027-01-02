@@ -2,13 +2,13 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
+#include "types/StreamContactSolver_PairVelocities.h"
+#include "types/StreamContactSolver_VelocityAccumulator.h"
 
 // Havok 2014.1 contact solver types, as far as this function needs them.
 // src: PC_PDB_2019 (type names, member names and template parameters), reasoned layouts (offsets from the game's code)
 
-struct hknpBodyIdBaseDiscriminant;
 class hknpCsUint8Reader;
-struct hknpSolverVelocity;
 
 
 struct hknpStreamContactJacobian
@@ -44,23 +44,8 @@ namespace StreamContactSolver
         hkSimdFloat32 getRhs() const { return m_angular[1].getW(); }
     };
 
-    struct PairVelocities
-    {
-        hkVector4f m_angVelA;   // 00
-        hkVector4f m_angVelB;   // 10
-        hkVector4f m_linVelA;   // 20
-        hkVector4f m_linVelB;   // 30
-    };
-
-    struct VelocityAccumulator : PairVelocities
-    {
-        hkVector4f m_invMassA;                 // 40
-        hkVector4f m_invMassB;                 // 50
-        hknpSolverVelocity* m_velA;            // 60
-        hknpSolverVelocity* m_velB;            // 68
-        hkSimdFloat32 m_iterSumImpulses;       // 70
-    };
-
+    using ::StreamContactSolver::PairVelocities;
+    using ::StreamContactSolver::VelocityAccumulator;
     struct ImpulseClipper
     {
         hkSimdFloat32 maxImpulseThreshold;     // 00

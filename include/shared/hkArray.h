@@ -3,6 +3,7 @@
 // its own declaration. The destructor is opt-in (write #define HKARRAY_SPECIAL_MEMBERS before the first #include).
 #pragma once
 #include "f4_common.h"
+#ifndef HK_MASKTOCMP_F   // hkPlanarPrelude.h already provides the class
 
 class hkMemoryAllocator;
 class hkResult;
@@ -44,3 +45,4 @@ public:
     hkResult reserve(int n);
     T* expandBy(int n);
 };
+#endif

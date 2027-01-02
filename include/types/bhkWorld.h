@@ -9,6 +9,14 @@
 #include "types/bhkCharProxyManager.h"
 #include "types/bhkCharRigidBodyManager.h"
 #include "types/hkVector4f.h"
+#include "types/hknpWorld.h"
+class NiAVObject;
+class bhkNPCollisionObject;
+class bhkTrapListener;
+class hclBSWorld;
+class hkbnpPhysicsInterface;
+class hknpBSWorld;
+namespace bhkWorldNS { struct ObjectRecData; }
 
 class NiAVObject;
 class NiPoint3;
@@ -33,6 +41,52 @@ class hknpPhysicsSystemData;
 class hknpWorld;
 class bhkWorld : public NiObject
 {
+public:
+    void KillCinfo(bool);
+    bool QEnabled() const;
+    void SetEnabled(bool);
+    bhkTrapListener * QTrapListener() const;
+    bool QAdded();
+    static void DoObjects(NiAVObject *, bhkWorldNS::ObjectRecData &);
+    static bool DoObjects(NiAVObject *, bhkWorldNS::ObjectRecData &, void (*)(bhkNPCollisionObject *, bhkWorldNS::ObjectRecData &));
+    static void DoObjectRec(NiAVObject *, bhkWorldNS::ObjectRecData &, void (*)(bhkNPCollisionObject *, bhkWorldNS::ObjectRecData &));
+    static void AddObject(bhkNPCollisionObject *, bhkWorldNS::ObjectRecData &);
+    static void RemoveObject(bhkNPCollisionObject *, bhkWorldNS::ObjectRecData &);
+    static void NI2HKObject(bhkNPCollisionObject *, bhkWorldNS::ObjectRecData &);
+    static void EnableObject(bhkNPCollisionObject *, bhkWorldNS::ObjectRecData &);
+    static void DismemberedLimbObject(bhkNPCollisionObject *, bhkWorldNS::ObjectRecData &);
+    static void KillHavokOnObject(bhkNPCollisionObject *, bhkWorldNS::ObjectRecData &);
+    static void SetMotionOnObject(bhkNPCollisionObject *, bhkWorldNS::ObjectRecData &);
+    static void GroupObject(bhkNPCollisionObject *, bhkWorldNS::ObjectRecData &);
+    static void QActiveObject(bhkNPCollisionObject *, bhkWorldNS::ObjectRecData &);
+    static void ActivateObject(bhkNPCollisionObject *, bhkWorldNS::ObjectRecData &);
+    static void DoEnableCollision(bhkNPCollisionObject *, bhkWorldNS::ObjectRecData &);
+    static void SetInitGroupDuringAdd(bool);
+    static bool QInitGroupDuringAdd();
+    static void SetAddBipedWhenKeyframed(bool);
+    static bool QAddBipedWhenKeyframed();
+    static void SetDebrisMaxVelocity(float);
+    static float QDebrisMaxVelocity();
+    static void SetDebrisMinExtent(float);
+    static float QDebrisMinExtent();
+    static float QMaxPickTime();
+    static float QMaxPickTimeNormal();
+    static float QMaxPickTimeVATS();
+    static void SetVatsReplay(bool);
+    static bool QVatsReplay();
+    static void ClearPickData();
+    static bool QPickCountOverride();
+    static bool QPickTimeOverMax();
+    const hknpBSWorld * GetNPWorld() const;
+    hkbnpPhysicsInterface * QPhysicsInterface() const;
+    static float QPrevUpdateTimeRemainder();
+    static float QUpdateTimeRemainder();
+    static float QUpdateTime();
+    static unsigned int QNumUpdateSteps();
+    static float QDeltaTime();
+    hclBSWorld * QClothWorld();
+    void SetBodyAdditionMode(hknpWorld::AdditionMode);
+    bool QGlobalWindActivated() const;
 public:
     virtual ~bhkWorld();
     virtual bool Update(unsigned int);

@@ -14,6 +14,7 @@
 #include "CHUNK_ID.h"
 #include "ENUM_FORM_ID.h"
 #include "TESFileContainer.h"
+class TESFileContainer;
 
 class BGSLoadFormBuffer;
 class BGSPreviewTransform;
@@ -40,6 +41,63 @@ class BaseFormComponent;
 class BGSSaveGameBuffer;
 class TESForm : public BaseFormComponent
 {
+public:
+    static void CompressSaveBuffer();
+    static void ReleaseUnloadedFormID(unsigned int);
+    const TESFileContainer & QSourceFiles();
+    void ClearFiles();
+    const TESFileContainer & QFileContainer() const;
+    char GetFormTypeAsChar() const;
+    bool GetMaster() const;
+    bool GetAltered() const;
+    bool GetTreatAsPower() const;
+    void SetPlayable(bool);
+    bool GetNeedtoChangeProcess() const;
+    bool GetHasSpokenFlag() const;
+    bool GetHavokDeath() const;
+    bool GetIgnoreInteraction() const;
+    bool GetIgnoreFriendlyHits() const;
+    bool GetFireOff() const;
+    bool GetIgnore() const;
+    bool GetHasResults() const;
+    bool GetLockMultiBound() const;
+    bool GetGlobalConstant() const;
+    bool QShowOnWorldMap() const;
+    void SetShowOnWorldMap(bool);
+    bool QPackInUseOnly() const;
+    void SetPackInUseOnly(bool);
+    void SetMustBeVisibleDistant(bool);
+    bool GetEmpty() const;
+    bool GetDestroyed() const;
+    bool GetDestructible() const;
+    bool GetDisableFade() const;
+    void SetDisableFade(bool);
+    bool IsStillLoading() const;
+    void SetStillLoading(bool);
+    bool QFormRetainsID() const;
+    bool QUsesHighDetailLODTexture() const;
+    void SetUsesHighDetailLODTexture(bool);
+    bool QAddonLOD() const;
+    void SetAddonLOD(bool);
+    void SetNonOccluder(bool);
+    void SetMaster(bool);
+    void SetBorderRegion(bool);
+    void SetHasCurrents(bool);
+    void SetGlobalConstant(bool);
+    bool GetInitiallyDisabled() const;
+    bool IsArmorAddon() const;
+    bool IsActorBase() const;
+    unsigned int GetFormFlags() const;
+    void SetFormFlagsExact(unsigned int);
+    bool CheckFormFlags(unsigned int) const;
+    unsigned short GetInGameFormFlags() const;
+    unsigned int GetFormIDWithoutIndex() const;
+    void * GetFormBuffer();
+    unsigned int GetFormBufferSize();
+    static bool QOptimizingESM();
+    static void SetOptimizingESM(bool);
+    static void AddChunkArray32(CHUNK_ID, const void *, unsigned int);
+    static void AddChunkArray16(CHUNK_ID, const void *, unsigned int);
 public:
     // virtual functions in vftable order (the overrides and new slots of this class)
     virtual ~TESForm();   // slot 0 (+0x0)

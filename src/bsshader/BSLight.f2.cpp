@@ -38,6 +38,7 @@
 #include "types/BSCompoundFrustum.h"
 #include "shared/NiTNewInterface.h"
 #include "types/BSLight.h"
+#include "types/NiLight.h"
 
 // @f4 0x14285acb0  bsshader/BSLight.cpp:146
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -440,74 +441,37 @@ float BSLight::GetLuminanceAtPoint(const NiPoint3 &apPoint, NiLight *apIgnore) {
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x14285c300  bsshader/BSLight.cpp:1005
-namespace ns_BSLight_GetLuminanceToBound {
-struct NiLight {
-    char pad0[0xa0];
-    NiPoint3 m_kWorld_m_Translate;
-    char pad1[0x138 - 0xa0 - sizeof(NiPoint3)];
-    float m_kSpec_r;
-};
-
-class BSLight {
-public:
-    char pad0[0x14];
-    float fLuminance;
-    char pad1[0xb8 - 0x18];
-    NiLight* spLight;
-
-    // src: PC_PDB_2019 0x14285c300
-    float GetLuminanceToBound(NiBound* apBound);
-};
 
 // src: PC_PDB_2019 0x14285c300
 float BSLight::GetLuminanceToBound(NiBound* apBound)
 {
-    float dx = spLight->m_kWorld_m_Translate.x - apBound->m_kCenter.x;
-    float dy = spLight->m_kWorld_m_Translate.y - apBound->m_kCenter.y;
-    float dz = spLight->m_kWorld_m_Translate.z - apBound->m_kCenter.z;
+    float dx = spLight->m_kWorld.m_Translate.x - apBound->m_kCenter.x;
+    float dy = spLight->m_kWorld.m_Translate.y - apBound->m_kCenter.y;
+    float dz = spLight->m_kWorld.m_Translate.z - apBound->m_kCenter.z;
     float distSq = dx * dx;
     distSq += dy * dy;
     distSq += dz * dz;
     float dist = sqrtf(distSq);
-    fLuminance = (dist - apBound->m_fRadius) / spLight->m_kSpec_r;
+    fLuminance = (dist - apBound->m_fRadius) / spLight->m_kSpec.r;
     return fLuminance;
 }
-}   // namespace ns_BSLight_GetLuminanceToBound
+
 
 // @f4 0x14285c360  bsshader/BSLight.cpp:997
-namespace ns_BSLight_CalculateLuminanceToBound {
 // src: PC_PDB_2019 0x14285c360
 
 
 
-class NiLight
+float BSLight::CalculateLuminanceToBound(const NiBound* apBound) const
 {
-public:
-    char m_unknown00[0xa0];
-    NiPoint3 m_kWorld_m_Translate;   // 0xa0
-    char m_unknown0ac[0x8c];
-    float m_kSpec_r;      // 0x138
-};
-
-class BSLight
-{
-public:
-    char m_unknown00[0xb8];
-    NiLight* spLight;   // 0xb8
-
-    float CalculateLuminanceToBound(NiBound const* apBound) const;
-};
-
-float BSLight::CalculateLuminanceToBound(NiBound const* apBound) const
-{
-    NiPoint3 ktemp = spLight->m_kWorld_m_Translate;
+    NiPoint3 ktemp = spLight->m_kWorld.m_Translate;
     ktemp -= apBound->m_kCenter;
 
     float fDist = ktemp.Length();
 
-    return (fDist - apBound->m_fRadius) / spLight->m_kSpec_r;
+    return (fDist - apBound->m_fRadius) / spLight->m_kSpec.r;
 }
-}   // namespace ns_BSLight_CalculateLuminanceToBound
+
 
 // @f4 0x14285c570  bsshader/BSLight.cpp:1333
 namespace ns_BSLight_SetFrustumFOV {
@@ -517,25 +481,10 @@ namespace ns_BSLight_SetFrustumFOV {
 // partial: only the slots this function and its helpers reach are declared)
 
 class NiCamera;
-class NiLight;
 
 
 
 
-
-
-// src: PDB 1.10.155 (base, members at their offsets, the size, 0x170)
-class NiLight : public NiAVObject
-{
-public:
-    NiColor m_kAmb;
-    NiColor m_kDiff;
-    NiColor m_kSpec;
-    float m_fDimmer;
-    uint8_t unknown148[0x8];
-    NiBound ModelBound;
-    uint8_t unknown160[0x10];
-};
 
 
 // src: PDB 1.10.155 (members, the constructors, the size, 0x1c)
@@ -849,7 +798,6 @@ namespace ns_BSLight_ParseObjectAddRadiusRec {
 // slots of the stand-in types; untouched ranges are gaps named by their offset; the stand-ins' virtual lists are
 // partial: only the slots this function and its helpers reach are declared)
 
-class NiLight;
 class NiNode;
 class BSCullingProcess;
 class BSPortalGraphEntry;
@@ -903,21 +851,6 @@ public:
     NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
     uint8_t unknown110[0x10];
 };
-
-// src: PDB 1.10.155 (base, members at their offsets, the size, 0x170)
-class NiLight : public NiAVObject
-{
-public:
-    NiColor m_kAmb;
-    NiColor m_kDiff;
-    NiColor m_kSpec;
-    float m_fDimmer;
-    uint8_t unknown148[0x8];
-    NiBound ModelBound;
-    uint8_t unknown160[0x10];
-};
-
-
 
 // src: PDB 1.10.155 (base, members at their offsets, GetSize and GetEffectiveSize, the size, 0x18)
 template <class T, class TInterface>
