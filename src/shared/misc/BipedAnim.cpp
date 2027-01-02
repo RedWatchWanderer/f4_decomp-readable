@@ -769,13 +769,7 @@ class BSTempEffect;
 
 void ProcessLists_RemoveTempEffect(void* apProcessLists, BSTempEffect* apEffect);
 
-class BSTempEffect {
-public:
-    virtual ~BSTempEffect() {}
-    virtual void DeleteThis() {}
-
-    volatile long m_uiRefCount;
-};
+class BSTempEffect : public NiRefObject {};
 
 struct BIPOBJECT {
     uint64_t Parent_pObject;
@@ -787,7 +781,7 @@ struct BIPOBJECT {
     uint64_t spPartClone;
     uint64_t HandleList;
     uint64_t spObjectGraphManager;
-    BSTempEffect* spHitEffect;
+    NiPointer<BSTempEffect> spHitEffect;
     uint64_t m_unk50;
 };
 
@@ -809,14 +803,7 @@ void BipedAnim::Revert()
         BSTempEffect* pEffect = pEntry->spHitEffect;
         if (pEffect) {
             ProcessLists_RemoveTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, pEffect);
-            pEffect = pEntry->spHitEffect;
-            if (pEffect) {
-                pEntry->spHitEffect = 0;
-                long refCount = _InterlockedDecrement(&pEffect->m_uiRefCount);
-                if (refCount == 0) {
-                    pEffect->DeleteThis();
-                }
-            }
+            pEntry->spHitEffect = 0;
         }
     }
 }

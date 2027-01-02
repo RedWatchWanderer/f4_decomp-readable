@@ -1,5 +1,8 @@
 // Functions of shared/misc/BGSAnimAudioStateManager in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <intrin.h>
@@ -40,6 +43,8 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "enums/BSContainer.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x14016c090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAnimAudioStateManager_lambda_3917b636_operator_call {
@@ -2285,8 +2290,7 @@ extern "C" void* BSTScatterTableEntry_operator_assign_AnimSoundEntry(void* self,
 namespace ns_BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager {
 extern "C" void BSFixedString_dtor(void* self);
 
-struct RefCounted {
-    volatile long uiRefCount;
+struct RefCounted : public BSIntrusiveRefCounted {
     uint32_t hSound_iSoundID;
     uint64_t unk08;
     uint64_t NodeName;
@@ -2297,12 +2301,9 @@ extern "C" RefCounted** BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartP
     RefCounted* incoming = *aRhs;
     RefCounted* ptmp = *self;
     if (incoming != ptmp) {
-        if (incoming != nullptr) {
-            _InterlockedIncrement(&incoming->uiRefCount);
-        }
-        *self = incoming;
+        *self = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(incoming);
         if (ptmp != nullptr) {
-            if (_InterlockedDecrement(&ptmp->uiRefCount) == 0) {
+            if (ptmp->DecRef() == 0) {
                 BSFixedString_dtor(reinterpret_cast<uint8_t*>(ptmp) + 0x10);
                 MemoryManager::Instance().Deallocate(ptmp, false);
             }
@@ -2316,8 +2317,7 @@ extern "C" RefCounted** BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartP
 namespace ns_BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager_2 {
 extern "C" void BSFixedString_dtor(void* self);
 
-struct RefCounted {
-    volatile long refCount;
+struct RefCounted : public BSIntrusiveRefCounted {
     uint32_t unk04;
     uint64_t unk08;
     uint64_t unk10;
@@ -2327,12 +2327,9 @@ extern "C" RefCounted* BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPo
 {
     RefCounted* ptmp = *self;
     if (apRhs != ptmp) {
-        if (apRhs != nullptr) {
-            _InterlockedIncrement(&apRhs->refCount);
-        }
-        *self = apRhs;
+        *self = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(apRhs);
         if (ptmp != nullptr) {
-            if (_InterlockedDecrement(&ptmp->refCount) == 0) {
+            if (ptmp->DecRef() == 0) {
                 BSFixedString_dtor(reinterpret_cast<uint8_t*>(ptmp) + 0x10);
                 MemoryManager::Instance().Deallocate(ptmp, false);
             }

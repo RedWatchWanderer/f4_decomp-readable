@@ -1,4 +1,7 @@
 // Functions of shared/pathfinding/pathing/PathingDoor in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSFixedString.h"
@@ -30,6 +33,7 @@
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSTSmartPointer.h"
 
 // @f4 0x1407779a0  shared/pathfinding/pathing/PathingDoor.cpp:54
 namespace ns_PathingDoor_dtor {
@@ -1113,20 +1117,17 @@ bool PathingDoor_lambda_781539b9_helper_func_cdecl(void* const& aHandle)
 }   // namespace ns_PathingDoor_lambda_781539b9_helper_func_cdecl
 
 // @f4 0x140778c90  bssystem/BSTSmartPointer.h:224
-struct RefCounted
+struct RefCounted : public BSIntrusiveRefCounted
 {
 	virtual ~RefCounted();
-	long uiRefCount;
 };
 
 RefCounted** BSTSmartPointer_operator_assign_PathingDoor(RefCounted** apThis, RefCounted* const* apOther)
 {
 	RefCounted* pNew = *apOther;
 	RefCounted* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
-	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+	*apThis = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(pNew);
+	if (ptmp && !ptmp->DecRef())
 		delete ptmp;
 	return apThis;
 }

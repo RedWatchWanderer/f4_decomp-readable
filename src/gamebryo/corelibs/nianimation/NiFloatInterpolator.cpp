@@ -346,14 +346,7 @@ bool NiFloatInterpolator_IsFloatValueSupported()
 }
 
 // @f4 0x141c1e040  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:157
-class RefCountedObject
-{
-public:
-    virtual void unk00();
-    virtual void DeleteThis();
-
-    int32_t m_uiRefCount;
-};
+class RefCountedObject : public NiRefObject {};
 
 class FloatHolder_141c1e040
 {
@@ -362,18 +355,12 @@ public:
     uint64_t field08;
     uint64_t unk10;
     float m_fFloatValue;
-    RefCountedObject* m_spFloatData;
+    NiPointer<RefCountedObject> m_spFloatData;
 };
 
 void NiFloatInterpolator_SetPoseValue(FloatHolder_141c1e040* self, float fPoseValue)
 {
-    RefCountedObject* object = self->m_spFloatData;
-    if (object)
-    {
-        self->m_spFloatData = 0;
-        if (_InterlockedDecrement((long*)&object->m_uiRefCount) == 0)
-            object->DeleteThis();
-    }
+    self->m_spFloatData = 0;
     self->m_fFloatValue = fPoseValue;
 }
 
@@ -733,37 +720,19 @@ int NiInterpolator_IsNiBoolInterpolator()
 
 // @f4 0x141c1e4a0  gamebryo/corelibs/nianimation/NiFloatInterpolator.inl:22
 namespace ns_NiFloatInterpolator_SetFloatData {
-extern "C" long _InterlockedIncrement(long* addend);
-extern "C" long _InterlockedDecrement(long* addend);
 
-struct NiFloatData
-{
-    virtual void unknown000();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
+struct NiFloatData : public NiRefObject {};
 
 struct NiFloatInterpolator
 {
     uint8_t unknown000[0x20];
-    NiFloatData* m_spFloatData;
+    NiPointer<NiFloatData> m_spFloatData;
     void SetFloatData(NiFloatData* object);
 };
 
 void NiFloatInterpolator::SetFloatData(NiFloatData* pkFloatData)
 {
-    NiFloatData* oldObject = m_spFloatData;
-    if (oldObject != pkFloatData)
-    {
-        if (pkFloatData != NULL)
-            _InterlockedIncrement(&pkFloatData->m_uiRefCount);
-        m_spFloatData = pkFloatData;
-        if (oldObject != NULL)
-        {
-            if (_InterlockedDecrement(&oldObject->m_uiRefCount) == 0)
-                oldObject->DeleteThis();
-        }
-    }
+    m_spFloatData = pkFloatData;
 }
 }   // namespace ns_NiFloatInterpolator_SetFloatData
 

@@ -415,7 +415,6 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUp
 
 // @f4 0x140284dc0  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:231
 namespace ns_MovementHandlerAgentPlayerControls_Update {
-extern "C" float fmodf(float, float);
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 

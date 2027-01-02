@@ -65,7 +65,6 @@ struct HavokThreadMemorySink {
     virtual ~HavokThreadMemorySink();
 };
 
-extern HavokThreadMemorySink* BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink;  // the current instance
 
 void bhkWorld_QuitSystem();
 

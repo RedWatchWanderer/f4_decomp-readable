@@ -2,6 +2,9 @@
 #define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
@@ -62,6 +65,8 @@
 #include "BSTSet.h"
 #include "BSTScatterTable.h"
 #include "fields/ShadowSceneNode.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140549c10
 namespace ns_BSScrapArray_BSScript_Variable_dtor {
@@ -1209,11 +1214,10 @@ namespace ns_BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo_TESScrip
 class ScrapHeap;
 
 // src: reasoned name. A heap object with an intrusive reference count at +0.
-class BSScript_PropertyGroupInfo {
+class BSScript_PropertyGroupInfo : public BSIntrusiveRefCounted {
 public:
     void BSScript_PropertyGroupInfo_dtor();  // tears the object down before its memory is freed
 
-    volatile long uiRefCount;  // 00
 };
 
 // src: modding community (BSTSmartPointer with an intrusive count: assignment takes the new reference first)
@@ -1231,11 +1235,8 @@ BSTSmartPointer_BSScript_PropertyGroupInfo& BSTSmartPointer_BSScript_PropertyGro
     BSScript_PropertyGroupInfo* incoming = aRhs.pPtr;
     BSScript_PropertyGroupInfo* ptmp = pPtr;
     if (incoming != ptmp) {
-        if (incoming) {
-            _InterlockedIncrement(&incoming->uiRefCount);
-        }
-        pPtr = incoming;
-        if (ptmp && _InterlockedDecrement(&ptmp->uiRefCount) == 0) {
+        pPtr = BSTSmartPointerIntrusiveRefCount<BSScript_PropertyGroupInfo>::Acquire(incoming);
+        if (ptmp && ptmp->DecRef() == 0) {
             ptmp->BSScript_PropertyGroupInfo_dtor();
             MemoryManager::Instance().Deallocate(ptmp, false);
         }

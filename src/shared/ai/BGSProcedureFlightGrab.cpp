@@ -1,4 +1,7 @@
 // Functions of shared/ai/BGSProcedureFlightGrab in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -39,6 +42,8 @@
 #include "NiPoint3.h"
 #include "Actor.h"
 #include "MemoryManager.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1406d8760  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1107,20 +1112,17 @@ int BGSProcedureFlightGrab_lambda_1a938e01_operator_call(TypeMatcher* matcher, F
 
 // @f4 0x1406d9c30  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFly {
-struct PathingRequest
+struct PathingRequest : public BSIntrusiveRefCounted
 {
 	virtual ~PathingRequest();
-	long uiRefCount;
 };
 
 PathingRequest** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFly(PathingRequest** apThis, PathingRequest* const* aRhs)
 {
 	PathingRequest* pNew = *aRhs;
 	PathingRequest* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
-	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+	*apThis = BSTSmartPointerIntrusiveRefCount<PathingRequest>::Acquire(pNew);
+	if (ptmp && !ptmp->DecRef())
 		delete ptmp;
 	return apThis;
 }
@@ -1128,20 +1130,17 @@ PathingRequest** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestFl
 
 // @f4 0x1406d9c70  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_PathingRequestFlyAction {
-struct PathingRequest
+struct PathingRequest : public BSIntrusiveRefCounted
 {
 	virtual ~PathingRequest();
-	long uiRefCount;
 };
 
 PathingRequest** BSTSmartPointer_operator_assign_PathingRequestFlyAction(PathingRequest** apThis, PathingRequest* const* aRhs)
 {
 	PathingRequest* pNew = *aRhs;
 	PathingRequest* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
-	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+	*apThis = BSTSmartPointerIntrusiveRefCount<PathingRequest>::Acquire(pNew);
+	if (ptmp && !ptmp->DecRef())
 		delete ptmp;
 	return apThis;
 }

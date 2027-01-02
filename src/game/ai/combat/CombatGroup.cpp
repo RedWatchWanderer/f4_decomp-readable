@@ -802,13 +802,6 @@ namespace ns_CombatMember_MergeData {
 // src: public symbol PC_PDB_2019 0x141024980
 // CombatMember::MergeData(arCombatMember)
 
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;
-};
 
 class CombatMember {
 public:
@@ -816,7 +809,7 @@ public:
     float fWeightedDPS;
     float fCombatStrength;
     uint32_t Flags;
-    NiRefObject* spCluster;
+    NiPointer<NiRefObject> spCluster;
 public:
     void MergeData(CombatMember* op);
 };
@@ -827,17 +820,7 @@ void CombatMember::MergeData(CombatMember* arCombatMember) {
     fWeightedDPS = fWeightedDPS > a ? fWeightedDPS : a;
     float b = o.fCombatStrength;
     fCombatStrength = fCombatStrength > b ? fCombatStrength : b;
-    NiRefObject* old = spCluster;
-    NiRefObject* nw = o.spCluster;
-    if (old != nw) {
-        if (nw) _InterlockedIncrement(&nw->m_uiRefCount);
-        spCluster = nw;
-        if (old) {
-            long count = _InterlockedDecrement(&old->m_uiRefCount);
-            if (count == 0)
-                old->DeleteThis();
-        }
-    }
+    spCluster = o.spCluster;
     Flags = o.Flags;
 }
 }   // namespace ns_CombatMember_MergeData

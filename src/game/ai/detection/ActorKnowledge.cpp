@@ -253,17 +253,12 @@ extern "C" void ActorKnowledge_UpdateDetectionState(ActorKnowledge* self, Detect
 namespace ns_ActorKnowledge_SetDetectionState {
 // An intrusively reference-counted object: the vtable sits at offset zero and
 // the reference count follows it. Releasing the last reference disposes it.
-struct DetectionState {
-    virtual void Unk0() = 0;
-    virtual void DeleteThis() = 0;
-
-    volatile long m_uiRefCount;
-};
+struct DetectionState : public NiRefObject {};
 
 // Owner of a counted pointer. The pointer lives at 0x28; 0x40 gates a refresh.
 struct ActorKnowledge {
     char pad00[0x28];
-    DetectionState* spDetectionState;
+    NiPointer<DetectionState> spDetectionState;
     char pad30[0x40 - 0x28 - sizeof(DetectionState*)];
     int ListenerArray_iSize;
     char pad44[0x48 - 0x40 - sizeof(int)];
@@ -276,18 +271,7 @@ void ActorKnowledge_QueueDetectionListenerUpdate(ActorKnowledge* owner);
 // reference goes away, and refreshes the owner when requested.
 void ActorKnowledge::SetDetectionState(DetectionState* apState)
 {
-    DetectionState* oldValue = spDetectionState;
-    if (oldValue != apState) {
-        if (apState) {
-            _InterlockedIncrement(&apState->m_uiRefCount);
-        }
-        spDetectionState = apState;
-        if (oldValue) {
-            if (_InterlockedDecrement(&oldValue->m_uiRefCount) == 0) {
-                oldValue->DeleteThis();
-            }
-        }
-    }
+    spDetectionState = apState;
     if (ListenerArray_iSize) {
         ActorKnowledge_QueueDetectionListenerUpdate(this);
     }
@@ -296,30 +280,18 @@ void ActorKnowledge::SetDetectionState(DetectionState* apState)
 
 // @f4 0x140f5d870  game/ai/detection/ActorKnowledge.cpp:171
 // src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
-class CountedObject {
-public:
-    virtual ~CountedObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
+class CountedObject : public NiRefObject {};
 
 // src: reasoned name. An object holding a counted reference at +0x28.
 struct HolderAt18 {
     char unk00[0x28];
-    CountedObject* spDetectionState;  // 28
+    NiPointer<CountedObject> spDetectionState;  // 28
 };
 
 // src: reasoned name (a reset, written out). Forgets the reference at +0x28 and releases it.
 void ActorKnowledge_ClearDetectionState(HolderAt18* holder)
 {
-    CountedObject* held = holder->spDetectionState;
-    if (held) {
-        holder->spDetectionState = 0;
-        if (_InterlockedDecrement(&held->m_uiRefCount) == 0) {
-            held->DeleteThis();
-        }
-    }
+    holder->spDetectionState = 0;
 }
 
 // @f4 0x140f5d9e0  game/ai/detection/ActorKnowledge.cpp:336

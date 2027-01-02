@@ -278,17 +278,6 @@ extern SettingT<INISettingCollection> fWeightOfSpeedPercentageToTiesS; // +8 = f
 extern SettingT<INISettingCollection> fWrongRotationalDirectionAdditiveToTiesS; // +8 = fWrongRotationalDirectionAdditiveToTiesS_uValue_str
 
 // Q14: stand-in for the engine's inline wrap of a value into a range (fmodf on either side)
-inline void BSWrap(float& aVal, const float aMin, const float aMax)
-{
-    if (aMin <= aMax)
-    {
-        if (aVal > aMax)
-            aVal = fmodf(aVal - aMin, aMax - aMin) + aMin;
-        else if (aVal < aMin)
-            aVal = fmodf(aVal - aMin, aMax - aMin) + aMax;
-    }
-}
-
 // Q14: stand-in for the engine's SIMD unitize of an aligned point that returns the length (zero when the length is
 // zero or infinite), with the same masks as DirectXMath
 inline float UnitizeXM(NiPoint3A& arPoint)

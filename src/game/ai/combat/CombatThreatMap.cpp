@@ -5964,34 +5964,16 @@ BSTScatterTableEntry_unsigned_int_NiPointer_CombatThreat& BSTScatterTableEntry_u
 }   // namespace ns_BSTScatterTableEntry_operator_assign_CombatThreat
 
 // @f4 0x1410ac6d0  bscore/BSTScatterTable.h:137
-struct RefCountedObject {
-    virtual void unk00();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-};
+struct RefCountedObject : public NiRefObject {};
 
 struct RefHandle {
-    RefCountedObject* object;
+    NiPointer<RefCountedObject> object;
 };
 
 bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_CombatThreat(RefHandle** handle, void* unused, RefCountedObject** arValue)
 {
     RefHandle* holder = *handle;
-    RefCountedObject* incoming = *arValue;
-    RefCountedObject* current = holder->object;
-
-    if (current != incoming) {
-        if (incoming != 0) {
-            _InterlockedIncrement(&incoming->m_uiRefCount);
-        }
-        holder->object = incoming;
-        if (current != 0) {
-            if (_InterlockedDecrement(&current->m_uiRefCount) == 0) {
-                current->DeleteThis();
-            }
-        }
-    }
+    holder->object = *arValue;
     return true;
 }
 

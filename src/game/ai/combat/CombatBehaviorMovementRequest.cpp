@@ -880,30 +880,18 @@ CombatMovementRequestFollowActor* CombatMovementRequestFollowActor_ctor_CombatPa
 // @f4 0x140882d70  game/ai/combat/CombatBehaviorMovementRequest.cpp:263
 namespace ns_CombatMovementRequestFollowActor_Clear {
 // src: PDB 1.10.155 (name). A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
-class CombatPath {
-public:
-    virtual ~CombatPath();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
+class CombatPath : public NiRefObject {};
 
 // src: PDB 1.10.155 (name). An object holding a counted reference at +0x18.
 struct CombatMovementRequestFollowActor {
     char unk00[0x18];
-    CombatPath* spPath;  // 18
+    NiPointer<CombatPath> spPath;  // 18
 };
 
 // src: reasoned name (a reset, written out). Forgets the reference at +0x18 and releases it.
 void CombatMovementRequestFollowActor_Clear(CombatMovementRequestFollowActor* holder)
 {
-    CombatPath* held = holder->spPath;
-    if (held) {
-        holder->spPath = 0;
-        if (_InterlockedDecrement(&held->m_uiRefCount) == 0) {
-            held->DeleteThis();
-        }
-    }
+    holder->spPath = 0;
 }
 }   // namespace ns_CombatMovementRequestFollowActor_Clear
 

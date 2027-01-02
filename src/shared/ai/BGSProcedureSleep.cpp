@@ -1,5 +1,8 @@
 // Functions of shared/ai/BGSProcedureSleep in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
@@ -51,6 +54,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "MemoryManager.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1406febf0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2033,20 +2038,17 @@ int BGSProcedureSleep_lambda_42c335c2_operator_call(TypeMatcher* matcher, Form**
 
 // @f4 0x1407014f0  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlyLand {
-struct BSPathingRequest
+struct BSPathingRequest : public BSIntrusiveRefCounted
 {
 	virtual ~BSPathingRequest();
-	long uiRefCount;
 };
 
 BSPathingRequest** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlyLand(BSPathingRequest** apThis, BSPathingRequest* const* aRhs)
 {
 	BSPathingRequest* pNew = *aRhs;
 	BSPathingRequest* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
-	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+	*apThis = BSTSmartPointerIntrusiveRefCount<BSPathingRequest>::Acquire(pNew);
+	if (ptmp && !ptmp->DecRef())
 		delete ptmp;
 	return apThis;
 }

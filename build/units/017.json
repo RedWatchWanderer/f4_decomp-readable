@@ -24478,7 +24478,8 @@
 "__imp_strncmp":"0x142c18010",
 "__real@3f800000":"0x142c48d60",
 "spAccumulator":"0x1458df5b8",
-"spCustomCamera":"0x1458df5b0"
+"spCustomCamera":"0x1458df5b0",
+"?spCustomCamera@ns_VatsEffectControl_SetCustomCamera@@3V?$NiPointer@UNiCamera@ns_VatsEffectControl_SetCustomCamera@@@@A":"0x1458df5b0"
 }
 },
 {

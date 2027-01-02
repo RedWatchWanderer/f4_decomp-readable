@@ -35,7 +35,6 @@ bool AreDirectionsAligned(float afDirection1C, float afDirection2C)
 {
     const float pi = 3.14159274f;
     const float lowerLimit = -pi;
-    const float fullTurn = 6.28318548f;
     float difference = afDirection1C - afDirection2C;
     BSWrap(difference, lowerLimit, pi);
     return fabsf(difference) < fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformation;

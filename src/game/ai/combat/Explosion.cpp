@@ -2212,18 +2212,11 @@ void Explosion::UpdateAudioLifetime()
 // @f4 0x140fafe70  game/ai/combat/Explosion.cpp:2013
 namespace ns_Explosion_DetachLight {
 // A reference-counted scene object (refcount after the vtable, deleted through DeleteThis).
-class NiLight
-{
-public:
-    virtual ~NiLight();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;
-};
+class NiLight : public NiRefObject {};
 
 struct Explosion {
     uint8_t unknown000[0x588];
-    NiLight* spLight;
+    NiPointer<NiLight> spLight;
     void DetachLight();
 };
 
@@ -2235,13 +2228,7 @@ void Explosion::DetachLight()
 {
     if (spLight) {
         ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, spLight);
-        NiLight* object = spLight;
-        if (object) {
-            spLight = nullptr;
-            if (_InterlockedDecrement(&object->m_uiRefCount) == 0) {
-                object->DeleteThis();
-            }
-        }
+        spLight = nullptr;
     }
 }
 }   // namespace ns_Explosion_DetachLight

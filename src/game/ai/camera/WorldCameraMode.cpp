@@ -27,6 +27,7 @@
 #include "enums/BSContainer.h"
 #include "types/Sky.h"
 #include "types/BSPortalGraphEntry.h"
+#include "NiRefObject.h"
 
 // @f4 0x140840b60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_WorldCameraMode_lambda_3917b636_operator_call {
@@ -625,24 +626,13 @@ void UpdateFrameTimer()
 
 // @f4 0x1408411a0  game/ai/camera/WorldCameraMode.cpp:418
 
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long iRefCount;
-};
+struct RefCounted : public NiRefObject {};
 
-extern RefCounted* WorldCameraMode_spCloudLayer;
+extern NiPointer<RefCounted> WorldCameraMode_spCloudLayer;
 
 void WorldCameraMode::KillSDM()
 {
-	RefCounted* pObject = WorldCameraMode_spCloudLayer;
-	if (pObject)
-	{
-		WorldCameraMode_spCloudLayer = 0;
-		if (_InterlockedDecrement(&pObject->iRefCount) == 0)
-			pObject->DeleteThis();
-	}
+	WorldCameraMode_spCloudLayer = 0;
 }
 
 

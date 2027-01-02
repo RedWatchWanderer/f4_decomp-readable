@@ -1369,16 +1369,12 @@ void CombatController::RemoveTargetSelector(void* apTargetSelector)
 // @f4 0x14089ea20  game/ai/combat/CombatController.cpp:903
 namespace ns_CombatController_SetDefaultTargetSelector {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct CombatTargetSelector {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct CombatTargetSelector : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x118];
-    CombatTargetSelector* spDefaultTargetSelector;
+    NiPointer<CombatTargetSelector> spDefaultTargetSelector;
 
     void CombatController_SetDefaultTargetSelector(CombatTargetSelector* other);
 };
@@ -1386,14 +1382,7 @@ struct CombatController {
 // Takes a reference to the new object and releases the old one.
 void CombatController::CombatController_SetDefaultTargetSelector(CombatTargetSelector* apTargetSelector)
 {
-    CombatTargetSelector* old = spDefaultTargetSelector;
-    if (old != apTargetSelector) {
-        if (apTargetSelector)
-            _InterlockedIncrement(&apTargetSelector->m_uiRefCount);
-        spDefaultTargetSelector = apTargetSelector;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spDefaultTargetSelector = apTargetSelector;
 }
 }   // namespace ns_CombatController_SetDefaultTargetSelector
 

@@ -10223,7 +10223,8 @@
 "_tls_index":"0x1467347b4",
 "memcpy":"0x142936d44",
 "sBSPointerAllocatorSingleThreadInstance":"0x145c0a5e0",
-"sBSPointerAllocatorSingleThreadInstance_pInitialChunkStart":"0x145c0a600"
+"sBSPointerAllocatorSingleThreadInstance_pInitialChunkStart":"0x145c0a600",
+"?NiAlphaProperty_ms_spDefault@ns_NiAlphaProperty_SDMShutdown@@3V?$NiPointer@VNiRefObject@@@@A":"0x145c0a0b0"
 }
 },
 {
@@ -20087,7 +20088,8 @@
 "__real@43b40000":"0x142c66a6c",
 "_tls_index":"0x1467347b4",
 "sBSPointerAllocatorSingleThreadInstance":"0x145c0a5e0",
-"sBSPointerAllocatorSingleThreadInstance_pInitialChunkStart":"0x145c0a600"
+"sBSPointerAllocatorSingleThreadInstance_pInitialChunkStart":"0x145c0a600",
+"?NiFogProperty_ms_spDefault@ns_NiFogProperty_SDMShutdown@@3V?$NiPointer@VNiRefObject@@@@A":"0x145c0a500"
 }
 },
 {
@@ -31738,7 +31740,8 @@
 "__real@43b40000":"0x142c66a6c",
 "_tls_index":"0x1467347b4",
 "sBSPointerAllocatorSingleThreadInstance":"0x145c0a5e0",
-"sBSPointerAllocatorSingleThreadInstance_pInitialChunkStart":"0x145c0a600"
+"sBSPointerAllocatorSingleThreadInstance_pInitialChunkStart":"0x145c0a600",
+"?NiShadeProperty_ms_spDefault@ns_NiShadeProperty_SDMShutdown@@3V?$NiPointer@VNiRefObject@@@@A":"0x145c0a450"
 }
 },
 {

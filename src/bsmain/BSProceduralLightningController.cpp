@@ -283,13 +283,7 @@ void BSProceduralLightningController::LoadBinary(NiStream& arStream)
 namespace ns_BSProceduralLightningController_LinkObject {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-class NiObject
-{
-public:
-    virtual void Slot0();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;     // 0x08
-};
+class NiObject : public NiRefObject {};
 
 class NiStream
 {
@@ -365,7 +359,7 @@ public:
 class BSProceduralLightningController : public NiTimeController
 {
 public:
-    NiObject* spShaderProperty;     // 0x120
+    NiPointer<NiObject> spShaderProperty;     // 0x120
 
     virtual void LinkObject(NiStream& arStream);
 };
@@ -376,15 +370,7 @@ void BSProceduralLightningController::LinkObject(NiStream& arStream)
     for (unsigned short i = 0; i < 9; ++i)
         SetInterpolator(arStream.GetObjectFromLinkID(), i);
     NiObject* spNew = arStream.GetObjectFromLinkID();
-    NiObject* old = spShaderProperty;
-    if (old != spNew)
-    {
-        if (spNew)
-            _InterlockedIncrement(&spNew->m_uiRefCount);
-        spShaderProperty = spNew;
-        if (old && AtomicDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spShaderProperty = spNew;
 }
 }   // namespace ns_BSProceduralLightningController_LinkObject
 

@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
@@ -13438,9 +13439,8 @@ SharedBlock** BSTSmartPointer_operator_assign_BSAudioManager(SharedBlock** self,
 // @f4 0x141adf6c0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSAudioManager_2 {
 struct SharedPayload;
-struct SharedContents
+struct SharedContents : public BSIntrusiveRefCounted
 {
-    volatile long references;
     uint32_t flags;
     void* allocator;
 
@@ -13463,10 +13463,8 @@ SharedPointer* BSTSmartPointer_operator_assign_BSAudioManager_2(SharedPointer* p
     SharedContents* ptmp = pointer->pPtr;
     if (apRhs != ptmp)
     {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->references);
-        pointer->pPtr = apRhs;
-        if (ptmp && !_InterlockedDecrement(&ptmp->references))
+        pointer->pPtr = BSTSmartPointerIntrusiveRefCount<SharedContents>::Acquire(apRhs);
+        if (ptmp && !ptmp->DecRef())
         {
             BSTScatterTableBase_KillTable_BSISoundCategoryUtils(ptmp->GetPayload(), BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils, true);
             MemoryManager::Instance().Deallocate(ptmp, false);
@@ -13478,10 +13476,8 @@ SharedPointer* BSTSmartPointer_operator_assign_BSAudioManager_2(SharedPointer* p
 
 // @f4 0x141adf740  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_SyncedSeekInfo_BSTSmartPointerIntrusiveRefCount_BSAudioManager {
-struct RefObject
-{
-    long uiRefCount;
-};
+struct RefObject : public BSIntrusiveRefCounted
+{};
 
 struct RefPointer
 {
@@ -13496,12 +13492,10 @@ RefPointer* BSTSmartPointer_operator_assign_SyncedSeekInfo_BSTSmartPointerIntrus
     RefObject* ptmp = target->pPtr;
     if (newPointer != ptmp)
     {
-        if (newPointer != NULL)
-            _InterlockedIncrement(&newPointer->uiRefCount);
-        target->pPtr = newPointer;
+        target->pPtr = BSTSmartPointerIntrusiveRefCount<RefObject>::Acquire(newPointer);
         if (ptmp != NULL)
         {
-            if (_InterlockedDecrement(&ptmp->uiRefCount) == 0)
+            if (ptmp->DecRef() == 0)
                 SyncedSeekInfo_scalar_deleting_dtor(ptmp, 1);
         }
     }

@@ -853,11 +853,6 @@ void BSFaceGenManager_PendingCustomizationData_dtor(PendingCustomizationData* se
 
 // @f4 0x14067a470  shared/facegen/BSFaceGenManager.cpp:806
 namespace ns_BSFaceGenManager_PendingCustomizationData_operator_assign {
-struct NiRefObject {
-    virtual ~NiRefObject() {}
-    virtual void DeleteThis() {}
-    uint32_t m_uiRefCount; // +8
-};
 
 struct IOTask {
     virtual ~IOTask() {}
@@ -871,7 +866,7 @@ struct CopyPart {
 
 struct BSFaceGenManager_PendingCustomizationData {
     uint64_t pNPC;     // +0
-    NiRefObject* spGeom;   // +8
+    NiPointer<NiRefObject> spGeom;   // +8
     IOTask* spPendingHeadData;   // +0x10
     uint64_t pOnFinish; // +0x18
     uint64_t pOnFinishData; // +0x20
@@ -887,16 +882,7 @@ extern void BSTSmartPointer_operator_assign_BSFaceGenManager(CopyPart* dst, cons
 BSFaceGenManager_PendingCustomizationData* BSFaceGenManager_PendingCustomizationData_operator_assign(BSFaceGenManager_PendingCustomizationData* self, const BSFaceGenManager_PendingCustomizationData* arRhs)
 {
     self->pNPC = arRhs->pNPC;
-    NiRefObject* oldA = self->spGeom;
-    NiRefObject* newA = arRhs->spGeom;
-    if (oldA != newA) {
-        if (newA) _InterlockedIncrement((long*)&newA->m_uiRefCount);
-        self->spGeom = newA;
-        if (oldA) {
-            uint32_t remaining = _InterlockedDecrement((long*)&oldA->m_uiRefCount);
-            if (remaining == 0) oldA->DeleteThis();
-        }
-    }
+    self->spGeom = arRhs->spGeom;
     IOTask* oldB = self->spPendingHeadData;
     IOTask* newB = arRhs->spPendingHeadData;
     if (oldB != newB) {

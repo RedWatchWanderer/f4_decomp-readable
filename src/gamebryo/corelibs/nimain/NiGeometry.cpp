@@ -37,6 +37,7 @@
 #include "layout/NiBinaryStream.h"
 #include "NiPointer.h"
 #include "types/NiGeometryData.h"
+#include "NiRefObject.h"
 
 // @f4 0x141bc69c0  gamebryo/corelibs/nimain/NiGeometry.cpp:284
 namespace ns_NiGeometry_CopyMembers {
@@ -928,13 +929,7 @@ public:
 };
 
 // src: modding community (Gamebryo NiGeometryData: reference counted, DeleteThis is vtable slot 1)
-class NiGeometryData {
-public:
-    virtual ~NiGeometryData();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;  // 08
-};
+class NiGeometryData : public NiRefObject {};
 
 // src: RTTI (.?AVNiGeometry@@) seen through the members this function sets; a separate stand-in name because another
 // function of this file declares NiGeometry for its comparison.
@@ -980,7 +975,7 @@ struct NiGeometry {
     void* unk118;
     void* unk120;
     void* unk128;
-    NiGeometryData* m_spModelData;       // 130
+    NiPointer<NiGeometryData> m_spModelData;       // 130
 };
 
 // src: modding community (NiGeometry::SetModelData, slot 60) and RTTI. Takes the new model data: refreshes the
@@ -998,14 +993,7 @@ void SetModelData(NiGeometry* geometry, NiGeometryData* pkModelData)
         UpdateData.FadeNodeDepth = 0;
         geometry->m_spCollisionObject->UpdateWorldData(UpdateData);
     }
-    NiGeometryData* old = geometry->m_spModelData;
-    if (old != pkModelData) {
-        _InterlockedIncrement(&pkModelData->m_uiRefCount);
-        geometry->m_spModelData = pkModelData;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0) {
-            old->DeleteThis();
-        }
-    }
+    geometry->m_spModelData = pkModelData;
 }
 }   // namespace ns_NiGeometry_SetModelData
 

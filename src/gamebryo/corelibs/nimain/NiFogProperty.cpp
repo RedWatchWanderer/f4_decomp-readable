@@ -193,24 +193,12 @@ void NiFogProperty_SDMInit() {
 
 // @f4 0x141bd20b0  gamebryo/corelibs/nimain/NiFogProperty.cpp:161
 namespace ns_NiFogProperty_SDMShutdown {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
 
-extern NiRefObject* NiFogProperty_ms_spDefault;
+extern NiPointer<NiRefObject> NiFogProperty_ms_spDefault;
 
 void NiFogProperty_SDMShutdown()
 {
-	NiRefObject* pObject = NiFogProperty_ms_spDefault;
-	if (pObject)
-	{
-		NiFogProperty_ms_spDefault = 0;
-		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-			pObject->DeleteThis();
-	}
+	NiFogProperty_ms_spDefault = 0;
 }
 }   // namespace ns_NiFogProperty_SDMShutdown
 

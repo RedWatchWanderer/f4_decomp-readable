@@ -77,6 +77,7 @@
 #include "enums/RESET_3D_FLAGS.h"
 #include "enums/ActorValue_AVType.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1409cb1f0  game/ai/PowerArmor.cpp:1132
 namespace ns_PowerArmor_OccupiedFurnitureIsPowerArmor {
@@ -3161,11 +3162,6 @@ namespace BSContainer
 }
 
 // src: PDB 1.10.155 (the overload and its parameters), with the body of the game's own copy 0x140014400
-inline unsigned int BSMAX(unsigned int iA, unsigned int iB)
-{
-    return iA > iB ? iA : iB;
-}
-
 
 
 

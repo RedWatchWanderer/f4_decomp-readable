@@ -370,16 +370,12 @@ BSMultiIndexTriShape* BSMultiIndexTriShape_IsMultiIndexTriShape(BSMultiIndexTriS
 // @f4 0x1428be2f0  bsshader/BSMultiIndexTriShape.cpp:203
 namespace ns_BSMultiIndexTriShape_SetAdditionalShaderProperty {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct BSShaderProperty {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct BSShaderProperty : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct BSMultiIndexTriShape {
     char unknown000[0x1c0];
-    BSShaderProperty* spAdditionalShaderProperty;
+    NiPointer<BSShaderProperty> spAdditionalShaderProperty;
 
     void BSMultiIndexTriShape_SetAdditionalShaderProperty(BSShaderProperty* other);
 };
@@ -387,14 +383,7 @@ struct BSMultiIndexTriShape {
 // Takes a reference to the new object and releases the old one.
 void BSMultiIndexTriShape::BSMultiIndexTriShape_SetAdditionalShaderProperty(BSShaderProperty* apProperty)
 {
-    BSShaderProperty* old = spAdditionalShaderProperty;
-    if (old != apProperty) {
-        if (apProperty)
-            _InterlockedIncrement(&apProperty->m_uiRefCount);
-        spAdditionalShaderProperty = apProperty;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spAdditionalShaderProperty = apProperty;
 }
 }   // namespace ns_BSMultiIndexTriShape_SetAdditionalShaderProperty
 
@@ -516,15 +505,10 @@ void Object::NiPointer_BSShaderProperty_Release(BSShaderProperty* apObject)
 }   // namespace ns_NiPointer_BSShaderProperty_Release
 
 // @f4 0x1428be590  bsshader/shaders/BSLightingShaderProperty.h:324
-class NiTexture {
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();  // slot 1
-    volatile long m_uiRefCount;     // 08
-};
+class NiTexture : public NiRefObject {};
 struct Data {
     char pad00[0x50];
-    NiTexture* object;  // 50
+    NiPointer<NiTexture> object;  // 50
 };
 struct BSLightingShaderProperty {
     char pad00[0x58];
@@ -536,16 +520,7 @@ struct BSLightingShaderProperty {
 void BSLightingShaderProperty::SetNormalTexture(NiTexture* apTexture)
 {
     Data* data = pMaterial;
-    NiTexture* old = data->object;
-    if (old != apTexture) {
-        if (apTexture) {
-            _InterlockedIncrement(&apTexture->m_uiRefCount);
-        }
-        data->object = apTexture;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0) {
-            old->DeleteThis();
-        }
-    }
+    data->object = apTexture;
 }
 
 // @f4 0x142b4fa40  bsshader/BSMultiIndexTriShape.cpp:32

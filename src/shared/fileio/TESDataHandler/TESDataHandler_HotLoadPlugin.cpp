@@ -27,6 +27,7 @@
 #include "shared/ArrayEqualFunctor.h"
 #include "types/BGSStoryEvent.h"
 #include "types/BGSStoryManagerTreeForm.h"
+#include "shared/bscoremath.h"
 
 inline void* operator new(size_t auiSize)
 {
@@ -46,12 +47,6 @@ inline int BSstrcat(char* apDest, size_t auiSize, const char* apSrc)
 inline int BSstricmp(const char* apStr1, const char* apStr2)
 {
     return _stricmp(apStr1, apStr2);
-}
-
-template <class T>
-inline T BSMIN(T a, T b)
-{
-    return a < b ? a : b;
 }
 
 class GridCellArray;

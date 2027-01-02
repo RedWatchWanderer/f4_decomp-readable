@@ -2232,13 +2232,7 @@ struct NiStream;
 
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-class NiStringPalette
-{
-public:
-    virtual void v00();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
+class NiStringPalette : public NiRefObject {};
 
 struct IDTag
 {
@@ -2255,7 +2249,7 @@ struct NiControllerSequence
     char pad1c[0x28 - 0x1c];
     IDTag* m_pkIDTagArray;              // 0x28
     char pad30[0x98 - 0x30];
-    NiStringPalette* m_spDeprecatedStringPalette;   // 0x98
+    NiPointer<NiStringPalette> m_spDeprecatedStringPalette;   // 0x98
 
     void NiControllerSequence_PostLinkObject(NiStream* stream);
 };
@@ -2269,13 +2263,7 @@ void NiControllerSequence::NiControllerSequence_PostLinkObject(NiStream* kStream
     {
         for (uint32_t ui = 0; ui < m_uiArraySize; ++ui)
             NiControllerSequence_IDTag_HandleDeprecatedExtraData(&m_pkIDTagArray[ui], m_spDeprecatedStringPalette, kStream);
-        NiStringPalette* held = m_spDeprecatedStringPalette;
-        if (held)
-        {
-            m_spDeprecatedStringPalette = 0;
-            if (AtomicDecrement(&held->m_uiRefCount) == 0)
-                held->DeleteThis();
-        }
+        m_spDeprecatedStringPalette = 0;
     }
 }
 }   // namespace ns_NiControllerSequence_PostLinkObject

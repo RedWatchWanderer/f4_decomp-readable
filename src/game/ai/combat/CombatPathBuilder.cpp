@@ -4073,20 +4073,17 @@ Unknown* Unknown::BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_C
 
 // @f4 0x1411e8210  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_CombatPathingRequest {
-struct BSPathingRequest
+struct BSPathingRequest : public BSIntrusiveRefCounted
 {
 	virtual ~BSPathingRequest();
-	long uiRefCount;
 };
 
 BSPathingRequest** BSTSmartPointer_operator_assign_BSPathingRequest_CombatPathingRequest(BSPathingRequest** apThis, BSPathingRequest* const* aRhs)
 {
 	BSPathingRequest* pNew = *aRhs;
 	BSPathingRequest* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
-	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+	*apThis = BSTSmartPointerIntrusiveRefCount<BSPathingRequest>::Acquire(pNew);
+	if (ptmp && !ptmp->DecRef())
 		delete ptmp;
 	return apThis;
 }

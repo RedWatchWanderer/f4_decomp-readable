@@ -920,16 +920,12 @@ void DirtyTracked::NiGeometryData_MarkAsChanged(uint16_t usFlags)
 // @f4 0x141baf550  gamebryo/corelibs/nimain/NiGeometryData.cpp:336
 namespace ns_NiGeometryData_SetAdditionalGeometryData {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct NiAdditionalGeometryData {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct NiAdditionalGeometryData : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct NiGeometryData {
     char unknown000[0x60];
-    NiAdditionalGeometryData* m_spAdditionalGeomData;
+    NiPointer<NiAdditionalGeometryData> m_spAdditionalGeomData;
 
     void NiGeometryData_SetAdditionalGeometryData(NiAdditionalGeometryData* other);
 };
@@ -937,14 +933,7 @@ struct NiGeometryData {
 // Takes a reference to the new object and releases the old one.
 void NiGeometryData::NiGeometryData_SetAdditionalGeometryData(NiAdditionalGeometryData* pkAddData)
 {
-    NiAdditionalGeometryData* old = m_spAdditionalGeomData;
-    if (old != pkAddData) {
-        if (pkAddData)
-            _InterlockedIncrement(&pkAddData->m_uiRefCount);
-        m_spAdditionalGeomData = pkAddData;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    m_spAdditionalGeomData = pkAddData;
 }
 }   // namespace ns_NiGeometryData_SetAdditionalGeometryData
 

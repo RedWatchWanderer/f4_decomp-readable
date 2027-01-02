@@ -17,6 +17,8 @@
 #include "fields/BSEffectShaderData.h"
 #include "MemoryManager.h"
 #include "shared/bscoremath.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x14030fe40  bsmain/BSModelDB.h:365
 namespace ns_TESEffectShader_lambda_3763db3e_ctor {
@@ -2095,16 +2097,12 @@ void BSEffectShaderData::SetLighting(bool abLit) { bLighting = abLit; }
 // @f4 0x140313440  bsshader/shaders/BSEffectShaderData.h:89
 namespace ns_BSEffectShaderData_SetPaletteTexture {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct NiTexture {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct NiTexture : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct BSEffectShaderData {
     char unknown000[0x18];
-    NiTexture* spPaletteTexture;
+    NiPointer<NiTexture> spPaletteTexture;
 
     void BSEffectShaderData_SetPaletteTexture(NiTexture* other);
 };
@@ -2112,14 +2110,7 @@ struct BSEffectShaderData {
 // Takes a reference to the new object and releases the old one.
 void BSEffectShaderData::BSEffectShaderData_SetPaletteTexture(NiTexture* apTex)
 {
-    NiTexture* old = spPaletteTexture;
-    if (old != apTex) {
-        if (apTex)
-            _InterlockedIncrement(&apTex->m_uiRefCount);
-        spPaletteTexture = apTex;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spPaletteTexture = apTex;
 }
 }   // namespace ns_BSEffectShaderData_SetPaletteTexture
 

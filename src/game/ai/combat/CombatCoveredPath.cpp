@@ -1593,13 +1593,7 @@ bool CombatCoveredPath::StartQueuedPath()
 // @f4 0x1408ace20  game/ai/combat/CombatCoveredPath.cpp:502
 namespace ns_CombatCoveredPath_BeginPath {
 // src: modding community (NiRefObject: reference count at 0x08)
-struct CombatCoverSearchResult
-{
-    virtual ~CombatCoverSearchResult();
-    virtual void DeleteThis(); // slot 1
-
-    volatile long m_uiRefCount; // 0x08
-};
+struct CombatCoverSearchResult : public NiRefObject {};
 
 // src: reasoned
 class CombatPath;
@@ -1619,7 +1613,7 @@ struct CombatCoveredPath
     uint32_t               unk44;
     CombatPath*                  spCoveredPath;    // 0x48
     uint8_t                unk50[8];
-    CombatCoverSearchResult* spCoverSearchResult;   // 0x58
+    NiPointer<CombatCoverSearchResult> spCoverSearchResult;   // 0x58
 };
 
 // Advances the controller's state and drops the pending object.
@@ -1646,13 +1640,7 @@ void CombatCoveredPath::CombatCoveredPath_BeginPath()
         if (!CombatCoveredPath_StartQueuedPath())
             CombatCoveredPath_Repath();
     }
-    CombatCoverSearchResult* old = spCoverSearchResult;
-    if (old)
-    {
-        spCoverSearchResult = NULL;
-        if (_InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spCoverSearchResult = 0;
 }
 }   // namespace ns_CombatCoveredPath_BeginPath
 

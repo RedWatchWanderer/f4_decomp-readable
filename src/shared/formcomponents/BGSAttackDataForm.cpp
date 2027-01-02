@@ -230,16 +230,12 @@ void BGSAttackDataForm::AllocateData()
 // @f4 0x140138410  shared/formcomponents/BGSAttackDataForm.cpp:113
 namespace ns_BGSAttackDataForm_SetAttackDataMap {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct BGSAttackDataMap {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct BGSAttackDataMap : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct BGSAttackDataForm {
     char unknown000[0x8];
-    BGSAttackDataMap* spAttackDataMap;
+    NiPointer<BGSAttackDataMap> spAttackDataMap;
 
     void BGSAttackDataForm_SetAttackDataMap(BGSAttackDataMap* other);
 };
@@ -247,14 +243,7 @@ struct BGSAttackDataForm {
 // Takes a reference to the new object and releases the old one.
 void BGSAttackDataForm::BGSAttackDataForm_SetAttackDataMap(BGSAttackDataMap* apAttackDataMap)
 {
-    BGSAttackDataMap* old = spAttackDataMap;
-    if (old != apAttackDataMap) {
-        if (apAttackDataMap)
-            _InterlockedIncrement(&apAttackDataMap->m_uiRefCount);
-        spAttackDataMap = apAttackDataMap;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spAttackDataMap = apAttackDataMap;
 }
 }   // namespace ns_BGSAttackDataForm_SetAttackDataMap
 

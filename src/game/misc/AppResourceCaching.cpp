@@ -212,7 +212,7 @@ public:
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void AppResourceCaching_KillSDM() {
-    BSTSingletonSDM<Manager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+    BSTSingletonSDM<Manager, BSTSingletonSDMOpStaticBuffer>::KillSDM();   // AppResourceCaching::Manager
 }
 }   // namespace ns_AppResourceCaching_KillSDM
 

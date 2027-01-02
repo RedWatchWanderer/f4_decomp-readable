@@ -723,11 +723,7 @@ struct NiExtraData;
 
 void* NiObjectNET_GetExtraData(void* owner, void* key);
 
-struct NiExtraData {
-    virtual void unk00();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
+struct NiExtraData : public NiRefObject {};
 
 class NiObjectNET;
 struct NiExtraDataController {
@@ -735,25 +731,14 @@ struct NiExtraDataController {
     NiObjectNET* m_pkTarget;
     uint8_t unk40[0x10];
     void* m_kExtraDataName;
-    NiExtraData* m_spExtraData;
+    NiPointer<NiExtraData> m_spExtraData;
     void GetExtraDataPointerFromName();
 };
 
 void NiExtraDataController::GetExtraDataPointerFromName()
 {
     NiExtraData* found = (NiExtraData*)NiObjectNET_GetExtraData(m_pkTarget, &m_kExtraDataName);
-    NiExtraData* previous = m_spExtraData;
-
-    if (previous != found)
-    {
-        if (found != 0)
-            _InterlockedIncrement(&found->m_uiRefCount);
-
-        m_spExtraData = found;
-
-        if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-            previous->DeleteThis();
-    }
+    m_spExtraData = found;
 }
 }   // namespace ns_NiExtraDataController_GetExtraDataPointerFromName
 

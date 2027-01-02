@@ -16,6 +16,7 @@
 #include "types/MouseMoveEvent.h"
 #include "types/CharacterEvent.h"
 #include "types/BSInputEventSingleUser.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140b3c000  game/interface/menus/LooksMenu.cpp:2656
 namespace ns_LooksInputRepeatHandler_HandleEvent {
@@ -727,15 +728,6 @@ public:
 
 // src: PDB 1.10.155 (function template BSClamp and its parameters aVal, aMin and aMax): the value is held between the
 // bounds, the upper bound tested first
-template <class TNumber>
-inline void BSClamp(TNumber& aVal, TNumber aMin, TNumber aMax)
-{
-    if (aVal > aMax)
-        aVal = aMax;
-    else if (aVal < aMin)
-        aVal = aMin;
-}
-
 // src: PDB 1.10.155 (class, the virtual destructor, the nested enumeration HANDLED_RESULT and its enumerators,
 // SetHandled_Stop, member eHandled): SetHandled_Stop is a const member, so the state it writes is mutable
 class InputEvent

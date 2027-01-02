@@ -5,6 +5,8 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -89,6 +91,7 @@
 #include "shared/BSTTuple.h"
 #include "BSTScatterTable.h"
 #include "fields/BGSSaveGameBuffer.h"
+#include "BSTSmartPointer.h"
 
 // @f4 0x1411d8d40  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -7740,11 +7743,10 @@ extern "C" void CombatPathManager_QueuedPathData_dtor(QueuedPathData* self)
 }   // namespace ns_CombatPathManager_QueuedPathData_dtor
 
 // @f4 0x1411e1230  bssystem/BSTSmartPointer.h:194
-struct Shared
+struct Shared : public BSIntrusiveRefCounted
 {
     void* BSActorPathingMessageQueue_scalar_deleting_dtor(uint32_t flags); // deleting destructor
 
-    volatile long uiRefCount; // 0x00
 };
 
 // A counted pointer whose target keeps its count at offset 0.
@@ -7762,12 +7764,8 @@ SharedPtr& SharedPtr::BSTSmartPointer_operator_assign_CombatPath(const SharedPtr
     Shared* ptmp = object;
     if (incoming != ptmp)
     {
-        if (incoming)
-        {
-            _InterlockedIncrement(&incoming->uiRefCount);
-        }
-        object = incoming;
-        if (ptmp && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
+        object = BSTSmartPointerIntrusiveRefCount<Shared>::Acquire(incoming);
+        if (ptmp && ptmp->DecRef() == 0)
         {
             ptmp->BSActorPathingMessageQueue_scalar_deleting_dtor(1);
         }

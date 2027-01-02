@@ -1320,7 +1320,7 @@ public:
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void BSResource_SDirectory2_KillSDM() {
-    BSTSingletonSDM<ThreadCursor, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+    BSTSingletonSDM<ThreadCursor, BSTSingletonSDMOpStaticBuffer>::KillSDM();   // BSResource::SDirectory2::ThreadCursor
 }
 }   // namespace ns_BSResource_SDirectory2_KillSDM
 

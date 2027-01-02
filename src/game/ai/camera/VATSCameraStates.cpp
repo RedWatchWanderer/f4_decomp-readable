@@ -280,7 +280,6 @@ void VATSCamera::ModFuncEulerAngleSpring::Execute(StateOutput& arOutput, ModFunc
     arOutput.Rotation.ToEulerAnglesZYX(eulerRotation.components[2], eulerRotation.components[1], eulerRotation.components[0]);
     const float pi = 3.14159265358979323846f;
     const float negativePi = -pi;
-    const float fullTurn = 2.0f * pi;
     for (unsigned int axis = 0; axis < 3; ++axis) {
         float fangleDelta = arInput.position.components[axis] - eulerRotation.components[axis];
         BSWrap(fangleDelta, negativePi, pi);

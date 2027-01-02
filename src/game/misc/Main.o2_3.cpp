@@ -2068,47 +2068,23 @@ void* Main_MenuRootCamera3D() { return ((Obj*)Main_sp3DMenuRoot)->m_v; }
 
 // @f4 0x140d3c710  game/misc/Main.cpp:6833
 namespace ns_Main_FreeMenuRootNode {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
 
-extern NiRefObject* Main_spMenuRoot;
+extern NiPointer<NiRefObject> Main_spMenuRoot;
 
 void Main_FreeMenuRootNode()
 {
-	NiRefObject* pObject = Main_spMenuRoot;
-	if (pObject)
-	{
-		Main_spMenuRoot = 0;
-		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-			pObject->DeleteThis();
-	}
+	Main_spMenuRoot = 0;
 }
 }   // namespace ns_Main_FreeMenuRootNode
 
 // @f4 0x140d3c740  game/misc/Main.cpp:6828
 namespace ns_Main_FreeMenuRootNode3D {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
 
-extern NiRefObject* Main_sp3DMenuRoot;
+extern NiPointer<NiRefObject> Main_sp3DMenuRoot;
 
 void Main_FreeMenuRootNode3D()
 {
-	NiRefObject* pObject = Main_sp3DMenuRoot;
-	if (pObject)
-	{
-		Main_sp3DMenuRoot = 0;
-		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-			pObject->DeleteThis();
-	}
+	Main_sp3DMenuRoot = 0;
 }
 }   // namespace ns_Main_FreeMenuRootNode3D
 

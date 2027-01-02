@@ -3673,36 +3673,18 @@ extern "C" void NiAlphaProperty_SetAlphaTesting(void* rcx, uint8_t bAlpha)
 }
 
 // @f4 0x1401d1d60  bsshader/shaders/BSEffectShaderData.h:79
-struct NiTexture
-{
-    virtual void unk00();
-    virtual void DeleteThis() = 0;
-
-    long m_uiRefCount;
-    uint32_t unk0c;
-};
+struct NiTexture : public NiRefObject {};
 
 struct RefHolder1d1d60
 {
     uint64_t unk00;
     uint64_t pNodeFilterFunction;
-    NiTexture* spBaseTexture;
+    NiPointer<NiTexture> spBaseTexture;
 };
 
 void BSEffectShaderData_SetBaseTexture(RefHolder1d1d60* holder, NiTexture* apTex)
 {
-    NiTexture* previous = holder->spBaseTexture;
-
-    if (previous != apTex)
-    {
-        if (apTex != nullptr)
-            _InterlockedIncrement(&apTex->m_uiRefCount);
-
-        holder->spBaseTexture = apTex;
-
-        if (previous != nullptr && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-            previous->DeleteThis();
-    }
+    holder->spBaseTexture = apTex;
 }
 
 // @f4 0x1401d1d90  gamebryo/corelibs/nimain/niflags.h:43

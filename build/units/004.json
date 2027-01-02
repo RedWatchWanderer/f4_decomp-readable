@@ -15616,7 +15616,8 @@
 "__real@3f800000":"0x142c48d60",
 "__real@41700000":"0x142c494e8",
 "__real@5f800000":"0x142c4b1ec",
-"appMain":"0x145aa4278"
+"appMain":"0x145aa4278",
+"?WorldCameraMode_spCloudLayer@@3V?$NiPointer@URefCounted@@@@A":"0x145a592e8"
 }
 },
 {

@@ -393,16 +393,12 @@ BSFaceGenNiNode::~BSFaceGenNiNode() {
 
 // @f4 0x140685560  shared/facegen/BSFaceGenNiNode.cpp:105
 // A reference-counted object that frees itself.  src: reasoned name
-struct BSFaceGenAnimationData {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct BSFaceGenAnimationData : public NiRefObject {};
 
 // An object holding a counted pointer at +0x170.  src: reasoned name
 struct Holder {
     char unknown000[0x170];
-    BSFaceGenAnimationData* spAnimationData;
+    NiPointer<BSFaceGenAnimationData> spAnimationData;
 
     void BSFaceGenNiNode_SetAnimationData(BSFaceGenAnimationData* apData);
 };
@@ -410,14 +406,7 @@ struct Holder {
 // Takes a reference to the new object and releases the old one.
 void Holder::BSFaceGenNiNode_SetAnimationData(BSFaceGenAnimationData* apData)
 {
-    BSFaceGenAnimationData* old = spAnimationData;
-    if (old != apData) {
-        if (apData)
-            _InterlockedIncrement(&apData->m_uiRefCount);
-        spAnimationData = apData;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spAnimationData = apData;
 }
 
 // @f4 0x1406855a0  shared/facegen/BSFaceGenNiNode.cpp:113

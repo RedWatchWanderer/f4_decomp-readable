@@ -130,7 +130,6 @@ bool MovementCorrection::ComputeCorrectionTargetPosVelAndIdle(const IMovementSta
     // Use the shorter angular correction on each axis.
     const float fPi = 3.14159265358979323846f;
     const float fMinusPi = -fPi;
-    const float fTwoPi = fPi - fMinusPi;
     BSWrap(arOutCorrection.RotationCorrection.x, fMinusPi, fPi);
     BSWrap(arOutCorrection.RotationCorrection.y, fMinusPi, fPi);
     BSWrap(arOutCorrection.RotationCorrection.z, fMinusPi, fPi);
@@ -292,7 +291,6 @@ bool MovementCorrection_ComputeCorrectionFixedDelta(const MovementCorrection *sa
   arOutCorrection.RotationCorrection = sample->angles;
   const float upperAngle = 3.14159265358979323846f;
   const float lowerAngle = -upperAngle;
-  const float revolution = upperAngle - lowerAngle;
   BSWrap(arOutCorrection.RotationCorrection.x, lowerAngle, upperAngle);
   BSWrap(arOutCorrection.RotationCorrection.y, lowerAngle, upperAngle);
   BSWrap(arOutCorrection.RotationCorrection.z, lowerAngle, upperAngle);

@@ -2235,36 +2235,18 @@ void NiCullingProcess::SetUseCustomCullPlanes(bool abUseCustom) { bCustomCullPla
 
 // @f4 0x14064b940  bsshader/ShadowSceneNode.h:293
 namespace ns_ShadowSceneNode_SetWetnessEnvMap {
-struct NiTexture
-{
-    virtual void Unk00();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-};
+struct NiTexture : public NiRefObject {};
 
 struct ShadowSceneNode
 {
     uint8_t unk000[0x320];
-    NiTexture* spWetnessEnvMap;
+    NiPointer<NiTexture> spWetnessEnvMap;
     void SetWetnessEnvMap(NiTexture** source);
 };
 
 void ShadowSceneNode::SetWetnessEnvMap(NiTexture** wetnessEnvMap)
 {
-    NiTexture* incoming = *wetnessEnvMap;
-    NiTexture* previous = spWetnessEnvMap;
-
-    if (previous != incoming)
-    {
-        if (incoming != 0)
-            _InterlockedIncrement(&incoming->m_uiRefCount);
-
-        spWetnessEnvMap = incoming;
-
-        if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-            previous->DeleteThis();
-    }
+    spWetnessEnvMap = *wetnessEnvMap;
 }
 }   // namespace ns_ShadowSceneNode_SetWetnessEnvMap
 

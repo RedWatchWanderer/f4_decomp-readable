@@ -445,7 +445,7 @@ public:
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void BSTextureStreamer_KillSDM() {
-    BSTSingletonSDM<Manager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+    BSTSingletonSDM<Manager, BSTSingletonSDMOpStaticBuffer>::KillSDM();   // BSTextureStreamer::Manager
 }
 }   // namespace ns_BSTextureStreamer_KillSDM
 

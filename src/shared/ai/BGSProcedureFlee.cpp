@@ -1,6 +1,9 @@
 // Functions of shared/ai/BGSProcedureFlee in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -57,6 +60,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "MemoryManager.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1406d3c10  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -3010,13 +3015,10 @@ int BGSProcedureFlee_lambda_93b267aa_operator_call(TypeMatcher* matcher, Form** 
 
 // @f4 0x1406d7a60  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequest {
-extern "C" long _InterlockedIncrement(long* value);
-extern "C" long _InterlockedDecrement(long* value);
 
-struct BSPathingRequest
+struct BSPathingRequest : public BSIntrusiveRefCounted
 {
     virtual ~BSPathingRequest();
-    long uiRefCount;
 };
 
 struct SharedPointer
@@ -3028,12 +3030,10 @@ SharedPointer* BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequest(S
 {
     BSPathingRequest* newObject = aRhs->object;
     BSPathingRequest* ptmp = destination->object;
-    if (newObject)
-        _InterlockedIncrement(&newObject->uiRefCount);
-    destination->object = newObject;
+    destination->object = BSTSmartPointerIntrusiveRefCount<BSPathingRequest>::Acquire(newObject);
     if (ptmp)
     {
-        if (_InterlockedDecrement(&ptmp->uiRefCount) == 0)
+        if (ptmp->DecRef() == 0)
             delete ptmp;
     }
     return destination;
@@ -3042,20 +3042,17 @@ SharedPointer* BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequest(S
 
 // @f4 0x1406d7aa0  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlee {
-struct BSPathingRequest
+struct BSPathingRequest : public BSIntrusiveRefCounted
 {
 	virtual ~BSPathingRequest();
-	long uiRefCount;
 };
 
 BSPathingRequest** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlee(BSPathingRequest** apThis, BSPathingRequest* const* aRhs)
 {
 	BSPathingRequest* pNew = *aRhs;
 	BSPathingRequest* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
-	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+	*apThis = BSTSmartPointerIntrusiveRefCount<BSPathingRequest>::Acquire(pNew);
+	if (ptmp && !ptmp->DecRef())
 		delete ptmp;
 	return apThis;
 }

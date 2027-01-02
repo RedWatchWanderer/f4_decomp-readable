@@ -632,38 +632,18 @@ void NiPSysCollider_SetManager(C* self, void* pkManager)
 
 // @f4 0x141c6d8e0  gamebryo/corelibs/niparticle/NiPSysCollider.inl:67
 namespace ns_NiPSysCollider_SetNext {
-struct RefCounted
-{
-    virtual void unknown000();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
+struct RefCounted : public NiRefObject {};
 
 struct NiPSysCollider
 {
     uint8_t unknown000[0x38];
-    RefCounted* m_spNext;
+    NiPointer<RefCounted> m_spNext;
     void SetNext(RefCounted* source);
 };
 
 void NiPSysCollider::SetNext(RefCounted* pkNext)
 {
-    RefCounted* previous = m_spNext;
-    if (previous != pkNext)
-    {
-        if (pkNext != NULL)
-        {
-            _InterlockedIncrement(&pkNext->m_uiRefCount);
-        }
-        m_spNext = pkNext;
-        if (previous != NULL)
-        {
-            if (_InterlockedDecrement(&previous->m_uiRefCount) == 0)
-            {
-                previous->DeleteThis();
-            }
-        }
-    }
+    m_spNext = pkNext;
 }
 }   // namespace ns_NiPSysCollider_SetNext
 

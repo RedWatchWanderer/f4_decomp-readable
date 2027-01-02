@@ -130411,7 +130411,9 @@
 "bFreezeFrameTargetCopied":"0x145aa4267",
 "bPauseMenuDrawOptimization_uValue_str":"0x14378e4f8",
 "imp_WaitForSingleObject":"0x142c172a8",
-"pPlayer":"0x145aa4388"
+"pPlayer":"0x145aa4388",
+"?Main_sp3DMenuRoot@ns_Main_FreeMenuRootNode3D@@3V?$NiPointer@VNiRefObject@@@@A":"0x145aa4368",
+"?Main_spMenuRoot@ns_Main_FreeMenuRootNode@@3V?$NiPointer@VNiRefObject@@@@A":"0x145aa4360"
 }
 },
 {

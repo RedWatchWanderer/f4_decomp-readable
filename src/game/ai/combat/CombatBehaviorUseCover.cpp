@@ -254,18 +254,11 @@ CombatBehaviorContextCover::CombatBehaviorContextCover() throw()
 namespace ns_CombatBehaviorContextCover_LeaveCoverLocation {
 extern void CombatCoverLocation_UnreserveCoverLocation(void* object);
 
-class CombatCoverLocation
-{
-public:
-    virtual void unk00();
-    virtual void DeleteThis();
-
-    int32_t m_uiRefCount;
-};
+class CombatCoverLocation : public NiRefObject {};
 
 struct CombatBehaviorContextCover
 {
-    CombatCoverLocation* spCoverLocation;
+    NiPointer<CombatCoverLocation> spCoverLocation;
     uint64_t spSuppressiveFireBehavior;
     uint64_t UpdateTimer;
     uint32_t fEnteredCoverTimeStamp;
@@ -278,13 +271,7 @@ void CombatBehaviorContextCover::LeaveCoverLocation()
     if (object)
     {
         CombatCoverLocation_UnreserveCoverLocation(object);
-        object = spCoverLocation;
-        if (object)
-        {
-            spCoverLocation = 0;
-            if (_InterlockedDecrement((long*)&object->m_uiRefCount) == 0)
-                object->DeleteThis();
-        }
+        spCoverLocation = 0;
     }
     float defaultValue = -FLT_MAX;
     uint32_t bits = *(uint32_t*)&defaultValue;
@@ -294,16 +281,11 @@ void CombatBehaviorContextCover::LeaveCoverLocation()
 
 // @f4 0x1411ba960  game/ai/combat/CombatBehaviorUseCover.cpp:390
 namespace ns_CombatBehaviorContextCover_EnteredCoverLocation {
-struct CombatCoverLocation
-{
-    virtual void unknown000();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
+struct CombatCoverLocation : public NiRefObject {};
 
 struct CombatBehaviorContextCover
 {
-    CombatCoverLocation* spCoverLocation;
+    NiPointer<CombatCoverLocation> spCoverLocation;
     uint8_t DeleteThis[0x10];
     uint32_t fEnteredCoverTimeStamp;
     uint32_t fAttackedFromCoverTimeStamp;
@@ -315,18 +297,7 @@ extern float AITimer_fTimer;
 
 void CombatBehaviorContextCover::EnteredCoverLocation(CombatCoverLocation* apCoverLocation)
 {
-    CombatCoverLocation* previous = spCoverLocation;
-    if (previous != apCoverLocation)
-    {
-        if (apCoverLocation != NULL)
-            _InterlockedIncrement(&apCoverLocation->m_uiRefCount);
-        spCoverLocation = apCoverLocation;
-        if (previous != NULL)
-        {
-            if (_InterlockedDecrement(&previous->m_uiRefCount) == 0)
-                previous->DeleteThis();
-        }
-    }
+    spCoverLocation = apCoverLocation;
     float value = -FLT_MAX;
     fAttackedFromCoverTimeStamp = *(uint32_t*)&value;
     value = AITimer_fTimer;

@@ -69,6 +69,7 @@
 #include "layout/MovementTweenerOutputData.h"
 #include "types/TESTopicInfo.h"
 #include "shared/bscoremath.h"
+#include "NiPointer.h"
 
 // @f4 0x140e34a20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_High_lambda_3917b636_operator_call {
@@ -14820,18 +14821,12 @@ bool AIProcess::AIProcess_FindAttackData(Actor* apActor, const BSFixedString& ar
 
 // @f4 0x140e473f0  game/ai/AIProcess_High.cpp:10030
 namespace ns_AIProcess_ClearAttackData {
-class BGSAttackData
-{
-public:
-    virtual void v0();
-    virtual void DeleteThis();      // 0x08
-    volatile long m_uiRefCount;         // 0x08
-};
+class BGSAttackData : public NiRefObject {};
 
 struct HighProcessData
 {
     char pad000[0x320];
-    BGSAttackData* spAttackData;      // 0x320
+    NiPointer<BGSAttackData> spAttackData;      // 0x320
 };
 
 struct AIProcess
@@ -14846,13 +14841,7 @@ void AIProcess::ClearAttackData()
     HighProcessData* target = pHigh;
     if (target)
     {
-        BGSAttackData* object = target->spAttackData;
-        if (object)
-        {
-            target->spAttackData = 0;
-            if (_InterlockedDecrement(&object->m_uiRefCount) == 0)
-                object->DeleteThis();
-        }
+        target->spAttackData = 0;
     }
 }
 }   // namespace ns_AIProcess_ClearAttackData

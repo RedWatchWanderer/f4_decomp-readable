@@ -43,6 +43,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/BSSceneGraph.h"
 #include "types/TESConditionItem.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1404a4050  shared/tesforms/gameplay/BGSCameraShot.cpp:622
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -539,9 +540,6 @@ extern float BSSceneGraph_fDefaultWorldFOV_uValue_str;
 inline float SqrLength(const NiPoint3& pt) { return pt.x * pt.x + pt.y * pt.y + pt.z * pt.z; }
 
 // src: PDB 1.10.155 (BSMIN, BSMAX)
-template <class T> inline T BSMIN(T a, T b) { return a < b ? a : b; }
-template <class T> inline T BSMAX(T a, T b) { return a > b ? a : b; }
-
 // src: PC_PDB_2019 0x1404a4050
 void BGSCameraShot::Update(float afTime, NiPoint3 amidGroundPoint)
 {

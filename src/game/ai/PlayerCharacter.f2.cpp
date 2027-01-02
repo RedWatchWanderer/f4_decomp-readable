@@ -378,7 +378,6 @@ float PlayerCharacter::GetDialogueViewingOffsetAngle()
                 const float yaw = BSTSingletonSDMBase_pinstanceS_PlayerCamera->yaw;
                 viewingOffset = lookDelta.GetZAngleFromVector() - yaw;
                 const float pi = 3.14159265358979323846f;
-                const float twoPi = 2.0f * pi;
                 BSWrap(viewingOffset, -pi, pi);
             }
         }
@@ -1601,7 +1600,6 @@ void PlayerCharacter::UpdateControllerSprint()
                             fSprintStopSpeedPercentageThreshold_G.uValue.f;
 
         const float pi = 3.1415927f;
-        const float twoPi = 6.2831855f;
         float direction;
         if (actorVTable->Is3rdPersonVisible(this) && UseScreenSpaceMovement()) {
             direction = 0.0f;

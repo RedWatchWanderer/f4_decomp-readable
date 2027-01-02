@@ -513,16 +513,12 @@ void Sun::RemoveTextures()
 // @f4 0x14065bb70  shared/sky/Sun.cpp:645
 namespace ns_Sun_SetAccumulator {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct BSShaderAccumulator {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct BSShaderAccumulator : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct Sun {
     char unknown000[0x50];
-    BSShaderAccumulator* spSunAccumulator;
+    NiPointer<BSShaderAccumulator> spSunAccumulator;
 
     void Sun_SetAccumulator(BSShaderAccumulator* other);
 };
@@ -530,14 +526,7 @@ struct Sun {
 // Takes a reference to the new object and releases the old one.
 void Sun::Sun_SetAccumulator(BSShaderAccumulator* apAccum)
 {
-    BSShaderAccumulator* old = spSunAccumulator;
-    if (old != apAccum) {
-        if (apAccum)
-            _InterlockedIncrement(&apAccum->m_uiRefCount);
-        spSunAccumulator = apAccum;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spSunAccumulator = apAccum;
 }
 }   // namespace ns_Sun_SetAccumulator
 

@@ -279,13 +279,6 @@ bool NiBSplineColorInterpolator_IsColorAValueSupported(const NiBSplineColorInter
 // @f4 0x141c36810  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:108
 namespace ns_NiBSplineColorInterpolator_SetPoseValue {
 // Reference-counted object: the count at +0x08, DeleteThis in vtable slot 1.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-};
 
 // Four 32-bit values copied as a block.
 struct NiColorA {
@@ -301,7 +294,7 @@ struct NiBSplineColorInterpolator {
     void* unk08;
     void* unk10;
     void* unk18;
-    NiRefObject* m_spData;
+    NiPointer<NiRefObject> m_spData;
     NiBSplineBasisData* m_spBasisData;
     NiColorA m_kColorAValue;
     uint32_t m_kColorACPHandle;
@@ -319,8 +312,6 @@ void NiBSplineColorInterpolator::NiBSplineColorInterpolator_SetPoseValue(const N
     if (current) {
         m_kColorACPHandle = 0xFFFF;
         m_spData = 0;
-        if (_InterlockedDecrement(&current->m_uiRefCount) == 0)
-            current->DeleteThis();
     }
 }
 }   // namespace ns_NiBSplineColorInterpolator_SetPoseValue

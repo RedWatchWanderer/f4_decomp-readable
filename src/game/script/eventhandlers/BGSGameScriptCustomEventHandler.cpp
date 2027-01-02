@@ -2,6 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
@@ -5352,9 +5353,8 @@ typedef void (*EntryVisitor)(void* a_entry, void* a_key);
 void BSTScatterTableKernel_NoOpFunctor_CustomEventTargets(void* a_entry, void* a_key);
 void BSTScatterTableBase_KillTable_CustomEventTargets(SharedMapData* a_map, EntryVisitor a_visitor, bool a_release);
 
-struct GameScript_Internal_CustomEventRelay
+struct GameScript_Internal_CustomEventRelay : public BSIntrusiveRefCounted
 {
-    volatile long uiRefCount;
     unsigned int pad04;
     void* unk08;
     SharedMapData map;
@@ -5372,11 +5372,8 @@ BSTSmartPointer_GameScript_Internal_CustomEventRelay& BSTSmartPointer_GameScript
     GameScript_Internal_CustomEventRelay* newBlock = aRhs.pPtr;
     GameScript_Internal_CustomEventRelay* ptmp = pPtr;
     if (newBlock != ptmp) {
-        if (newBlock) {
-            _InterlockedIncrement(&newBlock->uiRefCount);
-        }
-        pPtr = newBlock;
-        if (ptmp && _InterlockedDecrement(&ptmp->uiRefCount) == 0) {
+        pPtr = BSTSmartPointerIntrusiveRefCount<GameScript_Internal_CustomEventRelay>::Acquire(newBlock);
+        if (ptmp && ptmp->DecRef() == 0) {
             BSTScatterTableBase_KillTable_CustomEventTargets(&ptmp->map, BSTScatterTableKernel_NoOpFunctor_CustomEventTargets, true);
             MemoryManager::Instance().Deallocate(ptmp, false);
         }

@@ -691,29 +691,13 @@ void VatsEffectControl_FindAvailableParts(uint64_t auiParts_out, uint64_t apObje
 
 // @f4 0x1401e87b0  shared/misc/VatsEffectControl.cpp:828
 namespace ns_VatsEffectControl_SetCustomCamera {
-struct NiCamera
-{
-    virtual void Unk00();
-    virtual void DeleteThis();
+struct NiCamera : public NiRefObject {};
 
-    long m_uiRefCount;
-};
-
-extern NiCamera* spCustomCamera;
+extern NiPointer<NiCamera> spCustomCamera;
 
 void VatsEffectControl_SetCustomCamera(NiCamera* apCamera)
 {
-    NiCamera* previous = spCustomCamera;
-    if (previous == apCamera)
-        return;
-
-    if (apCamera != 0)
-        _InterlockedIncrement(&apCamera->m_uiRefCount);
-
     spCustomCamera = apCamera;
-
-    if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-        previous->DeleteThis();
 }
 }   // namespace ns_VatsEffectControl_SetCustomCamera
 

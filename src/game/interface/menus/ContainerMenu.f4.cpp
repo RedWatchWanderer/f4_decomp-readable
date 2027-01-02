@@ -2246,11 +2246,6 @@ public:
 };
 
 // src: PDB 1.10.155 (the overload and its parameters), with the body of the game's own copy 0x140014400
-inline unsigned int BSMAX(unsigned int iA, unsigned int iB)
-{
-    return iA > iB ? iA : iB;
-}
-
 
 // src: PC_PDB_2019 0x14006b1f0 (QInstance); src: PDB 1.10.155 (class, base, QAGILITY, QPERCEPTION and the two members used)
 class ActorValue : public BSTSingletonImplicit<ActorValue>
@@ -4660,11 +4655,6 @@ namespace ns_TESContainer_ForEachContainerObject_lambda_32e381ea {
 
 // The heap allocator's buffer accessor and allocated size, which BSTArray.h declares, with the bodies of the game's own
 // copies (0x140011fe0, 0x1400248d0); the game's code inlines them.// src: PDB 1.10.155 (the overload and its parameters), with the body of the game's own copy 0x140014400
-inline unsigned int BSMAX(unsigned int iA, unsigned int iB)
-{
-    return iA > iB ? iA : iB;
-}
-
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {

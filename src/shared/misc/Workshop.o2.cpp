@@ -1,6 +1,9 @@
 // Functions of shared/misc/Workshop in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -81,6 +84,8 @@
 #include "BSTSet.h"
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140235c90  bscore/BSTScatterTable.h:851
 namespace PowerUtils { struct GridConnection; }
@@ -5758,9 +5763,8 @@ void Workshop_hknpWorkshopIntersectCollector_operator_delete(void* p)
 
 // @f4 0x14023b410  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_Workshop {
-struct NamedData
+struct NamedData : public BSIntrusiveRefCounted
 {
-    long uiRefCount;
     int pad;
     BSFixedString_dtor_ ParentName;
     BSFixedString_dtor_ Name;
@@ -5784,12 +5788,10 @@ BSTSmartPointer_BSConnectPoint_Parent* BSTSmartPointer_BSConnectPoint_Parent::BS
     NamedData* ptmp = pPtr;
     if (newObj != ptmp)
     {
-        if (newObj)
-            _InterlockedIncrement(&newObj->uiRefCount);
-        pPtr = newObj;
+        pPtr = BSTSmartPointerIntrusiveRefCount<NamedData>::Acquire(newObj);
         if (ptmp)
         {
-            if (_InterlockedDecrement(&ptmp->uiRefCount) == 0)
+            if (ptmp->DecRef() == 0)
                 delete ptmp;
         }
     }

@@ -1022,12 +1022,7 @@ void Object::NiPointer_NiTransformData_Release(NiTransformData* apObject)
 }   // namespace ns_NiPointer_NiTransformData_Release
 
 // @f4 0x141c20fe0  gamebryo/corelibs/nianimation/NiTransformInterpolator.inl:22
-struct RefCountedObject {
-    virtual void unk00();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-};
+struct RefCountedObject : public NiRefObject {};
 
 struct HolderWithRef {
     uint64_t unk00;
@@ -1037,7 +1032,7 @@ struct HolderWithRef {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    RefCountedObject* m_spData;
+    NiPointer<RefCountedObject> m_spData;
     uint16_t m_usLastTransIdx;
     uint8_t unk42;
     uint8_t unk43;
@@ -1047,15 +1042,7 @@ struct HolderWithRef {
 
 void NiTransformInterpolator_SetTransformData(HolderWithRef* holder, RefCountedObject* pkData)
 {
-    RefCountedObject* previous = holder->m_spData;
-    if (previous != pkData)
-    {
-        if (pkData != 0)
-            _InterlockedIncrement(&pkData->m_uiRefCount);
-        holder->m_spData = pkData;
-        if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-            previous->DeleteThis();
-    }
+    holder->m_spData = pkData;
     *reinterpret_cast<uint32_t*>(&holder->unk42) = 0;
     holder->m_usLastTransIdx = 0;
 }
