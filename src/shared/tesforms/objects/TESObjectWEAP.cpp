@@ -1001,9 +1001,6 @@ void TESObjectWEAP_InstanceData_CreateBlockBashData(InstanceData* apThis)
 
 // @f4 0x140349430  shared/tesforms/objects/TESObjectWEAP.cpp:2774
 namespace ns_TESObjectWEAP_InstanceData_DeleteBlockBashData {
-struct BGSBlockBashData {
-    virtual ~BGSBlockBashData();
-};
 
 struct InstanceData {
     uint64_t unk00;

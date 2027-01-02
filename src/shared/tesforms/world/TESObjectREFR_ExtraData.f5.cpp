@@ -400,25 +400,6 @@ public:
     BSFixedString strFullName;  // +08 guess
 };
 
-class TESModel : public BaseFormComponent
-{
-public:
-    BSFixedString strModel;           // +08 guess
-    unsigned int* pTextures;          // +10 guess
-    unsigned int* pMaterials;         // +18 guess
-    unsigned int* pAddons;            // +20 guess
-    unsigned char ucNumTextures;      // +28 guess
-    unsigned char ucNumMaterials;     // +29 guess
-    unsigned char ucNumAddons;        // +2A guess
-};
-
-
-
-
-
-
-
-
 class TESObjectACTI : public TESBoundAnimObject,
                       public TESFullName,
                       public BGSModelMaterialSwap,

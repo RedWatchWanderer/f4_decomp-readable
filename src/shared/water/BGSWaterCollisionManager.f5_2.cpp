@@ -10,7 +10,6 @@ namespace ns_BGSWaterCollisionManager_SetWaterGravityFactor {
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;       // thread is inside a physics step
 
-struct hknpMotionPropertiesId : hkHandle<unsigned short, 0xffff, struct hknpMotionPropertiesIdDiscriminant> {};
 class hknpShape;
 struct hknpBody {
     hkTransformf m_transform;

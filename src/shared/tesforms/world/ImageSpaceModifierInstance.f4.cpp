@@ -377,7 +377,6 @@ ImageSpaceModifierInstanceRB::ImageSpaceModifierInstanceRB(float afStrength, NiA
 
 // @f4 0x140397b70  shared/tesforms/world/ImageSpaceModifierInstance.cpp:576
 namespace ns_ImageSpaceModifierInstanceRB_Trigger_NiAVObject {
-struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 inline void* Allocate(size_t n){return MemoryManager::Instance().Allocate(n,0,false);}
 extern __declspec(thread) unsigned etMemContextS;struct MemoryContext{unsigned old;MemoryContext(unsigned n):old(etMemContextS){etMemContextS=n;}~MemoryContext(){etMemContextS=old;}};
 class NiPoint2{public:float x,y;NiPoint2():x(0),y(0){}};class ImageSpaceModifierInstanceRB{public:virtual void Delete(unsigned);virtual void Release();long m_uiRefCount;unsigned unk0c;unsigned long long unk10;unsigned long long spTarget;unsigned long long unk20;unsigned long long unk28;unsigned long long unk30;unsigned long long unk38;unsigned long long unk40;unsigned long long unk48;unsigned long long unk50;unsigned long long unk58;unsigned long long unk60;unsigned long long unk68;unsigned long long unk70;unsigned long long unk78;

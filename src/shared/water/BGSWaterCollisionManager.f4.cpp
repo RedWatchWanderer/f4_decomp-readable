@@ -622,11 +622,7 @@ static inline void* AllocateFromManager(unsigned __int64 size)
 }
 
 class bhkWorld;
-class hknpBSWorld {
-public:
-    char worldState[0x6d0];
-    bhkWorld* m_userData;
-};
+class hknpBSWorld;
 class bhkWorld {
 public:
     char worldState[0x60];
@@ -989,12 +985,6 @@ public:
 
 
 class TESBoundObject;
-struct OBJ_REFR
-{
-    NiPoint3A Angle;                   // 00
-    NiPoint3A Location;                // 10
-    TESBoundObject* pObjectReference;             // 20
-};
 
 class TESObjectREFR : public TESForm
 {

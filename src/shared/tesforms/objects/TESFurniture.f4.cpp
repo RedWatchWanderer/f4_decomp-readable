@@ -964,7 +964,6 @@ public:
 
 
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -1180,25 +1179,6 @@ class TESFullName : public BaseFormComponent
 public:
     uint64_t uiUnknown08;   // meaning unknown
 };
-
-class TESModel : public BaseFormComponent
-{
-public:
-    BSFixedString cModel;     // +08
-    uint64_t uiUnknown10;     // meaning unknown
-    uint64_t uiUnknown18;     // meaning unknown
-    uint64_t uiUnknown20;     // meaning unknown
-    uint32_t uiUnknown28;     // meaning unknown
-};
-
-
-
-
-
-
-
-
-
 
 class TESWaterForm;
 

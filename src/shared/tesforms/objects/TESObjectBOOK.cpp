@@ -1460,11 +1460,7 @@ struct TESObjectBOOK
 };
 
 
-// The log destination.  src: reasoned name
-struct Log
-{
-    uint8_t pad000[8];
-};
+struct Log;
 
 // The action labels.  src: strings in the executable
 extern "C" char* sTake_uValue_str;   // "Take"

@@ -330,15 +330,6 @@ public:
     uint8_t pad08[0x30 - 0x08];
 };
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    uint8_t pad08[0x10 - 0x08];
-};
-
 class TESFullName
 {
 public:

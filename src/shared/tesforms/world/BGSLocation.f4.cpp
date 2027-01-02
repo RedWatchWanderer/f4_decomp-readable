@@ -371,10 +371,6 @@ namespace ns_BGSLocation_HandleLocationLoad {
 class BGSLocation;
 
 class TESFile;
-struct TESFileContainer
-{
-    TESFile** files;
-};
 
 
 class TESQuest : public TESForm
@@ -3015,12 +3011,6 @@ enum ForEachResult {
     Continue
 };
 }
-
-struct UnloadedRefData {
-    unsigned int iRefID;
-    unsigned int iParentSpaceID;
-    unsigned int uiCellKey;
-};
 
 struct SpecialRefData {
     BGSLocationRefType* pType;

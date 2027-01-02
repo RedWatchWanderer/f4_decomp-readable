@@ -65,7 +65,7 @@ public:
     char pad08[0x12];
     unsigned char cFormType;
 };
-class TESBoundObject : public TESForm {};
+class TESBoundObject;
 class TESNPC : public TESForm {};
 class TESFaction : public TESForm {};
 

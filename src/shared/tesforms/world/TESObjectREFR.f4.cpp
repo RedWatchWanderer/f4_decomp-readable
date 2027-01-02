@@ -2669,10 +2669,7 @@ public:
 };
 
 
-// src: PC_PDB_2019 (TESBoundObject, a TESForm)
-class TESBoundObject : public TESForm
-{
-};
+class TESBoundObject;
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
 class BGSInventoryItem
@@ -2846,7 +2843,7 @@ public:
   char pad08[0xc];
   unsigned iFormID;
 };
-class TESBoundObject : public TESForm {};
+class TESBoundObject;
 class BGSOutfit : public TESForm {};
 
 class BaseExtraList {
@@ -6847,13 +6844,6 @@ public:
     unsigned int uiFormID;            // 14
     unsigned short usInGameFormFlags; // 18
     unsigned char cFormType;          // 1a
-};
-
-// src: PC_PDB_2019 (TESObject)
-class TESObject : public TESForm
-{
-public:
-    virtual bool IsMarker();
 };
 
 class TESBoundObject : public TESObject

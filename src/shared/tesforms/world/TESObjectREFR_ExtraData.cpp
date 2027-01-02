@@ -1230,17 +1230,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (BaseExtraList)
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(unsigned char aucType) const throw();
-
-    BSExtraData* pHead;
-    void* ppTail;
-    void* pFlags;
-};
-
 // src: PC_PDB_2019 (ExtraDataList: the base list at 0x8, its lock at 0x20)
 class ExtraDataList
 {
@@ -6576,19 +6565,6 @@ namespace ns_RemoveAttachedRefController {
 class NiRTTI;
 class NiTimeController;
 class NiExtraData;
-
-class NiObject {
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode() throw();
-
-    char pad08[0x08];
-};
 
 class NiObjectNET : public NiObject {
 public:

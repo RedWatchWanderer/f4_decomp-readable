@@ -566,11 +566,6 @@ void BSResource_Entry_dtor_NiTexture(TargetObject* self) {
 namespace ns_std_Callable_base_SetPapyrusVarFunctor_0_dtor {
 extern "C" long _InterlockedDecrement(long* value);
 
-struct BSFixedString
-{
-    ~BSFixedString();
-};
-
 struct IVirtualMachine
 {
     virtual void unknown000(int value);
@@ -595,11 +590,6 @@ void std_Callable_base_SetPapyrusVarFunctor_0_dtor(Object* object)
 // @f4 0x14054a7e0
 namespace ns_std_Callable_obj_SetPapyrusVarFunctor_0_dtor {
 extern "C" long _InterlockedDecrement(long* value);
-
-struct BSFixedString
-{
-    ~BSFixedString();
-};
 
 struct IVirtualMachine
 {
@@ -1172,11 +1162,6 @@ extern "C" void BSScript_PropertyTypeInfo_dtor(PropertyTypeInfo* self)
 // @f4 0x14054b0e0
 namespace ns_SetPapyrusVarFunctor_dtor {
 extern "C" long _InterlockedDecrement(long* value);
-
-struct BSFixedString
-{
-    ~BSFixedString();
-};
 
 struct IVirtualMachine
 {
@@ -4273,8 +4258,8 @@ namespace ns_BSScript_TypeTraits_BSFixedString_CreateVarFromValue_TESScriptFunct
 // src: PC_PDB_2019 0x14054e570
 void BSScript_Variable_FromString(void* self, const void* str);
 
-struct BSFixedString { uint64_t pad[2]; };
-struct IVirtualMachine { uint8_t pad; };
+class BSFixedString;
+struct IVirtualMachine;
 
 union TypeWord
 {
@@ -4360,8 +4345,8 @@ namespace ns_BSScript_TypeTraits_BSFixedString_CreateVarFromValue_TESScriptFunct
 // src: PC_PDB_2019 0x14054e570
 void BSScript_Variable_FromString(void* self, const void* str);
 
-struct BSFixedString { uint64_t pad[2]; };
-struct IVirtualMachine { uint8_t pad; };
+class BSFixedString;
+struct IVirtualMachine;
 
 union TypeWord
 {

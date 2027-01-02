@@ -995,13 +995,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator
-{
-public:
-    virtual void unknown000();
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     uint8_t unknown000[0x58];

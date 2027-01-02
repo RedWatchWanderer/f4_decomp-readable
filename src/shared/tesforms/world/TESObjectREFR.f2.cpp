@@ -1505,10 +1505,7 @@ class BGSInventoryList;
 
 class BGSInventoryList {
 public:
-    class InventoryWeightFunctor {
-    public:
-        virtual void Visit(const void* item) = 0;
-    };
+    class InventoryWeightFunctor;
 
     float GetWeight(InventoryWeightFunctor& functor) const;
 

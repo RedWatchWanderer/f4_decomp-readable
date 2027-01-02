@@ -1074,10 +1074,7 @@ public:
     T* pPtr;
 };
 
-class TESFile {
-public:
-    uint8_t unk[0x338];
-};
+class TESFile;
 extern uint32_t MaskDwordAt334By1(const uint32_t* file);
 
 class TESForm {
@@ -2388,14 +2385,6 @@ void TESObjectCELL::QueueReferences(bool abHighPriorityOnly)
 namespace ns_TESObjectCELL_IDecalRefFunctor_operator_call {
 // addr: 0x1403b6390
 // src: RTTI, PC_PDB_2019 0x1403b6390
-
-struct BSHandleRefObject
-{
-    virtual void V00() throw();
-    virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
-};
-
 
 struct BSPointerHandleSmartPointer
 {
@@ -3838,15 +3827,6 @@ public:
     iterator begin() { return iterator(size == 0 ? 0 : GetData()); }
     iterator end() { return iterator(size == 0 ? 0 : GetData() + size); }
 };
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-    long uiRefCount;
-};
-
 
 template <class T>
 class NiPointer
@@ -10656,11 +10636,6 @@ class TESFormBase {
 public:
   virtual ~TESFormBase();
   char pad[0x20];
-};
-class TESForm {
-public:
-  char pad[0x1a];
-  unsigned char cFormType;
 };
 
 class TESObjectREFR {

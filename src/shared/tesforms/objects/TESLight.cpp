@@ -206,7 +206,7 @@ namespace ns_TESObjectLIGH_InitItemImpl {
 // src: PC_PDB_2019 0x140320470
 // TESObjectLIGH::InitItemImpl
 
-class TESFile {};
+class TESFile;
 
 class TESForm {
 public:

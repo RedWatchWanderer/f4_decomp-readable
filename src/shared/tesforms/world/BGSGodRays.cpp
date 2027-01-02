@@ -317,9 +317,6 @@ void BGSGodRays_ClearData(BGSGodRays* apArg1)
 
 // @f4 0x140373c20  shared/tesforms/world/BGSGodRays.cpp:89
 namespace ns_BGSGodRays_GodRaysData_LoadFrom {
-struct NiColor {
-    float r, g, b;
-};
 
 struct GodRaysData {
     NiColor ColorAir, ColorBack, ColorFwd;

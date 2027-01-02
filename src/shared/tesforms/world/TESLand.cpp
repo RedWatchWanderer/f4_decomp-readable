@@ -817,7 +817,7 @@ struct Local {
     long long tail1; long long tail2;
 };
 
-struct TESObjectLAND { void* unused; };
+class TESObjectLAND;
 
 #ifdef __clang__
 void* TESObjectLAND_GetMainTexture_NiPoint3(TESObjectLAND* self, void* arg)

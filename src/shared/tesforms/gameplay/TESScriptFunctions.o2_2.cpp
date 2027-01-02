@@ -478,18 +478,7 @@ class TESBoundObject;
 // src: PC_PDB_2019 (class and member names).  Reasoned layout of a stack.
 class BGSInventoryItem {
 public:
-    class Stack {
-    public:
-        enum {
-            kFlag_EquippedMask = 7
-        };
-
-        uint8_t unk00[0x10];
-        Stack* spNextStack;
-        ExtraDataList* spExtra;
-        unsigned int uiCount;
-        uint8_t cFlags;
-    };
+    class Stack;
 
     unsigned int SumStackCounts() const;
 

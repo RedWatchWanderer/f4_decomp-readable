@@ -3451,13 +3451,6 @@ public:
 
 
 
-struct QUEST_DATA {
-    float fQuestDelayTime;
-    uint16_t usFlags;
-    int8_t ucPriority;
-    uint8_t ucQuestType;
-};
-
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 

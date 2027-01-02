@@ -2030,19 +2030,6 @@ public:
     IKeywordFormBase KeywordBase;       // +0x50
 };
 
-class TESModel : public BaseFormComponent
-{
-public:
-    virtual unsigned int GetFormComponentType() const;   // slot 1
-    virtual void InitializeDataComponent();               // slot 2
-    virtual void ClearDataComponent();                    // slot 3
-    virtual void InitComponent(TESForm* apForm);          // slot 4
-    virtual void CopyComponent(BaseFormComponent* apComponent, TESForm* apForm);   // slot 5
-    virtual void CopyComponent(BaseFormComponent* apComponent);                    // slot 6
-    virtual const char* GetModel();                       // slot 7
-    char cData[0x28];
-};
-
 class TESRace : public TESForm
 {
 public:

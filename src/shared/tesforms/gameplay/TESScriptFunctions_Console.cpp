@@ -881,15 +881,6 @@ class NiAVObject;
 
 
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-
 class NiObject : public NiRefObject
 {
 public:
@@ -965,10 +956,6 @@ public:
     uint8_t cMeshLODFadingLevel;
     uint8_t ucCurrentMeshLODLevel;
     uint8_t ucPreviousMeshLODLevel;
-};
-
-class NiCamera : public NiAVObject
-{
 };
 
 class BSSceneGraph
@@ -3270,10 +3257,6 @@ public:
 struct LOADED_CELL_DATA {
     ScatterTableLayout EmittanceSourceRefMap, EmittanceLightRefMap, MultiboundRefMap, RefMultiboundMap;
     BSTArray<NiNode*> PreCombinedA;
-};
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString strFullName;
 };
 class INTERIOR_DATA;
 class TESObjectLAND;
@@ -6421,7 +6404,6 @@ extern "C" {
 }
 
 namespace Script_ParseParameters {
-    struct Params { int a; };
 }
 
 
@@ -7331,11 +7313,7 @@ public:
     virtual void* IsNode();  // 4
 };
 
-// An animation sequence (only its state is used: nonzero while it plays).
-struct NiControllerSequence {
-    uint8_t pad00[0x68];  // 00
-    int32_t m_eState;        // 68
-};
+class NiControllerSequence;
 
 // The controller manager's sequence list (+0x50) and its count (+0x5A).
 struct NiControllerManager {
@@ -8354,28 +8332,8 @@ struct Unknown_MatrixRow {
 
 // src: PC_PDB_2019 NiMatrix3
 
-// src: PC_PDB_2019 NiTransform
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-
 // src: PC_PDB_2019 NiAVObject (the members this function reads)
 class NiTimeController;
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-
-    uint32_t m_uiRefCount;
-    const char* m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraDataContainer* pExtra;
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
 
 class TESObjectCELL;
 
@@ -10639,9 +10597,7 @@ struct MobIterOperator {
     uint32_t eType;
 };
 
-struct SCRIPT_PARAMETER {
-    const void* data[3];
-};
+struct SCRIPT_PARAMETER;
 
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 class PlayerCharacter;
@@ -16273,13 +16229,6 @@ struct __declspec(align(16)) NiPoint3A
     float x;
     float y;
     float z;
-};
-
-struct OBJ_REFR
-{
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    BaseObject* pObjectReference;
 };
 
 class TESFileArray;

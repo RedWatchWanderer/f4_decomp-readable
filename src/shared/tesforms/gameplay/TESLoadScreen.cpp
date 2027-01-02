@@ -694,10 +694,6 @@ ConcreteFormFactory<TESLoadScreen, 84>::ConcreteFormFactory(const char* name)
 
 // @f4 0x1404e0290  shared/tesforms/gameplay/TESLoadScreen.h:120
 namespace ns_TESLoadScreen_LoadNIFData_ctor {
-struct TESModel
-{
-	char data[0x30];
-};
 
 struct LoadNIFData
 {

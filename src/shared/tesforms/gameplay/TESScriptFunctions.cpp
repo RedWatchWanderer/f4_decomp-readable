@@ -4827,12 +4827,6 @@ public:
     uint8_t cFormType;                 // 1a
 };
 
-// stand-in: CombatController (what runs an actor's combat)
-struct CombatController {
-    uint8_t pad00[0x189];
-    bool bStopCombat;               // 189
-};
-
 class ExtraDataList;
 
 // stand-in: Actor (virtuals up to 0x800)
@@ -5031,21 +5025,6 @@ public:
                                  float& afReturnValue, unsigned int& auiOffset);
 };
 
-// Full-name sub-object embedded in a magic item at +0x68.
-class TESFullName
-{
-public:
-    virtual void f00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void f05();
-    virtual void f06();
-    virtual void GetFullNameLength();
-    virtual char const* GetFullName() const;
-};
-
 class SpellItem
 {
 public:
@@ -5144,19 +5123,6 @@ bool Script::AddSpellFunction(SCRIPT_PARAMETER const* apParameters, char const* 
 
 // @f4 0x1404f49f0  shared/tesforms/gameplay/TESScriptFunctions.cpp:3840
 namespace ns_Script_RemoveSpellFunction {
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();
-};
 
 struct SpellItem
 {
@@ -6156,14 +6122,6 @@ bool Cmd_DisableAllActors_Execute(const SCRIPT_PARAMETER* apParameters, const ch
 
 // @f4 0x1404f69e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:4712
 namespace ns_Script_GetIsFormTypeFunction {
-
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    void* m_vtable;                     // 00
-    uint8_t pad08[0x1a - 0x08];
-    uint8_t cFormType;                 // 1a
-};
 
 // stand-in: TESObjectREFR (only the base object is used here)
 class TESObjectREFR : public TESForm {
@@ -10352,7 +10310,7 @@ public:
   char voiceState[0x38c - 0x308];
   float fVoiceTimer;
 };
-class PlayerCharacter : public Actor {};
+class PlayerCharacter;
 class AIProcess {
 public:
   enum HEAD_TRACK_TYPE { ScriptTarget = 4 };
@@ -13992,16 +13950,6 @@ struct ScriptBytecode;
 struct ScriptContext;
 struct ScriptExecutionState;
 struct ScriptLog;
-
-struct TESForm
-{
-    void* dispatch;
-    void* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 struct TESObjectREFR
 {

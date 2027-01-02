@@ -1594,7 +1594,6 @@ namespace ns_TESObjectREFR_IsTalking {
 class ExtraDataList;
 class BSExtraData;
 BSExtraData* GetSayToTopicInfoExtraData(const ExtraDataList* list);
-struct Info { uint8_t unk00[0x51]; bool bVoiceDone; };
 struct TESObjectREFR { uint8_t unk00[0x100]; ExtraDataList* spExtraList; };
 bool TESObjectREFR_IsTalking(const TESObjectREFR* self)
 {
@@ -3510,12 +3509,6 @@ struct TESObjectREFR
     struct TESBoundObject* data_pObjectReference;
 };
 
-struct TESBoundObject
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
-
 void TESObjectREFR_SetDroppedRef(TESObjectREFR* object, bool abVal)
 {
     uint8_t value = object->data_pObjectReference->cFormType;
@@ -3999,10 +3992,6 @@ uint8_t TESObjectREFR_GetFullLODRef(layout::TESObjectREFR* self)
 
 // @f4 0x1403f3bc0  shared/tesforms/world/TESObjectREFR.cpp:4872
 namespace ns_TESObjectREFR_SetFullLODRef {
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
 
 struct ExtraLight {
     uint8_t unk00[0x40];
@@ -6489,10 +6478,6 @@ bool TESObjectREFR_IsRefInExterior(TESObjectREFR* apRef, __int64)
 
 // @f4 0x1403f53d0  shared/tesforms/world/TESObjectREFR.cpp:5343
 namespace ns_TESObjectREFR_CanBeActivateParent {
-struct TESBoundObject {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
 
 struct Other {
     uint8_t unk00[0x14];
@@ -9517,7 +9502,7 @@ namespace ns_TESObjectREFR_SetCurrentScene {
 
 class TESObjectREFR;
 struct Ref;
-struct BGSScene { char pad[1]; };
+class BGSScene;
 
 bool BGSScene_QPlayerDialogueScene(BGSScene* data);
 void TESObjectREFR_Events_SendActorForOnPCDialogueTarget(TESObjectREFR** ref);
@@ -10824,9 +10809,7 @@ struct REFR_LIGHT {
     float              fWantDimmer;
 };
 
-struct ExtraDataList {
-    ExtraLight* SetLight(const REFR_LIGHT&) throw();
-};
+class ExtraDataList;
 
 class TESObjectREFR {
 public:
@@ -12660,11 +12643,7 @@ struct Owner {
     uint8_t data[0xf8];
 };
 
-struct BGSInventoryList {
-    uint8_t pad[0x58];
-    uint8_t member58[0x20];
-    uint8_t lock78[1];
-};
+class BGSInventoryList;
 
 struct TESObjectREFR {
     uint8_t pad0[0xf8];
@@ -15513,16 +15492,6 @@ void TESObjectREFR_SetBaseActorValue(uint64_t self, uint64_t arInfo, float afVal
 namespace ns_TESObjectREFR_RestoreActorValue {
 
 
-class BaseExtraList
-{
-public:
-    BSExtraData* GetExtraData(uint8_t aeType) const;
-
-    uint64_t pHead;
-    uint64_t ppTail;
-    uint64_t pFlags;
-};
-
 class ExtraDataList
 {
 public:
@@ -17599,109 +17568,7 @@ public:
     void* pLink1;
 };
 
-class TESBoundObject {
-public:
-    virtual void vf000();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vf005();
-    virtual void vf006();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void vf050();
-    virtual void vf051();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual void GetFormEditorID();
-    virtual void SetFormEditorID();
-    virtual void IsParentForm();
-    virtual void IsParentFormTree();
-    virtual void IsFormTypeChild();
-    virtual void LoopingActivate();
-    virtual void Activate();
-    virtual void SetFormID();
-    virtual void GetObjectTypeName();
-    virtual void QAvailableInGame();
-    virtual void GetObjectTemplate();
-    virtual void GetPreviewTransform();
-    virtual void GetSoundTagComponent();
-    virtual void GetFilledSlots();
-    virtual void GetFilledSlotsImpl();
-    virtual void GetDesirability();
-    virtual void IsBoundAnimObject();
-    virtual void GetWaterType();
-    virtual void IsAutoCalc();
-    virtual void SetAutoCalc();
-    virtual void vf078();
-    virtual void UnClone3D();
-    virtual void IsMarker();
-    virtual void IsOcclusionMarker();
-    virtual void vf082();
-    virtual void IncRef();
-    virtual void DecRef();
-    virtual void LoadGraphics();
-    virtual void CreateInstanceData();
-    virtual void GetBaseInstanceData();
-    virtual void GetAttachedMarkersVisible();
-    virtual void SetAttachedMarkersVisible();
-    virtual void QSupportsCountPerInstance();
-    virtual void SetObjectVoiceType();
-    virtual void GetObjectVoiceType();
-    virtual void GetSoundForTag();
-    virtual void vf094();
-    virtual void vf095();
-    virtual void GetActivateText();
-    virtual void CalculateDoFavor();
-    virtual void HandleRemoveItemFromContainer();
-    virtual void OnRemove3D(void* ap3D);
-};
+class TESBoundObject;
 struct BaseVT {
     char pad[0x318];
     void (*pUnk318)(TESBoundObject*, void*);

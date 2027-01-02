@@ -2662,9 +2662,7 @@ namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_82343323 {
 
 struct NiAVObject;
 
-struct SearchData {
-    char unused[0x10];
-};
+struct SearchData;
 
 // Object stored at Node+0x100.  Its vtable entry at +0xc8 is the probe below.
 struct NiObject {
@@ -5338,13 +5336,6 @@ namespace ns_hkSignal2_MemberSlot_operator_delete_FOCollisionListener {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct hkMemoryAllocator
-{
-    virtual void unknown000();
-    virtual void blockAlloc();
-    virtual void blockFree(void* object, unsigned int size);
-};
 
 struct ThreadData
 {

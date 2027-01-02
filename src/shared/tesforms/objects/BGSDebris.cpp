@@ -457,32 +457,6 @@ public:
 };
 
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
-
 // src: symbol map (BGSDebrisData)
 struct BGSDebrisData
 {
@@ -582,10 +556,6 @@ bool BGSDebris::Load(TESFile* apFile)
 // @f4 0x1402eb690  shared/tesforms/objects/BGSDebris.cpp:299
 namespace ns_BGSDebris_QueueModelsImpl {
 namespace BSResource {
-struct ID {
-    uint32_t file;
-    uint32_t ext;
-};
 
 enum ErrorCode {
     kNone = 0
