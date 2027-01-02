@@ -3707,7 +3707,6 @@ void ActorValueCallbackImpl::_Delete_this(bool _Deallocate)
 }   // namespace ns_std_Func_impl_Delete_this_Actor
 
 // @f4 0x1406a1af0  VC/functional:239
-// Reasoned: a stored callback (function pointer at 0x08).
 class ActorValueOwner;
 class ActorValueInfo;
 template float std::_Func_impl<std::_Callable_fun<float (*const)(ActorValueOwner const *,ActorValueInfo const &),0>,std::allocator<std::_Func_class<float,ActorValueOwner const *,ActorValueInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil> >,float,ActorValueOwner const *,ActorValueInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Do_call(const ActorValueOwner *&&, const ActorValueInfo &);

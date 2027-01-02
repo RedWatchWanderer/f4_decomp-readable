@@ -10787,7 +10787,6 @@ void BNetStringCallbackFuncImpl::_Delete_this(bool _Deallocate)
 }   // namespace ns_std_Func_impl_Delete_this_Callable_fun_char
 
 // @f4 0x140b5e510  VC/functional:239
-// Reasoned: a stored callback (function pointer at 0x08); calls it with the dereferenced arguments.
 namespace BSPlatform {
     enum BNetResult : int;
 }
@@ -10818,14 +10817,12 @@ void std_Func_impl_Do_call_Callable_fun_BSPlatform_BSCreation(Thunk* apThis, int
 }
 
 // @f4 0x140b5e5a0  VC/functional:239
-// Reasoned: a stored callback (function pointer at 0x08); calls it with the dereferenced arguments.
 namespace BSPlatform {
     enum BNetResult : int;
 }
 template void std::_Func_impl<std::_Callable_fun<void (*const)(enum BSPlatform::BNetResult,unsigned __int64,int),0>,std::allocator<std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil> >,void,enum BSPlatform::BNetResult,unsigned __int64,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Do_call(BSPlatform::BNetResult &&, unsigned __int64 &&, int &&);
 
 // @f4 0x140b5e5c0  VC/functional:239
-// Reasoned: a stored callback (function pointer at 0x08); calls it with the dereferenced arguments.
 namespace BSPlatform {
     enum BNetResult : int;
 }
