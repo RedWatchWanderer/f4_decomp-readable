@@ -39,6 +39,7 @@
 #include "layout/NiAlphaProperty.h"
 #include "layout/NiTFlags_unsigned_short_NiProperty.h"
 #include "TESForm.h"
+#include "types/NiAVObjectPalette.h"
 
 // @f4 0x1401ce9f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -3054,39 +3055,8 @@ void Json_Reader_dtor(Reader* self)
 }   // namespace ns_Json_Reader_dtor
 
 // @f4 0x1401d1720  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiAVObjectPalette {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiAVObjectPalette>& NiPointer<NiAVObjectPalette>::operator=(NiAVObjectPalette*);
 
-struct RefCell42a {
-    NiAVObjectPalette* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiAVObjectPalette_operator_assign(RefCell42a* self, NiAVObjectPalette* apObject)
-{
-    NiAVObjectPalette* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1401d17b0  shared/misc/GlobalFunc.cpp:1371
 namespace ns_CullChildMarkersFunctor_operator_call_GlobalFunc {

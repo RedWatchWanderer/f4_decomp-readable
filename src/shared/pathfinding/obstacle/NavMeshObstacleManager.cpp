@@ -1,5 +1,8 @@
 // Functions of shared/pathfinding/obstacle/NavMeshObstacleManager in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiTransform.h"
 #include "NiMatrix3.h"
@@ -80,6 +83,8 @@
 #include "BSTSet.h"
 #include "BSTScrapHashMap.h"
 #include "BSTHashMap.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class ObstacleTaskData;
@@ -7242,132 +7247,29 @@ void hkSignal2_MemberSlot_operator_delete_hknpBodyId_NavMeshObstacleManager(void
 
 // @f4 0x1407628f0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_NavMeshObstacleManager {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_BSNavmesh {
-    RefObject* pPtr;
-
-    BSTSmartPointer_BSNavmesh* BSTSmartPointer_operator_assign_NavMeshObstacleManager(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_BSNavmesh* BSTSmartPointer_BSNavmesh::BSTSmartPointer_operator_assign_NavMeshObstacleManager(RefObject* apRhs)
+struct BSNavmesh : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~BSNavmesh();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_NavMeshObstacleManager
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_NavMeshObstacleManager::BSNavmesh, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_NavMeshObstacleManager::BSNavmesh, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_NavMeshObstacleManager::BSNavmesh*);
 
 // @f4 0x140762930  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSNavmeshObstacleCoverData_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSNavmeshObstacleCoverData>&
+    NiPointer<BSNavmeshObstacleCoverData>::operator=(BSNavmeshObstacleCoverData*);
 
-struct NiPointer_BSNavmeshObstacleCoverData {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSNavmeshObstacleCoverData* NiPointer_BSNavmeshObstacleCoverData_operator_assign(NiPointer_BSNavmeshObstacleCoverData* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSNavmeshObstacleCoverData_operator_assign
 
 // @f4 0x140762970  gamebryo/corelibs/nimain/nismartpointer.h:143
-// A ref-counted engine object: vtable pointer at offset 0, refcount at offset 8.
-// The second virtual method is invoked when the refcount drops to zero.
-struct RefCountedObject {
-    virtual void unusedVirtual();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;  // offset 8
-};
+template NiPointer<BSNavmeshReferenceObstacleArray>&
+    NiPointer<BSNavmeshReferenceObstacleArray>::operator=(const NiPointer<BSNavmeshReferenceObstacleArray>&);
 
-// A wrapper holding one reference-counted pointer at offset 0.
-struct RefCountedHandle {
-    RefCountedObject* m_pObject;  // offset 0
-
-    RefCountedHandle& NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshObstacleManager(const RefCountedHandle& arPtr);  // src: reasoned name from refcount assignment semantics
-};
-
-RefCountedHandle& RefCountedHandle::NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshObstacleManager(const RefCountedHandle& arPtr) {
-    RefCountedObject* newObject = arPtr.m_pObject;
-    RefCountedObject* ptmp = this->m_pObject;
-    if (ptmp == newObject)
-        return *this;
-    if (newObject)
-        _InterlockedIncrement(&newObject->m_uiRefCount);
-    this->m_pObject = newObject;
-    if (ptmp) {
-        if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0)
-            ptmp->DeleteThis();
-    }
-    return *this;
-}
 
 // @f4 0x1407629b0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshObstacleManager_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSNavmeshReferenceObstacleArray>&
+    NiPointer<BSNavmeshReferenceObstacleArray>::operator=(BSNavmeshReferenceObstacleArray*);
 
-struct NiPointer_BSNavmeshReferenceObstacleArray {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSNavmeshReferenceObstacleArray* NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshObstacleManager_2(NiPointer_BSNavmeshReferenceObstacleArray* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshObstacleManager_2
 
 // @f4 0x140762cb0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:360
 namespace ns_ClearObstaclesFtor_operator_call {

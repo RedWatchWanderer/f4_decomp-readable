@@ -65,6 +65,7 @@
 #include "NiPointer.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "NiAVObject.h"
 
 class BGSAttachParentArray;
 
@@ -7507,33 +7508,8 @@ InstanceSelection* InitializeDefaultInstanceSelection(InstanceSelection* output,
 }
 
 // @f4 0x140042a70  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_NiAVObject_operator_assign_BGSObjectInstanceExtra {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
-class IntrusiveObjectPtr {
-public:
-    IntrusiveObjectPtr& operator=(NiRefObject* replacement);
-    NiRefObject* object;
-};
+template NiPointer<NiAVObject>& NiPointer<NiAVObject>::operator=(NiAVObject*);
 
-// src: reasoned name; acquires the new reference before releasing the previous object.
-IntrusiveObjectPtr& IntrusiveObjectPtr::operator=(NiRefObject* apObject)
-{
-    NiRefObject* ptmp = object;
-    if (ptmp != apObject) {
-        if (apObject)
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        object = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0)
-            ptmp->DeleteThis();
-    }
-    return *this;
-}
-}   // namespace ns_NiPointer_NiAVObject_operator_assign_BGSObjectInstanceExtra
 
 // @f4 0x140042ab0
 namespace ns_NiMatrix3_operator_assign {

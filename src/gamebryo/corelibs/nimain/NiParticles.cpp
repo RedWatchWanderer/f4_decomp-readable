@@ -851,37 +851,13 @@ NiParticles* NiParticles::NiParticles_ctor()
 
 // @f4 0x141bb72b0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiParticlesData_operator_assign {
-// Smart pointer assignment from a raw pointer: takes a reference to the new object and releases the old one.
-
-class NiRefObject  // src: RTTI
-{
-public:
-	virtual void Unk00();
-	virtual void DeleteThis();
-
-	long m_uiRefCount;  // 08
-};
-
-struct NiRefPointer
-{
-	NiRefPointer& NiPointer_NiParticlesData_operator_assign(NiRefObject* a_object);
-
-	NiRefObject* object;  // 00
-};
-
-NiRefPointer& NiRefPointer::NiPointer_NiParticlesData_operator_assign(NiRefObject* apObject)
-{
-	NiRefObject* ptmp = object;
-	if (ptmp != apObject) {
-		if (apObject)
-			_InterlockedIncrement(&apObject->m_uiRefCount);
-		object = apObject;
-		if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0)
-			ptmp->DeleteThis();
-	}
-	return *this;
-}
+// Only the counted base of the class matters here.
+class NiParticlesData : public NiRefObject {};
 }   // namespace ns_NiPointer_NiParticlesData_operator_assign
+template NiPointer<ns_NiPointer_NiParticlesData_operator_assign::NiParticlesData>&
+    NiPointer<ns_NiPointer_NiParticlesData_operator_assign::NiParticlesData>::operator=(
+        ns_NiPointer_NiParticlesData_operator_assign::NiParticlesData*);
+
 
 // @f4 0x141bb7310
 namespace ns_NiParticles_scalar_deleting_dtor {

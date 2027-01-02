@@ -2,6 +2,9 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -52,6 +55,8 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -4085,74 +4090,24 @@ ConcreteFormFactory<NavMesh, 76>::~ConcreteFormFactory()
 // @f4 0x1407455b0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSPathingCell_NavMesh {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct BSPathingCell {
+struct BSPathingCell : public BSIntrusiveRefCounted {
     virtual ~BSPathingCell();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_BSPathingCell {
-    BSPathingCell* pPtr;
-
-    BSTSmartPointer_BSPathingCell* BSTSmartPointer_operator_assign_BSPathingCell_NavMesh(const BSTSmartPointer_BSPathingCell& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_BSPathingCell* BSTSmartPointer_BSPathingCell::BSTSmartPointer_operator_assign_BSPathingCell_NavMesh(const BSTSmartPointer_BSPathingCell& aRhs)
-{
-    BSPathingCell* newObject = aRhs.pPtr;
-    BSPathingCell* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingCell_NavMesh
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingCell_NavMesh::BSPathingCell, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingCell_NavMesh::BSPathingCell, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingCell_NavMesh::BSPathingCell, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x1407455f0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct BSPathingDoor {
+struct BSPathingDoor : public BSIntrusiveRefCounted {
     virtual ~BSPathingDoor();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_BSPathingDoor {
-    BSPathingDoor* pPtr;
-
-    BSTSmartPointer_BSPathingDoor* BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh(const BSTSmartPointer_BSPathingDoor& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_BSPathingDoor* BSTSmartPointer_BSPathingDoor::BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh(const BSTSmartPointer_BSPathingDoor& aRhs)
-{
-    BSPathingDoor* newObject = aRhs.pPtr;
-    BSPathingDoor* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh::BSPathingDoor, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh::BSPathingDoor, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh::BSPathingDoor, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x140745630  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign {
@@ -4186,38 +4141,14 @@ BSTSmartPointer_NavMesh* BSTSmartPointer_NavMesh::BSTSmartPointer_NavMesh_BSTSma
 }   // namespace ns_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign
 
 // @f4 0x140745670  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSNavmeshObstacleData_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BSNavmeshObstacleData>&
+    NiPointer<BSNavmeshObstacleData>::operator=(const NiPointer<BSNavmeshObstacleData>&);
+
 
 // @f4 0x1407456b0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSNavmeshObstacleUndoData_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BSNavmeshObstacleUndoData>&
+    NiPointer<BSNavmeshObstacleUndoData>::operator=(const NiPointer<BSNavmeshObstacleUndoData>&);
+
 
 // @f4 0x1407456f0  bspathfinding/BSNavmeshPortal.h:293
 namespace ns_BSNavmeshClosedDoorInfo_operator_assign {

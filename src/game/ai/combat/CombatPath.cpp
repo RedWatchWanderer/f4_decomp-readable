@@ -7776,39 +7776,14 @@ SharedPtr& SharedPtr::BSTSmartPointer_operator_assign_CombatPath(const SharedPtr
 }
 
 // @f4 0x1411e1270  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+namespace ns_NiPointer_CombatPathController_operator_assign {
+// Only the counted base of the class matters here.
+class CombatPathController : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatPathController_operator_assign
+template NiPointer<ns_NiPointer_CombatPathController_operator_assign::CombatPathController>&
+    NiPointer<ns_NiPointer_CombatPathController_operator_assign::CombatPathController>::operator=(
+        ns_NiPointer_CombatPathController_operator_assign::CombatPathController*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatPathController_operator_assign(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1411e12c0
 namespace ns_CombatPathManager_QueuedPathData_operator_assign {

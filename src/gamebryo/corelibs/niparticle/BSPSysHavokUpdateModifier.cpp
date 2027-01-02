@@ -1047,56 +1047,13 @@ void NiPSysMeshUpdateModifier_dtor(NiPSysMeshUpdateModifier* apThis)
 }   // namespace ns_NiPSysMeshUpdateModifier_dtor
 
 // @f4 0x141c60ed0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<NiPSysRotationModifier>&
+    NiPointer<NiPSysRotationModifier>::operator=(const NiPointer<NiPSysRotationModifier>&);
+
 
 // @f4 0x141c60f10  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiPSysRotationModifier>& NiPointer<NiPSysRotationModifier>::operator=(NiPSysRotationModifier*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiPSysRotationModifier_operator_assign_BSPSysHavokUpdateModifier_2(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141c60f70
 namespace ns_BSPSysHavokUpdateModifier_scalar_deleting_dtor {

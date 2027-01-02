@@ -1,6 +1,9 @@
 // Functions of game/script/BGSGameVM in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "shared/loaded_cells.h"
 #include <intrin.h>
@@ -10926,38 +10929,13 @@ void ScriptFoundCallback_dtor(void** object)
 // @f4 0x14137f1c0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BGSGameVM {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct DelayFunctor {
+struct DelayFunctor : public BSIntrusiveRefCounted {
     virtual ~DelayFunctor();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_GameScript_DelayFunctor {
-    DelayFunctor* pPtr;
-
-    BSTSmartPointer_GameScript_DelayFunctor* BSTSmartPointer_operator_assign_BGSGameVM(const BSTSmartPointer_GameScript_DelayFunctor& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_GameScript_DelayFunctor* BSTSmartPointer_GameScript_DelayFunctor::BSTSmartPointer_operator_assign_BGSGameVM(const BSTSmartPointer_GameScript_DelayFunctor& aRhs)
-{
-    DelayFunctor* newObject = aRhs.pPtr;
-    DelayFunctor* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_BGSGameVM
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BGSGameVM::DelayFunctor, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BGSGameVM::DelayFunctor, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BGSGameVM::DelayFunctor, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x14137f430  VC/functional:515
 namespace ns_std_Func_class_operator_call_BGSGameVM {

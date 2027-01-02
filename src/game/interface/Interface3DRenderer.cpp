@@ -4706,38 +4706,8 @@ void LightParams::Interface3D_Renderer_LightParams_dtor()
 }   // namespace ns_Interface3D_Renderer_LightParams_dtor
 
 // @f4 0x140aeb9c0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_ShadowSceneNode_operator_assign {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
+template NiPointer<ShadowSceneNode>& NiPointer<ShadowSceneNode>::operator=(ShadowSceneNode*);
 
-    long m_uiRefCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* m_pObject;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_ShadowSceneNode_operator_assign(NiPointer* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return self;
-}
-}   // namespace ns_NiPointer_ShadowSceneNode_operator_assign
 
 // @f4 0x140aebae0  VC/functional:515
 namespace ns_std_Func_class_operator_call_Interface3D {

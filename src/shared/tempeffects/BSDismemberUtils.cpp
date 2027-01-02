@@ -4291,15 +4291,11 @@ void BSTObjectArena_dtor_BSDismember(void* apArg1)
 
 // @f4 0x1402a0300  gamebryo/corelibs/nimain/nismartpointer.h:119
 namespace ns_NiPointer_BSSubIndexTriShape_dtor {
-struct BSSubIndexTriShape { void (**vt)(BSSubIndexTriShape*); long m_uiRefCount; };
-struct NiPointer_BSSubIndexTriShape { BSSubIndexTriShape* m_pObject; };
-void NiPointer_BSSubIndexTriShape_dtor(NiPointer_BSSubIndexTriShape* self)
-{
-    BSSubIndexTriShape* o = self->m_pObject;
-    if (o && _InterlockedDecrement(&o->m_uiRefCount) == 0)
-        o->vt[1](o);
-}
+// Only the counted base of the class matters here.
+class BSSubIndexTriShape : public NiRefObject {};
 }   // namespace ns_NiPointer_BSSubIndexTriShape_dtor
+template NiPointer<ns_NiPointer_BSSubIndexTriShape_dtor::BSSubIndexTriShape>::~NiPointer();
+
 
 // @f4 0x1402a0320  VC/functional:148
 namespace ns_std_Func_base_dtor_BSContainer {

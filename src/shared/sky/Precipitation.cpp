@@ -1490,46 +1490,8 @@ CompositeObject::~CompositeObject() throw()
 }   // namespace ns_BSCullingGroup_dtor
 
 // @f4 0x14064aeb0  gamebryo/corelibs/nimain/nismartpointer.h:143
-namespace ns_NiPointer_BSGeometry_operator_assign_Precipitation {
-class NiRefObject
-{
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();      // 0x08
+template NiPointer<BSGeometry>& NiPointer<BSGeometry>::operator=(const NiPointer<BSGeometry>&);
 
-    void IncRef() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRef()
-    {
-        if (_InterlockedDecrement((long*)&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    uint32_t m_uiRefCount;              // 0x08
-};
-
-class SmartPointer
-{
-public:
-    SmartPointer& NiPointer_BSGeometry_operator_assign_Precipitation(NiRefObject* const& object);
-
-    NiRefObject* pointer;
-};
-
-SmartPointer& SmartPointer::NiPointer_BSGeometry_operator_assign_Precipitation(NiRefObject* const& arPtr)
-{
-    NiRefObject* ptmp = pointer;
-    NiRefObject* incoming = arPtr;
-    if (ptmp != incoming)
-    {
-        if (incoming)
-            incoming->IncRef();
-        pointer = incoming;
-        if (ptmp)
-            ptmp->DecRef();
-    }
-    return *this;
-}
-}   // namespace ns_NiPointer_BSGeometry_operator_assign_Precipitation
 
 // @f4 0x14064aef0
 namespace ns_NiFrustumPlanes_operator_assign {

@@ -7094,21 +7094,8 @@ RefCountedObjectPtr& RefCountedObjectPtr::operator=(PreloadTask* object)
 }   // namespace ns_BSTSmartPointer_operator_assign_BGSCombinedCellGeometryDB
 
 // @f4 0x140365b40  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSFadeNode_operator_assign_BGSCombinedCellGeometryDB(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BSFadeNode>& NiPointer<BSFadeNode>::operator=(const NiPointer<BSFadeNode>&);
+
 
 // @f4 0x140365b80  gamebryo/corelibs/nimain/nismartpointer.h:143
 namespace ns_NiPointer_BGSCombinedCellGeometryDB_LoadTask_operator_assign {

@@ -107,6 +107,8 @@
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
 #include "types/ExtraVoiceType.h"
+#include "NiPointer.h"
+#include "types/BSLines.h"
 
 // @f4 0x1400b9d40  shared/extradata/ExtraDataObjects.cpp:2042
 namespace ns_ExtraLocationRefType_ctor {
@@ -9784,41 +9786,8 @@ BSTSmartPointer_TBO_InstanceData* BSTSmartPointer_operator_assign_TBO_InstanceDa
 }   // namespace ns_BSTSmartPointer_operator_assign_TBO_InstanceData_ExtraDataObjects
 
 // @f4 0x1400d44c0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSLines_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSLines>& NiPointer<BSLines>::operator=(BSLines*);
 
-struct NiPointer_BSLines {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSLines* NiPointer_BSLines_operator_assign(NiPointer_BSLines* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSLines_operator_assign
 
 // @f4 0x1400d4500  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_QueuedFile_operator_assign_ExtraDataObjects {

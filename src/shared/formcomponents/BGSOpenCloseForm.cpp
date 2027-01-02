@@ -52,6 +52,7 @@
 #include "NiPointer.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "types/NiTimeController.h"
 
 // @f4 0x140142a40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSOpenCloseForm_lambda_3917b636_operator_call {
@@ -1784,39 +1785,8 @@ BSAutoCloseController::~BSAutoCloseController()
 }   // namespace ns_BSAutoCloseController_dtor
 
 // @f4 0x140144bf0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiTimeController>& NiPointer<NiTimeController>::operator=(NiTimeController*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiTimeController_operator_assign(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140144c70
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSOpenCloseForm {

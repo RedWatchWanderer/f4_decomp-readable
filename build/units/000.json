@@ -161174,7 +161174,7 @@
 },
 {
 "address":"0x14160c420",
-"symbol":"?BSTSmartPointer_operator_assign_BSAnimationGraphManager@BSTSmartPointer_BShkbAnimationGraph@ns_BSTSmartPointer_operator_assign_BSAnimationGraphManager@@QEAAPEAU12@AEBU12@@Z",
+"symbol":"??4?$BSTSmartPointer@UBShkbAnimationGraph@ns_BSTSmartPointer_operator_assign_BSAnimationGraphManager@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z",
 "size":62
 },
 {

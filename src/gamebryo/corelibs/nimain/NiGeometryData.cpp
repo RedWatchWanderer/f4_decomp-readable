@@ -18,6 +18,7 @@
 #include "shared/NiBinaryStream.h"
 #include "types/NiGeometryData.h"
 #include "layout/NiPointer_NiAdditionalGeometryData.h"
+#include "NiPointer.h"
 
 // @f4 0x141bae260  gamebryo/corelibs/nimain/NiGeometryData.cpp:535
 namespace ns_NiGeometryData_LoadBinary {
@@ -1343,39 +1344,8 @@ int NiGeometryData::ChoosePivot(unsigned short* pusIndex, int l, int r, const Ni
 }   // namespace ns_NiGeometryData_ChoosePivot
 
 // @f4 0x141bb02e0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiAdditionalGeometryData>& NiPointer<NiAdditionalGeometryData>::operator=(NiAdditionalGeometryData*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiAdditionalGeometryData_operator_assign(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141bb0430  gamebryo/corelibs/nimain/nismartpointer.h:125
 NiAdditionalGeometryData* NiPointer_operator_cast_NiAdditionalGeometryData(const layout::NiPointer_NiAdditionalGeometryData* value)

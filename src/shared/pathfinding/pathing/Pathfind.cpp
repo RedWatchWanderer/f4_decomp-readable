@@ -2,6 +2,9 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -91,6 +94,7 @@
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSIntrusiveRefCounted.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -6196,38 +6200,13 @@ extern "C" void PathingRequestSafeStraightLine_dtor(layout::PathingRequestSafeSt
 // @f4 0x140773120  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntrusiveRefCount_Pathfind {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct PathingCell {
+struct PathingCell : public BSIntrusiveRefCounted {
     virtual ~PathingCell();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_PathingCell {
-    PathingCell* pPtr;
-
-    BSTSmartPointer_PathingCell* BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntrusiveRefCount_Pathfind(const BSTSmartPointer_PathingCell& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_PathingCell* BSTSmartPointer_PathingCell::BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntrusiveRefCount_Pathfind(const BSTSmartPointer_PathingCell& aRhs)
-{
-    PathingCell* newObject = aRhs.pPtr;
-    PathingCell* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntrusiveRefCount_Pathfind
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntrusiveRefCount_Pathfind::PathingCell, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntrusiveRefCount_Pathfind::PathingCell, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntrusiveRefCount_Pathfind::PathingCell, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x140773160  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)

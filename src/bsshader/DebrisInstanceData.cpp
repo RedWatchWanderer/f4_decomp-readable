@@ -18,6 +18,7 @@
 #include "NiBound.h"
 #include "types/NiTimeController.h"
 #include "types/BSGeometry.h"
+#include "NiPointer.h"
 
 // @f4 0x1428dc1a0  bsshader/DebrisInstanceData.cpp:18
 namespace ns_NVFlex_DebrisInstanceData_ctor {
@@ -620,41 +621,14 @@ void BSTArray_NiPointer_NVFlex_DebrisInstanceData::BSTArray_NiPointer_NVFlex_Deb
 }   // namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceData_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1428dc8b0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-namespace NVFlex {
-struct DebrisInstanceDataOwner {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-}
+namespace ns_NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign {
+// Only the counted base of the class matters here.
+namespace NVFlex { class DebrisInstanceDataOwner : public NiRefObject {}; }
+}   // namespace ns_NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign
+template NiPointer<ns_NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign::NVFlex::DebrisInstanceDataOwner>&
+    NiPointer<ns_NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign::NVFlex::DebrisInstanceDataOwner>::operator=(
+        ns_NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign::NVFlex::DebrisInstanceDataOwner*);
 
-struct RefCell42a {
-    NVFlex::DebrisInstanceDataOwner* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign(RefCell42a* self, NVFlex::DebrisInstanceDataOwner* apObject)
-{
-    NVFlex::DebrisInstanceDataOwner* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1428dc910  VC/functional:515
 namespace ns_std_Func_class_operator_call_BSTArray_NVFlex_DebrisData_DebrisInstanceData {

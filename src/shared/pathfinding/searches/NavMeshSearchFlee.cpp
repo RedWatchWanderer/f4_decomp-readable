@@ -1,4 +1,7 @@
 // Functions of shared/pathfinding/searches/NavMeshSearchFlee in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
@@ -7,6 +10,8 @@
 #include <cstdint>
 #include "types/PathingRequestFlee.h"
 #include "MemoryManager.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1407891d0  shared/pathfinding/searches/NavMeshSearchFlee.cpp:42
 namespace ns_NavMeshSearchFlee_ctor {
@@ -220,37 +225,14 @@ bool NavMeshSearchFlee_BuildNodePath(Tracker* tracker, TargetObject** targetRef,
 
 // @f4 0x140789ef0  bssystem/BSTSmartPointer.h:194
 // A reference-counted object; slot 0 is its deleting destructor.
-struct RefCounted {
+struct RefCounted : public BSIntrusiveRefCounted {
     virtual ~RefCounted();
-    long uiRefCount;  // 08
 };
 
-// NiPointer / BSTSmartPointer.
-struct SmartPointer {
-    RefCounted* pPtr;
+template const BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>&);
 
-    SmartPointer* BSTSmartPointer_operator_assign_NavMeshSearchFlee(const SmartPointer& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NavMeshSearchFlee(const SmartPointer& other)
-{
-    RefCounted* newObject = other.pPtr;
-    RefCounted* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 
 // @f4 0x140789f40
 namespace ns_NavMeshSearchFlee_scalar_deleting_dtor {

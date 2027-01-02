@@ -75,6 +75,7 @@
 #include "layout/NiPointer_NiAVObject.h"
 #include "layout/hkRefPtr_hclBSWorld.h"
 #include "BSTArray.inl"
+#include "types/NiTexture.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -5143,133 +5144,25 @@ BSTSmartPointer_WeaponAnimationGraphManagerHolder* BSTSmartPointer_WeaponAnimati
 }   // namespace ns_BSTSmartPointer_operator_assign_BipedAnim_2
 
 // @f4 0x1401c78c0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_ModelReferenceEffect_operator_assign_BipedAnim(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<ModelReferenceEffect>&
+    NiPointer<ModelReferenceEffect>::operator=(const NiPointer<ModelReferenceEffect>&);
+
 
 // @f4 0x1401c7900  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_ModelReferenceEffect_operator_assign_BipedAnim_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<ModelReferenceEffect>& NiPointer<ModelReferenceEffect>::operator=(ModelReferenceEffect*);
 
-struct NiPointer_ModelReferenceEffect {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_ModelReferenceEffect* NiPointer_ModelReferenceEffect_operator_assign_BipedAnim_2(NiPointer_ModelReferenceEffect* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_ModelReferenceEffect_operator_assign_BipedAnim_2
 
 // @f4 0x1401c7940  gamebryo/corelibs/nimain/nismartpointer.h:143
-namespace ns_NiPointer_NiNode_operator_assign_BipedAnim {
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiNode_operator_assign_BipedAnim(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
-}   // namespace ns_NiPointer_NiNode_operator_assign_BipedAnim
+template NiPointer<NiNode>& NiPointer<NiNode>::operator=(const NiPointer<NiNode>&);
+
 
 // @f4 0x1401c7980  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_NiObject_operator_assign_BipedAnim {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiObject>& NiPointer<NiObject>::operator=(NiObject*);
 
-struct NiPointer_NiObject {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiObject* NiPointer_NiObject_operator_assign_BipedAnim(NiPointer_NiObject* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_NiObject_operator_assign_BipedAnim
 
 // @f4 0x1401c79c0  gamebryo/corelibs/nimain/nismartpointer.h:143
-namespace ns_NiPointer_NiTexture_operator_assign_BipedAnim {
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiTexture_operator_assign_BipedAnim(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
-}   // namespace ns_NiPointer_NiTexture_operator_assign_BipedAnim
+template NiPointer<NiTexture>& NiPointer<NiTexture>::operator=(const NiPointer<NiTexture>&);
+
 
 // @f4 0x1401c7bc0  shared/misc/BipedAnim.cpp:3221
 namespace ns_BuildObjectArrayFunctor_operator_call {

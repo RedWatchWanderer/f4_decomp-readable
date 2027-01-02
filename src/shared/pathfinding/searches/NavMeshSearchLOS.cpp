@@ -1,5 +1,8 @@
 // Functions of shared/pathfinding/searches/NavMeshSearchLOS in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -15,6 +18,8 @@
 #include "types/PathingRequestLOS.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x14078a8d0  shared/pathfinding/searches/NavMeshSearchLOS.cpp:46
 namespace ns_NavMeshSearchLOS_ctor {
@@ -518,38 +523,13 @@ extern "C" BSTSmartPointer_BSPathingLOSMap* BSTSmartPointer_operator_assign_NavM
 // @f4 0x14078bcb0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_PathingRequestLOS {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct PathingRequestLOS {
+struct PathingRequestLOS : public BSIntrusiveRefCounted {
     virtual ~PathingRequestLOS();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_PathingRequestLOS {
-    PathingRequestLOS* pPtr;
-
-    BSTSmartPointer_PathingRequestLOS* BSTSmartPointer_operator_assign_PathingRequestLOS(const BSTSmartPointer_PathingRequestLOS& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_PathingRequestLOS* BSTSmartPointer_PathingRequestLOS::BSTSmartPointer_operator_assign_PathingRequestLOS(const BSTSmartPointer_PathingRequestLOS& aRhs)
-{
-    PathingRequestLOS* newObject = aRhs.pPtr;
-    PathingRequestLOS* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingRequestLOS
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_PathingRequestLOS::PathingRequestLOS, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_PathingRequestLOS::PathingRequestLOS, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_PathingRequestLOS::PathingRequestLOS, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x14078bd40
 namespace ns_BSPathingLOSMap_scalar_deleting_dtor {

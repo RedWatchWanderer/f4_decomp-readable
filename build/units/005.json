@@ -25930,7 +25930,7 @@
 },
 {
 "address":"0x140edc9f0",
-"symbol":"?NiPointer_ShaderReferenceEffect_operator_assign@@YAPEAURefCell42a@@PEAU1@PEAUShaderReferenceEffect@@@Z",
+"symbol":"??4?$NiPointer@VShaderReferenceEffect@@@@QEAAAEAV0@PEAVShaderReferenceEffect@@@Z",
 "size":55
 },
 {
@@ -37108,7 +37108,7 @@
 },
 {
 "address":"0x140f00b70",
-"symbol":"?NiPointer_ImageSpaceModifierInstanceDOF_operator_assign@@YAPEAURefCell42a@@PEAU1@PEAUImageSpaceModifierInstanceDOF@@@Z",
+"symbol":"??4?$NiPointer@VImageSpaceModifierInstanceDOF@@@@QEAAAEAV0@PEAVImageSpaceModifierInstanceDOF@@@Z",
 "size":55
 },
 {
@@ -134150,7 +134150,7 @@
 },
 {
 "address":"0x140a9cba0",
-"symbol":"?BSTCachedCalculation_lambda_db61711d_dtor@ns_BSTCachedCalculation_lambda_db61711d_dtor@@YAXPEAVBSTCachedCalculation@1@@Z",
+"symbol":"?BSTCachedCalculation_lambda_db61711d_dtor@ns_BSTCachedCalculation_lambda_db61711d_dtor@@YAXPEAVNiAVObject@1@@Z",
 "size":30
 },
 {
@@ -134330,7 +134330,7 @@
 },
 {
 "address":"0x140a9dc90",
-"symbol":"?BSTSmartPointer_operator_assign_HUDQuickContainerDataModel@BSTSmartPointer_IMultiActivateUser@ns_BSTSmartPointer_operator_assign_HUDQuickContainerDataModel@@QEAAPEAU12@AEBU12@@Z",
+"symbol":"??4?$BSTSmartPointer@UIMultiActivateUser@ns_BSTSmartPointer_operator_assign_HUDQuickContainerDataModel@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z",
 "size":62
 },
 {
@@ -134926,7 +134926,7 @@
 "?BSFixedStringCS_ctor_2@ns_BSTCachedCalculation_lambda_db61711d_operator_call@@YAXPEAX_K@Z":"0x141b42770",
 "?BSFixedStringCS_ctor_3@ns_BSTCachedCalculation_lambda_db61711d_operator_call@@YAXPEAUObject@1@PEAX@Z":"0x141b427c0",
 "?BSFixedStringCS_dtor@ns_BSTCachedCalculation_lambda_b5a70c2f_dtor@@YAXPEAX@Z":"0x141b427e0",
-"?BSFixedStringCS_dtor@ns_BSTCachedCalculation_lambda_db61711d_dtor@@YAXPEAVBSFixedStringCS@@@Z":"0x141b427e0",
+"?BSFixedStringCS_dtor@ns_BSTCachedCalculation_lambda_db61711d_dtor@@YAXPEAVNiAVObject@1@@Z":"0x141b427e0",
 "?BSFixedStringCS_dtor@ns_BSTCachedCalculation_lambda_db61711d_operator_call@@YAXPEAX@Z":"0x141b427e0",
 "?BSFixedStringCS_dtor@ns_BSTValueEventSource_QuickContainerStateEvent_dtor@@YAXPEAX@Z":"0x141b427e0",
 "?BSFixedStringCS_dtor@ns_BSTValueEvent_QuickContainerStateData_dtor@@YAXPEAX@Z":"0x141b427e0",
@@ -154544,7 +154544,7 @@
 },
 {
 "address":"0x140aeb9c0",
-"symbol":"?NiPointer_ShadowSceneNode_operator_assign@ns_NiPointer_ShadowSceneNode_operator_assign@@YAPEAUNiPointer@1@PEAU21@PEAVNiRefObject@1@@Z",
+"symbol":"??4?$NiPointer@VShadowSceneNode@@@@QEAAAEAV0@PEAVShadowSceneNode@@@Z",
 "size":55
 },
 {
@@ -192081,12 +192081,12 @@
 },
 {
 "address":"0x14126e480",
-"symbol":"?BSTSmartPointer_operator_assign_FaderMenu@BSTSmartPointer_IFadeDoneCallback@ns_BSTSmartPointer_operator_assign_FaderMenu@@QEAAPEAU12@AEBU12@@Z",
+"symbol":"??4?$BSTSmartPointer@UIFadeDoneCallback@ns_BSTSmartPointer_operator_assign_FaderMenu@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z",
 "size":62
 },
 {
 "address":"0x14126e4c0",
-"symbol":"?BSTSmartPointer_operator_assign_FaderMenu_2@ns_BSTSmartPointer_operator_assign_FaderMenu_2@@YAPEAPEAUIFadeDoneCallback@1@PEAPEAU21@PEAU21@@Z",
+"symbol":"??4?$BSTSmartPointer@UIFadeDoneCallback@ns_BSTSmartPointer_operator_assign_FaderMenu_2@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@PEAUIFadeDoneCallback@ns_BSTSmartPointer_operator_assign_FaderMenu_2@@@Z",
 "size":59
 },
 {
@@ -221313,7 +221313,7 @@
 },
 {
 "address":"0x1412af590",
-"symbol":"?BSTSmartPointer_operator_assign_IMessageBoxCallback@SmartPointer@@QEAAPEAU1@AEBU1@@Z",
+"symbol":"??4?$BSTSmartPointer@URefCounted@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z",
 "size":62
 },
 {
@@ -246376,7 +246376,7 @@
 },
 {
 "address":"0x140bb7f10",
-"symbol":"?BSTSmartPointer_operator_assign_ScopeMenuUtil@BSTSmartPointer_ScopeMenuUtil_FadeCallback@ns_BSTSmartPointer_operator_assign_ScopeMenuUtil@@QEAAPEAU12@PEAURefObject@@@Z",
+"symbol":"??4?$BSTSmartPointer@UFadeCallback@ns_BSTSmartPointer_operator_assign_ScopeMenuUtil@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@PEAUFadeCallback@ns_BSTSmartPointer_operator_assign_ScopeMenuUtil@@@Z",
 "size":59
 },
 {

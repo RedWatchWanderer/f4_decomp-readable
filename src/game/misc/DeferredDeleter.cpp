@@ -6338,23 +6338,8 @@ IDDQueueCollection::~IDDQueueCollection() throw()
 }   // namespace ns_IDDQueueCollection_dtor
 
 // @f4 0x140d2af90  gamebryo/corelibs/nimain/nismartpointer.h:143
-namespace ns_NiPointer_BSCloneReserver_operator_assign_DeferredDeleter {
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSCloneReserver_operator_assign_DeferredDeleter(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
-}   // namespace ns_NiPointer_BSCloneReserver_operator_assign_DeferredDeleter
+template NiPointer<BSCloneReserver>& NiPointer<BSCloneReserver>::operator=(const NiPointer<BSCloneReserver>&);
+
 
 // @f4 0x140d2afd0  gamebryo/corelibs/nimain/nismartpointer.h:143
 namespace ns_NiPointer_QueuedFile_operator_assign_DeferredDeleter {

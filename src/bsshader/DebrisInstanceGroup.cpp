@@ -1600,87 +1600,34 @@ void std_function_bool_NVFlex_DebrisInstanceNode::std_function_bool_cdecl_NVFlex
 }   // namespace ns_std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor
 
 // @f4 0x142838420  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign {
+// Only the counted base of the class matters here.
+namespace NVFlex { class DebrisInstanceData : public NiRefObject {}; }
+}   // namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign
+template NiPointer<ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign::NVFlex::DebrisInstanceData>&
+    NiPointer<ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign::NVFlex::DebrisInstanceData>::operator=(
+        const NiPointer<ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign::NVFlex::DebrisInstanceData>&);
+
 
 // @f4 0x142838460  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace NVFlex {
-struct DebrisInstanceData {
-    virtual void Unknown00();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
-}
+namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_2 {
+// Only the counted base of the class matters here.
+namespace NVFlex { class DebrisInstanceData : public NiRefObject {}; }
+}   // namespace ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_2
+template NiPointer<ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_2::NVFlex::DebrisInstanceData>&
+    NiPointer<ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_2::NVFlex::DebrisInstanceData>::operator=(
+        ns_NiPointer_NVFlex_DebrisInstanceData_operator_assign_2::NVFlex::DebrisInstanceData*);
 
-struct NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointer {
-    NVFlex::DebrisInstanceData* m_pObject;
-};
-
-// Smart pointer assignment: takes a reference on the new object, then releases the previous one.
-NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointer* NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2(NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointer* pointer, NVFlex::DebrisInstanceData* apObject)
-{
-    NVFlex::DebrisInstanceData* ptmp = pointer->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        pointer->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return pointer;
-}
 
 // @f4 0x1428384a0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-namespace NVFlex {
-struct DebrisInstanceGroupPass {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-}
+namespace ns_NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign {
+// Only the counted base of the class matters here.
+namespace NVFlex { class DebrisInstanceGroupPass : public NiRefObject {}; }
+}   // namespace ns_NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign
+template NiPointer<ns_NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign::NVFlex::DebrisInstanceGroupPass>&
+    NiPointer<ns_NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign::NVFlex::DebrisInstanceGroupPass>::operator=(
+        ns_NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign::NVFlex::DebrisInstanceGroupPass*);
 
-struct RefCell42a {
-    NVFlex::DebrisInstanceGroupPass* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign(RefCell42a* self, NVFlex::DebrisInstanceGroupPass* apObject)
-{
-    NVFlex::DebrisInstanceGroupPass* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1428385a0  VC/functional:514
 namespace ns_std_Func_class_operator_call_BSShaderProperty {

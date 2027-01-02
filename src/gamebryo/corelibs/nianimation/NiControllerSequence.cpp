@@ -39,6 +39,8 @@
 #include "types/NiTextKeyMatch.h"
 #include "types/NiTextKey.h"
 #include "layout/NiPointer_NiInterpolator.h"
+#include "types/BSMultiTargetTreadTransfController.h"
+#include "types/NiMultiTargetTransformController.h"
 
 // @f4 0x141c125c0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2551
 struct SeqRefObj {
@@ -3515,367 +3517,50 @@ uint64_t NiTextKeyMatch_dtor(uint64_t self)
 }
 
 // @f4 0x141c190d0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSAnimNote_operator_assign_NiControllerSequence(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BSAnimNote>& NiPointer<BSAnimNote>::operator=(const NiPointer<BSAnimNote>&);
+
 
 // @f4 0x141c19110  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSAnimNote_operator_assign_NiControllerSequence_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSAnimNote>& NiPointer<BSAnimNote>::operator=(BSAnimNote*);
 
-struct NiPointer_BSAnimNote {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSAnimNote* NiPointer_BSAnimNote_operator_assign_NiControllerSequence_2(NiPointer_BSAnimNote* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSAnimNote_operator_assign_NiControllerSequence_2
 
 // @f4 0x141c19150  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSMultiTargetTreadTransfController_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSMultiTargetTreadTransfController>&
+    NiPointer<BSMultiTargetTreadTransfController>::operator=(BSMultiTargetTreadTransfController*);
 
-struct NiPointer_BSMultiTargetTreadTransfController {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSMultiTargetTreadTransfController* NiPointer_BSMultiTargetTreadTransfController_operator_assign(NiPointer_BSMultiTargetTreadTransfController* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSMultiTargetTreadTransfController_operator_assign
 
 // @f4 0x141c19190  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiInterpController_operator_assign_NiControllerSequence(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<NiInterpController>& NiPointer<NiInterpController>::operator=(const NiPointer<NiInterpController>&);
+
 
 // @f4 0x141c191d0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_NiInterpController_operator_assign_NiControllerSequence_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiInterpController>& NiPointer<NiInterpController>::operator=(NiInterpController*);
 
-struct NiPointer_NiInterpController {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiInterpController* NiPointer_NiInterpController_operator_assign_NiControllerSequence_2(NiPointer_NiInterpController* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_NiInterpController_operator_assign_NiControllerSequence_2
 
 // @f4 0x141c19210  gamebryo/corelibs/nimain/nismartpointer.h:143
-namespace ns_NiPointer_NiInterpolator_operator_assign_NiControllerSequence {
-// A reference-counted engine object: its virtual table comes first and its
-// reference count sits at +0x08.  src: RTTI (NiRefObject)
-struct NiRefObject {
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;  // +0x08
-};
+template NiPointer<NiInterpolator>& NiPointer<NiInterpolator>::operator=(const NiPointer<NiInterpolator>&);
 
-// A pointer that holds one reference to its object.  src: RTTI (NiPointer)
-struct NiPointer {
-    NiRefObject* m_pObject;  // +0x00
-};
-
-// Takes the reference held by rhs, releasing the one held before.
-// src: reasoned name
-NiPointer* NiPointer_Assign(NiPointer* self, const NiPointer* arPtr)
-{
-    NiRefObject* object = arPtr->m_pObject;
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != object) {
-        if (object != NULL)
-            _InterlockedIncrement(&object->m_uiRefCount);
-        self->m_pObject = object;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0)
-            ptmp->DeleteThis();
-    }
-    return self;
-}
-}   // namespace ns_NiPointer_NiInterpolator_operator_assign_NiControllerSequence
 
 // @f4 0x141c19250  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_NiInterpolator_operator_assign_NiControllerSequence_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiInterpolator>& NiPointer<NiInterpolator>::operator=(NiInterpolator*);
 
-struct NiPointer_NiInterpolator {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiInterpolator* NiPointer_NiInterpolator_operator_assign(NiPointer_NiInterpolator* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_NiInterpolator_operator_assign_NiControllerSequence_2
 
 // @f4 0x141c19290  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_NiMultiTargetTransformController_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiMultiTargetTransformController>&
+    NiPointer<NiMultiTargetTransformController>::operator=(NiMultiTargetTransformController*);
 
-struct NiPointer_NiMultiTargetTransformController {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiMultiTargetTransformController* NiPointer_NiMultiTargetTransformController_operator_assign(NiPointer_NiMultiTargetTransformController* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_NiMultiTargetTransformController_operator_assign
 
 // @f4 0x141c192d0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_NiStringPalette_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiStringPalette>& NiPointer<NiStringPalette>::operator=(NiStringPalette*);
 
-struct NiPointer_NiStringPalette {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiStringPalette* NiPointer_NiStringPalette_operator_assign(NiPointer_NiStringPalette* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_NiStringPalette_operator_assign
 
 // @f4 0x141c19310  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: modding community (NiRefObject: reference count at 0x08)
-struct LocalNiRefObject
-{
-    virtual ~LocalNiRefObject();
-    virtual void DeleteThis(); // slot 1
+template NiPointer<NiTextKeyExtraData>& NiPointer<NiTextKeyExtraData>::operator=(const NiPointer<NiTextKeyExtraData>&);
 
-    volatile long m_uiRefCount; // 0x08
-};
-
-// src: modding community (NiPointer)
-struct LocalNiPointer
-{
-    LocalNiPointer& NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence(const LocalNiPointer& arPtr);
-
-    LocalNiRefObject* m_pObject;
-};
-
-// Assignment: takes a reference to the other object and releases the current one.
-LocalNiPointer& LocalNiPointer::NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence(const LocalNiPointer& arPtr)
-{
-    LocalNiRefObject* ptmp = m_pObject;
-    LocalNiRefObject* next = arPtr.m_pObject;
-    if (ptmp != next)
-    {
-        if (next)
-        {
-            _InterlockedIncrement(&next->m_uiRefCount);
-        }
-        m_pObject = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0)
-        {
-            ptmp->DeleteThis();
-        }
-    }
-    return *this;
-}
 
 // @f4 0x141c19350  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiTextKeyExtraData>& NiPointer<NiTextKeyExtraData>::operator=(NiTextKeyExtraData*);
 
-struct NiPointer_NiTextKeyExtraData {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiTextKeyExtraData* NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence_2(NiPointer_NiTextKeyExtraData* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence_2
 
 // @f4 0x141c19390  gamebryo/corelibs/nianimation/NiControllerSequence.inl:76
 void BSFixedString_operator_assign(void*, void*);

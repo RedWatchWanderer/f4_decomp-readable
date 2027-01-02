@@ -78,6 +78,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
 #include "BSTObjectArena.h"
+#include "types/BSEyeCenterExtraData.h"
 
 // @f4 0x141d23a20  bsgraphics/BSGraphicsUtility.cpp:102
 namespace ns_BSGraphics_Utility_CalculateBoneMatrices {
@@ -5665,19 +5666,8 @@ BSTObjectArena<BSTriShape*, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena()
 }   // namespace ns_BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor
 
 // @f4 0x141d2f3c0  gamebryo/corelibs/nimain/nismartpointer.h:119
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
+template NiPointer<BSEyeCenterExtraData>::~NiPointer();
 
-void NiPointer_BSEyeCenterExtraData_dtor(RefCounted** apObject)
-{
-	RefCounted* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-		pObject->DeleteThis();
-}
 
 // @f4 0x141d2f560  bscore/bsstring.h:978
 namespace ns_BSStaticStringT_128_operator_add_assign {

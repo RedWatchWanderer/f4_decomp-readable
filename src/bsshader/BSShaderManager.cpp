@@ -1898,77 +1898,23 @@ template BSTDefaultScatterTable<unsigned __int64, BSTArray<BSGeometry*, BSTArray
 
 // @f4 0x1427d8630  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSInstanceGroup_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-
-struct NiPointer_BSInstanceGroup {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSInstanceGroup* NiPointer_BSInstanceGroup_operator_assign(NiPointer_BSInstanceGroup* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
+// Only the counted base of the class matters here.
+class BSInstanceGroup : public NiRefObject {};
 }   // namespace ns_NiPointer_BSInstanceGroup_operator_assign
+template NiPointer<ns_NiPointer_BSInstanceGroup_operator_assign::BSInstanceGroup>&
+    NiPointer<ns_NiPointer_BSInstanceGroup_operator_assign::BSInstanceGroup>::operator=(
+        ns_NiPointer_BSInstanceGroup_operator_assign::BSInstanceGroup*);
+
 
 // @f4 0x1427d8670  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSShader_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-
-struct NiPointer_BSShader {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSShader* NiPointer_BSShader_operator_assign(NiPointer_BSShader* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
+// Only the counted base of the class matters here.
+class BSShader : public NiRefObject {};
 }   // namespace ns_NiPointer_BSShader_operator_assign
+template NiPointer<ns_NiPointer_BSShader_operator_assign::BSShader>&
+    NiPointer<ns_NiPointer_BSShader_operator_assign::BSShader>::operator=(
+        ns_NiPointer_BSShader_operator_assign::BSShader*);
+
 
 // @f4 0x1427d8720  bsshader/BSShaderManager.cpp:1233
 namespace ns_DoAddToInstanceMap_operator_call {

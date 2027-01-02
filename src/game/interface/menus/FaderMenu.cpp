@@ -4,6 +4,9 @@
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTEVENTSOURCE_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -26,6 +29,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "BSTEventSource.inl"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x14126d4e0  game/interface/menus/FaderMenu.cpp:83
 namespace ns_FaderMenu_dtor {
@@ -672,61 +677,24 @@ BSTValueEventSource_FaderMenuDisplayState::~BSTValueEventSource_FaderMenuDisplay
 // @f4 0x14126e480  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_FaderMenu {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct IFadeDoneCallback {
+struct IFadeDoneCallback : public BSIntrusiveRefCounted {
     virtual ~IFadeDoneCallback();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_IFadeDoneCallback {
-    IFadeDoneCallback* pPtr;
-
-    BSTSmartPointer_IFadeDoneCallback* BSTSmartPointer_operator_assign_FaderMenu(const BSTSmartPointer_IFadeDoneCallback& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_IFadeDoneCallback* BSTSmartPointer_IFadeDoneCallback::BSTSmartPointer_operator_assign_FaderMenu(const BSTSmartPointer_IFadeDoneCallback& aRhs)
-{
-    IFadeDoneCallback* newObject = aRhs.pPtr;
-    IFadeDoneCallback* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_FaderMenu
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_FaderMenu::IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_FaderMenu::IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_FaderMenu::IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x14126e4c0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_FaderMenu_2 {
-struct IFadeDoneCallback
+struct IFadeDoneCallback : public BSIntrusiveRefCounted
 {
 	virtual ~IFadeDoneCallback();
-	long uiRefCount;
 };
-
-IFadeDoneCallback** BSTSmartPointer_operator_assign_FaderMenu_2(IFadeDoneCallback** apThis, IFadeDoneCallback* apRhs)
-{
-	IFadeDoneCallback* ptmp = *apThis;
-	if (apRhs != ptmp)
-	{
-		if (apRhs)
-			_InterlockedIncrement(&apRhs->uiRefCount);
-		*apThis = apRhs;
-		if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
-			delete ptmp;
-	}
-	return apThis;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_FaderMenu_2
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_FaderMenu_2::IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_FaderMenu_2::IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_FaderMenu_2::IFadeDoneCallback*);
 
 // @f4 0x14126e568
 namespace ns_FaderMenu_vector_deleting_dtor {

@@ -8,6 +8,8 @@
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141c33500  gamebryo/corelibs/nianimation/NiBoolData.cpp:103
 namespace ns_NiBoolData_LoadBinary {
@@ -429,21 +431,14 @@ NiBoolData::NiBoolData() throw()
 }
 
 // @f4 0x141c33b70  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiBoolData_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_NiBoolData_operator_assign {
+// Only the counted base of the class matters here.
+class NiBoolData : public NiRefObject {};
+}   // namespace ns_NiPointer_NiBoolData_operator_assign
+template NiPointer<ns_NiPointer_NiBoolData_operator_assign::NiBoolData>&
+    NiPointer<ns_NiPointer_NiBoolData_operator_assign::NiBoolData>::operator=(
+        const NiPointer<ns_NiPointer_NiBoolData_operator_assign::NiBoolData>&);
+
 
 // @f4 0x141c33bc0
 extern int MemoryManager_Instance_uiinitFence;

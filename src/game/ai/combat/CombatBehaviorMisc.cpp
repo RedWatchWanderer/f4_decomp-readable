@@ -10331,21 +10331,14 @@ void CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyReturnToCombatArea(
 }   // namespace ns_CombatPathingRequestGeneric_dtor_CombatPathingGoalPolicyReturnToCombatArea
 
 // @f4 0x141176330  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatArea_operator_assign_CombatBehaviorMisc(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_CombatArea_operator_assign {
+// Only the counted base of the class matters here.
+class CombatArea : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatArea_operator_assign
+template NiPointer<ns_NiPointer_CombatArea_operator_assign::CombatArea>&
+    NiPointer<ns_NiPointer_CombatArea_operator_assign::CombatArea>::operator=(
+        const NiPointer<ns_NiPointer_CombatArea_operator_assign::CombatArea>&);
+
 
 // @f4 0x1411763a0
 namespace ns_CombatPathingGoalPolicyReturnToCombatArea_operator_assign {

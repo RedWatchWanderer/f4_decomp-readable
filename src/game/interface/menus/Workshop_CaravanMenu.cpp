@@ -1,4 +1,7 @@
 // Functions of game/interface/menus/Workshop_CaravanMenu in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -36,6 +39,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140c00a10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Workshop_CaravanMenu_lambda_3917b636_operator_call {
@@ -1729,26 +1734,14 @@ extern "C" void nsWS_Caravan_MessageData_dtor(MessageData* self)
 }   // namespace ns_nsWS_Caravan_MessageData_dtor
 
 // @f4 0x140c03c00  bssystem/BSTSmartPointer.h:175
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* object;
-
-    RefPtr* BSTSmartPointer_operator_assign_Workshop_CaravanMenu(RefObject* other);
+struct IVirtualMachine : public BSIntrusiveRefCounted
+{
+    virtual ~IVirtualMachine();
 };
 
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_Workshop_CaravanMenu(RefObject* other)
-{
-    RefObject* ptmp = object;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+template const BSTSmartPointer<IVirtualMachine, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<IVirtualMachine, BSTSmartPointerIntrusiveRefCount>::operator=(IVirtualMachine*);
+
 
 // @f4 0x140c03cd0
 namespace ns_Workshop_CaravanMenu_FXWorkshopCaravanMenu_scalar_deleting_dtor {

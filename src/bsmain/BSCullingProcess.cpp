@@ -3134,58 +3134,24 @@ extern "C" void CullingJob_SubGroupScrapHeap_dtor(void* self)
 }   // namespace ns_CullingJob_SubGroupScrapHeap_dtor
 
 // @f4 0x141cd0250  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiAccumulator_operator_assign_BSCullingProcess(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_NiAccumulator_operator_assign {
+// Only the counted base of the class matters here.
+class NiAccumulator : public NiRefObject {};
+}   // namespace ns_NiPointer_NiAccumulator_operator_assign
+template NiPointer<ns_NiPointer_NiAccumulator_operator_assign::NiAccumulator>&
+    NiPointer<ns_NiPointer_NiAccumulator_operator_assign::NiAccumulator>::operator=(
+        const NiPointer<ns_NiPointer_NiAccumulator_operator_assign::NiAccumulator>&);
+
 
 // @f4 0x141cd0290  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiAccumulator_operator_assign_BSCullingProcess_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-
-struct NiPointer_NiAccumulator {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiAccumulator* NiPointer_NiAccumulator_operator_assign_BSCullingProcess_2(NiPointer_NiAccumulator* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
+// Only the counted base of the class matters here.
+class NiAccumulator : public NiRefObject {};
 }   // namespace ns_NiPointer_NiAccumulator_operator_assign_BSCullingProcess_2
+template NiPointer<ns_NiPointer_NiAccumulator_operator_assign_BSCullingProcess_2::NiAccumulator>&
+    NiPointer<ns_NiPointer_NiAccumulator_operator_assign_BSCullingProcess_2::NiAccumulator>::operator=(
+        ns_NiPointer_NiAccumulator_operator_assign_BSCullingProcess_2::NiAccumulator*);
+
 
 // @f4 0x141cd0500
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_bool {

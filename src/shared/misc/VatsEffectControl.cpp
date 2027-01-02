@@ -3819,21 +3819,8 @@ void BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_dtor(RefC
 }   // namespace ns_BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_dtor
 
 // @f4 0x1401ec530  gamebryo/corelibs/nimain/nismartpointer.h:119
-namespace ns_NiPointer_BSGeometrySegmentData_dtor {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
+template NiPointer<BSGeometrySegmentData>::~NiPointer();
 
-void NiPointer_BSGeometrySegmentData_dtor(NiRefObject** apObject)
-{
-	NiRefObject* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-		pObject->DeleteThis();
-}
-}   // namespace ns_NiPointer_BSGeometrySegmentData_dtor
 
 // @f4 0x1401ec550
 namespace ns_BSGeometrySegmentFlagData_dtor {
@@ -3874,21 +3861,9 @@ uint64_t VatsEffectTarget_GeometrySegmentState_dtor(uint64_t self)
 }   // namespace ns_VatsEffectTarget_GeometrySegmentState_dtor
 
 // @f4 0x1401ec5c0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSGeometrySegmentData_operator_assign_VatsEffectControl(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BSGeometrySegmentData>&
+    NiPointer<BSGeometrySegmentData>::operator=(const NiPointer<BSGeometrySegmentData>&);
+
 
 // @f4 0x1401ec790
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_32 {

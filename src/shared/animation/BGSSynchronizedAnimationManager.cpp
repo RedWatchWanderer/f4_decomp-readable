@@ -1,6 +1,9 @@
 // Functions of shared/animation/BGSSynchronizedAnimationManager in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiTransform.h"
 #include "BSReadWriteLock.h"
@@ -73,6 +76,7 @@
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
 #include "Actor.h"
+#include "BSTSmartPointer.h"
 
 class hkbCharacter;
 template <class L, class R> struct ArrayEqualFunctor;
@@ -5240,26 +5244,15 @@ void SyncData_dtor(SyncData* record)
 }   // namespace ns_SyncData_dtor
 
 // @f4 0x140817b60  bssystem/BSTSmartPointer.h:175
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* pPtr;
-
-    RefPtr* BSTSmartPointer_operator_assign_BGSSynchronizedAnimationInstance(RefObject* other);
+struct BGSSynchronizedAnimationInstance : public BSIntrusiveRefCounted
+{
+    virtual ~BGSSynchronizedAnimationInstance();
 };
 
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_BGSSynchronizedAnimationInstance(RefObject* other)
-{
-    RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+template const BSTSmartPointer<BGSSynchronizedAnimationInstance, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<BGSSynchronizedAnimationInstance, BSTSmartPointerIntrusiveRefCount>::operator=(
+        BGSSynchronizedAnimationInstance*);
+
 
 // @f4 0x140817bd0
 namespace ns_BGSSynchronizedAnimationManager_SceneEventData_operator_assign {

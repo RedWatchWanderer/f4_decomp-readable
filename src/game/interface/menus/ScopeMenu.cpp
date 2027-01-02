@@ -1,4 +1,7 @@
 // Functions of game/interface/menus/ScopeMenu in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -36,6 +39,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140bb6d50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ScopeMenu_lambda_3917b636_operator_call {
@@ -936,27 +941,14 @@ void ScopeMenuUtil_FadeCallback_dtor(char* self)
 
 // @f4 0x140bb7f10  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_ScopeMenuUtil {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_ScopeMenuUtil_FadeCallback {
-    RefObject* pPtr;
-
-    BSTSmartPointer_ScopeMenuUtil_FadeCallback* BSTSmartPointer_operator_assign_ScopeMenuUtil(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_ScopeMenuUtil_FadeCallback* BSTSmartPointer_ScopeMenuUtil_FadeCallback::BSTSmartPointer_operator_assign_ScopeMenuUtil(RefObject* apRhs)
+struct FadeCallback : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~FadeCallback();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_ScopeMenuUtil
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_ScopeMenuUtil::FadeCallback, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_ScopeMenuUtil::FadeCallback, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_ScopeMenuUtil::FadeCallback*);
 
 // @f4 0x140bb7f50  Scaleform/src/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_ScopeMenu_operator_assign {

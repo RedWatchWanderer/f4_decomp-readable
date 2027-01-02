@@ -1640,77 +1640,17 @@ BSTSmartPointer_TESCameraState* BSTSmartPointer_operator_assign_LocalMap(BSTSmar
 
 // @f4 0x1401df870  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSShaderAccumulator_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-
-struct NiPointer_BSShaderAccumulator {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSShaderAccumulator* NiPointer_BSShaderAccumulator_operator_assign(NiPointer_BSShaderAccumulator* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
+// Only the counted base of the class matters here.
+class BSShaderAccumulator : public NiRefObject {};
 }   // namespace ns_NiPointer_BSShaderAccumulator_operator_assign
+template NiPointer<ns_NiPointer_BSShaderAccumulator_operator_assign::BSShaderAccumulator>&
+    NiPointer<ns_NiPointer_BSShaderAccumulator_operator_assign::BSShaderAccumulator>::operator=(
+        ns_NiPointer_BSShaderAccumulator_operator_assign::BSShaderAccumulator*);
+
 
 // @f4 0x1401df8b0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_NiCamera_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiCamera>& NiPointer<NiCamera>::operator=(NiCamera*);
 
-struct NiPointer_NiCamera {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiCamera* NiPointer_NiCamera_operator_assign(NiPointer_NiCamera* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_NiCamera_operator_assign
 
 // @f4 0x1401df900  gamebryo/corelibs/nimain/nismartpointer.h:125
 namespace ns_NiPointer_BSShaderAccumulator_operator_cast_BSShaderAccumulator {

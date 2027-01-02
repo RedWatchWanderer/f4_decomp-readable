@@ -1,4 +1,7 @@
 // Functions of game/script/BGSGameScriptDelayFunctor in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
@@ -7,6 +10,7 @@
 #include "shared/RefObject.h"
 #include "shared/BSStorage.h"
 #include "BSIntrusiveRefCounted.h"
+#include "BSTSmartPointer.h"
 
 // @f4 0x1412d45e0  game/script/BGSGameScriptDelayFunctor.cpp:34
 namespace ns_GameScript_DelayFunctor_dtor {
@@ -307,26 +311,14 @@ void GameScript_DelayFunctorFactory_UnregisterFactory(int aeType)
 }
 
 // @f4 0x1412d49d0  bssystem/BSTSmartPointer.h:175
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* pPtr;
-
-    RefPtr* BSTSmartPointer_operator_assign_BGSGameScriptDelayFunctor(RefObject* other);
+struct DelayFunctor : public BSIntrusiveRefCounted
+{
+    virtual ~DelayFunctor();
 };
 
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_BGSGameScriptDelayFunctor(RefObject* other)
-{
-    RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+template const BSTSmartPointer<DelayFunctor, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<DelayFunctor, BSTSmartPointerIntrusiveRefCount>::operator=(DelayFunctor*);
+
 
 // @f4 0x1412d4a40
 namespace ns_GameScript_DelayFunctor_scalar_deleting_dtor {

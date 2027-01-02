@@ -962,38 +962,18 @@ void DetectionManager_dtor(DetectionManager* apThis)
 }   // namespace ns_DetectionManager_dtor
 
 // @f4 0x140f612e0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_ActorKnowledge_operator_assign_DetectionManager(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<ActorKnowledge>& NiPointer<ActorKnowledge>::operator=(const NiPointer<ActorKnowledge>&);
+
 
 // @f4 0x140f61320  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_DetectionState_operator_assign_DetectionManager(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_DetectionState_operator_assign {
+// Only the counted base of the class matters here.
+class DetectionState : public NiRefObject {};
+}   // namespace ns_NiPointer_DetectionState_operator_assign
+template NiPointer<ns_NiPointer_DetectionState_operator_assign::DetectionState>&
+    NiPointer<ns_NiPointer_DetectionState_operator_assign::DetectionState>::operator=(
+        const NiPointer<ns_NiPointer_DetectionState_operator_assign::DetectionState>&);
+
 
 // @f4 0x140f613b0
 namespace ns_NiPointer_DetectionState_scalar_deleting_dtor {

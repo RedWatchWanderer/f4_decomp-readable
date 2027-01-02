@@ -3211,21 +3211,14 @@ void CombatMovementRequestFollowActor_dtor(CombatMovementRequestFollowActor* hol
 }   // namespace ns_CombatMovementRequestFollowActor_dtor
 
 // @f4 0x140884e80  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatMovementRequest_operator_assign_CombatBehaviorMovementRequest(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_CombatMovementRequest_operator_assign {
+// Only the counted base of the class matters here.
+class CombatMovementRequest : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatMovementRequest_operator_assign
+template NiPointer<ns_NiPointer_CombatMovementRequest_operator_assign::CombatMovementRequest>&
+    NiPointer<ns_NiPointer_CombatMovementRequest_operator_assign::CombatMovementRequest>::operator=(
+        const NiPointer<ns_NiPointer_CombatMovementRequest_operator_assign::CombatMovementRequest>&);
+
 
 // @f4 0x140884ef0
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMovementRequestFollowActor {

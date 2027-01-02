@@ -6,6 +6,9 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTEVENTSOURCE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
@@ -27,6 +30,7 @@
 #include "types/BSResource_LooseFileLocation.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSmartPointer.h"
 
 // @f4 0x141b88680  bsresource/BSResourceCacheDrive.cpp:37
 namespace ns_BSResource_ICacheDriveOp_dtor {
@@ -3121,27 +3125,14 @@ BSTSmartPointer_BSResource_CacheDrive_Impl* BSTSmartPointer_BSResource_CacheDriv
 
 // @f4 0x141b8baa0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_CacheDrive_Op {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_BSResource_CacheDrive_Op {
-    RefObject* pPtr;
-
-    BSTSmartPointer_BSResource_CacheDrive_Op* BSTSmartPointer_operator_assign_CacheDrive_Op(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_BSResource_CacheDrive_Op* BSTSmartPointer_BSResource_CacheDrive_Op::BSTSmartPointer_operator_assign_CacheDrive_Op(RefObject* apRhs)
+struct Op : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~Op();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_CacheDrive_Op
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_CacheDrive_Op::Op, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_CacheDrive_Op::Op, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_CacheDrive_Op::Op*);
 
 // @f4 0x141b8bba0  bsresource/BSResourceCacheDrive.cpp:1465
 namespace ns_BSResource_CleanFilesFunctor_operator_call {

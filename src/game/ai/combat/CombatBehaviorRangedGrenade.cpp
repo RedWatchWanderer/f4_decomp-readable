@@ -3901,37 +3901,13 @@ void CombatBlackboardManager::CombatBlackboardManager_dtor()
 
 // @f4 0x14088bab0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatProjectileAimController_operator_assign {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* m_pObject;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_CombatProjectileAimController_operator_assign(NiPointer* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return self;
-}
+// Only the counted base of the class matters here.
+class CombatProjectileAimController : public NiRefObject {};
 }   // namespace ns_NiPointer_CombatProjectileAimController_operator_assign
+template NiPointer<ns_NiPointer_CombatProjectileAimController_operator_assign::CombatProjectileAimController>&
+    NiPointer<ns_NiPointer_CombatProjectileAimController_operator_assign::CombatProjectileAimController>::operator=(
+        ns_NiPointer_CombatProjectileAimController_operator_assign::CombatProjectileAimController*);
+
 
 // @f4 0x14088bbd0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatBlackboardFlag {

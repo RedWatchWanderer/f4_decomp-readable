@@ -1,5 +1,8 @@
 // Functions of game/interface/hud/HUDQuickContainerDataModel in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "BaseFormComponent.h"
@@ -72,6 +75,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
 
 template <class T> struct ArrayQuickSortFunctor;
 
@@ -11632,38 +11636,13 @@ extern "C" Obj* BSTOptional_ViewCasterUpdateData_operator_assign(Obj* self, Obj*
 // @f4 0x140a9dc90  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_HUDQuickContainerDataModel {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct IMultiActivateUser {
+struct IMultiActivateUser : public BSIntrusiveRefCounted {
     virtual ~IMultiActivateUser();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_IMultiActivateUser {
-    IMultiActivateUser* pPtr;
-
-    BSTSmartPointer_IMultiActivateUser* BSTSmartPointer_operator_assign_HUDQuickContainerDataModel(const BSTSmartPointer_IMultiActivateUser& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_IMultiActivateUser* BSTSmartPointer_IMultiActivateUser::BSTSmartPointer_operator_assign_HUDQuickContainerDataModel(const BSTSmartPointer_IMultiActivateUser& aRhs)
-{
-    IMultiActivateUser* newObject = aRhs.pPtr;
-    IMultiActivateUser* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_HUDQuickContainerDataModel
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_HUDQuickContainerDataModel::IMultiActivateUser, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_HUDQuickContainerDataModel::IMultiActivateUser, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_HUDQuickContainerDataModel::IMultiActivateUser, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x140a9dcd0
 namespace ns_MultiActivateManager_ButtonInfo_operator_assign {

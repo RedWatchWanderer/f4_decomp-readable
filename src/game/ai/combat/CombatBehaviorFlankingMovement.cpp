@@ -14022,56 +14022,24 @@ void CombatPathingSearchPolicyFlank::CombatPathingSearchPolicyFlank_dtor()
 }   // namespace ns_CombatPathingSearchPolicyFlank_dtor
 
 // @f4 0x141125cf0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatFlankingSearchData_operator_assign_CombatBehaviorFlankingMovement(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_CombatFlankingSearchData_operator_assign {
+// Only the counted base of the class matters here.
+class CombatFlankingSearchData : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatFlankingSearchData_operator_assign
+template NiPointer<ns_NiPointer_CombatFlankingSearchData_operator_assign::CombatFlankingSearchData>&
+    NiPointer<ns_NiPointer_CombatFlankingSearchData_operator_assign::CombatFlankingSearchData>::operator=(
+        const NiPointer<ns_NiPointer_CombatFlankingSearchData_operator_assign::CombatFlankingSearchData>&);
+
 
 // @f4 0x141125d30  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct CombatFlankingSearchData {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+namespace ns_NiPointer_CombatFlankingSearchData_operator_assign_2 {
+// Only the counted base of the class matters here.
+class CombatFlankingSearchData : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatFlankingSearchData_operator_assign_2
+template NiPointer<ns_NiPointer_CombatFlankingSearchData_operator_assign_2::CombatFlankingSearchData>&
+    NiPointer<ns_NiPointer_CombatFlankingSearchData_operator_assign_2::CombatFlankingSearchData>::operator=(
+        ns_NiPointer_CombatFlankingSearchData_operator_assign_2::CombatFlankingSearchData*);
 
-struct RefCell42a {
-    CombatFlankingSearchData* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatFlankingSearchData_operator_assign_CombatBehaviorFlankingMovement_2(RefCell42a* self, CombatFlankingSearchData* apObject)
-{
-    CombatFlankingSearchData* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141125d70
 namespace ns_CombatPathingGoalPolicyDistract_operator_assign {

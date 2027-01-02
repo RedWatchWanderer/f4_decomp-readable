@@ -29,6 +29,7 @@
 #include "hkcdRay.h"
 #include "types/hknpRayCastQuery.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140834e20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AttractionObjectLOS_lambda_3917b636_operator_call {
@@ -852,55 +853,24 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_AttractionObjectLOSUtils() th
 }   // namespace ns_BSTScatterTableBase_dtor_AttractionObjectLOSUtils
 
 // @f4 0x1408367d0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign {
+// Only the counted base of the class matters here.
+namespace AttractionObjectLOSUtils { class CacheEntry : public NiRefObject {}; }
+}   // namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign
+template NiPointer<ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign::AttractionObjectLOSUtils::CacheEntry>&
+    NiPointer<ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign::AttractionObjectLOSUtils::CacheEntry>::operator=(
+        const NiPointer<ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign::AttractionObjectLOSUtils::CacheEntry>&);
+
 
 // @f4 0x140836810  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* m_pObject;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2(NiPointer* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return self;
-}
+// Only the counted base of the class matters here.
+namespace AttractionObjectLOSUtils { class CacheEntry : public NiRefObject {}; }
 }   // namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2
+template NiPointer<ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2::AttractionObjectLOSUtils::CacheEntry>&
+    NiPointer<ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2::AttractionObjectLOSUtils::CacheEntry>::operator=(
+        ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2::AttractionObjectLOSUtils::CacheEntry*);
+
 
 // @f4 0x1408368a0
 

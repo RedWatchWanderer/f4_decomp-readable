@@ -9583,7 +9583,7 @@
 },
 {
 "address":"0x140c03c00",
-"symbol":"?BSTSmartPointer_operator_assign_Workshop_CaravanMenu@RefPtr@@QEAAPEAU1@PEAURefObject@@@Z",
+"symbol":"??4?$BSTSmartPointer@UIVirtualMachine@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@PEAUIVirtualMachine@@@Z",
 "size":59
 },
 {
@@ -75217,7 +75217,7 @@
 },
 {
 "address":"0x140c71440",
-"symbol":"?ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor@ActiveEffectList@ns_ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor@@QEAAXAEAVSpellEffectGatherFunctor@StartSpellHelpers@@@Z",
+"symbol":"?ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor@TESObjectREFR@ns_ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor@@QEAAXAEAVSpellEffectGatherFunctor@StartSpellHelpers@@@Z",
 "size":26
 },
 {
@@ -75467,7 +75467,7 @@
 },
 {
 "address":"0x140c72490",
-"symbol":"?BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget@BSTSmartPointer_ActiveEffect@ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget@@QEAAPEAU12@AEBU12@@Z",
+"symbol":"??4?$BSTSmartPointer@UActiveEffect@ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z",
 "size":62
 },
 {
@@ -75946,7 +75946,7 @@
 "?BSTArray_ForEach_MagicTarget@ns_MagicTarget_ForEachActiveEffect_MagicTarget_DispelFromBoundObject@@YAXPEAUActiveEffectList@1@PEAUArg@1@@Z":"0x140c6fa00",
 "?BSTArray_ForEach_ResetElapsedTimeMatchingEffects@ns_ActiveEffectList_ForEach_ResetElapsedTimeMatchingEffects@@YAXPEAVTESObjectREFR@1@@Z":"0x140c6fb70",
 "?BSTArray_ForEach_ResetElapsedTimeMatchingEffects@ns_MagicTarget_ForEachActiveEffect_ResetElapsedTimeMatchingEffects@@YAXPEAUActiveEffectList@1@PEAUArg@1@@Z":"0x140c6fb70",
-"?BSTArray_ForEach_SpellEffectGatherFunctor@ns_ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor@@YAXPEAUBSTArray@1@AEAVSpellEffectGatherFunctor@StartSpellHelpers@@@Z":"0x140c713c0",
+"?BSTArray_ForEach_SpellEffectGatherFunctor@ns_ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor@@YAXPEAVTESObjectREFR@1@AEAVSpellEffectGatherFunctor@StartSpellHelpers@@@Z":"0x140c713c0",
 "?BSTArray_ForEach_SpellEffectGatherFunctor@ns_MagicTarget_ForEachActiveEffect_SpellEffectGatherFunctor@@YAXPEAUActiveEffectList@1@PEAUSpellEffectGatherFunctor@StartSpellHelpers@1@@Z":"0x140c713c0",
 "?BSTArray_ForEach_lambda_0269be6f@ns_ActiveEffectList_ForEach_lambda_0269be6f@@YAXPEAVTESObjectREFR@1@@Z":"0x140c6fc00",
 "?BSTArray_ForEach_lambda_0269be6f@ns_MagicTarget_ForEachActiveEffect_lambda_0269be6f@@YAXPEAUActiveEffectList@1@PEAUArg@1@@Z":"0x140c6fc00",
@@ -100333,7 +100333,7 @@
 },
 {
 "address":"0x140d0e660",
-"symbol":"?BSTSmartPointer_operator_assign_Task@RefPtr@@QEAAPEAU1@PEAURefObject@@@Z",
+"symbol":"??4?$BSTSmartPointer@UTask@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@PEAUTask@@@Z",
 "size":59
 },
 {
@@ -112239,7 +112239,7 @@
 },
 {
 "address":"0x140d28ab0",
-"symbol":"?TempEffectProcessPolicy_TempEffectQueuePolicy_ctor@TempEffectProcessPolicy@@QEAAPEAU1@XZ",
+"symbol":"?TempEffectProcessPolicy_TempEffectQueuePolicy_ctor@CombatInventoryItem@@QEAAPEAU1@XZ",
 "size":33
 },
 {
@@ -112444,7 +112444,7 @@
 },
 {
 "address":"0x140d2af90",
-"symbol":"?NiPointer_BSCloneReserver_operator_assign_DeferredDeleter@ns_NiPointer_BSCloneReserver_operator_assign_DeferredDeleter@@YAPEAPEAVOwnedRef@@PEAPEAV2@PEBQEAV2@@Z",
+"symbol":"??4?$NiPointer@VBSCloneReserver@@@@QEAAAEAV0@AEBV0@@Z",
 "size":58
 },
 {
@@ -114121,7 +114121,7 @@
 "?MuzzleFlash_dtor@ns_MuzzleFlash_scalar_deleting_dtor@@YAXPEAXH@Z":"0x140fc7180",
 "?MuzzleFlash_dtor@ns_PointerCleanupPolicy_MuzzleFlashQueuePolicy_CleanupItem@@YAXPEAD@Z":"0x140fc7180",
 "?ProcessQueuePolicyBase_ReferenceQueuePolicy_ctor@ns_ReferenceHandleProcessPolicy_ReferenceQueuePolicy_ctor@@YAXPEAUConstructedObject@@@Z":"0x140d28240",
-"?ProcessQueuePolicyBase_TempEffectQueuePolicy_ctor@@YAXPEAUTempEffectProcessPolicy@@@Z":"0x140d282b0",
+"?ProcessQueuePolicyBase_TempEffectQueuePolicy_ctor@@YAXPEAUCombatInventoryItem@@@Z":"0x140d282b0",
 "?ProcessQueuePolicyBase_TempEffectQueuePolicy_ctor@ns_TempEffectProcessPolicy_TempEffectQueuePolicy_ctor@@YAXPEAUCombatInventoryItem@1@@Z":"0x140d282b0",
 "?ProcessQueuePolicyBase_TempEffectQueuePolicy_vftable@ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_dtor@@3EA":"0x142d3b748",
 "?ProcessQueuePolicyBase_TempEffectQueuePolicy_vftable@ns_TempEffectProcessPolicy_TempEffectQueuePolicy_dtor@@3EA":"0x142d3b748",
@@ -127618,12 +127618,12 @@
 },
 {
 "address":"0x140d489f0",
-"symbol":"?NiPointer_BSParticleSystemManager_operator_assign@ns_NiPointer_BSParticleSystemManager_operator_assign@@YAPEAUNiPointer_BSParticleSystemManager@1@PEAU21@PEAUNiRefObject@1@@Z",
+"symbol":"??4?$NiPointer@VBSParticleSystemManager@@@@QEAAAEAV0@PEAVBSParticleSystemManager@@@Z",
 "size":55
 },
 {
 "address":"0x140d48a30",
-"symbol":"?NiPointer_SceneGraph_operator_assign@ns_NiPointer_SceneGraph_operator_assign@@YAPEAUNiPointer_SceneGraph@1@PEAU21@PEAUNiRefObject@1@@Z",
+"symbol":"??4?$NiPointer@VSceneGraph@@@@QEAAAEAV0@PEAVSceneGraph@@@Z",
 "size":55
 },
 {
@@ -140830,7 +140830,7 @@
 },
 {
 "address":"0x140d64fa0",
-"symbol":"?NiPointer_BSTextureSet_operator_assign_TaskQueueInterface@@YAPEAURefCell42a@@PEAU1@PEAUBSTextureSet@@@Z",
+"symbol":"??4?$NiPointer@VBSTextureSet@@@@QEAAAEAV0@PEAVBSTextureSet@@@Z",
 "size":55
 },
 {
@@ -169476,7 +169476,7 @@
 },
 {
 "address":"0x1412d49d0",
-"symbol":"?BSTSmartPointer_operator_assign_BGSGameScriptDelayFunctor@RefPtr@@QEAAPEAU1@PEAURefObject@@@Z",
+"symbol":"??4?$BSTSmartPointer@UDelayFunctor@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@PEAUDelayFunctor@@@Z",
 "size":59
 },
 {
@@ -176293,7 +176293,7 @@
 },
 {
 "address":"0x141324010",
-"symbol":"?BSTSmartPointer_operator_assign_BGSGameScriptObjectBindPolicy@SmartPointer@@QEAAPEAU1@AEBU1@@Z",
+"symbol":"??4?$BSTSmartPointer@URefCounted@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z",
 "size":62
 },
 {
@@ -191270,7 +191270,7 @@
 },
 {
 "address":"0x14137f1c0",
-"symbol":"?BSTSmartPointer_operator_assign_BGSGameVM@BSTSmartPointer_GameScript_DelayFunctor@ns_BSTSmartPointer_operator_assign_BGSGameVM@@QEAAPEAU12@AEBU12@@Z",
+"symbol":"??4?$BSTSmartPointer@UDelayFunctor@ns_BSTSmartPointer_operator_assign_BGSGameVM@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z",
 "size":62
 },
 {

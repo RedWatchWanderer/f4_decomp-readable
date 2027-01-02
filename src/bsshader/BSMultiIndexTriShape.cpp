@@ -7,6 +7,8 @@
 #include "NiRefObject.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "MemoryManager.h"
+#include "NiPointer.h"
+#include "types/BSShaderProperty.h"
 
 // @f4 0x1428bde10  bsshader/BSMultiIndexTriShape.cpp:40
 namespace ns_BSMultiIndexTriShape_CopyMembers {
@@ -465,33 +467,8 @@ bool BSMultiIndexTriShape_lambda_201c0a4f_helper_func_cdecl(void* aHandle)
 }   // namespace ns_BSMultiIndexTriShape_lambda_201c0a4f_helper_func_cdecl
 
 // @f4 0x1428be470  gamebryo/corelibs/nimain/nismartpointer.h:155
-struct RefCounted
-{
-    virtual ~RefCounted();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
+template NiPointer<BSShaderProperty>& NiPointer<BSShaderProperty>::operator=(BSShaderProperty*);
 
-struct ResourcePointer
-{
-    RefCounted* resource;
-
-    ResourcePointer& NiPointer_BSShaderProperty_operator_assign(RefCounted* apObject);
-};
-
-ResourcePointer& ResourcePointer::NiPointer_BSShaderProperty_operator_assign(RefCounted* apObject)
-{
-    RefCounted* ptmp = resource;
-    if (ptmp != apObject)
-    {
-        if (apObject)
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        resource = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0)
-            ptmp->DeleteThis();
-    }
-    return *this;
-}
 
 // @f4 0x1428be4b0
 namespace ns_BSMultiIndexTriShape_scalar_deleting_dtor {

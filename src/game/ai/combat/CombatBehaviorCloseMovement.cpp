@@ -5798,40 +5798,13 @@ void CombatApproachTargetPathController_dtor(CombatApproachTargetPathController*
 
 // @f4 0x1410ffa80  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatTrackTargetAimController_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-
-struct NiPointer_CombatTrackTargetAimController {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_CombatTrackTargetAimController* NiPointer_CombatTrackTargetAimController_operator_assign(NiPointer_CombatTrackTargetAimController* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
+// Only the counted base of the class matters here.
+class CombatTrackTargetAimController : public NiRefObject {};
 }   // namespace ns_NiPointer_CombatTrackTargetAimController_operator_assign
+template NiPointer<ns_NiPointer_CombatTrackTargetAimController_operator_assign::CombatTrackTargetAimController>&
+    NiPointer<ns_NiPointer_CombatTrackTargetAimController_operator_assign::CombatTrackTargetAimController>::operator=(
+        ns_NiPointer_CombatTrackTargetAimController_operator_assign::CombatTrackTargetAimController*);
+
 
 // @f4 0x1410ffb20
 namespace ns_CombatBehaviorTreeConditionalNode_scalar_deleting_dtor_CombatBehaviorContextCloseMovement {

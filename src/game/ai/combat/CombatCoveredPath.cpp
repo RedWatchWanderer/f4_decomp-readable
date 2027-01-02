@@ -7512,241 +7512,83 @@ void CombatMathUtilities_ShapeCollection_dtor(ShapeCollection* array)
 
 // @f4 0x1408b3c30  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatCoverLocation_operator_assign_CombatCoveredPath {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* m_pObject;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_CombatCoverLocation_operator_assign_CombatCoveredPath(NiPointer* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return self;
-}
+// Only the counted base of the class matters here.
+class CombatCoverLocation : public NiRefObject {};
 }   // namespace ns_NiPointer_CombatCoverLocation_operator_assign_CombatCoveredPath
+template NiPointer<ns_NiPointer_CombatCoverLocation_operator_assign_CombatCoveredPath::CombatCoverLocation>&
+    NiPointer<ns_NiPointer_CombatCoverLocation_operator_assign_CombatCoveredPath::CombatCoverLocation>::operator=(
+        ns_NiPointer_CombatCoverLocation_operator_assign_CombatCoveredPath::CombatCoverLocation*);
+
 
 // @f4 0x1408b3c70  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatCoverSearch_operator_assign_CombatCoveredPath(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_CombatCoverSearch_operator_assign {
+// Only the counted base of the class matters here.
+class CombatCoverSearch : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatCoverSearch_operator_assign
+template NiPointer<ns_NiPointer_CombatCoverSearch_operator_assign::CombatCoverSearch>&
+    NiPointer<ns_NiPointer_CombatCoverSearch_operator_assign::CombatCoverSearch>::operator=(
+        const NiPointer<ns_NiPointer_CombatCoverSearch_operator_assign::CombatCoverSearch>&);
+
 
 // @f4 0x1408b3cb0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatCoverSearch_operator_assign_CombatCoveredPath_2 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* m_pObject;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_CombatCoverSearch_operator_assign_CombatCoveredPath_2(NiPointer* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return self;
-}
+// Only the counted base of the class matters here.
+class CombatCoverSearch : public NiRefObject {};
 }   // namespace ns_NiPointer_CombatCoverSearch_operator_assign_CombatCoveredPath_2
+template NiPointer<ns_NiPointer_CombatCoverSearch_operator_assign_CombatCoveredPath_2::CombatCoverSearch>&
+    NiPointer<ns_NiPointer_CombatCoverSearch_operator_assign_CombatCoveredPath_2::CombatCoverSearch>::operator=(
+        ns_NiPointer_CombatCoverSearch_operator_assign_CombatCoveredPath_2::CombatCoverSearch*);
+
 
 // @f4 0x1408b3cf0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatCoverSearchDebugData_operator_assign {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* m_pObject;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_CombatCoverSearchDebugData_operator_assign(NiPointer* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return self;
-}
+// Only the counted base of the class matters here.
+class CombatCoverSearchDebugData : public NiRefObject {};
 }   // namespace ns_NiPointer_CombatCoverSearchDebugData_operator_assign
+template NiPointer<ns_NiPointer_CombatCoverSearchDebugData_operator_assign::CombatCoverSearchDebugData>&
+    NiPointer<ns_NiPointer_CombatCoverSearchDebugData_operator_assign::CombatCoverSearchDebugData>::operator=(
+        ns_NiPointer_CombatCoverSearchDebugData_operator_assign::CombatCoverSearchDebugData*);
+
 
 // @f4 0x1408b3d30  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatCoverSearchResult_operator_assign {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* m_pObject;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_CombatCoverSearchResult_operator_assign(NiPointer* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return self;
-}
+// Only the counted base of the class matters here.
+class CombatCoverSearchResult : public NiRefObject {};
 }   // namespace ns_NiPointer_CombatCoverSearchResult_operator_assign
+template NiPointer<ns_NiPointer_CombatCoverSearchResult_operator_assign::CombatCoverSearchResult>&
+    NiPointer<ns_NiPointer_CombatCoverSearchResult_operator_assign::CombatCoverSearchResult>::operator=(
+        ns_NiPointer_CombatCoverSearchResult_operator_assign::CombatCoverSearchResult*);
+
 
 // @f4 0x1408b3d70  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatPathingSearchArea_operator_assign {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* m_pObject;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_CombatPathingSearchArea_operator_assign(NiPointer* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return self;
-}
+// Only the counted base of the class matters here.
+class CombatPathingSearchArea : public NiRefObject {};
 }   // namespace ns_NiPointer_CombatPathingSearchArea_operator_assign
+template NiPointer<ns_NiPointer_CombatPathingSearchArea_operator_assign::CombatPathingSearchArea>&
+    NiPointer<ns_NiPointer_CombatPathingSearchArea_operator_assign::CombatPathingSearchArea>::operator=(
+        ns_NiPointer_CombatPathingSearchArea_operator_assign::CombatPathingSearchArea*);
+
 
 // @f4 0x1408b3db0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatSuppressiveFireBehavior_operator_assign_CombatCoveredPath(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_CombatSuppressiveFireBehavior_operator_assign {
+// Only the counted base of the class matters here.
+class CombatSuppressiveFireBehavior : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatSuppressiveFireBehavior_operator_assign
+template NiPointer<ns_NiPointer_CombatSuppressiveFireBehavior_operator_assign::CombatSuppressiveFireBehavior>&
+    NiPointer<ns_NiPointer_CombatSuppressiveFireBehavior_operator_assign::CombatSuppressiveFireBehavior>::operator=(
+        const NiPointer<ns_NiPointer_CombatSuppressiveFireBehavior_operator_assign::CombatSuppressiveFireBehavior>&);
+
 
 // @f4 0x1408b3df0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatSuppressiveFireBehavior_operator_assign_CombatCoveredPath_2 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* m_pObject;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_CombatSuppressiveFireBehavior_operator_assign_CombatCoveredPath_2(NiPointer* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return self;
-}
+// Only the counted base of the class matters here.
+class CombatSuppressiveFireBehavior : public NiRefObject {};
 }   // namespace ns_NiPointer_CombatSuppressiveFireBehavior_operator_assign_CombatCoveredPath_2
+template NiPointer<ns_NiPointer_CombatSuppressiveFireBehavior_operator_assign_CombatCoveredPath_2::CombatSuppressiveFireBehavior>&
+    NiPointer<ns_NiPointer_CombatSuppressiveFireBehavior_operator_assign_CombatCoveredPath_2::CombatSuppressiveFireBehavior>::operator=(
+        ns_NiPointer_CombatSuppressiveFireBehavior_operator_assign_CombatCoveredPath_2::CombatSuppressiveFireBehavior*);
+
 
 // @f4 0x1408b3fe0
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathRequestCovered {

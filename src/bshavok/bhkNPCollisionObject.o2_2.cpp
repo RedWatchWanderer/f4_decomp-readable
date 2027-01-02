@@ -15,6 +15,8 @@
 #include "types/bhkNPCollisionObjectBase.h"
 #include "enums/BSContainer.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
+#include "types/bhkPhysicsSystem.h"
 
 // @f4 0x141d82040  bshavok/bhkNPCollisionObject.cpp:1185
 namespace ns_bhkNPCollisionObject_lambda_d0384080_helper_func_cdecl {
@@ -810,39 +812,8 @@ void bhkNPCollisionProxyObject_dtor(bhkNPCollisionProxyObject* self) {
 }
 
 // @f4 0x141d82c20  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct bhkPhysicsSystem {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<bhkPhysicsSystem>& NiPointer<bhkPhysicsSystem>::operator=(bhkPhysicsSystem*);
 
-struct RefCell42a {
-    bhkPhysicsSystem* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_bhkPhysicsSystem_operator_assign_bhkNPCollisionObject(RefCell42a* self, bhkPhysicsSystem* apObject)
-{
-    bhkPhysicsSystem* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141d82d10
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObjectUnlinked {

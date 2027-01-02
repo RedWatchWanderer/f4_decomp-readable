@@ -6614,21 +6614,14 @@ void CombatPathingGoalPolicyFindAttackLocation::CombatPathingGoalPolicyFindAttac
 }   // namespace ns_CombatPathingGoalPolicyFindAttackLocation_dtor
 
 // @f4 0x14110ea70  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatAimController_operator_assign_CombatBehaviorFindAttackLocation(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_CombatAimController_operator_assign {
+// Only the counted base of the class matters here.
+class CombatAimController : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatAimController_operator_assign
+template NiPointer<ns_NiPointer_CombatAimController_operator_assign::CombatAimController>&
+    NiPointer<ns_NiPointer_CombatAimController_operator_assign::CombatAimController>::operator=(
+        const NiPointer<ns_NiPointer_CombatAimController_operator_assign::CombatAimController>&);
+
 
 // @f4 0x14110eaf0  bscore/bsthashmap.h:435
 namespace ns_BSTHashMapBase_CopyKV_operator_call_CombatNavmeshSearchNode {

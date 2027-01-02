@@ -3199,21 +3199,8 @@ void hkBitField_dtor(hkBitField* array) {
 }   // namespace ns_hkBitField_dtor
 
 // @f4 0x140f9f0c0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_bhkPhysicsSystem_operator_assign_BSRagdollContactListenerModifierInterfac(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<bhkPhysicsSystem>& NiPointer<bhkPhysicsSystem>::operator=(const NiPointer<bhkPhysicsSystem>&);
+
 
 // @f4 0x140f9f110  Havok/common/base/types/hkrefptr.inl:109
 void hkRefPtr_BSRagdollContactListenerModifier_operator_assign(SharedObject** slot, SharedObject* object)

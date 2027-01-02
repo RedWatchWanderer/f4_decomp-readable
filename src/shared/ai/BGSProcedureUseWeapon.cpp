@@ -2868,21 +2868,8 @@ void EquippedWeapon_dtor(layout::EquippedWeapon* self)
 }
 
 // @f4 0x140713580  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_EquippedItemData_operator_assign_BGSProcedureUseWeapon(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<EquippedItemData>& NiPointer<EquippedItemData>::operator=(const NiPointer<EquippedItemData>&);
+
 
 // @f4 0x1407135c0
 namespace ns_EquippedItem_operator_assign {

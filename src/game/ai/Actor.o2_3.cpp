@@ -3,6 +3,9 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include <intrin.h>
@@ -72,6 +75,9 @@
 #include "enums/BGSBodyPartDefs.h"
 #include "BSTObjectArena.h"
 #include "types/Crime.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
+#include "types/BSShaderTextureSet.h"
 
 template <class T> struct IBSTCreator;
 class BSPathingRequest;
@@ -6816,202 +6822,74 @@ void* bhkRagdollPenetrationUtil_operator_new(size_t blocksize)
 
 // @f4 0x140de4ef0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSResponse_Actor {
-class BSResponse
+class BSResponse : public BSIntrusiveRefCounted
 {
 public:
     virtual ~BSResponse();
-    uint32_t uiRefCount;              // 0x08
 };
-
-struct BSTSmartPointer
-{
-    BSTSmartPointer* BSTSmartPointer_operator_assign_BSResponse_Actor(BSTSmartPointer* other);
-
-    BSResponse* pPtr;
-};
-
-BSTSmartPointer* BSTSmartPointer::BSTSmartPointer_operator_assign_BSResponse_Actor(BSTSmartPointer* aRhs)
-{
-    BSResponse* newObj = aRhs->pPtr;
-    BSResponse* ptmp = pPtr;
-    if (newObj != ptmp)
-    {
-        if (newObj)
-            _InterlockedIncrement((long*)&newObj->uiRefCount);
-        pPtr = newObj;
-        if (ptmp && _InterlockedDecrement((long*)&ptmp->uiRefCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_BSResponse_Actor
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSResponse_Actor::BSResponse, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSResponse_Actor::BSResponse, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSResponse_Actor::BSResponse, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x140de4f30  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_IHandlerFunctor_Actor {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct IHandlerFunctor_Actor_BSFixedString {
+struct IHandlerFunctor_Actor_BSFixedString : public BSIntrusiveRefCounted {
     virtual ~IHandlerFunctor_Actor_BSFixedString();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_IHandlerFunctor_Actor_BSFixedString {
-    IHandlerFunctor_Actor_BSFixedString* pPtr;
-
-    BSTSmartPointer_IHandlerFunctor_Actor_BSFixedString* BSTSmartPointer_operator_assign_IHandlerFunctor_Actor(const BSTSmartPointer_IHandlerFunctor_Actor_BSFixedString& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_IHandlerFunctor_Actor_BSFixedString* BSTSmartPointer_IHandlerFunctor_Actor_BSFixedString::BSTSmartPointer_operator_assign_IHandlerFunctor_Actor(const BSTSmartPointer_IHandlerFunctor_Actor_BSFixedString& aRhs)
-{
-    IHandlerFunctor_Actor_BSFixedString* newObject = aRhs.pPtr;
-    IHandlerFunctor_Actor_BSFixedString* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_IHandlerFunctor_Actor
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_IHandlerFunctor_Actor::IHandlerFunctor_Actor_BSFixedString, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_IHandlerFunctor_Actor::IHandlerFunctor_Actor_BSFixedString, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_IHandlerFunctor_Actor::IHandlerFunctor_Actor_BSFixedString, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x140de4f70  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_IMovementParameters_Actor {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_IMovementParameters {
-    RefObject* pPtr;
-
-    BSTSmartPointer_IMovementParameters* BSTSmartPointer_operator_assign_IMovementParameters_Actor(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_IMovementParameters* BSTSmartPointer_IMovementParameters::BSTSmartPointer_operator_assign_IMovementParameters_Actor(RefObject* apRhs)
+struct IMovementParameters : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~IMovementParameters();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_IMovementParameters_Actor
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_IMovementParameters_Actor::IMovementParameters, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_IMovementParameters_Actor::IMovementParameters, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_IMovementParameters_Actor::IMovementParameters*);
 
 // @f4 0x140de4fb0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_MovementControllerNPC {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_MovementControllerNPC {
-    RefObject* pPtr;
-
-    BSTSmartPointer_MovementControllerNPC* BSTSmartPointer_operator_assign_MovementControllerNPC(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_MovementControllerNPC* BSTSmartPointer_MovementControllerNPC::BSTSmartPointer_operator_assign_MovementControllerNPC(RefObject* apRhs)
+struct MovementControllerNPC : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~MovementControllerNPC();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_MovementControllerNPC
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_MovementControllerNPC::MovementControllerNPC, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_MovementControllerNPC::MovementControllerNPC, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_MovementControllerNPC::MovementControllerNPC*);
 
 // @f4 0x140de4ff0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint_Actor {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_PathingRequestClosePoint {
-    RefObject* pPtr;
-
-    BSTSmartPointer_PathingRequestClosePoint* BSTSmartPointer_operator_assign_PathingRequestClosePoint_Actor(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_PathingRequestClosePoint* BSTSmartPointer_PathingRequestClosePoint::BSTSmartPointer_operator_assign_PathingRequestClosePoint_Actor(RefObject* apRhs)
+struct PathingRequestClosePoint : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~PathingRequestClosePoint();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint_Actor
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint_Actor::PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint_Actor::PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint_Actor::PathingRequestClosePoint*);
 
 // @f4 0x140de5030  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_Actor {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_bhkRagdollPenetrationUtil {
-    RefObject* pPtr;
-
-    BSTSmartPointer_bhkRagdollPenetrationUtil* BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_Actor(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_bhkRagdollPenetrationUtil* BSTSmartPointer_bhkRagdollPenetrationUtil::BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_Actor(RefObject* apRhs)
+struct bhkRagdollPenetrationUtil : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~bhkRagdollPenetrationUtil();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_Actor
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_Actor::bhkRagdollPenetrationUtil, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_Actor::bhkRagdollPenetrationUtil, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_bhkRagdollPenetrationUtil_Actor::bhkRagdollPenetrationUtil*);
 
 // @f4 0x140de5070  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct BSShaderTextureSet {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSShaderTextureSet>& NiPointer<BSShaderTextureSet>::operator=(BSShaderTextureSet*);
 
-struct RefCell42a {
-    BSShaderTextureSet* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSShaderTextureSet_operator_assign_Actor(RefCell42a* self, BSShaderTextureSet* apObject)
-{
-    BSShaderTextureSet* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140de5890  game/ai/movement/movementmessagemap.h:118
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_operator_call_CombatPathMovementMessage {

@@ -22,6 +22,8 @@
 #include "enums/BSCRC32.h"
 #include "types/NiFile.h"
 #include "MemoryManager.h"
+#include "types/BSNodeReferences.h"
+#include "types/BSReference.h"
 
 // @f4 0x141cdfb40  bsmain/BSStream.cpp:185
 namespace ns_BSStream_ObjectRefRec {
@@ -1462,78 +1464,12 @@ uint64_t BSTSmartPointer_NiBinaryStream_BSTSmartPointerAutoPtr_operator_assign(u
 }
 
 // @f4 0x141ce1410  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSNodeReferences_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSNodeReferences>& NiPointer<BSNodeReferences>::operator=(BSNodeReferences*);
 
-struct NiPointer_BSNodeReferences {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSNodeReferences* NiPointer_BSNodeReferences_operator_assign(NiPointer_BSNodeReferences* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSNodeReferences_operator_assign
 
 // @f4 0x141ce1450  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSReference_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSReference>& NiPointer<BSReference>::operator=(BSReference*);
 
-struct NiPointer_BSReference {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSReference* NiPointer_BSReference_operator_assign(NiPointer_BSReference* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSReference_operator_assign
 
 // @f4 0x141ce1500
 extern "C" {

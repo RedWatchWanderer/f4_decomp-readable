@@ -2016,78 +2016,12 @@ BSTSmartPointer* BSTSmartPointer_operator_assign_BSMultiStreamInstanceTriShape(B
 }   // namespace ns_BSTSmartPointer_operator_assign_BSMultiStreamInstanceTriShape
 
 // @f4 0x140195730  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSInstanceTriShape_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSInstanceTriShape>& NiPointer<BSInstanceTriShape>::operator=(BSInstanceTriShape*);
 
-struct NiPointer_BSInstanceTriShape {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSInstanceTriShape* NiPointer_BSInstanceTriShape_operator_assign(NiPointer_BSInstanceTriShape* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSInstanceTriShape_operator_assign
 
 // @f4 0x140195770  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_NiProperty_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiProperty>& NiPointer<NiProperty>::operator=(NiProperty*);
 
-struct NiPointer_NiProperty {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_NiProperty* NiPointer_NiProperty_operator_assign(NiPointer_NiProperty* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_NiProperty_operator_assign
 
 // @f4 0x1401957b0  bsresource/BSResourceEntryDB.h:363
 namespace ns_BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager {

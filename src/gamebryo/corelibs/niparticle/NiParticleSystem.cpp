@@ -31,6 +31,7 @@
 #include "types/NiProperty.h"
 #include "types/NiUpdateData.h"
 #include "layout/NiPointer_NiProperty.h"
+#include "types/NiPSysModifier.h"
 
 // @f4 0x141c56ec0  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:402
 namespace ns_NiParticleSystem_CreateClone {
@@ -1612,20 +1613,11 @@ NiTPointerListBase* NiTPointerListBase_ctor(NiTPointerListBase* apThis)
 
 // @f4 0x141c58350  gamebryo/corelibs/nimain/nismartpointer.h:119
 namespace ns_NiPointer_NiPSysModifier_dtor {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
-
-void NiPointer_NiPSysModifier_dtor(NiRefObject** apObject)
-{
-	NiRefObject* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-		pObject->DeleteThis();
-}
+// Only the counted base of the class matters here.
+class NiPSysModifier : public NiRefObject {};
 }   // namespace ns_NiPointer_NiPSysModifier_dtor
+template NiPointer<ns_NiPointer_NiPSysModifier_dtor::NiPSysModifier>::~NiPointer();
+
 
 // @f4 0x141c58370  gamebryo/corelibs/nimain/nitlistbase.inl:27
 // Does nothing (an empty override or callback).
@@ -1720,56 +1712,18 @@ void NiParticleSystem::NiParticleSystem_dtor()
 }   // namespace ns_NiParticleSystem_dtor
 
 // @f4 0x141c583d0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiPSysModifier_operator_assign_NiParticleSystem(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_NiPSysModifier_operator_assign {
+// Only the counted base of the class matters here.
+class NiPSysModifier : public NiRefObject {};
+}   // namespace ns_NiPointer_NiPSysModifier_operator_assign
+template NiPointer<ns_NiPointer_NiPSysModifier_operator_assign::NiPSysModifier>&
+    NiPointer<ns_NiPointer_NiPSysModifier_operator_assign::NiPSysModifier>::operator=(
+        const NiPointer<ns_NiPointer_NiPSysModifier_operator_assign::NiPSysModifier>&);
+
 
 // @f4 0x141c58410  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiPSysModifier {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiPSysModifier>& NiPointer<NiPSysModifier>::operator=(NiPSysModifier*);
 
-struct RefCell42a {
-    NiPSysModifier* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiPSysModifier_operator_assign_NiParticleSystem_2(RefCell42a* self, NiPSysModifier* apObject)
-{
-    NiPSysModifier* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141c58450
 namespace ns_NiParticleSystem_scalar_deleting_dtor {
