@@ -65,6 +65,12 @@ public:
     template<class P0, class P1> unsigned int Add(P0 aP0, P1 aP1);
     template<class P0, class P1> void ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, P0 aP0, P1 aP1);
 #endif
+#if defined(BSTARRAYMEMBERS_SPECIAL_MEMBERS)
+    // opt-in: a QAllocSize of the array hides the allocator's, and the iterator is passed as in the original (BSTArrayIterator.h)
+    unsigned int QAllocSize() const;
+    BSTArrayIterator<T0> RemoveAt(BSTArrayIterator<T0> aWhere);
+    BSTArrayIterator<T0> RemoveFast(BSTArrayIterator<T0> aWhere);
+#endif
     bool SetSize(unsigned int auiNewSize);
     bool SetAllocSize(unsigned int auiCount);
     unsigned int Add();
@@ -95,4 +101,8 @@ private:
     void MoveItems(unsigned int auiDestIndex, unsigned int auiSrcIndex, unsigned int auiCount);
     bool InitialReserve(unsigned int auiCount);
     bool InitialSetup(unsigned int auiReserveSize, unsigned int auiInitialSize);
+#if defined(BSTARRAYMEMBERS_SPECIAL_MEMBERS)
+    unsigned int GetIndex(BSTArrayIterator<T0> aWhere);
+    template<class P0> void ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, P0 aP0);
+#endif
 };
