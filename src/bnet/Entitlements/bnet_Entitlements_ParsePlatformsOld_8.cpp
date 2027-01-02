@@ -11,7 +11,7 @@ namespace bnet
 // src: PDB 1.10.155 (enum Platform)
 enum Platform
 {
-    PlatformUnknown = 8
+    UNKNOWN_PLATFORM = 8
 };
 
 namespace _impl
@@ -226,7 +226,7 @@ void bnet_Entitlements_ParsePlatformsOld_8(bnet::BasicSubString platforms, bnet:
             BasicSubString token(tokenStart, tokenLength);
             platform = PlatformStringToEnum(token.str().c_str());
         }
-        if (platform != PlatformUnknown)
+        if (platform != UNKNOWN_PLATFORM)
             results.push_back(platform);
 
         unsigned __int64 consumed = tokenEnd - platforms.m_data + 1;
@@ -266,7 +266,7 @@ void bnet_Entitlements_ParsePlatformsOld_8(bnet::BasicSubString platforms, bnet:
             BasicSubString token(tokenStart, tokenLength);
             platform = PlatformStringToEnum(token.str().c_str());
         }
-        if (platform != PlatformUnknown)
+        if (platform != UNKNOWN_PLATFORM)
             results.push_back(platform);
     }
 }

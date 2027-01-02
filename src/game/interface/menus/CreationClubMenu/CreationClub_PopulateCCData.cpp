@@ -247,7 +247,7 @@ extern int BSPlatform_BSBethesdaPlatform_GetCreationClubCategoriesListCached(BSP
                          BSTArray<BSString, BSTArrayHeapAllocator> &arCategories);
 
 namespace CreationClub {
-enum ASYNC_REQUEST_TYPE { ASYNC_CATEGORY_SEARCH = 9 };
+enum ASYNC_REQUEST_TYPE { ART_CATEGORY_REFRESH = 9 };
 struct AsyncModRequest {
   AsyncModRequest(ASYNC_REQUEST_TYPE aType, unsigned __int64 auiRequestId, const char *apContentId)
       : uiRequestId(auiRequestId), eType(aType), eResult(0x145), pContentId(apContentId) {}
@@ -275,7 +275,7 @@ extern CategorySearchRequest *CreationClub_CategorySearchRequest_ctor(void *stor
 
 static inline CategorySearchRequest *CreateCategoryRequest(unsigned __int64 requestId) {
   void *storage = AllocateDefaultAlignedBytes(sizeof(CategorySearchRequest));
-  return storage ? CreationClub_CategorySearchRequest_ctor(storage, ASYNC_CATEGORY_SEARCH, requestId, 0) : 0;
+  return storage ? CreationClub_CategorySearchRequest_ctor(storage, ART_CATEGORY_REFRESH, requestId, 0) : 0;
 }
 void AddAsyncRequest_NoCreate(AsyncModRequest *apAddRequest);
 void BnetCreationListCallbackFn(BSPlatform::BNetResult aResult, unsigned __int64 auiRequestId,
@@ -368,7 +368,7 @@ void CreationClub::PopulateCCData() {
       if (uiRequestId != (unsigned __int64)-1) {
         void *storage = operator new(sizeof(CategorySearchRequest));
         CategorySearchRequest *pRequest =
-            new (storage) CategorySearchRequest(ASYNC_CATEGORY_SEARCH, uiRequestId, 0);
+            new (storage) CategorySearchRequest(ART_CATEGORY_REFRESH, uiRequestId, 0);
         AddAsyncRequest_NoCreate(pRequest);
         if (pRequest)
           pRequest->uiCategory = i + 3;

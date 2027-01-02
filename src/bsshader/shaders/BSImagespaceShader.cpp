@@ -501,7 +501,7 @@ namespace BSGraphics
 
     enum ConstantGroupLevel
     {
-        kGeometry = 2  // src: reasoned name for the per-dispatch constant group.
+        CONSTANT_GROUP_LEVEL_GEOMETRY = 2  // src: reasoned name for the per-dispatch constant group.
     };
 
     class Renderer
@@ -570,7 +570,7 @@ void BSImagespaceShader::SetupComputeShaderResources(bool aUpdateConstantBuffers
     if (aUpdateConstantBuffers)
     {
         BSGraphics::ConstantGroup* pcomputeGroup =
-            BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentComputeShader, BSGraphics::kGeometry);
+            BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentComputeShader, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
         unsigned int index = 0;
         if (index < PixelConstantNamesA.size)
         {
@@ -602,7 +602,7 @@ void BSImagespaceShader::SetupComputeShaderResources(bool aUpdateConstantBuffers
             BSGraphics_pContext->Unmap(pcomputeGroup->pBuffer, 0);
 
         BSGraphics::CheckCurrentThread();
-        BSGraphics_pContext->CSSetConstantBuffers(BSGraphics::kGeometry, 1, &pcomputeGroup->pBuffer);
+        BSGraphics_pContext->CSSetConstantBuffers(BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY, 1, &pcomputeGroup->pBuffer);
     }
 
     for (; textureIndex < TextureNamesA.size; ++textureIndex)

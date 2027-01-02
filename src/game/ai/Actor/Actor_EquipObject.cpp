@@ -38,8 +38,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -357,9 +357,9 @@ public:
     template<class TFunctor>
     BSContainer::ForEachResult ForEachStack(TFunctor& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         Stack* pStack = spStackData.pPtr;
-        while (eResult == BSContainer::kContinue && pStack)
+        while (eResult == BSContainer::Continue && pStack)
         {
             eResult = arFunctor(*pStack);
             pStack = pStack->spNextStack.pPtr;
@@ -838,10 +838,10 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
                     if (IsSameInstance(arObject.spInstanceData.pPtr, arStack.spExtra.pPtr))
                     {
                         pstack = &arStack;
-                        return BSContainer::kStop;
+                        return BSContainer::Stop;
                     }
                     ++arParams.uiStackID;
-                    return BSContainer::kContinue;
+                    return BSContainer::Continue;
                 });
             }
             if (!pstack)

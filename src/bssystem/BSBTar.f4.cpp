@@ -21,7 +21,7 @@ public:
 };
 
 namespace BSStorageDefs {
-enum ErrorCode { kNone = 0 };
+enum ErrorCode { NONE = 0 };
 }
 class BSStorage {
 public:
@@ -42,13 +42,13 @@ extern int ExtractFile(const BSStorage &aBTarFile, const BSFixedString &aFolder,
 template <class T> static inline BTar::Result ReadValue(const BSStorage &aSource, T &aValue) {
   T value;
   BSStorageDefs::ErrorCode error = aSource.Read(sizeof(T), &value);
-  if (error == BSStorageDefs::kNone)
+  if (error == BSStorageDefs::NONE)
     aValue = value;
-  return error == BSStorageDefs::kNone ? BTar::SUCCESS : BTar::CANT_READ;
+  return error == BSStorageDefs::NONE ? BTar::SUCCESS : BTar::CANT_READ;
 }
 template <class T> static inline BTar::Result ReadValue2(const BSStorage &aSource, T &aValue) {
   T value;
-  if (aSource.Read(sizeof(T), &value) == BSStorageDefs::kNone) {
+  if (aSource.Read(sizeof(T), &value) == BSStorageDefs::NONE) {
     aValue = value;
     return BTar::SUCCESS;
   }

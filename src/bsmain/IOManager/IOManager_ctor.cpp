@@ -30,7 +30,7 @@ template <class Event> struct BSTEventSource {
   bool notifying;
   BSTEventSource() : lock(), notifying(false) {}
 };
-enum BSTaskManagerWaitAction { Wait };
+enum BSTaskManagerWaitAction { BSTM_WA_CANCEL_TASK };
 template <class T> class BSTAtomicValue {
 public:
   T Value;

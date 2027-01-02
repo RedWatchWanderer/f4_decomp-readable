@@ -160,15 +160,15 @@ namespace BSScript
         public:
             enum Type
             {
-                kType_None = 0,
-                kType_Identifier = 1,
-                kType_String = 2,
-                kType_Int = 3,
-                kType_Float = 4,
-                kType_Bool = 5,
-                kType_Unk6 = 6,
-                kType_Unk7 = 7,
-                kType_TypeName = 8
+                None = 0,
+                Var = 1,
+                StringLit = 2,
+                IntLit = 3,
+                FloatLit = 4,
+                BoolLit = 5,
+                LocalVar = 6,
+                MemberVar = 7,
+                TypeName = 8
             };
 
             __forceinline Argument(const Argument& arOther)
@@ -177,19 +177,19 @@ namespace BSScript
                 memset(&uValue, 0, sizeof(uValue));
                 switch (kType)
                 {
-                case kType_Identifier:
-                case kType_String:
-                case kType_TypeName:
+                case Var:
+                case StringLit:
+                case TypeName:
                     ::new (&uValue.pStrData) BSFixedString(*reinterpret_cast<const BSFixedString*>(&arOther.uValue.pStrData));
                     break;
-                case kType_None:
-                case kType_Int:
-                case kType_Bool:
-                case kType_Unk6:
-                case kType_Unk7:
+                case None:
+                case IntLit:
+                case BoolLit:
+                case LocalVar:
+                case MemberVar:
                     uValue.iValue = arOther.uValue.iValue;
                     break;
-                case kType_Float:
+                case FloatLit:
                     uValue.fValue = arOther.uValue.fValue;
                     break;
                 }
@@ -197,7 +197,7 @@ namespace BSScript
 
             __forceinline ~Argument()
             {
-                if (kType == kType_Identifier || kType == kType_String || kType == kType_TypeName)
+                if (kType == Var || kType == StringLit || kType == TypeName)
                     reinterpret_cast<BSFixedString*>(&uValue.pStrData)->~BSFixedString();
             }
 
@@ -406,14 +406,14 @@ namespace BSScript
                             switch (kdefinition.sArgTypes[uicurArg])
                             {
                             case 'S':
-                                if (newArg.kType != ByteCode::Argument::kType_Identifier)
+                                if (newArg.kType != ByteCode::Argument::Var)
                                 {
                                     strcpy_s(stypeStr, "an identifier");
                                     bTypeError = true;
                                 }
                                 break;
                             case 'I':
-                                if (newArg.kType != ByteCode::Argument::kType_Identifier && newArg.kType != ByteCode::Argument::kType_Int)
+                                if (newArg.kType != ByteCode::Argument::Var && newArg.kType != ByteCode::Argument::IntLit)
                                 {
                                     strcpy_s(stypeStr, "an integer literal or an identifier");
                                     bTypeError = true;
@@ -423,7 +423,7 @@ namespace BSScript
                                 {
                                     int ivalue = 0;
                                     newArg.GetIntLiteral(ivalue);
-                                    if ((newArg.kType != ByteCode::Argument::kType_Identifier && newArg.kType != ByteCode::Argument::kType_Int) || ivalue < 0)
+                                    if ((newArg.kType != ByteCode::Argument::Var && newArg.kType != ByteCode::Argument::IntLit) || ivalue < 0)
                                     {
                                         strcpy_s(stypeStr, "an unsigned integer literal or an identifier");
                                         bTypeError = true;
@@ -431,30 +431,30 @@ namespace BSScript
                                 }
                                 break;
                             case 'F':
-                                if (newArg.kType != ByteCode::Argument::kType_Identifier && newArg.kType != ByteCode::Argument::kType_Float)
+                                if (newArg.kType != ByteCode::Argument::Var && newArg.kType != ByteCode::Argument::FloatLit)
                                 {
                                     strcpy_s(stypeStr, "a float literal or an identifier");
                                     bTypeError = true;
                                 }
                                 break;
                             case 'Q':
-                                if (newArg.kType != ByteCode::Argument::kType_Identifier && newArg.kType != ByteCode::Argument::kType_String)
+                                if (newArg.kType != ByteCode::Argument::Var && newArg.kType != ByteCode::Argument::StringLit)
                                 {
                                     strcpy_s(stypeStr, "a string literal or an identifier");
                                     bTypeError = true;
                                 }
                                 break;
                             case 'L':
-                                if (newArg.kType != ByteCode::Argument::kType_Int)
+                                if (newArg.kType != ByteCode::Argument::IntLit)
                                 {
                                     strcpy_s(stypeStr, "a label");
                                     bTypeError = true;
                                 }
                                 break;
                             case 'N':
-                                if (newArg.kType != ByteCode::Argument::kType_String)
+                                if (newArg.kType != ByteCode::Argument::StringLit)
                                 {
-                                    if (newArg.kType == ByteCode::Argument::kType_Identifier)
+                                    if (newArg.kType == ByteCode::Argument::Var)
                                     {
                                         BSFixedString svarName;
                                         newArg.GetVarName(svarName);
@@ -468,9 +468,9 @@ namespace BSScript
                                 }
                                 break;
                             case 'T':
-                                if (newArg.kType != ByteCode::Argument::kType_TypeName)
+                                if (newArg.kType != ByteCode::Argument::TypeName)
                                 {
-                                    if (newArg.kType == ByteCode::Argument::kType_Identifier)
+                                    if (newArg.kType == ByteCode::Argument::Var)
                                     {
                                         BSFixedString svarName;
                                         newArg.GetVarName(svarName);
@@ -488,7 +488,7 @@ namespace BSScript
                                 {
                                     int ivalue = 0;
                                     newArg.GetIntLiteral(ivalue);
-                                    if (newArg.kType == ByteCode::Argument::kType_Int && ivalue >= 0)
+                                    if (newArg.kType == ByteCode::Argument::IntLit && ivalue >= 0)
                                     {
                                         uivarArgsLeft = static_cast<unsigned int>(ivalue);
                                         if (uivarArgsLeft >= 0x200)

@@ -298,7 +298,7 @@ public:
 class TESActorBaseData : public BaseFormComponent
 {
 public:
-    enum TEMPLATE_USE_FLAG { TEMPLATE_USE_COUNT = 13 };
+    enum TEMPLATE_USE_FLAG { TU_COUNT = 13 };
     virtual void CopyFromTemplateForms(TESActorBaseData* apTemplate);
     TESForm* GetTemplateForm(TEMPLATE_USE_FLAG aeFlag) const;
     void SetCopiedTemplate(bool abCopied);
@@ -640,7 +640,7 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             if (*it)
             {
                 TESNPC* pnpc = CastToNPC(*it);
-                for (uint32_t i = 0; i < TESActorBaseData::TEMPLATE_USE_COUNT; ++i)
+                for (uint32_t i = 0; i < TESActorBaseData::TU_COUNT; ++i)
                 {
                     if (pnpc->GetTemplateForm(static_cast<TESActorBaseData::TEMPLATE_USE_FLAG>(i)) == this)
                     {

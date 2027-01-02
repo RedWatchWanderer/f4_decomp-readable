@@ -3608,7 +3608,7 @@ struct BSFastNavmeshEdgeHandle;
 
 // The kind of extra information an edge carries; -1 when it has none.  src: modding community (Buffout 4 PDB)
 enum EDGE_EXTRA_INFO_TYPE {
-    EDGE_EXTRA_INFO_NONE = -1
+    EIT_INVALID = -1
 };
 
 // A navmesh of one cell.  src: RTTI
@@ -3717,7 +3717,7 @@ bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctorUseHandles& arFindMatchingEdg
             if (!bres) {
                 break;
             }
-            if (edgeType != EDGE_EXTRA_INFO_NONE) {
+            if (edgeType != EIT_INVALID) {
                 NiPoint3 edgeVert0;
                 NiPoint3 edgeVert1;
                 bres = hmatchingEdge.navmesh->GetEdgeVertices(hmatchingEdge.triangle, hmatchingEdge.iEdgeIndex, &edgeVert0, &edgeVert1);

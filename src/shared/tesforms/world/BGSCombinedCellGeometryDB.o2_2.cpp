@@ -20,9 +20,9 @@ namespace BSResource
 {
     enum ErrorCode
     {
-        ERROR_NONE      = 0,
-        ERROR_NOT_EXIST = 1,
-        ERROR_BUSY      = 6
+        EC_NONE      = 0,
+        EC_NOT_EXIST = 1,
+        EC_BUSY      = 6
     };
 
     struct FileID
@@ -87,16 +87,16 @@ namespace BSResource
         // no error; anything else is still busy.
         ErrorCode QState() const
         {
-            ErrorCode eState = ERROR_NOT_EXIST;
+            ErrorCode eState = EC_NOT_EXIST;
             if (pEntry)
             {
                 unsigned int uiState = pEntry->uiCtrl & EntryBase::STATE_MASK;
                 if (uiState != EntryBase::STATE_DROPPED)
                 {
                     if (uiState == EntryBase::STATE_LOADED || uiState == EntryBase::STATE_READY)
-                        eState = ERROR_NONE;
+                        eState = EC_NONE;
                     else
-                        eState = ERROR_BUSY;
+                        eState = EC_BUSY;
                 }
             }
             return eState;
@@ -136,7 +136,7 @@ BGSCombinedCellGeometryDB::Handle& BSResource_RHandleType_operator_assign_Data(B
 BSResource::ErrorCode BGSCombinedCellGeometryDB::CheckHandleForCell(Handle& arHandle, const TESObjectCELL* apCell)
 {
     BSResource::ErrorCode eResult = arHandle.QState();
-    if (eResult == BSResource::ERROR_NOT_EXIST)
+    if (eResult == BSResource::EC_NOT_EXIST)
     {
         CDXInfoKey cellKey(*apCell);
         BSResource::ID id(cellKey.HighBits);

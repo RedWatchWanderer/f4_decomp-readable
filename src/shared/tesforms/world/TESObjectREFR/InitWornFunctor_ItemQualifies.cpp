@@ -30,7 +30,7 @@ public:
 
 extern int weaponToBipedObject[];       // the biped object of each weapon equip index
 
-enum EXTRA_DATA_TYPE { kExtraFavorite = 0x49 };     // reasoned name
+enum EXTRA_DATA_TYPE { EXTRA_FAVORITE = 0x49 };     // reasoned name
 
 // src: PC_PDB_2019 (layout)
 class BGSInventoryItem {
@@ -71,7 +71,7 @@ bool InitWornFunctor::ItemQualifies(const BGSInventoryItem& arItem)
                 BIPOBJECT* pObject = rspBipedAnim.pPtr->GetObject(weaponToBipedObject[cIndex]);
                 bSlotTaken = (pObject && pObject->Parent_pObject) || cIndex == 8;
             }
-            if (!bSlotTaken && arItem.HasExtra(kExtraFavorite))
+            if (!bSlotTaken && arItem.HasExtra(EXTRA_FAVORITE))
                 bQualifies = true;
         }
     } else if (BGSInventoryItem_IsEquipped(&arItem, 0)) {

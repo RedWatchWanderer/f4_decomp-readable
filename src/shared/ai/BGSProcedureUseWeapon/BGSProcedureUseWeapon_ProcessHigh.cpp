@@ -495,7 +495,7 @@ static_assert(offsetof(BGSAttackDataMap, AttackDataMap.pTable) == 0x38, "attack 
 // bstarray.h: iterators and the array walk, as in the matched 0x14011b8c0 and the game's kept copy
 // BSTArray<BGSInventoryItem>::ForEach 0x1401afab0.
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 template <class T, class Allocator> class BSTArrayWithOps : public BSTArray<T, Allocator> {
 public:
@@ -527,12 +527,12 @@ public:
     return BSTArrayConstIterator<T>(QEmpty() ? 0 : static_cast<const T *>(this->QBuffer()) + this->size);
   }
   template <class Functor> BSContainer::ForEachResult ForEach(Functor &arFunctor) const {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     BSTArrayConstIterator<T> it = begin();
     BSTArrayConstIterator<T> itEnd = end();
     for (; it != itEnd; ++it) {
       eResult = arFunctor(*it);
-      if (eResult != BSContainer::kContinue)
+      if (eResult != BSContainer::Continue)
         break;
     }
     return eResult;
@@ -586,7 +586,7 @@ extern bool BGSAttackData_GetAttackClipData_InteractionUtils(const InteractionUt
 
 class ActionInput {
 public:
-  enum ACTIONPRIORITY { Normal = 2 };
+  enum ACTIONPRIORITY { AP_TRY = 2 };
   struct Data {
     union {
       float fData;
@@ -1305,7 +1305,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
           (currentWeapon.GetObject()->WeaponData.eType == 7 || currentWeapon.GetObject()->WeaponData.eType == 9)) {
         BGSDefaultObjectManager &rdefaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
         // Q14: Bind rdefaults before all nine actions. Let 0.0f construct the Data argument here.
-        TESActionData actionData(ActionInput::Normal, ractor, rdefaults.QDefaultAction(39), 0, 0.0f);
+        TESActionData actionData(ActionInput::AP_TRY, ractor, rdefaults.QDefaultAction(39), 0, 0.0f);
         actionData.DoIt();
       }
       pexecState->eUseWeaponStatus = 13;
@@ -1378,7 +1378,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
       if (bholdFire) {
         if (Actor_CanUseGunState(ractor, GUN_STATE_SIGHTED) && ractor->nGunState != 6 && ractor->nGunState != 8) {
           BGSDefaultObjectManager &rdefaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
-          TESActionData actionData(ActionInput::Normal, ractor, rdefaults.QDefaultAction(110), spattackTarget,
+          TESActionData actionData(ActionInput::AP_TRY, ractor, rdefaults.QDefaultAction(110), spattackTarget,
                                    ActionInput::Data(weaponEquipIndex.uiIndex));
           actionData.DoIt();
         }
@@ -1390,7 +1390,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
           return;
         }
         BGSDefaultObjectManager &rdefaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
-        TESActionData actionData(ActionInput::Normal, ractor, rdefaults.QDefaultAction(108), spattackTarget,
+        TESActionData actionData(ActionInput::AP_TRY, ractor, rdefaults.QDefaultAction(108), spattackTarget,
                                  ActionInput::Data(weaponEquipIndex.uiIndex));
         pexecState->eUseWeaponStatus = actionData.DoIt() ? 19 : 11;
         return;
@@ -1417,7 +1417,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
             ractor->bForceSneak = 0;
           int iattackAction = ActorUtils_GetAttackAction_BGSObjectInstanceT(currentWeapon);
           BGSDefaultObjectManager &rdefaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
-          TESActionData actionData(ActionInput::Normal, ractor, rdefaults.QDefaultAction(iattackAction), spattackTarget,
+          TESActionData actionData(ActionInput::AP_TRY, ractor, rdefaults.QDefaultAction(iattackAction), spattackTarget,
                                    ActionInput::Data(weaponEquipIndex.uiIndex));
           if (actionData.DoIt()) {
             pexecState->fUseItemTimer = 2.0f;
@@ -1428,7 +1428,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
         } else if (eweaponAttackState == 4) {
           if (bcanFire) {
             BGSDefaultObjectManager &rdefaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
-            TESActionData actionData(ActionInput::Normal, ractor, rdefaults.QDefaultAction(37), spattackTarget,
+            TESActionData actionData(ActionInput::AP_TRY, ractor, rdefaults.QDefaultAction(37), spattackTarget,
                                      ActionInput::Data(weaponEquipIndex.uiIndex));
             if (actionData.DoIt()) {
               pexecState->fUseItemTimer = 2.0f;
@@ -1439,7 +1439,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
           }
         } else if (eweaponAttackState == 10) {
           BGSDefaultObjectManager &rdefaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
-          TESActionData actionData(ActionInput::Normal, ractor, rdefaults.QDefaultAction(39), spattackTarget,
+          TESActionData actionData(ActionInput::AP_TRY, ractor, rdefaults.QDefaultAction(39), spattackTarget,
                                    ActionInput::Data(weaponEquipIndex.uiIndex));
           if (actionData.DoIt()) {
             pexecState->fUseItemTimer = fAIUseWeaponAnimationTimeoutSeconds_uValue_str;
@@ -1464,7 +1464,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
           (bautomatic && (!(eweaponAttackState == 15 || eweaponAttackState == 16) || bdone))) {
         int iattackAction = bdone ? 39 : ActorUtils_GetAttackAction_BGSObjectInstanceT(currentWeapon);
         BGSDefaultObjectManager &rdefaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
-        TESActionData actionData(ActionInput::Normal, ractor, rdefaults.QDefaultAction(iattackAction), spattackTarget,
+        TESActionData actionData(ActionInput::AP_TRY, ractor, rdefaults.QDefaultAction(iattackAction), spattackTarget,
                                  ActionInput::Data(weaponEquipIndex.uiIndex));
         bool bresult = actionData.DoIt();
         if (bdone) {
@@ -1553,7 +1553,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
     bool bkeepTrying = true;
     if (bpowerAttack && !potentialAttackArray.size) {
       BGSDefaultObjectManager &rdefaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
-      TESActionData actionData(ActionInput::Normal, ractor, rdefaults.QDefaultAction(59), spattackTarget,
+      TESActionData actionData(ActionInput::AP_TRY, ractor, rdefaults.QDefaultAction(59), spattackTarget,
                                ActionInput::Data(weaponEquipIndex.uiIndex));
       if (actionData.DoIt()) {
         bkeepTrying = false;
@@ -1579,7 +1579,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
         if (CombatUtilities_IsTargetWithinStrikeAngle(ractor, spattackTarget, spattack, fCombatAttackStrikeAngleMult_uValue_str, 0, false)) {
           bool bpower = AFLAG(spattack, 2);
           BGSDefaultObjectManager &rdefaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
-          TESActionData actionData(ActionInput::Normal, ractor, rdefaults.QDefaultAction(bpower ? 59 : 37),
+          TESActionData actionData(ActionInput::AP_TRY, ractor, rdefaults.QDefaultAction(bpower ? 59 : 37),
                                    spattackTarget, ActionInput::Data(weaponEquipIndex.uiIndex));
           actionData.AnimEvent = spattack->Event;
           if (actionData.DoIt()) {

@@ -2065,8 +2065,8 @@ uint32_t BSTArray_BSTTuple_unsigned_int_NiPointer_ActorKnowledge::BSTArray_ForEa
 namespace ns_AIProcess_ForEachActorKnowledge_GuardUtils_FindActorToWarn {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 class BSReadWriteLock
@@ -2155,7 +2155,7 @@ void AIProcess::AIProcess_ForEachActorKnowledge_GuardUtils_FindActorToWarn(FindA
         KnowledgeIter last = pKnowledge->end();
         for (; it != last; ++it)
         {
-            if (arFunctor.GuardUtils_FindActorToWarn_operator_call(it->uiHandle, it->spKnowledge) != kContinue)
+            if (arFunctor.GuardUtils_FindActorToWarn_operator_call(it->uiHandle, it->spKnowledge) != Continue)
                 break;
         }
     }

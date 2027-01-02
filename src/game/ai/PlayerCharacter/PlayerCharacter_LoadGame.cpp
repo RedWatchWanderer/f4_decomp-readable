@@ -690,7 +690,7 @@ namespace PackageNS
 {
     enum CRIME_TYPE
     {
-        CRIME_NONE = -1
+        CRIME_TYPE_NONE = -1
     };
 }
 class ProcessLists

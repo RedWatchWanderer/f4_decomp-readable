@@ -149,8 +149,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    STOP = 0,
-    CONTINUE = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -180,13 +180,13 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& aFunctor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         if (size)
         {
             for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
             {
                 eResult = aFunctor(*it);
-                if (eResult != BSContainer::CONTINUE)
+                if (eResult != BSContainer::Continue)
                     break;
             }
         }

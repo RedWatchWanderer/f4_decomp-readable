@@ -24,7 +24,7 @@ class TESQuest;
 extern unsigned short TESQuestStage_usInvalidStageIndexC;
 extern BSFixedString OnMenuItemRunEventC;
 extern __declspec(thread) unsigned etMemContextS;
-enum MEM_CONTEXT { kScript = 18 };
+enum MEM_CONTEXT { MC_VM_SYSTEM = 18 };
 class AutoMemContext {
   MEM_CONTEXT iOldMemContext;
 
@@ -194,7 +194,7 @@ public:
 BSEventNotifyControl FragmentEventHandler::ProcessEvent(
     const TerminalMenuItemRunEvent &aEvt,
     BSTEventSource<TerminalMenuItemRunEvent> *) throw() {
-  AutoMemContext current(kScript, true, 0, 0);
+  AutoMemContext current(MC_VM_SYSTEM, true, 0, 0);
   BSFixedString objName, funcName;
   BSFixedString_ctor(&objName);
   BSFixedString_ctor(&funcName);

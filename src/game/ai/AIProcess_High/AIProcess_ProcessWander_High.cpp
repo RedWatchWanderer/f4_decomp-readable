@@ -48,7 +48,7 @@ template <class T> class NiPointer {
 
 enum SIT_SLEEP_STATE {
     SIT_SLEEP_NORMAL = 0,
-    SIT_SLEEP_SITTING = 3,
+    SIT_SLEEP_IS_SITTING = 3,
     SIT_SLEEP_IS_SLEEPING = 7,
     SIT_SLEEP_COUNT = 9
 };
@@ -322,7 +322,7 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
                 return;
             }
             if (pFood) {
-                if (iSitSleepState == SIT_SLEEP_SITTING) {
+                if (iSitSleepState == SIT_SLEEP_IS_SITTING) {
                     self->pItemBeingUsed = pFood;
                     AIProcess_SetCurrentActionComplete(self, true);
                     AIProcess_AddToProcedureIndexRunning(self, apActor, -1);
@@ -331,7 +331,7 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
                 AIProcess_AddToProcedureIndexRunning(self, apActor, -1);
                 return;
             }
-            if (iSitSleepState == SIT_SLEEP_SITTING)
+            if (iSitSleepState == SIT_SLEEP_IS_SITTING)
                 return;
             break;
         }
@@ -400,7 +400,7 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
     }
 
     if (ActorMover_IsPathingComplete(apActor->pActorMover) &&
-        (iSitSleepState == SIT_SLEEP_NORMAL || iSitSleepState == SIT_SLEEP_SITTING ||
+        (iSitSleepState == SIT_SLEEP_NORMAL || iSitSleepState == SIT_SLEEP_IS_SITTING ||
          iSitSleepState == SIT_SLEEP_IS_SLEEPING)) {
         TESObjectCELL *pCell = apActor->pParentCell;
         NiPoint3 pointB = apActor->data.Location;

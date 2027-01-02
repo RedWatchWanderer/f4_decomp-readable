@@ -61,16 +61,16 @@ namespace PerkValueEvents {
 }
 namespace ActionPoints {
     enum Action {
-        kActionDefault = 0
+        ACTION_ATTACK_UNARMED = 0
     };
 }
 namespace BGSBodyPartDefs {
     enum LIMB_ENUM {
-        kLimbNone = -1
+        LIMB_NONE = -1
     };
 }
 enum STAGGER_MAGNITUDE {
-    kStaggerNone = 0
+    STAGGER_NONE = 0
 };
 
 template <class T, class TAllocator = BSTArrayHeapAllocator>

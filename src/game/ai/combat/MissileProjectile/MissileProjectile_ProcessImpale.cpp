@@ -38,11 +38,11 @@ enum LIMB_ENUM
 
 enum ImpactResult
 {
-    IMPACT_RESULT_NONE,
-    IMPACT_RESULT_DESTROY,
-    IMPACT_RESULT_BOUNCE,
-    IMPACT_RESULT_IMPALE,
-    IMPACT_RESULT_STICK
+    IR_NONE,
+    IR_DESTROY,
+    IR_BOUNCE,
+    IR_IMPALE,
+    IR_STICK
 };
 
 struct hknpMotionPropertiesId { enum Preset { PRESET_KEYFRAMED = 2 }; };
@@ -489,7 +489,7 @@ void MissileProjectile::ProcessImpale()
     }
     else
     {
-        eImpactResult = IMPACT_RESULT_STICK;
+        eImpactResult = IR_STICK;
         ProcessStick();
     }
 }

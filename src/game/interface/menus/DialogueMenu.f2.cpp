@@ -18,7 +18,7 @@ const BSFixedString& QMultiActivateX();
 const BSFixedString& QMultiActivateY();
 }
 
-enum DIALOGUE_SUBTYPE { DS_PLACEHOLDER = 0 };
+enum DIALOGUE_SUBTYPE { DST_PLAYERDIALOGUE_CUSTOM = 0 };
 
 class ButtonEvent
 {

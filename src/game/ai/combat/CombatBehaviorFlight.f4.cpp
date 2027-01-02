@@ -241,13 +241,13 @@ class Actor : public TESForm, public BSHandleRefObject
 public:
 	enum FLY_STATE
 	{
-		FLY_NONE = 0,
-		FLY_TAKING_OFF = 1,
-		FLY_CRUISING = 2,
-		FLY_HOVERING = 3,
-		FLY_LANDING = 4,
-		FLY_PERCHING = 5,
-		FLY_ACTION = 6
+		FLY_STATE_NONE = 0,
+		FLY_STATE_TAKEOFF = 1,
+		FLY_STATE_CRUISING = 2,
+		FLY_STATE_HOVERING = 3,
+		FLY_STATE_LANDING = 4,
+		FLY_STATE_PERCHING = 5,
+		FLY_STATE_ACTION = 6
 	};
 
 	FLY_STATE GetFlyState() const { return (FLY_STATE)uiFlyState; }
@@ -396,7 +396,7 @@ void CombatBehaviorTakeoff::Update()
 {
 	ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
 	Actor::FLY_STATE eState = spattacker->GetFlyState();
-	if (eState != Actor::FLY_NONE && eState != Actor::FLY_TAKING_OFF && eState != Actor::FLY_PERCHING)
+	if (eState != Actor::FLY_STATE_NONE && eState != Actor::FLY_STATE_TAKEOFF && eState != Actor::FLY_STATE_PERCHING)
 		CombatBehaviorController_pCurrentThread->Ascend();
 }
 }   // namespace ns_CombatBehaviorTakeoff_Update

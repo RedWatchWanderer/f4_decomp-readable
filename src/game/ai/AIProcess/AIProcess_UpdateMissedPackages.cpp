@@ -189,8 +189,8 @@ private:
 // src: reasoned from the target, location and procedure used for each package type
 enum PTYPE
 {
-    kActivate = 0, kFollow = 1, kTravel = 3, kWander = 4,
-    kEat = 5, kSleep = 6, kGuard = 14, kProcedureTree = 18
+    PTYPE_EXPLORE = 0, PTYPE_FOLLOW = 1, PTYPE_EAT = 3, PTYPE_SLEEP = 4,
+    PTYPE_WANDER = 5, PTYPE_TRAVEL = 6, PTYPE_GUARD = 14, PTYPE_CUSTOM = 18
 };
 
 class TESPackage : public TESForm
@@ -433,8 +433,8 @@ void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
                     }
 
                     switch (pPack->type) {
-                    case kEat:
-                    case kSleep:
+                    case PTYPE_WANDER:
+                    case PTYPE_TRAVEL:
                         TESObjectREFR_SetLocationOnReference(apActor, pPack->GetLocationCoord(apActor));
                         cell = TESPackage_GetLocationCell(pPack, apActor);
                         world = pPack->GetLocationWorld(apActor);
@@ -443,7 +443,7 @@ void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
                         else
                             bZMaxFlag = false;
                         break;
-                    case kActivate:
+                    case PTYPE_EXPLORE:
                         if (!pPack->pTarget) {
                             TESObjectREFR_SetLocationOnReference(apActor, pPack->GetLocationCoord(apActor));
                             cell = TESPackage_GetLocationCell(pPack, apActor);
@@ -466,8 +466,8 @@ void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
                             }
                         }
                         break;
-                    case kTravel:
-                    case kWander:
+                    case PTYPE_EAT:
+                    case PTYPE_SLEEP:
                         TESObjectREFR_SetLocationOnReference(apActor, pPack->GetLocationCoord(apActor));
                         cell = TESPackage_GetLocationCell(pPack, apActor);
                         world = pPack->GetLocationWorld(apActor);
@@ -476,7 +476,7 @@ void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
                         else
                             bZMaxFlag = false;
                         break;
-                    case kFollow:
+                    case PTYPE_FOLLOW:
                         if (pPack->pTarget && (pPack->pTarget->GetTargReference().iBits || PackageTarget_GetTargObject(pPack->pTarget)
                                               || pPack->pTarget->GetTargObjectType())) {
                             BSPointerHandleSmartPointer<RefHandles> spref(pPack->pTarget->GetTargReference());
@@ -488,10 +488,10 @@ void AIProcess::UpdateMissedPackages(Actor* apActor, bool abActionflag)
                             }
                         }
                         break;
-                    case kGuard:
+                    case PTYPE_GUARD:
                         ProcessGuard(apActor);
                         break;
-                    case kProcedureTree: {
+                    case PTYPE_CUSTOM: {
                         ActorPackage* pactorPack = GetActorPackageThatIsRunning();
                         BGSVisitProceduresInitActorLocation initActorLocationVisitor;
                         VisitProcedureTree(*apActor, *pactorPack, initActorLocationVisitor,

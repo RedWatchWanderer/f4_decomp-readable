@@ -101,7 +101,7 @@ public:
 
 namespace BSShaderProperty {
     enum TextureTypeEnum {
-        TT_DIFFUSE = 0
+        TEXTYPE_DIFFUSE = 0
     };
 }
 
@@ -284,7 +284,7 @@ BSTempEffectGeometryDecal::BSTempEffectGeometryDecal(
       bFading(false)
 {
     BSTextureDB::Request(
-        arDecalData.pTexSet->GetTextureFilename(BSShaderProperty::TT_DIFFUSE),
+        arDecalData.pTexSet->GetTextureFilename(BSShaderProperty::TEXTYPE_DIFFUSE),
         hBaseTexture,
         true,
         false,

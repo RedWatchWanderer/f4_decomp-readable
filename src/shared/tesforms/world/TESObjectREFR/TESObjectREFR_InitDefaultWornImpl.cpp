@@ -212,8 +212,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -568,10 +568,10 @@ BGSObjectInstanceT<TESObjectWEAP> TESObjectREFR::GetBestWeapon(COMBAT_WEAPON_TYP
             InstanceDataGatherer kGatherer = { &kDataList };
             rItem.ForEachStack(kGatherer);
 
-            BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-            for (unsigned int i = 0; i < kDataList.uiCount && eResult == BSContainer::FER_CONTINUE; ++i)
+            BSContainer::ForEachResult eResult = BSContainer::Continue;
+            for (unsigned int i = 0; i < kDataList.uiCount && eResult == BSContainer::Continue; ++i)
                 eResult = kFunctor(rItem, BGSObjectInstance(rItem.pObject, kDataList.pData[i]));
-            if (eResult != BSContainer::FER_CONTINUE)
+            if (eResult != BSContainer::Continue)
                 break;
         }
     }

@@ -10,7 +10,7 @@ namespace BSPlatform
 {
     enum BNetResult
     {
-        BNET_RESULT_OK
+        BNET_SUCCESS
     };
 
     class BSAsyncRequestBase

@@ -20,7 +20,7 @@ extern uint32_t BSFixedString_QEmptyString_local_static_guard;         // guard 
 
 enum MEM_CONTEXT
 {
-    MC_UNKNOWN = 0
+    MC_CORE_SYSTEM = 0
 };
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
@@ -42,8 +42,8 @@ namespace BSResource
 {
     enum ErrorCode
     {
-        kNone = 0,
-        kError = 1
+        EC_NONE = 0,
+        EC_NOT_EXIST = 1
     };
 
     enum SeekMode
@@ -162,12 +162,12 @@ namespace
                 uiFlags = pStream->uiFlags;
             } while ((uint32_t)_InterlockedCompareExchange((long*)&pStream->uiFlags, (long)(uiFlags | uiOpenFlags), (long)uiFlags) != uiFlags);
 
-            bReadOK = pStream->DoOpen() == BSResource::kNone
+            bReadOK = pStream->DoOpen() == BSResource::EC_NONE
                    && (this->spStream->uiFlags & 1) == 0
-                   && this->spStream->DoRead(&uinumEntries, 4, ui64read) == BSResource::kNone
+                   && this->spStream->DoRead(&uinumEntries, 4, ui64read) == BSResource::EC_NONE
                    && ui64read == 4
                    && (this->spStream->uiFlags & 1) == 0
-                   && this->spStream->DoRead(&uistringBlockSize, 4, ui64read) == BSResource::kNone
+                   && this->spStream->DoRead(&uistringBlockSize, 4, ui64read) == BSResource::EC_NONE
                    && ui64read == 4;
         }
 
@@ -178,7 +178,7 @@ namespace
         const uint64_t uiEntryBytes = uinumEntries * sizeof(Entry);
         const bool bEntriesReadOK = bReadOK
                                  && (this->spStream->uiFlags & 1) == 0
-                                 && this->spStream->DoRead(this->pEntryArray, uiEntryBytes, ui64read) == BSResource::kNone
+                                 && this->spStream->DoRead(this->pEntryArray, uiEntryBytes, ui64read) == BSResource::EC_NONE
                                  && ui64read == uiEntryBytes;
 
         uint64_t ui64StringBlockPos = 0;
@@ -191,7 +191,7 @@ namespace
             const uint64_t uiBlockBytes = uistringBlockSize;
             if (bEntriesReadOK
                 && (this->spStream->uiFlags & 1) == 0
-                && this->spStream->DoRead(pBlock, uiBlockBytes, ui64read) == BSResource::kNone
+                && this->spStream->DoRead(pBlock, uiBlockBytes, ui64read) == BSResource::EC_NONE
                 && ui64read == uiBlockBytes)
             {
                 this->pStringBlock = pBlock;

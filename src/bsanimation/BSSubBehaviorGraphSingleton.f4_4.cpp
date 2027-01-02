@@ -16,13 +16,13 @@
 // src: PDB 1.10.155
 enum IO_TASK_PRIORITY
 {
-    IO_TASK_PRIORITY_NORMAL = 0
+    IO_TASK_PRIORITY_CRITICAL = 0
 };
 
 // src: PDB 1.10.155
 enum BS_TASK_STATE
 {
-    BS_TASK_STATE_NONE = 0
+    BS_TASK_STATE_PENDING = 0
 };
 
 // The pool's copy constructor, out of line: it counts the entry the source holds.  src: PDB 1.10.155

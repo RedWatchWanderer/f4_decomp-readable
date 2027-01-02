@@ -10,9 +10,9 @@
 
 // A plugin chunk type.  src: PC_PDB_2019 (CHUNK_ID)
 enum CHUNK_ID {
-    CHUNK_DNAM = 0x4d414e44,
-    CHUNK_SNAM = 0x4d414e53,
-    CHUNK_FLTV = 0x56544c46
+    DNAM_ID = 0x4d414e44,
+    SNAM_ID = 0x4d414e53,
+    FLTV_ID = 0x56544c46
 };
 
 // The plugin file being read.  src: f4decomp_symbols.json (TESFile), PC_PDB_2019 (m_actualChunkSize)
@@ -174,7 +174,7 @@ void BGSMusicPaletteTrack::Load(TESFile* apFile)
             LoadConditions(apFile);
         } else {
             switch (chunkid) {
-            case CHUNK_SNAM: {
+            case SNAM_ID: {
                 uint32_t uilayer = 0;
                 uint32_t uiSize = apFile->m_actualChunkSize;
                 uint32_t uiCount = uiSize >> 2;
@@ -190,10 +190,10 @@ void BGSMusicPaletteTrack::Load(TESFile* apFile)
                 }
                 break;
             }
-            case CHUNK_DNAM:
+            case DNAM_ID:
                 apFile->GetChunkData(&fFadeOutTime, 4);
                 break;
-            case CHUNK_FLTV:
+            case FLTV_ID:
                 apFile->GetChunkData(&fDuration, 4);
                 break;
             }

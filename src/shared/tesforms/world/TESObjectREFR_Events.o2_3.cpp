@@ -1126,7 +1126,7 @@ namespace BSStorageDefs
 {
 	enum ErrorCode
 	{
-		kSuccess = 0,
+		NONE = 0,
 		FAILED = 1,
 	};
 
@@ -1154,7 +1154,7 @@ public:
 
 	__forceinline BSStorageDefs::ErrorCode FlushStreamBuffer()
 	{
-		BSStorageDefs::ErrorCode error = BSStorageDefs::kSuccess;
+		BSStorageDefs::ErrorCode error = BSStorageDefs::NONE;
 		if (upStreamBuffer->pHead - upStreamBuffer->Buffer)
 		{
 			UseStreamBuffer = false;
@@ -1177,7 +1177,7 @@ public:
 // src: PC_PDB_2019 0x140466520
 BSStorageDefs::ErrorCode BSStorage::PrepareStreamBuffer(unsigned __int64 aSize)
 {
-	BSStorageDefs::ErrorCode result = BSStorageDefs::kSuccess;
+	BSStorageDefs::ErrorCode result = BSStorageDefs::NONE;
 	if (upStreamBuffer->Remaining() < aSize)
 	{
 		result = FlushStreamBuffer();

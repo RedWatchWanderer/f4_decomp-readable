@@ -7,7 +7,7 @@
 struct AnimationDataSetupEvent;
 
 // The event notification result.  src: RTTI (ProcessEvent's return type)
-enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
+enum BSEventNotifyControl { Continue = 0, Stop = 1 };
 
 template <class Event> class BSTEventSource;
 
@@ -115,7 +115,7 @@ BSTGlobalEvent::EventSource<Event>::EventSource(void* mgr)
 template <class Event>
 BSEventNotifyControl BSTGlobalEvent::EventSource<Event>::ProcessEvent(const KillSDMEvent&, ::BSTEventSource<KillSDMEvent>*)
 {
-    return kContinue;
+    return Continue;
 }
 
 template struct BSTGlobalEvent::EventSource<AnimationDataSetupEvent>;

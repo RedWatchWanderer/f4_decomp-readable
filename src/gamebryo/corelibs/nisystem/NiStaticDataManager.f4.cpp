@@ -6,7 +6,7 @@
 
 // @f4 0x141b3fa00  gamebryo/corelibs/nisystem/NiStaticDataManager.cpp:37
 
-enum MEM_CONTEXT { kNetImmerseContext = 0x3b };
+enum MEM_CONTEXT { MC_GB_SYSTEM = 0x3b };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {
@@ -46,7 +46,7 @@ extern "C" void NiSystemSDM_Init(); // Initializes the core memory manager and s
 void NiStaticDataManager::Init(const NiInitOptions* pkOptions)
 {
     {
-        AutoMemContext context(kNetImmerseContext);
+        AutoMemContext context(MC_GB_SYSTEM);
         if (!pkOptions && !NiStaticDataManager_ms_pkInitOptions) {
             pkOptions = new NiInitOptions;
             NiStaticDataManager_ms_bAutoCreatedInitOptions = true;

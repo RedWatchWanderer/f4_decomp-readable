@@ -21,7 +21,7 @@ struct MemoryContextScope {
 namespace BSStorageDefs {
 // src: PC_PDB_2019 (enum name)
 enum ErrorCode {
-    kSuccess = 0
+    NONE = 0
 };
 }
 
@@ -39,7 +39,7 @@ public:
     __forceinline bool ReadData(T& arValue) const
     {
         __declspec(align(8)) T kTemp;
-        if (Read(sizeof(T), reinterpret_cast<char*>(&kTemp)) == BSStorageDefs::kSuccess) {
+        if (Read(sizeof(T), reinterpret_cast<char*>(&kTemp)) == BSStorageDefs::NONE) {
             arValue = kTemp;
             return true;
         }
@@ -51,10 +51,10 @@ public:
     {
         __declspec(align(8)) T kTemp;
         BSStorageDefs::ErrorCode eResult = Read(sizeof(T), reinterpret_cast<char*>(&kTemp));
-        if (eResult == BSStorageDefs::kSuccess) {
+        if (eResult == BSStorageDefs::NONE) {
             arValue = kTemp;
         }
-        return eResult == BSStorageDefs::kSuccess;
+        return eResult == BSStorageDefs::NONE;
     }
 
     unsigned int uiRefCount;
@@ -179,10 +179,10 @@ class IProfilePolicy;
 // src: PC_PDB_2019 (class name)
 class Stack : public BSIntrusiveRefCounted {
 public:
-    enum State { kState0 };
-    enum FreezeState { kFreeze0 };
-    enum StackType { kType0 };
-    enum PushResult { kPushSuccess = 0 };
+    enum State { STATE_RUNNING };
+    enum FreezeState { FREEZE_UNFROZEN };
+    enum StackType { TYPE_NORMAL };
+    enum PushResult { PUSH_SUCCESS = 0 };
 
     ~Stack();
     void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
@@ -230,7 +230,7 @@ bool Stack::LoadStack(const BSStorage& arkStorage, IVMSaveLoadInterface& akSaveL
         kNextStack.Reset();
     }
     unsigned __int64 uiObjectID;
-    if (bretVal && akStackCallbackSaveInterface.LoadStackCallback(arkStorage, arbDataValid, kCallback) && arkStorage.Read(sizeof(uiObjectID), reinterpret_cast<char*>(&uiObjectID)) == BSStorageDefs::kSuccess) {
+    if (bretVal && akStackCallbackSaveInterface.LoadStackCallback(arkStorage, arbDataValid, kCallback) && arkStorage.Read(sizeof(uiObjectID), reinterpret_cast<char*>(&uiObjectID)) == BSStorageDefs::NONE) {
         bretVal = true;
         if (uiObjectID) {
             arbDataValid = akSaveLoadInterface.GetObjectBySaveHandle(uiObjectID, kObjToUnbind) && arbDataValid;
@@ -244,7 +244,7 @@ bool Stack::LoadStack(const BSStorage& arkStorage, IVMSaveLoadInterface& akSaveL
     for (unsigned int uicurFrame = 0; uicurFrame < uiFrameCount && bretVal; ++uicurFrame) {
         bretVal = arkStorage.ReadValue(uiPageHint);
         if (bretVal) {
-            bretVal = PushBlankFrame(uiPageHint, true) == kPushSuccess;
+            bretVal = PushBlankFrame(uiPageHint, true) == PUSH_SUCCESS;
             StackFrame* pframe = pTop;
             if (bretVal && pframe) {
                 bool bframeValid = true;

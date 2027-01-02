@@ -191,21 +191,21 @@ private:
 // src: modding-community facts (the values, named after the editor's list of package location types)
 enum PACK_LOC_TYPE
 {
-    PACK_LOC_NEAR_REFERENCE = 0,
-    PACK_LOC_IN_CELL = 1,
-    PACK_LOC_NEAR_PACKAGE_START = 2,
-    PACK_LOC_NEAR_EDITOR_LOCATION = 3,
-    PACK_LOC_OBJECT_ID = 4,
-    PACK_LOC_OBJECT_TYPE = 5,
-    PACK_LOC_NEAR_LINKED_REFERENCE = 6,
-    PACK_LOC_AT_PACKAGE_LOCATION = 7,
-    PACK_LOC_ALIAS_REFERENCE = 8,
-    PACK_LOC_ALIAS_LOCATION = 9,
-    PACK_LOC_TARGET = 10,
-    PACK_LOC_TARGET_LOCATION = 11,
-    PACK_LOC_NEAR_SELF = 12,
-    PACK_LOC_NEAR_EDITOR_LOCATION_CELL = 13,
-    PACK_LOC_ALIAS_REF_COLLECTION = 14
+    PLT_REFERENCE = 0,
+    PLT_CELL = 1,
+    PLT_CURRLOC = 2,
+    PLT_EDITORLOC = 3,
+    PLT_OBJECT = 4,
+    PLT_TYPE = 5,
+    PLT_LINKEDREF = 6,
+    PLT_FIRSTLOC = 7,
+    PLT_REF_ALIAS = 8,
+    PLT_LOC_ALIAS = 9,
+    PLT_INTERRUPT_DATA = 10,
+    PLT_PACK_DATA_TARGET = 11,
+    PLT_SELF = 12,
+    PLT_EDITOR_CELL = 13,
+    PLT_REF_COLLECTION = 14
 };
 
 // src: reasoned name (the handle that stands for no reference, kept as an object of the engine)
@@ -238,7 +238,7 @@ public:
     BSPointerHandle<TESObjectREFR> GetLocRefHandle() const
     {
         BSPointerHandle<TESObjectREFR> hRef(BSUntypedPointerHandle_21_5_hNull);
-        if (eLocType == PACK_LOC_NEAR_REFERENCE)
+        if (eLocType == PLT_REFERENCE)
             hRef.m_handle.m_handle = iRefHandle;
         return hRef;
     }
@@ -246,13 +246,13 @@ public:
     // src: reasoned name (the keyword of a near-linked-reference location; null for any other location type)
     BGSKeyword* GetLocKeyword() const
     {
-        return eLocType == PACK_LOC_NEAR_LINKED_REFERENCE ? static_cast<BGSKeyword*>(pObject) : 0;
+        return eLocType == PLT_LINKEDREF ? static_cast<BGSKeyword*>(pObject) : 0;
     }
 
     // src: reasoned name (the cell of an in-cell location; null for any other location type)
     TESObjectCELL* GetLocCell() const
     {
-        return eLocType == PACK_LOC_IN_CELL ? pCell : 0;
+        return eLocType == PLT_CELL ? pCell : 0;
     }
 
     // src: PC_PDB_2019 (the members; the last three share the storage at 18)
@@ -276,7 +276,7 @@ bool PackageLocation::IsAtLocation(Actor* apActor, unsigned int aiRadius)
     // Q14: the cases stand in the order of the compiled code; in ascending order of the location type the
     // function compiles to different code (4 bytes longer).
     switch (eLocType) {
-    case PACK_LOC_NEAR_REFERENCE: {
+    case PLT_REFERENCE: {
         // Within the radius of the location's reference.
         // Q14: the looked-up pointer is copied into a second holder that owns the release; a single owning
         // holder that the lookup fills directly compiles to different code (68 bytes longer).
@@ -285,14 +285,14 @@ bool PackageLocation::IsAtLocation(Actor* apActor, unsigned int aiRadius)
             bAtLocation = true;
         break;
     }
-    case PACK_LOC_NEAR_LINKED_REFERENCE: {
+    case PLT_LINKEDREF: {
         // Within the radius of the reference the actor is linked to with the location's keyword.
         BSScopedHandleRef<TESObjectREFR> spref(apActor->GetLinkedRef(GetLocKeyword()));
         if (spref && apActor->GetDistanceSqFromReference(spref, false, false, true) <= (float)(aiRadius * aiRadius))
             bAtLocation = true;
         break;
     }
-    case PACK_LOC_NEAR_PACKAGE_START: {
+    case PLT_CURRLOC: {
         // The form kept as the actor's package start location, as a cell and as a worldspace.
         TESObjectCELL* pcell = static_cast<TESObjectCELL*>(TESObjectREFR_GetPackageStartLocationInteriorCell(apActor));
         TESWorldSpace* pspace = static_cast<TESWorldSpace*>(GetTypedExtraForm74(apActor));
@@ -313,8 +313,8 @@ bool PackageLocation::IsAtLocation(Actor* apActor, unsigned int aiRadius)
         }
         break;
     }
-    case PACK_LOC_NEAR_EDITOR_LOCATION:
-    case PACK_LOC_NEAR_EDITOR_LOCATION_CELL: {
+    case PLT_EDITORLOC:
+    case PLT_EDITOR_CELL: {
         // Where the actor was placed: the point, the rotation, and the cell or worldspace as one form.
         NiPoint3 point(NiPoint3_ZERO);
         NiPoint3 angle(NiPoint3_ZERO);
@@ -328,7 +328,7 @@ bool PackageLocation::IsAtLocation(Actor* apActor, unsigned int aiRadius)
                 pCell = static_cast<TESObjectCELL*>(pform);
             else
                 pspace = static_cast<TESWorldSpace*>(pform);
-            if (eLocType == PACK_LOC_NEAR_EDITOR_LOCATION_CELL && pCell) {
+            if (eLocType == PLT_EDITOR_CELL && pCell) {
                 // The cell location is met by being in that cell.
                 bAtLocation = pCell == pparent;
             } else {
@@ -345,14 +345,14 @@ bool PackageLocation::IsAtLocation(Actor* apActor, unsigned int aiRadius)
         }
         break;
     }
-    case PACK_LOC_IN_CELL: {
+    case PLT_CELL: {
         // In the location's cell.
         TESObjectCELL* pcell = GetLocCell();
         if (pcell && pparent == pcell)
             bAtLocation = true;
         break;
     }
-    case PACK_LOC_NEAR_SELF:
+    case PLT_SELF:
         // The actor is always near itself.
         bAtLocation = true;
         break;

@@ -34,23 +34,23 @@ inline void operator delete[](void* apMemory, MemoryManager& arManager)
 
 // A plugin chunk type.  src: PC_PDB_2019 (CHUNK_ID)
 enum CHUNK_ID {
-    CHUNK_DATA = 0x41544144,
-    CHUNK_PRKC = 0x434b5250,
-    CHUNK_CTDA = 0x41445443,
-    CHUNK_EPFT = 0x54465045,
-    CHUNK_EPFD = 0x44465045,
-    CHUNK_EPF2 = 0x32465045,
-    CHUNK_EPF3 = 0x33465045,
-    CHUNK_EPFB = 0x42465045,
-    CHUNK_SCDA = 0x41444353,
-    CHUNK_SCTX = 0x58544353,
-    CHUNK_QNAM = 0x4d414e51,
-    CHUNK_SCHR = 0x52484353,
-    CHUNK_SCRO = 0x4f524353,
-    CHUNK_SCRV = 0x56524353,
-    CHUNK_SLSD = 0x44534c53,
-    CHUNK_SCVR = 0x52564353,
-    CHUNK_PRKF = 0x464b5250
+    DATA_ID = 0x41544144,
+    PRKC_ID = 0x434b5250,
+    CIDA_ID = 0x41445443,
+    EPFT_ID = 0x54465045,
+    EPFD_ID = 0x44465045,
+    EPF2_ID = 0x32465045,
+    EPF3_ID = 0x33465045,
+    EPFB_ID = 0x42465045,
+    SCDA_ID = 0x41444353,
+    SCTX_ID = 0x58544353,
+    QNAM_ID = 0x4d414e51,
+    SCHR_ID = 0x52484353,
+    SCRO_ID = 0x4f524353,
+    SCRV_ID = 0x56524353,
+    SLSD_ID = 0x44534c53,
+    SCVR_ID = 0x52564353,
+    PRKF_ID = 0x464b5250
 };
 
 // The plugin file being read.  src: f4decomp_symbols.json (TESFile), PC_PDB_2019 (m_actualChunkSize)
@@ -169,7 +169,7 @@ public:
 class BGSEntryPointFunctionData {
 public:
     enum ENTRY_POINT_FUNCTION_DATA {
-        Unknown_FunctionDataInvalid = 0
+        NONE = 0
     };
 
     static BGSEntryPointFunctionData* CreateFunctionDataOfType(ENTRY_POINT_FUNCTION_DATA aeType, BGSPerk* apPerk, uint16_t ausIndex);
@@ -204,23 +204,23 @@ bool BGSEntryPointPerkEntry::Load(TESFile* apFile)
             break;
         }
         switch (chunkid) {
-        case CHUNK_DATA:
+        case DATA_ID:
             retVal = apFile->m_actualChunkSize == 3;
             if (retVal) {
                 apFile->GetChunkData(&Data, apFile->m_actualChunkSize);
                 pConditionsArray = new (MemoryManager_Instance_cbuffer) TESCondition[Data.cNumConditions];
             }
             break;
-        case CHUNK_PRKC:
+        case PRKC_ID:
             apFile->GetChunkData(&ccurrentConditionsIndex, 1);
             break;
-        case CHUNK_CTDA:
+        case CIDA_ID:
             retVal = pConditionsArray != nullptr;
             if (retVal) {
                 pConditionsArray[ccurrentConditionsIndex].Load(apFile);
             }
             break;
-        case CHUNK_EPFT: {
+        case EPFT_ID: {
             uint8_t cfunctionDataType = 0;
             retVal = apFile->m_actualChunkSize == 1;
             if (retVal) {
@@ -230,24 +230,24 @@ bool BGSEntryPointPerkEntry::Load(TESFile* apFile)
             }
             break;
         }
-        case CHUNK_EPFD:
-        case CHUNK_EPF2:
-        case CHUNK_EPF3:
-        case CHUNK_EPFB:
-        case CHUNK_SCDA:
-        case CHUNK_SCTX:
-        case CHUNK_QNAM:
-        case CHUNK_SCHR:
-        case CHUNK_SCRO:
-        case CHUNK_SCRV:
-        case CHUNK_SLSD:
-        case CHUNK_SCVR:
+        case EPFD_ID:
+        case EPF2_ID:
+        case EPF3_ID:
+        case EPFB_ID:
+        case SCDA_ID:
+        case SCTX_ID:
+        case QNAM_ID:
+        case SCHR_ID:
+        case SCRO_ID:
+        case SCRV_ID:
+        case SLSD_ID:
+        case SCVR_ID:
             retVal = pFunctionData != nullptr;
             if (retVal) {
                 retVal = pFunctionData->Load(apFile);
             }
             break;
-        case CHUNK_PRKF:
+        case PRKF_ID:
             return retVal;
         }
     } while (apFile->NextChunk());

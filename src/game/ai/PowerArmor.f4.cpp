@@ -3679,7 +3679,7 @@ enum SEX
 enum PROCESS_TYPE
 {
     PROCESS_TYPE_MIDDLE_HIGH = 1,  // the process levels below the highest start here
-    kProcessValue4 = 4       // meaning unknown
+    PROCESS_TYPE_COUNT = 4       // meaning unknown
 };
 
 enum IO_TASK_PRIORITY
@@ -4290,7 +4290,7 @@ void PowerArmor::Update(Actor& arWearer, float afDelta)
     else if (state == 3)
     {
         if (sparmorFurniture->UnknownVirtual468())
-            SwitchFromPowerArmorFurnitureLoaded(arWearer, kProcessValue4);
+            SwitchFromPowerArmorFurnitureLoaded(arWearer, PROCESS_TYPE_COUNT);
     }
     else if (state == 5)
     {
@@ -4304,7 +4304,7 @@ void PowerArmor::Update(Actor& arWearer, float afDelta)
             {
                 if (&arWearer == TESObjectREFR_pPlayerRefr || IsExitLocationClear(arWearer, 0))
                 {
-                    SwitchFromPowerArmorActorLoaded(arWearer, kProcessValue4);
+                    SwitchFromPowerArmorActorLoaded(arWearer, PROCESS_TYPE_COUNT);
                 }
                 else if (arWearer.pCurrentProcess)
                 {
@@ -4321,7 +4321,7 @@ void PowerArmor::Update(Actor& arWearer, float afDelta)
         {
             if (pPreload)
                 pPreload->bUnknown156 = true;
-            DoActorToFurnitureSwap(arWearer, *sparmorFurniture, kProcessValue4);
+            DoActorToFurnitureSwap(arWearer, *sparmorFurniture, PROCESS_TYPE_COUNT);
         }
     }
 
@@ -4782,7 +4782,7 @@ public:
   char actorState[0x300 - 0x108];
   AIProcess *pCurrentProcess;
 };
-enum PROCESS_TYPE { PROCESS_NONE = 4 };
+enum PROCESS_TYPE { PROCESS_TYPE_COUNT = 4 };
 struct Items : BSTArrayHeapAllocator, BSTArrayBase {
   Items() {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
@@ -4890,7 +4890,7 @@ void DoActorToFurnitureSwap(Actor &arWearer, TESObjectREFR &arFurniture,
                             PROCESS_TYPE aProcessTypeOverride) {
   PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(
       true, false);
-  int wearerProcessLevel = aProcessTypeOverride == PROCESS_NONE ? Actor_GetProcessLevel(&arWearer)
+  int wearerProcessLevel = aProcessTypeOverride == PROCESS_TYPE_COUNT ? Actor_GetProcessLevel(&arWearer)
                                                      : aProcessTypeOverride;
   arFurniture.spExtraList->Remove(0x35);
   arWearer.spExtraList->Remove(0xd4);

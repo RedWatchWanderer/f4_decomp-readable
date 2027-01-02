@@ -10,10 +10,10 @@ namespace MagicSystem
 {
     enum CastingSource
     {
-        CS_LEFT_HAND,
-        CS_RIGHT_HAND,
-        CS_OTHER,
-        CS_INSTANT
+        LEFT_HAND,
+        RIGHT_HAND,
+        OTHER,
+        INSTANT
     };
 }
 

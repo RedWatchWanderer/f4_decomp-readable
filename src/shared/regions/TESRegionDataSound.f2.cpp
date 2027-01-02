@@ -5,7 +5,7 @@
 
 // @f4 0x14028fc50  shared/regions/TESRegionDataSound.cpp:300
 class BGSMusicType;
-enum REGION_DATA_ID { kSound = 7 };
+enum REGION_DATA_ID { REGION_DATA_SOUND_ID = 7 };
 
 class TESRegionData
 {
@@ -35,7 +35,7 @@ public:
 // src: PC_PDB_2019 0x14028fc50
 void TESRegionDataSound::BlendInto(const TESRegionData* apRegionData, unsigned int aiTotalBlending)
 {
-    if (!apRegionData || apRegionData->GetID() != kSound || !aiTotalBlending)
+    if (!apRegionData || apRegionData->GetID() != REGION_DATA_SOUND_ID || !aiTotalBlending)
         return;
 
     const TESRegionDataSound* other = static_cast<const TESRegionDataSound*>(apRegionData);

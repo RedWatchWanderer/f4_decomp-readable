@@ -101,7 +101,7 @@ public:
 };
 class BGSTerrainNode {
 public:
-  enum CONTENT_TYPE { CT_ALL = 0x7f };
+  enum CONTENT_TYPE { ALL = 0x7f };
   BGSTerrainManager *pManager;
   BSResource::RHandleType<BSResource::BtrEntry, BSResource::BtrDB> ChunkHandle;
   BSResource::RHandleType<BSResource::BtoEntry, BSResource::BtoDB> BlockHandle;
@@ -119,7 +119,7 @@ public:
 BGSTerrainNode::~BGSTerrainNode() {
   MemoryContext context(0x51);
   pManager->RemoveFadeNode(this);
-  UnloadData(CT_ALL);
+  UnloadData(ALL);
 }
 }   // namespace ns_BGSTerrainNode_dtor
 

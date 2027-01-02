@@ -28,8 +28,8 @@ inline vector<char>::vector(const vector<char>& _Right)
 
 // src: reasoned (values from the calls in the FutBinaryFileC open functions)
 enum FutErrorCodeE {
-    FUT_ERR_BAD_FILE_TYPE = 2,
-    FUT_ERR_FILE_OPEN = 4
+    FUTERR_FILE_INCORRECT_TYPE = 2,
+    FUTERR_FILE_NOT_READABLE = 4
 };
 
 void futSetLastError(FutErrorCodeE aeCode, std::string aMessage);
@@ -60,7 +60,7 @@ bool FutBinaryFileC::openForUpdate(const std::string& fname)
     close();
     fptr = fopen(fname.c_str(), "r+b");
     if (!fptr) {
-        futSetLastError(FUT_ERR_FILE_OPEN, fname);
+        futSetLastError(FUTERR_FILE_NOT_READABLE, fname);
         return false;
     }
     std::vector<char> buff(fileId.size() + 1);
@@ -69,7 +69,7 @@ bool FutBinaryFileC::openForUpdate(const std::string& fname)
     std::vector<char> buff2(buff);
     buff2[5] = fileId[5];
     if (fileId.compare(&buff2[0]) != 0) {
-        futSetLastError(FUT_ERR_BAD_FILE_TYPE, fname);
+        futSetLastError(FUTERR_FILE_INCORRECT_TYPE, fname);
         close();
         return false;
     }

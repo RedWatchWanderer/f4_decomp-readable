@@ -21,7 +21,7 @@ class RetrieveExternalAccountRequest;
 
 enum BNetError
 {
-    BNetErrorNone = 0
+    Success = 0
 };
 
 struct OnOperationCompleted

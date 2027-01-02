@@ -24,8 +24,8 @@ public:
 };
 
 enum EXTRA_DATA_TYPE {
-    EXTRA_USED_MARKERS = 0x12,
-    EXTRA_RESERVED_MARKERS = 0x7e
+    EXTRA_USEDMARKERS = 0x12,
+    EXTRA_RESERVEDMARKERS = 0x7e
 };
 
 
@@ -109,7 +109,7 @@ static __forceinline void GetFirstFreeMarkerIndexImpl(TESObjectREFR* pRef, const
     }
 
     BSAutoReadLock locker(&pRef->spExtraList.pPtr->ExtraRWLock);
-    ExtraReservedMarkers* pReservedMarkers = static_cast<ExtraReservedMarkers*>(pRef->spExtraList.pPtr->GetByType(EXTRA_RESERVED_MARKERS));
+    ExtraReservedMarkers* pReservedMarkers = static_cast<ExtraReservedMarkers*>(pRef->spExtraList.pPtr->GetByType(EXTRA_RESERVEDMARKERS));
 
     if (bIsFurniture)
     {
@@ -122,7 +122,7 @@ static __forceinline void GetFirstFreeMarkerIndexImpl(TESObjectREFR* pRef, const
     }
     else
     {
-        ExtraUsedMarkers* pUsedMarkers = static_cast<ExtraUsedMarkers*>(pRef->spExtraList.pPtr->GetByType(EXTRA_USED_MARKERS));
+        ExtraUsedMarkers* pUsedMarkers = static_cast<ExtraUsedMarkers*>(pRef->spExtraList.pPtr->GetByType(EXTRA_USEDMARKERS));
         NiPointer<Actor> spother;
         if (pUsedMarkers)
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(pUsedMarkers->GetMarkerUser(0), spother);

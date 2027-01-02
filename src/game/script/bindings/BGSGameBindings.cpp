@@ -3923,12 +3923,12 @@ void GameScript_BindGameToScript_st_Game_ShowTrainingMenu_Game_ShowTrainingMenu(
 }
 
 // @f4 0x1413c5ad0  game/script/bindings/BGSGameBindings.cpp:1294
-enum ScreenSplatterType { DefaultSplatter = 0 };
+enum ScreenSplatterType { SCREENSPLATTER_BLOOD = 0 };
 class ScreenSplatter { public: static void Activate(unsigned, float, ScreenSplatterType); };
 
 void GameScript_BindGameToScript_st_Game_TriggerScreenBlood_Game_TriggerScreenBlood(void*, void*, void*, unsigned count)
 {
-    ScreenSplatter::Activate(count, 0.0f, DefaultSplatter);
+    ScreenSplatter::Activate(count, 0.0f, SCREENSPLATTER_BLOOD);
 }
 
 // @f4 0x1413c5af0  game/script/bindings/BGSGameBindings.cpp:1296

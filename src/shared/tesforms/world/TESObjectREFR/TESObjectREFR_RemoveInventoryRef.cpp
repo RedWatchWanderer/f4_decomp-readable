@@ -79,7 +79,7 @@ struct StackIndices : StackIndexAllocator, BSTArrayBase {
     }
   }
 };
-enum ITEM_REMOVE_REASON { RemoveNone, DropInWorld = 3, MoveToContainer = 4 };
+enum ITEM_REMOVE_REASON { IRR_NONE, IRR_DROPPING = 3, IRR_STORE_IN_CONTAINER = 4 };
 class TESObjectCELL;
 class TESObjectREFR : public TESForm {
 public:
@@ -188,9 +188,9 @@ bool TESObjectREFR::RemoveInventoryRef(TESObjectREFR *apRemoveRef, TESObjectREFR
       return false;
 
     RemoveItemData data(apRemoveRef->data.pObjectReference, 1,
-                        apAddToCont     ? MoveToContainer
-                        : abDropInWorld ? DropInWorld
-                                        : RemoveNone,
+                        apAddToCont     ? IRR_STORE_IN_CONTAINER
+                        : abDropInWorld ? IRR_DROPPING
+                                        : IRR_NONE,
                         findRef.uiStackID, apAddToCont, 0, 0);
     RemoveItem(data);
     return true;

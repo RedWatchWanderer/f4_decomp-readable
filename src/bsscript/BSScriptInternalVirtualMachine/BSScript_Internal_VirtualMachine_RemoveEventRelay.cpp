@@ -20,7 +20,7 @@ void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aIn
 
 enum MEM_CONTEXT
 {
-	MC_SCRIPT_VM = 0x12
+	MC_VM_SYSTEM = 0x12
 };
 
 // src: PDB 1.10.155 (class AutoMemContext: the constructor, the destructor, Enter, Leave and iOldMemContext; the PDB leaves Enter's last three parameters unnamed)
@@ -291,7 +291,7 @@ public:
 void BSScript::Internal::VirtualMachine::RemoveEventRelay(unsigned __int64 ahSourceObject, const BSFixedString& asEventName, const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& apDestObj)
 {
 	unsigned __int64 hSourceObject = ahSourceObject; // Q14: a copy of the source object handle, kept for the bytes (the PDB lists no such local); 430 B with it, 442 B without
-	AutoMemContext context(MC_SCRIPT_VM, true, __FILE__, __LINE__);
+	AutoMemContext context(MC_VM_SYSTEM, true, __FILE__, __LINE__);
 	BSAutoLock<BSSpinLock> guard(kEventRelayLock);
 	BSTSmartPointer<EventRelay, BSTSmartPointerIntrusiveRefCount> spRelay;
 	if (kEventRelays.GetAt(hSourceObject, spRelay) && spRelay)

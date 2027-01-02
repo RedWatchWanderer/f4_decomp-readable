@@ -123,7 +123,7 @@ class PlayerCameraTransitionState : public TESCameraState {
   unsigned __int64 uiStartTime;
   unsigned uiDuration;
   StatePtr spStartState, spEndState;
-  enum InterpolationType { Linear, SmoothStep };
+  enum InterpolationType { LINEAR, SMOOTHSTEP };
   InterpolationType eInterpolation;
   bool bUpdateStartState, bUpdateEndState;
 
@@ -142,7 +142,7 @@ void PlayerCameraTransitionState::Update(StatePtr &aspNextState) {
     else if (fprogress < 0.0f)
       fprogress = 0.0f;
     switch (eInterpolation) {
-    case SmoothStep:
+    case SMOOTHSTEP:
       fprogress = (3.0f - 2.0f * fprogress) * (fprogress * fprogress);
       break;
     default:

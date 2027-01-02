@@ -116,7 +116,7 @@ void bnet_BaseHttpRequest_AddBEAMPlatform(void* self);
 namespace bnet {
 
 enum LoggerSeverity {
-    LS_Error = 4
+    Warning = 4
 };
 
 class BdkMemoryLogT {};
@@ -133,7 +133,7 @@ __forceinline void WriteFixedStr(JsonWriter* w, const BnetFixedString& s) {
     const char* text = s.c_str();
     if (text == 0) {
         if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::LS_Error, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
     } else {
         bnet_impl_detail_FixedString_Append_4096_uint64(w, text, bnet_impl_StringUtil_CodePointLength_char(text));

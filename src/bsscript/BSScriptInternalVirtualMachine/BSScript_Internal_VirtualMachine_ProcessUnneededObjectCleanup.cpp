@@ -18,7 +18,7 @@ struct BSPrecisionTimer {
 };
 
 enum MEM_CONTEXT {
-    MC_VM = 20
+    MC_VM_OBJECT = 20
 };
 
 class AutoMemContext {
@@ -308,7 +308,7 @@ class VirtualMachine : public IVirtualMachine {
 // src: PC_PDB_2019 0x142740fe0
 bool VirtualMachine::ProcessUnneededObjectCleanup(float aTimeBudget)
 {
-    AutoMemContext memContext(MC_VM);
+    AutoMemContext memContext(MC_VM_OBJECT);
     BSAutoLock<BSSpinLock> lock(kAttachedScriptsLock);
     const bool doFullClean = !(aTimeBudget > 0.0f);
     AttachedScriptIterator currentObject =

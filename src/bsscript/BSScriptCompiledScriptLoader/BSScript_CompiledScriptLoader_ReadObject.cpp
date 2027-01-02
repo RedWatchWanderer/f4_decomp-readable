@@ -102,7 +102,7 @@ namespace BSStorageDefs
 
     enum SeekMode
     {
-        SEEK_BEGIN = 0
+        BEGIN = 0
     };
 }
 

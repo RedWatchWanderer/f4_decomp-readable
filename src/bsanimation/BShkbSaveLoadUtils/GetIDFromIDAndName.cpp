@@ -58,7 +58,7 @@ public:
 
 private:
     enum StartStateMode { START_STATE_MODE_DEFAULT };
-    enum StateMachineSelfTransitionMode { SELF_TRANSITION_MODE_DEFAULT };
+    enum StateMachineSelfTransitionMode { SELF_TRANSITION_MODE_NO_TRANSITION };
 
     hkbEvent m_eventToSendWhenStateOrTransitionChanges;
     hkRefPtr<hkbCustomIdSelector> m_startStateIdSelector;

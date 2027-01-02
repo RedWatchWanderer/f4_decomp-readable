@@ -68,8 +68,8 @@ enum DIALOGUE_TYPE
 
 enum DIALOGUE_SUBTYPE
 {
-    kSubtype_Refuse = 0x14,
-    kSubtype_RefuseOwned = 0x16
+    DST_FAVOR_REFUSE = 0x14,
+    DST_FAVOR_MORALITY_REFUSE = 0x16
 };
 
 
@@ -78,7 +78,7 @@ class BGSAnimationSubGraphDataSingleton
 public:
     enum Role
     {
-        kRole_Furniture = 2
+        SGR_FURNITURE = 2
     };
 };
 
@@ -257,7 +257,7 @@ COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned
     if (abOwned && (iFurnFlags & 0x80000000u) > 0)
     {
         apActor->pCurrentProcess->ProcessGreet(
-            apActor, DT_FAVORS, kSubtype_RefuseOwned, pPlayer, 0, false, false, true, false);
+            apActor, DT_FAVORS, DST_FAVOR_MORALITY_REFUSE, pPlayer, 0, false, false, true, false);
     }
     else if (TESObjectACTI::GetCanInteract(*apActor, *apItemActivated) && apItemActivated->HasFreeMarker(true))
     {
@@ -270,7 +270,7 @@ COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned
                     *pactorRace,
                     apActor->GetAnimationSex(),
                     false,
-                    BGSAnimationSubGraphDataSingleton::kRole_Furniture,
+                    BGSAnimationSubGraphDataSingleton::SGR_FURNITURE,
                     0x8a,
                     apActor,
                     *apItemActivated,
@@ -285,7 +285,7 @@ COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned
     if (brefuse)
     {
         apActor->pCurrentProcess->ProcessGreet(
-            apActor, DT_FAVORS, kSubtype_Refuse, pPlayer, 0, false, false, true, false);
+            apActor, DT_FAVORS, DST_FAVOR_REFUSE, pPlayer, 0, false, false, true, false);
         apActor->pCurrentProcess->SetPCapLineFired(false);
         eResult = COMMAND_REFUSAL_IMPOSSIBLE;
     }

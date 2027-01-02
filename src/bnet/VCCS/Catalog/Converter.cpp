@@ -48,7 +48,7 @@ bool operator!=(const StdAllocator<T>&, const StdAllocator<U>&) { return false; 
 namespace bnet {
 
 enum LoggerSeverity {
-    kLoggerSeverity_Error = 4
+    Warning = 4
 };
 
 class BdkMemoryLogT;
@@ -81,7 +81,7 @@ struct FixedStringData {
     const char* c_str() const { return kHeap.capacity() ? &*kHeap.begin() : acBuffer; }
     unsigned __int64 size() const { return uiLength; }
     unsigned __int64 MaxSize() const { return kHeap.capacity() ? kHeap.capacity() - 1 : N - 1; }
-    static bool LogEnabled() { return bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= bnet::kLoggerSeverity_Error && bnet_Logger_s_maxDetail >= 0; }
+    static bool LogEnabled() { return bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= bnet::Warning && bnet_Logger_s_maxDetail >= 0; }
 
     CharVector kHeap;
     unsigned __int64 uiLength;
@@ -112,7 +112,7 @@ void FixedString40::bnet_impl_detail_FixedString_Append_40_uint64(const char* ap
 {
     if (!apText) {
         if (auiLength && LogEnabled())
-            bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kLoggerSeverity_Error, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+            bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::Warning, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
         return;
     }
     if (!auiLength)
@@ -123,7 +123,7 @@ void FixedString40::bnet_impl_detail_FixedString_Append_40_uint64(const char* ap
         kHeap.resize(uiNewLength + 1);
         if (!bDynamic) {
             if (LogEnabled())
-                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kLoggerSeverity_Error, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "FixedString size exceeded original capacity, memory will be allocated");
+                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::Warning, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "FixedString size exceeded original capacity, memory will be allocated");
             memcpy(&*kHeap.begin(), acBuffer, uiLength + 1);
             acBuffer[0] = 0;
         }
@@ -132,7 +132,7 @@ void FixedString40::bnet_impl_detail_FixedString_Append_40_uint64(const char* ap
         uiLength = uiNewLength;
     } else {
         if (MaxSize() < uiNewLength && LogEnabled())
-            bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kLoggerSeverity_Error, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Source is bigger than available space on buffer");
+            bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::Warning, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Source is bigger than available space on buffer");
         const unsigned __int64 uiCopy = std::min(auiLength, MaxSize() - uiLength);
         memcpy(acBuffer + uiLength, apText, uiCopy);
         uiLength += uiCopy;
@@ -155,7 +155,7 @@ void FixedString300::bnet_impl_detail_FixedString_Append_300_uint64(const char* 
 {
     if (!apText) {
         if (auiLength && LogEnabled())
-            bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kLoggerSeverity_Error, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+            bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::Warning, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
         return;
     }
     if (!auiLength)
@@ -166,7 +166,7 @@ void FixedString300::bnet_impl_detail_FixedString_Append_300_uint64(const char* 
         kHeap.resize(uiNewLength + 1);
         if (!bDynamic) {
             if (LogEnabled())
-                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kLoggerSeverity_Error, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "FixedString size exceeded original capacity, memory will be allocated");
+                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::Warning, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "FixedString size exceeded original capacity, memory will be allocated");
             memcpy(&*kHeap.begin(), acBuffer, uiLength + 1);
             acBuffer[0] = 0;
         }
@@ -175,7 +175,7 @@ void FixedString300::bnet_impl_detail_FixedString_Append_300_uint64(const char* 
         uiLength = uiNewLength;
     } else {
         if (MaxSize() < uiNewLength && LogEnabled())
-            bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kLoggerSeverity_Error, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Source is bigger than available space on buffer");
+            bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::Warning, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Source is bigger than available space on buffer");
         const unsigned __int64 uiCopy = std::min(auiLength, MaxSize() - uiLength);
         memcpy(acBuffer + uiLength, apText, uiCopy);
         uiLength += uiCopy;

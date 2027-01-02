@@ -14,7 +14,7 @@ public:
 
 enum CALENDAR_MONTH
 {
-    CM_JANUARY = 0
+    MONTH_NONE = 0
 };
 
 // src: PC_PDB_2019 (Date)

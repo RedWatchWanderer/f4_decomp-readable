@@ -2994,8 +2994,8 @@ template <class T> class BSScrapArray;
 // src: PC_PDB_2019 TESActorBaseData flags seen through TESNPC
 enum SEX
 {
-    MALE = 0,
-    FEMALE = 1
+    SEX_MALE = 0,
+    SEX_FEMALE = 1
 };
 
 class TESNPC
@@ -3240,7 +3240,7 @@ public:
     {
         SEX sex = pObjectReference->GetSex();
         if (pObjectReference && pObjectReference->IsOppositeGenderAnims())
-            sex = (SEX)(sex == MALE);
+            sex = (SEX)(sex == SEX_MALE);
         return sex;
     }
 
@@ -3263,7 +3263,7 @@ void Actor::CollectAllKeywords(BSScrapArray<const BGSKeyword*>& arOutKeywordA, c
 
     ActorTemplateData* ptemplate = GetVisualsRace();
     if (!ptemplate || !ptemplate->IsFlagSet9()) {
-        if (GetAnimationSex() == FEMALE) {
+        if (GetAnimationSex() == SEX_FEMALE) {
             const BGSKeyword* pfemaleKeyword = NPCUtils::GetFemaleKeyword();
             AddKeyword(arOutKeywordA, pfemaleKeyword);
         }
@@ -13517,7 +13517,7 @@ public:
 	void AIProcess_FadeIn(Actor* apActor, bool abInstant);  // FadeIn
 	void AIProcess_SetElevatorFadeTimer(float afTime);  // SetElevatorFadeTimer
 	bool AIProcess_FadeUpdate(Actor* apActor, float afDelta);  // FadeUpdate
-	enum PROCESS_TYPE { PROCESS_TYPE_HIGH = 0, PROCESS_NONE = 4 };
+	enum PROCESS_TYPE { PROCESS_TYPE_HIGH = 0, PROCESS_TYPE_COUNT = 4 };
 	uint8_t unk00[0xDF];
 	unsigned char ucProcessLevel;
 	PROCESS_TYPE GetProcessLevel() const { return static_cast<PROCESS_TYPE>(ucProcessLevel); }
@@ -13561,7 +13561,7 @@ void Actor::Actor_UpdateNonRenderSafe(float)
 			else
 				currentProcess->AIProcess_SetElevatorFadeTimer(fTimer - appTimer_fDelta);
 		}
-		if ((currentProcess ? currentProcess->GetProcessLevel() : AIProcess::PROCESS_NONE) == AIProcess::PROCESS_TYPE_HIGH)
+		if ((currentProcess ? currentProcess->GetProcessLevel() : AIProcess::PROCESS_TYPE_COUNT) == AIProcess::PROCESS_TYPE_HIGH)
 			currentProcess->AIProcess_FadeUpdate(this, 0.0f);
 	}
 	if (pObjectReference)

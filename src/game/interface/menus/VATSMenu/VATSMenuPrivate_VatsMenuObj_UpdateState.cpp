@@ -351,7 +351,7 @@ public:
 
 namespace ActionPoints
 {
-    enum Action { ACTION_NONE = 0 };
+    enum Action { ACTION_ATTACK_UNARMED = 0 };
 }
 // ActionPoints::IsMeleeAttackAction  // src: PC_PDB_2019 0x140699520
 extern "C" bool ActionPoints_IsAttackAction(ActionPoints::Action aeAction);
@@ -389,8 +389,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FOR_EACH_STOP = 0,
-        FOR_EACH_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -433,11 +433,11 @@ public:
     BSTArrayConstIterator<T> end() const { return BSTArrayConstIterator<T>(QEmpty() ? 0 : QItems() + QSize()); }
     template <class TFunctor> BSContainer::ForEachResult ForEach(const TFunctor& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         for (const T& item : *this)
         {
             eResult = arFunctor(item);
-            if (eResult != BSContainer::FOR_EACH_CONTINUE)
+            if (eResult != BSContainer::Continue)
                 break;
         }
         return eResult;
@@ -597,7 +597,7 @@ namespace InterfaceStrings
 {
     const BSFixedString& QVATSMenu();
 }
-enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_HIDE = 3 };
+enum UI_MESSAGE_TYPE { UIMT_HIDE = 3 };
 class UIMessageQueue;
 extern "C" UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -674,8 +674,8 @@ private:
 
 enum CopyEventDataAction
 {
-    COPY_EVENT_DATA_CLEAR_RECEIVED = 1,
-    COPY_EVENT_DATA_CLEAR_VALUE = 2
+    CLEAR_EVENT_RECEIVED_FLAG = 1,
+    CLEAR_EVENT_VALUE = 2
 };
 
 class HUDPerkVaultBoySwfDisplayEvent
@@ -702,9 +702,9 @@ public:
     {
         BSAutoLock<BSSpinLock> locker(DataLock);
         BSTEventValueData result(EventDataStruct);
-        if (aeAction & COPY_EVENT_DATA_CLEAR_RECEIVED)
+        if (aeAction & CLEAR_EVENT_RECEIVED_FLAG)
             EventDataStruct.EventReceived = false;
-        if (aeAction & COPY_EVENT_DATA_CLEAR_VALUE)
+        if (aeAction & CLEAR_EVENT_VALUE)
             EventDataStruct.OptionalValue.ClearValue();
         return result;
     }
@@ -1082,10 +1082,10 @@ void VATSMenuPrivate::VatsMenuObj::UpdateState(float afTimeDelta)
                         ++uivalidAttacks;
                 }
                 ++uinumCommands;
-                return BSContainer::FOR_EACH_CONTINUE;
+                return BSContainer::Continue;
             });
 
-        BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::BSTEventValueData vaultBoyAnim = CurrentPerkVB.CopyEventData(COPY_EVENT_DATA_CLEAR_RECEIVED);
+        BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::BSTEventValueData vaultBoyAnim = CurrentPerkVB.CopyEventData(CLEAR_EVENT_RECEIVED_FLAG);
         if (vaultBoyAnim.EventReceived && vaultBoyAnim.OptionalValue.HasValue())
         {
             HUDPerkVaultBoyData vbDisplayData = vaultBoyAnim.OptionalValue.QValue();
@@ -1127,7 +1127,7 @@ void VATSMenuPrivate::VatsMenuObj::UpdateState(float afTimeDelta)
         if (!CanShowMenu())
         {
             UIMessageQueue* pQueue = UIMessageQueue::QInstance();
-            pQueue->AddMessage(InterfaceStrings::QVATSMenu(), UI_MESSAGE_TYPE_HIDE);
+            pQueue->AddMessage(InterfaceStrings::QVATSMenu(), UIMT_HIDE);
             break;
         }
         if (bWantFreeLook)
@@ -1265,7 +1265,7 @@ void VATSMenuPrivate::VatsMenuObj::UpdateState(float afTimeDelta)
         else
         {
             UIMessageQueue* pQueue = UIMessageQueue::QInstance();
-            pQueue->AddMessage(InterfaceStrings::QVATSMenu(), UI_MESSAGE_TYPE_HIDE);
+            pQueue->AddMessage(InterfaceStrings::QVATSMenu(), UIMT_HIDE);
         }
         break;
     }

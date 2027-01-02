@@ -30,7 +30,7 @@ class Sequence : public bnet_Composite_bnet_ta_NonThreadSafe_ctor_ {
 public:
   virtual ~Sequence() {}
 };
-enum BNetError { success };
+enum BNetError { Success };
 namespace _impl {
 class AsyncOperation;
 template <class Operation, class Error> class Observable {

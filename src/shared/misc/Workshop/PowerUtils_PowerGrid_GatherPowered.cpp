@@ -354,7 +354,7 @@ struct RadiatorTest {
 };
 bool Workshop_lambda_58352a7c_operator_call(const RadiatorTest*, TESObjectREFR*);
 bool PowerUtils_ItemGeneratesPower(const TESObjectREFR&);
-enum LOGIC_OPERATION_VALUE : int { NoOperation = 0 };
+enum LOGIC_OPERATION_VALUE : int { LOGIC_NOOP = 0 };
 unsigned PowerUtils_CheckLogicGate(LOGIC_OPERATION_VALUE operation, unsigned inputs, unsigned active);
 
 struct InterruptTest {
@@ -464,7 +464,7 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
             const ActorValueInfo& op = *ActorValue::QInstance().pLOGIC_OPERATION;
             return static_cast<LOGIC_OPERATION_VALUE>(static_cast<int>(ref->GetActorValue(op)));
         }
-        return NoOperation;
+        return LOGIC_NOOP;
     };
 
     auto logicOutput = [](TESObjectREFR* const& ref) -> float {
@@ -507,7 +507,7 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
                     continue;
 
                 LOGIC_OPERATION_VALUE operation = gateOperation(prefr);
-                if (operation != NoOperation && logicGatesA.table.Size() > 0) {
+                if (operation != LOGIC_NOOP && logicGatesA.table.Size() > 0) {
                     unsigned hash = logicGatesA.policy(prefr);
                     GateInputs* pinputsA;
                     logicGatesA.table.GetAt(prefr, hash, pinputsA);
@@ -526,7 +526,7 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
                             if (input->state >= 0.0f) {
                                 ++processedCount;
                                 float fromInput = logicOutput(input->ref);
-                                if (gateOperation(input->ref) != NoOperation && fromInput >= 0.0f) {
+                                if (gateOperation(input->ref) != LOGIC_NOOP && fromInput >= 0.0f) {
                                     ++gates;
                                     active += fromInput > 0.0f;
                                     if (!arPoweredItemSet.tree.QContainsKeyImpl(input->ref))
@@ -537,7 +537,7 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
                                 }
                             } else if (processedNodeSet.tree.QContainsKeyImpl(input->ref)) {
                                 bool on = false;
-                                if (gateOperation(input->ref) != NoOperation) {
+                                if (gateOperation(input->ref) != LOGIC_NOOP) {
                                     ++gates;
                                     float fromInput = logicOutput(input->ref);
                                     if (fromInput >= 0.0f) {
@@ -561,7 +561,7 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
                                 active += on ? 1 : 0;
                                 input->state = on ? 1.0f : 0.0f;
                             } else {
-                                bool isGate = gateOperation(input->ref) != NoOperation;
+                                bool isGate = gateOperation(input->ref) != LOGIC_NOOP;
                                 bool hasInputs = false;
                                 if (isGate) {
                                     unsigned inputHash = logicGatesA.policy(input->ref);

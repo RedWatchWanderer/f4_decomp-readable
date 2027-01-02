@@ -4172,8 +4172,8 @@ struct BSAnimationGraphEventQueueEntry {
 namespace BSContainer {
     // src: reasoned iteration results
     enum ForEachResult {
-        kStop,
-        kContinue
+        Stop,
+        Continue
     };
 }
 
@@ -4184,12 +4184,12 @@ namespace {
 
         BSContainer::ForEachResult operator()(BShkbAnimationGraph& graph)
         {
-            BSContainer::ForEachResult result = BSContainer::kContinue;
+            BSContainer::ForEachResult result = BSContainer::Continue;
             ProjectDBData* state = graph.pProjectDBData;
             const bool hasUserControlledClip = state && state->bHasUserControlledClipGenerators;
             if (hasUserControlledClip) {
                 found = hasUserControlledClip;
-                result = BSContainer::kStop;
+                result = BSContainer::Stop;
             }
             return result;
         }
@@ -4203,7 +4203,7 @@ namespace AnimationSystemUtils {
 
         BSContainer::ForEachResult operator()(BShkbAnimationGraph* const& graph) const
         {
-            BSContainer::ForEachResult result = BSContainer::kContinue;
+            BSContainer::ForEachResult result = BSContainer::Continue;
             if (graph && *BShkbAnimationGraph_GetGraphTypeImpl(graph) == BShkbAnimationGraph_GraphTypeName) {
                 result = rFunctor(*graph);
             }
@@ -4258,9 +4258,9 @@ void BSAnimationGraphManager::ForEachAnimationGraph(
     {
         BSAutoLock<BSSpinLock> autoUpdateLock(slUpdateLock);
 
-        BSContainer::ForEachResult result = BSContainer::kContinue;
+        BSContainer::ForEachResult result = BSContainer::Continue;
         for (uint32_t uigraph = 0; uigraph < spGraphA.size; ++uigraph) {
-            if (result != BSContainer::kContinue) {
+            if (result != BSContainer::Continue) {
                 break;
             }
 

@@ -24423,7 +24423,7 @@ enum FIGHT_REACTION
     FIGHT_REACTION_ENEMY = 1,
     FIGHT_REACTION_ALLY = 2,
     FIGHT_REACTION_FRIEND = 3,
-    FIGHT_REACTION_UNCALCULATED = 4
+    FIGHT_REACTION_COUNT = 4
 };
 
 struct AITimeStamp
@@ -24438,7 +24438,7 @@ class ActorKnowledge
 public:
     void ClearCachedFightReaction()
     {
-        eFactionFightReaction = FIGHT_REACTION_UNCALCULATED;
+        eFactionFightReaction = FIGHT_REACTION_COUNT;
         fShouldAttackTargetTimeStamp = AITimeStamp(-3.402823466e+38f);
     }
 
@@ -36811,7 +36811,7 @@ public:
 
 enum FIGHT_REACTION
 {
-    FIGHT_REACTION_UNCACHED = 4,
+    FIGHT_REACTION_COUNT = 4,
 };
 
 // src: PC_PDB_2019 (ActorKnowledge: the cached fight reaction at 0x18 and its time at 0x1c; names assumed)
@@ -36821,7 +36821,7 @@ public:
     // Forgets the cached fight reaction.
     void ClearCachedFightReaction()
     {
-        eCachedFightReaction = FIGHT_REACTION_UNCACHED;
+        eCachedFightReaction = FIGHT_REACTION_COUNT;
         CachedFightReactionTime = AITimeStamp(-3.402823466e+38F);
     }
 

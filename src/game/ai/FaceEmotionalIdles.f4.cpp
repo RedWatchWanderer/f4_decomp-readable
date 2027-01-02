@@ -75,7 +75,7 @@ namespace BSResource {
 
 // src: PC_PDB_2019 (BSResource::ErrorCode)
 enum ErrorCode {
-    kNone = 0
+    EC_NONE = 0
 };
 
 // src: PC_PDB_2019 (BSResource::Location)
@@ -190,14 +190,14 @@ void ReadFromFilename(const char* fileName);
 void FaceEmotionalIdles::ReadFromFilename(const char* fileName)
 {
     BSTSmartPointer<BSResource::Stream> stream;
-    if (BSResource::GetOrCreateStream(fileName, stream, false, 0) == BSResource::kNone) {
+    if (BSResource::GetOrCreateStream(fileName, stream, false, 0) == BSResource::EC_NONE) {
         FreeRawData();
-        if (stream->Open() == BSResource::kNone) {
+        if (stream->Open() == BSResource::EC_NONE) {
             uint32_t size = stream->totalSize;
             pRawData = static_cast<char*>(operator new[](size));
             size = stream->totalSize;
             uint64_t totalRead = 0;
-            if (!(stream->flags & 1) && stream->DoRead(pRawData, size, totalRead) == BSResource::kNone) {
+            if (!(stream->flags & 1) && stream->DoRead(pRawData, size, totalRead) == BSResource::EC_NONE) {
                 if (SetupStateMachineData_uchar_uint(pRawData, stream->totalSize)) {
                     delete[] pRawData;
                 }

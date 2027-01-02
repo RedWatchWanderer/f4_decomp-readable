@@ -46,8 +46,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop,       // guess: the names are not known; the deleter's own copy returns 1
-        kContinue
+        Stop,       // guess: the names are not known; the deleter's own copy returns 1
+        Continue
     };
 
     template <class K, class V>
@@ -57,7 +57,7 @@ namespace BSContainer
         ForEachResult operator()(const K&, V aValue)
         {
             delete aValue;
-            return kContinue;
+            return Continue;
         }
     };
 }

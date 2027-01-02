@@ -70,7 +70,7 @@ namespace bhkUtilFunctions {
     unsigned GetMaterialForShape(const hknpShape* apShape, unsigned aKey);
 }
 
-enum SHAPE_TYPES { kShapeCount = 2 };
+enum SHAPE_TYPES { ST_NUMTYPES = 2 };
 class bhkCharacterControllerCinfo {
 public:
     struct Methods {
@@ -82,7 +82,7 @@ public:
     unsigned char initialState[0x48 - 8];
     SHAPE_TYPES eShapeType;
     unsigned char dimensions[0x80 - 0x4c];
-    hkRefPtr<hknpShape> spShapes[kShapeCount];
+    hkRefPtr<hknpShape> spShapes[ST_NUMTYPES];
 };
 
 class bhkCharacterController {
@@ -101,7 +101,7 @@ private:
     BSBound CollisionBound, BumperCollisionBound;
     unsigned char movementState[0x354 - 0x250];
     SHAPE_TYPES eShapeType, eSizedShapeType;
-    hkRefPtr<hknpShape> spShapes[kShapeCount];
+    hkRefPtr<hknpShape> spShapes[ST_NUMTYPES];
     float fRadius;
     unsigned char controllerState[0x441 - 0x374];
     bool bHasBumper;
@@ -145,11 +145,11 @@ static inline bool isBumper(const hknpShape* child) {
 void bhkCharacterController::InitShapes(const bhkCharacterControllerCinfo& arInfo)
 {
     MemoryContext context(0x38);
-    for (int i = 0; i < kShapeCount; ++i)
+    for (int i = 0; i < ST_NUMTYPES; ++i)
         spShapes[i] = arInfo.spShapes[i].val();
 
     SHAPE_TYPES type = arInfo.eShapeType;
-    if (eShapeType != type && type < kShapeCount && spShapes[type].val()) {
+    if (eShapeType != type && type < ST_NUMTYPES && spShapes[type].val()) {
         eShapeType = type;
         hkVector4f position;
         methods->GetPosition(this, position, false);

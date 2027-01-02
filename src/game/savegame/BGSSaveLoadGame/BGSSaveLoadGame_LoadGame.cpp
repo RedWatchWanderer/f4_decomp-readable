@@ -328,7 +328,7 @@ struct FormTypeNameEntry {
 };
 
 enum MEM_CONTEXT {
-	MC_SAVE_GAME = 0x58
+	MC_GAME_SAVELOAD = 0x58
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -450,7 +450,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 	bool bResult = true;
 
 	tes->SetMenuLoadThreadPrefs(true);
-	AutoMemContext memContext(MC_SAVE_GAME, true);
+	AutoMemContext memContext(MC_GAME_SAVELOAD, true);
 	BGSSaveLoadHistory oldHistory;
 	char psaveFileName[260];
 	char pversionInfo[260];

@@ -65,8 +65,8 @@ struct TESScenePhaseEvent
 {
     enum ScenePhaseEventType
     {
-        SCENE_PHASE_BEGIN = 0,
-        SCENE_PHASE_END = 1
+        PHASE_BEGIN = 0,
+        PHASE_END = 1
     };
 };
 
@@ -170,7 +170,7 @@ void BGSScenePhase::RunEndScript(BGSScene* apParent, unsigned int auiPhaseIndex)
     if (pEntry)
         kStageData = pEntry->kValue;
 
-    TESObjectREFR_Events::SendScenePhase(apParent->iFormID, auiPhaseIndex, TESScenePhaseEvent::SCENE_PHASE_END,
+    TESObjectREFR_Events::SendScenePhase(apParent->iFormID, auiPhaseIndex, TESScenePhaseEvent::PHASE_END,
                                          (unsigned short)(kStageData.uiData >> 16), spcallback);
 
     bScriptEndRun = true;

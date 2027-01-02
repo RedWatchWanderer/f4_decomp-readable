@@ -39,8 +39,8 @@ class MagicItem;
 class VATSCommand;
 class VATS;
 
-enum ACTOR_LOS_LOCATION { ACTOR_LOS_LOCATION_0 = 0 };
-enum DETECTION_PRIORITY { DETECTION_PRIORITY_3 = 3 };
+enum ACTOR_LOS_LOCATION { ACTOR_LOS_LOCATION_NONE = 0 };
+enum DETECTION_PRIORITY { DETECTION_PRIORITY_NORMAL = 3 };
 namespace BGSBodyPartDefs { enum LIMB_ENUM { LIMB_NONE = -1 }; }
 
 extern SettingT<GameSettingCollection> fAutoAimMaxDegrees;
@@ -577,7 +577,7 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* apProjectile, NiAVObject* ap
                 }
             }
             if (!ptargetAVObj) {
-                ACTOR_LOS_LOCATION elosLoc = RequestLOSLocation(pactor, DETECTION_PRIORITY_3);
+                ACTOR_LOS_LOCATION elosLoc = RequestLOSLocation(pactor, DETECTION_PRIORITY_NORMAL);
                 targetPos = pactor->CalculateLOSLocation(elosLoc);
             }
             kDiff = (ptargetAVObj ? ptargetAVObj->m_kWorld.m_Translate : targetPos) - startPos;

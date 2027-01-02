@@ -962,9 +962,9 @@ class CleanupQueue
 public:
     enum ProcessResult
     {
-        kSuccess = 0,
-        kFailure = 1,
-        kEmpty = 2
+        Success = 0,
+        Discard = 1,
+        EmptyQueue = 2
     };
 
     uint8_t pad00[0x80];
@@ -980,20 +980,20 @@ bool CleanupQueue::ProcessNextItem()
 {
     BSPointerHandle topItem;
     BSPointerHandle kInHandle;
-    ProcessResult eResult = kEmpty;
+    ProcessResult eResult = EmptyQueue;
     ReferenceHandleProcessPolicy& rProcess = kProcessPolicy;
     OverflowQueue64& rPost = kPostQueue;
 
     if (QueueWithOverflow_Pop_BSPointerHandle_2048(&kInputQueue, kInHandle))
     {
-        eResult = rProcess.ProcessItemImpl(kInHandle, topItem) ? kSuccess : kFailure;
-        if (eResult == kSuccess)
+        eResult = rProcess.ProcessItemImpl(kInHandle, topItem) ? Success : Discard;
+        if (eResult == Success)
         {
             QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR(&rPost, topItem);
         }
     }
 
-    return eResult != kEmpty;
+    return eResult != EmptyQueue;
 }
 }   // namespace ns_CleanupQueue_ProcessNextItem_ReferenceQueuePolicy
 

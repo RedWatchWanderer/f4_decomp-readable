@@ -9,7 +9,7 @@
 
 // @f4 0x1427898e0  bsscript/BSScriptByteCode.cpp:702
 namespace BSStorageDefs {
-enum ErrorCode { kNone = 0 };
+enum ErrorCode { NONE = 0 };
 struct StreamBuffer {
   size_t Capacity;
   MemoryManager::AutoScrapBuffer Buffer;
@@ -81,7 +81,7 @@ class Argument {
     Var,
     StringLit,
     IntLit,
-    Float,
+    FloatLit,
     BoolLit,
     LocalVar,
     MemberVar,
@@ -136,7 +136,7 @@ bool Argument::WriteToStorage(
     bargValid =
         bargValid && !arkOutput.Write(*reinterpret_cast<const int *>(cValBuffer));
     break;
-  case Float:
+  case FloatLit:
     bargValid = bargValid &&
               !arkOutput.Write(*reinterpret_cast<const float *>(cValBuffer));
     break;

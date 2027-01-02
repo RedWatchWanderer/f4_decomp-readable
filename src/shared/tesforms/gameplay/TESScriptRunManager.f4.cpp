@@ -17,7 +17,7 @@ struct SCRIPT_REFERENCED_OBJECT {
     unsigned uiVariableID;
 };
 struct SCRIPT_FUNCTION { const char* pFunctionName; };
-enum SCRIPT_OUTPUT { Reference = 0x1c };
+enum SCRIPT_OUTPUT { FLOW_REFERENCE_FUNCTION = 0x1c };
 class Script : public TESForm {
 public:
     char scriptHeader[8];
@@ -77,7 +77,7 @@ void ScriptRunner::Endian(Script* apScript)
         m_global = 0;
         SCRIPT_OUTPUT eNextExp = static_cast<SCRIPT_OUTPUT>(*reinterpret_cast<const short*>(apScript->m_data + offset));
         offset += 2;
-        if (eNextExp == Reference) {
+        if (eNextExp == FLOW_REFERENCE_FUNCTION) {
             unsigned index = *reinterpret_cast<const short*>(apScript->m_data + offset);
             offset += 2;
             SCRIPT_REFERENCED_OBJECT* ref = apScript->GetReferencedObject(index, m_currentVars);

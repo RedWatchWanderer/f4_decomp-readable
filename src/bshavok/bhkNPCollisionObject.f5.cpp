@@ -53,7 +53,7 @@ public:
 class hknpWorld {
 public:
     enum RebuildCachesMode {
-        REBUILD_CACHES = 0
+        REBUILD_COLLISION_CACHES = 0
     };
 
     __forceinline const hknpBody& getBody(hknpBodyId bodyId) const
@@ -125,5 +125,5 @@ void bhkNPCollisionObject::ForceNewDynamicMotion(float afMass)
     }
 
     hknpMotionId newMotionId = spSystem->accessWorld()->createMotion(motionCInfo);
-    spSystem->accessWorld()->setBodyMotion(GetBodyId(), newMotionId, hknpWorld::REBUILD_CACHES);
+    spSystem->accessWorld()->setBodyMotion(GetBodyId(), newMotionId, hknpWorld::REBUILD_COLLISION_CACHES);
 }

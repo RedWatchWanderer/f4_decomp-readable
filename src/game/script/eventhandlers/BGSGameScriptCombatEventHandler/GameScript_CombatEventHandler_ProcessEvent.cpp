@@ -37,13 +37,13 @@ public:
 } // namespace BSScript
 using BSScript::IObjectHandlePolicy;
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 class IAliasFunctor {
 public:
   virtual BSContainer::ForEachResult operator()(const BGSRefAlias &arRefAlias) = 0;
 };
-enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
+enum BSEventNotifyControl { Continue = 0, Stop = 1 };
 
 class TESHitEvent {
 public:
@@ -334,6 +334,6 @@ CombatEventHandler::ProcessEvent(const TESHitEvent &arEvt,
                                                                  dispatchFunctor);
     TESObjectREFR_ForEachAlias(rtarget, &aliasFunctor);
   }
-  return kContinue;
+  return Continue;
 }
 } // namespace GameScript

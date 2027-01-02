@@ -44,7 +44,7 @@ extern "C" void BSPlatform_BSBNetLogger_SubmitRequestForLogging(void* aRequestId
 namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetErrorResult {
 namespace bnet
 {
-    enum BNetError : uint64_t { BNetError_None };
+    enum BNetError : uint64_t { Success };
 }
 
 namespace BSPlatform
@@ -111,7 +111,7 @@ void BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetErrorResult(void* aOpe
 // @f4 0x1425c3320  bsplatform/BSBNetLogger.cpp:247
 namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_AccountAuthenticationStatus {
 namespace bnet {
-enum BNetError { BNET_OK = 0 };
+enum BNetError { Success = 0 };
 }
 
 namespace BSPlatform {
@@ -225,7 +225,7 @@ void BSBNetLogger::SubmitResponseForLogging(
 // @f4 0x1425c34b0  bsplatform/BSBNetLogger.cpp:309
 namespace ns_BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo {
 namespace bnet {
-enum BNetError : __int64 { BNET_OK = 0 };
+enum BNetError : __int64 { Success = 0 };
 
 class HttpResponseInfo {
 public:

@@ -55,14 +55,14 @@ public:
 class TypeInfo {
 public:
     enum RawType {
-        kNone = 0,
-        kObject = 1,
-        kString = 2,
-        kInt = 3,
-        kFloat = 4,
-        kBool = 5,
-        kArray = 6,
-        kStruct = 7
+        NONE = 0,
+        OBJECT = 1,
+        STRING = 2,
+        INT = 3,
+        FLOAT = 4,
+        BOOL = 5,
+        VAR = 6,
+        STRUCT = 7
     };
 
     RawType GetRawType() const;
@@ -90,9 +90,9 @@ public:
 class ErrorLogger {
 public:
     enum Severity {
-        kSeverityInfo = 0,
-        kSeverityWarning = 1,
-        kSeverityError = 2
+        ERR_INFO = 0,
+        ERR_WARNING = 1,
+        ERR_ERROR = 2
     };
 
     void PostCachedError(const ICachedErrorMessage& kMessage, Severity eSeverity);
@@ -108,7 +108,7 @@ public:
         Var = 1,
         StringLit = 2,
         IntLit = 3,
-        kTypeBool = 4,
+        TYPE_BITS = 4,
         BoolLit = 5,
         LocalVar = 6,
         MemberVar = 7,
@@ -232,7 +232,7 @@ void BSScript::Internal::CodeTasklet::HandleStructGet(BSBitReader& arArgStream)
         bool bisState;
         if (GetVarForArgument(svarName.args.structVarArg, bisSelf, bisState, svarName.pstructVar)) {
             Variable* pStruct = svarName.pstructVar;
-            if (pStruct != 0 && pStruct->VarType.GetRawType() == TypeInfo::kStruct) {
+            if (pStruct != 0 && pStruct->VarType.GetRawType() == TypeInfo::STRUCT) {
                 ::new (&svarName.svarNameBuf) BSFixedString();
                 svarName.args.memberArg.GetStringLiteral(*reinterpret_cast<BSFixedString*>(&svarName.svarNameBuf));
                 pmemberVar = 0;
@@ -253,7 +253,7 @@ void BSScript::Internal::CodeTasklet::HandleStructGet(BSBitReader& arArgStream)
                 svarName.kMsg.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_vftable;
                 svarName.kMsg.captured = &svarName.pCap;
                 ::new (svarName.kMsg.textBuf) BSFixedString();
-                pLogger->PostCachedError(*reinterpret_cast<ICachedErrorMessage*>(&svarName.kMsg), ErrorLogger::kSeverityError);
+                pLogger->PostCachedError(*reinterpret_cast<ICachedErrorMessage*>(&svarName.kMsg), ErrorLogger::ERR_ERROR);
                 reinterpret_cast<BSFixedString*>(svarName.kMsg.textBuf)->~BSFixedString();
                 reinterpret_cast<ICachedErrorMessage*>(&svarName.kMsg)->ICachedErrorMessage::~ICachedErrorMessage();
             }

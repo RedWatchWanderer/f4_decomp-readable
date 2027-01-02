@@ -15,7 +15,7 @@ inline void operator delete[](void* apMemory) {
 
 namespace bnet {
 
-enum BNetError : unsigned long long { BNET_OK = 0 };
+enum BNetError : unsigned long long { Success = 0 };
 
 namespace _impl {
 

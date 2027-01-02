@@ -6577,7 +6577,7 @@ public:
 };
 
 namespace PackageNS {
-enum CRIME_TYPE : int { kLastCrimeType = 7, kCrimeTypeCount };
+enum CRIME_TYPE : int { CRIME_TYPE_COUNT = 7, kCrimeTypeCount };
 }
 
 class ProcessLists {
@@ -6591,7 +6591,7 @@ private:
 
 // src: PC_PDB_2019 0x140f0b0d0
 Crime* ProcessLists::GetCrimeinGlobalCrimeList(Actor* apCriminal, TESObjectREFR* apVictim, PackageNS::CRIME_TYPE type) {
-    if (static_cast<unsigned>(type) <= PackageNS::kLastCrimeType) {
+    if (static_cast<unsigned>(type) <= PackageNS::CRIME_TYPE_COUNT) {
         Crime* preturncrime = nullptr;
         BSSimpleList<Crime*>* node = crimes[type];
         while (node && node->m_item && !preturncrime) {

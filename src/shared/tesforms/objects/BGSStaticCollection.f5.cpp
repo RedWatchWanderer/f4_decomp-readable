@@ -311,8 +311,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FOR_EACH_STOP,
-        FOR_EACH_CONTINUE
+        Stop,
+        Continue
     };
 }
 
@@ -596,20 +596,20 @@ BSVisit::BSVisitControl lambda_0b16fda26ca05d3ba1c840cc36a7c1e8::operator()(bhkN
             BSTObjectArena<COL_LAYER, BSTObjectArenaScrapAlloc, 32>::Page* pPage = collisionLayersA.pHead;
             COL_LAYER* pPos = collisionLayersA.pBegin;
             COL_LAYER* pPageEnd = pPage->Items + 32;
-            BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
+            BSContainer::ForEachResult eResult = BSContainer::Continue;
             for (unsigned int uiCount = collisionLayersA.uiSize; uiCount; )
             {
                 --uiCount;
-                if (eResult != BSContainer::FOR_EACH_CONTINUE)
+                if (eResult != BSContainer::Continue)
                     break;
                 if (*pPos == static_cast<COL_LAYER>(colInfo.uiFilter & 0x7F))
                 {
                     bFound = true;
-                    eResult = BSContainer::FOR_EACH_STOP;
+                    eResult = BSContainer::Stop;
                 }
                 else
                 {
-                    eResult = BSContainer::FOR_EACH_CONTINUE;
+                    eResult = BSContainer::Continue;
                 }
                 if (++pPos >= pPageEnd)
                 {

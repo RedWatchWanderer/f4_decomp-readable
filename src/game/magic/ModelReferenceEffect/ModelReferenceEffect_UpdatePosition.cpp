@@ -335,7 +335,7 @@ namespace BSVisit
 {
 enum BSVisitControl
 {
-    kVisitContinue
+    Continue
 };
 BSVisitControl TraverseScenegraphAVObjects(NiAVObject* pkObject, void* kFunctor);
 } // namespace BSVisit

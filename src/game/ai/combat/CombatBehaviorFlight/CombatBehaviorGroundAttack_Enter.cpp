@@ -463,8 +463,8 @@ public:
     // The node shapes; only the first one (one point and a radius) is used here.
     enum AVOID_NODE_TYPE
     {
-        AVOID_NODE_TYPE_POINT = 0,
-        AVOID_NODE_TYPE_SEGMENT = 1
+        AVOID_NODE_SPHERE = 0,
+        AVOID_NODE_CYLINDER = 1
     };
 
     BSPathingAvoidNode(const NiPoint3& arPoint, float afRadius, float afCost, AVOID_NODE_TYPE aeType)
@@ -748,8 +748,8 @@ public:
 // The landing spots a landing path may aim for.
 enum LANDING_TYPE
 {
-    LANDING_TYPE_NEAR = 0,
-    LANDING_TYPE_MARKER = 1
+    LANDING_TYPE_DEFAULT = 0,
+    LANDING_TYPE_HASTY = 1
 };
 
 class CombatPathUtilities
@@ -855,11 +855,11 @@ void CombatBehaviorGroundAttack::Enter()
         // again after each reference count, the state the counts leave the step's own pointer in.
         spPath.AssignThen(CombatPathUtilities::CreateLandingPath(pAttacker, targetWorldLoc,
                                                                 pAttacker->GetHeading(), fDistance,
-                                                                LANDING_TYPE_MARKER, 5),
+                                                                LANDING_TYPE_HASTY, 5),
                           pAttacker, spattacker);
 
         spPath->AddAvoidNode(BSPathingAvoidNode(targetWorldLoc.Point, fAvoidRadius, 1000.0f,
-                                                BSPathingAvoidNode::AVOID_NODE_TYPE_POINT));
+                                                BSPathingAvoidNode::AVOID_NODE_SPHERE));
 
         FindLandingAvoidActorsFunctor functor;
         BSTSingletonSDMBase_pinstanceS_ProcessLists->ForHighProcessArray(functor);
@@ -883,7 +883,7 @@ void CombatBehaviorGroundAttack::Enter()
                 Actor* const pAvoidActor = functor.Array[i];
                 __declspec(align(4)) BSPathingAvoidNode kNode(
                     pAvoidActor->Position, functor.Array[i]->GetRadius() + fRadius, 1000.0f,
-                    BSPathingAvoidNode::AVOID_NODE_TYPE_POINT);
+                    BSPathingAvoidNode::AVOID_NODE_SPHERE);
                 spPath->AddAvoidNode(kNode);
             }
         }

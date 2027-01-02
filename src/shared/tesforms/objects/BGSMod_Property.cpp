@@ -56,7 +56,7 @@ namespace BGSMod
         enum OP
         {
             OP_SET = 0,
-            OP_MUL_ADD = 1,
+            OP_MUL = 1,
             OP_ADD = 2
         };
 
@@ -91,7 +91,7 @@ namespace BGSMod
             case OP_SET:
                 aiValue = GetSteppedInt(acRank);
                 break;
-            case OP_MUL_ADD:
+            case OP_MUL:
                 aiValue += (int)(GetSteppedFloat(acRank) * aiBaseValue);
                 break;
             case OP_ADD:

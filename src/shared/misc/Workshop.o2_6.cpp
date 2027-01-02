@@ -251,7 +251,7 @@ public:
 };
 
 namespace hkcdGsk {
-    enum GetClosestPointStatus { STATUS_OK = 0 };
+    enum GetClosestPointStatus { STATUS_OK_NOT_PENTRATING = 0 };
     struct GetClosestPointInput {
         hkTransformf m_aTb;
         hkPadSpu<uint32_t> m_handlePenetration;

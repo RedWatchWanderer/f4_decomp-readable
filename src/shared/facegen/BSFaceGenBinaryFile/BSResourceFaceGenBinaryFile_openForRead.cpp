@@ -49,7 +49,7 @@ public:
 };
 
 enum FutErrorCodeE {
-    FUT_ERR_NONE = 0
+    FUTERR_NONE = 0
 };
 
 void futSetLastError(FutErrorCodeE aeCode, std::string aMessage);

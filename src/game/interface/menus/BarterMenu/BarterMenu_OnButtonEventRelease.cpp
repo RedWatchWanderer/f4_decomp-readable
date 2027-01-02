@@ -41,7 +41,7 @@ const BSFixedString& QRShoulder();
 }
 
 namespace InterfaceStrings { const BSFixedString& QBarterMenu(); }
-enum UI_MESSAGE_TYPE { UI_MESSAGE_HIDE = 3 };
+enum UI_MESSAGE_TYPE { UIMT_HIDE = 3 };
 class UIMessageQueue {
 public:
     void AddMessage(const BSFixedString& arMenu, UI_MESSAGE_TYPE aeType);
@@ -85,7 +85,7 @@ public:
 };
 }
 
-enum WARNING_TYPES { BarterWarning = 26 };
+enum WARNING_TYPES { WARN_INGAME_MESSAGE = 26 };
 class MessageMenuManager {
 public:
     void Create(const char* apHeaderText, const char* apBodyText, IMessageBoxCallback* apCallback,
@@ -187,7 +187,7 @@ class BarterMenu : public ContainerMenuBase {
     virtual void ConfirmInvestment();
     virtual bool OnButtonEventRelease(const BSFixedString& arEventName);
     __forceinline void Confirm(const char* message, IMessageBoxCallback* callback) {
-        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", message, callback, BarterWarning, "$OK", "$Cancel", 0, 0, false);
+        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", message, callback, WARN_INGAME_MESSAGE, "$OK", "$Cancel", 0, 0, false);
         SetMessageBoxMode(true);
     }
 };
@@ -201,7 +201,7 @@ bool BarterMenu::OnButtonEventRelease(const BSFixedString& arEventName) {
             Confirm("$CancelTradeInProgress", new HideMenuCallback(this));
         else {
             UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-            queue->AddMessage(InterfaceStrings::QBarterMenu(), UI_MESSAGE_HIDE);
+            queue->AddMessage(InterfaceStrings::QBarterMenu(), UIMT_HIDE);
         }
     } else if (arEventName.pData == UserEvents::QXButton().pData) {
         ScopedValue isValidTrade;

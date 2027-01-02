@@ -23,7 +23,7 @@ public:
 };
 
 namespace UserEvents {
-enum INPUT_CONTEXT_ID { kInputContextNone = 0 };
+enum INPUT_CONTEXT_ID { ICI_MAIN_GAMEPLAY = 0 };
 }
 
 class ShowRolloverParameters {

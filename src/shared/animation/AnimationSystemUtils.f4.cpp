@@ -144,8 +144,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 // AnimationSystemUtils::GetClipInfoFromEvent: the clip that plays an animation event on a reference, if the event
@@ -199,7 +199,7 @@ public:
     {
         for (iterator it = begin(), last = end(); it != last; ++it)
         {
-            if (aFunc(*it) != BSContainer::kContinue)
+            if (aFunc(*it) != BSContainer::Continue)
                 break;
         }
     }
@@ -263,7 +263,7 @@ namespace AnimationSystemUtils
                     arClipData.fCurrentTime = 0.0f;
                     arClipData.pAnimData = clipData.pAnimData;
                 }
-                return bResult ? BSContainer::kAbort : BSContainer::kContinue;
+                return bResult ? BSContainer::Stop : BSContainer::Continue;
             });
             if (bResult && WillEventChangeState(arObjectToCheck, arEventName))
                 return true;

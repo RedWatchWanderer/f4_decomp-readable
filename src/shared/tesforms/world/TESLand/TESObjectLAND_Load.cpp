@@ -20,7 +20,7 @@ enum LandChunk {
   CHUNK_VNML = 0x4c4d4e56,
   CHUNK_VTXT = 0x54585456
 };
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_LAND = 5 };
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_VERY_LOW = 5 };
 
 extern __declspec(thread) unsigned etMemContextS;
 extern __declspec(thread) bool TESDataHandler_bHotLoading;
@@ -124,8 +124,8 @@ public:
   __forceinline void QueueTexture(TESLandTexture *apTexture) {
     if (!spQueuedTextures)
       NiPointer_QueuedFile_operator_assign_ExtraDataObjects(&spQueuedTextures,
-                    new QueuedFile(IO_TASK_PRIORITY_LAND, 0, true));
-    TESLandTexture_QueueTexture(apTexture, IO_TASK_PRIORITY_LAND, spQueuedTextures);
+                    new QueuedFile(IO_TASK_PRIORITY_VERY_LOW, 0, true));
+    TESLandTexture_QueueTexture(apTexture, IO_TASK_PRIORITY_VERY_LOW, spQueuedTextures);
   }
 };
 

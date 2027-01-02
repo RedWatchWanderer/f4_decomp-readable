@@ -504,7 +504,7 @@ public:
   }
 };
 
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT };
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_CRITICAL };
 extern void QueuedFile_QueueMe(QueuedFile *self);
 extern __declspec(thread) unsigned ModelLoader_uiTextureLoadLevel;
 namespace BSTextureDB {

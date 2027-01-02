@@ -220,7 +220,7 @@ void* TESObjectREFR_GetOriginalObjectReference(const void* apRef);
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiSize, const char* apFormat, ...);
 
 enum WARNING_TYPES {
-    WARNING_TYPES_DEFAULT = 0x1a
+    WARN_INGAME_MESSAGE = 0x1a
 };
 
 class IMessageBoxCallback {
@@ -338,7 +338,7 @@ bool Workshop::RequestRepairItem(const ContextData& arContext) {
                 RepairCostFunctor kCost = {freeBuild, cmessage};
                 pRecipe->ForEachComponent(kCost);
                 IMessageBoxCallback* pCallback = new RequestRepairCallback(*pRef, pRecipe);
-                BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateYesNoMessage("", cmessage, pCallback, WARNING_TYPES_DEFAULT, false, false);
+                BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateYesNoMessage("", cmessage, pCallback, WARN_INGAME_MESSAGE, false, false);
             } else {
                 char cmessage[1024];
                 const char* pFormat = Workshop_sWorkshopCannotRepairItemPrompt_uValue_str;
@@ -346,7 +346,7 @@ bool Workshop::RequestRepairItem(const ContextData& arContext) {
                 RepairMessageFunctor kFunctor = {spworkshopsharedcont, cmessage};
                 RepairMessageCall kCall = {kFunctor};
                 pRecipe->ForEachComponent(kCall);
-                BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage("", cmessage, 0, WARNING_TYPES_DEFAULT, false);
+                BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage("", cmessage, 0, WARN_INGAME_MESSAGE, false);
             }
             CancelActiveEdit(arContext);
             bResult = true;

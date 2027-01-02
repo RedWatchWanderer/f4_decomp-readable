@@ -22,7 +22,7 @@ namespace BSStorageDefs
 {
     enum ErrorCode
     {
-        kOK = 0
+        NONE = 0
     };
 }
 

@@ -108,8 +108,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -146,8 +146,8 @@ public:
     BSContainer::ForEachResult ForEach(F& arFunctor) const
     {
         const T* pElements = uiSize > 1 ? pData : reinterpret_cast<const T*>(&pData);
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (unsigned int i = 0; i < uiSize && eResult == BSContainer::kContinue; ++i)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (unsigned int i = 0; i < uiSize && eResult == BSContainer::Continue; ++i)
             eResult = static_cast<BSContainer::ForEachResult>(arFunctor(pElements[i]));
         return eResult;
     }

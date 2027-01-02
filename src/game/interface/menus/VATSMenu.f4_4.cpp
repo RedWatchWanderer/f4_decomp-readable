@@ -218,7 +218,7 @@ public:
   void QueueShow1stPerson(bool abShow1stPerson);
 };
 
-enum UI_MESSAGE_TYPE { UI_MESSAGE_SHOW = 1, UI_MESSAGE_HIDE = 3 };
+enum UI_MESSAGE_TYPE { UIMT_SHOW = 1, UIMT_HIDE = 3 };
 class UIMessageQueue;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 class UIMessageQueue : public BSTSingletonSDM<UIMessageQueue, BSTSingletonSDMOpStaticBuffer> {
@@ -238,7 +238,7 @@ void SetShowEffect(bool abShow);
 }
 
 namespace UserEvents {
-enum INPUT_CONTEXT_ID { kVATS = 0xd, kVATSPlayback = 0xe };
+enum INPUT_CONTEXT_ID { ICI_VATS = 0xd, ICI_VATS_PLAYBACK = 0xe };
 }
 class ControlMap;
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
@@ -291,7 +291,7 @@ extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 class VATS {
 public:
   static VATS* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_VATS; }
-  enum VATS_MODE_ENUM { VATS_MODE_PLAYBACK = 1 };
+  enum VATS_MODE_ENUM { VATS_PLAYBACK = 1 };
   void ClearCommandList();
   void QueueAction(VATSCommand& arCommand);
   void DestroyVATSLight();
@@ -807,7 +807,7 @@ void VatsMenuObj::SetMenuState(MenuStateIndex aeState) {
     }
     GetGameState().Capture();
     GetGameState().ChangeState(STATE_TO_TARGET_SELECT);
-    UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QVignetteMenu(), UI_MESSAGE_SHOW);
+    UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QVignetteMenu(), UIMT_SHOW);
     UIUtils::PlayMenuSound("UIVATSEnter");
     break;
   }
@@ -865,9 +865,9 @@ void VatsMenuObj::SetMenuState(MenuStateIndex aeState) {
     VATS::GetSingleton()->SetForce1stPerson(IsPlayerCoverPeeking());
     if (IsPlayerCoverPeeking())
       TaskQueueInterface::GetSingleton()->QueueCullPlayerGeometry(true, false);
-    VATS::GetSingleton()->SetMode(VATS::VATS_MODE_PLAYBACK);
-    ControlMap::GetSingleton()->PopInputContext(UserEvents::kVATS);
-    ControlMap::GetSingleton()->PushInputContext(UserEvents::kVATSPlayback);
+    VATS::GetSingleton()->SetMode(VATS::VATS_PLAYBACK);
+    ControlMap::GetSingleton()->PopInputContext(UserEvents::ICI_VATS);
+    ControlMap::GetSingleton()->PushInputContext(UserEvents::ICI_VATS_PLAYBACK);
     NiPointer<NiAVObject> spinitialAimObj;
     AimObjClosure actionAimObjFunc = {&spinitialAimObj};
     ActionListFunctor functor(actionAimObjFunc);
@@ -899,8 +899,8 @@ void VatsMenuObj::SetMenuState(MenuStateIndex aeState) {
     BSTEventSource_VATSCommandTargetEvent_Notify(GetVATSCommandTargetEventSource()->GetSource(), VATSCommandTargetEvent());
     BSTEventSource_VATSForcedEnemyHealthPercentEvent_Notify(GetVATSForcedEnemyHealthPercentEventSource()->GetSource(),
                   VATSForcedEnemyHealthPercentEvent());
-    UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QVignetteMenu(), UI_MESSAGE_HIDE);
-    UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QVATSMenu(), UI_MESSAGE_HIDE);
+    UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QVignetteMenu(), UIMT_HIDE);
+    UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QVATSMenu(), UIMT_HIDE);
     TaskQueueInterface::GetSingleton()->QueueSetTimeSlowdown(0.0f, 0.0f);
     VANS::SetShowEffect(false);
     break;

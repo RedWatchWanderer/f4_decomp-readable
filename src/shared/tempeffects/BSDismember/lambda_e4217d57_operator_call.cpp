@@ -533,7 +533,7 @@ extern void NiExtraData_SetName(NiExtraData *, const BSFixedString *);
 extern BSFixedString BSDismembermentLimbExtraData_sTag, BSDismembermentExtraData_sTag, FixedStrings_strStumpGeomName;
 class BSDismembermentLimbExtraData : public NiExtraData {
 public:
-    enum GEOMETRY_TYPE { STUMP, LIMB, LIMB_CAP, STUMP_CAP, MEAT_CUFF };
+    enum GEOMETRY_TYPE { GEOMETRY_TYPE_LIMB, GEOMETRY_TYPE_BODY_STUMP, GEOMETRY_TYPE_LIMB_STUMP, GEOMETRY_TYPE_BODY_MEAT_CUFF, GEOMETRY_TYPE_LIMB_MEAT_CUFF };
     BSDismembermentLimbExtraData(int limbIndex, GEOMETRY_TYPE geometry) : iValue(limbIndex), eGeometryType(geometry) {
         NiExtraData_SetName(this, &BSDismembermentLimbExtraData_sTag);
     }
@@ -810,7 +810,7 @@ int BuildContext::operator()(DismemberCSData *task) const {
               cloning.SetScale(1.0f);
               cloning.m_eCopyType = COPY_EXACT;
               NiPointer<BSSubIndexTriShape> piece(static_cast<BSSubIndexTriShape *>(NiObject_Clone_NiCloningProcess(mesh, &cloning)));
-              BSDismembermentLimbExtraData *extra = new BSDismembermentLimbExtraData(target->CreationData_eLimb, BSDismembermentLimbExtraData::LIMB);
+              BSDismembermentLimbExtraData *extra = new BSDismembermentLimbExtraData(target->CreationData_eLimb, BSDismembermentLimbExtraData::GEOMETRY_TYPE_BODY_STUMP);
               NiObjectNET_RemoveExtraData(piece, &BSDismembermentLimbExtraData::Tag());
               NiObjectNET_AddExtraData(piece, extra);
               BSDismembermentExtraData *attached = NiObjectNET_GetOrCreateExtraDataType_BSDismembermentExtraData(geometry);
@@ -853,7 +853,7 @@ int BuildContext::operator()(DismemberCSData *task) const {
               NameBuffer buffer;
               buffer.SPrintF("%s_%s", namePrefix, static_cast<const char *>(geometry->GetName()));
               NiObjectNET_SetName_2(remaining, BSFixedString(buffer));
-              BSDismembermentLimbExtraData *extra = new BSDismembermentLimbExtraData(target->CreationData_eLimb, BSDismembermentLimbExtraData::STUMP);
+              BSDismembermentLimbExtraData *extra = new BSDismembermentLimbExtraData(target->CreationData_eLimb, BSDismembermentLimbExtraData::GEOMETRY_TYPE_LIMB);
               NiObjectNET_RemoveExtraData(remaining, &BSDismembermentLimbExtraData::Tag());
               NiObjectNET_AddExtraData(remaining, extra);
               SeveredLimbData record;
@@ -873,7 +873,7 @@ int BuildContext::operator()(DismemberCSData *task) const {
               BSShaderProperty *shader = piece->QShaderProperty();
               BSShaderProperty_SetFlag(shader, 25, true);
               BSShaderProperty_SetFlag(shader, 47, true);
-              BSDismembermentLimbExtraData *extra = new BSDismembermentLimbExtraData(target->CreationData_eLimb, BSDismembermentLimbExtraData::LIMB_CAP);
+              BSDismembermentLimbExtraData *extra = new BSDismembermentLimbExtraData(target->CreationData_eLimb, BSDismembermentLimbExtraData::GEOMETRY_TYPE_LIMB_STUMP);
               NiObjectNET_RemoveExtraData(piece, &BSDismembermentLimbExtraData::Tag());
               NiObjectNET_AddExtraData(piece, extra);
               BSDismembermentExtraData *attached = NiObjectNET_GetOrCreateExtraDataType_BSDismembermentExtraData(geometry);
@@ -926,7 +926,7 @@ int BuildContext::operator()(DismemberCSData *task) const {
               NameBuffer buffer;
               buffer.SPrintF("MeatCuff_%s", static_cast<const char *>(geometry->GetName()));
               NiObjectNET_SetName_2(piece, BSFixedString(buffer));
-              BSDismembermentLimbExtraData *extra = new BSDismembermentLimbExtraData(target->CreationData_eLimb, BSDismembermentLimbExtraData::STUMP_CAP);
+              BSDismembermentLimbExtraData *extra = new BSDismembermentLimbExtraData(target->CreationData_eLimb, BSDismembermentLimbExtraData::GEOMETRY_TYPE_BODY_MEAT_CUFF);
               NiObjectNET_RemoveExtraData(piece, &BSDismembermentLimbExtraData::Tag());
               NiObjectNET_AddExtraData(piece, extra);
               geometry->parent->AttachChild(piece, true);
@@ -954,7 +954,7 @@ int BuildContext::operator()(DismemberCSData *task) const {
               BSStaticStringT_4096_ctor buffer;
               buffer.SPrintF("MeatCuff_%s", static_cast<const char *>(geometry->GetName()));
               NiObjectNET_SetName_2(piece, BSFixedString(buffer));
-              BSDismembermentLimbExtraData *extra = new BSDismembermentLimbExtraData(target->CreationData_eLimb, BSDismembermentLimbExtraData::MEAT_CUFF);
+              BSDismembermentLimbExtraData *extra = new BSDismembermentLimbExtraData(target->CreationData_eLimb, BSDismembermentLimbExtraData::GEOMETRY_TYPE_LIMB_MEAT_CUFF);
               NiObjectNET_RemoveExtraData(piece, &BSDismembermentLimbExtraData::Tag());
               NiObjectNET_AddExtraData(piece, extra);
               {

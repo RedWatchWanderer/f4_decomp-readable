@@ -1228,7 +1228,7 @@ static_assert(offsetof(ProcessLists, HighActorHandleArray) == 0x40, "ProcessList
 class NiFile
 {
 public:
-    enum OpenMode { Read = 0 };
+    enum OpenMode { READ_ONLY = 0 };
 };
 
 struct FORM
@@ -1754,7 +1754,7 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
         SetSaveLoad(true);
         if (pFile->IsCompiledFile())
         {
-            pFile->OpenTES(NiFile::Read, false);
+            pFile->OpenTES(NiFile::READ_ONLY, false);
             allFormsIter = TESForm_pAllForms->Begin();
             allFormsEnd = TESForm_pAllForms->End();
             pForm = 0;
@@ -1811,7 +1811,7 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
                 TESForm_pAllForms->GetAt(pluginFormsIter, pForm);
                 if (TESFile* pmaster = static_cast<TESFormHelper*>(pForm)->TESForm_GetOwnerMaster())
                 {
-                    pmaster->OpenTES(NiFile::Read, false);
+                    pmaster->OpenTES(NiFile::READ_ONLY, false);
                     if (pmaster->FindForm(pForm))
                         ConstructObject(pmaster, false, pForm, false);
                 }
@@ -1836,7 +1836,7 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
     }
     else
     {
-        pFile = new TESFile(sLocalMasterPath_uValue_str, szFileName, 0, NiFile::Read, 0);
+        pFile = new TESFile(sLocalMasterPath_uValue_str, szFileName, 0, NiFile::READ_ONLY, 0);
         if (!GetFileList()->IsInList(pFile))
             GetFileList()->AddTail(pFile);
         bNeedsCompile = true;
@@ -1846,7 +1846,7 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
     {
         if (bNeedsCompile)
         {
-            pFile->OpenTES(NiFile::Read, false);
+            pFile->OpenTES(NiFile::READ_ONLY, false);
             AddCompiledFile(pFile);
             pFile->GenIndexTable(&listFiles, true);
             pFile->SetChecked(true);

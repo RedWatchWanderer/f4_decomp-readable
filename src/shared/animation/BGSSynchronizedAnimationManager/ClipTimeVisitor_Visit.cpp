@@ -100,7 +100,7 @@ public:
 };
 
 namespace BSAnimGraphVisit {
-enum BSVisitControl { kContinue = 0, kStop = 1 };
+enum BSVisitControl { Continue = 0, Stop = 1 };
 class BShkbVisitor {
 public:
     virtual ~BShkbVisitor();
@@ -144,11 +144,11 @@ BSAnimGraphVisit::BSVisitControl ClipTimeVisitor::Visit(hkbNode* apNode) throw()
                     pClipDataA->Add(clipData.pClipData, clipData.pAnimData, 1.0f, 1.0f,
                                     pClip->m_animationControl->m_localTime);
             }
-            return BSAnimGraphVisit::kStop;
+            return BSAnimGraphVisit::Stop;
         }
-        return BSAnimGraphVisit::kContinue;
+        return BSAnimGraphVisit::Continue;
     }
-    return BSAnimGraphVisit::kContinue;
+    return BSAnimGraphVisit::Continue;
 }
 }
 

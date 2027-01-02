@@ -39,7 +39,7 @@ template <size_t Capacity, int A, int B, class Allocator> class FixedString;
 }
 class HttpResponseInfo;
 struct GlobalInfo;
-enum Platform { kPlatformUnknown };
+enum Platform { GOOGLEPLAY };
 template <class T> class UniquePtr;
 template <class Result, class Response> class Callback;
 
@@ -58,7 +58,7 @@ private:
 };
 
 // src: Logger::Log symbol and the fixed string diagnostic.
-enum LoggerSeverity { kWarning = 4 };
+enum LoggerSeverity { Warning = 4 };
 class BdkMemoryLogT;
 class Logger
 {
@@ -183,8 +183,8 @@ inline void bnet::_impl::JsonBuilder::Append(const InlineString<1800>& value)
     const char* text = value.c_str();
     if (!text)
     {
-        if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= kWarning && bnet_Logger_s_maxDetail >= 0)
-            Logger::Log<BdkMemoryLogT>(kWarning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+        if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= Warning && bnet_Logger_s_maxDetail >= 0)
+            Logger::Log<BdkMemoryLogT>(Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
     }
     else
     {

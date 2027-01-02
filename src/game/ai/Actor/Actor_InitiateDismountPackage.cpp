@@ -170,8 +170,8 @@ public:
     bool CheckGoodPos(const NiPoint3& arPos, const CheckGoodType& arCheck, bool abTolerant);
 };
 
-enum PTYPE { PTYPE_DISMOUNT = 0x2a };   // package procedure type (only the value used here is named)
-enum PACK_TARG_TYPE { PACK_TARG_REFERENCE = 0 };   // package target type (only the value used here is named)
+enum PTYPE { PTYPE_DISMOUNT_ACTOR = 0x2a };   // package procedure type (only the value used here is named)
+enum PACK_TARG_TYPE { PTT_REFERENCE = 0 };   // package target type (only the value used here is named)
 
 class PackageLocation
 {
@@ -812,7 +812,7 @@ bool Actor::InitiateDismountPackage()
                                 pPlayer->GetCurrentActorMover()->IsPathingComplete();
                                 pPlayer->SetAIControlledFromPosition(true);
                             }
-                            TESPackage* ppackage = TESPackage::CreatePackage(PTYPE_DISMOUNT);
+                            TESPackage* ppackage = TESPackage::CreatePackage(PTYPE_DISMOUNT_ACTOR);
                             ppackage->PackData_iPackFlags &= ~6u;
                             PackageLocation loc;
                             loc.SetLocReference(this);
@@ -820,7 +820,7 @@ bool Actor::InitiateDismountPackage()
                             PackageTarget target;
                             ppackage->SetPackageTarget(&target);
                             ppackage->ePROCEDURE_TYPE = 0x16;
-                            ppackage->pPackTarg->SetTargType(PACK_TARG_REFERENCE);
+                            ppackage->pPackTarg->SetTargType(PTT_REFERENCE);
                             ppackage->GetPackTarget()->SetTargReference(spmount->GetHandle());
                             if (pCurrentProcess->CurrentPackage_pPackage)
                                 ppackage->CopyAllFlags(pCurrentProcess->CurrentPackage_pPackage);

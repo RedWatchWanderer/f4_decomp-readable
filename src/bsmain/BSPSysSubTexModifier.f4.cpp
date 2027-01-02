@@ -11,7 +11,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 
 enum MEM_CONTEXT : int
 {
-    kSubTex = 0x3b
+    MC_GB_SYSTEM = 0x3b
 };
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
@@ -73,7 +73,7 @@ private:
 // src: PC_PDB_2019 0x141cfda20
 NiObject* BSPSysSubTexModifier::CreateClone(NiCloningProcess& kCloning)
 {
-    AutoMemContext context(kSubTex);
+    AutoMemContext context(MC_GB_SYSTEM);
     BSPSysSubTexModifier* pkObject = new BSPSysSubTexModifier;
     NiPSysModifier::CopyMembers(pkObject, kCloning);
     pkObject->fStartFrame = fStartFrame;

@@ -230,7 +230,7 @@ class ActionInput
 public:
     enum ACTIONPRIORITY
     {
-        ACTIONPRIORITY_DEFAULT = 0
+        AP_IMPERATIVE = 0
     };
 
     // src: PC_PDB_2019 ActionInput::Data  (shared/misc/bgsactiondata.h)
@@ -340,13 +340,13 @@ public:
     // the animation the context asks about; the enumerator value is the one at the call site
     enum ANIM
     {
-        ANIM_NONE = 0,
-        ANIM_FIRE = 14
+        MELEE_ATTACK = 0,
+        FIRE = 14
     };
 
     enum STATE
     {
-        STATE_NONE = 0
+        UNLOADED = 0
     };
 
     CombatAnimation(Actor* apActor, ANIM aeAnim, ActionInput::Data aActionData);
@@ -370,8 +370,8 @@ enum GUN_STATE
 // src: PC_PDB_2019 ACTOR_INTELLIGENCE_LEVEL — the enumerator value is the one at the call site
 enum ACTOR_INTELLIGENCE_LEVEL
 {
-    ACTOR_INTELLIGENCE_LEVEL_LOWEST = 0,
-    ACTOR_INTELLIGENCE_LEVEL_AVERAGE = 2
+    ACTOR_INTELLIGENCE_NONE = 0,
+    ACTOR_INTELLIGENCE_NORMAL = 2
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -784,7 +784,7 @@ CombatBehaviorContextGun::CombatBehaviorContextGun(const CombatInventoryItem* ap
         spAimController->Flags.SetBit(10, bSilenced);
 
         float ffireTime = 0.0f;
-        CombatAnimation fireAnim(spattacker.pObject, CombatAnimation::ANIM_FIRE, EquipIndex);
+        CombatAnimation fireAnim(spattacker.pObject, CombatAnimation::FIRE, EquipIndex);
 
         if (!spAimController->Flags.GetBit(10) && fireAnim.Check()
             && fireAnim.GetEventData(FixedStrings_strWeaponFire, ffireTime))
@@ -817,6 +817,6 @@ CombatBehaviorContextGun::CombatBehaviorContextGun(const CombatInventoryItem* ap
             || spattacker.pObject->CanUseGunState(GUN_STATE_SIGHTED) ? 0.0f : -FLT_MAX);
     TargetUpdateTimer.Reset(
         spAimController != 0
-            && spattacker.pObject->GetIntelligenceLevel() >= ACTOR_INTELLIGENCE_LEVEL_AVERAGE
+            && spattacker.pObject->GetIntelligenceLevel() >= ACTOR_INTELLIGENCE_NORMAL
             ? 0.0f : -FLT_MAX);
 }

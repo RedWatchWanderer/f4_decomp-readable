@@ -104,9 +104,9 @@ public:
 
 // A record field's type.  src: PC_PDB_2019 CHUNK_ID
 enum CHUNK_ID {
-    CHUNK_ANAM = 0x4d414e41,
-    CHUNK_UNAM = 0x4d414e55,
-    CHUNK_XNAM = 0x4d414e58
+    ANAM_ID = 0x4d414e41,
+    UNAM_ID = 0x4d414e55,
+    XNAM_ID = 0x4d414e58
 };
 
 // A plugin file being read.  src: f4decomp_symbols.json (TESFile members)
@@ -223,7 +223,7 @@ void BGSPackageDataList::Load(TESFile* apFile, uint32_t aiSize)
     ucNextUID = 0;
     BSScrapArray<IPackageData*> pscrapDataA(aiSize);
     for (uint32_t i = 0; i < aiSize; ++i) {
-        if (apFile->GetTESChunk() == CHUNK_ANAM) {
+        if (apFile->GetTESChunk() == ANAM_ID) {
             char ctypeName[260];
             apFile->GetChunkData(ctypeName);
             apFile->NextChunk();
@@ -256,7 +256,7 @@ void BGSPackageDataList::Load(TESFile* apFile, uint32_t aiSize)
         }
         pUIDsA = new (MemoryManager_Instance_cbuffer) uint8_t[uicount];
         for (uint32_t i = 0; i < uicount; ++i) {
-            if (apFile->GetTESChunk() == CHUNK_UNAM) {
+            if (apFile->GetTESChunk() == UNAM_ID) {
                 uint8_t temp;
                 apFile->GetChunkData(&temp, 1);
                 pUIDsA[i] = temp;
@@ -268,7 +268,7 @@ void BGSPackageDataList::Load(TESFile* apFile, uint32_t aiSize)
         }
     }
     uiDataSize = static_cast<uint16_t>(uicount);
-    if (apFile->GetTESChunk() == CHUNK_XNAM) {
+    if (apFile->GetTESChunk() == XNAM_ID) {
         apFile->GetChunkData(&ucNextUID, 1);
         apFile->NextChunk();
     }

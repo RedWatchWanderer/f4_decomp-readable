@@ -10,9 +10,9 @@
 
 // src: PC_PDB_2019
 enum SIZE_TYPE {
-    SIZE_TYPE_8 = 0,
-    SIZE_TYPE_16 = 1,
-    SIZE_TYPE_32 = 2
+    SIZE_CHAR = 0,
+    SIZE_SHORT = 1,
+    SIZE_INT = 2
 };
 
 

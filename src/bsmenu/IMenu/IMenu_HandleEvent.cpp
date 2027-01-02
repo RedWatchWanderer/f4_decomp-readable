@@ -35,9 +35,9 @@ class Value {
         release();
         Type = 0;
     }
-    enum ValueType { DisplayObject = 10 };
+    enum ValueType { VT_DisplayObject = 10 };
     ValueType kind() const { return ValueType(Type & 0x8fu); }
-    bool isDisplayObject() const { return kind() == DisplayObject; }
+    bool isDisplayObject() const { return kind() == VT_DisplayObject; }
 };
 } // namespace GFx
 } // namespace Scaleform

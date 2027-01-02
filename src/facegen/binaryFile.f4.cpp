@@ -9,8 +9,8 @@
 
 
 enum FutErrorCodeE {
-    FutErrorNone = 0,
-    FutErrorOpenFailed = 5
+    FUTERR_NONE = 0,
+    FUTERR_FILE_NOT_WRITEABLE = 5
 };
 
 void futSetLastError(FutErrorCodeE a_code, std::string a_message);
@@ -49,12 +49,12 @@ bool FutBinaryFileC::openForOverwrite(const std::string& a_fname)
 
     fptr = fopen(a_fname.c_str(), "wb");
     if (!fptr) {
-        futSetLastError(FutErrorOpenFailed, duplicateName(a_fname));
+        futSetLastError(FUTERR_FILE_NOT_WRITEABLE, duplicateName(a_fname));
         return false;
     }
 
     if (!writeHeader(fileId.c_str(), (unsigned int)fileId.size(), 1)) {
-        futSetLastError(FutErrorOpenFailed, duplicateName(a_fname));
+        futSetLastError(FUTERR_FILE_NOT_WRITEABLE, duplicateName(a_fname));
         close();
         return false;
     }

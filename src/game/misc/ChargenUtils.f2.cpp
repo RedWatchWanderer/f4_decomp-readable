@@ -1103,8 +1103,8 @@ int ChargenUtils_lambda_a826d946_operator_call(const CompareMapFunctor* self, co
 // @f4 0x140cb3ab0  bscore/bsthashmaputils.h:261
 namespace ns_BSContainer_CompareMaps_unsigned_int_float_BSTDefaultScatterTable {
 enum ForEachResult {
-    FER_BREAK,
-    FER_CONTINUE
+    Stop,
+    Continue
 };
 
 template <class T0, class T1, template <class, class> class T2>
@@ -1288,8 +1288,8 @@ public:
     {
         iterator iter = begin();
         iterator iterEnd = end();
-        ForEachResult result = FER_CONTINUE;
-        for (; iter != iterEnd && result == FER_CONTINUE; ++iter)
+        ForEachResult result = Continue;
+        for (; iter != iterEnd && result == Continue; ++iter)
             result = functor(iter->first, iter->second);
     }
 
@@ -1309,7 +1309,7 @@ struct CompareFunctor {
         V otherValue;
         if (!other.GetAt(key, otherValue) || otherValue != value)
             result = false;
-        return result ? FER_CONTINUE : FER_BREAK;
+        return result ? Continue : Stop;
     }
 
     const BSTHashMap<K, V, Table>& other;

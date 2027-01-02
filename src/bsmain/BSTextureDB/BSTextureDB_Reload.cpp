@@ -8,7 +8,7 @@ struct ID {
     unsigned uiFile, uiExt, uiDir;
     ID(const char *);
 };
-enum ErrorCode { Success, ErrorAlreadyInitialized, ErrorNoServersActivated, FileError };
+enum ErrorCode { EC_NONE, EC_NOT_EXIST, EC_INVALID_PATH, EC_FILE_ERROR };
 }
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class Policy> class BSTSmartPointer;
@@ -249,7 +249,7 @@ void BSTextureDB_DBTraits_Create(StreamPtr &arpStream, const char *apNameText, c
 // src: PC_PDB_2019 0x141c96bf0
 ErrorCode Reload(const char *apNameText) {
     if (!apNameText || !*apNameText)
-        return ErrorAlreadyInitialized;
+        return EC_NOT_EXIST;
     struct {
         char buffer[260];
         const char *pName;
@@ -258,7 +258,7 @@ ErrorCode Reload(const char *apNameText) {
     BSTextureStreamer::Desc desc;
     ID id(ctx.pName);
     HandleType handle(0);
-    ErrorCode result = Success;
+    ErrorCode result = EC_NONE;
     if (AcquireIfAvail(id, handle) && handle.pEntry->Data.m_pObject) {
         NiTexture *porginialTexture = handle.pEntry->Data.m_pObject;
         StreamPtr spstream;
@@ -266,8 +266,8 @@ ErrorCode Reload(const char *apNameText) {
         GetLocationRoot(proot, false);
         if (proot) {
             Location *location = 0;
-            if (ctx.pName && proot->DoCreateStream(ctx.pName, spstream, location, false, 0) == ErrorAlreadyInitialized)
-                result = ErrorAlreadyInitialized;
+            if (ctx.pName && proot->DoCreateStream(ctx.pName, spstream, location, false, 0) == EC_NOT_EXIST)
+                result = EC_NOT_EXIST;
             else {
                 bool environment = strstr(ctx.pName, "_e.dd") != 0;
                 bool bisSRGB = porginialTexture->m_bIsSRGB;
@@ -292,12 +292,12 @@ ErrorCode Reload(const char *apNameText) {
                     porginialTexture->filterMode = replacement->filterMode;
                     porginialTexture->DesiredDegradeLevel = replacement->DesiredDegradeLevel;
                 } else
-                    result = FileError;
+                    result = EC_FILE_ERROR;
             }
         } else
-            result = ErrorAlreadyInitialized;
+            result = EC_NOT_EXIST;
     } else
-        result = ErrorAlreadyInitialized;
+        result = EC_NOT_EXIST;
     return result;
 }
 }

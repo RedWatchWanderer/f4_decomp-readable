@@ -4,22 +4,22 @@
 namespace BGSMod {
 namespace Filter {
 enum OP {
-  FloatLiteral,
-  IntLiteral,
-  StringLiteral,
-  And = 64,
-  Or,
-  Not,
-  Open,
-  Close,
-  Equal = 128,
-  NotEqual,
-  Less,
-  LessEqual,
-  Greater,
-  GreaterEqual,
-  Range,
-  End = 255
+  OP_FLOAT,
+  OP_INT,
+  OP_STRING,
+  OP_AND = 64,
+  OP_OR,
+  OP_NOT,
+  OP_SPAREN,
+  OP_EPAREN,
+  OP_EQ = 128,
+  OP_NE,
+  OP_LT,
+  OP_LE,
+  OP_GT,
+  OP_GE,
+  OP_WITHIN,
+  OP_NONE = 255
 };
 enum ScanResult { Found, Empty, Invalid };
 class Data {
@@ -67,48 +67,48 @@ inline OP LogicOp(const char *s) {
   if (!s[1])
     switch (*s) {
     case '!':
-      return Not;
+      return OP_NOT;
     case '&':
-      return And;
+      return OP_AND;
     case '|':
-      return Or;
+      return OP_OR;
     case '(':
-      return Open;
+      return OP_SPAREN;
     case ')':
-      return Close;
+      return OP_EPAREN;
     }
-  return End;
+  return OP_NONE;
 }
 inline OP CompareOp(const char *s) {
   switch (s[1]) {
   case 0:
     switch (s[0]) {
     case '<':
-      return Less;
+      return OP_LT;
     case '=':
-      return Equal;
+      return OP_EQ;
     case '>':
-      return Greater;
+      return OP_GT;
     }
     break;
   case '<':
     if (*s == '>')
-      return Range;
+      return OP_WITHIN;
     break;
   case '=':
     switch (*s) {
     case '<':
-      return LessEqual;
+      return OP_LE;
     case '>':
-      return GreaterEqual;
+      return OP_GE;
     }
     break;
   case '>':
     if (*s == '<')
-      return NotEqual;
+      return OP_NE;
     break;
   }
-  return End;
+  return OP_NONE;
 }
 template <unsigned N> class Compiler {
   char pBuffer[N];
@@ -125,9 +125,9 @@ template <unsigned N> class Compiler {
   void Flush(Stack<OP, 64> &logicStack) {
     while (logicStack.uiCount) {
       OP op = logicStack.Pop();
-      if (op != Open && op != Close && op != End)
+      if (op != OP_SPAREN && op != OP_EPAREN && op != OP_NONE)
         Push(op);
-      if (op != Not && op != Close)
+      if (op != OP_NOT && op != OP_EPAREN)
         break;
     }
   }
@@ -144,13 +144,13 @@ template <> const Data *Compiler<2048>::Run(const char *apString) {
   for (result = Scan(apString, operand0A, apString); result == Found;
        result = Scan(apString, operand0A, apString)) {
     OP logic = LogicOp(operand0A);
-    if (logic != End) {
+    if (logic != OP_NONE) {
       logicStack.Push(logic);
       continue;
     }
     OP eoperand0Type;
     ScanAndType(operand0A, tmpA, eoperand0Type);
-    if (eoperand0Type != StringLiteral)
+    if (eoperand0Type != OP_STRING)
       continue;
     result = Scan(apString, opA, apString);
     if (result != Found)
@@ -158,17 +158,17 @@ template <> const Data *Compiler<2048>::Run(const char *apString) {
     result = Scan(apString, operand1A, apString);
     if (result == Found) {
       OP op = CompareOp(opA);
-      if (op == End)
+      if (op == OP_NONE)
         continue;
       Push(operand0A);
       OP scannedType;
       const char *pstring = ScanAndType(operand1A, tmpA, scannedType);
       OP eoperand1Type = scannedType;
-      if (eoperand1Type == End)
+      if (eoperand1Type == OP_NONE)
         result = Invalid;
       else {
         Push(eoperand1Type, tmpA);
-        if (op == Range) {
+        if (op == OP_WITHIN) {
           if (pstring) {
             OP eoperand2Type;
             ScanAndType(apString, tmpA, eoperand2Type);

@@ -91,7 +91,7 @@ bool HolderStub::TESObject_lambda_3763db3e_operator_call(layout::HandleListHead_
 // @f4 0x140323530  shared/tesforms/objects/TESObject.cpp:125
 enum OBJECT_TYPE
 {
-    OBJECT_TYPE_NONE = 0
+    OBJECT_ACTIVATOR = 0
 };
 
 struct ObjectTypeInfo

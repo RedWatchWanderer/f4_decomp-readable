@@ -298,9 +298,9 @@ class ActionInput
 public:
     enum ACTIONPRIORITY
     {
-        ACTIONPRIORITY_IMPERATIVE = 0,
-        ACTIONPRIORITY_REQUEST = 1,
-        ACTIONPRIORITY_TRY = 2,
+        AP_IMPERATIVE = 0,
+        AP_QUEUE = 1,
+        AP_TRY = 2,
     };
 
     struct Data
@@ -585,7 +585,7 @@ class TESObjectCELL
 public:
     enum CELL_STATE
     {
-        CELL_STATE_ATTACHED = 8,
+        CS_ATTACHED = 8,
     };
 
     char cForm[0x44];
@@ -624,8 +624,8 @@ public:
 
 enum ACTOR_ACTION_TYPE
 {
-    ACTOR_ACTION_NONE = 0,
-    ACTOR_ACTION_UPDATE = 1,
+    ACTOR_ACTION_DEATH = 0,
+    ACTOR_ACTION_COMBAT = 1,
 };
 
 // src: PC_PDB_2019 (BGSScene)
@@ -637,7 +637,7 @@ public:
 
 enum DIALOGUE_SUBTYPE
 {
-    DIALOGUE_SUBTYPE_LEAVE_WATER_BREATH = 0x70,
+    DST_MISC_BREATH_LEAVE_WATER = 0x70,
 };
 enum ACTOR_SOUND_HANDLE
 {
@@ -645,13 +645,13 @@ enum ACTOR_SOUND_HANDLE
 };
 enum ArchetypePendingChangeType : char
 {
-    ARCHETYPE_CHANGE_NONE = 0,
-    ARCHETYPE_CHANGE_ARCHETYPE = 1,
-    ARCHETYPE_CHANGE_FLAVOR = 2,
+    None = 0,
+    Flavor = 1,
+    Archetype = 2,
 };
 enum SIT_SLEEP_STATE
 {
-    SIT_SLEEP_STATE_SLEEPING = 7,
+    SIT_SLEEP_IS_SLEEPING = 7,
 };
 
 // The lambdas this update hands to the equipped-item walks.
@@ -1017,7 +1017,7 @@ void Actor::Update(float afDelta)
     AIProcess* pproc = this->pCurrentProcess;
     NiAVObject* p3d = ((NiAVObject* (__fastcall*)(Actor*))GetVtable(this)[0x460 / 8])(this);
     TESObjectCELL* pparent = this->pParentCell;
-    if (!p3d || !pparent || pparent->cCellState != TESObjectCELL::CELL_STATE_ATTACHED)
+    if (!p3d || !pparent || pparent->cCellState != TESObjectCELL::CS_ATTACHED)
         return;
     if (afDelta >= 900.0f)
     {
@@ -1031,7 +1031,7 @@ void Actor::Update(float afDelta)
         if (this->nLifeState == 7 || this->nLifeState == 8)
         {
             BGSDefaultObjectManager* pdefaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-            TESActionData actionData(ActionInput::ACTIONPRIORITY_IMPERATIVE, this,
+            TESActionData actionData(ActionInput::AP_IMPERATIVE, this,
                           pdefaults->pObjectArray[BGSDefaultObjectManager::ACTION_INSTANT_INITIALIZE_TO_BASE_STATE_SLOT],
                           0, 0.0f);
             actionData.DoIt();
@@ -1091,12 +1091,12 @@ void Actor::Update(float afDelta)
         {
             BGSScene* pscene = ((BGSScene* (__fastcall*)(Actor*))GetVtable(this)[0x2e0 / 8])(this);
             if (pscene)
-                pscene->EvaluateOutsideActorAction(this, ACTOR_ACTION_UPDATE, true);
+                pscene->EvaluateOutsideActorAction(this, ACTOR_ACTION_COMBAT, true);
             this->uiMoreFlags &= ~(1u << MORE_FLAG_SCENE_ACTION_BIT);
         }
         AIProcess_TryReserveProjectileClones(this->pCurrentProcess);
         if (((SIT_SLEEP_STATE (__fastcall*)(ActorState*))GetVtable(static_cast<ActorState*>(this))[0x120 / 8])(this)
-                != SIT_SLEEP_STATE_SLEEPING
+                != SIT_SLEEP_IS_SLEEPING
             && this->nLifeState != 3)
         {
             if (!((bool (__fastcall*)(Actor*, bool))GetVtable(this)[0x600 / 8])(this, false))
@@ -1134,7 +1134,7 @@ void Actor::Update(float afDelta)
         if (bshouldSneak != Actor_IsSneaking(this))
         {
             BGSDefaultObjectManager* pdefaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-            TESActionData actionData(ActionInput::ACTIONPRIORITY_TRY, this, pdefaults->pObjectArray[BGSDefaultObjectManager::ACTION_SNEAK_SLOT], 0, 0.0f);
+            TESActionData actionData(ActionInput::AP_TRY, this, pdefaults->pObjectArray[BGSDefaultObjectManager::ACTION_SNEAK_SLOT], 0, 0.0f);
             actionData.DoIt();
         }
     }
@@ -1234,7 +1234,7 @@ void Actor::Update(float afDelta)
                 if (!bneckInWater)
                 {
                     if (fActorLeaveWaterBreathTimer_uValue_str <= this->fUnderWaterTimer && !Actor_BreathesUnderwater(this))
-                        Actor_HeavyBreath(this, DIALOGUE_SUBTYPE_LEAVE_WATER_BREATH, true);
+                        Actor_HeavyBreath(this, DST_MISC_BREATH_LEAVE_WATER, true);
                     this->fUnderWaterTimer = 0.0f;
                     this->uiFlags &= ~(1u << FLAG_UNDER_WATER_BIT);
                 }
@@ -1531,22 +1531,22 @@ void Actor::Update(float afDelta)
             || !bmanualGraphChange))
         {
             ArchetypePendingChangeType etype = static_cast<ArchetypePendingChangeType>(AIProcess_GetArchetypeChangeType(this->pCurrentProcess));
-            if (etype != ARCHETYPE_CHANGE_NONE)
+            if (etype != None)
             {
-                BGSAction* paction = etype == ARCHETYPE_CHANGE_ARCHETYPE ? AnimationSystemUtils_GetDefaultObjectForActionChangeAnimFlavor() : AnimationSystemUtils_GetDefaultObjectForActionChangeAnimArchetype();
+                BGSAction* paction = etype == Flavor ? AnimationSystemUtils_GetDefaultObjectForActionChangeAnimFlavor() : AnimationSystemUtils_GetDefaultObjectForActionChangeAnimArchetype();
                 bool bfailed;
                 {
-                    TESActionData actionData(ActionInput::ACTIONPRIORITY_TRY, this, paction, 0, 0.0f);
+                    TESActionData actionData(ActionInput::AP_TRY, this, paction, 0, 0.0f);
                     bfailed = !BGSAnimationSystemUtils::RunActionOnActor(*this, actionData, true);
                 }
                 if (bfailed)
                 {
-                    TESActionData actionData(ActionInput::ACTIONPRIORITY_TRY, this, AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState(), 0, 0.0f);
+                    TESActionData actionData(ActionInput::AP_TRY, this, AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState(), 0, 0.0f);
                     actionData.DoIt();
                 }
             }
         }
-        ArchetypePendingChangeType enext = ARCHETYPE_CHANGE_NONE;
+        ArchetypePendingChangeType enext = None;
         AIProcess_SetArchetypeChangeType(this->pCurrentProcess, enext);
     }
 

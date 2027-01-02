@@ -129,7 +129,7 @@ public:
   bool SetMarkerReserved(unsigned, Actor *, bool, bool);
 };
 class AIProcess { public: ObjectHandle GetOccupiedFurniture() const; };
-enum SEX { kMale, kFemale };
+enum SEX { SEX_MALE, SEX_FEMALE };
 class Actor : public TESObjectREFR {
 public:
   virtual void Slot74();
@@ -380,7 +380,7 @@ struct MarkerData {
 };
 bool GetAllAvailableExitPoints(const TESObjectREFR &, const TESRace &, SEX, bool, bool, TESObjectREFR &, BSScrapArray<MarkerData> &);
 }
-namespace BGSSandbox { enum PROCEDURE { kSit }; }
+namespace BGSSandbox { enum PROCEDURE { PROCEDURE_SIT }; }
 struct SandBoxTarget { ObjectHandle hTarget; BGSSandbox::PROCEDURE eProcedure; int iBaseScore; unsigned iFurnitureIndex; int iCachedScore; };
 template<class T> struct TargetArray : public BSTArrayHeapAllocator, public BSTArrayBase {
   T &operator[](unsigned index) const { return static_cast<T *>(data)[index]; }

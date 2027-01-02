@@ -4,7 +4,7 @@ struct StringTable;
 
 namespace bnet {
 
-enum LoggerSeverity { kSeverityError = 4 };
+enum LoggerSeverity { Warning = 4 };
 class BdkMemoryLogT;
 
 class Logger {
@@ -58,7 +58,7 @@ void StringTable::bnet_ServerInfo_SetAllRootPaths(unsigned char flag)
         if (!s)
         {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kSeverityError, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+                bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         else
             names[i].Append(s, bnet_impl_StringUtil_CodePointLength_char(s));

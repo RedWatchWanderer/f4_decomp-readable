@@ -488,7 +488,7 @@ protected:
 class ActionInput
 {
 public:
-    enum ACTIONPRIORITY { kPriorityNormal = 2 };
+    enum ACTIONPRIORITY { AP_TRY = 2 };
     struct Data
     {
         union

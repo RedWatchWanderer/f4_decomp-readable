@@ -152,7 +152,7 @@ public:
   char shaderData[0x58];
   unsigned char offsets[16];
 };
-enum ConstantGroupLevel { Technique, Material };
+enum ConstantGroupLevel { CONSTANT_GROUP_LEVEL_TECHNIQUE, CONSTANT_GROUP_LEVEL_MATERIAL };
 class Renderer {
 public:
   ConstantGroup *GetShaderConstantGroup(VertexShader *, ConstantGroupLevel);
@@ -266,8 +266,8 @@ bool BSUtilityShader::SetupTechnique(unsigned auiCurrentPass) {
   unsigned uipsid = BSUtilityShaderMacros::GetPixelShaderID(auiCurrentPass);
   bool bok = BeginTechnique(uivsid, 0, 0, uipsid);
   if (bok) {
-    ConstantGroup *pvertexGroup = BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentVertexShader, BSGraphics::Technique);
-    ConstantGroup *ppixelGroup = BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentPixelShader, BSGraphics::Technique);
+    ConstantGroup *pvertexGroup = BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
+    ConstantGroup *ppixelGroup = BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_TECHNIQUE);
     uiCurrentTechniqueID = auiCurrentPass;
     uiCurrentDecl = auiCurrentPass & 127;
     bool vertexID = (auiCurrentPass & (1 << 21)) && (auiCurrentPass & (1 << 23));
@@ -319,7 +319,7 @@ bool BSUtilityShader::SetupTechnique(unsigned auiCurrentPass) {
     bindVertex(state, pvertexGroup, 0);
     bindPixel(state, ppixelGroup, 0);
     if (BSShader_pCurrentVertexShader->offsets[17] != 255) {
-      ConstantGroup *pvertexmatGroup = BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentVertexShader, BSGraphics::Material);
+      ConstantGroup *pvertexmatGroup = BSGraphics_gRenderer.GetShaderConstantGroup(BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
       ShaderVector &ptextransform = constant(pvertexmatGroup, BSShader_pCurrentVertexShader->offsets[17], BSGraphics_Renderer_GetShaderConstantPointer_tmp);
       ptextransform.x = 0;
       ptextransform.y = 0;

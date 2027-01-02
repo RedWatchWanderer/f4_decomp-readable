@@ -165,7 +165,7 @@ enum PACK_TARG_TYPE
 
 enum PACKAGE_OBJECT_TYPE
 {
-    kObjectTypeNone
+    POTYPE_NONE
 };
 
 class PackageTarget
@@ -317,7 +317,7 @@ void BGSProcedureGuardExecState::ProcessHigh(BGSProcessContext& arContext) const
         const PACK_TARG_TYPE etype = pmodifiedSuspicion->GetTargType();
         if (etype == PTT_NONE ||
             (etype == PTT_OBJECT && !PackageTarget_GetTargObject(pSuspiciousOf)) ||
-            (etype == PTT_TYPE && pSuspiciousOf->GetTargObjectType() == kObjectTypeNone) ||
+            (etype == PTT_TYPE && pSuspiciousOf->GetTargObjectType() == POTYPE_NONE) ||
             (etype == PTT_LINKEDREF && !HasLinkedTarget(&arContext.rParams.rActor, pSuspiciousOf))) {
             pmodifiedSuspicion = nullptr;
         }

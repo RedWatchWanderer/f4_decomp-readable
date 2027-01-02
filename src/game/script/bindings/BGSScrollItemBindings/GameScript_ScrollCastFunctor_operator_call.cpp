@@ -24,10 +24,10 @@ namespace BSScript
     public:
         enum Severity
         {
-            kInfo = 0,
-            kWarning,
-            kError,
-            kFatal
+            ERR_INFO = 0,
+            ERR_WARNING,
+            ERR_ERROR,
+            ERR_FATAL
         };
     };
 
@@ -136,10 +136,10 @@ namespace MagicSystem
 {
     enum CastingSource
     {
-        kLeftHand = 0,
-        kRightHand,
-        kOther,
-        kInstant,
+        LEFT_HAND = 0,
+        RIGHT_HAND,
+        OTHER,
+        INSTANT,
     };
 }
 
@@ -240,7 +240,7 @@ BSScript::Variable GameScript::ScrollCastFunctor::operator()()
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, hptarget);
         if (hpcaster)
         {
-            MagicCaster* pcaster = hpcaster->GetMagicCaster(MagicSystem::kInstant);
+            MagicCaster* pcaster = hpcaster->GetMagicCaster(MagicSystem::INSTANT);
             if (pcaster)
             {
                 TESObjectCELL* pparentCell = hpcaster->pParentCell;
@@ -250,26 +250,26 @@ BSScript::Variable GameScript::ScrollCastFunctor::operator()()
                     pcaster->CastSpellImmediate(reinterpret_cast<MagicItem*>(pScroll), false, hptarget, 1.0f, false, 0.0f, 0);
                     Actor* pcasterActor = pcaster->GetCasterAsActor();
                     if (pcasterActor)
-                        pcasterActor->RemoveCastScroll(reinterpret_cast<TESBoundObject*>(pScroll), MagicSystem::kInstant);
+                        pcasterActor->RemoveCastScroll(reinterpret_cast<TESBoundObject*>(pScroll), MagicSystem::INSTANT);
                 }
                 else
                 {
-                    LogFormError(hpcaster, "is in an unloaded cell, so it cannot cast spells.", pVM, uiStackID, BSScript::ErrorLogger::kWarning);
+                    LogFormError(hpcaster, "is in an unloaded cell, so it cannot cast spells.", pVM, uiStackID, BSScript::ErrorLogger::ERR_WARNING);
                 }
             }
             else
             {
-                LogFormError(hpcaster, "does not have capacity to cast spells.", pVM, uiStackID, BSScript::ErrorLogger::kError);
+                LogFormError(hpcaster, "does not have capacity to cast spells.", pVM, uiStackID, BSScript::ErrorLogger::ERR_ERROR);
             }
         }
         else
         {
-            pVM->PostErrorToLogger("Cannot cast a spell from a None source", uiStackID, BSScript::ErrorLogger::kError);
+            pVM->PostErrorToLogger("Cannot cast a spell from a None source", uiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     }
     else
     {
-        pVM->TraceStack("Cannot cast a None scroll", uiStackID, BSScript::ErrorLogger::kError);
+        pVM->TraceStack("Cannot cast a None scroll", uiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))

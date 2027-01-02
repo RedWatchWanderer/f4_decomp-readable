@@ -7,7 +7,7 @@
 namespace bnet {
 class ElementNode;
 class ErrorMessage;
-enum BNetError : uint64_t { kSuccess = 0, kMissingField = 0x2000000000005ULL };
+enum BNetError : uint64_t { Success = 0, DataNotFound = 0x2000000000005ULL };
 struct JsonSubString {
     const char* text;
     size_t length;
@@ -20,7 +20,7 @@ template<size_t N> struct MappingString {
 };
 struct Publisher { uint64_t details[12]; };
 struct Entitlement { uint64_t details[154]; };
-struct EntitlementsType { enum Status { kUnknown }; };
+struct EntitlementsType { enum Status { Active }; };
 struct BaseMapping {
     EntitlementsType::Status status;
     Publisher publisher;
@@ -50,7 +50,7 @@ extern bool bnet_Entitlements_Converter_ConvertEntitlement(const ElementNode*, E
 extern ErrorMessage* bnet_impl_detail_FixedString_format_512_0(ErrorMessage*, const char*, ...);
 static inline bool missing(ErrorMessage& errors, BNetError& result, const char* name, const char* key) {
     bnet_impl_detail_FixedString_format_512_0(&errors, "%s: \"%s\" not found in JSON", name, key);
-    result = kMissingField;
+    result = DataNotFound;
     return false;
 }
 
@@ -103,7 +103,7 @@ bool ConvertBaseMapping(const ElementNode* node, BaseMapping& mapping, BNetError
         bnet_Entitlements_Converter_ConvertEntitlement(child, &mapping.entitlement, &result, &errors);
     else
         missing(errors, result, name, "entitlement");
-    result = kSuccess;
+    result = Success;
     return true;
 }
 }

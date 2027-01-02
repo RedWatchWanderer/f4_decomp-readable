@@ -428,7 +428,7 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_BSExternalServerStatusInfo {
 void bnet_impl_Observer_Release(void *observer);
 
 namespace bnet {
-enum BNetError { BNetErrorNone };
+enum BNetError { Success };
 namespace _impl {
 class AsyncOperation;
 template <class Operation, int Error> class Observable;

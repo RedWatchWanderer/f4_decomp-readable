@@ -607,10 +607,10 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 class MultiActivateManager {
 public:
     enum BUTTON_INDEX {
-        BUTTON_A,
-        BUTTON_B,
-        BUTTON_X,
-        BUTTON_Y
+        BTN_A,
+        BTN_B,
+        BTN_X,
+        BTN_Y
     };
 
     // One activation choice shown on the menu.

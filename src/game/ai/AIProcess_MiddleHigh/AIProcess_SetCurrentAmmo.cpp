@@ -333,8 +333,8 @@ namespace BSContainer
     // src: reasoned from the traversal result
     enum ForEachResult : int
     {
-        kStop,
-        kContinue
+        Stop,
+        Continue
     };
 }
 
@@ -386,9 +386,9 @@ struct SetAmmoItemInfoFunctor : InventoryUserUIUtils::ItemChangeComparator
     BSContainer::ForEachResult operator()(const BGSInventoryItem& item) const
     {
         if (item.pObject != ammo)
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         SetItemInfoHelper(item, 0, InventoryUserUIUtils_ItemChangeComparator_fAmmoDamage, InventoryUserUIUtils_ItemChangeComparator_iAmmoValue);
-        return BSContainer::kStop;
+        return BSContainer::Stop;
     }
 
     const TESAmmo* ammo;
@@ -465,7 +465,7 @@ void AIProcess::SetCurrentAmmo(BGSEquipIndex aEquipIndex, TESAmmo* apAmmo)
                 InventoryItemRange items(inventory->DataA);
                 for (const BGSInventoryItem* item = items.first; item != items.last; ++item)
                 {
-                    if (findAndSetAmmoItemInfo(*item) == BSContainer::kStop)
+                    if (findAndSetAmmoItemInfo(*item) == BSContainer::Stop)
                         break;
                 }
             }

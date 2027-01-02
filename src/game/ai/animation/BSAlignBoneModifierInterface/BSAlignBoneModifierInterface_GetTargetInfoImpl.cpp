@@ -338,7 +338,7 @@ class BSAlignBoneModifier
 public:
     enum CONTEXT
     {
-        CONTEXT_1 = 1
+        WeaponGrip = 1
     };
 };
 #include <stddef.h>
@@ -442,7 +442,7 @@ void BSAlignBoneModifierInterface::GetTargetInfoImpl(const hkbContext& arContext
         return;
     // Q14: Switch on the context. Only the weapon-grip context supplies a connect point.
     switch (aModifierContext) {
-    case BSAlignBoneModifier::CONTEXT_1:
+    case BSAlignBoneModifier::WeaponGrip:
         break;
     default:
         return;

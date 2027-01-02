@@ -164,7 +164,7 @@ struct BGSActorEvent {
 struct BGSActorCellEvent : public BGSActorEvent {
     // The value names are not known; 0 is the one that changes the music.
     enum CELL_EVENT_TYPE {
-        CELL_EVENT_TYPE_0 = 0
+        ENTERING_CELL = 0
     };
 
     unsigned int uiCellID;
@@ -177,8 +177,8 @@ struct BGSActorDeathEvent;
 struct BSMusicEvent {
     // The value names are not known; 0 is sent for the new music, 1 for the music it replaces.
     enum MUSIC_MESSAGE_TYPE {
-        MUSIC_MESSAGE_TYPE_0 = 0,
-        MUSIC_MESSAGE_TYPE_1 = 1
+        MMT_ADD = 0,
+        MMT_REMOVE = 1
     };
 
     BSMusicEvent(BSIMusicType* apMusicType, MUSIC_MESSAGE_TYPE aeMsgType, const char* apDebugMessage)
@@ -209,16 +209,16 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(const BGSActorCellEvent
 {
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(aEvt.hActor, spactor);
-    if (aEvt.eType == BGSActorCellEvent::CELL_EVENT_TYPE_0 && pPlayer && pPlayer == spactor) {
+    if (aEvt.eType == BGSActorCellEvent::ENTERING_CELL && pPlayer && pPlayer == spactor) {
         TESForm* pcellForm = TESForm::GetFormByNumericID(aEvt.uiCellID);
         if (pcellForm && pcellForm->cFormType == 0x3f) {
             BGSMusicType* pMusic = static_cast<TESObjectCELL*>(pcellForm)->GetMusicType();
             if (pMusic != pLastCellMusic) {
                 if (pLastCellMusic) {
-                    BSMusicEvent::ProcessEvent(BSMusicEvent(pLastCellMusic, BSMusicEvent::MUSIC_MESSAGE_TYPE_1, ""));
+                    BSMusicEvent::ProcessEvent(BSMusicEvent(pLastCellMusic, BSMusicEvent::MMT_REMOVE, ""));
                 }
                 if (pMusic) {
-                    BSMusicEvent::ProcessEvent(BSMusicEvent(pMusic, BSMusicEvent::MUSIC_MESSAGE_TYPE_0, ""));
+                    BSMusicEvent::ProcessEvent(BSMusicEvent(pMusic, BSMusicEvent::MMT_ADD, ""));
                 }
                 pLastCellMusic = pMusic;
             }

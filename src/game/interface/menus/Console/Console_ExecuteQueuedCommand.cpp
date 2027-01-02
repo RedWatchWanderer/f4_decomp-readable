@@ -97,7 +97,7 @@ extern RefHandle Console_hPickRef;
 class ScriptCompiler;
 extern ScriptCompiler *Console_pCompiler;
 extern bool Main_bGameDataLoaded;
-enum COMPILER_NAME { ScriptCompilerName, ConsoleCompilerName };
+enum COMPILER_NAME { DEFAULT_COMPILER, SYSTEM_WINDOW_COMPILER };
 class ScriptLocals {
 public:
   ~ScriptLocals() throw();
@@ -209,7 +209,7 @@ void Console::ExecuteQueuedCommand() throw() {
       BSPointerHandleManagerInterface<
           TESObjectREFR, HandleManager>::GetSmartPointer(Console_hPickRef,
                                                          sppickRef);
-      queued.command.CompileAndRun(Console_pCompiler, ConsoleCompilerName,
+      queued.command.CompileAndRun(Console_pCompiler, SYSTEM_WINDOW_COMPILER,
                                    sppickRef.m_pObject);
     } else {
       char pcommand[1024];
@@ -219,7 +219,7 @@ void Console::ExecuteQueuedCommand() throw() {
       if (queued.condition.pText &&
           static_cast<unsigned>(strlen(queued.condition.pText)) &&
           !queued.condition.CompilePartialScript(Console_pCompiler,
-                                                 ScriptCompilerName, 0)) {
+                                                 DEFAULT_COMPILER, 0)) {
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Invalid ForEach command");
         continue;
       }

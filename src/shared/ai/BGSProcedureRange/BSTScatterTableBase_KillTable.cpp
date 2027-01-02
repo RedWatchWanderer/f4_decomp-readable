@@ -30,7 +30,7 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };   // enumerator names are guesses
+    enum ForEachResult { Stop = 0, Continue = 1 };   // enumerator names are guesses
 
     template <class K, class V>
     class HashMapDeleter
@@ -39,7 +39,7 @@ namespace BSContainer
         ForEachResult operator()(const K&, V aValue)
         {
             delete aValue;
-            return kContinue;
+            return Continue;
         }
     };
 }

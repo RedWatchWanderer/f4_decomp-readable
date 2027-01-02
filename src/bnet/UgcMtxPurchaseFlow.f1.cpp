@@ -36,7 +36,7 @@ struct ErrorPropagation;
 
 enum BNetError
 {
-    kBNetErrorNone
+    Success
 };
 
 template <class T>

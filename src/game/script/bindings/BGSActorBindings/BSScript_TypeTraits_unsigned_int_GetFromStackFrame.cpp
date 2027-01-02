@@ -34,7 +34,7 @@ class TypeInfo
 public:
     enum RawType
     {
-        kInt = 3
+        INT = 3
     };
 
     RawType GetRawType() const;
@@ -103,7 +103,7 @@ unsigned int TypeTraits<unsigned int>::GetFromStackFrame(const StackFrame& akFra
 unsigned int TypeTraits<unsigned int>::ExtractFromVariable(Variable& arVariable, IVirtualMachine& arVM)
 {
     unsigned int result;
-    if (arVariable.varType.GetRawType() == TypeInfo::kInt)
+    if (arVariable.varType.GetRawType() == TypeInfo::INT)
         result = arVariable.intValue < 0 ? 0 : arVariable.intValue;
     else
         result = 0;

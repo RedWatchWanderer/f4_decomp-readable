@@ -332,7 +332,7 @@ void BSTArray_ForEach_lambda_e19177ee(void* apGroups, void* apFunctor);
 }
 
 enum EntrySlot {
-    kEntrySlotFirst = 0
+    Slot_Masks_Start = 0
 };
 
 class TemplateEntry {

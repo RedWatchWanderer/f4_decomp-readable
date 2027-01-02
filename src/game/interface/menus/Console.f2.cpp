@@ -7,8 +7,8 @@
 
 // @f4 0x141262770  game/interface/menus/Console.cpp:224
 enum ModifierKey { LeftShift = 0xa0, LeftControl = 0xa2, LeftAlt = 0xa4 };
-enum INPUT_DEVICE { INPUT_DEVICE_KEYBOARD = 0 };
-enum INPUT_EVENT_TYPE { INPUT_EVENT_TYPE_BUTTON = 0 };
+enum INPUT_DEVICE { ID_KEYBOARD = 0 };
+enum INPUT_EVENT_TYPE { IET_BUTTON = 0 };
 
 class InputEvent {
 public:
@@ -82,9 +82,9 @@ void ConsoleHotkeyManager::PerformInputProcessing(const InputEvent *apQueueHead)
     unsigned uiflags = 0;
     for (const InputEvent *event = apQueueHead; event; event = event->next) {
         const ButtonEvent *pbuttonEvent =
-            event->eventType == INPUT_EVENT_TYPE_BUTTON ? static_cast<const ButtonEvent *>(event) : 0;
+            event->eventType == IET_BUTTON ? static_cast<const ButtonEvent *>(event) : 0;
         if (pbuttonEvent && pbuttonEvent->value != 0.0f && pbuttonEvent->heldDownSecs >= 0.0f &&
-            pbuttonEvent->device == INPUT_DEVICE_KEYBOARD) {
+            pbuttonEvent->device == ID_KEYBOARD) {
             // Q14: Binding the converted key by reference keeps the scan on the incoming queue pointer.
             const unsigned &key = pbuttonEvent->iIDCode;
             switch (key) {
@@ -102,7 +102,7 @@ void ConsoleHotkeyManager::PerformInputProcessing(const InputEvent *apQueueHead)
     }
     for (const InputEvent *event = apQueueHead; event; event = event->next) {
         const ButtonEvent *pbuttonEvent =
-            event->eventType == INPUT_EVENT_TYPE_BUTTON ? static_cast<const ButtonEvent *>(event) : 0;
+            event->eventType == IET_BUTTON ? static_cast<const ButtonEvent *>(event) : 0;
         if (pbuttonEvent) {
             int idCode = pbuttonEvent->iIDCode;
             unsigned index = (unsigned)-1;

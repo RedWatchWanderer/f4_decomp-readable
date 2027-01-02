@@ -14,7 +14,7 @@ namespace bnet
 {
     enum BNetError
     {
-        BNET_ERROR_NONE
+        Success
     };
 
     namespace _impl

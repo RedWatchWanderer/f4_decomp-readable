@@ -3921,7 +3921,7 @@ public:
 class BSShaderProperty {
 public:
     enum TextureTypeEnum {
-        kTextureType_Diffuse = 0
+        TEXTYPE_DIFFUSE = 0
     };
 };
 

@@ -127,7 +127,7 @@ class TESObjectCELL : public TESForm {};
 
 enum DifficultyLevel
 {
-    kDifficultySurvival = 6
+    DIFFICULTY_TRUE_SURVIVAL = 6
 };
 
 class TESDataHandler
@@ -378,7 +378,7 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* apSaveFileName, bool abDispl
 
     char psuffix[4] = {};
     unsigned int suffixLength = 0;
-    if (PlayerCharacter_GetDifficultyLevel(pPlayer) == kDifficultySurvival)
+    if (PlayerCharacter_GetDifficultyLevel(pPlayer) == DIFFICULTY_TRUE_SURVIVAL)
     {
         psuffix[suffixLength++] = 'S';
     }

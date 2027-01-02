@@ -307,7 +307,7 @@ namespace NVFlex {
 
 enum DebrisType
 {
-    DT_None = 0
+    DT_BONE = 0
 };
 
 struct CreatureTemplate
@@ -454,7 +454,7 @@ struct HeapFunctor { const void *const *vtable; BSTArrayHeapAllocator *allocator
 
 extern void *AllocateDefaultAlignedBytes(size_t);
 namespace NVFlex {
-enum DebrisType { UnknownDebris = 25 };
+enum DebrisType { DT_UNKNOWN = 25 };
 struct DebrisTemplate {
   void *path, *asset;
   float scale, frequency, normalVelocity, randomVelocity, lifetime;
@@ -521,7 +521,7 @@ void LoadDebrisPrefs() {
     float scale, frequency, normalVelocity = 50.0f, randomVelocity = 1.0f, particleSpacingScale = 1.0f, lifetime = FLT_MAX;
     if (sscanf(buf, "%s %s %f %f %f %f %f %f\n", material, nif, &scale, &frequency, &normalVelocity, &randomVelocity, &particleSpacingScale, &lifetime) <= 0) continue;
     DebrisType type = StringToDebrisType(material);
-    if (type != UnknownDebris) {
+    if (type != DT_UNKNOWN) {
       DebrisTemplate *debris = LoadDebris(nif, scale, particleSpacingScale);
       if (debris) {
         debris->frequency = frequency;
@@ -536,7 +536,7 @@ void LoadDebrisPrefs() {
       float strengthMin = 1.0f, strengthMax = 1.0f;
       if (sscanf(buf, "%s %s %d %s %f %f %d %d", material, creatureName, &formId, matType, &strengthMin, &strengthMax, &countMin, &countMax) > 1) {
         type = StringToDebrisType(matType);
-        if (type == UnknownDebris) continue;
+        if (type == DT_UNKNOWN) continue;
         CreatureDebris *debris = new CreatureDebris;
         debris->creatureName = new char[strlen(creatureName)+1];
         strcpy(debris->creatureName, creatureName);

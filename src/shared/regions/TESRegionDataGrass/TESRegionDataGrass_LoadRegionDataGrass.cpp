@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #include "NewOverloads.h"
 void* operator new[](size_t);
-enum CHUNK_ID { RDGS = 0x53474452 };
+enum CHUNK_ID { RDGS_ID = 0x53474452 };
 class TESFile { public: char fileState[696]; unsigned m_actualChunkSize; CHUNK_ID GetTESChunk(); bool GetChunkData(void*,unsigned); };
 class TESRegionGrassObject {
     char objectData[16];
@@ -19,7 +19,7 @@ public:
 };
 // src: PC_PDB_2019 0x14028c770
 bool TESRegionDataGrass::LoadRegionDataGrass(TESFile* apFile) {
-    if (!apFile || apFile->GetTESChunk() != RDGS) return false;
+    if (!apFile || apFile->GetTESChunk() != RDGS_ID) return false;
     typedef TESRegionGrassObject::REGION_GRASS_OBJECT_FILE_DATA GrassRecord;
     unsigned isize=apFile->m_actualChunkSize, count=isize/sizeof(GrassRecord);
     if (isize % sizeof(GrassRecord)) return false;

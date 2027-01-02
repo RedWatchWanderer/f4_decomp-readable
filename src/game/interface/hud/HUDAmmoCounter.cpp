@@ -7111,7 +7111,7 @@ inline bool IsActionSet(CopyEventDataAction eActionFlag, CopyEventDataAction eFl
     return (static_cast<uint8_t>(eMasked) & static_cast<uint8_t>(eMasked)) != 0;
 }
 
-enum CrosshairMode { kCrosshairModeNone = 0 };
+enum CrosshairMode { INVALID = 0 };
 
 template <class T>
 class BSTOptional {

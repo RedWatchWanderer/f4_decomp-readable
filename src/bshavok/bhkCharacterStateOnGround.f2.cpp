@@ -66,7 +66,7 @@ struct hknpShapeKey : hkHandle<hkUint32, 0xffffffff, hknpShapeKeyTag>
     __forceinline hknpShapeKey() {}
 };
 struct hkcdRayQueryFlags { enum Enum { DISABLE_BACK_FACING_TRIANGLE_HITS = 1 }; };
-struct hknpCollisionQueryType { enum Enum { NONE = 0 }; };
+struct hknpCollisionQueryType { enum Enum { UNDEFINED = 0 }; };
 class hknpCollisionFilter;
 class hknpBSWorld;
 class hknpCollisionQueryCollector;
@@ -167,7 +167,7 @@ public:
         npCastQuery.m_filter = 0;
         npCastQuery.m_levelOfDetail = 0;
         npCastQuery.m_flags = 0;
-        npResult.m_queryType = hknpCollisionQueryType::NONE;
+        npResult.m_queryType = hknpCollisionQueryType::UNDEFINED;
         npResult.m_hitResult = 0;
         npResult.m_position.setZero();
         npResult.m_normal.setZero();

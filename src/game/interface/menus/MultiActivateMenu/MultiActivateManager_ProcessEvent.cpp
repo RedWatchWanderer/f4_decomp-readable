@@ -299,8 +299,8 @@ public:
 
 enum UI_MESSAGE_TYPE
 {
-    UI_MESSAGE_SHOW = 1,   // src: reasoned
-    UI_MESSAGE_HIDE = 3    // src: reasoned
+    UIMT_SHOW = 1,   // src: reasoned
+    UIMT_HIDE = 3    // src: reasoned
 };
 
 struct TutorialEvent;
@@ -395,7 +395,7 @@ class MultiActivateManager : public BSTEventSink<MenuOpenCloseEvent>,
 public:
     enum BUTTON_INDEX
     {
-        kUnknown0 = 0
+        BTN_A = 0
     };
     // src: PC_PDB_2019 (struct MultiActivateManager::ButtonInfo, 32 bytes)
     struct ButtonInfo
@@ -467,7 +467,7 @@ BSEventNotifyControl MultiActivateManager::ProcessEvent(const PickRefUpdateEvent
     {
         ClearButtons();
         if (menuOpen)
-            UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QMultiActivateMenu(), UI_MESSAGE_HIDE);
+            UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QMultiActivateMenu(), UIMT_HIDE);
     }
     else
     {
@@ -492,11 +492,11 @@ BSEventNotifyControl MultiActivateManager::ProcessEvent(const PickRefUpdateEvent
         {
             if (nextButtonsDataA.QSize() == 4)
             {
-                UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QMultiActivateMenu(), UI_MESSAGE_SHOW);
+                UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QMultiActivateMenu(), UIMT_SHOW);
             }
             else if (menuOpen)
             {
-                UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QMultiActivateMenu(), UI_MESSAGE_HIDE);
+                UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QMultiActivateMenu(), UIMT_HIDE);
             }
             if (nextButtonsDataA.QSize() == 1)
             {

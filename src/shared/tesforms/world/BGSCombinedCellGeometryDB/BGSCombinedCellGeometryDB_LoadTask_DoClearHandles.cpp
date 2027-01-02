@@ -45,12 +45,12 @@ enum BS_TASK_STATE
 // src: PDB 1.10.155 (enumeration IO_TASK_PRIORITY)
 enum IO_TASK_PRIORITY
 {
-    IOPRIORITY_NONE = 0
+    IO_TASK_PRIORITY_CRITICAL = 0
 };
 
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT)
-enum MEM_CONTEXT { MEMC_NONE = 0 };
+enum MEM_CONTEXT { MC_CORE_SYSTEM = 0 };
 
 
 // src: PDB 1.10.155 (class template BSTSmartPointer: member pPtr; the size, 0x8)

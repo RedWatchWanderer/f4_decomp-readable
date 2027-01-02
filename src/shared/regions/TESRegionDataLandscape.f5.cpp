@@ -24,7 +24,7 @@ private:
 };
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
-enum REGION_DATA_ID { kLandscape = 5 };
+enum REGION_DATA_ID { REGION_DATA_LANDSCAPE_ID = 5 };
 
 class TESRegionData {
 public:
@@ -59,7 +59,7 @@ void TESRegionDataLandscape::BlendInto(const TESRegionData* apRegionData, unsign
         return;
 
     BSString strtemp;
-    if (apRegionData->GetID() != kLandscape || !aiTotalBlending)
+    if (apRegionData->GetID() != REGION_DATA_LANDSCAPE_ID || !aiTotalBlending)
         return;
 
     const TESRegionDataLandscape* landscape = static_cast<const TESRegionDataLandscape*>(apRegionData);

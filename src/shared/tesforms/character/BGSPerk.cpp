@@ -3263,9 +3263,9 @@ namespace BSContainer
 
 enum PERK_ENTRY_TYPE
 {
-    kPerkEntryQuest = 0,
-    kPerkEntryAbility = 1,
-    kPerkEntryEntryPoint = 2
+    PERK_ENTRY_TYPE_QUEST = 0,
+    PERK_ENTRY_TYPE_ABILITY = 1,
+    PERK_ENTRY_TYPE_ENTRY_POINT = 2
 };
 
 // One effect of a perk rank: a quest stage, an ability or an entry point.
@@ -3297,7 +3297,7 @@ namespace
     {
         BSContainer::ForEachResult operator()(BGSPerkEntry* apEntry)
         {
-            if (apEntry && apEntry->cRank + 1 == cRank && apEntry->GetType() == kPerkEntryEntryPoint)
+            if (apEntry && apEntry->cRank + 1 == cRank && apEntry->GetType() == PERK_ENTRY_TYPE_ENTRY_POINT)
             {
                 apEntry->ApplyPerkEntry(pOwner);
             }

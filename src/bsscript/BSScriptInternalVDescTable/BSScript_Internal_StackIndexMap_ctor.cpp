@@ -10,7 +10,7 @@ void BSFixedString_ctor(BSFixedString* apThis);                 // BSFixedString
 const char* BSFixedString_QString(const BSFixedString* apThis);    // BSFixedString::QString
 
 namespace BSCRC32 {
-enum ForceCaseMode { FCM_NONE = 0, FCM_UPPER = 1, FORCE_CASE_UPPER = 2 };
+enum ForceCaseMode { FORCE_CASE_NONE = 0, FORCE_CASE_LOWER = 1, FORCE_CASE_UPPER = 2 };
 uint32_t GenerateCRC(uint32_t& arCRC, const char* __restrict apString, ForceCaseMode aeMode, uint32_t auiSeed);
 }
 

@@ -29,8 +29,8 @@ public:
 // form types (only the values used here; enumerator names are guesses)
 enum ENUM_FORM_ID
 {
-    FORM_TYPE_RACE = 0x11,
-    FORM_TYPE_NPC_ = 0x2D
+    RACE_ID = 0x11,
+    NPC__ID = 0x2D
 };
 
 class TESForm : public BaseFormComponent
@@ -162,10 +162,10 @@ void BGSAttackDataForm::InitComponent(TESForm* apOwner)
 
     switch (apOwner->GetFormType())
     {
-    case FORM_TYPE_RACE:
+    case RACE_ID:
         AllocateData();
         break;
-    case FORM_TYPE_NPC_:
+    case NPC__ID:
         {
             TESRace* pRace = static_cast<TESNPC*>(apOwner)->pFormRace;
             spAttackDataMap = pRace ? pRace->spAttackDataMap : 0;

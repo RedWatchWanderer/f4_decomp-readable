@@ -2283,7 +2283,7 @@ public:
     uint32_t uiFlags;
 };
 
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 
 struct FindAppropriateDisplaceEffect
 {
@@ -2297,7 +2297,7 @@ struct FindAppropriateDisplaceEffect
                 (apEffect->pSpell == spell ||
                  (apEffect->pSpell->GetSpellType() == MagicSystem::kAlchemy &&
                   static_cast<AlchemyItem*>(apEffect->pSpell)->data.pAddictionItem == addiction));
-        return found ? kStop : kContinue;
+        return found ? Stop : Continue;
     }
 };
 
@@ -2332,10 +2332,10 @@ public:
 // src: PC_PDB_2019 0x140c51200 (BSTArray<BSTSmartPointer<ActiveEffect>>::ForEach<FindAppropriateDisplaceEffect>; placeholder name)
 ForEachResult ActiveEffectList::BSTArray_ForEach_FindAppropriateDisplaceEffect(FindAppropriateDisplaceEffect& functor) const
 {
-    ForEachResult result = kContinue;
+    ForEachResult result = Continue;
     for (iterator it = begin(), last = end(); it != last; ++it) {
         result = functor(*it);
-        if (result != kContinue)
+        if (result != Continue)
             break;
     }
     return result;
@@ -2394,8 +2394,8 @@ struct Unknown_Functor {
 
 // The result of one visit.  src: PC_PDB_2019 BSContainer::ForEachResult
 enum Unknown_Result {
-    kStop = 0,
-    kContinue = 1,
+    Stop = 0,
+    Continue = 1,
 };
 
 // Collects the unique ids of the effects.  src: PC_PDB_2019 (anonymous namespace)::CollectUsedUniqueIDsFunctor
@@ -2416,7 +2416,7 @@ struct CollectUsedUniqueIDsFunctor {
                 }
             }
         }
-        return kContinue;
+        return Continue;
     }
 
     Unknown_Allocator allocator;
@@ -2467,10 +2467,10 @@ public:
 
 Unknown_Result Unknown_Array::BSTArray_ForEach_CollectUsedUniqueIDsFunctor(CollectUsedUniqueIDsFunctor& functor)
 {
-    Unknown_Result result = kContinue;
+    Unknown_Result result = Continue;
     for (auto& item : *this) {
         result = functor(item);
-        if (result != kContinue) {
+        if (result != Continue) {
             break;
         }
     }

@@ -130,7 +130,7 @@ extern const BSPlatform::QuickAccountCallbackVTable std_Func_impl_vftable_lambda
 
 namespace BSPlatform {
 enum BNetResult : int {
-    BNetSuccess = 0
+    BNET_SUCCESS = 0
 };
 
 // src: reasoned layout from the account constructor, cleanup and accepted document ID

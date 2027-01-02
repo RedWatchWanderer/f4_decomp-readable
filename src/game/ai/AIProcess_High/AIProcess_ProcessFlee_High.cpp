@@ -39,10 +39,10 @@ struct ObjectstoAcquire;
 struct Owner;
 class TESPackage;
 
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_0 = 0 };
-enum PACK_TARG_TYPE { PACK_TARG_TYPE_0 = 0, PACK_TARG_TYPE_3 = 3 };
-enum PACK_LOC_TYPE { PACK_LOC_TYPE_3 = 3 };
-enum PROCESS_TYPE { PROCESS_TYPE_3 = 3 };
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_CRITICAL = 0 };
+enum PACK_TARG_TYPE { PTT_REFERENCE = 0, PTT_LINKEDREF = 3 };
+enum PACK_LOC_TYPE { PLT_EDITORLOC = 3 };
+enum PROCESS_TYPE { PROCESS_TYPE_LOW = 3 };
 
 // src: PDB 1.10.155 (the typed handle: its copy constructor makes it a class passed and returned through memory)
 template <class THandleObject, class THandleType>
@@ -1189,7 +1189,7 @@ public:
 class ActionInput
 {
 public:
-    enum ACTIONPRIORITY { ACTIONPRIORITY_2 = 2 };
+    enum ACTIONPRIORITY { AP_TRY = 2 };
     struct Data
     {
         float f[1];
@@ -1703,7 +1703,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
                 if (pHigh->IsPlayCowerIdle())
                 {
                     BGSAction* paction = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().GetDefaultObject(BGSDefaultObjectManager::DOBJ_ACTION_COWER);
-                    TESActionData action(ActionInput::ACTIONPRIORITY_2, apActor, paction, pcowerTarget);
+                    TESActionData action(ActionInput::AP_TRY, apActor, paction, pcowerTarget);
                     if (BGSAnimationSystemUtils::RunActionOnActorGetFile(*apActor, action, pHigh->LoadingDynamicIdleFilename, false) && action.HasResult())
                     {
                         pHigh->SetIdlePlaying(false);
@@ -1955,7 +1955,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
                         if (pHigh->IsPlayCowerIdle())
                         {
                             BGSAction* paction = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().GetDefaultObject(BGSDefaultObjectManager::DOBJ_ACTION_COWER);
-                            TESActionData action(ActionInput::ACTIONPRIORITY_2, apActor, paction, pcowerTarget);
+                            TESActionData action(ActionInput::AP_TRY, apActor, paction, pcowerTarget);
                             if (BGSAnimationSystemUtils::RunActionOnActorGetFile(*apActor, action, pHigh->LoadingDynamicIdleFilename, false) && action.HasResult())
                             {
                                 pHigh->SetIdlePlaying(false);

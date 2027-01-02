@@ -42,15 +42,15 @@ template <class Collection> struct SettingLookup : SettingT<Collection> {
 };
 extern Setting &Setting_operator_assign_char(Setting *, const char *);
 enum Setting::SETTING_TYPE : int {
-  kBoolean,
-  kChar,
-  kUnsignedChar,
-  kInteger,
-  kUnsigned,
-  kFloat,
-  kString,
-  kRGB,
-  kRGBA
+  ST_BINARY,
+  ST_CHAR,
+  ST_UCHAR,
+  ST_INT,
+  ST_UINT,
+  ST_FLOAT,
+  ST_STRING,
+  ST_RGB,
+  ST_RGBA
 };
 namespace SettingHandlerMap {
 void SettingUpdated(const Setting &);
@@ -80,14 +80,14 @@ bool Script::SetINISettingFunction(const SCRIPT_PARAMETER *apParameters,
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("INISetting %s >> %i", settingName,
                                  setting->uValue.c != 0);
       break;
-    case Setting::kInteger:
+    case Setting::ST_INT:
       setting->uValue.i = atoi(settingValue);
       SettingHandlerMap::SettingUpdated(*setting);
       if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("INISetting %s >> %i", settingName,
                                  setting->uValue.i);
       break;
-    case Setting::kFloat:
+    case Setting::ST_FLOAT:
       setting->uValue.f = static_cast<float>(atof(settingValue));
       SettingHandlerMap::SettingUpdated(*setting);
       if (Script_m_bSystemOutput)
@@ -102,20 +102,20 @@ bool Script::SetINISettingFunction(const SCRIPT_PARAMETER *apParameters,
           BSTSingletonSDMBase_pinstanceS_PlayerCamera->fWorldFOV = BSSceneGraph_fDefaultWorldFOV.uValue.f;
       }
       break;
-    case Setting::kString:
+    case Setting::ST_STRING:
       Setting_operator_assign_char(setting, settingValue);
       if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("INISetting %s >> '%s'", settingName,
                                  setting->uValue.str);
       break;
-    case Setting::kRGB:
+    case Setting::ST_RGB:
       setting->uValue.u = strtoul(settingValue, 0, 16) << 8;
       SettingHandlerMap::SettingUpdated(*setting);
       if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("INISetting %s >> %06x", settingName,
                                  setting->uValue.u >> 8);
       break;
-    case Setting::kRGBA:
+    case Setting::ST_RGBA:
       setting->uValue.u = strtoul(settingValue, 0, 16);
       SettingHandlerMap::SettingUpdated(*setting);
       if (Script_m_bSystemOutput)

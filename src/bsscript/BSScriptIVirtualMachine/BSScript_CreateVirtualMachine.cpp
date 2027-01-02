@@ -2,7 +2,7 @@
 #include "BSScript_IVirtualMachine.h"
 #include <intrin.h>
 
-enum MEM_CONTEXT { MEM_CONTEXT_SCRIPT = 0x12 };
+enum MEM_CONTEXT { MC_VM_SYSTEM = 0x12 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 class AutoMemContext {
 public:
@@ -72,7 +72,7 @@ bool CreateVirtualMachine(BSTSmartPointer<IVirtualMachine, BSTSmartPointerIntrus
                           ObjectBindPolicy &arkObjectBindPolicy, IClientVM &arkClientVM,
                           IStackCallbackSaveInterface &arkStackCallbackSaveInterface,
                           IProfilePolicy *apProfilePolicy, ISavePatcherInterface &arkSavePatcherInterface) {
-  AutoMemContext context(MEM_CONTEXT_SCRIPT, false, 0, 0);
+  AutoMemContext context(MC_VM_SYSTEM, false, 0, 0);
   bool success = true;
   void *storage = operator new(0xc080);
   Internal::VirtualMachine *vm =

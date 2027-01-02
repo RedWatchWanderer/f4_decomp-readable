@@ -195,10 +195,10 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
 
 enum EDGE_EXTRA_INFO_TYPE
 {
-    EDGE_EXTRA_INFO_TYPE_NONE = 0,
-    EDGE_EXTRA_INFO_TYPE_PORTAL = 1,
-    EDGE_EXTRA_INFO_TYPE_LEDGE_UP = 2,
-    EDGE_EXTRA_INFO_TYPE_LEDGE_DOWN = 3
+    EIT_PORTAL = 0,
+    EIT_LEDGE_UP = 1,
+    EIT_LEDGE_DOWN = 2,
+    EIT_ENABLE_DISABLE_PORTAL = 3
 };
 
 class BSNavmesh
@@ -374,7 +374,7 @@ bool CombatUtilities::GetMatchingEdge(const BSFastNavmeshEdgeHandle& arEdge, uns
 {
     bool bResult = false;
     EDGE_EXTRA_INFO_TYPE eType = BSNavmesh::GetEdgeType(arEdge);
-    if (eType != EDGE_EXTRA_INFO_TYPE_PORTAL && eType != EDGE_EXTRA_INFO_TYPE_LEDGE_UP)
+    if (eType != EIT_LEDGE_UP && eType != EIT_LEDGE_DOWN)
     {
         BSFastNavmeshEdgeHandle matchingEdge;
         if (BSNavmesh::GetMatchingEdge(arEdge, matchingEdge))

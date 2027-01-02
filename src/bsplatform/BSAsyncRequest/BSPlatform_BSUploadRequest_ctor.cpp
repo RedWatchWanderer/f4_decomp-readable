@@ -8,7 +8,7 @@ extern "C" void bnet_AsyncOperationProxy_ctor(void* aDest, void* aSrc);
 extern "C" __declspec(dllimport) __int64 _Xtime_get_ticks(void);
 
 namespace BSPlatform {
-enum BNetResult { eNone };
+enum BNetResult { BNET_SUCCESS };
 }
 
 struct AsyncRequest;

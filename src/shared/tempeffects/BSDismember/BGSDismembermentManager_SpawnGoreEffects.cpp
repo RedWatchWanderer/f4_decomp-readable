@@ -51,7 +51,7 @@ namespace BGSBodyPartDefs
     };
     enum CAUSE_OF_DEATH
     {
-        CAUSE_NONE = -1
+        CAUSE_OF_DEATH_NONE = -1
     };
 }
 

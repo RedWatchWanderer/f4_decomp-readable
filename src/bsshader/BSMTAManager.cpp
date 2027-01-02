@@ -389,7 +389,7 @@ class BSRenderPass;
 class BSBatchRenderer {
 public:
     class GeometryGroup;
-    enum GEOMETRY_GROUP_ENUM { GG_DUMMY };
+    enum GEOMETRY_GROUP_ENUM { GG_LODLAND };
     void RegisterPass(BSRenderPass* pass);
     void RegisterGeometryGroupPass(BSRenderPass* pass, GEOMETRY_GROUP_ENUM group, GeometryGroup* geom, bool flag);
     char pad[0x159];

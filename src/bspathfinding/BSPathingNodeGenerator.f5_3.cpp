@@ -73,7 +73,7 @@ struct BSFastNavmeshEdgeHandle;
 
 // EDGE_EXTRA_INFO_TYPE (name: PC_PDB_2019 symbols; -1 = no extra info, as GetEdgeType's callers test it; reasoned enumerator name).
 enum EDGE_EXTRA_INFO_TYPE {
-    EDGE_EXTRA_INFO_TYPE_NONE = -1
+    EIT_INVALID = -1
 };
 
 // The navmesh (name and methods: PC_PDB_2019 symbols; arrays at 0x10 and 0x28 from the bytes).
@@ -188,7 +188,7 @@ bool BSNavmeshRaycast::Cast(FIND_MATCHING_EDGE& arFindMatchingEdgeFunctor, TRAVE
             bres = arTraverseFunctor(hcurrentEdge, hmatchingEdge, eType);
             if (!bres)
                 break;
-            if (eType != EDGE_EXTRA_INFO_TYPE_NONE) {
+            if (eType != EIT_INVALID) {
                 NiPoint3 edgeVert0;
                 NiPoint3 edgeVert1;
                 bres = hmatchingEdge.pNavMesh->GetEdgeVertices(hmatchingEdge.usTriangle, hmatchingEdge.iEdgeIndex, &edgeVert0, &edgeVert1);

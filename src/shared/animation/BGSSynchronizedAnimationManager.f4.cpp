@@ -2081,7 +2081,7 @@ template<class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandl
 typedef BSPointerHandle<TESObjectREFR> RefrHandle;
 
 class CFilter { public: uint16_t sCollisionLayer; uint16_t sGroup; };
-class hknpCharacterState { public: enum hknpCharacterStateType { kUnknown }; };
+class hknpCharacterState { public: enum hknpCharacterStateType { HK_CHARACTER_ON_GROUND }; };
 class hknpCharacterContext { public: hknpCharacterState::hknpCharacterStateType getState() const; };
 class bhkNPCollisionObject { public: CFilter GetCollisionFilterInfo() const; };
 class bhkCharacterController : public bhkNPCollisionObject {

@@ -69,7 +69,7 @@ class hknpCollisionQueryCollector;
 class bhkPickData {
 public:
     enum COLLECTOR_TYPE {
-        COLLECTOR_TYPE_DEFAULT = 0
+        ALL_HIT = 0
     };
 
     bhkPickData(CFilter aiFilter, const NiPoint3& arStart, const NiPoint3& arDir, float afLen);

@@ -213,9 +213,9 @@ private:
 };
 
 enum CREATE_ASTARNODE_RESULT {
-    CreatedNode,
-    UpdatedNode,
-    UnchangedNode
+    ASTAR_CREATED_NEW_NODE,
+    ASTAR_MUST_SET_LINKDATA,
+    ASTAR_OLD_COST_IS_BETTER
 };
 
 template<class Location, class Edge, unsigned MaxConnections>
@@ -246,13 +246,13 @@ protected:
             node->iKey = key;
             node->fCost = cost;
             nodes.SetAtImpl(key, node);
-            return CreatedNode;
+            return ASTAR_CREATED_NEW_NODE;
         }
         if (cost >= node->fCost)
-            return UnchangedNode;
+            return ASTAR_OLD_COST_IS_BETTER;
         node->Unlink();
         node->fCost = cost;
-        return UpdatedNode;
+        return ASTAR_MUST_SET_LINKDATA;
     }
 
     uint32_t searchState;
@@ -336,11 +336,11 @@ bool NavMeshSearchFitSphere::GetNodeConnections(const Node* apNode, Connections&
                         Node* pnewNode = nullptr;
                         Creator create = { arena };
                         switch (GetOrCreateAStarNode(nodes, key, cost, create, pnewNode)) {
-                        case CreatedNode:
+                        case ASTAR_CREATED_NEW_NODE:
                             pnewNode->NodeData = BSFastNavmeshTriLocation(potherMesh, usotherTri, point);
                             pnewNode->fHeuristic = distance;
                             // fall through
-                        case UpdatedNode:
+                        case ASTAR_MUST_SET_LINKDATA:
                             arRetNodes.Add(pnewNode);
                             break;
                         }

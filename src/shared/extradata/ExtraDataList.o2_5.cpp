@@ -52,7 +52,7 @@ public:
 };
 
 enum EXTRA_DATA_TYPE {
-    kExtraData_Ownership = 0x21
+    EXTRA_OWNERSHIP = 0x21
 };
 
 // src: PC_PDB_2019 (class and member names)
@@ -65,7 +65,7 @@ public:
 TESNPC* ExtraDataList::GetOwnerAsNPC() const
 {
     TESNPC* pNPC = nullptr;
-    const ExtraOwnership* pExtra = static_cast<const ExtraOwnership*>(ExtraDataList_GetExtraData(this, kExtraData_Ownership));
+    const ExtraOwnership* pExtra = static_cast<const ExtraOwnership*>(ExtraDataList_GetExtraData(this, EXTRA_OWNERSHIP));
     if (pExtra) {
         TESForm* pownerForm = pExtra->pOwner;
         Actor* pActor = nullptr;

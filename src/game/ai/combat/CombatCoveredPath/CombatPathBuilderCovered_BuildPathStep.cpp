@@ -350,8 +350,8 @@ class CombatPathBuilder : public IPathBuilder
 public:
     enum STATE
     {
-        NORMAL = 0,
-        RESUMING,
+        NONE = 0,
+        FINISHED,
         RETRYING,
         WAITING,
         SUCCESS,
@@ -396,8 +396,8 @@ class CombatNavmeshSearch
 public:
     enum STATE
     {
-        NORMAL = 0,
-        RESUMING
+        NONE = 0,
+        FINISHED
     };
 
     virtual ~CombatNavmeshSearch();
@@ -721,7 +721,7 @@ void CombatPathBuilderCovered::BuildPathStep()
 
     for (unsigned int i = 1; i < pathLocationArray.size; fLengthSoFar += pathSegmentArray[i - 1].second, ++i)
     {
-        if (eState != NORMAL)
+        if (eState != NONE)
             break;
 
         if (pathSegmentArray[i - 1].first.x == 0.0f && pathSegmentArray[i - 1].first.y == 0.0f)
@@ -857,7 +857,7 @@ void CombatPathBuilderCovered::BuildPathStep()
                 if (pRequest->Parameters_uiCoverKey != 0)
                     pRequest->spCoverSearch_m_pObject->AddCoverKey(pRequest->Parameters_uiCoverKey);
 
-                if (navmeshSearch.Search() == CombatNavmeshSearch::RESUMING)
+                if (navmeshSearch.Search() == CombatNavmeshSearch::FINISHED)
                 {
                     pathNodeArray.PrependTo<CombatNavmeshSearchNode, BSTArrayHeapAllocator>(navmeshSearch.NodeArray);
                     pathLinkArray.PrependTo<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>(navmeshSearch.LinkArray);

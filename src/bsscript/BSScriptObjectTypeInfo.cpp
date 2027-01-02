@@ -2920,7 +2920,7 @@ namespace BSScript
         const VariableInfo* GetVariableIter() const { return reinterpret_cast<const VariableInfo*>(GetUserFlagIter() + uiUserFlagCount); }
         const InitialValueInfo* GetInitialValueIter() const { return reinterpret_cast<const InitialValueInfo*>(GetVariableIter() + uiVariableCount); }
         const PropertyInfo* GetPropertyIter() const { return reinterpret_cast<const PropertyInfo*>(GetInitialValueIter() + uiInitialValueCount); }
-        enum ParentTraversalOrder { kParentsFirst, THIS_TYPE_ONLY, kParentsLast };
+        enum ParentTraversalOrder { PARENTS_FIRST, THIS_TYPE_ONLY, PARENTS_LAST };
         template<class F> BSContainer::ForEachResult ForEachProperty(F& visitor, ParentTraversalOrder order) const;
 
         BSFixedString sName;
@@ -2954,7 +2954,7 @@ BSContainer::ForEachResult BSScript::ObjectTypeInfo::ForEachProperty<lambda_97fa
 {
     BSContainer::ForEachResult econtinue = BSContainer::Continue;
     if (eLinkedValid == 3) {
-        if (order == kParentsFirst && pParentTypeInfo)
+        if (order == PARENTS_FIRST && pParentTypeInfo)
             econtinue = pParentTypeInfo->ForEachProperty(visitor, order);
         const PropertyInfo* pprop = GetPropertyIter();
         const PropertyInfo* pend = pprop + uiPropertyCount;
@@ -2963,7 +2963,7 @@ BSContainer::ForEachResult BSScript::ObjectTypeInfo::ForEachProperty<lambda_97fa
             ++pprop;
             econtinue = BSContainer::Continue;
         }
-        if (order == kParentsLast && pParentTypeInfo && econtinue == BSContainer::Continue)
+        if (order == PARENTS_LAST && pParentTypeInfo && econtinue == BSContainer::Continue)
             econtinue = pParentTypeInfo->ForEachProperty(visitor, order);
     }
     return econtinue;
@@ -3003,9 +3003,9 @@ namespace BSScript {
         };
 
         enum ParentTraversalOrder {
-            PTO_PARENTS_FIRST = 0,
+            PARENTS_FIRST = 0,
             THIS_TYPE_ONLY = 1,
-            PTO_PARENTS_LAST = 2,
+            PARENTS_LAST = 2,
         };
 
         BSContainer::ForEachResult ForEachPropertyGroup(PropertyGroupFunctor& arFunctor, ParentTraversalOrder aeTraverseParents) const;
@@ -3026,11 +3026,11 @@ BSContainer::ForEachResult BSScript::ObjectTypeInfo::ForEachPropertyGroup(Proper
 {
     BSContainer::ForEachResult econtinue = BSContainer::Continue;
     if (eLinkedValid == LVS_LINKED_VALID) {
-        if (aeTraverseParents == PTO_PARENTS_FIRST && pParentTypeInfo)
+        if (aeTraverseParents == PARENTS_FIRST && pParentTypeInfo)
             econtinue = pParentTypeInfo->ForEachPropertyGroup(arFunctor, aeTraverseParents);
         if (econtinue == BSContainer::Continue) {
             econtinue = BSTArray_ForEach_lambda_35d1acc0(&kPropertyGroups, arFunctor);
-            if (aeTraverseParents == PTO_PARENTS_LAST && pParentTypeInfo && econtinue == BSContainer::Continue)
+            if (aeTraverseParents == PARENTS_LAST && pParentTypeInfo && econtinue == BSContainer::Continue)
                 econtinue = pParentTypeInfo->ForEachPropertyGroup(arFunctor, aeTraverseParents);
         }
     }
@@ -3056,9 +3056,9 @@ enum LinkValidState
 // src: PDB 1.10.155 (BSScript::ObjectTypeInfo::ParentTraversalOrder)
 enum ParentTraversalOrder
 {
-    kParentsFirst = 0,
+    PARENTS_FIRST = 0,
     THIS_TYPE_ONLY = 1,
-    kParentsLast = 2
+    PARENTS_LAST = 2
 };
 
 // One member variable of a script type: its name and its value.  src: PDB 1.10.155
@@ -3122,8 +3122,8 @@ int32_t ObjectTypeInfo::ForEachVariable(MemberArrayBuilderFunctor* arFunctor, Pa
 
     if (eLinkedValid == kLinkedValid)
     {
-        if (aeTraverseParents == kParentsFirst && pParentTypeInfo != nullptr)
-            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentsFirst);
+        if (aeTraverseParents == PARENTS_FIRST && pParentTypeInfo != nullptr)
+            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, PARENTS_FIRST);
 
         VariableInfo* pvar = (VariableInfo*)&pData[uiUserFlagCount];
         VariableInfo* pend = pvar + uiVariableCount;
@@ -3165,8 +3165,8 @@ int32_t ObjectTypeInfo::ForEachVariable(MemberArrayBuilderFunctor* arFunctor, Pa
             econtinue = arFunctor->operator()(pvar, uiUserFlags);
         }
 
-        if (aeTraverseParents == kParentsLast && pParentTypeInfo != nullptr && econtinue == 1)
-            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, kParentsLast);
+        if (aeTraverseParents == PARENTS_LAST && pParentTypeInfo != nullptr && econtinue == 1)
+            econtinue = pParentTypeInfo->ForEachVariable(arFunctor, PARENTS_LAST);
     }
 
     return econtinue;
@@ -3230,7 +3230,7 @@ struct MemberHashBuilderFunctor;
 
 class ObjectTypeInfo : public IComplexType {
 public:
-    enum ParentTraversalOrder { kParentsFirst, THIS_TYPE_ONLY, kParentsLast };
+    enum ParentTraversalOrder { PARENTS_FIRST, THIS_TYPE_ONLY, PARENTS_LAST };
 
     template <class F>
     BSContainer::ForEachResult ForEachVariable(F& arFunctor, ParentTraversalOrder aeTraverseParents) const;
@@ -3279,8 +3279,8 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(
 {
     BSContainer::ForEachResult econtinue = BSContainer::Continue;
     if (eLinkedValid == 3) {
-        if (aeTraverseParents == kParentsFirst && pParentTypeInfo.pPtr)
-            econtinue = pParentTypeInfo.pPtr->ForEachVariable(arFunctor, kParentsFirst);
+        if (aeTraverseParents == PARENTS_FIRST && pParentTypeInfo.pPtr)
+            econtinue = pParentTypeInfo.pPtr->ForEachVariable(arFunctor, PARENTS_FIRST);
 
         const size_t flagOffset = sizeof(void*) * uiUserFlagCount + sizeof(VariableInfo) * uiVariableCount
             + 24 * size_t(uiInitialValueCount) + 72 * size_t(uiPropertyCount)
@@ -3303,8 +3303,8 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(
             econtinue = BSScript_MemberHashBuilderFunctor_operator_call(arFunctor, pvar->sName, pvar->kType, uiuserFlag, pvar->bConst);
         }
 
-        if (aeTraverseParents == kParentsLast && pParentTypeInfo.pPtr && econtinue == BSContainer::Continue)
-            econtinue = pParentTypeInfo.pPtr->ForEachVariable(arFunctor, kParentsLast);
+        if (aeTraverseParents == PARENTS_LAST && pParentTypeInfo.pPtr && econtinue == BSContainer::Continue)
+            econtinue = pParentTypeInfo.pPtr->ForEachVariable(arFunctor, PARENTS_LAST);
     }
     return econtinue;
 }

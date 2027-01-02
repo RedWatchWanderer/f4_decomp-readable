@@ -27,7 +27,7 @@ public:
 };
 
 enum REGION_DATA_ID {
-    RDT_MAP = 4
+    REGION_DATA_MAP_ID = 4
 };
 
 
@@ -126,7 +126,7 @@ const BGSLocalizedString& TESWorldSpace::GetMapNameForLocation(const NiPoint3& a
             TESRegionDataMap* pMap = 0;
             if (pcell->GetRegionList(true)) {
                 TESRegionDataManager* pManager = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pRegionDataManager;
-                pMap = pManager->GetAsMap(pcell->GetRegionList(true)->GetDerivedData(RDT_MAP, arWorldLoc, this));
+                pMap = pManager->GetAsMap(pcell->GetRegionList(true)->GetDerivedData(REGION_DATA_MAP_ID, arWorldLoc, this));
             }
             if (pMap)
                 lastMapName = pMap->MapName;
@@ -147,7 +147,7 @@ const BGSLocalizedString& TESWorldSpace::GetMapNameForLocation(const NiPoint3& a
                     { pcurrent = pcurrent->m_pkNext; continue; }
                 TESRegionDataManager* pManager = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pRegionDataManager;
                 TESRegionDataList* pDataList = pregion->pDataList;
-                TESRegionDataMap* pMap = pManager->GetAsMap(pDataList->Find(RDT_MAP));
+                TESRegionDataMap* pMap = pManager->GetAsMap(pDataList->Find(REGION_DATA_MAP_ID));
                 if (!pMap)
                     { pcurrent = pcurrent->m_pkNext; continue; }
                 for (BSSimpleList<TESRegionPointList*>* pcurrentRPL = pregion->pPointLists; pcurrentRPL && pcurrentRPL->m_item; pcurrentRPL = pcurrentRPL->m_pkNext) {

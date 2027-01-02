@@ -12,8 +12,8 @@
 // src: reasoned names for file ID and file access errors
 enum FutErrorCodeE
 {
-    WrongFileId = 2,
-    FileError = 4
+    FUTERR_FILE_INCORRECT_TYPE = 2,
+    FUTERR_FILE_NOT_READABLE = 4
 };
 
 // src: PC_PDB_2019 0x14292da50
@@ -49,7 +49,7 @@ bool FutBinaryFileC::openForRead(const std::string& a_fname)
     fptr = fopen(a_fname.c_str(), "rb");
     if (!fptr)
     {
-        futSetLastError(FileError, a_fname);
+        futSetLastError(FUTERR_FILE_NOT_READABLE, a_fname);
         return false;
     }
 
@@ -61,13 +61,13 @@ bool FutBinaryFileC::openForRead(const std::string& a_fname)
     buff2[5] = fileId[5];
     if (fileId != &buff2[0])
     {
-        futSetLastError(WrongFileId, a_fname);
+        futSetLastError(FUTERR_FILE_INCORRECT_TYPE, a_fname);
         close();
         return false;
     }
     if (buff[5] > '0' && fileId[5] != buff[5])
     {
-        futSetLastError(FileError, a_fname);
+        futSetLastError(FUTERR_FILE_NOT_READABLE, a_fname);
         close();
         return false;
     }

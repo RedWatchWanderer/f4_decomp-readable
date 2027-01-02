@@ -46,10 +46,10 @@ public:
   T *m_pObject;
 };
 
-enum SIT_SLEEP_STATE { SIT_SLEEP_NORMAL = 0, SIT_SLEEP_SITTING = 3, SIT_SLEEP_IS_SLEEPING = 7, SIT_SLEEP_COUNT = 9 };
-enum PACK_TARG_TYPE { PACK_TARG_OBJECT = 1 };
-enum PACKAGE_OBJECT_TYPE { PACKAGE_OBJECT_FOOD = 15 };
-enum ACQUIRE_TYPE { ACQUIRE_BUY = 3 };
+enum SIT_SLEEP_STATE { SIT_SLEEP_NORMAL = 0, SIT_SLEEP_IS_SITTING = 3, SIT_SLEEP_IS_SLEEPING = 7, SIT_SLEEP_COUNT = 9 };
+enum PACK_TARG_TYPE { PTT_OBJECT = 1 };
+enum PACKAGE_OBJECT_TYPE { POTYPE_FOOD = 15 };
+enum ACQUIRE_TYPE { ACQUIRE_TYPE_BUY_NPC = 3 };
 enum PACKAGE_PROCEDURE_TYPE { PACKAGE_PROCEDURE_SANDBOX = 35 };
 
 struct ActorStateMethods {
@@ -305,7 +305,7 @@ static inline void SetIdleTimer(AIProcess *apProcess, float afTime) {
 static __forceinline TESBoundObject *GetFoodFromPackage(TESPackage *apPackage) {
   PackageTarget *target = apPackage->pPackTarg;
   TESForm *form;
-  if (!target || target->GetTargType() != PACK_TARG_OBJECT || !(form = PackageTarget_GetTargObject(target))) {
+  if (!target || target->GetTargType() != PTT_OBJECT || !(form = PackageTarget_GetTargObject(target))) {
     form = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().pDefaultObjectA[15];
     if (!form)
       return 0;
@@ -359,7 +359,7 @@ void ProcessEat_High(AIProcess *self, Actor *apActor, TESObjectREFR *apLocRef) {
           facquireDist = fAIAcquireObjectDistance.uValue.f;
         EvaluateForAcquire_Results results;
         results.pActor = apActor;
-        results.eFormType = PACKAGE_OBJECT_FOOD;
+        results.eFormType = POTYPE_FOOD;
         BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(pCell, pointB, facquireDist, pointB, facquireDist,
                                                   AIProcessPriv::EvaluateReferenceforAcquire,
                                                   reinterpret_cast<__int64>(&results));
@@ -380,7 +380,7 @@ void ProcessEat_High(AIProcess *self, Actor *apActor, TESObjectREFR *apLocRef) {
       BSSimpleList_ObjectstoAcquire_Remove(&self->ObjectList, self->pAcquireObject, 0, 0);
       NiPointer<TESObjectREFR> spref;
       BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->pAcquireObject->hRef, spref);
-      if (spref && self->pAcquireObject->eType == ACQUIRE_BUY) {
+      if (spref && self->pAcquireObject->eType == ACQUIRE_TYPE_BUY_NPC) {
         Actor *actor = spref->cFormType == ACHR_ID ? static_cast<Actor *>(spref.m_pObject) : 0;
         if (actor) {
           AIProcess_SetTarget(self, apActor, ObjectRefHandle(self->pAcquireObject->hRef));
@@ -410,7 +410,7 @@ void ProcessEat_High(AIProcess *self, Actor *apActor, TESObjectREFR *apLocRef) {
         if (!spcurrentFurniture && IsEmpty(self->pMiddleHigh->RefListChairBed))
           AIProcess_FindBedChairs(self, apActor, true, locRef);
       }
-      if (esitSleepState != SIT_SLEEP_SITTING) {
+      if (esitSleepState != SIT_SLEEP_IS_SITTING) {
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->pMiddleHigh->hCurrentFurniture, spcurrentFurniture);
         if (!spcurrentFurniture) {
           BSSimpleList<TESObjectREFR *> *list = &self->pMiddleHigh->RefListChairBed;

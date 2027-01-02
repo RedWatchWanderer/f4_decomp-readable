@@ -5872,8 +5872,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -6001,8 +6001,8 @@ public:
     template <class F>
     void ForEachImpl(F& aFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (Iterator it = begin(), itEnd = end(); it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (Iterator it = begin(), itEnd = end(); it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->key, it->key);
     }
 
@@ -6068,7 +6068,7 @@ public:
         BSContainer::ForEachResult operator()(const Key& arKey, const Key&) const
         {
             rFunctor(arKey);
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
         const F& rFunctor;
     };

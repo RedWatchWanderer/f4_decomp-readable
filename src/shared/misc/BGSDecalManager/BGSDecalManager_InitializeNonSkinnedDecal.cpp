@@ -123,8 +123,8 @@ struct DBTraits;
 
 namespace BSResource {
 enum ErrorCode {
-    E_NONE = 0,
-    E_NOT_EXIST = 1
+    EC_NONE = 0,
+    EC_NOT_EXIST = 1
 };
 struct EntryBase {
     unsigned int NameID[3];
@@ -507,7 +507,7 @@ unsigned int BGSDecalManager::InitializeNonSkinnedDecal(DECAL_CREATION_DATA &arD
         BSTextureDB::Request(arDecalData.pTexSet->GetTextureFilename(4), htexturehandles[4], true, false, 0, 0,
                              false, false, true);
 
-        if (ecode0 != BSResource::E_NOT_EXIST && eNormal != BSResource::E_NOT_EXIST) {
+        if (ecode0 != BSResource::EC_NOT_EXIST && eNormal != BSResource::EC_NOT_EXIST) {
             unsigned short uistencilref = 0;
             AlignedMatrix3 kdecalproj(arDecalData.kProjection);
             AlignedPoint3A kdecalorigin(arDecalData.pOrigin);

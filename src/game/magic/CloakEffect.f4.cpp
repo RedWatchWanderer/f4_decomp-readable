@@ -38,7 +38,7 @@ public:
 
 class MagicItem;
 namespace MagicSystem {
-enum Delivery { kDeliveryCloak = 5 };
+enum Delivery { DELIVERY_COUNT = 5 };
 }
 class Actor;
 
@@ -382,7 +382,7 @@ void CloakEffect::FindTargets(float afSecondsElapsed) {
           _InterlockedIncrement(&actor->refCount);
         if (actor && actor != targetActor) {
           EffectItem *costliest =
-              magicItem->GetCostliestEffect(MagicSystem::kDeliveryCloak, false);
+              magicItem->GetCostliestEffect(MagicSystem::DELIVERY_COUNT, false);
           CloakCallback callback;
           callback.vtable = CloakEffectCallbackFunctor_vftable;
           callback.pCurr = 0;

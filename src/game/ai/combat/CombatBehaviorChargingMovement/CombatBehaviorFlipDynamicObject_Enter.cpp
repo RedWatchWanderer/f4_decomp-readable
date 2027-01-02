@@ -838,7 +838,7 @@ class CombatAnimation
 public:
     enum ANIM
     {
-        kFlipDynamicObject = 27
+        FLIP_THROW = 27
     };
 
     CombatAnimation(Actor* apActor, ANIM aeAnim, ActionInput::Data aData);  // 0x140ff9600
@@ -1111,8 +1111,8 @@ class CombatBehaviorFlipDynamicObject :
 public:
     enum FLIP_STATE
     {
-        FLIP_STATE_FLIP = 0,
-        FLIP_STATE_THROW = 1
+        FLIP_POP_UP = 0,
+        FLIP_THROW = 1
     };
 
     void Enter();                                                   // 0x14084c5e0
@@ -1221,7 +1221,7 @@ void CombatBehaviorFlipDynamicObject::Enter()
     hRefToFlip = CombatBehaviorAccessors::GetCurrentContext()->hDynamicObjectThatTargetIsNear;
     CombatBehaviorAccessors::GetCurrentContext()->bKeepTryingToFlipThrow = true;
     AllowRecheckPath.fTimeStamp = AITimer_fTimer + fCombatChargingFlipThrowRecheckPathTime_uValue_str;
-    ePhase = FLIP_STATE_FLIP;
+    ePhase = FLIP_POP_UP;
 
     CombatActorPtr spattacker(CombatBehaviorAccessors::GetAttackerRef());
     Actor* const pattacker = spattacker;
@@ -1245,7 +1245,7 @@ void CombatBehaviorFlipDynamicObject::Enter()
     hkAabb localAabb;
 
     float ftime = 0.0f;
-    CombatAnimation flipAnim(pattacker, CombatAnimation::kFlipDynamicObject,
+    CombatAnimation flipAnim(pattacker, CombatAnimation::FLIP_THROW,
                              ActionInput::Data(0.0f));
     if (!flipAnim.Check() || !flipAnim.GetEventData(FixedStrings_strHitFrame, ftime))
     {

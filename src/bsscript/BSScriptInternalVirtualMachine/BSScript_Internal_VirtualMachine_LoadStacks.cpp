@@ -443,12 +443,12 @@ namespace BSStorageDefs
 {
     enum ErrorCode
     {
-        kSuccess = 0
+        NONE = 0
     };
 
     enum SeekMode
     {
-        kSeekBegin = 0
+        BEGIN = 0
     };
 
     struct StreamBuffer;
@@ -472,7 +472,7 @@ public:
         // Q14: 8-byte aligned temporary buffer matching BSStorage::ReadValue stack layout across callers
         __declspec(align(8)) T kValue;
         BSStorageDefs::ErrorCode eResult = Read(sizeof(T), reinterpret_cast<unsigned char*>(&kValue));
-        if (eResult == BSStorageDefs::kSuccess)
+        if (eResult == BSStorageDefs::NONE)
             arValue = kValue;
         return eResult;
     }
@@ -1048,7 +1048,7 @@ bool BSScript::Internal::VirtualMachine::LoadStacks(const BSStorage& akStorage, 
 
     for (unsigned int uiStack = 0; uiStack < auiStackCount && bResult; ++uiStack)
     {
-        bResult = akStorage.ReadValue(uiStackID) == BSStorageDefs::kSuccess;
+        bResult = akStorage.ReadValue(uiStackID) == BSStorageDefs::NONE;
         if (bResult)
         {
             if (kAllRunningStacks.GetAt(uiStackID, spStack) && spStack)

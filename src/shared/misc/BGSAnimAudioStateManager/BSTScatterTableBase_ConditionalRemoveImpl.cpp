@@ -14,8 +14,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -211,8 +211,8 @@ protected:
     {
         Iterator curr = begin();
         const Iterator last = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (curr != last && eResult == BSContainer::kContinue)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        while (curr != last && eResult == BSContainer::Continue)
         {
             bool bshouldDelete = false;
             eResult = aFunctor(curr->key, curr->value, bshouldDelete);
@@ -291,7 +291,7 @@ public:
             aspSounds->StopAllSounds();
             abshouldDelete = true;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 };
 

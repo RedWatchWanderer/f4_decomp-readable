@@ -5,7 +5,7 @@
 
 // @f4 0x14138a870  game/script/bindings/BGSActorBindings.cpp:2110
 namespace BSScript { class IVirtualMachine; }
-namespace BSScript { namespace ErrorLogger { enum Severity { kWarning = 1, kError = 2 }; } }
+namespace BSScript { namespace ErrorLogger { enum Severity { ERR_WARNING = 1, ERR_ERROR = 2 }; } }
 
 
 namespace GameScript
@@ -288,6 +288,6 @@ void GameScript_mem_Actor_SetAlpha(BSScript::IVirtualMachine* apVM, unsigned int
 		apSelf->pCurrentProcess->SetAlphaMult(arg1);
 		apSelf->UpdateAlpha();
 	} else {
-		GameScript::LogFormError(reinterpret_cast<const TESForm*>(apSelf), "has no AI process and so cannot have its alpha set", apVM, auiStackID, BSScript::ErrorLogger::kError);
+		GameScript::LogFormError(reinterpret_cast<const TESForm*>(apSelf), "has no AI process and so cannot have its alpha set", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
 	}
 }

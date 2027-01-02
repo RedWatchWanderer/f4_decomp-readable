@@ -161,7 +161,7 @@ struct BSTSmallArrayInventoryItemDisplayData5
 
 enum QuickContainerMode
 {
-    QuickContainerMode_None = 0
+    LOOT = 0
 };
 
 struct QuickContainerStateData
@@ -189,7 +189,7 @@ struct QuickContainerStateData
 // src: PC_PDB_2019 0x140a8f8d0
 QuickContainerStateData::QuickContainerStateData()
     : SelectedClipIndex(-1)
-    , eMode(QuickContainerMode_None)
+    , eMode(LOOT)
     , PerkButtonEnabled(false)
     , IsNewContainer(false)
     , AddedDroppedItems(false)

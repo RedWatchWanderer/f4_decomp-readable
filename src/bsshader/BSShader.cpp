@@ -244,7 +244,7 @@ public:
     unsigned short Destination() const { return (m_uFlags >> 5) & 15; }
 };
 namespace BSGraphics {
-    enum AlphaBlendMode { BlendDisabled, ALPHA_BLEND_MODE_SRCALPHA_INVSRCALPHA, ALPHA_BLEND_MODE_SRCALPHA_ONE, ALPHA_BLEND_MODE_DEST_ZERO, ALPHA_BLEND_MODE_ONE_INVSRCALPHA };
+    enum AlphaBlendMode { ALPHA_BLEND_MODE_DISABLED, ALPHA_BLEND_MODE_SRCALPHA_INVSRCALPHA, ALPHA_BLEND_MODE_SRCALPHA_ONE, ALPHA_BLEND_MODE_DEST_ZERO, ALPHA_BLEND_MODE_ONE_INVSRCALPHA };
 }
 class BSShader {
 public:
@@ -256,7 +256,7 @@ BSGraphics::AlphaBlendMode BSShader::GetAlphaBlendMode(const NiAlphaProperty* ap
 {
     using namespace BSGraphics;
     typedef NiAlphaProperty A;
-    AlphaBlendMode eret = BlendDisabled;
+    AlphaBlendMode eret = ALPHA_BLEND_MODE_DISABLED;
     bool blending = false;
     bool hasFactors = false;
     if (apAlpha && apAlpha->Blends()) {

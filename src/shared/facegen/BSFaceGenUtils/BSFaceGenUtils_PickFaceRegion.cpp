@@ -219,7 +219,7 @@ struct TESObjectREFRSlots {
 extern BSFixedString bted;   // the hair highlight extra data's name
 
 namespace BSVisit {
-enum BSVisitControl { BS_VISIT_CONTINUE = 0, BS_VISIT_STOP = 1 };
+enum BSVisitControl { Continue = 0, Stop = 1 };
 }
 
 namespace BSFaceGenUtils {

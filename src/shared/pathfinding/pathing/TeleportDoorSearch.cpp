@@ -2048,7 +2048,7 @@ struct AStarSearch_ParentSpaceNode_TeleportLink_1 {
     AStarNode* pStartAStarNode;
 };
 
-enum CREATE_ASTARNODE_RESULT { CAR_CREATED = 0, CAR_FAILED = 2 };
+enum CREATE_ASTARNODE_RESULT { ASTAR_CREATED_NEW_NODE = 0, ASTAR_OLD_COST_IS_BETTER = 2 };
 
 extern "C" CREATE_ASTARNODE_RESULT AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper(AStarSearch_ParentSpaceNode_TeleportLink_1*, unsigned long long, float, const CopyConstructNodeHelper&, AStarNode*&);
 extern "C" void AStarQueue_ParentSpaceNode_TeleportLink_AddNode(void*, AStarNode*);
@@ -2061,7 +2061,7 @@ AStarNode* AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorS
     kHelper.rNodeData = aNodeData;
     AStarNode* pResult;
     switch (AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper(self, aiKey, afCost, kHelper, pNode)) {
-    case CAR_CREATED:
+    case ASTAR_CREATED_NEW_NODE:
         pNode->fHeuristic = afHeuristic;
         AStarQueue_ParentSpaceNode_TeleportLink_AddNode(self->kQueue, pNode);
         pResult = pNode;

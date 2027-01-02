@@ -10571,7 +10571,7 @@ public:
 
 namespace { struct CalculateFactionFightReactionFunctor; }
 
-enum FIGHT_REACTION { FIGHT_REACTION_NONE };
+enum FIGHT_REACTION { FIGHT_REACTION_NEUTRAL };
 
 class ActorKnowledge
 {

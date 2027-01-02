@@ -15,7 +15,7 @@ public:
 
 namespace BSContainer {
 
-enum ForEachResult { ForEachResult_Continue, ForEachResult_Stop };
+enum ForEachResult { Stop, Continue };
 
 template <class T>
 struct ArrayElementDeleter {};

@@ -9,8 +9,8 @@
 #include "types/FILE_HEADER.h"
 
 enum TES_RETURN_CODE {
-    TES_OK = 0,
-    TES_ERR = 10
+    TES_ERROR_NONE = 0,
+    TES_ERROR_WRITE_FAILURE = 10
 };
 
 
@@ -128,10 +128,10 @@ void TESFile::StartAndEndGroupsForForm(TESForm* apForm) {
             if (written < sizeof(FORM)) {
                 (void)*_errno();
                 fileHeaderInfo.iFormCount++;
-                m_lastError = TES_ERR;
+                m_lastError = TES_ERROR_WRITE_FAILURE;
             } else {
                 fileHeaderInfo.iFormCount++;
-                m_lastError = TES_OK;
+                m_lastError = TES_ERROR_NONE;
             }
         }
         pGroup = m_grouplist.m_item;

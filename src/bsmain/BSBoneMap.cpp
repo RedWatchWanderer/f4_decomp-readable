@@ -72,8 +72,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -169,8 +169,8 @@ public:
     {
         ConstIterator it = begin();
         ConstIterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
         {
             eResult = arFunc(it->first, it->second);
         }
@@ -198,12 +198,12 @@ namespace
 
         BSContainer::ForEachResult operator()(const BSFixedString& arName, NiAVObject* apObject)
         {
-            BSContainer::ForEachResult eResult = BSContainer::kContinue;
+            BSContainer::ForEachResult eResult = BSContainer::Continue;
             NiAVObject* pOtherObject;
             bEqual = rOtherMap.GetAt(arName, pOtherObject) && pOtherObject == apObject;
             if (!bEqual)
             {
-                eResult = BSContainer::kStop;
+                eResult = BSContainer::Stop;
             }
             return eResult;
         }

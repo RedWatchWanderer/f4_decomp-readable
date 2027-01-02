@@ -141,10 +141,10 @@ namespace MagicSystem
 {
     enum CastingSource
     {
-        CastingSource0 = 0,
-        CastingSource1 = 1,
-        CastingSource2 = 2,
-        CastingSource3 = 3
+        LEFT_HAND = 0,
+        RIGHT_HAND = 1,
+        OTHER = 2,
+        INSTANT = 3
     };
 }
 
@@ -569,8 +569,8 @@ public:
 
 enum PLAYER_ACTION
 {
-    PLAYER_ACTION0 = 0,
-    PLAYER_ACTION9 = 9
+    PLAYER_ACTION_NONE = 0,
+    PLAYER_ACTION_DESTROY_OBJECT = 9
 };
 
 class PlayerCharacter
@@ -719,7 +719,7 @@ void Explosion::ProcessTargets()
                 TESObjectREFR_Events::SendHit(sptargetRef, sprefrCause, uiSourceID, 0, BSFixedString::QEmptyString());
 
                 if (sptargetRef->IsBit23() && hOwner.iBits == hPlayer)
-                    pPlayer->AddPlayerAction(PLAYER_ACTION9, sptargetRef);
+                    pPlayer->AddPlayerAction(PLAYER_ACTION_DESTROY_OBJECT, sptargetRef);
 
                 if (pActor)
                 {
@@ -740,7 +740,7 @@ void Explosion::ProcessTargets()
                             if (pCaster)
                                 penchantmentCaster = &pCaster->magicCaster;
                             else if (pownerActor)
-                                penchantmentCaster = pownerActor->GetMagicCaster(MagicSystem::CastingSource3);
+                                penchantmentCaster = pownerActor->GetMagicCaster(MagicSystem::INSTANT);
                             else
                                 penchantmentCaster = 0;
                             if (penchantmentCaster)

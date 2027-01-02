@@ -90,7 +90,7 @@ class UI {
 public:
   bool GetMenuOpen(const BSFixedString &aMenuName) throw();
 };
-enum UI_MESSAGE_TYPE { UI_MESSAGE_UPDATE = 0, UI_MESSAGE_SHOW = 1, UI_MESSAGE_HIDE = 3 };
+enum UI_MESSAGE_TYPE { UIMT_UPDATE = 0, UIMT_SHOW = 1, UIMT_HIDE = 3 };
 class UIMessageQueue {
 public:
   void AddMessage(const BSFixedString &arMenu, UI_MESSAGE_TYPE aeType) throw();
@@ -132,7 +132,7 @@ bool TerminalMenu::OnButtonEventRelease(const BSFixedString &arEventName) {
   if (pUI->GetMenuOpen(InterfaceStrings::QMessageBoxMenu())) {
     if (arEventName == QCancel()) {
       UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-      pQueue->AddMessage(InterfaceStrings::QMessageBoxMenu(), UI_MESSAGE_HIDE);
+      pQueue->AddMessage(InterfaceStrings::QMessageBoxMenu(), UIMT_HIDE);
       bhandled = true;
     }
   } else if (arEventName == QCancel()) {
@@ -143,7 +143,7 @@ bool TerminalMenu::OnButtonEventRelease(const BSFixedString &arEventName) {
         bhandled = true;
       } else if (HistoryA.size == 0) {
         UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        pQueue->AddMessage(InterfaceStrings::QTerminalMenu(), UI_MESSAGE_HIDE);
+        pQueue->AddMessage(InterfaceStrings::QTerminalMenu(), UIMT_HIDE);
         bhandled = true;
       } else if (eMode == TMM_LIST) {
         TerminalMenuUtils_pTerminalObj = HistoryA.back();

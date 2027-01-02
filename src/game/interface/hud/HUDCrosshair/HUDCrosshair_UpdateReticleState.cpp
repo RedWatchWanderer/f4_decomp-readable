@@ -48,15 +48,15 @@ namespace nsFlashCrosshair
 
 enum CrosshairMode
 {
-    kCrosshairModeNone = 0,
-    kCrosshairModeDot1 = 1,
-    kCrosshairModeDot2 = 2,
-    kCrosshairModeDot3 = 3,
-    kCrosshairMode4 = 4,
-    kCrosshairMode5 = 5,
-    kCrosshairMode6 = 6,
-    kCrosshairModeCommand = 7,
-    kCrosshairModeActivate = 8
+    INVALID = 0,
+    HOLSTERED = 1,
+    MELEE = 2,
+    HAND_TO_HAND = 3,
+    GUN = 4,
+    ADS_NO_SCOPE = 5,
+    ADS = 6,
+    COMMAND = 7,
+    ACTIVATE = 8
 };
 
 template <class T>
@@ -155,33 +155,33 @@ void HUDCrosshair::UpdateReticleState() throw()
         bool hasState = true;
         switch (crosshairModeData.OptionalValue.value())
         {
-        case kCrosshairModeNone:
+        case INVALID:
             hasState = false;
             break;
-        case kCrosshairModeDot1:
-        case kCrosshairModeDot2:
-        case kCrosshairModeDot3:
+        case HOLSTERED:
+        case MELEE:
+        case HAND_TO_HAND:
             requestedState = nsFlashCrosshair::QCSDot();
             break;
-        case kCrosshairMode4:
+        case GUN:
             if (!currentCrosshairMode && pPlayer->IsOnMount())
                 requestedState = nsFlashCrosshair::QCSNone();
             else
                 requestedState = nsFlashCrosshair::QCSStandard();
             break;
-        case kCrosshairMode5:
+        case ADS_NO_SCOPE:
             if (currentCrosshairMode)
                 requestedState = nsFlashCrosshair::QCSNone();
             else
                 requestedState = nsFlashCrosshair::QCSDot();
             break;
-        case kCrosshairMode6:
+        case ADS:
             requestedState = nsFlashCrosshair::QCSNone();
             break;
-        case kCrosshairModeCommand:
+        case COMMAND:
             requestedState = nsFlashCrosshair::QCSCommand();
             break;
-        case kCrosshairModeActivate:
+        case ACTIVATE:
             requestedState = nsFlashCrosshair::QCSActivate();
             break;
         }

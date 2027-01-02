@@ -27,17 +27,17 @@ extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
 namespace BGSBodyPartDefs {
     enum LIMB_ENUM {
-        kLimb_Torso = 0
+        LIMB_TORSO = 0
     };
 }
 
 enum COL_LAYER {
-    kColLayer_Unidentified = 0
+    L_UNIDENTIFIED = 0
 };
 
 namespace hknpMotionPropertiesId {
     enum Preset {
-        kPreset_Dynamic = 1
+        PRESET_DYNAMIC = 1
     };
 }
 
@@ -750,11 +750,11 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
         if (!aspPrevLimb) {
             BSPhysicsWorldLock worldLock(phw);
 
-            bhkUtilFunctions::SetLayerAndSync(aspLimb, kColLayer_Unidentified, true);
+            bhkUtilFunctions::SetLayerAndSync(aspLimb, L_UNIDENTIFIED, true);
             bhkWorld::SetDismemberedLimb(aspLimb, true, true);
             actor->AddChange(4);
             phw->AddObjects(aspLimb, true, false, 0, true, 0);
-            bhkWorld::SetMotion(aspLimb, hknpMotionPropertiesId::kPreset_Dynamic, true, true, true);
+            bhkWorld::SetMotion(aspLimb, hknpMotionPropertiesId::PRESET_DYNAMIC, true, true, true);
 
             if (!arInput.bAlreadyDismembered) {
                 NiPointer<Actor> spkiller;
@@ -813,7 +813,7 @@ void BGSDismembermentManager::ProcessDismemberedLimb(const DISMEMBERMENT_CREATIO
         }
     }
 
-    if (arInput.eLimb == BGSBodyPartDefs::kLimb_Torso && arInput.bExplode) {
+    if (arInput.eLimb == BGSBodyPartDefs::LIMB_TORSO && arInput.bExplode) {
         struct AVVisitor {
             uint8_t dummy;
         };

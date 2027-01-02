@@ -343,7 +343,7 @@ namespace MagicSystem
     };
     enum CastingSource
     {
-        SOURCE_NONE = 0
+        LEFT_HAND = 0
     };
 }
 // MagicItem's bases are gaps here: only its own slots matter to this function.
@@ -396,7 +396,7 @@ class MagicCaster
 public:
     enum State
     {
-        STATE_NONE = 0
+        NO_SPELL = 0
     };
 
     virtual ~MagicCaster();
@@ -534,7 +534,7 @@ class bhkPickData
 public:
     enum COLLECTOR_TYPE
     {
-        COLLECTOR_NONE = 0
+        ALL_HIT = 0
     };
 
     void SetFilter(CFilter aFilter) { npCastQuery.m_filterData.m_collisionFilterInfo = aFilter.uiFilter; }

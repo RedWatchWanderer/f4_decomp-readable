@@ -19,7 +19,7 @@ public:
 
 
 namespace SPECIALMenuEvent { struct NameChangedEvent; }
-enum SaveLoadMessageType { AUTO_SAVE, QUICK_SAVE };
+enum SaveLoadMessageType { AutoSaving, QuickSaving };
 
 class BGSSaveLoadManager : public BSTEventSink<SPECIALMenuEvent::NameChangedEvent> {
 public:
@@ -30,7 +30,7 @@ public:
     BSFixedString SavefileNameToDelete;
     char AutosaveFileNames[0x30];
     BSFixedString QuicksaveFileName, ExitsaveFileName;
-    enum SAVEFILE_CATEGORY { EXIT_SAVE = 3 };
+    enum SAVEFILE_CATEGORY { SAVEFILE_EXIT = 3 };
     void Autosave();
     void Quicksave();
     void GenerateSaveFileName(char* apSaveFileName, bool abDisplayOnly, SAVEFILE_CATEGORY aSaveCategory);
@@ -46,7 +46,7 @@ public:
 private:
     __forceinline void SaveOnExit() {
         char pexitfilename[260];
-        GenerateSaveFileName(pexitfilename, false, EXIT_SAVE);
+        GenerateSaveFileName(pexitfilename, false, SAVEFILE_EXIT);
         struct { BSFixedString* p; BSFixedString& get() const { return *p; } } current = { &ExitsaveFileName };
         SavefileNameToDelete = current.get();
         SaveGame(pexitfilename, -1, 0, false);
@@ -136,7 +136,7 @@ void BGSSaveLoadManager::UpdateQueuedTasks()
     if (uiQueuedTasks & 1) {
         BufferSceneScreenShot();
         SaveOperationDelayCounter = 2;
-        SendSaveLoadMessageEvent(AUTO_SAVE);
+        SendSaveLoadMessageEvent(AutoSaving);
         uiQueuedTasks = 0x200;
         clearTasks = false;
     }
@@ -150,7 +150,7 @@ void BGSSaveLoadManager::UpdateQueuedTasks()
         if (uiQueuedTasks & 0x2000)
             BufferSceneScreenShot();
         SaveOperationDelayCounter = 2;
-        SendSaveLoadMessageEvent(QUICK_SAVE);
+        SendSaveLoadMessageEvent(QuickSaving);
         uiQueuedTasks = 0x400;
         clearTasks = false;
     }

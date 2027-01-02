@@ -24,7 +24,7 @@ namespace BSResource
 {
 enum ErrorCode
 {
-    kNone = 0
+    EC_NONE = 0
 };
 }
 
@@ -253,7 +253,7 @@ bool BGSMod::Attachment::Mod::TryAttach3DRecurse(NiNode* apRoot, const char* apS
 
         if (cModel.QLength() != 0)
         {
-            if (BSModelDB::Demand(GetModel(), spobject, args) == BSResource::kNone)
+            if (BSModelDB::Demand(GetModel(), spobject, args) == BSResource::EC_NONE)
             {
                 TESObjectREFR* pref = TESObjectREFR_FindReferenceFor3D(apRoot);
                 float fscale = pref != nullptr ? TESObjectREFR_GetScale(pref) : 1.0f;

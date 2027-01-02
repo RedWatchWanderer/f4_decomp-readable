@@ -298,7 +298,7 @@ public:
 // ---- change records
 
 enum INITIAL_DATA_TYPE {
-    INITIAL_TYPE_NONE = 0,
+    INITIAL_DATA_NONE = 0,
 };
 
 class BGSChangeFlags {

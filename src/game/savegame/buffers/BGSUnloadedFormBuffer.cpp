@@ -12,7 +12,7 @@
 
 // @f4 0x140d0a930  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:23
 enum SIZE_TYPE {
-    SIZE_TYPE_0 = 0
+    SIZE_CHAR = 0
 };
 
 class BGSNumericIDIndex {

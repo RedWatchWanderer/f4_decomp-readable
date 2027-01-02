@@ -16,8 +16,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -181,7 +181,7 @@ struct LoadArbiter
 {
     BSContainer::ForEachResult operator()(BSPathingStreamRead& arStream)
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         BSFixedString arbiterType;
         unsigned char ucarbiterType;
         arStream.ReadUInt8(&ucarbiterType);
@@ -205,7 +205,7 @@ struct LoadArbiter
         if (sparbiter)
             sparbiter->LoadGame(arStream);
         else
-            eResult = BSContainer::kStop;
+            eResult = BSContainer::Stop;
         return eResult;
     }
 
@@ -221,10 +221,10 @@ void ForEachArbiterInPathingStream(F& arFunctor, BSPathingStreamRead& arStream)
 {
     unsigned int isavedArbiterCount = 0;
     arStream.DoRead(&isavedArbiterCount);
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (unsigned int i = 0; i < isavedArbiterCount; ++i)
     {
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
         eResult = arFunctor(arStream);
     }

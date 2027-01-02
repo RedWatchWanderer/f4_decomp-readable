@@ -39,17 +39,17 @@ public:
 
 namespace MagicSystem {
 enum SpellType {
-    kSpell = 0,
-    kDisease = 1,
-    kPower = 2,
-    kLesserPower = 3,
-    kAbility = 4,
-    kPoison = 5,
-    kEnchantment = 6,
-    kAlchemy = 7,
-    kIngredient = 8,
-    kLeveledSpell = 9,
-    kAddiction = 10
+    SPELL = 0,
+    DISEASE = 1,
+    POWER = 2,
+    LESSER_POWER = 3,
+    ABILITY = 4,
+    POISON = 5,
+    ENCHANTMENT = 6,
+    POTION = 7,
+    WORTCRAFT = 8,
+    LEVELED_SPELL = 9,
+    ADDICTION = 10
 };
 }
 
@@ -212,8 +212,8 @@ struct ConditionBoySpellVisitor {
     ConditionBoySpellVisitor(bool& add, bool& dis) : hasAddiction(add), hasDisease(dis) {}
 
     void operator()(MagicItem* spell) const {
-        hasAddiction = hasAddiction || (spell->GetSpellType() == MagicSystem::kAlchemy && static_cast<AlchemyItem*>(spell)->data.pAddictionItem != 0);
-        hasDisease = hasDisease || (spell->GetSpellType() == MagicSystem::kAddiction);
+        hasAddiction = hasAddiction || (spell->GetSpellType() == MagicSystem::POTION && static_cast<AlchemyItem*>(spell)->data.pAddictionItem != 0);
+        hasDisease = hasDisease || (spell->GetSpellType() == MagicSystem::ADDICTION);
     }
 
 private:

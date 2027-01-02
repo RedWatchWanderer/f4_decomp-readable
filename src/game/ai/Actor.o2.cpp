@@ -2311,7 +2311,7 @@ namespace ns_Actor_RequestDetectionState {
 class Actor;
 class DetectionState;
 enum DETECTION_PRIORITY : int;
-enum PROCESS_TYPE { kInvalidProcess = -1, kHighProcess, kMiddleHighProcess, kMiddleLowProcess, kLowProcess };
+enum PROCESS_TYPE { PROCESS_TYPE_NONE = -1, PROCESS_TYPE_HIGH, PROCESS_TYPE_MIDDLE_HIGH, PROCESS_TYPE_MIDDLE_LOW, PROCESS_TYPE_LOW };
 
 class ActorKnowledge
 {
@@ -2344,14 +2344,14 @@ private:
     PROCESS_TYPE GetCurrentProcessType() const
     {
         const AIProcess* process = GetCurrentProcess();
-        return process ? process->ProcessType() : kInvalidProcess;
+        return process ? process->ProcessType() : PROCESS_TYPE_NONE;
     }
 };
 
 // src: PC_PDB_2019 0x140daa340
 DetectionState* Actor::RequestDetectionState(Actor* apTarget, DETECTION_PRIORITY aePriority)
 {
-    if (apTarget && GetCurrentProcessType() == kHighProcess) {
+    if (apTarget && GetCurrentProcessType() == PROCESS_TYPE_HIGH) {
         ActorKnowledge* pknowledge = GetCurrentProcess()->CreateActorKnowledge(this, apTarget);
         if (pknowledge)
             return pknowledge->RequestDetectionState(aePriority);
@@ -3789,7 +3789,7 @@ private:
     __m128 value;
 };
 
-enum ACTOR_AGGRO_RADIUS { ACTOR_AGGRO_RADIUS_WARN = 0, kAllRadii = 3 };
+enum ACTOR_AGGRO_RADIUS { ACTOR_AGGRO_RADIUS_WARN = 0, ACTOR_AGGRO_RADIUS_COUNT = 3 };
 
 class Actor {
 public:
@@ -3822,8 +3822,8 @@ bool Actor::IsTargetInAggroRadius(Actor* apTarget, ACTOR_AGGRO_RADIUS aeRadius) 
         ActorPackage* package = GetCurrentActorPackage();
         if (!package || package->UsesAggroRadius()) {
             unsigned int uiaggroRadius = 0;
-            if (aeRadius == kAllRadii) {
-                for (unsigned int i = ACTOR_AGGRO_RADIUS_WARN; i < kAllRadii; ++i) {
+            if (aeRadius == ACTOR_AGGRO_RADIUS_COUNT) {
+                for (unsigned int i = ACTOR_AGGRO_RADIUS_WARN; i < ACTOR_AGGRO_RADIUS_COUNT; ++i) {
                     const unsigned int limit = data_pObjectReference->aiData.GetAggroRadius(i);
                     uiaggroRadius = uiaggroRadius > limit ? uiaggroRadius : limit;
                 }
@@ -4464,7 +4464,7 @@ class BSPointerHandle : public H
 };
 
 
-enum PROCESS_TYPE { PROCESS_HIGH = 0 };
+enum PROCESS_TYPE { PROCESS_TYPE_HIGH = 0 };
 class AIProcess
 {
 public:
@@ -4508,8 +4508,8 @@ bool Actor::Actor_RequestRotate_NiPoint3(NiPoint3 aTargetPoint, float afAngleTol
         if (state == 0 || state == 3)
         {
             AIProcess* process = pCurrentProcess;
-            PROCESS_TYPE level = process ? process->GetProcessLevel() : PROCESS_HIGH;
-            if (!process || level != PROCESS_HIGH || !process->AIProcess_GetPathLookAtTarget().iBits)
+            PROCESS_TYPE level = process ? process->GetProcessLevel() : PROCESS_TYPE_HIGH;
+            if (!process || level != PROCESS_TYPE_HIGH || !process->AIProcess_GetPathLookAtTarget().iBits)
                 brotateNeeded = Actor_GetCurrentActorMover()->ActorMover_RequestRotateActor_NiPoint3(aTargetPoint, afAngleTolerance);
         }
     }
@@ -4658,7 +4658,7 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-enum PROCESS_TYPE { kInvalidProcess = -1, kHighProcess = 0 };
+enum PROCESS_TYPE { PROCESS_TYPE_NONE = -1, PROCESS_TYPE_HIGH = 0 };
 
 class AIProcess {
 public:
@@ -4685,7 +4685,7 @@ public:
     ActorMover* GetCurrentActorMover() const;
     PROCESS_TYPE GetCurrentProcessType() const
     {
-        return pCurrentProcess ? pCurrentProcess->GetProcessType() : kInvalidProcess;
+        return pCurrentProcess ? pCurrentProcess->GetProcessType() : PROCESS_TYPE_NONE;
     }
 
     bool CanRotate()
@@ -4694,7 +4694,7 @@ public:
             const unsigned flyState = (stateFlags >> 14) & 7;
             if (flyState == kNotFlying || flyState == kHovering) {
                 const AIProcess* process = pCurrentProcess;
-                if (GetCurrentProcessType() != kHighProcess || !process->GetPathLookAtTarget().value)
+                if (GetCurrentProcessType() != PROCESS_TYPE_HIGH || !process->GetPathLookAtTarget().value)
                     return true;
             }
         }
@@ -7459,7 +7459,7 @@ bool AIProcess_GetApproachingAutoTeleportDoor(const unsigned char* const* proces
 class AIProcess {
 public:
     enum FADE_STATE { kFadedOut = 2 };
-    enum PROCESS_TYPE { kInvalidProcess = -1, kHighProcess = 0 };
+    enum PROCESS_TYPE { PROCESS_TYPE_NONE = -1, PROCESS_TYPE_HIGH = 0 };
 
     PROCESS_TYPE GetProcessType() const { return static_cast<PROCESS_TYPE>(ucProcessLevel); }
     FADE_STATE GetFadeState() const;
@@ -7481,7 +7481,7 @@ public:
 private:
     AIProcess::PROCESS_TYPE GetCurrentProcessType() const
     {
-        return pCurrentProcess ? pCurrentProcess->GetProcessType() : AIProcess::kInvalidProcess;
+        return pCurrentProcess ? pCurrentProcess->GetProcessType() : AIProcess::PROCESS_TYPE_NONE;
     }
 
     char beforeCurrentProcess[0x300];
@@ -7491,7 +7491,7 @@ private:
 // src: PC_PDB_2019 0x140db23d0
 BSContainer::ForEachResult Actor::OnPathCleared(const MovementMessagePathCleared&)
 {
-    if (GetCurrentProcessType() == AIProcess::kHighProcess &&
+    if (GetCurrentProcessType() == AIProcess::PROCESS_TYPE_HIGH &&
         pCurrentProcess->GetFadeState() == AIProcess::kFadedOut && pCurrentProcess->ShouldRestoreFadeOnPathCleared()) {
         pCurrentProcess->ForceFadeToNormal(this);
     }
@@ -16244,7 +16244,7 @@ enum SIT_SLEEP_STATE {
     SIT_SLEEP_NORMAL = 0,
     SIT_SLEEP_WANT_TO_SIT = 1,
     SIT_SLEEP_WAITING_FOR_SIT_ANIM = 2,
-    SIT_SLEEP_STATE_3 = 3,
+    SIT_SLEEP_IS_SITTING = 3,
     SIT_SLEEP_WANT_TO_STAND = 4,
     SIT_SLEEP_WANT_TO_SLEEP = 5,
     SIT_SLEEP_WAITING_FOR_SLEEP_ANIM = 6,
@@ -16321,7 +16321,7 @@ bool Actor::DoSetSitSleepState(SIT_SLEEP_STATE aeState)
         m_sitSleepFlags &= ~0x80000u;
         m_sitSleepFlags |= 0x40000u;
         break;
-    case SIT_SLEEP_STATE_3:
+    case SIT_SLEEP_IS_SITTING:
     case SIT_SLEEP_IS_SLEEPING:
         m_sitSleepFlags &= ~0x40000u;
         m_sitSleepFlags |= 0x80000u;
@@ -16374,7 +16374,7 @@ enum SIT_SLEEP_STATE
     SIT_SLEEP_NORMAL = 0,
     SIT_SLEEP_WANT_TO_SIT = 1,
     SIT_SLEEP_WAITING_FOR_SIT_ANIM = 2,
-    SIT_SLEEP_STATE_IS_SITTING = 3,
+    SIT_SLEEP_IS_SITTING = 3,
     SIT_SLEEP_WANT_TO_STAND = 4,
     SIT_SLEEP_WANT_TO_SLEEP = 5,
     SIT_SLEEP_WAITING_FOR_SLEEP_ANIM = 6,
@@ -16461,7 +16461,7 @@ SIT_SLEEP_STATE Actor::DoGetSitSleepState() const
             eState = bplayedAnim ? SIT_SLEEP_WAITING_FOR_SIT_ANIM : SIT_SLEEP_WANT_TO_SIT;
         break;
     case 2:
-        eState = bsleeping ? SIT_SLEEP_IS_SLEEPING : SIT_SLEEP_STATE_IS_SITTING;
+        eState = bsleeping ? SIT_SLEEP_IS_SLEEPING : SIT_SLEEP_IS_SITTING;
         break;
     case 3:
         eState = bsleeping ? SIT_SLEEP_WANT_TO_WAKE : SIT_SLEEP_WANT_TO_STAND;

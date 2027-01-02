@@ -76,8 +76,8 @@ struct IdleSelectionMovementData
 namespace MovementLargeDelta
 {
     enum SPEED { STANDING, WALKING, RUNNING };
-    enum FROM_DIRECTION { FROM_FORWARD, FROM_RIGHT, FROM_BACKWARD, FROM_LEFT };
-    enum TO_DIRECTION { TO_FORWARD, TO_RIGHT, TO_BACKWARD, TO_LEFT, TO_TURN_RIGHT, TO_TURN_BACKWARD, TO_TURN_LEFT };
+    enum FROM_DIRECTION { FROM_FACING_FORWARD, FROM_STRAFING_RIGHT, FROM_STRAFING_BACKWARD, FROM_STRAFING_LEFT };
+    enum TO_DIRECTION { TO_FACING_FORWARD, TO_STRAFING_RIGHT, TO_STRAFING_BACKWARD, TO_STRAFING_LEFT, TO_FACING_RIGHT, TO_FACING_BACKWARD, TO_FACING_LEFT };
 
     struct CurrentState
     {
@@ -130,7 +130,7 @@ void MovementLargeDelta::GenerateIdleSelectionEnums(const IdleSelectionMovementD
     if (fCurrentSpeed < 5.0f)
     {
         arOutIdleEnums.FromState.eFromSpeed = STANDING;
-        arOutIdleEnums.FromState.eFromDirection = FROM_FORWARD;
+        arOutIdleEnums.FromState.eFromDirection = FROM_FACING_FORWARD;
     }
     else
     {
@@ -144,11 +144,11 @@ void MovementLargeDelta::GenerateIdleSelectionEnums(const IdleSelectionMovementD
 
         float fAbsHeading = fabsf(fHeading);
         if (fAbsHeading < fMaxAngleToConsiderForwardC_MovementLargeDelta)
-            arOutIdleEnums.FromState.eFromDirection = FROM_FORWARD;
+            arOutIdleEnums.FromState.eFromDirection = FROM_FACING_FORWARD;
         else if (fAbsHeading >= DEG_135_MovementLargeDelta)
-            arOutIdleEnums.FromState.eFromDirection = FROM_BACKWARD;
+            arOutIdleEnums.FromState.eFromDirection = FROM_STRAFING_BACKWARD;
         else
-            arOutIdleEnums.FromState.eFromDirection = fHeading > 0.0f ? FROM_RIGHT : FROM_LEFT;
+            arOutIdleEnums.FromState.eFromDirection = fHeading > 0.0f ? FROM_STRAFING_RIGHT : FROM_STRAFING_LEFT;
     }
 
     if (fDesiredSpeed < 5.0f)
@@ -168,15 +168,15 @@ void MovementLargeDelta::GenerateIdleSelectionEnums(const IdleSelectionMovementD
 
         float fAbsHeading = fabsf(fHeading);
         if (fAbsHeading < fMaxAngleToConsiderForwardC_MovementLargeDelta)
-            arOutIdleEnums.ToState.eToDirection = TO_FORWARD;
+            arOutIdleEnums.ToState.eToDirection = TO_FACING_FORWARD;
         else if (fAbsHeading >= DEG_135_MovementLargeDelta)
-            arOutIdleEnums.ToState.eToDirection = TO_BACKWARD;
+            arOutIdleEnums.ToState.eToDirection = TO_STRAFING_BACKWARD;
         else
-            arOutIdleEnums.ToState.eToDirection = fHeading > 0.0f ? TO_RIGHT : TO_LEFT;
+            arOutIdleEnums.ToState.eToDirection = fHeading > 0.0f ? TO_STRAFING_RIGHT : TO_STRAFING_LEFT;
     }
     else if (fdesiredAngle > 0.0f)
-        arOutIdleEnums.ToState.eToDirection = fdesiredAngle < DEG_135_MovementLargeDelta ? TO_TURN_RIGHT : TO_TURN_BACKWARD;
+        arOutIdleEnums.ToState.eToDirection = fdesiredAngle < DEG_135_MovementLargeDelta ? TO_FACING_RIGHT : TO_FACING_BACKWARD;
     else
-        arOutIdleEnums.ToState.eToDirection = fdesiredAngle > -DEG_135_MovementLargeDelta ? TO_TURN_LEFT : TO_TURN_BACKWARD;
+        arOutIdleEnums.ToState.eToDirection = fdesiredAngle > -DEG_135_MovementLargeDelta ? TO_FACING_LEFT : TO_FACING_BACKWARD;
 }
 #pragma pop_macro("NI_TWO_PI")

@@ -19,8 +19,8 @@ extern PlayerCharacter* pPlayer;
 
 enum SIT_SLEEP_STATE
 {
-    SIT_SLEEP_STATE_NORMAL = 0,
-    SIT_SLEEP_STATE_WANT_TO_SIT = 3
+    SIT_SLEEP_NORMAL = 0,
+    SIT_SLEEP_IS_SITTING = 3
 };
 
 
@@ -409,9 +409,9 @@ static __forceinline bool EnterChair(Actor& arActor)
     bool bResult = true;   // src: reasoned
     AIProcess* pProcess = arActor.pCurrentProcess;
     if (pProcess && Actor_GetProcessLevel(&arActor) <= 1)
-        pProcess->SetSitSleepState(&arActor, SIT_SLEEP_STATE_WANT_TO_SIT);
+        pProcess->SetSitSleepState(&arActor, SIT_SLEEP_IS_SITTING);
     else
-        bResult = reinterpret_cast<ActorStateVirtuals*>(static_cast<ActorState*>(&arActor))->DoSetSitSleepState(SIT_SLEEP_STATE_WANT_TO_SIT);
+        bResult = reinterpret_cast<ActorStateVirtuals*>(static_cast<ActorState*>(&arActor))->DoSetSitSleepState(SIT_SLEEP_IS_SITTING);
 
     ObjectRefHandle hoccupiedFurniture = arActor.pCurrentProcess ? ObjectRefHandle(arActor.pCurrentProcess->GetOccupiedFurniture()) : BSUntypedPointerHandle_21_5_hNull;
     NiPointer<TESObjectREFR> spfurptr;

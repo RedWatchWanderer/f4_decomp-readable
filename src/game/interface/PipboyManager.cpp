@@ -222,7 +222,7 @@ class PipboyManager : public BSTSingletonSDM<PipboyManager, BSTSingletonSDMOpSta
                       public BSTEventSink<BSAnimationGraphEvent>,
                       public BSInputEventUser {
 public:
-  enum LOWER_REASON { NONE = 0 };
+  enum LOWER_REASON { LR_NONE = 0 };
   PipboyManager();
   virtual ~PipboyManager();
   BSSoundHandle hPipboyHumSound;
@@ -256,7 +256,7 @@ public:
 
 // src: PC_PDB_2019 0x140c1ed60
 PipboyManager::PipboyManager()
-    : pHolotapeToLoad(0), pTerminalToLoad(0), eLoweringReason(NONE), pItemAnimOnClose(0), InspectRequestStack(0),
+    : pHolotapeToLoad(0), pTerminalToLoad(0), eLoweringReason(LR_NONE), pItemAnimOnClose(0), InspectRequestStack(0),
       bPipboyExamineMode(false), bPipboyExamineDirtyFlag(false), bPipboyOpening(false), bPipboyClosing(false),
       bIgnoreOpeningFlag(false), bAutoSaveOnClose(false), _PipboyMenuCloseQueued(false), _PipboyRaising(false),
       _WasMotionBlurActive(false), _WasPipboyLightActive(false) {}
@@ -273,7 +273,7 @@ class CursorMoveEvent;        // src: modding community
 class DeviceConnectEvent;    // src: modding community
 class KinectEvent;            // src: modding community
 
-enum BSEventNotifyControl { kContinue, kStop }; // src: reasoned from event dispatch
+enum BSEventNotifyControl { Continue, Stop }; // src: reasoned from event dispatch
 
 
 template <class Event>
@@ -281,7 +281,7 @@ class BSTEventSink { // src: RTTI
 public:
     virtual ~BSTEventSink() {}
     virtual BSEventNotifyControl ProcessEvent(const Event&, BSTEventSource<Event>*) {
-        return kContinue;
+        return Continue;
     }
 };
 
@@ -424,7 +424,7 @@ protected:
     virtual void HandleEvent(const MouseMoveEvent*);
 
 private:
-    enum LOWER_REASON { kLowerDefault }; // src: PC_PDB_2019 0x140c1eef0
+    enum LOWER_REASON { LR_NONE }; // src: PC_PDB_2019 0x140c1eef0
     // src: PC_PDB_2019 0x140c1eef0
     BSSoundHandle hPipboyHumSound;
     BSTPoint2<float, BSTPointDefaultOps<float> > InputVector;
@@ -928,7 +928,7 @@ private:
     BSFixedString strMenuToOpen;
     BSFixedString strOpenAnimEvent;
     BSFixedString strCloseAnimEvent;
-    enum LOWER_REASON { kNone } eLoweringReason;
+    enum LOWER_REASON { LR_NONE } eLoweringReason;
     PipboyRadioController RadioController;
     TESBoundObject* pItemAnimOnClose;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> FastTravelLocation;

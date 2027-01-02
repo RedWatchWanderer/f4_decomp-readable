@@ -85,7 +85,7 @@ static inline bool LookupByHandle(BSPointerHandle<T, BSUntypedPointerHandle<21, 
 
 enum PACKAGE_OBJECT_TYPE
 {
-    PACKAGE_OBJECT_TYPE_NONE = 0
+    POTYPE_NONE = 0
 };
 
 enum PACK_TARG_TYPE

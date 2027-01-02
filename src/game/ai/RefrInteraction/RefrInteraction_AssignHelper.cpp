@@ -17,7 +17,7 @@ class BSPointerHandle : public Storage {};
 
 class Actor;
 class RefrInteraction;
-enum SIT_SLEEP_STATE { NotSitting };
+enum SIT_SLEEP_STATE { SIT_SLEEP_NORMAL };
 class AIProcess {
 public:
     BSPointerHandle<TESObjectREFR> GetOccupiedFurniture() const throw();
@@ -194,7 +194,7 @@ void RefrInteraction::AssignHelper(bool abEventSent) {
             AIProcess*& process = actor->pCurrentProcess;
             FurniturePointer spoccupiedFurniture(process->GetOccupiedFurniture());
             if (spoccupiedFurniture.pObject && spoccupiedFurniture.pObject != spmountActor.pObject)
-                process->ClearFurniture(*actor, NotSitting);
+                process->ClearFurniture(*actor, SIT_SLEEP_NORMAL);
             BSTSmartPointer<RefrInteraction> spinter(this);
             spactor.pObject->spExtraList->SetInteraction(spinter);
             actor = spactor.pObject;

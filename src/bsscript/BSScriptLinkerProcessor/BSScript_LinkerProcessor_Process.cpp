@@ -24,8 +24,8 @@ namespace BSContainer
 {
     enum ForEachResult : int
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -366,7 +366,7 @@ bool BSScript::LinkerProcessor::Process(const BSFixedString& asName)
         FSIter kend(!pToCheck->size ? 0 : static_cast<BSFixedString*>(pToCheck->data) + pToCheck->size);
         for (; kit != kend; ++kit)
         {
-            if (kfunctor(*kit) != BSContainer::kContinue)
+            if (kfunctor(*kit) != BSContainer::Continue)
                 break;
         }
     }

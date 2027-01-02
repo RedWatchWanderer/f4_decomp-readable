@@ -12,7 +12,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 
 enum MEM_CONTEXT : int
 {
-    kSubTex = 0x3b
+    MC_GB_SYSTEM = 0x3b
 };
 
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
@@ -83,7 +83,7 @@ private:
 // src: PC_PDB_2019 0x1428c6b10
 NiObject* BSPSysSimpleColorModifier::CreateClone(NiCloningProcess& kCloning)
 {
-    AutoMemContext context(kSubTex);
+    AutoMemContext context(MC_GB_SYSTEM);
     BSPSysSimpleColorModifier* pkObject = new BSPSysSimpleColorModifier;
     CopyMembers(pkObject, kCloning);
     return pkObject;

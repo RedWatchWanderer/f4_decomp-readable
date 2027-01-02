@@ -897,7 +897,7 @@ enum DIALOGUE_SUBTYPE
 // src: PDB 1.10.155 (enumeration ACTOR_ACTION_TYPE, the enumerator the code passes)
 enum ACTOR_ACTION_TYPE
 {
-    ACTOR_ACTION_OUTSIDE_DIALOGUE = 2
+    ACTOR_ACTION_PLAYER_DIALOGUE = 2
 };
 
 class BGSDialogueBranch;

@@ -25,8 +25,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -52,7 +52,7 @@ public:
     {
         for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
-            if (arFunctor(*it) != BSContainer::kContinue)
+            if (arFunctor(*it) != BSContainer::Continue)
                 break;
         }
     }
@@ -90,10 +90,10 @@ namespace BSScript
     public:
         enum Severity
         {
-            kInfo = 0,
-            kWarning = 1,
-            kError = 2,
-            kFatal = 3
+            ERR_INFO = 0,
+            ERR_WARNING = 1,
+            ERR_ERROR = 2,
+            ERR_FATAL = 3
         };
 
         void PostError(const ICachedErrorMessage& arMessage, Severity aeSeverity) { PostCachedError(arMessage, aeSeverity); }
@@ -218,7 +218,7 @@ void GameScript::TimerEventHandler::DumpEventInformationToLog(const char* apLine
 {
     DumpString indentedPrefix;
     indentedPrefix.SPrintF("%s\t", apLinePrefix);
-    arLogger.PostError(BSScript::Internal::DumpHeaderMessage(DumpHeaderLambda(apLinePrefix)), BSScript::ErrorLogger::kInfo);
+    arLogger.PostError(BSScript::Internal::DumpHeaderMessage(DumpHeaderLambda(apLinePrefix)), BSScript::ErrorLogger::ERR_INFO);
     uint32_t uiTime = BSTSingletonSDMBase_pinstanceS_GameVM->GetCurrentVMTime();
     uint32_t uiGameTime = BSTSingletonSDMBase_pinstanceS_GameVM->GetCurrentVMGameTime();
     BSAutoLock<BSSpinLock> kLock(TimerLock);

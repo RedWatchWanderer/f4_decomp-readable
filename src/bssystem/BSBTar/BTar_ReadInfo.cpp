@@ -38,8 +38,8 @@ inline const BSFixedStringCS& BSFixedStringCS::QEmptyString()
 }
 
 namespace BSStorageDefs {
-enum ErrorCode { kNone = 0 };
-enum SeekMode { kStart, kCurrent, kEnd };
+enum ErrorCode { NONE = 0 };
+enum SeekMode { BEGIN, CUR, END };
 }
 
 class BSStorage : public BSIntrusiveRefCounted {
@@ -174,7 +174,7 @@ Result ReadInfo(const BSStorage& aSource, ArchiveInfo& arOutInfo)
             } else {
                 arOutInfo.Add(ArchiveInfo::FileInfo(relativeFilename, size));
                 if (size)
-                    continueReading = aSource.Seek(size, BSStorageDefs::kCurrent) ? CANT_READ : SUCCESS;
+                    continueReading = aSource.Seek(size, BSStorageDefs::CUR) ? CANT_READ : SUCCESS;
             }
         }
     }

@@ -8,7 +8,7 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRef
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;    // the null handle bits
 
-enum PROCESS_TYPE { kHigh = 0, kMiddleHigh = 1, kMiddleLow = 2, kLow = 3 };
+enum PROCESS_TYPE { PROCESS_TYPE_HIGH = 0, PROCESS_TYPE_MIDDLE_HIGH = 1, PROCESS_TYPE_MIDDLE_LOW = 2, PROCESS_TYPE_LOW = 3 };
 
 // src: PC_PDB_2019 (class key); only what this function needs
 class AIProcess {

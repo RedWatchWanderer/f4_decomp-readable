@@ -20,7 +20,7 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-enum PTYPE { PTYPE_DUMMY };
+enum PTYPE { PTYPE_EXPLORE };
 
 class TESPackage
 {

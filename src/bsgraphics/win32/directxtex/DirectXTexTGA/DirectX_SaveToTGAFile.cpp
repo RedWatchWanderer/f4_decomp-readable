@@ -55,7 +55,7 @@ private:
 };
 
 
-enum CONVERSION_FLAGS { CONV_FLAGS_SWIZZLE = 0x10000, CONV_FLAGS_888 = 0x20000 };
+enum CONVERSION_FLAGS { CONV_FLAGS_DX10 = 0x10000, CONV_FLAGS_888 = 0x20000 };
 enum CP_FLAGS { CP_FLAGS_NONE = 0x0 };
 enum TEXP_SCANLINE_FLAGS { TEXP_SCANLINE_NONE = 0 };
 
@@ -84,7 +84,7 @@ inline static int _EncodeTGAHeader(const ::Image& image, TGA_HEADER& header, uns
     header.bImageType = 2;
     header.bBitsPerPixel = 32;
     header.bDescriptor = 0x20 | 8;
-    convFlags |= CONV_FLAGS_SWIZZLE;
+    convFlags |= CONV_FLAGS_DX10;
     break;
   case DXGI_FORMAT_B8G8R8A8_UNORM:
   case DXGI_FORMAT_B8G8R8A8_UNORM_SRGB:
@@ -205,7 +205,7 @@ HRESULT SaveToTGAFile( const Image& image, LPCWSTR szFile )
             {
                 _Copy24bppScanline( temp.get(), rowPitch, pPixels, image.rowPitch );
             }
-            else if ( convFlags & CONV_FLAGS_SWIZZLE )
+            else if ( convFlags & CONV_FLAGS_DX10 )
             {
                 _SwizzleScanline( temp.get(), rowPitch, pPixels, image.rowPitch, image.format, TEXP_SCANLINE_NONE );
             }

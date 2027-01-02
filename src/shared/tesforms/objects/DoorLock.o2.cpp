@@ -8,7 +8,7 @@
 class TESForm;
 class TESBoundObject;
 
-enum PACKAGE_OBJECT_TYPE { PACKAGE_OBJECT_TYPE_NONE = 0 };
+enum PACKAGE_OBJECT_TYPE { POTYPE_NONE = 0 };
 
 class TESObjectCELL {
 public:
@@ -181,7 +181,7 @@ extern Actor* pPlayer;            // PlayerCharacter::pinstanceS
 extern int iLockLevelMaxImpossible_uValue_str;               // highest lock level an alarmed actor may open
 extern TESBoundObject* pLockpick;   // the lockpick item
 
-enum LOCK_LEVEL { LOCK_LEVEL_REQUIRES_KEY = 4 };
+enum LOCK_LEVEL { LL_REQUIRES_KEY = 4 };
 
 struct REFR_LOCK {
     LOCK_LEVEL GetLockLevel(TESObjectREFR* apRef) const;
@@ -207,7 +207,7 @@ public:
 
 // src: PC_PDB_2019 0x14030a610
 bool DoorLock::CanActorUnlockDoorLock(Actor* apActor, TESObjectREFR* apDoorRef, bool& abOutMustPick) const {
-    PACKAGE_OBJECT_TYPE eUseItem = PACKAGE_OBJECT_TYPE_NONE;
+    PACKAGE_OBJECT_TYPE eUseItem = POTYPE_NONE;
     abOutMustPick = false;
     if (apActor) {
         if (!LockData.IsLocked())
@@ -232,9 +232,9 @@ bool DoorLock::CanActorUnlockDoorLock(Actor* apActor, TESObjectREFR* apDoorRef, 
         }
         if (!LockData.IsLocked())
             return true;
-        if (LockData.pKey && apActor->HasObjects(LockData.pKey, PACKAGE_OBJECT_TYPE_NONE, 1, 0, eUseItem))
+        if (LockData.pKey && apActor->HasObjects(LockData.pKey, POTYPE_NONE, 1, 0, eUseItem))
             return true;
-        if (LockData.GetLockLevel(apDoorRef) != LOCK_LEVEL_REQUIRES_KEY && apActor->HasObjects(pLockpick, PACKAGE_OBJECT_TYPE_NONE, 1, 0, eUseItem)) {
+        if (LockData.GetLockLevel(apDoorRef) != LL_REQUIRES_KEY && apActor->HasObjects(pLockpick, POTYPE_NONE, 1, 0, eUseItem)) {
             abOutMustPick = true;
             return true;
         }

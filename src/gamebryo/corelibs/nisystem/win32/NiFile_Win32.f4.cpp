@@ -20,16 +20,16 @@ class BSSystemFile
 public:
     enum AccessMode
     {
-        ACCESS_READ = 0,
-        ACCESS_WRITE = 1,
-        ACCESS_READ_WRITE = 2
+        AM_RDONLY = 0,
+        AM_RDWR = 1,
+        AM_WRONLY = 2
     };
 
     enum OpenMode
     {
-        OPEN_EXISTING = 0,
-        OPEN_ALWAYS = 1,
-        OPEN_CREATE = 2
+        OM_NONE = 0,
+        OM_APPEND = 1,
+        OM_CREAT = 2
     };
 
     BSSystemFile() throw();
@@ -78,20 +78,20 @@ NiFile::NiFile(const char* pcName, OpenMode eMode, size_t auiBufferSize)
     switch (eMode)
     {
     case READ_ONLY:
-        access = BSSystemFile::ACCESS_READ;
-        open = BSSystemFile::OPEN_EXISTING;
+        access = BSSystemFile::AM_RDONLY;
+        open = BSSystemFile::OM_NONE;
         break;
     case WRITE_ONLY:
-        access = BSSystemFile::ACCESS_READ_WRITE;
-        open = BSSystemFile::OPEN_CREATE;
+        access = BSSystemFile::AM_WRONLY;
+        open = BSSystemFile::OM_CREAT;
         break;
     case READWRITE:
-        access = BSSystemFile::ACCESS_WRITE;
-        open = BSSystemFile::OPEN_EXISTING;
+        access = BSSystemFile::AM_RDWR;
+        open = BSSystemFile::OM_NONE;
         break;
     default:
-        access = BSSystemFile::ACCESS_WRITE;
-        open = BSSystemFile::OPEN_CREATE;
+        access = BSSystemFile::AM_RDWR;
+        open = BSSystemFile::OM_CREAT;
         break;
     }
 

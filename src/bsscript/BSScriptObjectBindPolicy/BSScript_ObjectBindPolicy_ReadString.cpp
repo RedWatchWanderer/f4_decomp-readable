@@ -17,7 +17,7 @@ struct MemoryContextScope {
 
 namespace BSStorageDefs {
 enum ErrorCode {
-    kErrorCode_None = 0
+    NONE = 0
 };
 }
 
@@ -37,7 +37,7 @@ public:
     {
         T kTemp;
         BSStorageDefs::ErrorCode eResult = Read(sizeof(T), &kTemp);
-        if (eResult == BSStorageDefs::kErrorCode_None) {
+        if (eResult == BSStorageDefs::NONE) {
             aData = kTemp;
         }
         return eResult;
@@ -63,11 +63,11 @@ public:
 bool ObjectBindPolicy::ReadString(const BSStorage& akStorage, BSFixedString& arsStr)
 {
     unsigned short usLength = 0;
-    bool bretVal = akStorage.ReadData(usLength) == BSStorageDefs::kErrorCode_None;
+    bool bretVal = akStorage.ReadData(usLength) == BSStorageDefs::NONE;
     if (bretVal && usLength) {
         MemoryContextScope kScope(0x16);
         char* pBuffer = (char*)MemoryManager::Instance().GetThreadScrapHeap()->Allocate(usLength + 1, 8);
-        bretVal = akStorage.Read(usLength, pBuffer) == BSStorageDefs::kErrorCode_None;
+        bretVal = akStorage.Read(usLength, pBuffer) == BSStorageDefs::NONE;
         pBuffer[usLength] = 0;
         arsStr = pBuffer;
         MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pBuffer);

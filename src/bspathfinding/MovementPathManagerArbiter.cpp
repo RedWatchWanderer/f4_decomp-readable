@@ -2517,7 +2517,7 @@ struct BSPathingLocation
 
 struct MovementPathManagerAgentReturnData
 {
-    enum AGENT_RESULT { AR_0 = 0 };
+    enum AGENT_RESULT { CONTINUE_PATHING = 0 };
     AGENT_RESULT eResult;
     BSPathingLocation FailureLocation;
     float fFailureRadius;
@@ -2526,7 +2526,7 @@ struct MovementPathManagerAgentReturnData
 
 // src: PC_PDB_2019 0x1425015e0
 MovementPathManagerAgentReturnData::MovementPathManagerAgentReturnData()
-    : eResult(AR_0), FailureLocation(), fFailureRadius(0.0f)
+    : eResult(CONTINUE_PATHING), FailureLocation(), fFailureRadius(0.0f)
 {
     FailureLocation.SetFlag();
 }

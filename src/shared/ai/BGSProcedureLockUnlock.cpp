@@ -1422,8 +1422,8 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_5479f243(Context* context)
 namespace ns_AIProcess_ForEachActorKnowledge_LockUtils_FindActorToWarn {
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 class BSReadWriteLock
@@ -1512,7 +1512,7 @@ void AIProcess::AIProcess_ForEachActorKnowledge_LockUtils_FindActorToWarn(FindAc
         KnowledgeIter last = pKnowledge->end();
         for (; it != last; ++it)
         {
-            if (arFunctor.LockUtils_FindActorToWarn_operator_call(it->uiHandle, it->spKnowledge) != kContinue)
+            if (arFunctor.LockUtils_FindActorToWarn_operator_call(it->uiHandle, it->spKnowledge) != Continue)
                 break;
         }
     }

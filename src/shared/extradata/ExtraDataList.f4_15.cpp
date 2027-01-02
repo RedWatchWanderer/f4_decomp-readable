@@ -11,7 +11,7 @@
 // @f4 0x140089dc0  shared/extradata/ExtraDataList.cpp:17469
 
 enum EXTRA_DATA_TYPE {
-    kExtraData_TextDisplayData = 0x99
+    EXTRA_TEXTDISPLAY_DATA = 0x99
 };
 
 
@@ -108,7 +108,7 @@ void ExtraDataList::SetDisplayNameFromInstanceData(
     const BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount>& spdata)
 {
     ExtraTextDisplayData* pExtra =
-        static_cast<ExtraTextDisplayData*>(ExtraDataList_GetExtraData(this, kExtraData_TextDisplayData));
+        static_cast<ExtraTextDisplayData*>(ExtraDataList_GetExtraData(this, EXTRA_TEXTDISPLAY_DATA));
     if (pExtra && pExtra->HasCustomName()) {
         return;
     }
@@ -121,6 +121,6 @@ void ExtraDataList::SetDisplayNameFromInstanceData(
         }
         ExtraTextDisplayData_SetCustomName_char(pExtra, strgeneratedName.c_str());
     } else {
-        RemoveExtra(kExtraData_TextDisplayData);
+        RemoveExtra(EXTRA_TEXTDISPLAY_DATA);
     }
 }

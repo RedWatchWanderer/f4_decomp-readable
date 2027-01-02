@@ -95,7 +95,7 @@ template <class T> class BSTSingletonSDM {
 public:
   ~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_UI3DSceneManager = 0; }
 };
-enum INTERFACE_LIGHT_SCHEME { ILS_NONE, kSchemeCount = 8 };
+enum INTERFACE_LIGHT_SCHEME { ILS_NONE, ILS_COUNT = 8 };
 class UI3DSceneManager : public BSTSingletonSDM<UI3DSceneManager> {
 public:
   unsigned char singletonStorage;
@@ -115,7 +115,7 @@ public:
 UI3DSceneManager::~UI3DSceneManager() throw() {
   if (eLightScheme != ILS_NONE && LightingSchemes[eLightScheme])
     LightingSchemes[eLightScheme]->ClearLights();
-  for (unsigned scheme = 0; scheme < kSchemeCount; ++scheme) {
+  for (unsigned scheme = 0; scheme < ILS_COUNT; ++scheme) {
     if (LightingSchemes[scheme])
       LightingSchemes[scheme]->DeleteChildren();
     delete LightingSchemes[scheme];

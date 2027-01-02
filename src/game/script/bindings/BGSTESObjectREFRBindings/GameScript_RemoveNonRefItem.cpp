@@ -13,7 +13,7 @@
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 namespace BSScript
 {
 class IVirtualMachine;
@@ -449,7 +449,7 @@ public:
     {
         for (BSTArray<TESForm*, BSTArrayHeapAllocator>::iterator it = arrayOfForms.begin(), itEnd = arrayOfForms.end(); it != itEnd; ++it)
         {
-            if (arFunc(*it) == BSContainer::kStop)
+            if (arFunc(*it) == BSContainer::Stop)
                 break;
         }
     }
@@ -792,7 +792,7 @@ void RemoveNonRefItem(TESObjectREFR* apContainer, TESForm* apItem,
                     bFound = true;
                 }
             }
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         });
         if (!bFound)
             LogFormError(apItem, "does not contain valid inventory objects or keywords", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);

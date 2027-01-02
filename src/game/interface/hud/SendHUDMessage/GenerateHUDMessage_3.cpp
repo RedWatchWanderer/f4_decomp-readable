@@ -38,7 +38,7 @@ const BSFixedString& QHUDMenu();
 // src: PC_PDB_2019 (enum UI_MESSAGE_TYPE); value 0 named by reason
 enum UI_MESSAGE_TYPE
 {
-    UI_MESSAGE_UPDATE = 0
+    UIMT_UPDATE = 0
 };
 
 // src: PC_PDB_2019 (class HUDData, 0x50 bytes, base HUDDataBase); only what is used here is declared
@@ -85,7 +85,7 @@ void GenerateHUDMessage(const BSFixedString& arType, bool abFlag, const char* ap
         pData->String << apString;
         pData->fValue = afValue;
         UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;   // Q14: the queue is read before the menu name is fetched
-        pQueue->AddMessage(InterfaceStrings::QHUDMenu(), UI_MESSAGE_UPDATE, phudData);
+        pQueue->AddMessage(InterfaceStrings::QHUDMenu(), UIMT_UPDATE, phudData);
     }
 }
 }

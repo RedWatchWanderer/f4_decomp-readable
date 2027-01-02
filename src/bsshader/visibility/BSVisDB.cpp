@@ -617,8 +617,8 @@ namespace BSResource
     public:
         enum RequestAction
         {
-            kActionNone = 0,
-            kActionLoad = 1
+            RA_NONE = 0,
+            RA_LOAD = 1
         };
 
         ErrorCode RequestEntryAction(EntryBase* apEntry, RequestAction& arResult, unsigned int aPriority) const;
@@ -642,10 +642,10 @@ namespace BSResource
                                HandleType& arResult,
                                unsigned int aPriority)
         {
-            RequestAction eAction = kActionNone;
+            RequestAction eAction = RA_NONE;
             ErrorCode eError = RequestEntryAction(apEntry, eAction, aPriority);
             arResult = apEntry;
-            if (eAction == kActionLoad)
+            if (eAction == RA_LOAD)
                 eError = QueueToStreamer(apNameText, apEntry, aPriority, arArgs);
             return eError;
         }

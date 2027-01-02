@@ -37,7 +37,7 @@ public:BSTHashMap(void* sentinel):Base(sentinel){}
 };
 extern unsigned int BSTScatterTableKernel_deadbeef_BSInputDevice,BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint;
 extern float fThumbstickRepeatLong_uValue_str,fThumbstickRepeatShort_uValue_str;
-enum INPUT_DEVICE {UnknownDevice=-1,GamepadDevice=2};
+enum INPUT_DEVICE {ID_NONE=-1,ID_GAMEPAD=2};
 class BSInputDevice {
 public:
     class InputButton;
@@ -45,14 +45,14 @@ public:
     INPUT_DEVICE eDeviceType;int _DeviceID;
     BSTHashMap<unsigned int,InputButton*,BSTDefaultScatterTable> DeviceButtons;
     BSTHashMap<BSFixedStringCS,unsigned int,BSTDefaultScatterTable> ButtonNameIDMap;
-    BSInputDevice():eDeviceType(UnknownDevice),_DeviceID(0),DeviceButtons(&BSTScatterTableKernel_deadbeef_BSInputDevice),ButtonNameIDMap(&BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint){}
+    BSInputDevice():eDeviceType(ID_NONE),_DeviceID(0),DeviceButtons(&BSTScatterTableKernel_deadbeef_BSInputDevice),ButtonNameIDMap(&BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint){}
 };
-enum DIRECTION_VAL {NoDirection=0};
+enum DIRECTION_VAL {DV_NONE=0};
 class ThumbstickDirectionHandler {
 public:
     float fRepeatTimer,fLongRepeatRate,fShortRepeatRate;
     DIRECTION_VAL eLastPressedDir;unsigned int uiNumRepeats;float fHeldTime;bool bRepeat,bDebounce;
-    ThumbstickDirectionHandler():fRepeatTimer(fThumbstickRepeatLong_uValue_str),fLongRepeatRate(fThumbstickRepeatLong_uValue_str),fShortRepeatRate(fThumbstickRepeatShort_uValue_str),eLastPressedDir(NoDirection),uiNumRepeats(0),fHeldTime(0),bRepeat(true),bDebounce(false){}
+    ThumbstickDirectionHandler():fRepeatTimer(fThumbstickRepeatLong_uValue_str),fLongRepeatRate(fThumbstickRepeatLong_uValue_str),fShortRepeatRate(fThumbstickRepeatShort_uValue_str),eLastPressedDir(DV_NONE),uiNumRepeats(0),fHeldTime(0),bRepeat(true),bDebounce(false){}
 };
 class NiMemStream:public NiBinaryStream {
 public:char* m_pBuffer;unsigned __int64 m_uiPos,m_uiEnd,m_uiAllocSize;bool m_bUserMemory,m_bFreeze;
@@ -68,7 +68,7 @@ public:
 };
 // src: PC_PDB_2019 0x141b2e200
 BSGamepadDevice::BSGamepadDevice():iForceGamepadID(-1),bConnected(false),bListeningForInput(false) {
-    eDeviceType=GamepadDevice;_DeviceID=-1;
+    eDeviceType=ID_GAMEPAD;_DeviceID=-1;
     NiMemStream stream(GamepadString,0x127);
     BSInputDevice_LoadButtonInfoFromStream(this,&stream);
 }

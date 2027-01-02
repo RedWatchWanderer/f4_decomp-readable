@@ -986,7 +986,7 @@ bool TESRace::ImportBodyMorphBoneModifiers(SEX aeSex, bool aClearIfNotFound) {
 
 // @f4 0x1406054f0  shared/tesforms/character/TESRace.cpp:3920
 namespace ns_TESRace_ImportBodyMorphBoneBaseScales {
-enum SEX { SEX_MALE, SEX_FEMALE, SexCount };
+enum SEX { SEX_MALE, SEX_FEMALE, SEX_COUNT };
 
 namespace Json {
 enum ValueType { nullValue };
@@ -1246,7 +1246,7 @@ public:
     bool ImportBodyMorphBoneBaseScales(SEX aeSex, bool aClearIfNotFound);
 
     unsigned char OtherFormData[0x6a0];
-    BodyMorphData* pBodyMorphData[SexCount];
+    BodyMorphData* pBodyMorphData[SEX_COUNT];
 };
 
 extern "C" void TESRace_lambda_310336ca_operator_call(TESRace::ClearMapFunctor* apFunctor);

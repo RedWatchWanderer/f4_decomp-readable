@@ -1448,10 +1448,10 @@ struct OldScreenEffectControlStorage
 
 namespace Interface3D
 {
-    enum BackgroundMode { BM_NONE = 0 };
+    enum BackgroundMode { BG_LIVE = 0 };
     enum PostEffect { PE_NONE = 0 };
     enum HighlightEffect { HE_NONE = 0 };
-    enum OffscreenMenuSize { OMS_FULLSCREEN = 0 };
+    enum OffscreenMenuSize { OM_PIPBOY = 0 };
     enum ScreenMode { SM_NONE = 0 };
     enum OffscreenMenuBlendMode { OMBM_NONE = 0 };
 
@@ -2282,13 +2282,13 @@ namespace Interface3D
     // Only the values this function tests are known; the names are guesses.
     enum BackgroundMode
     {
-        BGMODE_SOLID_COLOR = 2
+        BG_SOLID_COLOR = 2
     };
 
     enum PostEffect
     {
-        POSTFX_FORWARD_A = 2,
-        POSTFX_FORWARD_B = 3
+        PE_HUD_GLASS = 2,
+        PE_HUD_GLASS_WITH_MOD = 3
     };
 
     enum HighlightEffect {};
@@ -2510,8 +2510,8 @@ void Interface3D::Renderer::RenderMain(unsigned int auiDestTarget)
         BSGraphics_gRenderTargetManager.SetCurrentViewportDefault();
         switch (postfx)
         {
-        case POSTFX_FORWARD_A:
-        case POSTFX_FORWARD_B:
+        case PE_HUD_GLASS:
+        case PE_HUD_GLASS_WITH_MOD:
             BSGraphics_gRenderTargetManager.SetCurrentDepthStencilTarget(0, BSGraphics::SRTM_DEFAULT, 0, false);
             break;
         default:
@@ -2520,7 +2520,7 @@ void Interface3D::Renderer::RenderMain(unsigned int auiDestTarget)
                 BSGraphics_gRenderer.ClearDepthStencil(BSGraphics::CLEAR_DEPTH_STENCIL_TARGET_ALL);
             break;
         }
-        if (bgmode == BGMODE_SOLID_COLOR)
+        if (bgmode == BG_SOLID_COLOR)
             BSGraphics_gRenderer.ClearColor();
         BSGraphics_gRenderer.Flush();
 
@@ -2529,8 +2529,8 @@ void Interface3D::Renderer::RenderMain(unsigned int auiDestTarget)
 
         switch (postfx)
         {
-        case POSTFX_FORWARD_A:
-        case POSTFX_FORWARD_B:
+        case PE_HUD_GLASS:
+        case PE_HUD_GLASS_WITH_MOD:
             if (!bDefRenderMainScreen)
             {
                 if (AlwaysRenderWhenEnabled
@@ -3841,7 +3841,7 @@ namespace ns_ArrayPartitionRecursive_Interface3D {
 // src: PC_PDB_2019 0x140aeab40
 
 enum UI_DEPTH_PRIORITY {
-	UI_DEPTH_PRIORITY_DEFAULT = 0
+	UIDP_UNDEFINED = 0
 };
 
 namespace Interface3D {

@@ -3050,7 +3050,7 @@ void VATSMenuPrivate_VatsMenuObj_InitializeVATSPredictionCommand(void* apArg1, V
 
 // @f4 0x140bde4a0  game/interface/menus/VATSMenu.cpp:3459
 namespace ns_VATSMenuPrivate_VatsMenuObj_InitializeVATSPlaybackCommand {
-namespace BGSBodyPartDefs { enum LIMB_ENUM { Torso, LimbCount = 26 }; }
+namespace BGSBodyPartDefs { enum LIMB_ENUM { LIMB_TORSO, LIMB_COUNT = 26 }; }
 class ActorValueInfo {
 public:
     char valueData[0x170];
@@ -3155,17 +3155,17 @@ void VatsMenuObj::InitializeVATSPlaybackCommand(VATSCommand &arCommand, const Ac
     if (ActionPoints_IsMeleeAttackAction(arAction.eAction)) {
         Actor *target = arAction.spTarget->AsActor();
         BGSBodyPartData *pbodyPartData = target ? target->GetBodyPartData() : 0;
-        LIMB_ENUM limb = Torso;
+        LIMB_ENUM limb = LIMB_TORSO;
         if (pbodyPartData) {
-            WeightedChooser<LIMB_ENUM,LimbCount> limbChooser;
-            for (unsigned i = 0; i < LimbCount; ++i) {
+            WeightedChooser<LIMB_ENUM,LIMB_COUNT> limbChooser;
+            for (unsigned i = 0; i < LIMB_COUNT; ++i) {
                 if (BodyPartTargetableA[i]) {
                     BGSBodyPart *ppart = pbodyPartData->GetBodyPart(static_cast<LIMB_ENUM>(i));
                     if (ppart && ppart->pActorValue && ppart->pActorValue->eAVType == 5)
                         limbChooser.Add(static_cast<LIMB_ENUM>(i), ppart->Data_cToHitChance);
                 }
             }
-            limb = limbChooser.Choose(Torso);
+            limb = limbChooser.Choose(LIMB_TORSO);
         }
         arCommand.bAllowWarp = true;
         arCommand.eLimb = limb;

@@ -313,7 +313,7 @@ public:
 };
 } }
 
-enum QUEST_TYPE { QT0 };
+enum QUEST_TYPE { QTYPE_NONE };
 class QuestMenuUtils {
 public:
     static void ToggleQuestActiveStatus(unsigned int uiFormID, unsigned int uiInstance, QUEST_TYPE eType) throw();

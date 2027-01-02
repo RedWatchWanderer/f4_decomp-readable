@@ -35,7 +35,7 @@ public:
   template <class T>
   void Set(const CombatBlackboardKey<T> &, const T &);
 };
-enum COMBAT_STANCE { kCoverStance = 3 };
+enum COMBAT_STANCE { COMBAT_STANCE_COVER = 3 };
 class CombatController {
 public:
   void ForceStance(COMBAT_STANCE);
@@ -122,7 +122,7 @@ bool EnterCoverLocation(Actor *apActor, CombatCoverLocation *apCoverLocation) {
     apCoverLocation->IncRefCount();
     board->Set(CombatCurrentCoverLocationKey, location);
     apCoverLocation->DecRefCount();
-    pcombatController->ForceStance(kCoverStance);
+    pcombatController->ForceStance(COMBAT_STANCE_COVER);
   }
   return bresult;
 }

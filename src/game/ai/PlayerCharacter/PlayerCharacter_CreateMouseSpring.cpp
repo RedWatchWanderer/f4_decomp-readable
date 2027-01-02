@@ -714,7 +714,7 @@ void hknpBSWorld_unmarkForRead(hknpBSWorld* apWorld);
 
 enum PLAYER_ACTION
 {
-    PLAYER_ACTION_GRAB = 4
+    PLAYER_ACTION_Z_KEY_OBJECT = 4
 };
 
 class PlayerCharacter : public Actor
@@ -1411,7 +1411,7 @@ bool PlayerCharacter::CreateMouseSpring(TESObjectREFR* apObject, GrabbingType ae
             }
 
             if (eGrabType == GRAB_NORMAL)
-                AddPlayerAction(PLAYER_ACTION_GRAB, apObject);
+                AddPlayerAction(PLAYER_ACTION_Z_KEY_OBJECT, apObject);
             if (!bhkNPCollisionObject_GetWorld(pcollisionObject) || (pcollisionObject->GetBody()->m_flags & 5))
             {
                 DestroyMouseSprings();

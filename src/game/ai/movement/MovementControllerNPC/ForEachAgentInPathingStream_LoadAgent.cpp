@@ -16,8 +16,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -179,7 +179,7 @@ struct LoadAgent
 {
     BSContainer::ForEachResult operator()(BSPathingStreamRead& arStream)
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         BSFixedString agentType;
         unsigned char ucagentType;
         arStream.ReadUInt8(&ucagentType);
@@ -203,7 +203,7 @@ struct LoadAgent
         if (spagent)
             spagent->LoadGame(arStream);
         else
-            eResult = BSContainer::kStop;
+            eResult = BSContainer::Stop;
         return eResult;
     }
 
@@ -219,10 +219,10 @@ void ForEachAgentInPathingStream(F& arFunctor, BSPathingStreamRead& arStream)
 {
     unsigned int isavedAgentCount = 0;
     arStream.DoRead(&isavedAgentCount);
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     for (unsigned int i = 0; i < isavedAgentCount; ++i)
     {
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
         eResult = arFunctor(arStream);
     }

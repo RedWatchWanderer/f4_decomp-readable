@@ -43,8 +43,8 @@ namespace BSContainer
 {
   enum ForEachResult
   {
-    STOP = 0,
-    CONTINUE = 1
+    Stop = 0,
+    Continue = 1
   };
 }
 class MagicItem;
@@ -861,13 +861,13 @@ public:
   template <class TFunctor>
   BSContainer::ForEachResult ForEach(TFunctor& arFunctor)
   {
-    BSContainer::ForEachResult result = BSContainer::CONTINUE;
+    BSContainer::ForEachResult result = BSContainer::Continue;
     BSTArrayIterator<T> it = begin();
     BSTArrayIterator<T> itEnd = end();
     for (; it != itEnd; ++it)
     {
       result = arFunctor(*it);
-      if (result != BSContainer::CONTINUE)
+      if (result != BSContainer::Continue)
         break;
     }
     return result;
@@ -1572,7 +1572,7 @@ BSContainer::ForEachResult MagicCaster::FindTargetsInAreaFunctor::operator()(TES
         rCaster->ExplodeActor(spactor, spactor->kLocation, pEffectItem);
     }
   }
-  return BSContainer::CONTINUE;
+  return BSContainer::Continue;
 }
 
 // Q14: a matrix entry read and written as one SIMD value

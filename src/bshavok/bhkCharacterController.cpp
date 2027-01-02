@@ -1023,7 +1023,7 @@ struct bhkCharacterStateChangeEvent;
 class hknpCharacterStateManager;
 class hknpCharacterState {
 public:
-  enum hknpCharacterStateType { kStateOnGround };
+  enum hknpCharacterStateType { HK_CHARACTER_ON_GROUND };
 };
 class hknpCharacterContext {
 public:
@@ -2593,7 +2593,7 @@ struct MoveData {
 enum MOVE_RESULTS { MOVE_OK };
 class hknpCharacterState {
 public:
-    enum hknpCharacterStateType { InAir = 2 };
+    enum hknpCharacterStateType { HK_CHARACTER_IN_AIR = 2 };
 };
 class hknpCharacterContext {
 public:
@@ -2688,7 +2688,7 @@ public:
 MOVE_RESULTS bhkCharacterController::MoveImmobile(MoveData& arData, bool abAllowFalling)
 {
     MOVE_RESULTS result = MOVE_OK;
-    if (abAllowFalling && Context.getState() == hknpCharacterState::InAir) {
+    if (abAllowFalling && Context.getState() == hknpCharacterState::HK_CHARACTER_IN_AIR) {
         arData.Displacement.x = NiPoint3_ZERO;
         arData.Displacement.y = NiPoint3_ZERO_y;
         arData.Displacement.z = NiPoint3_ZERO_z;
@@ -8075,9 +8075,9 @@ class hknpCharacterState
 public:
     enum hknpCharacterStateType
     {
-        STATE_DEFAULT = 0,
-        STATE_QUERY = 4,
-        STATE_LAST = 6
+        HK_CHARACTER_ON_GROUND = 0,
+        HK_CHARACTER_FLYING = 4,
+        HK_CHARACTER_USER_STATE_1 = 6
     };
 };
 
@@ -8100,7 +8100,7 @@ private:
 bool bhkCharacterController::QUseZ() const
 {
     const hknpCharacterState::hknpCharacterStateType estate = Context.getState();
-    return estate >= hknpCharacterState::STATE_QUERY && estate <= hknpCharacterState::STATE_LAST;
+    return estate >= hknpCharacterState::HK_CHARACTER_FLYING && estate <= hknpCharacterState::HK_CHARACTER_USER_STATE_1;
 }
 }   // namespace ns_bhkCharacterController_QUseZ
 

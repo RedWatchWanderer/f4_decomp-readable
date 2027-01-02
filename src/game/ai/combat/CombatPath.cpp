@@ -1489,7 +1489,7 @@ public:
         BUILDING = 1,    // src: PDB 1.10.155
         FOLLOWING = 2,
         QUEUED = 7,
-        DONE = 8,        // src: reasoned (the finished state's enumerator is unnamed in the PDB facts)
+        BUILT = 8,        // src: reasoned (the finished state's enumerator is unnamed in the PDB facts)
         REQUEUING = 9
     };
 

@@ -154,7 +154,7 @@ namespace BSResource
 {
     enum ErrorCode
     {
-        kNone = 0
+        EC_NONE = 0
     };
 
     struct EntryBase

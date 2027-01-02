@@ -840,7 +840,7 @@ void Update();
 
 namespace UserEvents {
 enum INPUT_CONTEXT_ID {
-    ICID_31 = 31
+    ICI_ROBOT_MOD_ADDENDUM = 31
 };
 }
 
@@ -1186,7 +1186,7 @@ protected:
 RobotModMenu::RobotModMenu(const UIMessage& arMessage)
     : ExamineMenu(arMessage), bHeadTracking(false), bBotInitialized(false), bBaseBotBuilt(false)
 {
-    BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::ICID_31);
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::ICI_ROBOT_MOD_ADDENDUM);
     WorkbenchMenuInfo* pparams = arMessage.QData()->pInfo;
     RefHandleManager::GetSmartPointer(pparams->hWorkbenchFurniture, spWorkbenchRef);
     BuildABot::SetBuildRobot(pparams->spActor->GetHandle());

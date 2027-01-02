@@ -90,7 +90,7 @@ class BGSNote : public TESBoundObject {
 
 // Why an item leaves an inventory.  src: PC_PDB_2019 (enum name); value src: modding community (CommonLibF4)
 enum ITEM_REMOVE_REASON {
-    kStoreContainer = 4,
+    IRR_STORE_IN_CONTAINER = 4,
 };
 
 // A placed object.  src: PC_PDB_2019 (class name and virtual order); slots 1-108 are not used here
@@ -251,7 +251,7 @@ public:
 
 // What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); value src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
-    kUserEvent = 6,
+    UIMT_USER_EVENT = 6,
 };
 // The data of a UI message.  src: PC_PDB_2019 (class name)
 class BSUIMessageData {
@@ -294,11 +294,11 @@ void TerminalMenu::RemoveHolotape()
     if (holotape) {
         pPlayer->StopHolotape(holotape);
         UIUtils::PlayMenuSound("UITerminalHolotapeOut");
-        TESObjectREFR::RemoveItemData data(holotape, 1, kStoreContainer, pPlayer);
+        TESObjectREFR::RemoveItemData data(holotape, 1, IRR_STORE_IN_CONTAINER, pPlayer);
         data.stackData.push_back(0);
         TerminalMenuUtils_spTerminalRef->RemoveItem(data);
         SetStoredPointerKindEight(&TerminalMenuUtils_holotapeMenuItemHandler, 0);
         BSUIMessageData::SendUIStringMessage(
-            BSFixedString("TerminalMenuButtons"), kUserEvent, BSFixedString("SetHolotapeButtonText"));
+            BSFixedString("TerminalMenuButtons"), UIMT_USER_EVENT, BSFixedString("SetHolotapeButtonText"));
     }
 }

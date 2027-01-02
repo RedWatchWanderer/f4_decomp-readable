@@ -26,7 +26,7 @@ template <class T> struct ScrapBuffer {
 class NiTexture : public NiRefObject {};
 
 namespace BSResource {
-enum ErrorCode { E_NONE = 0 };
+enum ErrorCode { EC_NONE = 0 };
 
 template <class T> class EntryDB {};
 

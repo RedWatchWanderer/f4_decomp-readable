@@ -235,7 +235,7 @@ namespace BSResource
 
     enum ErrorCode
     {
-        kErrorNone = 0
+        EC_NONE = 0
     };
 
     struct EntryBase;
@@ -1282,7 +1282,7 @@ bool BShkbAnimationGraph::InitImpl(const char* apHavokProjectDataFilename)
                             filePath.pBuffer ? filePath.pBuffer : "",
                             handle,
                             false,
-                            args) == BSResource::kErrorNone;
+                            args) == BSResource::EC_NONE;
                 }
                 if (bDemandLoaded)
                     initData.pHandleA->pushBack(handle);
@@ -1296,7 +1296,7 @@ bool BShkbAnimationGraph::InitImpl(const char* apHavokProjectDataFilename)
                             filePath.QString() ? filePath.QString() : "",
                             handle,
                             false,
-                            args) == BSResource::kErrorNone;
+                            args) == BSResource::EC_NONE;
                 }
                 if (bDemandLoaded)
                     initData.pHandleA->pushBack(handle);

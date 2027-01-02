@@ -314,7 +314,7 @@ class BSPathingAvoidNode
 public:
     enum AVOID_NODE_TYPE
     {
-        kDefault = 0
+        AVOID_NODE_SPHERE = 0
     };
 
     BSPathingAvoidNode(const NiPoint3& arPoint, float afRadius, float afCost,
@@ -336,7 +336,7 @@ class CombatPath : public CombatObject
 public:
     enum SPEED
     {
-        kSpeedCharge = 5
+        SPEED_RUN = 5
     };
 
     virtual void Start();
@@ -876,7 +876,7 @@ void CombatBehaviorSideswipe::Enter()
     spPath = CombatPathUtilities::CreateGenericPath(spattacker.pObject, goalPolicy, searchPolicy,
                                                    destination, CombatFlagsT<__int64>(0xd0005));
 
-    spPath->GetRequest()->fSpeedMult = CombatPath::GetNormalizedSpeed(CombatPath::kSpeedCharge);
+    spPath->GetRequest()->fSpeedMult = CombatPath::GetNormalizedSpeed(CombatPath::SPEED_RUN);
     BSPathingRequest* const pRequest = spPath->GetRequest();
     Actor* const pAvoidActor = sptarget.pObject;
     const float fAvoidNodeCost = -FLT_MAX;

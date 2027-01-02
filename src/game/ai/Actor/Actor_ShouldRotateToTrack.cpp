@@ -175,7 +175,7 @@ public:
 };
 class NiAVObject : public NiObjectNET {};
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM { Head = 1 };
+enum LIMB_ENUM { LIMB_HEAD_1 = 1 };
 }
 namespace ActorUtils {
 NiAVObject *GetBodyPart3D(const Actor &, const BGSBodyPartDefs::LIMB_ENUM &,
@@ -215,7 +215,7 @@ bool Actor::ShouldRotateToTrack() throw() {
   if (pCurrentProcess->GetCurrentHeadTrackType()) {
     TESObjectREFR *target = spref.m_pObject;
     NiAVObject *phead =
-        ActorUtils::GetBodyPart3D(*this, BGSBodyPartDefs::Head, false, false);
+        ActorUtils::GetBodyPart3D(*this, BGSBodyPartDefs::LIMB_HEAD_1, false, false);
     if (phead) {
       NiTimeController *pcontroller = phead->GetController(&NiFloatExtraDataController_ms_RTTI);
       if (pcontroller) {

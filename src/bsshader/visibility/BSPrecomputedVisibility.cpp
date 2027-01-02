@@ -1883,8 +1883,8 @@ struct ScatterTable {
 
 // src: modding community (container traversal result)
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // src: reasoned name (receives the value in each occupied entry)
@@ -1904,8 +1904,8 @@ ForEachResult ForEachOccupiedEntry(const ScatterTable& table, EntryVisitor& arFu
     }
 
     ScatterTableEntry* end = table.End();
-    ForEachResult result = kContinue;
-    for (; entry != end && result == kContinue;) {
+    ForEachResult result = Continue;
+    for (; entry != end && result == Continue;) {
         result = BSPrecomputedVisibility_lambda_e62ec2e0_operator_call(arFunctor, entry->value);
         do {
             ++entry;

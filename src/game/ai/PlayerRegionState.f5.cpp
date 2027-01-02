@@ -94,7 +94,7 @@ class TESRegionDataSound : public TESRegionData {
     BGSMusicType *pMusicType;
     RegionArray<TESRegionSound *> SoundsA;
 };
-enum REGION_DATA_ID { kWeather = 3, kSound = 7 };
+enum REGION_DATA_ID { REGION_DATA_WEATHER_ID = 3, REGION_DATA_SOUND_ID = 7 };
 class TESRegionDataList {
   public:
     TESRegionData *Find(REGION_DATA_ID);
@@ -164,7 +164,7 @@ void PlayerRegionState::DetermineRegionStateFromLocation(TESObjectCELL &arCell, 
             arTargetData.LODMult = arTargetData.LODMult < lod ? arTargetData.LODMult : lod;
             if (!pRPL->IsInsideRegion(&testPoint))
                 continue;
-            TESRegionDataSound *sound = static_cast<TESRegionDataSound *>(pcurrentRegion->pDataList->Find(kSound));
+            TESRegionDataSound *sound = static_cast<TESRegionDataSound *>(pcurrentRegion->pDataList->Find(REGION_DATA_SOUND_ID));
             if (sound) {
                 if (sound->bOverride &&
                     (!psoundOverrideRegion ||
@@ -190,10 +190,10 @@ void PlayerRegionState::DetermineRegionStateFromLocation(TESObjectCELL &arCell, 
                     pRPL->IsInsideRegion(&se) && pRPL->IsInsideRegion(&ne))
                     arTargetData.bPlayerCellFullyBorderContained = true;
             }
-            TESRegionData *weather = pcurrentRegion->pDataList->Find(kWeather);
+            TESRegionData *weather = pcurrentRegion->pDataList->Find(REGION_DATA_WEATHER_ID);
             TESRegion *old = arTargetData.pLastKnownWeatherRegion;
             if (old) {
-                TESRegionData *oldWeather = old->pDataList->Find(kWeather);
+                TESRegionData *oldWeather = old->pDataList->Find(REGION_DATA_WEATHER_ID);
                 if (weather && (!oldWeather || (weather->bOverride && !oldWeather->bOverride) ||
                                 (weather->bOverride == oldWeather->bOverride &&
                                  weather->cPriority > oldWeather->cPriority)))

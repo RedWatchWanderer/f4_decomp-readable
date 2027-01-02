@@ -1240,15 +1240,15 @@ namespace ns_ExtraLock_CompareImpl {
 // The lock levels a reference can be locked at, in the order the game's numeric lock values map onto them.
 enum LOCK_LEVEL
 {
-	kLockLevel_Unlocked = 0,
-	kLockLevel_VeryEasy = 1,
-	kLockLevel_Easy = 2,
-	kLockLevel_Average = 3,
-	kLockLevel_Hard = 4,
-	kLockLevel_VeryHard = 5,
-	kLockLevel_Inaccessible = 6,
-	kLockLevel_RequiresKey = 7,
-	kLockLevel_Barred = 8
+	LL_EASY = 0,
+	LL_AVERAGE = 1,
+	LL_HARD = 2,
+	LL_VERYHARD = 3,
+	LL_REQUIRES_KEY = 4,
+	LL_INACCESSIBLE = 5,
+	LL_TERMINAL = 6,
+	LL_BARRED = 7,
+	LL_CHAINED = 8
 };
 
 class TESKey;

@@ -31,13 +31,13 @@
 #include "types/TESObjectANIO.h"
 
 class AnimationObject;
-enum BIPED_OBJECT { BIPED_NONE = -1 };
+enum BIPED_OBJECT { BO_NONE = -1 };
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_MID = 3 };
 enum MEM_CONTEXT { MC_GAME_ACTOR = 0x65 };
 
 namespace UserEvents {
-    enum SENDER_ID { SENDER_ID_GAMEPLAY = 1 };
-    enum USER_EVENT_FLAG { USER_EVENT_FLAG_POVSWITCH = 1u << 5 };
+    enum SENDER_ID { SENDER_GAMEPLAY = 1 };
+    enum USER_EVENT_FLAG { UEF_POV_SWITCH = 1u << 5 };
 }
 
 
@@ -468,16 +468,16 @@ bool AnimationObjects::Loaded(QueuedAnimationObject* apQueuedAnimObj, bool abFin
                 const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& rPlayerBiped = pPlayer->GetBipedSmartPtr(true);
                 const bool bFirstPerson = (spbipedAnim.pPtr == rPlayerBiped.pPtr);
                 AnimationObject* pObject = Entry(uiIndex);
-                AssignSceneObject(pObject->spLoaded3D, spbipedAnim.pPtr->ApplySkinnedObjects(pcloneNode, BIPED_NONE, bFirstPerson));
+                AssignSceneObject(pObject->spLoaded3D, spbipedAnim.pPtr->ApplySkinnedObjects(pcloneNode, BO_NONE, bFirstPerson));
                 if (!Entry(uiIndex)->spLoaded3D) {
                     AssignSceneObject(Entry(uiIndex)->spLoaded3D, pcloneNode);
-                    BipedAnim::AttachToParent(spbipedAnim.pPtr->pRoot, pcloneNode, 0, spbipedAnim, BIPED_NONE);
+                    BipedAnim::AttachToParent(spbipedAnim.pPtr->pRoot, pcloneNode, 0, spbipedAnim, BO_NONE);
                 }
             } else {
                 {
                     AnimationObject* pObject = Entry(uiIndex);
                     TESObjectANIO* pForm = pObject->pTESAnimObject;
-                    AssignSceneObject(pObject->spLoaded3D, BipedAnim::LoadAndAttachAddOn(pForm ? pForm : 0, BIPED_NONE, spref, spbipedAnim, 0));
+                    AssignSceneObject(pObject->spLoaded3D, BipedAnim::LoadAndAttachAddOn(pForm ? pForm : 0, BO_NONE, spref, spbipedAnim, 0));
                 }
                 if (pClone)
                     delete pClone;
@@ -506,7 +506,7 @@ bool AnimationObjects::Loaded(QueuedAnimationObject* apQueuedAnimObj, bool abFin
                         BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(pInputEnableLayer, "Animation objects");
                 }
                 if (pInputEnableLayer) {
-                    BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEventFlag(pInputEnableLayer->uiLayerID, UserEvents::USER_EVENT_FLAG_POVSWITCH, false, UserEvents::SENDER_ID_GAMEPLAY);
+                    BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEventFlag(pInputEnableLayer->uiLayerID, UserEvents::UEF_POV_SWITCH, false, UserEvents::SENDER_GAMEPLAY);
                     if (pInputEnableLayer)
                         iInputLayerID = pInputEnableLayer->uiLayerID;
                 }

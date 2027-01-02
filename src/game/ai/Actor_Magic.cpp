@@ -5732,8 +5732,8 @@ class Actor;
 
 namespace MagicSystem { enum CastingSource { LEFT_HAND = 0, RIGHT_HAND = 1 }; }
 
-enum SOUL_LEVEL { kSoulNone = 0, kSoulPetty = 1, kSoulLesser = 2,
-                  kSoulCommon = 3, kSoulGreater = 4, kSoulGrand = 5 };
+enum SOUL_LEVEL { SOUL_NONE = 0, SOUL_PETTY = 1, SOUL_LESSER = 2,
+                  SOUL_COMMON = 3, SOUL_GREATER = 4, SOUL_GRAND = 5 };
 
 class MagicFormulas {
 public:

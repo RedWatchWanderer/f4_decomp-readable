@@ -122,7 +122,7 @@ public:
 namespace BSContainer
 {
     // src: reasoned (the visitor's result is compared with 1 to go on)
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 // Smart pointer that holds one reference (NiRefObject style IncRefCount / DecRefCount)
@@ -237,7 +237,7 @@ public:
                 pLast = (Elem_t*)pList->DataA.data + pList->DataA.size;
             BSTArrayIterator<Elem_t> itEnd(pLast);
             for (; it != itEnd; ++it) {
-                if (arVisitor(*it) != BSContainer::kContinue)
+                if (arVisitor(*it) != BSContainer::Continue)
                     break;
             }
             --pList->ucIterating;
@@ -311,7 +311,7 @@ BSContainer::ForEachResult CheckSummonedActorEffect_operator_call(CheckSummonedA
             apVisitor->pFoundEffect = arEffect.pPtr;
         }
     }
-    return apVisitor->pFoundEffect ? BSContainer::kStop : BSContainer::kContinue;
+    return apVisitor->pFoundEffect ? BSContainer::Stop : BSContainer::Continue;
 }
 
 // src: PC_PDB_2019 0x140e15360

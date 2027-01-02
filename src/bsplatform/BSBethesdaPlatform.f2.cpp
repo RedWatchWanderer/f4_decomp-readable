@@ -61,7 +61,7 @@ class BSCoreServicesManager;
 
 class BSTerminatedCallback;
 
-enum EnvironmentType { ENV_UNKNOWN };
+enum EnvironmentType { Unknown };
 
 class BSBNetEnvironment
 {

@@ -13,7 +13,7 @@ namespace bnet
 {
     enum Platform
     {
-        PLATFORM_UNKNOWN
+        GOOGLEPLAY
     };
 
     const char* PlatformEnumToString(Platform platform);

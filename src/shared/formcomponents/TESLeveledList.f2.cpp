@@ -11,7 +11,7 @@
 
 enum LeveledListAllBelowForce
 {
-	kLeveledListAllBelowForce_None = 0
+	DEFAULT = 0
 };
 
 struct CALCED_OBJECT;
@@ -74,7 +74,7 @@ void TESLeveledList::CalculateCurrentFormListForRef(
 		return;
 
 	float flevmult = 1.0f;
-	LeveledListAllBelowForce eallbelowforce = kLeveledListAllBelowForce_None;
+	LeveledListAllBelowForce eallbelowforce = DEFAULT;
 	if (!abLegendary)
 		apRef->spExtraList->GetLevCreaMultiplier(flevmult, eallbelowforce);
 

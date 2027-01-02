@@ -42,9 +42,9 @@ class TESObjectREFR;
 class ActionInput {
 public:
     enum ACTIONPRIORITY {
-        kPriority_Queued = 0,
-        kPriority_Try = 1,
-        kPriority_Force = 2
+        AP_IMPERATIVE = 0,
+        AP_QUEUE = 1,
+        AP_TRY = 2
     };
 
     struct Data {
@@ -307,7 +307,7 @@ void Actor::SetLifeState(ACTOR_LIFE_STATE aeLifeState) {
         if (bWasBleedout != bshouldBleedout) {
             if (bWasBleedout && pCurrentProcess)
                 AIProcess_SetEssentialDownTimer(pCurrentProcess, 2.0f);
-            TESActionData actionData(ActionInput::kPriority_Queued, this, reinterpret_cast<BGSAction* const&>(BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pObjectArray[bshouldBleedout ? 68 : 69]), 0);
+            TESActionData actionData(ActionInput::AP_IMPERATIVE, this, reinterpret_cast<BGSAction* const&>(BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pObjectArray[bshouldBleedout ? 68 : 69]), 0);
             if (!actionData.DoIt() && this != TESObjectREFR_pPlayerRefr) {
                 if (pCurrentProcess)
                     AIProcess_SetDyingFromBleedout(pCurrentProcess, false);

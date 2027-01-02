@@ -102,9 +102,9 @@ public:
 
 enum SIT_SLEEP_STATE
 {
-    SIT_SLEEP_STATE_NORMAL = 0,
-    SIT_SLEEP_STATE_IS_SITTING = 3,
-    SIT_SLEEP_STATE_IS_SLEEPING = 7
+    SIT_SLEEP_NORMAL = 0,
+    SIT_SLEEP_IS_SITTING = 3,
+    SIT_SLEEP_IS_SLEEPING = 7
 };
 
 enum ACTOR_LIFE_STATE
@@ -1038,10 +1038,10 @@ namespace bhkCollisionQuery
 {
     enum ResultsState
     {
-        RESULTS_NONE = 0,
-        RESULTS_READY = 1,
-        RESULTS_PENDING = 2,
-        RESULTS_FAILED = 3
+        RS_INVALID = 0,
+        RS_READY = 1,
+        RS_PENDING = 2,
+        RS_EXPIRED = 3
     };
 
     bhkCollisionQueryResultHandle RequestQuery(const bhkCollisionQueryRequest& arRequest);
@@ -1050,10 +1050,10 @@ namespace bhkCollisionQuery
 
 enum ACTOR_LOS_LOCATION
 {
-    LOS_LOCATION_EYE = 0,
-    LOS_LOCATION_HEAD = 1,
-    LOS_LOCATION_TORSO = 2,
-    LOS_LOCATION_FEET = 3
+    ACTOR_LOS_LOCATION_NONE = 0,
+    ACTOR_LOS_LOCATION_EYE = 1,
+    ACTOR_LOS_LOCATION_HEAD = 2,
+    ACTOR_LOS_LOCATION_TORSO = 3
 };
 
 extern SettingT<INISettingCollection> fMagnetismMinActorWidth;
@@ -1204,12 +1204,12 @@ bool PlayerMagnetismUtil::ActorTargetFinder::operator()(const BSPointerHandle<Ac
                         {
                             bhkCollisionQueryResult result;
                             bhkCollisionQuery::ResultsState eresultState = bhkCollisionQuery::GetResults(PlayerMagnetismUtil_hLOSRaycast, result, 0);
-                            if (eresultState == bhkCollisionQuery::RESULTS_READY)
+                            if (eresultState == bhkCollisionQuery::RS_READY)
                             {
                                 bvalidLOS = !result.HasHit();
                                 PlayerMagnetismUtil_hLOSRaycast.Invalidate();
                             }
-                            else if (eresultState == bhkCollisionQuery::RESULTS_FAILED)
+                            else if (eresultState == bhkCollisionQuery::RS_EXPIRED)
                             {
                                 PlayerMagnetismUtil_hLOSRaycast.Invalidate();
                             }
@@ -1222,7 +1222,7 @@ bool PlayerMagnetismUtil::ActorTargetFinder::operator()(const BSPointerHandle<Ac
                             if (sptorso)
                                 SetPoint(raycastTo, sptorso->m_kWorld.m_Translate);
                             else
-                                SetPoint(raycastTo, spactor->CalculateLOSLocation(LOS_LOCATION_FEET));
+                                SetPoint(raycastTo, spactor->CalculateLOSLocation(ACTOR_LOS_LOCATION_TORSO));
 
                             hkVector4f raycastOriginHK;
                             NiPoint3ToHkVector(AimingPos, raycastOriginHK);

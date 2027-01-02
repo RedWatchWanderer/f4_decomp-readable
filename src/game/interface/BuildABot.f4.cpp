@@ -169,7 +169,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+enum ForEachResult { Stop, Continue };
 }
 
 class BGSListForm : public TESForm {
@@ -587,7 +587,7 @@ void BuildABot::SetEnable(bool abEnabled) {
       RaceVisitor kVisitor;
       for (HeapArray<TESForm *>::const_iterator it = pList->ArrayOfForms.begin(), kEnd = pList->ArrayOfForms.end();
            it != kEnd; ++it) {
-        if (BuildABot_lambda_c21c5f34_operator_call(&kVisitor, *it) == BSContainer::kStop)
+        if (BuildABot_lambda_c21c5f34_operator_call(&kVisitor, *it) == BSContainer::Stop)
           break;
       }
     }

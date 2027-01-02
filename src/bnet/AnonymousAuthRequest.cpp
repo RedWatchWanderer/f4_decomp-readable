@@ -18,7 +18,7 @@ namespace bnet
     // bnet::BNetError is 64 bits wide.
     enum BNetError : __int64
     {
-        BNET_ERROR_MISSING_CLIENT_ID = 0x1000000000002
+        InvalidArgument = 0x1000000000002
     };
 
     size_t bnet_impl_StringUtil_CodePointLength_char(const char* apString);     // string length
@@ -106,7 +106,7 @@ namespace bnet
     {
         if (!bnet_BaseHttpRequest_HasBNETKey(this) && !*apClientId)
         {
-            Fail(BNET_ERROR_MISSING_CLIENT_ID, "Missing OAuth client id");
+            Fail(InvalidArgument, "Missing OAuth client id");
             return;
         }
         bnet_BaseHttpRequest_AddPlatform(this);

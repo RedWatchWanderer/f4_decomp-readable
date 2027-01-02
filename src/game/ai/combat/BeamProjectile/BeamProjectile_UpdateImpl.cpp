@@ -115,7 +115,7 @@ struct bhkCollisionQueryResult {
     unsigned eQueryType;
 };
 namespace bhkCollisionQuery {
-enum ResultsState { kResultsReady = 1, kResultsLost = 3 };
+enum ResultsState { RS_READY = 1, RS_EXPIRED = 3 };
 ResultsState GetResults(const bhkCollisionQueryResultHandle& arRequestHandle, bhkCollisionQueryResult& arResults,
                         bhkCollisionQueryRequest* apOriginalRequest);
 }
@@ -342,7 +342,7 @@ struct UpdateGeometryBoundFunc {
 };
 }
 namespace BSVisit {
-enum BSVisitControl { kContinue, kStop };
+enum BSVisitControl { Continue, Stop };
 template <class Functor> BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, Functor& visitor);
 }
 extern void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const NiPoint3& arPoint);
@@ -456,7 +456,7 @@ void BeamProjectile::UpdateImpl(float)
         bhkCollisionQueryResult result;
         bhkCollisionQueryRequest originalReq;
         bhkCollisionQuery::ResultsState eState = bhkCollisionQuery::GetResults(hCastResult, result, &originalReq);
-        if (eState == bhkCollisionQuery::kResultsReady) {
+        if (eState == bhkCollisionQuery::RS_READY) {
             bhkWorld* pphysicsWorld = pParentCell ? pParentCell->GetHavokWorld() : 0;
             bool bhit = result.HasHit();
             bhkPickData pd(originalReq, pphysicsWorld);
@@ -470,7 +470,7 @@ void BeamProjectile::UpdateImpl(float)
                 RemoveImpacts();
             }
             hCastResult.ullData = ~0ull;
-        } else if (eState == bhkCollisionQuery::kResultsLost) {
+        } else if (eState == bhkCollisionQuery::RS_EXPIRED) {
             RunTargetPick();
         }
     } else if (p3d && GetFormFlag(3) && (!bTransformSet || pprojectileBase->GetFlag(12))) {

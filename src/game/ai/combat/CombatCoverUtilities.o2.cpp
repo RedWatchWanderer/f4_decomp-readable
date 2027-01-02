@@ -1356,7 +1356,7 @@ int CombatCoverData_QCoverType(CombatCoverData* value)
 
 // @f4 0x141020780  game/ai/combat/CombatCoverUtilities.h:512
 namespace ns_CombatCoverLocation_QCoverType {
-enum COVER_TYPE { COVER_NONE = 0, COVER_LEDGE = 1, COVER_B = 2, COVER_C = 3, COVER_D = 4 };
+enum COVER_TYPE { COVER_NONE = 0, COVER_LEDGE = 1, COVER_CROUCH = 2, COVER_VERY_LOW = 3, COVER_LOW = 4 };
 
 struct CombatFlagsT
 {
@@ -1389,8 +1389,8 @@ COVER_TYPE CombatCoverLocation::QCoverType() const
     if (Flags.IsSet(1))
         return COVER_LEDGE;
     if (QLeanCover())
-        return COVER_C;
-    return QBlindCover() ? COVER_B : COVER_D;
+        return COVER_VERY_LOW;
+    return QBlindCover() ? COVER_CROUCH : COVER_LOW;
 }
 }   // namespace ns_CombatCoverLocation_QCoverType
 

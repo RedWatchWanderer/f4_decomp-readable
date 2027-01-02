@@ -19,8 +19,8 @@ struct AllocationContextScope {
 };
 
 enum DEFAULT_OBJECT {
-    kRadioModeOff = 0x85,
-    kRadioModeOn = 0x86
+    DO_ACTION_PIPBOY_RADIO_ON = 0x85,
+    DO_ACTION_PIPBOY_RADIO_OFF = 0x86
 };
 
 namespace ActionInput {
@@ -88,9 +88,9 @@ void PipboyRadioMenu::ToggleRadioMode()
     scope.Enter(0x42);
 
     if (bRadioModeOn) {
-        BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kRadioModeOn, ActionInput::AP_TRY);
+        BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(DO_ACTION_PIPBOY_RADIO_OFF, ActionInput::AP_TRY);
     } else {
-        BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kRadioModeOff, ActionInput::AP_TRY);
+        BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(DO_ACTION_PIPBOY_RADIO_ON, ActionInput::AP_TRY);
         if (RadioManager::QCurrentPlayerFreq() == RadioManager::QInvalidStation()) {
             PipboyRadioController& controller = BSTSingletonSDMBase_pinstanceS_PipboyManager->RadioController;
             float offset = (BGSAudio_QPipboyRadioMaxFrequency() - BGSAudio_QPipboyRadioMinFrequency()) * 0.5f;

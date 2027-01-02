@@ -195,19 +195,19 @@ namespace BSScript
         public:
             enum Type
             {
-                kNone = 0,
-                kIdentifier = 1,
-                kString = 2,
-                kInt = 3,
-                kFloat = 4,
-                kBool = 5,
-                kLocalVar = 6,
-                kMemberVar = 7,
-                kStackSelf = 8
+                None = 0,
+                Var = 1,
+                StringLit = 2,
+                IntLit = 3,
+                FloatLit = 4,
+                BoolLit = 5,
+                LocalVar = 6,
+                MemberVar = 7,
+                TypeName = 8
             };
 
             // Q14: Zeroing cValBuffer then storing 0 as int matches the default Argument initialization sequence.
-            __forceinline Argument() : kType(kNone)
+            __forceinline Argument() : kType(None)
             {
                 memset(cValBuffer, 0, sizeof(cValBuffer));
                 *reinterpret_cast<int*>(cValBuffer) = 0;
@@ -219,19 +219,19 @@ namespace BSScript
                 memset(cValBuffer, 0, sizeof(cValBuffer));
                 switch (kType)
                 {
-                case kIdentifier:
-                case kString:
-                case kStackSelf:
+                case Var:
+                case StringLit:
+                case TypeName:
                     new (cValBuffer) BSFixedString(*reinterpret_cast<const BSFixedString*>(arOther.cValBuffer));
                     break;
-                case kNone:
-                case kInt:
-                case kBool:
-                case kLocalVar:
-                case kMemberVar:
+                case None:
+                case IntLit:
+                case BoolLit:
+                case LocalVar:
+                case MemberVar:
                     *reinterpret_cast<int*>(cValBuffer) = *reinterpret_cast<const int*>(arOther.cValBuffer);
                     break;
-                case kFloat:
+                case FloatLit:
                     *reinterpret_cast<float*>(cValBuffer) = *reinterpret_cast<const float*>(arOther.cValBuffer);
                     break;
                 default:
@@ -241,7 +241,7 @@ namespace BSScript
 
             __forceinline ~Argument()
             {
-                if (kType == kIdentifier || kType == kString || kType == kStackSelf)
+                if (kType == Var || kType == StringLit || kType == TypeName)
                     reinterpret_cast<BSFixedString*>(cValBuffer)->~BSFixedString();
             }
 
@@ -707,9 +707,9 @@ bool BSScript::CompiledScriptLoader::ReadStruct(const BSFixedString& asObjName, 
             }
             else
             {
-                if (initialValue.kType != ByteCode::Argument::kNone)
+                if (initialValue.kType != ByteCode::Argument::None)
                 {
-                    if (initialValue.kType == ByteCode::Argument::kIdentifier)
+                    if (initialValue.kType == ByteCode::Argument::Var)
                     {
                         const char* pFile = pScriptStore->StoreName().QString();
                         PostLambdaError(rErrorHandler, BSScript_Internal_CachedErrorMessageImpl_lambda_eb086da3_vftable, StructVarErrorLambda(sname, arsName, asObjName), pFile);

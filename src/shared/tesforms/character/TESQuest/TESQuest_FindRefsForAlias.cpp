@@ -59,8 +59,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FOR_EACH_STOP = 0,
-        FOR_EACH_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -738,7 +738,7 @@ struct CALCED_OBJECT
 
 enum LeveledListAllBelowForce
 {
-    LEVELED_LIST_ALL_BELOW_DEFAULT = 0
+    DEFAULT = 0
 };
 
 class TESLeveledList
@@ -786,9 +786,9 @@ public:
     void ForEachSpecialRef(FindUnloadedSpecialRefsForRefTypeVisitor& arVisitor) const;   // ForEachSpecialRef<FindUnloadedSpecialRefsForRefTypeVisitor>
     template <class TFunctor> BSContainer::ForEachResult ForEachUniqueNPC(TFunctor& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         const unsigned int uiCount = UniqueNPCsA.QSize();
-        for (unsigned int i = 0; i < uiCount && eResult == BSContainer::FOR_EACH_CONTINUE; ++i)
+        for (unsigned int i = 0; i < uiCount && eResult == BSContainer::Continue; ++i)
             eResult = arFunctor(UniqueNPCsA[i]);
         return eResult;
     }
@@ -810,7 +810,7 @@ public:
     {
         for (TESForm* pForm : FormArraysA[aeType])
         {
-            if (pForm && arFunctor(pForm) == BSContainer::FOR_EACH_STOP)
+            if (pForm && arFunctor(pForm) == BSContainer::Stop)
                 break;
         }
     }
@@ -899,14 +899,14 @@ class BGSRefAlias : public BGSBaseAlias
 public:
     enum FILL_TYPE
     {
-        FILL_CONDITIONS = 0,
-        FILL_FORCED = 1,
-        FILL_LOCATION = 2,
-        FILL_EVENT = 3,
-        FILL_CREATED = 4,
-        FILL_EXTERNAL = 5,
-        FILL_UNIQUE_ACTOR = 6,
-        FILL_NEAR = 7
+        CONDITIONS = 0,
+        FORCED = 1,
+        FROMALIAS = 2,
+        FROMEVENT = 3,
+        CREATED = 4,
+        FROMEXTERNAL = 5,
+        UNIQUEACTOR = 6,
+        NEARALIAS = 7
     };
     enum
     {
@@ -933,27 +933,27 @@ public:
     };
 
     // Each of these reads one member of the fill data; an alias that is filled another way gives the default.
-    unsigned int QClosestAliasID() const { return eFillType == FILL_CONDITIONS ? FillData.Conditions.uiClosestAliasID : NO_ALIAS; }
+    unsigned int QClosestAliasID() const { return eFillType == CONDITIONS ? FillData.Conditions.uiClosestAliasID : NO_ALIAS; }
     const ObjectRefHandle& QForcedRef() const
     {
-        return eFillType == FILL_FORCED ? reinterpret_cast<const ObjectRefHandle&>(FillData.Forced.hRefBits) : BSUntypedPointerHandle_21_5_hNull;
+        return eFillType == FORCED ? reinterpret_cast<const ObjectRefHandle&>(FillData.Forced.hRefBits) : BSUntypedPointerHandle_21_5_hNull;
     }
-    unsigned int QLocationAliasID() const { return eFillType == FILL_LOCATION ? FillData.Location.uiLocAliasID : NO_ALIAS; }
+    unsigned int QLocationAliasID() const { return eFillType == FROMALIAS ? FillData.Location.uiLocAliasID : NO_ALIAS; }
     // The reference type a location fill looks for.
     // @f4-second-body 0x1405856c0
-    BGSLocationRefType* QForcedRefType() const { return eFillType == FILL_LOCATION ? FillData.Location.pRefType : 0; }
-    unsigned int QEventIndex() const { return eFillType == FILL_EVENT ? FillData.Event.uiEventIndex : NO_ALIAS; }
-    unsigned int QEventMember() const { return eFillType == FILL_EVENT ? FillData.Event.uiMember : NO_ALIAS; }
+    BGSLocationRefType* QForcedRefType() const { return eFillType == FROMALIAS ? FillData.Location.pRefType : 0; }
+    unsigned int QEventIndex() const { return eFillType == FROMEVENT ? FillData.Event.uiEventIndex : NO_ALIAS; }
+    unsigned int QEventMember() const { return eFillType == FROMEVENT ? FillData.Event.uiMember : NO_ALIAS; }
     // The object a created fill places.
     // @f4-second-body 0x140585660
-    TESBoundObject* QCreateObject() const { return eFillType == FILL_CREATED ? FillData.Created.pObject : 0; }
-    unsigned int QCreateAtAliasID() const { return eFillType == FILL_CREATED ? FillData.Created.uiAliasID : NO_ALIAS; }
-    unsigned int QExternalAliasID() const { return eFillType == FILL_EXTERNAL ? FillData.External.uiAliasID : NO_ALIAS; }
-    TESNPC* QUniqueActor() const { return eFillType == FILL_UNIQUE_ACTOR ? FillData.iData1.pNPC : 0; }
-    unsigned int QNearAliasID() const { return eFillType == FILL_NEAR ? FillData.Near.uiAliasID : NO_ALIAS; }
+    TESBoundObject* QCreateObject() const { return eFillType == CREATED ? FillData.Created.pObject : 0; }
+    unsigned int QCreateAtAliasID() const { return eFillType == CREATED ? FillData.Created.uiAliasID : NO_ALIAS; }
+    unsigned int QExternalAliasID() const { return eFillType == FROMEXTERNAL ? FillData.External.uiAliasID : NO_ALIAS; }
+    TESNPC* QUniqueActor() const { return eFillType == UNIQUEACTOR ? FillData.iData1.pNPC : 0; }
+    unsigned int QNearAliasID() const { return eFillType == NEARALIAS ? FillData.Near.uiAliasID : NO_ALIAS; }
     // Q14: written as a choice with a default, like the accessors above
-    bool QNearLinkedChild() const { return eFillType == FILL_NEAR ? FillData.Near.eNearType == NEAR_LINKED_CHILD : false; }
-    bool QNearLinkedRef() const { return eFillType == FILL_NEAR ? FillData.Near.eNearType == NEAR_LINKED_REF : false; }
+    bool QNearLinkedChild() const { return eFillType == NEARALIAS ? FillData.Near.eNearType == NEAR_LINKED_CHILD : false; }
+    bool QNearLinkedRef() const { return eFillType == NEARALIAS ? FillData.Near.eNearType == NEAR_LINKED_REF : false; }
 
     TESCondition* QConditions() const { return pConditions; }
     bool QHasConditions() const { return pConditions && !pConditions->IsEmpty(); }
@@ -981,7 +981,7 @@ struct FindAliasedRef
     {
         if (apRef && apRef->iFormID == uiFormID)
             bretval = true;
-        return bretval ? BSContainer::FOR_EACH_STOP : BSContainer::FOR_EACH_CONTINUE;
+        return bretval ? BSContainer::Stop : BSContainer::Continue;
     }
 
     bool& bretval;                       // 0x0
@@ -1176,7 +1176,7 @@ public:
             }
             bFound = true;
         }
-        return bFound ? BSContainer::FOR_EACH_STOP : BSContainer::FOR_EACH_CONTINUE;
+        return bFound ? BSContainer::Stop : BSContainer::Continue;
     }
 
     UNLOADED_NPC_DATA& pOutData;            // 0x0
@@ -1191,13 +1191,13 @@ struct LocationUnloadedUniqueActorFunctor
     // @f4-second-body 0x1405f0ac0
     BSContainer::ForEachResult operator()(TESForm* apForm)
     {
-        BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         BGSLocation* plocation = static_cast<BGSLocation*>(apForm);
         plocation->ForEachUniqueNPC(Visitor);
         if (Visitor.bFound)
         {
             pLocation = plocation;
-            eResult = BSContainer::FOR_EACH_STOP;
+            eResult = BSContainer::Stop;
         }
         return eResult;
     }
@@ -1241,7 +1241,7 @@ struct CheckUnloadedRefsFunctor
     // @f4-second-body 0x1405f0450
     BSContainer::ForEachResult operator()(TESForm* apForm)
     {
-        BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         BGSLocation* plocation = static_cast<BGSLocation*>(apForm);
         if (rStateData.pTimedOutLocation)
         {
@@ -1255,7 +1255,7 @@ struct CheckUnloadedRefsFunctor
             if (pTimer && pTimer->QTimedOut())
             {
                 rStateData.pTimedOutLocation = plocation;
-                eResult = BSContainer::FOR_EACH_STOP;
+                eResult = BSContainer::Stop;
             }
         }
         return eResult;
@@ -1293,7 +1293,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
     {
         switch (apAlias->eFillType)
         {
-        case BGSRefAlias::FILL_FORCED:
+        case BGSRefAlias::FORCED:
             {
                 hresult = apAlias->QForcedRef();
                 if (apAlias->QHasConditions())
@@ -1325,7 +1325,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
             }
             break;
 
-        case BGSRefAlias::FILL_EXTERNAL:
+        case BGSRefAlias::FROMEXTERNAL:
             if (apAlias->QExternalAliasID() != BGSRefAlias::NO_ALIAS && apAlias->QExternalQuest())
             {
                 const unsigned int uialiasid = apAlias->QExternalAliasID();
@@ -1343,7 +1343,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
             }
             break;
 
-        case BGSRefAlias::FILL_LOCATION:
+        case BGSRefAlias::FROMALIAS:
             if (apAlias->QLocationAliasID() != BGSRefAlias::NO_ALIAS && apAlias->QForcedRefType())
             {
                 if (apAlias->QHasConditions())
@@ -1413,7 +1413,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
             }
             break;
 
-        case BGSRefAlias::FILL_EVENT:
+        case BGSRefAlias::FROMEVENT:
             if (apTriggerEvent && apTriggerEvent->uiIndex == apAlias->QEventIndex())
             {
                 if (apAlias->QEventMember() == BGSRefAlias::ANY_EVENT_REF)
@@ -1462,7 +1462,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
             }
             break;
 
-        case BGSRefAlias::FILL_NEAR:
+        case BGSRefAlias::NEARALIAS:
             {
                 NiPointer<TESObjectREFR> spref(QSmartPointer(DoGetAliasedRef(apAlias->QNearAliasID())));
                 if (spref && !spref->GetFormFlag14())
@@ -1505,7 +1505,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
             }
             break;
 
-        case BGSRefAlias::FILL_CREATED:
+        case BGSRefAlias::CREATED:
             if (apAlias->QCreateObject())
             {
                 bool bcreate = true;
@@ -1531,7 +1531,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                         if (pobject->cFormType == LVLI_ID || pobject->cFormType == LVLN_ID)
                         {
                             BSScrapArray<CALCED_OBJECT> calcobjA(16);
-                            static_cast<TESLevItem*>(pobject)->CalculateCurrentFormList(pPlayer->GetLevel(), 1, calcobjA, LEVELED_LIST_ALL_BELOW_DEFAULT, true, 0, 0);
+                            static_cast<TESLevItem*>(pobject)->CalculateCurrentFormList(pPlayer->GetLevel(), 1, calcobjA, DEFAULT, true, 0, 0);
                             if (!calcobjA.QEmpty())
                             {
                                 pobject = calcobjA[0].pObject;
@@ -1565,7 +1565,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
             }
             break;
 
-        case BGSRefAlias::FILL_UNIQUE_ACTOR:
+        case BGSRefAlias::UNIQUEACTOR:
             {
                 if (apAlias->QHasConditions())
                 {
@@ -1609,7 +1609,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
             }
             break;
 
-        case BGSRefAlias::FILL_CONDITIONS:
+        case BGSRefAlias::CONDITIONS:
             {
                 FindRefConditionalStateData& state = apTimer ? TimedStateData : LocalStateData;
                 if (data.QCacheConditions() && apAlias->pConditions && apTimer && !state.bFillingCache)

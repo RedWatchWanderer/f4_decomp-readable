@@ -11,7 +11,7 @@ class TESFurniture;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-enum SIT_SLEEP_STATE { kSleeping = 7 };
+enum SIT_SLEEP_STATE { SIT_SLEEP_IS_SLEEPING = 7 };
 
 
 template <> class BSTSmallArray<SubgraphHandle, 2> {
@@ -120,7 +120,7 @@ bool AIProcess::PerformInstantInteractionAnimationIfQueued(Actor& arActor, bool 
                             }
                             const ActorState& rState = arActor;
                             const auto* pSleepQueries = *reinterpret_cast<const SitSleepQueries* const*>(&rState);
-                            if (pSleepQueries->GetSitSleepState(&rState) == kSleeping) {
+                            if (pSleepQueries->GetSitSleepState(&rState) == SIT_SLEEP_IS_SLEEPING) {
                                 AIProcess_SetSleepingTimer(this, 0.2f);
                             }
                             bPerformed = true;

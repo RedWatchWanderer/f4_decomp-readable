@@ -1789,7 +1789,7 @@ public:
 
 enum DETECTION_TYPE
 {
-    DETECTION_TYPE_SOUND = 2
+    DETECTION_TYPE_EVENT = 2
 };
 
 class CombatUtilities
@@ -1835,7 +1835,7 @@ bool lambda_53ba5a99b26e1012ca675fe7277392a1::operator()(Projectile* const& aspP
 
         if (fDistSq < (*fdistance) * (*fdistance))
         {
-            Actor_ForceDetectEvent(*ppTarget, *pPlayer, DETECTION_TYPE_SOUND, projectileLocation);
+            Actor_ForceDetectEvent(*ppTarget, *pPlayer, DETECTION_TYPE_EVENT, projectileLocation);
             *bviolated = true;
         }
     }

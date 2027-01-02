@@ -6,7 +6,7 @@
 
 
 namespace BGSCharacterTint {
-enum EntrySlot { eSlotNone = 0 };
+enum EntrySlot { Slot_Masks_Start = 0 };
 namespace Template {
 class Entry {
 public:

@@ -22,9 +22,9 @@ class TESObjectWEAP;
 struct BGSInventoryItem;
 struct RemoveItemData;
 
-enum COMBAT_WEAPON_TYPE { COMBAT_WEAPON_TYPE_ANY = 7 };
-enum WEAPON_TYPE { WEAPON_TYPE_NONE = -1 };
-enum ENUM_FORM_ID { FORM_ARMO = 0x1d, FORM_WEAP = 0x2b, FORM_AMMO = 0x2c };
+enum COMBAT_WEAPON_TYPE { COMBAT_WEAPON_NONE = 7 };
+enum WEAPON_TYPE { WEAPON_NONE = -1 };
+enum ENUM_FORM_ID { ARMO_ID = 0x1d, WEAP_ID = 0x2b, AMMO_ID = 0x2c };
 
 // A handle: 21 bits of entry index, then 5 bits of age.
 template <int I, int J> class BSUntypedPointerHandle {
@@ -483,7 +483,7 @@ ObjectRefHandle Actor::DropObject(const BGSObjectInstance& arObject, SmallUIntAr
         IsObjectStackEquippedFunctor func(static_cast<TESBoundObject*>(arObject.pObject));
         ForEachEquippedItem(func);
         if (func.bEquipped) {
-            weaponEquipIndex = arObject.pObject->cFormType == FORM_WEAP ? GetWeaponEquipIndex(arObject) : BGSEquipIndex_INVALID;
+            weaponEquipIndex = arObject.pObject->cFormType == WEAP_ID ? GetWeaponEquipIndex(arObject) : BGSEquipIndex_INVALID;
             uiAmmoCount = weaponEquipIndex.IsValid() ? GetCurrentAmmoCount(weaponEquipIndex) : 0;
             ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, this, arObject, aiNumber, 0, 0xffffffffu, false, false, true, false, 0);
         }
@@ -514,7 +514,7 @@ ObjectRefHandle Actor::DropObject(const BGSObjectInstance& arObject, SmallUIntAr
     }
     RemoveItemData data(static_cast<TESBoundObject*>(arObject.pObject), aiNumber, 3, 0, apPoint, apRotate);
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(RemoveItem(data), spdroppedref);
-    if (pproc && arObject.pObject->cFormType == FORM_AMMO && static_cast<TESAmmo*>(arObject.pObject)->uiHealth == 0) {
+    if (pproc && arObject.pObject->cFormType == AMMO_ID && static_cast<TESAmmo*>(arObject.pObject)->uiHealth == 0) {
         unsigned int uiinventoryCount = TESObjectREFR_GetInventoryObjectCount(this, static_cast<TESBoundObject*>(arObject.pObject));
         AmmoCountFunctor ammoFunctor = { &arObject, &uiinventoryCount, this };
         AIProcess_ForEachEquippedWeapon_lambda_765c7404(pproc, &ammoFunctor);
@@ -530,7 +530,7 @@ ObjectRefHandle Actor::DropObject(const BGSObjectInstance& arObject, SmallUIntAr
     if (this != TESObjectREFR_pPlayerRefr && !IsDead(false)) {
         TESBoundObject* pobject = static_cast<TESBoundObject*>(arObject.pObject);
         switch (pobject->GetFormType()) {
-        case FORM_WEAP: {
+        case WEAP_ID: {
             InventoryInterface::Handle hitem(GetHandle(), pobject);
             const TESObjectWEAP_InstanceData* pdata = static_cast<const TESObjectWEAP_InstanceData*>(BGSInventoryInterface_GetInstanceData(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hitem.uiID, 0));
             bool bfound = false;
@@ -539,7 +539,7 @@ ObjectRefHandle Actor::DropObject(const BGSObjectInstance& arObject, SmallUIntAr
                 BGSTypedFormValuePair_ForEachPair_lambda_ca9b9bcf(&functor, pdata->pAttackData);
             }
             if (!IsInCombat()) {
-                BGSObjectInstanceT<TESObjectWEAP> bestWeapon = GetBestWeapon(COMBAT_WEAPON_TYPE_ANY, WEAPON_TYPE_NONE, false, 0);
+                BGSObjectInstanceT<TESObjectWEAP> bestWeapon = GetBestWeapon(COMBAT_WEAPON_NONE, WEAPON_NONE, false, 0);
                 if (bestWeapon.pObject) {
                     ActorEquipManager* pequipManager = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
                     ActorEquipManager_EquipObject(pequipManager, this, bestWeapon, TESObjectREFR_GetInventoryItemStack(this, bestWeapon), 1, 0, false, false, true, false, false);
@@ -547,7 +547,7 @@ ObjectRefHandle Actor::DropObject(const BGSObjectInstance& arObject, SmallUIntAr
             }
             break;
         }
-        case FORM_ARMO: {
+        case ARMO_ID: {
             InventoryInterface::Handle hitem(GetHandle(), pobject);
             const TESObjectARMO_InstanceData* pdata = static_cast<const TESObjectARMO_InstanceData*>(BGSInventoryInterface_GetInstanceData(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hitem.uiID, 0));
             bool bfound = false;

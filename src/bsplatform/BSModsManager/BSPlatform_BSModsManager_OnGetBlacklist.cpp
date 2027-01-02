@@ -138,7 +138,7 @@ typedef BSTArray<BSString, BSTArrayHeapAllocator> Blacklist;
 
 enum BNetResult
 {
-    BNET_RESULT_SUCCESS = 0
+    BNET_SUCCESS = 0
 };
 
 class BSAsyncRequestBase;
@@ -214,7 +214,7 @@ void BSPlatform::BSModsManager::OnGetBlacklist(unsigned __int64 aOperationId,
         {
             BNetResult eresult = GetBNetResult(aeErrorCode);
             Blacklist blacklist;
-            if (aspResult.get() != nullptr && eresult == BNET_RESULT_SUCCESS)
+            if (aspResult.get() != nullptr && eresult == BNET_SUCCESS)
             {
                 const BlacklistEntry* it = aspResult->begin();
                 const auto* inlineStorage = it->GetInlineStorage();

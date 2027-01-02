@@ -174,7 +174,7 @@ public:
 };
 
 enum IO_TASK_PRIORITY {
-    IO_TASK_PRIORITY_0 = 0
+    IO_TASK_PRIORITY_CRITICAL = 0
 };
 
 

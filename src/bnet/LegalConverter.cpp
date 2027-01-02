@@ -219,7 +219,7 @@ public:
 
 // The SDK's error codes.
 enum BNetError : unsigned __int64 {
-    BNET_OK = 0
+    Success = 0
 };
 
 }  // namespace bnet

@@ -37,7 +37,7 @@ public:
 
 enum MEM_CONTEXT
 {
-    MC_SAVELOAD = 0x58
+    MC_GAME_SAVELOAD = 0x58
 };
 
 // Switches the thread's memory context for the lifetime of the object.  src: PC_PDB_2019 (constructor 0x1400078e0)
@@ -59,7 +59,7 @@ void BGSSaveGameBuffer::ExpandBuffer(unsigned int auiMinSize)
 {
     if (auiMinSize > iBufferSize)
     {
-        AutoMemContext context(MC_SAVELOAD, true, 0, 0);
+        AutoMemContext context(MC_GAME_SAVELOAD, true, 0, 0);
 
         unsigned int uiOldSize = iBufferSize;
         BGSSaveLoadBuffer oldBuffer = Buffer;

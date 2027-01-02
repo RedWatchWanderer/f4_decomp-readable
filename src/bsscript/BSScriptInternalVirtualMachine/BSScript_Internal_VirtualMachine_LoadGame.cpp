@@ -400,8 +400,8 @@ namespace BSScript
     {
         enum StringIndexSize
         {
-            kSmall = 0,
-            kLarge = 1
+            Small = 0,
+            Large = 1
         };
 
         class ReadableStringTable
@@ -534,7 +534,7 @@ namespace BSScript
                     pErrorLogger->PostError<char*>(serrorString, ErrorLogger::ERR_ERROR);
                     bSuccess = false;
                 } else if (bSuccess) {
-                    bSuccess = kStringTable.Init(arBuffer, (usSaveVersion >= 3) ? kLarge : kSmall);
+                    bSuccess = kStringTable.Init(arBuffer, (usSaveVersion >= 3) ? Large : Small);
                     if (!bSuccess) {
                         pErrorLogger->PostError("Failed to load string table for internal VM save data", ErrorLogger::ERR_ERROR);
                     } else if (!kTypeTable.Init(arBuffer, *this, *this)) {
