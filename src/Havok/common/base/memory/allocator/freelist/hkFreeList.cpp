@@ -930,7 +930,7 @@ struct hkFreeList
     uint64_t m_numFreeElements;
 };
 
-void hkFreeList_init(hkFreeList* allocator, uint64_t elementSize, uint64_t end, uint64_t blockSize, hkMemoryAllocator* elementAllocator, uint64_t blockAllocator)
+void hkFreeList_init(hkFreeList* allocator, uint64_t elementSize, uint64_t align, uint64_t blockSize, hkMemoryAllocator* elementAllocator, uint64_t blockAllocator)
 {
     void* tls = elementAllocator;
     if (tls == 0) {
@@ -944,22 +944,22 @@ void hkFreeList_init(hkFreeList* allocator, uint64_t elementSize, uint64_t end, 
     allocator->m_freeBlocks = 0;
     allocator->m_blockAllocator = blockAllocator;
     allocator->m_blockSize = blockSize;
-    allocator->m_align = end;
+    allocator->m_align = align;
     allocator->m_top = 0;
     allocator->m_blockEnd = 0;
     allocator->m_numFreeElements = 0;
     allocator->m_totalNumElements = 0;
     allocator->m_lastIncrementalBlock = 0;
 
-    uint64_t align = end;
-    if (elementSize < end) {
-        align = end;
+    uint64_t roundedSize = align;
+    if (elementSize < align) {
+        roundedSize = align;
     } else {
-        align = (elementSize + end - 1) & ~(end - 1);
+        roundedSize = (elementSize + align - 1) & ~(align - 1);
     }
 
-    allocator->m_elementSize = align;
-    allocator->m_numBlockElements = blockSize / align;
+    allocator->m_elementSize = roundedSize;
+    allocator->m_numBlockElements = blockSize / roundedSize;
 }
 }   // namespace ns_hkFreeList_init_2
 
