@@ -11284,23 +11284,23 @@ Object* BSTSmallArray_CoverSegment_32_ctor(Object* apThis)
 
 // @f4 0x141018390  game/ai/combat/CombatBlackboard.inl:513
 namespace ns_CombatBlackboardKey_NiPointer_CombatCoverLocation_ctor {
-extern void* CombatBlackboardKey_NiPointer_CombatCoverLocation_vftable[];  // the vtable of CombatBlackboardKey<AITimeStamp> (src: RTTI)
+extern void* CombatBlackboardKey_NiPointer_CombatCoverLocation_vftable[];  // the vtable of CombatBlackboardKey<NiPointer<CombatCoverLocation>> (src: RTTI)
 extern __declspec(thread) uint32_t etMemContextS;  // this thread's context word
 
 class CombatBlackboardKeyRegistry;
 
-// src: RTTI (CombatBlackboardKey<AITimeStamp>), seen as its vtable.
-struct CombatBlackboardKeyView_AITimeStamp {
+// src: RTTI (CombatBlackboardKey<NiPointer<CombatCoverLocation>>), seen as its vtable.
+struct CombatBlackboardKeyView_TESObjectREFRSet {
     void** vtable;  // 00
 };
 
-void CombatBlackboardMemberBase_ctor(CombatBlackboardKeyView_AITimeStamp* key);  // the base part's constructor
+void CombatBlackboardMemberBase_ctor(CombatBlackboardKeyView_TESObjectREFRSet* key);  // the base part's constructor
 CombatBlackboardKeyRegistry* BSTSingletonImplicit_CombatBlackboardManager_QInstance();  // the registry
-void CombatBlackboardManager_AddMember(CombatBlackboardKeyRegistry* registry, CombatBlackboardKeyView_AITimeStamp* key);  // registers the key
+void CombatBlackboardManager_AddMember(CombatBlackboardKeyRegistry* registry, CombatBlackboardKeyView_TESObjectREFRSet* key);  // registers the key
 
-// src: RTTI (CombatBlackboardKey<AITimeStamp>'s constructor, written out as a free function). Builds the base part,
+// src: RTTI (CombatBlackboardKey<NiPointer<CombatCoverLocation>>'s constructor, written out as a free function). Builds the base part,
 // sets the vtable and registers the key with the thread's context word set to 0x71 for the call; returns it.
-CombatBlackboardKeyView_AITimeStamp* CombatBlackboardKey_NiPointer_CombatCoverLocation_ctor(CombatBlackboardKeyView_AITimeStamp* key)
+CombatBlackboardKeyView_TESObjectREFRSet* CombatBlackboardKey_NiPointer_CombatCoverLocation_ctor(CombatBlackboardKeyView_TESObjectREFRSet* key)
 {
     CombatBlackboardMemberBase_ctor(key);
     key->vtable = CombatBlackboardKey_NiPointer_CombatCoverLocation_vftable;

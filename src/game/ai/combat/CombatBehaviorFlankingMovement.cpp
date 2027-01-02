@@ -3028,7 +3028,7 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorStal
 
 // @f4 0x14111f1d0  game/ai/combat/CombatBehaviorTree.inl:109
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorWatchTarget_float {
-// Vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorIdle, float>.
+// Vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorWatchTarget, float>.
 extern char CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float_vftable;
 
 // A behaviour-tree node: its vtable and the value copied from the caller.
@@ -4941,19 +4941,19 @@ CombatBehaviorTreeCreateContextNode<CombatBehaviorContextFlankingMovement>::Comb
 
 // @f4 0x141121be0  game/ai/combat/CombatBehaviorTreeNode.h:110
 namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float_ctor {
-// CombatBehaviorTreeNodeObject1<T, float>: a behavior tree node object holding one float argument.  src: RTTI CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float>
+// CombatBehaviorTreeNodeObject1<T, float>: a behavior tree node object holding one float argument.  src: RTTI CombatBehaviorTreeNodeObject1<CombatBehaviorWatchTarget, float>
 struct CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float {
     const void* const* vtable;
     uint8_t node[0x20];
     float arg1;
 };
 
-// vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (src: RTTI)
+// vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorWatchTarget, float> (src: RTTI)
 extern const void* const CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float_vftable[];
 // CombatBehaviorTreeNode base constructor
 void CombatBehaviorTreeNode_ctor(void* node);
 
-// src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (base node, own vtable, the float argument)
+// src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorWatchTarget, float> (base node, own vtable, the float argument)
 CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float* ConstructCombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float(CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float* object, const float& arData1)
 {
     CombatBehaviorTreeNode_ctor(object);

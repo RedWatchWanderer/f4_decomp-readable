@@ -3973,19 +3973,19 @@ void** CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorFollowPath(void** apThis
 
 // @f4 0x1410d5440  game/ai/combat/CombatBehaviorTreeNode.h:110
 namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorRepeat_float_ctor {
-// CombatBehaviorTreeNodeObject1<T, float>: a behavior tree node object holding one float argument.  src: RTTI CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float>
+// CombatBehaviorTreeNodeObject1<T, float>: a behavior tree node object holding one float argument.  src: RTTI CombatBehaviorTreeNodeObject1<CombatBehaviorRepeat, float>
 struct CombatBehaviorTreeNodeObject1_CombatBehaviorRepeat_float {
     const void* const* vtable;
     uint8_t node[0x20];
     float arg1;
 };
 
-// vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (src: RTTI)
+// vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorRepeat, float> (src: RTTI)
 extern const void* const CombatBehaviorTreeNodeObject1_CombatBehaviorRepeat_float_vftable[];
 // CombatBehaviorTreeNode base constructor
 void CombatBehaviorTreeNode_ctor(void* node);
 
-// src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (base node, own vtable, the float argument)
+// src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorRepeat, float> (base node, own vtable, the float argument)
 CombatBehaviorTreeNodeObject1_CombatBehaviorRepeat_float* ConstructCombatBehaviorTreeNodeObject1_CombatBehaviorRepeat_float(CombatBehaviorTreeNodeObject1_CombatBehaviorRepeat_float* object, const float& arData1)
 {
     CombatBehaviorTreeNode_ctor(object);

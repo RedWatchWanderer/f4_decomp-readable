@@ -4111,7 +4111,7 @@ void* Src::CreateClone()
 
 // @f4 0x14119eb80  game/ai/combat/CombatBehaviorTree.inl:109
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorSearchLocation {
-// Vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorIdle, float>.
+// Vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorSearchLocation, CombatSearchLocation::PRIORITY>.
 extern char CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorSearchLocation;
 
 // A behaviour-tree node: its vtable and the value copied from the caller.
@@ -4189,7 +4189,7 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorSear
 
 // @f4 0x14119ec70  game/ai/combat/CombatBehaviorTree.inl:109
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorSearchWander {
-// Vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorIdle, float>.
+// Vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorSearchWander, CombatSearchLocation::PRIORITY>.
 extern char CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorSearchWander;
 
 // A behaviour-tree node: its vtable and the value copied from the caller.
@@ -6133,19 +6133,19 @@ Object* CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorFunc2(Object* apThis, S
 
 // @f4 0x1411a1990  game/ai/combat/CombatBehaviorTreeNode.h:110
 namespace ns_CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorSearch {
-// CombatBehaviorTreeNodeObject1<T, float>: a behavior tree node object holding one float argument.  src: RTTI CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float>
+// CombatBehaviorTreeNodeObject1<T, float>: a behavior tree node object holding one float argument.  src: RTTI CombatBehaviorTreeNodeObject1<CombatBehaviorSearch, CombatSearchLocation::PRIORITY>
 struct CombatBehaviorTreeNodeObject1_CombatBehaviorSearch_CombatSearchLocationPRIORITY {
     const void* const* vtable;
     uint8_t node[0x20];
     float arg1;
 };
 
-// vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (src: RTTI)
+// vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorSearch, CombatSearchLocation::PRIORITY> (src: RTTI)
 extern const void* const CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorSearch[];
 // CombatBehaviorTreeNode base constructor
 void CombatBehaviorTreeNode_ctor(void* node);
 
-// src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (base node, own vtable, the float argument)
+// src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorSearch, CombatSearchLocation::PRIORITY> (base node, own vtable, the float argument)
 CombatBehaviorTreeNodeObject1_CombatBehaviorSearch_CombatSearchLocationPRIORITY* ConstructCombatBehaviorTreeNodeObject1_CombatBehaviorSearch_CombatSearchLocationPRIORITY(CombatBehaviorTreeNodeObject1_CombatBehaviorSearch_CombatSearchLocationPRIORITY* object, const float& arData1)
 {
     CombatBehaviorTreeNode_ctor(object);
@@ -6157,19 +6157,19 @@ CombatBehaviorTreeNodeObject1_CombatBehaviorSearch_CombatSearchLocationPRIORITY*
 
 // @f4 0x1411a19d0  game/ai/combat/CombatBehaviorTreeNode.h:110
 namespace ns_CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorSearchCenter {
-// CombatBehaviorTreeNodeObject1<T, float>: a behavior tree node object holding one float argument.  src: RTTI CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float>
+// CombatBehaviorTreeNodeObject1<T, float>: a behavior tree node object holding one float argument.  src: RTTI CombatBehaviorTreeNodeObject1<CombatBehaviorSearchCenter, CombatSearchLocation::PRIORITY>
 struct CombatBehaviorTreeNodeObject1_CombatBehaviorSearchCenter_CombatSearchLocationPRIORITY {
     const void* const* vtable;
     uint8_t node[0x20];
     float arg1;
 };
 
-// vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (src: RTTI)
+// vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorSearchCenter, CombatSearchLocation::PRIORITY> (src: RTTI)
 extern const void* const CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorSearchCenter[];
 // CombatBehaviorTreeNode base constructor
 void CombatBehaviorTreeNode_ctor(void* node);
 
-// src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (base node, own vtable, the float argument)
+// src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorSearchCenter, CombatSearchLocation::PRIORITY> (base node, own vtable, the float argument)
 CombatBehaviorTreeNodeObject1_CombatBehaviorSearchCenter_CombatSearchLocationPRIORITY* ConstructCombatBehaviorTreeNodeObject1_CombatBehaviorSearchCenter_CombatSearchLocationPRIORITY(CombatBehaviorTreeNodeObject1_CombatBehaviorSearchCenter_CombatSearchLocationPRIORITY* object, const float& arData1)
 {
     CombatBehaviorTreeNode_ctor(object);
@@ -6219,19 +6219,19 @@ Node* Node::CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorSearchInvestigateFr
 
 // @f4 0x1411a1a50  game/ai/combat/CombatBehaviorTreeNode.h:110
 namespace ns_CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorSearchLocation {
-// CombatBehaviorTreeNodeObject1<T, float>: a behavior tree node object holding one float argument.  src: RTTI CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float>
+// CombatBehaviorTreeNodeObject1<T, float>: a behavior tree node object holding one float argument.  src: RTTI CombatBehaviorTreeNodeObject1<CombatBehaviorSearchLocation, CombatSearchLocation::PRIORITY>
 struct CombatBehaviorTreeNodeObject1_CombatBehaviorSearchLocation_CombatSearchLocationPRIORITY {
     const void* const* vtable;
     uint8_t node[0x20];
     float arg1;
 };
 
-// vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (src: RTTI)
+// vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorSearchLocation, CombatSearchLocation::PRIORITY> (src: RTTI)
 extern const void* const CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorSearchLocation[];
 // CombatBehaviorTreeNode base constructor
 void CombatBehaviorTreeNode_ctor(void* node);
 
-// src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (base node, own vtable, the float argument)
+// src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorSearchLocation, CombatSearchLocation::PRIORITY> (base node, own vtable, the float argument)
 CombatBehaviorTreeNodeObject1_CombatBehaviorSearchLocation_CombatSearchLocationPRIORITY* ConstructCombatBehaviorTreeNodeObject1_CombatBehaviorSearchLocation_CombatSearchLocationPRIORITY(CombatBehaviorTreeNodeObject1_CombatBehaviorSearchLocation_CombatSearchLocationPRIORITY* object, const float& arData1)
 {
     CombatBehaviorTreeNode_ctor(object);
@@ -6243,19 +6243,19 @@ CombatBehaviorTreeNodeObject1_CombatBehaviorSearchLocation_CombatSearchLocationP
 
 // @f4 0x1411a1a90  game/ai/combat/CombatBehaviorTreeNode.h:110
 namespace ns_CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorSearchWander {
-// CombatBehaviorTreeNodeObject1<T, float>: a behavior tree node object holding one float argument.  src: RTTI CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float>
+// CombatBehaviorTreeNodeObject1<T, float>: a behavior tree node object holding one float argument.  src: RTTI CombatBehaviorTreeNodeObject1<CombatBehaviorSearchWander, CombatSearchLocation::PRIORITY>
 struct CombatBehaviorTreeNodeObject1_CombatBehaviorSearchWander_CombatSearchLocationPRIORITY {
     const void* const* vtable;
     uint8_t node[0x20];
     float arg1;
 };
 
-// vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (src: RTTI)
+// vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorSearchWander, CombatSearchLocation::PRIORITY> (src: RTTI)
 extern const void* const CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorSearchWander[];
 // CombatBehaviorTreeNode base constructor
 void CombatBehaviorTreeNode_ctor(void* node);
 
-// src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (base node, own vtable, the float argument)
+// src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorSearchWander, CombatSearchLocation::PRIORITY> (base node, own vtable, the float argument)
 CombatBehaviorTreeNodeObject1_CombatBehaviorSearchWander_CombatSearchLocationPRIORITY* ConstructCombatBehaviorTreeNodeObject1_CombatBehaviorSearchWander_CombatSearchLocationPRIORITY(CombatBehaviorTreeNodeObject1_CombatBehaviorSearchWander_CombatSearchLocationPRIORITY* object, const float& arData1)
 {
     CombatBehaviorTreeNode_ctor(object);

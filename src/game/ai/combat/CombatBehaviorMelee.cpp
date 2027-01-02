@@ -4727,8 +4727,8 @@ void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorAttack(CombatPtr
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMelee_Exit {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
-// src: PC_PDB_2019 0x1410f63c0
-// CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBlock>::Exit(CombatBehaviorThread* apThread)
+// src: PC_PDB_2019 0x14116bee0
+// CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMelee>::Exit(CombatBehaviorThread* apThread)
 
 extern "C" void* BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee();
 extern "C" void CombatBehaviorContextMelee_dtor(void* apObject);

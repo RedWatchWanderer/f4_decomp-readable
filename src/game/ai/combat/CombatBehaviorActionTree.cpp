@@ -3486,7 +3486,7 @@ extern __declspec(thread) struct CombatBehaviorThread* CombatBehaviorController_
 // CheckBuffer (src: PDB 1.10.155)
 extern "C" void __fastcall CombatBehaviorStack_CheckBuffer(CombatBehaviorStack* stack, unsigned int newSize);
 
-// IndexChildSelector::SelectChild (src: PDB 1.10.155)
+// ValueChildSelector::SelectChild (src: PDB 1.10.155)
 extern "C" int __fastcall ValueChildSelector_SelectChild(void* selector, void* currentNode, unsigned int index);
 
 // CombatBehaviorThread::SetFailed (src: PDB 1.10.155)
@@ -3498,7 +3498,7 @@ extern "C" void __fastcall CombatBehaviorThread_Ascend(CombatBehaviorThread* thr
 // CombatBehaviorThread::Descend (src: PDB 1.10.155)
 extern "C" void __fastcall CombatBehaviorThread_Descend_uint(CombatBehaviorThread* thread, int childIndex);
 
-// CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<IndexChildSelector> >::Enter
+// CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<ValueChildSelector>>::Enter
 // src: PDB 1.10.155 - RTTI virtual slot 2
 void __fastcall CombatBehaviorTreeNodeObject_Enter_ValueChildSelector(void* /*this*/, CombatBehaviorThread* apThread)
 {
