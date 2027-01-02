@@ -26,13 +26,13 @@ void Scaleform_HashSet_Add_FixedSizeHash(uint64_t self,int64_t key)
 {
   int64_t value1;
 
-  int64_t value2 = 4;
+  int64_t i = 4;
   int64_t value3 = 0x1505;
   do {
-    value1 = value2 - 1;
-    --value2;
+    value1 = i - 1;
+    --i;
     value3 = value3 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + key);
-  } while (value2 != 0);
+  } while (i != 0);
   Scaleform_HashSetBase_add_uint_HashsetCachedEntry(self, self, (uint64_t)(key), (uint64_t)(value3));
 }
 

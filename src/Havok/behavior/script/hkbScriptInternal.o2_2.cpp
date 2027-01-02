@@ -20405,10 +20405,10 @@ void* hkbInternal_LuaPlus_LuaTableIterator_ctor(LuaTableIterator* apArg1, LuaObj
 // @f4 0x141a49330  Havok/script/vm/virtualmachine/profile/InstructionProfiler.cpp:71
 uint64_t * hkbInternal_hks_GettableProfiler_NodeC_ctor(uint64_t *self)
 {
-  int64_t value1;
+  int64_t i;
 
   uint64_t *value2 = self;
-  for (value1 = 0xe; value1 != 0; --value1) {
+  for (i = 0xe; i != 0; --i) {
     *value2 = 0;
     ++value2;
   }

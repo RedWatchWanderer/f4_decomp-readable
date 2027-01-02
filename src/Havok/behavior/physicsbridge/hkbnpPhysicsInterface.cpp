@@ -5260,14 +5260,14 @@ extern uint8_t hknpGroupCollisionFilterBase_vftable;
 
 uint8_t * hknpGroupCollisionFilterBase_ctor_hkbnpPhysicsInterface(uint8_t *self)
 {
-    int64_t v1;
+    int64_t i;
 
     *(uint32_t *)(self + 8) = 0xffff0001;
     self[0x10] = (uint8_t)0x0;
     *(uint32_t *)(self + 0x20) = 0;
     *(uint8_t ***)self = (uint8_t **)(&hknpGroupCollisionFilterBase_vftable);
     uint8_t *v2 = self + 0x24;
-    for (v1 = 0x20; v1 != 0; --v1) {
+    for (i = 0x20; i != 0; --i) {
         *(uint32_t *)v2 = 0xffffffff;
         v2 += 4;
     }

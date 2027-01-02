@@ -5655,17 +5655,17 @@ unsigned int BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add(
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->p0 = aValue->First;
+	ploc->p0 = aValue->First;
 	NiLight* v3 = aValue->First;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->m_uiRefCount);
 	}
-	v2->p0 = v3;
-	v2->u8 = aValue->Second;
+	ploc->p0 = v3;
+	ploc->u8 = aValue->Second;
 	}
 	}
 	return iindex;

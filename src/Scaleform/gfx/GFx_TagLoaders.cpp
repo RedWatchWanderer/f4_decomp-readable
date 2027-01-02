@@ -3219,9 +3219,9 @@ extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayBase_dtor_TextureGlyph(ArrayBase* self)
 {
-  int64_t value2 = self->Data.Size;
-  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data.Data) - 0x40 + value2 * 0x40);
-  for (; value2 != 0; --value2) {
+  int64_t i = self->Data.Size;
+  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data.Data) - 0x40 + i * 0x40);
+  for (; i != 0; --i) {
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
     value1 -= 8;
   }
@@ -3236,9 +3236,9 @@ extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayData_dtor_TextureGlyph(layout::ArrayData_TextureGlyph* self)
 {
-  int64_t value2 = self->Size;
-  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data) - 0x40 + value2 * 0x40);
-  for (; value2 != 0; --value2) {
+  int64_t i = self->Size;
+  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data) - 0x40 + i * 0x40);
+  for (; i != 0; --i) {
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
     value1 -= 8;
   }
@@ -3384,9 +3384,9 @@ extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayDataBase_dtor_TextureGlyph(Scaleform_ArrayDataBase* self)
 {
-  int64_t value2 = self->Size;
-  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data) - 0x40 + value2 * 0x40);
-  for (; value2 != 0; --value2) {
+  int64_t i = self->Size;
+  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data) - 0x40 + i * 0x40);
+  for (; i != 0; --i) {
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
     value1 -= 8;
   }
@@ -3401,9 +3401,9 @@ extern int64_t * Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayLH_dtor_TextureGlyph(layout::ArrayLH_TextureGlyph* self)
 {
-  int64_t value2 = self->Data.Size;
-  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data.Data) - 0x40 + value2 * 0x40);
-  for (; value2 != 0; --value2) {
+  int64_t i = self->Data.Size;
+  uint64_t *value1 = (uint64_t *)(reinterpret_cast<int64_t>(self->Data.Data) - 0x40 + i * 0x40);
+  for (; i != 0; --i) {
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
     value1 -= 8;
   }
@@ -3711,9 +3711,9 @@ extern void Scaleform_HashSetBase_dtor_ResourcePtr(uint64_t);
 void Scaleform_GFx_TextureGlyphData_dtor(int64_t self)
 {
   Scaleform_HashSetBase_dtor_ResourcePtr((uint64_t)(self + 0x38));
-  int64_t value2 = *(int64_t *)(self + 0x28);
-  uint64_t *value1 = (uint64_t *)(*(int64_t *)(self + 0x20) - 0x40 + value2 * 0x40);
-  for (; value2 != 0; --value2) {
+  int64_t i = *(int64_t *)(self + 0x28);
+  uint64_t *value1 = (uint64_t *)(*(int64_t *)(self + 0x20) - 0x40 + i * 0x40);
+  for (; i != 0; --i) {
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(0));
     value1 -= 8;
   }

@@ -10401,17 +10401,17 @@ void BSSoundHandle_FadeOutAndRelease(char*, uint32_t);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTSmartPointer_dtor_RepeaterData(BSTSmartPointer* self)
 {
-    RepeaterData* value1 = self->pPtr;
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+    RepeaterData* ptmp = self->pPtr;
+    if (ptmp != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(ptmp));
         if (interlockedDecrement == 0) {
-            if (value1->CurrSound.iSoundID != 0xFFFFFFFF) {
-                BSSoundHandle_FadeOutAndRelease((reinterpret_cast<char*>(&value1->CurrSound)), 0x1F4);
+            if (ptmp->CurrSound.iSoundID != 0xFFFFFFFF) {
+                BSSoundHandle_FadeOutAndRelease((reinterpret_cast<char*>(&ptmp->CurrSound)), 0x1F4);
             }
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(value1), false);
+            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(ptmp), false);
         }
         return;
     }

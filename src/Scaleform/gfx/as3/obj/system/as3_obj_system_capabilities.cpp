@@ -3197,18 +3197,18 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_fl_system(uint64_t* self, uint64_t p)
 {
-    uint64_t value1;
+    uint64_t ptmp;
     if (p != *self) {
         if (p != 0) {
             *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *self;
-        if (value1 != 0) {
-            if ((value1 & 1) != 0) {
-                *self = value1 - 1;
-            } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
-                --*(uint32_t*)(value1 + 0x20);
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1);
+        ptmp = *self;
+        if (ptmp != 0) {
+            if ((ptmp & 1) != 0) {
+                *self = ptmp - 1;
+            } else if ((*(uint32_t*)(ptmp + 0x20) & 0x3fffff) != 0) {
+                --*(uint32_t*)(ptmp + 0x20);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(ptmp);
             }
         }
         *self = p;

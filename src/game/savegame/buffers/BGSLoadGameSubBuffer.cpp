@@ -583,7 +583,7 @@ void BGSSaveLoadQueuedSubBufferMap_dtor(uint8_t *self)
     int64_t *v5;
 
     uint8_t *v2 = self + 0x14;
-    int64_t v3 = 3;
+    int64_t i = 3;
     do {
         if (*(int64_t *)(v2 + 0x14) != 0) {
             v4 = *(int *)(v2 - 8);
@@ -605,9 +605,9 @@ void BGSSaveLoadQueuedSubBufferMap_dtor(uint8_t *self)
         }
         *(uint32_t *)(v2 - 4) = *(uint32_t *)(v2 - 8);
         *(uint32_t *)v2 = *(uint32_t *)(v2 - 8);
-        --v3;
+        --i;
         v2 += 0x30;
-    } while (v3 != 0);
+    } while (i != 0);
     v4 = 2;
     v2 = self + 0x98;
     do {

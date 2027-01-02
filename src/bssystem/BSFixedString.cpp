@@ -176,7 +176,7 @@ void BSStringPool_KillSDM(void)
   uint64_t *destination4 = (uint64_t *)GetBucketTable_BSFixedString();
   char *destination1 = (char *)(destination4 + 0x10100);
   if (*destination1 != '\0') {
-    for (int64_t value5 = 0x10000; value5 != 0; --value5) {
+    for (int64_t i = 0x10000; i != 0; --i) {
       value3 = (uint64_t *)*destination4;
       while (value3 != nullptr) {
         value2 = (uint64_t *)*value3;

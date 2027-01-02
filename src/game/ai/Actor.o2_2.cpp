@@ -17494,9 +17494,9 @@ extern unsigned int CombatPathMovementMessage_GetClassType_local_static_guard;
 extern unsigned int CombatPathMovementMessage_GetClassType_uiclassType;
 extern "C" void* BSCRC32_GenerateCRC_2(void*, int, int);
 
-inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& tmp4)
+inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& functor)
 {
-    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &tmp4);
+    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &functor);
 }
 
 static inline bool Pop(ActorMovementMessageMap_16* apArg1, Object4*& pfreeElem)
@@ -17538,7 +17538,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_CombatPathMovementM
       __declspec(align(16)) int tmp3;
       if ((&apArg2->m0)[0] != 0)
       {
-          NoOpFunctor tmp4;
+          NoOpFunctor functor;
           ActorMovementMessageMap_UnregisterMessageHandler_CombatPathMovementMessage(apArg1, apArg2);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
@@ -17562,7 +17562,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_CombatPathMovementM
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
               BSCRC32_GenerateCRC_2(&tmp2, classType, 0);
               int value10 = tmp2;
-              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
+              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &functor);
               if (result4 != 0)
               {
                   return result4;
@@ -17571,7 +17571,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_CombatPathMovementM
                 do
                 {
                     BSTScatterTableBase_Rehash_BSTFreeListElem(sub);
-                    Help_1(result6, sub, value10, tmp3, pfreeElem, tmp4);
+                    Help_1(result6, sub, value10, tmp3, pfreeElem, functor);
                 } while (result6 == 0);
                 return result6;
               }
@@ -17631,9 +17631,9 @@ void* BSTScatterTableBase_Rehash_BSTFreeListElem(BSTScatterTableBase*);
 int MovementMessageActivateDoor_GetClassType();
 extern "C" void* BSCRC32_GenerateCRC_2(void*, int, int);
 
-inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& tmp4)
+inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& functor)
 {
-    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &tmp4);
+    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &functor);
 }
 
 static inline bool Pop(ActorMovementMessageMap_16* apArg1, Object4*& pfreeElem)
@@ -17675,7 +17675,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageActi
       __declspec(align(16)) int tmp3;
       if ((&apArg2->m0)[0] != 0)
       {
-          NoOpFunctor tmp4;
+          NoOpFunctor functor;
           ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageActivateDoor(apArg1, apArg2);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
@@ -17694,7 +17694,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageActi
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
               BSCRC32_GenerateCRC_2(&tmp2, classType, 0);
               int value10 = tmp2;
-              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
+              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &functor);
               if (result4 != 0)
               {
                   return result4;
@@ -17703,7 +17703,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageActi
                 do
                 {
                     BSTScatterTableBase_Rehash_BSTFreeListElem(sub);
-                    Help_1(result6, sub, value10, tmp3, pfreeElem, tmp4);
+                    Help_1(result6, sub, value10, tmp3, pfreeElem, functor);
                 } while (result6 == 0);
                 return result6;
               }
@@ -17763,9 +17763,9 @@ void* BSTScatterTableBase_Rehash_BSTFreeListElem(BSTScatterTableBase*);
 int MovementMessageActorCollision_GetClassType();
 extern "C" void* BSCRC32_GenerateCRC_2(void*, int, int);
 
-inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& tmp4)
+inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& functor)
 {
-    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &tmp4);
+    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &functor);
 }
 
 static inline bool Pop(ActorMovementMessageMap_16* apArg1, Object4*& pfreeElem)
@@ -17807,7 +17807,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageActo
       __declspec(align(16)) int tmp3;
       if ((&apArg2->m0)[0] != 0)
       {
-          NoOpFunctor tmp4;
+          NoOpFunctor functor;
           ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageActorCollision(apArg1, apArg2);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
@@ -17826,7 +17826,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageActo
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
               BSCRC32_GenerateCRC_2(&tmp2, result2, 0);
               int value10 = tmp2;
-              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
+              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &functor);
               if (result4 != 0)
               {
                   return result4;
@@ -17835,7 +17835,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageActo
                 do
                 {
                     BSTScatterTableBase_Rehash_BSTFreeListElem(sub);
-                    Help_1(result6, sub, value10, tmp3, pfreeElem, tmp4);
+                    Help_1(result6, sub, value10, tmp3, pfreeElem, functor);
                 } while (result6 == 0);
                 return result6;
               }
@@ -17895,9 +17895,9 @@ void* BSTScatterTableBase_Rehash_BSTFreeListElem(BSTScatterTableBase*);
 int MovementMessageApproachingDoor_GetClassType();
 extern "C" void* BSCRC32_GenerateCRC_2(void*, int, int);
 
-inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& tmp4)
+inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& functor)
 {
-    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &tmp4);
+    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &functor);
 }
 
 static inline bool Pop(ActorMovementMessageMap_16* apArg1, Object4*& pfreeElem)
@@ -17939,7 +17939,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageAppr
       __declspec(align(16)) int tmp3;
       if ((&apArg2->m0)[0] != 0)
       {
-          NoOpFunctor tmp4;
+          NoOpFunctor functor;
           ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageApproachingDoor(apArg1, apArg2);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
@@ -17958,7 +17958,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageAppr
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
               BSCRC32_GenerateCRC_2(&tmp2, result2, 0);
               int value10 = tmp2;
-              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
+              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &functor);
               if (result4 != 0)
               {
                   return result4;
@@ -17967,7 +17967,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageAppr
                 do
                 {
                     BSTScatterTableBase_Rehash_BSTFreeListElem(sub);
-                    Help_1(result6, sub, value10, tmp3, pfreeElem, tmp4);
+                    Help_1(result6, sub, value10, tmp3, pfreeElem, functor);
                 } while (result6 == 0);
                 return result6;
               }
@@ -18027,9 +18027,9 @@ void* BSTScatterTableBase_Rehash_BSTFreeListElem(BSTScatterTableBase*);
 int MovementMessageBlocked_GetClassType();
 extern "C" void* BSCRC32_GenerateCRC_2(void*, int, int);
 
-inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& tmp4)
+inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& functor)
 {
-    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &tmp4);
+    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &functor);
 }
 
 static inline bool Pop(ActorMovementMessageMap_16* apArg1, Object4*& pfreeElem)
@@ -18071,7 +18071,7 @@ unsigned char ActorMovementMessageMap_16_RegisterMessageHandler_MovementMessageB
       __declspec(align(16)) int tmp3;
       if ((&apArg2->m0)[0] != 0)
       {
-          NoOpFunctor tmp4;
+          NoOpFunctor functor;
           ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageBlocked(apArg1, apArg2);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
@@ -18090,7 +18090,7 @@ unsigned char ActorMovementMessageMap_16_RegisterMessageHandler_MovementMessageB
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
               BSCRC32_GenerateCRC_2(&tmp2, classType, 0);
               int value10 = tmp2;
-              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
+              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &functor);
               if (result4 != 0)
               {
                   return result4;
@@ -18099,7 +18099,7 @@ unsigned char ActorMovementMessageMap_16_RegisterMessageHandler_MovementMessageB
                 do
                 {
                     BSTScatterTableBase_Rehash_BSTFreeListElem(sub);
-                    Help_1(result6, sub, value10, tmp3, pfreeElem, tmp4);
+                    Help_1(result6, sub, value10, tmp3, pfreeElem, functor);
                 } while (result6 == 0);
                 return result6;
               }
@@ -18159,9 +18159,9 @@ void* BSTScatterTableBase_Rehash_BSTFreeListElem(BSTScatterTableBase*);
 int MovementMessageFreezeDirection_GetClassType();
 extern "C" void* BSCRC32_GenerateCRC_2(void*, int, int);
 
-inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& tmp4)
+inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& functor)
 {
-    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &tmp4);
+    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &functor);
 }
 
 static inline bool Pop(ActorMovementMessageMap_16* apArg1, Object4*& pfreeElem)
@@ -18203,7 +18203,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageFree
       __declspec(align(16)) int tmp3;
       if ((&apArg2->m0)[0] != 0)
       {
-          NoOpFunctor tmp4;
+          NoOpFunctor functor;
           ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageFreezeDirection(apArg1, apArg2);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
@@ -18222,7 +18222,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageFree
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
               BSCRC32_GenerateCRC_2(&tmp2, result2, 0);
               int value10 = tmp2;
-              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
+              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &functor);
               if (result4 != 0)
               {
                   return result4;
@@ -18231,7 +18231,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageFree
                 do
                 {
                     BSTScatterTableBase_Rehash_BSTFreeListElem(sub);
-                    Help_1(result6, sub, value10, tmp3, pfreeElem, tmp4);
+                    Help_1(result6, sub, value10, tmp3, pfreeElem, functor);
                 } while (result6 == 0);
                 return result6;
               }
@@ -18291,9 +18291,9 @@ void* BSTScatterTableBase_Rehash_BSTFreeListElem(BSTScatterTableBase*);
 int MovementMessageJump_GetClassType();
 extern "C" void* BSCRC32_GenerateCRC_2(void*, int, int);
 
-inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& tmp4)
+inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& functor)
 {
-    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &tmp4);
+    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &functor);
 }
 
 static inline bool Pop(ActorMovementMessageMap_16* apArg1, Object4*& pfreeElem)
@@ -18335,7 +18335,7 @@ unsigned char ActorMovementMessageMap_16_RegisterMessageHandler_MovementMessageJ
       __declspec(align(16)) int tmp3;
       if ((&apArg2->m0)[0] != 0)
       {
-          NoOpFunctor tmp4;
+          NoOpFunctor functor;
           ActorMovementMessageMap_16_UnregisterMessageHandler_MovementMessageJump(apArg1, apArg2);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
@@ -18354,7 +18354,7 @@ unsigned char ActorMovementMessageMap_16_RegisterMessageHandler_MovementMessageJ
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
               BSCRC32_GenerateCRC_2(&tmp2, result2, 0);
               int value10 = tmp2;
-              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
+              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &functor);
               if (result4 != 0)
               {
                   return result4;
@@ -18363,7 +18363,7 @@ unsigned char ActorMovementMessageMap_16_RegisterMessageHandler_MovementMessageJ
                 do
                 {
                     BSTScatterTableBase_Rehash_BSTFreeListElem(sub);
-                    Help_1(result6, sub, value10, tmp3, pfreeElem, tmp4);
+                    Help_1(result6, sub, value10, tmp3, pfreeElem, functor);
                 } while (result6 == 0);
                 return result6;
               }
@@ -18432,9 +18432,9 @@ namespace BSCRC32
 extern unsigned int MovementMessageNewPath_GetClassType_icrc;
 extern "C" void* BSCRC32_GenerateCRC_2(void*, int, int);
 
-inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& tmp4)
+inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& functor)
 {
-    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &tmp4);
+    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &functor);
 }
 
 static inline bool Pop(ActorMovementMessageMap_16* apArg1, Object4*& pfreeElem)
@@ -18476,7 +18476,7 @@ unsigned char ActorMovementMessageMap_16_RegisterMessageHandler_MovementMessageN
       __declspec(align(16)) int tmp3;
       if ((&apArg2->m0)[0] != 0)
       {
-          NoOpFunctor tmp4;
+          NoOpFunctor functor;
           ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageNewPath(apArg1, apArg2);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
@@ -18497,7 +18497,7 @@ unsigned char ActorMovementMessageMap_16_RegisterMessageHandler_MovementMessageN
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
               BSCRC32_GenerateCRC_2(&tmp2, result2, 0);
               int value10 = tmp2;
-              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
+              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &functor);
               if (result4 != 0)
               {
                   return result4;
@@ -18506,7 +18506,7 @@ unsigned char ActorMovementMessageMap_16_RegisterMessageHandler_MovementMessageN
                 do
                 {
                     BSTScatterTableBase_Rehash_BSTFreeListElem(sub);
-                    Help_1(result6, sub, value10, tmp3, pfreeElem, tmp4);
+                    Help_1(result6, sub, value10, tmp3, pfreeElem, functor);
                 } while (result6 == 0);
                 return result6;
               }
@@ -18575,9 +18575,9 @@ namespace BSCRC32
 extern unsigned int MovementMessagePathComplete_GetClassType_icrc;
 extern "C" void* BSCRC32_GenerateCRC_2(void*, int, int);
 
-inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& tmp4)
+inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& functor)
 {
-    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &tmp4);
+    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &functor);
 }
 
 static inline bool Pop(ActorMovementMessageMap_16* apArg1, Object4*& pfreeElem)
@@ -18619,7 +18619,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessagePath
       __declspec(align(16)) int tmp3;
       if ((&apArg2->m0)[0] != 0)
       {
-          NoOpFunctor tmp4;
+          NoOpFunctor functor;
           ActorMovementMessageMap_UnregisterMessageHandler_MovementMessagePathComplete(apArg1, apArg2);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
@@ -18640,7 +18640,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessagePath
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
               BSCRC32_GenerateCRC_2(&tmp2, result2, 0);
               int value10 = tmp2;
-              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
+              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &functor);
               if (result4 != 0)
               {
                   return result4;
@@ -18649,7 +18649,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessagePath
                 do
                 {
                     BSTScatterTableBase_Rehash_BSTFreeListElem(sub);
-                    Help_1(result6, sub, value10, tmp3, pfreeElem, tmp4);
+                    Help_1(result6, sub, value10, tmp3, pfreeElem, functor);
                 } while (result6 == 0);
                 return result6;
               }
@@ -18718,9 +18718,9 @@ namespace BSCRC32
 extern unsigned int MovementMessagePathFailed_GetClassType_icrc;
 extern "C" void* BSCRC32_GenerateCRC_2(void*, int, int);
 
-inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& tmp4)
+inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& functor)
 {
-    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &tmp4);
+    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &functor);
 }
 
 static inline bool Pop(ActorMovementMessageMap_16* apArg1, Object4*& pfreeElem)
@@ -18762,7 +18762,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessagePath
       __declspec(align(16)) int tmp3;
       if ((&apArg2->m0)[0] != 0)
       {
-          NoOpFunctor tmp4;
+          NoOpFunctor functor;
           ActorMovementMessageMap_UnregisterMessageHandler_MovementMessagePathFailed(apArg1, apArg2);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
@@ -18783,7 +18783,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessagePath
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
               BSCRC32_GenerateCRC_2(&tmp2, result2, 0);
               int value10 = tmp2;
-              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
+              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &functor);
               if (result4 != 0)
               {
                   return result4;
@@ -18792,7 +18792,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessagePath
                 do
                 {
                     BSTScatterTableBase_Rehash_BSTFreeListElem(sub);
-                    Help_1(result6, sub, value10, tmp3, pfreeElem, tmp4);
+                    Help_1(result6, sub, value10, tmp3, pfreeElem, functor);
                 } while (result6 == 0);
                 return result6;
               }
@@ -18852,9 +18852,9 @@ void* BSTScatterTableBase_Rehash_BSTFreeListElem(BSTScatterTableBase*);
 int MovementMessagePlayIdle_GetClassType();
 extern "C" void* BSCRC32_GenerateCRC_2(void*, int, int);
 
-inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& tmp4)
+inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& functor)
 {
-    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &tmp4);
+    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &functor);
 }
 
 static inline bool Pop(ActorMovementMessageMap_16* apArg1, Object4*& pfreeElem)
@@ -18896,7 +18896,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessagePlay
       __declspec(align(16)) int tmp3;
       if ((&apArg2->m0)[0] != 0)
       {
-          NoOpFunctor tmp4;
+          NoOpFunctor functor;
           ActorMovementMessageMap_UnregisterMessageHandler_MovementMessagePlayIdle(apArg1, apArg2);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
@@ -18915,7 +18915,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessagePlay
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
               BSCRC32_GenerateCRC_2(&tmp2, classType, 0);
               int value10 = tmp2;
-              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
+              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &functor);
               if (result4 != 0)
               {
                   return result4;
@@ -18924,7 +18924,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessagePlay
                 do
                 {
                     BSTScatterTableBase_Rehash_BSTFreeListElem(sub);
-                    Help_1(result6, sub, value10, tmp3, pfreeElem, tmp4);
+                    Help_1(result6, sub, value10, tmp3, pfreeElem, functor);
                 } while (result6 == 0);
                 return result6;
               }
@@ -18984,9 +18984,9 @@ void* BSTScatterTableBase_Rehash_BSTFreeListElem(BSTScatterTableBase*);
 int MovementMessageSetStaticPath_GetClassType();
 extern "C" void* BSCRC32_GenerateCRC_2(void*, int, int);
 
-inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& tmp4)
+inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& functor)
 {
-    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &tmp4);
+    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &functor);
 }
 
 static inline bool Pop(ActorMovementMessageMap_16* apArg1, Object4*& pfreeElem)
@@ -19028,7 +19028,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageSetS
       __declspec(align(16)) int tmp3;
       if ((&apArg2->m0)[0] != 0)
       {
-          NoOpFunctor tmp4;
+          NoOpFunctor functor;
           ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageSetStaticPath(apArg1, apArg2);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
@@ -19047,7 +19047,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageSetS
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
               BSCRC32_GenerateCRC_2(&tmp2, classType, 0);
               int value10 = tmp2;
-              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
+              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &functor);
               if (result4 != 0)
               {
                   return result4;
@@ -19056,7 +19056,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageSetS
                 do
                 {
                     BSTScatterTableBase_Rehash_BSTFreeListElem(sub);
-                    Help_1(result6, sub, value10, tmp3, pfreeElem, tmp4);
+                    Help_1(result6, sub, value10, tmp3, pfreeElem, functor);
                 } while (result6 == 0);
                 return result6;
               }
@@ -19125,9 +19125,9 @@ namespace BSCRC32
 extern unsigned int MovementMessageUpdateRequestImmediate_GetClassType_icrc;
 extern "C" void* BSCRC32_GenerateCRC_2(void*, int, int);
 
-inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& tmp4)
+inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& functor)
 {
-    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &tmp4);
+    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &functor);
 }
 
 static inline bool Pop(ActorMovementMessageMap_16* apArg1, Object4*& pfreeElem)
@@ -19169,7 +19169,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageUpda
       __declspec(align(16)) int tmp3;
       if ((&apArg2->m0)[0] != 0)
       {
-          NoOpFunctor tmp4;
+          NoOpFunctor functor;
           ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageUpdateRequestImmediate(apArg1, apArg2);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
@@ -19190,7 +19190,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageUpda
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
               BSCRC32_GenerateCRC_2(&tmp2, result2, 0);
               int value10 = tmp2;
-              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
+              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &functor);
               if (result4 != 0)
               {
                   return result4;
@@ -19199,7 +19199,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageUpda
                 do
                 {
                     BSTScatterTableBase_Rehash_BSTFreeListElem(sub);
-                    Help_1(result6, sub, value10, tmp3, pfreeElem, tmp4);
+                    Help_1(result6, sub, value10, tmp3, pfreeElem, functor);
                 } while (result6 == 0);
                 return result6;
               }
@@ -19259,9 +19259,9 @@ void* BSTScatterTableBase_Rehash_BSTFreeListElem(BSTScatterTableBase*);
 int MovementMessageWarpToLocation_GetClassType();
 extern "C" void* BSCRC32_GenerateCRC_2(void*, int, int);
 
-inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& tmp4)
+inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& functor)
 {
-    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &tmp4);
+    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &functor);
 }
 
 static inline bool Pop(ActorMovementMessageMap_16* apArg1, Object4*& pfreeElem)
@@ -19303,7 +19303,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageWarp
       __declspec(align(16)) int tmp3;
       if ((&apArg2->m0)[0] != 0)
       {
-          NoOpFunctor tmp4;
+          NoOpFunctor functor;
           ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageWarpToLocation(apArg1, apArg2);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
@@ -19322,7 +19322,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageWarp
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
               BSCRC32_GenerateCRC_2(&tmp2, classType, 0);
               int value10 = tmp2;
-              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
+              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &functor);
               if (result4 != 0)
               {
                   return result4;
@@ -19331,7 +19331,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageWarp
                 do
                 {
                     BSTScatterTableBase_Rehash_BSTFreeListElem(sub);
-                    Help_1(result6, sub, value10, tmp3, pfreeElem, tmp4);
+                    Help_1(result6, sub, value10, tmp3, pfreeElem, functor);
                 } while (result6 == 0);
                 return result6;
               }
@@ -19391,9 +19391,9 @@ void* BSTScatterTableBase_Rehash_BSTFreeListElem(BSTScatterTableBase*);
 int MovementMessageWarpToMultiple_GetClassType();
 extern "C" void* BSCRC32_GenerateCRC_2(void*, int, int);
 
-inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& tmp4)
+inline void Help_1(unsigned char& result6, BSTScatterTableBase*& sub, int32_t& value10, int& tmp3, Object4*& tmp, NoOpFunctor& functor)
 {
-    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &tmp4);
+    result6 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], value10, &tmp3, &tmp, &functor);
 }
 
 static inline bool Pop(ActorMovementMessageMap_16* apArg1, Object4*& pfreeElem)
@@ -19435,7 +19435,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageWarp
       __declspec(align(16)) int tmp3;
       if ((&apArg2->m0)[0] != 0)
       {
-          NoOpFunctor tmp4;
+          NoOpFunctor functor;
           ActorMovementMessageMap_UnregisterMessageHandler_MovementMessageWarpToMultiple(apArg1, apArg2);
           int tmp2;
           if (Pop(apArg1, pfreeElem))
@@ -19454,7 +19454,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageWarp
               BSTScatterTableBase* sub = (BSTScatterTableBase*)&apArg1->m220;
               BSCRC32_GenerateCRC_2(&tmp2, classType, 0);
               int value10 = tmp2;
-              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &tmp4);
+              unsigned char result4 = BSTScatterTableKernel_SetAt_Actor(sub, (&sub->pTable)[0], tmp2, &tmp3, &pfreeElem, &functor);
               if (result4 != 0)
               {
                   return result4;
@@ -19463,7 +19463,7 @@ unsigned char ActorMovementMessageMap_RegisterMessageHandler_MovementMessageWarp
                 do
                 {
                     BSTScatterTableBase_Rehash_BSTFreeListElem(sub);
-                    Help_1(result6, sub, value10, tmp3, pfreeElem, tmp4);
+                    Help_1(result6, sub, value10, tmp3, pfreeElem, functor);
                 } while (result6 == 0);
                 return result6;
               }

@@ -3271,12 +3271,12 @@ int GetCount_lambda_5e3d6897(int64_t *arFunc,uint64_t arActor)
 {
   uint64_t value2;
   int64_t *value3;
-  int64_t value4;
+  int64_t i;
 
   int result = 0;
   int64_t value1 = Actor_GetBodyPartData(arActor);
   if (value1 != 0) {
-    value4 = 0x1a;
+    i = 0x1a;
     value3 = (int64_t *)(value1 + 0x58);
     do {
       if ((((*value3 != 0) && (value1 = *(int64_t *)(*value3 + 0x100), value1 != 0)) &&
@@ -3284,8 +3284,8 @@ int GetCount_lambda_5e3d6897(int64_t *arFunc,uint64_t arActor)
         ++result;
       }
       ++value3;
-      --value4;
-    } while (value4 != 0);
+      --i;
+    } while (i != 0);
   }
   return result;
 }

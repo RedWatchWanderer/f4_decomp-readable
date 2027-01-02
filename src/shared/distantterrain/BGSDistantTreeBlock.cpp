@@ -4014,23 +4014,23 @@ unsigned int BSTArray_BGSDistantTreeBlock_TreeType_BSTArrayHeapAllocator_Add(Obj
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x28);
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->u0 = aValue->uiNumber;
-	v2->u4 = aValue->fWidth;
-	v2->u8 = aValue->fHeight;
-	v2->uc = aValue->u0;
-	v2->u10 = aValue->v0;
-	v2->u14 = aValue->u1;
-	v2->u18 = aValue->v1;
-	v2->p20 = aValue->spTreeModel;
+	ploc->u0 = aValue->uiNumber;
+	ploc->u4 = aValue->fWidth;
+	ploc->u8 = aValue->fHeight;
+	ploc->uc = aValue->u0;
+	ploc->u10 = aValue->v0;
+	ploc->u14 = aValue->u1;
+	ploc->u18 = aValue->v1;
+	ploc->p20 = aValue->spTreeModel;
 	BSTriShape* p202 = aValue->spTreeModel;
 	if (p202)
 	{
 	_InterlockedIncrement(&p202->m_uiRefCount);
 	}
-	v2->p20 = p202;
+	ploc->p20 = p202;
 	}
 	}
 	return iindex;

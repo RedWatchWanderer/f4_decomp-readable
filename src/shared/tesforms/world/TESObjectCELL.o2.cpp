@@ -9610,7 +9610,7 @@ int BSTBTreePolicy_SetAtImpl_TESObjectCELL_2(Object* arKey, void* arValue, void*
 {
     char tmp;
     BSTBTreePolicy_PreviousValueInvokedDetect tmp2;
-    BSTBTreePolicy_EntryAccum tmp3;
+    BSTBTreePolicy_EntryAccum accum;
     if (arKey->pRoot == 0)
     {
         Object3* value4;
@@ -9632,11 +9632,11 @@ int BSTBTreePolicy_SetAtImpl_TESObjectCELL_2(Object* arKey, void* arValue, void*
     }
     void* root = arKey->pRoot;
     tmp2.rHandler = &tmp;
-    tmp3.Entry = 0;
-    tmp3.pNode = 0;
+    accum.Entry = 0;
+    accum.pNode = 0;
     int tmp4 = 0;
     tmp2.uiUniqueKey = 1;
-    unsigned char result2 = BSTBTreePolicy_InsertEntry_ExtraDataList(arKey, root, &tmp4, &tmp3, arValue, apArg1, &tmp2, 0);
+    unsigned char result2 = BSTBTreePolicy_InsertEntry_ExtraDataList(arKey, root, &tmp4, &accum, arValue, apArg1, &tmp2, 0);
     if (tmp4 != 0)
     {
         Object4* value9;
@@ -9654,8 +9654,8 @@ int BSTBTreePolicy_SetAtImpl_TESObjectCELL_2(Object* arKey, void* arValue, void*
         }
         value9->m68 = 1;
         value9->m20 = root;
-        value9->m0 = tmp3.Entry;
-        value9->m28 = tmp3.pNode;
+        value9->m0 = accum.Entry;
+        value9->m28 = accum.pNode;
         arKey->pRoot = value9;
     }
     arKey->uiActiveEntry += tmp2.uiUniqueKey;

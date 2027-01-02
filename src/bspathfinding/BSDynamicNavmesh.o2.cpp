@@ -415,7 +415,7 @@ struct BSTSmartPointer_NavMesh {
 int Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(const BSTArray_NavMesh_BSScrapArrayAllocator* arArray, const BSTSmartPointer_NavMesh* arValue) {
     uint32_t iSize = arArray->base.size;
     int result = -1;
-    uint32_t v4 = 0;
+    uint32_t i = 0;
     __int64 index = 0;
 
     if (iSize != 0) {
@@ -424,10 +424,10 @@ int Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAl
             if (result != -1)
                 break;
             if (*(void**)((char*)arArray->allocator.data + index) == arValue->pPtr)
-                result = v4;
-            ++v4;
+                result = i;
+            ++i;
             index += 8;
-        } while (v4 < iSize);
+        } while (i < iSize);
     }
     return result;
 }

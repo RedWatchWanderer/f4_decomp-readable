@@ -795,7 +795,7 @@ void ControlMap_ClearControlMap(int64_t self)
   int64_t value2;
   uint64_t value4;
 
-  int64_t value3 = 0x21;
+  int64_t i = 0x21;
   int64_t *value5 = (int64_t *)(self + 8);
   do {
     value1 = (int64_t *)*value5;
@@ -823,8 +823,8 @@ void ControlMap_ClearControlMap(int64_t self)
       }
     }
     ++value5;
-    --value3;
-  } while (value3 != 0);
+    --i;
+  } while (i != 0);
   memset((void *)((int64_t *)(self + 8)), 0, (size_t)(0x108));
 }
 

@@ -12163,7 +12163,7 @@ void Scaleform_GFx_AS3_Tracer_dtor(layout::AS3_Tracer* self)
 {
     uint8_t *v2;
     uint8_t *this_00;
-    int64_t v7;
+    int64_t i;
 
     uint8_t *v1 = reinterpret_cast<uint8_t*>(&self->Blocks);
     *(uint8_t ***)self = (uint8_t **)(&Scaleform_GFx_AS3_Tracer_vftable);
@@ -12184,9 +12184,9 @@ void Scaleform_GFx_AS3_Tracer_dtor(layout::AS3_Tracer* self)
     uint64_t index = 0;
     if (size != 0) {
         do {
-            v7 = *(int64_t *)(reinterpret_cast<int64_t>(self->States.Data.Data) + index * 8);
-            Scaleform::GFx::AS3::TR::State* pState = reinterpret_cast<Scaleform::GFx::AS3::TR::State*>(v7);
-            if (v7 != 0) {
+            i = *(int64_t *)(reinterpret_cast<int64_t>(self->States.Data.Data) + index * 8);
+            Scaleform::GFx::AS3::TR::State* pState = reinterpret_cast<Scaleform::GFx::AS3::TR::State*>(i);
+            if (i != 0) {
                 (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,pState->RegistersAlive_pData);
                 Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(pState->ScopeStack_Data_Data,pState->ScopeStack_Data_Size);
                 (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,reinterpret_cast<uint64_t&>(pState->ScopeStack_Data_Data));
@@ -12194,14 +12194,14 @@ void Scaleform_GFx_AS3_Tracer_dtor(layout::AS3_Tracer* self)
                 (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,reinterpret_cast<uint64_t&>(pState->OpStack_Data_Data));
                 Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(pState->Registers_Data_Data,pState->Registers_Data_Size);
                 (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,reinterpret_cast<uint64_t&>(pState->Registers_Data_Data));
-                (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,v7);
+                (**(vfunc_t **)(*Scaleform_Memory_pGlobalHeap + 0x60))(Scaleform_Memory_pGlobalHeap,i);
             }
             ++index;
         } while (index < size);
     }
-    v7 = self->CatchTraits.Data.Size;
-    uint64_t *v6 = (uint64_t *)(reinterpret_cast<int64_t>(self->CatchTraits.Data.Data) + (v7 - 1) * 8);
-    for (; v7 != 0; --v7) {
+    i = self->CatchTraits.Data.Size;
+    uint64_t *v6 = (uint64_t *)(reinterpret_cast<int64_t>(self->CatchTraits.Data.Data) + (i - 1) * 8);
+    for (; i != 0; --i) {
         this_00 = (uint8_t *)*v6;
         if (this_00 != nullptr) {
             if (((uint64_t)this_00 & 1) != 0) {

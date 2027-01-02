@@ -4912,28 +4912,28 @@ unsigned int BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x28);
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->u0 = aValue->Type;
-	v2->u4 = aValue->fSpotFOV;
-	v2->u8 = aValue->LookAtPos_x;
-	v2->uc = aValue->LookAtPos_y;
-	v2->u10 = aValue->LookAtPos_z;
-	v2->p18 = aValue->spLookAtObject;
+	ploc->u0 = aValue->Type;
+	ploc->u4 = aValue->fSpotFOV;
+	ploc->u8 = aValue->LookAtPos_x;
+	ploc->uc = aValue->LookAtPos_y;
+	ploc->u10 = aValue->LookAtPos_z;
+	ploc->p18 = aValue->spLookAtObject;
 	NiAVObject* p182 = aValue->spLookAtObject;
 	if (p182)
 	{
 	_InterlockedIncrement(&p182->m_uiRefCount);
 	}
-	v2->p18 = p182;
-	v2->p20 = aValue->spLight;
+	ploc->p18 = p182;
+	ploc->p20 = aValue->spLight;
 	NiLight* p202 = aValue->spLight;
 	if (p202)
 	{
 	_InterlockedIncrement(&p202->m_uiRefCount);
 	}
-	v2->p20 = p202;
+	ploc->p20 = p202;
 	}
 	}
 	return iindex;

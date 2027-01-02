@@ -4671,15 +4671,15 @@ unsigned int BSTArray_Add_CombatEquippedItem(Object* apThis, CombatInventoryItem
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v1 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
-	if (v1)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
+	if (ploc)
 	{
-	v1->p0 = aP0;
+	ploc->p0 = aP0;
 	if (aP0)
 	{
 	_InterlockedIncrement(&aP0->m_uiRefCount);
 	}
-	v1->f8 = AITimer_fTimer;
+	ploc->f8 = AITimer_fTimer;
 	}
 	}
 	return iindex;

@@ -1170,19 +1170,19 @@ int BSTextureDB_CreateNullTexture(void* apNameText, NiPointer_NiTexture* apArg2)
     NiTexture* result2 = NiTexture_Create(result, 0, 1);
     if (apArg2->m_pObject != (void*)result2)
     {
-        NiRefObject* value4 = apArg2->m_pObject;
+        NiRefObject* ptmp = apArg2->m_pObject;
         if (result2 != 0)
         {
             void* value3 = apArg2->m_pObject;
             _InterlockedIncrement((long*)&result2->m_uiRefCount);
-            value4 = (NiRefObject*)value3;
+            ptmp = (NiRefObject*)value3;
         }
         apArg2->m_pObject = (NiRefObject*)result2;
-        if (value4 != 0)
+        if (ptmp != 0)
         {
-            if (_InterlockedDecrement((long*)&value4->m_uiRefCount) == 0)
+            if (_InterlockedDecrement((long*)&ptmp->m_uiRefCount) == 0)
             {
-                value4->DeleteThis();
+                ptmp->DeleteThis();
             }
         }
     }

@@ -5454,12 +5454,12 @@ void std_default_delete_QueuedNodeAttaches_operator_call(void*, Arg1* _Ptr)
 	if (_Ptr)
 	{
 	BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor(&_Ptr->k10);
-	NiRefObject* v0 = _Ptr->spParentNode;
-	if (v0)
+	NiRefObject* ptmp = _Ptr->spParentNode;
+	if (ptmp)
 	{
-	if (!_InterlockedDecrement(&v0->m_uiRefCount))
+	if (!_InterlockedDecrement(&ptmp->m_uiRefCount))
 	{
-	v0->DeleteThis();
+	ptmp->DeleteThis();
 	}
 	}
 	MemoryManager::Instance().Deallocate(_Ptr, false);

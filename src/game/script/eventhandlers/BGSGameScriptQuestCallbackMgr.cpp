@@ -4223,13 +4223,13 @@ unsigned int BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Add_BGSGa
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->u0 = aValue->bSetStageOnStart;
-	v2->u4 = aValue->uiStageToSet;
-	v2->u8 = aValue->uiStackID;
-	v2->p10 = aValue->pVM;
+	ploc->u0 = aValue->bSetStageOnStart;
+	ploc->u4 = aValue->uiStageToSet;
+	ploc->u8 = aValue->uiStackID;
+	ploc->p10 = aValue->pVM;
 	IVirtualMachine* p102 = aValue->pVM;
 	if (p102)
 	{

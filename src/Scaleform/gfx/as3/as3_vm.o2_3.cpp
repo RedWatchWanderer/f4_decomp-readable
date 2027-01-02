@@ -9496,8 +9496,8 @@ void Scaleform_GFx_AS3_SlotContainerType_ForEachChild_GC(uint8_t *self,uint8_t *
     uint8_t **v2;
     int64_t index;
 
-    int64_t v3 = reinterpret_cast<Scaleform::GFx::AS3::SlotContainerType*>(self)->VArray_Data_Size;
-    if (v3 != 0) {
+    int64_t i = reinterpret_cast<Scaleform::GFx::AS3::SlotContainerType*>(self)->VArray_Data_Size;
+    if (i != 0) {
         index = 0;
         do {
             v1 = reinterpret_cast<Scaleform::GFx::AS3::SlotContainerType*>(self)->VArray_Data_Data;
@@ -9514,8 +9514,8 @@ void Scaleform_GFx_AS3_SlotContainerType_ForEachChild_GC(uint8_t *self,uint8_t *
                 (*op)(prcc,v2);
             }
             index += 0x38;
-            --v3;
-        } while (v3 != 0);
+            --i;
+        } while (i != 0);
     }
 }
 
@@ -23627,12 +23627,12 @@ int64_t Scaleform_HashNode_GetHash_ulong(int64_t self)
   int64_t value1;
 
   int64_t value2 = 0x1505;
-  int64_t value3 = 4;
+  int64_t i = 4;
   do {
-    value1 = value3 - 1;
-    --value3;
+    value1 = i - 1;
+    --i;
     value2 = value2 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + self);
-  } while (value3 != 0);
+  } while (i != 0);
   return value2;
 }
 
@@ -23665,12 +23665,12 @@ int64_t Scaleform_HashNode_GetHash_GASRefCountBase(int64_t self)
   int64_t value1;
 
   int64_t value2 = 0x1505;
-  int64_t value3 = 8;
+  int64_t i = 8;
   do {
-    value1 = value3 - 1;
-    --value3;
+    value1 = i - 1;
+    --i;
     value2 = value2 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + self);
-  } while (value3 != 0);
+  } while (i != 0);
   return value2;
 }
 
@@ -23718,12 +23718,12 @@ int64_t Scaleform_HashNode_GetHash_AbcMultinameHash(int64_t self)
   int64_t value1;
 
   int64_t value2 = 0x1505;
-  int64_t value3 = 0x10;
+  int64_t i = 0x10;
   do {
-    value1 = value3 - 1;
-    --value3;
+    value1 = i - 1;
+    --i;
     value2 = value2 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + self);
-  } while (value3 != 0);
+  } while (i != 0);
   return value2;
 }
 
@@ -23925,12 +23925,12 @@ int64_t Scaleform_HashNode_GetHash_Abc(int64_t self)
   int64_t value1;
 
   int64_t value2 = 0x1505;
-  int64_t value3 = 4;
+  int64_t i = 4;
   do {
-    value1 = value3 - 1;
-    --value3;
+    value1 = i - 1;
+    --i;
     value2 = value2 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + self);
-  } while (value3 != 0);
+  } while (i != 0);
   return value2;
 }
 

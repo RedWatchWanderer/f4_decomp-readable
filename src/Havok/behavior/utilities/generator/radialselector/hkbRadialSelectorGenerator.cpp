@@ -89,8 +89,8 @@ int hkbRadialSelectorGenerator_getMaxNumChildren(int64_t self,uint64_t flags)
   if ((flags & 1) != 0) {
     return (((fields::hkbRadialSelectorGenerator *)self)->m_currentEndpointIndex == -1) + 1;
   }
-  int64_t value3 = (int64_t)((fields::hkbRadialSelectorGenerator *)self)->m_generatorPairs_m_size;
-  if (0 < value3) {
+  int64_t i = (int64_t)((fields::hkbRadialSelectorGenerator *)self)->m_generatorPairs_m_size;
+  if (0 < i) {
     value2 = *(int64_t * *)&((fields::hkbRadialSelectorGenerator *)self)->m_generatorPairs_m_data;
     do {
       if (*value2 != 0) {
@@ -100,8 +100,8 @@ int hkbRadialSelectorGenerator_getMaxNumChildren(int64_t self,uint64_t flags)
         ++index;
       }
       value2 += 5;
-      --value3;
-    } while (value3 != 0);
+      --i;
+    } while (i != 0);
   }
   return index;
 }

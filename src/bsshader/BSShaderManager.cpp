@@ -1035,15 +1035,15 @@ void BSShaderManager_ReloadShaders_bool(bool abClear)
 
   BSSystemFileStreamer_UncacheAll((uint8_t)(1));
   int64_t *value2 = (int64_t *)BSShaderManager_pspShader;
-  int64_t value3 = 0xd;
+  int64_t i = 0xd;
   do {
     value1 = (int64_t *)*value2;
     if (value1 != nullptr) {
       ((Callback2V)(*(uint64_t *)(*value1 + 0x58)))((uint64_t)(value1), (uint64_t)(abClear));
     }
     ++value2;
-    --value3;
-  } while (value3 != 0);
+    --i;
+  } while (i != 0);
   ImageSpaceManager_ReloadShaders((uint64_t)(ImageSpaceManager_pInstance));
   BSDFDecals_Compute_ReloadShaders();
   BSDismemberCompute_ReloadShaders();

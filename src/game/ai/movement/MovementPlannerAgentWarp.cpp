@@ -944,15 +944,15 @@ unsigned int BSTArray_Add_AVOID_NODE_TYPE(Object* apThis, NiPoint3* aP0, float a
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm38, capacity2, 0x24);
 	if (r0 != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)r0];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)r0];
+	if (ploc)
 	{
-	v2->u0 = aP0->x;
-	v2->u4 = aP0->y;
-	v2->u8 = aP0->z;
-	v2->f18 = aP1;
-	v2->f1c = aP2;
-	v2->u20 = aP3;
+	ploc->u0 = aP0->x;
+	ploc->u4 = aP0->y;
+	ploc->u8 = aP0->z;
+	ploc->f18 = aP1;
+	ploc->f1c = aP2;
+	ploc->u20 = aP3;
 	}
 	}
 	return r0;

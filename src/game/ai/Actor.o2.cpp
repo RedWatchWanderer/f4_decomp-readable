@@ -2215,8 +2215,8 @@ void Actor::UpdatePackageStartLocation()
     void* result = ExtraDataList_GetPackageStartLocation(spExtraList);
     if (result != 0 && pCurrentProcess != 0)
     {
-        void* result2 = AIProcess_GetPackageThatIsRunning_2(pCurrentProcess);
-        if (0 != result2)
+        void* ppack = AIProcess_GetPackageThatIsRunning_2(pCurrentProcess);
+        if (0 != ppack)
         {
             void* parentCell = pParentCell;
             TESObjectREFR_SetPackageStartLocation(this, (TESObjectREFR_GetWorldSpace(this)), parentCell, &md0, data_Angle_z);

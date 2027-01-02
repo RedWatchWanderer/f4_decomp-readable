@@ -870,10 +870,10 @@ void CombatBehaviorDodgeThreat_SaveGame(uint64_t *self,uint64_t apSaveGameBuffer
 {
   CombatObjectT_Save_CombatObject(apSaveGameBuffer, *self);
   {
-    int64_t value1 [2];
-    PathingStreamSaveGame_ctor((uint64_t)(value1), apSaveGameBuffer);
-    ((PathingStreamSaveGame *)value1)->DoWritePathingRequest((void *)(self + 1));
-    PathingStreamSaveGame_dtor((uint64_t)(value1));
+    int64_t stream [2];
+    PathingStreamSaveGame_ctor((uint64_t)(stream), apSaveGameBuffer);
+    ((PathingStreamSaveGame *)stream)->DoWritePathingRequest((void *)(self + 1));
+    PathingStreamSaveGame_dtor((uint64_t)(stream));
   }
   CombatObjectT_Save_CombatObject(apSaveGameBuffer, reinterpret_cast<CombatBehaviorDodgeThreat*>(self)->spAimController);
   AITimer_SaveGame((uint64_t)(self + 3), apSaveGameBuffer);

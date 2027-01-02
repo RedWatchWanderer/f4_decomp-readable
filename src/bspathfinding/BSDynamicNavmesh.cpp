@@ -2484,18 +2484,18 @@ unsigned int BSTArray_Add_InjectedNavmeshRecord(Object* apThis, InjectedNavmeshR
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x20);
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->u0 = aValue->uiNavmeshID;
-	v2->p8 = aValue->spParentCell;
+	ploc->u0 = aValue->uiNavmeshID;
+	ploc->p8 = aValue->spParentCell;
 	BSPathingCell* parentCell = aValue->spParentCell;
 	if (parentCell)
 	{
 	_InterlockedIncrement(&parentCell->uiRefCount);
 	}
-	v2->u10 = aValue->pInfo;
-	v2->p18 = aValue->spNavmesh;
+	ploc->u10 = aValue->pInfo;
+	ploc->p18 = aValue->spNavmesh;
 	NavMesh* p182 = aValue->spNavmesh;
 	if (p182)
 	{

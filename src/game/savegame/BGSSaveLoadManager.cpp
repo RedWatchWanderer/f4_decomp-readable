@@ -6538,16 +6538,16 @@ void BSFixedString_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTSmartPointer_dtor_BoundScript(layout::BSTSmartPointer_BoundScript* self)
 {
-    layout::BSScript_BoundScript* value1 = self->pPtr;
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+    layout::BSScript_BoundScript* ptmp = self->pPtr;
+    if (ptmp != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(ptmp));
         if (interlockedDecrement == 0) {
-            BSScript_BoundScript_ClearProperties(value1);
-            BSFixedString_dtor((reinterpret_cast<char*>(&value1->sType)));
+            BSScript_BoundScript_ClearProperties(ptmp);
+            BSFixedString_dtor((reinterpret_cast<char*>(&ptmp->sType)));
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(value1), false);
+            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(ptmp), false);
         }
         return;
     }

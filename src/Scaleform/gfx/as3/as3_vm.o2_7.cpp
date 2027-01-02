@@ -3965,18 +3965,18 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_SetPtr_AS3_All(uint64_t* self, layout::AS3_Instances_fl_Namespace* p)
 {
-    uint64_t value1;
+    uint64_t ptmp;
     if (reinterpret_cast<uint64_t>(p) != *self) {
         if (p != 0) {
             p->RefCount = p->RefCount + 1U & 0x8fbfffff;
         }
-        value1 = *self;
-        if (value1 != 0) {
-            if ((value1 & 1) != 0) {
-                *self = value1 - 1;
-            } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
-                --*(uint32_t*)(value1 + 0x20);
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
+        ptmp = *self;
+        if (ptmp != 0) {
+            if ((ptmp & 1) != 0) {
+                *self = ptmp - 1;
+            } else if ((*(uint32_t*)(ptmp + 0x20) & 0x3fffff) != 0) {
+                --*(uint32_t*)(ptmp + 0x20);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)ptmp);
             }
         }
         *self = reinterpret_cast<uint64_t>(p);
@@ -3990,18 +3990,18 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Traits_SetPtr(uint64_t* self, layout::AS3_Traits* p)
 {
-    uint64_t value1;
+    uint64_t ptmp;
     if (reinterpret_cast<uint64_t>(p) != *self) {
         if (p != 0) {
             p->RefCount = p->RefCount + 1U & 0x8fbfffff;
         }
-        value1 = *self;
-        if (value1 != 0) {
-            if ((value1 & 1) != 0) {
-                *self = value1 - 1;
-            } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
-                --*(uint32_t*)(value1 + 0x20);
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
+        ptmp = *self;
+        if (ptmp != 0) {
+            if ((ptmp & 1) != 0) {
+                *self = ptmp - 1;
+            } else if ((*(uint32_t*)(ptmp + 0x20) & 0x3fffff) != 0) {
+                --*(uint32_t*)(ptmp + 0x20);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)ptmp);
             }
         }
         *self = reinterpret_cast<uint64_t>(p);
@@ -4015,18 +4015,18 @@ void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_ClassTraits_Traits_SetPtr(uint64_t* self, layout::ClassTraits_Traits* p)
 {
-    uint64_t value1;
+    uint64_t ptmp;
     if (reinterpret_cast<uint64_t>(p) != *self) {
         if (p != 0) {
             p->RefCount = p->RefCount + 1U & 0x8fbfffff;
         }
-        value1 = *self;
-        if (value1 != 0) {
-            if ((value1 & 1) != 0) {
-                *self = value1 - 1;
-            } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
-                --*(uint32_t*)(value1 + 0x20);
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
+        ptmp = *self;
+        if (ptmp != 0) {
+            if ((ptmp & 1) != 0) {
+                *self = ptmp - 1;
+            } else if ((*(uint32_t*)(ptmp + 0x20) & 0x3fffff) != 0) {
+                --*(uint32_t*)(ptmp + 0x20);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)ptmp);
             }
         }
         *self = reinterpret_cast<uint64_t>(p);

@@ -1277,18 +1277,18 @@ extern "C" void* hkOstream_operator_shl_uint(void*, int);
 int hkgpConvexHull::getPlaneIndex(Object3* triangle) const
 {
     unsigned char tmp[512];
-    unsigned char tmp2[32];
+    unsigned char ostr[32];
 
     if (m_data->m_hasIndexing == 0)
     {
         hkgpConvexHullImpl* value = m_data;
-        hkErrStream_ctor(tmp2, tmp, 0x200);
-        void* result3 = hkOstream_operator_shl_uint(hkOstream_operator_shl_char_2(tmp2, "No index available ("), value->m_uid);
+        hkErrStream_ctor(ostr, tmp, 0x200);
+        void* result3 = hkOstream_operator_shl_uint(hkOstream_operator_shl_char_2(ostr, "No index available ("), value->m_uid);
         hkOstream_operator_shl_char_2(result3, ") hkgpConvexHull::buildIndices need to be called before this operation.");
         int result5 = hkError_messageError(0x79f9d886, tmp, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x166);
         if (result5 != 0)
             __debugbreak();
-        hkErrStream_dtor(tmp2);
+        hkErrStream_dtor(ostr);
     }
 
     return triangle->m58;

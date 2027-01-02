@@ -10291,11 +10291,11 @@ unsigned int BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGa
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if (r0 != 0xffffffff)
 	{
-	Elem2_0* v1 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(r0)];
-	if (v1)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(r0)];
+	if (ploc)
 	{
-	v1->u0 = aValue->uiStackID;
-	v1->p8 = aValue->pVM;
+	ploc->u0 = aValue->uiStackID;
+	ploc->p8 = aValue->pVM;
 	IVirtualMachine* v2 = aValue->pVM;
 	if (v2)
 	{

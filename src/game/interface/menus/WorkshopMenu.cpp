@@ -7373,19 +7373,19 @@ unsigned int BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask(Obje
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
 	if (r0 != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)r0];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)r0];
+	if (ploc)
 	{
-	v2->p0 = aValue->First;
+	ploc->p0 = aValue->First;
 	NewInventoryMenuItemLoadTask* v3 = aValue->First;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->iRefCount);
 	}
-	v2->p0 = v3;
-	v2->u8 = aValue->Second_x;
-	v2->uc = aValue->Second_y;
-	v2->u10 = aValue->Second_z;
+	ploc->p0 = v3;
+	ploc->u8 = aValue->Second_x;
+	ploc->uc = aValue->Second_y;
+	ploc->u10 = aValue->Second_z;
 	}
 	}
 	return r0;

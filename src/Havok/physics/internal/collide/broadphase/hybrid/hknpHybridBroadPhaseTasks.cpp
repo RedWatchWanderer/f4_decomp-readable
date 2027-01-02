@@ -173,7 +173,7 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 
 void hknpHybridBroadPhaseTaskContext_dtor(int64_t self)
 {
-  int64_t value3;
+  int64_t i;
 
   uint64_t *value1 = *(uint64_t * *)&((fields::hknpHybridBroadPhaseTaskContext *)self)->m_updateDirtyBodiesTask;
   if (value1 != nullptr) {
@@ -184,7 +184,7 @@ void hknpHybridBroadPhaseTaskContext_dtor(int64_t self)
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
   }
   int64_t *value2 = (int64_t *)(self + 0x30);
-  for (value3 = 8; value3 != 0; --value3) {
+  for (i = 8; i != 0; --i) {
     value1 = (uint64_t *)*value2;
     if (value1 != nullptr) {
       ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
@@ -192,7 +192,7 @@ void hknpHybridBroadPhaseTaskContext_dtor(int64_t self)
     ++value2;
   }
   value2 = (int64_t *)(self + 0x70);
-  for (value3 = 0x10; value3 != 0; --value3) {
+  for (i = 0x10; i != 0; --i) {
     value1 = (uint64_t *)*value2;
     if (value1 != nullptr) {
       ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));

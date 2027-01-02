@@ -2008,12 +2008,12 @@ int64_t Scaleform_HashNode_GetHash_Movie(int64_t self)
   int64_t value1;
 
   int64_t result = 0x1505;
-  int64_t value3 = 8;
+  int64_t i = 8;
   do {
-    value1 = value3 - 1;
-    --value3;
+    value1 = i - 1;
+    --i;
     result = result * 0x1003f + (uint64_t)*(uint8_t *)(value1 + self);
-  } while (value3 != 0);
+  } while (i != 0);
   return result;
 }
 

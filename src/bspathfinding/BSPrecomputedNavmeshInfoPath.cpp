@@ -1769,24 +1769,24 @@ bool BSPathingStream::Trait<BSTHashMap<BSNavmeshInfo const*, unsigned int, BSTDe
 {
     arStream.DoWrite(arVal.uiSize - arVal.uiFree);
 
-    BSTScatterTableEntry* v5 = nullptr;
+    BSTScatterTableEntry* pentry = nullptr;
     BSTScatterTableEntry* v6 = nullptr;
     if (arVal.pTable != nullptr)
     {
-        v5 = arVal.pTable;
+        pentry = arVal.pTable;
         v6 = &arVal.pTable[arVal.uiSize];
-        while (IsEmpty(v5, v6))
-            ++v5;
+        while (IsEmpty(pentry, v6))
+            ++pentry;
     }
 
-    while (v5 != (arVal.pTable != nullptr ? &arVal.pTable[arVal.uiSize] : nullptr))
+    while (pentry != (arVal.pTable != nullptr ? &arVal.pTable[arVal.uiSize] : nullptr))
     {
         const BSNavmeshInfo* key = nullptr;
         unsigned int Value = 0;
-        if (v5 != nullptr)
+        if (pentry != nullptr)
         {
-            key = v5->Key;
-            Value = v5->Value;
+            key = pentry->Key;
+            Value = pentry->Value;
         }
         unsigned int NavMeshID = 0;
         if (key != nullptr)
@@ -1794,8 +1794,8 @@ bool BSPathingStream::Trait<BSTHashMap<BSNavmeshInfo const*, unsigned int, BSTDe
         arStream.DoWriteNumericID(NavMeshID);
         arStream.DoWrite(Value);
         do
-            ++v5;
-        while (v5 < v6 && v5->pNext == nullptr);
+            ++pentry;
+        while (pentry < v6 && pentry->pNext == nullptr);
     }
     return true;
 }

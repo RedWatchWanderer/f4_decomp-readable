@@ -8724,12 +8724,12 @@ int64_t Scaleform_FixedSizeHash_Scaleform_Render_ShapeMeshProvider_operator_call
   int64_t value1;
 
   int64_t result = 0x1505;
-  int64_t value3 = 8;
+  int64_t i = 8;
   do {
-    value1 = value3 - 1;
-    --value3;
+    value1 = i - 1;
+    --i;
     result = result * 0x1003f + (uint64_t)*(uint8_t *)(value1 + data);
-  } while (value3 != 0);
+  } while (i != 0);
   return result;
 }
 
@@ -8739,12 +8739,12 @@ int64_t Scaleform_FixedSizeHash_Scaleform_GFx_ResourceId_operator_call(uint64_t 
   int64_t value1;
 
   int64_t result = 0x1505;
-  int64_t value3 = 4;
+  int64_t i = 4;
   do {
-    value1 = value3 - 1;
-    --value3;
+    value1 = i - 1;
+    --i;
     result = result * 0x1003f + (uint64_t)*(uint8_t *)(value1 + data);
-  } while (value3 != 0);
+  } while (i != 0);
   return result;
 }
 
@@ -15598,12 +15598,12 @@ int64_t Scaleform_HashNode_GetHash_Render(int64_t self)
   int64_t value1;
 
   int64_t result = 0x1505;
-  int64_t value3 = 8;
+  int64_t i = 8;
   do {
-    value1 = value3 - 1;
-    --value3;
+    value1 = i - 1;
+    --i;
     result = result * 0x1003f + (uint64_t)*(uint8_t *)(value1 + self);
-  } while (value3 != 0);
+  } while (i != 0);
   return result;
 }
 
@@ -15620,12 +15620,12 @@ int64_t Scaleform_HashNode_GetHash_StringLH(int64_t self)
   int64_t value1;
 
   int64_t result = 0x1505;
-  int64_t value3 = 4;
+  int64_t i = 4;
   do {
-    value1 = value3 - 1;
-    --value3;
+    value1 = i - 1;
+    --i;
     result = result * 0x1003f + (uint64_t)*(uint8_t *)(value1 + self);
-  } while (value3 != 0);
+  } while (i != 0);
   return result;
 }
 

@@ -646,7 +646,7 @@ void NiEulerRotKey_FillDerivedVals(int64_t pkKeys)
   uint32_t *value4 = (uint32_t *)(pkKeys + 0x14);
   int64_t *value1 = (int64_t *)(pkKeys + 0x30);
 
-  for (int64_t value2 = 3; value2 != 0; --value2) {
+  for (int64_t i = 3; i != 0; --i) {
     if (*value1 != 0) {
       (*reinterpret_cast<const StoredCallback1*>(((int64_t)(int)value4[3] * 8 + reinterpret_cast<uintptr_t>(NiAnimationKey_ms_fillderived))))((uint64_t)(*value1), (uint64_t)(*value4), (uint64_t)(*(uint8_t *)(index + 0x2c + pkKeys)));
     }

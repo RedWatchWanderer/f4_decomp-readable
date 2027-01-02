@@ -2628,7 +2628,7 @@ float CombatGroup::GetTargetLastSuspectedTime(Actor* apTarget) const
     const CombatTarget* CombatTargetForActor;
     float v6;
     unsigned __int64 v7;
-    const CombatTarget* v8;
+    const CombatTarget* pcombatTarget;
     float result;
     Actor* apTargeta;
     unsigned __int64 v11;
@@ -2647,12 +2647,12 @@ float CombatGroup::GetTargetLastSuspectedTime(Actor* apTarget) const
 
     if (apTarget != nullptr
         && (v7 = Actor_GetActorHandle(apTarget, reinterpret_cast<unsigned __int64*>(&apTargeta)),
-            (v8 = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(this, v7)) != nullptr))
+            (pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(this, v7)) != nullptr))
     {
-        if ((v8->Flags.flagsHigh & 1) != 0)
+        if ((pcombatTarget->Flags.flagsHigh & 1) != 0)
             result = 0.0f;
         else
-            result = AITimer_fTimer - v8->fLastKnownTimeStamp.fTimeStamp;
+            result = AITimer_fTimer - pcombatTarget->fLastKnownTimeStamp.fTimeStamp;
     }
     else
     {

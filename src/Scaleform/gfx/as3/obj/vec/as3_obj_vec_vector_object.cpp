@@ -16119,20 +16119,20 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_String::AS3lastIndexOf(long 
     if (from < 0) {
         from += *(int *)(self + 0x60);
     }
-    int64_t v2 = (uint64_t)*(uint32_t *)(self + 0x60) - 1;
+    int64_t i = (uint64_t)*(uint32_t *)(self + 0x60) - 1;
     if ((int64_t)from < (int64_t)((uint64_t)*(uint32_t *)(self + 0x60) - 1)) {
-        v2 = (int64_t)from;
+        i = (int64_t)from;
     }
-    if (v2 >= 0) {
-        v3 = (uint64_t *)(*(int64_t *)(self + 0x58) + v2 * 8);
+    if (i >= 0) {
+        v3 = (uint64_t *)(*(int64_t *)(self + 0x58) + i * 8);
         do {
             if ((uint8_t *)*v3 == this_00) {
-                *a1 = (long)v2;
+                *a1 = (long)i;
                 goto LAB;
             }
-            --v2;
+            --i;
             --v3;
-        } while (v2 >= 0);
+        } while (i >= 0);
     }
     *a1 = -1;
 LAB:

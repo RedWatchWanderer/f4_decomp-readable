@@ -5299,14 +5299,14 @@ unsigned int BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Add(Object* apTh
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
 	if (aValue->pObject)
 	{
 	Scaleform_RefCountImpl_AddRef(aValue->pObject);
 	}
-	v2->u0 = aValue->pObject;
+	ploc->u0 = aValue->pObject;
 	}
 	}
 	return iindex;

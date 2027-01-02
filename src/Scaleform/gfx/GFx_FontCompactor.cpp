@@ -1624,13 +1624,13 @@ int64_t Scaleform_FixedSizeHash_unsigned_short_operator_call(uint64_t self,int64
 {
   int64_t value1;
   int64_t result = 0x1505;
-  int64_t value3 = 2;
+  int64_t i = 2;
 
   do {
-    value1 = value3 - 1;
-    --value3;
+    value1 = i - 1;
+    --i;
     result = result * 0x1003f + (uint64_t)*(uint8_t *)(value1 + data);
-  } while (value3 != 0);
+  } while (i != 0);
   return result;
 }
 

@@ -223,10 +223,10 @@ uint8_t ActorMover::ActorMover_SetGoal_BSTSmartPointer(void* aspRequest)
         _InterlockedIncrement((long*)&result->pPtr->uiRefCount);
         if (value2 != 0)
         {
-            IMovementSetGoal* result2 = value2->GetInterface(IMovementSetGoal_TypeString);
-            if (result2 != 0)
+            IMovementSetGoal* psetGoal = value2->GetInterface(IMovementSetGoal_TypeString);
+            if (psetGoal != 0)
             {
-                value8 = result2->SetGoal(aspRequest);
+                value8 = psetGoal->SetGoal(aspRequest);
             }
             if (_InterlockedDecrement((long*)&value2->uiRefCount) == 0)
             {

@@ -21639,15 +21639,15 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_MethodInfo(uint8_t *, void*, uint
 void Scaleform_ArrayData_Resize_MethodInfo(layout::ArrayData_MethodInfo_AllocatorLH_MethodInfo* self,uint64_t newSize)
 {
     uint64_t *v2;
-    int64_t v3;
+    int64_t i;
     uint64_t *v4;
 
     uint64_t size = self->Size;
     Scaleform_ArrayDataBase_ResizeNoConstruct_MethodInfo(reinterpret_cast<uint8_t*>(self),self,newSize);
     if (newSize > size) {
         v4 = (uint64_t *)(size * 0x38 + reinterpret_cast<int64_t>(self->Data));
-        v3 = newSize - size;
-        if (v3 != 0) {
+        i = newSize - size;
+        if (i != 0) {
             v2 = v4 + 3;
             do {
                 if (v4 != nullptr) {
@@ -21661,8 +21661,8 @@ void Scaleform_ArrayData_Resize_MethodInfo(layout::ArrayData_MethodInfo_Allocato
                 }
                 v4 += 7;
                 v2 += 7;
-                --v3;
-            } while (v3 != 0);
+                --i;
+            } while (i != 0);
         }
     }
 }
@@ -22013,13 +22013,13 @@ void Scaleform_ArrayDataCC_Resize(uint8_t *self,uint64_t newSize)
 {
     int64_t defaultValue;
     int64_t *v4;
-    int64_t v5;
+    int64_t i;
 
     uint64_t size = *(uint64_t *)(self + 8);
     Scaleform_ArrayDataBase_ResizeNoConstruct_ASString_323(self,self,newSize);
     if (newSize > size) {
         v4 = (int64_t *)(*(int64_t *)self + size * 8);
-        for (v5 = newSize - size; v5 != 0; --v5) {
+        for (i = newSize - size; i != 0; --i) {
             if (v4 != nullptr) {
                 defaultValue = *(int64_t *)(self + 0x18);
                 *v4 = defaultValue;

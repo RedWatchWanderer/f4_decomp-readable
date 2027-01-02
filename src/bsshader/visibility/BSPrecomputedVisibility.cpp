@@ -3392,16 +3392,16 @@ unsigned int BSTArray_Add_CellVisibilityDataRecord(Object* apThis, CellVisibilit
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->p0 = aValue->spVisData;
+	ploc->p0 = aValue->spVisData;
 	CellVisibilityData* visData = aValue->spVisData;
 	if (visData)
 	{
 	_InterlockedIncrement(&visData->uiRefCount);
 	}
-	v2->u8 = aValue->CellID;
+	ploc->u8 = aValue->CellID;
 	}
 	}
 	return iindex;
@@ -3483,17 +3483,17 @@ unsigned int BSTArray_Add_MultiCellVisibilityData(Object* apThis, PendingDynamic
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->p0 = aValue->spObj;
+	ploc->p0 = aValue->spObj;
 	NiAVObject* obj = aValue->spObj;
 	if (obj)
 	{
 	_InterlockedIncrement(&obj->m_uiRefCount);
 	}
-	v2->p0 = obj;
-	v2->u8 = aValue->bIsRemoval;
+	ploc->p0 = obj;
+	ploc->u8 = aValue->bIsRemoval;
 	}
 	}
 	return iindex;

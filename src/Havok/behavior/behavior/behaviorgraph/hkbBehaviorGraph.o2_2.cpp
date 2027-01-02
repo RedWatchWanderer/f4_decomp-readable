@@ -575,13 +575,13 @@ void hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_0(uint8_t *self,uint
 {
     int64_t v2;
     int64_t *v3;
-    int64_t v4;
+    int64_t i;
     uint64_t home_8;
 
     hkStringPtr_ctor((uint8_t *)(&home_8));
     int v1 = *(int *)(*(int64_t *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes + 8);
-    for (v4 = 0; v4 < v1; ++v4) {
-        v2 = *(int64_t *)(**(int64_t * *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes + v4 * 8);
+    for (i = 0; i < v1; ++i) {
+        v2 = *(int64_t *)(**(int64_t * *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes + i * 8);
         if (bit_1((uint32_t)(int)reinterpret_cast<hkbNodeInfo*>(v2)->m_flags)) {
             v3 = reinterpret_cast<hkbNodeInfo*>(v2)->m_nodeClone;
             reinterpret_cast<uint64_t&>(reinterpret_cast<hkbContext*>(context)->m_behavior) = *(uint64_t *)(v2 + 0x10);

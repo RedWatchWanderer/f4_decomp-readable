@@ -616,12 +616,12 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Add(Object* 
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->u0 = apArg1->pNavMesh;
-	v2->u8 = apArg1->usTriangle;
-	v2->u10 = apArg1->iEdgeIndex;
+	ploc->u0 = apArg1->pNavMesh;
+	ploc->u8 = apArg1->usTriangle;
+	ploc->u10 = apArg1->iEdgeIndex;
 	}
 	}
 	return iindex;

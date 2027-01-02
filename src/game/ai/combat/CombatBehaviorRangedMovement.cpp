@@ -1670,10 +1670,10 @@ void CombatStaticBlackboardMemberArray_AddMember_CombatBehaviorContextRangedMove
 	if (r0 != 0xffffffff)
 	{
 	Elem2_0* data2 = (Elem2_0*)(apThis->k0.data);
-	Elem2_0* v2 = &data2[(unsigned __int64)(r0)];
-	if (v2)
+	Elem2_0* ploc = &data2[(unsigned __int64)(r0)];
+	if (ploc)
 	{
-	v2->p0 = apMember;
+	ploc->p0 = apMember;
 	}
 	v3 = data2;
 	}

@@ -135,15 +135,15 @@ typedef void (*StoredCallback1)(uint64_t);
 void BGSTextureSet_InitializeData(int64_t self)
 {
   int64_t *value1 = (int64_t *)(self + 0x80);
-  int64_t value2 = 8;
+  int64_t i = 8;
   int64_t *value3 = value1;
 
   do {
     (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x10)))((uint64_t)(value3));
     value3 += 2;
     value1 += 2;
-    --value2;
-  } while (value2 != 0);
+    --i;
+  } while (i != 0);
   *(uint64_t *)&((fields::BGSTextureSet *)self)->pDecalData = 0;
   ((fields::BGSTextureSet *)self)->iFlags = 0;
 }

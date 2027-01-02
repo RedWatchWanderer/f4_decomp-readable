@@ -263,7 +263,7 @@ void DebrisInstanceManager::Reset()
 {
     int cur2;
     BSTScatterTableEntry* cur;
-    NiRefObject* value7;
+    NiRefObject* ptmp;
     if (this->m_debrisNode)
     {
         NiNode_DetachAllChildren((this->m_debrisNode));
@@ -280,14 +280,14 @@ void DebrisInstanceManager::Reset()
                 if (cur->pNext != nullptr)
                 {
                     BSTScatterTableKernel_NoOpFunctor_DebrisInstanceGroup(cur, ((uint8_t*)cur) + 0x8);
-                    value7 = cur->Value;
+                    ptmp = cur->Value;
                     cur->pNext = 0;
-                    if (value7)
+                    if (ptmp)
                     {
-                        long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
+                        long count0 = _InterlockedDecrement((long*)&ptmp->m_uiRefCount);
                         if (0 == count0)
                         {
-                            value7->DeleteThis();
+                            ptmp->DeleteThis();
                         }
                     }
                 }

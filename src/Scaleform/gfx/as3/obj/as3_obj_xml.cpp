@@ -14713,7 +14713,7 @@ uint64_t * Scaleform_GFx_AS3_InstanceTraits_MethodInd_ctor(uint64_t *self,uint64
   *(uint32_t *)(self + 0xf) = 9;
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_InstanceTraits_MethodInd_vftable);
   uint8_t **value1 = (uint8_t **)Scaleform_GFx_AS3_InstanceTraits_MethodInd_f;
-  for (int64_t value2 = 3; value2 != 0; --value2) {
+  for (int64_t i = 3; i != 0; --i) {
     Scaleform_GFx_AS3_Traits_Add2VT_ClassInfo((uint64_t)(self), (uint64_t)(Scaleform_GFx_AS3_fl_FunctionCI), (uint64_t)(value1));
     value1 += 6;
   }
@@ -15992,7 +15992,7 @@ uint64_t * Scaleform_GFx_AS3_InstanceTraits_Thunk_ctor(uint64_t *self,uint64_t v
   *(uint32_t *)(self + 0xf) = 9;
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_InstanceTraits_Thunk_vftable);
   uint8_t **value1 = (uint8_t **)Scaleform_GFx_AS3_InstanceTraits_Thunk_f;
-  for (int64_t value2 = 3; value2 != 0; --value2) {
+  for (int64_t i = 3; i != 0; --i) {
     Scaleform_GFx_AS3_Traits_Add2VT_ClassInfo((uint64_t)(self), (uint64_t)(Scaleform_GFx_AS3_fl_FunctionCI), (uint64_t)(value1));
     value1 += 6;
   }
@@ -16338,7 +16338,7 @@ uint64_t * Scaleform_GFx_AS3_InstanceTraits_VTableInd_ctor(uint64_t *self,uint64
   *(uint32_t *)(self + 0xf) = 9;
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_InstanceTraits_VTableInd_vftable);
   uint8_t **value1 = (uint8_t **)Scaleform_GFx_AS3_InstanceTraits_VTableInd_f;
-  for (int64_t value2 = 3; value2 != 0; --value2) {
+  for (int64_t i = 3; i != 0; --i) {
     Scaleform_GFx_AS3_Traits_Add2VT_ClassInfo((uint64_t)(self), (uint64_t)(Scaleform_GFx_AS3_fl_FunctionCI), (uint64_t)(value1));
     value1 += 6;
   }

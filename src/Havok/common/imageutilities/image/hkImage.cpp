@@ -142,16 +142,16 @@ int hkImage_Descriptor_getNumBitsPerPixel(int64_t self)
   if (isInterleaved == '\0') {
     return -1;
   }
-  int64_t value4 = (int64_t)*(int *)(self + 0x10);
+  int64_t i = (int64_t)*(int *)(self + 0x10);
   int index = 0;
-  if (0 < value4) {
+  if (0 < i) {
     value3 = (uint8_t *)(*(int64_t *)(self + 8) + 10);
     do {
       sizeOf = (int)hkImage_getSizeOf((uint64_t)(*value3));
       value3 += 0xc;
       index += sizeOf;
-      --value4;
-    } while (value4 != 0);
+      --i;
+    } while (i != 0);
   }
   return index * 8;
 }

@@ -440,19 +440,19 @@ void NiControllerSequence_CreateSequenceFromFile_char(void* pcFilename, unsigned
     NiControllerSequence_CreateSequenceFromFile_NiStream(kStream, uiIndex, &spTempControllerSequence);
     if (apArg3->m_pObject != (void*)spTempControllerSequence)
     {
-        NiControllerSequence* value7 = apArg3->m_pObject;
+        NiControllerSequence* ptmp = apArg3->m_pObject;
         if (spTempControllerSequence != 0)
         {
             void* value6 = apArg3->m_pObject;
             _InterlockedIncrement((long*)&spTempControllerSequence->m_uiRefCount);
-            value7 = (NiControllerSequence*)value6;
+            ptmp = (NiControllerSequence*)value6;
         }
         apArg3->m_pObject = (NiControllerSequence*)spTempControllerSequence;
-        if (value7 != 0)
+        if (ptmp != 0)
         {
-            if (_InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
+            if (_InterlockedDecrement((long*)&ptmp->m_uiRefCount) == 0)
             {
-                value7->DeleteThis();
+                ptmp->DeleteThis();
             }
         }
     }

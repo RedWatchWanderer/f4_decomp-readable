@@ -4601,16 +4601,16 @@ unsigned int BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_Add(Object* 
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
-	if (v2)
+	Elem2_0* ploc = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->p0 = aValue->spDoor;
+	ploc->p0 = aValue->spDoor;
 	BSPathingDoor* door = aValue->spDoor;
 	if (door)
 	{
 	_InterlockedIncrement(&door->uiRefCount);
 	}
-	v2->u8 = (unsigned short)aValue->iTriangleIndex;
+	ploc->u8 = (unsigned short)aValue->iTriangleIndex;
 	}
 	}
 	return (unsigned int)iindex;
