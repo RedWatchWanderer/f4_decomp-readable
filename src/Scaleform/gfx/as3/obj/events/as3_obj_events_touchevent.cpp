@@ -11925,7 +11925,7 @@ TraitsSub::~TraitsSub() {
 
 // @f4 0x142219e20
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_dtor {
-// addr: 0x142219a70
+// addr: 0x142219e20
 // src: reasoned name (symbol map: ?ReleaseNode@ASStringNode@GFx@Scaleform@@QEAAXXZ,
 //      ??1Event@fl_events@Instances@AS3@GFx@Scaleform@@UEAA@XZ)
 

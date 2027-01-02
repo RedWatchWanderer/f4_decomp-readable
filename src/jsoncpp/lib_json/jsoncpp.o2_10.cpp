@@ -38,10 +38,10 @@ void StyledWriter::unindent() {
 // @f4 0x1414a1070  VC/ios:355
 struct std_ios_base { unsigned char unknown[0x18]; unsigned _Fmtfl; };
 
-std_ios_base* std_uppercase(std_ios_base* self)
+std_ios_base* std_uppercase(std_ios_base* _Iosbase)
 {
-    self->_Fmtfl |= 4;
-    return self;
+    _Iosbase->_Fmtfl |= 4;
+    return _Iosbase;
 }
 
 // @f4 0x1414a1080  jsoncpp/src/lib_json/jsoncpp.cpp:2108

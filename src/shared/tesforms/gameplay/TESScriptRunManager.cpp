@@ -854,10 +854,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESScriptRunManager_lambda_a2723ad3_operator_call(const uint32_t& key, void* const& item)
+bool TESScriptRunManager_lambda_a2723ad3_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -880,9 +880,9 @@ bool TESScriptRunManager_lambda_ee1c6f23_operator_call(uint32_t* key, layout::BS
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool TESScriptRunManager_lambda_e6c696ed_operator_call(void*, void* entry)
+bool TESScriptRunManager_lambda_e6c696ed_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

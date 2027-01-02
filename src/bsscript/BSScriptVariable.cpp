@@ -1002,82 +1002,82 @@ class BSTBTreePolicy<unsigned __int64, unsigned __int64,
 // src: PDB, BSTBTreePolicy::InsertEntry for the unsigned __int64 scrap set.
 template <>
 bool UInt64ScrapTree::InsertEntry(
-    Node *node, unsigned &split, EntryAccum &result, const Key &key,
-    const Key &value, PreviousValueInvokedDetect<NoOpFunctor> &existing,
-    bool unique) {
-  const unsigned uiused = node->size;
+    Node *apNode, unsigned &aruiHeightModified, EntryAccum &arAccum, const Key &arKey,
+    const Key &arValue, PreviousValueInvokedDetect<NoOpFunctor> &arPreviousValue,
+    bool abRequireUnique) {
+  const unsigned uiused = apNode->size;
   unsigned uileft = 0, hi = uiused;
   while (uileft < hi) {
     const unsigned mid = (uileft + hi) >> 1;
-    if (key <= node->keys[mid].key)
+    if (arKey <= apNode->keys[mid].key)
       hi = mid;
     else
       uileft = mid + 1;
   }
-  if (hi < uiused && node->keys[hi].key == key) {
-    if (!unique) {
-      existing.countAdded = 0;
+  if (hi < uiused && apNode->keys[hi].key == arKey) {
+    if (!abRequireUnique) {
+      arPreviousValue.countAdded = 0;
       return true;
     }
-    existing.countAdded = 0;
+    arPreviousValue.countAdded = 0;
     return false;
   }
   EntryAccum accum;
   accum.right = 0;
-  Node *pnextNode = node->children[hi];
+  Node *pnextNode = apNode->children[hi];
   if (pnextNode) {
-    bool ok = InsertEntry(pnextNode, split, accum, key, value, existing, unique);
-    if (!split)
+    bool ok = InsertEntry(pnextNode, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
+    if (!aruiHeightModified)
       return ok;
   } else {
-    accum.entry.key = key;
-    split = 1;
+    accum.entry.key = arKey;
+    aruiHeightModified = 1;
   }
   if (uiused < Capacity) {
-    node->BSTBTreePolicy_ShiftRight_uint64_BSTScrapSet(hi, uiused);
-    new (node->keys + hi) Entry(accum.entry);
-    node->children[hi + 1] = accum.right;
-    node->size = uiused + 1;
-    split = 0;
+    apNode->BSTBTreePolicy_ShiftRight_uint64_BSTScrapSet(hi, uiused);
+    new (apNode->keys + hi) Entry(accum.entry);
+    apNode->children[hi + 1] = accum.right;
+    apNode->size = uiused + 1;
+    aruiHeightModified = 0;
     return true;
   }
   Node *right = NewNode();
   if (hi < Half) {
-    result.AdoptNodeEntry(node, Half - 1);
+    arAccum.AdoptNodeEntry(apNode, Half - 1);
     const unsigned moveCount = Half - 1 - hi;
     if (moveCount) {
       size_t bytes = moveCount * sizeof(Entry);
-      memmove_s(node->keys + hi + 1, bytes, node->keys + hi, bytes);
+      memmove_s(apNode->keys + hi + 1, bytes, apNode->keys + hi, bytes);
       bytes = moveCount * sizeof(Node *);
-      memmove_s(node->children + 2 + hi, bytes, node->children + 1 + hi, bytes);
+      memmove_s(apNode->children + 2 + hi, bytes, apNode->children + 1 + hi, bytes);
     }
-    new (node->keys + hi) Entry(accum.entry);
-    node->children[hi + 1] = accum.right;
-    memcpy_s(right->keys, Half * sizeof(Entry), node->keys + Half,
+    new (apNode->keys + hi) Entry(accum.entry);
+    apNode->children[hi + 1] = accum.right;
+    memcpy_s(right->keys, Half * sizeof(Entry), apNode->keys + Half,
              Half * sizeof(Entry));
     memcpy_s(right->children + 1, Half * sizeof(Node *),
-             node->children + Half + 1, Half * sizeof(Node *));
+             apNode->children + Half + 1, Half * sizeof(Node *));
   } else {
     unsigned dest = 0;
     const unsigned shift = hi - Half;
     if (shift) {
-      result.AdoptNodeEntry(node, Half);
+      arAccum.AdoptNodeEntry(apNode, Half);
       const unsigned prefix = shift - 1;
-      right->BSTBTreePolicy_MoveToNode_uint64_BSTScrapSet(0, node, Half + 1, prefix);
+      right->BSTBTreePolicy_MoveToNode_uint64_BSTScrapSet(0, apNode, Half + 1, prefix);
       new (right->keys + prefix) Entry(accum.entry);
       right->children[prefix + 1] = accum.right;
       dest = shift;
     } else {
-      result.entry.key = accum.entry.key;
-      result.right = accum.right;
+      arAccum.entry.key = accum.entry.key;
+      arAccum.right = accum.right;
     }
     if (dest < Half)
-      right->BSTBTreePolicy_MoveToNode_uint64_BSTScrapSet(dest, node, Half + dest, Half - dest);
+      right->BSTBTreePolicy_MoveToNode_uint64_BSTScrapSet(dest, apNode, Half + dest, Half - dest);
   }
-  node->size = Half;
+  apNode->size = Half;
   right->size = Half;
-  right->children[0] = result.right;
-  result.right = right;
+  right->children[0] = arAccum.right;
+  arAccum.right = right;
   return true;
 }
 
@@ -1691,7 +1691,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_e0c11438
 
 // @f4 0x1426f1cf0  bscore/bstbtree.h:966
-// addr: 0x140063c60
+// addr: 0x1426f1cf0
 // src: reasoned from disassembly
 class TESObjectREFR;
 

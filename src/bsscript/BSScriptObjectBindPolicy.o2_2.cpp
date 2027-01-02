@@ -172,13 +172,13 @@ struct BSFixedStringTarget {
     uint64_t pNext;
 };
 
-void BSTScatterTableKernel_DestructEntry_MergedBoundScript(BSFixedStringTarget* self) {
-    self->pNext = 0;
+void BSTScatterTableKernel_DestructEntry_MergedBoundScript(BSFixedStringTarget* apEntry) {
+    apEntry->pNext = 0;
 
-    void* arg_rcx = (reinterpret_cast<uint8_t*>(self) + 0x8);
+    void* arg_rcx = (reinterpret_cast<uint8_t*>(apEntry) + 0x8);
     BSScript_MergedBoundScript_dtor(arg_rcx);
 
-    BSFixedString_dtor(self);
+    BSFixedString_dtor(apEntry);
 }
 
 // @f4 0x1426ea450  bscore/BSTScatterTable.h:301
@@ -823,13 +823,13 @@ template BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::Bo
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_MergedBoundScript {
 extern char BSTScatterTableKernel_deadbeef_MergedBoundScript;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_MergedBoundScript() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_MergedBoundScript() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_MergedBoundScript() const
 {
     return &BSTScatterTableKernel_deadbeef_MergedBoundScript;
 }
@@ -1132,15 +1132,15 @@ struct LocalStand {
     void* unk00;
     ScatterTable table;
 
-    bool BSTHashMapBase_RemoveAt_BoundScript(const uint64_t& key, void* receiver);
+    bool BSTHashMapBase_RemoveAt_BoundScript(const uint64_t& aKey, void* aValue);
 };
 
-bool LocalStand::BSTHashMapBase_RemoveAt_BoundScript(const uint64_t& aKey, void* receiver)
+bool LocalStand::BSTHashMapBase_RemoveAt_BoundScript(const uint64_t& aKey, void* aValue)
 {
     ScatterTable& map = table;
     uint32_t crc;
     BSCRC32_GenerateCRC_uint64(crc, aKey, 0);
-    void* target = receiver;
+    void* target = aValue;
     return map.BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmallSharedArray_BSTSmartPointer_BSScriptObjectBindPolicy(map.entries, crc, aKey, &target);
 }
 }   // namespace ns_BSTHashMapBase_RemoveAt_BoundScript
@@ -1172,15 +1172,15 @@ struct Table
 	void*    entries;  // 20
 
 	void BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmallSharedArray_BSTSmartPointer_BSScriptObjectBindPolicy(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
-	void BSTScatterTableBase_RemoveAtImpl_BoundScript(void* const& a_key, void* a_value);
+	void BSTScatterTableBase_RemoveAtImpl_BoundScript(void* const& aKey, void* aValue);
 };
 
-void Table::BSTScatterTableBase_RemoveAtImpl_BoundScript(void* const& aKey, void* a_value)
+void Table::BSTScatterTableBase_RemoveAtImpl_BoundScript(void* const& aKey, void* aValue)
 {
 	Table* t = this;
 	uint32_t hash;
 	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-	void* value = a_value;
+	void* value = aValue;
 	t->BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmallSharedArray_BSTSmartPointer_BSScriptObjectBindPolicy(t->entries, hash, aKey, value);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BoundScript
@@ -1254,20 +1254,20 @@ inline BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* GetFreeEnt
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy_3(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* entries, uint32_t auiHashValue, const BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy_3(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* apTable, uint32_t auiHashValue, const BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* apEntry)
 {
-    if (entries) {
-    BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+    BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
     if (!phead->pNext) {
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
         phead->pNext = table->pTerminator;
         --table->uiFree;
         return true;
     }
-    BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* freeEntry = GetFreeEntry(table, entries);
+    BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* freeEntry = GetFreeEntry(table, apTable);
     uint32_t residentHash;
     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-    BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+    BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
     if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->pNext = phead->pNext;
@@ -1311,20 +1311,20 @@ extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_SimpleValue(BSTSc
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts an entry into a chained scatter table, moving the resident entry when it is not in its home bucket.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy_4(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy_4(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->pNext = table->pTerminator;
             --table->uiFree;
         } else {
-            BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_SimpleValue(table, entries);
+            BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_SimpleValue(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-            BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->pNext = phead->pNext;
@@ -1381,20 +1381,20 @@ inline BSTScatterTableEntry* GetFreeEntry(BSTScatterTableKernel* table, BSTScatt
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptObjectBindPolicy_2(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptObjectBindPolicy_2(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
 {
-    if (entries) {
-    BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+    BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
     if (!phead->pNext) {
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
         phead->pNext = table->pTerminator;
         --table->uiFree;
         return true;
     }
-    BSTScatterTableEntry* freeEntry = GetFreeEntry(table, entries);
+    BSTScatterTableEntry* freeEntry = GetFreeEntry(table, apTable);
     uint32_t residentHash;
     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+    BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
     if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
         freeEntry->pNext = phead->pNext;

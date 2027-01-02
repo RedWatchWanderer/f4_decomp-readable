@@ -124,13 +124,13 @@ unsigned int LocalBSOverdrive::GetTypeCRC() const
 namespace ns_BSAudioEffects_BSOverdriveParams_GetNameS {
 extern char BSAudioEffects_sBSOverdriveParamsNameC;
 
-class BGSProcedureRangeExecState
+class BSOverdriveParams
 {
 public:
     const void* BSAudioEffects_BSOverdriveParams_GetNameS() const;
 };
 
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSOverdriveParams_GetNameS() const
+const void* BSOverdriveParams::BSAudioEffects_BSOverdriveParams_GetNameS() const
 {
     return &BSAudioEffects_sBSOverdriveParamsNameC;
 }
@@ -518,13 +518,13 @@ unsigned int LocalBSStateVariableFilter::GetTypeCRC() const
 namespace ns_BSAudioEffects_BSStateVariableFilterParams_GetNameS {
 extern char BSAudioEffects_sBSStateVariableFilterParamsNameC;
 
-class BGSProcedureRangeExecState
+class BSStateVariableFilterParams
 {
 public:
     const void* BSAudioEffects_BSStateVariableFilterParams_GetNameS() const;
 };
 
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSStateVariableFilterParams_GetNameS() const
+const void* BSStateVariableFilterParams::BSAudioEffects_BSStateVariableFilterParams_GetNameS() const
 {
     return &BSAudioEffects_sBSStateVariableFilterParamsNameC;
 }
@@ -946,13 +946,13 @@ unsigned int LocalBSDelayEffect::GetTypeCRC() const
 namespace ns_BSAudioEffects_BSDelayEffectParams_GetNameS {
 extern char BSAudioEffects_sBSDelayEffectParamsNameC;
 
-class BGSProcedureRangeExecState
+class BSDelayEffectParams
 {
 public:
     const void* BSAudioEffects_BSDelayEffectParams_GetNameS() const;
 };
 
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSDelayEffectParams_GetNameS() const
+const void* BSDelayEffectParams::BSAudioEffects_BSDelayEffectParams_GetNameS() const
 {
     return &BSAudioEffects_sBSDelayEffectParamsNameC;
 }
@@ -1399,11 +1399,11 @@ inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableE
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSIAudioEffect(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_BSIAudioEffect(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -1414,11 +1414,11 @@ bool BSTScatterTableKernel_SetAt_BSIAudioEffect(BSTScatterTableKernel* table, BS
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(table, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(table, apTable);
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -1483,7 +1483,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_BSDelayEffectParams(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BSDelayEffectParams(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BSDelayEffectParams;
@@ -1517,7 +1517,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_BSOverdriveParams(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BSOverdriveParams(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BSOverdriveParams;
@@ -1551,7 +1551,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_BSStateVariableFilterParams(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BSStateVariableFilterParams(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BSStateVariableFilterParams;
@@ -2657,21 +2657,21 @@ extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSIAudioEffect_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSIAudioEffect_2(BSTScatterTableKernel* table, ScatterEntry* apTable, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(table, entries);
+            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            ScatterEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

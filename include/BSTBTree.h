@@ -65,6 +65,14 @@ public:
         return false;
     }
 
+    // calls the functor with every key and value, in the order of the keys, as long as it answers Continue
+    template<class FunctorType> void ForEachImpl(const FunctorType& arFunctor) const
+    {
+        if (pRoot)
+            IterateNode(pRoot, arFunctor);
+    }
+    template<class FunctorType> static BSContainer::ForEachResult IterateNode(const Node* apNode, const FunctorType& arFunctor);
+
     unsigned int uiActiveEntry;
     unsigned int uiAllocatedSize;
     Node* pRoot;

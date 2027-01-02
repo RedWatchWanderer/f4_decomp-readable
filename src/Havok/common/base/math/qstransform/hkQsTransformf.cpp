@@ -64,11 +64,11 @@ struct Dst {
 
 void hkRotationf_set(Dst* dst, uint64_t* src);
 
-void hkQsTransformf_copyToTransformNoScale(Src* src, Dst* dst)
+void hkQsTransformf_copyToTransformNoScale(Src* src, Dst* transformOut)
 {
-    hkRotationf_set(dst, &src->m_rotation);
+    hkRotationf_set(transformOut, &src->m_rotation);
     __m128 v = *(__m128*)&src->m_translation;
-    *(__m128*)&dst->m_translation = v;
+    *(__m128*)&transformOut->m_translation = v;
 }
 
 // @f4 0x141871230  Havok/common/base/math/qstransform/hkQsTransformf.cpp:125

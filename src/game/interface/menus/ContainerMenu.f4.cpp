@@ -480,13 +480,13 @@ static inline void RefreshPlayer(ItemMessageData* data)
     }
 }
 
-uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
+uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& arMessage)
 {
     uint32_t result = 0;
     uint32_t value; // one scratch number: the menu mode on close, the sender handle on item changes
     ContextSave context(0x42);
 
-    switch (message.eType) {
+    switch (arMessage.eType) {
     case UIMT_UPDATE:
         if (menu->ContainerIsAnimatingOpen) {
             ReferencePtr container(Lookup(&menu->hContainerRef.iBits));
@@ -511,7 +511,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
         break;
 
     case UIMT_SHOW: {
-        OpenMessageData* data = (OpenMessageData*)message.QData();
+        OpenMessageData* data = (OpenMessageData*)arMessage.QData();
         uint32_t handle = data->handle;
         ContainerMenuBase_SetContainerRef(menu, &handle);
         ContainerMenuBase_SetContainerMenuMode(menu, data->mode);
@@ -583,16 +583,16 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
     }
 
     case UIMT_USER_EVENT:
-        if (message.QData()) {
-            ItemMessageData* data = (ItemMessageData*)message.QData();
+        if (arMessage.QData()) {
+            ItemMessageData* data = (ItemMessageData*)arMessage.QData();
             if (data->item == strTakeAllTheThings)
                 ContainerMenu_TakeAllItems(menu);
         }
         break;
 
     case UIMT_INVENTORY_UPDATE:
-        if (message.QData()) {
-            ItemMessageData* data = (ItemMessageData*)message.QData();
+        if (arMessage.QData()) {
+            ItemMessageData* data = (ItemMessageData*)arMessage.QData();
             value = data->handle.iBits;
             if (value == hPlayer.iBits || value == menu->hContainerRef.iBits) {
                 void* item = data->item;

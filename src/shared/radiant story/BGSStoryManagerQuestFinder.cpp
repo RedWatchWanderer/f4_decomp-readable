@@ -968,11 +968,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSStoryManagerTreeForm(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_BGSStoryManagerTreeForm(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<TESQuest*,BGSStoryManagerTreeForm*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -1043,11 +1043,11 @@ inline BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* Find(BSTS
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSStoryManagerQuestNode_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
+bool BSTScatterTableKernel_SetAt_BGSStoryManagerQuestNode_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* apTable, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Construct(phead, aKey, aValue, table->pTerminator);
             --table->uiFree;
@@ -1058,11 +1058,11 @@ bool BSTScatterTableKernel_SetAt_BGSStoryManagerQuestNode_NoOpPreviousValueFunct
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* pentry = BSTScatterTableKernel_GetNewEntry_BGSStoryManagerQuestNode(table, entries);
+                BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* pentry = BSTScatterTableKernel_GetNewEntry_BGSStoryManagerQuestNode(table, apTable);
                 if (pentry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry_BGSStoryManagerQuestNode_ptr_unsigned_int* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Construct(pentry, aKey, aValue, phead->pNext);
                         phead->pNext = pentry;

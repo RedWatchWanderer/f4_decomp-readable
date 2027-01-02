@@ -4475,11 +4475,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSSaveLoadFileEntry(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_BGSSaveLoadFileEntry(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BGSSaveLoadFileEntry*,BGSSaveLoadFileEntry*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -4868,8 +4868,8 @@ void TraverseEntries(Table* table) {
 
 // @f4 0x140cf56d0  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_50a8b7ee {
-// addr: 0x14053fd70
-// src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
+// addr: 0x140cf56d0
+// src: Fallout4 PC_PDB_2019 0x140cf56d0 TES::ForEachLoadedCell
 
 
 struct ForEachReferenceFunc {
@@ -5424,14 +5424,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_unsigned_int_BSFixedString* sentinel;
-    bool SetAt(BSTScatterTableEntry_unsigned_int_BSFixedString* entries, uint32_t hash, const uint32_t* key, const FixedStr* value);
+    bool SetAt(BSTScatterTableEntry_unsigned_int_BSFixedString* apTable, uint32_t auiHashValue, const uint32_t* aKey, const FixedStr* aValue);
 };
 
 // src: PC_PDB_2019 0x140cf6000
-bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_BSFixedString* entries, uint32_t auiHashValue, const uint32_t* aKey, const FixedStr* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_BSFixedString* apTable, uint32_t auiHashValue, const uint32_t* aKey, const FixedStr* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_BSFixedString* entry = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_int_BSFixedString* entry = &apTable[auiHashValue & (capacity - 1)];
         if (!entry->pNext) {
             new (entry) BSTScatterTableEntry_unsigned_int_BSFixedString(sentinel, *aKey, *aValue);
             --freeCount;
@@ -5447,11 +5447,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_BSFixedString* entrie
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_unsigned_int_BSFixedString* freeEntry = BSTScatterTableKernel_GetNewEntry_uint_BSFixedString(this, entries);
+                BSTScatterTableEntry_unsigned_int_BSFixedString* freeEntry = BSTScatterTableKernel_GetNewEntry_uint_BSFixedString(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_BSFixedString* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_unsigned_int_BSFixedString* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_uint_BSFixedString(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
@@ -5574,14 +5574,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_unsigned___int64_BSFixedString* sentinel;
-    bool SetAt(BSTScatterTableEntry_unsigned___int64_BSFixedString* entries, uint32_t hash, const uint64_t* key, const BSFixedString* value);
+    bool SetAt(BSTScatterTableEntry_unsigned___int64_BSFixedString* apTable, uint32_t auiHashValue, const uint64_t* aKey, const BSFixedString* aValue);
 };
 
 // src: PC_PDB_2019 0x140cf62a0
-bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned___int64_BSFixedString* entries, uint32_t auiHashValue, const uint64_t* aKey, const BSFixedString* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned___int64_BSFixedString* apTable, uint32_t auiHashValue, const uint64_t* aKey, const BSFixedString* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned___int64_BSFixedString* entry = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned___int64_BSFixedString* entry = &apTable[auiHashValue & (capacity - 1)];
         if (!entry->pNext) {
             new (entry) BSTScatterTableEntry_unsigned___int64_BSFixedString(sentinel, *aKey, *aValue);
             --freeCount;
@@ -5597,11 +5597,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned___int64_BSFixedString* en
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_unsigned___int64_BSFixedString* freeEntry = BSTScatterTableKernel_GetNewEntry_uint64_BSFixedString(this, entries);
+                BSTScatterTableEntry_unsigned___int64_BSFixedString* freeEntry = BSTScatterTableKernel_GetNewEntry_uint64_BSFixedString(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_unsigned___int64_BSFixedString* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_unsigned___int64_BSFixedString* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_uint64_BSFixedString(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
@@ -5653,14 +5653,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_unsigned_int_BSFixedString* sentinel;
-    int SetAtIfNotPresent(BSTScatterTableEntry_unsigned_int_BSFixedString* entries, uint32_t hash, const uint32_t* key, const FixedStr* value);
+    int SetAtIfNotPresent(BSTScatterTableEntry_unsigned_int_BSFixedString* apTable, uint32_t auiHashValue, const uint32_t* aKey, const FixedStr* aValue);
 };
 
 // src: PC_PDB_2019 0x140cf6410
-int ScatterTable::SetAtIfNotPresent(BSTScatterTableEntry_unsigned_int_BSFixedString* entries, uint32_t auiHashValue, const uint32_t* aKey, const FixedStr* aValue) {
+int ScatterTable::SetAtIfNotPresent(BSTScatterTableEntry_unsigned_int_BSFixedString* apTable, uint32_t auiHashValue, const uint32_t* aKey, const FixedStr* aValue) {
     int result = 0;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_BSFixedString* entry = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_int_BSFixedString* entry = &apTable[auiHashValue & (capacity - 1)];
         if (!entry->pNext) {
             new (entry) BSTScatterTableEntry_unsigned_int_BSFixedString(sentinel, *aKey, *aValue);
             --freeCount;
@@ -5675,11 +5675,11 @@ int ScatterTable::SetAtIfNotPresent(BSTScatterTableEntry_unsigned_int_BSFixedStr
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_unsigned_int_BSFixedString* freeEntry = BSTScatterTableKernel_GetNewEntry_uint_BSFixedString(this, entries);
+                BSTScatterTableEntry_unsigned_int_BSFixedString* freeEntry = BSTScatterTableKernel_GetNewEntry_uint_BSFixedString(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_BSFixedString* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_unsigned_int_BSFixedString* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_uint_BSFixedString(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
@@ -6352,7 +6352,7 @@ template BSTSet<BGSLocation*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140cf7e00  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uint64_CombatObjectBase {
-// addr: 0x140364e60
+// addr: 0x140cf7e00
 // src: reasoned from PC_PDB_2019 0x140364e60 (BSTScatterTableBase destructor, BSGeometry to NiPointer of BSFadeNode)
 
 // src: reasoned from PC_PDB_2019 0x140364e60
@@ -7127,7 +7127,7 @@ void* CombatObjectSharedSaveLoadManager_scalar_deleting_dtor(CombatObjectSharedS
 
 // @f4 0x140cf8e40
 namespace ns_LoadGameMissingContentCallBack_scalar_deleting_dtor {
-// src: RTTI (IMessageBoxCallback, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (LoadGameMissingContentCallBack, vtable slot 0 is its scalar deleting destructor)
 class IMessageBoxCallback
 {
 public:
@@ -7163,7 +7163,7 @@ void* BSScript_MergedBoundScript_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140cf8ef0
 namespace ns_ObsoleteSaveCallback_scalar_deleting_dtor {
-// src: RTTI (IMessageBoxCallback, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (ObsoleteSaveCallback, vtable slot 0 is its scalar deleting destructor)
 class IMessageBoxCallback
 {
 public:
@@ -8305,13 +8305,13 @@ unsigned int BSSaveDataSystemUtility::QActive() {
 namespace ns_BSTSingletonSDMOpStaticBuffer_CombatObjectSharedSaveLoadManager_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_CombatObjectSharedSaveLoadManager;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_CombatObjectSharedSaveLoadManager_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CombatObjectSharedSaveLoadManager_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_CombatObjectSharedSaveLoadManager_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_cBuffer_CombatObjectSharedSaveLoadManager;
 }

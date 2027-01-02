@@ -2390,17 +2390,17 @@ extern "C" float CombatAIFormulas_CalcRangedGunAccurateRange(void* self, void* a
 
 class Actor;
 
-extern "C" float CombatUtilities_CalculateItemAccurateRange(Actor* arAttacker, void* apTarget, void** b)
+extern "C" float CombatUtilities_CalculateItemAccurateRange(Actor* arAttacker, void* apTarget, void** arItem)
 {
     void* local = nullptr;
-    CombatUtilities_CalculateItemRanges(arAttacker, b, &local);
+    CombatUtilities_CalculateItemRanges(arAttacker, arItem, &local);
     float faccurateRange;
-    void* rax = *b;
+    void* rax = *arItem;
     if (rax != nullptr && *(reinterpret_cast<uint8_t*>(rax) + 0x1a) == 0x2b) {
         uint8_t v = *(reinterpret_cast<uint8_t*>(rax) + 0x2cf);
         uint8_t d = static_cast<uint8_t>(v - 7);
         if ((d & 0xfd) == 0) {
-            faccurateRange = CombatAIFormulas_CalcRangedGunAccurateRange(arAttacker, apTarget, b);
+            faccurateRange = CombatAIFormulas_CalcRangedGunAccurateRange(arAttacker, apTarget, arItem);
             goto done;
         }
     }

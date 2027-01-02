@@ -68,13 +68,13 @@ struct BSGamepadDevice {
     float LTDirectionHandler, LTDirectionHandler_fLongRepeatRate, LTDirectionHandler_fShortRepeatRate;
     uint8_t pad7c[0x10];
     float RTDirectionHandler, RTDirectionHandler_fLongRepeatRate, RTDirectionHandler_fShortRepeatRate;
-    void RestoreDirectionRepeatRates(bool b);
+    void RestoreDirectionRepeatRates(bool abLeft);
 };
 
-void BSGamepadDevice::RestoreDirectionRepeatRates(bool b)
+void BSGamepadDevice::RestoreDirectionRepeatRates(bool abLeft)
 {
     float* p = &this->LTDirectionHandler;
-    if (!b) p = &this->RTDirectionHandler;
+    if (!abLeft) p = &this->RTDirectionHandler;
     float y = fThumbstickRepeatLong_uValue_str;
     float x = fThumbstickRepeatShort_uValue_str;
     p[2] = x;
@@ -364,13 +364,13 @@ template const BSFixedStringCS& BSTScatterTableEntry<BSFixedStringCS, unsigned i
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSInputDevice {
 extern char BSTScatterTableKernel_deadbeef_BSInputDevice;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_BSInputDevice() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSInputDevice() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_BSInputDevice() const
 {
     return &BSTScatterTableKernel_deadbeef_BSInputDevice;
 }

@@ -1621,9 +1621,9 @@ void Scaleform_GFx_AS3_XMLParser_DeclExpatCallback(Scaleform::GFx::AS3::XMLParse
 // @f4 0x1421846d0  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:4270
 extern void Scaleform_GFx_AS3_InstanceTraits_fl_XML_MakeInstance_Traits(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_GFx_AS3_Instances_fl_XML_DeepCopy(int64_t argument1,uint64_t argument2,uint64_t argument3)
+uint64_t Scaleform_GFx_AS3_Instances_fl_XML_DeepCopy(int64_t argument1,uint64_t argument2,uint64_t parent)
 {
-  Scaleform_GFx_AS3_InstanceTraits_fl_XML_MakeInstance_Traits(*(uint64_t *)(argument1 + 0x28), argument2, *(uint64_t *)(argument1 + 0x28), (uint64_t)(argument1 + 0x40), argument3);
+  Scaleform_GFx_AS3_InstanceTraits_fl_XML_MakeInstance_Traits(*(uint64_t *)(argument1 + 0x28), argument2, *(uint64_t *)(argument1 + 0x28), (uint64_t)(argument1 + 0x40), parent);
   return argument2;
 }
 
@@ -3993,12 +3993,12 @@ static inline void Release(XMLParser* object)
     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((RefCounted*)object);
 }
 
-void Scaleform_GFx_AS3_XMLParser_EndElementExpatCallback(XMLParser* local, const char* name)
+void Scaleform_GFx_AS3_XMLParser_EndElementExpatCallback(XMLParser* userData, const char* name)
 {
-    Scaleform_GFx_AS3_XMLParser_SetNodeKind(local, Scaleform::GFx::AS3::XMLParser_Kind::kElement);
-    Scaleform_ArrayDataDH_Resize_AS3(&local->next, local->count - 1);
+    Scaleform_GFx_AS3_XMLParser_SetNodeKind(userData, Scaleform::GFx::AS3::XMLParser_Kind::kElement);
+    Scaleform_ArrayDataDH_Resize_AS3(&userData->next, userData->count - 1);
 
-    XMLParser** slot = &local->head;
+    XMLParser** slot = &userData->head;
     while (*slot != 0)
     {
         XMLParser* node = *slot;
@@ -4007,7 +4007,7 @@ void Scaleform_GFx_AS3_XMLParser_EndElementExpatCallback(XMLParser* local, const
             break;
 
         IncRef(next);
-        if (&local != slot)
+        if (&userData != slot)
         {
             IncRef(next);
             XMLParser* old = *slot;
@@ -9275,9 +9275,9 @@ unsigned int Function::GetFixedMemSize() const
 // @f4 0x142192760  Scaleform/gfx/as3/obj/as3_obj_global.cpp:1180
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_GlobalObjectScript_GetFixedMemSize {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits {
-class UserDefined { public: virtual unsigned int GetFixedMemSize() const; };
+class GlobalObjectScript { public: virtual unsigned int GetFixedMemSize() const; };
 // src: PC_PDB_2019 0x142192760
-unsigned int UserDefined::GetFixedMemSize() const { return 72; }
+unsigned int GlobalObjectScript::GetFixedMemSize() const { return 72; }
 } } } }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_GlobalObjectScript_GetFixedMemSize
 
@@ -9533,7 +9533,7 @@ void Namespace::GetInternedInstance()
 
 // @f4 0x142192a30  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:4162
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_GetKind {
-// BGSActionData virtual slot 2: returns zero.
+// Always returns zero.
 class BGSActionData {
 public:
     virtual int Scaleform_GFx_AS3_Instances_fl_XML_GetKind();
@@ -9547,10 +9547,10 @@ int BGSActionData::Scaleform_GFx_AS3_Instances_fl_XML_GetKind() {
 // @f4 0x142192a40  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:2955
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLAttr_GetKind {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl {
-class XML { public: enum Kind { Element = 5 }; };
-class XMLElement : public XML { public: virtual Kind GetKind() const; };
+class XML { public: enum Kind { kAttr = 5 }; };
+class XMLAttr : public XML { public: virtual Kind GetKind() const; };
 // src: PC_PDB_2019 0x142192a40
-XML::Kind XMLElement::GetKind() const { return Element; }
+XML::Kind XMLAttr::GetKind() const { return kAttr; }
 } } } } }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLAttr_GetKind
 
@@ -9940,10 +9940,10 @@ struct IndexedTable {
     int32_t MethodBodyInfoInd;
 };
 
-void* Scaleform_GFx_AS3_Abc_MethodInfo_GetMethodBodyInfo(IndexedTable* table, void*** arrayHolder)
+void* Scaleform_GFx_AS3_Abc_MethodInfo_GetMethodBodyInfo(IndexedTable* table, void*** mbt)
 {
     int64_t index = table->MethodBodyInfoInd;
-    void** array = *arrayHolder;
+    void** array = *mbt;
     return array[index];
 }
 
@@ -10319,7 +10319,7 @@ namespace fl {
 
 class Namespace;
 
-class XMLElement {
+class XMLAttr {
 public:
     virtual void unkVirtual();
     void* unk08;
@@ -10337,7 +10337,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x142192f30
-const Namespace& XMLElement::GetNamespace() const {
+const Namespace& XMLAttr::GetNamespace() const {
     return *Ns;
 }
 
@@ -11166,21 +11166,21 @@ GlobalSlotIndex Array::GetNextDynPropIndex(GlobalSlotIndex ind) const
 // @f4 0x142193190  Scaleform/gfx/as3/obj/as3_obj_qname.cpp:302
 // Scaleform_GFx_AS3_Instances_fl_QName_GetNextDynPropIndex: advance a small counter, wrapping back to zero after 1,
 // and return the location that received the new value.
-unsigned int* Scaleform_GFx_AS3_Instances_fl_QName_GetNextDynPropIndex(int owner, unsigned int* out, unsigned int index)
+unsigned int* Scaleform_GFx_AS3_Instances_fl_QName_GetNextDynPropIndex(int owner, unsigned int* out, unsigned int ind)
 {
-    if (index <= 1)
-        ++index;
+    if (ind <= 1)
+        ++ind;
     else
-        index = 0;
+        ind = 0;
 
-    *out = index;
+    *out = ind;
     return out;
 }
 
 // @f4 0x1421931b0  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:4533
-uint32_t* Scaleform_GFx_AS3_Instances_fl_XML_GetNextDynPropIndex(void* unused, uint32_t* output, uint32_t flag)
+uint32_t* Scaleform_GFx_AS3_Instances_fl_XML_GetNextDynPropIndex(void* unused, uint32_t* output, uint32_t ind)
 {
-    if (flag != 0) {
+    if (ind != 0) {
         *output = 0;
         return output;
     }
@@ -12370,15 +12370,15 @@ __forceinline void Help_1(bool*& out, bool& result)
     *out = result;
 }
 
-bool* Scaleform_GFx_AS3_Instances_fl_XMLList_GetProperty(XMLList* context, bool* out, Multiname* flags, Scaleform_GFx_AS3_Instances_fl_XMLList* list)
+bool* Scaleform_GFx_AS3_Instances_fl_XMLList_GetProperty(XMLList* context, bool* out, Multiname* prop_name, Scaleform_GFx_AS3_Instances_fl_XMLList* list)
 {
-    uint32_t flagBits = flags->value;
+    uint32_t flagBits = prop_name->value;
     bool result;
     if (((uint8_t)(flagBits >> 3) & 1) != 0) {
         uint64_t count = context->List_Data_Size;
         __declspec(align(16)) bool local;
         for (uint64_t i = 0; count > i; ++i) {
-            (*(i + (context->List_Data_Data)))->GetProperty(&local, flags, list);
+            (*(i + (context->List_Data_Data)))->GetProperty(&local, prop_name, list);
         }
         result = list->List_Data_Size != 0;
     } else {
@@ -12386,7 +12386,7 @@ bool* Scaleform_GFx_AS3_Instances_fl_XMLList_GetProperty(XMLList* context, bool*
         cb.List = context;
         cb.NewList = list;
         cb.unk00 = Scaleform_GFx_AS3_Instances_fl_ListGet_vftable;
-        result = Scaleform_GFx_AS3_Instances_fl_XMLList_ForEachChild(context, flags, &cb) != 0;
+        result = Scaleform_GFx_AS3_Instances_fl_XMLList_ForEachChild(context, prop_name, &cb) != 0;
     }
     *out = result;
     return out;
@@ -13949,7 +13949,7 @@ uint8_t* Scaleform_GFx_AS3_Instances_fl_XMLList_HasOneItem(Scaleform_GFx_AS3_Ins
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_HasOneItem
 
 // @f4 0x142194840  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:4250
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_Instances_fl_XML_HasOwnProperty()
 {
     return false;
@@ -14948,7 +14948,7 @@ namespace Instances { namespace fl
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_HasProperty
 
 // @f4 0x142194c10  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:4245
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_Instances_fl_XML_HasSimpleContent()
 {
     return false;
@@ -17225,9 +17225,9 @@ bool Scaleform_GFx_AS3_IsNamespaceObject(Value* v)
 }   // namespace ns_Scaleform_GFx_AS3_IsNamespaceObject
 
 // @f4 0x142196830  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:363
-bool Scaleform_GFx_AS3_IsNsDeclPref(uint64_t length, const char* data)
+bool Scaleform_GFx_AS3_IsNsDeclPref(uint64_t len, const char* data)
 {
-    if (length > 4)
+    if (len > 4)
     {
         if (data[0] == 'x' && data[1] == 'm' && data[2] == 'l' && data[3] == 'n' && data[4] == 's')
             return true;
@@ -17484,17 +17484,17 @@ struct StringHolder {
     StringResult* pNode;
 };
 
-bool Scaleform_GFx_AS3_Instances_fl_IsWhiteSpaceString(StringHolder* holder)
+bool Scaleform_GFx_AS3_Instances_fl_IsWhiteSpaceString(StringHolder* str)
 {
     uint32_t index = 0;
-    uint32_t length = holder->pNode->Size;
+    uint32_t length = str->pNode->Size;
     if (index < length) {
         do {
-            char character = holder->pNode->pData[index];
+            char character = str->pNode->pData[index];
             if (!Scaleform_GFx_ASUtils_IsWhiteSpace((int)(signed char)character))
                 return false;
             index++;
-        } while (index < holder->pNode->Size);
+        } while (index < str->pNode->Size);
     }
     return true;
 }
@@ -17788,7 +17788,7 @@ void** Scaleform_GFx_AS3_ClassTraits_Function_MakeClassTraits(void** slot, Alloc
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_DateHolder_MakeDate {
 namespace Scaleform { namespace GFx {
 namespace NumberUtil {
-    double POSITIVE_INFINITY();
+    double NaN();
     inline bool IsNonFinite(double value) {
         const uint64_t exponent = 0x7ff0000000000000ULL;
         return (*reinterpret_cast<const uint64_t*>(&value) & exponent) == exponent;
@@ -17809,7 +17809,7 @@ public:
 {
     double value = MakeDay(Entries[0], Entries[1], Entries[2]) * 86400000.0 + TimeInDay - TZA;
     if (NumberUtil::IsNonFinite(value) || fabs(value) > 8.64e15)
-        return NumberUtil::POSITIVE_INFINITY();
+        return NumberUtil::NaN();
     return value > 0.0 ? floor(value) : ceil(value);
 }
 }}}}}
@@ -17821,7 +17821,7 @@ namespace Scaleform {
 namespace GFx {
 
 namespace NumberUtil {
-double POSITIVE_INFINITY();
+double NaN();
 }
 
 namespace AS3 {
@@ -17864,7 +17864,7 @@ public:
 double Scaleform::GFx::AS3::Instances::fl::Date::Parser::MakeDate(int localTZA) const
 {
     if (!Valid)
-        return Scaleform::GFx::NumberUtil::POSITIVE_INFINITY();
+        return Scaleform::GFx::NumberUtil::NaN();
 
     int tza = localTZA;
     if (HasTZA)
@@ -17877,7 +17877,7 @@ double Scaleform::GFx::AS3::Instances::fl::Date::Parser::MakeDate(int localTZA) 
     uint64_t bits;
     memcpy(&bits, &t, sizeof(bits));
     if ((bits & 0x7ff0000000000000ULL) == 0x7ff0000000000000ULL || fabs(t) > 8.64e15)
-        return Scaleform::GFx::NumberUtil::POSITIVE_INFINITY();
+        return Scaleform::GFx::NumberUtil::NaN();
 
     if (t > 0)
         return floor(t);
@@ -21986,7 +21986,7 @@ namespace Scaleform
                     ASString Message;
                 };
 
-                void ThrowUninitializedError(const Error& e) throw();
+                void ThrowTypeError(const Error& e) throw();
             };
 
             namespace Instances
@@ -22182,7 +22182,7 @@ namespace Scaleform
                     }
 
                     if (throwError)
-                        vm.ThrowUninitializedError(VM::Error(errorID, vm));
+                        vm.ThrowTypeError(VM::Error(errorID, vm));
                 }
 
                 if (updatePos)

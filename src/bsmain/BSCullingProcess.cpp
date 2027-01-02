@@ -1576,17 +1576,17 @@ struct Holder {
     char unknown000[0x190];
     NiAccumulator* spAccumulator;
 
-    void BSCullingProcess_SetAccumulator(NiAccumulator* other);
+    void BSCullingProcess_SetAccumulator(NiAccumulator* apAccumulator);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::BSCullingProcess_SetAccumulator(NiAccumulator* other)
+void Holder::BSCullingProcess_SetAccumulator(NiAccumulator* apAccumulator)
 {
     NiAccumulator* old = spAccumulator;
-    if (old != other) {
-        if (other)
-            _InterlockedIncrement(&other->m_uiRefCount);
-        spAccumulator = other;
+    if (old != apAccumulator) {
+        if (apAccumulator)
+            _InterlockedIncrement(&apAccumulator->m_uiRefCount);
+        spAccumulator = apAccumulator;
         if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
             old->DeleteThis();
     }
@@ -5164,13 +5164,13 @@ void* BSFadeNode_FlattenedGeometryData_QBound(void* p)
 namespace ns_BSTSingletonSDMOpStaticBuffer_CullingJob_BatchCull_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_CullingJob_BatchCull_QBuffer_cBuffer;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_CullingJob_BatchCull_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CullingJob_BatchCull_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_CullingJob_BatchCull_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_CullingJob_BatchCull_QBuffer_cBuffer;
 }
@@ -5180,13 +5180,13 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CullingJob
 namespace ns_BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_QBuffer_cBuffer;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_CullerArenaScrapHeap_QBuffer_cBuffer;
 }
@@ -5196,13 +5196,13 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CullerAren
 namespace ns_BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_CullingJob;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_CullingJob_SubGroupScrapHeap_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_cBuffer_CullingJob;
 }
@@ -5383,13 +5383,13 @@ void* BSTSingletonSDMBase_QInstance_SubGroupScrapHeap()
 namespace ns_BSTSingletonSDMBase_QInstancePtr_BatchCull {
 extern char BSTSingletonSDMBase_pinstanceS_BatchCull;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_BatchCull() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_BatchCull() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_BatchCull() const
 {
     return &BSTSingletonSDMBase_pinstanceS_BatchCull;
 }
@@ -5399,13 +5399,13 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_BatchCu
 namespace ns_BSTSingletonSDMBase_QInstancePtr_CullerArenaScrapHeap {
 extern char BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_CullerArenaScrapHeap() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_CullerArenaScrapHeap() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_CullerArenaScrapHeap() const
 {
     return &BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 }
@@ -5415,13 +5415,13 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_CullerA
 namespace ns_BSTSingletonSDMBase_QInstancePtr_SubGroupScrapHeap {
 extern char BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_SubGroupScrapHeap() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_SubGroupScrapHeap() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_SubGroupScrapHeap() const
 {
     return &BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
 }

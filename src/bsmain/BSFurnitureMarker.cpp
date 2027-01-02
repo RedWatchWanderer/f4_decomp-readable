@@ -169,11 +169,11 @@ void NiExtraData_LoadBinary(void* object, void* stream);
 void BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetSize(BSFurnitureMarker** entries, uint32_t count);
 void NiPoint3_LoadBinary(BSFurnitureMarker* entry, NiStream* stream);
 
-void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream& stream)
+void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream& aStream)
 {
-    NiExtraData_LoadBinary(self, &stream);
+    NiExtraData_LoadBinary(self, &aStream);
 
-    NiBinaryStream* reader = stream.m_pkIstr;
+    NiBinaryStream* reader = aStream.m_pkIstr;
     uint32_t uimarks;
     reader->Read(&uimarks, 4);
 
@@ -191,13 +191,13 @@ void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream& str
     loadedMarker.Heading = 0.0f;
 
     for (uint32_t ui = 0; ui < uimarks; ++ui) {
-        NiPoint3_LoadBinary(&loadedMarker, &stream);
+        NiPoint3_LoadBinary(&loadedMarker, &aStream);
 
-        reader = stream.m_pkIstr;
+        reader = aStream.m_pkIstr;
         reader->Read(&loadedMarker.Heading, 4);
 
         uint32_t skipped = 0;
-        reader = stream.m_pkIstr;
+        reader = aStream.m_pkIstr;
         reader->Read(&skipped, 4);
 
         BSFurnitureMarker* dest = &self->MarkersA_pBuffer[ui];
@@ -541,13 +541,13 @@ const NiRTTI* BSFurnitureMarkerNode::GetRTTI() const
 namespace ns_BSFurnitureMarkerNode_GetTag {
 extern char BSFurnitureMarkerNode_TagS;
 
-class BGSProcedureRangeExecState
+class BSFurnitureMarkerNode
 {
 public:
     const void* BSFurnitureMarkerNode_GetTag() const;
 };
 
-const void* BGSProcedureRangeExecState::BSFurnitureMarkerNode_GetTag() const
+const void* BSFurnitureMarkerNode::BSFurnitureMarkerNode_GetTag() const
 {
     return &BSFurnitureMarkerNode_TagS;
 }

@@ -4927,7 +4927,7 @@ namespace GFx
 {
 namespace NumberUtil
 {
-double POSITIVE_INFINITY();
+double NaN();
 }
 
 namespace AS3
@@ -5103,7 +5103,7 @@ void ThunkFunc2<Classes::fl_gfx::DisplayObjectEx, 4, const Value, Instances::fl_
 {
     Classes::fl_gfx::DisplayObjectEx* self = reinterpret_cast<Classes::fl_gfx::DisplayObjectEx*>(obj.GetObject());
     UnboxArgV2<const Value, Instances::fl_display::DisplayObject*, double> args(
-        vm, result, argc, argv, DefArgs2<Instances::fl_display::DisplayObject*, double>(0, NumberUtil::POSITIVE_INFINITY()));
+        vm, result, argc, argv, DefArgs2<Instances::fl_display::DisplayObject*, double>(0, NumberUtil::NaN()));
     if (!vm.IsException())
         (self->*Scaleform_GFx_AS3_ThunkFunc2_Method_DisplayObjectEx_4)(args.r, args.a0, args.a1);
 }

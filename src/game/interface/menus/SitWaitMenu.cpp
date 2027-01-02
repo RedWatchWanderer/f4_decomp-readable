@@ -245,14 +245,14 @@ struct SitWaitMenu {
     char unknown[0x61];
     bool bMenuCanBeVisible;
 
-    void Call(const Params& event);
+    void Call(const Params& params);
 };
 
 void SitWaitMenu_UpdateSitWaitVisibility(SitWaitMenu* menu);
 
-void SitWaitMenu::Call(const Params& event)
+void SitWaitMenu::Call(const Params& params)
 {
-    if (event.type != 0 || SitWaitMenu_hFurnitureRef == BSUntypedPointerHandle_21_5_hNull) {
+    if (params.type != 0 || SitWaitMenu_hFurnitureRef == BSUntypedPointerHandle_21_5_hNull) {
         return;
     }
     WaitMenuConditions* conditions = BSTSingletonSDMBase_pinstanceS_PipboyManager;
@@ -410,10 +410,10 @@ bool SitWaitMenu_lambda_2f416492_operator_call(unsigned int* apValue, layout::BS
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool SitWaitMenu_lambda_d9ff2aa7_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* appObject)
+bool SitWaitMenu_lambda_d9ff2aa7_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -575,9 +575,9 @@ bool SitWaitMenu_lambda_b50bfb76_helper_func_cdecl(void* aHandle)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool SitWaitMenu_lambda_b0b87be1_operator_call(void*, void** handle)
+bool SitWaitMenu_lambda_b0b87be1_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 

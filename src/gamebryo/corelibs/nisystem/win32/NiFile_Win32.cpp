@@ -363,10 +363,10 @@ struct FileInfo {
 };
 
 // src: reasoned; true when the file information for the path loads without an error. Name unknown.
-bool NiFile_DefaultDirectoryExistsFunc(void* path)
+bool NiFile_DefaultDirectoryExistsFunc(void* pcDirName)
 {
     FileInfo info;
-    BSSystemDir_ctor(&info, path);
+    BSSystemDir_ctor(&info, pcDirName);
     int error = info.eLastError;
     BSSystemDir_dtor(&info);
     return error == 0;

@@ -629,14 +629,14 @@ struct Node
     Node* pParentType;
 };
 
-bool BGSMaterialType_IsDescendant(Node* first, Node* last)
+bool BGSMaterialType_IsDescendant(Node* first, Node* apPotentialParent)
 {
     bool result = false;
-    if (last != nullptr && first != nullptr) {
+    if (apPotentialParent != nullptr && first != nullptr) {
         do {
             if (result)
                 break;
-            result = (first == last);
+            result = (first == apPotentialParent);
             if (!result)
                 first = first->pParentType;
         } while (first != nullptr);

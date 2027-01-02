@@ -271,9 +271,9 @@ NiPointLight* NiLight_IsLight(NiPointLight* self)
 
 // @f4 0x141bb5e40  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* NiLight_lambda_fde51393_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* NiLight_lambda_fde51393_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -297,9 +297,9 @@ bool NiLight_lambda_fde51393_operator_call(uint32_t* key, layout::BSResource_RHa
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool NiLight_lambda_515eba8c_operator_call(void*, void** handle)
+bool NiLight_lambda_515eba8c_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 

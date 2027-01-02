@@ -1894,7 +1894,7 @@ void hknpWorld_stepSolve(void* manager, Result* result, LocalContext* context);
 void hkTaskQueue_close(LocalContext* context);
 
 // src: PC_PDB_2019 0x1418d5e50
-void hkbnpPhysicsInterface_step(Self* self, float value)
+void hkbnpPhysicsInterface_step(Self* self, float timestep)
 {
     if (self->Manager() == 0)
         return;
@@ -1914,7 +1914,7 @@ void hkbnpPhysicsInterface_step(Self* self, float value)
     }
 
     Params params;
-    params.m_deltaTime = value;
+    params.m_deltaTime = timestep;
     params.combined = 0;
     params.m_stepLocalStreamAllocator = self->Source();
 
@@ -4296,8 +4296,8 @@ LocalFrame* hkSerializeUtil_loadObject_hkLocalFrame(hkStreamReader* reader, Erro
 
 // @f4 0x1418d8b20  Havok/physics/physics/dynamics/world/hknpWorld.inl:431
 namespace ns_hknpWorld_setBodyProperty_hkSimplePropertyValue {
-// addr: 0x14063fbd0
-// src: public symbol names, PC_PDB_2019 0x14063fbd0
+// addr: 0x1418d8b20
+// src: public symbol names, PC_PDB_2019 0x1418d8b20
 
 
 struct hknpThreadSafetyCheck {
@@ -4334,8 +4334,8 @@ void hknpWorld::hknpWorld_setBodyProperty_hkSimplePropertyValue(hknpBodyId bodyI
 
 // @f4 0x1418d8b90  Havok/physics/physics/dynamics/world/hknpWorld.inl:431
 namespace ns_hknpWorld_setBodyProperty_hkbnpStoredMotionInfo {
-// addr: 0x14063fbd0
-// src: public symbol names, PC_PDB_2019 0x14063fbd0
+// addr: 0x1418d8b90
+// src: public symbol names, PC_PDB_2019 0x1418d8b90
 
 
 struct hknpThreadSafetyCheck {
@@ -5446,14 +5446,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbnpRefCountedId_operator_delete(GameObject* object, uint64_t index)
+void hkbnpRefCountedId_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418d9bd0  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.h:29
@@ -5514,14 +5514,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbPhysicsInterface_operator_delete(GameObject* object, uint64_t index)
+void hkbPhysicsInterface_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418d9d00  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.h:54
@@ -5580,14 +5580,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpGroupCollisionFilter_operator_delete(GameObject* object, uint64_t index)
+void hknpGroupCollisionFilter_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418d9e40  Havok/common/base/types/hkrefptr.inl:109
@@ -6072,15 +6072,15 @@ struct HavokPointerArray
     int32_t m_size;
     int32_t m_capacityAndFlags;
 
-    void hkArrayBase_clearAndDeallocate_hkbnpRefCountedId(HavokAllocator& allocator);
+    void hkArrayBase_clearAndDeallocate_hkbnpRefCountedId(HavokAllocator& alloc);
 };
 
-void HavokPointerArray::hkArrayBase_clearAndDeallocate_hkbnpRefCountedId(HavokAllocator& allocator)
+void HavokPointerArray::hkArrayBase_clearAndDeallocate_hkbnpRefCountedId(HavokAllocator& alloc)
 {
     const int32_t flags = m_capacityAndFlags;
     m_size = 0;
     if (flags >= 0)
-        allocator.bufFree(m_data, (flags & 0x3fffffff) * sizeof(*m_data));
+        alloc.bufFree(m_data, (flags & 0x3fffffff) * sizeof(*m_data));
 
     m_data = 0;
     m_capacityAndFlags = INT32_MIN;

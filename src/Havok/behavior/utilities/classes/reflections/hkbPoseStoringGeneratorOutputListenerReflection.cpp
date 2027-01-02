@@ -244,14 +244,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbPoseStoringGeneratorOutputListener_StoredPose_operator_delete(GameObject* object, uint64_t index)
+void hkbPoseStoringGeneratorOutputListener_StoredPose_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141deed90  Havok/behavior/behavior/generator/hkbGeneratorOutputListener.h:25
@@ -276,14 +276,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbPoseStoringGeneratorOutputListener_operator_delete(GameObject* object, uint64_t index)
+void hkbPoseStoringGeneratorOutputListener_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141deeed0
@@ -373,7 +373,7 @@ void* hkbPoseStoringGeneratorOutputListener_scalar_deleting_dtor(hkbPoseStoringG
 
 // @f4 0x141deef90  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkbPoseStoringGeneratorOutputListener {
-// addr: 0x141505ed0
+// addr: 0x141deef90
 // src: reasoned name
 
 class hkMemoryAllocator {

@@ -559,15 +559,15 @@ struct ArrayStorage
     uint32_t m_size;
     int32_t m_capacityAndFlags;
 
-    void hkArrayBase_clearAndDeallocate_FourBlendEntryBlock(BlockAllocator* allocator);
+    void hkArrayBase_clearAndDeallocate_FourBlendEntryBlock(BlockAllocator* alloc);
 };
 
-void ArrayStorage::hkArrayBase_clearAndDeallocate_FourBlendEntryBlock(BlockAllocator* allocator)
+void ArrayStorage::hkArrayBase_clearAndDeallocate_FourBlendEntryBlock(BlockAllocator* alloc)
 {
     const int32_t capacity = m_capacityAndFlags;
     m_size = 0;
     if (capacity >= 0)
-        allocator->bufFree(m_data, (static_cast<uint32_t>(capacity) & 0x3fffffffu) * 0xe0u);
+        alloc->bufFree(m_data, (static_cast<uint32_t>(capacity) & 0x3fffffffu) * 0xe0u);
     m_data = 0;
     m_capacityAndFlags = INT32_MIN;
 }

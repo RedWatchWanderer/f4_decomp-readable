@@ -36,9 +36,9 @@ void GameScript_mem_SoundCategorySnapshot_Remove(void* apVM, void* auiStackID, v
 // @f4 0x1412c8300  game/script/bindings/BGSBGSSoundCategorySnapshotBindings.cpp:47
 // src: STRING "SoundCategorySnapshot" (the script object type name it passes); reasoned name. It forwards the type id 0x98 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSSoundCategorySnapshotTypeToScript(layout::BSTSmartPointer_IVirtualMachine* owner)
+void GameScript_BindBGSSoundCategorySnapshotTypeToScript(layout::BSTSmartPointer_IVirtualMachine* apVM)
 {
-    void* vm = owner->pPtr;
+    void* vm = apVM->pPtr;
     typedef void (*Fn)(void*, uint32_t, const char*);
     (*reinterpret_cast<Fn**>(vm))[7](vm, 0x98, "SoundCategorySnapshot");
 }
@@ -438,14 +438,14 @@ bool BSScript_NativeFunction1_BGSSoundCategorySnapshot_void_float_HasStub(BSScri
 }   // namespace ns_BSScript_NativeFunction1_BGSSoundCategorySnapshot_void_float_HasStub
 
 // @f4 0x1412c89d0  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_BGSSoundCategorySnapshot_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_BGSSoundCategorySnapshot_IsValid()
+bool SelfTraits::BSScript_SelfTraits_BGSSoundCategorySnapshot_IsValid()
 {
     return vtable != 0;
 }

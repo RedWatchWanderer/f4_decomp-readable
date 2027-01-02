@@ -762,33 +762,33 @@ extern TESObjectDOOR* pJailMarker;
 extern Reference_FleePackage_EvaluateReferenceforTeleportDoor* pcombatActor_FleePackage;
 extern Reference_FleePackage_EvaluateReferenceforTeleportDoor* spstaticTeleportDoor_FleePackage;
 extern Query_Pathing_MakePathingLocation_Actor* BSTSingletonSDMBase_pinstanceS_Pathing;
-bool FleePackage_EvaluateReferenceforTeleportDoor(Reference_FleePackage_EvaluateReferenceforTeleportDoor* reference, Reference_FleePackage_EvaluateReferenceforTeleportDoor* other) {
-    if(!reference || reference->Disabled() || reference->Deleted() || reference->Persistent()) return false;
+bool FleePackage_EvaluateReferenceforTeleportDoor(Reference_FleePackage_EvaluateReferenceforTeleportDoor* apRef, Reference_FleePackage_EvaluateReferenceforTeleportDoor* aiFilterData) {
+    if(!apRef || apRef->Disabled() || apRef->Deleted() || apRef->Persistent()) return false;
     int eUseItem=0;
-    if(!other) return false;
-    if(reference->base==pJailMarker) return false;
-    if(!reference->TESObjectREFR_GetTeleport()) return false;
+    if(!aiFilterData) return false;
+    if(apRef->base==pJailMarker) return false;
+    if(!apRef->TESObjectREFR_GetTeleport()) return false;
     float limit=pcombatActor_FleePackage && pcombatActor_FleePackage->TESObjectREFR_GetInterior()?128.0f:800.0f;
-    float fourDistFromDoorSq=reference->TESObjectREFR_GetDistanceSqFromReference(other,0,0,true);
-    float fcombatActorDistFromDoorSq=reference->TESObjectREFR_GetDistanceSqFromReference(pcombatActor_FleePackage,0,0,true);
+    float fourDistFromDoorSq=apRef->TESObjectREFR_GetDistanceSqFromReference(aiFilterData,0,0,true);
+    float fcombatActorDistFromDoorSq=apRef->TESObjectREFR_GetDistanceSqFromReference(pcombatActor_FleePackage,0,0,true);
     if(fcombatActorDistFromDoorSq>limit*limit || fcombatActorDistFromDoorSq>fourDistFromDoorSq) {
-        Link_TESObjectREFR_GetLock* pLock=reference->TESObjectREFR_GetLock();
-        if(pLock && (pLock->cFlags&1) && !reference->TESObjectREFR_IsAnOwner(other,true,0)) {
+        Link_TESObjectREFR_GetLock* pLock=apRef->TESObjectREFR_GetLock();
+        if(pLock && (pLock->cFlags&1) && !apRef->TESObjectREFR_IsAnOwner(aiFilterData,true,0)) {
             Reference_FleePackage_EvaluateReferenceforTeleportDoor* destination=pLock->pKey;
             if(!destination) return false;
-            if(!other->Actor_HasObjects(destination,POTYPE_NONE,1,0,&eUseItem)) return false;
+            if(!aiFilterData->Actor_HasObjects(destination,POTYPE_NONE,1,0,&eUseItem)) return false;
         }
         Location_BSPathingLocation_dtor target;
-        BSTSingletonSDMBase_pinstanceS_Pathing->Pathing_MakePathingLocation_Actor(&target,other);
+        BSTSingletonSDMBase_pinstanceS_Pathing->Pathing_MakePathingLocation_Actor(&target,aiFilterData);
         Location_BSPathingLocation_dtor origin;
         Query_Pathing_MakePathingLocation_Actor* query=BSTSingletonSDMBase_pinstanceS_Pathing;
-        void* process=reference->TESObjectREFR_GetLinkedDoorTeleportPosition();
-        query->Pathing_MakePathingLocation_NiPoint3_TESObjectREFR(&origin,process,reference);
+        void* process=apRef->TESObjectREFR_GetLinkedDoorTeleportPosition();
+        query->Pathing_MakePathingLocation_NiPoint3_TESObjectREFR(&origin,process,apRef);
         if(!BSTSingletonSDMBase_pinstanceS_Pathing->BSPathing_CanCreatePath(&target,&origin,0)) return false;
         Reference_FleePackage_EvaluateReferenceforTeleportDoor* previous=spstaticTeleportDoor_FleePackage;
-        if(previous!=reference) {
-            _InterlockedIncrement(&reference->ref.count);
-            spstaticTeleportDoor_FleePackage=reference;
+        if(previous!=apRef) {
+            _InterlockedIncrement(&apRef->ref.count);
+            spstaticTeleportDoor_FleePackage=apRef;
             if(previous) previous->ref.Release();
         }
         return true;

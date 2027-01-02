@@ -123,12 +123,12 @@ struct BloodSplatterShaderPropertyView {
 
 // src: modding community (BSShaderProperty::GetRenderPasses(geometry, renderMode, accumulator), slot 43) and RTTI.
 // Rebuilds the single blood-splatter pass when the render mode changed, then returns the pass list.
-BloodSplatterPassList* GetRenderPasses(BloodSplatterShaderPropertyView* property, void* geometry, uint32_t renderMode, void* accumulator)
+BloodSplatterPassList* GetRenderPasses(BloodSplatterShaderPropertyView* property, void* apGeom, uint32_t auiRenderMode, void* apAccumulator)
 {
-    int idebugPasses = renderMode << 8;
+    int idebugPasses = auiRenderMode << 8;
     if (property->iLastRenderPassState != idebugPasses) {
         BSShaderProperty_RenderPassArray_Clear(&property->kRenderPassList);
-        BloodSplatterRenderPass* pass = BSShaderProperty_RenderPassArray_Add(&property->kRenderPassList, BSBloodSplatterShader_pInstance, property, geometry,
+        BloodSplatterRenderPass* pass = BSShaderProperty_RenderPassArray_Add(&property->kRenderPassList, BSBloodSplatterShader_pInstance, property, apGeom,
                                                       property->spTexture_2 != 0, false, 0, 0, 0, 0);
         pass->eAccumulationHint = 0x13;
         property->iLastRenderPassState = idebugPasses;

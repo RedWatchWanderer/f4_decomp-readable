@@ -32,7 +32,7 @@ extern HavokAllocator hkContainerTempAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(HavokAllocator* allocator, BodyIdArray* array, uint32_t elementSize);
 
-void hkArray_hknpBodyId_hkContainerTempAllocator_pushBack(BodyIdArray* array, const BodyId& id)
+void hkArray_hknpBodyId_hkContainerTempAllocator_pushBack(BodyIdArray* array, const BodyId& e)
 {
     const int32_t capacity = static_cast<int32_t>(array->m_capacityAndFlags & 0x3fffffffu);
     if (array->m_size == capacity)
@@ -40,7 +40,7 @@ void hkArray_hknpBodyId_hkContainerTempAllocator_pushBack(BodyIdArray* array, co
 
     BodyId* entry = array->m_data + array->m_size;
     if (entry)
-        *entry = id;
+        *entry = e;
     ++array->m_size;
 }
 
@@ -129,23 +129,23 @@ struct hkArray_hknpDeactivationState {
 struct hknpDeactivationManager {
     char pad0[8];
     hkArray_hknpDeactivationState m_deactivationStates;
-    void reserveNumMotions(int count);
+    void reserveNumMotions(int numMotions);
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(int* result, void* table, hkArray_hknpDeactivationState* array, int newCapacity, int elemSize);
 
-void hknpDeactivationManager::reserveNumMotions(int count) {
-    if (count > (int)m_deactivationStates.m_size) {
+void hknpDeactivationManager::reserveNumMotions(int numMotions) {
+    if (numMotions > (int)m_deactivationStates.m_size) {
         int capacity = m_deactivationStates.m_capacityAndFlags & 0x3fffffff;
         hkArray_hknpDeactivationState* array = &m_deactivationStates;
-        if (capacity < count) {
+        if (capacity < numMotions) {
             int doubled = capacity * 2;
-            int newCapacity = count < doubled ? doubled : count;
+            int newCapacity = numMotions < doubled ? doubled : numMotions;
             int result;
             hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, array, newCapacity, 0x10);
         }
-        array->m_size = count;
+        array->m_size = numMotions;
     }
 }
 }   // namespace ns_hknpDeactivationManager_reserveNumMotions

@@ -43,10 +43,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSInventoryInterface_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSInventoryInterface_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -60,16 +60,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSInventoryInterface_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSInventoryInterface_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSInventoryInterface_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSInventoryInterface_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -455,8 +455,8 @@ public:
         uint32_t uiTargetIndex;   // 08
     };
 
-    bool BGSInventoryItem_FindAndWriteStackData(StackDataCompareFunctor& compare, StackDataWriteFunctor& write, bool manualMerge,
-                       BSPointerHandle_TESObjectREFR mergeTarget);
+    bool BGSInventoryItem_FindAndWriteStackData(StackDataCompareFunctor& arCompareFunc, StackDataWriteFunctor& arWriteFunc, bool abManualMerge,
+                       BSPointerHandle_TESObjectREFR ahListOwner);
 };
 
 // src: RTTI (SetPlayerHasTakenStackFunctor)
@@ -1178,10 +1178,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSInventoryInterface_lambda_595e6994_operator_call(const uint32_t& key, void* const& item)
+bool BGSInventoryInterface_lambda_595e6994_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -1671,8 +1671,8 @@ struct BGSInventoryItem_Stack {
 
 extern "C" void BaseExtraList_RemoveExtra_uchar(void* p, uint8_t flag);
 
-void RemoveExtraFunctor_WriteDataImpl(Obj_1401a5420* self, void*, BGSInventoryItem_Stack* arg3) {
-    LockTarget_1401a5420* t = arg3->spExtra;
+void RemoveExtraFunctor_WriteDataImpl(Obj_1401a5420* self, void*, BGSInventoryItem_Stack* arStack) {
+    LockTarget_1401a5420* t = arStack->spExtra;
     uint8_t flag = self->flag10;
     AutoWriteLock guard(&t->ExtraRWLock);
     BaseExtraList_RemoveExtra_uchar(t->data08, flag);

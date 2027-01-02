@@ -41,7 +41,7 @@ void cleanupLoadedObjecthknpSphereShape(hknpSphereShape* p)
 
 // @f4 0x141de92b0  Havok/physics/physics/classes/reflections/hknpSphereShapeReflection.cpp:73
 namespace ns_getVtablehknpSphereShape {
-// addr: 0x141de9030
+// addr: 0x141de92b0
 // src: reasoned from disassembly of hkMemoryResourceContainer construction
 
 struct hkFinishLoadedObjectFlag

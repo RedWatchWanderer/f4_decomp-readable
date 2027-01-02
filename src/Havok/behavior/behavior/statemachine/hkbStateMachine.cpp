@@ -4139,13 +4139,13 @@ void hkbStateMachine::endTransition(int activeTransitionIndex, const hkbContext&
 void hkbStateMachine_updateTransitions(void*, void*, int, int);
 void hkbStateMachine_updateTransitionIntervalsForEvent(void*, int, int);
 
-void hkbStateMachine_processEvent(void* apArg1, void* apArg2, int apArg3)
+void hkbStateMachine_processEvent(void* apArg1, void* context, int eventId)
 {
-    if (apArg3 != -1)
+    if (eventId != -1)
     {
-        hkbStateMachine_updateTransitionIntervalsForEvent(apArg1, apArg3, apArg3);
+        hkbStateMachine_updateTransitionIntervalsForEvent(apArg1, eventId, eventId);
     }
-    hkbStateMachine_updateTransitions(apArg1, apArg2, apArg3, 0);
+    hkbStateMachine_updateTransitions(apArg1, context, eventId, 0);
 }
 
 // @f4 0x14189ed50  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:1795
@@ -4468,23 +4468,23 @@ struct Rec72 {
   int m_f;
 };
 // src: PC_PDB_2019 0x14189f280
-Rec72 *hkbStateMachine_addTransitionInternal(void *unused, int i, int j, hkReferencedObject *p, hkReferencedObject *q,
-                     hkArray<Rec72> &arr) {
+Rec72 *hkbStateMachine_addTransitionInternal(void *unused, int eventId, int toStateId, hkReferencedObject *transition, hkReferencedObject *condition,
+                     hkArray<Rec72> &transitions) {
   Rec72 t;
-  t.m_transition = p;
-  t.m_condition = q;
-  t.m_eventId = i;
+  t.m_transition = transition;
+  t.m_condition = condition;
+  t.m_eventId = eventId;
   t.m_e = 0;
-  t.m_toStateId = j;
+  t.m_toStateId = toStateId;
   t.m_f = 0;
   t.m_initiateInterval_m_enterTime = t.m_initiateInterval_m_exitTime = 0;
   t.m_triggerInterval_m_enterTime = t.m_triggerInterval_m_exitTime = 0;
   t.m_initiateInterval_m_enterEventId = t.m_initiateInterval_m_exitEventId = -1;
   t.m_triggerInterval_m_enterEventId = t.m_triggerInterval_m_exitEventId = -1;
-  arr.pushBack(t);
-  Rec72 &r = arr[arr.getSize() - 1];
-  if (p) p->addReference();
-  if (q) q->addReference();
+  transitions.pushBack(t);
+  Rec72 &r = transitions[transitions.getSize() - 1];
+  if (transition) transition->addReference();
+  if (condition) condition->addReference();
   return &r;
 }
 
@@ -5301,12 +5301,12 @@ struct hkbStateMachine
     void** m_states_m_data;
     uint8_t unk0d8[0x6c];
     uint16_t m_sCurrentStateIndexAndEntered;
-    void sendCurrentStateOnEnter(void* arg);
+    void sendCurrentStateOnEnter(void* arContext);
 };
 
 void hkbStateMachine_StateInfo_onEnter(void* element, void* arg, hkbStateMachine* self);
 
-void hkbStateMachine::sendCurrentStateOnEnter(void* arg)
+void hkbStateMachine::sendCurrentStateOnEnter(void* arContext)
 {
     uint16_t flags = m_sCurrentStateIndexAndEntered;
     if (flags & 1)
@@ -5314,7 +5314,7 @@ void hkbStateMachine::sendCurrentStateOnEnter(void* arg)
 
     void** elements = m_states_m_data;
     uint64_t index = flags;
-    hkbStateMachine_StateInfo_onEnter(elements[index >> 1], arg, this);
+    hkbStateMachine_StateInfo_onEnter(elements[index >> 1], arContext, this);
     m_sCurrentStateIndexAndEntered |= 1;
 }
 
@@ -6299,14 +6299,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbStateMachine_EventPropertyArray_operator_delete(GameObject* object, uint64_t index)
+void hkbStateMachine_EventPropertyArray_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418a1dd0  Havok/behavior/behavior/statemachine/hkbStateMachine.h:491
@@ -6314,14 +6314,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbStateMachine_StateInfo_operator_delete(GameObject* object, uint64_t index)
+void hkbStateMachine_StateInfo_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418a1e20  Havok/behavior/behavior/statemachine/hkbStateMachine.h:440
@@ -6329,14 +6329,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbStateMachine_TransitionInfoArray_operator_delete(GameObject* object, uint64_t index)
+void hkbStateMachine_TransitionInfoArray_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418a1e70  Havok/behavior/behavior/node/hkbBindable.h:35
@@ -6396,14 +6396,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbStateMachine_operator_delete(GameObject* object, uint64_t index)
+void hkbStateMachine_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418a1f50  Havok/common/base/container/array/hkarray.inl:583
@@ -7786,7 +7786,7 @@ struct hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Obj {
     hkbEventQueue_enqueueWithInternalId_hkbEventProperty_VTable* vtable;
 };
 
-extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEventProperty(void* self, hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Value* value, void* sender, hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Obj* obj)
+extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEventProperty(void* self, hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Value* value, void* sender, hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Obj* eventIdMap)
 {
     uint32_t id = value->m_id;
     uint64_t payload = value->m_payload;
@@ -7794,8 +7794,8 @@ extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEventProperty(void* self,
     *reinterpret_cast<void**>(local + 0x10) = sender;
     *reinterpret_cast<uint32_t*>(local + 0x00) = id;
     *reinterpret_cast<uint64_t*>(local + 0x08) = payload;
-    if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(local + 0x00) = obj->vtable->getExternal(obj, id);
+    if (eventIdMap != nullptr) {
+        *reinterpret_cast<uint32_t*>(local + 0x00) = eventIdMap->vtable->getExternal(eventIdMap, id);
     }
     hkQueue_hkbEvent_enqueue(self, local);
 }
@@ -8165,14 +8165,14 @@ namespace ns_hkArray_hkbStateListener_hkContainerHeapAllocator_setSize {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
 struct hkArray_hkbStateListener_ptr { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArray_hkbStateListener_hkContainerHeapAllocator_setSize(hkArray_hkbStateListener_ptr* self, int numElem) {
+void hkArray_hkbStateListener_hkContainerHeapAllocator_setSize(hkArray_hkbStateListener_ptr* self, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
+    if (cap < size) {
         int32_t res;
         int cap2 = cap + cap;
-        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 8);
+        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 8);
     }
-    self->m_size = numElem;
+    self->m_size = size;
 }
 }   // namespace ns_hkArray_hkbStateListener_hkContainerHeapAllocator_setSize
 

@@ -1141,18 +1141,18 @@ struct BSDFCompositeShader {
     uint32_t uiCurrentTechniqueID;
 
     bool BSShader_BeginTechnique(uint32_t vertexShader, void* vertexDescriptor, void* pixelDescriptor, uint32_t pixelShader);
-    void BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* material, unsigned int frame, bool flag);
+    void BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* apDecal, unsigned int uiInstanceStartIdx, bool abDecalTSNormal);
 };
 
-void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* material, unsigned int uiInstanceStartIdx, bool abDecalTSNormal) {
+void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* apDecal, unsigned int uiInstanceStartIdx, bool abDecalTSNormal) {
     bool masked = false;
     uint32_t uitechniqueID = 0x1010;
-    BSResource_Entry* overlay = material->overlayTexture.pEntry;
+    BSResource_Entry* overlay = apDecal->overlayTexture.pEntry;
     if (overlay) {
         uint32_t kind = overlay->Ctrl & 0x70000000;
         if (kind == 0x30000000 || kind == 0x40000000) {
             masked = true;
-            uitechniqueID = material->bParallaxOcclusionShadows ? 0xc1010 : 0x41010;
+            uitechniqueID = apDecal->bParallaxOcclusionShadows ? 0xc1010 : 0x41010;
         }
     }
     if (!(0.0f >= BSShaderManager_St->effectStrength))
@@ -1193,11 +1193,11 @@ void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* mate
     BSGraphics_RenderTargetManager_SetTextureDepth_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 7, 1);
     GetState().SetSamplerModes(7, 0, 0);
     GetState().SetAlphaBlendWrite(1);
-    if (material->bMultiplicative)
+    if (apDecal->bMultiplicative)
         GetState().SetBlendMode(3);
     else
         GetState().SetBlendMode(1);
-    if (!material->bIntersectFrustrum && !material->spDynamicObject) {
+    if (!apDecal->bIntersectFrustrum && !apDecal->spDynamicObject) {
         GetState().SetDepthStencilMode(1);
         GetState().SetStencilMode(1);
     } else {
@@ -1221,7 +1221,7 @@ void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* mate
     }
     NiPointer_NiTexture texture;
     texture.m_pObject = 0;
-    BSTextureDB_GetTextureFromHandle(&texture, &material->baseTexture);
+    BSTextureDB_GetTextureFromHandle(&texture, &apDecal->baseTexture);
     {
         Texture* bound = texture.GetRendererTexture();
         GetState().SetTexture(9, GetResource(bound), bound);
@@ -1229,7 +1229,7 @@ void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* mate
     GetState().SetAddressMode(9, 0);
     GetState().SetFilterMode(9, 3);
     if (masked) {
-        BSTextureDB_GetTextureFromHandle(&texture, &material->overlayTexture);
+        BSTextureDB_GetTextureFromHandle(&texture, &apDecal->overlayTexture);
         {
         Texture* bound = texture.GetRendererTexture();
         GetState().SetTexture(2, GetResource(bound), bound);
@@ -1237,7 +1237,7 @@ void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* mate
         GetState().SetAddressMode(2, 3);
         GetState().SetFilterMode(2, 1);
     }
-    BSTextureDB_GetTextureFromHandle(&texture, &material->blendTexture);
+    BSTextureDB_GetTextureFromHandle(&texture, &apDecal->blendTexture);
     if (!texture.m_pObject && BSGraphics_gState_pDefaultTextureBlack_m_pObject.m_pObject)
         texture.Assign(BSGraphics_gState_pDefaultTextureBlack_m_pObject);
     {
@@ -1251,7 +1251,7 @@ void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* mate
         size_t slot = index;
         float* constants = ppixelGroup->pData;
         constants[slot] = 1.0f;
-        BSTextureDB_GetTextureFromHandle(&texture, &material->noiseTexture);
+        BSTextureDB_GetTextureFromHandle(&texture, &apDecal->noiseTexture);
         if (!texture.m_pObject)
             texture.Assign(BSShaderManager_St->defaultNoiseTexture);
         if (texture.m_pObject) {
@@ -1259,7 +1259,7 @@ void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* mate
             if (envmapIdx < 0xff) {
                 constants[slot + 1] = envmapIdx + 1.0f;
             } else {
-                BSResource_RHandleType_operator_assign_TESDataHandler(&material->noiseTexture, 0);
+                BSResource_RHandleType_operator_assign_TESDataHandler(&apDecal->noiseTexture, 0);
                 constants[slot + 1] = 0.0f;
             }
         } else {
@@ -1268,14 +1268,14 @@ void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* mate
     }
     index = BSShader_pCurrentPixelShader->constantIndex[6];
     if (index != 0xff) {
-        float strength = material->fParallaxOcclusionScale;
-        uint8_t samples = material->maxParralaxOcclusionSteps;
+        float strength = apDecal->fParallaxOcclusionScale;
+        uint8_t samples = apDecal->maxParralaxOcclusionSteps;
         size_t slot = index;
         float* constants = ppixelGroup->pData;
         constants[slot] = strength * 0.1f;
         constants[slot + 1] = Min(Max((float)samples, 16.0f), 72.0f);
     }
-    BSTextureDB_GetTextureFromHandle(&texture, &material->maskTexture);
+    BSTextureDB_GetTextureFromHandle(&texture, &apDecal->maskTexture);
     {
         Texture* bound = GetRendererTexture(texture.m_pObject);
         GetState().SetTexture(11, GetResource(bound), bound);
@@ -1427,9 +1427,9 @@ unsigned int BSDFCompositeShader_GetBonesVertexConstant(const BSDFCompositeShade
 
 // @f4 0x142878300  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSDFCompositeShader_lambda_6a905d2e_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSDFCompositeShader_lambda_6a905d2e_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1437,10 +1437,10 @@ unsigned int* BSDFCompositeShader_lambda_6a905d2e_ctor(unsigned int* self, const
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSDFCompositeShader_lambda_6a905d2e_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* appObject)
+bool BSDFCompositeShader_lambda_6a905d2e_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 

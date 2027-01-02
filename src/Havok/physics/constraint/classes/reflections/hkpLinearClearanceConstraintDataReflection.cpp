@@ -53,7 +53,7 @@ void cleanupLoadedObjecthkpLinearClearanceConstraintData(hkpLinearClearanceConst
 
 // @f4 0x141df2530  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.h:100
 namespace ns_hkpLinearClearanceConstraintData_ctor_hkFinishLoadedObjectFlag {
-// addr: 0x141de8820
+// addr: 0x141df2530
 // src: reasoned from disassembly of prismatic constraint data construction
 
 
@@ -82,14 +82,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkpLinearClearanceConstraintData_operator_delete(GameObject* object, uint64_t index)
+void hkpLinearClearanceConstraintData_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141df25e0

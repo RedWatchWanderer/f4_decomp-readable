@@ -7,10 +7,10 @@
 
 void hkbComputeRotationToTargetModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbComputeRotationToTargetModifier(void* apThis)
+void finishLoadedObjecthkbComputeRotationToTargetModifier(void* p)
 {
-	if (apThis)
-		hkbComputeRotationToTargetModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbComputeRotationToTargetModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de1530  Havok/behavior/behavior/classes/reflections/hkbComputeRotationToTargetModifierReflection.cpp:185

@@ -82,11 +82,11 @@ unsigned char* hclBoneSpaceSkinPNOperator_spuSupported(const void* context, unsi
 // @f4 0x141e63570  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinPNOperatorCpu.cpp:87
 extern "C" void hclBoneSpaceDeformer_flagVerticesWritten(void* self, void* arg, uint32_t count, uint32_t flag);
 
-extern "C" void hclBoneSpaceSkinPNOperator_getBufferUsage(void* self, void* arg)
+extern "C" void hclBoneSpaceSkinPNOperator_getBufferUsage(void* self, void* tracker)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    hclBoneSpaceDeformer_flagVerticesWritten(p + 0x38, arg, *reinterpret_cast<uint32_t*>(p + 0x30), 0);
-    hclBoneSpaceDeformer_flagVerticesWritten(p + 0x38, arg, *reinterpret_cast<uint32_t*>(p + 0x30), 1);
+    hclBoneSpaceDeformer_flagVerticesWritten(p + 0x38, tracker, *reinterpret_cast<uint32_t*>(p + 0x30), 0);
+    hclBoneSpaceDeformer_flagVerticesWritten(p + 0x38, tracker, *reinterpret_cast<uint32_t*>(p + 0x30), 1);
 }
 
 // @f4 0x141e635c0  Havok/cloth/cloth/operator/bonespaceskin/hclBoneSpaceSkinPNOperatorCpu.cpp:42

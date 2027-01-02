@@ -58,20 +58,20 @@ void AddUnique_BSPointerHandle_TESObjectREFR(void* table, Key* key) throw();
 
 struct Manager
 {
-    void NonActorMagicCaster_Manager_Add(Source* source);
+    void NonActorMagicCaster_Manager_Add(Source* apCaster);
 
     void* vtable;       // 0x00
     char listData_pBuffer[8];      // 0x08
 };
 
-void Manager::NonActorMagicCaster_Manager_Add(Source* source)
+void Manager::NonActorMagicCaster_Manager_Add(Source* apCaster)
 {
     ScopedMemoryContext scope(0x5c);
-    if (source)
+    if (apCaster)
     {
         ListDataLock.Lock();
         Key key;
-        AddUnique_BSPointerHandle_TESObjectREFR(listData_pBuffer, TESObjectREFR_GetHandle(source, &key));
+        AddUnique_BSPointerHandle_TESObjectREFR(listData_pBuffer, TESObjectREFR_GetHandle(apCaster, &key));
         ListDataLock.Unlock();
     }
 }

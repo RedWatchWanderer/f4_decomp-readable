@@ -1093,16 +1093,16 @@ void BGSQueuedObjectInitialLoad_Perform(uint64_t self)
 bool BGSTerrainUpdateManager_RequestTerrainExistence(void* a, void* b, int* c);
 bool BGSTerrainUpdateManager_RequestObjectExistence(void* a, void* b, int* c);
 
-bool BGSTerrainUpdateManager_RequestExistence(void* a, void* b, int* c)
+bool BGSTerrainUpdateManager_RequestExistence(void* a, void* apNode, int* aeContentType)
 {
-    int kind = *c;
+    int kind = *aeContentType;
     if (kind == 1)
     {
-        return BGSTerrainUpdateManager_RequestTerrainExistence(a, b, c);
+        return BGSTerrainUpdateManager_RequestTerrainExistence(a, apNode, aeContentType);
     }
     if (kind == 2)
     {
-        return BGSTerrainUpdateManager_RequestObjectExistence(a, b, c);
+        return BGSTerrainUpdateManager_RequestObjectExistence(a, apNode, aeContentType);
     }
     return false;
 }

@@ -99,10 +99,10 @@ bool hkVertexFormat::operator==(const hkVertexFormat& rhs) const
 }   // namespace ns_hkVertexFormat_operator_eq
 
 // @f4 0x141ac7aa0  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:110
-extern "C" void hkVertexFormat_set(layout::hkVertexFormat* dst, layout::hkVertexFormat* src)
+extern "C" void hkVertexFormat_set(layout::hkVertexFormat* dst, layout::hkVertexFormat* rhs)
 {
     layout::hkVertexFormat* d = dst;
-    layout::hkVertexFormat* s = src;
+    layout::hkVertexFormat* s = rhs;
     d->m_numElements = s->m_numElements;
     int64_t count = s->m_numElements;
     if (count > 0) {
@@ -232,7 +232,7 @@ struct hkVertexFormat
 };
 
 // src: reasoned name — returns the largest value stored for the key, plus one.
-int hkVertexFormat_findNextSubUsage(hkVertexFormat* self, int key)
+int hkVertexFormat_findNextSubUsage(hkVertexFormat* self, int usage)
 {
     int result = 0;
     int64_t count = self->m_numElements;
@@ -241,7 +241,7 @@ int hkVertexFormat_findNextSubUsage(hkVertexFormat* self, int key)
         Entry* entry = self->m_elements;
         do
         {
-            if (entry->m_uKey == (uint8_t)key)
+            if (entry->m_uKey == (uint8_t)usage)
             {
                 int value = entry->m_uValue + 1;
                 if (value > result)
@@ -338,7 +338,7 @@ struct LockedVertices {
     int32_t m_numBuffers;
 };
 
-extern "C" int32_t hkMeshVertexBuffer_LockedVertices_findBufferIndex(LockedVertices* self, uint8_t key, int value)
+extern "C" int32_t hkMeshVertexBuffer_LockedVertices_findBufferIndex(LockedVertices* self, uint8_t usage, int subUsage)
 {
     int64_t n = self->m_numBuffers;
     uint32_t idx = 0;
@@ -346,7 +346,7 @@ extern "C" int32_t hkMeshVertexBuffer_LockedVertices_findBufferIndex(LockedVerti
     if (n > 0) {
         uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0xF;
         do {
-            if (p[-1] == key && *p == value) {
+            if (p[-1] == usage && *p == subUsage) {
                 return static_cast<int32_t>(idx);
             }
             ++i;

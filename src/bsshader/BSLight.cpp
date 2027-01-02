@@ -481,9 +481,9 @@ bool BSLight_lambda_3aef1a35_operator_call(unsigned int* apValue, layout::BSReso
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSLight_lambda_df1b9a7f_operator_call(void*, void** handle)
+bool BSLight_lambda_df1b9a7f_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 
@@ -1454,7 +1454,7 @@ void BSPointerAllocator_Deallocate(uint8_t*, uint8_t*);
 void NiTPointerListBase_RemoveHead_NiPointer();
 void NiTPointerListBase_RemoveTail_NiPointer();
 
-uint8_t* NiTPointerListBase_RemovePos_NiPointer(uint8_t* self, uint8_t* a1, uint8_t* a2)
+uint8_t* NiTPointerListBase_RemovePos_NiPointer(uint8_t* self, uint8_t* a1, uint8_t* kPos)
 {
     uint64_t v0;
     uint64_t v1;
@@ -1467,20 +1467,20 @@ uint8_t* NiTPointerListBase_RemovePos_NiPointer(uint8_t* self, uint8_t* a1, uint
     uint64_t t4;
     int32_t interlockedDecrement;
     int32_t interlockedDecrement2;
-    uint64_t t0 = *(uint64_t*)(a2);
+    uint64_t t0 = *(uint64_t*)(kPos);
     if (t0 == *(uint64_t*)(self)) {
-        *(uint64_t*)(a2) = *(uint64_t*)((uint8_t*)t0);
+        *(uint64_t*)(kPos) = *(uint64_t*)((uint8_t*)t0);
         NiTPointerListBase_RemoveHead_NiPointer();
         return a1;
     } else {
         if (t0 == *(uint64_t*)(self + 0x8)) {
-            *(uint64_t*)(a2) = (uint64_t)0;
+            *(uint64_t*)(kPos) = (uint64_t)0;
             NiTPointerListBase_RemoveTail_NiPointer();
             return a1;
         } else {
             t1 = *(uint64_t*)((uint8_t*)t0 + 0x8);
             t2 = *(uint64_t*)((uint8_t*)t0);
-            *(uint64_t*)(a2) = t2;
+            *(uint64_t*)(kPos) = t2;
             if (t1 != (uint64_t)0) {
                 *(uint64_t*)((uint8_t*)t1) = t2;
                 v0 = t1;

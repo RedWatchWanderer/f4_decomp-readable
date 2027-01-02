@@ -1981,9 +1981,9 @@ struct RefCounted : public BSIntrusiveRefCounted
 	virtual ~RefCounted();
 };
 
-RefCounted** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFly(RefCounted** apThis, RefCounted* const* apOther)
+RefCounted** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFly(RefCounted** apThis, RefCounted* const* aRhs)
 {
-	RefCounted* pNew = *apOther;
+	RefCounted* pNew = *aRhs;
 	RefCounted* ptmp = *apThis;
 	*apThis = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(pNew);
 	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
@@ -1994,7 +1994,7 @@ RefCounted** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFly(
 // @f4 0x140f230b0  bscore/BSTScatterTable.h:962
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_IMovementParameters(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_IMovementParameters* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_IMovementParameters(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_IMovementParameters* self, VisitFn aFunctor, bool abFreeMemory)
 {
     layout::BSTScatterTableBase_unsigned_int_IBSTCreator_IMovementParameters* base = self;
     uint8_t* entries = reinterpret_cast<uint8_t*>(base->pTable);
@@ -2003,12 +2003,12 @@ void BSTScatterTableBase_KillTable_IMovementParameters(layout::BSTScatterTableBa
         while (cap != 0) {
             --cap;
             if (*reinterpret_cast<void**>(entries + 0x10) != nullptr) {
-                fn(entries, entries + 0x8);
+                aFunctor(entries, entries + 0x8);
                 *reinterpret_cast<void**>(entries + 0x10) = nullptr;
             }
             entries += 0x18;
         }
-        if (resetCount) {
+        if (abFreeMemory) {
             base->uiSize = 0;
             base->pTable = nullptr;
         }
@@ -2061,11 +2061,11 @@ inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableE
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_ActorMover(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_ActorMover(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             Fill(phead, table->pTerminator, aKey, aValue);
             --table->uiFree;
@@ -2076,11 +2076,11 @@ bool BSTScatterTableKernel_SetAt_ActorMover(BSTScatterTableKernel* table, BSTSca
                 found->Value = *aValue;
                 inserted = true;
             } else {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IMovementParameters(table, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IMovementParameters(table, apTable);
                 if (freeEntry) {
                     uint32_t residentHash;
                     BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == pcoll) {
                         Fill(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;
@@ -3005,21 +3005,21 @@ extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_IMovementParamete
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_ActorMover_2(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_ActorMover_2(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->pNext) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->pNext = table->pTerminator;
             --table->uiFree;
             inserted = true;
         } else {
-            BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_IMovementParameters(table, entries);
+            BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_IMovementParameters(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-            BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
+            BSTScatterTableEntry* pcoll = &apTable[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->pNext = phead->pNext;
@@ -3047,13 +3047,13 @@ void BSTScatterTableBase_Rehash_IMovementParameters(layout::BSTScatterTableBase_
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_IMovementParameters* a_map, const uint32_t* a_key, void* a_value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(layout::BSTScatterTableBase_unsigned_int_IBSTCreator_IMovementParameters* a_map, const uint32_t* aKey, void* aValue)
 {
 	uint32_t hashOut;
-	BSCRC32_GenerateCRC_2(&hashOut, *a_key, 0);
+	BSCRC32_GenerateCRC_2(&hashOut, *aKey, 0);
 	const uint32_t hash = hashOut;
 	bool inserted;
-	while (!BSTScatterTableKernel_SetAt_ActorMover(reinterpret_cast<char*>(a_map), a_map->pTable, hash, a_key, a_value, &inserted)) {
+	while (!BSTScatterTableKernel_SetAt_ActorMover(reinterpret_cast<char*>(a_map), a_map->pTable, hash, aKey, aValue, &inserted)) {
 		BSTScatterTableBase_Rehash_IMovementParameters(a_map);
 	}
 }
@@ -3285,12 +3285,12 @@ void init_bhkConvert_vHk2BSScaleSC_ActorMover()
 
 // @f4 0x142be4d60
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMover {
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

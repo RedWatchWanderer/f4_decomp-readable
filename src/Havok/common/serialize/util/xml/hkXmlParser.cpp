@@ -160,7 +160,7 @@ public:
     struct Node
     {
         char pad00[0x10];
-        int m_type;     // 0x10
+        int type;     // 0x10
     };
 
     hkResult parse(hkTree<hkRefPtr<Node> >& tree, hkStreamReader* reader);
@@ -182,7 +182,7 @@ hkResult hkXmlParser::parse(hkTree<hkRefPtr<Node> >& tree, hkStreamReader* reade
         return hkResult(1);
     if (!n)
         return hkResult(0);
-    if (n->m_type != 1)
+    if (n->type != 1)
     {
         m_lastError.printf("Document does not start with an element.");
         return hkResult(1);
@@ -957,14 +957,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkXmlParser_EndElement_operator_delete(GameObject* object, uint64_t index)
+void hkXmlParser_EndElement_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1419459c0  Havok/common/base/container/tree/hktree.h:24
@@ -988,14 +988,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkXmlParser_Node_operator_delete(GameObject* object, uint64_t index)
+void hkXmlParser_Node_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141945a50  Havok/common/serialize/util/xml/hkXmlParser.h:70
@@ -1003,14 +1003,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkXmlParser_StartElement_operator_delete(GameObject* object, uint64_t index)
+void hkXmlParser_StartElement_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141945aa0  Havok/common/serialize/util/xml/hkXmlParser.h:27
@@ -1018,14 +1018,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkXmlParser_operator_delete(GameObject* object, uint64_t index)
+void hkXmlParser_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141945b30
@@ -1318,7 +1318,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141945e20  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkXmlParser_Node_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141945e20
 // src: reasoned name
 
 class hkMemoryAllocator {

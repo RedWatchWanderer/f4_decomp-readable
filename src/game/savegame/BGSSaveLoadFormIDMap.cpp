@@ -183,11 +183,11 @@ void BGSSaveLoadFormIDMap::Clear()
 extern "C" void BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(void* self, void* fn, uint8_t flag);
 extern "C" void BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton(void);
 
-extern "C" void BGSSaveLoadFormIDMap_ClearMaps(void* self, uint8_t flag)
+extern "C" void BGSSaveLoadFormIDMap_ClearMaps(void* self, uint8_t abFreeMemory)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(p + 8, &BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton, flag);
-    BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(p + 0x38, &BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton, flag);
+    BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(p + 8, &BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton, abFreeMemory);
+    BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(p + 0x38, &BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton, abFreeMemory);
 }
 
 // @f4 0x140cdb160  game/savegame/BGSSaveLoadFormIDMap.cpp:46
@@ -685,9 +685,9 @@ void BGSSaveLoadFormIDMap::Swap(BGSSaveLoadFormIDMap& arRhs) {
 
 // @f4 0x140cdb790  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSSaveLoadFormIDMap_lambda_7b450ed6_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSSaveLoadFormIDMap_lambda_7b450ed6_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -709,9 +709,9 @@ bool BGSSaveLoadFormIDMap_lambda_7b450ed6_operator_call(unsigned int* apValue, l
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSSaveLoadFormIDMap_lambda_06bb739e_operator_call(void*, void** handle)
+bool BGSSaveLoadFormIDMap_lambda_06bb739e_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

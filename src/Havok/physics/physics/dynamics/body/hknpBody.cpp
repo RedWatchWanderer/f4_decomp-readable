@@ -360,17 +360,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkRefPtr_hkLocalFrame_operator_assign_hknpBody(Object* apArg1, void* apArg2)
+void hkRefPtr_hkLocalFrame_operator_assign_hknpBody(Object* apArg1, void* e)
 {
-    if (apArg2 != 0)
+    if (e != 0)
     {
-        HkAddReference(apArg2);
+        HkAddReference(e);
     }
     if (apArg1->m_pntr != 0)
     {
         HkRemoveReference(apArg1->m_pntr);
     }
-    apArg1->m_pntr = apArg2;
+    apArg1->m_pntr = e;
 }
 
 // @f4 0x1414db3c0  Havok/common/base/math/qtransform/hkQTransformf.inl:166

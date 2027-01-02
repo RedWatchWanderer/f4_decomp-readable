@@ -143,16 +143,16 @@ struct LogContext
 
 StreamLog* Scaleform_GFx_Stream_GetLog(StreamLog* object);
 
-void Scaleform_GFx_LogBase_Scaleform_GFx_Stream_LogWarning(StreamLog* object, const char* format, ...)
+void Scaleform_GFx_LogBase_Scaleform_GFx_Stream_LogWarning(StreamLog* object, const char* pfmt, ...)
 {
     va_list args;
-    va_start(args, format);
+    va_start(args, pfmt);
     StreamLog* logger = Scaleform_GFx_Stream_GetLog(object);
     if (logger != NULL)
     {
         LogContext context;
         context.unknown000 = 0x21000;
-        logger->LogMessageVarg(&context, format, args);
+        logger->LogMessageVarg(&context, pfmt, args);
         va_end(args);
     }
 }
@@ -303,11 +303,11 @@ struct MovieBindProcess {
 
 void Scaleform_GFx_MovieDefImpl_BindTaskData_SetBindState(void* target, int mode);
 
-void Scaleform_GFx_MovieBindProcess_OnAbandon(MovieBindProcess* self, bool flag) {
+void Scaleform_GFx_MovieBindProcess_OnAbandon(MovieBindProcess* self, bool started) {
     uint8_t* target = self->pBindData;
     if (target == 0)
         return;
-    if (flag) {
+    if (started) {
         target[0xf8] = 1;
         return;
     }
@@ -3473,12 +3473,12 @@ struct GFxPlaceObjectUnpacked
 
 void Scaleform_GFx_CharPosInfo_operator_assign(void*, void*);
 
-void Scaleform_GFx_GFxPlaceObjectUnpacked_Unpack(GFxPlaceObjectUnpacked* apArg1, UnpackedData* apArg2)
+void Scaleform_GFx_GFxPlaceObjectUnpacked_Unpack(GFxPlaceObjectUnpacked* apArg1, UnpackedData* data)
 {
-    apArg2->Name = 0;
-    apArg2->pEventHandlers = 0;
-    apArg2->PlaceType = 0;
-    Scaleform_GFx_CharPosInfo_operator_assign(apArg2, apArg1->Pos);
+    data->Name = 0;
+    data->pEventHandlers = 0;
+    data->PlaceType = 0;
+    Scaleform_GFx_CharPosInfo_operator_assign(data, apArg1->Pos);
 }
 
 // @f4 0x1421fe780  Scaleform/gfx/GFx_MovieDef.cpp:1966
@@ -3547,12 +3547,12 @@ struct VObject2 {
 __int64 Scaleform_HashSetBase_findIndex_uint(__int64, __int64);
 __int64 strstr_2(__int64, __int64);
 
-void Scaleform_GFx_MovieBindProcess_FinishBinding_ImagePackVisitor_Visit(__int64 obj, __int64 unused, __int64 value, __int64 unused2, __int64 value2)
+void Scaleform_GFx_MovieBindProcess_FinishBinding_ImagePackVisitor_Visit(__int64 obj, __int64 pmovieDef, __int64 presource, __int64 rid, __int64 pexportName)
 {
     __int64 value5;
     __int64 value6;
     unsigned char flag2;
-    __int64 value3 = ((VObject*)*(__int64*)(obj + 8))->GetResourceDataNode(value);
+    __int64 value3 = ((VObject*)*(__int64*)(obj + 8))->GetResourceDataNode(presource);
     __int64 ptr = *(__int64*)(obj + 0x10);
     __int64 value4 = Scaleform_HashSetBase_findIndex_uint(ptr, value3 + 16);
     if (value4 >= 0) {
@@ -3563,10 +3563,10 @@ void Scaleform_GFx_MovieBindProcess_FinishBinding_ImagePackVisitor_Visit(__int64
         value6 = 0;
     }
     unsigned char flag = value6 == 0;
-    if (value2 != 0) {
-        value4 = strstr_2(value2, (__int64)"-forcepack");
+    if (pexportName != 0) {
+        value4 = strstr_2(pexportName, (__int64)"-forcepack");
         if (value4 == 0) {
-            value4 = strstr_2(value2, (__int64)".forcepack");
+            value4 = strstr_2(pexportName, (__int64)".forcepack");
             if (value4 == 0) goto done;
         }
         flag2 = 1;
@@ -3578,7 +3578,7 @@ void Scaleform_GFx_MovieBindProcess_FinishBinding_ImagePackVisitor_Visit(__int64
     if (flag == 0) {
         if (flag2 == 0) return;
     }
-    ((VObject2*)*(__int64*)(obj + 8))->AddImageFromResource(value, value2);
+    ((VObject2*)*(__int64*)(obj + 8))->AddImageFromResource(presource, pexportName);
 }
 
 // @f4 0x1421ff110  Scaleform/gfx/GFx_MovieDef.h:1477

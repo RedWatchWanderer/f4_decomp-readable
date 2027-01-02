@@ -877,7 +877,7 @@ struct FindTriangleForLocationFilter
 
 struct FindTriangleForLocationTraversableFilter : public FindTriangleForLocationFilter
 {
-    FindTriangleForLocationTraversableFilter(unsigned char aucTraversalFlags, float afMinZ, float afMaxZ);
+    FindTriangleForLocationTraversableFilter(unsigned char aucTraversalFlags, float afMaxDistAbove, float afMaxDistBelow);
     virtual bool IsValidTri(const NiPoint3&, const BSNavmesh&, unsigned short, const NiPoint3&);
 
     unsigned char ucTraversalFlags;

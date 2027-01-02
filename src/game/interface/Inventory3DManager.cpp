@@ -3672,7 +3672,7 @@ bool Inventory3DManager_lambda_c0b9a224_helper_func_cdecl(ManagedObject* const& 
 
 // @f4 0x141290520  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_Inventory3DManager_lambda_4a3d8279_operator_call {
-// addr: 0x1403546d0
+// addr: 0x141290520
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -3730,7 +3730,7 @@ int32_t EntryVisitor::Inventory3DManager_lambda_4a3d8279_operator_call(const BGS
 
 // @f4 0x1412905a0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_Inventory3DManager_lambda_1eff7c84_operator_call {
-// addr: 0x1403546d0
+// addr: 0x1412905a0
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -4048,11 +4048,11 @@ struct Holder
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_4a3d8279(void* object, Holder** holder);
 
-void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_925c7cc0(void* object, void* value, uint8_t abIgnoreCollections)
+void BGSObjectInstanceExtra_ForEachAttachmentAndIndex_lambda_925c7cc0(void* object, void* arFunctor, uint8_t abIgnoreCollections)
 {
     Holder holder;
     holder.flagPtr = &abIgnoreCollections;
-    holder.unknown008 = value;
+    holder.unknown008 = arFunctor;
     Holder* holderPtr = &holder;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_4a3d8279(object, &holderPtr);
 }
@@ -4730,9 +4730,9 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_015c529c {
 // Second argument points at an 8-byte value the callee reads.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_4a3d8279(void* owner, void* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_015c529c(void* owner, void* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_015c529c(void* owner, void* arFunctor)
 {
-    void* saved = value;
+    void* saved = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_4a3d8279(owner, &saved);
 }
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_015c529c
@@ -5522,16 +5522,16 @@ struct TraversalVisitor;
 int Inventory3DManager_lambda_c6c95ac0_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a econtrol of 1; a econtrol of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_lambda_c6c95ac0(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_lambda_c6c95ac0(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
     int econtrol = 0;
-    if (node) {
-        econtrol = Inventory3DManager_lambda_c6c95ac0_operator_call(visitor, node);
+    if (apAVObject) {
+        econtrol = Inventory3DManager_lambda_c6c95ac0_operator_call(visitor, apAVObject);
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = node->IsNode();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -7189,9 +7189,9 @@ void BSQueuedResourceCollection_DoForceLoad_BSTextureDB_1(BSQueuedResourceCollec
 
 // @f4 0x141294ff0  bsmain/BSQueuedResourceCollection.h:234
 namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSMaterialDB_1 {
-// addr: 0x1402e6b20
-// src: public symbol PC_PDB_2019 0x1402e6b20
-// BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::DoGetBusyHandleCount()
+// addr: 0x141294ff0
+// src: public symbol PC_PDB_2019 0x141294ff0
+// BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>,1>::DoGetBusyHandleCount()
 
 struct QueuedEntry {
     char pad00[0xC];
@@ -7251,9 +7251,9 @@ unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_BSMaterialDB_1(BSQu
 
 // @f4 0x141295090  bsmain/BSQueuedResourceCollection.h:234
 namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSTextureDB_1 {
-// addr: 0x1402e6b20
-// src: public symbol PC_PDB_2019 0x1402e6b20
-// BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::DoGetBusyHandleCount()
+// addr: 0x141295090
+// src: public symbol PC_PDB_2019 0x141295090
+// BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>,1>::DoGetBusyHandleCount()
 
 struct QueuedEntry {
     char pad00[0xC];
@@ -8153,12 +8153,12 @@ void init_bhkConvert_vHk2BSScaleSC_Inventory3DManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Inventory3DManager
 
 // @f4 0x142bf2590
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

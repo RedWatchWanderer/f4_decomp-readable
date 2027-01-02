@@ -241,10 +241,10 @@ public:
 }
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_57(BSScript::IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_57(BSScript::IVirtualMachine* handler, const char* aFunctorOrString, uint32_t aStackID, uint32_t aSeverity)
 {
-    ErrorMessage message(text);
-    handler->PostCachedErrorToLogger(&message, severity, flags);
+    ErrorMessage message(aFunctorOrString);
+    handler->PostCachedErrorToLogger(&message, aStackID, aSeverity);
 }
 
 // @f4 0x141385c20  bsscript/bsscriptnativefunctionimpl.inl:83

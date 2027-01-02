@@ -1125,7 +1125,7 @@ hkbAttachmentInstance* hkbAttachmentInstance_scalar_deleting_dtor(hkbAttachmentI
 }   // namespace ns_hkbAttachmentInstance_scalar_deleting_dtor
 
 // @f4 0x1418c8c00  Havok/common/base/container/array/hkarray.inl:169
-// addr: 0x141505ed0
+// addr: 0x1418c8c00
 // src: reasoned name
 
 class Allocator {
@@ -1137,14 +1137,14 @@ public:
     virtual void bufFree(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkbAttachmentInstance_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkbAttachmentInstance_clearAndDeallocate(ValueBuffer* buffer, Allocator* alloc)
 {
     int32_t count = buffer->m_capacityAndFlags;
     buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        allocator->bufFree(buffer->m_data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
     buffer->m_data = 0;
     buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);

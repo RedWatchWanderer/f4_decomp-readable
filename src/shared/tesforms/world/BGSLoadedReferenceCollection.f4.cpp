@@ -729,13 +729,13 @@ struct WeightedSlotArray {
 };
 
 // Constructs count slots from start onwards, each holding id, object and weight.
-void BSTArray_ConstructItems_FindObjectIterator(WeightedSlotArray* array, uint32_t start, uint32_t count, const layout::BSPointerHandle_TESObjectREFR* id, ObjectRecord object, float weight) {
-    WeightedSlot* ploc = array->pBuffer + start;
-    if (count) {
-        size_t remaining = count;
+void BSTArray_ConstructItems_FindObjectIterator(WeightedSlotArray* array, uint32_t aiStartIndex, uint32_t aiCount, const layout::BSPointerHandle_TESObjectREFR* aP0, ObjectRecord object, float weight) {
+    WeightedSlot* ploc = array->pBuffer + aiStartIndex;
+    if (aiCount) {
+        size_t remaining = aiCount;
         do {
             if (ploc) {
-                new (ploc) WeightedSlot(id->iBits, object, weight);
+                new (ploc) WeightedSlot(aP0->iBits, object, weight);
             }
             ++ploc;
         } while (--remaining);

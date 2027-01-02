@@ -63,7 +63,7 @@ struct NiSkinData : NiObject {
     NiTransform m_kRootParentToSkin;
     BoneData* m_pkBoneData;
     uint32_t m_uiBones;
-    void LoadBinary(NiStream& stream);
+    void LoadBinary(NiStream& kStream);
 };
 
 static_assert(sizeof(BoneData) == 0x60, "bone record stride");
@@ -73,38 +73,38 @@ static_assert(offsetof(NiStream, m_uiLastError) == 0x4e8, "stream error offset")
 
 // src: NiSkinData RTTI and stream virtual slot. The legacy diagnostics reference
 // a named mesh exception and two constant format strings in the image.
-void NiSkinData::LoadBinary(NiStream& stream)
+void NiSkinData::LoadBinary(NiStream& kStream)
 {
-    NiObject_LoadBinary(this, stream);
-    NiTransform_LoadBinary(&m_kRootParentToSkin, stream);
-    stream.m_pkIstr->Read(m_uiBones);
+    NiObject_LoadBinary(this, kStream);
+    NiTransform_LoadBinary(&m_kRootParentToSkin, kStream);
+    kStream.m_pkIstr->Read(m_uiBones);
     m_pkBoneData = new BoneData[m_uiBones];
     unsigned char bBoneVertData;
-    stream.m_pkIstr->Read(bBoneVertData);
+    kStream.m_pkIstr->Read(bBoneVertData);
 
-    if (stream.m_uiNifFileUserDefinedVersion < 11 && !stream.m_uiLastError && m_uiBones &&
-        _stricmp(stream.m_acFileName, "Meshes\\Creatures\\Rat\\mange.NIF") != 0) {
-        NiStream_SetLastError(&stream, 3);
+    if (kStream.m_uiNifFileUserDefinedVersion < 11 && !kStream.m_uiLastError && m_uiBones &&
+        _stricmp(kStream.m_acFileName, "Meshes\\Creatures\\Rat\\mange.NIF") != 0) {
+        NiStream_SetLastError(&kStream, 3);
         char error[512];
-        if (*stream.streamName)
-            FormatTextBuffer(error, sizeof(error), "%s: %s contains old skin info and needs to be re-exported.", stream.streamName, stream.m_acFileName);
+        if (*kStream.streamName)
+            FormatTextBuffer(error, sizeof(error), "%s: %s contains old skin info and needs to be re-exported.", kStream.streamName, kStream.m_acFileName);
         else
-            FormatTextBuffer(error, sizeof(error), "%s contains old skin info and needs to be re-exported.", stream.m_acFileName);
+            FormatTextBuffer(error, sizeof(error), "%s contains old skin info and needs to be re-exported.", kStream.m_acFileName);
         if (NiMessageBox_ms_pfnMessageBox)
             NiMessageBox_ms_pfnMessageBox(error, "Old Version", false);
     }
 
     for (uint32_t i = 0; i < m_uiBones; ++i) {
         BoneData& pkBoneData = m_pkBoneData[i];
-        NiTransform_LoadBinary(&pkBoneData.m_kSkinToBone, stream);
-        NiBound_LoadBinary(&pkBoneData.m_kBound, stream);
-        stream.m_pkIstr->Read(pkBoneData.m_usVerts);
+        NiTransform_LoadBinary(&pkBoneData.m_kSkinToBone, kStream);
+        NiBound_LoadBinary(&pkBoneData.m_kBound, kStream);
+        kStream.m_pkIstr->Read(pkBoneData.m_usVerts);
         if (bBoneVertData) {
             pkBoneData.m_pkBoneVertData = new BoneVertexWeight[pkBoneData.m_usVerts];
             for (uint32_t v = 0; v < pkBoneData.m_usVerts; ++v) {
                 BoneVertexWeight& pkBoneVertData = pkBoneData.m_pkBoneVertData[v];
-                stream.m_pkIstr->Read(pkBoneVertData.m_usVert);
-                stream.m_pkIstr->Read(pkBoneVertData.m_fWeight);
+                kStream.m_pkIstr->Read(pkBoneVertData.m_usVert);
+                kStream.m_pkIstr->Read(pkBoneVertData.m_fWeight);
             }
         } else {
             pkBoneData.m_pkBoneVertData = 0;

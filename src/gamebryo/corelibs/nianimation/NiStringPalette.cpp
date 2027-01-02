@@ -27,21 +27,21 @@ void* NiMalloc_uint64(uint64_t);  // _NiMalloc (src: PDB 1.10.155)
 void NiObject_LoadBinary(NiStringPalette*, NiStream*);  // NiObject::LoadBinary (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (function name, parameter names, class names, member names)
-void NiStringPalette::LoadBinary(NiStream& stream)
+void NiStringPalette::LoadBinary(NiStream& kStream)
 {
     void* object;
 
-    NiObject_LoadBinary(this, &stream);
-    NiBinaryStream* entry = stream.m_pkIstr;
+    NiObject_LoadBinary(this, &kStream);
+    NiBinaryStream* entry = kStream.m_pkIstr;
     int64_t value = entry->Read(&this->m_uiAllocatedSize, 4);
     if (this->m_uiAllocatedSize != 0)
     {
         object = NiMalloc_uint64((uint64_t)this->m_uiAllocatedSize);
         this->m_pcBuffer = object;
-        entry = stream.m_pkIstr;
+        entry = kStream.m_pkIstr;
         value = entry->Read(object, this->m_uiAllocatedSize);
     }
-    entry = stream.m_pkIstr;
+    entry = kStream.m_pkIstr;
     entry->Read(this->unknown01c, 4);
 }
 

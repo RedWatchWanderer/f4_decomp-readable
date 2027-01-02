@@ -1167,9 +1167,9 @@ int BSWaterShader_GetTechniqueCount(void* self) { return 106496; }
 
 // @f4 0x14288eba0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSWaterShader_lambda_a69708c8_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSWaterShader_lambda_a69708c8_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1191,9 +1191,9 @@ bool BSWaterShader_lambda_a69708c8_operator_call(unsigned int* apValue, layout::
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSWaterShader_lambda_e6b9693b_operator_call(void*, void** handle)
+bool BSWaterShader_lambda_e6b9693b_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 

@@ -716,18 +716,18 @@ struct Owner
     char pad00[0x100];
     void* spExtraList;               // 0x100
 
-    bool Actor_HasFollower(Actor* object);
+    bool Actor_HasFollower(Actor* apFollower);
 };
 
-bool Owner::Actor_HasFollower(Actor* object)
+bool Owner::Actor_HasFollower(Actor* apFollower)
 {
-    if (object)
+    if (apFollower)
     {
         uint32_t id;
-        if ((object->m_uiRefCount & 0x3ff) == 0)
+        if ((apFollower->m_uiRefCount & 0x3ff) == 0)
             id = BSUntypedPointerHandle_21_5_hNull;
         else
-            BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&id, object);
+            BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&id, apFollower);
         return ExtraDataList_HasFollower(spExtraList, &id);
     }
     return false;
@@ -974,8 +974,8 @@ void Actor::SetPlayerTeammate(bool abValue, bool abCanDoFavor, bool abGivePlayer
 
 // @f4 0x140da73d0  game/ai/Actor.cpp:24392
 // src: PDB 1.10.155 name Actor::SetAttackOnSight; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetAttackOnSight(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetAttackOnSight(uint32_t* fields, bool abAttack) {
+    if (abAttack) {
         reinterpret_cast<Actor*>(fields)->uiFlags |= 0x8000;
     } else {
         reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x8000;
@@ -996,8 +996,8 @@ void SetDwordBitAt43CMask40000(uint32_t* fields, bool abEssential) {
 
 // @f4 0x140da7410  game/ai/Actor.cpp:2236
 // src: PDB 1.10.155 name Actor::SetProtected; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetProtected(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetProtected(uint32_t* fields, bool abProtected) {
+    if (abProtected) {
         reinterpret_cast<Actor*>(fields)->uiFlags |= 0x80000;
     } else {
         reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x80000;
@@ -1006,8 +1006,8 @@ void Actor_SetProtected(uint32_t* fields, bool enabled) {
 
 // @f4 0x140da7430  game/ai/Actor.cpp:2243
 // src: PDB 1.10.155 name Actor::SetSceneRotationHeadTrack; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetSceneRotationHeadTrack(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetSceneRotationHeadTrack(uint32_t* fields, bool abSceneHeadTrackRotation) {
+    if (abSceneHeadTrackRotation) {
         reinterpret_cast<Actor*>(fields)->uiFlags |= 0x400000;
     } else {
         reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x400000;
@@ -1016,8 +1016,8 @@ void Actor_SetSceneRotationHeadTrack(uint32_t* fields, bool enabled) {
 
 // @f4 0x140da7450  game/ai/Actor.cpp:2250
 // src: PDB 1.10.155 name Actor::SetCrimeSearch; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetCrimeSearch(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetCrimeSearch(uint32_t* fields, bool abCrimeSearch) {
+    if (abCrimeSearch) {
         reinterpret_cast<Actor*>(fields)->uiFlags |= 0x1000000;
     } else {
         reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x1000000;
@@ -1038,8 +1038,8 @@ void SetDwordBitAt43CMask2000000(uint32_t* fields, bool abMoving) {
 
 // @f4 0x140da7490  game/ai/Actor.cpp:2264
 // src: PDB 1.10.155 name Actor::SetNotShowOnStealthMeter; description (ours): sets or clears one field bit according to the requested state.
-void Actor_SetNotShowOnStealthMeter(uint32_t* fields, bool enabled) {
-    if (enabled) {
+void Actor_SetNotShowOnStealthMeter(uint32_t* fields, bool abShow) {
+    if (abShow) {
         reinterpret_cast<Actor*>(fields)->uiFlags |= 0x4000000;
     } else {
         reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x4000000;
@@ -1285,15 +1285,15 @@ BGSEncounterZone* TESObjectREFR_GetEncounterZone(Actor* actor);
 bool TESObjectREFR_GetRefRespawns(Actor* actor);
 void BGSLocation_SetRefMetaDataSeenTime(uint32_t formId, int32_t updateTime);
 
-void Actor::SetLastSeenTime(unsigned int updateTime)
+void Actor::SetLastSeenTime(unsigned int auiForcedTime)
 {
-    if (updateTime == -1)
+    if (auiForcedTime == -1)
     {
         iLastSeenTime = Calendar_GetHoursPassed(BSTSingletonSDMBase_pinstanceS_Calendar);
     }
     else
     {
-        iLastSeenTime = updateTime;
+        iLastSeenTime = auiForcedTime;
     }
 
     if (TESObjectREFR_HasLocationRefType(this, 0))
@@ -1728,9 +1728,9 @@ struct ActorForm {
     uint8_t  mode;                  // 0x489
 };
 
-void Actor_ChangeDialogueAnimation(unsigned int aFormId, bool aEnable)
+void Actor_ChangeDialogueAnimation(unsigned int apContext, bool abSucceeded)
 {
-    void* pform = TESForm_GetFormByNumericID(aFormId);
+    void* pform = TESForm_GetFormByNumericID(apContext);
     if (pform == nullptr)
         return;
 
@@ -1740,13 +1740,13 @@ void Actor_ChangeDialogueAnimation(unsigned int aFormId, bool aEnable)
         return;
 
     // A disabled actor gets the default latency; an enabled one switches mode.
-    if (aEnable <= false)
+    if (abSucceeded <= false)
         pactor->latency = fSubtitleSpeechDelay_uValue_str;
     else
         pactor->mode = 2;
 
     // Publish the flag separately from the payload update.
-    if (aEnable)
+    if (abSucceeded)
         pactor->flags |= 0x10000000u;
     else
         pactor->flags &= 0xefffffffu;
@@ -4051,17 +4051,17 @@ private:
 };
 
 // src: PC_PDB_2019 0x140dad2a0
-void Actor::SetFlying(bool flying)
+void Actor::SetFlying(bool abFlying)
 {
     if (pCurrentProcess) {
         if (bhkCharacterController* pcon = pCurrentProcess->GetCharController()) {
             const bool wasFlying = pcon->GetState() == hknpCharacterState::HK_CHARACTER_FLYING;
-            pcon->SetFlying(flying);
-            if (wasFlying && !flying)
+            pcon->SetFlying(abFlying);
+            if (wasFlying && !abFlying)
                 ActorUtils::FixupCollisionForLandedFlyingActor(*this);
         }
     }
-    spMovementController->SetFlying(flying);
+    spMovementController->SetFlying(abFlying);
 }
 }   // namespace ns_Actor_SetFlying
 
@@ -5725,13 +5725,13 @@ void Actor::MakeMovementParametersRun(BSTSmartPointer<IMovementParameters, BSTSm
 
 extern "C" void AIProcess_GetCachedPathingLocation(void* rcx, Actor* rdx, void* r8);
 
-extern "C" void Actor_GetCachedPathingLocation(Actor* rcx, void* rdx)
+extern "C" void Actor_GetCachedPathingLocation(Actor* rcx, void* arPathingLocation)
 {
     void* target = rcx->pCurrentProcess;
 
     if (target != nullptr)
     {
-        AIProcess_GetCachedPathingLocation(target, rcx, rdx);
+        AIProcess_GetCachedPathingLocation(target, rcx, arPathingLocation);
     }
 }
 
@@ -7431,14 +7431,14 @@ struct ElementContainer
 
 // Processes the container's elements until one reports it is done.
 // src: reasoned name
-void Actor_OnWarpActorMultiple(void* self, ElementContainer* container)
+void Actor_OnWarpActorMultiple(void* self, ElementContainer* arWarpToMultiple)
 {
     int result = 1;
-    for (unsigned int i = 0; i < container->LocationsA_iSize; ++i)
+    for (unsigned int i = 0; i < arWarpToMultiple->LocationsA_iSize; ++i)
     {
         if (result != 1)
             break;
-        result = Actor_OnWarpActor(self, &container->LocationsA_pBuffer[i]);
+        result = Actor_OnWarpActor(self, &arWarpToMultiple->LocationsA_pBuffer[i]);
     }
 }
 
@@ -13861,9 +13861,9 @@ void AIProcess_SetAnimationEventResponse(void* target, BSTSmartPointer* result) 
 
 // src: RTTI (slot 12 of Actor's vtable for its base at +0x48). When the argument is
 // set and +0x2B8 exists, looks up the actor's slot-292 value with BSTSingletonSDMBase_pinstanceS_BSResponse and hands the result to +0x2B8.
-void Actor_PostCreateAnimationGraphManager(Actor* sink, layout::BSTSmartPointer_BSAnimationGraphManager* argument)
+void Actor_PostCreateAnimationGraphManager(Actor* sink, layout::BSTSmartPointer_BSAnimationGraphManager* aspAnimGraphMgr)
 {
-    if (argument->pPtr && sink->unk2B8) {
+    if (aspAnimGraphMgr->pPtr && sink->unk2B8) {
         ActorPackageActorView* actor = reinterpret_cast<ActorPackageActorView*>(reinterpret_cast<char*>(sink) - 0x48);
         ActorPackageManager* manager = BSTSingletonSDMBase_pinstanceS_BSResponse;
         BSTSmartPointer result;
@@ -14455,8 +14455,8 @@ namespace ns_Actor_GetAnimationCanBeInterpolated {
 class BGSSaveLoadGame {
 public:
   unsigned char pad_0000[0x360];
-  unsigned int uiFlags;
-  bool HasFlag(unsigned int auiBit) const { return ((uiFlags >> auiBit) & 1) != 0; }
+  unsigned int iGlobalFlags;
+  bool HasFlag(unsigned int auiBit) const { return ((iGlobalFlags >> auiBit) & 1) != 0; }
 };
 
 class NiCamera {
@@ -18898,9 +18898,9 @@ inline CachedValues* AIProcess::QCachedValues() const
 }
 
 
-void CachedUtils_SetCachedOwnerIsNPC(const Actor* apThis, bool abVal)
+void CachedUtils_SetCachedOwnerIsNPC(const Actor* arOwner, bool abVal)
 {
-    CachedValues* values = apThis->pCurrentProcess ? apThis->pCurrentProcess->QCachedValues() : NULL;
+    CachedValues* values = arOwner->pCurrentProcess ? arOwner->pCurrentProcess->QCachedValues() : NULL;
     if (values != 0)
     {
         if (abVal)

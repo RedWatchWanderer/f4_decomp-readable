@@ -166,7 +166,7 @@ struct Ptr {
 };
 
 extern "C" void CombatBehaviorWaitForEventBase_Update_CombatNewThreatEvent(unsigned __int64, Ptr*);
-void CombatBehaviorTreeNodeObjectBase_Update_CombatNewThreatEvent(int, Ptr* p) { CombatBehaviorWaitForEventBase_Update_CombatNewThreatEvent(p->uiStackPosition + p->Stack_pBuffer, p); }
+void CombatBehaviorTreeNodeObjectBase_Update_CombatNewThreatEvent(int, Ptr* apThread) { CombatBehaviorWaitForEventBase_Update_CombatNewThreatEvent(apThread->uiStackPosition + apThread->Stack_pBuffer, apThread); }
 
 // @f4 0x1410f1440  game/ai/combat/CombatBehaviorTreeNode.inl:38
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreat_Update {
@@ -323,12 +323,12 @@ void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextAvoidThreat_Update
 // @f4 0x1410f1670  game/ai/combat/CombatBehaviorTreeNode.inl:231
 // CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAvoidThreat: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAvoidThreat(void* self, CombatBehaviorTreeNode* other) { return other->uiChildCount == 1; }
+bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAvoidThreat(void* self, CombatBehaviorTreeNode* apNode) { return apNode->uiChildCount == 1; }
 
 // @f4 0x1410f1680  game/ai/combat/CombatBehaviorTreeNode.inl:319
 // CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAvoidThreat: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAvoidThreat(void* self, CombatBehaviorTreeNode* other) { return other->uiChildCount == 1; }
+bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAvoidThreat(void* self, CombatBehaviorTreeNode* apNode) { return apNode->uiChildCount == 1; }
 
 // @f4 0x1410f1690  game/ai/combat/CombatBehaviorTreeNode.h:89
 namespace ns_CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorImmediateFallbackSelector {
@@ -692,12 +692,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorAvoidThreat()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorAvoidThreat
 
 // @f4 0x142bebb00
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

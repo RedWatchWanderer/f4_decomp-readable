@@ -3856,7 +3856,7 @@ void CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(Com
 // CombatPathRequestGeneric<...FindAttackLocation...> constructor.
 void CombatPathRequestGeneric_ctor_CombatBehaviorFindAttackLocation_3(void* request);
 
-// src: RTTI - CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<...FindAttackLocation...>, CombatPathDestinationLocation> constructor.
+// Constructor.
 CombatPath* CombatPath::CombatPathT_ctor_CombatBehaviorFindAttackLocation_2()
 {
     CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(this);
@@ -3906,7 +3906,7 @@ void CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(LocalComba
 // CombatPathRequestGeneric<...> constructor.
 void CombatPathRequestGeneric_ctor_CombatBehaviorFindAttackLocation_3(void* request);
 
-// src: RTTI - CombatPathT<CombatSharedPathT<CombatPath>, ...FindAttackLocation..., CombatPathDestinationLocation> constructor.
+// Constructor.
 LocalCombatPath* LocalCombatPath::CombatPathT_ctor_CombatBehaviorFindAttackLocation_4()
 {
     CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(this);
@@ -8233,7 +8233,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorSetBlackboardData(v
 
 // @f4 0x1411152b0  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextFindAttackLocation {
-// addr: 0x140886780
+// addr: 0x1411152b0
 // src: reasoned name
 
 extern "C" {

@@ -66,19 +66,19 @@ struct VMHolder {
 
 // Registers ScrollItem native functions with the Papyrus virtual machine.
 // src: PC_PDB_2019 0x1413e5ea0
-void BindScrollItemToScript(VMHolder* holder) {
+void BindScrollItemToScript(VMHolder* apVM) {
     AutoTag guard(0x17);
     NativeFn* obj0 = reinterpret_cast<NativeFn*>(operator new(0x58));
     if (obj0) {
-        BSScript_NativeFunction2_ctor_ScrollItem(obj0, "Cast", "Scroll", &GameScript_latentMem_Scroll_Cast, holder);
+        BSScript_NativeFunction2_ctor_ScrollItem(obj0, "Cast", "Scroll", &GameScript_latentMem_Scroll_Cast, apVM);
         obj0->vtbl = BSScript_NativeLatentFunction2_vftable_ScrollItem;
         obj0->kRetType = TypeInfo(0);
         obj0->bLatent = 1;
     } else {
         obj0 = 0;
     }
-    holder->pPtr->BindNativeMethod(obj0);
-    holder->pPtr->SetCallableFromTasklets("Scroll", "Cast", true);
+    apVM->pPtr->BindNativeMethod(obj0);
+    apVM->pPtr->SetCallableFromTasklets("Scroll", "Cast", true);
 }
 
 // @f4 0x1413e6370  bsscript/bsscriptnativefunctionimpl.inl:56

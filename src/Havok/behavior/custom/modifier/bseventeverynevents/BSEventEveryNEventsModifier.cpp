@@ -260,31 +260,31 @@ struct Object
 
 void hkStringPtr_operator_assign_char(unsigned __int64, void*);
 
-unsigned char BSEventEveryNEventsModifier_isValid(Object* apThis, void*, unsigned __int64 auiArg2)
+unsigned char BSEventEveryNEventsModifier_isValid(Object* apThis, void*, unsigned __int64 arErrorString)
 {
 	if ((signed char)(apThis->m_numberOfEventsBeforeSend) <= 0)
 	{
-	hkStringPtr_operator_assign_char(auiArg2, "m_numberOfEventsBeforeSend has to be greater than zero.");
+	hkStringPtr_operator_assign_char(arErrorString, "m_numberOfEventsBeforeSend has to be greater than zero.");
 	return 0;
 	}
 	if ((signed char)(apThis->m_minimumNumberOfEventsBeforeSend) <= 0)
 	{
-	hkStringPtr_operator_assign_char(auiArg2, "m_minimumNumberOfEventsBeforeSend has to be greater than zero.");
+	hkStringPtr_operator_assign_char(arErrorString, "m_minimumNumberOfEventsBeforeSend has to be greater than zero.");
 	return 0;
 	}
 	if ((signed char)(apThis->m_minimumNumberOfEventsBeforeSend) > (signed char)(apThis->m_numberOfEventsBeforeSend))
 	{
-	hkStringPtr_operator_assign_char(auiArg2, "m_minimumNumberOfEventsBeforeSend has to be less than or equal to m_numberOfEventsBeforeSend.");
+	hkStringPtr_operator_assign_char(arErrorString, "m_minimumNumberOfEventsBeforeSend has to be less than or equal to m_numberOfEventsBeforeSend.");
 	return 0;
 	}
 	if (apThis->m_eventToCheckFor_m_id == 0xffffffff)
 	{
-	hkStringPtr_operator_assign_char(auiArg2, "Event to check for has to be valid.");
+	hkStringPtr_operator_assign_char(arErrorString, "Event to check for has to be valid.");
 	return 0;
 	}
 	if (apThis->m_eventToSend_m_id == 0xffffffff)
 	{
-	hkStringPtr_operator_assign_char(auiArg2, "Event to send has to be valid.");
+	hkStringPtr_operator_assign_char(arErrorString, "Event to send has to be valid.");
 	return 0;
 	}
 	return 1;

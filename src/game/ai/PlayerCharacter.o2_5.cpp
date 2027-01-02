@@ -6271,9 +6271,9 @@ extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool PlayerCharacter_lambda_cbfdd822_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* handle)
+bool PlayerCharacter_lambda_cbfdd822_operator_call(HandleOwner* owner, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-    void* entry = handle->pEntry;
+    void* entry = aHandle->pEntry;
     if (entry)
     {
         BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
@@ -9679,15 +9679,15 @@ int32_t Find_BSTEventSink_WeaponAttack_Event(BSTArray_BSTEventSink_WeaponAttack_
 }   // namespace ns_Find_BSTEventSink_WeaponAttack_Event
 
 // @f4 0x140ecd710  bscore/bstarrayalg.h:197
-int32_t Find_TESQuest_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+int32_t Find_TESQuest_BSScrapArrayAllocator(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<TESQuest*,TESQuest*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -9726,12 +9726,12 @@ uint32_t ScratchPointerArray::Find_TESQuest_BSScrapArrayAllocator_TESQuest(void*
 
 // @f4 0x140ecd7b0  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride8FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+uint32_t FindDwordKeyAt0Stride8FromIndex(const BSTArrayHeapAllocator* arArray, const uint32_t* arValue, uint32_t aiStartIndex) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
-    for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {
-        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 2 + 0] == *key) {
+    for (uint32_t i = aiStartIndex; i < base->size && result == UINT32_MAX; ++i) {
+        const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 2 + 0] == *arValue) {
             result = i;
         }
     }
@@ -9965,11 +9965,11 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 
 // @f4 0x140ecdc70  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_247a5d98 {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_247a5d98(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_247a5d98(ActiveEffectList* list);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_247a5d98();
 
@@ -9977,7 +9977,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_247a5d98()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_247a5d98()
 {
     unk18++;
     BSTArray_ForEach_lambda_247a5d98(this);
@@ -11663,9 +11663,9 @@ int AIProcess_ForEachEquippedItem_lambda_d835c3fd(void* container, uint8_t aeFor
 
 // @f4 0x140ecfc20  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_f601dcb3 {
-// addr: 0x140e676f0
-// src: PC_PDB_2019 0x140e676f0
-// src: public symbol name, PC_PDB_2019 0x140e676f0
+// addr: 0x140ecfc20
+// src: PC_PDB_2019 0x140ecfc20
+// src: public symbol name, PC_PDB_2019 0x140ecfc20
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 
@@ -11725,9 +11725,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_12f48140 {
 int AIProcess_ForEachEquippedItem_lambda_65b6c220(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_12f48140(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_12f48140(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_65b6c220(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_12f48140
@@ -11738,9 +11738,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_2e48f3f6 {
 int AIProcess_ForEachEquippedItem_lambda_bb364c99(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_2e48f3f6(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_2e48f3f6(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_bb364c99(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_2e48f3f6

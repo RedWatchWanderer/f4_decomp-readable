@@ -156,9 +156,9 @@ struct NiSingleInterpController
 
 bool NiInterpController_RegisterStreamables(NiSingleInterpController* object, UpdateContext* context);
 
-bool NiSingleInterpController_RegisterStreamables(NiSingleInterpController* object, UpdateContext* context)
+bool NiSingleInterpController_RegisterStreamables(NiSingleInterpController* object, UpdateContext* kStream)
 {
-    const bool updated = NiInterpController_RegisterStreamables(object, context);
+    const bool updated = NiInterpController_RegisterStreamables(object, kStream);
     if (!updated)
     {
         return updated;
@@ -166,7 +166,7 @@ bool NiSingleInterpController_RegisterStreamables(NiSingleInterpController* obje
     NiSingleInterpController* attached = object->attachedObject;
     if (attached)
     {
-        attached->dispatch->RegisterStreamables(attached, context);
+        attached->dispatch->RegisterStreamables(attached, kStream);
     }
     return true;
 }

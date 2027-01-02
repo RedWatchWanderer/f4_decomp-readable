@@ -60,10 +60,10 @@ void Scaleform_WStringBuffer_dtor(WStringBuffer* self)
 extern uint64_t Scaleform_SFwcslen(uint64_t);
 extern uint64_t Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
 
-layout::WStringBuffer* Scaleform_WStringBuffer_operator_assign_SF_WString(layout::WStringBuffer* argument1,layout::WStringBuffer* argument2)
+layout::WStringBuffer* Scaleform_WStringBuffer_operator_assign_SF_WString(layout::WStringBuffer* argument1,layout::WStringBuffer* buff)
 {
-  int64_t value3 = argument2->Length;
-  uint64_t text = reinterpret_cast<uint64_t>(argument2->pText);
+  int64_t value3 = buff->Length;
+  uint64_t text = reinterpret_cast<uint64_t>(buff->pText);
   if (value3 == -1) {
     value3 = Scaleform_SFwcslen(text);
   }
@@ -79,12 +79,12 @@ extern void Scaleform_UTF8Util_DecodeString(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_String_GetLength(uint64_t);
 extern uint64_t Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
 
-layout::WStringBuffer* Scaleform_WStringBuffer_operator_assign_String(layout::WStringBuffer* argument1,uint64_t *argument2)
+layout::WStringBuffer* Scaleform_WStringBuffer_operator_assign_String(layout::WStringBuffer* argument1,uint64_t *str)
 {
-  int64_t length = Scaleform_String_GetLength((uint64_t)(argument2));
+  int64_t length = Scaleform_String_GetLength((uint64_t)(str));
   char resize = (char)Scaleform_WStringBuffer_Resize((uint64_t)(argument1), (uint64_t)(length));
   if ((resize != '\0') && (length != 0)) {
-    Scaleform_UTF8Util_DecodeString((uint64_t)(argument1->pText), (uint64_t)((int64_t)(*argument2 & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*argument2 & 0xfffffffffffffffc) & 0x7fffffffffffffff);
+    Scaleform_UTF8Util_DecodeString((uint64_t)(argument1->pText), (uint64_t)((int64_t)(*str & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*str & 0xfffffffffffffffc) & 0x7fffffffffffffff);
   }
   return argument1;
 }

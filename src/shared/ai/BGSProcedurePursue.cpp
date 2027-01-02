@@ -33,10 +33,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedurePursue_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedurePursue_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -50,25 +50,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedurePursue_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProcedurePursue_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProcedurePursue_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProcedurePursue_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1406f2180  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedurePursue_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedurePursue_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -118,8 +118,8 @@ bool BGSProcedurePursue_lambda_4b841932_operator_call(void* unused, Record** aHa
 
 // @f4 0x1406f2240  shared/ai/BGSProcedurePursue.cpp:85
 namespace ns_BGSProcedurePursue_CreateExecState {
-// addr: 0x1406e8500
-// src: public symbol name, PC_PDB_2019 0x1406e8500
+// addr: 0x1406f2240
+// src: public symbol name, PC_PDB_2019 0x1406f2240
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;
@@ -215,15 +215,15 @@ IProcedureTreeExecState* BGSProcedurePursue::BGSProcedurePursue_CreateExecState(
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam_2(void* self, uint64_t key, void* arg);
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialTarget(void* self, void* arg);
 
-extern "C" void BGSProcedurePursue_InitActorLocation(void* self, layout::BGSProcessContext* keyPtr, void* out)
+extern "C" void BGSProcedurePursue_InitActorLocation(void* self, layout::BGSProcessContext* arContext, void* arVisitor)
 {
-    layout::BGSProcessParams* vtable = reinterpret_cast<layout::BGSProcessParams*>(keyPtr->rParams);
+    layout::BGSProcessParams* vtable = reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams);
     void* arg = vtable->PackageData;
     void* result = BGSProcedureBase_ParameterArray_GetParam_2(reinterpret_cast<uint8_t*>(self) + 8, 0, arg);
     if (result != nullptr) {
         void* obj = reinterpret_cast<uint8_t*>(result) - 8;
         if (obj != nullptr) {
-            BGSVisitProceduresInitActorLocation_SetInitialTarget(out, obj);
+            BGSVisitProceduresInitActorLocation_SetInitialTarget(arVisitor, obj);
         }
     }
 }
@@ -917,12 +917,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedurePursue()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedurePursue
 
 // @f4 0x142bbb3a0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

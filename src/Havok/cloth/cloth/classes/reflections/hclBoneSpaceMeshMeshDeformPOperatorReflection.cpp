@@ -183,18 +183,18 @@ public:
         kDontDeallocate = (int32_t)0x80000000
     };
 
-    void hkArrayBase_hclBoneSpaceDeformer_LocalBlockP_clearAndDeallocate(MemoryAllocator& allocator);
+    void hkArrayBase_hclBoneSpaceDeformer_LocalBlockP_clearAndDeallocate(MemoryAllocator& alloc);
 
     Element256* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray::hkArrayBase_hclBoneSpaceDeformer_LocalBlockP_clearAndDeallocate(MemoryAllocator& allocator)
+void hkArray::hkArrayBase_hclBoneSpaceDeformer_LocalBlockP_clearAndDeallocate(MemoryAllocator& alloc)
 {
     m_size = 0;
     if ((m_capacityAndFlags & kDontDeallocate) == 0)
-        allocator.bufFree(m_data, (m_capacityAndFlags & kCapacityMask) * sizeof(Element256));
+        alloc.bufFree(m_data, (m_capacityAndFlags & kCapacityMask) * sizeof(Element256));
     m_data = 0;
     m_capacityAndFlags = kDontDeallocate;
 }

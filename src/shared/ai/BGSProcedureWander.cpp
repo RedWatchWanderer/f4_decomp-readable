@@ -49,10 +49,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedureWander_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedureWander_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -66,25 +66,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureWander_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProcedureWander_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProcedureWander_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProcedureWander_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x140714c70  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedureWander_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedureWander_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -639,7 +639,7 @@ class BSPathingRequest
 public:
     virtual ~BSPathingRequest();
     void Destroy() { delete this; }
-    volatile long m_refCount;
+    volatile long uiRefCount;
 };
 
 // src: symbol map (BGSSaveGameBuffer)
@@ -693,7 +693,7 @@ struct BSTSmartPointer
     BSTSmartPointer(const BSTSmartPointer& other) : m_pointer(other.m_pointer)
     {
         if (m_pointer)
-            _InterlockedIncrement(&m_pointer->m_refCount);
+            _InterlockedIncrement(&m_pointer->uiRefCount);
     }
 
     T* m_pointer;
@@ -802,7 +802,7 @@ void BGSProcedureWanderExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, 
     BSTSmartPointer<BSPathingRequest> sprequest(spPathRequest);
     stream.Stream().DoWritePathingRequest(sprequest);
     BSPathingRequest* request = sprequest.m_pointer;
-    if (request && _InterlockedDecrement(&request->m_refCount) == 0)
+    if (request && _InterlockedDecrement(&request->uiRefCount) == 0)
         delete request;
     stream.PathingStreamSaveGame_dtor();
 }
@@ -815,7 +815,7 @@ class BSPathingRequest
 public:
     virtual ~BSPathingRequest();
     void Destroy() { delete this; }
-    volatile long m_refCount;
+    volatile long uiRefCount;
 };
 // src: symbol map (BSFixedString); constructor and destructor are out of line
 class BSFixedString
@@ -950,9 +950,9 @@ struct BSTSmartPointer
         T* old = m_pointer;
         if (pointer != old) {
             if (pointer)
-                _InterlockedIncrement(&pointer->m_refCount);
+                _InterlockedIncrement(&pointer->uiRefCount);
             m_pointer = pointer;
-            if (old && _InterlockedDecrement(&old->m_refCount) == 0)
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
                 delete old;
         }
         return *this;
@@ -1043,7 +1043,7 @@ void BGSProcedureWanderExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, 
     spPathRequest = sprequest;
     FramesWaitedForSuccess = 0;
     BSPathingRequest* request = sprequest.m_pointer;
-    if (request && _InterlockedDecrement(&request->m_refCount) == 0)
+    if (request && _InterlockedDecrement(&request->uiRefCount) == 0)
         delete request;
     stream.PathingStreamLoadGame_dtor();
 }
@@ -1456,9 +1456,9 @@ struct RefCounted : public BSIntrusiveRefCounted
 	virtual ~RefCounted();
 };
 
-RefCounted** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestClosePoint(RefCounted** apThis, RefCounted* const* apOther)
+RefCounted** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestClosePoint(RefCounted** apThis, RefCounted* const* aRhs)
 {
-	RefCounted* pNew = *apOther;
+	RefCounted* pNew = *aRhs;
 	RefCounted* ptmp = *apThis;
 	*apThis = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(pNew);
 	if (ptmp && !ptmp->DecRef())

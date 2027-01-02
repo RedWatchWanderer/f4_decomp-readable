@@ -197,11 +197,11 @@ struct Point3Array {
 };
 
 // description (ours): (empties the array and returns an owned block to the allocator)
-void hkArrayBase_Link_clearAndDeallocate(Point3Array* array, SizedBlockAllocator* allocator)
+void hkArrayBase_Link_clearAndDeallocate(Point3Array* array, SizedBlockAllocator* alloc)
 {
     array->m_size = 0;
     if (!(array->m_capacityAndFlags & 0x80000000)) {
-        allocator->bufFree(array->m_data, (array->m_capacityAndFlags & 0x3FFFFFFF) * sizeof(Point3Element));
+        alloc->bufFree(array->m_data, (array->m_capacityAndFlags & 0x3FFFFFFF) * sizeof(Point3Element));
     }
     array->m_data = nullptr;
     array->m_capacityAndFlags = 0x80000000;

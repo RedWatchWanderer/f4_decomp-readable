@@ -108,17 +108,17 @@ void hkbNode_ctor_hkFinishLoadedObjectFlag(HavokModifierBase* a_modifier, HavokF
 // BSDistTriggerModifier: the modifier with nothing of its own touched here.
 struct DistTriggerModifier : HavokModifierBase
 {
-	DistTriggerModifier* BSDistTriggerModifier_ctor_hkFinishLoadedObjectFlag(HavokFinishLoadingFlag a_flag);
+	DistTriggerModifier* BSDistTriggerModifier_ctor_hkFinishLoadedObjectFlag(HavokFinishLoadingFlag flag);
 };
 
 // The finish-loading constructor: builds the base, sets this class's flag bits, installs this class's vtable and, when
 // finishing, writes the node type.
-DistTriggerModifier* DistTriggerModifier::BSDistTriggerModifier_ctor_hkFinishLoadedObjectFlag(HavokFinishLoadingFlag a_flag)
+DistTriggerModifier* DistTriggerModifier::BSDistTriggerModifier_ctor_hkFinishLoadedObjectFlag(HavokFinishLoadingFlag flag)
 {
-	hkbNode_ctor_hkFinishLoadedObjectFlag(this, a_flag);
+	hkbNode_ctor_hkFinishLoadedObjectFlag(this, flag);
 	m_flags |= 1;
 	m_vtable = &BSDistTriggerModifier_vftable;
-	if (a_flag.m_finishing)
+	if (flag.m_finishing)
 		m_type = 0x6b;
 	return this;
 }

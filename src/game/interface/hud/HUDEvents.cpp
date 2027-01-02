@@ -23,13 +23,13 @@ struct Cls {
     uint8_t IsRadioMessage;
 };
 
-extern "C" Cls* ShowHUDMessageEvent_ctor_char(Cls* self, const char* a, const char* b, uint8_t c, uint8_t d, uint8_t e)
+extern "C" Cls* ShowHUDMessageEvent_ctor_char(Cls* self, const char* apMessageText, const char* apSoundName, uint8_t aCanBeThrottled, uint8_t aIsWarningMessage, uint8_t aIsRadioMessage)
 {
-    BSFixedString_ctor_char(self, a);
-    BSFixedString_ctor_char(&self->SoundName, b);
-    self->IsWarningMessage = d;
-    self->CanBeThrottled = c;
-    self->IsRadioMessage = e;
+    BSFixedString_ctor_char(self, apMessageText);
+    BSFixedString_ctor_char(&self->SoundName, apSoundName);
+    self->IsWarningMessage = aIsWarningMessage;
+    self->CanBeThrottled = aCanBeThrottled;
+    self->IsRadioMessage = aIsRadioMessage;
     return self;
 }
 
@@ -198,9 +198,9 @@ bool HUDEvents_lambda_0bec3b8c_helper_func_cdecl(ManagedObject* const& aHandle)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool HUDEvents_lambda_897fbd0c_operator_call(void*, void** handle)
+bool HUDEvents_lambda_897fbd0c_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

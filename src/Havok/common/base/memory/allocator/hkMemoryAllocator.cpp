@@ -34,9 +34,9 @@ struct Object2
 };
 
 
-void* hkMemoryAllocator_bufAlloc(hkMemoryAllocator* apArg1, Object2* apArg2)
+void* hkMemoryAllocator_bufAlloc(hkMemoryAllocator* apArg1, Object2* reqBytesInOut)
 {
-    return apArg1->blockAlloc(apArg2->m0);
+    return apArg1->blockAlloc(reqBytesInOut->m0);
 }
 
 // @f4 0x14174c9c0  Havok/common/base/memory/allocator/hkMemoryAllocator.cpp:31
@@ -77,18 +77,18 @@ struct Receiver
     virtual void blockFree(void* item, int value) = 0;
 };
 
-void hkMemoryAllocator_blockFreeBatch(Receiver* receiver, void** items, uint32_t count, int value)
+void hkMemoryAllocator_blockFreeBatch(Receiver* receiver, void** ptrsIn, uint32_t numPtrs, int blockSize)
 {
-    if ((int)count <= 0)
+    if ((int)numPtrs <= 0)
         return;
 
-    void** cursor = items;
-    size_t remaining = count;
+    void** cursor = ptrsIn;
+    size_t remaining = numPtrs;
 
     do {
         void* item = *cursor;
         if (item != 0)
-            receiver->blockFree(item, value);
+            receiver->blockFree(item, blockSize);
         cursor += 1;
         --remaining;
     } while (remaining != 0);

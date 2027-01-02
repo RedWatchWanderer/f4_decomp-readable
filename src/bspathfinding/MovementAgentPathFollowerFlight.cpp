@@ -889,22 +889,22 @@ void BSPathingFaceTarget_Read(void* value, FlightLoadStream* stream);   // loads
 
 // src: RTTI (slot 12 of MovementAgentPathFollowerFlight's vtable). Loads what slot
 // 11 saves.
-void MovementAgentPathFollowerFlight_LoadGame(MovementAgentPathFollowerFlightLoadView* agent, FlightLoadStream* stream)
+void MovementAgentPathFollowerFlight_LoadGame(MovementAgentPathFollowerFlightLoadView* agent, FlightLoadStream* arStream)
 {
     {
         uint32_t value;
-        stream->ReadUInt32(&value);
+        arStream->ReadUInt32(&value);
         agent->State_ePathFollowerState = value;
     }
-    stream->ReadFloat(&agent->fApproximateSolutionDistance);
-    stream->ReadFloat(&agent->fSolutionDistanceTraveled);
-    stream->DoReadPathingRequest(agent->unk58);
-    stream->DoReadPathingSolution(agent->unk60);
-    stream->ReadFloat(&agent->State_fCurveDistanceTraveled);
-    stream->ReadUInt32(&agent->uiCurPathNodeIndex);
-    stream->ReadUInt32(&agent->uiLastPathNodeIndex);
-    ReadBezierCurve(stream, agent->unk78);
-    BSPathingFaceTarget_Read(agent->unkC0, stream);
+    arStream->ReadFloat(&agent->fApproximateSolutionDistance);
+    arStream->ReadFloat(&agent->fSolutionDistanceTraveled);
+    arStream->DoReadPathingRequest(agent->unk58);
+    arStream->DoReadPathingSolution(agent->unk60);
+    arStream->ReadFloat(&agent->State_fCurveDistanceTraveled);
+    arStream->ReadUInt32(&agent->uiCurPathNodeIndex);
+    arStream->ReadUInt32(&agent->uiLastPathNodeIndex);
+    ReadBezierCurve(arStream, agent->unk78);
+    BSPathingFaceTarget_Read(agent->unkC0, arStream);
 }
 
 // @f4 0x142541f40  bspathfinding/MovementAgentPathFollowerFlight.cpp:1226
@@ -1333,13 +1333,13 @@ void* MovementAgentPathFollowerFlight_scalar_deleting_dtor(void* apArg1, int apA
 namespace ns_IMovementQueryFlight_QClassType {
 extern char IMovementQueryFlight_TypeString;
 
-class BGSProcedureRangeExecState
+class IMovementQueryFlight
 {
 public:
     const void* IMovementQueryFlight_QClassType() const;
 };
 
-const void* BGSProcedureRangeExecState::IMovementQueryFlight_QClassType() const
+const void* IMovementQueryFlight::IMovementQueryFlight_QClassType() const
 {
     return &IMovementQueryFlight_TypeString;
 }
@@ -1375,9 +1375,9 @@ struct BSBezierCurve
 };
 
 // Returns the entry at the given index.
-ArrayEntry* BSBezierCurve_QPoint(BSBezierCurve* self, unsigned int index)
+ArrayEntry* BSBezierCurve_QPoint(BSBezierCurve* self, unsigned int auiIndex)
 {
-    return &self->PointsA_pBuffer[index];
+    return &self->PointsA_pBuffer[auiIndex];
 }
 
 // @f4 0x142542690  bssystem/BSTSmartPointer.h:428
@@ -1388,10 +1388,10 @@ struct MovementMessageWarpToLocation
 	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_MovementMessageWarpToLocation_Release(MovementMessageWarpToLocation* apObject)
+void BSTSmartPointerIntrusiveRefCount_MovementMessageWarpToLocation_Release(MovementMessageWarpToLocation* apPtr)
 {
-	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
-		apObject->Dtor(1);
+	if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
+		apPtr->Dtor(1);
 }
 
 // @f4 0x142b3d100  bspathfinding/MovementAgentPathFollowerFlight.cpp:37

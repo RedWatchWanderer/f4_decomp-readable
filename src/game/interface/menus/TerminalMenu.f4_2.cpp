@@ -1077,18 +1077,18 @@ public:
 class TerminalMenu {
 public:
     // TerminalMenu::PushResponseLog  // src: modding community (Buffout 4 PDB)
-    void PushResponseLog(const char* text, bool fromPlayer);
+    void PushResponseLog(const char* apText, bool abPushResponseText);
 
     uint8_t pad000[0x20];  // src: reasoned (the menu object starts at +0x20)
     Scaleform::GFx::Value MenuObj;
 };
 
 // Adds a line to the terminal's response log.
-void TerminalMenu::PushResponseLog(const char* text, bool fromPlayer)
+void TerminalMenu::PushResponseLog(const char* apText, bool abPushResponseText)
 {
     Scaleform::GFx::Value args[2];
-    args[0].SetString(text);
-    args[1].SetBoolean(fromPlayer);
+    args[0].SetString(apText);
+    args[1].SetBoolean(abPushResponseText);
     MenuObj.Invoke("PushResponseLog", 0, args, 2);
 }
 
@@ -3157,7 +3157,7 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
     template <class A1, class A2>
-    uint32_t Add(A1 arg1, A2 arg2);
+    uint32_t Add(A1 aP0, A2 aP1);
 };
 
 class TerminalMenu {

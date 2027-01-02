@@ -291,7 +291,7 @@ unsigned char BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdg
 __int64 BSTObjectArena_Reserve_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(__int64);
 void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint_2(__int64, __int64, __int64);
 
-int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_DefaultConstructNodeHelper(__int64 value, __int64 value2, float x, __int64 obj, __int64 obj2)
+int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_DefaultConstructNodeHelper(__int64 value, __int64 aiKey, float afCost, __int64 arHelper, __int64 arpRetNode)
 {
     __int64 ptr;
     unsigned int result;
@@ -300,9 +300,9 @@ int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeH
     __int64 ptr4;
     __int64 ptr5;
     __int64 value3 = value + 80;
-    if (BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(value3, (__int64)&value2, obj2) != 0) {
-        ptr = *(__int64*)obj2;
-        if (!(x < *(float*)ptr)) {
+    if (BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(value3, (__int64)&aiKey, arpRetNode) != 0) {
+        ptr = *(__int64*)arpRetNode;
+        if (!(afCost < *(float*)ptr)) {
             result = 2;
         } else {
             ptr2 = *(__int64*)(ptr + 0x50);
@@ -315,11 +315,11 @@ int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeH
             }
             *(__int64*)(ptr + 0x50) = 0;
             *(__int64*)(ptr + 0x58) = 0;
-            *(float*)*(__int64*)obj2 = x;
+            *(float*)*(__int64*)arpRetNode = afCost;
             result = (unsigned int)0 + 1;
         }
     } else {
-        ptr4 = BSTObjectArena_Reserve_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(*(__int64*)obj);
+        ptr4 = BSTObjectArena_Reserve_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(*(__int64*)arHelper);
         if (ptr4 != 0) {
             *(__int64*)ptr4 = 0;
             *(__int64*)(ptr4 + 0x40) = 0;
@@ -329,11 +329,11 @@ int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeH
         } else {
             ptr4 = 0;
         }
-        *(__int64*)obj2 = ptr4;
-        *(__int64*)(ptr4 + 0x40) = value2;
-        ptr5 = *(__int64*)obj2;
-        *(float*)ptr5 = x;
-        BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint_2(value3, (__int64)&value2, obj2);
+        *(__int64*)arpRetNode = ptr4;
+        *(__int64*)(ptr4 + 0x40) = aiKey;
+        ptr5 = *(__int64*)arpRetNode;
+        *(float*)ptr5 = afCost;
+        BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint_2(value3, (__int64)&aiKey, arpRetNode);
         result = 0;
     }
     return result;

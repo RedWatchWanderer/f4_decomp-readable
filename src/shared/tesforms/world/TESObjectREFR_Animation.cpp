@@ -845,14 +845,14 @@ UpdateAnimationBIPObjectVisitor* UpdateAnimationBIPObjectVisitor_ctor(UpdateAnim
 // Runs the worker over one element; returns whether iteration should continue.
 bool UpdateAnimationBIPObjectVisitor_operator_call(UpdateAnimationBIPObjectVisitor* it, int* index, Element* element);
 
-bool TESObjectREFR_UpdateWeaponAnimations(TESObjectREFR* unused, Container** pp, void* arUpdateData)
+bool TESObjectREFR_UpdateWeaponAnimations(TESObjectREFR* unused, Container** aspBipedAnim, void* arUpdateData)
 {
-    if (*pp != 0)
+    if (*aspBipedAnim != 0)
     {
         UpdateAnimationBIPObjectVisitor bipVisitor;
         UpdateAnimationBIPObjectVisitor_ctor(&bipVisitor, arUpdateData);
 
-        Container* c = *pp;
+        Container* c = *aspBipedAnim;
         bool alive = true;
         unsigned int i = 0;
         while (alive)
@@ -1216,10 +1216,10 @@ bool TESObjectREFR_SetAnimationGraphManagerImpl(TESObjectREFR* holder, const BST
 // @f4 0x140431420  shared/tesforms/world/TESObjectREFR_Animation.cpp:684
 void ExtraDataList_GetAnimationGraphManager(void *object);
 
-bool TESObjectREFR_GetAnimationGraphManagerImpl(void *object, const layout::BSTSmartPointer_BSAnimationGraphManager* value) {
+bool TESObjectREFR_GetAnimationGraphManagerImpl(void *object, const layout::BSTSmartPointer_BSAnimationGraphManager* arspAnimGraphMgr) {
   void *nested = *reinterpret_cast<void **>(static_cast<char *>(object) + 0xb8);
   ExtraDataList_GetAnimationGraphManager(nested);
-  return value->pPtr != nullptr;
+  return arspAnimGraphMgr->pPtr != nullptr;
 }
 
 // @f4 0x140431450  shared/tesforms/world/TESObjectREFR_Animation.cpp:693
@@ -3286,12 +3286,12 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectREFR_Animation()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectREFR_Animation
 
 // @f4 0x142b6a340
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

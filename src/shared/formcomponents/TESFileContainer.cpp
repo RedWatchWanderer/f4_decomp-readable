@@ -34,7 +34,7 @@ uint64_t TESFileArray_GetFileArrayByIndex(uint64_t aucIndex)
 extern uint32_t ArrayA_iSize;
 extern void** ArrayA;
 
-uint32_t TESFileArray_GetIndexOf(void* object)
+uint32_t TESFileArray_GetIndexOf(void* apFileArray)
 {
     uint32_t count = ArrayA_iSize;
     int found = -1;
@@ -46,7 +46,7 @@ uint32_t TESFileArray_GetIndexOf(void* object)
         {
             if (found != -1)
                 break;
-            if (*entries == object)
+            if (*entries == apFileArray)
                 found = (int)index;
             ++index;
             ++entries;

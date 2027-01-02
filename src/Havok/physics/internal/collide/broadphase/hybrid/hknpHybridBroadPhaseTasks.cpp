@@ -1201,7 +1201,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x14191c690  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTask_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x14191c690
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -1237,7 +1237,7 @@ template void hkArrayBase<ns_hkArrayBase_TreePairState_clearAndDeallocate::TreeP
 
 // @f4 0x14191c750  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_TreeState_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x14191c750
 // src: reasoned name
 
 class hkMemoryAllocator {

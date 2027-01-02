@@ -165,7 +165,7 @@ struct hkbBlendingTransitionEffectInternalState {
 
 class hkbBlendingTransitionEffect {
 public:
-  void setInternalState(const hkbBlendingTransitionEffectInternalState &state);
+  void setInternalState(const hkbBlendingTransitionEffectInternalState &internalStateIn);
   char m_pad[0xc0];
   hkVector4f m_fromPos;
   hkQuaternionf m_fromRot;
@@ -184,20 +184,20 @@ public:
 
 // src: PC_PDB_2019 0x141f50f90
 void hkbBlendingTransitionEffect::setInternalState(
-    const hkbBlendingTransitionEffectInternalState &state) {
-  m_fromPos = state.m_fromPos;
-  m_fromRot = state.m_fromRot;
-  m_toPos = state.m_toPos;
-  m_toRot = state.m_toRot;
-  m_lastPos = state.m_lastPos;
-  m_lastRot = state.m_lastRot;
-  m_characterPoseAtBeginningOfTransition = state.m_characterPoseAtBeginningOfTransition;
-  m_timeRemaining = state.m_timeRemaining;
-  m_timeInTransition = state.m_timeInTransition;
-  m_applySelfTransition = state.m_applySelfTransition;
-  m_initializeCharacterPose = state.m_initializeCharacterPose;
-  m_alignThisFrame = state.m_alignThisFrame;
-  m_alignmentFinished = state.m_alignmentFinished;
+    const hkbBlendingTransitionEffectInternalState &internalStateIn) {
+  m_fromPos = internalStateIn.m_fromPos;
+  m_fromRot = internalStateIn.m_fromRot;
+  m_toPos = internalStateIn.m_toPos;
+  m_toRot = internalStateIn.m_toRot;
+  m_lastPos = internalStateIn.m_lastPos;
+  m_lastRot = internalStateIn.m_lastRot;
+  m_characterPoseAtBeginningOfTransition = internalStateIn.m_characterPoseAtBeginningOfTransition;
+  m_timeRemaining = internalStateIn.m_timeRemaining;
+  m_timeInTransition = internalStateIn.m_timeInTransition;
+  m_applySelfTransition = internalStateIn.m_applySelfTransition;
+  m_initializeCharacterPose = internalStateIn.m_initializeCharacterPose;
+  m_alignThisFrame = internalStateIn.m_alignThisFrame;
+  m_alignmentFinished = internalStateIn.m_alignmentFinished;
 }
 
 // @f4 0x141f51130  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffectInternalState.h:24

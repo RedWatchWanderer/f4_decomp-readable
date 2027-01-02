@@ -180,14 +180,14 @@ struct PipboyRadioData {
 uint32_t PipboyArray_GetSize(const ObjectWithValue28* obj);
 uint32_t PipboyValue_GetId(void* item);
 
-void* PipboyRadioData_GetRadioStation(PipboyRadioData* self, uint32_t key)
+void* PipboyRadioData_GetRadioStation(PipboyRadioData* self, uint32_t auiId)
 {
     void* result = 0;
     for (uint32_t i = 0; i < PipboyArray_GetSize((const ObjectWithValue28*)self->rRadioStations); ++i)
     {
         void* item = self->rRadioStations->Elements_pBuffer[i];
         uint32_t v = PipboyValue_GetId(item);
-        if (v == key)
+        if (v == auiId)
         {
             result = item;
         }

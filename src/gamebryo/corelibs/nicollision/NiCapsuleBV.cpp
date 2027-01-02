@@ -383,7 +383,7 @@ NiCapsuleBV::NiCapsuleBV(const NiCapsuleBV& kABV)
 
 // @f4 0x141bee290
 namespace ns_NiCapsuleBV_scalar_deleting_dtor {
-// src: RTTI (NiBoundingVolume, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (NiCapsuleBV, vtable slot 2 is its scalar deleting destructor)
 class NiBoundingVolume
 {
 public:

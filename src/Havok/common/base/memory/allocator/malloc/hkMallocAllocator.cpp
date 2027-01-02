@@ -20,14 +20,14 @@ struct Object {
     int32_t m_peakUse;
 };
 
-void* hkMallocAllocator_blockAlloc(Object* allocator, int32_t size)
+void* hkMallocAllocator_blockAlloc(Object* allocator, int32_t numBytes)
 {
-    int32_t previous = _InterlockedExchangeAdd((long*)&allocator->m_currentUsed, size);
-    uint32_t total = (uint32_t)previous + (uint32_t)size;
+    int32_t previous = _InterlockedExchangeAdd((long*)&allocator->m_currentUsed, numBytes);
+    uint32_t total = (uint32_t)previous + (uint32_t)numBytes;
     if (total > (uint32_t)allocator->m_peakUse)
         allocator->m_peakUse = allocator->m_currentUsed;
 
-    return _aligned_malloc(size, allocator->m_align);
+    return _aligned_malloc(numBytes, allocator->m_align);
 }
 
 // @f4 0x1417fb130  Havok/common/base/memory/allocator/malloc/hkMallocAllocator.cpp:181
@@ -79,9 +79,9 @@ void hkMallocAllocator::getMemoryStatistics(MemoryStatistics& u) const
 
 // @f4 0x1417fb170  Havok/common/base/memory/allocator/malloc/hkMallocAllocator.cpp:199
 
-int hkMallocAllocator::getAllocatedSize(void const *, int arg1) const
+int hkMallocAllocator::getAllocatedSize(void const *, int numBytes) const
 {
-    return arg1;
+    return numBytes;
 }
 
 // @f4 0x1417fb180  Havok/common/base/memory/allocator/malloc/hkMallocAllocator.cpp:194

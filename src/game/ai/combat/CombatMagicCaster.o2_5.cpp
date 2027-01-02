@@ -214,13 +214,13 @@ void* BSTSingletonSDMBase_QInstance_CombatMagicEffectDataManager()
 namespace ns_BSTSingletonSDMBase_QInstancePtr_CombatMagicEffectDataManager {
 extern char BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_CombatMagicEffectDataManager() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_CombatMagicEffectDataManager() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_CombatMagicEffectDataManager() const
 {
     return &BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager;
 }

@@ -20,10 +20,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* MovementTweenerAnimationUtils_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* MovementTweenerAnimationUtils_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -37,16 +37,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool MovementTweenerAnimationUtils_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool MovementTweenerAnimationUtils_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::MovementTweenerAnimationUtils_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::MovementTweenerAnimationUtils_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -178,13 +178,13 @@ void AnimationSystemUtils_GetTranslationFromClipData(UnkValueReader* reader, flo
 void AnimationSystemUtils_GetVelocityFromClipData(UnkValueReader* reader, float scale, UnkScaledValue* value);
 void AnimationSystemUtils_GetRotSpeedFromClipData(UnkValueReader* reader, float scale, UnkScaledValue* value);
 
-void GetSplitAnimationTweenerData(UnkValueReader* arClipDataC, float afDurationC, float* low, float* arfOutTweenEnd, float* arfOutTweenRotateStart, float* arfOutTweenRotateEnd,
+void GetSplitAnimationTweenerData(UnkValueReader* arClipDataC, float afDurationC, float* arfOutTweenStart, float* arfOutTweenEnd, float* arfOutTweenRotateStart, float* arfOutTweenRotateEnd,
                    float* arSyncAnimTimes, bool* arbUsesAllowRotation, UnkScaledValue* arTranslationUntilAllowRotation, UnkScaledValue* arVelocityAtAllowRotation,
                    UnkScaledValue* arRotSpeedAtAllowRotation)
 {
-    if (!AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &FixedStrings_strTweenStartEvent, low, 0))
+    if (!AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &FixedStrings_strTweenStartEvent, arfOutTweenStart, 0))
     {
-        *low = 0.0f;
+        *arfOutTweenStart = 0.0f;
     }
     if (!AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &FixedStrings_strTweenEndEvent, arfOutTweenEnd, 0))
     {
@@ -193,7 +193,7 @@ void GetSplitAnimationTweenerData(UnkValueReader* arClipDataC, float afDurationC
     }
     if (!AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &FixedStrings_strTweenRotateStartEvent, arfOutTweenRotateStart, 0))
     {
-        *arfOutTweenRotateStart = *low;
+        *arfOutTweenRotateStart = *arfOutTweenStart;
     }
     if (!AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &FixedStrings_strTweenRotateEndEvent, arfOutTweenRotateEnd, 0))
     {
@@ -227,9 +227,9 @@ void GetSplitAnimationTweenerData(UnkValueReader* arClipDataC, float afDurationC
         arSyncAnimTimes[3] = -3.402823466e+38f;
     }
 
-    if (*low >= *arfOutTweenEnd)
+    if (*arfOutTweenStart >= *arfOutTweenEnd)
     {
-        *low = 0.0f;
+        *arfOutTweenStart = 0.0f;
         float value = afDurationC - fTweenerAnimDurationOffsetS_uValue_str;
         *arfOutTweenEnd = value;
         if (!(value > 0.0f))

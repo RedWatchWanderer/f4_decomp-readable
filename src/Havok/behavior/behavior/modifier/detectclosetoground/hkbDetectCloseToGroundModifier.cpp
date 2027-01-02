@@ -275,7 +275,7 @@ struct hkbDetectCloseToGroundModifier
 void* hkbVariableBindingSet_findBindingByMemberPath(void* holder, const char* name);
 void hkStringPtr_operator_assign_char(void*,const char*);
 
-bool hkbDetectCloseToGroundModifier_isValid(hkbDetectCloseToGroundModifier* object, void* unused, void* target)
+bool hkbDetectCloseToGroundModifier_isValid(hkbDetectCloseToGroundModifier* object, void* character, void* errorString)
 {
     void* holder = object->m_variableBindingSet;
     bool hasBone = object->m_boneIndex >= 0
@@ -287,7 +287,7 @@ bool hkbDetectCloseToGroundModifier_isValid(hkbDetectCloseToGroundModifier* obje
     {
         if (!hasAnimBone)
         {
-            hkStringPtr_operator_assign_char(target, "You must specify a valid bone index for detecting the ground.");
+            hkStringPtr_operator_assign_char(errorString, "You must specify a valid bone index for detecting the ground.");
             return false;
         }
     }
@@ -295,7 +295,7 @@ bool hkbDetectCloseToGroundModifier_isValid(hkbDetectCloseToGroundModifier* obje
     {
         if (hasAnimBone)
         {
-            hkStringPtr_operator_assign_char(target, "You cannot specify both a ragdoll bone and an animation bone for detecting the ground.");
+            hkStringPtr_operator_assign_char(errorString, "You cannot specify both a ragdoll bone and an animation bone for detecting the ground.");
             return false;
         }
     }
@@ -584,12 +584,12 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbDetectCloseToGroundModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbDetectCloseToGroundModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }

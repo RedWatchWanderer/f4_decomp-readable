@@ -65,18 +65,18 @@ BGSStoryEvent *BGSStoryEvent_ctor_2(BGSStoryEvent *output, const BGSStoryEvent& 
 }   // namespace ns_BGSStoryEvent_ctor_2
 
 // @f4 0x1407ec690  shared/events/BGSStoryEvent.cpp:135
-BGSStoryEvent* BGSStoryEvent_operator_assign(BGSStoryEvent* arg1, BGSStoryEvent* arg2)
+BGSStoryEvent* BGSStoryEvent_operator_assign(BGSStoryEvent* arg1, BGSStoryEvent* arEvent)
 {
-    arg1->uiID = arg2->uiID;
-    arg1->uiIndex = arg2->uiIndex;
-    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(&arg1->MemberArray), static_cast<size_t>(0x30), reinterpret_cast<const void*>(&arg2->MemberArray), static_cast<size_t>(0x30)));
+    arg1->uiID = arEvent->uiID;
+    arg1->uiIndex = arEvent->uiIndex;
+    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(&arg1->MemberArray), static_cast<size_t>(0x30), reinterpret_cast<const void*>(&arEvent->MemberArray), static_cast<size_t>(0x30)));
     return arg1;
 }
 
 // @f4 0x1407ec6d0  shared/events/BGSStoryEvent.cpp:163
-uint64_t BGSStoryEvent_QRef(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BGSStoryEvent_QRef(uint64_t arg1, uint64_t arg2, uint64_t auiMemberIndex)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + (static_cast<uint64_t>(static_cast<uint32_t>(arg3)) * 8) + 0x8);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + (static_cast<uint64_t>(static_cast<uint32_t>(auiMemberIndex)) * 8) + 0x8);
     *reinterpret_cast<uint32_t*>(arg2) = value1;
     return arg2;
 }
@@ -611,9 +611,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSStoryEvent_lambda_6b3a5d69_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, value->pEntry, *key);
+bool BGSStoryEvent_lambda_6b3a5d69_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }

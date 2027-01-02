@@ -753,9 +753,9 @@ void hkStackTracer_getModuleInfo(const hkStackTracer* apArg1, void* pfunc, void*
 }   // namespace ns_hkStackTracer_getModuleInfo
 
 // @f4 0x1418e4ed0  Havok/common/base/system/stacktracer/hkStackTracer.cpp:91
-int capacityOrFlag(int apArg1)
+int capacityOrFlag(int cap)
 {
-    return (apArg1 != 0 ? apArg1 : 0x80000000);
+    return (cap != 0 ? cap : 0x80000000);
 }
 
 // @f4 0x1418e4ef0  Havok/common/base/system/stacktracer/hkStackTracer.cpp:158
@@ -820,10 +820,10 @@ struct Element
     uint64_t unk10;
 };
 
-void hkArrayUtil_constructWithArray_hkStackTracer_CallTree_Node(Element* destination, int32_t count, Element* source)
+void hkArrayUtil_constructWithArray_hkStackTracer_CallTree_Node(Element* destination, int32_t count, Element* tcopy)
 {
     for (int32_t i = 0; i < count; ++i)
-        destination[i] = source[i];
+        destination[i] = tcopy[i];
 }
 
 // @f4 0x1418e4f50  Havok/common/base/container/array/hkArrayUtil.inl:61
@@ -1004,7 +1004,7 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkStackTracer_CallTree_Node_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkStackTracer_CallTree_Node_reserve(HashTable* table, HashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
@@ -1012,7 +1012,7 @@ HashSlot* hkArrayBase_hkStackTracer_CallTree_Node_reserve(HashTable* table, Hash
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x18);
+        hkArrayUtil_reserve(slot, alloc, table, capacity, 0x18);
     }
     else
     {

@@ -571,9 +571,9 @@ struct BitField {
     uint32_t* m_disabledRigidBodies_m_storage_m_words_m_data;
 };
 
-bool hkbnpRagdollInterface_isBoneDisabled(BitField* field, int index)
+bool hkbnpRagdollInterface_isBoneDisabled(BitField* field, int boneIdx)
 {
-    return (field->m_disabledRigidBodies_m_storage_m_words_m_data[index >> 5] >> (index & 0x1f)) & 1;
+    return (field->m_disabledRigidBodies_m_storage_m_words_m_data[boneIdx >> 5] >> (boneIdx & 0x1f)) & 1;
 }
 
 // @f4 0x141737070  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:572
@@ -870,9 +870,9 @@ hkResult hkbnpRagdollInterface::addRagdollToWorld(hkbPhysicsInterface* physicsIn
 // @f4 0x141737430  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:643
 void hkBitFieldBase_setSizeAndFill(void* obj, int a, int b, int c);
 
-void hkbnpRagdollInterface_setDisabledRigidBodiesSize(void* obj, int16_t value)
+void hkbnpRagdollInterface_setDisabledRigidBodiesSize(void* obj, int16_t numBodies)
 {
-	hkBitFieldBase_setSizeAndFill((char*)obj + 0x40, 0, (int)value, 0);
+	hkBitFieldBase_setSizeAndFill((char*)obj + 0x40, 0, (int)numBodies, 0);
 }
 
 // @f4 0x141737450  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:585
@@ -1530,14 +1530,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbnpRagdollInterface_operator_delete(GameObject* object, uint64_t index)
+void hkbnpRagdollInterface_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141738a10  Havok/common/base/container/array/hkarray.inl:583
@@ -1611,16 +1611,16 @@ struct ExternalPointerArray
     uint32_t m_size;      // 08
     uint32_t m_capacityAndFlags;  // 0C
 
-    void hkArrayBase_hkLocalFrame_clearAndDeallocate(ArrayBlockAllocator& allocator);
+    void hkArrayBase_hkLocalFrame_clearAndDeallocate(ArrayBlockAllocator& alloc);
 };
 
 // Empty the array and give its block back to `allocator`.
-void ExternalPointerArray::hkArrayBase_hkLocalFrame_clearAndDeallocate(ArrayBlockAllocator& allocator)
+void ExternalPointerArray::hkArrayBase_hkLocalFrame_clearAndDeallocate(ArrayBlockAllocator& alloc)
 {
     m_size = 0;
     if (static_cast<int32_t>(m_capacityAndFlags) >= 0)
     {
-        allocator.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(void*));
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(void*));
     }
     m_data = NULL;
     m_capacityAndFlags = 0x80000000;

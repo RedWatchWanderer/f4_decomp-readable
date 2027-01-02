@@ -294,9 +294,9 @@ void BGSProcedureStayAwayExecState_RecycleChildren(BSTArrayHeapAllocator* alloca
 extern "C" TESPackage* AIProcess_GetPackageThatIsRunning_2(void*);
 extern "C" void Actor_EndInterruptPackage(void*, int);
 struct S { char pad[0x300]; void* pCurrentProcess; };
-void BGSProcedureStayAwayExecState_CleanUp(void* self, S** pp)
+void BGSProcedureStayAwayExecState_CleanUp(void* self, S** arContext)
 {
-    S* ractor = *pp;
+    S* ractor = *arContext;
     void* pproc = ractor->pCurrentProcess;
     if (!pproc) return;
     TESPackage* ppack = AIProcess_GetPackageThatIsRunning_2(pproc);
@@ -311,7 +311,7 @@ class BSPathingRequest
 public:
     virtual ~BSPathingRequest();
     void Destroy() { delete this; }
-    volatile long m_refCount;
+    volatile long uiRefCount;
 };
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
@@ -420,14 +420,14 @@ struct BSTSmartPointer
     BSTSmartPointer(const BSTSmartPointer& other) : pPtr(other.pPtr)
     {
         if (pPtr)
-            _InterlockedIncrement(&pPtr->m_refCount);
+            _InterlockedIncrement(&pPtr->uiRefCount);
     }
 
     template <class U>
     BSTSmartPointer(const BSTSmartPointer<U>& other) : pPtr(other.pPtr)
     {
         if (pPtr)
-            _InterlockedIncrement(&pPtr->m_refCount);
+            _InterlockedIncrement(&pPtr->uiRefCount);
     }
 
     T* pPtr;
@@ -514,7 +514,7 @@ void BGSProcedureStayAwayExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
     BSTSmartPointer<BSPathingRequest> sprequest(spRequest);
     stream.Stream().DoWritePathingRequest(sprequest);
     BSPathingRequest* request = sprequest.pPtr;
-    if (request && _InterlockedDecrement(&request->m_refCount) == 0)
+    if (request && _InterlockedDecrement(&request->uiRefCount) == 0)
         delete request;
     stream.PathingStreamSaveGame_dtor();
 }
@@ -736,7 +736,7 @@ void BGSProcedureStayAwayExecState_InitLoadGame()
 }
 
 // @f4 0x140028260  shared/ai/BGSProcedureStayAway.cpp:292
-void BGSProcedureStayAwayExecState_AddAvoidedRef(void* self, const layout::BSPointerHandle_TESObjectREFR* value)
+void BGSProcedureStayAwayExecState_AddAvoidedRef(void* self, const layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
     BSTArrayHeapAllocator* allocator =
         reinterpret_cast<BSTArrayHeapAllocator*>(static_cast<unsigned char*>(self) + 0x20);
@@ -745,7 +745,7 @@ void BGSProcedureStayAwayExecState_AddAvoidedRef(void* self, const layout::BSPoi
     const uint32_t invalidIndex = static_cast<uint32_t>(-1);
     uint32_t index = invalidIndex;
     for (uint32_t i = 0; i < array->size && index == invalidIndex; ++i) {
-        if (static_cast<const uint32_t*>(allocator->data)[i] == value->iBits)
+        if (static_cast<const uint32_t*>(allocator->data)[i] == ahRef->iBits)
             index = i;
     }
 
@@ -755,7 +755,7 @@ void BGSProcedureStayAwayExecState_AddAvoidedRef(void* self, const layout::BSPoi
         if (index != invalidIndex) {
             uint32_t* item = static_cast<uint32_t*>(allocator->data) + index;
             if (item)
-                *item = value->iBits;
+                *item = ahRef->iBits;
         }
     }
 }
@@ -911,10 +911,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSProcedureStayAway_lambda_bf8f52c9_operator_call(const uint32_t& key, void* const& item)
+bool BGSProcedureStayAway_lambda_bf8f52c9_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }

@@ -7,7 +7,7 @@
 
 // @f4 0x1417c24d0  Havok/physics/physics/collide/shape/composite/hknpSparseCompactMap.cpp:19
 namespace ns_hknpSparseCompactMapUtil_sort {
-// addr: 0x1418fb330
+// addr: 0x1417c24d0
 // src: reasoned name
 
 struct Entry;
@@ -24,7 +24,7 @@ void hknpSparseCompactMapUtil_sort(Entry* entries, int numEntries)
 
 // @f4 0x1417c24f0  Havok/common/base/algorithm/sort/hkSort.h:190
 namespace ns_hkAlgorithm_quickSort_hknpSparseCompactMapUtil_Entry {
-// addr: 0x1418fb330
+// addr: 0x1417c24f0
 // src: reasoned name
 
 struct Entry;

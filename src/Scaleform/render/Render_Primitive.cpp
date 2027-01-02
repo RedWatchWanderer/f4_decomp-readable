@@ -115,19 +115,19 @@ struct Scaleform_HashSetBase_GetAlt_PrimitiveFill_Set {
     Scaleform_HashSetBase_GetAlt_PrimitiveFill_TableData* table;
 
     int64_t Scaleform_HashSetBase_findIndexCore_PrimitiveFill(const Scaleform_HashSetBase_GetAlt_PrimitiveFill_Key& key, uint64_t hash);
-    bool Scaleform_HashSetBase_GetAlt_PrimitiveFill(const Scaleform_HashSetBase_GetAlt_PrimitiveFill_Key& key, void** out);
+    bool Scaleform_HashSetBase_GetAlt_PrimitiveFill(const Scaleform_HashSetBase_GetAlt_PrimitiveFill_Key& key, void** pval);
 };
 
 // Looks the key up in the hash table and stores the entry's value in the output when it is present.
-bool Scaleform_HashSetBase_GetAlt_PrimitiveFill_Set::Scaleform_HashSetBase_GetAlt_PrimitiveFill(const Scaleform_HashSetBase_GetAlt_PrimitiveFill_Key& key, void** out)
+bool Scaleform_HashSetBase_GetAlt_PrimitiveFill_Set::Scaleform_HashSetBase_GetAlt_PrimitiveFill(const Scaleform_HashSetBase_GetAlt_PrimitiveFill_Key& key, void** pval)
 {
     if (table) {
         uint64_t hash = key.Hash();
         hash &= table->sizeMask;
         int64_t index = Scaleform_HashSetBase_findIndexCore_PrimitiveFill(key, hash);
         if (index >= 0) {
-            if (out) {
-                *out = table->entries[index].value;
+            if (pval) {
+                *pval = table->entries[index].value;
             }
             return true;
         }
@@ -1246,12 +1246,12 @@ extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
 
 layout::MatrixPoolImpl_HMatrix* Scaleform_Render_MatrixPoolImpl_HMatrix_ctor_Render_Primitive(layout::MatrixPoolImpl_HMatrix* self, layout::MatrixPoolImpl_HMatrix* other)
 {
-    layout::MatrixPoolImpl_EntryHandle* value1 = other->pHandle;
-    self->pHandle = value1;
-    if (reinterpret_cast<uint64_t>(value1) == reinterpret_cast<uintptr_t>(Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle)) {
+    layout::MatrixPoolImpl_EntryHandle* handle = other->pHandle;
+    self->pHandle = handle;
+    if (reinterpret_cast<uint64_t>(handle) == reinterpret_cast<uintptr_t>(Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle)) {
         return self;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(handle);
     *reinterpret_cast<uint32_t*>(value3 + 0x8) = (*reinterpret_cast<const uint32_t*>(value3 + 0x8) + 1);
     return self;
 }
@@ -1578,14 +1578,14 @@ struct Record_Scaleform_Render_PrimitiveFillData_ctor_Texture
     uint64_t pFormat;
 };
 
-Record_Scaleform_Render_PrimitiveFillData_ctor_Texture::Record_Scaleform_Render_PrimitiveFillData_ctor_Texture(int32_t id, uint64_t extra, RefObj* a,
-                                           const uint8_t& firstSrc, RefObj* b, const uint8_t& secondSrc)
-: header(id), pFormat(extra)
+Record_Scaleform_Render_PrimitiveFillData_ctor_Texture::Record_Scaleform_Render_PrimitiveFillData_ctor_Texture(int32_t type, uint64_t format, RefObj* texture0,
+                                           const uint8_t& firstSrc, RefObj* texture1, const uint8_t& secondSrc)
+: header(type), pFormat(format)
 {
     FillModes.first = firstSrc;
     FillModes.second = secondSrc;
-    refA = a;
-    refB = b;
+    refA = texture0;
+    refB = texture1;
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFillData_ctor_Texture
 
@@ -2879,15 +2879,15 @@ struct HashInput {
 
 // Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call_PrimitiveFillData: combines several fields of the input into a 64-bit hash.
 // The first argument is unused; the input lives in the second argument.
-uint64_t Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call_PrimitiveFillData(uint64_t /*unused*/, const HashInput* p)
+uint64_t Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call_PrimitiveFillData(uint64_t /*unused*/, const HashInput* data)
 {
-    uint32_t t = ((uint32_t)p->FillModes_0 ^ ((uint32_t)p->FillModes_1 << 2)) << 2;
+    uint32_t t = ((uint32_t)data->FillModes_0 ^ ((uint32_t)data->FillModes_1 << 2)) << 2;
     uint64_t r = t;
-    r ^= (uint64_t)*p->pFormat;
-    r ^= p->field10 >> 2;
-    r ^= (uint64_t)p->SolidColor;
-    r ^= p->field18;
-    r ^= (uint64_t)p->Type;
+    r ^= (uint64_t)*data->pFormat;
+    r ^= data->field10 >> 2;
+    r ^= (uint64_t)data->SolidColor;
+    r ^= data->field18;
+    r ^= (uint64_t)data->Type;
     return r;
 }
 
@@ -2905,15 +2905,15 @@ struct HashState
     uint32_t* Data_pFormat;
 };
 
-uint64_t Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call(void* unused, const HashState* state)
+uint64_t Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call(void* unused, const HashState* fill)
 {
-    uint32_t mixed = (state->Data_FillModes_1 << 2) ^ state->unk18;
+    uint32_t mixed = (fill->Data_FillModes_1 << 2) ^ fill->unk18;
     uint64_t hash = (uint64_t)(mixed << 2);
-    hash ^= *state->Data_pFormat;
-    hash ^= state->unk20 >> 2;
-    hash ^= state->Data_SolidColor;
-    uint32_t field10 = (&state->unk10)[0];
-    hash ^= (&state->unk28)[0];
+    hash ^= *fill->Data_pFormat;
+    hash ^= fill->unk20 >> 2;
+    hash ^= fill->Data_SolidColor;
+    uint32_t field10 = (&fill->unk10)[0];
+    hash ^= (&fill->unk28)[0];
     return hash ^ (&field10)[0];
 }
 
@@ -3512,7 +3512,7 @@ struct RangeView
     uint32_t MeshIndex;
 };
 
-void Scaleform_Render_PrimitiveBatch_CalcMeshSizes(RangeView* view, uint32_t* visibleCount, uint32_t* totalCount)
+void Scaleform_Render_PrimitiveBatch_CalcMeshSizes(RangeView* view, uint32_t* ptotalVertices, uint32_t* ptotalIndices)
 {
     view->pPrimitive->UpdatePendingRanges();
     uint32_t count;
@@ -3538,13 +3538,13 @@ void Scaleform_Render_PrimitiveBatch_CalcMeshSizes(RangeView* view, uint32_t* vi
             visible += metrics->VertexCount;
             total += metrics->IndexCount;
         } while (--remaining);
-        *visibleCount = visible;
-        *totalCount = total;
+        *ptotalVertices = visible;
+        *ptotalIndices = total;
     }
     else
     {
-        *visibleCount = 0;
-        *totalCount = 0;
+        *ptotalVertices = 0;
+        *ptotalIndices = 0;
     }
 }
 
@@ -3820,17 +3820,17 @@ void Scaleform_ConstructorMov_Scaleform_Render_Primitive_MeshEntry_Construct(uin
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Primitive_MeshEntry_Construct
 
 // @f4 0x14232c250  Scaleform/kernel/sf_allocator.h:326
-extern "C" void Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_Render_Image_Construct(void* self, layout::Ptr_Image* src)
+extern "C" void Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_Render_Image_Construct(void* p, layout::Ptr_Image* source)
 {
-    if (self == nullptr) {
+    if (p == nullptr) {
         return;
     }
-    void* value = src->pObject;
+    void* value = source->pObject;
     if (value != nullptr) {
         void** vtable = *reinterpret_cast<void***>(value);
         reinterpret_cast<void(*)(void*)>(vtable[1])(value);
     }
-    *reinterpret_cast<void**>(self) = src->pObject;
+    *reinterpret_cast<void**>(p) = source->pObject;
 }
 
 // @f4 0x14232c3d0  Scaleform/render/Render_Primitive.cpp:729
@@ -4801,17 +4801,17 @@ struct Scaleform_Render_ViewMatrix3DPrimitive_EmitToHAL_Target
     uint8_t unk41[0x1F];
 };
 
-void Scaleform_Render_ViewMatrix3DPrimitive_EmitToHAL(Scaleform_Render_ViewMatrix3DPrimitive_EmitToHAL_Target* rcx, void* rdx, layout::Render_RenderQueueProcessor* r8)
+void Scaleform_Render_ViewMatrix3DPrimitive_EmitToHAL(Scaleform_Render_ViewMatrix3DPrimitive_EmitToHAL_Target* rcx, void* rdx, layout::Render_RenderQueueProcessor* qp)
 {
     if (rcx->flag_40 != 0)
     {
         void* target_rdx = (void*)((uint8_t*)rcx + 0x10);
-        void* r8_ptr = r8->pHAL;
+        void* r8_ptr = qp->pHAL;
         Scaleform_Render_HAL_PushView3D(r8_ptr, target_rdx);
     }
     else
     {
-        void* r8_ptr = r8->pHAL;
+        void* r8_ptr = qp->pHAL;
         Scaleform_Render_HAL_PopView3D(r8_ptr);
     }
 }
@@ -5170,11 +5170,11 @@ struct ByteLookupEntry {
 extern ByteLookupEntry FillTypeMergeTable[];
 
 // src: reasoned name (finds the row matching key and flags, the subkey only counting when flag 2 is set)
-uint8_t Scaleform_Render_GetMergedFillType(unsigned int key, unsigned int subKey, unsigned int flags)
+uint8_t Scaleform_Render_GetMergedFillType(unsigned int key, unsigned int subKey, unsigned int mergeFlags)
 {
     ByteLookupEntry* entry = FillTypeMergeTable;
     do {
-        if (entry->key == key && flags == entry->flags && (entry->subKey == subKey || !(flags & 2)))
+        if (entry->key == key && mergeFlags == entry->flags && (entry->subKey == subKey || !(mergeFlags & 2)))
             break;
         ++entry;
     } while (entry->key);
@@ -5906,8 +5906,8 @@ bool HMatrix::Scaleform_Render_MatrixPoolImpl_HMatrix_IsNull() const
 
 // @f4 0x14232dc30  Scaleform/render/Render_Primitive.cpp:157
 // src: PDB 1.10.155 name Scaleform::Render::PrimitiveFill::IsSolid; description (ours): checks the unsigned upper bound of two.
-bool Scaleform_Render_PrimitiveFill_IsSolid(uint32_t index) {
-    return index <= 2;
+bool Scaleform_Render_PrimitiveFill_IsSolid(uint32_t type) {
+    return type <= 2;
 }
 
 // @f4 0x14232dc40  Scaleform/render/Render_Primitive.h:1097
@@ -8221,25 +8221,25 @@ struct Scaleform_HashSetBase
 {
 	HashTable* pTable;
 
-	void Scaleform_HashSetBase_setRawCapacity_GradientImage(const void* a_heapAddr, size_t a_newSize);
+	void Scaleform_HashSetBase_setRawCapacity_GradientImage(const void* pheapAddr, size_t newSize);
 };
 
 int Scaleform_Alg_UpperBit(size_t a_value);
 void Scaleform_HashSetBase_Clear_GradientImage(Scaleform_HashSetBase* a_set);
 void Scaleform_HashSetBase_Add_GradientImage(Scaleform_HashSetBase* a_set, const void* a_heapAddr, void** a_value);
 
-void Scaleform_HashSetBase::Scaleform_HashSetBase_setRawCapacity_GradientImage(const void* pheapAddr, size_t a_newSize)
+void Scaleform_HashSetBase::Scaleform_HashSetBase_setRawCapacity_GradientImage(const void* pheapAddr, size_t newSize)
 {
-	if (a_newSize == 0) {
+	if (newSize == 0) {
 		Scaleform_HashSetBase_Clear_GradientImage(this);
 		return;
 	}
 
 	size_t count;
-	if (a_newSize < 8)
+	if (newSize < 8)
 		count = 8;
 	else
-		count = (size_t)1 << (Scaleform_Alg_UpperBit(a_newSize - 1) + 1);
+		count = (size_t)1 << (Scaleform_Alg_UpperBit(newSize - 1) + 1);
 
 	Scaleform_HashSetBase newHash;
 	AllocInfo info(2);

@@ -467,7 +467,7 @@ struct NiRefObject
 extern Object2* __restrict pPlayer;
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*, void*, Object*);
 
-bool Script_IsPlayerGrabbedRefConditionFunction(void* arData, void* __restrict apArg2, void* apParam2, Object* afReturnValue)
+bool Script_IsPlayerGrabbedRefConditionFunction(void* arData, void* __restrict apParam1, void* apParam2, Object* afReturnValue)
 {
     BSPointerHandleSmartPointer spgrab;
     afReturnValue->m0 = 0;
@@ -475,7 +475,7 @@ bool Script_IsPlayerGrabbedRefConditionFunction(void* arData, void* __restrict a
     spgrab.m_pObject = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &spgrab, apParam2, afReturnValue);
     void* grabbed = spgrab.m_pObject;
-    if (apArg2 != 0 && grabbed == apArg2)
+    if (apParam1 != 0 && grabbed == apParam1)
     {
         afReturnValue->m0 = 0x3f800000;
     }
@@ -4550,7 +4550,7 @@ public:
 // stand-in: the combat manager
 class CombatManager {
 public:
-    bool GetWantToHelpTarget(Actor* attacker, Actor* target);    // whether the attacker should attack the target
+    bool GetWantToHelpTarget(Actor* apActor, Actor* apAttacker);    // whether the attacker should attack the target
 };
 
 extern CombatManager* BSTSingletonSDMBase_pinstanceS_CombatManager;    // the combat manager singleton
@@ -6132,14 +6132,14 @@ struct ListQuery {
 
 // Writes the fraction of the weapon list that matches the argument.
 // src: reasoned name
-bool Script_IsWeaponInListConditionFunction(WeaponForm** self, void* apParam1, void* apParam2, float* afReturnValue)
+bool Script_IsWeaponInListConditionFunction(WeaponForm** arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
     float zero = 0.0f;
     void* arg = apParam1;
     *afReturnValue = zero;
 
-    if (*self != NULL) {
-        WeaponForm* form = *self;
+    if (*arData != NULL) {
+        WeaponForm* form = *arData;
         WeaponForm* pactor = form->m_uc1a == 0x41 ? form : NULL;
         if (pactor != NULL && pactor->m_pListOwner300 != NULL && arg != NULL) {
             ListQuery query;
@@ -10662,10 +10662,10 @@ struct ConditionSubject;
 
 BSPointerHandle_TESObjectREFR* TESObjectREFR_GetHandle(ConditionSubject* a_subject, BSPointerHandle_TESObjectREFR* a_out);
 
-bool Script_IsPlayersLastRiddenMountConditionFunction(ConditionSubject** a_subject, void* apParam1, void* apParam2, float& a_result)
+bool Script_IsPlayersLastRiddenMountConditionFunction(ConditionSubject** arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    float* result = &a_result;
-    ConditionSubject** subject = a_subject;
+    float* result = &afReturnValue;
+    ConditionSubject** subject = arData;
     *result = 0.0f;
     BSPointerHandle_TESObjectREFR targetHandle;
     BSPointerHandle_TESObjectREFR* target = pPlayer->GetTargetHandle(&targetHandle);
@@ -11169,11 +11169,11 @@ struct GameSettings {
 
 extern GameSettings* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 
-bool Script_IsCameraUnderWaterConditionFunction(void* a, void* b, void* c, float* out)
+bool Script_IsCameraUnderWaterConditionFunction(void* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
-    *out = 0.0f;
+    *afReturnValue = 0.0f;
     if (BSTSingletonSDMBase_pinstanceS_TESWaterSystem->enabled)
-        *out = 1.0f;
+        *afReturnValue = 1.0f;
     return true;
 }
 
@@ -11490,11 +11490,11 @@ bool Script_GetKillerObjectConditionFunction(ConditionCheckParams& arData, const
 // @f4 0x1404d0220  shared/tesforms/gameplay/TESConditionFunctions.cpp:6170
 extern "C" int TESReactionForm_GetFactionCombatRelation(void* self, void* param);
 
-extern "C" bool Script_GetFactionCombatReactionConditionFunction(void* unused_rcx, void* rdx, void* r8, float* r9)
+extern "C" bool Script_GetFactionCombatReactionConditionFunction(void* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
-    if (r8 != nullptr && rdx != nullptr) {
-        int result = TESReactionForm_GetFactionCombatRelation(reinterpret_cast<uint8_t*>(rdx) + 0x30, r8);
-        *r9 = static_cast<float>(result);
+    if (apParam2 != nullptr && apParam1 != nullptr) {
+        int result = TESReactionForm_GetFactionCombatRelation(reinterpret_cast<uint8_t*>(apParam1) + 0x30, apParam2);
+        *afReturnValue = static_cast<float>(result);
     }
     return true;
 }
@@ -11977,11 +11977,11 @@ struct ValueRecord
 
 // Reads the source's value into the caller's slot when it is the wanted kind.
 // src: reasoned name
-bool Script_GetGroupTargetCountConditionFunction(ValueOwner* self, void* aArg2, void* aArg3, float* aOut)
+bool Script_GetGroupTargetCountConditionFunction(ValueOwner* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
-    *(int*)aOut = 0;
+    *(int*)afReturnValue = 0;
 
-    SourceObject* source = self->pActionRef;
+    SourceObject* source = arData->pActionRef;
     if (source)
     {
         SourceObject* pactor = (source->cFormType == 0x41) ? source : NULL;
@@ -11989,7 +11989,7 @@ bool Script_GetGroupTargetCountConditionFunction(ValueOwner* self, void* aArg2, 
         {
             ValueRecord* pgroup = (ValueRecord*)pactor->m_pVtable->m_pGetValue(pactor);
             if (pgroup)
-                *aOut = (float)pgroup->TargetArray_iSize;
+                *afReturnValue = (float)pgroup->TargetArray_iSize;
         }
     }
     return true;
@@ -12272,7 +12272,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // stand-in: the player character (only the teammate count is used here)
 struct PlayerCharacter {
     uint8_t pad00[0xcb0];
-    uint32_t m_teammateCount;           // cb0
+    uint32_t iTeammateCount;           // cb0
 };
 
 extern PlayerCharacter* pPlayer;              // the player
@@ -12281,7 +12281,7 @@ extern PlayerCharacter* pPlayer;              // the player
 bool Cmd_GetPlayerTeammateCount_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    afReturnValue = (float)pPlayer->m_teammateCount;
+    afReturnValue = (float)pPlayer->iTeammateCount;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Player teammate count  >> %d", (int)afReturnValue);
     return true;
@@ -15456,10 +15456,10 @@ extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern __declspec(thread) bool Script_m_bSystemOutput;          // the thread's console output flag
 uint32_t* TESObjectREFR_GetHandle(TESObjectREFR* reference, uint32_t* handle);
 
-bool Script_InDialogueWithPlayerConditionFunction(ConditionCheckParams& data, void* parameter2, void* parameter1, float& afReturnValue)
+bool Script_InDialogueWithPlayerConditionFunction(ConditionCheckParams& arData, void* parameter2, void* parameter1, float& afReturnValue)
 {
     afReturnValue = 0.0f;
-    Actor* prefActor = data.pActionRef->AsActor();
+    Actor* prefActor = arData.pActionRef->AsActor();
     if (prefActor)
     {
         if (prefActor->IsInDialogueWithPlayer())
@@ -15474,23 +15474,23 @@ bool Script_InDialogueWithPlayerConditionFunction(ConditionCheckParams& data, vo
                           prefActor->GetFormEditorID());
         }
     }
-    else if (data.pActionRef->data_pObjectReference->cFormType == 0x1C)
+    else if (arData.pActionRef->data_pObjectReference->cFormType == 0x1C)
     {
         uint32_t speaker = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->speakerHandle;
         uint32_t handle;
-        if (speaker == *TESObjectREFR_GetHandle(data.pActionRef, &handle))
+        if (speaker == *TESObjectREFR_GetHandle(arData.pActionRef, &handle))
         {
             afReturnValue = 1.0f;
             if (Script_m_bSystemOutput)
             {
                 ConsoleLog::GetSingleton()->ConsoleLog_PrintLine("Reference %s is in dialogue state with player.",
-                              data.pActionRef->GetFormEditorID());
+                              arData.pActionRef->GetFormEditorID());
             }
         }
         else if (Script_m_bSystemOutput)
         {
             ConsoleLog::GetSingleton()->ConsoleLog_PrintLine("Reference %s is not in dialogue state with player.",
-                          data.pActionRef->GetFormEditorID());
+                          arData.pActionRef->GetFormEditorID());
         }
     }
     return true;
@@ -17260,15 +17260,15 @@ int  AIProcess_GetPlayerActionReactionType(BGSProcess* process);
 void ConsoleLog_PrintLine(void* log, const char* message);
 }
 
-bool Script_GetPlayerActionConditionFunction(ActionArgs* args, void* unusedA, void* unusedB, float* out)
+bool Script_GetPlayerActionConditionFunction(ActionArgs* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
-    ActorRef* ref = args->pActionRef;
+    ActorRef* ref = arData->pActionRef;
     if (ref) {
         ActorRef* pactor = ref->cFormType == 'A' ? ref : nullptr;
         if (pactor) {
             BGSProcess* pprocess = pactor->process;
             if (pprocess) {
-                *out = (float)AIProcess_GetPlayerActionReactionType(pprocess);
+                *afReturnValue = (float)AIProcess_GetPlayerActionReactionType(pprocess);
             } else {
                 ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetPlayerAction: actor has no process");
             }
@@ -17427,7 +17427,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // stand-in: the player character (only the jail sentence is used here)
 struct PlayerCharacter {
     uint8_t pad00[0xa30];
-    uint32_t m_daysInJail;              // a30
+    uint32_t iJailSentence;              // a30
 };
 
 extern PlayerCharacter* pPlayer;              // the player
@@ -17439,7 +17439,7 @@ bool Cmd_GetDaysInJail_Eval(ConditionCheckParams& arData, void* apParam1, void* 
     if (arData.pActionRef) {
         Actor* actor = arData.pActionRef->AsActor();
         if (actor)
-            afReturnValue = (float)pPlayer->m_daysInJail;
+            afReturnValue = (float)pPlayer->iJailSentence;
         if (Script_m_bSystemOutput)
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Player will serve %0.2f days in jail", afReturnValue);
     }
@@ -17970,9 +17970,9 @@ struct TaggedNodeList {
     TaggedNode* pActionRef;
 };
 
-bool Script_IsMeleeAttackingConditionFunction(TaggedNodeList* arData, void* apParam1, void* apParam2, float* out) {
+bool Script_IsMeleeAttackingConditionFunction(TaggedNodeList* arData, void* apParam1, void* apParam2, float* afReturnValue) {
     float value = 0.0f;
-    *out = value;
+    *afReturnValue = value;
     if (arData->pActionRef) {
         TaggedNode* node = arData->pActionRef;
         TaggedNode* pactor = (node->cFormType == 'A') ? node : nullptr;
@@ -17982,7 +17982,7 @@ bool Script_IsMeleeAttackingConditionFunction(TaggedNodeList* arData, void* apPa
             value = 1.0f;
         else
             value = 0.0f;
-        *out = value;
+        *afReturnValue = value;
     }
     return true;
 }
@@ -19805,7 +19805,7 @@ namespace ns_Script_GetPlayerDialogueInPutConditionFunction {
 // stand-in: the player character (only the dialogue input is used here)
 struct PlayerCharacter {
     uint8_t pad00[0xd3c];
-    int32_t m_dialogueInput;            // d3c
+    int32_t ePlayerDialogueInput;            // d3c
 };
 
 extern PlayerCharacter* pPlayer;              // the player
@@ -19818,7 +19818,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetPlayerDialogueInput_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    afReturnValue = (float)pPlayer->m_dialogueInput;
+    afReturnValue = (float)pPlayer->ePlayerDialogueInput;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Input was  %0.f", afReturnValue);
     return true;
@@ -21161,7 +21161,7 @@ unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 arData, __
 namespace ns_Script_GetDialogueTargetDistanceConditionFunction {
 class ConsoleLog;
 bool ResolveHandle(unsigned int const *, SmartPtr &);
-bool Script_GetDialogueTargetDistanceConditionFunction(uint8_t *a1,uint8_t *a2,uint8_t *a3,float *a4);
+bool Script_GetDialogueTargetDistanceConditionFunction(uint8_t *arData,uint8_t *apParam1,uint8_t *apParam2,float *afReturnValue);
 class ConsoleLog {
 public:
     void PrintLine(char const *, ...);
@@ -22056,13 +22056,13 @@ struct ConditionCheckParams
 };
 
 // Console function GetTransmitterDistance.  src: STRING "GetTransmitterDistance >> %0.2f"
-bool Script_GetTransmitterDistanceConditionFunction(ConditionCheckParams& arguments, void* apParam1, void* apParam2, float* afReturnValue)
+bool Script_GetTransmitterDistanceConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
     *afReturnValue = 3.402823466e+38f;
-    if (arguments.pActionRef)
+    if (arData.pActionRef)
     {
         uint8_t scratch[8];
-        *afReturnValue = RadioManager_GetPlayerDistanceToTransmitter(TESObjectREFR_GetHandle(arguments.pActionRef, scratch));
+        *afReturnValue = RadioManager_GetPlayerDistanceToTransmitter(TESObjectREFR_GetHandle(arData.pActionRef, scratch));
     }
     if (Script_m_bSystemOutput)
     {
@@ -22302,9 +22302,9 @@ extern __declspec(thread) bool HitData_bPredictingBaseDamage;     // set while a
 
 
 // src: string in the executable (console command table: EPIsCalculatingBaseDamage, condition function)
-bool Script_EPIsCalculatingBaseDamageConditionFunction(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Script_EPIsCalculatingBaseDamageConditionFunction(ConditionCheckParams& params, void* param1, void* param2, float& arfReturnValue)
 {
-    result = HitData_bPredictingBaseDamage ? 1.0f : 0.0f;
+    arfReturnValue = HitData_bPredictingBaseDamage ? 1.0f : 0.0f;
     return true;
 }
 
@@ -22439,7 +22439,7 @@ int Script_ClearCachedValues()
 }   // namespace ns_Script_ClearCachedValues
 
 // @f4 0x1404da610  shared/tesforms/character/BGSEquipSlot.h:67
-void* TESConditionFunctions_lambda_c8ef73ce_ctor(void** self, void* value) { *self = value; return self; }
+void* TESConditionFunctions_lambda_c8ef73ce_ctor(void** self, void* _ApCondition) { *self = _ApCondition; return self; }
 
 // @f4 0x1404da620  shared/tesforms/character/BGSEquipSlot.h:67
 // Compares a doubly-dereferenced pointer with a field of another object. // src: reasoned name
@@ -22452,7 +22452,7 @@ int TESConditionFunctions_lambda_c8ef73ce_operator_call(void* self, BGSEquipSlot
 }
 
 // @f4 0x1404da640  game/ai/AIProcess.h:1380
-void* TESConditionFunctions_lambda_82386431_ctor(void** self, void* value) { *self = value; return self; }
+void* TESConditionFunctions_lambda_82386431_ctor(void** self, void* _ArEquippedItemArray) { *self = _ArEquippedItemArray; return self; }
 
 // @f4 0x1404da650  game/ai/AIProcess.h:1380
 namespace ns_TESConditionFunctions_lambda_82386431_operator_call {

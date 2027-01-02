@@ -2188,17 +2188,17 @@ namespace Scaleform
                     {
                     };
 
-                    // src: PDB 1.10.155 (base, member, getClass)
-                    class Domain : public Object
+                    // src: PDB 1.10.155 (base, member, getDefinition)
+                    class ApplicationDomain : public Object
                     {
                     public:
-                        void getClass(Value& result, const ASString& name);
+                        void getDefinition(Value& result, const ASString& name);
 
                         uint8_t unknown030[0x10];
                         SPtr<VMAppDomain> VMDomain;
                     };
 
-                    void Domain::getClass(Value& result, const ASString& name)
+                    void ApplicationDomain::getDefinition(Value& result, const ASString& name)
                     {
                         // the class registered under the name in this domain, or null
                         ClassTraits::Traits** traits = VMDomain->GetClassTrait(Multiname(GetVM(), name.GetBuffer()));

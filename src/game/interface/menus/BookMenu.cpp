@@ -1035,9 +1035,9 @@ void BookMenu_BackgroundTaskFinishedLoading_Owner::BookMenu_BackgroundTaskFinish
 
 // @f4 0x1412597f0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BookMenu_lambda_98fab872_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BookMenu_lambda_98fab872_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -1408,10 +1408,10 @@ struct ItemArray
     Item* pBuffer;
 };
 
-void BSTArray_ConstructDefaultItems_BSScaleformExternalTexture(ItemArray* array, uint32_t index, uint32_t count)
+void BSTArray_ConstructDefaultItems_BSScaleformExternalTexture(ItemArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Item* ploc = &array->pBuffer[index];
-    for (uint32_t i = 0; i < count; ++i)
+    Item* ploc = &array->pBuffer[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (ploc != 0)
             BSScaleformExternalTexture_ctor(ploc);
@@ -2090,12 +2090,12 @@ void init_bhkConvert_vHk2BSScaleSC_BookMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BookMenu
 
 // @f4 0x142bf0380
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

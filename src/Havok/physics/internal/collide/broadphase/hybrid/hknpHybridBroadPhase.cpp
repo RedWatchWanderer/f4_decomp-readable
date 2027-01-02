@@ -465,7 +465,7 @@ void* target(void* self, uint32_t flags) {
 
 // @f4 0x14179a2e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase {
-// addr: 0x141505ed0
+// addr: 0x14179a2e0
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -493,7 +493,7 @@ void hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridB
 
 // @f4 0x14179a340  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase_2 {
-// addr: 0x141505ed0
+// addr: 0x14179a340
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -560,7 +560,7 @@ template void hkArrayBase<ns_hkArrayBase_OptimizeStruct_clearAndDeallocate::Opti
 
 // @f4 0x14179a4a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRadixSort_SortData32_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x14179a4a0
 // src: reasoned name
 
 class hkMemoryAllocator {

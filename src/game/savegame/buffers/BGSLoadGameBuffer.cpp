@@ -180,10 +180,10 @@ struct Reader_BGSLoadGameBuffer_LoadFormID
     char pad10[0x14];
     uint32_t iBufferPosition;       // 0x24
 
-    bool BGSLoadGameBuffer_LoadFormID(uint32_t* out);
+    bool BGSLoadGameBuffer_LoadFormID(uint32_t* aiFormID);
 };
 
-bool Reader_BGSLoadGameBuffer_LoadFormID::BGSLoadGameBuffer_LoadFormID(uint32_t* out)
+bool Reader_BGSLoadGameBuffer_LoadFormID::BGSLoadGameBuffer_LoadFormID(uint32_t* aiFormID)
 {
     Bytes3_BGSLoadGameBuffer_LoadFormID v = {0, 0, 0};
     uint32_t p = iBufferPosition;
@@ -191,7 +191,7 @@ bool Reader_BGSLoadGameBuffer_LoadFormID::BGSLoadGameBuffer_LoadFormID(uint32_t*
     v = *src;
     iBufferPosition = p + 3;
     uint32_t r = BGSNumericIDIndex_GetNumericID(&v);
-    *out = r;
+    *aiFormID = r;
     return (v.a || v.b || v.c) && r == 0;
 }
 
@@ -296,7 +296,7 @@ unsigned int BGSLoadGameBuffer::LoadVariableSizedValue()
 class BGSLoadFormBuffer
 {
 public:
-    void BGSLoadGameBuffer_LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
+    void BGSLoadGameBuffer_LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
 
     uint8_t unknown000[0x8];
     const uint8_t* Buffer_pBuffer;   // 08
@@ -304,10 +304,10 @@ public:
     uint32_t iBufferPosition;       // 24
 };
 
-void BGSLoadFormBuffer::BGSLoadGameBuffer_LoadDataEndian(void* data, uint32_t size, uint32_t elementSize)
+void BGSLoadFormBuffer::BGSLoadGameBuffer_LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize)
 {
-    memcpy(data, Buffer_pBuffer + iBufferPosition, size);
-    iBufferPosition += size;
+    memcpy(apData, Buffer_pBuffer + iBufferPosition, auiSize);
+    iBufferPosition += auiSize;
 }
 
 // @f4 0x140d06e60  game/savegame/buffers/BGSLoadGameBuffer.cpp:154
@@ -471,10 +471,10 @@ struct ByteStream {
 
 // Copies the buffer contents to the destination and advances the cursor.
 // src: reasoned name
-void BGSLoadGameBuffer_LoadDataFromBuffer(ByteStream* self, void* destination, uint32_t size)
+void BGSLoadGameBuffer_LoadDataFromBuffer(ByteStream* self, void* apData, uint32_t aiSize)
 {
-    memcpy(destination, self->Buffer_pBuffer + self->iBufferPosition, size);
-    self->iBufferPosition += size;
+    memcpy(apData, self->Buffer_pBuffer + self->iBufferPosition, aiSize);
+    self->iBufferPosition += aiSize;
 }
 
 // @f4 0x140d07050

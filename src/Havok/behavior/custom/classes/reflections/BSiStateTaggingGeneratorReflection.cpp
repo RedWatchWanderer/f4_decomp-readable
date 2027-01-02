@@ -72,10 +72,10 @@ void* getVtableBSiStateTaggingGenerator()
 
 void BSiStateTaggingStateListener_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSiStateTaggingStateListener(void* apThis)
+void finishLoadedObjectBSiStateTaggingStateListener(void* p)
 {
-	if (apThis)
-		BSiStateTaggingStateListener_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSiStateTaggingStateListener_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x1418bc7a0  Havok/behavior/custom/classes/reflections/BSiStateTaggingGeneratorReflection.cpp:199

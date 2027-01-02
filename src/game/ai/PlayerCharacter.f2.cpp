@@ -2277,7 +2277,7 @@ class ActorValue
 {
 public:
     char pad000[0xd8];
-    ActorValueInfo* pTutorialValue;  // d8, the value whose tutorial waits for a positive percentage
+    ActorValueInfo* pHEALTH;  // d8, the value whose tutorial waits for a positive percentage
 };
 
 
@@ -2299,7 +2299,7 @@ extern TaskQueueInterface* TaskQueueInterface_pInstance;    // TaskQueueInterfac
 
 bool HandleShowTutorialMenu(const ActorValueInfo& arInfo, float afPercentage, float afThreshold, DEFAULT_OBJECT aeMessage)
 {
-    if ((&arInfo != BSTSingletonImplicit<ActorValue>::QInstance().pTutorialValue || afPercentage > 0.0f) && afPercentage < afThreshold) {
+    if ((&arInfo != BSTSingletonImplicit<ActorValue>::QInstance().pHEALTH || afPercentage > 0.0f) && afPercentage < afThreshold) {
         if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode > 0) {
             TutorialMenu::OpenTutorialMenu(aeMessage);
             return true;

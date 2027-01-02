@@ -140,22 +140,22 @@ struct Src_141c3e1e0 {
     void* m_pkIstr;
 };
 
-extern "C" void NiLookAtInterpolator_LoadBinary(Cls_141c3e1e0* self, Src_141c3e1e0* src)
+extern "C" void NiLookAtInterpolator_LoadBinary(Cls_141c3e1e0* self, Src_141c3e1e0* kStream)
 {
     NiInterpolator_LoadBinary(self);
-    void* rbx = src->m_pkIstr;
+    void* rbx = kStream->m_pkIstr;
     void** vtbl = *reinterpret_cast<void***>(rbx);
     void* rax = reinterpret_cast<void*(*)(void*, void*, uint32_t)>(vtbl[5])(rbx, &self->m_uFlags, 2);
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 8) =
         reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 8)) + reinterpret_cast<uintptr_t>(rax));
-    void* r = NiStream_ResolveLinkID(src);
+    void* r = NiStream_ResolveLinkID(kStream);
     self->m_pkLookAt = r;
-    NiStream_LoadFixedString(src, &self->m_kLookAtName);
-    NiQuatTransform_LoadBinary(&self->m_kTransformValue, src);
+    NiStream_LoadFixedString(kStream, &self->m_kLookAtName);
+    NiQuatTransform_LoadBinary(&self->m_kTransformValue, kStream);
 
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x50;
     for (uint64_t count = 3; count != 0; --count) {
-        void* rax2 = NiStream_ResolveLinkID(src);
+        void* rax2 = NiStream_ResolveLinkID(kStream);
         void* rcx = *reinterpret_cast<void**>(p);
         if (rcx != rax2) {
             if (rax2 != nullptr) {

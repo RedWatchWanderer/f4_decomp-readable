@@ -87,15 +87,15 @@ void NiEulerRotKey_FillDerivedVals();
 void NiEulerRotKey_Insert();
 
 // Registers the handlers for one pair of types.
-void NiEulerRotKey::RegisterSupportedFunctions(int first, int second)
+void NiEulerRotKey::RegisterSupportedFunctions(int eContent, int eType)
 {
-    NiAnimationKey_ms_interps[first][second] = NiEulerRotKey_Interpolate;
-    NiAnimationKey_ms_curves[first][second] = 0;
-    NiAnimationKey_ms_equals[first][second] = NiEulerRotKey_Equal;
-    NiAnimationKey_ms_interpd1s[first][second] = 0;
-    NiAnimationKey_ms_fillderived[first][second] = NiEulerRotKey_FillDerivedVals;
-    NiAnimationKey_ms_interpd2s[first][second] = 0;
-    NiAnimationKey_ms_inserts[first][second] = NiEulerRotKey_Insert;
+    NiAnimationKey_ms_interps[eContent][eType] = NiEulerRotKey_Interpolate;
+    NiAnimationKey_ms_curves[eContent][eType] = 0;
+    NiAnimationKey_ms_equals[eContent][eType] = NiEulerRotKey_Equal;
+    NiAnimationKey_ms_interpd1s[eContent][eType] = 0;
+    NiAnimationKey_ms_fillderived[eContent][eType] = NiEulerRotKey_FillDerivedVals;
+    NiAnimationKey_ms_interpd2s[eContent][eType] = 0;
+    NiAnimationKey_ms_inserts[eContent][eType] = NiEulerRotKey_Insert;
 }
 
 

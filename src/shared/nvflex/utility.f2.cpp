@@ -186,7 +186,7 @@ public:
     typedef typename Traits::entry_type entry_type;
 
     template <class Arg>
-    bool GetAt(entry_type const* apTable, unsigned int auiHashValue, key_type const& aKey, Arg& arValue) const;
+    bool GetAt(entry_type const* apTable, unsigned int auiHashValue, key_type const& aKey, Arg& aValue) const;
 
     unsigned int uiSize;
     unsigned int uiFree;
@@ -197,7 +197,7 @@ public:
 template <class Traits>
 template <class Arg>
 bool BSTScatterTableKernel<Traits>::GetAt(entry_type const* apTable, unsigned int auiHashValue,
-                                          key_type const& aKey, Arg& arValue) const
+                                          key_type const& aKey, Arg& aValue) const
 {
     entry_type const* pFound = nullptr;
 
@@ -223,7 +223,7 @@ bool BSTScatterTableKernel<Traits>::GetAt(entry_type const* apTable, unsigned in
 
     bool const found = pFound != nullptr;
     if (found)
-        arValue = pFound->value;
+        aValue = pFound->value;
 
     return found;
 }
@@ -265,20 +265,20 @@ struct PointSet
     uint32_t nextFree;
     PointEntry* chainEnd;
 
-    bool BSTScatterTableKernel_GetAt_NiPoint3_NoOpPreviousValueFunctor(PointEntry* buckets, uint32_t hash, const Point3& point) const;
+    bool BSTScatterTableKernel_GetAt_NiPoint3_NoOpPreviousValueFunctor(PointEntry* apTable, uint32_t auiHashValue, const Point3& aKey) const;
 };
 
-bool PointSet::BSTScatterTableKernel_GetAt_NiPoint3_NoOpPreviousValueFunctor(PointEntry* buckets, uint32_t hash, const Point3& point) const
+bool PointSet::BSTScatterTableKernel_GetAt_NiPoint3_NoOpPreviousValueFunctor(PointEntry* apTable, uint32_t auiHashValue, const Point3& aKey) const
 {
     PointEntry* found = 0;
-    if (buckets)
+    if (apTable)
     {
-        PointEntry* entry = buckets + ((capacity - 1) & hash);
+        PointEntry* entry = apTable + ((capacity - 1) & auiHashValue);
         if (entry && entry->next)
         {
             for (;;)
             {
-                if (entry->point.Equals(point))
+                if (entry->point.Equals(aKey))
                 {
                     found = entry;
                     break;

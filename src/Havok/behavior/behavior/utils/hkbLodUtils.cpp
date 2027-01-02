@@ -344,16 +344,16 @@ void hkbLodUtils::initPoseFromPartialPoseLocal(
 
 // @f4 0x1418a6e70  Havok/behavior/behavior/utils/hkbLodUtils.cpp:308
 
-void hkbLodUtils_fillWeights(int count, float* dest)
+void hkbLodUtils_fillWeights(int numWeightsBones, float* weightsInOut)
 {
     float value = 1.0f;
-    int64_t offset = (int64_t)count * sizeof(float);
+    int64_t offset = (int64_t)numWeightsBones * sizeof(float);
     size_t n = (size_t)offset / sizeof(float);
     int m = (int)n - 1;
     if (m >= 0) {
         unsigned long bits;
         memcpy(&bits, &value, sizeof(bits));
-        __stosd((unsigned long*)dest, bits, (unsigned int)(m + 1));
+        __stosd((unsigned long*)weightsInOut, bits, (unsigned int)(m + 1));
     }
 }
 

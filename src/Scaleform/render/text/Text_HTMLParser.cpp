@@ -17,9 +17,9 @@ struct Holder
 
 void Scaleform_RefCountNTSImpl_Release(RefCounted* object);
 
-Holder* Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_HTMLImageTagDesc(Holder* destination, Holder* source)
+Holder* Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_HTMLImageTagDesc(Holder* destination, Holder* src)
 {
-    RefCounted* replacement = source->object;
+    RefCounted* replacement = src->object;
     if (replacement != NULL)
         ++replacement->refCount;
 
@@ -27,7 +27,7 @@ Holder* Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_HTMLImageT
     if (previous != NULL)
         Scaleform_RefCountNTSImpl_Release(previous);
 
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -914,17 +914,17 @@ void Scaleform_Render_Text_SGMLParser_wchar_t_AppendCharToBuf(Scaleform_Render_T
 // @f4 0x1423e3470  Scaleform/render/text/Text_StyledText.h:512
 void Scaleform_Render_Text_StyledText_AppendString_char_NewLinePolicy_TextFormat(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 
-void Scaleform_Render_Text_StyledText_AppendString_char_TextFormat(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+void Scaleform_Render_Text_StyledText_AppendString_char_TextFormat(unsigned __int64 auiArg0, unsigned __int64 putf8String, unsigned __int64 stringSize, unsigned __int64 pdefTextFmt, unsigned __int64 pdefParaFmt)
 {
-	Scaleform_Render_Text_StyledText_AppendString_char_NewLinePolicy_TextFormat(auiArg0, auiArg1, auiArg2, Scaleform::Render::Text::StyledText_NewLinePolicy::NLP_ReplaceCRLF, auiArg3, auiArg4);
+	Scaleform_Render_Text_StyledText_AppendString_char_NewLinePolicy_TextFormat(auiArg0, putf8String, stringSize, Scaleform::Render::Text::StyledText_NewLinePolicy::NLP_ReplaceCRLF, pdefTextFmt, pdefParaFmt);
 }
 
 // @f4 0x1423e34a0  Scaleform/render/text/Text_StyledText.h:522
 void Scaleform_Render_Text_StyledText_AppendString_wchar_t_NewLinePolicy(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 
-void Scaleform_Render_Text_StyledText_AppendString_wchar_t_TextFormat(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+void Scaleform_Render_Text_StyledText_AppendString_wchar_t_TextFormat(unsigned __int64 auiArg0, unsigned __int64 pstr, unsigned __int64 length, unsigned __int64 pdefTextFmt, unsigned __int64 pdefParaFmt)
 {
-	Scaleform_Render_Text_StyledText_AppendString_wchar_t_NewLinePolicy(auiArg0, auiArg1, auiArg2, Scaleform::Render::Text::StyledText_NewLinePolicy::NLP_ReplaceCRLF, auiArg3, auiArg4);
+	Scaleform_Render_Text_StyledText_AppendString_wchar_t_NewLinePolicy(auiArg0, pstr, length, Scaleform::Render::Text::StyledText_NewLinePolicy::NLP_ReplaceCRLF, pdefTextFmt, pdefParaFmt);
 }
 
 // @f4 0x1423e34d0  Scaleform/render/text/text_sgmlparser.h:391
@@ -1906,9 +1906,9 @@ template<> bool SGMLCharIter<wchar_t>::IsSpace(unsigned long c)
 
 // @f4 0x1423e4430  Scaleform/render/text/text_sgmlparser.h:108
 extern "C" int isxdigit(int);
-bool Scaleform_Render_Text_SGMLCharIter_wchar_t_IsXDigit(int ch)
+bool Scaleform_Render_Text_SGMLCharIter_wchar_t_IsXDigit(int c)
 {
-    return isxdigit(ch) != 0;
+    return isxdigit(c) != 0;
 }
 
 // @f4 0x1423e4450  Scaleform/render/text/Text_HTMLParser.cpp:96
@@ -2307,42 +2307,42 @@ bool Scaleform::Render::Text::StyledText::ParseHtml(const char* phtml, size_t ht
 void Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t(void* a, void* b, void* c, void* d, bool e, bool f);
 
 // Reasoned: forwards to Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t.
-void Scaleform_Render_Text_StyledText_ParseHtml_wchar_t(void* a, void* b, void* c, void* d, bool e, bool f)
+void Scaleform_Render_Text_StyledText_ParseHtml_wchar_t(void* a, void* phtml, void* htmlSize, void* pimgInfoArr, bool multiline, bool condenseWhite)
 {
-    Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t(a, b, c, d, e, f);
+    Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t(a, phtml, htmlSize, pimgInfoArr, multiline, condenseWhite);
 }
 
 // @f4 0x1423e4b10  Scaleform/render/text/text_sgmlparser.h:907
 extern "C" int isdigit(int c);
 
 // Parses an optionally signed decimal number from a wide string of the given length.
-bool Scaleform_Render_Text_SGMLParser_wchar_t_ParseInt(int32_t* out, const wchar_t* text, size_t length)
+bool Scaleform_Render_Text_SGMLParser_wchar_t_ParseInt(int32_t* pdestVal, const wchar_t* pstr, size_t len)
 {
-    if (!length) {
+    if (!len) {
         return false;
     }
     int32_t value = 0;
     int32_t sign = 1;
-    if (*text == L'-') {
+    if (*pstr == L'-') {
         sign = -1;
-        text++;
-        length--;
-    } else if (*text == L'+') {
-        text++;
-        length--;
+        pstr++;
+        len--;
+    } else if (*pstr == L'+') {
+        pstr++;
+        len--;
     }
     size_t i = 0;
-    if (length) {
+    if (len) {
         do {
-            if (!isdigit(*text)) {
+            if (!isdigit(*pstr)) {
                 return false;
             }
-            value = value * 10 + (*text - L'0');
+            value = value * 10 + (*pstr - L'0');
             i++;
-            text++;
-        } while (i < length);
+            pstr++;
+        } while (i < len);
     }
-    *out = sign * value;
+    *pdestVal = sign * value;
     return true;
 }
 
@@ -3098,14 +3098,14 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo(uint64_t self, u
 extern const uint16_t Scaleform_UnicodeAlnumBits[];
 
 // True when the UTF-16 character is in the class.
-int Scaleform_SFiswalnum(wchar_t ch)
+int Scaleform_SFiswalnum(wchar_t charCode)
 {
-    unsigned page = Scaleform_UnicodeAlnumBits[ch >> 8];
+    unsigned page = Scaleform_UnicodeAlnumBits[charCode >> 8];
     if (page == 0)
         return 0;
     if (page == 1)
         return page;
-    return (Scaleform_UnicodeAlnumBits[page + ((ch >> 4) & 0xf)] & (1 << (ch & 0xf))) != 0;
+    return (Scaleform_UnicodeAlnumBits[page + ((charCode >> 4) & 0xf)] & (1 << (charCode & 0xf))) != 0;
 }
 
 // @f4 0x1423e5350  Scaleform/render/text/text_sgmlparser.h:373

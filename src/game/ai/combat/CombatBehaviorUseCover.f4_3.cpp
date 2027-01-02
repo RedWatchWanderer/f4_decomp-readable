@@ -2013,7 +2013,7 @@ public:
 class CombatCoverUtilities
 {
 public:
-	static void GetConnectedCoverHeight(const CombatCoverEdge& arEdge, float afHeight, const CombatCoverEdge& arConnectedEdge, float afConnectedHeight, unsigned int auiDirection, unsigned char& arucMaxHeight, unsigned char& arucMinHeight);
+	static void GetConnectedCoverHeight(const CombatCoverEdge& arStartCoverEdge, float afStartOffset, const CombatCoverEdge& arEndCoverEdge, float afEndOffset, unsigned int auiDirection, unsigned char& arucMinHeight, unsigned char& arucMaxHeight);
 };
 
 class BSNavmeshCoverEdge
@@ -4696,16 +4696,16 @@ public:
 template <class Behavior>
 class CombatBehaviorTreeNodeObject {
 public:
-    void Enter(CombatBehaviorThread* thread);
+    void Enter(CombatBehaviorThread* apThread);
 };
 
 // Enters the node: makes its behavior object on top of the thread's stack and starts it.  src: modding community
 // (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObject<CombatBehaviorWaitBehindCover>::Enter(CombatBehaviorThread* thread)
+void CombatBehaviorTreeNodeObject<CombatBehaviorWaitBehindCover>::Enter(CombatBehaviorThread* apThread)
 {
-    new (thread->Stack.Allocate(sizeof(CombatBehaviorWaitBehindCover))) CombatBehaviorWaitBehindCover;
-    thread->GetObject<CombatBehaviorWaitBehindCover>()->Enter();
+    new (apThread->Stack.Allocate(sizeof(CombatBehaviorWaitBehindCover))) CombatBehaviorWaitBehindCover;
+    apThread->GetObject<CombatBehaviorWaitBehindCover>()->Enter();
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorWaitBehindCover_Enter
 
@@ -5199,16 +5199,16 @@ public:
 template <class Behavior>
 class CombatBehaviorTreeNodeObjectBase {
 public:
-    void LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer);
+    void LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 // Loads the node: makes its behavior object on top of the thread's stack and lets it read its saved state.
 // src: modding community (Buffout 4 PDB)
 template <>
-void CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitBehindCover>::LoadGame(CombatBehaviorThread* thread, BGSLoadFormBuffer* buffer)
+void CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitBehindCover>::LoadGame(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    new (thread->Stack.Allocate(sizeof(CombatBehaviorWaitBehindCover))) CombatBehaviorWaitBehindCover;
-    thread->GetObject<CombatBehaviorWaitBehindCover>()->LoadGame(buffer);
+    new (apThread->Stack.Allocate(sizeof(CombatBehaviorWaitBehindCover))) CombatBehaviorWaitBehindCover;
+    apThread->GetObject<CombatBehaviorWaitBehindCover>()->LoadGame(apLoadGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_LoadGame
 

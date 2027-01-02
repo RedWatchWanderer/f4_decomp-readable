@@ -260,8 +260,8 @@ public:
     char pad10[0xb4 - 0x10];
     NiColorA kSilhouetteColor;     // B4
     char padc4[0x558 - 0xc4];
-    void* pShadowSceneNode;        // 558
-    unsigned int uiRenderMode;     // 560
+    void* pActiveShadowSceneNode;        // 558
+    unsigned int eRenderMode;     // 560
     char pad564[0x570 - 0x564];
     NiPoint3 kEyePosition;         // 570
 };
@@ -416,14 +416,14 @@ void BSCubeMapCamera::ClickCubeMap(etFaceEnableFlags aeFaceEnableFlags, bool abS
             continue;
 
         spAccumulator->StartAccumulating(this);
-        spAccumulator->pShadowSceneNode = BSShaderManager_St;
+        spAccumulator->pActiveShadowSceneNode = BSShaderManager_St;
         if (abSilhouette) {
-            spAccumulator->uiRenderMode = 0x17;
+            spAccumulator->eRenderMode = 0x17;
             spAccumulator->kSilhouetteColor = kSilhouetteColor;
         } else if (abLODOnly) {
-            spAccumulator->uiRenderMode = 0x15;
+            spAccumulator->eRenderMode = 0x15;
         } else {
-            spAccumulator->uiRenderMode = 0;
+            spAccumulator->eRenderMode = 0;
         }
         spAccumulator->kEyePosition = m_kWorld_m_Translate;
 

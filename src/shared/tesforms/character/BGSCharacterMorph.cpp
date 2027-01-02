@@ -131,16 +131,16 @@ struct BSStreamer_ScrapStreamer {
   }
 };
 
-void BGSCharacterMorph_Transform_SaveTo(const BGSCharacterMorph_Transform &morph, BSStreamer_ScrapStreamer &writer) {
-  writer.write(morph.position.x);
-  writer.write(morph.position.y);
-  writer.write(morph.position.z);
-  writer.write(morph.rotation.x);
-  writer.write(morph.rotation.y);
-  writer.write(morph.rotation.z);
-  writer.write(morph.scale);
-  writer.write(morph.extra[0]);
-  writer.write(morph.extra[1]);
+void BGSCharacterMorph_Transform_SaveTo(const BGSCharacterMorph_Transform &morph, BSStreamer_ScrapStreamer &arStream) {
+  arStream.write(morph.position.x);
+  arStream.write(morph.position.y);
+  arStream.write(morph.position.z);
+  arStream.write(morph.rotation.x);
+  arStream.write(morph.rotation.y);
+  arStream.write(morph.rotation.z);
+  arStream.write(morph.scale);
+  arStream.write(morph.extra[0]);
+  arStream.write(morph.extra[1]);
 }
 
 // @f4 0x1402a3300  shared/tesforms/character/BGSCharacterMorph.cpp:120
@@ -417,7 +417,7 @@ void* BGSCharacterMorph_QBodyMorphRegionName(int32_t aeRegion)
 }
 
 // @f4 0x1402a36d0  shared/tesforms/character/BGSCharacterMorph.cpp:124
-void* BGSCharacterMorph_lambda_6527b89e_ctor(void** self, void* value) { *self = value; return self; }
+void* BGSCharacterMorph_lambda_6527b89e_ctor(void** self, void* _AIntensity) { *self = _AIntensity; return self; }
 
 // @f4 0x1402a36e0  shared/tesforms/character/BGSCharacterMorph.cpp:122
 // Holds a pointer to a scale factor.
@@ -436,7 +436,7 @@ float ScaledRate::BGSCharacterMorph_lambda_6527b89e_operator_call(float afMin, f
 }
 
 // @f4 0x1402a3720  shared/tesforms/character/BGSCharacterMorph.cpp:196
-void* BGSCharacterMorph_lambda_8bf1454f_ctor(void** self, void* value) { *self = value; return self; }
+void* BGSCharacterMorph_lambda_8bf1454f_ctor(void** self, void* _Uiaxes) { *self = _Uiaxes; return self; }
 
 // @f4 0x1402a3840  bssystem/BSBasicStreamer.h:141
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_float {

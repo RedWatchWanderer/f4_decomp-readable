@@ -63,7 +63,7 @@ extern "C" TargetStruct* Scaleform_ArrayLH_ctor_Fence(TargetStruct* self)
 }
 
 // @f4 0x142326630  Scaleform/kernel/SF_RefCount.h:387
-void* Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync(layout::Ptr_Fence* self, void* value) { self->pObject = reinterpret_cast<layout::Render_Fence*>(value); return self; }
+void* Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync(layout::Ptr_Fence* self, void* robj) { self->pObject = reinterpret_cast<layout::Render_Fence*>(robj); return self; }
 
 // @f4 0x142326640  Scaleform/kernel/SF_RefCount.h:402
 struct Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Object
@@ -75,15 +75,15 @@ struct Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Object
 // Reasoned: a counted pointer (16-bit count); the copy constructor.
 struct Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr
 {
-    Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr* Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2(const Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr& other);
+    Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr* Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2(const Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr& src);
     Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Object* pObject;
 };
 
-Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr* Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr::Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2(const Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr& other)
+Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr* Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr::Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2(const Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr& src)
 {
-    if (other.pObject)
-        ++other.pObject->RefCount;
-    pObject = other.pObject;
+    if (src.pObject)
+        ++src.pObject->RefCount;
+    pObject = src.pObject;
     return this;
 }
 
@@ -182,10 +182,10 @@ extern "C" FenceImpl* Scaleform_Render_FenceImpl_ctor_Render_Sync(FenceImpl* sel
 }   // namespace ns_Scaleform_Render_FenceImpl_ctor_Render_Sync
 
 // @f4 0x1423266f0  Scaleform/kernel/sf_array.h:647
-TwoPointers* Scaleform_ArrayBase_Iterator_ctor(TwoPointers* ptr, void* first, void* second)
+TwoPointers* Scaleform_ArrayBase_Iterator_ctor(TwoPointers* ptr, void* parr, void* idx)
 {
-    ptr->first = first;
-    ptr->second = second;
+    ptr->first = parr;
+    ptr->second = idx;
     return ptr;
 }
 
@@ -522,7 +522,7 @@ namespace Scaleform {
 namespace Render {
 struct FenceImpl
 {
-    bool Scaleform_Render_FenceImpl_operator_gt(const FenceImpl* other) const;
+    bool Scaleform_Render_FenceImpl_operator_gt(const FenceImpl* fence) const;
 
     uint8_t  unk00[0x18];
     uint64_t FenceID; // 0x18
@@ -530,9 +530,9 @@ struct FenceImpl
 }
 }
 
-bool Scaleform::Render::FenceImpl::Scaleform_Render_FenceImpl_operator_gt(const Scaleform::Render::FenceImpl* other) const
+bool Scaleform::Render::FenceImpl::Scaleform_Render_FenceImpl_operator_gt(const Scaleform::Render::FenceImpl* fence) const
 {
-    return FenceID > other->FenceID;
+    return FenceID > fence->FenceID;
 }
 
 // @f4 0x142326a30
@@ -1047,18 +1047,18 @@ public:
 // Reasoned: forwards a value (with the extra at 0x10) to the target at 0x00 while active (0x08).
 struct Scaleform_Render_FenceImpl_IsPending_Owner
 {
-    bool Scaleform_Render_FenceImpl_IsPending(void* value);
+    bool Scaleform_Render_FenceImpl_IsPending(void* waitType);
 
     Scaleform_Render_FenceImpl_IsPending_Target* RSContext; // 0x00
     void*                 Parent; // 0x08
     void*                 APIHandle;  // 0x10
 };
 
-bool Scaleform_Render_FenceImpl_IsPending_Owner::Scaleform_Render_FenceImpl_IsPending(void* value)
+bool Scaleform_Render_FenceImpl_IsPending_Owner::Scaleform_Render_FenceImpl_IsPending(void* waitType)
 {
     if (!Parent)
         return false;
-    return RSContext->Handle(value, APIHandle, Parent);
+    return RSContext->Handle(waitType, APIHandle, Parent);
 }
 
 // @f4 0x142327110  Scaleform/kernel/sf_array.h:66
@@ -1433,17 +1433,17 @@ public:
 // Reasoned: forwards a value (with the extra at 0x10) to the target at 0x00 while active (0x08).
 struct Scaleform_Render_FenceImpl_WaitFence_Owner
 {
-    void Scaleform_Render_FenceImpl_WaitFence(void* value);
+    void Scaleform_Render_FenceImpl_WaitFence(void* waitType);
 
     Scaleform_Render_FenceImpl_WaitFence_Target* RSContext; // 0x00
     void*                 Parent; // 0x08
     void*                 APIHandle;  // 0x10
 };
 
-void Scaleform_Render_FenceImpl_WaitFence_Owner::Scaleform_Render_FenceImpl_WaitFence(void* value)
+void Scaleform_Render_FenceImpl_WaitFence_Owner::Scaleform_Render_FenceImpl_WaitFence(void* waitType)
 {
     if (Parent)
-        RSContext->Handle(value, APIHandle, Parent);
+        RSContext->Handle(waitType, APIHandle, Parent);
 }
 
 // @f4 0x142327500  Scaleform/kernel/sf_listalloc.h:156

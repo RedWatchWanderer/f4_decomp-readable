@@ -327,12 +327,12 @@ Scaleform_HashsetCachedNodeEntry* Scaleform_HashsetCachedNodeEntry_ctor_GFx_Movi
 // @f4 0x1422e2630  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_IMEManager(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ASIMEManager_ctor_GFx_IMEManager(ObjectSlot* destination, ObjectSlot* src)
 {
-    void* object = source->object;
+    void* object = src->object;
     if (object)
         Scaleform_RefCountImpl_AddRef(object);
-    destination->object = source->object;
+    destination->object = src->object;
     return destination;
 }
 
@@ -1996,7 +1996,7 @@ const char* Scaleform_GFx_IMEManagerBase_GetConversionMode()
 }
 
 // @f4 0x1422e3390  Scaleform/gfx/ime/GFx_IMEManager.h:280
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_IMEManagerBase_GetEnabled()
 {
     return false;
@@ -2083,13 +2083,13 @@ void* Scaleform_GFx_IMEManagerBase_GetWindowsVersion(void* apArg1, void* apArg2)
 
 // @f4 0x1422e35f0  Scaleform/gfx/ime/GFx_IMEManager.cpp:284
 namespace ns_Scaleform_GFx_IMEManagerBase_HandleIMEEvent {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// IMEManagerBase virtual slot 2: returns zero.
+class IMEManagerBase {
 public:
     virtual int Scaleform_GFx_IMEManagerBase_HandleIMEEvent();
 };
 
-int BGSActionData::Scaleform_GFx_IMEManagerBase_HandleIMEEvent() {
+int IMEManagerBase::Scaleform_GFx_IMEManagerBase_HandleIMEEvent() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_HandleIMEEvent
@@ -3091,7 +3091,7 @@ void IMEManagerBase::SetCompositionPosition()
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_SetCompositionPosition
 
 // @f4 0x1422e3bf0  Scaleform/gfx/ime/GFx_IMEManager.h:382
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_IMEManagerBase_SetCompositionString()
 {
     return false;
@@ -3126,7 +3126,7 @@ void IMEManagerBase::SetCompositionText(wchar_t const* pstr, unsigned __int64 le
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_SetCompositionText
 
 // @f4 0x1422e3c10  Scaleform/gfx/ime/GFx_IMEManager.h:271
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_IMEManagerBase_SetConversionMode()
 {
     return false;
@@ -3151,7 +3151,7 @@ void IMEManagerBase::SetCursorInComposition()
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_SetCursorInComposition
 
 // @f4 0x1422e3c30  Scaleform/gfx/ime/GFx_IMEManager.h:277
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_IMEManagerBase_SetEnabled()
 {
     return false;

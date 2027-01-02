@@ -213,9 +213,9 @@ int hkDataClassDict_getVersion::get() const
 void hkMapBase_getWithDefault_uint64(void* a, void* b, int64_t value);
 
 // Forwards with the value widened.
-void hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_getWithDefault(void* a, void* b, int32_t value)
+void hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_getWithDefault(void* a, void* key, int32_t def)
 {
-    hkMapBase_getWithDefault_uint64(a, b, value);
+    hkMapBase_getWithDefault_uint64(a, key, def);
 }
 
 // @f4 0x1417d4d70  Havok/common/base/container/pointermap/hkpointermap.h:185
@@ -2123,7 +2123,7 @@ struct ObjectTracker
 {
 	char pad00[0x90];
 	Member90_Object k90;
-    void replaceClassNameInInternHandle(unsigned __int64 auiArg1, unsigned __int64 auiArg2);
+    void replaceClassNameInInternHandle(unsigned __int64 oldName, unsigned __int64 newName);
 };
 
 struct Local10
@@ -2141,13 +2141,13 @@ Result0* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, unsigned
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_uint64(void*, void*, unsigned __int64);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*, unsigned __int64, Result0*);
 
-void ObjectTracker::replaceClassNameInInternHandle(unsigned __int64 auiArg1, unsigned __int64 newName)
+void ObjectTracker::replaceClassNameInInternHandle(unsigned __int64 oldName, unsigned __int64 newName)
 {
 	Local10 kLocal10;
-	if (auiArg1 != newName)
+	if (oldName != newName)
 	{
-	Result0* hkContainerHeapAllocator = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&k90, auiArg1, 0);
-	hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_uint64(&k90, &kLocal10, auiArg1);
+	Result0* hkContainerHeapAllocator = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&k90, oldName, 0);
+	hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_uint64(&k90, &kLocal10, oldName);
 	hkContainerHeapAllocator->u10 = newName;
 	hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&k90, newName, hkContainerHeapAllocator);
 	}
@@ -2454,10 +2454,10 @@ struct HandlerList {
     uint32_t m_memberData_m_size;
 };
 
-void StructArrayImplementation_reserve(HandlerList* list, uint32_t arg)
+void StructArrayImplementation_reserve(HandlerList* list, uint32_t n)
 {
     for (int32_t i = 0; i < (int32_t)list->m_memberData_m_size; ++i) {
-        list->m_memberData_m_data[i].m_values->unk18(arg);
+        list->m_memberData_m_data[i].m_values->unk18(n);
     }
 }
 
@@ -3713,14 +3713,14 @@ public:
     virtual void Slot13();
     virtual void WriteItem(int index, uint64_t value);
 
-    void VariableIntArrayImplementation_setAll_int64(const uint64_t* values, int count);
+    void VariableIntArrayImplementation_setAll_int64(const uint64_t* values, int size);
 };
 
 // Reserves room for the values, then writes each one in order.
-void VariableIntArrayImplementation_setAll_int64_Writer::VariableIntArrayImplementation_setAll_int64(const uint64_t* values, int count)
+void VariableIntArrayImplementation_setAll_int64_Writer::VariableIntArrayImplementation_setAll_int64(const uint64_t* values, int size)
 {
-    Reserve(count);
-    for (int index = 0; index < count; index++) {
+    Reserve(size);
+    for (int index = 0; index < size; index++) {
         WriteItem(index, *values);
         values++;
     }
@@ -4657,7 +4657,7 @@ struct VariableIntArrayImplementation {
 
 void VariableIntArrayImplementation_reallocateArray(VariableIntArrayImplementation* table);
 
-void VariableIntArrayImplementation_setInt64(VariableIntArrayImplementation* table, int index, void* value)
+void VariableIntArrayImplementation_setInt64(VariableIntArrayImplementation* table, int index, void* val)
 {
     VariableIntArrayImplementation& ref = *table;
     if (ref.m_arrayType != 1)
@@ -4665,7 +4665,7 @@ void VariableIntArrayImplementation_setInt64(VariableIntArrayImplementation* tab
     ref.m_assigned = 1;
     void*** slot = &ref.entries;
     size_t offset = static_cast<size_t>(static_cast<int64_t>(index));
-    (*slot)[offset] = value;
+    (*slot)[offset] = val;
 }
 
 // @f4 0x1417d7740  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1739
@@ -4899,14 +4899,14 @@ struct PointerArrayImplementation {
 };
 
 // Stores a counted object at the index, taking a reference to it and dropping the old one.
-void PointerArrayImplementation_setObject(PointerArrayImplementation* array, int32_t index, hkDataObjectImpl* object)
+void PointerArrayImplementation_setObject(PointerArrayImplementation* array, int32_t index, hkDataObjectImpl* val)
 {
-    if (object)
-        ++object->m_count;
+    if (val)
+        ++val->m_count;
     hkDataObjectImpl* old = array->m_data_m_data[index];
     if (old && --old->m_count == 0)
         delete old;
-    array->m_data_m_data[index] = object;
+    array->m_data_m_data[index] = val;
 }
 
 // @f4 0x1417d78a0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:2621

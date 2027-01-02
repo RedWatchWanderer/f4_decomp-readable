@@ -2574,7 +2574,7 @@ namespace Scaleform
                 Instances::fl::Namespace* GetDefXMLNamespace() const { return DefXMLNamespace; }
 
                 Pickable<Instances::fl::Namespace> MakeNamespace(Abc::NamespaceKind kind, const ASString& uri, const Value& prefix) const;
-                void ThrowUninitializedError(const Error& err);
+                void ThrowTypeError(const Error& err);
             };
 
             class Traits : public GASRefCountBase
@@ -2837,7 +2837,7 @@ void XMLParser::StartElementExpatCallback(void* userData, const char* name, cons
 
         if (len > 0 && attr[0] == pThis->NsSep)
         {
-            vm.ThrowUninitializedError(VM::Error(VM::eXMLBadQName, vm));
+            vm.ThrowTypeError(VM::Error(VM::eXMLBadQName, vm));
             XML_StopParser(pThis->Parser, 0);
             return;
         }
@@ -2871,7 +2871,7 @@ void XMLParser::StartElementExpatCallback(void* userData, const char* name, cons
     const char* dot = strchr(name, pThis->NsSep);
     if (dot == name)
     {
-        vm.ThrowUninitializedError(VM::Error(VM::eXMLBadQName, vm));
+        vm.ThrowTypeError(VM::Error(VM::eXMLBadQName, vm));
         XML_StopParser(pThis->Parser, 0);
         return;
     }
@@ -2934,7 +2934,7 @@ void XMLParser::StartElementExpatCallback(void* userData, const char* name, cons
                 }
                 else
                 {
-                    vm.ThrowUninitializedError(VM::Error(VM::eXMLPrefixNotBound, vm));
+                    vm.ThrowTypeError(VM::Error(VM::eXMLPrefixNotBound, vm));
                     XML_StopParser(pThis->Parser, 0);
                     return;
                 }

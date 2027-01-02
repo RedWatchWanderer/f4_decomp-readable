@@ -7,10 +7,10 @@
 
 void BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSOffsetAnimationGenerator(void* apThis)
+void finishLoadedObjectBSOffsetAnimationGenerator(void* p)
 {
-	if (apThis)
-		BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSOffsetAnimationGenerator_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df1bd0  Havok/behavior/custom/classes/reflections/BSOffsetAnimationGeneratorReflection.cpp:165

@@ -131,16 +131,16 @@ struct Arg1
 
 void PathingRequestFly_CopyTo();
 
-void PathingRequestFlyLand_CopyTo(Object* apThis, Arg1* apArg1)
+void PathingRequestFlyLand_CopyTo(Object* apThis, Arg1* apDest)
 {
-	apArg1->u164 = apThis->GroundLocation_x;
-	apArg1->u168 = apThis->GroundLocation_y;
-	apArg1->u16c = apThis->GroundLocation_z;
-	apArg1->u170 = apThis->eLandingType;
-	apArg1->u174 = apThis->SearchRadius;
-	apArg1->u178 = apThis->SphereRadius;
-	apArg1->MaxSearchAttempts = apThis->MaxSearchAttempts;
-	apArg1->u17e = apThis->bSearchOverrideGoalAngle;
+	apDest->u164 = apThis->GroundLocation_x;
+	apDest->u168 = apThis->GroundLocation_y;
+	apDest->u16c = apThis->GroundLocation_z;
+	apDest->u170 = apThis->eLandingType;
+	apDest->u174 = apThis->SearchRadius;
+	apDest->u178 = apThis->SphereRadius;
+	apDest->MaxSearchAttempts = apThis->MaxSearchAttempts;
+	apDest->u17e = apThis->bSearchOverrideGoalAngle;
 	PathingRequestFly_CopyTo();
 }
 
@@ -194,7 +194,7 @@ public:
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, TESObjectREFR** result);
 
 struct PackageData {
-    void PathingRequestFlyLand_Write(BSPathingStreamWrite* stream);
+    void PathingRequestFlyLand_Write(BSPathingStreamWrite* arStream);
     void PathingRequestFly_Write(BSPathingStreamWrite* stream);
 
     uint8_t unk00[0x160];
@@ -210,16 +210,16 @@ struct PackageData {
 };
 
 // Saves the package data including the target's form ID.
-void PackageData::PathingRequestFlyLand_Write(BSPathingStreamWrite* stream) {
-    PathingRequestFly_Write(stream);
-    stream->WriteFloat(x);
-    stream->WriteFloat(y);
-    stream->WriteFloat(z);
-    stream->WriteUInt32(eLandingType);
-    stream->WriteFloat(SearchRadius);
-    stream->WriteFloat(SphereRadius);
-    stream->WriteUInt16(flags);
-    stream->WriteUInt8(bSearchOverrideGoalAngle);
+void PackageData::PathingRequestFlyLand_Write(BSPathingStreamWrite* arStream) {
+    PathingRequestFly_Write(arStream);
+    arStream->WriteFloat(x);
+    arStream->WriteFloat(y);
+    arStream->WriteFloat(z);
+    arStream->WriteUInt32(eLandingType);
+    arStream->WriteFloat(SearchRadius);
+    arStream->WriteFloat(SphereRadius);
+    arStream->WriteUInt16(flags);
+    arStream->WriteUInt8(bSearchOverrideGoalAngle);
     TESObjectREFR* target = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&targetHandle, &target);
     TESObjectREFR* held = target;
@@ -227,7 +227,7 @@ void PackageData::PathingRequestFlyLand_Write(BSPathingStreamWrite* stream) {
     if (held) {
         formID = held->iFormID;
     }
-    stream->DoWriteNumericID(formID);
+    arStream->DoWriteNumericID(formID);
     if (held) {
         held->DecRefCount();
     }
@@ -553,12 +553,12 @@ void init_autoRegisterPathingRequestFlyLand()
 }   // namespace ns_init_autoRegisterPathingRequestFlyLand
 
 // @f4 0x142bbe4e0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

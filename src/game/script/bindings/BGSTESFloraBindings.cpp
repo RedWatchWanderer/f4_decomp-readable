@@ -13,9 +13,9 @@ struct Holder {
 };
 
 // Reports entry 41 as "Flora".  src: STRING "Flora"
-void GameScript_BindTESFloraTypeToScript(Holder* holder)
+void GameScript_BindTESFloraTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(41, "Flora");
+    apVM->pPtr->RegisterObjectType(41, "Flora");
 }
 
 // @f4 0x142ada720  bsscript/bsscriptconstants.h:46

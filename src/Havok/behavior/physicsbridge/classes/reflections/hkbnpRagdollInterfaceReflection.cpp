@@ -5,13 +5,13 @@
 namespace ns_hkbnpRagdollInterface_staticClass {
 extern char hkbnpRagdollInterfaceClass;
 
-class BGSProcedureRangeExecState
+class hkbnpRagdollInterface
 {
 public:
     const void* hkbnpRagdollInterface_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hkbnpRagdollInterface_staticClass() const
+const void* hkbnpRagdollInterface::hkbnpRagdollInterface_staticClass() const
 {
     return &hkbnpRagdollInterfaceClass;
 }

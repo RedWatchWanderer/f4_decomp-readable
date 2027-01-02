@@ -45,13 +45,13 @@ void    ConvertVertexData_XY16i_XY32f(const VertexElement* psourceElement, const
 // stride and offset, vertex count). Copies a two-component 16-bit attribute into a three-component one, third
 // component zero.
 
-void Scaleform_Render_ConvertVertexData_XY16i_XYZ16i(const void* srcFormat, const void* dstFormat, const uint8_t* src, unsigned srcStride,
-                               unsigned srcOffset, uint8_t* dst, unsigned dstStride, unsigned dstOffset, unsigned count, const void*)
+void Scaleform_Render_ConvertVertexData_XY16i_XYZ16i(const void* psourceElement, const void* pdestElement, const uint8_t* psource, unsigned sourceSize,
+                               unsigned sourceOffset, uint8_t* pdest, unsigned destSize, unsigned destOffset, unsigned count, const void*)
 {
-    const uint8_t* end = src + srcStride * count;
-    for (; src < end; dst += dstStride, src += srcStride) {
-        const uint16_t* s = (const uint16_t*)(src + srcOffset);
-        uint16_t* d = (uint16_t*)(dst + dstOffset);
+    const uint8_t* end = psource + sourceSize * count;
+    for (; psource < end; pdest += destSize, psource += sourceSize) {
+        const uint16_t* s = (const uint16_t*)(psource + sourceOffset);
+        uint16_t* d = (uint16_t*)(pdest + destOffset);
         d[0] = s[0];
         d[1] = s[1];
         d[2] = 0;
@@ -79,13 +79,13 @@ void Scaleform_Render_ConvertVertexData_ARGB_RGBA(const VertexElement* psourceEl
 
 // @f4 0x14233e740  Scaleform/render/Render_Vertex.cpp:100
 // Writes one byte at offset within each of count records of the given stride.
-void Scaleform_Render_InitVertexData_U8(void* a, void* b, void* c, void* d, void* e, uint8_t* base, uint32_t stride, uint32_t offset, uint32_t count, const uint8_t* value)
+void Scaleform_Render_InitVertexData_U8(void* psourceElement, void* pdestElement, void* c, void* d, void* e, uint8_t* pdest, uint32_t destSize, uint32_t destOffset, uint32_t count, const uint8_t* parg)
 {
-    uint8_t* end = base + stride * count;
-    uint8_t v = *value;
-    for (uint8_t* p = base; p < end; p += stride)
+    uint8_t* end = pdest + destSize * count;
+    uint8_t v = *parg;
+    for (uint8_t* p = pdest; p < end; p += destSize)
     {
-        p[offset] = v;
+        p[destOffset] = v;
     }
 }
 
@@ -135,26 +135,26 @@ void Scaleform_Render_ConvertIndices(unsigned short* pdest, unsigned short* psou
 }
 
 // @f4 0x14233e7e0  Scaleform/render/Render_Vertex.cpp:398
-void Scaleform_Render_ConvertIndices_NonOpt(uint16_t* dst, const uint16_t* src, uint32_t count, uint16_t add)
+void Scaleform_Render_ConvertIndices_NonOpt(uint16_t* pdest, const uint16_t* psource, uint32_t count, uint16_t delta)
 {
     switch (count & 3)
     {
     case 3:
-        *dst++ = *src++ + add;
+        *pdest++ = *psource++ + delta;
     case 2:
-        *dst++ = *src++ + add;
+        *pdest++ = *psource++ + delta;
     case 1:
-        *dst++ = *src++ + add;
+        *pdest++ = *psource++ + delta;
     }
-    const uint16_t* end = src + (count & ~3u);
-    while (src < end)
+    const uint16_t* end = psource + (count & ~3u);
+    while (psource < end)
     {
-        dst[0] = src[0] + add;
-        dst[1] = src[1] + add;
-        dst[2] = src[2] + add;
-        dst[3] = src[3] + add;
-        dst += 4;
-        src += 4;
+        pdest[0] = psource[0] + delta;
+        pdest[1] = psource[1] + delta;
+        pdest[2] = psource[2] + delta;
+        pdest[3] = psource[3] + delta;
+        pdest += 4;
+        psource += 4;
     }
 }
 
@@ -163,35 +163,35 @@ void Scaleform_Render_ConvertIndices_NonOpt(uint16_t* dst, const uint16_t* src, 
 // src: reasoned name (vectorised element-wise add).
 void Scaleform_Render_ConvertIndices_NonOpt(unsigned short* dst, const unsigned short* src, uint32_t count, unsigned short addend);
 
-void Scaleform_Render_ConvertIndices_SIMD(unsigned short* dst, const unsigned short* src, uint32_t count, unsigned short addend)
+void Scaleform_Render_ConvertIndices_SIMD(unsigned short* pdest, const unsigned short* psource, uint32_t count, unsigned short delta)
 {
-    if ((((uintptr_t)dst ^ (uintptr_t)src) & 15) != 0)
+    if ((((uintptr_t)pdest ^ (uintptr_t)psource) & 15) != 0)
     {
-        Scaleform_Render_ConvertIndices_NonOpt(dst, src, count, addend);
+        Scaleform_Render_ConvertIndices_NonOpt(pdest, psource, count, delta);
         return;
     }
 
-    const unsigned short* send = src + count;
-    unsigned short* astart = (unsigned short*)(((uintptr_t)dst + 15) & ~(uintptr_t)15);
-    unsigned short* aend = (unsigned short*)(((uintptr_t)(dst + count)) & ~(uintptr_t)15);
+    const unsigned short* send = psource + count;
+    unsigned short* astart = (unsigned short*)(((uintptr_t)pdest + 15) & ~(uintptr_t)15);
+    unsigned short* aend = (unsigned short*)(((uintptr_t)(pdest + count)) & ~(uintptr_t)15);
 
     if (astart < aend)
     {
-        while (dst < astart)
-            *dst++ = (unsigned short)(*src++ + addend);
+        while (pdest < astart)
+            *pdest++ = (unsigned short)(*psource++ + delta);
 
-        __m128i va = _mm_set1_epi16((short)addend);
+        __m128i va = _mm_set1_epi16((short)delta);
         do
         {
-            __m128i v = _mm_loadu_si128((const __m128i*)src);
-            _mm_stream_si128((__m128i*)dst, _mm_add_epi16(v, va));
-            dst += 8;
-            src += 8;
-        } while (dst < aend);
+            __m128i v = _mm_loadu_si128((const __m128i*)psource);
+            _mm_stream_si128((__m128i*)pdest, _mm_add_epi16(v, va));
+            pdest += 8;
+            psource += 8;
+        } while (pdest < aend);
     }
 
-    while (src < send)
-        *dst++ = (unsigned short)(*src++ + addend);
+    while (psource < send)
+        *pdest++ = (unsigned short)(*psource++ + delta);
 }
 
 // @f4 0x14233e950  Scaleform/render/Render_Vertex.cpp:214
@@ -341,10 +341,10 @@ namespace Scaleform
 // Scaleform_Render_ConvertVertices_Buffered_uchar: 125 bytes.
 extern "C" void Scaleform_Render_ConvertVertices(void* a, uint64_t b, void* c, void* d, uint32_t e, void* f);
 
-uint32_t Scaleform_Render_ConvertVertices_Buffered_uchar(uint32_t* sourceFormat, uint64_t* psource, uint32_t* destFormat, void* pdest, uint64_t stack1, uint32_t* count, void* pargumentData)
+uint32_t Scaleform_Render_ConvertVertices_Buffered_uchar(uint32_t* sourceFormat, uint64_t* psource, uint32_t* destFormat, void* pdest, uint64_t destBufferSize, uint32_t* count, void* pargumentData)
 {
     uint32_t ebp = *destFormat;
-    uint32_t quotient = (uint32_t)(stack1 / ebp);
+    uint32_t quotient = (uint32_t)(destBufferSize / ebp);
     uint32_t esi = quotient;
     if (esi > *count)
         esi = *count;
@@ -358,49 +358,49 @@ uint32_t Scaleform_Render_ConvertVertices_Buffered_uchar(uint32_t* sourceFormat,
 }
 
 // @f4 0x14233edd0  Scaleform/render/Render_Vertex.cpp:169
-void Scaleform_Render_CopyVertexElements(uint8_t* src, uint64_t srcStride, uint8_t* dest, uint64_t destStride, uint64_t count, uint64_t copySize)
+void Scaleform_Render_CopyVertexElements(uint8_t* source, uint64_t sourceFormatSize, uint8_t* dest, uint64_t destFormatSize, uint64_t elementSize, uint64_t count)
 {
-    uint8_t* srcCur = src;
+    uint8_t* srcCur = source;
     uint8_t* destCur = dest;
-    uint8_t* srcEnd = src + srcStride * copySize;
+    uint8_t* srcEnd = source + sourceFormatSize * count;
 
-    switch (count) {
+    switch (elementSize) {
     case 1:
-        if (src < srcEnd) {
+        if (source < srcEnd) {
             do {
                 uint8_t value = *srcCur;
-                srcCur += srcStride;
+                srcCur += sourceFormatSize;
                 *destCur = value;
-                destCur += destStride;
+                destCur += destFormatSize;
             } while (srcCur < srcEnd);
         }
         break;
     case 2:
-        if (src < srcEnd) {
+        if (source < srcEnd) {
             do {
                 uint16_t value = *(uint16_t*)srcCur;
-                srcCur += srcStride;
+                srcCur += sourceFormatSize;
                 *(uint16_t*)destCur = value;
-                destCur += destStride;
+                destCur += destFormatSize;
             } while (srcCur < srcEnd);
         }
         break;
     case 4:
-        if (src < srcEnd) {
+        if (source < srcEnd) {
             do {
                 uint32_t value = *(uint32_t*)srcCur;
-                srcCur += srcStride;
+                srcCur += sourceFormatSize;
                 *(uint32_t*)destCur = value;
-                destCur += destStride;
+                destCur += destFormatSize;
             } while (srcCur < srcEnd);
         }
         break;
     default:
-        if (src < srcEnd) {
+        if (source < srcEnd) {
             do {
-                memcpy(destCur, srcCur, count);
-                srcCur += srcStride;
-                destCur += destStride;
+                memcpy(destCur, srcCur, elementSize);
+                srcCur += sourceFormatSize;
+                destCur += destFormatSize;
             } while (srcCur < srcEnd);
         }
         break;

@@ -140,8 +140,8 @@ bool BGSProcedureGuard_lambda_4b841932_operator_call(void* unused, Record** aHan
 
 // @f4 0x1406e1ba0  shared/ai/BGSProcedureGuard.cpp:120
 namespace ns_BGSProcedureGuard_CreateExecState {
-// addr: 0x1406e8500
-// src: public symbol name, PC_PDB_2019 0x1406e8500
+// addr: 0x1406e1ba0
+// src: public symbol name, PC_PDB_2019 0x1406e1ba0
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;
@@ -289,23 +289,23 @@ struct ProcBase {
     uint64_t arr8;
 };
 
-extern "C" void BGSProcedureGuard_InitExecState(const ProcBase* self, ProcessCtx* ctx) {
-    ProcData* rexecState = ctx->rExecState;
+extern "C" void BGSProcedureGuard_InitExecState(const ProcBase* self, ProcessCtx* arContext) {
+    ProcData* rexecState = arContext->rExecState;
     if (rexecState->loc10 && rexecState->loc10->IsValid()) {
         return;
     }
 
-    BGSProcedureBase_AllocateLocation(self, ctx, 0, (void**)&rexecState->loc10);
+    BGSProcedureBase_AllocateLocation(self, arContext, 0, (void**)&rexecState->loc10);
     if (rexecState->loc10) {
         WorldLoc* pwarnOnlyArea = rexecState->loc10->Clone();
         WorldLoc* pattackImmediatelyArea = rexecState->loc10->Clone();
         float r1 = rexecState->loc10->GetRadius();
 
-        FloatParam* fp2 = (FloatParam*)BGSProcedureBase_ParameterArray_GetParam_2(&self->arr8, 2, ctx->GetPkg());
+        FloatParam* fp2 = (FloatParam*)BGSProcedureBase_ParameterArray_GetParam_2(&self->arr8, 2, arContext->GetPkg());
         if (fp2) {
             r1 = fp2->value;
         }
-        FloatParam* fp3 = (FloatParam*)BGSProcedureBase_ParameterArray_GetParam_2(&self->arr8, 3, ctx->GetPkg());
+        FloatParam* fp3 = (FloatParam*)BGSProcedureBase_ParameterArray_GetParam_2(&self->arr8, 3, arContext->GetPkg());
         float r2 = fp3 ? fp3->value : 0.0f;
 
         pwarnOnlyArea->SetRadius(r1);
@@ -313,12 +313,12 @@ extern "C" void BGSProcedureGuard_InitExecState(const ProcBase* self, ProcessCtx
         rexecState->loc8 = pwarnOnlyArea;
         rexecState->loc18 = pattackImmediatelyArea;
 
-        BGSProcedureBase_AllocateLocation(self, ctx, 4, (void**)&rexecState->loc20);
+        BGSProcedureBase_AllocateLocation(self, arContext, 4, (void**)&rexecState->loc20);
         if (!rexecState->loc20) {
             rexecState->loc20 = rexecState->loc10;
         }
     } else {
-        BGSProcessContext_SetNodeFailed(ctx);
+        BGSProcessContext_SetNodeFailed(arContext);
     }
 }
 
@@ -486,8 +486,8 @@ void BGSProcedureGuard_ProcessHigh(void** object, Node** arContext)
 
 // @f4 0x1406e2040  shared/ai/BGSProcedureGuard.cpp:337
 namespace ns_BGSProcedureGuardArea_CreateExecState {
-// addr: 0x1406e8500
-// src: public symbol name, PC_PDB_2019 0x1406e8500
+// addr: 0x1406e2040
+// src: public symbol name, PC_PDB_2019 0x1406e2040
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;
@@ -1897,7 +1897,7 @@ public:
     HighProcessData* pHigh;
 };
 
-// addr: 0x1406e93f0
+// addr: 0x1406e3240
 // src: reasoned from PC_PDB_2019 0x1406e93f0 (AIProcess::ForEachActorKnowledge<LockUtils::FindActorToWarn>)
 void AIProcess::AIProcess_ForEachActorKnowledge_GuardUtils_FindActorToWarn(FindActorToWarn& arFunctor)
 {

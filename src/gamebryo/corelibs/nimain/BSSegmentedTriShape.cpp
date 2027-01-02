@@ -23,10 +23,10 @@ struct BSSegmentedTriShape
 void NiTriShape_CopyMembers();
 void BSGeometrySegmentData_CopyMembers(void*, void*, unsigned __int64);
 
-void BSSegmentedTriShape_CopyMembers(void*, BSSegmentedTriShape* apArg1, unsigned __int64 auiArg2)
+void BSSegmentedTriShape_CopyMembers(void*, BSSegmentedTriShape* pkDest, unsigned __int64 kCloning)
 {
 	NiTriShape_CopyMembers();
-	BSGeometrySegmentData_CopyMembers(&apArg1->k150, &apArg1->k150, auiArg2);
+	BSGeometrySegmentData_CopyMembers(&pkDest->k150, &pkDest->k150, kCloning);
 }
 
 // @f4 0x141bc50c0  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:71
@@ -76,12 +76,12 @@ struct Cls {
     void* vtable;
 };
 
-extern "C" void BSSegmentedTriShape_SaveBinary(Cls* self, void* arg)
+extern "C" void BSSegmentedTriShape_SaveBinary(Cls* self, void* kStream)
 {
     NiTriShape_SaveBinary(self);
     void** vtbl = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(self) + 0x150);
     void (*fn)(void*, void*) = reinterpret_cast<void (*)(void*, void*)>(vtbl[0x1e]);
-    fn(reinterpret_cast<uint8_t*>(self) + 0x150, arg);
+    fn(reinterpret_cast<uint8_t*>(self) + 0x150, kStream);
 }
 
 // @f4 0x141bc5160  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:93

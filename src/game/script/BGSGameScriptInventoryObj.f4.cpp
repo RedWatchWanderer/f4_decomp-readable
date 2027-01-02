@@ -81,15 +81,15 @@ static inline void MoveAssignVar(Variable* dst, Variable* src) {
 
 // Creates a BSScript Variable from a FormOrInventoryObj.
 // src: PC_PDB_2019 0x1412c65e0
-Variable* CreateVarFromValue(Variable* out, const FormOrInventoryObj& obj, IVirtualMachine& arVM) {
+Variable* CreateVarFromValue(Variable* out, const FormOrInventoryObj& aValue, IVirtualMachine& arVM) {
     InitType(&out->type);
     out->uiValue = 0;
-    if (obj.usUniqueID == 0 && obj.pFormOrContainer) {
+    if (aValue.usUniqueID == 0 && aValue.pFormOrContainer) {
         Variable tmp;
-        BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj(&tmp, obj.pFormOrContainer, &arVM);
+        BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj(&tmp, aValue.pFormOrContainer, &arVM);
         MoveAssignVar(out, &tmp);
         BSScript_Variable_Cleanup(&tmp);
-    } else if (obj.GetContainer() != 0 && obj.usUniqueID != 0) {
+    } else if (aValue.GetContainer() != 0 && aValue.usUniqueID != 0) {
         VarType vt;
         {
             BSTSmartPointer_BSScript_ObjectTypeInfo tp; VarType tmp; VarType def; VarType* p;
@@ -99,11 +99,11 @@ Variable* CreateVarFromValue(Variable* out, const FormOrInventoryObj& obj, IVirt
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = GameScript_HandlePolicy_GetHandleForInventoryID(obj.usUniqueID, obj.GetContainer()->iFormID);
+        void* handle = GameScript_HandlePolicy_GetHandleForInventoryID(aValue.usUniqueID, aValue.GetContainer()->iFormID);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM.FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM.CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                GameScript_BindCObject_FormOrInventoryObj(&objPtr.ptr, &obj, &arVM);
+                GameScript_BindCObject_FormOrInventoryObj(&objPtr.ptr, &aValue, &arVM);
             }
         }
         if (objPtr.ptr) {
@@ -184,15 +184,15 @@ static inline void MoveAssignVar(Variable* dst, Variable* src) {
 
 // Creates a BSScript Variable from a RefrOrInventoryObj.
 // src: PC_PDB_2019 0x1412c6850
-Variable* CreateVarFromValue(Variable* out, const RefrOrInventoryObj& obj, IVirtualMachine& arVM) {
+Variable* CreateVarFromValue(Variable* out, const RefrOrInventoryObj& aValue, IVirtualMachine& arVM) {
     InitType(&out->type);
     out->uiValue = 0;
-    if (obj.pRef) {
+    if (aValue.pRef) {
         Variable tmp;
-        BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj(&tmp, obj.pRef, &arVM);
+        BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj(&tmp, aValue.pRef, &arVM);
         MoveAssignVar(out, &tmp);
         BSScript_Variable_Cleanup(&tmp);
-    } else if (obj.pContainer && obj.usUniqueID != 0) {
+    } else if (aValue.pContainer && aValue.usUniqueID != 0) {
         VarType vt;
         {
             BSTSmartPointer_BSScript_ObjectTypeInfo tp; VarType tmp; VarType def; VarType* p;
@@ -202,11 +202,11 @@ Variable* CreateVarFromValue(Variable* out, const RefrOrInventoryObj& obj, IVirt
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = GameScript_HandlePolicy_GetHandleForInventoryID(obj.usUniqueID, obj.pContainer->iFormID);
+        void* handle = GameScript_HandlePolicy_GetHandleForInventoryID(aValue.usUniqueID, aValue.pContainer->iFormID);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM.FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM.CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                GameScript_BindCObject_RefrOrInventoryObj(&objPtr.ptr, &obj, &arVM);
+                GameScript_BindCObject_RefrOrInventoryObj(&objPtr.ptr, &aValue, &arVM);
             }
         }
         if (objPtr.ptr) {

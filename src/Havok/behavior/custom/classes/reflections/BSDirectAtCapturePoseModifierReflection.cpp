@@ -7,13 +7,13 @@
 namespace ns_BSDirectAtCapturePoseModifier_staticClass {
 extern char BSDirectAtCapturePoseModifierClass;
 
-class BGSProcedureRangeExecState
+class BSDirectAtCapturePoseModifier
 {
 public:
     const void* BSDirectAtCapturePoseModifier_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::BSDirectAtCapturePoseModifier_staticClass() const
+const void* BSDirectAtCapturePoseModifier::BSDirectAtCapturePoseModifier_staticClass() const
 {
     return &BSDirectAtCapturePoseModifierClass;
 }
@@ -22,10 +22,10 @@ const void* BGSProcedureRangeExecState::BSDirectAtCapturePoseModifier_staticClas
 // @f4 0x141df1090  Havok/behavior/custom/classes/reflections/BSDirectAtCapturePoseModifierReflection.cpp:113
 void BSDirectAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSDirectAtCapturePoseModifier(void* apThis)
+void finishLoadedObjectBSDirectAtCapturePoseModifier(void* p)
 {
-	if (apThis)
-		BSDirectAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSDirectAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df10b0  Havok/behavior/custom/classes/reflections/BSDirectAtCapturePoseModifierReflection.cpp:119

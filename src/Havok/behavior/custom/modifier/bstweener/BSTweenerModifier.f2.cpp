@@ -11,7 +11,7 @@ class BSTweenerModifier;
 
 // src: RTTI (slot 25 of BSTweenerModifier's vtable). Takes the tween duration
 // (+0x80) from the modifier's own value (+0x5C) when it overrides it (+0x5A), else from the context when set there.
-void BSTweenerModifier_modifySyncInfo(BSTweenerModifier* object, void* unused, const char* context)
+void BSTweenerModifier_modifySyncInfo(BSTweenerModifier* object, void* context, const char* syncInfo)
 {
     char* bytes = reinterpret_cast<char*>(object);
     fields::BSTweenerModifier* pBSTweenerModifier = reinterpret_cast<fields::BSTweenerModifier*>(bytes);
@@ -19,7 +19,7 @@ void BSTweenerModifier_modifySyncInfo(BSTweenerModifier* object, void* unused, c
         reinterpret_cast<uint32_t&>(pBSTweenerModifier->m_duration) = reinterpret_cast<uint32_t&>(pBSTweenerModifier->m_tweenDuration);
         return;
     }
-    float duration = *reinterpret_cast<const float*>(context + 0x80);
+    float duration = *reinterpret_cast<const float*>(syncInfo + 0x80);
     if (duration != 0.0f) {
         pBSTweenerModifier->m_duration = duration;
     }

@@ -32,16 +32,16 @@ struct Quartet {
 }
 
 // src: reasoned from copying 36 consecutive bytes and advancing the input cursor.
-void BGSLensFlareSpriteData_LoadFrom(record_detail::Quartet* out, record_detail::Reader* reader) {
-    out[0].Read(*reader);
-    out[1].Read(*reader);
-    out[2].Read(*reader);
-    out[3].Read(*reader);
-    out[4].Read(*reader);
-    out[5].Read(*reader);
-    out[6].Read(*reader);
-    out[7].Read(*reader);
-    out[8].Read(*reader);
+void BGSLensFlareSpriteData_LoadFrom(record_detail::Quartet* out, record_detail::Reader* arStreamer) {
+    out[0].Read(*arStreamer);
+    out[1].Read(*arStreamer);
+    out[2].Read(*arStreamer);
+    out[3].Read(*arStreamer);
+    out[4].Read(*arStreamer);
+    out[5].Read(*arStreamer);
+    out[6].Read(*arStreamer);
+    out[7].Read(*arStreamer);
+    out[8].Read(*arStreamer);
 }
 
 // @f4 0x1402f04c0  shared/tesforms/objects/BGSLensFlareSprite.cpp:89

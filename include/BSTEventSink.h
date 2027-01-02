@@ -16,7 +16,11 @@ template<class T0> class BSTEventSink
 {
 public:
     // virtual list not emitted: no vftable symbol for BSTEventSink in the symbol map
+#if defined(BSTEVENTSINK_SPECIAL_MEMBERS)
+    virtual ~BSTEventSink() {}   // opt-in: inline, as in the destructors of the derived classes in the game
+#else
     virtual ~BSTEventSink();   // the vptr at 0 (declared only)
+#endif
 #if defined(BSTEVENTSOURCE_SPECIAL_MEMBERS)
     // opt-in (1 Jan 2027, for BSTEventSource.inl): slot 1 as in the original record; it makes the class abstract
     virtual BSEventNotifyControl ProcessEvent(const T0& arEvent, BSTEventSource<T0>* apSource) = 0;

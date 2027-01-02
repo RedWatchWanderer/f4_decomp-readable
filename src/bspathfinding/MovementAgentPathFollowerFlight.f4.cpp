@@ -491,19 +491,19 @@ class BSBezierCurve;
 void BSBezierCurve_GenerateCurve_BSScrapArray(BSBezierCurve* target, BSTArray<Unknown_Record, BSScrapArrayAllocator>& records, uint32_t value);
 
 // Reads a counted list of three-value records and a trailing value, then hands them to the target.
-void ReadBezierCurve(BSPathingStreamRead* reader, BSBezierCurve* arCurve)
+void ReadBezierCurve(BSPathingStreamRead* arStream, BSBezierCurve* arCurve)
 {
     uint32_t count = 0;
-    reader->DoRead(&count);
+    arStream->DoRead(&count);
     BSTArray<Unknown_Record, BSScrapArrayAllocator> points(count, count);
     for (uint32_t i = 0; i < count; ++i) {
         Unknown_Record& record = points[i];
-        reader->ReadValue(&record.first);
-        reader->ReadValue(&record.second);
-        reader->ReadValue(&record.third);
+        arStream->ReadValue(&record.first);
+        arStream->ReadValue(&record.second);
+        arStream->ReadValue(&record.third);
     }
     uint32_t isampleCount = 0;
-    reader->DoRead(&isampleCount);
+    arStream->DoRead(&isampleCount);
     if (count > 0) {
         BSBezierCurve_GenerateCurve_BSScrapArray(arCurve, points, isampleCount);
     }

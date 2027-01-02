@@ -255,7 +255,7 @@ struct NiColorData
     uint8_t pad14[0x4];
     NiColorKey* m_pkKeys;
     int m_eType;
-    void GetSequenceData(float apArg2, float apArg3, NiPointer_NiColorData* apArg4);
+    void GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiColorData* aspColorData);
 };
 
 struct NiPointer_NiColorData
@@ -281,12 +281,12 @@ extern "C" void NiObject_CreateDeepCopy(void*, void*, float, void*);
 extern "C" void NiColorData_ReplaceAnim(void*, void*, int, int);
 extern "C" void NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*, void*);
 
-void NiColorData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiColorData* apArg4)
+void NiColorData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiColorData* aspColorData)
 {
     unsigned int uiNewNumKeys;
     void* pkNewKeys;
     Object* spDeepCopy = 0;
-    NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, apArg4);
+    NiObject_CreateDeepCopy(this, &spDeepCopy, fEndTime, aspColorData);
     NiRefObject* value8 = (NiRefObject*)spDeepCopy;
     if (spDeepCopy != 0)
     {
@@ -299,16 +299,16 @@ void NiColorData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_Ni
         NiAnimationKey_CopySequence(3, m_eType, m_pkKeys, m_uiNumKeys, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
         NiColorData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
-    if (apArg4->m_pObject != (void*)value8)
+    if (aspColorData->m_pObject != (void*)value8)
     {
-        Object5* ptmp = apArg4->m_pObject;
+        Object5* ptmp = aspColorData->m_pObject;
         if (value8 != 0)
         {
-            void* value9 = apArg4->m_pObject;
+            void* value9 = aspColorData->m_pObject;
             _InterlockedIncrement((long*)&value8->m_uiRefCount);
             ptmp = (Object5*)value9;
         }
-        apArg4->m_pObject = (Object5*)value8;
+        aspColorData->m_pObject = (Object5*)value8;
         if (ptmp != 0)
         {
             long count0 = _InterlockedDecrement((long*)&ptmp->m_uiRefCount);

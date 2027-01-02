@@ -4675,7 +4675,7 @@ int hkcdDynamicSimdTree::allocateNodeAndSetParent(Location parent, ThreadContext
 
 // @f4 0x141846990  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_bool_hkContainerHeapAllocator_clearAndDeallocate {
-// addr: 0x1416dd8e0
+// addr: 0x141846990
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {

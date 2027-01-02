@@ -87,99 +87,99 @@ static inline void StreamReadArray(NiStream* stream, T* data, uint32_t count)
     s->Read(data, count * sizeof(T));
 }
 
-void NiParticlesData_LoadBinary(NiGeometryData* self, NiStream& stream)
+void NiParticlesData_LoadBinary(NiGeometryData* self, NiStream& kStream)
 {
-    NiObject_LoadBinary(self, &stream);
+    NiObject_LoadBinary(self, &kStream);
     uint32_t uiID;
-    StreamRead(&stream, &uiID, 4);
-    NiStream_GetGroupFromID(&stream, uiID);
-    StreamRead(&stream, &self->m_usVertices, 2);
+    StreamRead(&kStream, &uiID, 4);
+    NiStream_GetGroupFromID(&kStream, uiID);
+    StreamRead(&kStream, &self->m_usVertices, 2);
     uint8_t ucunused;
-    StreamRead(&stream, &ucunused, 1);
-    StreamRead(&stream, &ucunused, 1);
+    StreamRead(&kStream, &ucunused, 1);
+    StreamRead(&kStream, &ucunused, 1);
     uint8_t bunused;
-    StreamRead(&stream, &bunused, 1);
+    StreamRead(&kStream, &bunused, 1);
     self->pPositions = (NiPoint3*)NiMalloc_uint64(self->m_usVertices * sizeof(NiPoint3));
     memset(self->pPositions, 0, self->m_usVertices * sizeof(NiPoint3));
     uint16_t usunused;
-    StreamRead(&stream, &usunused, 2);
+    StreamRead(&kStream, &usunused, 2);
     uint32_t uiunused;
-    StreamRead(&stream, &uiunused, 4);
-    StreamRead(&stream, &bunused, 1);
-    NiBound_LoadBinary(&self->m_kBound, &stream);
+    StreamRead(&kStream, &uiunused, 4);
+    StreamRead(&kStream, &bunused, 1);
+    NiBound_LoadBinary(&self->m_kBound, &kStream);
     uint8_t bHasColor;
-    StreamRead(&stream, &bHasColor, 1);
+    StreamRead(&kStream, &bHasColor, 1);
     self->pColors = (NiColorA*)NiMalloc_uint64(self->m_usVertices * sizeof(NiColorA));
-    StreamRead(&stream, &usunused, 2);
-    NiStream_ReadLinkID(&stream);
+    StreamRead(&kStream, &usunused, 2);
+    NiStream_ReadLinkID(&kStream);
     self->m_pfRadii = (float*)NiMalloc_uint64(self->m_usVertices * sizeof(float));
     uint8_t bRadii;
-    StreamRead(&stream, &bRadii, 1);
-    if (bRadii && stream.m_BSStreamHeader_uiVersion < 0x13) {
-        StreamReadArray(&stream, self->m_pfRadii, self->m_usVertices);
+    StreamRead(&kStream, &bRadii, 1);
+    if (bRadii && kStream.m_BSStreamHeader_uiVersion < 0x13) {
+        StreamReadArray(&kStream, self->m_pfRadii, self->m_usVertices);
     } else {
         for (uint16_t us = 0; us < self->m_usVertices; ++us) self->m_pfRadii[us] = 1.0f;
     }
-    StreamRead(&stream, &self->m_usActive, 2);
+    StreamRead(&kStream, &self->m_usActive, 2);
     uint8_t bSize;
-    StreamRead(&stream, &bSize, 1);
+    StreamRead(&kStream, &bSize, 1);
     self->m_pfSizes = (float*)NiMalloc_uint64(self->m_usVertices * sizeof(float));
     for (uint16_t i = 0; i < self->m_usVertices; ++i) self->m_pfSizes[i] = 1.0f;
     {
     if (self->m_bIsOldRotatingParticlesObject) {
         uint8_t flagD;
-        StreamRead(&stream, &flagD, 1);
+        StreamRead(&kStream, &flagD, 1);
         self->colors = new NiColorA[self->m_usVertices];
         if (flagD) {
-            for (uint32_t i = 0; i < self->m_usVertices; ++i) NiQuaternion_LoadBinary(&self->colors[i], &stream);
+            for (uint32_t i = 0; i < self->m_usVertices; ++i) NiQuaternion_LoadBinary(&self->colors[i], &kStream);
         } else {
             for (uint32_t i = 0; i < self->m_usVertices; ++i) self->colors[i] = NiQuaternion_IDENTITY;
         }
     } else {
         uint8_t flagD;
-        StreamRead(&stream, &flagD, 1);
+        StreamRead(&kStream, &flagD, 1);
         if (flagD) {
             self->colors = new NiColorA[self->m_usVertices];
-            if (stream.m_BSStreamHeader_uiVersion < 0x13) {
-                for (uint16_t us = 0; us < self->m_usVertices; ++us) NiQuaternion_LoadBinary(&self->colors[us], &stream);
+            if (kStream.m_BSStreamHeader_uiVersion < 0x13) {
+                for (uint16_t us = 0; us < self->m_usVertices; ++us) NiQuaternion_LoadBinary(&self->colors[us], &kStream);
             }
         }
     }
     }
     {
     uint8_t hasUnk58;
-    StreamRead(&stream, &hasUnk58, 1);
+    StreamRead(&kStream, &hasUnk58, 1);
     if (hasUnk58) {
         self->m_pfRotationAngles = (float*)NiMalloc_uint64(self->m_usVertices * sizeof(float));
-        if (stream.m_BSStreamHeader_uiVersion < 0x13) {
-            for (uint16_t us = 0; us < self->m_usVertices; ++us) StreamRead(&stream, &self->m_pfRotationAngles[us], 4);
+        if (kStream.m_BSStreamHeader_uiVersion < 0x13) {
+            for (uint16_t us = 0; us < self->m_usVertices; ++us) StreamRead(&kStream, &self->m_pfRotationAngles[us], 4);
         }
     }
     }
     uint8_t bHasRotationAxes;
-    StreamRead(&stream, &bHasRotationAxes, 1);
+    StreamRead(&kStream, &bHasRotationAxes, 1);
     if (bHasRotationAxes) {
         self->texSets = new NiAdditionalGeometryData[self->m_usVertices];
-        if (stream.m_BSStreamHeader_uiVersion < 0x13) {
-            for (uint16_t us = 0; us < self->m_usVertices; ++us) NiPoint3_LoadBinary(&self->texSets[us], &stream);
+        if (kStream.m_BSStreamHeader_uiVersion < 0x13) {
+            for (uint16_t us = 0; us < self->m_usVertices; ++us) NiPoint3_LoadBinary(&self->texSets[us], &kStream);
         }
     }
     uint8_t bHasTextureIndices;
-    StreamRead(&stream, &bHasTextureIndices, 1);
+    StreamRead(&kStream, &bHasTextureIndices, 1);
     if (bHasTextureIndices) {
         self->m_pucTextureIndices = (uint8_t*)NiMalloc_uint64(self->m_usVertices);
         memset(self->m_pucTextureIndices, 0, self->m_usVertices);
     }
-    StreamRead(&stream, &self->m_uiSubTextureOffsetCount, 4);
+    StreamRead(&kStream, &self->m_uiSubTextureOffsetCount, 4);
     if (self->m_uiSubTextureOffsetCount) {
         self->m_pkSubTextureOffsets = (NiColorA*)NiMalloc_uint64(self->m_uiSubTextureOffsetCount * sizeof(NiColorA));
-        for (uint16_t us = 0; us < self->m_uiSubTextureOffsetCount; ++us) NiColorA_LoadBinary(&self->m_pkSubTextureOffsets[us], &stream);
+        for (uint16_t us = 0; us < self->m_uiSubTextureOffsetCount; ++us) NiColorA_LoadBinary(&self->m_pkSubTextureOffsets[us], &kStream);
     }
-    StreamRead(&stream, &self->fAspectRatio, 4);
-    StreamRead(&stream, &self->usFlags, 2);
-    StreamRead(&stream, &self->fSpeedToAspectAspect2, 4);
-    StreamRead(&stream, &self->fSpeedToAspectSpeed1, 4);
-    StreamRead(&stream, &self->fSpeedToAspectSpeed2, 4);
+    StreamRead(&kStream, &self->fAspectRatio, 4);
+    StreamRead(&kStream, &self->usFlags, 2);
+    StreamRead(&kStream, &self->fSpeedToAspectAspect2, 4);
+    StreamRead(&kStream, &self->fSpeedToAspectSpeed1, 4);
+    StreamRead(&kStream, &self->fSpeedToAspectSpeed2, 4);
     if ((self->usFlags & 0x100) && self->fSpeedToAspectSpeed1 == self->fSpeedToAspectSpeed2) self->usFlags &= 0xfeff;
 }
 

@@ -4320,12 +4320,12 @@ void Scaleform_Render_ContextImpl_RenderNotify_NewCapture(RenderNotify* node, Co
 bool Scaleform_Render_ContextImpl_Context_nextCapture_LockScope(void* self, void** out, void* arg, int flags);
 void Scaleform_Render_ContextImpl_Context_nextCapture_NotifyChanges(void* self, void* found, void* arg);
 
-bool Scaleform_Render_ContextImpl_Context_NextCapture(void* self, void* arg, int flags)
+bool Scaleform_Render_ContextImpl_Context_NextCapture(void* self, void* pnotify, int mode)
 {
     void* found = 0;
-    bool result = Scaleform_Render_ContextImpl_Context_nextCapture_LockScope(self, &found, arg, flags);
+    bool result = Scaleform_Render_ContextImpl_Context_nextCapture_LockScope(self, &found, pnotify, mode);
     if (found != 0)
-        Scaleform_Render_ContextImpl_Context_nextCapture_NotifyChanges(self, found, arg);
+        Scaleform_Render_ContextImpl_Context_nextCapture_NotifyChanges(self, found, pnotify);
     return result;
 }
 
@@ -4826,10 +4826,10 @@ struct SnapshotPage
 }
 }
 
-void Scaleform_Render_ContextImpl_SnapshotPage_SetData_KeepDestroyedBit(Scaleform::Render::ContextImpl::SnapshotPage* obj, uint32_t index, uint64_t value)
+void Scaleform_Render_ContextImpl_SnapshotPage_SetData_KeepDestroyedBit(Scaleform::Render::ContextImpl::SnapshotPage* obj, uint32_t index, uint64_t arg)
 {
     obj->flags[index] &= 1;
-    obj->flags[index] |= value;
+    obj->flags[index] |= arg;
 }
 
 // @f4 0x142140ef0  Scaleform/kernel/sf_list.h:356

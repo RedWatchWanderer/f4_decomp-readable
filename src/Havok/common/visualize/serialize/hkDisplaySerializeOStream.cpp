@@ -96,9 +96,9 @@ void* hkDisplaySerializeOStream_ctor_hkArray(hkDisplaySerializeOStream* apArg1, 
 // @f4 0x141a90e50  Havok/common/visualize/serialize/hkDisplaySerializeOStream.cpp:56
 void hkOArchive_writeArrayFloat32(void*, void*, int);
 
-void hkDisplaySerializeOStream_writeQuadVector4(void* apArg1, void* apArg2)
+void hkDisplaySerializeOStream_writeQuadVector4(void* apArg1, void* v)
 {
-    hkOArchive_writeArrayFloat32(apArg1, apArg2, 3);
+    hkOArchive_writeArrayFloat32(apArg1, v, 3);
 }
 
 // @f4 0x141a90e70  Havok/common/visualize/serialize/hkDisplaySerializeOStream.cpp:61
@@ -236,7 +236,7 @@ namespace ns_hkDisplaySerializeOStream_writeDisplayGeometry {
 class hkOArchive {
 public:
     hkUint8 m_pad[0x20];
-    void write8u(hkUint8 u);
+    void write8(hkUint8 u);
     int writeRaw(const void* buf, int nbytes);
 };
 
@@ -344,7 +344,7 @@ public:
 
 void hkDisplaySerializeOStream::writeDisplayGeometry(hkDisplayGeometry* dg) {
     int type = dg->m_type;
-    write8u((hkUint8)type);
+    write8((hkUint8)type);
     hkVector4f tmp1, tmp3;
     switch (type) {
     case 6:
@@ -453,9 +453,9 @@ struct Object
 
 void hkOArchive_write64u(void*, void*);
 
-void hkDisplaySerializeOStream_writeHash(hkDisplaySerializeOStream* apArg1, Object* apArg2)
+void hkDisplaySerializeOStream_writeHash(hkDisplaySerializeOStream* apArg1, Object* hash)
 {
-    hkOArchive_write64u(apArg1, apArg2->m0);
+    hkOArchive_write64u(apArg1, hash->m0);
 }
 
 // @f4 0x141a913e0  Havok/common/visualize/serialize/hkDisplaySerializeOStream.cpp:422
@@ -601,14 +601,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkDisplaySerializeOStream_operator_delete(GameObject* object, uint64_t index)
+void hkDisplaySerializeOStream_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141a915d0

@@ -87,11 +87,11 @@ struct Source {
     Vec Radii;
 };
 
-bool BGSPrimitive_Compare(Source* a, Source* b)
+bool BGSPrimitive_Compare(Source* a, Source* apCopy)
 {
     Vec v = a->Radii;
-    if (b->Radii.x != v.x || b->Radii.y != v.y || b->Radii.z != v.z) return true;
-    uint32_t d0 = a->eType, d1 = b->eType;
+    if (apCopy->Radii.x != v.x || apCopy->Radii.y != v.y || apCopy->Radii.z != v.z) return true;
+    uint32_t d0 = a->eType, d1 = apCopy->eType;
     if (d0 != d1) return true;
     return false;
 }
@@ -116,10 +116,10 @@ struct DestinationPair
 
 // Copies the absolute values of two source floats into the destination and clears the
 // dword slot between them.  // src: layout from the two loads and three stores
-void BGSPrimitivePlane_SetRadii(DestinationPair* destination, const SourcePair* source)
+void BGSPrimitivePlane_SetRadii(DestinationPair* destination, const SourcePair* aRadii)
 {
-    float a = source->x;
-    float b = source->z;
+    float a = aRadii->x;
+    float b = aRadii->z;
     float aa = fabsf(a);
     float bb = fabsf(b);
     destination->Radii_y = 0;
@@ -268,10 +268,10 @@ void BGSPrimitiveLine::SetRadii(const NiPoint3& aRadii)
 
 // @f4 0x1401bcb70  shared/misc/BGSPrimitive.cpp:668
 // src: PDB 1.10.155 name BGSPrimitiveSphere::SetRadius; description (ours): — stores an absolute radius into all three primitive extents.
-void BGSPrimitiveSphere_SetRadius(void *primitive, float radius) {
+void BGSPrimitiveSphere_SetRadius(void *primitive, float fRadius) {
   float *extents =
       reinterpret_cast<float *>(static_cast<uint8_t *>(primitive) + 0xC);
-  extents[0] = extents[1] = extents[2] = fabsf(radius);
+  extents[0] = extents[1] = extents[2] = fabsf(fRadius);
 }
 
 // @f4 0x1401bcce0  shared/misc/BGSPrimitive.cpp:687
@@ -308,8 +308,8 @@ void BGSPrimitiveEllipsoid::SetRadii(const NiPoint3& aRadii)
 // src: PDB 1.10.155 name BGSPrimitiveSphere::SetRadii.
 // src: RTTI for BGSPrimitiveSphere, reasoned uniform extents from the first
 // coordinate.
-void BGSPrimitiveSphere_SetRadii(void *sphere, const NiPoint3* extents) {
+void BGSPrimitiveSphere_SetRadii(void *sphere, const NiPoint3* aRadii) {
   float *dimensions =
       reinterpret_cast<float *>(static_cast<uint8_t *>(sphere) + 0xC);
-  dimensions[0] = dimensions[1] = dimensions[2] = fabsf(extents->x);
+  dimensions[0] = dimensions[1] = dimensions[2] = fabsf(aRadii->x);
 }

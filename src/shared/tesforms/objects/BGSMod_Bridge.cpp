@@ -74,9 +74,9 @@ struct LocalS
     int unk08;
 };
 
-bool BGSMod_Property_CompareEQ_int(const LocalS *a, const LocalS *b)
+bool BGSMod_Property_CompareEQ_int(const LocalS *aValue, const LocalS *apTest)
 {
-    return b->unk08 == a->unk08;
+    return apTest->unk08 == aValue->unk08;
 }
 
 // @f4 0x1402f0990  shared/tesforms/objects/BGSMod_Bridge.cpp:40
@@ -92,9 +92,9 @@ struct Value
 }
 
 // Returns whether the two items have different ids.
-bool BGSMod_Property_CompareNE_int(const BGSMod::Filter::Value* first, const BGSMod::Filter::Value* second)
+bool BGSMod_Property_CompareNE_int(const BGSMod::Filter::Value* aValue, const BGSMod::Filter::Value* apTest)
 {
-    return second->id != first->id;
+    return apTest->id != aValue->id;
 }
 
 // @f4 0x1402f09a0  shared/tesforms/objects/BGSMod_Bridge.cpp:47
@@ -150,8 +150,8 @@ struct BGSMod_Filter_Value {
 };
 
 // Returns true when the second record's value is not less than the first's.
-bool BGSMod_Property_CompareGE_int(BGSMod_Filter_Value* first, BGSMod_Filter_Value* second) {
-    return second->value >= first->value;
+bool BGSMod_Property_CompareGE_int(BGSMod_Filter_Value* aValue, BGSMod_Filter_Value* apTest) {
+    return apTest->value >= aValue->value;
 }
 
 // @f4 0x1402f09e0  shared/tesforms/objects/BGSMod_Bridge.cpp:75
@@ -211,9 +211,9 @@ bool BGSMod_Property_CompareStringNE_char_Iterator::BGSMod_Property_CompareStrin
 
 // @f4 0x1402f0a20  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSMod_Bridge_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSMod_Bridge_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -223,10 +223,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSMod_Bridge_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+bool BGSMod_Bridge_lambda_3917b636_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, aHandle, key);
     }
     return false;
 }
@@ -237,10 +237,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSMod_Bridge_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSMod_Bridge_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);

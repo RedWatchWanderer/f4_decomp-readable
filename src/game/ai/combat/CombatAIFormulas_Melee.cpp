@@ -283,9 +283,9 @@ extern float fCombatSpecialAttackChanceMax_uValue_str;
 
 // src: PDB 1.10.155 (name) (passes the float at offset 0x6C of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatSpecialAttackChanceMin_uValue_str and fCombatSpecialAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas::CalcSpecialAttackChance(Actor* object)
+float CombatAIFormulas::CalcSpecialAttackChance(Actor* apActor)
 {
-    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->MeleeData.fSpecialAttackMult, fCombatSpecialAttackChanceMin_uValue_str, fCombatSpecialAttackChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(apActor)->MeleeData.fSpecialAttackMult, fCombatSpecialAttackChanceMin_uValue_str, fCombatSpecialAttackChanceMax_uValue_str);
 }
 
 
@@ -443,19 +443,19 @@ bool Actor_IsAttacking(Actor* subject, int value);
 bool Actor_GetBlocking(Actor* subject);
 bool CombatUtilities_IsTargetWithinStrikeAngle(Actor* subject, void* first, int mode, float scale, void* unused, bool flag);
 
-float CombatAIFormulas::CalcBashChanceMult(Actor* first, Actor* second)
+float CombatAIFormulas::CalcBashChanceMult(Actor* apActor, Actor* apTarget)
 {
-    Result* pcombatStyle = Actor_GetCombatStyle(first, second);
+    Result* pcombatStyle = Actor_GetCombatStyle(apActor, apTarget);
     float fmult = pcombatStyle->unk5c;
 
-    if (second->unk134 & 0xc0)
+    if (apTarget->unk134 & 0xc0)
         fmult *= pcombatStyle->MeleeData_fBashRecoiledMult;
-    else if (Actor_IsPowerAttacking(second))
+    else if (Actor_IsPowerAttacking(apTarget))
         fmult *= pcombatStyle->MeleeData_fBashPowerAttackMult;
-    else if (Actor_IsAttacking(second, BGSEquipIndex_INVALID))
+    else if (Actor_IsAttacking(apTarget, BGSEquipIndex_INVALID))
         fmult *= pcombatStyle->MeleeData_fBashAttackMult;
-    else if (Actor_GetBlocking(second))
-        if (CombatUtilities_IsTargetWithinStrikeAngle(second, first, 0, 1.0f, 0, false))
+    else if (Actor_GetBlocking(apTarget))
+        if (CombatUtilities_IsTargetWithinStrikeAngle(apTarget, apActor, 0, 1.0f, 0, false))
             fmult *= fCombatBashTargetBlockingMult_uValue_str;
 
     return fmult;
@@ -479,10 +479,10 @@ bool CombatAIFormulas_Melee_lambda_184be67c_operator_call(unsigned int* apValue,
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_Melee_lambda_e931915b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
+bool CombatAIFormulas_Melee_lambda_e931915b_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 

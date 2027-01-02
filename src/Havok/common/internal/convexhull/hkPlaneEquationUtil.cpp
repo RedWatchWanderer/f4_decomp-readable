@@ -472,7 +472,7 @@ template void hkArrayBase<ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_c
 
 // @f4 0x1418934b0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1418934b0
 // src: reasoned name
 
 class hkMemoryAllocator {

@@ -678,7 +678,7 @@ public:
     void CheckPoisonWeapon(AlchemyItem* apPoison);
 
     unsigned char unknown308[0xa80];   // 0x308..0xd88
-    int iCurrentAmmoCount;   // 0xd88
+    int EquippingAmmoCount;   // 0xd88
 };
 
 // src: PC_PDB_2019 (FlagRestartMagicShaderForActorFunctor: the actor whose shaders restart)
@@ -719,7 +719,7 @@ class ActorValue
 {
 public:
     unsigned char unknown000[0x298];   // 0x0..0x298
-    ActorValueInfo* pAmmoWeightAV;   // 0x298
+    ActorValueInfo* pWEAP_RELOAD_SPEED_MULT;   // 0x298
 };
 
 namespace ActorItemEquipped
@@ -914,12 +914,12 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
                         RefreshEquippedActorValueCharge(arObject, equipIndex);
                         if (this == pPlayerRefr)
                         {
-                            pPlayer->iCurrentAmmoCount = -1;
+                            pPlayer->EquippingAmmoCount = -1;
                             BSTSingletonSDMBase_pinstanceS_FavoritesManager->ClearCurrentAmmoCount();
                             if (weapon.pObject)
                             {
                                 float fspeed = weapon.spInstanceData.pPtr ? static_cast<TESObjectWEAP::InstanceData*>(weapon.spInstanceData.pPtr)->fSpeed : static_cast<TESObjectWEAP*>(weapon.pObject)->weaponData.fSpeed;   // Q14: the speed read before the actor value (the PDB lists no such local)
-                                const ActorValueInfo& rinfo = *BSTSingletonImplicit<ActorValue>::QInstance().pAmmoWeightAV;   // Q14: the actor value looked up before the call
+                                const ActorValueInfo& rinfo = *BSTSingletonImplicit<ActorValue>::QInstance().pWEAP_RELOAD_SPEED_MULT;   // Q14: the actor value looked up before the call
                                 float fmult = GetActorValue(rinfo);
                                 pPlayer->SetGraphVariable(FixedStrings_strReloadSpeedMult, (fmult + 1.0f) * fspeed);
                                 float fzoom = (weapon.spInstanceData.pPtr && static_cast<TESObjectWEAP::InstanceData*>(weapon.spInstanceData.pPtr)->pZoomData) ? static_cast<TESObjectWEAP::InstanceData*>(weapon.spInstanceData.pPtr)->pZoomData->fOverlayFOVMult : (static_cast<TESObjectWEAP*>(weapon.pObject)->weaponData.pZoomData ? static_cast<TESObjectWEAP*>(weapon.pObject)->weaponData.pZoomData->fOverlayFOVMult : 0.25f);

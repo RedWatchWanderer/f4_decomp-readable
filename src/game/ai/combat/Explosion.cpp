@@ -420,15 +420,15 @@ void BSPointerHandleManagerInterface_Explosion_HandleManager_CreateHandle(unsign
 
 // Compares a stored handle against a hazard object.
 // src: PDB 1.10.155 (operator==)
-bool operator_eq_Explosion(layout::BSPointerHandle_Explosion* aHandle, Hazard* apHazard)
+bool operator_eq_Explosion(layout::BSPointerHandle_Explosion* aHandle, Hazard* apExplosion)
 {
     unsigned int iBits;
 
-    if (apHazard != nullptr) {
-        if ((apHazard->m_uiRefCount & 0x3FF) == 0)
+    if (apExplosion != nullptr) {
+        if ((apExplosion->m_uiRefCount & 0x3FF) == 0)
             iBits = BSUntypedPointerHandle_21_5_hNull;
         else
-            BSPointerHandleManagerInterface_Explosion_HandleManager_CreateHandle(&iBits, apHazard);
+            BSPointerHandleManagerInterface_Explosion_HandleManager_CreateHandle(&iBits, apExplosion);
         if (iBits == aHandle->iBits)
             goto equal;
     } else if (aHandle->iBits == BSUntypedPointerHandle_21_5_hNull) {
@@ -4381,13 +4381,13 @@ unsigned Find<ExplosionHandle, ExplosionEqual, BSTArrayHeapAllocator, Explosion*
 
 // @f4 0x140fb3f60  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride4FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start,
+uint32_t FindDwordKeyAt0Stride4FromIndex(const BSTArrayHeapAllocator* arArray, const uint32_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5> >,BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5> > >& arFunctor) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
-    for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {
-        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
+    for (uint32_t i = aiStartIndex; i < base->size && result == UINT32_MAX; ++i) {
+        const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 1 + 0] == *arValue) {
             result = i;
         }
     }
@@ -5899,11 +5899,11 @@ extern "C" void BSPointerHandleManagerInterface_Explosion_HandleManager_CreateHa
 // Compares a stored handle with the handle of the given object.  src: reasoned
 // name (handle equality test)
 // ArrayEqualFunctor<BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5> >,Explosion * __ptr64>::operator() in the 2019 PC symbols; placeholder name kept (unspellable name (lambda/anonymous/operator): ArrayEqualFunctor<BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5> >)
-bool ArrayEqualFunctor_operator_call_Explosion(void* unused, const uint32_t* value, Explosion** arTwo)
+bool ArrayEqualFunctor_operator_call_Explosion(void* unused, const uint32_t* arOne, Explosion** arTwo)
 {
     (void)unused;
 
-    uint32_t stored = *value;
+    uint32_t stored = *arOne;
     Explosion* object = *arTwo;
 
     if (object) {
@@ -6846,18 +6846,18 @@ void BSSimpleList_Explosion_ExplosionTarget_RemoveAll(BSSimpleList_Explosion_Exp
 }   // namespace ns_BSSimpleList_Explosion_ExplosionTarget_RemoveAll
 
 // @f4 0x140fb66a0  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_Manager(void* storage, uint32_t first, uint32_t count)
+void BSTArray_RemoveFast_Manager(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 8);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 
 // @f4 0x140fb6700  bscore/BSTArray.inl:1146
@@ -7403,12 +7403,12 @@ void init_bhkConvert_vHk2BSScaleSC_Explosion()
 }
 
 // @f4 0x142be8560
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

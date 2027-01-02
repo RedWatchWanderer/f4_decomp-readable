@@ -32,13 +32,13 @@ const void* BSNullImplAudio::BSNullImplAudio_GetSystemName() const
 namespace ns_BSNullImplAudio_GetNullImplSystemName {
 extern char NullAudioName;
 
-class BGSProcedureRangeExecState
+class BSNullImplAudio
 {
 public:
     const void* BSNullImplAudio_GetNullImplSystemName() const;
 };
 
-const void* BGSProcedureRangeExecState::BSNullImplAudio_GetNullImplSystemName() const
+const void* BSNullImplAudio::BSNullImplAudio_GetNullImplSystemName() const
 {
     return &NullAudioName;
 }

@@ -3348,14 +3348,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkaAnimationBinding_operator_delete(GameObject* object, uint64_t index)
+void hkaAnimationBinding_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418af640  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:110
@@ -3363,14 +3363,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbClipGenerator_operator_delete(GameObject* object, uint64_t index)
+void hkbClipGenerator_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418af690  Havok/behavior/behavior/generator/clip/hkbClipGenerator.h:34
@@ -3394,14 +3394,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbClipTriggerArray_operator_delete(GameObject* object, uint64_t index)
+void hkbClipTriggerArray_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418af930  Havok/common/base/types/hkrefptr.inl:109
@@ -3841,11 +3841,11 @@ struct PooledPairArray {
 };
 
 // src: reasoned name (empties the array and returns its block to the heap it came from)
-void hkArrayBase_hkbClipGenerator_Echo_clearAndDeallocate(PooledPairArray* array, PooledBlockHeap* heap)
+void hkArrayBase_hkbClipGenerator_Echo_clearAndDeallocate(PooledPairArray* array, PooledBlockHeap* alloc)
 {
     array->m_size = 0;
     if (array->m_capacityAndFlags >= 0) {
-        heap->bufFree(array->m_data, (array->m_capacityAndFlags & 0x3fffffff) * 16);
+        alloc->bufFree(array->m_data, (array->m_capacityAndFlags & 0x3fffffff) * 16);
     }
     array->m_data = nullptr;
     array->m_capacityAndFlags = 0x80000000;

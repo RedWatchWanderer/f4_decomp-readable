@@ -261,15 +261,15 @@ void BGSProcedureUseIdleMarker::InitExecState(BGSProcessContext& arContext) cons
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam_2(void* self, uint64_t key, void* arg);
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialTarget(void* self, void* arg);
 
-extern "C" void BGSProcedureUseIdleMarker_InitActorLocation(void* self, layout::BGSProcessContext* keyPtr, void* out)
+extern "C" void BGSProcedureUseIdleMarker_InitActorLocation(void* self, layout::BGSProcessContext* arContext, void* arVisitor)
 {
-    layout::BGSProcessParams* vtable = reinterpret_cast<layout::BGSProcessParams*>(keyPtr->rParams);
+    layout::BGSProcessParams* vtable = reinterpret_cast<layout::BGSProcessParams*>(arContext->rParams);
     void* arg = vtable->PackageData;
     void* result = BGSProcedureBase_ParameterArray_GetParam_2(reinterpret_cast<uint8_t*>(self) + 8, 0, arg);
     if (result != nullptr) {
         void* obj = reinterpret_cast<uint8_t*>(result) - 8;
         if (obj != nullptr) {
-            BGSVisitProceduresInitActorLocation_SetInitialTarget(out, obj);
+            BGSVisitProceduresInitActorLocation_SetInitialTarget(arVisitor, obj);
         }
     }
 }
@@ -536,9 +536,9 @@ extern "C" void AIProcess_StopCurrentIdle(void* self, void* obj, uint32_t flags,
 extern "C" void AIProcess_SetIdleTarget(void* self, uint32_t* value);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-extern "C" void BGSProcedureUseIdleMarkerExecState_CleanUp(void* self, layout::BGSProcedureCleanUpContext* objPtr)
+extern "C" void BGSProcedureUseIdleMarkerExecState_CleanUp(void* self, layout::BGSProcedureCleanUpContext* arContext)
 {
-    Actor* ractor = objPtr->rActor;
+    Actor* ractor = arContext->rActor;
     AIProcess* pproc = ractor->pCurrentProcess;
     if (pproc != nullptr) {
         AIProcess_StopCurrentIdle(pproc, ractor, 0, 1);
@@ -673,7 +673,7 @@ class BSPathingRequest
 public:
     virtual ~BSPathingRequest();
     void Destroy() { delete this; }
-    volatile long m_refCount;
+    volatile long uiRefCount;
 };
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
@@ -773,7 +773,7 @@ struct BSTSmartPointer
     BSTSmartPointer(const BSTSmartPointer& other) : m_pointer(other.m_pointer)
     {
         if (m_pointer)
-            _InterlockedIncrement(&m_pointer->m_refCount);
+            _InterlockedIncrement(&m_pointer->uiRefCount);
     }
 
     T* m_pointer;
@@ -865,7 +865,7 @@ void BGSProcedureUseIdleMarkerExecState::SaveGame(BGSSaveFormBuffer* apSaveGameB
     stream.Stream().DoWritePathingRequest(sprequest);
     apSaveGameBuffer->Write(bSkipMovement);
     BSPathingRequest* request = sprequest.m_pointer;
-    if (request && _InterlockedDecrement(&request->m_refCount) == 0)
+    if (request && _InterlockedDecrement(&request->uiRefCount) == 0)
         delete request;
     stream.PathingStreamSaveGame_dtor();
 }
@@ -878,7 +878,7 @@ class BSPathingRequest
 public:
     virtual ~BSPathingRequest();
     void Destroy() { delete this; }
-    volatile long m_refCount;
+    volatile long uiRefCount;
 };
 // src: symbol map (BSCRC32::GenerateCRC)
 namespace BSCRC32
@@ -993,9 +993,9 @@ struct BSTSmartPointer
         T* old = m_pointer;
         if (pointer != old) {
             if (pointer)
-                _InterlockedIncrement(&pointer->m_refCount);
+                _InterlockedIncrement(&pointer->uiRefCount);
             m_pointer = pointer;
-            if (old && _InterlockedDecrement(&old->m_refCount) == 0)
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
                 delete old;
         }
         return *this;
@@ -1103,7 +1103,7 @@ void BGSProcedureUseIdleMarkerExecState::LoadGame(BGSLoadFormBuffer* apLoadGameB
     apLoadGameBuffer->LoadDataEndian(&bSkipMovement, sizeof(bSkipMovement), sizeof(bSkipMovement));
     PathingFailedCounter = 0;
     BSPathingRequest* request = sprequest.m_pointer;
-    if (request && _InterlockedDecrement(&request->m_refCount) == 0)
+    if (request && _InterlockedDecrement(&request->uiRefCount) == 0)
         delete request;
     stream.PathingStreamLoadGame_dtor();
 }

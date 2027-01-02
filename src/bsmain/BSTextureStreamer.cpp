@@ -475,9 +475,9 @@ void BSTextureStreamer_GetDesc(void* arID, void* arDesc)
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
 void BSTextureStreamer_Manager_ExistsIn(void*, void*);
 
-void BSTextureStreamer_ExistsIn(void* apArg1)
+void BSTextureStreamer_ExistsIn(void* arID)
 {
-    BSTextureStreamer_Manager_ExistsIn(BSTSingletonSDMBase_pinstanceS_BSTextureStreamer, apArg1);
+    BSTextureStreamer_Manager_ExistsIn(BSTSingletonSDMBase_pinstanceS_BSTextureStreamer, arID);
 }
 
 // @f4 0x141caeeb0  bsmain/BSTextureStreamer.cpp:2586
@@ -2624,27 +2624,27 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BSResource<SetForEachC
 
 // @f4 0x141cb0d60  bscore/bstintrusiverbtree.h:45
 // src: PDB 1.10.155 name BSTIntrusiveRBTree::Iterate; description (ours): finds the neighboring node in tree order, ignoring the tagged parent color.
-const uintptr_t* BSTIntrusiveRBTree_TextureRequest_unsigned_int64_Iterate_LeftRight(const uintptr_t* node) {
+const uintptr_t* BSTIntrusiveRBTree_TextureRequest_unsigned_int64_Iterate_LeftRight(const uintptr_t* apNode) {
     const uintptr_t* result = nullptr;
-    if (node) {
-        const uintptr_t* branch = reinterpret_cast<const uintptr_t*>(node[20]);
+    if (apNode) {
+        const uintptr_t* branch = reinterpret_cast<const uintptr_t*>(apNode[20]);
         if (branch) {
             const uintptr_t* child = reinterpret_cast<const uintptr_t*>(branch[19]);
             if (child) {
                 do {
-                    node = child;
+                    apNode = child;
                     child = reinterpret_cast<const uintptr_t*>(child[19]);
                 } while (child);
-                return node;
+                return apNode;
             }
             return branch;
         }
-        const uintptr_t* parent = reinterpret_cast<const uintptr_t*>(node[18] & ~uintptr_t(1));
+        const uintptr_t* parent = reinterpret_cast<const uintptr_t*>(apNode[18] & ~uintptr_t(1));
         while (parent && !result) {
-            if (parent[19] == reinterpret_cast<uintptr_t>(node)) {
+            if (parent[19] == reinterpret_cast<uintptr_t>(apNode)) {
                 result = parent;
             } else {
-                node = parent;
+                apNode = parent;
                 parent = reinterpret_cast<const uintptr_t*>(parent[18] & ~uintptr_t(1));
             }
         }
@@ -3553,23 +3553,23 @@ struct FreeBlock   // the members used here
 };
 
 // src: REASONED rotates the selected node and preserves the color bit in every parent link.
-void RotateTreeRightWithParentTagAt38(uintptr_t* root, FreeBlock* node) {
-    FreeBlock* pnewRotationRoot = node->pLeft;
-    const uintptr_t oldParentAndColor = node->uiParentAndBlack;
+void RotateTreeRightWithParentTagAt38(uintptr_t* arpTreeRoot, FreeBlock* apNode) {
+    FreeBlock* pnewRotationRoot = apNode->pLeft;
+    const uintptr_t oldParentAndColor = apNode->uiParentAndBlack;
     FreeBlock* moved = pnewRotationRoot->pRight;
-    pnewRotationRoot->pRight = node;
-    node->uiParentAndBlack = (node->uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pnewRotationRoot);
+    pnewRotationRoot->pRight = apNode;
+    apNode->uiParentAndBlack = (apNode->uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(pnewRotationRoot);
     const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
-    node->pLeft = moved;
+    apNode->pLeft = moved;
     if (moved) {
         FreeBlock* child = moved;
-        child->uiParentAndBlack = (child->uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(node);
+        child->uiParentAndBlack = (child->uiParentAndBlack & 1) | reinterpret_cast<uintptr_t>(apNode);
     }
     uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
     FreeBlock* replacement = pnewRotationRoot;
-    FreeBlock* original = node;
+    FreeBlock* original = apNode;
     if (!parent) {
-        *root = reinterpret_cast<uintptr_t>(replacement);
+        *arpTreeRoot = reinterpret_cast<uintptr_t>(replacement);
     } else if (parent[3] == reinterpret_cast<uintptr_t>(original)) {
         parent[3] = reinterpret_cast<uintptr_t>(replacement);
     } else {
@@ -3646,14 +3646,14 @@ struct BSTScatterTableKernel {
     uint32_t uiLastFree;
     BSTScatterTableEntry* pTerminator;
 
-    int32_t SetAtIfNotPresent(BSTScatterTableEntry* entries, uint32_t hash, const ID* key, const ID* unusedVal);
+    int32_t SetAtIfNotPresent(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const ID* aKey, const ID* aValue);
 };
 
 // src: PC_PDB_2019 0x141cb1b00
-int32_t BSTScatterTableKernel::SetAtIfNotPresent(BSTScatterTableEntry* entries, uint32_t auiHashValue, const ID* aKey, const ID* aValue) {
+int32_t BSTScatterTableKernel::SetAtIfNotPresent(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const ID* aKey, const ID* aValue) {
     int32_t result = 0;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (uiSize - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (uiSize - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(*aKey, pTerminator);
             --uiFree;
@@ -3668,11 +3668,11 @@ int32_t BSTScatterTableKernel::SetAtIfNotPresent(BSTScatterTableEntry* entries, 
                 cur = cur->pNext;
             } while (cur != pTerminator);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSResource_ID(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSResource_ID(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC(&existingHash, &phead->Item, sizeof(ID), 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (uiSize - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (uiSize - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, phead->pNext);
                         phead->pNext = freeEntry;
@@ -3752,8 +3752,8 @@ struct BSBTreeFile_BPTree {
     BSBTreeFile_BPTree(BSTextureStreamer::Pager* owner);
 };
 
-BSBTreeFile_BPTree::BSBTreeFile_BPTree(BSTextureStreamer::Pager* owner)
-    : pFPol(owner), uiActive(0), uiDepth(0)
+BSBTreeFile_BPTree::BSBTreeFile_BPTree(BSTextureStreamer::Pager* apFPol)
+    : pFPol(apFPol), uiActive(0), uiDepth(0)
 {
     state.cursor = 0;
     Block* first = 0;
@@ -13327,13 +13327,13 @@ struct Deletable
 	virtual ~Deletable();
 };
 
-void std_unique_ptr_reset_BSTextureStreamer(Deletable** apThis, Deletable* apObject)
+void std_unique_ptr_reset_BSTextureStreamer(Deletable** apThis, Deletable* _Ptr)
 {
-	if (apObject != *apThis)
+	if (_Ptr != *apThis)
 	{
 		if (*apThis)
 			delete (*apThis);
-		*apThis = apObject;
+		*apThis = _Ptr;
 	}
 }
 

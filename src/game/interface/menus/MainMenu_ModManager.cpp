@@ -85,16 +85,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool MainMenu_ModManager_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool MainMenu_ModManager_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::MainMenu_ModManager_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::MainMenu_ModManager_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -3734,12 +3734,12 @@ void FilePathUtilities_SplitExt(const char*, BSStaticStringT_260*, BSStaticStrin
 void ModManager_FixModDependencies();
 void ModManager_SetLoadedPlugins(bool);
 
-void ModManager_DoDeleteModFromLibrary(Value* args) {
+void ModManager_DoDeleteModFromLibrary(Value* arLibraryEntry) {
     ModManager_ChangedPluginOrder = true;
     Value dataObjVal;
     Value contentIdVal;
     Value modDataObj;
-    if (args->Get("dataObj", dataObjVal) && dataObjVal.Get("contentId", contentIdVal) &&
+    if (arLibraryEntry->Get("dataObj", dataObjVal) && dataObjVal.Get("contentId", contentIdVal) &&
         (ModManager_ModsDataMap.Get(contentIdVal.String(), modDataObj) || ModManager_BlacklistedMods.Get(contentIdVal.String(), modDataObj)) &&
         BSPlatform_BSBethesdaPlatform_IsLoggedIn(BSTSingletonSDMBase_pinstanceS_BSPlatform, true)) {
         ModManager_DoDeleteMod(&modDataObj);
@@ -3749,7 +3749,7 @@ void ModManager_DoDeleteModFromLibrary(Value* args) {
         bool foundManifest = false;
         char strcontentId[260];
         memset(strcontentId, 0, sizeof(strcontentId));
-        args->Get("filename", filenameVal);
+        arLibraryEntry->Get("filename", filenameVal);
         const char* modsFolder = sModsDownloadDirectory_uValue_str;
         BSStaticStringT_260 strPath;
         BSStringT_char_FixedLengthMemoryManagementPol_SPrintF(&strPath, "%s%s", BSGameDataSystemUtility_QInstance()->cModsStagingDirectory, modsFolder);
@@ -5375,11 +5375,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ModManager_DownloadImageRequest_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_ModManager_DownloadImageRequest_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<ModManager::DownloadImageRequest*,ModManager::DownloadImageRequest*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -8618,13 +8618,13 @@ template unsigned int BSTArray<ns_BSTArray_ModManager_DownloadImageRequest_BSTAr
 extern void BSTArray_ConstructItems_BSPlatform_BSUserContent(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
-uint32_t BSTArray_BSUserContent_BSTArrayHeapAllocator_Add(uint8_t* fields, const void* value) {
+uint32_t BSTArray_BSUserContent_BSTArrayHeapAllocator_Add(uint8_t* fields, const void* aValue) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t iindex = entries->AddUninitialized(callback, heap->capacity, 0x158);
     if (iindex != UINT32_MAX) {
-        BSTArray_ConstructItems_BSPlatform_BSUserContent(fields, iindex, 1, value);
+        BSTArray_ConstructItems_BSPlatform_BSUserContent(fields, iindex, 1, aValue);
     }
     return iindex;
 }
@@ -8664,9 +8664,9 @@ struct UInt32ArrayFirst
 };
 
 // Appends one value to the array, growing it through the heap allocator when it is full.
-uint32_t BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Add(UInt32ArrayFirst* array, const uint32_t* value)
+uint32_t BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_Add(UInt32ArrayFirst* array, const uint32_t* aValue)
 {
-    return array->PushBack(*value);
+    return array->PushBack(*aValue);
 }
 
 // @f4 0x140b79340  bscore/BSTArray.inl:584
@@ -9059,9 +9059,9 @@ ModManager::DownloadedTextureData* ModManager::DownloadedTextureData::GetBestDat
 }   // namespace ns_ModManager_DownloadedTextureData_GetBestDataToUse
 
 // @f4 0x140b79a00  bscore/BSTArray.inl:865
-int64_t BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
+int64_t BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t aWhere)
 {
-    int64_t a = *reinterpret_cast<int64_t*>(rdx);
+    int64_t a = *reinterpret_cast<int64_t*>(aWhere);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }

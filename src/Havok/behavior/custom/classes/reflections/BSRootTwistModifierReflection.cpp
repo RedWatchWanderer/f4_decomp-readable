@@ -7,10 +7,10 @@
 
 void BSRootTwistModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSRootTwistModifier(void* apThis)
+void finishLoadedObjectBSRootTwistModifier(void* p)
 {
-	if (apThis)
-		BSRootTwistModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSRootTwistModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df29d0  Havok/behavior/custom/classes/reflections/BSRootTwistModifierReflection.cpp:135

@@ -877,7 +877,7 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorTrackTarget_LoadG
 
 // @f4 0x14114cef0  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextFlee {
-// addr: 0x140886780
+// addr: 0x14114cef0
 // src: reasoned name
 
 extern "C" {
@@ -1131,15 +1131,15 @@ struct CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_SaveGame_Re
 // Reasoned: a save handler that does not use its own state: writes the current record, then its float.
 struct CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_SaveGame_Handler
 {
-    void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_SaveGame(CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_SaveGame_Records* records, CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_SaveGame_Buffer* buffer);
+    void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_SaveGame(CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_SaveGame_Records* apThread, CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_SaveGame_Buffer* apSaveGameBuffer);
 };
 
-void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_SaveGame_Handler::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_SaveGame(CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_SaveGame_Records* records, CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_SaveGame_Buffer* buffer)
+void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_SaveGame_Handler::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_SaveGame(CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_SaveGame_Records* apThread, CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_SaveGame_Buffer* apSaveGameBuffer)
 {
-    CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_SaveGame_Record* record = reinterpret_cast<CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_SaveGame_Record*>(records->Stack_pBuffer + records->uiStackPosition);
-    record->CombatStaticBlackboard_SaveGame_CombatBehaviorContextFlee(buffer);
-    record->BGSWorldLocation_SaveGame(buffer);
-    buffer->WriteFloat(record->value);
+    CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_SaveGame_Record* record = reinterpret_cast<CombatBehaviorTreeCreateContextNode_CombatBehaviorContextHide_SaveGame_Record*>(apThread->Stack_pBuffer + apThread->uiStackPosition);
+    record->CombatStaticBlackboard_SaveGame_CombatBehaviorContextFlee(apSaveGameBuffer);
+    record->BGSWorldLocation_SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->WriteFloat(record->value);
 }
 
 // @f4 0x14114d480  game/ai/combat/CombatBehaviorTreeNode.inl:59
@@ -1154,8 +1154,8 @@ extern "C" void CombatBehaviorEnableBlackboardFlag_SaveGame(void* entry, void* a
 
 // CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorEnableBlackboardFlag: CombatBehaviorTreeNodeObjectBase<CombatBehaviorEnableBlackboardFlag>
 // virtual function slot 6.  Appends the node's selected entry to the given array.
-void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorEnableBlackboardFlag(void*, CombatBehaviorNodeData* node, void* array) {
-    CombatBehaviorEnableBlackboardFlag_SaveGame(reinterpret_cast<char*>(node->Stack_pBuffer) + node->uiStackPosition, array);
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorEnableBlackboardFlag(void*, CombatBehaviorNodeData* apThread, void* apSaveGameBuffer) {
+    CombatBehaviorEnableBlackboardFlag_SaveGame(reinterpret_cast<char*>(apThread->Stack_pBuffer) + apThread->uiStackPosition, apSaveGameBuffer);
 }
 
 // @f4 0x14114d4a0  game/ai/combat/CombatBehaviorTreeNode.inl:59
@@ -1320,11 +1320,11 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceSuccess_SaveGame()
 // @f4 0x14114d620  game/ai/combat/CombatBehaviorTreeNode.inl:59
 void AITimer_SaveGame(void* apThis, void* apArg);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorHide_SaveGame(void* apThis, CombatBehaviorThread* apStack, void* apArg)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorHide_SaveGame(void* apThis, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-	char* pValue = reinterpret_cast<char*>(apStack->Stack.pBuffer) + apStack->uiStackPosition;
-	AITimer_SaveGame(pValue, apArg);
-	AITimer_SaveGame(pValue + 8, apArg);
+	char* pValue = reinterpret_cast<char*>(apThread->Stack.pBuffer) + apThread->uiStackPosition;
+	AITimer_SaveGame(pValue, apSaveGameBuffer);
+	AITimer_SaveGame(pValue + 8, apSaveGameBuffer);
 }
 
 // @f4 0x14114d660  game/ai/combat/CombatBehaviorTreeNode.inl:59
@@ -2383,12 +2383,12 @@ struct RefSlot {
 
 typedef void (*ReleaseMethod)(RefCountedObject* self);
 
-extern RefSlot BSTSingletonSDMBase_pinstanceS_Pathing;
+extern RefSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlee(void)
 {
-    int i = 0x1fffff;
-    RefSlot* slot = &BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    RefSlot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --slot;
         RefCountedObject* object = slot->object;

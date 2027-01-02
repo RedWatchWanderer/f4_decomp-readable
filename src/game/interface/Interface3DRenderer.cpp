@@ -423,7 +423,7 @@ struct Renderer
     unsigned char NeedsLightSetup; // +0x59
     uint8_t pad5a[0x26];
     NiRefObject* spScreenAttachedElementRoot; // +0x80
-    void MainScreen_SetScreenAttached3D(NiAVObject* apArg2);
+    void MainScreen_SetScreenAttached3D(NiAVObject* apRoot3D);
 };
 
 
@@ -1258,9 +1258,9 @@ void Interface3D_Renderer_RenderPreAA(UnkSwitchTarget* auiDestTarget)
 
 // @f4 0x140ae6c70  game/interface/Interface3DRenderer.cpp:1437
 extern void Interface3D_Renderer_RenderAll(void* context, bool flag);
-void Interface3D_Renderer_RenderPostAA(void* context)
+void Interface3D_Renderer_RenderPostAA(void* auiDestTarget)
 {
-    Interface3D_Renderer_RenderAll(context, true);
+    Interface3D_Renderer_RenderAll(auiDestTarget, true);
 }
 
 // @f4 0x140ae6c80  game/interface/Interface3DRenderer.cpp:1500
@@ -2648,7 +2648,7 @@ class BSShaderAccumulator
 public:
     uint8_t pad000[0x558];
     ShadowSceneNode* pActiveShadowSceneNode;
-    uint32_t uiRenderMode;
+    uint32_t eRenderMode;
     uint32_t pad564;
     uint8_t pad568[8];
     NiPoint3Raw kEyePosition;
@@ -2734,7 +2734,7 @@ void Interface3D::Renderer::DrawModelForward(NiAVObject* apRoot, ShadowSceneNode
         DrawPassFunctor functor = { this };
         spAccum->pActiveShadowSceneNode = apSSN;
         spAccum->kEyePosition = apCamera->m_kWorld_m_Translate;
-        spAccum->uiRenderMode = 0;
+        spAccum->eRenderMode = 0;
 
         for (BSGeometryPassEntry& entry : pGeom->Passes) { if (!functor(entry.pPass)) break; }
 
@@ -3199,7 +3199,7 @@ extern "C" void Interface3D_Renderer_CloseOffScreenDebugMode()
 namespace ns_Interface3D_EnumerateRenderers {
 typedef std::function<void(void*&)> HandlerCallback;
 
-int Interface3D_EnumerateRenderersT(HandlerCallback* callback, bool skipDisabled);
+int Interface3D_EnumerateRenderersT(HandlerCallback* arFn, bool abEnabledOnly);
 
 // Invokes every registered handler through the callback, then destroys the
 // callback object; returns the number of handlers invoked.
@@ -3256,9 +3256,9 @@ struct KeyedFixedString
     BSFixedString astrName;  // 08
 };
 
-KeyedFixedString::KeyedFixedString(const void* key, const BSFixedString& name) :
-    pr(key),
-    astrName(name)
+KeyedFixedString::KeyedFixedString(const void* _Pr, const BSFixedString& _AstrName) :
+    pr(_Pr),
+    astrName(_AstrName)
 {
 }
 }   // namespace ns_Interface3DRenderer_lambda_2487eac1_ctor

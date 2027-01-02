@@ -196,7 +196,7 @@ class BSPathingSolution : public BSIntrusiveRefCounted
 {
   public:
     // FindClosestPointOnPathXY: the nearest point of the path to a location, seen from above
-    bool FindClosestPointOnPath(const NiPoint3& arLocation, float afStartParameter, float& arfParameter, NiPoint3A& arPoint) const;
+    bool FindClosestPointOnPath(const NiPoint3& arPoint, float afMinParameter, float& arfReturnParameter, NiPoint3A& arReturnPoint) const;
 
     BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112> > VirtualPathingNodes;
     int iFirstLoadedVirtualNodeIndex;

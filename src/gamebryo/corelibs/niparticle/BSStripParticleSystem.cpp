@@ -58,16 +58,16 @@ extern "C" void* BSStripPSysData_ctor_ushort(void* aData, unsigned short aMaxPar
 extern "C" void NiParticleSystem_ctor_NiPSysData(void* aSystem, void* aData, bool aWorldSpace);
 
 // BSStripParticleSystem::BSStripParticleSystem  // src: PDB 1.10.155
-void* BSStripParticleSystem__BSStripParticleSystem(void* aThis, unsigned short aMaxParticles, bool aHasColors,
-                    unsigned short aMaxSegments, float aStartCapSize, float aEndCapSize,
-                    bool aDoZPrePass, bool aWorldSpace)
+void* BSStripParticleSystem__BSStripParticleSystem(void* aThis, unsigned short usMaxNumParticles, bool bHasColors,
+                    unsigned short usMaxNumSegments, float afStartCapSize, float afEndCapSize,
+                    bool abDoZPrePass, bool bWorldSpace)
 {
     void* data = operator new(0xd0);
     if (data != nullptr)
-        data = BSStripPSysData_ctor_ushort(data, aMaxParticles, aHasColors, aMaxSegments,
-                             aStartCapSize, aEndCapSize, aDoZPrePass);
+        data = BSStripPSysData_ctor_ushort(data, usMaxNumParticles, bHasColors, usMaxNumSegments,
+                             afStartCapSize, afEndCapSize, abDoZPrePass);
 
-    NiParticleSystem_ctor_NiPSysData(aThis, data, aWorldSpace);
+    NiParticleSystem_ctor_NiPSysData(aThis, data, bWorldSpace);
     *(void**)aThis = (void*)&BSStripParticleSystem_vftable;
     return aThis;
 }

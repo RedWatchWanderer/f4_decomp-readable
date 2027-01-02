@@ -58,10 +58,10 @@ struct hkIntVectorData
 };
 
 // Sort order of the integer planes in hkcdPlanarGeometryWeldUtil::weldPlanes: by the third coordinate, then the second, then the first.
-int hkcdPlaneWeldUtilImpl_vectorLess(const hkIntVectorData& left, const hkIntVectorData& right)
+int hkcdPlaneWeldUtilImpl_vectorLess(const hkIntVectorData& ivA, const hkIntVectorData& ivB)
 {
-    const __m128i leftValues = left.m_quad;
-    const __m128i rightValues = right.m_quad;
+    const __m128i leftValues = ivA.m_quad;
+    const __m128i rightValues = ivB.m_quad;
     const int equalMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpeq_epi32(rightValues, leftValues))) & 3;
     const int lessMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpgt_epi32(rightValues, leftValues))) & 7;
     return (0xfaf8faf0u >> ((lessMask << 2) | equalMask)) & 1;     // the table holds the answer for every combination of the masks

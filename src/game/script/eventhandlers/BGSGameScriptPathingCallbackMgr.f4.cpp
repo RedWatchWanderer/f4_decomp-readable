@@ -326,16 +326,16 @@ struct PathingCallbackMgr {
     BSSpinLock kLatentCallsLock;
     char pad14[0xc];
     ScatterTable table;
-    bool AddLatent(unsigned int uniqueID, IVirtualMachine* vm, unsigned int stackID);
+    bool AddLatent(unsigned int auiUniqueID, IVirtualMachine* apVM, unsigned int auiStackID);
 };
 
-bool PathingCallbackMgr::AddLatent(unsigned int auiUniqueID, IVirtualMachine* vm, unsigned int auiStackID)
+bool PathingCallbackMgr::AddLatent(unsigned int auiUniqueID, IVirtualMachine* apVM, unsigned int auiStackID)
 {
     LockGuard guard(&kLatentCallsLock);
     bool ok = false;
-    if (vm) {
+    if (apVM) {
         ContextScope scope;
-        GameScript_Internal_LatentPathingCallback value(auiStackID, vm);
+        GameScript_Internal_LatentPathingCallback value(auiStackID, apVM);
         ScatterTable* t = &table;
         unsigned int hash;
         BSCRC32_GenerateCRC_2(&hash, auiUniqueID, 0);

@@ -14,9 +14,9 @@ struct Holder {
 };
 
 // Reports entry 32 as "Door".  src: STRING "Door"
-void GameScript_BindTESObjectDOORTypeToScript(Holder* holder)
+void GameScript_BindTESObjectDOORTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(32, "Door");
+    apVM->pPtr->RegisterObjectType(32, "Door");
 }
 
 // @f4 0x142adb910  bsscript/bsscriptconstants.h:46

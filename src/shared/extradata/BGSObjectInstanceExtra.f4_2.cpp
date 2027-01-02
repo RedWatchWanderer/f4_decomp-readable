@@ -873,16 +873,16 @@ inline BGSKeyword* AsKeyword(TESForm* form) {
 }
 
 // src: PC_PDB_2019 0x14003d120
-bool BGSObjectInstanceExtra::UpdateLimbSubsegmentDamage(Actor& actor, const ActorValueInfo& arActorValue, float aOriginalCondition, float aNewCondition) {
+bool BGSObjectInstanceExtra::UpdateLimbSubsegmentDamage(Actor& arActor, const ActorValueInfo& arActorValue, float aOriginalCondition, float aNewCondition) {
     bool changed = false;
     const BGSKeyword* ppreventSubsegmentDamage = AsKeyword(ActorPreventSubsegmentDamage_DO_pForm);
     const BGSKeyword* pallowSubsegmentDamage = AsKeyword(ActorAllowSubsegmentDamage_DO_pForm);
-    if (actor.keywords.HasKeyword(pallowSubsegmentDamage) ||
-        (!actor.ExcludesLimbDamage() && !actor.keywords.HasKeyword(ppreventSubsegmentDamage))) {
-        NiAVObject* const model = actor.Get3D(false);
+    if (arActor.keywords.HasKeyword(pallowSubsegmentDamage) ||
+        (!arActor.ExcludesLimbDamage() && !arActor.keywords.HasKeyword(ppreventSubsegmentDamage))) {
+        NiAVObject* const model = arActor.Get3D(false);
         if (model) {
             BSScrapArray<LimbSubsegmentDamage> modData;
-            BGSBodyPartData* pbodyPartData = actor.GetBodyPartData();
+            BGSBodyPartData* pbodyPartData = arActor.GetBodyPartData();
             if (pbodyPartData) {
                 BGSBodyPart* part = pbodyPartData->GetBodyPart(&arActorValue);
                 if (part) {
@@ -891,19 +891,19 @@ bool BGSObjectInstanceExtra::UpdateLimbSubsegmentDamage(Actor& actor, const Acto
                         const float threshold = static_cast<float>(iPartialCrippleAV.uValue.u);
                         if (aOriginalCondition > threshold && !(aNewCondition > threshold)) {
                             NiAVObject* limbNode = model->GetObjectByName(part->GoreObjectName);
-                            if (!limbNode && actor.pCurrentProcess) {
-                                limbNode = actor.pCurrentProcess->GetDamageNode(static_cast<BGSBodyPartDefs::LIMB_ENUM>(part->Data_cType));
+                            if (!limbNode && arActor.pCurrentProcess) {
+                                limbNode = arActor.pCurrentProcess->GetDamageNode(static_cast<BGSBodyPartDefs::LIMB_ENUM>(part->Data_cType));
                             }
                             if (limbNode) {
                                 NiTransform goreTransform;
-                                actor.SetupDismembermentGoreTransform(*part, *limbNode, 0.0f, goreTransform);
-                                actor.ExplodeLimb(static_cast<BGSBodyPartDefs::LIMB_ENUM>(part->Data_cType), limbNode, goreTransform);
+                                arActor.SetupDismembermentGoreTransform(*part, *limbNode, 0.0f, goreTransform);
+                                arActor.ExplodeLimb(static_cast<BGSBodyPartDefs::LIMB_ENUM>(part->Data_cType), limbNode, goreTransform);
                             }
                         }
                     } else {
                         const float threshold = static_cast<float>(iPartialCrippleAV.uValue.u);
                         if (!(aOriginalCondition > threshold) && aNewCondition > threshold && part->Data_pArtObject) {
-                            BSTSingletonSDMBase_pinstanceS_ProcessLists->FinishModelEffect(&actor, part->Data_pArtObject);
+                            BSTSingletonSDMBase_pinstanceS_ProcessLists->FinishModelEffect(&arActor, part->Data_pArtObject);
                         }
                     }
 
@@ -948,19 +948,19 @@ bool BGSObjectInstanceExtra::UpdateLimbSubsegmentDamage(Actor& actor, const Acto
                         }
                     }
 
-                    if (explosionSegment && actor.pParentCell) {
+                    if (explosionSegment && arActor.pParentCell) {
                         const NiWorldTransform& world = explosionSegment->transforms->world;
                         const __m128 rowX = world.rotation[0];
                         const __m128 rowY = world.rotation[1];
                         const __m128 rowZ = world.rotation[2];
                         const __m128 position = world.translation;
-                        BGSExplosion* explosion = actor.GetRace()->GetSubsegmentExplosion();
-                        TESObjectCELL* const cell = actor.pParentCell;
+                        BGSExplosion* explosion = arActor.GetRace()->GetSubsegmentExplosion();
+                        TESObjectCELL* const cell = arActor.pParentCell;
                         SpawnExplosionData spawn(explosion ? explosion : SubsegmentDefaultExplosion_pForm, position, rowX, rowY, rowZ);
                         spawn.fScale = 1.0f;
                         spawn.pCell = cell;
-                        spawn.pSpawnRef = &actor;
-                        spawn.pOwnerRef = &actor;
+                        spawn.pSpawnRef = &arActor;
+                        spawn.pOwnerRef = &arActor;
                         Explosion::SpawnExplosion(spawn);
                     }
                 }

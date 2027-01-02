@@ -902,18 +902,18 @@ struct hkbSymbolIdMap {
   virtual uint32_t getInternal(uint32_t value);
 };
 
-uint32_t hkbUtils_convertInternalIdToInternalId(hkbSymbolIdMap *first, hkbSymbolIdMap *second,
-                       uint32_t value) {
-  if (first == second) {
-    return value;
+uint32_t hkbUtils_convertInternalIdToInternalId(hkbSymbolIdMap *aToExternalIdMap, hkbSymbolIdMap *bToExternalIdMap,
+                       uint32_t aInternalIndex) {
+  if (aToExternalIdMap == bToExternalIdMap) {
+    return aInternalIndex;
   }
-  if (first) {
-    value = first->getExternal(value);
+  if (aToExternalIdMap) {
+    aInternalIndex = aToExternalIdMap->getExternal(aInternalIndex);
   }
-  if (second) {
-    value = second->getInternal(value);
+  if (bToExternalIdMap) {
+    aInternalIndex = bToExternalIdMap->getInternal(aInternalIndex);
   }
-  return value;
+  return aInternalIndex;
 }
 
 // @f4 0x14172cf80  Havok/common/base/container/array/hkarray.h:346

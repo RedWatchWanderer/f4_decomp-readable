@@ -41,14 +41,14 @@
 #include "layout/WeakPtr_DisplayObject.h"
 
 // @f4 0x1420bc880  Scaleform/gfx/as3/as3_movieroot.cpp:422
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_MovieRoot_OnOpCode()
 {
     return false;
 }
 
 // @f4 0x1420bc890  Scaleform/gfx/as3/as3_tracer.cpp:8842
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_Tracer_OnOpCode()
 {
     return false;
@@ -3105,7 +3105,7 @@ void Value::PickUnsafe(void* v)
 }   // namespace ns_Scaleform_GFx_AS3_Value_PickUnsafe_Object
 
 // @f4 0x1420be4f0  Scaleform/gfx/GFx_DisplayObject.h:478
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_DisplayObjectBase_PointTestLocal()
 {
     return false;
@@ -3132,15 +3132,15 @@ struct ShapeObject
 
 bool Scaleform_GFx_DrawingContext_DefPointTestLocal(void* object, void* arg, uint8_t flag, void* owner);
 
-bool Scaleform_GFx_AS3_ShapeObject_PointTestLocal(ShapeObject* self, void* arg, uint8_t flag)
+bool Scaleform_GFx_AS3_ShapeObject_PointTestLocal(ShapeObject* self, void* pt, uint8_t hitTestMask)
 {
     void* object = self->pDrawing;
     if (object != 0)
     {
-        if (Scaleform_GFx_DrawingContext_DefPointTestLocal(object, arg, flag & 1, self))
+        if (Scaleform_GFx_DrawingContext_DefPointTestLocal(object, pt, hitTestMask & 1, self))
             return true;
     }
-    return self->pDef->DefPointTestLocal(arg, flag & 1, self);
+    return self->pDef->DefPointTestLocal(pt, hitTestMask & 1, self);
 }
 
 // @f4 0x1420be670  Scaleform/kernel/sf_array.h:531
@@ -3281,7 +3281,7 @@ void Scaleform_ArrayBase_PopBack_InteractiveObject(Scaleform_ArrayBase* self, ui
 
 // @f4 0x1420be7d0  Scaleform/kernel/sf_array.h:519
 namespace ns_Scaleform_ArrayBase_PopBack_Value {
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(void* self, uint64_t newSize, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(void* self, uint64_t pheapAddr, uint64_t newSize);
 
 struct Value {
     uint32_t Flags;
@@ -4603,7 +4603,7 @@ void Scaleform_GFx_DisplayObjectBase_PropagateScale9GridExists() {
 }
 
 // @f4 0x1420c1320  Scaleform/render/Render_Context.h:437
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_ContextImpl_EntryData_PropagateUp()
 {
     return false;
@@ -9411,14 +9411,14 @@ static inline void releaseObject(RefObject* object)
         Scaleform_GFx_ASStringNode_ReleaseNode((Counter*)object);
 }
 
-void Scaleform_GFx_AS3_VM_RegisterClassTraits_AS3_All(void* unused, Scaleform_GFx_AS3_ClassTraits_Traits* source, VMAppDomain* target)
+void Scaleform_GFx_AS3_VM_RegisterClassTraits_AS3_All(void* unused, Scaleform_GFx_AS3_ClassTraits_Traits* source, VMAppDomain* appDomain)
 {
     Traits* holder = source->ITraits;
     void* nested = holder->Ns;
     RefObject* output;
     void* result = holder->GetName((void**)&output);
     void* local = source;
-    Scaleform_GFx_AS3_MultinameHash_Add(&target->ClassTraitsSet, result, nested, &local);
+    Scaleform_GFx_AS3_MultinameHash_Add(&appDomain->ClassTraitsSet, result, nested, &local);
     releaseObject(output);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_RegisterClassTraits_AS3_All
@@ -14090,7 +14090,7 @@ struct GASRefCountBase {
 };
 
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* obj);
-void Scaleform_ArrayDataBase_ResizeNoConstruct_VMAppDomain(void* array, const void* newSize, unsigned long long size);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_VMAppDomain(void* array, const void* pheapAddr, unsigned long long newSize);
 
 struct DomainArray {
     SPtr<VMAppDomain>* Data;
@@ -22169,13 +22169,13 @@ void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
 // src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_Geolocation(ArrData* self, void* heap, uint64_t newCap);
 
-void Scaleform_ArrayDataBase_Geolocation_ptr_AllocatorLH_Geolocation_ptr_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_Geolocation_ptr_AllocatorLH_Geolocation_ptr_ResizeNoConstruct(ArrData* self, void* pheapAddr, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_Geolocation(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_Geolocation(self, pheapAddr, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_Geolocation(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_Geolocation(self, pheapAddr, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
@@ -25284,107 +25284,107 @@ void Scaleform_Render_ShapeDataInterface_Rewind() {
 }
 
 // @f4 0x1420cd200  Scaleform/kernel/sf_hash.h:82
-uint64_t Scaleform_FixedSizeHash_unsigned_long_SDBM_Hash(const void* object, uint64_t count, uint64_t hash)
+uint64_t Scaleform_FixedSizeHash_unsigned_long_SDBM_Hash(const void* data_in, uint64_t size, uint64_t seed)
 {
-    while (count != 0) {
-        uint8_t value = static_cast<const uint8_t*>(object)[--count];
-        hash = hash * 0x1003f + value;
+    while (size != 0) {
+        uint8_t value = static_cast<const uint8_t*>(data_in)[--size];
+        seed = seed * 0x1003f + value;
     }
-    return hash;
+    return seed;
 }
 
 // @f4 0x1420cd230  Scaleform/kernel/sf_hash.h:82
-uint64_t Scaleform_FixedSizeHash_Scaleform_GFx_AS3_GASRefCountBase_SDBM_Hash(const void* object, uint64_t count, uint64_t hash)
+uint64_t Scaleform_FixedSizeHash_Scaleform_GFx_AS3_GASRefCountBase_SDBM_Hash(const void* data_in, uint64_t size, uint64_t seed)
 {
-    while (count != 0) {
-        uint8_t value = static_cast<const uint8_t*>(object)[--count];
-        hash = hash * 0x1003f + value;
+    while (size != 0) {
+        uint8_t value = static_cast<const uint8_t*>(data_in)[--size];
+        seed = seed * 0x1003f + value;
     }
-    return hash;
+    return seed;
 }
 
 // @f4 0x1420cd260  Scaleform/kernel/sf_hash.h:82
-uint64_t Scaleform_FixedSizeHash_SDBM_Hash_AbcMultinameHash(const void* object, uint64_t count, uint64_t hash)
+uint64_t Scaleform_FixedSizeHash_SDBM_Hash_AbcMultinameHash(const void* data_in, uint64_t size, uint64_t seed)
 {
-    while (count != 0) {
-        uint8_t value = static_cast<const uint8_t*>(object)[--count];
-        hash = hash * 0x1003f + value;
+    while (size != 0) {
+        uint8_t value = static_cast<const uint8_t*>(data_in)[--size];
+        seed = seed * 0x1003f + value;
     }
-    return hash;
+    return seed;
 }
 
 // @f4 0x1420cd290  Scaleform/kernel/sf_hash.h:82
-uint64_t Scaleform_FixedSizeHash_SDBM_Hash_GASRefCountBase(const void* object, uint64_t count, uint64_t hash)
+uint64_t Scaleform_FixedSizeHash_SDBM_Hash_GASRefCountBase(const void* data_in, uint64_t size, uint64_t seed)
 {
-    while (count != 0) {
-        uint8_t value = static_cast<const uint8_t*>(object)[--count];
-        hash = hash * 0x1003f + value;
+    while (size != 0) {
+        uint8_t value = static_cast<const uint8_t*>(data_in)[--size];
+        seed = seed * 0x1003f + value;
     }
-    return hash;
+    return seed;
 }
 
 // @f4 0x1420cd2c0  Scaleform/kernel/sf_hash.h:82
-uint64_t Scaleform_FixedSizeHash_SDBM_Hash_GlobalObjectScript(const void* object, uint64_t count, uint64_t hash)
+uint64_t Scaleform_FixedSizeHash_SDBM_Hash_GlobalObjectScript(const void* data_in, uint64_t size, uint64_t seed)
 {
-    while (count != 0) {
-        uint8_t value = static_cast<const uint8_t*>(object)[--count];
-        hash = hash * 0x1003f + value;
+    while (size != 0) {
+        uint8_t value = static_cast<const uint8_t*>(data_in)[--size];
+        seed = seed * 0x1003f + value;
     }
-    return hash;
+    return seed;
 }
 
 // @f4 0x1420cd2f0  Scaleform/kernel/sf_hash.h:82
-uint64_t Scaleform_FixedSizeHash_Scaleform_GFx_ASString_SDBM_Hash(const void* object, uint64_t count, uint64_t hash)
+uint64_t Scaleform_FixedSizeHash_Scaleform_GFx_ASString_SDBM_Hash(const void* data_in, uint64_t size, uint64_t seed)
 {
-    while (count != 0) {
-        uint8_t value = static_cast<const uint8_t*>(object)[--count];
-        hash = hash * 0x1003f + value;
+    while (size != 0) {
+        uint8_t value = static_cast<const uint8_t*>(data_in)[--size];
+        seed = seed * 0x1003f + value;
     }
-    return hash;
+    return seed;
 }
 
 // @f4 0x1420cd320  Scaleform/kernel/sf_hash.h:82
-uint64_t Scaleform_FixedSizeHash_Scaleform_GFx_AS3_Abc_MbiInd_SDBM_Hash(const void* object, uint64_t count, uint64_t hash)
+uint64_t Scaleform_FixedSizeHash_Scaleform_GFx_AS3_Abc_MbiInd_SDBM_Hash(const void* data_in, uint64_t size, uint64_t seed)
 {
-    while (count != 0) {
-        uint8_t value = static_cast<const uint8_t*>(object)[--count];
-        hash = hash * 0x1003f + value;
+    while (size != 0) {
+        uint8_t value = static_cast<const uint8_t*>(data_in)[--size];
+        seed = seed * 0x1003f + value;
     }
-    return hash;
+    return seed;
 }
 
 // @f4 0x1420cd350  Scaleform/gfx/as3/as3_value.cpp:1295
-uint64_t Scaleform_GFx_AS3_Value_HashFunctor_SDBM_Hash(const void* object, uint64_t count, uint64_t hash)
+uint64_t Scaleform_GFx_AS3_Value_HashFunctor_SDBM_Hash(const void* data_in, uint64_t size, uint64_t seed)
 {
-    while (count != 0) {
-        uint8_t value = static_cast<const uint8_t*>(object)[--count];
-        hash = hash * 0x1003f + value;
+    while (size != 0) {
+        uint8_t value = static_cast<const uint8_t*>(data_in)[--size];
+        seed = seed * 0x1003f + value;
     }
-    return hash;
+    return seed;
 }
 
 // @f4 0x1420cd710  Scaleform/kernel/SF_Std.h:47
 void itoa_s(void*, void*);
 
-void* Scaleform_SFitoa(void* apArg1, void* apArg2)
+void* Scaleform_SFitoa(void* val, void* dest)
 {
-    itoa_s(apArg1, apArg2);
-    return apArg2;
+    itoa_s(val, dest);
+    return dest;
 }
 
 // @f4 0x1420cd730  Scaleform/kernel/SF_Std.h:286
 extern "C" int _vsnprintf_s(char* buffer, size_t sizeOfBuffer, size_t count, const char* format, va_list args);
 
-int64_t Scaleform_SFsprintf(char* buffer, size_t bufferSize, const char* format, ...)
+int64_t Scaleform_SFsprintf(char* dest, size_t destsize, const char* format, ...)
 {
     va_list args;
     va_start(args, format);
-    int result = _vsnprintf_s(buffer, bufferSize, (size_t)-1, format, args);
+    int result = _vsnprintf_s(dest, destsize, (size_t)-1, format, args);
     va_end(args);
 
     if (result == -1) {
-        buffer[bufferSize - 1] = 0;
-        return (int64_t)(bufferSize - 1);
+        dest[destsize - 1] = 0;
+        return (int64_t)(destsize - 1);
     }
     return result;
 }
@@ -25625,12 +25625,12 @@ struct Bits
     unsigned char* pData;      // +0x00
 };
 
-void Scaleform_FixedBitSetBase_Scaleform_AllocatorDH_unsigned_char_341_Set(Bits* self, unsigned int index, bool set)
+void Scaleform_FixedBitSetBase_Scaleform_AllocatorDH_unsigned_char_341_Set(Bits* self, unsigned int bitIndex, bool set)
 {
     if (set)
-        self->pData[index >> 3] |= (unsigned char)(1 << (index & 7));
+        self->pData[bitIndex >> 3] |= (unsigned char)(1 << (bitIndex & 7));
     else
-        self->pData[index >> 3] &= (unsigned char)~(1 << (index & 7));
+        self->pData[bitIndex >> 3] &= (unsigned char)~(1 << (bitIndex & 7));
 }
 
 // @f4 0x1420cd970  Scaleform/kernel/sf_bitset.h:68
@@ -25639,9 +25639,9 @@ struct BitArray
     uint8_t* pData;
 };
 
-void Scaleform_FixedBitSetBase_Scaleform_AllocatorLH_unsigned_char_323_Set(const BitArray* array, uint32_t index)
+void Scaleform_FixedBitSetBase_Scaleform_AllocatorLH_unsigned_char_323_Set(const BitArray* array, uint32_t bitIndex)
 {
-    array->pData[index >> 3] |= static_cast<uint8_t>(1U << (index & 7));
+    array->pData[bitIndex >> 3] |= static_cast<uint8_t>(1U << (bitIndex & 7));
 }
 
 // @f4 0x1420cd990  Scaleform/kernel/sf_hash.h:1295

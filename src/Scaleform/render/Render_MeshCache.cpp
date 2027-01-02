@@ -121,42 +121,42 @@ struct Hash {
     Table* pTable;
 };
 
-void Scaleform_HashSetBase_MeshCacheItem_ptr_HashFunctor_add_MeshCacheItem_ptr(Hash* self, void* out, unsigned long long* val, unsigned long long hash) {
+void Scaleform_HashSetBase_MeshCacheItem_ptr_HashFunctor_add_MeshCacheItem_ptr(Hash* self, void* pmemAddr, unsigned long long* key, unsigned long long hashValue) {
     Table* t = self->pTable;
     if (!t) {
-        Scaleform_HashSetBase_setRawCapacity_MeshCacheItem(self, out, 8);
+        Scaleform_HashSetBase_setRawCapacity_MeshCacheItem(self, pmemAddr, 8);
     } else if (t->count * 5 > t->mask * 4 + 4) {
-        Scaleform_HashSetBase_setRawCapacity_MeshCacheItem(self, out, t->mask * 2 + 2);
+        Scaleform_HashSetBase_setRawCapacity_MeshCacheItem(self, pmemAddr, t->mask * 2 + 2);
     }
     t = self->pTable;
-    hash &= t->mask;
+    hashValue &= t->mask;
     self->pTable->count++;
     t = self->pTable;
-    Bucket* b = &t->buckets[hash];
+    Bucket* b = &t->buckets[hashValue];
     unsigned long long next = b->next;
     unsigned long long v;
     if (next == (unsigned long long)-2) {
         b->next = (unsigned long long)-1;
-        v = *val;
+        v = *key;
     } else {
         unsigned long long mask = t->mask;
-        unsigned long long idx = hash;
+        unsigned long long idx = hashValue;
         do {
             idx = (idx + 1) & mask;
         } while (t->buckets[idx].next != (unsigned long long)-2);
         Bucket* freeB = &t->buckets[idx];
-        if (b->key == hash) {
+        if (b->key == hashValue) {
             if (freeB) {
                 freeB->next = next;
                 freeB->key = b->key;
                 freeB->val = b->val;
             }
-            v = *val;
+            v = *key;
             b->next = idx;
         } else {
             unsigned long long prev = b->key;
             Bucket* p = &t->buckets[prev];
-            while (p->next != hash) {
+            while (p->next != hashValue) {
                 prev = p->next;
                 p = &t->buckets[prev];
             }
@@ -166,11 +166,11 @@ void Scaleform_HashSetBase_MeshCacheItem_ptr_HashFunctor_add_MeshCacheItem_ptr(H
                 freeB->val = b->val;
             }
             p->next = idx;
-            v = *val;
+            v = *key;
             b->next = (unsigned long long)-1;
         }
     }
-    b->key = hash;
+    b->key = hashValue;
     b->val = v;
 }
 
@@ -290,15 +290,15 @@ MeshCacheConfig* Scaleform_Render_MeshCacheConfig_ctor(MeshCacheConfig* self) { 
 
 // @f4 0x14243c050  Scaleform/render/Render_MeshCache.h:604
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* Scaleform_Render_MeshCache_MeshResult_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* Scaleform_Render_MeshCache_MeshResult_ctor(unsigned int* self, const unsigned int* arg)
 {
-    *self = *source;
+    *self = *arg;
     return self;
 }
 
 // @f4 0x14243c060  Scaleform/render/Render_MeshCache.h:603
 struct LocalS { int Value; };
-LocalS* Scaleform_Render_MeshCache_MeshResult_ctor_ResultType(LocalS* self, int value) { self->Value = value; return self; }
+LocalS* Scaleform_Render_MeshCache_MeshResult_ctor_ResultType(LocalS* self, int val) { self->Value = val; return self; }
 
 // @f4 0x14243c070  Scaleform/render/Render_MeshCache.cpp:557
 namespace ns_Scaleform_Render_MeshStagingBuffer_ctor {
@@ -423,19 +423,19 @@ void Scaleform_Render_MeshCache_StagingBufferPrep_GenerateMeshes(Scaleform_Rende
 
 // src: reasoned name (constructor: takes a hold on every non-empty resource in the list, charging the budget for
 // resources nobody held before)
-Scaleform_Render_MeshCache_StagingBufferPrep* Scaleform_Render_MeshCache_StagingBufferPrep_ctor(Scaleform_Render_MeshCache_StagingBufferPrep* scope, Scaleform_Render_MeshCache* budget, PooledResourceList* list, void* context, bool flag)
+Scaleform_Render_MeshCache_StagingBufferPrep* Scaleform_Render_MeshCache_StagingBufferPrep_ctor(Scaleform_Render_MeshCache_StagingBufferPrep* scope, Scaleform_Render_MeshCache* cache, PooledResourceList* list, void* format, bool canCopyData)
 {
-    scope->pCache = budget;
+    scope->pCache = cache;
     scope->MC = list;
     scope->PinMeshes = true;
-    scope->pVertexFormat = context;
-    scope->CanCopyData = flag;
+    scope->pVertexFormat = format;
+    scope->CanCopyData = canCopyData;
     uint32_t count = list->count;
     for (uint32_t i = 0; i < count; ++i) {
         PooledResource* resource = *reinterpret_cast<PooledResource**>(scope->MC->Meshes_pData + i * scope->MC->Meshes_StrideSize);
         if (resource->size) {
             if (resource->holders == 0) {
-                budget->StagingBuffer_TotalPinnedSize += resource->size;
+                cache->StagingBuffer_TotalPinnedSize += resource->size;
             }
             ++resource->holders;
             scope->held[i] = true;
@@ -816,9 +816,9 @@ struct MeshCacheItem
     int unk2c;
     int HashKey;
 };
-int Scaleform_Render_MeshCacheItem_HashFunctor_operator_call(const void* context, const MeshCacheItem* record)
+int Scaleform_Render_MeshCacheItem_HashFunctor_operator_call(const void* context, const MeshCacheItem* pdata)
 {
-    return record->HashKey;
+    return pdata->HashKey;
 }
 
 // @f4 0x14243c450
@@ -1109,10 +1109,10 @@ struct Cls {
 
 struct Mesh;
 
-extern "C" bool Scaleform_Render_MeshStagingBuffer_AllocateMesh(Cls* self, Mesh* pmesh, uint64_t vertexCount, uint64_t vertexSize, uint64_t align)
+extern "C" bool Scaleform_Render_MeshStagingBuffer_AllocateMesh(Cls* self, Mesh* pmesh, uint64_t vertexCount, uint64_t vertexSize, uint64_t indexCount)
 {
     uint64_t rsi = vertexCount * vertexSize;
-    uint64_t rbp = (align * 2 + 0xf + rsi) & 0xfffffffffffffff0ULL;
+    uint64_t rbp = (indexCount * 2 + 0xf + rsi) & 0xfffffffffffffff0ULL;
     uint64_t out;
     if (!Scaleform_Render_MeshStagingBuffer_AllocateBufferSpace(self, &out, rbp)) {
         return false;
@@ -1121,7 +1121,7 @@ extern "C" bool Scaleform_Render_MeshStagingBuffer_AllocateMesh(Cls* self, Mesh*
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(pmesh) + 0x28) = rbp;
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(pmesh) + 0x44) = static_cast<uint32_t>(vertexCount);
     ((Scaleform::Render::Mesh*)pmesh)->StagingBufferOffset = rax;
-    ((Scaleform::Render::Mesh*)pmesh)->IndexCount = static_cast<uint32_t>(align);
+    ((Scaleform::Render::Mesh*)pmesh)->IndexCount = static_cast<uint32_t>(indexCount);
     ((Scaleform::Render::Mesh*)pmesh)->StagingBufferIndexOffset = rax + rsi;
     uint64_t head = *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 0x28);
     Mesh* link = reinterpret_cast<Mesh*>(reinterpret_cast<uint8_t*>(pmesh) + 0x10);
@@ -2189,15 +2189,15 @@ public:
 
 struct Drainer
 {
-    bool EvictLRU(QueueNode* queue, void* context, size_t limit);
+    bool EvictLRU(QueueNode* list, void* context, size_t size);
 
     Handler* pCache;   // 00
 };
 
-bool Drainer::EvictLRU(QueueNode* queue, void* context, size_t limit)
+bool Drainer::EvictLRU(QueueNode* list, void* context, size_t size)
 {
-    while (queue->next != queue) {
-        if (pCache->Evict(queue->next, context, 0) >= limit)
+    while (list->next != list) {
+        if (pCache->Evict(list->next, context, 0) >= size)
             return true;
     }
     return false;
@@ -2890,17 +2890,17 @@ struct MeshBase
 // Reasoned: counts an item, adding its size to the total the first time.
 struct Scaleform_Render_MeshStagingBuffer_PinMesh_Total
 {
-    void Scaleform_Render_MeshStagingBuffer_PinMesh(Scaleform::Render::MeshBase* item);
+    void Scaleform_Render_MeshStagingBuffer_PinMesh(Scaleform::Render::MeshBase* pmesh);
 
     uint8_t  unk00[0x10];
     uint64_t TotalPinnedSize; // 0x10
 };
 
-void Scaleform_Render_MeshStagingBuffer_PinMesh_Total::Scaleform_Render_MeshStagingBuffer_PinMesh(Scaleform::Render::MeshBase* item)
+void Scaleform_Render_MeshStagingBuffer_PinMesh_Total::Scaleform_Render_MeshStagingBuffer_PinMesh(Scaleform::Render::MeshBase* pmesh)
 {
-    if (item->PinCount == 0)
-        TotalPinnedSize += item->StagingBufferSize;
-    ++item->PinCount;
+    if (pmesh->PinCount == 0)
+        TotalPinnedSize += pmesh->StagingBufferSize;
+    ++pmesh->PinCount;
 }
 
 // @f4 0x14243d9a0  Scaleform/render/Render_MeshCache.cpp:967
@@ -3384,10 +3384,10 @@ struct DynamicMesh {
 };
 
 // Copies indices into the group's slice of the index buffer.
-void DynamicMesh::Scaleform_Render_ComplexMeshVertexOutput_SetIndices(uint32_t group, uint32_t offset, const uint16_t* source, uint32_t count) {
+void DynamicMesh::Scaleform_Render_ComplexMeshVertexOutput_SetIndices(uint32_t fillIndex, uint32_t indexOffset, const uint16_t* indices, uint32_t indexCount) {
     if (AllocState == 3) {
-        uint16_t* target = pIndexDataStart + (static_cast<size_t>(pMesh->FillRecords_Data_Data[group].IndexOffset) + offset);
-        memcpy(target, source, static_cast<size_t>(count) * sizeof(uint16_t));
+        uint16_t* target = pIndexDataStart + (static_cast<size_t>(pMesh->FillRecords_Data_Data[fillIndex].IndexOffset) + indexOffset);
+        memcpy(target, indices, static_cast<size_t>(indexCount) * sizeof(uint16_t));
     }
 }
 

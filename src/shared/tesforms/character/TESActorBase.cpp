@@ -173,13 +173,13 @@ struct TESActorBase_SetAutoCalc_Object
     uint8_t unk1b[0x4d];
 };
 
-extern "C" void TESActorBase_SetAutoCalc(TESActorBase_SetAutoCalc_Object* self, uint8_t rdx)
+extern "C" void TESActorBase_SetAutoCalc(TESActorBase_SetAutoCalc_Object* self, uint8_t abAC)
 {
     if (self->cFormType == 0x2d)
     {
         TESActorBase_SetAutoCalc_Object* arg_rcx = (TESActorBase_SetAutoCalc_Object*)((uint8_t*)self + 0x68);
-        int32_t arg_rdx = rdx;
-        uint8_t arg_r8 = rdx;
+        int32_t arg_rdx = abAC;
+        uint8_t arg_r8 = abAC;
         uint8_t arg_r9 = 1;
         int32_t arg_edx = 0x10;
         TESActorBaseData_SetFlagBit(arg_rcx, arg_edx, arg_r8, arg_r9);
@@ -557,15 +557,15 @@ void BGSLoadGameBuffer_LoadStringA_char(SourceFile* file, char* buffer);
 void BGSLocalizedString_SetString(void* extraData, char* buffer);
 
 // Loads the form's base data and components, then its extra data when the file has it.
-void TESActorBase_LoadGame(TESActorBase* form, SourceFile* file)
+void TESActorBase_LoadGame(TESActorBase* form, SourceFile* apLoadGameBuffer)
 {
-    TESForm_LoadGame(form, file);
-    TESActorBaseData_LoadGame(form->component68, file);
-    TESSpellList_LoadGame(form->componentE8, file);
-    TESAIForm_LoadGame(form->componentF8, file);
-    if (file->HasExtraData()) {
+    TESForm_LoadGame(form, apLoadGameBuffer);
+    TESActorBaseData_LoadGame(form->component68, apLoadGameBuffer);
+    TESSpellList_LoadGame(form->componentE8, apLoadGameBuffer);
+    TESAIForm_LoadGame(form->componentF8, apLoadGameBuffer);
+    if (apLoadGameBuffer->HasExtraData()) {
         char pfullname[0x110];
-        BGSLoadGameBuffer_LoadStringA_char(file, pfullname);
+        BGSLoadGameBuffer_LoadStringA_char(apLoadGameBuffer, pfullname);
         uint32_t savedContext = etMemContextS;
         etMemContextS = 0x62;
         BGSLocalizedString_SetString(form->strFullName, pfullname);
@@ -677,9 +677,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool TESActorBase_lambda_1cea00ad_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
+bool TESActorBase_lambda_1cea00ad_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1081,12 +1081,12 @@ void init_bhkConvert_vHk2BSScaleSC_TESActorBase()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESActorBase
 
 // @f4 0x142b6e170
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

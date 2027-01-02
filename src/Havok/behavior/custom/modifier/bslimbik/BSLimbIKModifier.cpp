@@ -348,9 +348,9 @@ struct Record
     float m_castOffset;
     float m_timeStep;
 };
-void BSLimbIKModifier_update(Record* record, unsigned int context, float value)
+void BSLimbIKModifier_update(Record* record, unsigned int context, float timestep)
 {
-    record->m_timeStep = value;
+    record->m_timeStep = timestep;
 }
 
 // @f4 0x141f6bf10  Havok/behavior/custom/modifier/bslimbik/BSLimbIKModifier.cpp:74

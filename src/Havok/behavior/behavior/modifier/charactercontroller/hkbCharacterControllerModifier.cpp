@@ -169,11 +169,11 @@ struct Object3
 
 unsigned char hkbCharacterControllerDriver_isSupported(void*, Object*);
 
-void hkbCharacterControllerModifier_update(Object3* apArg1, Object* apArg2)
+void hkbCharacterControllerModifier_update(Object3* apArg1, Object* context)
 {
-    if (apArg2->m_character->m50 != 0)
+    if (context->m_character->m50 != 0)
     {
-        apArg1->m_isTouchingGround = hkbCharacterControllerDriver_isSupported(apArg2->m_character->m50, apArg2);
+        apArg1->m_isTouchingGround = hkbCharacterControllerDriver_isSupported(context->m_character->m50, context);
     }
 }
 
@@ -324,14 +324,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbCharacterControllerModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbCharacterControllerModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ecde10

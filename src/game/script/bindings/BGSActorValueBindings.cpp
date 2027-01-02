@@ -15,9 +15,9 @@ struct Holder {
 };
 
 // Reports entry 98 as "ActorValue".  src: STRING "ActorValue"
-void GameScript_BindActorValueTypeToScript(Holder* holder)
+void GameScript_BindActorValueTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(98, "ActorValue");
+    apVM->pPtr->RegisterObjectType(98, "ActorValue");
 }
 
 // @f4 0x1413a4e40  game/script/bindings/BGSActorValueBindings.cpp:41
@@ -28,9 +28,9 @@ void GameScript_BindActorValueToScript()
 
 // @f4 0x1413a4e50  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSActorValueBindings_lambda_3be798f6_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSActorValueBindings_lambda_3be798f6_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -52,9 +52,9 @@ bool BGSActorValueBindings_lambda_3be798f6_operator_call(unsigned int* apValue, 
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool BGSActorValueBindings_lambda_c1b5c7f4_operator_call(void*, void** handle)
+bool BGSActorValueBindings_lambda_c1b5c7f4_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 

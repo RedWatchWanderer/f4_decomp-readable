@@ -130,7 +130,7 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-ErrorLogger::ErrorLogger(const char* logName) : sLogName(logName)
+ErrorLogger::ErrorLogger(const char* asLogName) : sLogName(asLogName)
 {
 }
 }
@@ -970,11 +970,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_LogEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_LogEvent(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<BSScript::LogEvent>*,BSTEventSink<BSScript::LogEvent>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }

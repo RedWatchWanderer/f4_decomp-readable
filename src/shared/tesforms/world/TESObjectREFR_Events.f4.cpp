@@ -641,9 +641,9 @@ extern Manager* QSource_TESCommandModeEnterEvent();
 extern void BSTEventSource_TESCommandModeEnterEvent_Notify(Manager* manager, ObjectRef* reference);
 
 // Passes the address of a copy of a counted reference to a call on the manager.
-void TESObjectREFR_Events_SendCommandModeEnter(const ObjectRef* reference)
+void TESObjectREFR_Events_SendCommandModeEnter(const ObjectRef* ahActor)
 {
-    ObjectRef copy(*reference);
+    ObjectRef copy(*ahActor);
     BSTEventSource_TESCommandModeEnterEvent_Notify(QSource_TESCommandModeEnterEvent(), &copy);
 }
 }   // namespace ns_TESObjectREFR_Events_SendCommandModeEnter
@@ -707,9 +707,9 @@ extern Manager* QSource_TESCommandModeExitEvent();
 extern void BSTEventSource_TESCommandModeExitEvent_Notify(Manager* manager, ObjectRef* reference);
 
 // Passes the address of a copy of a counted reference to a call on the manager.
-void TESObjectREFR_Events_SendCommandModeExit(const ObjectRef* reference)
+void TESObjectREFR_Events_SendCommandModeExit(const ObjectRef* ahActor)
 {
-    ObjectRef copy(*reference);
+    ObjectRef copy(*ahActor);
     BSTEventSource_TESCommandModeExitEvent_Notify(QSource_TESCommandModeExitEvent(), &copy);
 }
 
@@ -774,9 +774,9 @@ extern Manager* QSource_TESEnterBleedoutEvent();
 extern void BSTEventSource_TESEnterBleedoutEvent_Notify(Manager* manager, ObjectRef* reference);
 
 // Passes the address of a copy of a counted reference to a call on the manager.
-void TESObjectREFR_Events_SendEnterBleedout(const ObjectRef* reference)
+void TESObjectREFR_Events_SendEnterBleedout(const ObjectRef* ahSubject)
 {
-    ObjectRef copy(*reference);
+    ObjectRef copy(*ahSubject);
     BSTEventSource_TESEnterBleedoutEvent_Notify(QSource_TESEnterBleedoutEvent(), &copy);
 }
 
@@ -841,9 +841,9 @@ extern Manager* QSource_TESEnterSneakingEvent();
 extern void BSTEventSource_TESEnterSneakingEvent_Notify(Manager* manager, ObjectRef* reference);
 
 // Passes the address of a copy of a counted reference to a call on the manager.
-void TESObjectREFR_Events_SendEnterSneaking(const ObjectRef* reference)
+void TESObjectREFR_Events_SendEnterSneaking(const ObjectRef* ahSubject)
 {
-    ObjectRef copy(*reference);
+    ObjectRef copy(*ahSubject);
     BSTEventSource_TESEnterSneakingEvent_Notify(QSource_TESEnterSneakingEvent(), &copy);
 }
 
@@ -908,9 +908,9 @@ extern Manager* QSource_TESEscortWaitStartEvent();
 extern void BSTEventSource_TESEscortWaitStartEvent_Notify(Manager* manager, ObjectRef* reference);
 
 // Passes the address of a copy of a counted reference to a call on the manager.
-void TESObjectREFR_Events_SendEscortWaitStart(const ObjectRef* reference)
+void TESObjectREFR_Events_SendEscortWaitStart(const ObjectRef* ahActor)
 {
-    ObjectRef copy(*reference);
+    ObjectRef copy(*ahActor);
     BSTEventSource_TESEscortWaitStartEvent_Notify(QSource_TESEscortWaitStartEvent(), &copy);
 }
 
@@ -975,9 +975,9 @@ extern Manager* QSource_TESEscortWaitStopEvent();
 extern void BSTEventSource_TESEscortWaitStopEvent_Notify(Manager* manager, ObjectRef* reference);
 
 // Passes the address of a copy of a counted reference to a call on the manager.
-void TESObjectREFR_Events_SendEscortWaitStop(const ObjectRef* reference)
+void TESObjectREFR_Events_SendEscortWaitStop(const ObjectRef* ahActor)
 {
-    ObjectRef copy(*reference);
+    ObjectRef copy(*ahActor);
     BSTEventSource_TESEscortWaitStopEvent_Notify(QSource_TESEscortWaitStopEvent(), &copy);
 }
 
@@ -1120,9 +1120,9 @@ extern Manager* QSource_TESInitScriptEvent();
 extern void BSTEventSource_TESInitScriptEvent_Notify(Manager* manager, ObjectRef* reference);
 
 // Passes the address of a copy of a counted reference to a call on the manager.
-void TESObjectREFR_Events_SendInitScript(const ObjectRef* reference)
+void TESObjectREFR_Events_SendInitScript(const ObjectRef* ahObjectInitialized)
 {
-    ObjectRef copy(*reference);
+    ObjectRef copy(*ahObjectInitialized);
     BSTEventSource_TESInitScriptEvent_Notify(QSource_TESInitScriptEvent(), &copy);
 }
 }   // namespace ns_TESObjectREFR_Events_SendInitScript
@@ -1185,9 +1185,9 @@ extern Manager* QSource_TESPickpocketFailedEvent();
 extern void BSTEventSource_TESPickpocketFailedEvent_Notify(Manager* manager, ObjectRef* reference);
 
 // Passes the address of a copy of a counted reference to a call on the manager.
-void TESObjectREFR_Events_SendPickpocketFailed(const ObjectRef* reference)
+void TESObjectREFR_Events_SendPickpocketFailed(const ObjectRef* aspVictimRef)
 {
-    ObjectRef copy(*reference);
+    ObjectRef copy(*aspVictimRef);
     BSTEventSource_TESPickpocketFailedEvent_Notify(QSource_TESPickpocketFailedEvent(), &copy);
 }
 }   // namespace ns_TESObjectREFR_Events_SendPickpocketFailed
@@ -1251,9 +1251,9 @@ extern Manager* QSource_TESResetEvent();
 extern void BSTEventSource_TESResetEvent_Notify(Manager* manager, ObjectRef* reference);
 
 // Passes the address of a copy of a counted reference to a call on the manager.
-void TESObjectREFR_Events_SendReset(const ObjectRef* reference)
+void TESObjectREFR_Events_SendReset(const ObjectRef* ahObject)
 {
-    ObjectRef copy(*reference);
+    ObjectRef copy(*ahObject);
     BSTEventSource_TESResetEvent_Notify(QSource_TESResetEvent(), &copy);
 }
 
@@ -1267,9 +1267,9 @@ void TESObjectREFR_Events_SendReset(const ObjectRef* reference)
 void* QSource_TESSwitchRaceCompleteEvent();
 void BSTEventSource_TESSwitchRaceCompleteEvent_Notify(void* manager, const NiPointer<TESObjectREFR>& ref);
 
-void TESObjectREFR_Events_SendSwitchRaceCompleteEvent(const NiPointer<TESObjectREFR>& ref)
+void TESObjectREFR_Events_SendSwitchRaceCompleteEvent(const NiPointer<TESObjectREFR>& ahSubject)
 {
-    NiPointer<TESObjectREFR> copy(ref);
+    NiPointer<TESObjectREFR> copy(ahSubject);
     BSTEventSource_TESSwitchRaceCompleteEvent_Notify(QSource_TESSwitchRaceCompleteEvent(), copy);
 }
 
@@ -1331,9 +1331,9 @@ extern Manager* QSource_TESOnPCDialogueTargetEvent();
 extern void BSTEventSource_TESOnPCDialogueTargetEvent_Notify(Manager* manager, ObjectRef* reference);
 
 // Passes the address of a copy of a counted reference to a call on the manager.
-void TESObjectREFR_Events_SendActorForOnPCDialogueTarget(const ObjectRef* reference)
+void TESObjectREFR_Events_SendActorForOnPCDialogueTarget(const ObjectRef* ahRef)
 {
-    ObjectRef copy(*reference);
+    ObjectRef copy(*ahRef);
     BSTEventSource_TESOnPCDialogueTargetEvent_Notify(QSource_TESOnPCDialogueTargetEvent(), &copy);
 }
 }   // namespace ns_TESObjectREFR_Events_SendActorForOnPCDialogueTarget
@@ -1396,9 +1396,9 @@ extern Manager* QSource_BGSOnPlayerHealTeammateEvent();
 extern void BSTEventSource_BGSOnPlayerHealTeammateEvent_Notify(Manager* manager, ObjectRef* reference);
 
 // Passes the address of a copy of a counted reference to a call on the manager.
-void TESObjectREFR_Events_SendOnPlayerHealTeammate(const ObjectRef* reference)
+void TESObjectREFR_Events_SendOnPlayerHealTeammate(const ObjectRef* ahRef)
 {
-    ObjectRef copy(*reference);
+    ObjectRef copy(*ahRef);
     BSTEventSource_BGSOnPlayerHealTeammateEvent_Notify(QSource_BGSOnPlayerHealTeammateEvent(), &copy);
 }
 }   // namespace ns_TESObjectREFR_Events_SendOnPlayerHealTeammate
@@ -1461,9 +1461,9 @@ extern Manager* QSource_BGSOnPlayerCompanionDismiss();
 extern void BSTEventSource_BGSOnPlayerCompanionDismiss_Notify(Manager* manager, ObjectRef* reference);
 
 // Passes the address of a copy of a counted reference to a call on the manager.
-void TESObjectREFR_Events_SendOnPlayerCompanionDismiss(const ObjectRef* reference)
+void TESObjectREFR_Events_SendOnPlayerCompanionDismiss(const ObjectRef* ahRef)
 {
-    ObjectRef copy(*reference);
+    ObjectRef copy(*ahRef);
     BSTEventSource_BGSOnPlayerCompanionDismiss_Notify(QSource_BGSOnPlayerCompanionDismiss(), &copy);
 }
 }   // namespace ns_TESObjectREFR_Events_SendOnPlayerCompanionDismiss
@@ -1526,9 +1526,9 @@ extern Manager* QSource_BGSOnPlayerCreateRobotEvent();
 extern void BSTEventSource_BGSOnPlayerCreateRobotEvent_Notify(Manager* manager, ObjectRef* reference);
 
 // Passes the address of a copy of a counted reference to a call on the manager.
-void TESObjectREFR_Events_SendOnPlayerCreateRobot(const ObjectRef* reference)
+void TESObjectREFR_Events_SendOnPlayerCreateRobot(const ObjectRef* aspRobot)
 {
-    ObjectRef copy(*reference);
+    ObjectRef copy(*aspRobot);
     BSTEventSource_BGSOnPlayerCreateRobotEvent_Notify(QSource_BGSOnPlayerCreateRobotEvent(), &copy);
 }
 }   // namespace ns_TESObjectREFR_Events_SendOnPlayerCreateRobot
@@ -1591,9 +1591,9 @@ extern Manager* QSource_BGSOnPlayerEnterVertibirdEvent();
 extern void BSTEventSource_BGSOnPlayerEnterVertibirdEvent_Notify(Manager* manager, ObjectRef* reference);
 
 // Passes the address of a copy of a counted reference to a call on the manager.
-void TESObjectREFR_Events_SendOnPlayerEnterVertibird(const ObjectRef* reference)
+void TESObjectREFR_Events_SendOnPlayerEnterVertibird(const ObjectRef* ahRef)
 {
-    ObjectRef copy(*reference);
+    ObjectRef copy(*ahRef);
     BSTEventSource_BGSOnPlayerEnterVertibirdEvent_Notify(QSource_BGSOnPlayerEnterVertibirdEvent(), &copy);
 }
 }   // namespace ns_TESObjectREFR_Events_SendOnPlayerEnterVertibird
@@ -1656,9 +1656,9 @@ extern Manager* QSource_BGSOnPlayerUseWorkBenchEvent();
 extern void BSTEventSource_BGSOnPlayerUseWorkBenchEvent_Notify(Manager* manager, ObjectRef* reference);
 
 // Passes the address of a copy of a counted reference to a call on the manager.
-void TESObjectREFR_Events_SendOnPlayerUseWorkBench(const ObjectRef* reference)
+void TESObjectREFR_Events_SendOnPlayerUseWorkBench(const ObjectRef* ahRef)
 {
-    ObjectRef copy(*reference);
+    ObjectRef copy(*ahRef);
     BSTEventSource_BGSOnPlayerUseWorkBenchEvent_Notify(QSource_BGSOnPlayerUseWorkBenchEvent(), &copy);
 }
 }   // namespace ns_TESObjectREFR_Events_SendOnPlayerUseWorkBench
@@ -1721,9 +1721,9 @@ extern Manager* QSource_BGSOnSpeechChallengeAvailable();
 extern void BSTEventSource_BGSOnSpeechChallengeAvailable_Notify(Manager* manager, ObjectRef* reference);
 
 // Passes the address of a copy of a counted reference to a call on the manager.
-void TESObjectREFR_Events_SendOnSpeechChallengeAvailable(const ObjectRef* reference)
+void TESObjectREFR_Events_SendOnSpeechChallengeAvailable(const ObjectRef* ahRef)
 {
-    ObjectRef copy(*reference);
+    ObjectRef copy(*ahRef);
     BSTEventSource_BGSOnSpeechChallengeAvailable_Notify(QSource_BGSOnSpeechChallengeAvailable(), &copy);
 }
 }   // namespace ns_TESObjectREFR_Events_SendOnSpeechChallengeAvailable

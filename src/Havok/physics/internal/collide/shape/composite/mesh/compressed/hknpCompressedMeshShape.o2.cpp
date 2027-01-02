@@ -170,7 +170,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1415df5b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_Codec3Axis5 {
-// addr: 0x1415d7160
+// addr: 0x1415df5b0
 // src: reasoned name; array clear-and-deallocate, element size 5
 
 class hkMemoryAllocator {
@@ -243,7 +243,7 @@ template void hkArray<ns_hkArray_clearAndDeallocate_Links::Links, hkContainerHea
 
 // @f4 0x1415df730  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_clearAndDeallocate {
-// addr: 0x1400603a0
+// addr: 0x1415df730
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -1928,7 +1928,7 @@ int32_t* hkArray_expandOne_Primitive(hkArray_hkcdStaticMeshTreeBase_Primitive* a
 
 // @f4 0x1415e4a50  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkcdStaticMeshTree {
-// addr: 0x1414b88f0
+// addr: 0x1415e4a50
 // src: reasoned
 
 struct Elem12
@@ -6529,21 +6529,21 @@ struct hkArray_unsigned_char
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(int* result, void* info, hkArray_unsigned_char* array, int newCapacity, int elemSize);
 
-void hkArray_unsigned_char_hkContainerHeapAllocator_setSize(hkArray_unsigned_char* array, int newSize, const char* fill)
+void hkArray_unsigned_char_hkContainerHeapAllocator_setSize(hkArray_unsigned_char* array, int size, const char* fill)
 {
     int capacity = array->m_capacityAndFlags & 0x3fffffff;
-    if (capacity < newSize)
+    if (capacity < size)
     {
         int result;
         int doubled = capacity * 2;
-        int newCap = newSize < doubled ? doubled : newSize;
+        int newCap = size < doubled ? doubled : size;
         hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, array, newCap, 1);
     }
-    int count = newSize - array->m_size;
+    int count = size - array->m_size;
     char* p = array->m_data + array->m_size;
     for (int i = 0; i < count; ++i)
         p[i] = *fill;
-    array->m_size = newSize;
+    array->m_size = size;
 }
 }   // namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_setSize_hknpCompressedMeshShape
 
@@ -6635,17 +6635,17 @@ struct hkArray
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(int* result, void* info, hkArray* array, int newCapacity, int elemSize);
 
-void hkArray_hkcdStaticTree_Codec3Axis5_hkContainerHeapAllocator_setSize(hkArray* array, int newSize)
+void hkArray_hkcdStaticTree_Codec3Axis5_hkContainerHeapAllocator_setSize(hkArray* array, int size)
 {
     int capacity = array->m_capacityAndFlags & 0x3fffffff;
-    if (capacity < newSize)
+    if (capacity < size)
     {
         int result;
         int doubled = capacity * 2;
-        int newCap = newSize < doubled ? doubled : newSize;
+        int newCap = size < doubled ? doubled : size;
         hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, array, newCap, 5);
     }
-    array->m_size = newSize;
+    array->m_size = size;
 }
 }   // namespace ns_hkArray_hkcdStaticTree_Codec3Axis5_hkContainerHeapAllocator_setSize
 

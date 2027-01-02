@@ -1404,8 +1404,8 @@ uint64_t BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_end(layout::B
         *reinterpret_cast<uint64_t*>(arg2) = 0;
         return arg2;
     }
-    const uint64_t value2 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(size) * 0x250) + value2);
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(size) * 0x250) + buffer);
     return arg2;
 }
 

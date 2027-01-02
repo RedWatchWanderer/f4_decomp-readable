@@ -41,7 +41,7 @@ struct PlayerCharacter;
 
 extern "C" bool TESCamera_GetCameraRoot(void* camera, NiPointerNode& root);
 extern "C" float Actor_GetLooking(PlayerCharacter* player);
-extern "C" void NiMatrix3_FromEulerAnglesZXY(NiMatrix3* mat, float x, float y, float z);
+extern "C" void NiMatrix3_FromEulerAnglesZXY(NiMatrix3* mat, float fZAngle, float fXAngle, float fYAngle);
 
 void GetPlayerAimVec(NiPoint3A& arAimVec)
 {

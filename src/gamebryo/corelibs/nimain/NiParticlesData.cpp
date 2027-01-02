@@ -96,54 +96,54 @@ public:
     float fAspectRatio, fSpeedToAspectAspect2, fSpeedToAspectSpeed1, fSpeedToAspectSpeed2;
     uint16_t usFlags;
 
-    void SaveBinary(NiStream& stream);
+    void SaveBinary(NiStream& kStream);
 };
 
 // src: NiParticlesData RTTI, serializer slot and the NIF particle-data field order.
-void NiParticlesData::SaveBinary(NiStream& stream)
+void NiParticlesData::SaveBinary(NiStream& kStream)
 {
-    NiObject_SaveBinary(this, stream);
+    NiObject_SaveBinary(this, kStream);
     uint32_t uiIgnoredGroupID = 0;
-    stream.m_pkOstr->Write(uiIgnoredGroupID);
-    stream.m_pkOstr->Write(m_usVertices);
+    kStream.m_pkOstr->Write(uiIgnoredGroupID);
+    kStream.m_pkOstr->Write(m_usVertices);
     uint8_t ucunused = 0;
-    stream.m_pkOstr->Write(ucunused);
-    stream.m_pkOstr->Write(ucunused);
+    kStream.m_pkOstr->Write(ucunused);
+    kStream.m_pkOstr->Write(ucunused);
     unsigned char bHasVertex = 1;
-    stream.m_pkOstr->Write(bHasVertex);
+    kStream.m_pkOstr->Write(bHasVertex);
     uint16_t usunused = 0;
-    stream.m_pkOstr->Write(usunused);
+    kStream.m_pkOstr->Write(usunused);
     uint32_t uiunused = 0;
-    stream.m_pkOstr->Write(uiunused);
+    kStream.m_pkOstr->Write(uiunused);
     unsigned char bHasNormal = 0;
-    stream.m_pkOstr->Write(bHasNormal);
-    NiBound_SaveBinary(&m_kBound, stream);
+    kStream.m_pkOstr->Write(bHasNormal);
+    NiBound_SaveBinary(&m_kBound, kStream);
     unsigned char bHasColor = pColors != 0;
-    stream.m_pkOstr->Write(bHasColor);
-    stream.m_pkOstr->Write(usunused);
-    stream.SaveLink(0);
+    kStream.m_pkOstr->Write(bHasColor);
+    kStream.m_pkOstr->Write(usunused);
+    kStream.SaveLink(0);
 
     unsigned char bRadii = m_pfRadii != 0;
-    stream.m_pkOstr->Write(bRadii);
-    stream.m_pkOstr->Write(m_usActive);
+    kStream.m_pkOstr->Write(bRadii);
+    kStream.m_pkOstr->Write(m_usActive);
     unsigned char bSize = m_pfSizes != 0;
-    stream.m_pkOstr->Write(bSize);
+    kStream.m_pkOstr->Write(bSize);
     unsigned char bHasRotation = m_pkRotations != 0;
-    stream.m_pkOstr->Write(bHasRotation);
+    kStream.m_pkOstr->Write(bHasRotation);
     unsigned char bHasRotationAngles = m_pfRotationAngles != 0;
-    stream.m_pkOstr->Write(bHasRotationAngles);
+    kStream.m_pkOstr->Write(bHasRotationAngles);
     unsigned char bHasRotationAxes = m_pkRotationAxes != 0;
-    stream.m_pkOstr->Write(bHasRotationAxes);
+    kStream.m_pkOstr->Write(bHasRotationAxes);
     unsigned char bHasTextureIndices = m_pucTextureIndices != 0;
-    stream.m_pkOstr->Write(bHasTextureIndices);
-    stream.m_pkOstr->Write(m_uiSubTextureOffsetCount);
+    kStream.m_pkOstr->Write(bHasTextureIndices);
+    kStream.m_pkOstr->Write(m_uiSubTextureOffsetCount);
     for (uint32_t ui = 0; ui < m_uiSubTextureOffsetCount; ++ui)
-        NiColorA_SaveBinary(&subtextureOffsets[ui], stream);
-    stream.m_pkOstr->Write(fAspectRatio);
-    stream.m_pkOstr->Write(usFlags);
-    stream.m_pkOstr->Write(fSpeedToAspectAspect2);
-    stream.m_pkOstr->Write(fSpeedToAspectSpeed1);
-    stream.m_pkOstr->Write(fSpeedToAspectSpeed2);
+        NiColorA_SaveBinary(&subtextureOffsets[ui], kStream);
+    kStream.m_pkOstr->Write(fAspectRatio);
+    kStream.m_pkOstr->Write(usFlags);
+    kStream.m_pkOstr->Write(fSpeedToAspectAspect2);
+    kStream.m_pkOstr->Write(fSpeedToAspectSpeed1);
+    kStream.m_pkOstr->Write(fSpeedToAspectSpeed2);
 }
 }   // namespace ns_NiParticlesData_SaveBinary
 

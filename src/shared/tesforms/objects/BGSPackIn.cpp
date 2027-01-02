@@ -45,9 +45,9 @@ void InitializePackInItem(BGSPackIn* form)
 
 // @f4 0x1402f9030  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSPackIn_lambda_b27cb0d3_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSPackIn_lambda_b27cb0d3_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

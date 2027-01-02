@@ -930,11 +930,11 @@ bool Cmd_DuplicateNPCStats_Execute(const SCRIPT_PARAMETER* apParameters, const c
 // @f4 0x140503cd0  shared/tesforms/gameplay/TESScriptFunctions.cpp:5784
 void Actor_RestoreFullHealthAndConditions(StringData* string);
 
-bool Script_ResetHealthFunction(void* apParameters, void* apCompiledParams, StringData* string, TESObjectREFR* apContainer, Script* apScript,
+bool Script_ResetHealthFunction(void* apParameters, void* apCompiledParams, StringData* apRefObject, TESObjectREFR* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    if (string != 0) {
-        StringData* pmainActor = (string->terminator == 'A') ? string : 0;
+    if (apRefObject != 0) {
+        StringData* pmainActor = (apRefObject->terminator == 'A') ? apRefObject : 0;
         if (pmainActor != 0) {
             Actor_RestoreFullHealthAndConditions(pmainActor);
         }
@@ -4338,18 +4338,18 @@ struct Arg2
 void Script_ParseParameters(unsigned __int64, unsigned __int64, unsigned __int64, Arg2*, unsigned __int64, unsigned __int64, unsigned __int64, void*);
 void ContainerMenu_OpenContainerMenu(Arg2*, unsigned int, unsigned int);
 
-unsigned char Script_OpenActorContainerFunction(unsigned __int64 apParameters, unsigned __int64 apCompiledParams, Arg2* apArg2, unsigned __int64 apContainer, unsigned __int64 apScript, unsigned __int64 apScriptLocals, void*, unsigned __int64 auiOffset)
+unsigned char Script_OpenActorContainerFunction(unsigned __int64 apParameters, unsigned __int64 apCompiledParams, Arg2* apRefObject, unsigned __int64 apContainer, unsigned __int64 apScript, unsigned __int64 apScriptLocals, void*, unsigned __int64 auiOffset)
 {
 	Local18 kLocal18;
 	kLocal18.u0 = 0;
-	Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apArg2, apContainer, apScript, apScriptLocals, &kLocal18);
-	if (apArg2)
+	Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &kLocal18);
+	if (apRefObject)
 	{
-	if (apArg2->cFormType == 0x41 ? apArg2 : 0)
+	if (apRefObject->cFormType == 0x41 ? apRefObject : 0)
 	{
-	if (((unsigned char)(apArg2->u2d0 >> 0x1a) & 1) || kLocal18.u0)
+	if (((unsigned char)(apRefObject->u2d0 >> 0x1a) & 1) || kLocal18.u0)
 	{
-	ContainerMenu_OpenContainerMenu(apArg2, TEAMMATE, 0);
+	ContainerMenu_OpenContainerMenu(apRefObject, TEAMMATE, 0);
 	}
 	}
 	}
@@ -4387,11 +4387,11 @@ bool Cmd_ClearFactionPlayerEnemyFlag_Execute(const SCRIPT_PARAMETER* apParameter
 // @f4 0x140507560  shared/tesforms/gameplay/TESScriptFunctions.cpp:15564
 void Actor_RemoveEnemyFlagFromAllFactions(StringData* string);
 
-bool Script_ClearActorsFactionsPlayerEnemyFunction(void* apParameters, void* apCompiledParams, StringData* string, TESObjectREFR* apContainer,
+bool Script_ClearActorsFactionsPlayerEnemyFunction(void* apParameters, void* apCompiledParams, StringData* apRefObject, TESObjectREFR* apContainer,
     Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    if (string != 0) {
-        StringData* pact = (string->terminator == 'A') ? string : 0;
+    if (apRefObject != 0) {
+        StringData* pact = (apRefObject->terminator == 'A') ? apRefObject : 0;
         if (pact != 0) {
             Actor_RemoveEnemyFlagFromAllFactions(pact);
         }
@@ -4464,9 +4464,9 @@ void Script_PutNumericIDInFloat(const uint32_t* formId, uint32_t* result);
 void ConsoleLog_PrintLine(ConsoleLogger* logger, const char* format, ...);
 
 bool Script_GetPlayerGrabbedRefFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams, TESObjectREFR* apRefObject,
-    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, uint32_t* result, unsigned int& auiOffset)
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, uint32_t* afReturnValue, unsigned int& auiOffset)
 {
-    *result = 0;
+    *afReturnValue = 0;
     uint32_t formId = 0;
     ReferenceHandle handle = pPlayer->GrabbedReference();
     TESObjectREFR* spgrab = 0;
@@ -4475,7 +4475,7 @@ bool Script_GetPlayerGrabbedRefFunction(const SCRIPT_PARAMETER* apParameters, co
     if (reference)
     {
         formId = reference->iFormID;
-        Script_PutNumericIDInFloat(&formId, result);
+        Script_PutNumericIDInFloat(&formId, afReturnValue);
     }
     if (Script_m_bSystemOutput)
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetPlayerGrabbedRef >> (%08x)", formId);
@@ -11047,9 +11047,9 @@ extern "C" char __fastcall Script_ParseParameters(
 extern "C" void __fastcall ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams *thisPtr, TESObjectREFR *apRefObject);
 
 extern "C" char __fastcall Script_GetStolenItemValueCrimeConditionFunction(
-    ConditionCheckParams *kdata,
-    TESFaction *pfaction,
-    void *param3,
+    ConditionCheckParams *arData,
+    TESFaction *apParam1,
+    void *apParam2,
     float *afReturnValue);
 
 // Script::GetStolenItemValueCrimeFunction  // src: PDB 1.10.155

@@ -4549,14 +4549,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* sentinel;
 
-    bool SetAt(BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* entries, uint32_t hash, const FixedStr* key, const MergedBoundScript* value);
+    bool SetAt(BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* apTable, uint32_t auiHashValue, const FixedStr* aKey, const MergedBoundScript* aValue);
 };
 
 // src: PC_PDB_2019 0x1426e7db0
-bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* entries, uint32_t auiHashValue, const FixedStr* aKey, const MergedBoundScript* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* apTable, uint32_t auiHashValue, const FixedStr* aKey, const MergedBoundScript* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript(sentinel, *aKey, *aValue);
             --freeCount;
@@ -4572,11 +4572,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedString_BSScript_MergedBound
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* freeEntry = BSTScatterTableKernel_GetNewEntry_MergedBoundScript(this, entries);
+                BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* freeEntry = BSTScatterTableKernel_GetNewEntry_MergedBoundScript(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key.pData, 0);
-                    BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_MergedBoundScript(freeEntry, phead->pNext, aKey, aValue);
                         phead->pNext = freeEntry;

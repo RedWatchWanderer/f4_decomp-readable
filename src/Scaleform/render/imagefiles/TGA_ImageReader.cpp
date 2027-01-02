@@ -19,9 +19,9 @@ struct Object
 
 void Scaleform_Render_FileHeaderReaderImpl_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned char);
 
-Object* Scaleform_Render_FileHeaderReader_18_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+Object* Scaleform_Render_FileHeaderReader_18_ctor(Object* apThis, unsigned __int64 file, unsigned __int64 header, unsigned __int64 headerSize)
 {
-	Scaleform_Render_FileHeaderReaderImpl_ctor(apThis, auiArg1, auiArg2, auiArg3, &apThis->k8, 0x12);
+	Scaleform_Render_FileHeaderReaderImpl_ctor(apThis, file, header, headerSize, &apThis->k8, 0x12);
 	return apThis;
 }
 

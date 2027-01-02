@@ -39,9 +39,9 @@
 #include "types/hknpSpaceSplitter.h"
 
 // @f4 0x1418ebb10  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
-int hkMath_max2_int_int_hknpPairCollisionFilter(int apArg1, int apArg2)
+int hkMath_max2_int_int_hknpPairCollisionFilter(int x, int y)
 {
-    return (apArg1 > apArg2 ? apArg1 : apArg2);
+    return (x > y ? x : y);
 }
 
 // @f4 0x1418ebb20  Havok/physics/physics/collide/filter/pair/hknpPairCollisionFilter.cpp:24
@@ -816,14 +816,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpPairCollisionFilter_operator_delete(GameObject* object, uint64_t index)
+void hknpPairCollisionFilter_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1418ec240

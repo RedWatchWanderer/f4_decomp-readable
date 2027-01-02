@@ -257,32 +257,32 @@ bool GetGraphVariableFromCacheHelper(const BSFixedString &, T &,
 
 // src: shared symbol map 0x141721b10
 template <>
-bool GetGraphVariableFromCacheHelper<int>(const BSFixedString &name, int &value,
-                                          VariableCache &cache,
-                                          const GraphPointer &graph,
-                                          BSSpinLock &lock) {
+bool GetGraphVariableFromCacheHelper<int>(const BSFixedString &arVariable, int &arOut,
+                                          VariableCache &arCache,
+                                          const GraphPointer &aspGraph,
+                                          BSSpinLock &arLock) {
   bool result = false;
-  if (graph.pPtr) {
+  if (aspGraph.pPtr) {
     bool queryGraph = !bUseVariableCacheS_uValue_str;
-    if (cache.QAllocSize() > 0 && !queryGraph) {
-      const char *key = name.QString();
-      AnimVariableCacheInfo *entry = findCachedVariable(cache, key);
-      if (!entry && cache.size < cache.QAllocSize()) {
-        BSAutoLock<BSSpinLock> guard(lock);
-        entry = findCachedVariable(cache, key);
-        if (!entry && cache.size < cache.QAllocSize()) {
-          hkbVariableValue *pvalue = GetVariableSlotFromGraph(name, *graph.pPtr);
-          entry = &cache[BSTArray_Add_AnimVariableCacheInfo(&cache, name, pvalue)];
+    if (arCache.QAllocSize() > 0 && !queryGraph) {
+      const char *key = arVariable.QString();
+      AnimVariableCacheInfo *entry = findCachedVariable(arCache, key);
+      if (!entry && arCache.size < arCache.QAllocSize()) {
+        BSAutoLock<BSSpinLock> guard(arLock);
+        entry = findCachedVariable(arCache, key);
+        if (!entry && arCache.size < arCache.QAllocSize()) {
+          hkbVariableValue *pvalue = GetVariableSlotFromGraph(arVariable, *aspGraph.pPtr);
+          entry = &arCache[BSTArray_Add_AnimVariableCacheInfo(&arCache, arVariable, pvalue)];
         }
       }
       queryGraph = !entry;
       if (entry && entry->variableSlot) {
-        value = entry->variableSlot->m_value;
+        arOut = entry->variableSlot->m_value;
         result = true;
       }
     }
     if (!result && queryGraph)
-      result = BShkbAnimationGraph_GetVariableImpl_int(graph.pPtr, name, value);
+      result = BShkbAnimationGraph_GetVariableImpl_int(aspGraph.pPtr, arVariable, arOut);
   }
   return result;
 }
@@ -318,35 +318,35 @@ static __forceinline AnimVariableCacheInfo* FindEntry(VariableCache& cache, cons
     return found == ~0u ? 0 : &static_cast<AnimVariableCacheInfo*>(cache.data)[found];
 }
 
-template<class T> bool GetGraphVariableFromCacheHelper(const BSFixedString& name, T& result,
-    VariableCache& cache, const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& graph, BSSpinLock& lock);
+template<class T> bool GetGraphVariableFromCacheHelper(const BSFixedString& arVariable, T& arOut,
+    VariableCache& arCache, const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& aspGraph, BSSpinLock& arLock);
 
 // src: shared symbol map 0x141721ce0
-template<> bool GetGraphVariableFromCacheHelper<float>(const BSFixedString& name, float& result,
-    VariableCache& cache, const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& graph, BSSpinLock& lock) {
+template<> bool GetGraphVariableFromCacheHelper<float>(const BSFixedString& arVariable, float& arOut,
+    VariableCache& arCache, const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& aspGraph, BSSpinLock& arLock) {
     bool foundValue = false;
-    if (graph.pPtr) {
+    if (aspGraph.pPtr) {
         bool queryGraph = !bUseVariableCacheS_uValue_str;
-        if (cache.capacity > 0 && !queryGraph) {
-            const char* key = name.QString();
-            AnimVariableCacheInfo* entry = FindEntry(cache, key);
-            if (!entry && cache.size < cache.capacity) {
-                BSAutoLock<BSSpinLock> guard(lock);
-                entry = FindEntry(cache, key);
-                if (!entry && cache.size < cache.capacity) {
-                    hkbVariableValue* pvalue = GetVariableSlotFromGraph(name, *graph.pPtr);
-                    unsigned index = BSTArray_Add_AnimVariableCacheInfo(&cache, name, pvalue);
-                    entry = &static_cast<AnimVariableCacheInfo*>(cache.data)[index];
+        if (arCache.capacity > 0 && !queryGraph) {
+            const char* key = arVariable.QString();
+            AnimVariableCacheInfo* entry = FindEntry(arCache, key);
+            if (!entry && arCache.size < arCache.capacity) {
+                BSAutoLock<BSSpinLock> guard(arLock);
+                entry = FindEntry(arCache, key);
+                if (!entry && arCache.size < arCache.capacity) {
+                    hkbVariableValue* pvalue = GetVariableSlotFromGraph(arVariable, *aspGraph.pPtr);
+                    unsigned index = BSTArray_Add_AnimVariableCacheInfo(&arCache, arVariable, pvalue);
+                    entry = &static_cast<AnimVariableCacheInfo*>(arCache.data)[index];
                 }
             }
             queryGraph = !entry;
             if (entry && entry->pVariable) {
-                memcpy(&result, &entry->pVariable->m_value, sizeof(result));
+                memcpy(&arOut, &entry->pVariable->m_value, sizeof(arOut));
                 foundValue = true;
             }
         }
         if (!foundValue && queryGraph)
-            foundValue = BShkbAnimationGraph_GetVariableImpl_float(graph.pPtr, name, result);
+            foundValue = BShkbAnimationGraph_GetVariableImpl_float(aspGraph.pPtr, arVariable, arOut);
     }
     return foundValue;
 }
@@ -381,35 +381,35 @@ static __forceinline AnimVariableCacheInfo* FindEntry(VariableCache& cache, cons
     return found == ~0u ? 0 : &static_cast<AnimVariableCacheInfo*>(cache.data)[found];
 }
 
-template<class T> bool GetGraphVariableFromCacheHelper(const BSFixedString& name, T& result,
-    VariableCache& cache, const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& graph, BSSpinLock& lock);
+template<class T> bool GetGraphVariableFromCacheHelper(const BSFixedString& arVariable, T& arOut,
+    VariableCache& arCache, const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& aspGraph, BSSpinLock& arLock);
 
 // src: shared symbol map 0x141721eb0
-template<> bool GetGraphVariableFromCacheHelper<bool>(const BSFixedString& name, bool& result,
-    VariableCache& cache, const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& graph, BSSpinLock& lock) {
+template<> bool GetGraphVariableFromCacheHelper<bool>(const BSFixedString& arVariable, bool& arOut,
+    VariableCache& arCache, const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& aspGraph, BSSpinLock& arLock) {
     bool foundValue = false;
-    if (graph.pPtr) {
+    if (aspGraph.pPtr) {
         bool queryGraph = !bUseVariableCacheS_uValue_str;
-        if (cache.capacity > 0 && !queryGraph) {
-            const char* key = name.QString();
-            AnimVariableCacheInfo* entry = FindEntry(cache, key);
-            if (!entry && cache.size < cache.capacity) {
-                BSAutoLock<BSSpinLock> guard(lock);
-                entry = FindEntry(cache, key);
-                if (!entry && cache.size < cache.capacity) {
-                    hkbVariableValue* pvalue = GetVariableSlotFromGraph(name, *graph.pPtr);
-                    unsigned index = BSTArray_Add_AnimVariableCacheInfo(&cache, name, pvalue);
-                    entry = &static_cast<AnimVariableCacheInfo*>(cache.data)[index];
+        if (arCache.capacity > 0 && !queryGraph) {
+            const char* key = arVariable.QString();
+            AnimVariableCacheInfo* entry = FindEntry(arCache, key);
+            if (!entry && arCache.size < arCache.capacity) {
+                BSAutoLock<BSSpinLock> guard(arLock);
+                entry = FindEntry(arCache, key);
+                if (!entry && arCache.size < arCache.capacity) {
+                    hkbVariableValue* pvalue = GetVariableSlotFromGraph(arVariable, *aspGraph.pPtr);
+                    unsigned index = BSTArray_Add_AnimVariableCacheInfo(&arCache, arVariable, pvalue);
+                    entry = &static_cast<AnimVariableCacheInfo*>(arCache.data)[index];
                 }
             }
             queryGraph = !entry;
             if (entry && entry->pVariable) {
-                result = entry->pVariable->m_value != 0;
+                arOut = entry->pVariable->m_value != 0;
                 foundValue = true;
             }
         }
         if (!foundValue && queryGraph)
-            foundValue = BShkbAnimationGraph_GetVariableImpl_bool(graph.pPtr, name, result);
+            foundValue = BShkbAnimationGraph_GetVariableImpl_bool(aspGraph.pPtr, arVariable, arOut);
     }
     return foundValue;
 }

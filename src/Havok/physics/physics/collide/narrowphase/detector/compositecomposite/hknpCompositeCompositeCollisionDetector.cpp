@@ -259,10 +259,10 @@ void hknpShapeTagCodec::decodeImpl(const hknpShapeTagPathEntry* shapeTagPath, in
 }   // namespace ns_hknpShapeTagCodec_decodeImpl
 
 // @f4 0x14176e1f0  Havok/physics/physics/dynamics/world/modifiermanager/hknpModifierManager.inl:56
-uint32_t * hknpModifierManager_getCombinedBodyRootFlags_hknpCompositeCompositeCollisionDetector(layout::hknpModifierManager* argument1,uint32_t *argument2,int64_t argument3,hknpCdBodyBase* argument4, hknpCdBodyBase* argument5)
+uint32_t * hknpModifierManager_getCombinedBodyRootFlags_hknpCompositeCompositeCollisionDetector(layout::hknpModifierManager* argument1,uint32_t *argument2,int64_t materials,hknpCdBodyBase* cdBodyA, hknpCdBodyBase* cdBodyB)
 {
-  *argument2 = *(uint32_t *)(argument3 + 0xc + (uint64_t)(reinterpret_cast<const layout::hknpBody*>(argument5->m_body))->m_materialId.m_value * 0x50) |
-             *(uint32_t *)(argument3 + 0xc + (uint64_t)(reinterpret_cast<const layout::hknpBody*>(argument4->m_body))->m_materialId.m_value * 0x50) |
-             reinterpret_cast<const layout::hknpBody*>(argument5->m_body)->m_flags.m_storage | reinterpret_cast<const layout::hknpBody*>(argument4->m_body)->m_flags.m_storage | argument1->m_globalBodyFlags.m_storage;
+  *argument2 = *(uint32_t *)(materials + 0xc + (uint64_t)(reinterpret_cast<const layout::hknpBody*>(cdBodyB->m_body))->m_materialId.m_value * 0x50) |
+             *(uint32_t *)(materials + 0xc + (uint64_t)(reinterpret_cast<const layout::hknpBody*>(cdBodyA->m_body))->m_materialId.m_value * 0x50) |
+             reinterpret_cast<const layout::hknpBody*>(cdBodyB->m_body)->m_flags.m_storage | reinterpret_cast<const layout::hknpBody*>(cdBodyA->m_body)->m_flags.m_storage | argument1->m_globalBodyFlags.m_storage;
   return argument2;
 }

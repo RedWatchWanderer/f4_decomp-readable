@@ -193,8 +193,8 @@ template <class UniformType, class ShaderPairType>
 class ShaderInterfaceBase
 {
 public:
-    void SetUniform(const ShaderPairType& shaders, unsigned index, const float* values,
-                    unsigned count, unsigned batch, unsigned arrayOffset);
+    void SetUniform(const ShaderPairType& sd, unsigned var, const float* v,
+                    unsigned n, unsigned index, unsigned batch);
 
 protected:
     // src: Reasoned names for the constant and resource state used by the shader interface.

@@ -64,15 +64,15 @@ void NiRotKey_Interpolate();
 void NiRotKey_Equal();
 void NiRotKey_FillDerivedVals();
 
-void NiRotKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiArg1)
+void NiRotKey_RegisterSupportedFunctions(unsigned int eContent, unsigned int eType)
 {
-	NiAnimationKey_ms_interps[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiRotKey_Interpolate;
-	NiAnimationKey_ms_curves[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_equals[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiRotKey_Equal;
-	NiAnimationKey_ms_interpd1s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_interpd2s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_inserts[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_fillderived[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiRotKey_FillDerivedVals;
+	NiAnimationKey_ms_interps[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiRotKey_Interpolate;
+	NiAnimationKey_ms_curves[(int)(eType) + (((int)(eContent) * 3) * 2)] = 0;
+	NiAnimationKey_ms_equals[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiRotKey_Equal;
+	NiAnimationKey_ms_interpd1s[(int)(eType) + (((int)(eContent) * 3) * 2)] = 0;
+	NiAnimationKey_ms_interpd2s[(int)(eType) + (((int)(eContent) * 3) * 2)] = 0;
+	NiAnimationKey_ms_inserts[(int)(eType) + (((int)(eContent) * 3) * 2)] = 0;
+	NiAnimationKey_ms_fillderived[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiRotKey_FillDerivedVals;
 }
 
 // @f4 0x141c2dd20  gamebryo/corelibs/nianimation/NiRotKey.cpp:196
@@ -95,10 +95,10 @@ extern "C" void NiAnimationKey_LoadBinary(UpdateState* state, void* argument);
 extern "C" void NiQuaternion_LoadBinary(void* part, void* argument);
 
 // Updates both halves of the state from the same argument.  src: reasoned name
-void NiRotKey_LoadBinary(UpdateState* state, void* argument)
+void NiRotKey_LoadBinary(UpdateState* state, void* stream)
 {
-    NiAnimationKey_LoadBinary(state, argument);
-    NiQuaternion_LoadBinary((char*)state + 4, argument);
+    NiAnimationKey_LoadBinary(state, stream);
+    NiQuaternion_LoadBinary((char*)state + 4, stream);
 }
 
 // @f4 0x141c2dd70  gamebryo/corelibs/nianimation/NiRotKey.cpp:211

@@ -31,7 +31,7 @@ hkbMoveCharacterModifierInternalState* hkbMoveCharacterModifier_createInternalSt
 // @f4 0x141fd34c0  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifierInternalState.cpp:21
 struct Source { unsigned __int64 prefix[14]; unsigned int m_timeSinceLastModify; };
 struct Destination { unsigned __int64 prefix[2]; unsigned int value; };
-void hkbMoveCharacterModifier_getInternalState(const Source* source, Destination* destination) { destination->value = source->m_timeSinceLastModify; }
+void hkbMoveCharacterModifier_getInternalState(const Source* source, Destination* internalStateOut) { internalStateOut->value = source->m_timeSinceLastModify; }
 
 // @f4 0x141fd34d0  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifierInternalState.cpp:28
 class hkbMoveCharacterModifierInternalState : public hkReferencedObject { public: unsigned int movementState; };

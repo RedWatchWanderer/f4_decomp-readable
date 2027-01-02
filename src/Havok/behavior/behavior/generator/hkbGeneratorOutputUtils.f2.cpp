@@ -200,11 +200,11 @@ void hkbGeneratorOutputUtils::normalizeTracksOnFraction(float weightSum, hkbGene
 }
 
 // @f4 0x14188b800  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:1089
-bool hkbGeneratorOutputUtils_isOutputPoseDense(float* output, int count)
+bool hkbGeneratorOutputUtils_isOutputPoseDense(float* boneWeights, int numBones)
 {
-    for (int index = 0; index < count; ++index)
+    for (int index = 0; index < numBones; ++index)
     {
-        if (output[index] == 0.0f)
+        if (boneWeights[index] == 0.0f)
             return false;
     }
     return true;

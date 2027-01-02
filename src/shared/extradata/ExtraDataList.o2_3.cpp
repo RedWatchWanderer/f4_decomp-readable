@@ -65,7 +65,7 @@ public:
     BTreeNode* pAvailNodes;
 
     BTreeNode* AllocateNode();
-    bool BSTBTreePolicy_SetAtIfNotPresentImpl_ExtraDataList_2(void* key, void* value);
+    bool BSTBTreePolicy_SetAtIfNotPresentImpl_ExtraDataList_2(void* arKey, void* arValue);
 };
 
 extern BTreeNode* BSTObjectArenaScrapAlloc_Allocate(BTree* tree, uint32_t size);
@@ -87,7 +87,7 @@ inline BTreeNode* BTree::AllocateNode()
     return node;
 }
 
-bool BTree::BSTBTreePolicy_SetAtIfNotPresentImpl_ExtraDataList_2(void* key, void* value)
+bool BTree::BSTBTreePolicy_SetAtIfNotPresentImpl_ExtraDataList_2(void* arKey, void* arValue)
 {
     if (!pRoot)
     {
@@ -105,7 +105,7 @@ bool BTree::BSTBTreePolicy_SetAtIfNotPresentImpl_ExtraDataList_2(void* key, void
     BTreeInsertResult result;
     result.rHandler = &found;
     result.uiUniqueKey = 1;
-    bool inserted = BSTBTreePolicy_InsertEntry_ExtraDataList(this, oldRoot, &split, &promoted, key, value, &result, true);
+    bool inserted = BSTBTreePolicy_InsertEntry_ExtraDataList(this, oldRoot, &split, &promoted, arKey, arValue, &result, true);
     if (split)
     {
         BTreeNode* node = AllocateNode();
@@ -231,12 +231,12 @@ struct Self {
     unsigned long long arrB[8];      // 0x20
 };
 
-void BSTBTreePolicy_Node_SetFromAccum_BSPointerHandle(Self* self, unsigned int index, Src* src)
+void BSTBTreePolicy_Node_SetFromAccum_BSPointerHandle(Self* self, unsigned int auiIndex, Src* arAccum)
 {
-    unsigned int* p = &self->Entries[index];
+    unsigned int* p = &self->Entries[auiIndex];
     if (p)
-        *p = src->Entry;
-    self->arrB[index + 1] = src->pNode;
+        *p = arAccum->Entry;
+    self->arrB[auiIndex + 1] = arAccum->pNode;
 }
 
 // @f4 0x1400b5ea0  shared/tesforms/world/TESObjectREFR.h:2100
@@ -285,9 +285,9 @@ void CollisionData_SetLayer(CollisionData* dst, int aeLayer)
 }
 
 // @f4 0x1400b5ee0  bscore/bstbtree.h:182
-void BSTBTreePolicy_Node_SetLeftEntryNode_BSPointerHandle(unsigned __int64* values, unsigned int index, unsigned __int64 value)
+void BSTBTreePolicy_Node_SetLeftEntryNode_BSPointerHandle(unsigned __int64* values, unsigned int auiEntryIndex, unsigned __int64 apNode)
 {
-    values[static_cast<unsigned __int64>(index) + 4] = value;
+    values[static_cast<unsigned __int64>(auiEntryIndex) + 4] = apNode;
 }
 
 // @f4 0x1400b5ef0  bsmain/BSCurrent.h:73
@@ -483,9 +483,9 @@ struct ExtraOriginalReference {
 void ExtraOriginalReference::SetReference(layout::BSPointerHandle_TESObjectREFR* ahRef) { hReference = ahRef->iBits; }
 
 // @f4 0x1400b6000  bscore/bstbtree.h:186
-void BSTBTreePolicy_Node_SetRightEntryNode_BSPointerHandle(unsigned __int64* values, unsigned int index, unsigned __int64 value)
+void BSTBTreePolicy_Node_SetRightEntryNode_BSPointerHandle(unsigned __int64* values, unsigned int auiEntryIndex, unsigned __int64 apNode)
 {
-    values[static_cast<unsigned __int64>(index + 1u) + 4] = value;
+    values[static_cast<unsigned __int64>(auiEntryIndex + 1u) + 4] = apNode;
 }
 
 // @f4 0x1400b6010  shared/extradata/ExtraDataObjects.h:2363

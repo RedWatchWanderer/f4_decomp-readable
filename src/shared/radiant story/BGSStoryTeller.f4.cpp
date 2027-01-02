@@ -951,9 +951,9 @@ struct PackedRecordArray {
 };
 
 // Copy-constructs count records from value starting at index.
-void BSTArray_ConstructItems_BGSStoryTeller(PackedRecordArray* array, uint32_t index, uint32_t count, const PackedRecord* value) {
-    PackedRecord* ploc = &array->pBuffer[index];
-    for (uint32_t i = 0; i < count; ++i, ++ploc) {
+void BSTArray_ConstructItems_BGSStoryTeller(PackedRecordArray* array, uint32_t aiStartIndex, uint32_t aiCount, const PackedRecord* value) {
+    PackedRecord* ploc = &array->pBuffer[aiStartIndex];
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
         if (ploc) {
             new (ploc) PackedRecord(*value);
         }

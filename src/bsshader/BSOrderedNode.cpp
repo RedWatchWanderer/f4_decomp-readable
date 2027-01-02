@@ -395,15 +395,15 @@ struct BSGeometryListCullingProcess
 	unsigned int uiAlphaGroupIndex;
 	unsigned char bAlphaGroupZPrePass;
 	unsigned char bGroupingAlphas;
-    void StartGroupingAlphas(unsigned __int64 auiArg1, bool auiArg2);
+    void StartGroupingAlphas(unsigned __int64 aBound, bool abZPrePass);
 };
 
-void BSGeometryListCullingProcess::StartGroupingAlphas(unsigned __int64 auiArg1, bool auiArg2)
+void BSGeometryListCullingProcess::StartGroupingAlphas(unsigned __int64 aBound, bool abZPrePass)
 {
 	uiAlphaGroupIndex = 0xffffffff;
 	bGroupingAlphas = 1;
-	pAlphaGroupBound = auiArg1;
-	bAlphaGroupZPrePass = (unsigned char)auiArg2;
+	pAlphaGroupBound = aBound;
+	bAlphaGroupZPrePass = (unsigned char)abZPrePass;
 }
 
 // @f4 0x142b4fa60  bsshader/BSOrderedNode.cpp:17

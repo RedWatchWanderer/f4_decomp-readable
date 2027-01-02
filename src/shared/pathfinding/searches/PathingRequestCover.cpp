@@ -588,9 +588,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, layout::BSResource_Entry_CpuBuffer* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool PathingRequestCover_lambda_e8e31d15_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, value->pEntry, *key);
+bool PathingRequestCover_lambda_e8e31d15_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -828,17 +828,17 @@ void BSPathingActorAttributes::SetBipedShape(float afArg1, float afArg2)
 }
 
 // @f4 0x140791e00  shared/pathfinding/searches/PathingRequestCover.h:45
-void PathingRequestCover_SetCrouchHeight(void* self, float value)
+void PathingRequestCover_SetCrouchHeight(void* self, float afCrouch)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x150) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x150) = afCrouch;
 }
 
 // @f4 0x140791e10  shared/pathfinding/searches/PathingRequestCover.h:71
 // src: PDB 1.10.155 name PathingRequestCover::SetDistanceProjectionVector; description (ours): copies the observed fields in order.
-void PathingRequestCover_SetDistanceProjectionVector(uint32_t* dest, const uint32_t* src) {
-    dest[89] = src[0];
-    dest[90] = src[1];
-    dest[91] = src[2];
+void PathingRequestCover_SetDistanceProjectionVector(uint32_t* dest, const uint32_t* arVector) {
+    dest[89] = arVector[0];
+    dest[90] = arVector[1];
+    dest[91] = arVector[2];
 }
 
 // @f4 0x140791e30  shared/pathfinding/searches/PathingRequestCover.h:67
@@ -875,15 +875,15 @@ void PathingRequestCover::SetHideCover(bool abValue) { bHideCover = abValue; }
 }   // namespace ns_PathingRequestCover_SetHideCover
 
 // @f4 0x140791e60  shared/pathfinding/searches/PathingRequestCover.h:47
-void PathingRequestCover_SetMaxCoverDistance(void* self, float value)
+void PathingRequestCover_SetMaxCoverDistance(void* self, float afDistance)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x14c) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x14c) = afDistance;
 }
 
 // @f4 0x140791e70  shared/pathfinding/searches/PathingRequestCover.h:48
-void PathingRequestCover_SetMaxHeightChange(void* self, float value)
+void PathingRequestCover_SetMaxHeightChange(void* self, float afHeightChange)
 {
-    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x154) = value;
+    *reinterpret_cast<float*>(static_cast<unsigned char*>(self) + 0x154) = afHeightChange;
 }
 
 // @f4 0x140791e80  shared/pathfinding/searches/PathingRequestCover.h:49
@@ -921,10 +921,10 @@ void PathingRequestCover::SetSortFarthestFirst(bool abValue) { bSortFarthestFirs
 
 // @f4 0x140791eb0  shared/pathfinding/searches/PathingRequestCover.h:43
 // src: PDB 1.10.155 name PathingRequestCover::SetThreat; description (ours): copies the observed fields in order.
-void PathingRequestCover_SetThreat(uint32_t* dest, const uint32_t* src) {
-    dest[80] = src[0];
-    dest[81] = src[1];
-    dest[82] = src[2];
+void PathingRequestCover_SetThreat(uint32_t* dest, const uint32_t* aThreat) {
+    dest[80] = aThreat[0];
+    dest[81] = aThreat[1];
+    dest[82] = aThreat[2];
 }
 
 // @f4 0x140791ed0  bspathfinding/bspathingstream.h:271

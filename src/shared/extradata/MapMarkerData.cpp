@@ -318,9 +318,9 @@ void MapMarkerData_SetMarkerType(Record* record, unsigned char aVal)
 
 // @f4 0x1400deaf0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* MapMarkerData_lambda_566d2136_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* MapMarkerData_lambda_566d2136_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

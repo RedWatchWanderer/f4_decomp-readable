@@ -1340,13 +1340,13 @@ extern "C" void* Destructible_QDestructibleObjects();
 extern "C" void NiTMapBase_RemoveAt_DFALL(void* self, void* arg);
 
 
-extern "C" void BGSDestructibleObjectForm_RemoveDestructibleObject(TESObjectREFR* obj)
+extern "C" void BGSDestructibleObjectForm_RemoveDestructibleObject(TESObjectREFR* apRef)
 {
     uint32_t value;
-    if (obj != nullptr && (obj->m_uiRefCount & 0x3FF) == 0) {
+    if (apRef != nullptr && (apRef->m_uiRefCount & 0x3FF) == 0) {
         value = BSUntypedPointerHandle_21_5_hNull;
     } else {
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&value, obj);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&value, apRef);
     }
     void* mgr = Destructible_QDestructibleObjects();
     NiTMapBase_RemoveAt_DFALL(mgr, &value);
@@ -1800,10 +1800,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool BGSDestructibleObjectForm_lambda_18d63374_operator_call(const uint32_t& key, void* const& item)
+bool BGSDestructibleObjectForm_lambda_18d63374_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, aHandle, key);
     }
     return false;
 }

@@ -102,7 +102,7 @@ public:
 class NiSwitchNode
 {
 public:
-    virtual void DetachChild(NiAVObject* child, NiPointer<NiAVObject>& result);
+    virtual void DetachChild(NiAVObject* pkChild, NiPointer<NiAVObject>& aspAVObject);
 
 private:
     unsigned char inheritedSceneData[0x120];
@@ -126,7 +126,7 @@ private:
 void NiNode_DetachChild_NiPointer(NiSwitchNode* node, NiAVObject* child, NiPointer<NiAVObject>* result);
 
 // src: PC_PDB_2019 0x141ba76c0
-void NiSwitchNode::DetachChild(NiAVObject* child, NiPointer<NiAVObject>& result)
+void NiSwitchNode::DetachChild(NiAVObject* pkChild, NiPointer<NiAVObject>& aspAVObject)
 {
     NiPointer<NiAVObject> spObject;
     m_uiRevID = 1;
@@ -137,7 +137,7 @@ void NiSwitchNode::DetachChild(NiAVObject* child, NiPointer<NiAVObject>& result)
         NiAVObject** entries = m_kChildren_m_pBase;
         do
         {
-            if (child == entries[i])
+            if (pkChild == entries[i])
             {
                 if (i < m_kChildRevID_m_usSize)
                 {
@@ -154,7 +154,7 @@ void NiSwitchNode::DetachChild(NiAVObject* child, NiPointer<NiAVObject>& result)
         } while (++i < count);
     }
     spObject.m_pObject = 0;
-    NiNode_DetachChild_NiPointer(this, child, &spObject);
+    NiNode_DetachChild_NiPointer(this, pkChild, &spObject);
 
     const unsigned int active = static_cast<unsigned int>(m_iIndex);
     if (static_cast<int>(active) > -1)
@@ -163,5 +163,5 @@ void NiSwitchNode::DetachChild(NiAVObject* child, NiPointer<NiAVObject>& result)
             m_iIndex = -1;
     }
 
-    result = spObject;
+    aspAVObject = spObject;
 }

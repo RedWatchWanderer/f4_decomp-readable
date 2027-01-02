@@ -407,8 +407,8 @@ void HUDExplosivesDataModel::UpdateHUDModel() {
 
 // @f4 0x140a315c0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_HUDExplosivesDataModel_lambda_261214bc_operator_call {
-// addr: 0x14070dfe0
-// src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
+// addr: 0x140a315c0
+// src: reasoned; PC_PDB_2019 0x140a315c0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
 
 struct NiRefObject {
     virtual void V00();

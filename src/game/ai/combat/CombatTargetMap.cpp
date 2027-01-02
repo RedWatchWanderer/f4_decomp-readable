@@ -1120,7 +1120,7 @@ public:
 };
 
 // src: modding community (Buffout 4 PDB)
-CombatTargetReservation::CombatTargetReservation(uint32_t targetHandle) : uiTargetID(targetHandle)
+CombatTargetReservation::CombatTargetReservation(uint32_t auiTargetID) : uiTargetID(auiTargetID)
 {
 }
 }   // namespace ns_CombatTargetReservation_ctor
@@ -1146,9 +1146,9 @@ struct KeyedList {
 };
 
 // Removes the entry for key; true when the list is then empty.
-bool CombatTargetReservation_UnreserveTarget(KeyedList* list, void* key) {
+bool CombatTargetReservation_UnreserveTarget(KeyedList* list, void* apTargetLocation) {
     for (uint32_t i = 0; i < list->ArcArray.iSize; ++i) {
-        if (list->ArcArray.pBuffer[i].pTargetLocation == key) {
+        if (list->ArcArray.pBuffer[i].pTargetLocation == apTargetLocation) {
             CombatTargetReservationUtilities_ClearReservation_BSTArray(&list->ArcArray, i);
             break;
         }
@@ -2558,21 +2558,21 @@ struct ArrayQuickSortFunctor {
 
 // FindFirstGreaterEqualSorted  // src: modding community (Buffout 4 PDB)
 template <class T, class Functor, class Allocator, class Key>
-uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& array, Key& key, Functor& compare);
+uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& arArray, Key& arValue, Functor& arFunctor);
 
 // Returns the index of the item that compares equal to key in a sorted array, or else the index where key would go.
 // src: modding community (Buffout 4 PDB)
 template <>
-uint32_t FindFirstGreaterEqualSorted<uint32_t, ArrayQuickSortFunctor<uint32_t>, BSTArrayHeapAllocator, uint32_t>(BSTArray<uint32_t, BSTArrayHeapAllocator>& array, uint32_t& key, ArrayQuickSortFunctor<uint32_t>& compare)
+uint32_t FindFirstGreaterEqualSorted<uint32_t, ArrayQuickSortFunctor<uint32_t>, BSTArrayHeapAllocator, uint32_t>(BSTArray<uint32_t, BSTArrayHeapAllocator>& arArray, uint32_t& arValue, ArrayQuickSortFunctor<uint32_t>& arFunctor)
 {
     int32_t found = -1;
     int32_t low = 0;
-    if (array.size) {
-        int32_t high = array.size - 1;
+    if (arArray.size) {
+        int32_t high = arArray.size - 1;
         while (low <= high && found == -1) {
             uint32_t mid = low + ((high - low) >> 1);
-            uint32_t& item = static_cast<uint32_t*>(array.data)[mid];
-            int32_t order = compare(key, item);
+            uint32_t& item = static_cast<uint32_t*>(arArray.data)[mid];
+            int32_t order = arFunctor(arValue, item);
             if (order < 0) {
                 high = mid - 1;
             } else if (order > 0) {
@@ -2683,21 +2683,21 @@ struct FirstObjectSortingFunctor {
 
 // FindFirstGreaterEqualSorted  // src: modding community (Buffout 4 PDB)
 template <class T, class Functor, class Allocator, class Key>
-uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& array, Key& key, Functor& compare);
+uint32_t FindFirstGreaterEqualSorted(BSTArray<T, Allocator>& arArray, Key& arValue, Functor& arFunctor);
 
 // Returns the index of the item that compares equal to key in a sorted array, or else the index where key would go.
 // src: modding community (Buffout 4 PDB)
 template <>
-uint32_t FindFirstGreaterEqualSorted<BSTTuple<float, uint32_t>, TupleUtils::FirstObjectSortingFunctor<float, uint32_t>, BSScrapArrayAllocator, BSTTuple<float, uint32_t>>(BSTArray<BSTTuple<float, uint32_t>, BSScrapArrayAllocator>& array, BSTTuple<float, uint32_t>& key, TupleUtils::FirstObjectSortingFunctor<float, uint32_t>& compare)
+uint32_t FindFirstGreaterEqualSorted<BSTTuple<float, uint32_t>, TupleUtils::FirstObjectSortingFunctor<float, uint32_t>, BSScrapArrayAllocator, BSTTuple<float, uint32_t>>(BSTArray<BSTTuple<float, uint32_t>, BSScrapArrayAllocator>& arArray, BSTTuple<float, uint32_t>& arValue, TupleUtils::FirstObjectSortingFunctor<float, uint32_t>& arFunctor)
 {
     int32_t found = -1;
     int32_t low = 0;
-    if (array.size) {
-        int32_t high = array.size - 1;
+    if (arArray.size) {
+        int32_t high = arArray.size - 1;
         while (low <= high && found == -1) {
             uint32_t mid = low + ((high - low) >> 1);
-            BSTTuple<float, uint32_t>& item = static_cast<BSTTuple<float, uint32_t>*>(array.data)[mid];
-            int32_t order = compare(key, item);
+            BSTTuple<float, uint32_t>& item = static_cast<BSTTuple<float, uint32_t>*>(arArray.data)[mid];
+            int32_t order = arFunctor(arValue, item);
             if (order < 0) {
                 high = mid - 1;
             } else if (order > 0) {

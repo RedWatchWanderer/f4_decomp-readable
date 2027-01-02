@@ -13,14 +13,14 @@
 uint64_t Scaleform_GFx_ResourceWeakLib_ResourceNode_HashOp_operator_call(void*, void*);
 void Scaleform_HashSetBase_add_ResourceWeakLib(void*, void*, void*, uint64_t);
 
-void Scaleform_HashSet_Add_ResourceWeakLib(void* apArg1, void* apArg2)
+void Scaleform_HashSet_Add_ResourceWeakLib(void* apArg1, void* key)
 {
     uint64_t result;
     {
         int tmp;
-        result = Scaleform_GFx_ResourceWeakLib_ResourceNode_HashOp_operator_call(&tmp, apArg2);
+        result = Scaleform_GFx_ResourceWeakLib_ResourceNode_HashOp_operator_call(&tmp, key);
     }
-    return Scaleform_HashSetBase_add_ResourceWeakLib(apArg1, apArg1, apArg2, result);
+    return Scaleform_HashSetBase_add_ResourceWeakLib(apArg1, apArg1, key, result);
 }
 
 // @f4 0x1421265a0  Scaleform/kernel/sf_hash.h:283

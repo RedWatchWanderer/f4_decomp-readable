@@ -590,7 +590,7 @@ public:
     // src: PC_PDB_2019 (bound name)
     static BSGameDataSystemUtility& QInstance();
     uint8_t pad000[0x430];
-    unsigned int freeSpace;   // +430
+    unsigned int _TotalModSpaceKB;   // +430
 };
 
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
@@ -662,7 +662,7 @@ void ModManager::FinishInitModManager()
         ModManager_bLoginNeedsLink = false;
         DoStandardLogin(false);
     }
-    Scaleform::GFx::Value freeSpaceVal(BSGameDataSystemUtility::QInstance().freeSpace * 1024.0);
+    Scaleform::GFx::Value freeSpaceVal(BSGameDataSystemUtility::QInstance()._TotalModSpaceKB * 1024.0);
     ModManager_ManagerObj.Invoke("SetLibraryFreeSpace", 0, &freeSpaceVal, 1);
 }
 }   // namespace ns_ModManager_FinishInitModManager

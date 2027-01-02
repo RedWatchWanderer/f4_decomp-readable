@@ -4954,7 +4954,7 @@ namespace PowerArmor
 namespace InteractionUtils
 {
     // src: PC_PDB_2019 0x14019bee0 (the shared map's name for the passenger seat keyword)
-    const BGSKeyword* GetPassengerSeatKeyword();
+    const BGSKeyword* GetPassengerMountKeyword();
     // src: PC_PDB_2019 0x140199140
     bool CollectInteractionData(const TESRace& arRaceC, const SEX aeSexC, const bool abFirstC,
                                 const BGSAnimationSubGraphDataSingleton::Role aeRoleC, const unsigned int auiActionC,
@@ -5010,7 +5010,7 @@ bool AIProcess::CalculateMountPosition(Actor& arRider, Actor& arMount, float fXO
     bool bResult = false;
     if (pMiddleHigh)
     {
-        const BGSKeyword* passengerKeyword = InteractionUtils::GetPassengerSeatKeyword();
+        const BGSKeyword* passengerKeyword = InteractionUtils::GetPassengerMountKeyword();
         if (arMount.HasKeyword(passengerKeyword, 0))
         {
             BGSKeyword* pseatKeyword = PassengerInteraction::DetermineSeatKeyword(arRider, arMount);
@@ -5646,7 +5646,7 @@ private:
 typedef BSTObjectArena<BSClothExtraData*, BSTObjectArenaScrapAlloc, 32> ClothArena;
 class AIProcess {
 public:
-    void RefreshClothExtraDataCache(const Actor& actor);
+    void RefreshClothExtraDataCache(const Actor& arActor);
 private:
     ClothCache* AccessClothExtraDataCache(const Actor& actor) const;
 };
@@ -5696,25 +5696,25 @@ private:
 class Actor : public TESObjectREFR {};
 
 // src: PC_PDB_2019 0x140e78fb0
-void AIProcess::RefreshClothExtraDataCache(const Actor& actor) {
-    if (ClothCache* cache = AccessClothExtraDataCache(actor))
+void AIProcess::RefreshClothExtraDataCache(const Actor& arActor) {
+    if (ClothCache* cache = AccessClothExtraDataCache(arActor))
         cache->Clear();
 
     ClothArena localClothCache;
-    NiAVObject* p3d = actor.Get3D(false);
+    NiAVObject* p3d = arActor.Get3D(false);
     if (p3d) {
         CollectRootCloth visitor = {*this, localClothCache};
         BSVisit_TraverseScenegraphAVObjects_lambda_c0f2f1cc(p3d, visitor);
     }
-    if (BipedAnim* biped = actor.GetBiped(false).get()) {
+    if (BipedAnim* biped = arActor.GetBiped(false).get()) {
         for (unsigned int slot = 0; slot < 44; ++slot) {
             CollectBipedCloth visitor = {localClothCache};
             BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(biped->objects[slot].partClone, visitor);
         }
     }
     if (!localClothCache.Empty()) {
-        ClothCache* cache = AccessClothExtraDataCache(actor);
-        if (!cache && actor.GetEditorDead() && p3d) {
+        ClothCache* cache = AccessClothExtraDataCache(arActor);
+        if (!cache && arActor.GetEditorDead() && p3d) {
             EditorDeadClothCacheExtraData* extra = 0;
             if (void* memory = AllocateDefaultAlignedBytes(sizeof(EditorDeadClothCacheExtraData)))
                 extra = EditorDeadClothCacheExtraData_ctor(static_cast<EditorDeadClothCacheExtraData*>(memory));

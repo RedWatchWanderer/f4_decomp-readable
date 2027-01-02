@@ -117,17 +117,17 @@ public:
     static void destruct(Type* elements, int count, hkTrait::TraitBool<0>);
 
     template <class Type>
-    static void constructWithCopy(Type* elements, int count, const Type& value, hkTrait::TraitBool<0>);
+    static void constructWithCopy(Type* elements, int count, const Type& tcopy, hkTrait::TraitBool<0>);
 };
 
 
 // src: PC_PDB_2019 0x141f55bf0
 template <>
 void hkArrayUtil::constructWithCopy<hkVariableTweakingHelper::BoolVariableInfo>(
-    hkVariableTweakingHelper::BoolVariableInfo* elements, int count, const hkVariableTweakingHelper::BoolVariableInfo& value, hkTrait::TraitBool<0>)
+    hkVariableTweakingHelper::BoolVariableInfo* elements, int count, const hkVariableTweakingHelper::BoolVariableInfo& tcopy, hkTrait::TraitBool<0>)
 {
     for (int index = 0; index < count; ++index)
-        new (elements + index) hkVariableTweakingHelper::BoolVariableInfo(value);
+        new (elements + index) hkVariableTweakingHelper::BoolVariableInfo(tcopy);
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkVariableTweakingHelper_BoolVariableInfo
 
@@ -159,17 +159,17 @@ public:
     static void destruct(Type* elements, int count, hkTrait::TraitBool<0>);
 
     template <class Type>
-    static void constructWithCopy(Type* elements, int count, const Type& value, hkTrait::TraitBool<0>);
+    static void constructWithCopy(Type* elements, int count, const Type& tcopy, hkTrait::TraitBool<0>);
 };
 
 
 // src: PC_PDB_2019 0x141f55c50
 template <>
 void hkArrayUtil::constructWithCopy<hkVariableTweakingHelper::IntVariableInfo>(
-    hkVariableTweakingHelper::IntVariableInfo* elements, int count, const hkVariableTweakingHelper::IntVariableInfo& value, hkTrait::TraitBool<0>)
+    hkVariableTweakingHelper::IntVariableInfo* elements, int count, const hkVariableTweakingHelper::IntVariableInfo& tcopy, hkTrait::TraitBool<0>)
 {
     for (int index = 0; index < count; ++index)
-        new (elements + index) hkVariableTweakingHelper::IntVariableInfo(value);
+        new (elements + index) hkVariableTweakingHelper::IntVariableInfo(tcopy);
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkVariableTweakingHelper_IntVariableInfo
 
@@ -201,17 +201,17 @@ public:
     static void destruct(Type* elements, int count, hkTrait::TraitBool<0>);
 
     template <class Type>
-    static void constructWithCopy(Type* elements, int count, const Type& value, hkTrait::TraitBool<0>);
+    static void constructWithCopy(Type* elements, int count, const Type& tcopy, hkTrait::TraitBool<0>);
 };
 
 
 // src: PC_PDB_2019 0x141f55cb0
 template <>
 void hkArrayUtil::constructWithCopy<hkVariableTweakingHelper::RealVariableInfo>(
-    hkVariableTweakingHelper::RealVariableInfo* elements, int count, const hkVariableTweakingHelper::RealVariableInfo& value, hkTrait::TraitBool<0>)
+    hkVariableTweakingHelper::RealVariableInfo* elements, int count, const hkVariableTweakingHelper::RealVariableInfo& tcopy, hkTrait::TraitBool<0>)
 {
     for (int index = 0; index < count; ++index)
-        new (elements + index) hkVariableTweakingHelper::RealVariableInfo(value);
+        new (elements + index) hkVariableTweakingHelper::RealVariableInfo(tcopy);
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkVariableTweakingHelper_RealVariableInfo
 
@@ -247,16 +247,16 @@ public:
     static void destruct(Type* elements, int count, hkTrait::TraitBool<0>);
 
     template <class Type>
-    static void constructWithCopy(Type* elements, int count, const Type& value, hkTrait::TraitBool<0>);
+    static void constructWithCopy(Type* elements, int count, const Type& tcopy, hkTrait::TraitBool<0>);
 };
 
 
 // src: PC_PDB_2019 0x141f55d10
 template <>
 void hkArrayUtil::constructWithCopy<hkVariableTweakingHelper::Vector4VariableInfo>(
-    hkVariableTweakingHelper::Vector4VariableInfo* elements, int count, const hkVariableTweakingHelper::Vector4VariableInfo& value, hkTrait::TraitBool<0>)
+    hkVariableTweakingHelper::Vector4VariableInfo* elements, int count, const hkVariableTweakingHelper::Vector4VariableInfo& tcopy, hkTrait::TraitBool<0>)
 {
     for (int index = 0; index < count; ++index)
-        new (elements + index) hkVariableTweakingHelper::Vector4VariableInfo(value);
+        new (elements + index) hkVariableTweakingHelper::Vector4VariableInfo(tcopy);
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkVariableTweakingHelper

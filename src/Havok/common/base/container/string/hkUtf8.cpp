@@ -25,24 +25,24 @@ int hkUtf8_strLen(const char* str)
 }
 
 // @f4 0x1418963b0  Havok/common/base/container/string/hkUtf8.cpp:69
-int hkUtf8_utf8FromWide(uint8_t* out, uint16_t ch)
+int hkUtf8_utf8FromWide(uint8_t* buf, uint16_t cp)
 {
-    if (ch <= 0x7f)
+    if (cp <= 0x7f)
     {
-        out[0] = (uint8_t)ch;
+        buf[0] = (uint8_t)cp;
         return 1;
     }
 
-    if (ch <= 0x7ff)
+    if (cp <= 0x7ff)
     {
-        out[0] = (uint8_t)((ch >> 6) | 0xc0);
-        out[1] = (uint8_t)((ch & 0x3f) | 0x80);
+        buf[0] = (uint8_t)((cp >> 6) | 0xc0);
+        buf[1] = (uint8_t)((cp & 0x3f) | 0x80);
         return 2;
     }
 
-    out[0] = (uint8_t)((ch >> 12) | 0xe0);
-    out[1] = (uint8_t)(((ch >> 6) & 0x3f) | 0x80);
-    out[2] = (uint8_t)((ch & 0x3f) | 0x80);
+    buf[0] = (uint8_t)((cp >> 12) | 0xe0);
+    buf[1] = (uint8_t)(((cp >> 6) & 0x3f) | 0x80);
+    buf[2] = (uint8_t)((cp & 0x3f) | 0x80);
     return 3;
 }
 
@@ -289,8 +289,8 @@ void __fastcall hkArrayUtil_constructWithCopy_wchar_t(wchar_t *t, int n, wchar_t
 
 // @f4 0x1418969b0  Havok/common/base/types/hkBaseTypes.h:57
 // hkAddByteOffsetConst_wchar_t: adds a byte offset to a buffer pointer.
-char* hkAddByteOffsetConst_wchar_t(char* a, size_t b) {
-    return a + b;
+char* hkAddByteOffsetConst_wchar_t(char* base, size_t offset) {
+    return base + offset;
 }
 
 // @f4 0x1418969c0  Havok/common/base/container/array/hkarray.h:308

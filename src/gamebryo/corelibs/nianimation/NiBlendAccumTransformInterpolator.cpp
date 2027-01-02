@@ -510,11 +510,11 @@ extern "C" void NiMatrix3_SaveBinary(void* object, void* argument);
 
 
 // src: reasoned name — initialises the three sub-objects.
-void NiBlendAccumTransformInterpolator_AccumArrayItem_SaveBinary(Container* self, void* argument)
+void NiBlendAccumTransformInterpolator_AccumArrayItem_SaveBinary(Container* self, void* kStream)
 {
-    NiQuatTransform_SaveBinary((uint8_t*)self + 4, argument);
-    NiQuatTransform_SaveBinary((uint8_t*)self + 0x24, argument);
-    NiMatrix3_SaveBinary((uint8_t*)self + 0x50, argument);
+    NiQuatTransform_SaveBinary((uint8_t*)self + 4, kStream);
+    NiQuatTransform_SaveBinary((uint8_t*)self + 0x24, kStream);
+    NiMatrix3_SaveBinary((uint8_t*)self + 0x50, kStream);
 }
 
 // @f4 0x142af0f60  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:20

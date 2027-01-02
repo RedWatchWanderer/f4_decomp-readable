@@ -2695,7 +2695,7 @@ public:
     void CheckBuffer(uint32_t needed);
 
     template <class T, class A1>
-    ObjectPtr Allocate(A1& a1);
+    ObjectPtr Allocate(A1& arData1);
 
     char* pBuffer;
     uint32_t uiBufferSize;
@@ -2711,13 +2711,13 @@ public:
 // Makes room for a CombatBehaviorMovementIdle on top of the stack (rounded up to 4 bytes), constructs it there and returns where it is.
 // src: modding community (Buffout 4 PDB)
 template <>
-CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorMovementIdle, float>(float& a1)
+CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorMovementIdle, float>(float& arData1)
 {
     uint32_t newSize = uiSize + ((sizeof(CombatBehaviorMovementIdle) + 3) & ~3u);
     CheckBuffer(newSize);
     ObjectPtr object = { this, uiSize };
     uiSize = newSize;
-    new (pBuffer + object.offset) CombatBehaviorMovementIdle(a1);
+    new (pBuffer + object.offset) CombatBehaviorMovementIdle(arData1);
     return object;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorMovementIdle_float

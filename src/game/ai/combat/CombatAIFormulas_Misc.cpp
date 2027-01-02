@@ -184,9 +184,9 @@ extern float fCombatAvoidThreatChanceMax_uValue_str;
 
 // src: PDB 1.10.155 (name) (passes the float at offset 0x44 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatAvoidThreatChanceMin_uValue_str and fCombatAvoidThreatChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas::CalcAvoidThreatChance(Actor* object)
+float CombatAIFormulas::CalcAvoidThreatChance(Actor* apActor)
 {
-    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->GeneralData.fAvoidThreatChance, fCombatAvoidThreatChanceMin_uValue_str, fCombatAvoidThreatChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(apActor)->GeneralData.fAvoidThreatChance, fCombatAvoidThreatChanceMin_uValue_str, fCombatAvoidThreatChanceMax_uValue_str);
 }
 
 
@@ -200,9 +200,9 @@ extern float fCombatDodgeChanceMax_uValue_str;
 
 // src: PDB 1.10.155 (name) (passes the float at offset 0x48 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatDodgeChanceMin_uValue_str and fCombatDodgeChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas::CalcDodgeChance(Actor* object)
+float CombatAIFormulas::CalcDodgeChance(Actor* apActor)
 {
-    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->GeneralData.fDodgeThreatChance, fCombatDodgeChanceMin_uValue_str, fCombatDodgeChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(apActor)->GeneralData.fDodgeThreatChance, fCombatDodgeChanceMin_uValue_str, fCombatDodgeChanceMax_uValue_str);
 }
 
 
@@ -216,9 +216,9 @@ extern float fCombatEvadeChanceMax_uValue_str;
 
 // src: PDB 1.10.155 (name) (passes the float at offset 0x4C of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatEvadeChanceMin_uValue_str and fCombatEvadeChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas::CalcEvadeChance(Actor* object)
+float CombatAIFormulas::CalcEvadeChance(Actor* apActor)
 {
-    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->GeneralData.fEvadeThreatChance, fCombatEvadeChanceMin_uValue_str, fCombatEvadeChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(apActor)->GeneralData.fEvadeThreatChance, fCombatEvadeChanceMin_uValue_str, fCombatEvadeChanceMax_uValue_str);
 }
 
 
@@ -250,10 +250,10 @@ float Actor::CombatAIFormulas_CalcSearchStartWaitTime()
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_Misc_lambda_2f5d21ae_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
+bool CombatAIFormulas_Misc_lambda_2f5d21ae_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 

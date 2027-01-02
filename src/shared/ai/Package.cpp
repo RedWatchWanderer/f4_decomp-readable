@@ -527,33 +527,33 @@ inline void SetInvertedPackageFlag(unsigned int& flags, unsigned int bit, bool e
         flags &= ~(1u << bit);
 }
 
-void TESPackage_CopyAllFlags(PackageOptions& destination, const PackageOptions& source)
+void TESPackage_CopyAllFlags(PackageOptions& destination, const PackageOptions& apCopy)
 {
-    SetPackageFlag(destination.interruptFlags, 0, PackageFlag(source.interruptFlags, 0));
-    SetPackageFlag(destination.interruptFlags, 1, PackageFlag(source.interruptFlags, 1));
-    SetPackageFlag(destination.interruptFlags, 2, PackageFlag(source.interruptFlags, 2));
-    SetPackageFlag(destination.interruptFlags, 3, PackageFlag(source.interruptFlags, 3));
-    SetPackageFlag(destination.interruptFlags, 4, PackageFlag(source.interruptFlags, 4));
-    SetPackageFlag(destination.interruptFlags, 5, PackageFlag(source.interruptFlags, 5));
-    SetPackageFlag(destination.interruptFlags, 6, PackageFlag(source.interruptFlags, 6));
-    SetPackageFlag(destination.interruptFlags, 7, PackageFlag(source.interruptFlags, 7));
-    SetPackageFlag(destination.interruptFlags, 8, PackageFlag(source.interruptFlags, 8));
-    SetPackageFlag(destination.interruptFlags, 9, PackageFlag(source.interruptFlags, 9));
-    SetPackageFlag(destination.interruptFlags, 10, PackageFlag(source.interruptFlags, 10));
-    SetPackageFlag(destination.flags, 23, PackageFlag(source.flags, 23));
-    SetPackageFlag(destination.flags, 20, PackageFlag(source.flags, 20));
-    SetPackageFlag(destination.flags, 21, PackageFlag(source.flags, 21));
-    SetPackageFlag(destination.flags, 13, PackageFlag(source.flags, 13));
-    SetPackageFlag(destination.flags, 17, PackageFlag(source.flags, 17));
-    SetInvertedPackageFlag(destination.flags, 27, PackageFlagCleared(source.flags, 27));
-    destination.relatedPackage = source.relatedPackage;
-    SetPackageFlag(destination.flags, 26, PackageFlag(source.flags, 26));
-    SetPackageFlag(destination.flags, 22, PackageFlag(source.flags, 22));
-    SetPackageFlag(destination.flags, 19, PackageFlag(source.flags, 19));
-    SetPackageFlag(destination.flags, 18, PackageFlag(source.flags, 18));
-    SetInvertedPackageFlag(destination.flags, 28, PackageFlagCleared(source.flags, 28));
-    SetPackageFlag(destination.flags, 29, PackageFlag(source.flags, 29));
-    destination.preferredSpeed = source.preferredSpeed;
+    SetPackageFlag(destination.interruptFlags, 0, PackageFlag(apCopy.interruptFlags, 0));
+    SetPackageFlag(destination.interruptFlags, 1, PackageFlag(apCopy.interruptFlags, 1));
+    SetPackageFlag(destination.interruptFlags, 2, PackageFlag(apCopy.interruptFlags, 2));
+    SetPackageFlag(destination.interruptFlags, 3, PackageFlag(apCopy.interruptFlags, 3));
+    SetPackageFlag(destination.interruptFlags, 4, PackageFlag(apCopy.interruptFlags, 4));
+    SetPackageFlag(destination.interruptFlags, 5, PackageFlag(apCopy.interruptFlags, 5));
+    SetPackageFlag(destination.interruptFlags, 6, PackageFlag(apCopy.interruptFlags, 6));
+    SetPackageFlag(destination.interruptFlags, 7, PackageFlag(apCopy.interruptFlags, 7));
+    SetPackageFlag(destination.interruptFlags, 8, PackageFlag(apCopy.interruptFlags, 8));
+    SetPackageFlag(destination.interruptFlags, 9, PackageFlag(apCopy.interruptFlags, 9));
+    SetPackageFlag(destination.interruptFlags, 10, PackageFlag(apCopy.interruptFlags, 10));
+    SetPackageFlag(destination.flags, 23, PackageFlag(apCopy.flags, 23));
+    SetPackageFlag(destination.flags, 20, PackageFlag(apCopy.flags, 20));
+    SetPackageFlag(destination.flags, 21, PackageFlag(apCopy.flags, 21));
+    SetPackageFlag(destination.flags, 13, PackageFlag(apCopy.flags, 13));
+    SetPackageFlag(destination.flags, 17, PackageFlag(apCopy.flags, 17));
+    SetInvertedPackageFlag(destination.flags, 27, PackageFlagCleared(apCopy.flags, 27));
+    destination.relatedPackage = apCopy.relatedPackage;
+    SetPackageFlag(destination.flags, 26, PackageFlag(apCopy.flags, 26));
+    SetPackageFlag(destination.flags, 22, PackageFlag(apCopy.flags, 22));
+    SetPackageFlag(destination.flags, 19, PackageFlag(apCopy.flags, 19));
+    SetPackageFlag(destination.flags, 18, PackageFlag(apCopy.flags, 18));
+    SetInvertedPackageFlag(destination.flags, 28, PackageFlagCleared(apCopy.flags, 28));
+    SetPackageFlag(destination.flags, 29, PackageFlag(apCopy.flags, 29));
+    destination.preferredSpeed = apCopy.preferredSpeed;
 }
 
 // @f4 0x140717c60  shared/ai/Package.cpp:649
@@ -2102,9 +2102,9 @@ unsigned int TESPackage::QMaxSpeed() {
 // @f4 0x140718fd0  shared/ai/Package.cpp:8766
 // Stores a byte at offset 0x26 of the object.
 // src: reasoned name from the stored field offset
-void TESPackage_SetMaxSpeed(layout::TESPackage* object, char value)
+void TESPackage_SetMaxSpeed(layout::TESPackage* object, char aeSpeed)
 {
-    object->PackData.ucMaxSpeed = value;
+    object->PackData.ucMaxSpeed = aeSpeed;
 }
 
 // @f4 0x140718fe0  shared/ai/Package.cpp:539
@@ -6697,9 +6697,9 @@ int Package_lambda_7c768cf6_helper_func_cdecl(Closable221* apAlias)
 
 // @f4 0x14071ec80  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* Package_lambda_9ca21981_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* Package_lambda_9ca21981_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -7961,11 +7961,11 @@ void TESPackage::TESPackage_SetFOEnableGreetCorpseBehavior(bool abVal)
 }   // namespace ns_TESPackage_SetFOEnableGreetCorpseBehavior
 
 // @f4 0x14071f890  shared/ai/Package.h:175
-void TESPackage_SetFOEnableHellosToPlayer(layout::TESPackage* alphaProperty, bool enabled)
+void TESPackage_SetFOEnableHellosToPlayer(layout::TESPackage* alphaProperty, bool abVal)
 {
     layout::TESPackage* property = alphaProperty;
     uint16_t& flags = property->PackData.iFOBehaviorFlags;
-    if (enabled)
+    if (abVal)
         flags |= 1;
     else
         flags &= ~1;
@@ -8002,8 +8002,8 @@ struct Obj_TESPackage_SetFOEnableIdleChatterOffforScene {
     uint16_t PackData_iFOBehaviorFlags;
 };
 
-void TESPackage_SetFOEnableIdleChatterOffforScene(Obj_TESPackage_SetFOEnableIdleChatterOffforScene* self, bool set) {
-    if (set)
+void TESPackage_SetFOEnableIdleChatterOffforScene(Obj_TESPackage_SetFOEnableIdleChatterOffforScene* self, bool abVal) {
+    if (abVal)
         self->PackData_iFOBehaviorFlags |= 0x400;
     else
         self->PackData_iFOBehaviorFlags &= ~0x400;
@@ -8646,12 +8646,12 @@ void init_bhkConvert_vHk2BSScaleSC_Package()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Package
 
 // @f4 0x142bbc7b0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

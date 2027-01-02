@@ -488,14 +488,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPoseAABBFunctor(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPoseAABBFunctor(Container* container, void* arFunctor)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&container->slUpdateLock);
         uint32_t result = 1;
         for (uint32_t uigraph = 0; uigraph < container->spGraphA.base.size && result == 1; ++uigraph)
-            result = RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call(context, &container->spGraphA.begin()[uigraph]);
+            result = RagdollSystemUtils_GetRagdollPoseAABBFunctor_operator_call(arFunctor, &container->spGraphA.begin()[uigraph]);
     }
 }
 

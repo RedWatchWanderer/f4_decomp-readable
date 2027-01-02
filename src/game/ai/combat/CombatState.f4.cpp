@@ -1700,7 +1700,7 @@ public:
     uint64_t unk0;
     uint64_t unk8;
     uint64_t unk10;
-    NiPoint3 LastSeenLocation;      // +0x18
+    NiPoint3 LastKnownLocation_Point;      // +0x18
     uint32_t unk24;
     uint64_t LastKnownLocation_pSpace;
     uint64_t unk30;
@@ -1712,25 +1712,25 @@ public:
     uint64_t unk60;
     uint64_t unk68;
     uint64_t LastVisibleLocation_pSpace;
-    NiPoint3 LastDetectedLocation;  // +0x78
+    NiPoint3 LastAttackLocation_Point;  // +0x78
     uint32_t unk84;
     uint64_t LastAttackLocation_pSpace;
     uint64_t unk90;
     uint64_t unk98;
     uint64_t LastDetectedEventLocation_pSpace;
     uint64_t unka8;
-    AITimeStamp fLastSeenTimeStamp;      // +0xb0
-    AITimeStamp fLastDetectedTimeStamp;  // +0xb4
+    AITimeStamp fLastKnownTimeStamp;      // +0xb0
+    AITimeStamp fLastAttackTimeStamp;  // +0xb4
 
-    AITimeStamp GetLastSeenTimeStamp() const { return fLastSeenTimeStamp; }
-    AITimeStamp GetLastDetectedTimeStamp() const { return fLastDetectedTimeStamp; }
+    AITimeStamp QLastKnownTimeStamp() const { return fLastKnownTimeStamp; }
+    AITimeStamp QLastAttackTimeStamp() const { return fLastAttackTimeStamp; }
     bool IsSuspected() const
     {
-        return GetLastSeenTimeStamp().fTimeStamp > -FLT_MAX || GetLastDetectedTimeStamp().fTimeStamp > -FLT_MAX;
+        return QLastKnownTimeStamp().fTimeStamp > -FLT_MAX || QLastAttackTimeStamp().fTimeStamp > -FLT_MAX;
     }
     const NiPoint3& GetLastKnownLocation() const
     {
-        return GetLastSeenTimeStamp().fTimeStamp > GetLastDetectedTimeStamp().fTimeStamp ? LastSeenLocation : LastDetectedLocation;
+        return QLastKnownTimeStamp().fTimeStamp > QLastAttackTimeStamp().fTimeStamp ? LastKnownLocation_Point : LastAttackLocation_Point;
     }
 };
 
@@ -1822,7 +1822,7 @@ bool CombatState::GetTargetLastSuspectedLocation(NiPoint3& arLastSuspectedLocati
         } else {
             CombatTarget* pcombatTarget = pCombatController->GetCombatGroup()->GetCombatTargetForActor(sptarget);
             if (pcombatTarget && pcombatTarget->IsSuspected()) {
-                arLastSuspectedLocation = pcombatTarget->GetLastSeenTimeStamp().fTimeStamp > pcombatTarget->GetLastDetectedTimeStamp().fTimeStamp ? pcombatTarget->LastSeenLocation : pcombatTarget->LastDetectedLocation;
+                arLastSuspectedLocation = pcombatTarget->QLastKnownTimeStamp().fTimeStamp > pcombatTarget->QLastAttackTimeStamp().fTimeStamp ? pcombatTarget->LastKnownLocation_Point : pcombatTarget->LastAttackLocation_Point;
                 bFound = true;
             }
         }

@@ -1897,9 +1897,9 @@ struct Array {
 };
 
 // src: reasoned; address of element i. Name unknown.
-Element* std_unique_ptr_operator_index(const Array* array, unsigned long long i)
+Element* std_unique_ptr_operator_index(const Array* array, unsigned long long _Idx)
 {
-    return &array->_Myptr[i];
+    return &array->_Myptr[_Idx];
 }
 
 // @f4 0x141d3af80  VC/Memory:1572
@@ -1955,16 +1955,16 @@ int std_unique_ptr_void_handle_closer::std_unique_ptr_operator_int_std_Bool_stru
 
 // @f4 0x141d3afb0  VC/Memory:1169
 
-void std_default_delete_unsigned_int_0_operator_call(void*, void* block)
+void std_default_delete_unsigned_int_0_operator_call(void*, void* _Ptr)
 {
-    operator delete[](block);
+    operator delete[](_Ptr);
 }
 
 // @f4 0x141d3aff0  VC/Memory:1169
 
-void std_default_delete_DirectX_Image_0_operator_call(void*, void* block)
+void std_default_delete_DirectX_Image_0_operator_call(void*, void* _Ptr)
 {
-    operator delete[](block);
+    operator delete[](_Ptr);
 }
 
 // @f4 0x141d3b0a0  VC/Memory:1614

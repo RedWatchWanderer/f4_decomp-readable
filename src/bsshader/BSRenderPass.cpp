@@ -159,19 +159,19 @@ struct BSRenderPass
     uint8_t ucExtraParam;
     uint8_t ucLODMode;
     uint8_t bFirstPerson;
-    void Set(uint64_t source, uint64_t value, uint64_t data, uint32_t flags, uint8_t count, BSLight** lights);
+    void Set(uint64_t apShader, uint64_t apShaderProperty, uint64_t apGeometry, uint32_t auiPassEnum, uint8_t ausNumLights, BSLight** appSceneLights);
 };
 
 void BSRenderPass_SetLights(BSRenderPass* object, uint8_t count, BSLight** lights);
 
-void BSRenderPass::Set(uint64_t source, uint64_t value, uint64_t data, uint32_t flags, uint8_t count, BSLight** lights)
+void BSRenderPass::Set(uint64_t apShader, uint64_t apShaderProperty, uint64_t apGeometry, uint32_t auiPassEnum, uint8_t ausNumLights, BSLight** appSceneLights)
 {
-    pShader = source;
-    pShaderProperty = value;
-    uiPassEnum = flags;
-    pGeometry = data;
+    pShader = apShader;
+    pShaderProperty = apShaderProperty;
+    uiPassEnum = auiPassEnum;
+    pGeometry = apGeometry;
     eAccumulationHint = 0;
-    BSRenderPass_SetLights(this, count, lights);
+    BSRenderPass_SetLights(this, ausNumLights, appSceneLights);
     ucExtraParam = 0;
     ucLODMode = 3;
     bFirstPerson = 0;

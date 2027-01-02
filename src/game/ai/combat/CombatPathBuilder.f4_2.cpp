@@ -106,7 +106,7 @@ struct FindTriangleForLocationFilter
 
 struct FindTriangleForLocationWaterFilter : public FindTriangleForLocationFilter
 {
-    FindTriangleForLocationWaterFilter(float afWaterHeight, uint8_t aucTraversalType, float afMinZ, float afMaxZ);
+    FindTriangleForLocationWaterFilter(float afWaterHeight, uint8_t aucTraversalFlags, float afMaxDistAbove, float afMaxDistBelow);
     virtual bool IsValidTri();
 
     uint64_t unk08[2];

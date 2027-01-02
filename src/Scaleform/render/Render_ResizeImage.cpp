@@ -525,70 +525,70 @@ namespace Scaleform
 // @f4 0x14242f010  Scaleform/render/Render_ResizeImage.cpp:336
 // Bilinear blend of four colours of four bytes with 8-bit fractions a_fx and a_fy (0 to 256), rounded; alpha opaque.
 // Written in the order of an accumulating bilinear span filter: start at half, add each corner times its weight.
-void Scaleform_Render_PixelFilterBilinearRGBtoRGBA32(uint8_t* a_out, const uint8_t* a_c00, const uint8_t* a_c10, const uint8_t* a_c01, const uint8_t* a_c11, int a_fx, int a_fy)
+void Scaleform_Render_PixelFilterBilinearRGBtoRGBA32(uint8_t* pDst, const uint8_t* pSrc1, const uint8_t* pSrc2, const uint8_t* pSrc3, const uint8_t* pSrc4, int xFract, int yFract)
 {
 	int fg[3];
 	fg[0] = fg[1] = fg[2] = 256 * 256 / 2;
 
-	int weight = (256 - a_fx) * (256 - a_fy);
-	fg[0] += weight * a_c00[0];
-	fg[1] += weight * a_c00[1];
-	fg[2] += weight * a_c00[2];
+	int weight = (256 - xFract) * (256 - yFract);
+	fg[0] += weight * pSrc1[0];
+	fg[1] += weight * pSrc1[1];
+	fg[2] += weight * pSrc1[2];
 
-	weight = a_fx * (256 - a_fy);
-	fg[0] += weight * a_c10[0];
-	fg[1] += weight * a_c10[1];
-	fg[2] += weight * a_c10[2];
+	weight = xFract * (256 - yFract);
+	fg[0] += weight * pSrc2[0];
+	fg[1] += weight * pSrc2[1];
+	fg[2] += weight * pSrc2[2];
 
-	weight = (256 - a_fx) * a_fy;
-	fg[0] += weight * a_c01[0];
-	fg[1] += weight * a_c01[1];
-	fg[2] += weight * a_c01[2];
+	weight = (256 - xFract) * yFract;
+	fg[0] += weight * pSrc3[0];
+	fg[1] += weight * pSrc3[1];
+	fg[2] += weight * pSrc3[2];
 
-	weight = a_fx * a_fy;
-	fg[0] += weight * a_c11[0];
-	fg[1] += weight * a_c11[1];
-	fg[2] += weight * a_c11[2];
+	weight = xFract * yFract;
+	fg[0] += weight * pSrc4[0];
+	fg[1] += weight * pSrc4[1];
+	fg[2] += weight * pSrc4[2];
 
-	a_out[0] = (uint8_t)(fg[0] >> 16);
-	a_out[1] = (uint8_t)(fg[1] >> 16);
-	a_out[2] = (uint8_t)(fg[2] >> 16);
-	a_out[3] = 0xff;
+	pDst[0] = (uint8_t)(fg[0] >> 16);
+	pDst[1] = (uint8_t)(fg[1] >> 16);
+	pDst[2] = (uint8_t)(fg[2] >> 16);
+	pDst[3] = 0xff;
 }
 
 // @f4 0x14242f120  Scaleform/render/Render_ResizeImage.cpp:102
-void Scaleform_Render_PixelFilterBoxGray8(unsigned char* dest, const unsigned char* source)
+void Scaleform_Render_PixelFilterBoxGray8(unsigned char* pDst, const unsigned char* pSrc)
 {
-    *dest = *source;
+    *pDst = *pSrc;
 }
 
 // @f4 0x14242f130  Scaleform/render/Render_ResizeImage.cpp:108
 // src: PDB 1.10.155 name Scaleform::Render::PixelFilterBoxRGB24; description (ours): (copies a pixel of three bytes; passed to the image scaling loop)
-void Scaleform_Render_PixelFilterBoxRGB24(uint8_t* destination, const uint8_t* source)
+void Scaleform_Render_PixelFilterBoxRGB24(uint8_t* pDst, const uint8_t* pSrc)
 {
-    destination[0] = source[0];
-    destination[1] = source[1];
-    destination[2] = source[2];
+    pDst[0] = pSrc[0];
+    pDst[1] = pSrc[1];
+    pDst[2] = pSrc[2];
 }
 
 // @f4 0x14242f150  Scaleform/render/Render_ResizeImage.cpp:116
 // src: PDB 1.10.155 name Scaleform::Render::PixelFilterBoxRGBA32; description (ours): (copies a pixel of four bytes; passed to the image scaling loop)
-void Scaleform_Render_PixelFilterBoxRGBA32(uint8_t* destination, const uint8_t* source)
+void Scaleform_Render_PixelFilterBoxRGBA32(uint8_t* pDst, const uint8_t* pSrc)
 {
-    destination[0] = source[0];
-    destination[1] = source[1];
-    destination[2] = source[2];
-    destination[3] = source[3];
+    pDst[0] = pSrc[0];
+    pDst[1] = pSrc[1];
+    pDst[2] = pSrc[2];
+    pDst[3] = pSrc[3];
 }
 
 // @f4 0x14242f170  Scaleform/render/Render_ResizeImage.cpp:126
 // src: PDB 1.10.155 name Scaleform::Render::PixelFilterBoxRGBtoRGBA32; description (ours): (copies a pixel of three bytes and makes it opaque; passed to the image scaling loop)
-void Scaleform_Render_PixelFilterBoxRGBtoRGBA32(uint8_t* destination, const uint8_t* source)
+void Scaleform_Render_PixelFilterBoxRGBtoRGBA32(uint8_t* pDst, const uint8_t* pSrc)
 {
-    destination[0] = source[0];
-    destination[1] = source[1];
-    destination[2] = source[2];
-    destination[3] = 0xFF;
+    pDst[0] = pSrc[0];
+    pDst[1] = pSrc[1];
+    pDst[2] = pSrc[2];
+    pDst[3] = 0xFF;
 }
 
 // @f4 0x14242f190  Scaleform/kernel/sf_arrayunsafe.h:98

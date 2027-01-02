@@ -11,10 +11,10 @@
 
 void hkcdPlanarGeometryPolygonCollection_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkcdPlanarGeometryPolygonCollection(void* apThis)
+void finishLoadedObjecthkcdPlanarGeometryPolygonCollection(void* p)
 {
-	if (apThis)
-		hkcdPlanarGeometryPolygonCollection_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkcdPlanarGeometryPolygonCollection_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de9830  Havok/geometry/collide/classes/reflections/hkcdPlanarGeometryPolygonCollectionReflection.cpp:69

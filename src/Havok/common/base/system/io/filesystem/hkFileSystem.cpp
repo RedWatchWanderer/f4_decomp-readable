@@ -70,18 +70,18 @@ void hkFileSystem::Entry::setAll(hkFileSystem* fs, const char* fullPath, hkFlags
 // @f4 0x1416de540  Havok/common/base/system/io/filesystem/hkFileSystem.cpp:34
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t hkFileSystem_Entry_openReader(uint64_t *argument1,uint64_t argument2,uint32_t argument3)
+uint64_t hkFileSystem_Entry_openReader(uint64_t *argument1,uint64_t argument2,uint32_t flags)
 {
-  ((Callback4V)(*(uint64_t *)(*(int64_t *)*argument1 + 0x20)))((uint64_t)((int64_t *)*argument1), argument2, argument1[1] & 0xfffffffffffffffe, (uint64_t)(argument3));
+  ((Callback4V)(*(uint64_t *)(*(int64_t *)*argument1 + 0x20)))((uint64_t)((int64_t *)*argument1), argument2, argument1[1] & 0xfffffffffffffffe, (uint64_t)(flags));
   return argument2;
 }
 
 // @f4 0x1416de570  Havok/common/base/system/io/filesystem/hkFileSystem.cpp:39
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t hkFileSystem_Entry_openWriter(uint64_t *argument1,uint64_t argument2,uint32_t argument3)
+uint64_t hkFileSystem_Entry_openWriter(uint64_t *argument1,uint64_t argument2,uint32_t flags)
 {
-  ((Callback4V)(*(uint64_t *)(*(int64_t *)*argument1 + 0x28)))((uint64_t)((int64_t *)*argument1), argument2, argument1[1] & 0xfffffffffffffffe, (uint64_t)(argument3));
+  ((Callback4V)(*(uint64_t *)(*(int64_t *)*argument1 + 0x28)))((uint64_t)((int64_t *)*argument1), argument2, argument1[1] & 0xfffffffffffffffe, (uint64_t)(flags));
   return argument2;
 }
 

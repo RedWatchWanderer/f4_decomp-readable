@@ -47,12 +47,12 @@ struct RefSlot {
     hkReferencedObject* m_Event_m_payload;
 };
 
-RefSlot* BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator_2(RefSlot* self, const RefSlot* src)
+RefSlot* BGSGamebryoSequenceTrigger_ctor_BGSGamebryoSequenceGenerator_2(RefSlot* self, const RefSlot* arCopy)
 {
-    self->m_fTime = src->m_fTime;
-    self->m_Event_m_id = src->m_Event_m_id;
+    self->m_fTime = arCopy->m_fTime;
+    self->m_Event_m_id = arCopy->m_Event_m_id;
     self->m_Event_m_payload = 0;
-    hkReferencedObject* obj = src->m_Event_m_payload;
+    hkReferencedObject* obj = arCopy->m_Event_m_payload;
     if (obj) {
         obj->addReference();
     }
@@ -357,10 +357,10 @@ struct Object {
 };
 
 // src: a string in the executable ("m_pSequence is NULL (unset)."); validates the sequence, writing the error. Name unknown.
-bool BGSGamebryoSequenceGenerator_isValid(const Object* object, void* unused, void* error)
+bool BGSGamebryoSequenceGenerator_isValid(const Object* object, void* unused, void* errorString)
 {
     if (!object->m_pSequence) {
-        hkStringPtr_operator_assign_char(error, "m_pSequence is NULL (unset).");
+        hkStringPtr_operator_assign_char(errorString, "m_pSequence is NULL (unset).");
         return false;
     }
     return true;
@@ -975,7 +975,7 @@ struct Record
     unsigned int m_events_m_capacityAndFlags;
     float m_fTime;
 };
-void BGSGamebryoSequenceGenerator_setLocalTime(Record* record, unsigned int context, float value)
+void BGSGamebryoSequenceGenerator_setLocalTime(Record* record, unsigned int context, float seconds)
 {
-    record->m_fTime = value;
+    record->m_fTime = seconds;
 }

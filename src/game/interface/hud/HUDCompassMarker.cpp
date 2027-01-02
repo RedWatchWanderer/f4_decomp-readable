@@ -249,15 +249,15 @@ void HUDCompassMarker::HUDCompassMarker_SetCompassMarkerDataInvalid()
 // @f4 0x140a21da0  bsmain/BSQueuedResourceCollection.h:216
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
-    Handle32& HUDCompassMarker_lambda_684490c1_ctor(const Handle32& other);
+    Handle32& HUDCompassMarker_lambda_684490c1_ctor(const Handle32& _AeNewPriority);
 
     uint32_t value;  // 00
 };
 
 // Copies the other's value (one instance of the wrapper's assignment).
-Handle32& Handle32::HUDCompassMarker_lambda_684490c1_ctor(const Handle32& other)
+Handle32& Handle32::HUDCompassMarker_lambda_684490c1_ctor(const Handle32& _AeNewPriority)
 {
-    value = other.value;
+    value = _AeNewPriority.value;
     return *this;
 }
 
@@ -501,13 +501,13 @@ struct Ptr {
     Base* _Myptr;
 
     // src: reasoned name
-    Ptr* __fastcall MoveAssign(Ptr* rhs);
+    Ptr* __fastcall MoveAssign(Ptr* _Right);
 };
 
-Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
-    if (this != rhs) {
-        Base* np = rhs->_Myptr;
-        rhs->_Myptr = 0;
+Ptr* __fastcall Ptr::MoveAssign(Ptr* _Right) {
+    if (this != _Right) {
+        Base* np = _Right->_Myptr;
+        _Right->_Myptr = 0;
         Base* cur = _Myptr;
         if (np != cur) {
             if (cur) {
@@ -1083,13 +1083,13 @@ struct Deletable
 	virtual ~Deletable();
 };
 
-void std_unique_ptr_reset_BSGFxDisplayObject(Deletable** apThis, Deletable* apObject)
+void std_unique_ptr_reset_BSGFxDisplayObject(Deletable** apThis, Deletable* _Ptr)
 {
-	if (apObject != *apThis)
+	if (_Ptr != *apThis)
 	{
 		if (*apThis)
 			delete (*apThis);
-		*apThis = apObject;
+		*apThis = _Ptr;
 	}
 }
 
@@ -1283,12 +1283,10 @@ void InitializeUniformFloatComponents()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDCompassMarker
 
 // @f4 0x142bc82c0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

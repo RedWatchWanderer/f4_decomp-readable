@@ -209,9 +209,9 @@ Owner* Workshop_QSource_Workshop_PowerOffEvent(Object* object);
 void BSTEventSource_Workshop_PowerOffEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Workshop_RegisterForPowerOff(Object* object)
+void Workshop_RegisterForPowerOff(Object* apSink)
 {
-    BSTEventSource_Workshop_PowerOffEvent_RegisterSink(Workshop_QSource_Workshop_PowerOffEvent(object), object);
+    BSTEventSource_Workshop_PowerOffEvent_RegisterSink(Workshop_QSource_Workshop_PowerOffEvent(apSink), apSink);
 }
 
 // @f4 0x1401f4040  shared/misc/Workshop.cpp:16773
@@ -235,9 +235,9 @@ Owner* Workshop_QSource_Workshop_BuildableAreaEvent(Object* object);
 void BSTEventSource_Workshop_BuildableAreaEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Workshop_RegisterForBuildableAreaEvent(Object* object)
+void Workshop_RegisterForBuildableAreaEvent(Object* apSink)
 {
-    BSTEventSource_Workshop_BuildableAreaEvent_RegisterSink(Workshop_QSource_Workshop_BuildableAreaEvent(object), object);
+    BSTEventSource_Workshop_BuildableAreaEvent_RegisterSink(Workshop_QSource_Workshop_BuildableAreaEvent(apSink), apSink);
 }
 
 // @f4 0x1401f40a0  shared/misc/Workshop.cpp:16787
@@ -261,9 +261,9 @@ Owner* Workshop_QSource_PickRefUpdateEvent(Object* object);
 void BSTEventSource_PickRefUpdateEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Workshop_RegisterForPickRefChangeEvent(Object* object)
+void Workshop_RegisterForPickRefChangeEvent(Object* apSink)
 {
-    BSTEventSource_PickRefUpdateEvent_RegisterSink(Workshop_QSource_PickRefUpdateEvent(object), object);
+    BSTEventSource_PickRefUpdateEvent_RegisterSink(Workshop_QSource_PickRefUpdateEvent(apSink), apSink);
 }
 
 // @f4 0x1401f4100  shared/misc/Workshop.cpp:16801
@@ -287,9 +287,9 @@ Owner* Workshop_QSource_Workshop_ItemScrappedEvent(Object* object);
 void BSTEventSource_Workshop_ItemScrappedEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Workshop_RegisterForItemScrappedEvent(Object* object)
+void Workshop_RegisterForItemScrappedEvent(Object* apSink)
 {
-    BSTEventSource_Workshop_ItemScrappedEvent_RegisterSink(Workshop_QSource_Workshop_ItemScrappedEvent(object), object);
+    BSTEventSource_Workshop_ItemScrappedEvent_RegisterSink(Workshop_QSource_Workshop_ItemScrappedEvent(apSink), apSink);
 }
 
 // @f4 0x1401f4160  shared/misc/Workshop.cpp:16815
@@ -313,9 +313,9 @@ Owner* Workshop_QSource_Workshop_WorkshopModeEvent(Object* object);
 void BSTEventSource_Workshop_WorkshopModeEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Workshop_RegisterForWorkshopModeEvent(Object* object)
+void Workshop_RegisterForWorkshopModeEvent(Object* apSink)
 {
-    BSTEventSource_Workshop_WorkshopModeEvent_RegisterSink(Workshop_QSource_Workshop_WorkshopModeEvent(object), object);
+    BSTEventSource_Workshop_WorkshopModeEvent_RegisterSink(Workshop_QSource_Workshop_WorkshopModeEvent(apSink), apSink);
 }
 
 // @f4 0x1401f41c0  shared/misc/Workshop.cpp:16833
@@ -339,9 +339,9 @@ Owner* Workshop_QSource_Workshop_PlacementStatusEvent(Object* object);
 void BSTEventSource_Workshop_PlacementStatusEvent_RegisterSink(Owner* owner, Object* object);
 
 // Passes the object to the owner the first helper finds for it.
-void Workshop_RegisterForPlacementStatusEvent(Object* object)
+void Workshop_RegisterForPlacementStatusEvent(Object* apSink)
 {
-    BSTEventSource_Workshop_PlacementStatusEvent_RegisterSink(Workshop_QSource_Workshop_PlacementStatusEvent(object), object);
+    BSTEventSource_Workshop_PlacementStatusEvent_RegisterSink(Workshop_QSource_Workshop_PlacementStatusEvent(apSink), apSink);
 }
 
 // @f4 0x1401f4220  shared/misc/Workshop.cpp:16852
@@ -576,7 +576,7 @@ struct ActorValue
 {
     uint8_t pad00[0x340];
     ActorValueInfo* powerGenerated; // +0x340
-    ActorValueInfo* powerRequired;  // +0x348
+    ActorValueInfo* pPOWER_RADIATION;  // +0x348
 };
 
 struct ActorValueOwner
@@ -705,7 +705,7 @@ void HandleReferenceDestructionEvent(TESObjectREFR& arWorkshop, TESObjectREFR& a
     Workshop_HandleReferenceEvent(arWorkshop, arReference, aDestroyed);
 
     if (arReference.GetActorValue(BSTSingletonImplicit_ActorValue_QInstance().powerGenerated) > 0.0f ||
-        arReference.GetActorValue(BSTSingletonImplicit_ActorValue_QInstance().powerRequired) > 0.0f)
+        arReference.GetActorValue(BSTSingletonImplicit_ActorValue_QInstance().pPOWER_RADIATION) > 0.0f)
     {
         Workshop_CalculatePowerRating(arWorkshop);
         Workshop_RecalculateResourcesALock.LockForWrite();
@@ -842,17 +842,17 @@ TESBoundObject* TESObjectREFR_GetOriginalObjectReference(TESObjectREFR* referenc
 void BSCRC32_GenerateCRC_2(uint32_t* checksum, uint32_t key, uint32_t seed);
 
 // Returns false when the reference's base form is in the excluded form-ID set.
-bool Workshop_WorkshopCanSelectRef(TESObjectREFR* reference)
+bool Workshop_WorkshopCanSelectRef(TESObjectREFR* arRef)
 {
-    TESObjectREFR* actor = reference->cFormType == ACHR_ID ? reference : 0;
+    TESObjectREFR* actor = arRef->cFormType == ACHR_ID ? arRef : 0;
     TESBoundObject* base;
     if (actor)
     {
-        base = TESObjectREFR_GetOriginalObjectReference(reference);
+        base = TESObjectREFR_GetOriginalObjectReference(arRef);
     }
     else
     {
-        base = reference->data_pObjectReference;
+        base = arRef->data_pObjectReference;
     }
     uint32_t formID = base->iFormID;
     uint32_t hash;
@@ -1406,12 +1406,12 @@ void QueryStaticCompoundShapeInstances(hknpCollisionQueryContext* queryContext, 
 void hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_Workshop(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
-void hknpClosestPointFuncs_compoundVsCompound_Workshop(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data)
+void hknpClosestPointFuncs_compoundVsCompound_Workshop(void* queryContext, DispatchSource* query, void* queryShapeInfo, DispatchField* targetShape, uint64_t targetShapeFilterData, uint64_t targetShapeInfo, uint64_t queryToTarget, uint8_t queryAndTargetSwapped, uint64_t collector)
 {
-    if (source->unknown020->unknown012 > context->unknown012)
-        hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop(object, source, count, context, value, index, flags, mode, data);
+    if (query->unknown020->unknown012 > targetShape->unknown012)
+        hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_Workshop(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     else
-        hknpClosestPointFuncs_compoundVsShape_Workshop(object, source, count, context, value, index, flags, mode, data);
+        hknpClosestPointFuncs_compoundVsShape_Workshop(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
 }
 
 // @f4 0x1401fb040  shared/misc/Workshop.cpp:213
@@ -1424,13 +1424,13 @@ struct Ref
 bool Actor_IsImmobile(Ref* object);
 bool Workshop_IsMannequin(Ref* object);
 
-Ref* Workshop_IsTurret_2(Ref* object)
+Ref* Workshop_IsTurret_2(Ref* apItem)
 {
     Ref* pactor = 0;
 
-    if (object != 0) {
-        pactor = object->cFormType == 0x41 ? object : 0;
-        if (pactor != 0 && Actor_IsImmobile(pactor) && !Workshop_IsMannequin(object))
+    if (apItem != 0) {
+        pactor = apItem->cFormType == 0x41 ? apItem : 0;
+        if (pactor != 0 && Actor_IsImmobile(pactor) && !Workshop_IsMannequin(apItem))
             return pactor;
     }
     return 0;
@@ -1659,10 +1659,10 @@ extern "C" void AddUnique_BSPointerHandle_TESObjectREFR(void* a, void* b);
 extern "C" void* Workshop_UpdatePositionAndMakeStaticItemsA;
 extern "C" void* Workshop_UpdatePositionItemsA;
 
-extern "C" void Workshop_QueueUpdateItemPosition(void* arItem, bool flag)
+extern "C" void Workshop_QueueUpdateItemPosition(void* arItem, bool aMakeStatic)
 {
     char out;
-    if (flag) {
+    if (aMakeStatic) {
         void* r = TESObjectREFR_GetHandle(arItem, &out);
         AddUnique_BSPointerHandle_TESObjectREFR(&Workshop_UpdatePositionAndMakeStaticItemsA, r);
     } else {
@@ -1953,16 +1953,16 @@ bool Workshop_ItemHasScrapComponents(TESObjectREFR* object);
 bool TESContainer_ContainerCanHoldForm(TESBoundObject* data);
 void Workshop_AddMovingStackedItem(TESObjectREFR* object, void* arg, float value);
 
-void Workshop_PrepareToMoveStackedItem(TESObjectREFR& object, void* arParentLocation, float aParentZAngle)
+void Workshop_PrepareToMoveStackedItem(TESObjectREFR& arChild, void* arParentLocation, float aParentZAngle)
 {
     Workshop_StackLocationsValid = 1;
 
-    TESObjectREFR* found = object.cFormType == ACHR_ID ? &object : 0;
+    TESObjectREFR* found = arChild.cFormType == ACHR_ID ? &arChild : 0;
     TESBoundObject* data;
     if (found != 0)
-        data = TESObjectREFR_GetOriginalObjectReference(&object);
+        data = TESObjectREFR_GetOriginalObjectReference(&arChild);
     else
-        data = object.data_pObjectReference;
+        data = arChild.data_pObjectReference;
     uint32_t index = data->iFormID;
 
     uint32_t local;
@@ -1986,18 +1986,18 @@ void Workshop_PrepareToMoveStackedItem(TESObjectREFR& object, void* arParentLoca
         }
     }
 
-    if (Workshop_ItemHasScrapComponents(&object))
+    if (Workshop_ItemHasScrapComponents(&arChild))
         goto foundPath;
 
-    bool isNull = ((void* (*)(TESObjectREFR*))object.vtable[0x5a8 / 8])(&object) == 0;
-    if (TESContainer_ContainerCanHoldForm(object.data_pObjectReference) && isNull)
+    bool isNull = ((void* (*)(TESObjectREFR*))arChild.vtable[0x5a8 / 8])(&arChild) == 0;
+    if (TESContainer_ContainerCanHoldForm(arChild.data_pObjectReference) && isNull)
         goto foundPath;
 
-    ((void (*)(TESObjectREFR*))object.vtable[0x580 / 8])(&object);
+    ((void (*)(TESObjectREFR*))arChild.vtable[0x580 / 8])(&arChild);
     return;
 
 foundPath:
-    Workshop_AddMovingStackedItem(&object, arParentLocation, aParentZAngle);
+    Workshop_AddMovingStackedItem(&arChild, arParentLocation, aParentZAngle);
 }
 }   // namespace ns_Workshop_PrepareToMoveStackedItem
 
@@ -2416,15 +2416,15 @@ bool ResolveHandle(const uint32_t* handle, NiPointer_TESObjectREFR& out);
 const uint32_t* TESObjectREFR_GetHandle(TESObjectREFR* ref, uint32_t* handle);
 
 // Workshop_GetWorkshopContainer: points out at the reference's linked reference, or at its own handle for one form type.
-void Workshop_GetWorkshopContainer(TESObjectREFR& self, NiPointer_TESObjectREFR& arspOutWorkshopCont)
+void Workshop_GetWorkshopContainer(TESObjectREFR& arWorkShop, NiPointer_TESObjectREFR& arspOutWorkshopCont)
 {
-    if (self.data_pObjectReference->cFormType == CONT_ID) {
+    if (arWorkShop.data_pObjectReference->cFormType == CONT_ID) {
         uint32_t handle;
-        const uint32_t* h = TESObjectREFR_GetHandle(&self, &handle);
+        const uint32_t* h = TESObjectREFR_GetHandle(&arWorkShop, &handle);
         ResolveHandle(h, arspOutWorkshopCont);
         return;
     }
-    TESObjectREFR* linked = self.GetLinkedRef(Workshop_WorkshopContainerLinkKeyword_pForm);
+    TESObjectREFR* linked = arWorkShop.GetLinkedRef(Workshop_WorkshopContainerLinkKeyword_pForm);
     TESObjectREFR* old = arspOutWorkshopCont.m_pObject;
     if (old != linked) {
         if (linked) _InterlockedIncrement((long*)&linked->refPart.m_uiRefCount);
@@ -3093,15 +3093,15 @@ struct SmartPtrArg {
     SmartPtrArg(const SmartPtrArg& o) : pPtr(o.pPtr) {}
 };
 
-extern "C" void Workshop_FindAndRemoveHolotapeFromTerminal(RefrObj* self) {
-    if (self->data_pObjectReference->cFormType != 0x37) {
+extern "C" void Workshop_FindAndRemoveHolotapeFromTerminal(RefrObj* arRef) {
+    if (arRef->data_pObjectReference->cFormType != 0x37) {
         return;
     }
 
     FormBase* found = 0;
     {
         FormBase** foundPtr = &found;
-        InvList* inv = self->pInventoryList;
+        InvList* inv = arRef->pInventoryList;
         if (inv) {
             ReadLockGuard guard(&inv->RWLock);
             InvItem* it = inv->DataA.begin();
@@ -3113,7 +3113,7 @@ extern "C" void Workshop_FindAndRemoveHolotapeFromTerminal(RefrObj* self) {
                 }
             }
         } else {
-            void* cont = TESObjectREFR_HasContainer(self);
+            void* cont = TESObjectREFR_HasContainer(arRef);
             if (cont) {
                 void* scratch = BGSInventoryItem_GetScratchItem();
                 ContainerClosure closure;

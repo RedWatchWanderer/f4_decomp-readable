@@ -12,9 +12,9 @@
 // @f4 0x1413b1860  game/script/bindings/BGSBGSOutfitBindings.cpp:20
 // src: STRING "Outfit" (the script object type name it passes); reasoned name. It forwards the type id 0x80 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSOutfitTypeToScript(void** owner)
+void GameScript_BindBGSOutfitTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x80, "Outfit");
 }
 

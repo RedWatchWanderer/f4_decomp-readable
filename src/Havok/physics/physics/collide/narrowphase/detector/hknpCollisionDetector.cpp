@@ -67,16 +67,16 @@ struct ElemHeader {
     uint16_t f30;
 };
 
-extern "C" void hknpCompositeCollisionDetector_moveAndConsumeChildCachesZeroJacobianPointers(void* self, WorldObj* world, TaskObj* task, void* inStream, void* outStream, WriterObj* writer) {
+extern "C" void hknpCompositeCollisionDetector_moveAndConsumeChildCachesZeroJacobianPointers(void* self, WorldObj* world, TaskObj* compositeCdCache, void* childCdCacheStream, void* childCdCacheStreamPpu, WriterObj* childCdCacheWriter) {
     ConsumerObj consumer;
-    hkBlockStreamBase_Consumer_setToRange(&consumer, world->m_heapAllocator, inStream, outStream, &task->range);
+    hkBlockStreamBase_Consumer_setToRange(&consumer, world->m_heapAllocator, childCdCacheStream, childCdCacheStreamPpu, &compositeCdCache->range);
 
-    RangeObj* r = &task->range;
-    StreamObj* st = writer->m_blockStream;
-    uint16_t startByte = (uint16_t)writer->m_currentByteLocation;
-    uint16_t startElem = (uint16_t)writer->m_currentBlockNumElems;
-    int32_t negCount = -(st->m_numTotalElements + writer->m_currentBlockNumElems);
-    char* startBlock = writer->m_currentBlock;
+    RangeObj* r = &compositeCdCache->range;
+    StreamObj* st = childCdCacheWriter->m_blockStream;
+    uint16_t startByte = (uint16_t)childCdCacheWriter->m_currentByteLocation;
+    uint16_t startElem = (uint16_t)childCdCacheWriter->m_currentBlockNumElems;
+    int32_t negCount = -(st->m_numTotalElements + childCdCacheWriter->m_currentBlockNumElems);
+    char* startBlock = childCdCacheWriter->m_currentBlock;
     r->m_startBlock = startBlock;
     r->m_startByteLocation = startByte;
     r->m_startBlockNumElements = startElem;
@@ -86,10 +86,10 @@ extern "C" void hknpCompositeCollisionDetector_moveAndConsumeChildCachesZeroJaco
     while (elem) {
         int32_t byteSize = (int32_t)elem->sizeIn16 << 4;
         ElemHeader* dst;
-        if (writer->m_currentByteLocation + byteSize <= 0xfe0) {
-            dst = (ElemHeader*)(writer->m_currentBlock + 0x20 + writer->m_currentByteLocation);
+        if (childCdCacheWriter->m_currentByteLocation + byteSize <= 0xfe0) {
+            dst = (ElemHeader*)(childCdCacheWriter->m_currentBlock + 0x20 + childCdCacheWriter->m_currentByteLocation);
         } else {
-            dst = (ElemHeader*)hkBlockStreamBase_Writer_allocateAndAccessNewBlock(writer);
+            dst = (ElemHeader*)hkBlockStreamBase_Writer_allocateAndAccessNewBlock(childCdCacheWriter);
         }
 
         int32_t count = elem->sizeIn16;
@@ -107,8 +107,8 @@ extern "C" void hknpCompositeCollisionDetector_moveAndConsumeChildCachesZeroJaco
             dst->f18 = 0;
         }
 
-        writer->m_currentByteLocation += (int32_t)elem->sizeIn16 << 4;
-        writer->m_currentBlockNumElems++;
+        childCdCacheWriter->m_currentByteLocation += (int32_t)elem->sizeIn16 << 4;
+        childCdCacheWriter->m_currentBlockNumElems++;
         int32_t rem = consumer.m_numElementsToReadInThisBlock - 1;
         const char* nextElem = consumer.m_currentByteLocation + ((int32_t)elem->sizeIn16 << 4);
         consumer.m_numElementsToReadInThisBlock = rem;
@@ -120,9 +120,9 @@ extern "C" void hknpCompositeCollisionDetector_moveAndConsumeChildCachesZeroJaco
         }
     }
 
-    hkBlockStreamBase_Range_setEndPoint(r, writer);
-    task->m_contactCacheLinearTim = 0;
-    task->m_contactCacheAngularTim = 0;
+    hkBlockStreamBase_Range_setEndPoint(r, childCdCacheWriter);
+    compositeCdCache->m_contactCacheLinearTim = 0;
+    compositeCdCache->m_contactCacheAngularTim = 0;
 }
 
 // @f4 0x14176bc40  Havok/physics/physics/collide/narrowphase/detector/hknpCollisionDetector.cpp:70

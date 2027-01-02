@@ -1034,15 +1034,15 @@ struct PointerAndPair
 	unsigned int HashValue;   // 08
 	unsigned int DataStart;  // 0C
 
-	PointerAndPair* Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_ulong(void* a_pointer, unsigned int a_first, unsigned int a_second);
+	PointerAndPair* Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_ulong(void* font, unsigned int hash, unsigned int start);
 };
 
 // Sets the pointer and both values; returns this record.
-PointerAndPair* PointerAndPair::Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_ulong(void* a_pointer, unsigned int a_first, unsigned int a_second)
+PointerAndPair* PointerAndPair::Scaleform_GFx_FontCompactor_GlyphKeyType_ctor_ulong(void* font, unsigned int hash, unsigned int start)
 {
-	m_pointer = a_pointer;
-	HashValue = a_first;
-	DataStart = a_second;
+	m_pointer = font;
+	HashValue = hash;
+	DataStart = start;
 	return this;
 }
 

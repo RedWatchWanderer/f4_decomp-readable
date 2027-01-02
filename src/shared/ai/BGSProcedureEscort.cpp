@@ -64,10 +64,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BGSProcedureEscort_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* BGSProcedureEscort_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -81,25 +81,25 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool BGSProcedureEscort_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool BGSProcedureEscort_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::BGSProcedureEscort_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::BGSProcedureEscort_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
 
 // @f4 0x1406cd350  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSProcedureEscort_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProcedureEscort_lambda_3917b636_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -961,7 +961,7 @@ class BSPathingRequest
 public:
     virtual ~BSPathingRequest();
     void Destroy() { delete this; }
-    volatile long m_refCount;
+    volatile long uiRefCount;
 };
 
 // stand-in: BSHandleRefObject (the refcount of a reference)
@@ -1061,14 +1061,14 @@ struct BSTSmartPointer
     BSTSmartPointer(const BSTSmartPointer& other) : m_pointer(other.m_pointer)
     {
         if (m_pointer)
-            _InterlockedIncrement(&m_pointer->m_refCount);
+            _InterlockedIncrement(&m_pointer->uiRefCount);
     }
 
     template <class U>
     BSTSmartPointer(const BSTSmartPointer<U>& other) : m_pointer(other.m_pointer)
     {
         if (m_pointer)
-            _InterlockedIncrement(&m_pointer->m_refCount);
+            _InterlockedIncrement(&m_pointer->uiRefCount);
     }
 
     T* m_pointer;
@@ -1210,7 +1210,7 @@ void BGSProcedureEscortExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, 
     apSaveGameBuffer->Write(fDistEscorterToGoal);
     apSaveGameBuffer->Write(fDistEscortedToGoal);
     BSPathingRequest* request = sprequest.m_pointer;
-    if (request && _InterlockedDecrement(&request->m_refCount) == 0)
+    if (request && _InterlockedDecrement(&request->uiRefCount) == 0)
         delete request;
     stream.PathingStreamSaveGame_dtor();
 }
@@ -1223,7 +1223,7 @@ class BSPathingRequest
 public:
     virtual ~BSPathingRequest();
     void Destroy() { delete this; }
-    volatile long m_refCount;
+    volatile long uiRefCount;
 };
 // src: symbol map (BSFixedString); constructor and destructor are out of line
 class BSFixedString
@@ -1398,9 +1398,9 @@ struct BSTSmartPointer
         T* old = m_pointer;
         if (pointer != old) {
             if (pointer)
-                _InterlockedIncrement(&pointer->m_refCount);
+                _InterlockedIncrement(&pointer->uiRefCount);
             m_pointer = pointer;
-            if (old && _InterlockedDecrement(&old->m_refCount) == 0)
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
                 delete old;
         }
         return *this;
@@ -1516,7 +1516,7 @@ void BGSProcedureEscortExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, 
         bInitialized = false;
     }
     BSPathingRequest* request = sprequest.m_pointer;
-    if (request && _InterlockedDecrement(&request->m_refCount) == 0)
+    if (request && _InterlockedDecrement(&request->uiRefCount) == 0)
         delete request;
     stream.PathingStreamLoadGame_dtor();
 }
@@ -2057,9 +2057,9 @@ void BSTSmartPointerIntrusiveRefCount_PathingRequest_Release(PathingRequest* apP
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequest_Release
 
 // @f4 0x1406d1920  bspathfinding/BSPathingRequest.h:144
-void BSPathingRequest_SetActorRadius(layout::BSPathingRequest* self, float value)
+void BSPathingRequest_SetActorRadius(layout::BSPathingRequest* self, float aRadius)
 {
-    self->ActorAttributes.fRadius = value;
+    self->ActorAttributes.fRadius = aRadius;
 }
 
 // @f4 0x1406d1930  bspathfinding/BSPathingActorAttributes.h:166
@@ -2102,9 +2102,9 @@ void BSPathingRequest_SetPathAsLargeCreature(void *object, bool abLarge) {
 
 // @f4 0x1406d19a0  bspathfinding/BSPathingActorAttributes.h:150
 // Stores a float through the pointer the caller passes in.
-void BSPathingActorAttributes_SetRadius(BSPathingActorAttributes* target, float value)
+void BSPathingActorAttributes_SetRadius(BSPathingActorAttributes* target, float afRadius)
 {
-    target->fRadius = value;
+    target->fRadius = afRadius;
 }
 
 // @f4 0x1406d19e0  bspathfinding/BSPathingActorAttributes.h:172
@@ -2730,12 +2730,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureEscort()
 }
 
 // @f4 0x142bb9a40
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

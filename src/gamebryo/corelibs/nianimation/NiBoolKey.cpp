@@ -84,15 +84,15 @@ void NiBoolKey_Equal();
 void NiBoolKey_FillDerivedVals_address();
 
 // Registers the handlers for one pair of kinds.
-void NiBoolKey::RegisterSupportedFunctions(int first, int second)
+void NiBoolKey::RegisterSupportedFunctions(int eContent, int eType)
 {
-    NiAnimationKey_ms_curves[first][second] = NiBoolKey_ComputeMaxCurvature_address;
-    NiAnimationKey_ms_inserts[first][second] = 0;
-    NiAnimationKey_ms_interps[first][second] = NiBoolKey_Interpolate_address;
-    NiAnimationKey_ms_interpd1s[first][second] = NiBoolKey_InterpolateD1_address;
-    NiAnimationKey_ms_interpd2s[first][second] = NiBoolKey_InterpolateD2_address;
-    NiAnimationKey_ms_equals[first][second] = NiBoolKey_Equal;
-    NiAnimationKey_ms_fillderived[first][second] = NiBoolKey_FillDerivedVals_address;
+    NiAnimationKey_ms_curves[eContent][eType] = NiBoolKey_ComputeMaxCurvature_address;
+    NiAnimationKey_ms_inserts[eContent][eType] = 0;
+    NiAnimationKey_ms_interps[eContent][eType] = NiBoolKey_Interpolate_address;
+    NiAnimationKey_ms_interpd1s[eContent][eType] = NiBoolKey_InterpolateD1_address;
+    NiAnimationKey_ms_interpd2s[eContent][eType] = NiBoolKey_InterpolateD2_address;
+    NiAnimationKey_ms_equals[eContent][eType] = NiBoolKey_Equal;
+    NiAnimationKey_ms_fillderived[eContent][eType] = NiBoolKey_FillDerivedVals_address;
 }
 
 

@@ -529,11 +529,11 @@ struct ScrapArr {
     uint32_t size;
 
     void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Clear(bool freeMem);
+    void BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Clear(bool abFreeMemory);
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Clear(bool freeMem) {
+void ScrapArr::BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
     Elem16* p = pBuffer;
     if (p) {
         if (size) {
@@ -546,7 +546,7 @@ void ScrapArr::BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Cl
                 --i;
             } while (i);
         }
-        if (freeMem) {
+        if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
         size = 0;
@@ -607,7 +607,7 @@ struct RefCountedArray {
     BSTArrayBase base;
 };
 
-void BSTArray_hkRefPtr_hknpBSMouseSpringAction_BSTArrayHeapAllocator_Clear(RefCountedArray* array, bool freeMemory)
+void BSTArray_hkRefPtr_hknpBSMouseSpringAction_BSTArrayHeapAllocator_Clear(RefCountedArray* array, bool abFreeMemory)
 {
     RefCountedObject** item = static_cast<RefCountedObject**>(array->allocator.data);
     if (item) {
@@ -620,7 +620,7 @@ void BSTArray_hkRefPtr_hknpBSMouseSpringAction_BSTArrayHeapAllocator_Clear(RefCo
             *item = 0;
             ++item;
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             array->allocator.Deallocate();
         }
         array->base.size = 0;
@@ -1338,12 +1338,12 @@ struct Record {
 #pragma pack(pop)
 
 // Visitor: copy the record's id and value out when there is a record.
-void BSTHashMapBase_GetAt_SayOnceTimeStampStruct(void* context, Record* const* record, uint32_t* id, uint64_t* value)
+void BSTHashMapBase_GetAt_SayOnceTimeStampStruct(void* context, Record* const* aWhere, uint32_t* aKey, uint64_t* aValue)
 {
-    if (*record != NULL)
+    if (*aWhere != NULL)
     {
-        *id = (*record)->Key;
-        *value = (*record)->Value;
+        *aKey = (*aWhere)->Key;
+        *aValue = (*aWhere)->Value;
     }
 }
 
@@ -3096,13 +3096,13 @@ float ProcessLists::QPlayerActionsCommentTimer()
 namespace ns_FixedStrings_QPlayerResponse {
 extern char FixedStrings_strPlayerResponse;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QPlayerResponse() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QPlayerResponse() const
+const void* FixedStrings::FixedStrings_QPlayerResponse() const
 {
     return &FixedStrings_strPlayerResponse;
 }
@@ -3223,13 +3223,13 @@ unsigned char ThirdPersonState_QSkipDialogueCamera(void* self) {
 namespace ns_FixedStrings_QSnapToDirectAtTarget {
 extern char FixedStrings_strSnapToDirectAtTarget;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QSnapToDirectAtTarget() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QSnapToDirectAtTarget() const
+const void* FixedStrings::FixedStrings_QSnapToDirectAtTarget() const
 {
     return &FixedStrings_strSnapToDirectAtTarget;
 }

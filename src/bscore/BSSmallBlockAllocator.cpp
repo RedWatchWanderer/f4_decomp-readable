@@ -78,30 +78,30 @@ struct Pool {
 };
 }
 
-void BSSmallBlockAllocatorUtil_Pool_RemovePage(BSSmallBlockAllocatorUtil::Pool* list, ListNode* node)
+void BSSmallBlockAllocatorUtil_Pool_RemovePage(BSSmallBlockAllocatorUtil::Pool* list, ListNode* apPage)
 {
-    ListNode* prightPage = node->pRight;
+    ListNode* prightPage = apPage->pRight;
 
-    if (prightPage == node) {
+    if (prightPage == apPage) {
         list->pPageList = 0;
     } else {
-        if (node == list->pPageList)
+        if (apPage == list->pPageList)
             list->pPageList = prightPage;
-        prightPage->pLeft = node->pLeft;
-        node->pLeft->pRight = prightPage;
+        prightPage->pLeft = apPage->pLeft;
+        apPage->pLeft->pRight = prightPage;
     }
 
-    if (node == list->pCurrAlloc)
+    if (apPage == list->pCurrAlloc)
         list->pCurrAlloc = 0;
 
-    uint16_t end = node->FreeElem;
+    uint16_t end = apPage->FreeElem;
     list->TotalFreeBlocks -= end;
-    uint16_t start = node->TotalElem;
+    uint16_t start = apPage->TotalElem;
     list->TotalBytes += 0xffffe000;
     list->TotalAllocatedBlocks += (uint32_t)(end - start);
 
-    node->pRight = 0;
-    node->pLeft = 0;
+    apPage->pRight = 0;
+    apPage->pLeft = 0;
 }
 
 // @f4 0x141b1b9b0  bscore/BSSmallBlockAllocator.cpp:206
@@ -1380,7 +1380,7 @@ void BSSmallBlockAllocator::FreeBlockPage(unsigned __int64 apPage, bool abDecomm
 }   // namespace ns_BSSmallBlockAllocator_FreeBlockPage
 
 // @f4 0x141b1ce30  bscore/BSSmallBlockAllocator.cpp:461
-void* BSSmallBlockAllocator_lambda_52ba5854_ctor(void** self, void* value) { *self = value; return self; }
+void* BSSmallBlockAllocator_lambda_52ba5854_ctor(void** self, void* _This) { *self = _This; return self; }
 
 // @f4 0x141b1ce40  bscore/BSSmallBlockAllocator.cpp:455
 // src: PC_PDB_2019 0x141b1ce40 (declaration types; members are read and written at byte offsets)

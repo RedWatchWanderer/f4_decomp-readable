@@ -553,13 +553,13 @@ struct BGSStoryEventManager_GetEventMemberArray_Entry
 // Reasoned: the object of entry i (40-byte entries at 0x00).
 struct BGSStoryEventManager_GetEventMemberArray_Array
 {
-    void* BGSStoryEventManager_GetEventMemberArray(uint32_t index) const;
+    void* BGSStoryEventManager_GetEventMemberArray(uint32_t auiIndex) const;
     BGSStoryEventManager_GetEventMemberArray_Entry* RegisteredEventArray_pBuffer;
 };
 
-void* BGSStoryEventManager_GetEventMemberArray_Array::BGSStoryEventManager_GetEventMemberArray(uint32_t index) const
+void* BGSStoryEventManager_GetEventMemberArray_Array::BGSStoryEventManager_GetEventMemberArray(uint32_t auiIndex) const
 {
-    return RegisteredEventArray_pBuffer[index].pMemberArray;
+    return RegisteredEventArray_pBuffer[auiIndex].pMemberArray;
 }
 
 // @f4 0x1407ed570  shared/events/BGSStoryEventManager.cpp:296
@@ -964,9 +964,9 @@ struct TableHeader {
 void BGSStoryEvent_ctor_uint(TableEntry* entry, uint32_t a4, void* a5);
 
 // Visits a run of table records, skipping an absent table position.
-void BSTArray_ConstructItems_BGSStoryEventManager(TableHeader* table, uint32_t first, uint32_t count, uint32_t aP0, void* aP1) {
-    TableEntry* ploc = table->pBuffer + first;
-    for (uint32_t i = 0; i < count; ++i, ++ploc) {
+void BSTArray_ConstructItems_BGSStoryEventManager(TableHeader* table, uint32_t aiStartIndex, uint32_t aiCount, uint32_t aP0, void* aP1) {
+    TableEntry* ploc = table->pBuffer + aiStartIndex;
+    for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
         if (ploc)
             BGSStoryEvent_ctor_uint(ploc, aP0, aP1);
     }
@@ -982,8 +982,8 @@ uint64_t BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager(l
     self->pString = nullptr;
     self->sLen = 0;
     self->sMaxLen = 0;
-    const uint64_t value3 = reinterpret_cast<uint64_t>(arString->pString);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(""), 0);
+    const uint64_t string = reinterpret_cast<uint64_t>(arString->pString);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (string != 0) ? string : reinterpret_cast<uintptr_t>(""), 0);
     return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager
@@ -1326,12 +1326,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryEventManager()
 }
 
 // @f4 0x142bc1ec0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

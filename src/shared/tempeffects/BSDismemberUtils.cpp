@@ -3740,7 +3740,7 @@ struct ConnectedTRI {
 };
 
 // src: modding community (Buffout 4 PDB)
-ConnectedTRI::ConnectedTRI(uint64_t id) : uiMyTriID(id)
+ConnectedTRI::ConnectedTRI(uint64_t auiTriID) : uiMyTriID(auiTriID)
 {
     BSTArrayBase_ctor(items);
     bVisited = false;
@@ -4959,12 +4959,12 @@ struct BSTObjectArena {
         pHead = next;
     }
 
-    void Clear(bool freePages);
+    void Clear(bool abFreeMemory);
 };
 
 // Empties the queue: releases every held object, then drains the remaining pages and the free list.
 // src: PDB 1.10.155 (name)
-void BSTObjectArena::Clear(bool freePages) {
+void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         NiRefObject* obj = pCurrHeadPos->obj;
         if (obj != NULL) {
@@ -4976,18 +4976,18 @@ void BSTObjectArena::Clear(bool freePages) {
         Page* cur = pHead;
         ++pCurrHeadPos;
         if (pCurrHeadPos >= cur->cBuffer + Page::ITEMS_PER_PAGE) {
-            PopFrontPage(cur, cur->pNext, freePages);
+            PopFrontPage(cur, cur->pNext, abFreeMemory);
         }
         --Size;
     }
     while (pHead != NULL) {
-        PopFrontPage(pHead, pHead->pNext, freePages);
+        PopFrontPage(pHead, pHead->pNext, abFreeMemory);
     }
     pCurr = NULL;
     pCurrAddPos = NULL;
     pCurrHeadPos = NULL;
     ppTail = &pHead;
-    if (freePages) {
+    if (abFreeMemory) {
         while (pAvail != NULL) {
             Page* pnext = pAvail->pNext;
             ScrapHeap_Deallocate(pScrapHeap, pAvail);
@@ -5167,12 +5167,12 @@ struct SmartPointerQueue
 	NiRefObject** m_cursor;
 	int m_count;
 
-	void BSTObjectArena_ClearFront_BSSubIndexTriShape(bool a_flag);
+	void BSTObjectArena_ClearFront_BSSubIndexTriShape(bool abFreeMemory);
 };
 
 // Pops the front entry: releases the object it holds, advances the cursor (moving to the next block when this one is
 // used up) and lowers the count.
-void SmartPointerQueue::BSTObjectArena_ClearFront_BSSubIndexTriShape(bool a_flag)
+void SmartPointerQueue::BSTObjectArena_ClearFront_BSSubIndexTriShape(bool abFreeMemory)
 {
 	NiRefObject* object = *m_cursor;
 	if (object)
@@ -5180,7 +5180,7 @@ void SmartPointerQueue::BSTObjectArena_ClearFront_BSSubIndexTriShape(bool a_flag
 
 	++m_cursor;
 	if (m_cursor >= m_block + 32)
-		BSTObjectArena_RemoveHeadPage_BSSubIndexTriShape(this, a_flag);
+		BSTObjectArena_RemoveHeadPage_BSSubIndexTriShape(this, abFreeMemory);
 	--m_count;
 }
 
@@ -6448,9 +6448,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 
-void std_allocator_deallocate_BSFlattenedBoneTree(void*, void* block, unsigned __int64)
+void std_allocator_deallocate_BSFlattenedBoneTree(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 
 // @f4 0x1402a2560  bscore/BSTArray.inl:297

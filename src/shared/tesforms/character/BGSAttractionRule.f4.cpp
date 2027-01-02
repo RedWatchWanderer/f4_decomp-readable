@@ -103,9 +103,9 @@ struct Object
 
 void BSFixedString_operator_assign_2(void*, const BSFixedString&);
 
-unsigned char BGSAttractionRule_SetFormEditorID(Object* apThis, const char* apArg1)
+unsigned char BGSAttractionRule_SetFormEditorID(Object* apThis, const char* apEditorID)
 {
-	BSFixedString_operator_assign_2(&apThis->cFormEditorID, BSFixedString(apArg1));
+	BSFixedString_operator_assign_2(&apThis->cFormEditorID, BSFixedString(apEditorID));
 	return 1;
 }
 

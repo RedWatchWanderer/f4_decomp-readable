@@ -711,7 +711,7 @@ public:
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler pinstanceS
 extern FileFinder* FileFinder_pFinder;       // FileFinder instance (real name unknown)
 
-namespace ModManagerPluginUtility {
+namespace CreationClubPluginUtility {
 
 // src: PC_PDB_2019 0x140b4b390
 void DeleteFilesUsingManifest(const char* strManifestFilename)
@@ -4472,16 +4472,16 @@ public:
 };
 }
 void CreationClub_AddAsyncRequest_NoCreate(CreationClub::Request*);
-void CreationClub_DownloadCreation(Value* mod) {
+void CreationClub_DownloadCreation(Value* arCreation) {
     Value isSubscribeSyncingVal;
-    mod->Get("subscribeSyncing", isSubscribeSyncingVal);
+    arCreation->Get("subscribeSyncing", isSubscribeSyncingVal);
     if (isSubscribeSyncingVal.Type() != Value::Boolean || !isSubscribeSyncingVal.mValue.boolean) {
         Value contentIdVal, projectIdVal, branchIdVal, fileSizeUpperVal, fileSizeLowerVal;
-        mod->Get("contentId", contentIdVal);
-        mod->Get("projectId", projectIdVal);
-        mod->Get("branchId", branchIdVal);
-        mod->Get("fileSizeUpper", fileSizeUpperVal);
-        mod->Get("fileSizeLower", fileSizeLowerVal);
+        arCreation->Get("contentId", contentIdVal);
+        arCreation->Get("projectId", projectIdVal);
+        arCreation->Get("branchId", branchIdVal);
+        arCreation->Get("fileSizeUpper", fileSizeUpperVal);
+        arCreation->Get("fileSizeLower", fileSizeLowerVal);
         uint64_t size = (static_cast<uint64_t>(fileSizeUpperVal.mValue.integer) << 32) | fileSizeLowerVal.mValue.integer;
         if (contentIdVal.Type() == Value::UInt64 &&
             projectIdVal.Type() == Value::Int && projectIdVal.mValue.signedInteger > -1 &&
@@ -4489,12 +4489,12 @@ void CreationClub_DownloadCreation(Value* mod) {
             FixedString path;
             BSFixedString_ctor(&path);
             Value localVersion;
-            if (mod->Get("localVersion", localVersion)) {
+            if (arCreation->Get("localVersion", localVersion)) {
                 Value undefinedVal;
-                CreationClubPluginUtility_GetManifestFilepath(mod, &path);
-                CreationClub_DoDeleteCreation(mod);
+                CreationClubPluginUtility_GetManifestFilepath(arCreation, &path);
+                CreationClub_DoDeleteCreation(arCreation);
                 BSSystemFile_DeleteFileA(BSFixedString_QString(&path));
-                mod->Set("localVersion", undefinedVal);
+                arCreation->Set("localVersion", undefinedVal);
                 undefinedVal.Release();
             }
             BSStaticStringT_260 strPath;

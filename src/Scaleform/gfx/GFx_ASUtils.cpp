@@ -9,18 +9,18 @@
 extern unsigned char mask_GFx_ASUtils[];
 void Scaleform_GFx_ASUtils_EscapeWithMask(void*, void*, void*, void*);
 
-void Scaleform_GFx_ASUtils_Escape(void* apArg1, void* apArg2, void* apArg3)
+void Scaleform_GFx_ASUtils_Escape(void* psrc, void* length, void* pescapedStr)
 {
-    Scaleform_GFx_ASUtils_EscapeWithMask(apArg1, apArg2, apArg3, mask_GFx_ASUtils);
+    Scaleform_GFx_ASUtils_EscapeWithMask(psrc, length, pescapedStr, mask_GFx_ASUtils);
 }
 
 // @f4 0x1421ae1f0  Scaleform/gfx/GFx_ASUtils.cpp:143
 extern unsigned char mask_GFx_ASUtils_2[];
 void Scaleform_GFx_ASUtils_EscapeWithMask(void*, void*, void*, void*);
 
-void Scaleform_GFx_ASUtils_EscapePath(void* apArg1, void* apArg2, void* apArg3)
+void Scaleform_GFx_ASUtils_EscapePath(void* psrc, void* length, void* pescapedStr)
 {
-    Scaleform_GFx_ASUtils_EscapeWithMask(apArg1, apArg2, apArg3, mask_GFx_ASUtils_2);
+    Scaleform_GFx_ASUtils_EscapeWithMask(psrc, length, pescapedStr, mask_GFx_ASUtils_2);
 }
 
 // @f4 0x1421ae3c0  Scaleform/gfx/GFx_ASUtils.cpp:270

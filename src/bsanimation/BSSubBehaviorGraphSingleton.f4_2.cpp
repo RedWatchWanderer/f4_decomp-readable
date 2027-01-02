@@ -5,7 +5,7 @@
 
 // @f4 0x141715f20  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_KillSDM_BSSubBehaviorGraphSingleton {
-// addr: 0x141715fb0
+// addr: 0x141715f20
 // src: public symbol names (singleton teardown)
 
 extern void BSTArrayBase_dtor(BSTArrayBase*) throw();

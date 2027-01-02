@@ -2350,16 +2350,16 @@ inline BSStringT::BSStringT(const BSStringT& src)
     BSStringT_char_1_DynamicMemoryManagementPol_Set(this, src.pString ? src.pString : "", 0);
 }
 
-bool BSTArray_Insert_BSStringT(ScrapArray* array, uint32_t index, const BSStringT* value)
+bool BSTArray_Insert_BSStringT(ScrapArray* array, uint32_t aiIndex, const BSStringT* aValue)
 {
     uint32_t capacity = array->capacity;
     void* data = array->data;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, data, capacity, index, 0x10);
+    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, data, capacity, aiIndex, 0x10);
     if (bres) {
-        BSStringT* slot = &((BSStringT*)array->data)[index];
+        BSStringT* slot = &((BSStringT*)array->data)[aiIndex];
         if (slot)
-            new (slot) BSStringT(*value);
+            new (slot) BSStringT(*aValue);
     }
     return bres;
 }

@@ -435,17 +435,17 @@ int Scaleform_BufferedFile_GetLength(BufferedFile* object)
 }   // namespace ns_Scaleform_BufferedFile_GetLength
 
 // @f4 0x14239dcf0  Scaleform/kernel/SF_File.cpp:616
-const char* Scaleform_GetShortFilename(const char* path)
+const char* Scaleform_GetShortFilename(const char* purl)
 {
-    uint64_t length = strlen(path);
+    uint64_t length = strlen(purl);
     while (length != 0)
     {
-        char ch = path[length];
+        char ch = purl[length];
         if (ch == '\\' || ch == '/')
-            return path + length + 1;
+            return purl + length + 1;
         --length;
     }
-    return path;
+    return purl;
 }
 
 // @f4 0x14239dd30  Scaleform/kernel/SF_File.cpp:207
@@ -830,7 +830,7 @@ public:
 
 struct Controller
 {
-    bool SetBufferMode(int32_t newState);
+    bool SetBufferMode(int32_t mode);
     void Scaleform_BufferedFile_FlushBuffer();
 
     char unk00[0x10];
@@ -841,16 +841,16 @@ struct Controller
     int32_t DataSize;             // 28
 };
 
-bool Controller::SetBufferMode(int32_t newState)
+bool Controller::SetBufferMode(int32_t mode)
 {
     if (!pBuffer)
         return false;
-    if (newState == BufferMode)
+    if (mode == BufferMode)
         return true;
     Scaleform_BufferedFile_FlushBuffer();
-    if (newState == 2 && (!pFile || !pFile->IsWritable()))
+    if (mode == 2 && (!pFile || !pFile->IsWritable()))
         return false;
-    BufferMode = newState;
+    BufferMode = mode;
     Pos = 0;
     DataSize = 0;
     return true;

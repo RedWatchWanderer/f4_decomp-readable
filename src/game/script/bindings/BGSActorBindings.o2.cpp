@@ -1488,14 +1488,14 @@ bool GameScript_ResurrectFunctor_IsLatent()
 }
 
 // @f4 0x1413a0a50  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_Actor_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_Actor_IsValid()
+bool SelfTraits::BSScript_SelfTraits_Actor_IsValid()
 {
     return vtable != 0;
 }
@@ -6590,7 +6590,7 @@ const BSFixedString* BSScript_Variable_AsStringReference(const Variable* var);
 void BSFixedString_ctor_char(BSFixedString* dst, const char* src);
 int atexit_atonexit(void (*fn)());
 uint32_t BSScript_TypeInfo_GetRawType(const Variable* var);
-bool BSScript_NativeFunction4_StubHandler_CallStub_Actor_BSFixedString(Variable* self, void* callback, const BSFixedString* a0, bool a1, bool a2, bool a3, void* vm, uint32_t stackId, Variable* outResult);
+bool BSScript_NativeFunction4_StubHandler_CallStub_Actor_BSFixedString(Variable* arSelf, void* apStub, const BSFixedString* p1, bool p2, bool p3, bool p4, void* apVM, uint32_t auiStackID, Variable* arRetValue);
 }
 
 static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_t idx, uint32_t baseIdx) {
@@ -8640,12 +8640,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSActorBindings()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSActorBindings
 
 // @f4 0x142bf83a0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

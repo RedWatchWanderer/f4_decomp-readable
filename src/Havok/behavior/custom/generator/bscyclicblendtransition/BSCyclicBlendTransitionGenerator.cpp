@@ -498,11 +498,11 @@ void hkbGeneratorOutputUtils_copyGeneratorOutput(void* node, void* other);
 
 // src: RTTI (slot 23 of BSCyclicBlendTransitionGenerator's vtable). Hands the node in
 // the slot and the other node to hkbGeneratorOutputUtils_copyGeneratorOutput when the slot holds a node other than that one.
-void BSCyclicBlendTransitionGenerator_generate(BSCyclicBlendTransitionGenerator* object, void* unused, void* const* slot, void* other)
+void BSCyclicBlendTransitionGenerator_generate(BSCyclicBlendTransitionGenerator* object, void* unused, void* const* apActiveChildrenOutput, void* arOutput)
 {
-    void* node = *slot;
-    if (other != node && node) {
-        hkbGeneratorOutputUtils_copyGeneratorOutput(node, other);
+    void* node = *apActiveChildrenOutput;
+    if (arOutput != node && node) {
+        hkbGeneratorOutputUtils_copyGeneratorOutput(node, arOutput);
     }
 }
 

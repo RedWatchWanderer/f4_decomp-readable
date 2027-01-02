@@ -7,13 +7,13 @@
 namespace ns_hclStandardLinkConstraintSet_staticClass {
 extern char hclStandardLinkConstraintSetClass;
 
-class BGSProcedureRangeExecState
+class hclStandardLinkConstraintSet
 {
 public:
     const void* hclStandardLinkConstraintSet_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hclStandardLinkConstraintSet_staticClass() const
+const void* hclStandardLinkConstraintSet::hclStandardLinkConstraintSet_staticClass() const
 {
     return &hclStandardLinkConstraintSetClass;
 }
@@ -23,13 +23,13 @@ const void* BGSProcedureRangeExecState::hclStandardLinkConstraintSet_staticClass
 namespace ns_hclStandardLinkConstraintSet_Link_staticClass {
 extern char hclStandardLinkConstraintSetLinkClass;
 
-class BGSProcedureRangeExecState
+class Link
 {
 public:
     const void* hclStandardLinkConstraintSet_Link_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hclStandardLinkConstraintSet_Link_staticClass() const
+const void* Link::hclStandardLinkConstraintSet_Link_staticClass() const
 {
     return &hclStandardLinkConstraintSetLinkClass;
 }
@@ -200,15 +200,15 @@ struct Array
     Element* m_data;
     int m_size;
     int m_capacityAndFlags;
-    void hkArrayBase_hclStandardLinkConstraintSet_Link_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclStandardLinkConstraintSet_Link_clearAndDeallocate(Allocator& alloc);
 };
 
 // src: New Vegas Havok array release reference.
-void Array::hkArrayBase_hclStandardLinkConstraintSet_Link_clearAndDeallocate(Allocator& allocator)
+void Array::hkArrayBase_hclStandardLinkConstraintSet_Link_clearAndDeallocate(Allocator& alloc)
 {
     m_size = 0;
     if ((m_capacityAndFlags & 0x80000000) == 0)
-        allocator.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
     m_data = 0;
     m_capacityAndFlags = 0x80000000;
 }

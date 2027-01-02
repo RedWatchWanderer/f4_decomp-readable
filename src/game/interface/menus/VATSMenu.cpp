@@ -4470,9 +4470,9 @@ bool VATSMenu_lambda_b94130d2_helper_func_cdecl(ManagedObject* const& aHandle)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool VATSMenu_lambda_2dd6820a_operator_call(void*, void** handle)
+bool VATSMenu_lambda_2dd6820a_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -5544,7 +5544,7 @@ struct FunctionBase {
     uint8_t unk08[0x18];
 };
 
-void BSGFxFunctionBase_ctor(void* function, VatsCallbackTarget* target, void* arg1, void* arg2);
+void BSGFxFunctionBase_ctor(void* function, VatsCallbackTarget* arOwner, void* arFuncName, void* arFlashTarget);
 
 // A member function of an object, called back later.  src: RTTI (class key)
 template <class T>
@@ -6098,11 +6098,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_VATSMenu(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_VATSMenu(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<NiPointer<TESObjectREFR>,NiPointer<TESObjectREFR> >& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -7120,16 +7120,16 @@ struct InventoryEntries {
         return iterator;
     }
 
-    int BSTArray_ForEach_lambda_cd0547c1(InventoryVisitor& visitor);
+    int BSTArray_ForEach_lambda_cd0547c1(InventoryVisitor& functor);
 };
 
-int InventoryEntries::BSTArray_ForEach_lambda_cd0547c1(InventoryVisitor& visitor)
+int InventoryEntries::BSTArray_ForEach_lambda_cd0547c1(InventoryVisitor& functor)
 {
     int result = 1;
     InventoryEntry* entry = GetIterator(0);
     InventoryEntry* end = GetIterator(count);
     while (entry != end) {
-        result = visitor.VATSMenu_lambda_cd0547c1_operator_call(entry);
+        result = functor.VATSMenu_lambda_cd0547c1_operator_call(entry);
         if (result != 1)
             break;
         ++entry;
@@ -11999,184 +11999,6 @@ void* ActorValue_QAP_RATE_MULT()
 }
 }   // namespace ns_ActorValue_QAP_RATE_MULT
 
-// @f4 0x140be7ad0  bsdevices/UserEventDefines.h:103
-namespace ns_UserEvents_QApplyCritical {
-extern int UserEvents_QApplyCritical_local_static_guard;
-extern unsigned char UserEvents_QApplyCritical_ApplyCriticalStr[];
-void BSFixedString_ctor_char(void*, const char*);
-void atexit_atonexit(void (*)());
-void atexit_UserEvents_QApplyCritical_ApplyCriticalStr();
-
-void* UserEvents_QApplyCritical()
-{
-    if ((UserEvents_QApplyCritical_local_static_guard & 1) == 0)
-    {
-        UserEvents_QApplyCritical_local_static_guard |= 1;
-        BSFixedString_ctor_char(UserEvents_QApplyCritical_ApplyCriticalStr, "ApplyCritical");
-        atexit_atonexit(atexit_UserEvents_QApplyCritical_ApplyCriticalStr);
-    }
-    return UserEvents_QApplyCritical_ApplyCriticalStr;
-}
-}   // namespace ns_UserEvents_QApplyCritical
-
-// @f4 0x140be7c20  bsdevices/UserEventDefines.h:109
-namespace ns_UserEvents_QChangePart {
-extern int UserEvents_QChangePart_local_static_guard;
-extern unsigned char UserEvents_QChangePart_ChangePartStr[];
-void BSFixedString_ctor_char(void*, const char*);
-void atexit_atonexit(void (*)());
-void atexit_UserEvents_QChangePart_ChangePartStr();
-
-void* UserEvents_QChangePart()
-{
-    if ((UserEvents_QChangePart_local_static_guard & 1) == 0)
-    {
-        UserEvents_QChangePart_local_static_guard |= 1;
-        BSFixedString_ctor_char(UserEvents_QChangePart_ChangePartStr, "ChangePart");
-        atexit_atonexit(atexit_UserEvents_QChangePart_ChangePartStr);
-    }
-    return UserEvents_QChangePart_ChangePartStr;
-}
-}   // namespace ns_UserEvents_QChangePart
-
-// @f4 0x140be7c80  bsdevices/UserEventDefines.h:110
-namespace ns_UserEvents_QClick {
-extern int UserEvents_QClick_local_static_guard;
-extern unsigned char UserEvents_QClick_ClickStr[];
-void BSFixedString_ctor_char(void*, const char*);
-void atexit_atonexit(void (*)());
-void atexit_UserEvents_QClick_ClickStr();
-
-void* UserEvents_QClick()
-{
-    if ((UserEvents_QClick_local_static_guard & 1) == 0)
-    {
-        UserEvents_QClick_local_static_guard |= 1;
-        BSFixedString_ctor_char(UserEvents_QClick_ClickStr, "Click");
-        atexit_atonexit(atexit_UserEvents_QClick_ClickStr);
-    }
-    return UserEvents_QClick_ClickStr;
-}
-}   // namespace ns_UserEvents_QClick
-
-// @f4 0x140be7d00  bsdevices/UserEventDefines.h:117
-namespace ns_UserEvents_QCursor {
-extern int UserEvents_QCursor_local_static_guard;
-extern unsigned char UserEvents_QCursor_CursorStr[];
-void BSFixedString_ctor_char(void*, const char*);
-void atexit_atonexit(void (*)());
-void atexit_UserEvents_QCursor_CursorStr();
-
-void* UserEvents_QCursor()
-{
-    if ((UserEvents_QCursor_local_static_guard & 1) == 0)
-    {
-        UserEvents_QCursor_local_static_guard |= 1;
-        BSFixedString_ctor_char(UserEvents_QCursor_CursorStr, "Cursor");
-        atexit_atonexit(atexit_UserEvents_QCursor_CursorStr);
-    }
-    return UserEvents_QCursor_CursorStr;
-}
-}   // namespace ns_UserEvents_QCursor
-
-// @f4 0x140be7db0  bsdevices/UserEventDefines.h:143
-namespace ns_UserEvents_QNextPart {
-extern int UserEvents_QNextPart_local_static_guard;
-extern unsigned char UserEvents_QNextPart_NextPartStr[];
-void BSFixedString_ctor_char(void*, const char*);
-void atexit_atonexit(void (*)());
-void atexit_UserEvents_QNextPart_NextPartStr();
-
-void* UserEvents_QNextPart()
-{
-    if ((UserEvents_QNextPart_local_static_guard & 1) == 0)
-    {
-        UserEvents_QNextPart_local_static_guard |= 1;
-        BSFixedString_ctor_char(UserEvents_QNextPart_NextPartStr, "NextPart");
-        atexit_atonexit(atexit_UserEvents_QNextPart_NextPartStr);
-    }
-    return UserEvents_QNextPart_NextPartStr;
-}
-}   // namespace ns_UserEvents_QNextPart
-
-// @f4 0x140be7e10  bsdevices/UserEventDefines.h:145
-extern int UserEvents_QNextTarget_local_static_guard;
-extern unsigned char UserEvents_QNextTarget_NextTargetStr[];
-void BSFixedString_ctor_char(void*, const char*);
-void atexit_atonexit(void (*)());
-void atexit_UserEvents_QNextTarget_NextTargetStr();
-
-void* UserEvents_QNextTarget()
-{
-    if ((UserEvents_QNextTarget_local_static_guard & 1) == 0)
-    {
-        UserEvents_QNextTarget_local_static_guard |= 1;
-        BSFixedString_ctor_char(UserEvents_QNextTarget_NextTargetStr, "NextTarget");
-        atexit_atonexit(atexit_UserEvents_QNextTarget_NextTargetStr);
-    }
-    return UserEvents_QNextTarget_NextTargetStr;
-}
-
-// @f4 0x140be7ec0  bsdevices/UserEventDefines.h:149
-namespace ns_UserEvents_QPick {
-extern int UserEvents_QPick_local_static_guard;
-extern unsigned char UserEvents_QPick_PickStr[];
-void BSFixedString_ctor_char(void*, const char*);
-void atexit_atonexit(void (*)());
-void atexit_UserEvents_QPick_PickStr();
-
-void* UserEvents_QPick()
-{
-    if ((UserEvents_QPick_local_static_guard & 1) == 0)
-    {
-        UserEvents_QPick_local_static_guard |= 1;
-        BSFixedString_ctor_char(UserEvents_QPick_PickStr, "Pick");
-        atexit_atonexit(atexit_UserEvents_QPick_PickStr);
-    }
-    return UserEvents_QPick_PickStr;
-}
-}   // namespace ns_UserEvents_QPick
-
-// @f4 0x140be7f20  bsdevices/UserEventDefines.h:155
-namespace ns_UserEvents_QPrevPart {
-extern int UserEvents_QPrevPart_local_static_guard;
-extern unsigned char UserEvents_QPrevPart_PrevPartStr[];
-void BSFixedString_ctor_char(void*, const char*);
-void atexit_atonexit(void (*)());
-void atexit_UserEvents_QPrevPart_PrevPartStr();
-
-void* UserEvents_QPrevPart()
-{
-    if ((UserEvents_QPrevPart_local_static_guard & 1) == 0)
-    {
-        UserEvents_QPrevPart_local_static_guard |= 1;
-        BSFixedString_ctor_char(UserEvents_QPrevPart_PrevPartStr, "PrevPart");
-        atexit_atonexit(atexit_UserEvents_QPrevPart_PrevPartStr);
-    }
-    return UserEvents_QPrevPart_PrevPartStr;
-}
-}   // namespace ns_UserEvents_QPrevPart
-
-// @f4 0x140be7f80  bsdevices/UserEventDefines.h:157
-namespace ns_UserEvents_QPrevTarget {
-extern int UserEvents_QPrevTarget_local_static_guard;
-extern unsigned char UserEvents_QPrevTarget_PrevTargetStr[];
-void BSFixedString_ctor_char(void*, const char*);
-void atexit_atonexit(void (*)());
-void atexit_UserEvents_QPrevTarget_PrevTargetStr();
-
-void* UserEvents_QPrevTarget()
-{
-    if ((UserEvents_QPrevTarget_local_static_guard & 1) == 0)
-    {
-        UserEvents_QPrevTarget_local_static_guard |= 1;
-        BSFixedString_ctor_char(UserEvents_QPrevTarget_PrevTargetStr, "PrevTarget");
-        atexit_atonexit(atexit_UserEvents_QPrevTarget_PrevTargetStr);
-    }
-    return UserEvents_QPrevTarget_PrevTargetStr;
-}
-}   // namespace ns_UserEvents_QPrevTarget
-
 // @f4 0x140be8050  shared/ai/ActorValue.h:269
 namespace ns_ActorValue_QVANS_PERK {
 // The global object returned by the singleton accessor; its exact type is not modelled by the shared headers.
@@ -12736,12 +12558,12 @@ struct Deletable
 	virtual ~Deletable();
 };
 
-void std_unique_ptr_reset_VATSMenuPrivate(Deletable** apThis, Deletable* apObject)
+void std_unique_ptr_reset_VATSMenuPrivate(Deletable** apThis, Deletable* _Ptr)
 {
-	if (apObject != *apThis)
+	if (_Ptr != *apThis)
 	{
 		if (*apThis)
 			delete (*apThis);
-		*apThis = apObject;
+		*apThis = _Ptr;
 	}
 }

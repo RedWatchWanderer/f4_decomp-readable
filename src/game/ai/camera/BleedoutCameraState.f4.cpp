@@ -217,15 +217,15 @@ inline PositionedObject* Override(TargetWatcher* watcher) {
 }
 
 // The watched target's position: the override object's, else the reference's location raised by its height.
-void BleedoutCameraState_GetTargetPos(TargetWatcher* watcher, NiPoint3* position) {
+void BleedoutCameraState_GetTargetPos(TargetWatcher* watcher, NiPoint3* arTargetPos) {
     NiPointer<LocatedRef> reference;
     if (PlayerCamera_GetCameraTarget(watcher->rCamera, reference)) {
         PositionedObject* override = Override(watcher);
         if (override) {
-            *position = override->m_kWorld_m_Translate;
+            *arTargetPos = override->m_kWorld_m_Translate;
         } else {
-            *position = reference.m_pObject->Get3D(0)->m_kWorld_m_Translate;
-            position->z += Actor_GetEyeLevel(reference.m_pObject);
+            *arTargetPos = reference.m_pObject->Get3D(0)->m_kWorld_m_Translate;
+            arTargetPos->z += Actor_GetEyeLevel(reference.m_pObject);
         }
     }
 }

@@ -5424,7 +5424,7 @@ struct Scaleform_GFx_AS3_DefArgs4
     void* m20;
     void* m28;
     uint8_t m30;
-    void* Scaleform_GFx_AS3_DefArgs4_ctor_ASString(ASString* __restrict apArg2, Scaleform_GFx_ASString* apArg3, Value* apArg4, unsigned char apArg5);
+    void* Scaleform_GFx_AS3_DefArgs4_ctor_ASString(ASString* __restrict a0, Scaleform_GFx_ASString* a1, Value* a2, unsigned char a3);
 };
 
 struct ASStringNode
@@ -6802,9 +6802,9 @@ struct UnboxArgV2 {
 };
 
 // src: PC_PDB_2019 0x1421c2340
-UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_NetConnection(UnboxArgV2* self, VM& vm_, Value& r_, uint32_t argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& da) {
+UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_NetConnection(UnboxArgV2* self, VM& vm_, Value& result, uint32_t argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& da) {
     self->Vm = &vm_;
-    self->r = &r_;
+    self->r = &result;
     self->v1 = da.d1;
     if (argc > 0) {
         Value conv;
@@ -9584,10 +9584,10 @@ void Scaleform_HashNode_dtor_SPtr(Scaleform_HashNode* apArg1)
             }
         }
     }
-    void* value4 = apArg1->First;
+    void* first = apArg1->First;
     if (--apArg1->First->RefCount == 0)
     {
-        Scaleform_GFx_ASStringNode_ReleaseNode(value4);
+        Scaleform_GFx_ASStringNode_ReleaseNode(first);
         return;
     }
 }
@@ -11295,7 +11295,7 @@ TraitsSub::~TraitsSub() {
 
 // @f4 0x1421c4910
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequestHeader_dtor {
-// addr: 0x14216aae0
+// addr: 0x1421c4910
 // src: FUN
 
 struct ASStringNode
@@ -13735,15 +13735,15 @@ struct Dest
 
 void Scaleform_GFx_AS3_Value_Convert2String_ASString(Dest* dest, uint32_t* unused, uint32_t* source);
 
-void Scaleform_GFx_AS3_Instances_fl_net_URLRequestHeader_AS3Constructor(URLRequestHeader* source, uint32_t count, Dest* argv)
+void Scaleform_GFx_AS3_Instances_fl_net_URLRequestHeader_AS3Constructor(URLRequestHeader* source, uint32_t argc, Dest* argv)
 {
-    if (count < 1)
+    if (argc < 1)
         return;
 
     uint32_t unused;
     Scaleform_GFx_AS3_Value_Convert2String_ASString(argv, &unused, &source->field40);
 
-    if (count >= 2)
+    if (argc >= 2)
         Scaleform_GFx_AS3_Value_Convert2String_ASString((Dest*)((uint8_t*)argv + 0x20), &unused, &source->field48);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequestHeader_AS3Constructor
@@ -16303,9 +16303,9 @@ struct Range
 
 void Scaleform_ArrayData_Resize_Object(void* self, uint64_t value);
 
-void Scaleform_ArrayBase_PopBack_Instances(Range* range, uint64_t value)
+void Scaleform_ArrayBase_PopBack_Instances(Range* range, uint64_t count)
 {
-    Scaleform_ArrayData_Resize_Object(range, range->Data_Size - value);
+    Scaleform_ArrayData_Resize_Object(range, range->Data_Size - count);
 }
 
 // @f4 0x1421c7e10  Scaleform/gfx/as3/obj/net/as3_obj_net_sharedobject.cpp:201
@@ -17028,7 +17028,7 @@ private:
 };
 
 class VMAppDomain;
-namespace Instances { namespace fl_utils { class ByteArray; } }
+namespace Instances { namespace fl_net { class Socket; } }
 
 // src: PC_PDB_2019 (Scaleform::GFx::AS3::VM, reduced to the members used here)
 class VM
@@ -17039,7 +17039,7 @@ public:
     void Throw(const Value& v) { HandleException = true; ExceptionObj.Assign(v); }
 
 private:
-    friend class Instances::fl_utils::ByteArray;
+    friend class Instances::fl_net::Socket;
     bool Construct(const char* gname, VMAppDomain& domain, Value& result, unsigned int argc, const Value* argv, bool extCall) throw();
 
 public:
@@ -17075,17 +17075,17 @@ public:
 };
 }
 
-namespace fl_utils {
+namespace fl_net {
 
-// src: PC_PDB_2019 (Scaleform::GFx::AS3::Instances::fl_utils::ByteArray)
-class ByteArray : public fl::Object
+// src: PC_PDB_2019 (Scaleform::GFx::AS3::Instances::fl_net::Socket)
+class Socket : public fl::Object
 {
 protected:
     void ThrowEOFError();
 };
 
 // src: PC_PDB_2019 0x1421c8c30
-void ByteArray::ThrowEOFError()
+void Socket::ThrowEOFError()
 {
     Value v;
     VM& vm = GetVM();
@@ -17095,7 +17095,7 @@ void ByteArray::ThrowEOFError()
         GetVM().Throw(v);
 }
 
-}}   // Instances::fl_utils
+}}   // Instances::fl_net
 
 }}}   // Scaleform::GFx::AS3
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_ThrowEOFError

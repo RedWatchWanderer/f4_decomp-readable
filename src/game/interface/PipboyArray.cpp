@@ -148,7 +148,7 @@ void* Json_Value_operator_index_uint_jsoncpp(void* array, uint32_t index);
 void Json_Value_operator_assign(void* array, void* value);
 void Json_Value_dtor(void* out);
 
-void PipboyArray_Serialize(Source* source, void* output)
+void PipboyArray_Serialize(Source* source, void* arJson)
 {
     char parsed[0x28];
     char other[0x28];
@@ -161,7 +161,7 @@ void PipboyArray_Serialize(Source* source, void* output)
         item->Serialize(parsed);
 
         void* value = Json_Value_ctor_jsoncpp(other, parsed);
-        Json_Value_operator_assign(Json_Value_operator_index_uint_jsoncpp(output, i), value);
+        Json_Value_operator_assign(Json_Value_operator_index_uint_jsoncpp(arJson, i), value);
         Json_Value_dtor(parsed);
     }
 }

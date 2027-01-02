@@ -255,7 +255,7 @@ class hkbModifier;
 class hkbEventDrivenModifier
 {
 public:
-    virtual void modify(const hkbContext& context, hkbGeneratorOutput& output);
+    virtual void modify(const hkbContext& context, hkbGeneratorOutput& inOut);
 
     unsigned char m_reserved00[0x50];
     hkbModifier*  m_modifier;                        // +0x58
@@ -263,10 +263,10 @@ public:
     bool          m_isActive;                         // +0x69
 };
 
-void hkbEventDrivenModifier::modify(const hkbContext& context, hkbGeneratorOutput& output)
+void hkbEventDrivenModifier::modify(const hkbContext& context, hkbGeneratorOutput& inOut)
 {
     if (m_isActive)
-        hkbModifierUtils::modify(context, *m_modifier, output, 0.0f);
+        hkbModifierUtils::modify(context, *m_modifier, inOut, 0.0f);
 }
 
 // @f4 0x141ed39d0  Havok/behavior/behavior/modifier/eventdriven/hkbEventDrivenModifier.cpp:71
@@ -343,14 +343,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkbEventDrivenModifier_operator_delete(GameObject* object, uint64_t index)
+void hkbEventDrivenModifier_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141ed3b80

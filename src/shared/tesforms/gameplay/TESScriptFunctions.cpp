@@ -1262,11 +1262,11 @@ public:
 
 void BSShaderProperty_ToggleMotionBlurRecurse(unsigned __int64);
 
-unsigned char Script_ToggleMotionBlur(void*, void*, Arg2* apArg2)
+unsigned char Script_ToggleMotionBlur(void*, void*, Arg2* apRefObject)
 {
-	if (apArg2)
+	if (apRefObject)
 	{
-	unsigned __int64 pobj3D = apArg2->Get3D();
+	unsigned __int64 pobj3D = apRefObject->Get3D();
 	if (pobj3D)
 	{
 	BSShaderProperty_ToggleMotionBlurRecurse(pobj3D);
@@ -1683,9 +1683,9 @@ extern bool Script_ParseParameters(void *, void *, void *, void *, void *, void 
 extern void ConsoleLog_PrintLine(void *, const char *, ...);
 // src: STRING GameSetting console messages.
 bool Script_GetGameSettingFunction(void *apParameters, void *apCompiledParams, void *apRefObject, void *apContainer,
-                   void *apScript, void *apScriptLocals, float *result, void *auiOffset) {
+                   void *apScript, void *apScriptLocals, float *afReturnValue, void *auiOffset) {
   char settingName[512];
-  *result = 0;
+  *afReturnValue = 0;
   if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
                      settingName))
     return false;
@@ -1704,13 +1704,13 @@ bool Script_GetGameSettingFunction(void *apParameters, void *apCompiledParams, v
   if (setting) {
     switch (Setting_DataType(setting->pKey)) {
     case Setting_SETTING_TYPE::ST_INT:
-      *result = static_cast<float>(setting->uValue.i);
+      *afReturnValue = static_cast<float>(setting->uValue.i);
       if (Script_m_bSystemOutput)
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> %i", setting->pKey,
                       setting->uValue.i);
       break;
     case Setting_SETTING_TYPE::ST_FLOAT:
-      *result = setting->uValue.f;
+      *afReturnValue = setting->uValue.f;
       if (Script_m_bSystemOutput)
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> %.2f", setting->pKey,
                       setting->uValue.f);
@@ -3977,13 +3977,13 @@ struct Self
 
 // Prepares the object and notifies it.
 // src: reasoned name
-void Script_SetScaleBase(Self* self)
+void Script_SetScaleBase(Self* apRefObject)
 {
-    if (self == NULL)
+    if (apRefObject == NULL)
         return;
 
-    TESObjectREFR_SetScale(self);
-    self->m_pVtbl->SetAltered(self, true);
+    TESObjectREFR_SetScale(apRefObject);
+    apRefObject->m_pVtbl->SetAltered(apRefObject, true);
 }
 
 // @f4 0x1404f3ec0  shared/tesforms/gameplay/TESScriptFunctions.cpp:13432
@@ -4015,15 +4015,15 @@ struct Params {
 };
 
 // Applies the effect through the callback.  src: reasoned name
-void Script_SetRigidBodyMassBase(Effect* self, float value)
+void Script_SetRigidBodyMassBase(Effect* apRefObject, float afValue)
 {
     Params params;
-    params.m_fField10 = value;
+    params.m_fField10 = afValue;
     params.pWorld = 0;
     params.eAction = 0xb;
     params.bRecurse = 1;
 
-    void* result = self->m_pVTable->GetResult(self, value);
+    void* result = apRefObject->m_pVTable->GetResult(apRefObject, afValue);
     bhkWorld_DoObjects(result, &params, SetRBMass);
 }
 
@@ -4061,7 +4061,7 @@ namespace ns_Script_GetSecondsPassedFunction {
 extern "C" void* ConditionCheckParams_ctor_TESCondition(void* aRecord);
 
 // Fills the scratch record and reports the result.  src: reasoned name
-extern "C" void Script_GetSecondsPassedConditionFunction(void* aRecord, void* a2, void* a3, void* a4);
+extern "C" void Script_GetSecondsPassedConditionFunction(void* arData, void* apParam1, void* apParam2, void* afReturnValue);
 
 // The scratch record.  src: reasoned name
 struct Scratch
@@ -5885,16 +5885,16 @@ struct GlobalObject
 
 extern GlobalObject* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
-bool Script_GameModeFunction(void* unused1, void* unused2, void* unused3, void* unused4, void* unused5, void* unused6, float* out,
+bool Script_GameModeFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, float* afReturnValue,
     unsigned int& auiOffset)
 {
     GlobalObject* obj = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (obj != NULL && obj->count > 0)
     {
-        *out = 0.0f;
+        *afReturnValue = 0.0f;
         return true;
     }
-    *out = 1.0f;
+    *afReturnValue = 1.0f;
     return true;
 }
 
@@ -6241,9 +6241,9 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 void Script_PutNumericIDInFloat(const uint32_t* formId, uint32_t* result);
 
 bool Script_PlaceAtMeFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams, TESObjectREFR* apRefObject,
-    TESObjectREFR* apContainer, Script* apScript, ScriptState* apScriptLocals, uint32_t* result, unsigned int& auiOffset)
+    TESObjectREFR* apContainer, Script* apScript, ScriptState* apScriptLocals, uint32_t* afReturnValue, unsigned int& auiOffset)
 {
-    *result = 0;
+    *afReturnValue = 0;
     BoundObject* pitem = 0;
     int icount = 1;
     int idistance = 0;
@@ -6266,7 +6266,7 @@ bool Script_PlaceAtMeFunction(const SCRIPT_PARAMETER* apParameters, const uint8_
     if (reference)
     {
         uint32_t iid = reference->iFormID;
-        Script_PutNumericIDInFloat(&iid, result);
+        Script_PutNumericIDInFloat(&iid, afReturnValue);
         reference->lifetime.Release();
     }
     return true;
@@ -7520,11 +7520,11 @@ void Script_GetCanFlyHereFunction(void* apParameters, void* apCompiledParams, vo
 void* Actor_GetCrimeTrackingFaction(StringData* string);
 void Actor_SetPlayerResistingArrest(StringData* string, uint8_t flag, void* value);
 
-bool Script_SetResistingArrestFunction(void* apParameters, void* apCompiledParams, StringData* string, TESObjectREFR* apContainer, Script* apScript,
+bool Script_SetResistingArrestFunction(void* apParameters, void* apCompiledParams, StringData* apRefObject, TESObjectREFR* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    if (string != 0) {
-        StringData* pactor = (string->terminator == 'A') ? string : 0;
+    if (apRefObject != 0) {
+        StringData* pactor = (apRefObject->terminator == 'A') ? apRefObject : 0;
         if (pactor != 0) {
             void* value = Actor_GetCrimeTrackingFaction(pactor);
             Actor_SetPlayerResistingArrest(pactor, 1, value);
@@ -9009,16 +9009,16 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
 
 // src: string in the executable (console command table: GetFactionReaction)
 bool Cmd_GetFactionReaction_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
-    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& result, uint32_t& auiOffset)
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    result = 0;
+    afReturnValue = 0;
     TESFaction* pfaction = 0;
     TESFaction* pfactionTarget = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pfaction, &pfactionTarget))
         return false;
     if (pfaction && pfactionTarget) {
         const float reaction = (float)pfaction->GetFactionReaction(pfactionTarget);
-        result = reaction;
+        afReturnValue = reaction;
         if (Script_m_bSystemOutput) {
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->PrintLine("%.20s reaction to %.20s is %.1f", pfaction->GetFullName(), pfactionTarget->GetFullName(), reaction);
@@ -9939,7 +9939,7 @@ public:
     void* unk9E8;
     void* unk9F0;
     DialoguePackage* pClosestConversation;
-    void* lastScene;  // A00
+    void* pAIConversationRunning;  // A00
 };
 
 struct TESPackage {
@@ -10008,7 +10008,7 @@ bool Script_StartConversation(void* apParameters, void* apCompiledParams, TESObj
                 actor->InitiateDialogue(other, firstState, secondState);
                 TESPackage* ppack = Actor_GetCurrentPackage(actor);
                 if (ppack && ppack->PackData_cPackType == PTYPE_IN_GAME_DIALOGUE)
-                    pPlayer->lastScene = ppack;
+                    pPlayer->pAIConversationRunning = ppack;
             }
         } else {
             TESObjectREFR_ActivateRef(apRefObject, ptarget, 0, 1, false, false, false);
@@ -10712,7 +10712,7 @@ extern "C" bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo,
                               Script* scriptObj,
                               ScriptLocals* locals,
                               ...);
-extern "C" void Actor_AttackAlarm(Actor* actor, Actor* target, bool flag);
+extern "C" void Actor_AttackAlarm(Actor* actor, Actor* apAttacker, bool abMinor);
 extern "C" void AIProcess_EnterCombat(AIProcess* process, Actor* actor, Actor* target, void* extra);
 extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ObjectRefHandle& handle, Actor** outRef);
 extern "C" ObjectRefHandle* ProcessLists_GetActorRefInHigh_TESFaction(ProcessLists* lists,
@@ -10727,7 +10727,7 @@ extern "C" ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 // Script command execute handler  // src: reasoned
 bool Script_SendAssaultAlarmFunction(const SCRIPT_PARAMETER* apParameters,
                    const char* apCompiledParams,
-                   TESObjectREFR* thisObj,
+                   TESObjectREFR* apRefObject,
                    TESObjectREFR* apContainer,
                    Script* apScript,
                    ScriptLocals* apScriptLocals,
@@ -10739,18 +10739,18 @@ bool Script_SendAssaultAlarmFunction(const SCRIPT_PARAMETER* apParameters,
     Script_ParseParameters(apParameters,
                   apCompiledParams,
                   auiOffset,
-                  thisObj,
+                  apRefObject,
                   apContainer,
                   apScript,
                   apScriptLocals,
                   &pactor,
                   &pfaction);
 
-    if (!thisObj) {
+    if (!apRefObject) {
         return true;
     }
 
-    Actor* psender = Actor::FromRef(thisObj);
+    Actor* psender = Actor::FromRef(apRefObject);
     if (!psender) {
         return true;
     }
@@ -12006,16 +12006,16 @@ bool AIProcess_SetupSpecialIdle(IdleManager* manager, Actor* actor, uint32_t typ
                    bool queue, void* extra);
 
 // Resolves an idle by name for an actor target and plays it; anything else counts as handled.
-bool Script_PlayIdleFunction(void* apParameters, void* apCompiledParams, Actor* target, void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue,
+bool Script_PlayIdleFunction(void* apParameters, void* apCompiledParams, Actor* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue,
                    void* auiOffset)
 {
     Actor* pactor = nullptr;
-    if (target && target->cFormType == 0x41)
-        pactor = target;
+    if (apRefObject && apRefObject->cFormType == 0x41)
+        pactor = apRefObject;
     void* pOptRef = nullptr;
     if (pactor && pactor->idleManager) {
         char pidleFormName[0x200];
-        if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, target, apContainer, apScript, apScriptLocals, pidleFormName, &pOptRef)) {
+        if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, pidleFormName, &pOptRef)) {
             TESIdleForm* pidle = dynamic_cast<TESIdleForm*>(TESForm_GetFormByEditorID_char(pidleFormName));
             if (pidle) {
                 IdleManager* manager = pactor->idleManager;
@@ -13123,7 +13123,7 @@ extern "C" void* ConditionCheckParams_ctor_TESCondition(void* aRecord);
 
 // Fills the scratch record and copies the result to the output.
 // src: reasoned name
-extern "C" bool Script_IsPCAMurdererConditionFunction(void* aRecord, void* a2, void* a3, void* aOut);
+extern "C" bool Script_IsPCAMurdererConditionFunction(void* arData, void* apParam1, void* apParam2, void* afReturnValue);
 
 // The scratch record.  src: reasoned name
 struct Scratch
@@ -13973,15 +13973,15 @@ void ConsoleLog_PrintLine(ScriptLog* log, const char* format, ...);
 
 bool Script_GetSelfFunction(const SCRIPT_PARAMETER* apParameters, ScriptBytecode* apCompiledParams,
                    TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
-                   ScriptContext* apScript, ScriptExecutionState* apScriptLocals, uint32_t* result,
+                   ScriptContext* apScript, ScriptExecutionState* apScriptLocals, uint32_t* afReturnValue,
                    unsigned int& auiOffset)
 {
-    *result = 0;
+    *afReturnValue = 0;
     uint32_t iid = 0;
     if (apRefObject && (TESObjectREFR_GetRefPersists(apRefObject) || !TESContainer_ContainerCanHoldType(apRefObject->BaseForm()->cFormType)))
     {
         iid = apRefObject->form.iFormID;
-        Script_PutNumericIDInFloat(&iid, result);
+        Script_PutNumericIDInFloat(&iid, afReturnValue);
     }
 
     if (Script_m_bSystemOutput)
@@ -14121,10 +14121,10 @@ void Script_PutNumericIDInFloat(const uint32_t* source, uint32_t* destination);
 void ConsoleLog_PrintLine(Log* log, const char* format, ...);
 
 // Papyrus GetPackageTarget: the form id of the actor's current package target, 0 if none.
-bool Script_GetPackageTargetFunction(void* apParameters, void* apCompiledParams, TESObjectREFR* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint32_t* result,
+bool Script_GetPackageTargetFunction(void* apParameters, void* apCompiledParams, TESObjectREFR* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint32_t* afReturnValue,
     unsigned int& auiOffset)
 {
-    *result = 0;
+    *afReturnValue = 0;
     Actor* pActor = dynamic_cast<Actor*>(apRefObject);
     uint32_t iid = 0;
     if (pActor) {
@@ -14135,7 +14135,7 @@ bool Script_GetPackageTargetFunction(void* apParameters, void* apCompiledParams,
         TESObjectREFR* target = sptarget;
         if (target) {
             iid = target->iFormID;
-            Script_PutNumericIDInFloat(&iid, result);
+            Script_PutNumericIDInFloat(&iid, afReturnValue);
             TESObjectREFR::HandleRef* handleRef = &target->handleRef;
             if ((_InterlockedDecrement(&handleRef->m_uiRefCount) & 0x3ff) == 0)
                 handleRef->DeleteThis();
@@ -14944,18 +14944,18 @@ Actor* BGSTalkingActivator_GetTempRef(BGSTalkingActivator* activator);
 void BarterMenu_OpenBarterMenu(Actor* actor);
 
 bool Script_ShowBarterMenu(const SCRIPT_PARAMETER* apParameters, const void* apCompiledParams,
-                   TESObjectREFR* subject, TESObjectREFR* apContainer,
+                   TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
                    Script* apScript, ScriptEventList* apScriptLocals, double*,
                    unsigned int& auiOffset)
 {
     uint32_t argument = 0;
-    Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, subject, apContainer, apScript, apScriptLocals, &argument);
-    if (subject && subject != pPlayer)
+    Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &argument);
+    if (apRefObject && apRefObject != pPlayer)
     {
-        Actor* pactor = subject->cFormType == 0x41 ? reinterpret_cast<Actor*>(subject) : 0;
+        Actor* pactor = apRefObject->cFormType == 0x41 ? reinterpret_cast<Actor*>(apRefObject) : 0;
         if (!pactor)
         {
-            BGSTalkingActivator* ptalkActi = dynamic_cast<BGSTalkingActivator*>(subject->data_pObjectReference);
+            BGSTalkingActivator* ptalkActi = dynamic_cast<BGSTalkingActivator*>(apRefObject->data_pObjectReference);
             if (ptalkActi)
                 pactor = BGSTalkingActivator_GetTempRef(ptalkActi);
         }
@@ -16822,9 +16822,9 @@ ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckPara
 void Script_GetOwnershipConditionFunction(ConditionCheckParams* context, TESForm* target, uint32_t flags, float* result);
 
 // Script command: reads an optional form argument (default target when absent) and evaluates it for the calling reference.
-bool Script_GetOwnershipFunction(void* apParameters, void* apCompiledParams, TESObjectREFR* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, float& result, uint32_t* auiOffset)
+bool Script_GetOwnershipFunction(void* apParameters, void* apCompiledParams, TESObjectREFR* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, float& afReturnValue, uint32_t* auiOffset)
 {
-    result = 0.0f;
+    afReturnValue = 0.0f;
     TESForm* powner = NULL;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &powner)) {
         return false;
@@ -16834,7 +16834,7 @@ bool Script_GetOwnershipFunction(void* apParameters, void* apCompiledParams, TES
     }
     ConditionCheckParams kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
-    Script_GetOwnershipConditionFunction(&kdata, powner, 0, &result);
+    Script_GetOwnershipConditionFunction(&kdata, powner, 0, &afReturnValue);
     return true;
 }
 }   // namespace ns_Script_GetOwnershipFunction
@@ -17026,13 +17026,13 @@ bool Script_SetActorRefOwnerFunction(void* apParameters, void* apCompiledParams,
 // src: PDB 1.10.155 name Script::HasActorRefOwnerFunction.
 extern bool ExtraDataList_HasOwnerRef(const void *value);
 // src: reasoned seven-argument condition callback, writing a numeric boolean.
-bool Script_HasActorRefOwnerFunction(void *, void *, const void *reference,
-    void *, void *, void *, float *result, unsigned int& auiOffset) {
-  *result = 0.0f;
+bool Script_HasActorRefOwnerFunction(void *, void *, const void *apRefObject,
+    void *, void *, void *, float *afReturnValue, unsigned int& auiOffset) {
+  *afReturnValue = 0.0f;
   const void *value = *reinterpret_cast<void *const *>(
-      static_cast<const uint8_t *>(reference) + 0x100);
+      static_cast<const uint8_t *>(apRefObject) + 0x100);
   if (ExtraDataList_HasOwnerRef(value))
-    *result = 1.0f;
+    *afReturnValue = 1.0f;
   return true;
 }
 
@@ -17176,9 +17176,9 @@ bool Script_GetCellOwnershipConditionFunction(ConditionCheckParams* context, Obj
 
 bool Script_GetCellOwnershipFunction(const ScriptParameter* apParameters, const uint8_t* apCompiledParams,
                    ObjectReference* apRefObject, ObjectReference* apContainer, Script* apScript,
-                   ScriptLocals* apScriptLocals, float* result, unsigned int& auiOffset)
+                   ScriptLocals* apScriptLocals, float* afReturnValue, unsigned int& auiOffset)
 {
-    *result = 0.0f;
+    *afReturnValue = 0.0f;
     ObjectReference* pcell = 0;
     OwnerForm* powner = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
@@ -17190,7 +17190,7 @@ bool Script_GetCellOwnershipFunction(const ScriptParameter* apParameters, const 
 
     ConditionCheckParams kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
-    Script_GetCellOwnershipConditionFunction(&kdata, pcell, powner, result);
+    Script_GetCellOwnershipConditionFunction(&kdata, pcell, powner, afReturnValue);
     return true;
 }
 }   // namespace ns_Script_GetCellOwnershipFunction

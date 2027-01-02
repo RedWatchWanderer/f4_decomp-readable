@@ -44,7 +44,7 @@ struct LookupContext
     StringNode* node;
 };
 uint64_t Scaleform_String_BernsteinHashFunctionCIS(const char*,size_t,uint32_t);
-void Scaleform_HashSetBase_add_FontManager_NodePtr_NodePtrHashOp_FontHandle(void* arg1, void* arg2, LookupContext* arg3, uint64_t key);
+void Scaleform_HashSetBase_add_FontManager_NodePtr_NodePtrHashOp_FontHandle(void* arg1, void* pmemAddr, LookupContext* key, uint64_t hashValue);
 
 void Scaleform_HashSetBase_Add_FontHandle(void* self, void* pmemAddr, LookupContext* key)
 {
@@ -1339,19 +1339,19 @@ struct Vol_8_uint32_t
     uint32_t volatile f;
 };
 
-uint64_t Scaleform_Render_Text_FontHandle_ctor_GFx_FontManager(FontHandle* self, FontHandle* a1)
+uint64_t Scaleform_Render_Text_FontHandle_ctor_GFx_FontManager(FontHandle* self, FontHandle* f)
 {
     *(uint64_t*)(self) = (uint64_t)Scaleform_RefCountImplCore_vftable;
     ((Vol_8_uint32_t*)(self))->f = 1;
     *(uint64_t*)(self) = (uint64_t)Scaleform_Render_Text_FontHandle_vftable;
-    self->pFontManager = a1->pFontManager;
-    self->OverridenFontFlags = a1->OverridenFontFlags;
-    Scaleform_StringLH_CopyConstructHelper((reinterpret_cast<uint8_t*>(&self->FontName)), (reinterpret_cast<uint8_t*>(&a1->FontName)));
-    *reinterpret_cast<uint32_t*>(&self->FontScaleFactor) = *reinterpret_cast<uint32_t*>(&a1->FontScaleFactor);
-    if (a1->pFont.pObject != (uint64_t)0) {
-        Scaleform_RefCountImpl_AddRef((uint8_t*)a1->pFont.pObject);
+    self->pFontManager = f->pFontManager;
+    self->OverridenFontFlags = f->OverridenFontFlags;
+    Scaleform_StringLH_CopyConstructHelper((reinterpret_cast<uint8_t*>(&self->FontName)), (reinterpret_cast<uint8_t*>(&f->FontName)));
+    *reinterpret_cast<uint32_t*>(&self->FontScaleFactor) = *reinterpret_cast<uint32_t*>(&f->FontScaleFactor);
+    if (f->pFont.pObject != (uint64_t)0) {
+        Scaleform_RefCountImpl_AddRef((uint8_t*)f->pFont.pObject);
     }
-    self->pFont.pObject = a1->pFont.pObject;
+    self->pFont.pObject = f->pFont.pObject;
     return (uint64_t)self;
 }
 }   // namespace ns_Scaleform_Render_Text_FontHandle_ctor_GFx_FontManager
@@ -3504,10 +3504,10 @@ void Scaleform_GFx_FontManager_RemoveFontHandle(int64_t self,int64_t phandle)
 // @f4 0x1422e19d0  Scaleform/kernel/SF_Std.h:156
 void strncpy_s_2(void*);
 
-void* Scaleform_SFstrncpy(void* apArg1)
+void* Scaleform_SFstrncpy(void* dest)
 {
-    strncpy_s_2(apArg1);
-    return apArg1;
+    strncpy_s_2(dest);
+    return dest;
 }
 
 // @f4 0x1422e1a00  Scaleform/gfx/GFx_FontManager.cpp:747

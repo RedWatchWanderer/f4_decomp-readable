@@ -2000,7 +2000,7 @@ void CombatCoverSearch::CombatCoverSearch_ClearSearchResult()
 // @f4 0x14100b1d0  game/ai/combat/CombatCoverUtilities.cpp:1007
 // CombatCoverSearch_SetRequest: qword setter at far offset 0x138.
 // src: reasoned â€” store via byte arithmetic (Q4).
-void CombatCoverSearch_SetRequest(layout::CombatCoverSearch* self, long long v) { self->pRequest = reinterpret_cast<const CombatPathingRequest*>(v); }
+void CombatCoverSearch_SetRequest(layout::CombatCoverSearch* self, long long apRequest) { self->pRequest = reinterpret_cast<const CombatPathingRequest*>(apRequest); }
 
 // @f4 0x14100b1e0  game/ai/combat/CombatCoverUtilities.cpp:1019
 namespace ns_CombatCoverSearch_SetSearchArea {
@@ -3344,9 +3344,9 @@ extern void CombatCoverUtilities_CalculateCoverLocations(Actor *, CombatCoverLoc
                           NiPoint3 &);
 extern float fCombatCoverLocationUpdateActorRadiusMult_uValue_str;
 
-void CombatCoverUtilities_UpdateCoverLocation(Actor *arActor, CombatCoverLocation& sample) {
-  if ((static_cast<unsigned char>(sample.Flags >> 14) & 1) ||
-      !sample.isEdge())
+void CombatCoverUtilities_UpdateCoverLocation(Actor *arActor, CombatCoverLocation& arCoverLocation) {
+  if ((static_cast<unsigned char>(arCoverLocation.Flags >> 14) & 1) ||
+      !arCoverLocation.isEdge())
     return;
   unsigned posture = (arActor->flags >> 11) & 7;
   if (unsigned(posture - 2) <= 3)
@@ -3358,45 +3358,45 @@ void CombatCoverUtilities_UpdateCoverLocation(Actor *arActor, CombatCoverLocatio
   if (!provider->bTargetKnown || !ctx->pActiveAimController ||
       !(static_cast<unsigned char>(ctx->pActiveAimController->Flags >> 7) & 1))
     return;
-  ActorStance newStance = {static_cast<unsigned char>(sample.eActorStance), true,
-                          (sample.Flags & 8) == 0};
+  ActorStance newStance = {static_cast<unsigned char>(arCoverLocation.eActorStance), true,
+                          (arCoverLocation.Flags & 8) == 0};
   CoverGeometry *threatLocation = CombatState_GetTargetLocation(provider);
   if (usesEndpoints(newStance.ucStance)) {
     float sign = newStance.bMirrored ? 1.f : -1.f;
     if (!(sign *
-              CombatCoverEdge_GetHeadingDelta(sample.CoverEdge,
-                            sample.isEdge() ? sample.AttackLocation : sample.CoverLocation,
+              CombatCoverEdge_GetHeadingDelta(arCoverLocation.CoverEdge,
+                            arCoverLocation.isEdge() ? arCoverLocation.AttackLocation : arCoverLocation.CoverLocation,
                             threatLocation) >
           0))
       return;
-    if (!arActor->pCombatController->pActiveAimController->CheckAim(newStance, sample.AttackLocation))
+    if (!arActor->pCombatController->pActiveAimController->CheckAim(newStance, arCoverLocation.AttackLocation))
       return;
   } else {
-    if ((sample.edges & 3) != 3)
+    if ((arCoverLocation.edges & 3) != 3)
       return;
     float factorRadius = CombatCoverActorUtilities_CalculateActorCoverRadius(arActor);
     float limit = fCombatCoverLocationUpdateActorRadiusMult_uValue_str;
     limit *= factorRadius;
-    if (sample.high - sample.low >= limit)
+    if (arCoverLocation.high - arCoverLocation.low >= limit)
       return;
-    NiPoint3 point = sample.CoverEdge.at((sample.low + sample.high) * .5f);
+    NiPoint3 point = arCoverLocation.CoverEdge.at((arCoverLocation.low + arCoverLocation.high) * .5f);
     float sign = newStance.bMirrored ? 1.f : -1.f;
-    if (!(sign * CombatCoverEdge_GetHeadingDelta(sample.CoverEdge, point, threatLocation) > 0))
+    if (!(sign * CombatCoverEdge_GetHeadingDelta(arCoverLocation.CoverEdge, point, threatLocation) > 0))
       return;
     NiPoint3 coverLocation;
     float fcoverOffset = 0, fattackOffset = 0;
-    CombatCoverUtilities_CalculateCoverLocations(arActor, &sample, newStance, threatLocation, fcoverOffset, fattackOffset, coverLocation, point);
+    CombatCoverUtilities_CalculateCoverLocations(arActor, &arCoverLocation, newStance, threatLocation, fcoverOffset, fattackOffset, coverLocation, point);
     if (!arActor->pCombatController->pActiveAimController->CheckAim(newStance, point))
       return;
-    sample.CoverLocation = coverLocation;
-    sample.fCoverOffset = fcoverOffset;
-    sample.AttackLocation = point;
-    sample.fAttackOffset = fattackOffset;
+    arCoverLocation.CoverLocation = coverLocation;
+    arCoverLocation.fCoverOffset = fcoverOffset;
+    arCoverLocation.AttackLocation = point;
+    arCoverLocation.fAttackOffset = fattackOffset;
   }
   if (newStance.bMirrored)
-    sample.Flags |= 8;
+    arCoverLocation.Flags |= 8;
   else
-    sample.Flags &= ~8u;
+    arCoverLocation.Flags &= ~8u;
 }
 }   // namespace ns_CombatCoverUtilities_UpdateCoverLocation
 
@@ -3873,16 +3873,16 @@ struct Actor {
 
 bool CombatAnimation_Execute_Actor(Actor* self, uint32_t id, uint32_t value) throw();
 
-bool CombatCoverActorUtilities_StartAttackFromCover(Actor* self)
+bool CombatCoverActorUtilities_StartAttackFromCover(Actor* apActor)
 {
-    uint32_t flags = self->flags134;
+    uint32_t flags = apActor->flags134;
     if (((flags >> 11) & 7) - 2 <= 3) {
         if ((((flags >> 14) & 0xf) - 6 & 0xfffffffd) != 0) {
             float zero = 0.0f;
-            if (!CombatAnimation_Execute_Actor(self, CombatAnimation::ENTER_IRONSIGHTS, *(uint32_t*)&zero))
+            if (!CombatAnimation_Execute_Actor(apActor, CombatAnimation::ENTER_IRONSIGHTS, *(uint32_t*)&zero))
                 return false;
         }
-        self->uiFlags &= 0xffefffff;
+        apActor->uiFlags &= 0xffefffff;
     }
     return true;
 }
@@ -3903,17 +3903,17 @@ struct Actor
 void Actor_StopAttack(Actor* self, uint32_t v) throw();
 void CombatAnimation_Execute_Actor(Actor* self, uint32_t id, uint32_t v) throw();
 
-void CombatCoverActorUtilities_StopAttackFromCover(Actor* self)
+void CombatCoverActorUtilities_StopAttackFromCover(Actor* apActor)
 {
-    if (((self->flags134 >> 11) & 7) - 2 <= 3)
+    if (((apActor->flags134 >> 11) & 7) - 2 <= 3)
     {
-        self->uiFlags |= 0x100000;
-        if ((((self->flags134 >> 14) & 0xf) - 6 & 0xfffffffd) == 0)
+        apActor->uiFlags |= 0x100000;
+        if ((((apActor->flags134 >> 14) & 0xf) - 6 & 0xfffffffd) == 0)
         {
-            Actor_StopAttack(self, BGSEquipIndex_INVALID);
+            Actor_StopAttack(apActor, BGSEquipIndex_INVALID);
             union { float f; uint32_t u; } zero;
             zero.f = 0.0f;
-            CombatAnimation_Execute_Actor(self, CombatAnimation::EXIT_IRONSIGHTS, zero.u);
+            CombatAnimation_Execute_Actor(apActor, CombatAnimation::EXIT_IRONSIGHTS, zero.u);
         }
     }
 }
@@ -6896,7 +6896,7 @@ struct ItemList {
 };
 
 // Visits every item in turn; stops at the first visit that does not return 1 and returns its result.
-int BSTArray_ForEach_BSPathingDoor(ItemList* list, void* visitor)
+int BSTArray_ForEach_BSPathingDoor(ItemList* list, void* functor)
 {
     void** it = 0;
     if (list->base.size)
@@ -6906,7 +6906,7 @@ int BSTArray_ForEach_BSPathingDoor(ItemList* list, void* visitor)
         end = (void**)list->allocator.data + list->base.size;
     int result = 1;
     for (; it != end; ++it) {
-        result = CombatCoverUtilities_lambda_48f9435a_operator_call(visitor, it);
+        result = CombatCoverUtilities_lambda_48f9435a_operator_call(functor, it);
         if (result != 1)
             break;
     }
@@ -8902,9 +8902,9 @@ struct DataReference
 
 void CombatBlackboard_Set_NiPointer_CombatCoverLocation(CombatBlackboard* context, Request* request, const DataReference& reference);
 
-void CombatBlackboard_Set_NiPointer_CombatCoverLocation_CombatCoverLocation(CombatBlackboard* context, Request* arKey, const DataReference& reference)
+void CombatBlackboard_Set_NiPointer_CombatCoverLocation_CombatCoverLocation(CombatBlackboard* context, Request* arKey, const DataReference& arData)
 {
-    NiRefObject* data = reference.data;
+    NiRefObject* data = arData.data;
     {
         DataReference retained = { data };
         if (data)
@@ -9658,7 +9658,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatPathingGoalPolicyFindCover(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatPathingGoalPolicyFindCover(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_3;

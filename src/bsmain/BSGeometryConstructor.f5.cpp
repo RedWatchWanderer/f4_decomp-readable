@@ -40,7 +40,7 @@ public:
 class BSGeometryConstructor {
 public:
     void AddShape(BSShapeConstructor& arShape, const NiPoint3& arCenter, const NiColorA& arColor, const NiMatrix3& arOrientation);
-    void AddCone(float afRadius2, float afRadius1, const NiPoint3& arPoint1, const NiPoint3& arPoint2, const NiColorA& arColor);
+    void AddCone(float afRadius1, float afRadius2, const NiPoint3& arPoint1, const NiPoint3& arPoint2, const NiColorA& arColor);
 };
 
 // src: PC_PDB_2019 0x141ce21a0

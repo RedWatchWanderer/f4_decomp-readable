@@ -439,13 +439,13 @@ struct RecordArrayOwner
 	void* SearchData_spAimController;
 	Record58* CoverEdgeArray_pBuffer;  // 88
 
-	Record58* CombatCoverSearch_QCoverEdge(unsigned int a_index);
+	Record58* CombatCoverSearch_QCoverEdge(unsigned int auiIndex);
 };
 
 // Returns the address of record a_index.
-Record58* RecordArrayOwner::CombatCoverSearch_QCoverEdge(unsigned int a_index)
+Record58* RecordArrayOwner::CombatCoverSearch_QCoverEdge(unsigned int auiIndex)
 {
-	return &CoverEdgeArray_pBuffer[a_index];
+	return &CoverEdgeArray_pBuffer[auiIndex];
 }
 
 // @f4 0x1410206d0  game/ai/combat/CombatCoverUtilities.h:174
@@ -937,13 +937,13 @@ unsigned int CombatCoverSearchData::QLowNarrowCoverHeight() {
 namespace ns_FixedStrings_QMantleDistance {
 extern char FixedStrings_strMantleDistance;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QMantleDistance() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QMantleDistance() const
+const void* FixedStrings::FixedStrings_QMantleDistance() const
 {
     return &FixedStrings_strMantleDistance;
 }
@@ -953,13 +953,13 @@ const void* BGSProcedureRangeExecState::FixedStrings_QMantleDistance() const
 namespace ns_FixedStrings_QMantleHeight {
 extern char FixedStrings_strMantleHeight;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QMantleHeight() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QMantleHeight() const
+const void* FixedStrings::FixedStrings_QMantleHeight() const
 {
     return &FixedStrings_strMantleHeight;
 }
@@ -1105,13 +1105,13 @@ unsigned CombatCoverLocation::QPartialCover() { return (Flags >> 10) & 1; }
 namespace ns_FixedStrings_QPartialCover {
 extern char FixedStrings_strPartialCover;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QPartialCover() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QPartialCover() const
+const void* FixedStrings::FixedStrings_QPartialCover() const
 {
     return &FixedStrings_strPartialCover;
 }
@@ -1382,10 +1382,10 @@ struct BSNavmeshInfoMap
 
 extern BSNavmeshInfoMap* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
-uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_CombatCoverUtilities(BSPathingStreamRead* object, void** arpVal)
+uint8_t BSPathingStream_Trait_BSNavmeshInfo_Read_CombatCoverUtilities(BSPathingStreamRead* arStream, void** arpVal)
 {
     uint32_t infoID = 0;
-    uint8_t bret = object->DoReadNumericID(&infoID);
+    uint8_t bret = arStream->DoReadNumericID(&infoID);
     if (infoID != 0)
     {
         *arpVal = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavmeshInfo(infoID);

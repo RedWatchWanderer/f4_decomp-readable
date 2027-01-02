@@ -1535,20 +1535,20 @@ void* Scaleform_GFx_AS3_Value_HashFunctor_operator_call(Result* result, Variant*
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(void*);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(void*);
 
-void* Scaleform_HashNode_CalcHash_AS3_Obj_Utils_All(Variant* source)
+void* Scaleform_HashNode_CalcHash_AS3_Obj_Utils_All(Variant* data)
 {
     Variant local;
-    local.unk08 = source->unk08;
-    int bits = source->bits;
+    local.unk08 = data->unk08;
+    int bits = data->bits;
     local.bits = bits;
-    local.unk10 = source->unk10;
-    local.unk18 = source->unk18;
+    local.unk10 = data->unk10;
+    local.unk18 = data->unk18;
 
     if ((bits & 0x1f) > 9) {
         if ((uint8_t)((uint32_t)bits >> 9) & 1)
-            Scaleform_GFx_AS3_Value_AddRefWeakRef((Value*)source);
+            Scaleform_GFx_AS3_Value_AddRefWeakRef((Value*)data);
         else
-            Scaleform_GFx_AS3_Value_AddRefInternal((Value*)source);
+            Scaleform_GFx_AS3_Value_AddRefInternal((Value*)data);
     }
 
     Result result = {};
@@ -3198,11 +3198,11 @@ template class HashsetCachedNodeEntry<AS3HashNode, AS3HashNode::NodeHashF>;
 // @f4 0x14229f060  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_IntervalTimer_ctor(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_AS3_IntervalTimer_ctor(ObjectSlot* slot, void* pobj)
 {
-    if (replacement)
-        Scaleform_RefCountImpl_AddRef(replacement);
-    slot->object = replacement;
+    if (pobj)
+        Scaleform_RefCountImpl_AddRef(pobj);
+    slot->object = pobj;
     return slot;
 }
 
@@ -5460,11 +5460,11 @@ extern "C" void Scaleform_GFx_AS3_Value_Convert2Int32(void*, void*, void*);
 extern "C" void Scaleform_GFx_AS3_Value_Convert2Number(void*, void*, void*);
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_utils_Timer_AS3Constructor(Timer* __restrict apArg1, unsigned int apArg2, Value* argv)
+void Scaleform_GFx_AS3_Instances_fl_utils_Timer_AS3Constructor(Timer* __restrict apArg1, unsigned int argc, Value* argv)
 {
     Scaleform_GFx_AS3_VM_Error tmp;
     int tmp2;
-    if (apArg2 < 0x1)
+    if (argc < 0x1)
     {
         void* value = apArg1->pTraits->pVM;
         void* error = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, Scaleform::GFx::AS3::VM_ErrorID::eWrongArgumentCountError, value);
@@ -5477,7 +5477,7 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Timer_AS3Constructor(Timer* __restrict
         return;
     }
     Scaleform_GFx_AS3_Value_Convert2Number(argv, &tmp2, &apArg1->Delay);
-    if (apArg2 >= 2)
+    if (argc >= 2)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(&argv->m20, &tmp2, &apArg1->m58);
     }
@@ -7534,7 +7534,7 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* arg);
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(void* object, void* arg);
 void Scaleform_GFx_AS3_Value_Pick_Object(void* target, void* object);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_utils_Timer_MakeObject(void* target, void* arg, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_utils_Timer_MakeObject(void* target, void* result, void* t)
 {
     void* object = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (object != 0)
@@ -7549,7 +7549,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_utils_Timer_MakeObject(void* target, vo
     {
         object = 0;
     }
-    Scaleform_GFx_AS3_Value_Pick_Object(arg, object);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, object);
 }
 
 // @f4 0x1422a4280  Scaleform/gfx/as3/abc/as3_abc_type.h:223
@@ -10207,9 +10207,9 @@ void ByteArray::lengthGet(unsigned* result) const
 // @f4 0x1422a5620  Scaleform/gfx/as3/obj/utils/as3_obj_utils_bytearray.cpp:241
 void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Resize(void*, int, int);
 
-void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_lengthSet_Value(void* apArg1, void* apArg2, int apArg3)
+void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_lengthSet_Value(void* apArg1, void* result, int value)
 {
-    Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Resize(apArg1, apArg3, apArg3);
+    Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Resize(apArg1, value, value);
 }
 
 // @f4 0x1422a5630  Scaleform/gfx/as3/obj/utils/as3_obj_utils_bytearray.cpp:249
@@ -11049,10 +11049,10 @@ void ByteArray::readUTF(Scaleform::GFx::ASString& result)
 // @f4 0x1422a5fa0  Scaleform/gfx/as3/obj/utils/as3_obj_utils_bytearray.cpp:495
 void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_ReadUTFBytes(void*, void*, void*, int);
 
-void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readUTFBytes(void* apArg1, void* apArg2, int apArg3)
+void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_readUTFBytes(void* apArg1, void* result, int length)
 {
     __int64 tmp;
-    Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_ReadUTFBytes(apArg1, &tmp, apArg2, apArg3);
+    Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_ReadUTFBytes(apArg1, &tmp, result, length);
 }
 
 // @f4 0x1422a5fc0  Scaleform/gfx/as3/obj/utils/as3_obj_utils_bytearray.cpp:465
@@ -12289,7 +12289,7 @@ public:
         Error(ErrorID id, VM& vm) throw();
         ~Error() throw() { Message->Release(); }
     };
-    void ThrowUninitializedError(const Error& e) throw();
+    void ThrowTypeError(const Error& e) throw();
 };
 
 namespace Instances {
@@ -12341,7 +12341,7 @@ void Instances::fl_utils::ByteArray::writeMultiByte(const Value& result, const A
         }
     }
     VM* vm = *(VM**)(*(char**)((char*)this + 0x28) + 0x80);
-    vm->ThrowUninitializedError(VM::Error(VM::eNotInitializedError, *vm));
+    vm->ThrowTypeError(VM::Error(VM::eNotInitializedError, *vm));
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeMultiByte
 
@@ -12553,7 +12553,7 @@ public:
         ASStringNode* Message;   // 0x08
     };
 
-    void ThrowSecurityError(const Error& err) throw();
+    void ThrowRangeError(const Error& err) throw();
 };
 
 class Value;
@@ -12590,7 +12590,7 @@ void ByteArray::writeUTF(const Value& result, const ASString& value)
     if (value.pNode->Size > 0xffff)
     {
         VM& vm = *pTraits->pVM;
-        vm.ThrowSecurityError(VM::Error(VM::eNotImplementedError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eNotImplementedError, vm));
         return;
     }
     unsigned short length = (unsigned short)value.pNode->Size;

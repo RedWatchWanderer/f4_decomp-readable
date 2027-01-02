@@ -668,14 +668,14 @@ struct NiPick
 {
     struct Results
     {
-        void ClearArray(bool release);
+        void ClearArray(bool bDeallocateRecords);
     };
 };
 
-void NiPick::Results::ClearArray(bool release)
+void NiPick::Results::ClearArray(bool bDeallocateRecords)
 {
     *(uint32_t*)(this + 0x18) = 0;
-    if (!release)
+    if (!bDeallocateRecords)
         return;
 
     for (int i = 0; i < (int)*(uint16_t*)(this + 0x12); ++i)

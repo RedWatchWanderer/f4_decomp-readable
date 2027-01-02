@@ -48,11 +48,11 @@ uint32_t PathingRequestOptimalLocation_GetClassType();
 bool PathBuilderOptimalLocation_BuildOptimalLocationPath(CountedRef* target, SharedBlockRef* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestOptimalLocation(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestOptimalLocation(Handler* handler, const CountedRef& aspRequest, SharedBlockRef aspRetSolution)
 {
     bool bret;
-    if (request.object != 0 && request.object->GetType() == PathingRequestOptimalLocation_GetClassType()) {
-        BSPathingRequest* object = request.object;
+    if (aspRequest.object != 0 && aspRequest.object->GetType() == PathingRequestOptimalLocation_GetClassType()) {
+        BSPathingRequest* object = aspRequest.object;
         CountedRef copy = { object };
         if (object != 0)
             _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));

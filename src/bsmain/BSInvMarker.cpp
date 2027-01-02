@@ -481,13 +481,13 @@ void BSInvMarker::SetMark(const InvMarkerData& arMark)
 namespace ns_BSInvMarker_Tag {
 extern char BSInvMarker_TagS;
 
-class BGSProcedureRangeExecState
+class BSInvMarker
 {
 public:
     const void* BSInvMarker_Tag() const;
 };
 
-const void* BGSProcedureRangeExecState::BSInvMarker_Tag() const
+const void* BSInvMarker::BSInvMarker_Tag() const
 {
     return &BSInvMarker_TagS;
 }

@@ -44,7 +44,7 @@ class ActorValue
 {
 public:
     unsigned char pad_000[0xd8];
-    ActorValueInfo* pCarryWeight;   // 0xd8
+    ActorValueInfo* pHEALTH;   // 0xd8
 };
 
 
@@ -170,8 +170,8 @@ void BuildMod(bool aGiveLooseModsToPlayer)
         Actor* probotAct = sprobot->cFormType == ACHR_ID ? static_cast<Actor*>(sprobot.m_pObject) : 0;
         if (probotAct)
         {
-            const ActorValueInfo& rCarryWeight = *BSTSingletonImplicit<ActorValue>::QInstance().pCarryWeight;
-            BuildABot_OriginalHealth = probotAct->GetActorValue(rCarryWeight);
+            const ActorValueInfo& rHealth = *BSTSingletonImplicit<ActorValue>::QInstance().pHEALTH;
+            BuildABot_OriginalHealth = probotAct->GetActorValue(rHealth);
             BuildABot_OriginalCarryWeight = Actor_GetMaxCarryWeight(probotAct);
         }
         BGSObjectInstanceExtra* pobjectInstanceExtra = reinterpret_cast<BGSObjectInstanceExtra*>(sprobot->spExtraList.pPtr->GetByType(0x35));

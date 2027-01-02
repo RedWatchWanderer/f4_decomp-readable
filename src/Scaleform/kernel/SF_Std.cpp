@@ -9,16 +9,16 @@ extern "C" {
     typedef bool (*Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641_Cmp)(void* elem, uint16_t value);
 }
 
-extern "C" int64_t Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641(void* base, int64_t lo, int64_t hi, uint16_t* key, Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641_Cmp cmp)
+extern "C" int64_t Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641(void* arr, int64_t start, int64_t end, uint16_t* val, Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641_Cmp less)
 {
-    int64_t count = hi - lo;
-    int64_t pos = lo;
+    int64_t count = end - start;
+    int64_t pos = start;
     if (count > 0) {
         do {
-            uint16_t value = *key;
+            uint16_t value = *val;
             int64_t half = count >> 1;
             int64_t mid = half + pos;
-            if (cmp((uint8_t*)base + mid * 4, value)) {
+            if (less((uint8_t*)arr + mid * 4, value)) {
                 pos = mid + 1;
                 count += -1 - half;
             } else {
@@ -34,16 +34,16 @@ extern "C" {
     typedef bool (*Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641_Cmp)(void* elem, uint16_t value);
 }
 
-extern "C" int64_t Scaleform_Alg_LowerBoundSliced_GUnicodePairType_677(void* base, int64_t lo, int64_t hi, uint16_t* key, Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641_Cmp cmp)
+extern "C" int64_t Scaleform_Alg_LowerBoundSliced_GUnicodePairType_677(void* arr, int64_t start, int64_t end, uint16_t* val, Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641_Cmp less)
 {
-    int64_t count = hi - lo;
-    int64_t pos = lo;
+    int64_t count = end - start;
+    int64_t pos = start;
     if (count > 0) {
         do {
-            uint16_t value = *key;
+            uint16_t value = *val;
             int64_t half = count >> 1;
             int64_t mid = half + pos;
-            if (cmp((uint8_t*)base + mid * 4, value)) {
+            if (less((uint8_t*)arr + mid * 4, value)) {
                 pos = mid + 1;
                 count += -1 - half;
             } else {
@@ -57,10 +57,10 @@ extern "C" int64_t Scaleform_Alg_LowerBoundSliced_GUnicodePairType_677(void* bas
 // @f4 0x14210fd80  Scaleform/kernel/SF_Std.h:145
 void strcpy_s_2(void* object);
 
-void* Scaleform_SFstrcpy(void* object)
+void* Scaleform_SFstrcpy(void* dest)
 {
-    strcpy_s_2(object);
-    return object;
+    strcpy_s_2(dest);
+    return dest;
 }
 
 // @f4 0x14210fda0  Scaleform/kernel/SF_Std.cpp:29
@@ -210,10 +210,10 @@ int SFtowupper(wchar_t charCode)
 // @f4 0x14210ffb0  Scaleform/kernel/SF_Std.cpp:128
 void wcscat_s_2(void* object);
 
-void* Scaleform_SFwcscat(void* object)
+void* Scaleform_SFwcscat(void* dest)
 {
-    wcscat_s_2(object);
-    return object;
+    wcscat_s_2(dest);
+    return dest;
 }
 
 // @f4 0x14210ffd0  Scaleform/kernel/SF_Std.cpp:158
@@ -239,28 +239,28 @@ int SFwcscmp(const wchar_t* a, const wchar_t* b)
 // @f4 0x14210fff0  Scaleform/kernel/SF_Std.cpp:89
 void wcscpy_s_2(void* object);
 
-void* Scaleform_SFwcscpy(void* object)
+void* Scaleform_SFwcscpy(void* dest)
 {
-    wcscpy_s_2(object);
-    return object;
+    wcscpy_s_2(dest);
+    return dest;
 }
 
 // @f4 0x142110020  Scaleform/kernel/SF_Std.cpp:146
 // Reasoned: the length of a 16-bit string.
-uint64_t Scaleform_SFwcslen(const uint16_t* text)
+uint64_t Scaleform_SFwcslen(const uint16_t* str)
 {
     uint64_t length = (uint64_t)-1;
     do
         ++length;
-    while (text[length] != 0);
+    while (str[length] != 0);
     return length;
 }
 
 // @f4 0x142110030  Scaleform/kernel/SF_Std.cpp:106
 void wcsncpy_s_2(void* object);
 
-void* Scaleform_SFwcsncpy(void* object)
+void* Scaleform_SFwcsncpy(void* dest)
 {
-    wcsncpy_s_2(object);
-    return object;
+    wcsncpy_s_2(dest);
+    return dest;
 }

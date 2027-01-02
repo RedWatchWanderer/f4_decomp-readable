@@ -1424,7 +1424,7 @@ public:
     BSPackedTaskQueue* pActiveQueue;    // +0x10
 
     static void TaskUnpackFunc(const BSPackedTask& task);
-    void QueueActorKnockExplosion(Actor* __restrict apActor, float afLocationZ, float afMagnitude, float afLocationX, float afLocationY);
+    void QueueActorKnockExplosion(Actor* __restrict apActor, float afLocationX, float afLocationY, float afLocationZ, float afMagnitude);
 };
 
 // src: PC_PDB_2019 0x140d598b0
@@ -1494,10 +1494,10 @@ struct TaskQueueInterface
     char pad00[0x10];
     BSPackedTaskQueue* pActiveQueue;
 
-    void TaskQueueInterface_QueueActorStartCombat(void* a, void* b, bool flag);
+    void TaskQueueInterface_QueueActorStartCombat(void* arActor, void* arTarget, bool abPreferredTarget);
 };
 
-void TaskQueueInterface::TaskQueueInterface_QueueActorStartCombat(void* arActor, void* arTarget, bool flag)
+void TaskQueueInterface::TaskQueueInterface_QueueActorStartCombat(void* arActor, void* arTarget, bool abPreferredTarget)
 {
     Request task;
     memset(&task, 0, sizeof(task));
@@ -1506,7 +1506,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueActorStartCombat(void* arActor,
     uint32_t tmpB;
     task.first = *TESObjectREFR_GetHandle(arActor, &tmpA);
     task.second = *TESObjectREFR_GetHandle(arTarget, &tmpB);
-    task.flag = flag;
+    task.flag = abPreferredTarget;
     if (TaskQueueInterface_bActive)
     {
         uint32_t owner = TaskQueueInterface_ThreadID;
@@ -2498,7 +2498,7 @@ struct BSPackedTaskQueue {
 struct TaskQueueInterface {
     char unk00[0x10];
     BSPackedTaskQueue* pActiveQueue;
-    void QueueAttachWeapon(Actor* source, const EventTarget& target, uint32_t value);
+    void QueueAttachWeapon(Actor* apActor, const EventTarget& arWeapon, uint32_t aEquipIndex);
 };
 
 extern bool TaskQueueInterface_bActive;
@@ -2752,22 +2752,22 @@ struct TaskQueueInterface
 	BSPackedTaskQueue* pSecondaryQueue;
 	BSPackedTaskQueue* pActiveQueue;
 
-	void TaskQueueInterface_QueueAttachTorch(EventSource* a_source, TESObjectLIGH* a_target, BGSEquipIndex a_value);
+	void TaskQueueInterface_QueueAttachTorch(EventSource* apActor, TESObjectLIGH* apTorch, BGSEquipIndex aEquipIndex);
 };
 
 // Builds an event of kind 0x30 for a source and a target; when events are handled at once and this is not the
 // thread that owns the queue, the handler is offered it under the global lock; otherwise, or when the handler
 // declines it, it is queued.
-void TaskQueueInterface::TaskQueueInterface_QueueAttachTorch(EventSource* a_source, TESObjectLIGH* apTorch, BGSEquipIndex aEquipIndex)
+void TaskQueueInterface::TaskQueueInterface_QueueAttachTorch(EventSource* apActor, TESObjectLIGH* apTorch, BGSEquipIndex aEquipIndex)
 {
-	if (!a_source || !apTorch)
+	if (!apActor || !apTorch)
 		return;
 
 	QueuedEvent task;
 	memset(&task, 0, sizeof(task));
 	task.m_kind = 0x30;
 	uint32_t handle;
-	task.m_handle = *TESObjectREFR_GetHandle(a_source, &handle);
+	task.m_handle = *TESObjectREFR_GetHandle(apActor, &handle);
 	task.m_target = apTorch;
 	task.m_value = aEquipIndex;
 
@@ -2853,22 +2853,22 @@ struct TaskQueueInterface
 	BSPackedTaskQueue* pSecondaryQueue;
 	BSPackedTaskQueue* pActiveQueue;
 
-	void TaskQueueInterface_QueueAttachAmmo(EventSource* a_source, TESAmmo* a_target, BGSEquipIndex a_value);
+	void TaskQueueInterface_QueueAttachAmmo(EventSource* apActor, TESAmmo* apAmmo, BGSEquipIndex aEquipIndex);
 };
 
 // Builds an event of kind 0x2f for a source and a target; when events are handled at once and this is not the
 // thread that owns the queue, the handler is offered it under the global lock; otherwise, or when the handler
 // declines it, it is queued.
-void TaskQueueInterface::TaskQueueInterface_QueueAttachAmmo(EventSource* a_source, TESAmmo* apAmmo, BGSEquipIndex aEquipIndex)
+void TaskQueueInterface::TaskQueueInterface_QueueAttachAmmo(EventSource* apActor, TESAmmo* apAmmo, BGSEquipIndex aEquipIndex)
 {
-	if (!a_source || !apAmmo)
+	if (!apActor || !apAmmo)
 		return;
 
 	QueuedEvent task;
 	memset(&task, 0, sizeof(task));
 	task.m_kind = 0x2f;
 	uint32_t handle;
-	task.m_handle = *TESObjectREFR_GetHandle(a_source, &handle);
+	task.m_handle = *TESObjectREFR_GetHandle(apActor, &handle);
 	task.m_target = apAmmo;
 	task.m_value = aEquipIndex;
 
@@ -3179,7 +3179,7 @@ struct TaskQueueInterface
     char pad00[0x10];
     BSPackedTaskQueue* pActiveQueue;
 
-    void TaskQueueInterface_QueueActorSetRotation(Actor* target, const NiPoint3& position);
+    void TaskQueueInterface_QueueActorSetRotation(Actor* arActor, const NiPoint3& arRotation);
 };
 
 void TaskQueueInterface::TaskQueueInterface_QueueActorSetRotation(Actor* arActor, const NiPoint3& arRotation)
@@ -5841,13 +5841,13 @@ extern int BSUntypedPointerHandle_21_5_hNull;
 void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(BSPointerHandle_Actor*, void*);
 void* Actor_Kill(void*, int, float, unsigned char, unsigned char);
 
-bool KillHighProcessActor(BSPointerHandle_Actor* apArg1)
+bool KillHighProcessActor(BSPointerHandle_Actor* arHandle)
 {
     void* tmp;
-    if (apArg1->iBits != BSUntypedPointerHandle_21_5_hNull)
+    if (arHandle->iBits != BSUntypedPointerHandle_21_5_hNull)
     {
         tmp = 0;
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(apArg1, &tmp);
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(arHandle, &tmp);
         void* value7 = tmp;
         if (tmp != 0)
         {
@@ -6469,9 +6469,9 @@ bool TaskQueueInterface_lambda_efa42fa0_helper_func_cdecl(void* aHandle)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool TaskQueueInterface_lambda_139e19a0_operator_call(void*, void** handle)
+bool TaskQueueInterface_lambda_139e19a0_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 
@@ -7043,22 +7043,22 @@ struct ScatterTable {
 
     // Inserts a ref-counted smart pointer key into the scatter set, resolving bucket collisions.
     // src: PC_PDB_2019 0x140d64730
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const SmartPtr& key, void* const& val, void* functor);
+    bool SetAt(ScatterEntry* apTable, uint32_t auiHashValue, const SmartPtr& aKey, void* const& aValue, void* arPreviousValueHandler);
 };
 
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const SmartPtr& key, void* const& val, void* functor) {
-    (void)val;
-    (void)functor;
+bool ScatterTable::SetAt(ScatterEntry* apTable, uint32_t auiHashValue, const SmartPtr& aKey, void* const& aValue, void* arPreviousValueHandler) {
+    (void)aValue;
+    (void)arPreviousValueHandler;
     bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[(capacity - 1) & hash];
+    if (apTable) {
+        ScatterEntry* phead = &apTable[(capacity - 1) & auiHashValue];
         if (!phead->pNext) {
-            new (phead) ScatterEntry(key, pTerminator);
+            new (phead) ScatterEntry(aKey, pTerminator);
             --uiFree;
             inserted = true;
         } else {
             ScatterEntry* cur = phead;
-            RefObj* k = key.m_pObject;
+            RefObj* k = aKey.m_pObject;
             bool found = false;
             do {
                 if (cur->key.m_pObject == k) {
@@ -7070,12 +7070,12 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const SmartPtr& k
             if (found) {
                 inserted = true;
             } else {
-                ScatterEntry* spare = reinterpret_cast<ScatterEntry*>(BSTScatterTableKernel_GetNewEntry_NiNodeSetHashPolicy(this, entries));
+                ScatterEntry* spare = reinterpret_cast<ScatterEntry*>(BSTScatterTableKernel_GetNewEntry_NiNodeSetHashPolicy(this, apTable));
                 if (spare) {
                     uint32_t homeHash = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(phead->key.m_pObject) >> 4);
-                    ScatterEntry* home = &entries[(capacity - 1) & homeHash];
+                    ScatterEntry* home = &apTable[(capacity - 1) & homeHash];
                     if (phead == home) {
-                        new (spare) ScatterEntry(key, phead->pNext);
+                        new (spare) ScatterEntry(aKey, phead->pNext);
                         phead->pNext = spare;
                     } else {
                         ScatterEntry* prev = home;
@@ -7084,7 +7084,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const SmartPtr& k
                         }
                         memcpy_s(spare, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
                         prev->pNext = spare;
-                        new (phead) ScatterEntry(key, pTerminator);
+                        new (phead) ScatterEntry(aKey, pTerminator);
                     }
                     inserted = true;
                 }
@@ -8530,12 +8530,12 @@ void init_bhkConvert_vHk2BSScaleSC_TaskQueueInterface()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TaskQueueInterface
 
 // @f4 0x142bdc6f0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

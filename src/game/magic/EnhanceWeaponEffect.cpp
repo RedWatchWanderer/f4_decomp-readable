@@ -1165,9 +1165,9 @@ namespace ns_AIProcess_ForEachEquippedWeapon_lambda_1214fe9e {
 int AIProcess_ForEachEquippedItem_lambda_46c95da9(void* process, uint8_t listId, const void** callbackSlot);
 
 // Visit the equipped weapons of one list, passing the caller's callback through.
-int AIProcess_ForEachEquippedWeapon_lambda_1214fe9e(void* process, const void* callback)
+int AIProcess_ForEachEquippedWeapon_lambda_1214fe9e(void* process, const void* arFunctor)
 {
-    const void* slot = callback;
+    const void* slot = arFunctor;
     return AIProcess_ForEachEquippedItem_lambda_46c95da9(process, 0x2b, &slot);
 }
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_1214fe9e
@@ -1827,7 +1827,7 @@ Actor* MagicTarget_GetTargetAsActor(void*);
 void Actor_SetCurrentWeaponEnchantment(int64_t, uint64_t, uint32_t);
 void Actor_SetSelectedSpell(int64_t, uint32_t, uint64_t);
 
-int EnhanceWeaponEffect_ProcessEvent(Object* apThis, const ActorInventoryEvent& apEvent, void* apSource)
+int EnhanceWeaponEffect_ProcessEvent(Object* apThis, const ActorInventoryEvent& arEvt, void* apSource)
 {
     bool bleft;
     uint64_t equipSlot;
@@ -1852,9 +1852,9 @@ int EnhanceWeaponEffect_ProcessEvent(Object* apThis, const ActorInventoryEvent& 
         bleft = false;
     }
 
-    if (apEvent.eEvent)
+    if (arEvt.eEvent)
     {
-        if (apEvent.eEvent != INVENTORY_EVENT_SHEATH)
+        if (arEvt.eEvent != INVENTORY_EVENT_SHEATH)
         {
             return Continue;
         }
@@ -2291,12 +2291,12 @@ void init_bhkConvert_vHk2BSScaleSC_EnhanceWeaponEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_EnhanceWeaponEffect
 
 // @f4 0x142bd9510
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

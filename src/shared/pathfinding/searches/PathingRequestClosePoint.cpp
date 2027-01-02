@@ -118,22 +118,22 @@ struct Cls {
     uint8_t bSucceeded;
 };
 
-extern "C" Cls* PathingRequestClosePoint_ctor_2(Cls* self, Cls* other)
+extern "C" Cls* PathingRequestClosePoint_ctor_2(Cls* self, Cls* aRequest)
 {
-    PathingRequest_ctor_2(self, other);
+    PathingRequest_ctor_2(self, aRequest);
     *reinterpret_cast<void**>(self) = &PathingRequestClosePoint_vftable;
-    self->spValidGoalFunc = other->spValidGoalFunc;
-    void* rax = other->spValidGoalFunc;
+    self->spValidGoalFunc = aRequest->spValidGoalFunc;
+    void* rax = aRequest->spValidGoalFunc;
     if (rax != nullptr) {
         _InterlockedIncrement(&reinterpret_cast<RefCounted*>(rax)->refCount);
     }
-    BSPathingLocation_ctor_2(&self->MinDistLoc, &other->MinDistLoc);
-    self->fMinDistance = other->fMinDistance;
-    self->fMaxDistance = other->fMaxDistance;
-    self->bPreferredTrisOnly = other->bPreferredTrisOnly;
-    self->NonPreferredTrisOnly = other->NonPreferredTrisOnly;
-    self->bStochastic = other->bStochastic;
-    self->bSucceeded = other->bSucceeded;
+    BSPathingLocation_ctor_2(&self->MinDistLoc, &aRequest->MinDistLoc);
+    self->fMinDistance = aRequest->fMinDistance;
+    self->fMaxDistance = aRequest->fMaxDistance;
+    self->bPreferredTrisOnly = aRequest->bPreferredTrisOnly;
+    self->NonPreferredTrisOnly = aRequest->NonPreferredTrisOnly;
+    self->bStochastic = aRequest->bStochastic;
+    self->bSucceeded = aRequest->bSucceeded;
     return self;
 }
 
@@ -179,7 +179,7 @@ struct GraphBase {
 };
 
 struct GraphData : GraphBase {
-    void PathingRequestClosePoint_CopyTo(GraphData* target);
+    void PathingRequestClosePoint_CopyTo(GraphData* apDest);
 
     __forceinline void SetFirst(bool value) {
         bPreferredTrisOnly = value;
@@ -205,16 +205,16 @@ struct GraphData : GraphBase {
 };
 
 // Copies this graph's data into another.
-void GraphData::PathingRequestClosePoint_CopyTo(GraphData* target) {
-    BSPathingRequest_CopyTo(target);
-    target->graph = graph;
-    target->MinDistLoc.BSPathingLocation_operator_assign(MinDistLoc);
-    target->fMinDistance = fMinDistance;
-    target->fMaxDistance = fMaxDistance;
-    target->SetFirst(bPreferredTrisOnly);
-    target->SetSecond(NonPreferredTrisOnly);
-    target->bStochastic = bStochastic;
-    target->bSucceeded = bSucceeded;
+void GraphData::PathingRequestClosePoint_CopyTo(GraphData* apDest) {
+    BSPathingRequest_CopyTo(apDest);
+    apDest->graph = graph;
+    apDest->MinDistLoc.BSPathingLocation_operator_assign(MinDistLoc);
+    apDest->fMinDistance = fMinDistance;
+    apDest->fMaxDistance = fMaxDistance;
+    apDest->SetFirst(bPreferredTrisOnly);
+    apDest->SetSecond(NonPreferredTrisOnly);
+    apDest->bStochastic = bStochastic;
+    apDest->bSucceeded = bSucceeded;
 }
 
 // @f4 0x14078e7e0  shared/pathfinding/searches/PathingRequestClosePoint.cpp:138
@@ -438,7 +438,7 @@ public:
 void PathingRequest_Read();
 void BSPathingLocation_Read(void*, BSPathingStreamRead*);
 
-void PathingRequestClosePoint_Read(Object* apThis, BSPathingStreamRead* apArg1)
+void PathingRequestClosePoint_Read(Object* apThis, BSPathingStreamRead* arStream)
 {
 	PathingRequest_Read();
 	Type2_140* p1402 = apThis->spValidGoalFunc;
@@ -450,13 +450,13 @@ void PathingRequestClosePoint_Read(Object* apThis, BSPathingStreamRead* apArg1)
 	delete p1402;
 	}
 	}
-	apArg1->DoRead(&apThis->fMinDistance);
-	apArg1->DoRead(&apThis->fMaxDistance);
-	apArg1->V10(&apThis->bPreferredTrisOnly);
-	apArg1->V10(&apThis->NonPreferredTrisOnly);
-	BSPathingLocation_Read(&apThis->MinDistLoc, apArg1);
-	apArg1->V10(&apThis->bStochastic);
-	apArg1->V10(&apThis->k183);
+	arStream->DoRead(&apThis->fMinDistance);
+	arStream->DoRead(&apThis->fMaxDistance);
+	arStream->V10(&apThis->bPreferredTrisOnly);
+	arStream->V10(&apThis->NonPreferredTrisOnly);
+	BSPathingLocation_Read(&apThis->MinDistLoc, arStream);
+	arStream->V10(&apThis->bStochastic);
+	arStream->V10(&apThis->k183);
 }
 
 // @f4 0x14078ea80  bspathfinding/bstpathingfactory.h:127
@@ -516,17 +516,17 @@ template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_PathingRequest
 struct RefPtr {
     RefObject* pPtr;
 
-    RefPtr* BSTSmartPointer_operator_assign_PathingRequestClosePoint_2(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_PathingRequestClosePoint_2(RefObject* apRhs);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingRequestClosePoint_2(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingRequestClosePoint_2(RefObject* apRhs)
 {
     RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
+    if (apRhs != ptmp) {
+        if (apRhs)
+            _InterlockedIncrement(&apRhs->refCount);
+        pPtr = apRhs;
         if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
             delete ptmp;
     }
@@ -645,9 +645,9 @@ extern "C" void* PathingRequestClosePoint_scalar_deleting_dtor(layout::PathingRe
 
 // @f4 0x14078eee0  shared/pathfinding/searches/PathingRequestClosePoint.h:67
 
-extern "C" void PathingRequestClosePoint_SetValidateGoalFunctor(layout::PathingRequestClosePoint* self, RefCounted** src)
+extern "C" void PathingRequestClosePoint_SetValidateGoalFunctor(layout::PathingRequestClosePoint* self, RefCounted** aspFunctor)
 {
-    RefCounted* incoming = *src;
+    RefCounted* incoming = *aspFunctor;
     RefCounted* current = reinterpret_cast<RefCounted*>(self->spValidGoalFunc.pPtr);
     if (incoming == current) {
         return;

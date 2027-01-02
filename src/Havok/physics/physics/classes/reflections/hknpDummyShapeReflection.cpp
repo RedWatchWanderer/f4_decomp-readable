@@ -10,10 +10,10 @@
 
 void hknpDummyShape_ctor(void* apThis);
 
-void finishLoadedObjecthknpDummyShape(void* apThis)
+void finishLoadedObjecthknpDummyShape(void* p)
 {
-	if (apThis)
-		hknpDummyShape_ctor(apThis);
+	if (p)
+		hknpDummyShape_ctor(p);
 }
 
 // @f4 0x141e06050  Havok/physics/physics/classes/reflections/hknpDummyShapeReflection.cpp:78

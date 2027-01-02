@@ -160,19 +160,19 @@ void BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_SetSize(ItemArray* i
 void HelpMessageManager_Data_LoadGame(Item* item, Source* source);
 void BGSLoadGameBuffer_LoadDataEndian(Source* source, uint32_t* value, uint32_t arg3, uint32_t arg4);
 
-void HelpMessageManager_LoadGame(Task* self, Source* source)
+void HelpMessageManager_LoadGame(Task* self, Source* apLoadGameBuffer)
 {
     BSAutoLock<BSSpinLock> autoLock(self->HelpMessageArrayLock);
 
-    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(source);
+    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_SetSize(&self->ActiveArray_pBuffer, count);
 
     for (uint32_t i = 0; i < count; ++i)
-        HelpMessageManager_Data_LoadGame(&self->ActiveArray_pBuffer.data[i], source);
+        HelpMessageManager_Data_LoadGame(&self->ActiveArray_pBuffer.data[i], apLoadGameBuffer);
 
-    BGSLoadGameBuffer_LoadDataEndian(source, &self->uiCurrentMessageIndex, 4, 4);
-    if (source->GetVersion() >= 5)
-        BGSLoadGameBuffer_LoadDataEndian(source, &self->iCurrentMessageGroup, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->uiCurrentMessageIndex, 4, 4);
+    if (apLoadGameBuffer->GetVersion() >= 5)
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->iCurrentMessageGroup, 4, 4);
 
     self->QueueRefreshDescriptions = 1;
 }

@@ -456,23 +456,23 @@ struct ContainerMenu
     uint32_t DisableHeavyFunc_fContainerMaxEncumbrance;
     uint32_t hContainerRef_iBits;
 
-    virtual bool GetIsItemEquipped(int index, bool fromContainer);
+    virtual bool GetIsItemEquipped(int aItemIndex, bool aInContainer);
 };
 
-bool ContainerMenu::GetIsItemEquipped(int index, bool fromContainer)
+bool ContainerMenu::GetIsItemEquipped(int aItemIndex, bool aInContainer)
 {
-    if (index > -1)
+    if (aItemIndex > -1)
     {
         InventoryUserUIInterfaceEntry* item;
         void* owner;
         uint32_t handle;
         uint64_t scratch;
 
-        if (fromContainer)
+        if (aInContainer)
         {
-            if (!ContainerInv_bEntriesInvalid && index >= 0 && (uint32_t)index < ContainerInv_StackedEntriesA_iSize)
+            if (!ContainerInv_bEntriesInvalid && aItemIndex >= 0 && (uint32_t)aItemIndex < ContainerInv_StackedEntriesA_iSize)
             {
-                item = &ContainerInv_StackedEntriesA_pBuffer[(uint32_t)index];
+                item = &ContainerInv_StackedEntriesA_pBuffer[(uint32_t)aItemIndex];
             }
             else
             {
@@ -483,9 +483,9 @@ bool ContainerMenu::GetIsItemEquipped(int index, bool fromContainer)
         }
         else
         {
-            if (!PlayerInv_bEntriesInvalid && index >= 0 && (uint32_t)index < PlayerInv_StackedEntriesA_iSize)
+            if (!PlayerInv_bEntriesInvalid && aItemIndex >= 0 && (uint32_t)aItemIndex < PlayerInv_StackedEntriesA_iSize)
             {
-                item = &PlayerInv_StackedEntriesA_pBuffer[(uint32_t)index];
+                item = &PlayerInv_StackedEntriesA_pBuffer[(uint32_t)aItemIndex];
             }
             else
             {
@@ -1683,14 +1683,14 @@ struct EntryVisitor
 
 struct EntryOwner
 {
-	uint32_t BSTArray_ForEach_lambda_22f1914c(EntryVisitor* a_visitor);
+	uint32_t BSTArray_ForEach_lambda_22f1914c(EntryVisitor* functor);
 
 	uint64_t pScrapHeap;                   // 00
 	BSTArrayHeapAllocator allocator;  // 08
 	BSTArrayBase base;                // 18
 };
 
-uint32_t EntryOwner::BSTArray_ForEach_lambda_22f1914c(EntryVisitor* a_visitor)
+uint32_t EntryOwner::BSTArray_ForEach_lambda_22f1914c(EntryVisitor* functor)
 {
 	Entry20* end = 0;
 	Entry20* it = end;
@@ -1700,7 +1700,7 @@ uint32_t EntryOwner::BSTArray_ForEach_lambda_22f1914c(EntryVisitor* a_visitor)
 	}
 	uint32_t result = 1;
 	for (; it != end; ++it) {
-		result = a_visitor->ContainerMenu_lambda_22f1914c_operator_call(it);
+		result = functor->ContainerMenu_lambda_22f1914c_operator_call(it);
 		if (result != 1)
 			break;
 	}
@@ -1810,7 +1810,7 @@ struct WalkedEntryArray20 {
 
 // src: reasoned name (one instance of a BSTArray walk template). Hands each entry to the walker until it asks to
 // stop, and returns its last answer (1 when the walk reached the end).
-uint32_t BSTArray_ForEach_lambda_93da2d36(WalkedEntryArray20* array, EntryWalker20* walker)
+uint32_t BSTArray_ForEach_lambda_93da2d36(WalkedEntryArray20* array, EntryWalker20* functor)
 {
     WalkedEntry20* end = 0;
     WalkedEntry20* it = 0;
@@ -1820,7 +1820,7 @@ uint32_t BSTArray_ForEach_lambda_93da2d36(WalkedEntryArray20* array, EntryWalker
     }
     uint32_t result = 1;
     for (; it != end; ++it) {
-        result = walker->ContainerMenu_lambda_93da2d36_operator_call(it);
+        result = functor->ContainerMenu_lambda_93da2d36_operator_call(it);
         if (result != 1) {
             break;
         }
@@ -2162,8 +2162,8 @@ void BGSListForm_ForEachInList_lambda_d94bfea7(BGSListForm *pListForm, TransferI
 
 // @f4 0x1412689e0  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_e684aac8 {
-// addr: 0x140b01300
-// src: public symbol name, PC_PDB_2019 0x140b01300
+// addr: 0x1412689e0
+// src: public symbol name, PC_PDB_2019 0x1412689e0
 
 enum ForEachResult { Stop = 0, Continue = 1 };
 
@@ -2763,7 +2763,7 @@ void* ScalarDeletingDestructor(nsContainerMenu::CanPickPocketAliasChecker* objec
 
 // @f4 0x1412697e0
 namespace ns_nsContainerMenu_ConfirmTakeAllTheThingsCallback_scalar_deleting_dtor {
-// src: RTTI (IMessageBoxCallback, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (ConfirmTakeAllTheThingsCallback, vtable slot 0 is its scalar deleting destructor)
 class IMessageBoxCallback
 {
 public:
@@ -2810,7 +2810,7 @@ namespace ns_OpenContainerMenuMessage_scalar_deleting_dtor {
 // The base class destructor, called on this object.
 void UIMessage_dtor(void* object);
 
-// src: RTTI (IUIMessageData, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (OpenContainerMenuMessage, vtable slot 0 is its scalar deleting destructor)
 class IUIMessageData
 {
 public:
@@ -3191,12 +3191,12 @@ void init_bhkConvert_vHk2BSScaleSC_ContainerMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ContainerMenu
 
 // @f4 0x142bf0f10
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -48,9 +48,9 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-bool __fastcall GameScript_TrackedStatsEventHandler_LoadGame(TrackedStatsEventHandler* self, void* aSaveLoadInterface, void* aHandleReaderWriter, uint16_t ver, BSStorage* aStorage, void* arDataValid) {
+bool __fastcall GameScript_TrackedStatsEventHandler_LoadGame(TrackedStatsEventHandler* self, void* aSaveLoadInterface, void* aHandleReaderWriter, uint16_t aLoadedVersion, BSStorage* aStorage, void* arDataValid) {
     LockGuard guard(&self->TrackedStatsLock);
-    if (ver <= 0xb) {
+    if (aLoadedVersion <= 0xb) {
         uint32_t tmpCount;
         int err = aStorage->Read(4, &tmpCount);
         uint32_t eventCount = (err == 0) ? tmpCount : 0;

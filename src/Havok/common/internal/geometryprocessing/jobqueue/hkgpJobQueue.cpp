@@ -485,9 +485,9 @@ public:
     virtual ~hkReferencedObject() {}
 };
 
-void hkThread_operator_delete(void* p, uint64_t __formal)
+void hkThread_operator_delete(void* p, uint64_t nbytes)
 {
-    hkReferencedObject::operator delete(p, __formal);
+    hkReferencedObject::operator delete(p, nbytes);
 }
 }   // namespace ns_hkThread_operator_delete
 
@@ -520,7 +520,7 @@ void* target(void* self, uint32_t flags) {
 
 // @f4 0x1419eed70  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkgpJobQueue_IJob_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1419eed70
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -548,7 +548,7 @@ void hkArrayBase_hkgpJobQueue_IJob_clearAndDeallocate(ValueBuffer* buffer, hkMem
 
 // @f4 0x1419eedd0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkThread_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1419eedd0
 // src: reasoned name
 
 class hkMemoryAllocator {

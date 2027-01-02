@@ -2091,15 +2091,15 @@ struct ScatterTable64 {
 };
 
 // description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool BSTScatterTableKernel_TESBoundObject_ptr_BSSimpleList_ptr_REF_COL_DATA_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+bool BSTScatterTableKernel_TESBoundObject_ptr_BSSimpleList_ptr_REF_COL_DATA_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* arKey)
 {
     bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry64* pentry = &apTable[auiHashValue & (table->capacity - 1)];
         if (pentry->next) {
             ScatterTableEntry64* pprev = 0;
             do {
-                if (pentry->key == *key) {
+                if (pentry->key == *arKey) {
                     ScatterTableEntry64* pfree = pentry->next;
                     removed = true;
                     if (pfree == table->sentinel) {
@@ -2297,7 +2297,7 @@ struct ValueCursor
 
 // Feeds the pending values to the consumer, stopping on the first failure.
 // src: reasoned name
-int BSTObjectArena_ForEach_COL_LAYER(ValueCursor* self, void* aDestination)
+int BSTObjectArena_ForEach_COL_LAYER(ValueCursor* self, void* aFunctor)
 {
     ValueBucket* node = self->pHead;
     unsigned int count = self->Size;
@@ -2311,7 +2311,7 @@ int BSTObjectArena_ForEach_COL_LAYER(ValueCursor* self, void* aDestination)
         if (result != 1)
             break;
 
-        result = BGSStaticCollection_lambda_e6d70c67_operator_call(aDestination, *current);
+        result = BGSStaticCollection_lambda_e6d70c67_operator_call(aFunctor, *current);
         ++current;
 
         if (current >= end)
@@ -2922,20 +2922,20 @@ struct BSTScatterTable {
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
     bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
+        ScatterTableEntry* apTable,
+        uint32_t           auiHashValue,
+        const uint64_t*    aKey,
+        const uint64_t*    aValue);
 };
 
 bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection(
-    ScatterTableEntry* entries,
+    ScatterTableEntry* apTable,
     uint32_t           auiHashValue,
     const uint64_t*    aKey,
     const uint64_t*    aValue) {
     bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        ScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->next) {
             phead->Set(*aKey, *aValue, sentinel);
             --freeCount;
@@ -2952,11 +2952,11 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESBound
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSStaticCollection(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSStaticCollection(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    ScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         freeEntry->Set(*aKey, *aValue, phead->next);
                         phead->next = freeEntry;
@@ -4330,14 +4330,14 @@ int BSContainer_HashMapDeleter_operator_call_TESBoundObject(void* apArg1, void* 
 // @f4 0x140303450  VC/functional:516
 // addr: 0x140303450
 // src: reasoned name
-void std_Func_class_operator_call_TESBoundObject(void* self, void* arg)
+void std_Func_class_operator_call_TESBoundObject(void* self, void* _Vx0)
 {
     void* impl = *reinterpret_cast<void**>(static_cast<char*>(self) + 0x18);
     if (!impl)
         std::_Xbad_function_call();
     void** vt = *reinterpret_cast<void***>(impl);
     typedef void (*Invoker)(void*, void*);
-    (reinterpret_cast<Invoker>(vt[2]))(impl, &arg);
+    (reinterpret_cast<Invoker>(vt[2]))(impl, &_Vx0);
 }
 
 // @f4 0x1403034a0
@@ -5978,21 +5978,21 @@ struct ResourceManager
         return reinterpret_cast<ResourceCache*>(reinterpret_cast<char*>(this) + cacheOffset);
     }
 
-    uint32_t BSResource_EntryDB_BSModelDB_DBTraits_RequestUserCreate(const ResourceKey& key, ResourcePtr& output);
+    uint32_t BSResource_EntryDB_BSModelDB_DBTraits_RequestUserCreate(const ResourceKey& arID, ResourcePtr& arResult);
 };
 
-uint32_t ResourceManager::BSResource_EntryDB_BSModelDB_DBTraits_RequestUserCreate(const ResourceKey& key, ResourcePtr& output)
+uint32_t ResourceManager::BSResource_EntryDB_BSModelDB_DBTraits_RequestUserCreate(const ResourceKey& arID, ResourcePtr& arResult)
 {
     const uint32_t missingResource = 8;
     uint32_t eresult = missingResource;
-    Resource* resource = BSResource_REntryCache_Acquire_NiNode_BSModelDB(Cache(), key, BSResource_REntryCache_NoOpFunctor_NiNode);
+    Resource* resource = BSResource_REntryCache_Acquire_NiNode_BSModelDB(Cache(), arID, BSResource_REntryCache_NoOpFunctor_NiNode);
     if (resource)
     {
-        if (output.pEntry == resource)
-            BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&output, 0);
+        if (arResult.pEntry == resource)
+            BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&arResult, 0);
         eresult = BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSResourceEntryDB(resource);
     }
-    BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&output, resource);
+    BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&arResult, resource);
     return eresult;
 }
 
@@ -6013,20 +6013,20 @@ namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESBoundObject_BS
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSStaticCollection(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection_2(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection_2(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
 {
     bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+    if (apTable) {
+        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
             phead->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSStaticCollection(table, entries);
+            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSStaticCollection(table, apTable);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            HashEntry* pcoll = &apTable[size_t(residentHash) & (table->capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;

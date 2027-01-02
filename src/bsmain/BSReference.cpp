@@ -36,19 +36,19 @@ public:
 struct BSReference_LoadBinary_Node
 {
     void NiObject_LoadBinary(NiStream* stream); // the base load
-    void BSReference_LoadBinary(NiStream* stream);
+    void BSReference_LoadBinary(NiStream* arStream);
 
     uint8_t unk00[0x10];
     void*   pName; // 0x10
 };
 
-void BSReference_LoadBinary_Node::BSReference_LoadBinary(NiStream* stream)
+void BSReference_LoadBinary_Node::BSReference_LoadBinary(NiStream* arStream)
 {
-    NiObject_LoadBinary(stream);
-    stream->NiStream_LoadCString(&pName);
-    void* object = stream->BSStream_GetObjectReference(pName);
+    NiObject_LoadBinary(arStream);
+    arStream->NiStream_LoadCString(&pName);
+    void* object = arStream->BSStream_GetObjectReference(pName);
     if (object)
-        stream->ChangeObject(object);
+        arStream->ChangeObject(object);
 }
 
 // @f4 0x141cfb720  bsmain/BSReference.cpp:95
@@ -85,11 +85,11 @@ bool BSReference_IsEqual(BSReference* self, uint64_t apObject)
 {
     const uint64_t callResult1 = NiObject_IsEqual();
     if (static_cast<uint8_t>(callResult1) != 0) {
-        const uint64_t value2 = reinterpret_cast<uint64_t>(self->pName);
-        if (value2 != 0) {
+        const uint64_t name = reinterpret_cast<uint64_t>(self->pName);
+        if (name != 0) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apObject + 0x10);
             if (value3 != 0) {
-                const uint32_t callResult2 = static_cast<uint32_t>(_stricmp(reinterpret_cast<const char*>(value2), reinterpret_cast<const char*>(value3)));
+                const uint32_t callResult2 = static_cast<uint32_t>(_stricmp(reinterpret_cast<const char*>(name), reinterpret_cast<const char*>(value3)));
                 return callResult2 == 0;
             }
             return static_cast<bool>(0);
@@ -156,10 +156,10 @@ void BSReference::BSReference_SetName(const char* apName) {
 void NiObject_LoadBinary(void*, void*);
 void NiStream_ReadMultipleLinkIDs(void*);
 
-void BSNodeReferences_LoadBinary(void* apArg1, void* apArg2)
+void BSNodeReferences_LoadBinary(void* apArg1, void* arStream)
 {
-    NiObject_LoadBinary(apArg1, apArg2);
-    NiStream_ReadMultipleLinkIDs(apArg2);
+    NiObject_LoadBinary(apArg1, arStream);
+    NiStream_ReadMultipleLinkIDs(arStream);
 }
 
 // @f4 0x141cfb950  bsmain/BSReference.cpp:179

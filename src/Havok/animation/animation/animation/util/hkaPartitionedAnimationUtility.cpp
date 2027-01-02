@@ -247,10 +247,10 @@ struct Source {
 
 void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose(void* target, void* data, uint32_t count, void* arg4, uint32_t arg5, void* arg6);
 
-void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkArray(layout::hkArray_Partition* targetPtr, Source* source, void* transformsIn, uint32_t numTransformsIn, void* transformsOut)
+void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkArray(layout::hkArray_Partition* partitions, Source* partitionIndices, void* transformsIn, uint32_t numTransformsIn, void* transformsOut)
 {
-    void* target = targetPtr->m_data;
-    hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose(target, source->m_data, source->m_size, transformsIn, numTransformsIn, transformsOut);
+    void* target = partitions->m_data;
+    hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose(target, partitionIndices->m_data, partitionIndices->m_size, transformsIn, numTransformsIn, transformsOut);
 }
 
 // @f4 0x141989730  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:200
@@ -401,10 +401,10 @@ struct Object {
 
 void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights(void* a, void* b, uint32_t c, void* d, void* e, uint32_t f, void* g, void* h);
 
-void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkArray(layout::hkArray_Partition* handle, Object* pair, void* r8, void* r9,
-                   uint32_t stack70, void* stack78, void* stack80)
+void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkArray(layout::hkArray_Partition* partitions, Object* partitionIndices, void* transformsIn, void* weightsIn,
+                   uint32_t numTransformsIn, void* transformsOut, void* weightsOut)
 {
-    hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights(handle->m_data, pair->m_data, pair->m_size, r8, r9, stack70, stack78, stack80);
+    hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights(partitions->m_data, partitionIndices->m_data, partitionIndices->m_size, transformsIn, weightsIn, numTransformsIn, transformsOut, weightsOut);
 }
 
 // @f4 0x1419898d0  Havok/animation/animation/animation/util/hkaPartitionedAnimationUtility.cpp:238
@@ -586,16 +586,16 @@ struct LimitOwner
     int m_partitions_m_size;
 };
 
-bool hkaPartitionedAnimationUtility_hasValidPartitions(ShortArrayOwner* owner, LimitOwner* limitOwner)
+bool hkaPartitionedAnimationUtility_hasValidPartitions(ShortArrayOwner* binding, LimitOwner* skeleton)
 {
-    int64_t count = owner->m_partitionIndices_m_size;
-    int limit = limitOwner->m_partitions_m_size;
+    int64_t count = binding->m_partitionIndices_m_size;
+    int limit = skeleton->m_partitions_m_size;
     int64_t index = 0;
 
     if (count <= 0)
         return true;
 
-    int16_t* item = owner->m_partitionIndices_m_data;
+    int16_t* item = binding->m_partitionIndices_m_data;
     do {
         int16_t value = *item;
         if (value < 0)

@@ -9,10 +9,10 @@
 
 void hkbScriptGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbScriptGenerator(void* apThis)
+void finishLoadedObjecthkbScriptGenerator(void* p)
 {
-	if (apThis)
-		hkbScriptGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbScriptGenerator_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de6dc0  Havok/behavior/behavior/classes/reflections/hkbScriptGeneratorReflection.cpp:161

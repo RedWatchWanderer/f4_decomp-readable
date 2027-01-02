@@ -7,10 +7,10 @@
 
 void BSLookAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSLookAtCapturePoseModifier(void* apThis)
+void finishLoadedObjectBSLookAtCapturePoseModifier(void* p)
 {
-	if (apThis)
-		BSLookAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSLookAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df1820  Havok/behavior/custom/classes/reflections/BSLookAtCapturePoseModifierReflection.cpp:119

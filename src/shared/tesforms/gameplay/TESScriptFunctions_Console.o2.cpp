@@ -327,21 +327,21 @@ extern "C" void MovementControllerNPC_SetSprinting(void* aMovement, bool aSprint
 
 // Sets whether the actor's path is a sprint.
 // src: reasoned name
-bool Script_SetPathSprinting(void* apParameters, unsigned int apCompiledParams, TESObjectREFR* aResult,
+bool Script_SetPathSprinting(void* apParameters, unsigned int apCompiledParams, TESObjectREFR* apRefObject,
                    void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue,
                    void* auiOffset)
 {
     int sprinting = 0;
-    TESObjectREFR* actor = (aResult->cFormType == ACHR_ID) ? aResult : NULL;
+    TESObjectREFR* actor = (apRefObject->cFormType == ACHR_ID) ? apRefObject : NULL;
     const char* message;
 
     if (actor != NULL)
     {
-        if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, aResult, apContainer, apScript, apScriptLocals, &sprinting))
+        if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &sprinting))
         {
-            if (*Actor_QMovementControllerNPC(aResult) != NULL)
+            if (*Actor_QMovementControllerNPC(apRefObject) != NULL)
             {
-                MovementControllerNPC_SetSprinting(*Actor_QMovementControllerNPC(aResult), sprinting != 0);
+                MovementControllerNPC_SetSprinting(*Actor_QMovementControllerNPC(apRefObject), sprinting != 0);
                 return true;
             }
             message = "SetPathSprinting - Actor has no movement controller";
@@ -513,13 +513,13 @@ extern TESObjectREFR* pPlayer;
 
 // Console command ToggleControlsDriven: 0 or 1 sets the actor's movement controls-driven or AI-driven, 2 toggles it.
 // src: strings
-bool Script_ToggleControlsDriven(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* object, TESObjectREFR* apContainer,
+bool Script_ToggleControlsDriven(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
                    Unknown_Script* apScript, Unknown_Locals* apScriptLocals, double* arfReturnValue, unsigned int& aruiOffset)
 {
     uint32_t mode = 2;
-    TESObjectREFR* actor = object->cFormType == ACHR_ID ? object : nullptr;
+    TESObjectREFR* actor = apRefObject->cFormType == ACHR_ID ? apRefObject : nullptr;
     if (actor) {
-        if (Script_ParseParameters(apParameters, apCompiledParams, &aruiOffset, object, apContainer, apScript, apScriptLocals, &mode)) {
+        if (Script_ParseParameters(apParameters, apCompiledParams, &aruiOffset, apRefObject, apContainer, apScript, apScriptLocals, &mode)) {
             if (Actor_QMovementControllerNPC(actor)->pPtr) {
                 if (mode <= 2) {
                     if (mode == 1) {
@@ -1616,17 +1616,17 @@ bool Script_SetPresentInterval(const SCRIPT_PARAMETER* apParameters, const char*
 
 // @f4 0x14052f960  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:22377
 // Script_BNetLoginFunction: clears the 32-bit result given as the seventh argument and reports success.  src: reasoned name (placeholder kept)
-bool Script_BNetLoginFunction(void* a, void* b, void* c, void* d, void* e, void* f, uint32_t* result, unsigned int& auiOffset)
+bool Script_BNetLoginFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint32_t* afReturnValue, unsigned int& auiOffset)
 {
-    *result = 0;
+    *afReturnValue = 0;
     return true;
 }
 
 // @f4 0x14052f980  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:22446
 // Reasoned: a script condition that is always 0 (its other arguments are not used).
-bool Script_BNetLoginSSOFunction(void*, void*, void*, void*, void*, void*, float* result, unsigned int& auiOffset)
+bool Script_BNetLoginSSOFunction(void*, void*, void*, void*, void*, void*, float* afReturnValue, unsigned int& auiOffset)
 {
-    *result = 0.0f;
+    *afReturnValue = 0.0f;
     return true;
 }
 
@@ -1640,9 +1640,9 @@ bool Script_BNetLogoutFunction(const SCRIPT_PARAMETER* apParameters, const char*
 
 // @f4 0x14052f9b0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:22571
 // Reasoned: a script condition that is always 0 (its other arguments are not used).
-bool Script_IsLoggedInFunction(void*, void*, void*, void*, void*, void*, float* result, unsigned int& auiOffset)
+bool Script_IsLoggedInFunction(void*, void*, void*, void*, void*, void*, float* afReturnValue, unsigned int& auiOffset)
 {
-    *result = 0.0f;
+    *afReturnValue = 0.0f;
     return true;
 }
 
@@ -2242,15 +2242,15 @@ bool Cmd_ToggleVBlankOptim_Execute(const SCRIPT_PARAMETER* apParameters, const c
 extern void BSDismember_CalculateValidDismembermentLocations_bool(void *actor, bool enabled);
 // src: reasoned — enables a state on an optional actor and acknowledges the
 // request.
-bool Script_ProcessValidDismemberments(void *context, void *argument, void *reference, TESObjectREFR* apContainer, Script* apScript,
+bool Script_ProcessValidDismemberments(void *apParameters, void *apCompiledParams, void *apRefObject, TESObjectREFR* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset) {
-  (void)context;
-  (void)argument;
-  if (reference) {
+  (void)apParameters;
+  (void)apCompiledParams;
+  if (apRefObject) {
     void *actor =
-        *(static_cast<const uint8_t *>(reference) + 0x1A) == 65 ? reference : 0;
+        *(static_cast<const uint8_t *>(apRefObject) + 0x1A) == 65 ? apRefObject : 0;
     if (actor)
-      BSDismember_CalculateValidDismembermentLocations_bool(reference, true);
+      BSDismember_CalculateValidDismembermentLocations_bool(apRefObject, true);
   }
   return true;
 }
@@ -2297,17 +2297,17 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* b
 void BSVisit_TraverseScenegraphGeometries_lambda_81119e01(SceneNode* node, const TintUpdate* update);
 
 bool Script_ToggleSegmentVisibility(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
-    TESObjectREFR* subject, TESObjectREFR* apContainer, Script* apScript,
+    TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
     ScriptEventList* apScriptLocals, double* afReturnValue, unsigned int& auiOffset)
 {
     uint32_t color = 0x00ffff00;
     uint32_t subsegment = 0xff;
-    if (subject && subject->AsActor() &&
-        Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, subject, apContainer,
+    if (apRefObject && apRefObject->AsActor() &&
+        Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer,
             apScript, apScriptLocals, &color, &subsegment))
     {
         const TintUpdate update = { &color, &subsegment };
-        SceneNode* node = subject->dispatch->Get3D(subject, false);
+        SceneNode* node = apRefObject->dispatch->Get3D(apRefObject, false);
         BSVisit_TraverseScenegraphGeometries_lambda_81119e01(node, &update);
     }
     return true;
@@ -2951,9 +2951,9 @@ extern "C" void BSFixedString_dtor(Object* self);
 extern "C" void BSFixedString_operator_assign_2(Object* destination, Object* source);
 extern "C" void PrintPapyrusValues_lambda_e4ea931f(NextResult* result, IVirtualMachine** inner, void* unk30, CallArgs* args);
 
-int PrintPapyrusObjectsOnAliasToConsole_operator_call(Context* context, BGSRefAlias* holder)
+int PrintPapyrusObjectsOnAliasToConsole_operator_call(Context* context, BGSRefAlias* arRefAlias)
 {
-    TESQuest* pquest = holder->pOwningQuest;
+    TESQuest* pquest = arRefAlias->pOwningQuest;
     Object questName;
     BSFixedString_ctor_char(&questName, "<Null quest>");
     int value = 0;
@@ -2973,11 +2973,11 @@ int PrintPapyrusObjectsOnAliasToConsole_operator_call(Context* context, BGSRefAl
     printHeader.callerHeaderPrinted = &flag;
     printHeader.__this = context;
     printHeader.questName = &questName;
-    printHeader.arRefAlias = holder;
+    printHeader.arRefAlias = arRefAlias;
     printHeader.questFormID = &value;
 
     IObjectHandlePolicy* result = inner->GetObjectHandlePolicy();
-    NextResult* next = result->GetHandleForObject(0xa1, holder);
+    NextResult* next = result->GetHandleForObject(0xa1, arRefAlias);
     PrintPapyrusValues_lambda_e4ea931f(next, &context->spVM, context->PapyrusVarAndScriptName, &printHeader);
 
     BSFixedString_dtor(&questName);
@@ -3142,14 +3142,14 @@ struct IObjectHandlePolicy
 
 void* PrintPapyrusValues_lambda_28a33824(void*, void*, void*, void*);
 
-int PrintPapyrusObjectsOnMagicEffectToConsole_operator_call(Object3* apArg1, BSTSmartPointer_ActiveEffect* apArg2)
+int PrintPapyrusObjectsOnMagicEffectToConsole_operator_call(Object3* apArg1, BSTSmartPointer_ActiveEffect* arspEffect)
 {
     void* tmp;
-    if (apArg2->pPtr != 0 && apArg2->pPtr->usUniqueID != 0)
+    if (arspEffect->pPtr != 0 && arspEffect->pPtr->usUniqueID != 0)
     {
-        tmp = apArg2;
-        IObjectHandlePolicy* result = apArg1->pvm->unk198(apArg2);
-        PrintPapyrusValues_lambda_28a33824(result->GetHandleForObject(0xa3, apArg2->pPtr), apArg1, apArg1->sPapyrusVarAndScriptName, &tmp);
+        tmp = arspEffect;
+        IObjectHandlePolicy* result = apArg1->pvm->unk198(arspEffect);
+        PrintPapyrusValues_lambda_28a33824(result->GetHandleForObject(0xa3, arspEffect->pPtr), apArg1, apArg1->sPapyrusVarAndScriptName, &tmp);
     }
     return BSContainer::Continue;
 }
@@ -4733,7 +4733,7 @@ int TopicClearSayOncesFunctor(void* apInfo)
 class TreeNode {
 public:
     static uint32_t TopicClearSayOncesFunctor(TreeNode* node);  // visits one child (null-safe), returns 1 to go on
-    static uint32_t ClearSayOnceFlagFunctor(TreeNode* node);
+    static uint32_t ClearSayOnceFlagFunctor(TreeNode* apForm);
 
     char unk00[0x50];
     TreeNode** children;     // 50
@@ -4743,16 +4743,16 @@ public:
 };
 
 // Visits the node's children until one asks to stop; a null node is skipped.
-uint32_t TreeNode::ClearSayOnceFlagFunctor(TreeNode* node)
+uint32_t TreeNode::ClearSayOnceFlagFunctor(TreeNode* apForm)
 {
-    if (node) {
+    if (apForm) {
         uint32_t i = 0;
         uint32_t result;
         do {
-            if (i >= node->childCount) {
+            if (i >= apForm->childCount) {
                 break;
             }
-            result = TopicClearSayOncesFunctor(node->children[i]);
+            result = TopicClearSayOncesFunctor(apForm->children[i]);
             ++i;
         } while (result == 1);
     }
@@ -10807,17 +10807,17 @@ struct UInt32ArrayOwner // src: reasoned
         return empty() ? nullptr : ( data + size );
     }
 
-    int BSTArray_ForEach_lambda_b72aea2c( void* target ) const;
+    int BSTArray_ForEach_lambda_b72aea2c( void* functor ) const;
 };
 
-int UInt32ArrayOwner::BSTArray_ForEach_lambda_b72aea2c( void* target ) const
+int UInt32ArrayOwner::BSTArray_ForEach_lambda_b72aea2c( void* functor ) const
 {
     int status = 1;
     uint32_t* it = begin();
     uint32_t* last = end();
     while ( it != last )
     {
-        status = TESScriptFunctions_Console_lambda_b72aea2c_operator_call( target, it );
+        status = TESScriptFunctions_Console_lambda_b72aea2c_operator_call( functor, it );
         if ( status != 1 )
         {
             break;
@@ -11254,14 +11254,14 @@ struct ItemList
 };
 
 // Visits every item; stops at the first result other than 1 and returns it.
-int BSTArray_ForEach_lambda_f10b8861(ItemList* list, void* visitor)
+int BSTArray_ForEach_lambda_f10b8861(ItemList* list, void* functor)
 {
     void** it = list->begin();
     void** last = list->end();
     int result = 1;
     for (; it != last; ++it)
     {
-        result = TESScriptFunctions_Console_lambda_f10b8861_operator_call(visitor, *it);
+        result = TESScriptFunctions_Console_lambda_f10b8861_operator_call(functor, *it);
         if (result != 1)
             break;
     }
@@ -12366,7 +12366,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_1dc2a7e0a2806cf93e72566535ff9082_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_1dc2a7e0(F& functor);
+    void BSTScatterTableBase_ForEachImpl_lambda_1dc2a7e0(F& aFunctor);
 
     uint32_t pad00;
     uint32_t uiSize;
@@ -12386,7 +12386,7 @@ struct PrintNames {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_1dc2a7e0<PrintNames>(PrintNames& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_1dc2a7e0<PrintNames>(PrintNames& aFunctor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -12405,7 +12405,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_1dc2a7e0<PrintN
     Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::Continue;
     while (entry != stop && result == BSContainer::Continue) {
-        result = functor(entry->Key, entry->Value);
+        result = aFunctor(entry->Key, entry->Value);
         do {
             ++entry;
         } while (entry < last && !entry->pNext);
@@ -12592,8 +12592,8 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartC
 
 // @f4 0x14053fe00  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_573b1479 {
-// addr: 0x14053fd70
-// src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
+// addr: 0x14053fe00
+// src: Fallout4 PC_PDB_2019 0x14053fe00 TES::ForEachLoadedCell
 
 
 struct ForEachReferenceFunc {
@@ -12630,8 +12630,8 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartC
 
 // @f4 0x14053fe90  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_a5f6bec2 {
-// addr: 0x14053fd70
-// src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
+// addr: 0x14053fe90
+// src: Fallout4 PC_PDB_2019 0x14053fe90 TES::ForEachLoadedCell
 
 
 struct ForEachReferenceFunc {
@@ -14671,7 +14671,7 @@ void BSResource_EntryBucketQueue_Process_lambda_f0b46634(BSResource_EntryBucketQ
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_02dfc106 {
 struct lambda_02dfc106 { int aeNewPriority; };   // the members used here
 
-// addr: 0x141c9e280
+// addr: 0x1405457f0
 // src: reasoned name
 
 extern "C" {
@@ -15358,7 +15358,7 @@ class ChildList {
 public:
     typedef uint32_t (*ChildFunction)(void* child);
 
-    uint32_t TESTopic_VisitTopicInfos_BSContainer_ForEachResult_cdecl_TESTopicInfo(ChildFunction function);
+    uint32_t TESTopic_VisitTopicInfos_BSContainer_ForEachResult_cdecl_TESTopicInfo(ChildFunction arFunc);
 
     char unk00[0x50];
     void** pTopicInfosA;         // 50
@@ -15369,7 +15369,7 @@ public:
 
 // Calls the function on each child until it returns something other than 1, and returns the last result
 // (1 when every child was visited).
-uint32_t ChildList::TESTopic_VisitTopicInfos_BSContainer_ForEachResult_cdecl_TESTopicInfo(ChildFunction function)
+uint32_t ChildList::TESTopic_VisitTopicInfos_BSContainer_ForEachResult_cdecl_TESTopicInfo(ChildFunction arFunc)
 {
     uint32_t eres = 1;
     uint32_t i = 0;
@@ -15377,7 +15377,7 @@ uint32_t ChildList::TESTopic_VisitTopicInfos_BSContainer_ForEachResult_cdecl_TES
         if (i >= uiNumTopicInfos) {
             break;
         }
-        eres = function(pTopicInfosA[i]);
+        eres = arFunc(pTopicInfosA[i]);
         ++i;
     } while (eres == 1);
     return eres;
@@ -16663,14 +16663,14 @@ struct ForceReloadLoadingTask {
     void* rActor;
 };
 
-extern "C" ForceReloadLoadingTask* ForceReloadLoadingTask_ctor(ForceReloadLoadingTask* self, void* a, void* b)
+extern "C" ForceReloadLoadingTask* ForceReloadLoadingTask_ctor(ForceReloadLoadingTask* self, void* arProjectFilenameA, void* arActor)
 {
-    IAnimationGraphManagerLoadingTask_ctor_BSScrapArray(self, a, IO_TASK_PRIORITY_MID);
-    self->rActor = b;
+    IAnimationGraphManagerLoadingTask_ctor_BSScrapArray(self, arProjectFilenameA, IO_TASK_PRIORITY_MID);
+    self->rActor = arActor;
     self->vtable = &ForceReloadLoadingTask_vftable_QueuedFile;
     self->vtable60 = &ForceReloadLoadingTask_vftable_BSResource;
-    if (b != nullptr) {
-        IAnimationGraphManagerHolder_ClearAnimationGraphManager(reinterpret_cast<uint8_t*>(b) + 0x48);
+    if (arActor != nullptr) {
+        IAnimationGraphManagerHolder_ClearAnimationGraphManager(reinterpret_cast<uint8_t*>(arActor) + 0x48);
     } else {
         IAnimationGraphManagerHolder_ClearAnimationGraphManager(nullptr);
     }

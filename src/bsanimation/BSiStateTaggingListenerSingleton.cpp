@@ -142,9 +142,9 @@ void BSiStateTaggingListenerSingleton_OnStateListenerExitImpl(BSiStateTaggingLis
 
 // @f4 0x1416fd600  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSiStateTaggingListenerSingleton_lambda_c4abaa04_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSiStateTaggingListenerSingleton_lambda_c4abaa04_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

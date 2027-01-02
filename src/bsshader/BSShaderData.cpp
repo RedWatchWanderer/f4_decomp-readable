@@ -3601,10 +3601,10 @@ static inline void FormatColor(char* text, float red, float green, float blue)
 }
 
 
-void BSShader_Util_BSEffectShader_CollectValues(Value* arRoot, const BSShaderData& material) {
+void BSShader_Util_BSEffectShader_CollectValues(Value* arRoot, const BSShaderData& arData) {
     Value value;
     char color[8];
-    if (BSShaderTextureSet* rset = material.spTextureSet) {
+    if (BSShaderTextureSet* rset = arData.spTextureSet) {
         BSShader_Util_SetJSONTextureName(arRoot, BASE_TEXTURE_JSON_NAME, HAS_BASE_TEXTURE_JSON_NAME, rset, BSShaderProperty::TEXTYPE_DIFFUSE);
         BSShader_Util_SetJSONTextureName(arRoot, GRAYSCALE_TEXTURE_JSON_NAME, HAS_GRAYSCALE_TEXTURE_JSON_NAME, rset, BSShaderProperty::TEXTYPE_NORMAL);
         BSShader_Util_SetJSONTextureName(arRoot, ENVIRONMENT_MAP_TEXTURE_JSON_NAME, HAS_ENVIRONMENT_MAP_TEXTURE_JSON_NAME, rset, BSShaderProperty::TEXTYPE_GLOW);
@@ -3617,23 +3617,23 @@ void BSShader_Util_BSEffectShader_CollectValues(Value* arRoot, const BSShaderDat
         Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, NORMAL_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
         Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
     }
-    BSShader_Util_BSShader_CollectValues(arRoot, &material);
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, BLOOD_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, material.bBloodEnabled));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, EFFECT_LIGHTING_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, material.bEffectLightingEnabled));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FALLOFF_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, material.bFalloffEnabled));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FALLOFF_COLOR_JSON_NAME), Json_Value_ctor_bool(&value, material.bRGBFalloffEnabled));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, GRAYSCALE_TO_PALETTE_ALPHA_JSON_NAME), Json_Value_ctor_bool(&value, material.bGrayscaleToPaletteAlpha));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SOFT_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, material.bSoftEnabled));
-    FormatColor(color, material.EmittanceColor_r, material.EmittanceColor_g, material.EmittanceColor_b);
+    BSShader_Util_BSShader_CollectValues(arRoot, &arData);
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, BLOOD_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, arData.bBloodEnabled));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, EFFECT_LIGHTING_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, arData.bEffectLightingEnabled));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FALLOFF_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, arData.bFalloffEnabled));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FALLOFF_COLOR_JSON_NAME), Json_Value_ctor_bool(&value, arData.bRGBFalloffEnabled));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, GRAYSCALE_TO_PALETTE_ALPHA_JSON_NAME), Json_Value_ctor_bool(&value, arData.bGrayscaleToPaletteAlpha));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SOFT_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, arData.bSoftEnabled));
+    FormatColor(color, arData.EmittanceColor_r, arData.EmittanceColor_g, arData.EmittanceColor_b);
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, BASE_COLOR_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, color));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, BASE_COLOR_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fEmittanceColorScale));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FALLOFF_START_ANGLE_JSON_NAME), Json_Value_ctor_double(&value, acosf(material.FalloffData_r) * RAD_TO_DEG_BSShaderData));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FALLOFF_STOP_ANGLE_JSON_NAME), Json_Value_ctor_double(&value, acosf(material.FalloffData_g) * RAD_TO_DEG_BSShaderData));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FALLOFF_START_OPACITY_JSON_NAME), Json_Value_ctor_double(&value, material.FalloffData_b));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FALLOFF_STOP_OPACITY_JSON_NAME), Json_Value_ctor_double(&value, material.FalloffData_a));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, LIGHTING_INFLUENCE_JSON_NAME), Json_Value_ctor_double(&value, material.fLightingInfluence));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ENVMAP_MIN_LOD_JSON_NAME), Json_Value_ctor_int(&value, material.ucEnvmapMinLOD));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SOFT_DEPTH_JSON_NAME), Json_Value_ctor_double(&value, material.fSoftDepth));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, BASE_COLOR_SCALE_JSON_NAME), Json_Value_ctor_double(&value, arData.fEmittanceColorScale));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FALLOFF_START_ANGLE_JSON_NAME), Json_Value_ctor_double(&value, acosf(arData.FalloffData_r) * RAD_TO_DEG_BSShaderData));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FALLOFF_STOP_ANGLE_JSON_NAME), Json_Value_ctor_double(&value, acosf(arData.FalloffData_g) * RAD_TO_DEG_BSShaderData));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FALLOFF_START_OPACITY_JSON_NAME), Json_Value_ctor_double(&value, arData.FalloffData_b));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FALLOFF_STOP_OPACITY_JSON_NAME), Json_Value_ctor_double(&value, arData.FalloffData_a));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, LIGHTING_INFLUENCE_JSON_NAME), Json_Value_ctor_double(&value, arData.fLightingInfluence));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ENVMAP_MIN_LOD_JSON_NAME), Json_Value_ctor_int(&value, arData.ucEnvmapMinLOD));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SOFT_DEPTH_JSON_NAME), Json_Value_ctor_double(&value, arData.fSoftDepth));
 }
 }   // namespace ns_BSShader_Util_BSEffectShader_CollectValues
 
@@ -3822,12 +3822,12 @@ static inline void FormatColor(char* text, float red, float green, float blue)
 }
 
 // Saves the material settings into a JSON object, one key per setting; the key names are the extern strings.
-void BSShader_Util_BSLightingShader_CollectValues(Value* arRoot, const BSShaderData& material)
+void BSShader_Util_BSLightingShader_CollectValues(Value* arRoot, const BSShaderData& arData)
 {
     BSShader_Util_BSShader_CollectValues(arRoot);
     Value value;
     char color[8];
-    if (BSShaderTextureSet* textures = material.spTextureSet)
+    if (BSShaderTextureSet* textures = arData.spTextureSet)
     {
         BSShader_Util_SetJSONTextureName(arRoot, DIFFUSE_TEXTURE_JSON_NAME, HAS_DIFFUSE_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_DIFFUSE);
         BSShader_Util_SetJSONTextureName(arRoot, NORMAL_TEXTURE_JSON_NAME, HAS_NORMAL_TEXTURE_JSON_NAME, textures, BSShaderProperty::TEXTYPE_NORMAL);
@@ -3852,58 +3852,58 @@ void BSShader_Util_BSLightingShader_CollectValues(Value* arRoot, const BSShaderD
         Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, DISPLACEMENT_TEXTURE_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, ""));
     }
 
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ENABLE_EDITOR_ALPHA_REF_JSON_NAME), Json_Value_ctor_bool(&value, material.bEnableEditorAlphaRef));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, RIM_LIGHTING_JSON_NAME), Json_Value_ctor_bool(&value, material.bRimLighting));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, RIM_POWER_JSON_NAME), Json_Value_ctor_double(&value, material.fRimPower));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, BACK_LIGHT_POWER_JSON_NAME), Json_Value_ctor_double(&value, material.fBackLightPower));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SUBSURFACE_LIGHTING_JSON_NAME), Json_Value_ctor_bool(&value, material.bSubSurfaceLighting));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SUBSURFACE_LIGHTING_ROLLOFF_JSON_NAME), Json_Value_ctor_double(&value, material.fSubSurfaceRolloff));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SPECULAR_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, material.bSpecularEnabled));
-    FormatColor(color, material.SpecularColor_r, material.SpecularColor_g, material.SpecularColor_b);
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ENABLE_EDITOR_ALPHA_REF_JSON_NAME), Json_Value_ctor_bool(&value, arData.bEnableEditorAlphaRef));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, RIM_LIGHTING_JSON_NAME), Json_Value_ctor_bool(&value, arData.bRimLighting));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, RIM_POWER_JSON_NAME), Json_Value_ctor_double(&value, arData.fRimPower));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, BACK_LIGHT_POWER_JSON_NAME), Json_Value_ctor_double(&value, arData.fBackLightPower));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SUBSURFACE_LIGHTING_JSON_NAME), Json_Value_ctor_bool(&value, arData.bSubSurfaceLighting));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SUBSURFACE_LIGHTING_ROLLOFF_JSON_NAME), Json_Value_ctor_double(&value, arData.fSubSurfaceRolloff));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SPECULAR_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, arData.bSpecularEnabled));
+    FormatColor(color, arData.SpecularColor_r, arData.SpecularColor_g, arData.SpecularColor_b);
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SPECULAR_COLOR_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, color));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SPECULAR_MULT_JSON_NAME), Json_Value_ctor_double(&value, material.fSpecularMult));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SMOOTHNESS_JSON_NAME), Json_Value_ctor_double(&value, material.fSmoothness));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FRESNEL_POWER_JSON_NAME), Json_Value_ctor_double(&value, material.fFresnelPower_ShaderDataEntry));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, WETNESS_CONTROL_SPEC_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fWetnessControl_SpecScale_ShaderDataEntry));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, WETNESS_CONTROL_SPEC_POWER_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fWetnessControl_SpecPowerScale_ShaderDataEntry));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, WETNESS_CONTROL_SPEC_MIN_JSON_NAME), Json_Value_ctor_double(&value, material.fWetnessControl_SpecMin_ShaderDataEntry));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, WETNESS_CONTROL_ENV_MAP_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fWetnessControl_EnvMapScale_ShaderDataEntry));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, WETNESS_CONTROL_FRESNEL_POWER_JSON_NAME), Json_Value_ctor_double(&value, material.fWetnessControl_FresnelPower_ShaderDataEntry));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, WETNESS_CONTROL_METALNESS_JSON_NAME), Json_Value_ctor_double(&value, material.fWetnessControl_Metalness_ShaderDataEntry));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ROOT_MATERIAL_PATH_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, BSFixedString_QString(&material.rootMaterialPath)));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ANISO_LIGHTING_JSON_NAME), Json_Value_ctor_bool(&value, material.bAnisoLighting));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, EMIT_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, material.bEmitEnabled));
-    FormatColor(color, material.EmittanceColor_r, material.EmittanceColor_g, material.EmittanceColor_b);
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SPECULAR_MULT_JSON_NAME), Json_Value_ctor_double(&value, arData.fSpecularMult));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SMOOTHNESS_JSON_NAME), Json_Value_ctor_double(&value, arData.fSmoothness));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FRESNEL_POWER_JSON_NAME), Json_Value_ctor_double(&value, arData.fFresnelPower_ShaderDataEntry));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, WETNESS_CONTROL_SPEC_SCALE_JSON_NAME), Json_Value_ctor_double(&value, arData.fWetnessControl_SpecScale_ShaderDataEntry));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, WETNESS_CONTROL_SPEC_POWER_SCALE_JSON_NAME), Json_Value_ctor_double(&value, arData.fWetnessControl_SpecPowerScale_ShaderDataEntry));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, WETNESS_CONTROL_SPEC_MIN_JSON_NAME), Json_Value_ctor_double(&value, arData.fWetnessControl_SpecMin_ShaderDataEntry));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, WETNESS_CONTROL_ENV_MAP_SCALE_JSON_NAME), Json_Value_ctor_double(&value, arData.fWetnessControl_EnvMapScale_ShaderDataEntry));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, WETNESS_CONTROL_FRESNEL_POWER_JSON_NAME), Json_Value_ctor_double(&value, arData.fWetnessControl_FresnelPower_ShaderDataEntry));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, WETNESS_CONTROL_METALNESS_JSON_NAME), Json_Value_ctor_double(&value, arData.fWetnessControl_Metalness_ShaderDataEntry));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ROOT_MATERIAL_PATH_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, BSFixedString_QString(&arData.rootMaterialPath)));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ANISO_LIGHTING_JSON_NAME), Json_Value_ctor_bool(&value, arData.bAnisoLighting));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, EMIT_ENABLED_JSON_NAME), Json_Value_ctor_bool(&value, arData.bEmitEnabled));
+    FormatColor(color, arData.EmittanceColor_r, arData.EmittanceColor_g, arData.EmittanceColor_b);
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, EMIT_COLOR_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, color));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, EMITTANCE_MULT_JSON_NAME), Json_Value_ctor_double(&value, material.fEmittanceMult));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, MODEL_SPACE_NORMALS_JSON_NAME), Json_Value_ctor_bool(&value, material.bModelSpaceNormals));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, EXTERNAL_EMITTANCE_JSON_NAME), Json_Value_ctor_bool(&value, material.bExternalEmittance));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, BACK_LIGHTING_JSON_NAME), Json_Value_ctor_bool(&value, material.bBackLighting));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, RECEIVE_SHADOWS_JSON_NAME), Json_Value_ctor_bool(&value, material.bReceiveShadows));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, HIDE_SECRET_JSON_NAME), Json_Value_ctor_bool(&value, material.bHideSecret));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, CAST_SHADOWS_JSON_NAME), Json_Value_ctor_bool(&value, material.bCastShadows));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, DISSOLVE_FADE_JSON_NAME), Json_Value_ctor_bool(&value, material.bDissolveFade));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ASSUME_SHADOWMASK_JSON_NAME), Json_Value_ctor_bool(&value, material.bAssumeShadowmask));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, EMITTANCE_MULT_JSON_NAME), Json_Value_ctor_double(&value, arData.fEmittanceMult));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, MODEL_SPACE_NORMALS_JSON_NAME), Json_Value_ctor_bool(&value, arData.bModelSpaceNormals));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, EXTERNAL_EMITTANCE_JSON_NAME), Json_Value_ctor_bool(&value, arData.bExternalEmittance));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, BACK_LIGHTING_JSON_NAME), Json_Value_ctor_bool(&value, arData.bBackLighting));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, RECEIVE_SHADOWS_JSON_NAME), Json_Value_ctor_bool(&value, arData.bReceiveShadows));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, HIDE_SECRET_JSON_NAME), Json_Value_ctor_bool(&value, arData.bHideSecret));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, CAST_SHADOWS_JSON_NAME), Json_Value_ctor_bool(&value, arData.bCastShadows));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, DISSOLVE_FADE_JSON_NAME), Json_Value_ctor_bool(&value, arData.bDissolveFade));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ASSUME_SHADOWMASK_JSON_NAME), Json_Value_ctor_bool(&value, arData.bAssumeShadowmask));
     // Texture slot 2 holds the glow map.
-    BSShaderTextureSet* textures = material.spTextureSet;
+    BSShaderTextureSet* textures = arData.spTextureSet;
     const char* glowPath = textures ? textures->vtable[41](textures, 2) : 0;
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, GLOWMAP_JSON_NAME), Json_Value_ctor_bool(&value, glowPath && *glowPath));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, PARALLAX_OCCLUSION_HEIGHT_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fParallaxOcclusionHeightScale));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, PARALLAX_OCCLUSION_MAX_PASSES_JSON_NAME), Json_Value_ctor_double(&value, material.fParallaxOcclusionMaxPasses));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, PARALLAX_INNER_LAYER_USCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fParallaxInnerLayerUScale));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, PARALLAX_INNER_LAYER_VSCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fParallaxInnerLayerVScale));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, PARALLAX_REFRACTION_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fParallaxRefractionScale));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, PARALLAX_LAYER_THICKNESS_JSON_NAME), Json_Value_ctor_double(&value, material.fParallaxLayerThickness));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ENVIRONMENT_MAPPING_WINDOW_JSON_NAME), Json_Value_ctor_bool(&value, material.bEnvironmentMappingWindow));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ENVIRONMENT_MAPPING_EYE_JSON_NAME), Json_Value_ctor_bool(&value, material.bEnvironmentMappingEye));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, HAIR_JSON_NAME), Json_Value_ctor_bool(&value, material.bHair));
-    FormatColor(color, material.HairTintColor_r, material.HairTintColor_g, material.HairTintColor_b);
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, PARALLAX_OCCLUSION_HEIGHT_SCALE_JSON_NAME), Json_Value_ctor_double(&value, arData.fParallaxOcclusionHeightScale));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, PARALLAX_OCCLUSION_MAX_PASSES_JSON_NAME), Json_Value_ctor_double(&value, arData.fParallaxOcclusionMaxPasses));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, PARALLAX_INNER_LAYER_USCALE_JSON_NAME), Json_Value_ctor_double(&value, arData.fParallaxInnerLayerUScale));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, PARALLAX_INNER_LAYER_VSCALE_JSON_NAME), Json_Value_ctor_double(&value, arData.fParallaxInnerLayerVScale));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, PARALLAX_REFRACTION_SCALE_JSON_NAME), Json_Value_ctor_double(&value, arData.fParallaxRefractionScale));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, PARALLAX_LAYER_THICKNESS_JSON_NAME), Json_Value_ctor_double(&value, arData.fParallaxLayerThickness));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ENVIRONMENT_MAPPING_WINDOW_JSON_NAME), Json_Value_ctor_bool(&value, arData.bEnvironmentMappingWindow));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, ENVIRONMENT_MAPPING_EYE_JSON_NAME), Json_Value_ctor_bool(&value, arData.bEnvironmentMappingEye));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, HAIR_JSON_NAME), Json_Value_ctor_bool(&value, arData.bHair));
+    FormatColor(color, arData.HairTintColor_r, arData.HairTintColor_g, arData.HairTintColor_b);
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, HAIR_TINT_COLOR_JSON_NAME), Json_Value_ctor_char_jsoncpp_2(&value, color));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, GRAYSCALE_TO_PALETTE_SCALE_JSON_NAME), Json_Value_ctor_double(&value, material.fLookupScale));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, TREE_JSON_NAME), Json_Value_ctor_bool(&value, material.bTree));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FACEGEN_JSON_NAME), Json_Value_ctor_bool(&value, material.bFacegen));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SKINTINT_JSON_NAME), Json_Value_ctor_bool(&value, material.SkinTint));
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, TESSELLATE_JSON_NAME), Json_Value_ctor_bool(&value, material.Tessellate));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, GRAYSCALE_TO_PALETTE_SCALE_JSON_NAME), Json_Value_ctor_double(&value, arData.fLookupScale));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, TREE_JSON_NAME), Json_Value_ctor_bool(&value, arData.bTree));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, FACEGEN_JSON_NAME), Json_Value_ctor_bool(&value, arData.bFacegen));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, SKINTINT_JSON_NAME), Json_Value_ctor_bool(&value, arData.SkinTint));
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, TESSELLATE_JSON_NAME), Json_Value_ctor_bool(&value, arData.Tessellate));
 }
 }   // namespace ns_BSShader_Util_BSLightingShader_CollectValues
 
@@ -4114,9 +4114,9 @@ bool BSShaderData_lambda_46d5e3f6_operator_call(unsigned int* apValue, layout::B
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSShaderData_lambda_c5905188_operator_call(void*, void** handle)
+bool BSShaderData_lambda_c5905188_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 
@@ -4638,11 +4638,11 @@ void BSLightingShaderProperty::BSLightingShaderProperty_SetBackLightPower(float 
 namespace ns_BSEffectShaderProperty_SetBaseColor_NiColorA {
 void BSEffectShaderProperty_SetBaseColor_NiColorA(BSEffectShaderProperty* self, uint64_t aBaseColor)
 {
-    const uint64_t value2 = reinterpret_cast<uint64_t>(self->pMaterial);
-    *reinterpret_cast<uint32_t*>(value2 + 0x48) = *reinterpret_cast<const uint32_t*>(aBaseColor);
-    *reinterpret_cast<uint32_t*>(value2 + 0x4c) = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x4);
-    *reinterpret_cast<uint32_t*>(value2 + 0x50) = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x8);
-    *reinterpret_cast<uint32_t*>(value2 + 0x54) = *reinterpret_cast<const uint32_t*>(aBaseColor + 0xc);
+    const uint64_t material = reinterpret_cast<uint64_t>(self->pMaterial);
+    *reinterpret_cast<uint32_t*>(material + 0x48) = *reinterpret_cast<const uint32_t*>(aBaseColor);
+    *reinterpret_cast<uint32_t*>(material + 0x4c) = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x4);
+    *reinterpret_cast<uint32_t*>(material + 0x50) = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x8);
+    *reinterpret_cast<uint32_t*>(material + 0x54) = *reinterpret_cast<const uint32_t*>(aBaseColor + 0xc);
 }
 }   // namespace ns_BSEffectShaderProperty_SetBaseColor_NiColorA
 

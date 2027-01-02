@@ -891,7 +891,7 @@ namespace BSThread {
 namespace BSJobs {
     class JobThread {
     public:
-        void Start(BSThread::StackSize aeStackSize, int32_t aiPriority, int32_t aiAffinity, uint32_t auiIndex);
+        void Start(BSThread::StackSize aeStackSize, int32_t aiCore, int32_t aiPriority, uint32_t aThreadNum);
     };
 }
 
@@ -1523,8 +1523,8 @@ namespace BSJobs {
         };
 
         // src: PC_PDB_2019 (bound names)
-        JobListLocal(const BSFixedString& arName, unsigned char aucPriority, unsigned int auiMaxThreads,
-            unsigned int auiExtraJobs, unsigned int auiMaxJobs, BSEventFlag* apDoneFlag, bool abForceParallel);
+        JobListLocal(const BSFixedString& arName, unsigned char aPriority, unsigned int aNumThreads,
+            unsigned int auiMaxJobs, unsigned int auiMaxSyncs, BSEventFlag* apEventFlag, bool abFavorSecondaryIfAvailable);
         void Reset();
 
         BSTArray<JobInstance> JobA;                                 // +00
@@ -2542,9 +2542,9 @@ extern uint32_t BSJobs_JobListLocal_JobListA_iAllocSize;
 extern BSTArrayBase BSJobs_JobListLocal_JobListA_iSize;
 extern uint32_t BSJobs_JobListLocal_RegisterLock;
 
-void BSJobs_JobListLocal_Register(JobList* record)
+void BSJobs_JobListLocal_Register(JobList* apJobList)
 {
-    JobListLocal* object = record->pJob;
+    JobListLocal* object = apJobList->pJob;
     BSFixedString* rname;
     if (object != nullptr)
     {
@@ -2588,7 +2588,7 @@ void BSJobs_JobListLocal_Register(JobList* record)
     {
         void** slot = (void**)BSJobs_JobListLocal_JobListA.data + index;
         if (slot != nullptr)
-            *slot = record;
+            *slot = apJobList;
     }
 
     _mm_mfence();
@@ -2790,7 +2790,7 @@ struct Array : BSTArrayHeapAllocator, BSTArrayBase {
     }
 
     // src: reasoned name
-    bool __fastcall Resize(uint32_t a_newSize);
+    bool __fastcall SetSize(uint32_t a_newSize);
 };
 
 extern "C" {
@@ -2808,7 +2808,7 @@ static __forceinline void ConstructRange(uint64_t* a_start, uint32_t a_count) {
     }
 }
 
-bool __fastcall Array::Resize(uint32_t aiNewSize) {
+bool __fastcall Array::SetSize(uint32_t aiNewSize) {
     bool bres = true;
     if (aiNewSize == 0) {
         clear();

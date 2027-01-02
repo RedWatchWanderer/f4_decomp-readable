@@ -16568,8 +16568,8 @@ class VM
 {
 public:
     char pad[0x30];
-    MemoryHeap* pHeap; // +0x30
-    MemoryHeap* GetMemoryHeap() const { return pHeap; }
+    MemoryHeap* MHeap; // +0x30
+    MemoryHeap* GetMemoryHeap() const { return MHeap; }
 };
 
 class GASRefCountBase
@@ -151030,7 +151030,7 @@ namespace ASUtils
 
 namespace NumberUtil
 {
-    double POSITIVE_INFINITY();
+    double NaN();
     double POSITIVE_ZERO();
     double StringToDouble(const char* str, unsigned long strLen, unsigned long* offset);
     double StringToInt(const char* str, unsigned long strLen, long radix, unsigned long* offset);
@@ -151369,7 +151369,7 @@ CheckResult Value::Convert2NumberInternal(Number& result, KindType kind) const
         unsigned long ws = ASUtils::SkipWhiteSpace(tail);
         __int64 byteIdx = UTF8Util::GetByteIndex(ws, pstr + offset, len - offset);
         if (static_cast<unsigned long>(offset + byteIdx) < len)
-            result = NumberUtil::POSITIVE_INFINITY();
+            result = NumberUtil::NaN();
         else
             result = d;
         return true;
@@ -151415,7 +151415,7 @@ inline CheckResult Value::Convert2NumberInline(Number& result) const
     switch (kind)
     {
     case kUndefined:
-        result = NumberUtil::POSITIVE_INFINITY();
+        result = NumberUtil::NaN();
         break;
     case kBoolean:
         result = value.VS._1.VBool ? 1.0 : NumberUtil::POSITIVE_ZERO();

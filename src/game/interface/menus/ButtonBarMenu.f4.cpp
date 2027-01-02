@@ -944,10 +944,10 @@ public:
 
 // src: PC_PDB_2019 0x140b06c00
 template <>
-void BSGFxObject::make_unique_ptr<BSGFxDisplayObject, BSGFxShaderFXTarget, char[10]>(std::unique_ptr<BSGFxDisplayObject>& pointer,
-                                                                                   BSGFxShaderFXTarget& first, char (&second)[10])
+void BSGFxObject::make_unique_ptr<BSGFxDisplayObject, BSGFxShaderFXTarget, char[10]>(std::unique_ptr<BSGFxDisplayObject>& arPointer,
+                                                                                   BSGFxShaderFXTarget& arParam1, char (&arParam2)[10])
 {
-    pointer = std::unique_ptr<BSGFxDisplayObject>(new BSGFxDisplayObject(first, second));
+    arPointer = std::unique_ptr<BSGFxDisplayObject>(new BSGFxDisplayObject(arParam1, arParam2));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_BSGFxDisplayObject
 
@@ -1044,7 +1044,7 @@ public:
 
     // Makes a T from the argument and gives it to the pointer.  src: PC_PDB_2019 (bound name)
     template <class T, class A>
-    static void make_unique_ptr(std::unique_ptr<T>& pointer, A& argument);
+    static void make_unique_ptr(std::unique_ptr<T>& arPointer, A& arParam1);
 
     // BSGFxObject::BSGFxObject  // src: PC_PDB_2019 (bound name)
     BSGFxObject(const Scaleform::GFx::Value& value);
@@ -1145,10 +1145,10 @@ public:
 
 // src: PC_PDB_2019 0x140b06da0
 template <>
-void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Value>(std::unique_ptr<BSGFxShaderFXTarget>& pointer,
-                                                                            Scaleform::GFx::Value& argument)
+void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Value>(std::unique_ptr<BSGFxShaderFXTarget>& arPointer,
+                                                                            Scaleform::GFx::Value& arParam1)
 {
-    pointer = std::unique_ptr<BSGFxShaderFXTarget>(new BSGFxShaderFXTarget(argument));
+    arPointer = std::unique_ptr<BSGFxShaderFXTarget>(new BSGFxShaderFXTarget(arParam1));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value
 
@@ -1253,7 +1253,7 @@ public:
 
     // Makes a T from the argument and gives it to the pointer.  src: PC_PDB_2019 (bound name)
     template <class T, class A>
-    static void make_unique_ptr(std::unique_ptr<T>& pointer, A& argument);
+    static void make_unique_ptr(std::unique_ptr<T>& arPointer, A& arParam1);
 
     // BSGFxObject::BSGFxObject  // src: PC_PDB_2019 (bound name)
     BSGFxObject(const Scaleform::GFx::Value& value);
@@ -1333,10 +1333,10 @@ public:
 
 // src: PC_PDB_2019 0x140b06e50
 template <>
-void BSGFxObject::make_unique_ptr<ButtonHintDataVector, Scaleform::GFx::Movie>(std::unique_ptr<ButtonHintDataVector>& pointer,
-                                                                             Scaleform::GFx::Movie& argument)
+void BSGFxObject::make_unique_ptr<ButtonHintDataVector, Scaleform::GFx::Movie>(std::unique_ptr<ButtonHintDataVector>& arPointer,
+                                                                             Scaleform::GFx::Movie& arParam1)
 {
-    pointer = std::unique_ptr<ButtonHintDataVector>(new ButtonHintDataVector(argument));
+    arPointer = std::unique_ptr<ButtonHintDataVector>(new ButtonHintDataVector(arParam1));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_ButtonHintDataVector_Scaleform_GFx_Movie
 

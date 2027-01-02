@@ -382,14 +382,14 @@ void BeamProjectile_Handle3DLoaded(BeamProjectile* apThis)
 extern "C" void BSVisit_TraverseScenegraphNodes_lambda_bd5d6023(void* self, void* arg);
 extern "C" void Projectile_Set3D(void* self, void* arg, uint8_t flag);
 
-extern "C" void BeamProjectile_Set3D(void* self, void* arg, uint8_t flag)
+extern "C" void BeamProjectile_Set3D(void* self, void* apObject, uint8_t abQueue3DTasks)
 {
     NiAVObject* pcurrent3D = reinterpret_cast<BeamProjectile*>(self)->Get3D();
-    if (pcurrent3D != nullptr && pcurrent3D != arg) {
+    if (pcurrent3D != nullptr && pcurrent3D != apObject) {
         void* local = self;
         BSVisit_TraverseScenegraphNodes_lambda_bd5d6023(pcurrent3D, &local);
     }
-    Projectile_Set3D(self, arg, flag);
+    Projectile_Set3D(self, apObject, abQueue3DTasks);
 }
 
 // @f4 0x140fa55a0  game/ai/combat/BeamProjectile.cpp:93
@@ -1020,13 +1020,13 @@ bool BeamProjectile_lambda_63f82da8_helper_func_cdecl(ManagedObject* const& aHan
 // @f4 0x140fa5fb0  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_BSProceduralGeomEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start,
+int Find_BSProceduralGeomEvent_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<BSProceduralGeomEvent>*,BSTEventSink<BSProceduralGeomEvent>*>& arFunctor)
 {
     int result = -1;
-    uint32_t isize = arr->count;
-    for (uint32_t i = start; i < isize && result == -1; ++i) {
-        if (((void**)arr->data)[i] == *(void**)key)
+    uint32_t isize = arArray->count;
+    for (uint32_t i = aiStartIndex; i < isize && result == -1; ++i) {
+        if (((void**)arArray->data)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -1039,11 +1039,11 @@ struct PointerArray {
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_BSTEventSink_BSProceduralGeomEvent(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSProceduralGeomEvent(PointerArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->pBuffer[i] == item) {
+    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -1947,12 +1947,10 @@ void init_bhkConvert_vHk2BSScaleSC_BeamProjectile()
 }
 
 // @f4 0x142be83b0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

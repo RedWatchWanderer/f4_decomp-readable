@@ -280,10 +280,10 @@ void* hknpDeactivationStepInfo_scalar_deleting_dtor(void* object, uint32_t flags
 void hkBlockStreamBase_Stream_clear(void*, void*, void*);
 void hkBlockStreamBase_Stream_append(void*, void*, void*);
 
-void hkBlockStream_hknpCollisionCache_clearAndSteal(void* apArg1, void* apArg2, void* apArg3)
+void hkBlockStream_hknpCollisionCache_clearAndSteal(void* apArg1, void* tlAllocator, void* inStream)
 {
-    hkBlockStreamBase_Stream_clear(apArg1, apArg2, apArg3);
-    hkBlockStreamBase_Stream_append(apArg1, apArg2, apArg3);
+    hkBlockStreamBase_Stream_clear(apArg1, tlAllocator, inStream);
+    hkBlockStreamBase_Stream_append(apArg1, tlAllocator, inStream);
 }
 
 // @f4 0x141777020  Havok/physics/physics/dynamics/world/hknpWorld.inl:308

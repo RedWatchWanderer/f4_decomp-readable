@@ -2099,9 +2099,9 @@ void AvmDisplayObj::SetFirstFrameCalledFlag(bool v)
 
 // @f4 0x1420cfc60  Scaleform/gfx/as3/as3_value.h:1572
 // Writes a 32-bit value through the given pointer.
-void Scaleform_GFx_AS3_Value_SetFlags(layout::AS3_Value* target, int value)
+void Scaleform_GFx_AS3_Value_SetFlags(layout::AS3_Value* target, int flags)
 {
-    target->Flags = value;
+    target->Flags = flags;
 }
 
 // @f4 0x1420cfc70  Scaleform/gfx/as3/as3_slot.cpp:128
@@ -2200,9 +2200,9 @@ void Scaleform_GFx_AvmSpriteBase_SetHitAreaNotify() {
 // @f4 0x1420cfd30  Scaleform/gfx/as3/as3_avmbutton.cpp:525
 void Scaleform_GFx_AS3_AvmButton_SetStateObject(void*, int, void*);
 
-void Scaleform_GFx_AS3_AvmButton_SetHitStateObject(void* apArg1, void* apArg2)
+void Scaleform_GFx_AS3_AvmButton_SetHitStateObject(void* apArg1, void* ch)
 {
-    Scaleform_GFx_AS3_AvmButton_SetStateObject(apArg1, Scaleform::GFx::Button::Hit, apArg2);
+    Scaleform_GFx_AS3_AvmButton_SetStateObject(apArg1, Scaleform::GFx::Button::Hit, ch);
 }
 
 // @f4 0x1420cfd40  Scaleform/gfx/GFx_TextField.h:198
@@ -3751,9 +3751,9 @@ void Stage::SetOrientation(ASStringNode** newOrient)
 // @f4 0x1420d0f70  Scaleform/gfx/as3/as3_avmbutton.cpp:497
 void Scaleform_GFx_AS3_AvmButton_SetStateObject(void*, int, void*);
 
-void Scaleform_GFx_AS3_AvmButton_SetOverStateObject(void* apArg1, void* apArg2)
+void Scaleform_GFx_AS3_AvmButton_SetOverStateObject(void* apArg1, void* ch)
 {
-    Scaleform_GFx_AS3_AvmButton_SetStateObject(apArg1, Scaleform::GFx::Button::Over, apArg2);
+    Scaleform_GFx_AS3_AvmButton_SetStateObject(apArg1, Scaleform::GFx::Button::Over, ch);
 }
 
 // @f4 0x1420d0f80  Scaleform/gfx/as3/as3_gc.cpp:62
@@ -3875,9 +3875,9 @@ void Scaleform_Render_Point_float_SetPoint_AS3_All(Scaleform_Render_Point_float*
 
 // @f4 0x1420d1060  Scaleform/render/render_types2d.h:208
 // Stores the value into both floats of the pair held by the object.
-void Scaleform_Render_Point_float_SetPoint_AS3_All_2(layout::Render_Point_float* values, float v)
+void Scaleform_Render_Point_float_SetPoint_AS3_All_2(layout::Render_Point_float* values, float val)
 {
-    values->x = values->y = v;
+    values->x = values->y = val;
 }
 
 // @f4 0x1420d1070  Scaleform/render/render_types2d.h:209
@@ -4939,10 +4939,10 @@ void Scaleform_GFx_AS3_SetSlotStringNode(char* obj, unsigned long offset, ASStri
 // @f4 0x1420d2580  Scaleform/gfx/as3/as3_object.cpp:1403
 extern void Scaleform_GFx_AS3_Traits_SetSlotValue(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_GFx_AS3_Object_SetSlotValue(int64_t argument1,uint64_t argument2,uint32_t argument3,uint64_t argument4)
+uint64_t Scaleform_GFx_AS3_Object_SetSlotValue(int64_t argument1,uint64_t argument2,uint32_t ind,uint64_t value)
 {
-  Scaleform_GFx_AS3_Traits_SetSlotValue((uint64_t)(*(int64_t *)(argument1 + 0x28)), argument2, ((uint64_t)argument3 - 1) +
-                (uint64_t)*(uint32_t *)(*(int64_t *)(argument1 + 0x28) + 0x58), argument4, (uint64_t)(argument1));
+  Scaleform_GFx_AS3_Traits_SetSlotValue((uint64_t)(*(int64_t *)(argument1 + 0x28)), argument2, ((uint64_t)ind - 1) +
+                (uint64_t)*(uint32_t *)(*(int64_t *)(argument1 + 0x28) + 0x58), value, (uint64_t)(argument1));
   return argument2;
 }
 
@@ -5758,9 +5758,9 @@ void Scaleform_GFx_AS3_Value_SetUndefined(Value* object)
 // @f4 0x1420d3be0  Scaleform/gfx/as3/as3_avmbutton.cpp:483
 void Scaleform_GFx_AS3_AvmButton_SetStateObject(void*, int, void*);
 
-void Scaleform_GFx_AS3_AvmButton_SetUpStateObject(void* apArg1, void* apArg2)
+void Scaleform_GFx_AS3_AvmButton_SetUpStateObject(void* apArg1, void* ch)
 {
-    Scaleform_GFx_AS3_AvmButton_SetStateObject(apArg1, Scaleform::GFx::Button::Up, apArg2);
+    Scaleform_GFx_AS3_AvmButton_SetStateObject(apArg1, Scaleform::GFx::Button::Up, ch);
 }
 
 // @f4 0x1420d3bf0  Scaleform/gfx/as3/as3_object.cpp:1716
@@ -7668,9 +7668,9 @@ bool Tracer::SubstituteGetlocal(UPInt& bcp, UPInt ccp, TR::State& st, int src_re
 // @f4 0x1420d7b20  Scaleform/gfx/GFx_ASString.h:437
 extern layout::ASStringNode* Scaleform_GFx_ASConstString_SubstringNode(uint64_t, uint64_t, uint64_t);
 
-int64_t * Scaleform_GFx_ASString_Substring(uint64_t argument1,int64_t *argument2,uint32_t argument3,uint32_t argument4)
+int64_t * Scaleform_GFx_ASString_Substring(uint64_t argument1,int64_t *argument2,uint32_t start,uint32_t end)
 {
-  layout::ASStringNode* substringNode = Scaleform_GFx_ASConstString_SubstringNode(argument1, (uint64_t)(argument3), (uint64_t)(argument4));
+  layout::ASStringNode* substringNode = Scaleform_GFx_ASConstString_SubstringNode(argument1, (uint64_t)(start), (uint64_t)(end));
   *argument2 = reinterpret_cast<int64_t>(substringNode);
   ++substringNode->RefCount;
   return argument2;
@@ -7818,7 +7818,7 @@ bool CTraits::SupportsInterface(const Traits& itraits) const
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_CTraits_SupportsInterface
 
 // @f4 0x1420d7c60  Scaleform/gfx/as3/as3_instance.cpp:90
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_InstanceTraits_Traits_SupportsInterface()
 {
     return false;
@@ -8470,9 +8470,9 @@ void Scaleform_GFx_AS3_AvmButton_SwitchState(AvmButton* context, int mouseState)
 // @f4 0x1420d83a0  Scaleform/render/Render_Image.h:1449
 void Scaleform_Render_Image_releaseTexture(void* self);
 
-void Scaleform_Render_Image_TextureLost(void* self, int flag)
+void Scaleform_Render_Image_TextureLost(void* self, int reason)
 {
-    if (flag == 0)
+    if (reason == 0)
         Scaleform_Render_Image_releaseTexture(self);
 }
 
@@ -8549,9 +8549,9 @@ void VM::Throw(const Scaleform::GFx::AS3::Value& e)
 extern unsigned char Scaleform_GFx_AS3_fl_ArgumentErrorTI[];
 void Scaleform_GFx_AS3_VM_ThrowErrorInternal(void*, void*, void*);
 
-void Scaleform_GFx_AS3_VM_ThrowArgumentError(void* apArg1, void* apArg2)
+void Scaleform_GFx_AS3_VM_ThrowArgumentError(void* apArg1, void* e)
 {
-    Scaleform_GFx_AS3_VM_ThrowErrorInternal(apArg1, apArg2, Scaleform_GFx_AS3_fl_ArgumentErrorTI);
+    Scaleform_GFx_AS3_VM_ThrowErrorInternal(apArg1, e, Scaleform_GFx_AS3_fl_ArgumentErrorTI);
 }
 
 // @f4 0x1420d83f0  Scaleform/gfx/as3/as3_vm.cpp:5806
@@ -8569,9 +8569,9 @@ void Scaleform_GFx_AS3_VM_ThrowError(void* apArg1, void* e)
 extern unsigned char Scaleform_GFx_AS3_fl_EvalErrorTI[];
 void Scaleform_GFx_AS3_VM_ThrowErrorInternal(void*, void*, void*);
 
-void Scaleform_GFx_AS3_VM_ThrowEvalError(void* apArg1, void* apArg2)
+void Scaleform_GFx_AS3_VM_ThrowEvalError(void* apArg1, void* e)
 {
-    Scaleform_GFx_AS3_VM_ThrowErrorInternal(apArg1, apArg2, Scaleform_GFx_AS3_fl_EvalErrorTI);
+    Scaleform_GFx_AS3_VM_ThrowErrorInternal(apArg1, e, Scaleform_GFx_AS3_fl_EvalErrorTI);
 }
 
 // @f4 0x1420d8760  Scaleform/gfx/as3/as3_vm.cpp:5861
@@ -8659,9 +8659,9 @@ void Tracer::ThrowMergeTypeError(const Traits& to_tr, const Traits& from_tr) con
 extern unsigned char Scaleform_GFx_AS3_fl_RangeErrorTI[];
 void Scaleform_GFx_AS3_VM_ThrowErrorInternal(void*, void*, void*);
 
-void Scaleform_GFx_AS3_VM_ThrowRangeError(void* apArg1, void* apArg2)
+void Scaleform_GFx_AS3_VM_ThrowRangeError(void* apArg1, void* e)
 {
-    Scaleform_GFx_AS3_VM_ThrowErrorInternal(apArg1, apArg2, Scaleform_GFx_AS3_fl_RangeErrorTI);
+    Scaleform_GFx_AS3_VM_ThrowErrorInternal(apArg1, e, Scaleform_GFx_AS3_fl_RangeErrorTI);
 }
 
 // @f4 0x1420d87d0  Scaleform/gfx/as3/as3_vm.cpp:5821
@@ -8679,9 +8679,9 @@ void Scaleform_GFx_AS3_VM_ThrowReferenceError(void* apArg1, void* e)
 extern unsigned char Scaleform_GFx_AS3_fl_SecurityErrorTI[];
 void Scaleform_GFx_AS3_VM_ThrowErrorInternal(void*, void*, void*);
 
-void Scaleform_GFx_AS3_VM_ThrowSecurityError(void* apArg1, void* apArg2)
+void Scaleform_GFx_AS3_VM_ThrowSecurityError(void* apArg1, void* e)
 {
-    Scaleform_GFx_AS3_VM_ThrowErrorInternal(apArg1, apArg2, Scaleform_GFx_AS3_fl_SecurityErrorTI);
+    Scaleform_GFx_AS3_VM_ThrowErrorInternal(apArg1, e, Scaleform_GFx_AS3_fl_SecurityErrorTI);
 }
 
 // @f4 0x1420d87f0  Scaleform/gfx/as3/as3_vm.cpp:5831
@@ -8699,9 +8699,9 @@ void Scaleform_GFx_AS3_VM_ThrowSyntaxError(void* apArg1, void* e)
 extern unsigned char Scaleform_GFx_AS3_fl_TypeErrorTI[];
 void Scaleform_GFx_AS3_VM_ThrowErrorInternal(void*, void*, void*);
 
-void Scaleform_GFx_AS3_VM_ThrowTypeError(void* apArg1, void* apArg2)
+void Scaleform_GFx_AS3_VM_ThrowTypeError(void* apArg1, void* e)
 {
-    Scaleform_GFx_AS3_VM_ThrowErrorInternal(apArg1, apArg2, Scaleform_GFx_AS3_fl_TypeErrorTI);
+    Scaleform_GFx_AS3_VM_ThrowErrorInternal(apArg1, e, Scaleform_GFx_AS3_fl_TypeErrorTI);
 }
 
 // @f4 0x1420d8810  Scaleform/gfx/as3/as3_vm.cpp:5841
@@ -8719,9 +8719,9 @@ void Scaleform_GFx_AS3_VM_ThrowURIError(void* apArg1, void* e)
 extern unsigned char Scaleform_GFx_AS3_fl_UninitializedErrorTI[];
 void Scaleform_GFx_AS3_VM_ThrowErrorInternal(void*, void*, void*);
 
-void Scaleform_GFx_AS3_VM_ThrowUninitializedError(void* apArg1, void* apArg2)
+void Scaleform_GFx_AS3_VM_ThrowUninitializedError(void* apArg1, void* e)
 {
-    Scaleform_GFx_AS3_VM_ThrowErrorInternal(apArg1, apArg2, Scaleform_GFx_AS3_fl_UninitializedErrorTI);
+    Scaleform_GFx_AS3_VM_ThrowErrorInternal(apArg1, e, Scaleform_GFx_AS3_fl_UninitializedErrorTI);
 }
 
 // @f4 0x1420d8830  Scaleform/gfx/as3/as3_vm.cpp:5846
@@ -10870,7 +10870,7 @@ namespace GFx
 {
 namespace NumberUtil
 {
-double POSITIVE_INFINITY(); // src: PC_PDB_2019 0x1421ae900
+double NaN(); // src: PC_PDB_2019 0x1421ae900
 double POSITIVE_ZERO();     // src: PC_PDB_2019 0x1421ae940
 }
 
@@ -10942,7 +10942,7 @@ CheckResult Value::ToNumberValueInline()
     switch (kind)
     {
     case kUndefined:
-        number = NumberUtil::POSITIVE_INFINITY();
+        number = NumberUtil::NaN();
         break;
     case kBoolean:
         number = value.boolean ? 1.0 : NumberUtil::POSITIVE_ZERO();
@@ -11236,7 +11236,7 @@ template void Matrix2x4<float>::TransformByInverse(Point<float>* result, const P
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_TransformByInverse_AS3_All_2
 
 // @f4 0x1420da720  Scaleform/render/Render_Image.h:1364
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_Image_Unmap()
 {
     return false;
@@ -12175,16 +12175,16 @@ namespace Scaleform
 void* Scaleform_GFx_AS3_Traits_GetVT(void* self, const int* ref);
 void Scaleform_GFx_AS3_VTable_SetMethod(void* self, __int64 hi, __int64 other, int kind);
 
-void Scaleform_GFx_AS3_Traits_UpdateVT(void* self, const int* ref, __int64 other, int kind)
+void Scaleform_GFx_AS3_Traits_UpdateVT(void* self, const int* ref, __int64 other, int new_bt)
 {
     void* p = Scaleform_GFx_AS3_Traits_GetVT(self, ref);
     int packed = *ref;
     __int64 hi = (__int64)packed >> 15;
     int type = (packed << 17) >> 27;
-    if (type == 0xb && kind != type) {
+    if (type == 0xb && new_bt != type) {
         return;
     }
-    Scaleform_GFx_AS3_VTable_SetMethod(p, hi, other, kind);
+    Scaleform_GFx_AS3_VTable_SetMethod(p, hi, other, new_bt);
 }
 
 // @f4 0x1420dad10  Scaleform/gfx/as3/as3_avmtextfield.h:168
@@ -12424,15 +12424,15 @@ struct File {
 };
 }
 
-extern "C" void Scaleform_GFx_AS3_SocketBuffer_Write_File(Cls* self, void* obj)
+extern "C" void Scaleform_GFx_AS3_SocketBuffer_Write_File(Cls* self, void* str)
 {
     uint32_t count = self->count18;
     uint32_t local = count;
     typedef void (*Fn)(void*, uint32_t*, uint32_t);
-    reinterpret_cast<Scaleform::File*>(obj)->Write(&local, 4);
+    reinterpret_cast<Scaleform::File*>(str)->Write(&local, 4);
     if (count != 0) {
-        void** vtable2 = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<Fn>(vtable2[9])(obj, static_cast<uint32_t*>(self->Data_Data_Data), self->count18);
+        void** vtable2 = *reinterpret_cast<void***>(str);
+        reinterpret_cast<Fn>(vtable2[9])(str, static_cast<uint32_t*>(self->Data_Data_Data), self->count18);
     }
 }
 
@@ -12446,11 +12446,11 @@ struct SocketBuffer
 };
 
 // src: reasoned name — copies into the tail of the buffer.
-int Scaleform_GFx_AS3_SocketBuffer_Write_uchar(SocketBuffer* self, void* src, int32_t size)
+int Scaleform_GFx_AS3_SocketBuffer_Write_uchar(SocketBuffer* self, void* pbufer, int32_t numBytes)
 {
-    char* dest = (char*)self->Data_Data_Size + self->Data_Data_Data - size;
-    memcpy(dest, src, size);
-    return size;
+    char* dest = (char*)self->Data_Data_Size + self->Data_Data_Data - numBytes;
+    memcpy(dest, pbufer, numBytes);
+    return numBytes;
 }
 
 // @f4 0x1420db910  Scaleform/render/render_pathdatapacker.h:207
@@ -14181,7 +14181,7 @@ namespace GFx {
 
 namespace NumberUtil {
     double __cdecl POSITIVE_ZERO();
-    double __cdecl POSITIVE_INFINITY();
+    double __cdecl NaN();
 }
 
 namespace AS3 {
@@ -14224,7 +14224,7 @@ public:
         KindType k = GetKind();
         switch (k) {
         case kUndefined:
-            result = NumberUtil::POSITIVE_INFINITY();
+            result = NumberUtil::NaN();
             break;
         case kBoolean:
             result = VBool ? 1.0 : NumberUtil::POSITIVE_ZERO();
@@ -18183,7 +18183,7 @@ enum Boolean3
     kTrue = 2
 };
 
-CheckResult AbstractLessThan(Boolean3& result, const Value& a, const Value& b);
+CheckResult AbstractLessThan(Boolean3& result, const Value& l, const Value& r);
 
 class Value
 {
@@ -18756,7 +18756,7 @@ enum Boolean3
     kTrue = 2
 };
 
-CheckResult AbstractLessThan(Boolean3& result, const Value& a, const Value& b);
+CheckResult AbstractLessThan(Boolean3& result, const Value& l, const Value& r);
 
 class Value
 {
@@ -19196,7 +19196,7 @@ namespace GFx {
 
 namespace NumberUtil {
     double __cdecl POSITIVE_ZERO();
-    double __cdecl POSITIVE_INFINITY();
+    double __cdecl NaN();
 }
 
 namespace AS3 {
@@ -19239,7 +19239,7 @@ public:
         KindType k = GetKind();
         switch (k) {
         case kUndefined:
-            result = NumberUtil::POSITIVE_INFINITY();
+            result = NumberUtil::NaN();
             break;
         case kBoolean:
             result = VBool ? 1.0 : NumberUtil::POSITIVE_ZERO();
@@ -24308,7 +24308,7 @@ void VM::exec_rshift()
 
 // @f4 0x1420ecb90  Scaleform/gfx/as3/as3_tracer.cpp:2359
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_setglobalslot {
-void Scaleform_GFx_AS3_Tracer_PushNewOpCode_uint64_AS3_All_2(void *arg0, uint32_t arg1, uint32_t arg2);
+void Scaleform_GFx_AS3_Tracer_PushNewOpCode_uint64_AS3_All_2(void *arg0, uint32_t opcode, uint32_t arg1);
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(void *array, void *allocator, uint64_t newSize);
 
 struct Value {

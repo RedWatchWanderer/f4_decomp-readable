@@ -2641,7 +2641,7 @@ public:
     };
 
     Traits& GetValueTraits(const Value& value) const throw();
-    void ThrowUninitializedError(const Error& err) throw();
+    void ThrowTypeError(const Error& err) throw();
 };
 
 struct VMHolder
@@ -2689,7 +2689,7 @@ void InteractiveObject::contextMenuSet(const Value& result, const Value& value)
         }
     }
     VM& vm = GetVM();
-    vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
+    vm.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, vm));
 }
 
 }
@@ -3587,7 +3587,7 @@ struct Graphics {
     uint8_t unk00[0x40];
     void* pDrawing;
     void* pDispObj;
-    void curveTo(double x, double y, double z, double w);
+    void curveTo(double controlX, double controlY, double anchorX, double anchorY);
 };
 
 void Graphics::curveTo(double controlX, double controlY, double anchorX, double anchorY)
@@ -6003,7 +6003,7 @@ public:
         ASStringNode* pNode;
     };
 
-    void ThrowUninitializedError(const Error& e) throw();
+    void ThrowTypeError(const Error& e) throw();
 };
 
 struct Traits {
@@ -6040,7 +6040,7 @@ void Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer::getChil
     long& result, DisplayObject* child) {
     if (!child) {
         VM* vm = pTraits->pVM;
-        vm->ThrowUninitializedError(VM::Error(VM::eNullPointerError, *vm));
+        vm->ThrowTypeError(VM::Error(VM::eNullPointerError, *vm));
         return;
     }
 
@@ -8448,7 +8448,7 @@ struct DisplayObjectContainer
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void mouseChildrenSet(void* apArg2, unsigned char apArg3);
+    void mouseChildrenSet(void* result, unsigned char value);
 };
 
 struct Object2
@@ -8458,9 +8458,9 @@ struct Object2
 };
 
 
-void DisplayObjectContainer::mouseChildrenSet(void* result, unsigned char apArg3)
+void DisplayObjectContainer::mouseChildrenSet(void* result, unsigned char value)
 {
-    if (apArg3 == 0)
+    if (value == 0)
     {
         pDispObj->mb8 |= 0x2000;
         return;
@@ -8480,7 +8480,7 @@ struct Stage
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void mouseChildrenSet(void* apArg2, unsigned char apArg3);
+    void mouseChildrenSet(void* result, unsigned char value);
 };
 
 struct Object2
@@ -8490,9 +8490,9 @@ struct Object2
 };
 
 
-void Stage::mouseChildrenSet(void* result, unsigned char apArg3)
+void Stage::mouseChildrenSet(void* result, unsigned char value)
 {
-    if (apArg3 == 0)
+    if (value == 0)
     {
         pDispObj->mb8 |= 0x2000;
         return;
@@ -12705,8 +12705,8 @@ public:
         ASStringNode* Message;   // 0x08
     };
 
-    void ThrowSecurityError(const Error& err) throw();
-    void ThrowUninitializedError(const Error& err) throw();
+    void ThrowRangeError(const Error& err) throw();
+    void ThrowTypeError(const Error& err) throw();
 };
 
 class AvmDisplayObjBase
@@ -12767,7 +12767,7 @@ void DisplayObjectContainer::setChildIndex(const Value& result, DisplayObject* c
     if (!child)
     {
         VM& vm = *pTraits->pVM;
-        vm.ThrowUninitializedError(VM::Error(VM::eNullError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eNullError, vm));
     }
     else
     {
@@ -12775,7 +12775,7 @@ void DisplayObjectContainer::setChildIndex(const Value& result, DisplayObject* c
         if (index < 0 || index >= container->NumChildren)
         {
             VM& vm = *pTraits->pVM;
-            vm.ThrowSecurityError(VM::Error(VM::eRangeError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eRangeError, vm));
         }
         else if (child->pDispObj)
         {
@@ -13648,7 +13648,7 @@ struct Stage
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void stageFocusRectSet(void* apArg2, bool apArg3);
+    void stageFocusRectSet(void* result, bool value);
 };
 
 struct Object2
@@ -13658,9 +13658,9 @@ struct Object2
 };
 
 
-void Stage::stageFocusRectSet(void* result, bool apArg3)
+void Stage::stageFocusRectSet(void* result, bool value)
 {
-    if (apArg3 != 0)
+    if (value != 0)
     {
         pDispObj->mb8 |= 0x180;
         return;
@@ -14611,10 +14611,10 @@ void Sprite::stopTouchDrag(const Value&, SInt32)
 
 // @f4 0x142263bb0  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:813
 // Scaleform_GFx_AS3_Classes_fl_display_Stage_supportsOrientationChangeGet: clears the byte pointed to by the second parameter.
-void Scaleform_GFx_AS3_Classes_fl_display_Stage_supportsOrientationChangeGet(int unused, uint8_t* value)
+void Scaleform_GFx_AS3_Classes_fl_display_Stage_supportsOrientationChangeGet(int unused, uint8_t* result)
 {
     (void)unused;
-    *value = 0;
+    *result = 0;
 }
 
 // @f4 0x142263bc0  Scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.cpp:415
@@ -14809,7 +14809,7 @@ public:
         }
     };
 
-    void ThrowSecurityError(const Error& err) throw();
+    void ThrowRangeError(const Error& err) throw();
 };
 
 class Traits {
@@ -14867,7 +14867,7 @@ void DisplayObjectContainer::swapChildrenAt(const Value& result, long index1, lo
     DisplayObjectContainerImpl* pObj = pDispObj;
     if (index1 < 0 || index1 >= pObj->NumChildren || index2 < 0 || index2 >= pObj->NumChildren) {
         VM* vm = pTraits->pVM;
-        vm->ThrowSecurityError(VM::Error(VM::eParamRangeError, *vm));
+        vm->ThrowRangeError(VM::Error(VM::eParamRangeError, *vm));
         return;
     }
 
@@ -15089,7 +15089,7 @@ public:
 }
 
 extern "C" void* Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateEventObject(void* self, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::Event>* event,
-                               const Scaleform::GFx::ASString* name, bool suspend, bool bubbles);
+                               const Scaleform::GFx::ASString* type, bool bubbles, bool cancelable);
 extern "C" bool Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_fl_events(void* self, Scaleform::GFx::AS3::Instances::fl_events::Event* event, Scaleform::GFx::DisplayObject_263df0* target);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(const Scaleform::GFx::AS3::RefCountBaseGC* object);
 
@@ -15533,7 +15533,7 @@ struct MovieClip
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void trackAsMenuSet(void* apArg2, unsigned char apArg3);
+    void trackAsMenuSet(void* result, unsigned char value);
 };
 
 struct Object2
@@ -15543,9 +15543,9 @@ struct Object2
 };
 
 
-void MovieClip::trackAsMenuSet(void* result, unsigned char apArg3)
+void MovieClip::trackAsMenuSet(void* result, unsigned char value)
 {
-    if (apArg3 != 0)
+    if (value != 0)
     {
         pDispObj->mb8 |= 0x4000;
         return;
@@ -15565,7 +15565,7 @@ struct SimpleButton
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void trackAsMenuSet(void* apArg2, unsigned char apArg3);
+    void trackAsMenuSet(void* result, unsigned char value);
 };
 
 struct Object2
@@ -15575,9 +15575,9 @@ struct Object2
 };
 
 
-void SimpleButton::trackAsMenuSet(void* result, unsigned char apArg3)
+void SimpleButton::trackAsMenuSet(void* result, unsigned char value)
 {
-    if (apArg3 != 0)
+    if (value != 0)
     {
         pDispObj->mb8 |= 0x4000;
         return;
@@ -16016,7 +16016,7 @@ struct SimpleButton
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void useHandCursorSet(void* apArg2, unsigned char apArg3);
+    void useHandCursorSet(void* result, unsigned char value);
 };
 
 struct Object2
@@ -16026,9 +16026,9 @@ struct Object2
 };
 
 
-void SimpleButton::useHandCursorSet(void* result, unsigned char apArg3)
+void SimpleButton::useHandCursorSet(void* result, unsigned char value)
 {
-    if (apArg3 != 0)
+    if (value != 0)
     {
         pDispObj->mb8 |= 0x600;
         return;
@@ -16050,7 +16050,7 @@ struct Sprite
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void useHandCursorSet(void* apArg2, unsigned char apArg3);
+    void useHandCursorSet(void* result, unsigned char value);
 };
 
 struct Object2
@@ -16060,9 +16060,9 @@ struct Object2
 };
 
 
-void Sprite::useHandCursorSet(void* result, unsigned char apArg3)
+void Sprite::useHandCursorSet(void* result, unsigned char value)
 {
-    if (apArg3 != 0)
+    if (value != 0)
     {
         pDispObj->mb8 |= 0x600;
         return;

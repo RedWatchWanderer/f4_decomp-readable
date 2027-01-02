@@ -329,9 +329,9 @@ struct Source {
     uint32_t iFormID;
 };
 
-extern "C" void BSStreamer_BGSFormStreamer_WriteForm(Writer* self, Source* src)
+extern "C" void BSStreamer_BGSFormStreamer_WriteForm(Writer* self, Source* apForm)
 {
-    uint32_t value = (src != nullptr) ? src->iFormID : 0;
+    uint32_t value = (apForm != nullptr) ? apForm->iFormID : 0;
     uint8_t* bytes = reinterpret_cast<uint8_t*>(&value);
     self->Streamer_pLoc[0] = bytes[0];
     ++self->Streamer_pLoc;
@@ -477,9 +477,9 @@ bool BGSFormStreamer_lambda_2f5b605a_operator_call(const uint32_t& key, void* co
 extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool BGSFormStreamer_lambda_6d5b4515_operator_call(void*, void* entry)
+bool BGSFormStreamer_lambda_6d5b4515_operator_call(void*, void* aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -498,8 +498,8 @@ bool BGSFormStreamer_lambda_6d5b4515_helper_func_cdecl(void** aHandle)
 
 // @f4 0x14030c280  bscore/BSTArray.h:712
 namespace ns_BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_401be432 {
-// addr: 0x14030c360
-// src: public symbol name, PC_PDB_2019 0x14030c360
+// addr: 0x14030c280
+// src: public symbol name, PC_PDB_2019 0x14030c280
 // BSTArray<TESFile*>::ForEach with a functor that streams each file name
 // as a length prefixed, null terminated string.
 

@@ -18,9 +18,9 @@ struct Object
 };
 
 
-Object* Scaleform_GFx_PathAllocator_ctor(Object* apArg1, unsigned short apArg2)
+Object* Scaleform_GFx_PathAllocator_ctor(Object* apArg1, unsigned short pageSize)
 {
-    apArg1->DefaultPageSize = apArg2;
+    apArg1->DefaultPageSize = pageSize;
     apArg1->pFirstPage = 0;
     apArg1->pLastPage = 0;
     apArg1->FreeBytes = 0;
@@ -250,9 +250,9 @@ UByte* PathAllocator::AllocPath(unsigned edgesDataSize, unsigned pathSize, unsig
 // @f4 0x1421e35a0  Scaleform/gfx/GFx_Shape.cpp:94
 void Scaleform_GFx_PathAllocator_AllocMemoryBlock(void*, int, int);
 
-void Scaleform_GFx_PathAllocator_AllocRawPath(void* apArg1, int apArg2)
+void Scaleform_GFx_PathAllocator_AllocRawPath(void* apArg1, int sizeInBytes)
 {
-    Scaleform_GFx_PathAllocator_AllocMemoryBlock(apArg1, apArg2, apArg2);
+    Scaleform_GFx_PathAllocator_AllocMemoryBlock(apArg1, sizeInBytes, sizeInBytes);
 }
 
 // @f4 0x1421e35b0  Scaleform/gfx/GFx_Shape.cpp:38

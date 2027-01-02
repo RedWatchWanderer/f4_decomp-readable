@@ -320,8 +320,8 @@ struct BSNavmeshEdgeVertices
 class BSNavmeshMath
 {
 public:
-    static bool Find2DIntersection(const NiPoint2& arStart0, const NiPoint2& arEnd0, const NiPoint2& arStart1,
-                                   const NiPoint2& arEnd1);
+    static bool Find2DIntersection(const NiPoint2& aSegment1Start, const NiPoint2& aSegment1End, const NiPoint2& aSegment2Start,
+                                   const NiPoint2& aSegment2End);
 };
 
 struct BSNavmeshTriangle

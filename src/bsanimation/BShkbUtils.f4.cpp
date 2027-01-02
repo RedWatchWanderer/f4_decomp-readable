@@ -3044,11 +3044,11 @@ private:
 };
 
 // Links the root behavior's symbols, then each sub-behavior into the root.
-void LinkBehavior_BSTSmallArray_LoadedBehavior_1(BSTSmallArray<LoadedBehavior, 1>& behaviors, hkbSymbolLinker* arhkbAttributeSymbolLinker, hkbSymbolLinker* arhkbVariableSymbolLinker,
+void LinkBehavior_BSTSmallArray_LoadedBehavior_1(BSTSmallArray<LoadedBehavior, 1>& arUniqueGraphA, hkbSymbolLinker* arhkbAttributeSymbolLinker, hkbSymbolLinker* arhkbVariableSymbolLinker,
                    hkbSymbolLinker* arhkbEventSymbolLinker, hkbSymbolLinker* arhkbCharacterPropertySymbolLinker)
 {
-    if (!behaviors.empty()) {
-        hkRefPtr<hkbBehaviorGraph> spRootBehavior = behaviors[0].spBehavior;
+    if (!arUniqueGraphA.empty()) {
+        hkRefPtr<hkbBehaviorGraph> spRootBehavior = arUniqueGraphA[0].spBehavior;
         if (spRootBehavior) {
             spRootBehavior->m_isLinked = true;
             if (spRootBehavior->m_data && spRootBehavior->m_data->m_stringData) {
@@ -3058,8 +3058,8 @@ void LinkBehavior_BSTSmallArray_LoadedBehavior_1(BSTSmallArray<LoadedBehavior, 1
                 hkbBehaviorLinkingUtils::linkBehaviorCharacterProperties(*spRootBehavior, *arhkbCharacterPropertySymbolLinker);
             }
             BSTSmallArray<LoadedBehavior, 1>::iterator it;
-            it = behaviors.begin();
-            BSTSmallArray<LoadedBehavior, 1>::iterator itEnd = behaviors.end();
+            it = arUniqueGraphA.begin();
+            BSTSmallArray<LoadedBehavior, 1>::iterator itEnd = arUniqueGraphA.end();
             for (; it != itEnd; ++it) {
                 LoadedBehavior arUniqueGraphAElem(*it);
                 if (arUniqueGraphAElem.spBehavior) {

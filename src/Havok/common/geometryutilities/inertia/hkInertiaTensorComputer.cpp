@@ -840,11 +840,11 @@ void hkInertiaTensorComputer::convertInertiaTensorToPrincipleAxis(hkMatrix3f& in
 void hkInertiaTensorComputer_shiftInertiaToCom(const hkVector4f& arShift, const hkSimdFloat32& arMass, hkMatrix3f& arInertia);
 
 // src: PC_PDB_2019 0x1417680d0
-void hkInertiaTensorComputer_shiftInertiaFromCom(const hkVector4f& arShift, const hkSimdFloat32& arMass, hkMatrix3f& arInertia)
+void hkInertiaTensorComputer_shiftInertiaFromCom(const hkVector4f& shift, const hkSimdFloat32& mass, hkMatrix3f& inertia)
 {
     hkSimdFloat32 negatedMass;
-    negatedMass.m_real = _mm_sub_ps(_mm_setzero_ps(), arMass.m_real);
-    hkInertiaTensorComputer_shiftInertiaToCom(arShift, negatedMass, arInertia);
+    negatedMass.m_real = _mm_sub_ps(_mm_setzero_ps(), mass.m_real);
+    hkInertiaTensorComputer_shiftInertiaToCom(shift, negatedMass, inertia);
 }
 
 // @f4 0x141768100  Havok/common/geometryutilities/inertia/hkInertiaTensorComputer.cpp:27
@@ -1270,16 +1270,16 @@ class hkArrayUtil
 {
 public:
     template <class Element>
-    static void constructWithCopy(Element* elements, int count, const Element& value, hkTrait::TraitBool<0>);
+    static void constructWithCopy(Element* elements, int count, const Element& tcopy, hkTrait::TraitBool<0>);
 };
 
 // src: PC_PDB_2019 0x141768ce0
 template <>
 void hkArrayUtil::constructWithCopy<hkMassElement>(
-    hkMassElement* elements, int count, const hkMassElement& value, hkTrait::TraitBool<0>)
+    hkMassElement* elements, int count, const hkMassElement& tcopy, hkTrait::TraitBool<0>)
 {
     for (int index = 0; index < count; ++index)
-        new (elements + index) hkMassElement(value);
+        new (elements + index) hkMassElement(tcopy);
 }
 }   // namespace ns_hkArrayUtil_constructWithCopy_hkMassElement
 
@@ -1323,8 +1323,8 @@ __m128* hkSimdFloat32_getConstant_53(__m128* result)
 
 // @f4 0x141768d90  Havok/common/base/types/hkBaseTypes.h:57
 // hkAddByteOffsetConst_hkMassElement: adds a byte offset to a buffer pointer.
-char* hkAddByteOffsetConst_hkMassElement(char* a, size_t b) {
-    return a + b;
+char* hkAddByteOffsetConst_hkMassElement(char* base, size_t offset) {
+    return base + offset;
 }
 
 // @f4 0x141768de0  Havok/common/base/math/vector/sse/hkssesimdreal.inl:593
@@ -1403,9 +1403,9 @@ template void hkVector4f::setSelect<10>(const hkVector4f& trueValue, const hkVec
 }   // namespace ns_hkVector4f_setSelect_10
 
 // @f4 0x141768e70  Havok/common/base/math/vector/sse/hkssevector4.inl:291
-void hkVector4f_setSelect_12(__m128* result, const __m128* a, const __m128* b)
+void hkVector4f_setSelect_12(__m128* result, const __m128* trueValue, const __m128* falseValue)
 {
-    *result = _mm_shuffle_ps(*b, *a, 0xe4);
+    *result = _mm_shuffle_ps(*falseValue, *trueValue, 0xe4);
 }
 
 // @f4 0x141768e80  Havok/common/base/math/vector/sse/hkssesimdreal.inl:652

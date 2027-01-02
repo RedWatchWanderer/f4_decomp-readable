@@ -88,19 +88,19 @@ ConstructedObject* Scaleform_Render_StateData_Interface_RefCountImpl_ctor(Constr
 
 // @f4 0x142326300  Scaleform/render/Render_StateBag.h:103
 namespace ns_Scaleform_Render_StateData_Interface_Value_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_Render_StateData_Interface_Value_vftable[];
 
-struct CombatInventoryItem {
+struct Interface_Value {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_Render_StateData_Interface_Value_ctor();
+    Interface_Value* Scaleform_Render_StateData_Interface_Value_ctor();
 };
 // Base class constructor.
-void Scaleform_Render_StateData_Interface_ctor(CombatInventoryItem* item);
+void Scaleform_Render_StateData_Interface_ctor(Interface_Value* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_Render_StateData_Interface_Value_ctor()
+// Constructor.
+Interface_Value* Interface_Value::Scaleform_Render_StateData_Interface_Value_ctor()
 {
     Scaleform_Render_StateData_Interface_ctor(this);
     vftable = Scaleform_Render_StateData_Interface_Value_vftable;
@@ -204,9 +204,9 @@ void Scaleform_Render_OrigScale9ParentState_Interface_AddRef(uint64_t self, uint
 // @f4 0x1423264b0  Scaleform/render/Render_StateBag.h:117
 extern void Scaleform_RefCountImpl_AddRef(void* value);
 
-void Scaleform_Render_StateData_Interface_RefCountImpl_AddRef(void*, void* value)
+void Scaleform_Render_StateData_Interface_RefCountImpl_AddRef(void*, void* data)
 {
-    Scaleform_RefCountImpl_AddRef(value);
+    Scaleform_RefCountImpl_AddRef(data);
 }
 
 // @f4 0x1423264c0  Scaleform/render/Render_StateBag.h:105
@@ -277,9 +277,9 @@ void Scaleform_Render_StateData_InitDefaultStates_ForceLink()
 // src: PDB 1.10.155 name Scaleform::Render::BlendState::IsTargetAllocationNeededForBlendMode.
 // True for the values 2, 7, 13 and 14.
 // What the values stand for is not known yet.
-bool Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(unsigned int value)
+bool Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(unsigned int mode)
 {
-    switch (value) {
+    switch (mode) {
     case 2:
     case 7:
     case 13:
@@ -333,13 +333,13 @@ void Scaleform_RefCountImpl_Release(void* object); // releases a reference
 // Reasoned: releases the object unless the mode is 2 (the owner is not used).
 struct Scaleform_Render_StateData_Interface_RefCountImpl_Release_Owner
 {
-    void Scaleform_Render_StateData_Interface_RefCountImpl_Release(void* object, int32_t mode);
+    void Scaleform_Render_StateData_Interface_RefCountImpl_Release(void* data, int32_t mode);
 };
 
-void Scaleform_Render_StateData_Interface_RefCountImpl_Release_Owner::Scaleform_Render_StateData_Interface_RefCountImpl_Release(void* object, int32_t mode)
+void Scaleform_Render_StateData_Interface_RefCountImpl_Release_Owner::Scaleform_Render_StateData_Interface_RefCountImpl_Release(void* data, int32_t mode)
 {
     if (mode != 2)
-        Scaleform_RefCountImpl_Release(object);
+        Scaleform_RefCountImpl_Release(data);
 }
 
 // @f4 0x142326590  Scaleform/render/Render_StateBag.h:106

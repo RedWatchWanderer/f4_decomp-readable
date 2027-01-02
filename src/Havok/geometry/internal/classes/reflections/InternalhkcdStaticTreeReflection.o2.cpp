@@ -10,7 +10,7 @@
 
 // @f4 0x141a60000  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.h:282
 namespace ns_hkcdStaticTree_DefaultTreeStorage4_operator_delete {
-// addr: 0x1400656d0
+// addr: 0x141a60000
 // src: reasoned
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -43,7 +43,7 @@ void hkcdStaticTree_DefaultTreeStorage4_operator_delete(void* p)
 
 // @f4 0x141a60040  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.h:293
 namespace ns_hkcdStaticTree_DefaultTreeStorage5_operator_delete {
-// addr: 0x1400656d0
+// addr: 0x141a60040
 // src: reasoned
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -76,7 +76,7 @@ void hkcdStaticTree_DefaultTreeStorage5_operator_delete(void* p)
 
 // @f4 0x141a60080  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.h:304
 namespace ns_hkcdStaticTree_DefaultTreeStorage6_operator_delete {
-// addr: 0x1400656d0
+// addr: 0x141a60080
 // src: reasoned
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;

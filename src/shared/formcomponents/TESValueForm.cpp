@@ -311,7 +311,7 @@ void TESValueForm_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 }
 
 // @f4 0x140169d50  shared/formcomponents/TESValueForm.cpp:120
-void* TESValueForm_lambda_829165e5_ctor(void** self, void* value) { *self = value; return self; }
+void* TESValueForm_lambda_829165e5_ctor(void** self, void* _Iretval) { *self = _Iretval; return self; }
 
 // @f4 0x140169d60  shared/formcomponents/TESValueForm.cpp:117
 namespace ns_TESValueForm_lambda_829165e5_operator_call {
@@ -332,10 +332,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool TESValueForm_lambda_5005d6f1_operator_call(const uint32_t& key, void* const& item)
+bool TESValueForm_lambda_5005d6f1_operator_call(const uint32_t& key, void* const& aHandle)
 {
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
+    if (aHandle) {
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, aHandle, key);
     }
     return false;
 }

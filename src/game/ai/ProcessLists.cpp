@@ -107,10 +107,10 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* ProcessLists_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+PairB220* ProcessLists_lambda_3763db3e_ctor(PairB220* self, void* _ArHandle, void* _Pres)
 {
-    self->first = first;
-    self->second = second;
+    self->first = _ArHandle;
+    self->second = _Pres;
     return self;
 }
 
@@ -124,16 +124,16 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool ProcessLists_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item);
+    bool ProcessLists_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry);
 };
 
-bool HolderStub::ProcessLists_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* item)
+bool HolderStub::ProcessLists_lambda_3763db3e_operator_call(layout::HandleListHead_HandleList* arEntry)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
-    void *incoming = (item->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (arEntry->hHandle.pEntry == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
 
     if (incoming == existing)
-        *this->slot = reinterpret_cast<void**>(item);
+        *this->slot = reinterpret_cast<void**>(arEntry);
 
     return *this->slot == 0;
 }
@@ -141,9 +141,9 @@ bool HolderStub::ProcessLists_lambda_3763db3e_operator_call(layout::HandleListHe
 // @f4 0x140f02d00  bsmain/BSQueuedResourceCollection.h:216
 struct Pair { int value; };
 
-Pair* ProcessLists_lambda_3917b636_ctor(Pair* self, Pair* other)
+Pair* ProcessLists_lambda_3917b636_ctor(Pair* self, Pair* _AeNewPriority)
 {
-    self->value = other->value;
+    self->value = _AeNewPriority->value;
     return self;
 }
 
@@ -4127,9 +4127,9 @@ struct ScopedLock
 
 // Removes the entries matching the value from the guarded array and shrinks the
 // backing store when it is at least twice the used size.  src: reasoned name
-extern "C" void ProcessLists_UpdateInterfaceTempEffects(ProcessLists* self, float value)
+extern "C" void ProcessLists_UpdateInterfaceTempEffects(ProcessLists* self, float afDeltaTime)
 {
-    float v = value;
+    float v = afDeltaTime;
     ScopedLock guard(&self->InterfaceEffectsLock);
 
     const float* key = &v;
@@ -4306,13 +4306,13 @@ extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(void*);
 void ProcessLists_SuspendReferenceTempEffects_BSPointerHandle(unsigned __int64, void*);
 
-void ProcessLists_SuspendReferenceTempEffects(unsigned __int64 auiArg0, TESObjectREFR* apArg1)
+void ProcessLists_SuspendReferenceTempEffects(unsigned __int64 auiArg0, TESObjectREFR* apReference)
 {
 	Local10 kLocal10;
-	if (apArg1)
+	if (apReference)
 	{
 	unsigned int v0;
-	if (!(apArg1->m_uiRefCount & 0x3ff))
+	if (!(apReference->m_uiRefCount & 0x3ff))
 	{
 	v0 = BSUntypedPointerHandle_21_5_hNull;
 	}
@@ -4577,9 +4577,9 @@ extern Mgr* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void BSTArray_ForEach_lambda_3d53259c(void* sub, void** arg);
 }
 
-void ProcessLists_Accumulate1stPersonEffects(void* arg) {
+void ProcessLists_Accumulate1stPersonEffects(void* ar1stPersonObjects) {
     Mgr* mgr = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-    void* local = arg;
+    void* local = ar1stPersonObjects;
     LockGuard guard(&mgr->lock);
     BSTArray_ForEach_lambda_3d53259c(mgr->sub_f8, &local);
 }
@@ -5872,38 +5872,38 @@ struct ProcessLists
     BSTArray_NiPointer_BSTempEffect InterfaceEffectA;         // 0x138
     BSSpinLock InterfaceEffectsLock;        // 0x150
 
-    void ProcessLists_AddTempEffectNow(BSTempEffect* reference);
+    void ProcessLists_AddTempEffectNow(BSTempEffect* apTempEffect);
 };
 
 void ProcessLists_ForEachMagicTempEffect_PushMatchingEffectsFunctor(ProcessLists* tracker, BSTempEffect** reference) throw();
 
 // Adds the reference to the list matching its kind.
-void ProcessLists::ProcessLists_AddTempEffectNow(BSTempEffect* reference)
+void ProcessLists::ProcessLists_AddTempEffectNow(BSTempEffect* apTempEffect)
 {
-    if (!reference)
+    if (!apTempEffect)
         return;
-    int kind = reference->GetType();
+    int kind = apTempEffect->GetType();
     if (kind >= 8 && kind <= 11)
     {
-        if (reference->IsInterfaceEffect())
+        if (apTempEffect->IsInterfaceEffect())
         {
             SpinLockGuard guard(&InterfaceEffectsLock);
             if (InterfaceEffectA.iSize)
                 BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Clear(&InterfaceEffectA, true);
-            BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Add_BSTempEffect(&InterfaceEffectA, reference);
+            BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Add_BSTempEffect(&InterfaceEffectA, apTempEffect);
         }
         else
         {
             SpinLockGuard guard(&MagicEffectsLock);
-            BSTempEffect* added = reference;
+            BSTempEffect* added = apTempEffect;
             ProcessLists_ForEachMagicTempEffect_PushMatchingEffectsFunctor(this, &added);
-            BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Add_BSTempEffect(&MagicEffectA, reference);
+            BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Add_BSTempEffect(&MagicEffectA, apTempEffect);
         }
     }
     else
     {
         SpinLockGuard guard(&GlobalEffectsLock);
-        BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Add_BSTempEffect(&GlobalTempEffectA, reference);
+        BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Add_BSTempEffect(&GlobalTempEffectA, apTempEffect);
     }
 }
 }   // namespace ns_ProcessLists_AddTempEffectNow
@@ -5964,22 +5964,22 @@ public:
     EffectArray InterfaceEffectA;
     BSSpinLock InterfaceEffectsLock;
 
-    void RemoveTempEffectNow(BSTempEffect* apEffect);
+    void RemoveTempEffectNow(BSTempEffect* apTempEffect);
 };
 
-void ProcessLists::RemoveTempEffectNow(BSTempEffect* apEffect) {
-    if (!apEffect) {
+void ProcessLists::RemoveTempEffectNow(BSTempEffect* apTempEffect) {
+    if (!apTempEffect) {
         return;
     }
-    uint32_t t = apEffect->GetType();
+    uint32_t t = apTempEffect->GetType();
     if (t >= 8 && t <= 11) {
-        if (apEffect->V198()) {
+        if (apTempEffect->V198()) {
             LockGuard guard(&InterfaceEffectsLock);
             EffectArray* arr = &InterfaceEffectA;
             int32_t idx = -1;
             uint32_t count = arr->size;
             for (uint32_t i = 0; i < count && idx == -1; ++i) {
-                if (static_cast<BSTempEffect**>(arr->data)[i] == apEffect) {
+                if (static_cast<BSTempEffect**>(arr->data)[i] == apTempEffect) {
                     idx = static_cast<int32_t>(i);
                 }
             }
@@ -5992,13 +5992,13 @@ void ProcessLists::RemoveTempEffectNow(BSTempEffect* apEffect) {
             int32_t idx = -1;
             uint32_t count = arr->size;
             for (uint32_t i = 0; i < count && idx == -1; ++i) {
-                if (static_cast<BSTempEffect**>(arr->data)[i] == apEffect) {
+                if (static_cast<BSTempEffect**>(arr->data)[i] == apTempEffect) {
                     idx = static_cast<int32_t>(i);
                 }
             }
             if (idx != -1) {
                 BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Remove(arr, idx, 1);
-                BSTempEffect* tmp = apEffect;
+                BSTempEffect* tmp = apTempEffect;
                 ProcessLists_ForEachMagicTempEffect_PopMatchingEffectsFunctor(this, &tmp);
             }
         }
@@ -6008,7 +6008,7 @@ void ProcessLists::RemoveTempEffectNow(BSTempEffect* apEffect) {
         int32_t idx = -1;
         uint32_t count = arr->size;
         for (uint32_t i = 0; i < count && idx == -1; ++i) {
-            if (static_cast<BSTempEffect**>(arr->data)[i] == apEffect) {
+            if (static_cast<BSTempEffect**>(arr->data)[i] == apTempEffect) {
                 idx = static_cast<int32_t>(i);
             }
         }
@@ -9139,12 +9139,12 @@ void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
 
 // @f4 0x140f15dc0  bscore/bstarrayalg.h:220
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const layout::BSPointerHandle_Actor* key) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+uint32_t FindDwordKeyAt0Stride4(const BSTArrayHeapAllocator* arArray, const layout::BSPointerHandle_Actor* arValue) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
-        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 1 + 0] == key->iBits) {
+        const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 1 + 0] == arValue->iBits) {
             result = i;
         }
     }
@@ -9152,14 +9152,14 @@ uint32_t FindDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const layo
 }
 
 // @f4 0x140f15e10  bscore/bstarrayalg.h:197
-int32_t Find_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -9191,12 +9191,12 @@ struct SearchArray
     uint32_t iSize;
 };
 
-int Find_BSTSmartPointer_SyncQueueObj_BSTSmartPointerIntrusiveRefCount_BSTArray(SearchArray* array, SearchValue* target)
+int Find_BSTSmartPointer_SyncQueueObj_BSTSmartPointerIntrusiveRefCount_BSTArray(SearchArray* arArray, SearchValue* arValue)
 {
     int found = -1;
-    for (uint32_t i = 0; i < array->iSize && found == -1; ++i)
+    for (uint32_t i = 0; i < arArray->iSize && found == -1; ++i)
     {
-        if (array->pBuffer[i] == target->value)
+        if (arArray->pBuffer[i] == arValue->value)
             found = (int)i;
     }
     return found;
@@ -10877,15 +10877,15 @@ struct ActorSearch {
     }
   }
 };
-void ProcessLists_GetActorsWithinRangeOfPoint_GetActorsAsREFRsbyPtrFunctorFilter(ProcessLists &lists, const NiPoint3 &center, float radius,
+void ProcessLists_GetActorsWithinRangeOfPoint_GetActorsAsREFRsbyPtrFunctorFilter(ProcessLists &lists, const NiPoint3 &arCenter, float afRadius,
                    ActorSearch &aVisitor) {
   for (ActorHandle handle : lists.highActors) {
     Actor *resolved = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, resolved);
     Actor *current = resolved;
     if (current) {
-      float distance = (current->position - NiPoint3A(center)).lengthSquared();
-      if (!(distance >= radius * radius) &&
+      float distance = (current->position - NiPoint3A(arCenter)).lengthSquared();
+      if (!(distance >= afRadius * afRadius) &&
           aVisitor.rFilter->IsValid(current)) {
         _InterlockedIncrement(&current->references);
         NiPointer_Actor selected;
@@ -10897,8 +10897,8 @@ void ProcessLists_GetActorsWithinRangeOfPoint_GetActorsAsREFRsbyPtrFunctorFilter
     }
   }
   Actor *player = pPlayer;
-  float distance = (player->position - NiPoint3A(center)).lengthSquared();
-  if (!(distance >= radius * radius)) {
+  float distance = (player->position - NiPoint3A(arCenter)).lengthSquared();
+  if (!(distance >= afRadius * afRadius)) {
     ActorPtr selected(player);
     aVisitor.consider(selected.ptr);
   }
@@ -11040,12 +11040,12 @@ struct PointerTable {
 };
 
 // Reports whether the table holds an entry equal to *key.
-bool IsInArray_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_ArrayEqualFunctor_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface(PointerTable* self, void** key)
+bool IsInArray_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_ArrayEqualFunctor_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface(PointerTable* arArray, void** arValue)
 {
-    uint32_t count = self->count;
+    uint32_t count = arArray->count;
     uint32_t index = 0xFFFFFFFF;
     for (uint32_t i = 0; i < count && index == 0xFFFFFFFF; ++i) {
-        if (self->items[i] == *key)
+        if (arArray->items[i] == *arValue)
             index = i;
     }
     return index != 0xFFFFFFFF;
@@ -11063,12 +11063,12 @@ struct SearchTable {
 };
 
 // Returns whether the table holds the given value.
-bool IsInArray_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_BSScrapArrayAllocator(const SearchTable* table, const void* value)  // src: PDB 1.10.155 name IsInArray
+bool IsInArray_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_BSScrapArrayAllocator(const SearchTable* arArray, const void* arValue)  // src: PDB 1.10.155 name IsInArray
 {
     int found = -1;
     uint32_t i;
-    for (i = 0; i < table->iSize && found == -1; ++i) {
-        if (table->pBuffer[i] == *reinterpret_cast<const void* const*>(value)) {
+    for (i = 0; i < arArray->iSize && found == -1; ++i) {
+        if (arArray->pBuffer[i] == *reinterpret_cast<const void* const*>(arValue)) {
             found = static_cast<int>(i);
         }
     }
@@ -11879,19 +11879,19 @@ void PackageLocationsAwaitingPaths_dtor(PackageLocationsAwaitingPaths* holder)
 // Holds a locked BSSpinLock pointer; assigning a different lock locks the new one and releases the old one.
 struct LockRef
 {
-    LockRef* BSAutoLock_BSSpinLock_BSAutoLockDefaultPolicy_operator_assign(BSSpinLock* newLock);
+    LockRef* BSAutoLock_BSSpinLock_BSAutoLockDefaultPolicy_operator_assign(BSSpinLock* arRhs);
 
     BSSpinLock* pLock;
 };
 
-LockRef* LockRef::BSAutoLock_BSSpinLock_BSAutoLockDefaultPolicy_operator_assign(BSSpinLock* newLock)
+LockRef* LockRef::BSAutoLock_BSSpinLock_BSAutoLockDefaultPolicy_operator_assign(BSSpinLock* arRhs)
 {
-    if (newLock != pLock)
+    if (arRhs != pLock)
     {
-        newLock->Lock();
+        arRhs->Lock();
         if (pLock)
             pLock->Unlock();
-        pLock = newLock;
+        pLock = arRhs;
     }
     return this;
 }
@@ -12003,14 +12003,14 @@ struct NiRefObject {
     virtual void DeleteThis();
 };
 
-int ChangeProcessLevelFunctor_operator_call(Context* context, Topic** handle)
+int ChangeProcessLevelFunctor_operator_call(Context* context, Topic** aspRef)
 {
     int result = 1;
     CheckResult checkResult;
     QueryResult queryResult;
     FoundRef foundRef;
 
-    Topic* candidate = *handle;
+    Topic* candidate = *aspRef;
     if (candidate != 0)
     {
         Topic* found = candidate->marker == 0x41 ? candidate : 0;
@@ -12214,12 +12214,12 @@ struct Cls_rbx {
     void* m_pObject;
 };
 
-extern "C" int FinishLoadTempEffectVisitor_operator_call(Cls_rdi* a, Cls_rbx* b)
+extern "C" int FinishLoadTempEffectVisitor_operator_call(Cls_rdi* a, Cls_rbx* arItem)
 {
-    void* obj = b->m_pObject;
+    void* obj = arItem->m_pObject;
     bool result = reinterpret_cast<BSTempEffect*>(obj)->GetManagerHandlesSaveLoad();
     if (result) {
-        void* obj2 = b->m_pObject;
+        void* obj2 = arItem->m_pObject;
         void* arg = a->pLoadGameBuffer;
         reinterpret_cast<BSTempEffect*>(obj2)->FinishLoadGame(reinterpret_cast<BGSLoadGameBuffer*>(arg));
     }
@@ -12254,12 +12254,12 @@ struct Cls {
     void* vtable;
 };
 
-extern "C" int PopMatchingEffectsFunctor_operator_call(Cls* self, Cls* other)
+extern "C" int PopMatchingEffectsFunctor_operator_call(Cls* self, Cls* apEffect)
 {
-    if (other != nullptr) {
-        if (reinterpret_cast<BSTempEffect*>(other)->GetStackable()) {
-            if (reinterpret_cast<BSTempEffect*>(other)->GetStackableMatch(reinterpret_cast<BSTempEffect*>(self->vtable))) {
-                reinterpret_cast<BSTempEffect*>(other)->Pop();
+    if (apEffect != nullptr) {
+        if (reinterpret_cast<BSTempEffect*>(apEffect)->GetStackable()) {
+            if (reinterpret_cast<BSTempEffect*>(apEffect)->GetStackableMatch(reinterpret_cast<BSTempEffect*>(self->vtable))) {
+                reinterpret_cast<BSTempEffect*>(apEffect)->Pop();
             }
         }
     }
@@ -12275,8 +12275,8 @@ uint32_t PushMatchingEffectsFunctor_operator_call(PushMatchingEffectsFunctor* ar
     if (apEffect != 0) {
         const uint64_t callResult271 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackable();
         if (static_cast<uint8_t>(callResult271) != 0) {
-            BSTempEffect* value401 = arg1->pEffect;
-            const uint64_t callResult461 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackableMatch(value401);
+            BSTempEffect* effect = arg1->pEffect;
+            const uint64_t callResult461 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackableMatch(effect);
             if (static_cast<uint8_t>(callResult461) != 0) {
                 reinterpret_cast<BSTempEffect*>(apEffect)->Push();
             }
@@ -12295,17 +12295,17 @@ typedef uint64_t (*MemberCallback_26)(uint64_t);
 uint64_t BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, uint64_t, uint32_t, uint32_t, uint32_t);
 typedef uint64_t (*MemberCallback_57)(uint64_t, uint64_t);
 
-uint32_t SaveTempEffectVisitor_operator_call(SaveTempEffectVisitor* arg1, layout::NiPointer_BSTempEffect* arg2)
+uint32_t SaveTempEffectVisitor_operator_call(SaveTempEffectVisitor* arg1, layout::NiPointer_BSTempEffect* arItem)
 {
     uint32_t outputValue1;
-    const uint64_t callResult221 = arg2->m_pObject->GetManagerHandlesSaveLoad();
+    const uint64_t callResult221 = arItem->m_pObject->GetManagerHandlesSaveLoad();
     if (static_cast<uint8_t>(callResult221) != 0) {
-        BSTempEffect* value321 = arg2->m_pObject;
+        BSTempEffect* value321 = arItem->m_pObject;
         const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value321);
         const uint64_t callResult381 = (*reinterpret_cast<const MemberCallback_26*>(value351 + 0x178))(reinterpret_cast<uint64_t>(value321));
         outputValue1 = static_cast<uint32_t>(callResult381);
         BGSSaveGameBuffer_SaveDataEndian(arg1->pSaveGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1), 4, 4, 0);
-        BSTempEffect* value781 = arg2->m_pObject;
+        BSTempEffect* value781 = arItem->m_pObject;
         const uint64_t value811 = *reinterpret_cast<const uint64_t*>(value781);
         BGSSaveGameBuffer* saveGameBuffer = arg1->pSaveGameBuffer;
         (*reinterpret_cast<const MemberCallback_57*>(value811 + 0x180))(reinterpret_cast<uint64_t>(value781), reinterpret_cast<uint64_t>(saveGameBuffer));
@@ -13222,19 +13222,19 @@ template void BSTArray<ns_BSTArray_ProcessListJobs_MFJobData_BSTArrayHeapAllocat
 
 struct ElementArray
 {
-    void BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_Clear(bool release);
+    void BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_Clear(bool abFreeMemory);
     void BSTArray_DestructItems_PackageLocationsAwaitingPaths(uint32_t first, uint32_t count);   // destroys a range of elements
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-void ElementArray::BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_Clear(bool release)
+void ElementArray::BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_Clear(bool abFreeMemory)
 {
     if (allocator.data)
     {
         BSTArray_DestructItems_PackageLocationsAwaitingPaths(0, base.size);
-        if (release)
+        if (abFreeMemory)
             allocator.Deallocate();
         base.size = 0;
     }
@@ -13251,7 +13251,7 @@ struct RefCountedArray {
     BSTArrayBase base;
 };
 
-void BSTArray_Clear_SyncQueueObj(RefCountedArray* array, bool freeMemory)
+void BSTArray_Clear_SyncQueueObj(RefCountedArray* array, bool abFreeMemory)
 {
     if (array->allocator.data) {
         uint32_t count = array->base.size;
@@ -13266,7 +13266,7 @@ void BSTArray_Clear_SyncQueueObj(RefCountedArray* array, bool freeMemory)
                 ++entry;
             } while (--remaining != 0);
         }
-        if (freeMemory) {
+        if (abFreeMemory) {
             array->allocator.Deallocate();
         }
         array->base.size = 0;
@@ -13509,15 +13509,15 @@ namespace ns_BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_GetInd
 typedef uint8_t Entry[24];
 
 // src: REASONED counts the entries between the two referenced pointers.
-ptrdiff_t Count18ByteEntriesFrom0To0(const Entry* const* start, const Entry* const* aWhere) {
+ptrdiff_t GetIndex(const Entry* const* start, const Entry* const* aWhere) {
     return aWhere[0] - start[0];
 }
 }   // namespace ns_BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_GetIndex
 
 // @f4 0x140f1ac60  bscore/BSTArray.inl:865
-int64_t BSTArray_GetIndex_SyncQueueObj(uintptr_t rcx, uintptr_t rdx)
+int64_t BSTArray_GetIndex_SyncQueueObj(uintptr_t rcx, uintptr_t aWhere)
 {
-    int64_t a = *reinterpret_cast<int64_t*>(rdx);
+    int64_t a = *reinterpret_cast<int64_t*>(aWhere);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
@@ -14469,7 +14469,7 @@ void BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_RemoveFast_uin
 
 // @f4 0x140f1bbe0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSTSmartPointer_SyncQueueObj_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator {
-// addr: 0x140fdee10
+// addr: 0x140f1bbe0
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
 struct Item
@@ -15169,12 +15169,12 @@ void atexit_LowListIndex_EndEvent()
 }   // namespace ns_atexit_LowListIndex_EndEvent
 
 // @f4 0x142be44c0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

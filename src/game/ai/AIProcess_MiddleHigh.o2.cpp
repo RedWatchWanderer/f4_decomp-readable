@@ -109,15 +109,15 @@ struct SegmentedPointerArray {
 };
 
 // description (ours): (true when an element equal to *value is in the array)
-bool IsInObjectArena_SubgraphIdentifier_ArrayEqualFunctor_SubgraphIdentifier(SegmentedPointerArray* array, void* const* value,
+bool IsInObjectArena_SubgraphIdentifier_ArrayEqualFunctor_SubgraphIdentifier(SegmentedPointerArray* arObjectArena, void* const* arValue,
     const ArrayEqualFunctor<SubgraphIdentifier,SubgraphIdentifier>& arFunctor)
 {
-    SegmentIterator it = array->Begin();
-    void** end = array->Normalize(array->writeCursor);
+    SegmentIterator it = arObjectArena->Begin();
+    void** end = arObjectArena->Normalize(arObjectArena->writeCursor);
     void** current = it.current;
     PointerBlock* block = it.block;
     while (current != end) {
-        if (*current == *value)
+        if (*current == *arValue)
             return true;
         ++current;
         if (current >= block->items + 32) {
@@ -153,16 +153,16 @@ struct TraversalVisitor;
 int AIProcess_MiddleHigh_lambda_6edc2712_operator_call(TraversalVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int index = 0;
     int result = 0;
-    if (node) {
-        result = AIProcess_MiddleHigh_lambda_6edc2712_operator_call(visitor, node);
+    if (apAVObject) {
+        result = AIProcess_MiddleHigh_lambda_6edc2712_operator_call(visitor, apAVObject);
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* pnode = node->IsNode();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; index < icount && result != 1; ++index) {
@@ -271,24 +271,24 @@ struct Node {
 int AIProcess_MiddleHigh_lambda_2811bfb7_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
-int BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7(Node* node, Context* context)
+int BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
     int econtrol = 0;
-    if (node) {
-        Node* pcolObj = node->child;
+    if (apAVObject) {
+        Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
-            econtrol = AIProcess_MiddleHigh_lambda_2811bfb7_operator_call(context, pcolObj);
+            econtrol = AIProcess_MiddleHigh_lambda_2811bfb7_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = node->vtable->IsNode(node);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
                     Node* item = pnode->items[i];
-                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7(item, context);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_2811bfb7(item, visitor);
                 }
             }
         }
@@ -621,8 +621,8 @@ struct CommandedActorData {
     void* pActiveEffect;
 };
 
-CommandedActorData::CommandedActorData(TESObjectREFR* ref, void* data) : pActiveEffect(data) {
-    hCommandedActor = ref ? RefHandle(ref->GetHandle()) : BSUntypedPointerHandle_21_5_hNull;
+CommandedActorData::CommandedActorData(TESObjectREFR* apCommandedActor, void* apActiveEffect) : pActiveEffect(apActiveEffect) {
+    hCommandedActor = apCommandedActor ? RefHandle(apCommandedActor->GetHandle()) : BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_CommandedActorData_ctor
 
@@ -733,9 +733,9 @@ struct SubGraphIdleRootData {
     uint8_t bForFirstPerson;
 };
 
-SubGraphIdleRootData::SubGraphIdleRootData(void* const& object, const BSFixedString_ctor_2_& name,
-                                       uint8_t flags) throw()
-    : SubGraphID(object), IdleRootName(name), cCount(0), cActiveCount(0), bForFirstPerson(flags)
+SubGraphIdleRootData::SubGraphIdleRootData(void* const& arSubGraphID, const BSFixedString_ctor_2_& arIdleRoot,
+                                       uint8_t abForFirstPerson) throw()
+    : SubGraphID(arSubGraphID), IdleRootName(arIdleRoot), cCount(0), cActiveCount(0), bForFirstPerson(abForFirstPerson)
 {
 }
 }   // namespace ns_SubGraphIdleRootData_ctor
@@ -2540,18 +2540,18 @@ struct ActorInventoryEvent;
 template void BSTArray<BSTEventSink<ActorInventoryEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140e8e440  bscore/BSTArray.inl:1146
-void BSTArray_CommandedActorData_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
+void BSTArray_CommandedActorData_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
         BSTArrayBase elements;
     };
     ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
+    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
+    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
+    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
                               moved, 16);
-    array->elements.size -= count;
+    array->elements.size -= aiHowMany;
 }
 
 // @f4 0x140e8e4a0  bscore/BSTArray.inl:1121
@@ -3378,12 +3378,12 @@ void atexit_EditorDeadClothCacheExtraData_ExtraDataStr() { BSFixedString_dtor(&E
 }   // namespace ns_atexit_EditorDeadClothCacheExtraData_ExtraDataStr
 
 // @f4 0x142bdfa00
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

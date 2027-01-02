@@ -3074,13 +3074,13 @@ public:
     ScriptArray kScripts; // +0x08
 
     ~WaitingOnQuestStartScripts();
-    bool Load(const BSStorage& storage);
+    bool Load(const BSStorage& akStorage);
 };
 
-bool WaitingOnQuestStartScripts::Load(const BSStorage& storage) {
+bool WaitingOnQuestStartScripts::Load(const BSStorage& akStorage) {
     uint32_t count = 0;
     uint32_t raw;
-    uint32_t err = storage.Read(4, &raw);
+    uint32_t err = akStorage.Read(4, &raw);
     if (err == 0) {
         count = raw;
     }
@@ -3093,7 +3093,7 @@ bool WaitingOnQuestStartScripts::Load(const BSStorage& storage) {
         kitem.uiStackID = 0;
         kitem.pVM = 0;
 
-        ok = GameScript_ScriptWithStage_Load(&kitem, storage);
+        ok = GameScript_ScriptWithStage_Load(&kitem, akStorage);
         if (ok) {
             if (!kScripts.push_back(kitem)) {
                 continue;
@@ -3976,13 +3976,13 @@ public:
     ScriptArray kScripts; // +0x08
 
     ~WaitingOnProcessEventScripts();
-    bool Load(const BSStorage& storage);
+    bool Load(const BSStorage& akStorage);
 };
 
-bool WaitingOnProcessEventScripts::Load(const BSStorage& storage) {
+bool WaitingOnProcessEventScripts::Load(const BSStorage& akStorage) {
     uint32_t count = 0;
     uint32_t raw;
-    uint32_t err = storage.Read(4, &raw);
+    uint32_t err = akStorage.Read(4, &raw);
     if (err == 0) {
         count = raw;
     }
@@ -3995,7 +3995,7 @@ bool WaitingOnProcessEventScripts::Load(const BSStorage& storage) {
         kitem.uiStackID = 0;
         kitem.pVM = 0;
 
-        ok = GameScript_ScriptWithStage_Load(&kitem, storage);
+        ok = GameScript_ScriptWithStage_Load(&kitem, akStorage);
         if (ok) {
             if (!kScripts.push_back(kitem)) {
                 continue;

@@ -39,10 +39,10 @@ void target(hkbClipTrigger* p) {
 
 void hkbFootIkControlsModifier_ctor(void* apThis);
 
-void finishLoadedObjecthkbFootIkControlsModifier(void* apThis)
+void finishLoadedObjecthkbFootIkControlsModifier(void* p)
 {
-	if (apThis)
-		hkbFootIkControlsModifier_ctor(apThis);
+	if (p)
+		hkbFootIkControlsModifier_ctor(p);
 }
 
 // @f4 0x141de3c00  Havok/behavior/behavior/classes/reflections/hkbFootIkControlsModifierReflection.cpp:284
@@ -109,7 +109,7 @@ void target(hkbFootIkControlsModifier_Leg* self) {
 
 // @f4 0x141de3cd0  Havok/behavior/behavior/modifier/footik/hkbFootIkControlsModifier.h:73
 namespace ns_hkbFootIkControlsModifier_Leg_operator_delete {
-// addr: 0x1400656d0
+// addr: 0x141de3cd0
 // src: reasoned
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;

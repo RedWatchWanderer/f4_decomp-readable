@@ -1242,13 +1242,13 @@ template void BSTDefaultScatterTable<BSFixedString, BSTArray<BSFixedString, BSTA
 namespace ns_BSTSingletonSDMOpStaticBuffer_AnimationFileLookupSingletonHelper_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationFileLookupSingletonHelper;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_AnimationFileLookupSingletonHelper_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_AnimationFileLookupSingletonHelper_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_AnimationFileLookupSingletonHelper_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationFileLookupSingletonHelper;
 }
@@ -1278,13 +1278,13 @@ void* BSTSingletonSDMBase_QInstance_AnimationFileLookupSingletonHelper()
 namespace ns_BSTSingletonSDMBase_QInstancePtr_AnimationFileLookupSingletonHelper {
 extern char BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_AnimationFileLookupSingletonHelper() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_AnimationFileLookupSingletonHelper() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_AnimationFileLookupSingletonHelper() const
 {
     return &BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
 }

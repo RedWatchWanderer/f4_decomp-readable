@@ -101,10 +101,10 @@ struct Object
 
 void hclObjectSpaceDeformer_flagVerticesWritten(void*, unsigned __int64, unsigned int, unsigned int);
 
-void hclObjectSpaceSkinPNOperator_getBufferUsage(Object* apThis, unsigned __int64 auiArg1)
+void hclObjectSpaceSkinPNOperator_getBufferUsage(Object* apThis, unsigned __int64 tracker)
 {
-	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, auiArg1, apThis->m_outputBufferIndex, 0);
-	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, auiArg1, apThis->m_outputBufferIndex, 1);
+	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, tracker, apThis->m_outputBufferIndex, 0);
+	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, tracker, apThis->m_outputBufferIndex, 1);
 }
 
 // @f4 0x141e895c0  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinPNOperatorCpu.cpp:42
@@ -2117,9 +2117,9 @@ struct hclVectorBuffer {
 
 namespace hclNSObjectSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUlong vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct FloatComponent {
@@ -2988,9 +2988,9 @@ struct hclVectorBuffer {
 
 namespace hclNSObjectSpaceDeformer {
 struct SIMDComponent {
-    hclVectorBuffer *m_buffer;
+    hclVectorBuffer *m_vectorBuffer;
     __forceinline void set(hkUlong vertexIndex, const hkVector4f &value) const {
-        *reinterpret_cast<hkVector4f *>(m_buffer->m_bufferStart + m_buffer->m_stride * vertexIndex) = value;
+        *reinterpret_cast<hkVector4f *>(m_vectorBuffer->m_bufferStart + m_vectorBuffer->m_stride * vertexIndex) = value;
     }
 };
 struct FloatComponent {

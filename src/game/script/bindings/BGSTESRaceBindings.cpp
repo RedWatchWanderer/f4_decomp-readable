@@ -52,16 +52,16 @@ struct Holder {
 };
 
 // Reports entry 17 as "Race".  src: STRING "Race"
-void GameScript_BindTESRaceTypeToScript(Holder* holder)
+void GameScript_BindTESRaceTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(17, "Race");
+    apVM->pPtr->RegisterObjectType(17, "Race");
 }
 
 // @f4 0x14144d290  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BGSTESRaceBindings_lambda_062ac3ec_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSTESRaceBindings_lambda_062ac3ec_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -69,10 +69,10 @@ unsigned int* BGSTESRaceBindings_lambda_062ac3ec_ctor(unsigned int* self, const 
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool BGSTESRaceBindings_lambda_062ac3ec_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
+bool BGSTESRaceBindings_lambda_062ac3ec_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 

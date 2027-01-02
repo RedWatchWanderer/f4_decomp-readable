@@ -62,21 +62,21 @@ struct Event
     uint64_t DynAttrs;
     uint64_t pUserDataHolder;
     ASStringNode* Type;
-    void typeGet(ASStringNode** slot);
+    void typeGet(ASStringNode** result);
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
 
-void Event::typeGet(ASStringNode** slot)
+void Event::typeGet(ASStringNode** result)
 {
     ASStringNode* incoming = Type;
     ++incoming->RefCount;
 
-    ASStringNode* previous = *slot;
+    ASStringNode* previous = *result;
     if (--previous->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(previous);
 
-    *slot = incoming;
+    *result = incoming;
 }
 
 // @f4 0x14222d0f0  Scaleform/gfx/as3/obj/events/as3_obj_events_gestureevent.cpp:274

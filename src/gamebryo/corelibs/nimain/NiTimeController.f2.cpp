@@ -67,21 +67,21 @@ struct NiTimeController : NiRefObject {
   unsigned short m_uFlags;
   float m_fFrequency, m_fPhase, m_fLoKeyTime, m_fHiKeyTime;
   float m_fStartTime, m_fLastTime, m_fWeightedLastTime;
-  float ComputeScaledTime(float time);
+  float ComputeScaledTime(float fTime);
 };
 
 // src: NiTimeController virtual table slot 46 and public class layout.
-float NiTimeController::ComputeScaledTime(float time) {
+float NiTimeController::ComputeScaledTime(float fTime) {
   if (m_fStartTime == -FLT_MAX)
-    m_fStartTime = time;
+    m_fStartTime = fTime;
   float delta;
   if (m_fLastTime == -FLT_MAX) {
     m_fWeightedLastTime = 0.0f;
-    delta = m_uFlags & 1 ? 0.0f : time;
+    delta = m_uFlags & 1 ? 0.0f : fTime;
   } else {
-    delta = time - m_fLastTime;
+    delta = fTime - m_fLastTime;
   }
-  m_fLastTime = time;
+  m_fLastTime = fTime;
   m_fWeightedLastTime += delta * m_fFrequency;
   float fScaledTime = m_fWeightedLastTime + m_fPhase;
   unsigned cycle = (m_uFlags >> 1) & 3;

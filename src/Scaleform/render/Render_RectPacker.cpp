@@ -60,11 +60,11 @@ struct Scaleform_ArrayPagedBase_operator_index_RectType_Struct
     void* Pages;
 };
 
-extern "C" void* Scaleform_ArrayPagedBase_operator_index_RectType(Scaleform_ArrayPagedBase_operator_index_RectType_Struct* self, uint64_t rdx)
+extern "C" void* Scaleform_ArrayPagedBase_operator_index_RectType(Scaleform_ArrayPagedBase_operator_index_RectType_Struct* self, uint64_t i)
 {
     void** r8_ptr = (void**)self->Pages;
-    uint8_t dl = (uint8_t)(rdx & 0xFF);
-    uint64_t r9 = rdx >> 8;
+    uint8_t dl = (uint8_t)(i & 0xFF);
+    uint64_t r9 = i >> 8;
     uint64_t rcx = (uint64_t)dl + (uint64_t)dl * 2;
 
     void* rax = r8_ptr[r9];
@@ -83,15 +83,15 @@ struct DataBlock7
     uint32_t Node2;
 };
 
-extern "C" void Scaleform_ConstructorPOD_Scaleform_Render_RectPacker_NodeType_Construct(DataBlock7* dest, DataBlock7* src)
+extern "C" void Scaleform_ConstructorPOD_Scaleform_Render_RectPacker_NodeType_Construct(DataBlock7* dest, DataBlock7* source)
 {
-    dest->x = src->x;
-    dest->y = src->y;
-    dest->Width = src->Width;
-    dest->Height = src->Height;
-    dest->Id = src->Id;
-    dest->Node1 = src->Node1;
-    dest->Node2 = src->Node2;
+    dest->x = source->x;
+    dest->y = source->y;
+    dest->Width = source->Width;
+    dest->Height = source->Height;
+    dest->Id = source->Id;
+    dest->Node1 = source->Node1;
+    dest->Node2 = source->Node2;
 }
 
 // @f4 0x142451380  Scaleform/kernel/sf_allocator.h:270

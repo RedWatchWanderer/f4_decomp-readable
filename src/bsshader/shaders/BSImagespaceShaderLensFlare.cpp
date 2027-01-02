@@ -756,8 +756,8 @@ void BSImagespaceShaderLensFlareVisibility::RestoreGeometry(BSRenderPass* curren
 }
 
 // @f4 0x14281a4b0  bsmain/BSQueuedResourceCollection.h:216
-uint32_t *BSImagespaceShaderLensFlare_lambda_35017239_ctor(uint32_t *destination, const uint32_t *source) {
-  *destination = *source;
+uint32_t *BSImagespaceShaderLensFlare_lambda_35017239_ctor(uint32_t *destination, const uint32_t *_AeNewPriority) {
+  *destination = *_AeNewPriority;
   return destination;
 }
 

@@ -320,10 +320,10 @@ void BSNullImplGameSound_DoApplyReverbIndex(BSNullImplGameSound*)
 
 // @f4 0x141af5450  bsaudio/BSNullImplGameSound.cpp:81
 // src: PDB 1.10.155 name BSNullImplGameSound::SetEmitterPositionImpl; description (ours): copies the observed fields in order.
-void BSNullImplGameSound_SetEmitterPositionImpl(uint32_t* dest, const uint32_t* src) {
-    dest[50] = src[0];
-    dest[51] = src[1];
-    dest[52] = src[2];
+void BSNullImplGameSound_SetEmitterPositionImpl(uint32_t* dest, const uint32_t* aNewPos) {
+    dest[50] = aNewPos[0];
+    dest[51] = aNewPos[1];
+    dest[52] = aNewPos[2];
 }
 
 // @f4 0x141af5480  bsaudio/BSNullImplGameSound.cpp:82

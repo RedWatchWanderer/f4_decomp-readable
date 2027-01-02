@@ -33,7 +33,7 @@ struct SpinLockGuard {
 };
 
 // Locks the owner, appends the controller to its array under the lock.
-void CombatController_AddAimController(CombatController* self, CombatAimController* item) {
+void CombatController_AddAimController(CombatController* self, CombatAimController* apAimController) {
     SpinLockGuard guard(&self->Lock);
     PointerArray* array = &self->aimControllers;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
@@ -42,7 +42,7 @@ void CombatController_AddAimController(CombatController* self, CombatAimControll
         void** elements = static_cast<void**>(array->allocator.data);
         void** slot = &elements[index];
         if (slot) {
-            *slot = item;
+            *slot = apAimController;
         }
     }
 }

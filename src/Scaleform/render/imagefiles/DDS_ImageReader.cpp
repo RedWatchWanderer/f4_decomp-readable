@@ -11,16 +11,16 @@
 
 struct SharedInitTarget
 {
-    SharedInitTarget* Scaleform_Render_FileHeaderReader_4_ctor(void* a_arg1, void* a_arg2, void* a_arg3);
+    SharedInitTarget* Scaleform_Render_FileHeaderReader_4_ctor(void* file, void* header, void* headerSize);
     void Scaleform_Render_FileHeaderReaderImpl_ctor(void* a_arg1, void* a_arg2, void* a_arg3, void* a_member, unsigned char a_kind);
 
     void* unk00;
     void* member;
 };
 
-SharedInitTarget* SharedInitTarget::Scaleform_Render_FileHeaderReader_4_ctor(void* a_arg1, void* a_arg2, void* a_arg3)
+SharedInitTarget* SharedInitTarget::Scaleform_Render_FileHeaderReader_4_ctor(void* file, void* header, void* headerSize)
 {
-    Scaleform_Render_FileHeaderReaderImpl_ctor(a_arg1, a_arg2, a_arg3, &member, 4);
+    Scaleform_Render_FileHeaderReaderImpl_ctor(file, header, headerSize, &member, 4);
     return this;
 }
 
@@ -350,24 +350,24 @@ struct Shifts {
     uint8_t ShiftA;
 };
 
-bool Scaleform_Render_DDS_ProcessUDDSData(uint8_t* buf, size_t size, uint32_t mode, const Shifts* sh) {
-    if (mode == 3) {
+bool Scaleform_Render_DDS_ProcessUDDSData(uint8_t* buffer, size_t size, uint32_t format, const Shifts* ddsFmt) {
+    if (format == 3) {
         for (uint32_t i = 0; (size_t)i < size; i += 3) {
-            uint32_t v = ((uint32_t)buf[i + 2] << 16) | ((uint32_t)buf[i + 1] << 8) | buf[i];
-            buf[i + 2] = (uint8_t)(v >> sh->ShiftB);
-            buf[i + 1] = (uint8_t)(v >> sh->ShiftG);
-            buf[i] = (uint8_t)(v >> sh->ShiftR);
+            uint32_t v = ((uint32_t)buffer[i + 2] << 16) | ((uint32_t)buffer[i + 1] << 8) | buffer[i];
+            buffer[i + 2] = (uint8_t)(v >> ddsFmt->ShiftB);
+            buffer[i + 1] = (uint8_t)(v >> ddsFmt->ShiftG);
+            buffer[i] = (uint8_t)(v >> ddsFmt->ShiftR);
         }
-    } else if (mode == 1) {
+    } else if (format == 1) {
         for (uint32_t i = 0; (size_t)i < size; i += 4) {
-            uint32_t v = ((uint32_t)buf[i + 3] << 24) | ((uint32_t)buf[i + 2] << 16) | ((uint32_t)buf[i + 1] << 8) | buf[i];
-            buf[i + 2] = (uint8_t)(v >> sh->ShiftB);
-            buf[i + 1] = (uint8_t)(v >> sh->ShiftG);
-            buf[i] = (uint8_t)(v >> sh->ShiftR);
-            if (sh->HasAlpha) {
-                buf[i + 3] = (uint8_t)(v >> sh->ShiftA);
+            uint32_t v = ((uint32_t)buffer[i + 3] << 24) | ((uint32_t)buffer[i + 2] << 16) | ((uint32_t)buffer[i + 1] << 8) | buffer[i];
+            buffer[i + 2] = (uint8_t)(v >> ddsFmt->ShiftB);
+            buffer[i + 1] = (uint8_t)(v >> ddsFmt->ShiftG);
+            buffer[i] = (uint8_t)(v >> ddsFmt->ShiftR);
+            if (ddsFmt->HasAlpha) {
+                buffer[i + 3] = (uint8_t)(v >> ddsFmt->ShiftA);
             } else {
-                buf[i + 3] = 0xFF;
+                buffer[i + 3] = 0xFF;
             }
         }
     }

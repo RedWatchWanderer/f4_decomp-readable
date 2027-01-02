@@ -147,9 +147,9 @@ struct Obj
     short m_offset;
 };
 
-void s_setOffset(Obj* p, short v)
+void s_setOffset(Obj* member, short currentOffset)
 {
-    p->m_offset = v;
+    member->m_offset = currentOffset;
 }
 
 // @f4 0x1417fa8b0  Havok/common/base/container/array/hkarray.inl:533
@@ -169,7 +169,7 @@ template struct hkArray<Elem, hkContainerTempAllocator>;
 
 // @f4 0x1417fa930  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkClass_clearAndDeallocate_hkStructureLayout {
-// addr: 0x141505ed0
+// addr: 0x1417fa930
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -265,7 +265,7 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkClass_reserve_hkStructureLayout(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkClass_reserve_hkStructureLayout(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -273,7 +273,7 @@ LocalHashSlot* hkArrayBase_hkClass_reserve_hkStructureLayout(LocalHashTable* tab
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, capacity, 8);
     }
     else
     {

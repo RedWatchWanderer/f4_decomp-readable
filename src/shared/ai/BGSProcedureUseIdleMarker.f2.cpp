@@ -146,7 +146,7 @@ class BGSProcedureUseIdleMarkerExecState {
     int iPackageIdleNumber;
     PathingRequest* spPathRequest;
 protected:
-    void ProcessLow(BGSProcessContext& context);
+    void ProcessLow(BGSProcessContext& arContext);
 };
 
 extern void Actor_GetCurrentPathingRequest(Actor*, PathingRequest**);
@@ -163,8 +163,8 @@ struct AllocationContextScope {
     void Leave() { etMemContextS = previous; }
 };
 
-void BGSProcedureUseIdleMarkerExecState::ProcessLow(BGSProcessContext& context) {
-    Actor* ractor = *context.rParams;
+void BGSProcedureUseIdleMarkerExecState::ProcessLow(BGSProcessContext& arContext) {
+    Actor* ractor = *arContext.rParams;
     void* process = ractor->pCurrentProcess;
     NiPointer<TESObjectREFR> target;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, target);

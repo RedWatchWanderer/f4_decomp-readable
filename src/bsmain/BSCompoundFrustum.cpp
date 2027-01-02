@@ -581,12 +581,12 @@ struct ConditionTree
 	int nodeCount;           // 0xc4
 	unsigned int iFirstOp;  // 0xc8
 
-	bool ProcessMultiBound(BSMultiBoundShape* context);
+	bool ProcessMultiBound(BSMultiBoundShape* apBoundShape);
 };
 
 // Walks the tree from its root until a leaf; true when it ends on a pass leaf (an empty tree passes).
 // description (ours): (walks typed test nodes down to a pass or fail leaf)
-bool ConditionTree::ProcessMultiBound(BSMultiBoundShape* context)
+bool ConditionTree::ProcessMultiBound(BSMultiBoundShape* apBoundShape)
 {
 	if (nodeCount > 0)
 	{
@@ -599,13 +599,13 @@ bool ConditionTree::ProcessMultiBound(BSMultiBoundShape* context)
 			case 7:
 				{
 					TreeOperand* operand = &kPlanes_pBuffer[kFunctionOperators_pBuffer[index + 1].op];
-					bpass = context->WithinFrustum(operand);
+					bpass = apBoundShape->WithinFrustum(operand);
 				}
 				break;
 			case 8:
 				{
 					TreeOperand* operand = &kPlanes_pBuffer[kFunctionOperators_pBuffer[index + 1].op];
-					bpass = !context->CompletelyWithinFrustum(operand);
+					bpass = !apBoundShape->CompletelyWithinFrustum(operand);
 				}
 				break;
 			default:

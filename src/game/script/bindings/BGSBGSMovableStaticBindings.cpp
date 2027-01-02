@@ -12,9 +12,9 @@
 // @f4 0x1413b11c0  game/script/bindings/BGSBGSMovableStaticBindings.cpp:18
 // src: STRING "MovableStatic" (the script object type name it passes); reasoned name. It forwards the type id 0x26 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindBGSMovableStaticTypeToScript(void** owner)
+void GameScript_BindBGSMovableStaticTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x26, "MovableStatic");
 }
 

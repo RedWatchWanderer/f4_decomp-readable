@@ -182,13 +182,13 @@ void BSShadowLight_RenderShadowMap(BSShadowDirectionalLightView* light, ShadowCa
 
 // src: RTTI (slot 10 of BSShadowDirectionalLight's vtable). Resets the shared shadow
 // state when needed, then handles every cascade whose bit is set in the mask.
-void BSShadowDirectionalLight_Render(BSShadowDirectionalLightView* light, uint32_t mask)
+void BSShadowDirectionalLight_Render(BSShadowDirectionalLightView* light, uint32_t auiIndexFlags)
 {
     if (CullingJob_QBatchEnabled()) {
         CullingJob_WaitBatch();
     }
     for (uint32_t isplit = 0; isplit < light->uiShadowMapCount; ++isplit) {
-        if (mask & (1 << isplit)) {
+        if (auiIndexFlags & (1 << isplit)) {
             BSShadowLight_RenderShadowMap(light, &light->lShadowMapData_pBuffer[isplit]);
         }
     }
@@ -240,9 +240,9 @@ bool BSShadowDirectionalLight_lambda_4c3908ae_operator_call(unsigned int* apValu
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSShadowDirectionalLight_lambda_1a5743d2_operator_call(void*, void** handle)
+bool BSShadowDirectionalLight_lambda_1a5743d2_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 
@@ -302,10 +302,10 @@ bool BSShadowDirectionalLight_GetNeedsClipPlanes(const BSShadowDirectionalLight*
 struct BSShaderAccumulator {
     char m_pad_0x0[0x580];
     int uiDepthPassIndex;
-    void SetDepthPassIndex(unsigned int v);
+    void SetDepthPassIndex(unsigned int auiIndex);
 };
 
-void BSShaderAccumulator::SetDepthPassIndex(unsigned int v) { uiDepthPassIndex = v; }
+void BSShaderAccumulator::SetDepthPassIndex(unsigned int auiIndex) { uiDepthPassIndex = auiIndex; }
 
 // @f4 0x1428cd260  gamebryo/corelibs/nimain/NiCullingProcess.h:113
 
@@ -313,7 +313,7 @@ void NiCullingProcess::SetIgnorePreprocess(bool abIgnore) { bIgnorePreprocess = 
 
 // @f4 0x1428cd270  bsmain/BSCullingProcess.h:450
 
-void BSCullingProcess::SetRecurseToGeometry(bool v) { bRecurseToGeometry = v; }
+void BSCullingProcess::SetRecurseToGeometry(bool abRecurse) { bRecurseToGeometry = abRecurse; }
 
 // @f4 0x1428cd280  WindowsKits/8.0/include/um/directxmathmatrix.inl:1796
 struct XMVECTORF32 {

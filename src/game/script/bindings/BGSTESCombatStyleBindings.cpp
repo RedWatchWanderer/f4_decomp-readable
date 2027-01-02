@@ -13,9 +13,9 @@ struct Holder {
 };
 
 // Reports entry 83 as "CombatStyle".  src: STRING "CombatStyle"
-void GameScript_BindTESCombatStyleTypeToScript(Holder* holder)
+void GameScript_BindTESCombatStyleTypeToScript(Holder* apVM)
 {
-    holder->pPtr->RegisterObjectType(83, "CombatStyle");
+    apVM->pPtr->RegisterObjectType(83, "CombatStyle");
 }
 
 // @f4 0x142ada180  bsscript/bsscriptconstants.h:46

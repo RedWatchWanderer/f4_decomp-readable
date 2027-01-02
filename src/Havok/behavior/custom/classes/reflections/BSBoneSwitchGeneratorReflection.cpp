@@ -8,10 +8,10 @@
 
 void BSBoneSwitchGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSBoneSwitchGenerator(void* apThis)
+void finishLoadedObjectBSBoneSwitchGenerator(void* p)
 {
-	if (apThis)
-		BSBoneSwitchGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSBoneSwitchGenerator_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df0ac0  Havok/behavior/custom/classes/reflections/BSBoneSwitchGeneratorReflection.cpp:96

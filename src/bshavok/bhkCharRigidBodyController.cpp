@@ -3303,14 +3303,14 @@ void bhkCharRigidBodyController::CheckStickyCollisions()
 }   // namespace ns_bhkCharRigidBodyController_CheckStickyCollisions
 
 // @f4 0x141dccd30  bscore/bstarrayalg.h:197
-int32_t Find_hknpBody(const void* self, const uint64_t* val, uint32_t startIdx, const ArrayEqualFunctor<hknpBody const*,hknpBody const*>& arFunctor) {
+int32_t Find_hknpBody(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex, const ArrayEqualFunctor<hknpBody const*,hknpBody const*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -3325,15 +3325,15 @@ struct PointerArray {
     uint32_t iSize;
 };
 
-int Find_hknpBody_BSScrapArrayAllocator_hknpBody(PointerArray* array, LookupKey* key)
+int Find_hknpBody_BSScrapArrayAllocator_hknpBody(PointerArray* arArray, LookupKey* arValue)
 {
     int found = -1;
-    for (unsigned int index = 0; index < array->iSize; ++index)
+    for (unsigned int index = 0; index < arArray->iSize; ++index)
     {
         if (found != -1)
             break;
-        const void** slot = array->pBuffer + index;
-        if (*slot == key->object)
+        const void** slot = arArray->pBuffer + index;
+        if (*slot == arValue->object)
             found = index;
     }
     return found;

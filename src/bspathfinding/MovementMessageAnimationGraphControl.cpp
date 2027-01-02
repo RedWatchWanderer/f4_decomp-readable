@@ -40,8 +40,8 @@ public:
     float fDirection;       // 14
 };
 
-MovementMessageFreezeDirection::MovementMessageFreezeDirection(uint32_t direction, float duration)
-    : eFreeze(direction), fDirection(duration)
+MovementMessageFreezeDirection::MovementMessageFreezeDirection(uint32_t aeFreeze, float afDirection)
+    : eFreeze(aeFreeze), fDirection(afDirection)
 {
 }
 }   // namespace ns_MovementMessageFreezeDirection_ctor

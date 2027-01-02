@@ -1042,25 +1042,25 @@ ShaderMacro* BSUtilityShaderMacros_Get(unsigned auiTechniqueID, ShaderMacro* apM
 }   // namespace ns_BSUtilityShaderMacros_Get
 
 // @f4 0x14291b990  bsshader/shaders/BSUtilityShaderCommon.cpp:261
-uint32_t BSUtilityShaderMacros_GetVertexShaderID(uint32_t value)
+uint32_t BSUtilityShaderMacros_GetVertexShaderID(uint32_t auiID)
 {
-    return value & 0xf7a5ffdf;
+    return auiID & 0xf7a5ffdf;
 }
 
 // @f4 0x14291b9a0  bsshader/shaders/BSUtilityShaderCommon.cpp:315
-uint32_t BSUtilityShaderMacros_GetPixelShaderID(uint32_t flags)
+uint32_t BSUtilityShaderMacros_GetPixelShaderID(uint32_t auiID)
 {
-    flags &= 0xfffffffb;
-    if ((flags & 0x20000000) != 0)
-        flags &= 0xfffffff7;
-    flags &= 0xfffffb8f;
-    if ((flags & 0x800000) != 0 && (flags & 0x200000) != 0)
+    auiID &= 0xfffffffb;
+    if ((auiID & 0x20000000) != 0)
+        auiID &= 0xfffffff7;
+    auiID &= 0xfffffb8f;
+    if ((auiID & 0x800000) != 0 && (auiID & 0x200000) != 0)
     {
-        flags &= 0xff5fffff;
-        return flags;
+        auiID &= 0xff5fffff;
+        return auiID;
     }
-    flags &= 0xff7fffff;
-    return flags;
+    auiID &= 0xff7fffff;
+    return auiID;
 }
 
 // @f4 0x14291b9e0  bsshader/shaders/BSUtilityShaderCommon.cpp:348

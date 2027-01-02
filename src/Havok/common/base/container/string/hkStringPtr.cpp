@@ -55,10 +55,10 @@ extern "C" void* assign_hkStringPtr(uint64_t* counter, void* value, int count);
 
 // Initializes a lock-tagged pointer holder to empty and installs the
 // untagged pointer from the source holder.
-uint64_t* hkStringPtr_ctor_2(uint64_t* counter, void** src)
+uint64_t* hkStringPtr_ctor_2(uint64_t* counter, void** strRef)
 {
     *counter = 0;
-    void* value = *src;
+    void* value = *strRef;
     value = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(value) & ~static_cast<uintptr_t>(1));
     assign_hkStringPtr(counter, value, -1);
     return counter;
@@ -83,9 +83,9 @@ void hkStringPtr_dtor(void* a_object)
 void assign_hkStringPtr(void* object, void* a, int count);
 
 // src: reasoned; assign_hkStringPtr with count -1 (whole string), returns the object. Name unknown.
-void* hkStringPtr_operator_assign_char(void* object, void* a)
+void* hkStringPtr_operator_assign_char(void* object, void* string)
 {
-    assign_hkStringPtr(object, a, -1);
+    assign_hkStringPtr(object, string, -1);
     return object;
 }
 

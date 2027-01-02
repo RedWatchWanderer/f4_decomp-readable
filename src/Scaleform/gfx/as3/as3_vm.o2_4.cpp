@@ -1105,7 +1105,7 @@ int Scaleform_Render_Image_GetImageType()
 
 // @f4 0x1420a7290  Scaleform/render/Render_Image.h:1240
 namespace ns_Scaleform_Render_ImageBase_GetImageType {
-// BGSActionData virtual slot 2: returns zero.
+// Always returns zero.
 class BGSActionData {
 public:
     virtual int Scaleform_Render_ImageBase_GetImageType();
@@ -2492,7 +2492,7 @@ void* Scaleform_GFx_Resource_GetKey(void* apArg1, void* apArg2)
 }
 
 // @f4 0x1420a7cd0  Scaleform/gfx/GFx_InteractiveObject.h:388
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_InteractiveObject_GetLabeledFrame()
 {
     return false;
@@ -3843,11 +3843,11 @@ struct ConstPool
 
 extern void Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(uint64_t, uint64_t);
 
-uint64_t * Scaleform_GFx_AS3_Abc_Multiname_GetName(int64_t argument1,uint64_t *argument2,int64_t argument3)
+uint64_t * Scaleform_GFx_AS3_Abc_Multiname_GetName(int64_t argument1,uint64_t *argument2,int64_t cp)
 {
   uint8_t buffer18 [16];
 
-  Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(reinterpret_cast<Scaleform::GFx::AS3::Abc::ConstPool*>(argument3)->ConstStr_Data_Data + (uint64_t)reinterpret_cast<uint32_t&>(reinterpret_cast<Scaleform::GFx::AS3::Abc::Multiname*>(argument1)->NameIndex) * 8, (uint64_t)(buffer18));
+  Scaleform_GFx_AS3_Abc_StringView_ToStringDataPtr(reinterpret_cast<Scaleform::GFx::AS3::Abc::ConstPool*>(cp)->ConstStr_Data_Data + (uint64_t)reinterpret_cast<uint32_t&>(reinterpret_cast<Scaleform::GFx::AS3::Abc::Multiname*>(argument1)->NameIndex) * 8, (uint64_t)(buffer18));
   *argument2 = (*(uint64_t *)&buffer18[0]);
   argument2[1] = *(uint64_t *)&buffer18[8];
   return argument2;
@@ -8866,7 +8866,7 @@ void* Tracer::Scaleform_GFx_AS3_Tracer_GetState(const Block* b) const { return b
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_GetState
 
 // @f4 0x1420ad3d0  Scaleform/gfx/GFx_DisplayObject.h:653
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_DisplayObjectBase_GetStateChangeFlags()
 {
     return false;
@@ -8908,9 +8908,9 @@ void* Block::Scaleform_GFx_AS3_TR_Block_GetStatePtr() {
 }   // namespace ns_Scaleform_GFx_AS3_TR_Block_GetStatePtr
 
 // @f4 0x1420ad400  Scaleform/gfx/GFx_Button.h:208
-void* Scaleform_GFx_Button_GetStateRenderContainer(void* base, int index)
+void* Scaleform_GFx_Button_GetStateRenderContainer(void* base, int buttonState)
 {
-    return *(void**)((uint8_t*)base + ((int64_t)index + 7) * 32);
+    return *(void**)((uint8_t*)base + ((int64_t)buttonState + 7) * 32);
 }
 
 // @f4 0x1420ad410  Scaleform/gfx/as3/obj/as3_obj_function.h:172
@@ -9505,15 +9505,15 @@ namespace ns_Scaleform_GFx_AS3_AvmBitmap_GetThis {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class ShapeObject {
+class AvmBitmap {
 private:
-    class Scaleform::GFx::AS3::ShapeObject * GetThis();
+    class Scaleform::GFx::AS3::AvmBitmap * GetThis();
 };
 }
 }
 }
 
-class Scaleform::GFx::AS3::ShapeObject * Scaleform::GFx::AS3::ShapeObject::GetThis()
+class Scaleform::GFx::AS3::AvmBitmap * Scaleform::GFx::AS3::AvmBitmap::GetThis()
 {
     return this;
 }
@@ -9525,15 +9525,15 @@ namespace ns_Scaleform_GFx_AS3_AvmLoader_GetThis {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
-class AvmBitmap {
+class AvmLoader {
 private:
-    class Scaleform::GFx::AS3::AvmBitmap * GetThis();
+    class Scaleform::GFx::AS3::AvmLoader * GetThis();
 };
 }
 }
 }
 
-class Scaleform::GFx::AS3::AvmBitmap * Scaleform::GFx::AS3::AvmBitmap::GetThis()
+class Scaleform::GFx::AS3::AvmLoader * Scaleform::GFx::AS3::AvmLoader::GetThis()
 {
     return this;
 }
@@ -9557,9 +9557,9 @@ void* PropRef::Scaleform_GFx_AS3_PropRef_GetThis()
 // @f4 0x1420adbd0  Scaleform/gfx/as3/as3_avmdisplayobj.h:230
 namespace ns_Scaleform_GFx_AS3_ShapeObject_GetThis {
 namespace Scaleform { namespace GFx { namespace AS3 {
-class AvmLoader {
+class ShapeObject {
 public:
-    AvmLoader* GetThis();
+    ShapeObject* GetThis();
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -9608,7 +9608,7 @@ public:
 }}}
 
 // src: PC_PDB_2019 0x1420adbd0
-Scaleform::GFx::AS3::AvmLoader* Scaleform::GFx::AS3::AvmLoader::GetThis() {
+Scaleform::GFx::AS3::ShapeObject* Scaleform::GFx::AS3::ShapeObject::GetThis() {
     return this;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ShapeObject_GetThis
@@ -12120,7 +12120,7 @@ struct Stage
 }
 }
 
-void Scaleform_GFx_AS3_Stage_GotoFrame(Scaleform::GFx::AS3::Stage* object, unsigned int frame)
+void Scaleform_GFx_AS3_Stage_GotoFrame(Scaleform::GFx::AS3::Stage* object, unsigned int targetFrameNumber)
 {
     GotoFrameTarget* target = object->pRoot;
     if (target != NULL)
@@ -12510,7 +12510,7 @@ bool ActionQueueType::HasEntries(int lvl)
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_ActionQueueType_HasEntries
 
 // @f4 0x1420afb50  Scaleform/gfx/as3/as3_avmbutton.h:74
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_AvmButton_HasEventHandler()
 {
     return false;
@@ -12589,14 +12589,14 @@ AvmDisplayObj displayObject;
 }   // namespace ns_Scaleform_GFx_AS3_AvmButton_HasEventHandler_AS3_All_3
 
 // @f4 0x1420afb70  Scaleform/gfx/as3/as3_avmdisplayobj.cpp:176
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_AvmDisplayObj_HasEventHandler()
 {
     return false;
 }
 
 // @f4 0x1420afb80  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:90
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_AvmDisplayObjContainer_HasEventHandler()
 {
     return false;
@@ -12675,7 +12675,7 @@ template void InstantiateVtable<Scaleform::GFx::AS3::AvmButton>();
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObjContainer_HasEventHandler_AS3_All_3
 
 // @f4 0x1420afba0  Scaleform/gfx/as3/as3_avmsprite.h:111
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_AvmSprite_HasEventHandler()
 {
     return false;
@@ -12773,7 +12773,7 @@ template void InstantiateVtable<ThunkOwner>();
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_HasEventHandler_AS3_All_4
 
 // @f4 0x1420afbd0  Scaleform/gfx/as3/as3_avmtextfield.h:104
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_AvmTextField_HasEventHandler()
 {
     return false;
@@ -13043,7 +13043,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_DisplayObject_HasInstanceBasedName
 
 // @f4 0x1420afca0  Scaleform/gfx/GFx_InteractiveObject.h:396
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_InteractiveObject_HasLooped()
 {
     return false;
@@ -14959,7 +14959,7 @@ bool SlotInfo::IsClassType() const {
 }   // namespace ns_Scaleform_GFx_AS3_SlotInfo_IsClassType
 
 // @f4 0x1420b3470  Scaleform/render/Render_Image.h:1266
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_ImageBase_IsDelegate()
 {
     return false;

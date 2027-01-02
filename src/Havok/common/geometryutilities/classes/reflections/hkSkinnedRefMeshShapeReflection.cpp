@@ -8,10 +8,10 @@
 
 void hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkSkinnedRefMeshShape(void* apThis)
+void finishLoadedObjecthkSkinnedRefMeshShape(void* p)
 {
-	if (apThis)
-		hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df0f10  Havok/common/geometryutilities/classes/reflections/hkSkinnedRefMeshShapeReflection.cpp:80

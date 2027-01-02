@@ -123,17 +123,17 @@ struct BSLimbIKModifierUtilityCastInfo
     uint8_t unk0c[4];
     void* pWorld;
 
-    bool BSLimbIKModifierUtilityCastInfo_SetCastInfo(const hkbContext& source);
+    bool BSLimbIKModifierUtilityCastInfo_SetCastInfo(const hkbContext& arContext);
 };
 
 Description* Actor_GetCollisionFilter(TypedObject* object, void** scratch);
 void* TESObjectCELL_GetbhkWorld(Resource* resource);
 
 // Looks up the typed object reachable from the source and loads its description value and resource handle.
-bool BSLimbIKModifierUtilityCastInfo::BSLimbIKModifierUtilityCastInfo_SetCastInfo(const hkbContext& source)
+bool BSLimbIKModifierUtilityCastInfo::BSLimbIKModifierUtilityCastInfo_SetCastInfo(const hkbContext& arContext)
 {
     bool result = false;
-    hkbBehaviorGraph* prootBehavior = source.m_rootBehavior ? source.m_rootBehavior : source.m_character->m_behaviorGraph;
+    hkbBehaviorGraph* prootBehavior = arContext.m_rootBehavior ? arContext.m_rootBehavior : arContext.m_character->m_behaviorGraph;
     if (prootBehavior)
     {
         SceneNode* panimGraph = prootBehavior->m_userData;
@@ -604,12 +604,10 @@ void init_bhkConvert_vHk2BSScaleSC_BSLimbIKModifierUtility()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BSLimbIKModifierUtility
 
 // @f4 0x142bc2a40
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

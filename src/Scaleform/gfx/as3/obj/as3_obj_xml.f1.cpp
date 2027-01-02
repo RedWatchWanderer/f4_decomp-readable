@@ -1560,10 +1560,10 @@ void Scaleform_GFx_ASString_Append_char(uint8_t*, uint8_t*, uint64_t);
 void Scaleform_LongFormatter_ctor_ulong(uint8_t*, uint32_t);
 void Scaleform_Formatter_dtor(uint8_t*);
 
-uint8_t* Scaleform_GFx_AS3_InstanceTraits_Function_GetFunctionName(Function* self, uint8_t* a1, uint8_t* a2)
+uint8_t* Scaleform_GFx_AS3_InstanceTraits_Function_GetFunctionName(Function* self, uint8_t* a1, uint8_t* _this)
 {
     uint8_t l78[96];
-    Scaleform_LongFormatter_ctor_ulong((l78), *(uint32_t*)((uint8_t*)*(uint64_t*)((uint8_t*)*(uint64_t*)(a2 + 0x10) + 0x28) + 0xf0));
+    Scaleform_LongFormatter_ctor_ulong((l78), *(uint32_t*)((uint8_t*)*(uint64_t*)((uint8_t*)*(uint64_t*)(_this + 0x10) + 0x28) + 0xf0));
     VM* t0 = self->pVM;
     layout::AS3_StringManager* t1 = t0->StringManagerRef;
     layout::ASStringManager* t2 = t1->pStringManager;
@@ -1801,10 +1801,10 @@ void Scaleform_GFx_ASString_Append_char(uint8_t*, uint8_t*, uint64_t);
 void Scaleform_LongFormatter_ctor_ulong(uint8_t*, uint32_t);
 void Scaleform_Formatter_dtor(uint8_t*);
 
-uint8_t* Scaleform_GFx_AS3_InstanceTraits_ThunkFunction_GetThunkName(ThunkFunction* self, uint8_t* a1, uint8_t* a2)
+uint8_t* Scaleform_GFx_AS3_InstanceTraits_ThunkFunction_GetThunkName(ThunkFunction* self, uint8_t* a1, uint8_t* _this)
 {
     uint8_t l78[96];
-    Scaleform_LongFormatter_ctor_ulong((l78), *(uint32_t*)((uint8_t*)*(uint64_t*)(a2 + 0x10) + 0x48));
+    Scaleform_LongFormatter_ctor_ulong((l78), *(uint32_t*)((uint8_t*)*(uint64_t*)(_this + 0x10) + 0x48));
     VM* t0 = self->pVM;
     layout::AS3_StringManager* t1 = t0->StringManagerRef;
     layout::ASStringManager* t2 = t1->pStringManager;
@@ -1827,7 +1827,7 @@ uint8_t* Scaleform_GFx_AS3_InstanceTraits_ThunkFunction_GetThunkName(ThunkFuncti
 // @f4 0x1421a3ec0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:1005
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_applyDateArg {
 namespace Scaleform { namespace GFx {
-namespace NumberUtil { double POSITIVE_INFINITY(); }
+namespace NumberUtil { double NaN(); }
 namespace AS3 { namespace Instances { namespace fl {
 class Date {
     char instanceState[64];
@@ -1852,7 +1852,7 @@ void Date::applyDateArg(DateEntry arg, double value, double tza) {
     union { double value; uint64_t bits; } number;
     number.value = result;
     if ((number.bits & 0x7ff0000000000000ULL) == 0x7ff0000000000000ULL || fabs(result) > 8.64e15)
-        TimeValue = NumberUtil::POSITIVE_INFINITY();
+        TimeValue = NumberUtil::NaN();
     else
         TimeValue = result > 0 ? floor(result) : ceil(result);
 }
@@ -2459,7 +2459,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_applyTimeArg {
 namespace Scaleform { namespace GFx {
 
 namespace NumberUtil {
-double POSITIVE_INFINITY();
+double NaN();
 
 inline bool IsNaNOrInfinity(double value)
 {
@@ -2511,7 +2511,7 @@ public:
     static double TimeClip(double time)
     {
         if (NumberUtil::IsNaNOrInfinity(time) || fabs(time) > 8.64e15)
-            return NumberUtil::POSITIVE_INFINITY();
+            return NumberUtil::NaN();
         return time > 0.0 ? floor(time) : ceil(time);
     }
 

@@ -430,14 +430,14 @@ struct ScatterTable {
     uint32_t lastFreeIndex;
     BSTScatterTableEntry_unsigned_char_BSFixedString* sentinel;
 
-    bool SetAt(BSTScatterTableEntry_unsigned_char_BSFixedString* entries, uint32_t hash, const uint8_t* key, const FixedStr* value);
+    bool SetAt(BSTScatterTableEntry_unsigned_char_BSFixedString* apTable, uint32_t auiHashValue, const uint8_t* aKey, const FixedStr* aValue);
 };
 
 // src: PC_PDB_2019 0x1424e7080
-bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_char_BSFixedString* entries, uint32_t auiHashValue, const uint8_t* aKey, const FixedStr* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_char_BSFixedString* apTable, uint32_t auiHashValue, const uint8_t* aKey, const FixedStr* aValue) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_char_BSFixedString* entry = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry_unsigned_char_BSFixedString* entry = &apTable[auiHashValue & (capacity - 1)];
         if (!entry->pNext) {
             new (entry) BSTScatterTableEntry_unsigned_char_BSFixedString(sentinel, *aKey, *aValue);
             --freeCount;
@@ -453,11 +453,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_char_BSFixedString* entri
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry_unsigned_char_BSFixedString* freeEntry = BSTScatterTableKernel_GetNewEntry_uchar_64(this, entries);
+                BSTScatterTableEntry_unsigned_char_BSFixedString* freeEntry = BSTScatterTableKernel_GetNewEntry_uchar_64(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC(&existingHash, &entry->Key, 1, 0);
-                    BSTScatterTableEntry_unsigned_char_BSFixedString* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry_unsigned_char_BSFixedString* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (entry == pcoll) {
                         BSTScatterTableKernel_ConstructEntry_uchar_64(freeEntry, entry->pNext, aKey, aValue);
                         entry->pNext = freeEntry;
@@ -665,7 +665,7 @@ namespace ns_NullMovementState_scalar_deleting_dtor {
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
-// src: RTTI (IMovementState, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (NullMovementState, vtable slot 0 is its scalar deleting destructor)
 class IMovementState
 {
 public:

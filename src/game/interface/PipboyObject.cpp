@@ -2168,13 +2168,13 @@ template unsigned int BSTDefaultScatterTable<BSFixedString, PipboyValue*>::Table
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_PipboyValue {
 extern char BSTScatterTableKernel_deadbeef_PipboyValue;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_PipboyValue() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_PipboyValue() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_PipboyValue() const
 {
     return &BSTScatterTableKernel_deadbeef_PipboyValue;
 }

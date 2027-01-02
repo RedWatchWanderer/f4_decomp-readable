@@ -53,9 +53,9 @@ int hkMath_countBitsSet_hknpLodShape(unsigned int value) {
 }
 
 // @f4 0x141f92980  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
-int hkMath_min2_int_int_hknpLodShape(int apArg1, int apArg2)
+int hkMath_min2_int_int_hknpLodShape(int x, int y)
 {
-    return (apArg1 < apArg2 ? apArg1 : apArg2);
+    return (x < y ? x : y);
 }
 
 // @f4 0x141f92b10  Havok/physics/physics/collide/shape/composite/lod/hknpLodShape.cpp:55
@@ -823,14 +823,14 @@ struct Range {
     int32_t m_levelOfDetail;
 };
 
-void* hknpLodShape_buildSurfaceGeometry(Container* container, void* result, Range* range, void* extra)
+void* hknpLodShape_buildSurfaceGeometry(Container* container, void* result, Range* config, void* geometryOut)
 {
     int32_t index = (int32_t)container->m_numLevelsOfDetail - 1;
-    if (range->m_levelOfDetail < index)
-        index = range->m_levelOfDetail;
+    if (config->m_levelOfDetail < index)
+        index = config->m_levelOfDetail;
 
     IndexedObject* item = container->items[index];
-    item->buildSurfaceGeometry(result, range, extra);
+    item->buildSurfaceGeometry(result, config, geometryOut);
     return result;
 }
 
@@ -839,14 +839,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hknpLodShape_operator_delete(GameObject* object, uint64_t index)
+void hknpLodShape_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f932a0

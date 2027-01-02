@@ -103,12 +103,12 @@ struct Holder {
 
 float Scaleform_GFx_AS3_Abc_ReadDouble_unsigned_char(Element** element, uint64_t index);
 
-float Scaleform_GFx_AS3_Abc_ConstPool_GetDouble(Holder* holder, uint64_t index)
+float Scaleform_GFx_AS3_Abc_ConstPool_GetDouble(Holder* holder, uint64_t ind)
 {
-    if (index != 0)
+    if (ind != 0)
     {
-        Element* element = &holder->Doubles[index - 1];
-        return Scaleform_GFx_AS3_Abc_ReadDouble_unsigned_char(&element, index);
+        Element* element = &holder->Doubles[ind - 1];
+        return Scaleform_GFx_AS3_Abc_ReadDouble_unsigned_char(&element, ind);
     }
     return 0.0f;
 }

@@ -296,33 +296,33 @@ void TESFile_GetChunkData_uint(Reader* reader, void* buffer, uint32_t size);
 bool TESFile_NextChunk(Reader* reader);
 void BGSLocalizedString_LoadChunk(Target* target, Reader* reader);
 
-void BGSQuestObjective_Load(Target* target, Reader* reader)
+void BGSQuestObjective_Load(Target* target, Reader* apFile)
 {
-    uint32_t chunkid = TESFile_GetTESChunk(reader);
+    uint32_t chunkid = TESFile_GetTESChunk(apFile);
     if (chunkid == 0)
         return;
 
     for (;;) {
         switch (chunkid) {
         case 0x4A424F51u:
-            if (reader->m_actualChunkSize == 4) {
+            if (apFile->m_actualChunkSize == 4) {
                 int itemp = 0;
-                TESFile_GetChunkData_uint(reader, &itemp, 4);
+                TESFile_GetChunkData_uint(apFile, &itemp, 4);
                 target->usIndex = (uint16_t)itemp;
             } else {
-                TESFile_GetChunkData_uint(reader, &target->usIndex, 2);
+                TESFile_GetChunkData_uint(apFile, &target->usIndex, 2);
             }
             break;
         case 0x4D414E46u:
-            TESFile_GetChunkData_uint(reader, &target->uiFlags, 4);
+            TESFile_GetChunkData_uint(apFile, &target->uiFlags, 4);
             break;
         case 0x4D414E4Eu:
-            BGSLocalizedString_LoadChunk(target, reader);
+            BGSLocalizedString_LoadChunk(target, apFile);
             return;
         }
-        if (!TESFile_NextChunk(reader))
+        if (!TESFile_NextChunk(apFile))
             return;
-        chunkid = TESFile_GetTESChunk(reader);
+        chunkid = TESFile_GetTESChunk(apFile);
         if (chunkid == 0)
             return;
     }
@@ -872,9 +872,9 @@ extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, layout::BSResource_Entry_BSAnimationDBData* value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool BGSQuestObjective_lambda_d30750f9_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* value) {
-    if (value->pEntry != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, value->pEntry, *key);
+bool BGSQuestObjective_lambda_d30750f9_operator_call(uint32_t* key, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle) {
+    if (aHandle->pEntry != 0) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, aHandle->pEntry, *key);
     }
     return false;
 }
@@ -1067,15 +1067,15 @@ struct ReferenceArray
     uint32_t size;
 };
 
-uint32_t Find_ObjectiveState_Event_ArrayEqualFunctor(const ReferenceArray* references, void* const& target, uint32_t first,
+uint32_t Find_ObjectiveState_Event_ArrayEqualFunctor(const ReferenceArray* arArray, void* const& arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<ObjectiveState::Event>*,BSTEventSink<ObjectiveState::Event>*>& arFunctor)
 {
     const uint32_t missing = uint32_t(-1);
     uint32_t result = missing;
-    const uint32_t isize = references->size;
-    for (uint32_t index = first; index < isize && result == missing; ++index)
+    const uint32_t isize = arArray->size;
+    for (uint32_t index = aiStartIndex; index < isize && result == missing; ++index)
     {
-        if (references->entries[index] == target)
+        if (arArray->entries[index] == arValue)
         {
             result = index;
         }
@@ -1104,15 +1104,15 @@ int32_t Find_BSTEventSink_ObjectiveState_Event(BSTArray_BSTEventSink_ObjectiveSt
 }   // namespace ns_Find_BSTEventSink_ObjectiveState_Event
 
 // @f4 0x1405781d0  bscore/bstarrayalg.h:197
-int32_t Find_TESQuestTarget_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+int32_t Find_TESQuestTarget_BSScrapArrayAllocator(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<TESQuestTarget*,TESQuestTarget*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < isize && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < isize && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -1139,14 +1139,14 @@ int32_t Find_TESQuestTarget_ArrayEqualFunctor(BSTPointerArray* arArray, void* co
 }   // namespace ns_Find_TESQuestTarget_ArrayEqualFunctor
 
 // @f4 0x140578270  bscore/bstarrayalg.h:215
-int32_t Find_TESQuestTarget_BSScrapArrayAllocator_TESQuestTarget_uint(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_TESQuestTarget_BSScrapArrayAllocator_TESQuestTarget_uint(const void* arArray, const uint64_t* arValue, uint32_t aiStartIndex) {
     const uint32_t size = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
+        static_cast<const uint8_t*>(arArray) + 0x18);
     int32_t idx = -1;
-    for (uint32_t i = startIdx; i < size && idx == -1; ++i) {
+    for (uint32_t i = aiStartIndex; i < size && idx == -1; ++i) {
         const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
+            static_cast<const uint8_t*>(arArray) + 8);
+        if (data[i] == *arValue) {
             idx = static_cast<int32_t>(i);
         }
     }
@@ -1180,14 +1180,14 @@ struct Arr
 };
 
 // src: PDB 1.10.155
-bool IsInArray_ObjectiveState_Event_ArrayEqualFunctor(Arr* self, void** item,
+bool IsInArray_ObjectiveState_Event_ArrayEqualFunctor(Arr* arArray, void** arValue,
     const ArrayEqualFunctor<BSTEventSink<ObjectiveState::Event>*,BSTEventSink<ObjectiveState::Event>*>& arFunctor)
 {
-    unsigned int count = self->count;
+    unsigned int count = arArray->count;
     int found = -1;
     for (unsigned int i = 0; i < count && found == -1; ++i)
     {
-        if (self->elems[i] == *item)
+        if (arArray->elems[i] == *arValue)
             found = (int)i;
     }
     return found != -1;
@@ -1586,25 +1586,25 @@ void TESQuestTarget_UpdateTargetArray(C8C60Item* item, void* unk1, void* unk2, b
 // src: reasoned name (a visitor keeping a list of counted items; the real name is not known yet).
 // Updates the item, then keeps the list in step: an item with a count is added when missing, one without is
 // removed (the last item takes its place). Always returns 1.
-uint32_t TargetListUpdater_TESQuestTarget_BSTArrayHeapAllocator_operator_call(C8C60Capture* capture, C8C60Item* item)
+uint32_t TargetListUpdater_TESQuestTarget_BSTArrayHeapAllocator_operator_call(C8C60Capture* capture, C8C60Item* apTarget)
 {
     C8C60List* list = capture->ArrayToFill;
     const uint32_t size = list->items.size;
     uint32_t index = 0xFFFFFFFF;
     for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i) {
-        if (static_cast<C8C60Item**>(list->allocator.data)[i] == item) {
+        if (static_cast<C8C60Item**>(list->allocator.data)[i] == apTarget) {
             index = i;
         }
     }
-    TESQuestTarget_UpdateTargetArray(item, capture->pOwnerQuest, capture->ParamData, capture->bPath);
-    if (item->TargetA_iSize) {
+    TESQuestTarget_UpdateTargetArray(apTarget, capture->pOwnerQuest, capture->ParamData, capture->bPath);
+    if (apTarget->TargetA_iSize) {
         if (index == 0xFFFFFFFF) {
             C8C60List* target = capture->ArrayToFill;
             const uint32_t slot = target->items.AddUninitialized(
                 BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&target->allocator), target->allocator.capacity,
                 sizeof(C8C60Item*));
             if (slot != 0xFFFFFFFF) {
-                new (&static_cast<C8C60Item**>(target->allocator.data)[slot]) C8C60Item*(item);
+                new (&static_cast<C8C60Item**>(target->allocator.data)[slot]) C8C60Item*(apTarget);
             }
         }
     } else if (index != 0xFFFFFFFF) {

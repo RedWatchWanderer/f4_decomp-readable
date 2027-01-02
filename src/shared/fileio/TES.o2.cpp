@@ -1252,22 +1252,22 @@ extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSShaderData_BSMaterialDB_81
 extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSShaderData_BSMaterialDB_8192_RightLeft(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
 
 // description (ours): (intrusive red-black tree node unlink with bit-0 color tag)
-void BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(TaggedRBNode* node) {
-    bool isBlack = node->IsBlack();
-    TaggedRBNode** rootPtr = node->ppRoot;
+void BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(TaggedRBNode* apNode) {
+    bool isBlack = apNode->IsBlack();
+    TaggedRBNode** rootPtr = apNode->ppRoot;
     TaggedRBNode* x;
     TaggedRBNode* xParent;
-    TaggedRBNode* y = node;
+    TaggedRBNode* y = apNode;
     TaggedRBNode* cx;
     TaggedRBNode* cp;
 
-    TaggedRBNode* pleftChild = node->pLeft;
+    TaggedRBNode* pleftChild = apNode->pLeft;
     TaggedRBNode* right = 0;
     if (pleftChild == 0) {
-        cx = node->pRight;
+        cx = apNode->pRight;
         x = cx;
     } else {
-        right = node->pRight;
+        right = apNode->pRight;
         if (right == 0) {
             cx = pleftChild;
             x = cx;
@@ -1281,14 +1281,14 @@ void BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(TaggedRBNode* node
         }
     }
 
-    if (y == node) {
-        cp = node->GetParent();
+    if (y == apNode) {
+        cp = apNode->GetParent();
         xParent = cp;
         if (cx != 0) {
             cx->SetParent(cp);
         }
         if (cp != 0) {
-            if (node == cp->pLeft) {
+            if (apNode == cp->pLeft) {
                 cp->pLeft = cx;
             } else {
                 cp->pRight = cx;
@@ -1312,9 +1312,9 @@ void BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(TaggedRBNode* node
             y->pRight = right;
             right->SetParent(y);
         }
-        TaggedRBNode* nodeParent = node->GetParent();
+        TaggedRBNode* nodeParent = apNode->GetParent();
         if (nodeParent != 0) {
-            if (node == nodeParent->pLeft) {
+            if (apNode == nodeParent->pLeft) {
                 nodeParent->pLeft = y;
             } else {
                 nodeParent->pRight = y;
@@ -1791,9 +1791,9 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
 
 // @f4 0x14010d2d0  bsresource/bsresourcestreamer.h:325
 namespace ns_BSResource_Streamer_ScheduleRequest_BSShaderData {
-// addr: 0x1400f31f0
-// src: PC_PDB_2019 0x1400f31f0
-// src: public symbol name, PC_PDB_2019 0x1400f31f0
+// addr: 0x14010d2d0
+// src: PC_PDB_2019 0x14010d2d0
+// src: public symbol name, PC_PDB_2019 0x14010d2d0
 
 // request used as the key when a null request is compared
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_BSShaderData;
@@ -2060,11 +2060,11 @@ template bool BSTArray<BSTTuple<TESActorBase*,unsigned short>, BSTArrayHeapAlloc
 
 extern "C" __declspec(thread) uint32_t BGSSaveLoadGame_iThreadSpecificFlags;
 
-bool BGSSaveLoadGame::SetThreadAllowChanges(bool enable)
+bool BGSSaveLoadGame::SetThreadAllowChanges(bool abValue)
 {
     uint8_t v = (uint8_t)BGSSaveLoadGame_iThreadSpecificFlags;
     bool bret = (v & 1) == 0;
-    if (!enable)
+    if (!abValue)
         BGSSaveLoadGame_iThreadSpecificFlags |= 1u;
     else
         BGSSaveLoadGame_iThreadSpecificFlags &= ~1u;
@@ -2116,7 +2116,7 @@ struct BSPortalGraphEntry {
     int uiWorldID;
 };
 
-void BSPortalGraphEntry_SetWorldID(BSPortalGraphEntry* self, int v) { self->uiWorldID = v; }
+void BSPortalGraphEntry_SetWorldID(BSPortalGraphEntry* self, int auiWorldID) { self->uiWorldID = auiWorldID; }
 
 // @f4 0x14010d810  bscore/BSPerformanceTimer.h:131
 // Does nothing (an empty override or callback).
@@ -2240,18 +2240,18 @@ struct PooledItem
 
 struct ItemPool
 {
-    void BSResource_Streamer_TableRemove_BSShaderData(PooledItem* a_item);
+    void BSResource_Streamer_TableRemove_BSShaderData(PooledItem* apReq);
 
     unsigned char pad000000[0x100498];
     void* pTombstone;
     int TableActive;
 };
 
-void ItemPool::BSResource_Streamer_TableRemove_BSShaderData(PooledItem* a_item)
+void ItemPool::BSResource_Streamer_TableRemove_BSShaderData(PooledItem* apReq)
 {
-    PoolSlot* slot = a_item->ppTableSlot;
+    PoolSlot* slot = apReq->ppTableSlot;
     slot->next = pTombstone;
-    a_item->ppTableSlot = 0;
+    apReq->ppTableSlot = 0;
     --TableActive;
 }
 
@@ -2779,13 +2779,13 @@ struct HandleSlot
 };
 
 // One past the last slot of the 0x200000-entry handle table.
-extern HandleSlot BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern HandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Exit-time teardown of the handle table: releases every slot from the last to the first.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES()
 {
     int remaining = 0x1fffff;
-    HandleSlot* slot = BSTSingletonSDMBase_pinstanceS_Pathing;
+    HandleSlot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; remaining >= 0; --remaining)
     {
         --slot;

@@ -44,10 +44,10 @@ unsigned __int64 nsHUDModes_QTutorialTextModesA();
 void HUDComponentBase_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64);
 void BSTValueEventSink_HUDTutorialTextEvent_ctor(void*);
 
-Object* HUDTutorialText_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+Object* HUDTutorialText_ctor(Object* apThis, unsigned __int64 arFlashObject, unsigned __int64 apMemberName)
 {
 	unsigned __int64 tutorialTextModesA = nsHUDModes_QTutorialTextModesA();
-	HUDComponentBase_ctor(apThis, auiArg1, auiArg2, tutorialTextModesA);
+	HUDComponentBase_ctor(apThis, arFlashObject, apMemberName, tutorialTextModesA);
 	apThis->pVtable = HUDTutorialText_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = HUDTutorialText_vftable_BSTEventSink;
 	BSTValueEventSink_HUDTutorialTextEvent_ctor(&apThis->kf8);
@@ -764,12 +764,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDTutorialText()
 }
 
 // @f4 0x142bcb440
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

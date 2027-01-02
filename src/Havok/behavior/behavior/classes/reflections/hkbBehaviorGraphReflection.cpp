@@ -9,10 +9,10 @@
 
 void hkbBehaviorGraph_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbBehaviorGraph(void* apThis)
+void finishLoadedObjecthkbBehaviorGraph(void* p)
 {
-	if (apThis)
-		hkbBehaviorGraph_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbBehaviorGraph_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x1418ba980  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphReflection.cpp:138

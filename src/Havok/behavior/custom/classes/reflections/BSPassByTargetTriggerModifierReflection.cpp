@@ -8,10 +8,10 @@
 
 void BSPassByTargetTriggerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSPassByTargetTriggerModifier(void* apThis)
+void finishLoadedObjectBSPassByTargetTriggerModifier(void* p)
 {
-	if (apThis)
-		BSPassByTargetTriggerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSPassByTargetTriggerModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df1e20  Havok/behavior/custom/classes/reflections/BSPassByTargetTriggerModifierReflection.cpp:147

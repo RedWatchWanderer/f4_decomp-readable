@@ -3319,9 +3319,9 @@ bool TESObjectARMO_InstanceData::GetfColorRemappingIndex_TESObjectARMO(Value* ar
 
 // @f4 0x1403334c0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESObjectARMO_lambda_34395131_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESObjectARMO_lambda_34395131_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -5013,16 +5013,16 @@ struct InstanceData
 // Reasoned: the item's value, or this object's default (0x2a4) without an item.
 struct TESObjectARMO_GetCalculatedArmorRating_Owner
 {
-    uint16_t TESObjectARMO_GetCalculatedArmorRating(const TESObjectARMO::InstanceData* item) const;
+    uint16_t TESObjectARMO_GetCalculatedArmorRating(const TESObjectARMO::InstanceData* apinst) const;
 
     uint8_t unk000[0x2a4];
     uint16_t    data_usRating; // 0x2a4
 };
 
-uint16_t TESObjectARMO_GetCalculatedArmorRating_Owner::TESObjectARMO_GetCalculatedArmorRating(const TESObjectARMO::InstanceData* item) const
+uint16_t TESObjectARMO_GetCalculatedArmorRating_Owner::TESObjectARMO_GetCalculatedArmorRating(const TESObjectARMO::InstanceData* apinst) const
 {
-    if (item)
-        return item->usRating;
+    if (apinst)
+        return apinst->usRating;
     return data_usRating;
 }
 
@@ -5220,8 +5220,8 @@ extern "C" {
     extern const void* BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_pDisplayName[];
 }
 
-void* BGSMod_Property_Bridge_GetPropertyDisplayNameGS_TESObjectARMO(void* unused_rcx, uint32_t index) {
-    uint64_t offset = (uint64_t)index * 3;
+void* BGSMod_Property_Bridge_GetPropertyDisplayNameGS_TESObjectARMO(void* unused_rcx, uint32_t auiIndex) {
+    uint64_t offset = (uint64_t)auiIndex * 3;
     offset <<= 1;
     return (void*)BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_pDisplayName[offset];
 }

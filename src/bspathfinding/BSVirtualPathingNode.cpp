@@ -340,16 +340,16 @@ struct Owner {
 };
 
 // Configures the object from the helper when one is present.
-void BSVirtualPathingNode_Write(Owner* self, ConfigObject* object)
+void BSVirtualPathingNode_Write(Owner* self, ConfigObject* arStream)
 {
-    BSPathingLocation_Write(self, object);
+    BSPathingLocation_Write(self, arStream);
 
     if (self->spActionAtNode != NULL) {
         int32_t value = self->spActionAtNode->vtable->GetType(self->spActionAtNode);
-        object->vtable->DoWrite(object, value);
-        self->spActionAtNode->vtable->Write(self->spActionAtNode, object);
+        arStream->vtable->DoWrite(arStream, value);
+        self->spActionAtNode->vtable->Write(self->spActionAtNode, arStream);
     } else {
-        object->vtable->DoWrite(object, 0);
+        arStream->vtable->DoWrite(arStream, 0);
     }
 }
 

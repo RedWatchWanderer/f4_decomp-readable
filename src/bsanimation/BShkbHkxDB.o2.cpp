@@ -1093,10 +1093,10 @@ FactoryManager* BSTSingletonImplicit_QInstance_BSAnimationDBData();
 FactoryCreator* BSTFactoryManager_GetFactory_BSAnimationDBData(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
-void* CreateByName(const BSFixedString& name)
+void* CreateByName(const BSFixedString& arIdentifier)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_BSAnimationDBData(BSTSingletonImplicit_QInstance_BSAnimationDBData(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_BSAnimationDBData(BSTSingletonImplicit_QInstance_BSAnimationDBData(), arIdentifier);
     if (creator)
         result = creator->Create();
     return result;

@@ -843,9 +843,9 @@ struct hknpMaskedShape {
     uint64_t m_mask;
 };
 
-hkResult hknpMaskedShape_buildSurfaceGeometry(const hknpMaskedShape* object, const BuildSurfaceGeometryConfig& config, hkGeometry* geometry)
+hkResult hknpMaskedShape_buildSurfaceGeometry(const hknpMaskedShape* object, const BuildSurfaceGeometryConfig& config, hkGeometry* geometryOut)
 {
-    hkGeometry childConfig = *geometry;
+    hkGeometry childConfig = *geometryOut;
     hkResult result = { &config };
     childConfig.unknown008 = object->m_mask;
     object->m_coreShape->buildSurfaceGeometry(config, &childConfig);

@@ -167,22 +167,22 @@ extern "C" void hkIntVector_setBroadcast_3(__m128i* out, const __m128i* a)
 extern __declspec(align(16)) const float hkVector4fComparison_maskToComparison_8_hkCompressedInertiaTensor[4];
 extern __declspec(align(16)) const float hkVector4fComparison_maskToComparison_16_hkCompressedInertiaTensor[4];
 
-void hkMatrix3UtilImpl_float_getDiagonal(const __m128* src, __m128* dst)
+void hkMatrix3UtilImpl_float_getDiagonal(const __m128* matrixIn, __m128* diagonalOut)
 {
-    __m128 v0 = src[0];
-    dst[0] = v0;
+    __m128 v0 = matrixIn[0];
+    diagonalOut[0] = v0;
 
     __m128 mask0 = _mm_load_ps(hkVector4fComparison_maskToComparison_8_hkCompressedInertiaTensor);
-    __m128 v1 = _mm_and_ps(src[1], mask0);
+    __m128 v1 = _mm_and_ps(matrixIn[1], mask0);
     mask0 = _mm_andnot_ps(mask0, v0);
     v1 = _mm_or_ps(v1, mask0);
-    dst[0] = v1;
+    diagonalOut[0] = v1;
 
     __m128 mask1 = _mm_load_ps(hkVector4fComparison_maskToComparison_16_hkCompressedInertiaTensor);
-    __m128 v2 = _mm_and_ps(src[2], mask1);
+    __m128 v2 = _mm_and_ps(matrixIn[2], mask1);
     mask1 = _mm_andnot_ps(mask1, v1);
     v2 = _mm_or_ps(v2, mask1);
-    dst[0] = v2;
+    diagonalOut[0] = v2;
 }
 
 // @f4 0x14174e880  Havok/common/base/math/vector/sse/hksseintvector.inl:54
@@ -203,11 +203,11 @@ void hkIntVector::storeAsFloat32BitRepresentation(hkVector4f& out) const
 }   // namespace ns_hkIntVector_storeAsFloat32BitRepresentation
 
 // @f4 0x14174e890  Havok/common/base/math/vector/hkPackedVector3.h:39
-void hkPackedVector3_unpack(const void* src, __m128* out)
+void hkPackedVector3_unpack(const void* src, __m128* vOut)
 {
     __m128i packed = _mm_castpd_si128(_mm_load_sd((const double*)src));
     __m128i widened = _mm_unpacklo_epi16(_mm_setzero_si128(), packed);
     __m128 floats = _mm_cvtepi32_ps(widened);
     __m128i last = _mm_shuffle_epi32(widened, 0xff);
-    *out = _mm_mul_ps(_mm_castsi128_ps(last), floats);
+    *vOut = _mm_mul_ps(_mm_castsi128_ps(last), floats);
 }

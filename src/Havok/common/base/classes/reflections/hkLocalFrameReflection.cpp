@@ -45,12 +45,12 @@ extern void* hkLocalFrameGroup_vftable;
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* p);
 
-void finishLoadedObjecthkLocalFrameGroup(void* self)
+void finishLoadedObjecthkLocalFrameGroup(void* p)
 {
-    if (self != 0)
+    if (p != 0)
     {
-        *(void**)self = &hkLocalFrameGroup_vftable;
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag((char*)self + 0x10);
+        *(void**)p = &hkLocalFrameGroup_vftable;
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag((char*)p + 0x10);
     }
 }
 

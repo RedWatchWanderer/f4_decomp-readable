@@ -528,7 +528,7 @@ struct Controller {
 
 bool BSPathingFaceTarget_HasFaceTarget(void* queue);
 float IMovementState_GetMaxSpeed(void* clock);
-float IMovementState_DenormalizeSpeed(void* clock, float time);
+float IMovementState_DenormalizeSpeed(void* clock, float afSpeed);
 extern const float fFlightPathFaceTargetDistScaleC_uValue_str;
 
 // True when the target is locked or idle and either the controller is in state 2 or 3,

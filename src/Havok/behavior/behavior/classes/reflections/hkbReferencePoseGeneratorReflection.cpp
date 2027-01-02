@@ -10,10 +10,10 @@
 
 void hkbReferencePoseGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbReferencePoseGenerator(void* apThis)
+void finishLoadedObjecthkbReferencePoseGenerator(void* p)
 {
-	if (apThis)
-		hkbReferencePoseGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbReferencePoseGenerator_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de5e10  Havok/behavior/behavior/classes/reflections/hkbReferencePoseGeneratorReflection.cpp:75

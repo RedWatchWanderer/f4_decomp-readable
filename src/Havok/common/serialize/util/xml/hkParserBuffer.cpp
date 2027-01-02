@@ -81,10 +81,10 @@ uint32_t hkString_strLen(void* arg);
 
 void hkParserBuffer_match_int(void* self, void* data, void* context, uint32_t value);
 
-void* hkParserBuffer_match(void* self, void* data, void* context)
+void* hkParserBuffer_match(void* self, void* data, void* text)
 {
-    uint32_t value = hkString_strLen(context);
-    hkParserBuffer_match_int(self, data, context, value);
+    uint32_t value = hkString_strLen(text);
+    hkParserBuffer_match_int(self, data, text, value);
     return data;
 }
 
@@ -304,14 +304,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkParserBuffer_operator_delete(GameObject* object, uint64_t index)
+void hkParserBuffer_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141941dc0

@@ -9,10 +9,10 @@
 
 void BSAssignVariablesModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSAssignVariablesModifier(void* apThis)
+void finishLoadedObjectBSAssignVariablesModifier(void* p)
 {
-	if (apThis)
-		BSAssignVariablesModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSAssignVariablesModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df0640  Havok/behavior/custom/classes/reflections/BSAssignVariablesModifierReflection.cpp:763

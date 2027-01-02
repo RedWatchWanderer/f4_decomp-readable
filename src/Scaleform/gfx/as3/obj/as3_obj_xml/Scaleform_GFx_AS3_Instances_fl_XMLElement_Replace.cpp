@@ -1468,7 +1468,7 @@ public:
 public:
     typedef ValueStack OpStackType;
 public:
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
     MemoryHeap* GetMemoryHeap() const { return MHeap; }
     bool IsException() const
     {
@@ -1634,7 +1634,7 @@ namespace Instances { namespace fl
                 {
                     if (node == xmlValue)
                     {
-                        GetVM().ThrowUninitializedError(VM::Error(VM::eXMLIllegalCyclicalLoop, GetVM()));
+                        GetVM().ThrowTypeError(VM::Error(VM::eXMLIllegalCyclicalLoop, GetVM()));
                         return false;
                     }
 

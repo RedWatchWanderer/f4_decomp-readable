@@ -8,10 +8,10 @@
 
 void BSCyclicBlendTransitionGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjectBSCyclicBlendTransitionGenerator(void* apThis)
+void finishLoadedObjectBSCyclicBlendTransitionGenerator(void* p)
 {
-	if (apThis)
-		BSCyclicBlendTransitionGenerator_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		BSCyclicBlendTransitionGenerator_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141df0f80  Havok/behavior/custom/classes/reflections/BSCyclicBlendTransitionGeneratorReflection.cpp:222

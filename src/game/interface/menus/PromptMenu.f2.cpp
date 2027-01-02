@@ -41,11 +41,11 @@ struct PromptMenu {
     uint8_t unk4[7];
     BSSpinLock SaveLoadMessage_DataLock;
 
-    void AdvanceMovie(float dt, uint64_t flags);
+    void AdvanceMovie(float afTimeDelta, uint64_t auiTime);
 };
 
 // src: PC_PDB_2019 0x140ba90c0
-void PromptMenu::AdvanceMovie(float dt, uint64_t flags) {
+void PromptMenu::AdvanceMovie(float afTimeDelta, uint64_t auiTime) {
     uint8_t changed;
     {
         LockGuard guard(&SaveLoadMessage_DataLock);
@@ -55,7 +55,7 @@ void PromptMenu::AdvanceMovie(float dt, uint64_t flags) {
     if (changed) {
         PromptMenu_UpdateVisibility(this);
     }
-    IMenu_AdvanceMovie(this, dt, flags);
+    IMenu_AdvanceMovie(this, afTimeDelta, auiTime);
     if (bMenuCanBeVisible) {
         DisplayTimer_TimeRemaining -= appTimer_fRealTimeDelta;
         if (DisplayTimer_TimeRemaining < 0.0f) {

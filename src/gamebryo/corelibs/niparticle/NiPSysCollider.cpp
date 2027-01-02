@@ -141,19 +141,19 @@ struct NiPSysCollider
 
 void NiObject_LoadBinary(NiPSysCollider* self, NiStream* stream);
 
-void NiPSysCollider_LoadBinary(NiPSysCollider* self, NiStream& stream)
+void NiPSysCollider_LoadBinary(NiPSysCollider* self, NiStream& kStream)
 {
-	NiObject_LoadBinary(self, &stream);
-	StreamRead(&stream, &self->m_fBounce, 4);
+	NiObject_LoadBinary(self, &kStream);
+	StreamRead(&kStream, &self->m_fBounce, 4);
 	unsigned char bSpawnOnCollide;
-	StreamRead(&stream, &bSpawnOnCollide, 1);
+	StreamRead(&kStream, &bSpawnOnCollide, 1);
 	self->m_bSpawnOnCollide = bSpawnOnCollide != 0;
 	unsigned char bDieOnCollide;
-	StreamRead(&stream, &bDieOnCollide, 1);
+	StreamRead(&kStream, &bDieOnCollide, 1);
 	self->m_bDieOnCollide = bDieOnCollide != 0;
-	NiStream_ReadLinkID(&stream);
-	NiStream_ReadLinkID(&stream);
-	NiStream_ReadLinkID(&stream);
+	NiStream_ReadLinkID(&kStream);
+	NiStream_ReadLinkID(&kStream);
+	NiStream_ReadLinkID(&kStream);
 }
 }   // namespace ns_NiPSysCollider_LoadBinary
 
@@ -230,16 +230,16 @@ struct NiPSysCollider_RegisterStreamables_Struct {
     NiPSysCollider_RegisterStreamables_Sub* m_spNext;
 };
 
-extern "C" bool NiPSysCollider_RegisterStreamables(NiPSysCollider_RegisterStreamables_Struct* self, void* arg)
+extern "C" bool NiPSysCollider_RegisterStreamables(NiPSysCollider_RegisterStreamables_Struct* self, void* kStream)
 {
-    if (!NiObject_RegisterStreamables(self, arg)) {
+    if (!NiObject_RegisterStreamables(self, kStream)) {
         return false;
     }
     NiPSysCollider_RegisterStreamables_Sub* sub = self->m_spNext;
     if (sub != nullptr) {
         typedef void (*VFunc)(NiPSysCollider_RegisterStreamables_Sub*, void*);
         VFunc func = *reinterpret_cast<VFunc*>(reinterpret_cast<uint8_t*>(sub->vtable) + 0xE8);
-        func(sub, arg);
+        func(sub, kStream);
     }
     return true;
 }
@@ -300,19 +300,19 @@ inline void WriteByte(ColSink* sink, unsigned char value)
     reinterpret_cast<NiBinaryStream*>(sink)->Write(&value, 1);
 }
 
-void NiPSysCollider_SaveBinary(Collider* self, ColContext* ctx)
+void NiPSysCollider_SaveBinary(Collider* self, ColContext* kStream)
 {
-    NiObject_SaveBinary(self, ctx);
+    NiObject_SaveBinary(self, kStream);
 
-    ColSink* sink = ctx->m_pkOstr;
+    ColSink* sink = kStream->m_pkOstr;
     reinterpret_cast<NiBinaryStream*>(sink)->Write(&self->m_fBounce, 4);
 
-    WriteByte(ctx->m_pkOstr, self->m_bSpawnOnCollide);
-    WriteByte(ctx->m_pkOstr, self->m_bDieOnCollide);
+    WriteByte(kStream->m_pkOstr, self->m_bSpawnOnCollide);
+    WriteByte(kStream->m_pkOstr, self->m_bDieOnCollide);
 
-    ctx->SaveLinkID(self->m_pkSpawnModifier);
-    ctx->SaveLinkID(self->m_pkManager);
-    ctx->SaveLinkID(self->m_spNext);
+    kStream->SaveLinkID(self->m_pkSpawnModifier);
+    kStream->SaveLinkID(self->m_pkManager);
+    kStream->SaveLinkID(self->m_spNext);
 }
 
 // @f4 0x141c81020  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:46

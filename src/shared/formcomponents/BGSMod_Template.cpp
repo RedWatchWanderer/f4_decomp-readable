@@ -506,13 +506,13 @@ struct Node
     }
 };
 
-bool BGSMod_Template_Item_IsDescendantOf(const Node* node, const Node* ancestor)
+bool BGSMod_Template_Item_IsDescendantOf(const Node* node, const Node* arAntecedant)
 {
     bool found = false;
     Node* parent = node->Parent();
     while (parent && !found)
     {
-        if (ancestor == parent)
+        if (arAntecedant == parent)
             found = true;
         else
             parent = parent->Parent();
@@ -1147,10 +1147,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool BGSMod_Template_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+bool BGSMod_Template_lambda_4b841932_operator_call(void* context, ManagedObject* const& aHandle)
 {
     char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
-    ManagedObject* item = object;
+    ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
@@ -1607,10 +1607,10 @@ struct ScrapValueArray { ScrapArrayStorage allocator; BSTArrayBase elements; };
 extern uint32_t BSRandom_UnsignedInt_uint(uint32_t count);
 
 // description (ours): returns a randomly selected value slot from the array.
-uint32_t* RandomElement_unsigned_int_BSScrapArrayAllocator(ScrapValueArray* array)
+uint32_t* RandomElement_unsigned_int_BSScrapArrayAllocator(ScrapValueArray* arArray)
 {
-    uint32_t index = BSRandom_UnsignedInt_uint(array->elements.size);
-    return static_cast<uint32_t*>(array->allocator.pBuffer) + index;
+    uint32_t index = BSRandom_UnsignedInt_uint(arArray->elements.size);
+    return static_cast<uint32_t*>(arArray->allocator.pBuffer) + index;
 }
 
 // @f4 0x140052320  bssystem/BSBasicStreamer.h:124

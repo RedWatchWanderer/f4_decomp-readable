@@ -239,9 +239,9 @@ void BSMultiTargetTreadTransfController_dtor(BSMultiTargetTreadTransfController*
 // @f4 0x141c1aac0  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:403
 
 
-BSBlendTreadTransfInterpolator* BSMultiTargetTreadTransfController_GetBlendInterpolator(BSMultiTargetTreadTransfController* table, uint16_t index)
+BSBlendTreadTransfInterpolator* BSMultiTargetTreadTransfController_GetBlendInterpolator(BSMultiTargetTreadTransfController* table, uint16_t ausIndex)
 {
-    uint64_t scaled = (uint64_t)index * 5;
+    uint64_t scaled = (uint64_t)ausIndex * 5;
     return (BSBlendTreadTransfInterpolator*)((uint8_t*)table->BlendInterpsA + scaled * 16);
 }
 

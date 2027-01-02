@@ -451,11 +451,11 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BeamProjectileImpactEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+int32_t Find_BeamProjectileImpactEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
     const ArrayEqualFunctor<BSTEventSink<BeamProjectileImpactEvent>*,BSTEventSink<BeamProjectileImpactEvent>*>& arFunctor) {
     int32_t index = -1;
-    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+    for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
+        if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
             index = i;
         }
     }
@@ -571,9 +571,9 @@ extern "C" TESForm* TESForm_GetFormByNumericID(int a_id);
 extern "C" void BSPointerHandleManagerInterface_Projectile_HandleManager_CreateHandle(int* a_out, void* a_ref);
 
 // Writes the value that goes with this object into a_out; a_id comes back from the object.
-bool BGSLoadGameBuffer_LoadFormID_Projectile_BSUntypedPointerHandle_21_5(void* a_object, layout::BSPointerHandle_Projectile* a_out)
+bool BGSLoadGameBuffer_LoadFormID_Projectile_BSUntypedPointerHandle_21_5(void* a_object, layout::BSPointerHandle_Projectile* arhHandle)
 {
-    layout::BSPointerHandle_Projectile* dst = a_out;
+    layout::BSPointerHandle_Projectile* dst = arhHandle;
     int id = 0;
     bool ok = BGSLoadGameBuffer_LoadFormID(a_object, &id);
     TESObjectREFR* ref = (TESObjectREFR*)RTDynamicCast(
@@ -590,7 +590,7 @@ bool BGSLoadGameBuffer_LoadFormID_Projectile_BSUntypedPointerHandle_21_5(void* a
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_Projectile_BSUntypedPointerHandle_21_5
 
 // @f4 0x140d21700  game/savegame/buffers/BGSSaveGameBuffer.h:139
-// addr: 0x140c5e2b0
+// addr: 0x140d21700
 // src: reasoned (BGSSaveGameBuffer::SaveFormID for a Hazard handle; BSHandleRefObject refcount)
 
 struct LocalBSHandleRefObject {
@@ -609,11 +609,11 @@ struct BGSSaveGameBuffer;
 __declspec(noalias) bool BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(uint32_t* handle, LocalHazard** smartPointer) throw();
 void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, const LocalHazard* form, uint32_t flags) throw();
 
-void BGSSaveGameBuffer_SaveFormID_Projectile_BSUntypedPointerHandle_21_5(BGSSaveGameBuffer* buffer, uint32_t* handle, uint32_t flags)
+void BGSSaveGameBuffer_SaveFormID_Projectile_BSUntypedPointerHandle_21_5(BGSSaveGameBuffer* buffer, uint32_t* ahHandle, uint32_t aiUnusuedMetaDataArg)
 {
     LocalHazard* hazard = 0;
-    BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(handle, &hazard);
-    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, hazard, flags);
+    BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(ahHandle, &hazard);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, hazard, aiUnusuedMetaDataArg);
     if (hazard)
     {
         LocalBSHandleRefObject* ref = &hazard->handleRefObject;
@@ -1035,12 +1035,12 @@ void init_bhkConvert_vHk2BSScaleSC_ChainExplosion()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ChainExplosion
 
 // @f4 0x142bd9410
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

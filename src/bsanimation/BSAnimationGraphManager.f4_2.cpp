@@ -282,7 +282,7 @@ class BSAnimationGraphManager {
     typedef BSTSmartPointer<BSAnimationGraphManager> ManagerPtr;
 
     template <class Allocator>
-    bool RemoveDependentManagerHelper(const ManagerPtr& manager, const BSTArray<ChannelPtr, Allocator>& channels);
+    bool RemoveDependentManagerHelper(const ManagerPtr& aspGraphManager, const BSTArray<ChannelPtr, Allocator>& arChannelsToUnlink);
 
     template <class Allocator>
     void UnregisterChannels(const BSTArray<ChannelPtr, Allocator>& channels, BSScrapArray<ChannelPtr>& removedChannels);
@@ -306,7 +306,7 @@ public:
 // src: PC_PDB_2019 0x14160b0a0
 template <>
 bool BSAnimationGraphManager::RemoveDependentManagerHelper<BSScrapArrayAllocator>(
-    const ManagerPtr& manager, const BSTArray<ChannelPtr, BSScrapArrayAllocator>& channels) {
+    const ManagerPtr& aspGraphManager, const BSTArray<ChannelPtr, BSScrapArrayAllocator>& arChannelsToUnlink) {
     BSAutoLock<BSSpinLock> autoDependentManagerLock(slDependentManagerLock);
 
     const uint32_t notFound = uint32_t(-1);
@@ -315,7 +315,7 @@ bool BSAnimationGraphManager::RemoveDependentManagerHelper<BSScrapArrayAllocator
     uint32_t index = notFound;
     const uint32_t count = managers.GetSize();
     for (uint32_t i = 0; i < count && index == notFound; ++i) {
-        if (manager.get() == managers[i].GetManager()) {
+        if (aspGraphManager.get() == managers[i].GetManager()) {
             index = i;
         }
     }
@@ -325,9 +325,9 @@ bool BSAnimationGraphManager::RemoveDependentManagerHelper<BSScrapArrayAllocator
         const bool unregister = managers[index].UsesSharedChannels();
         managers.Remove(index, 1);
         if (unregister) {
-            BSAutoLock<BSSpinLock> otherManagerUpdateLock(manager->channelLock);
-            BSScrapArray<ChannelPtr> restoredChannelA(channels.GetSize());
-            manager->UnregisterChannels(channels, restoredChannelA);
+            BSAutoLock<BSSpinLock> otherManagerUpdateLock(aspGraphManager->channelLock);
+            BSScrapArray<ChannelPtr> restoredChannelA(arChannelsToUnlink.GetSize());
+            aspGraphManager->UnregisterChannels(arChannelsToUnlink, restoredChannelA);
             ResetChannelArray(restoredChannelA);
         }
         removed = true;

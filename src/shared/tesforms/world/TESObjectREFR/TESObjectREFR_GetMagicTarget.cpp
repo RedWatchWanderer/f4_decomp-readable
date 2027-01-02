@@ -69,17 +69,17 @@ class ExtraDataList {
 public:
     BSExtraData* GetByType(unsigned char aucType) const
     {
-        BSAutoReadLock kLock(&kExtraRWLock);
+        BSAutoReadLock kLock(&ExtraRWLock);
         return ExtraData.GetExtraData(aucType);
     }
     BSExtraData* AddExtra(BSExtraData* apExtra)
     {
-        BSAutoWriteLock kLock(&kExtraRWLock);
+        BSAutoWriteLock kLock(&ExtraRWLock);
         return ExtraData.AddExtra(apExtra);
     }
     unsigned int uiRefCount;   // 0x0
     BaseExtraList ExtraData;   // 0x8
-    mutable BSReadWriteLock kExtraRWLock;   // 0x20
+    mutable BSReadWriteLock ExtraRWLock;   // 0x20
 };
 
 class NonActorMagicTarget : public BSExtraData, public MagicTarget {
@@ -94,7 +94,7 @@ MagicTarget* TESObjectREFR::GetMagicTarget()
 {
     NonActorMagicTarget* ptarget = 0;
     if (dynamic_cast<TESMagicTargetForm*>(data.pObjectReference)) {
-        BSAutoWriteLock kLock(&spExtraList.pPtr->kExtraRWLock);
+        BSAutoWriteLock kLock(&spExtraList.pPtr->ExtraRWLock);
         ptarget = dynamic_cast<NonActorMagicTarget*>(spExtraList.pPtr->GetByType(EXTRA_MAGIC_TARGET));
         if (!ptarget) {
             // NonActorMagicTarget is 0x58 bytes; its fields are not in a shared header yet.

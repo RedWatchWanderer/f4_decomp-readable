@@ -119,20 +119,20 @@ void hkHalf8Util::unpackSecond(const hkHalf16* packedHalf8, hkVector4f& v1) {
 
 // @f4 0x1417a91c0  Havok/common/base/math/vector/sse/hkssehalf8futil.inl:139
 
-// addr: 0x141997c40
+// addr: 0x1417a91c0
 // src: reasoned from instruction sequence matching
-void hkHalf8Util_unpackInterleaved_hknpMxContactSolver(const hkIntVector& v, hkVector4f& hi, hkVector4f& lo) {
-    __m128i t1 = _mm_srli_epi32(v.m_quad, 16);
-    __m128i t0 = _mm_slli_epi32(v.m_quad, 16);
+void hkHalf8Util_unpackInterleaved_hknpMxContactSolver(const hkIntVector& packedHalf8, hkVector4f& v0, hkVector4f& v1) {
+    __m128i t1 = _mm_srli_epi32(packedHalf8.m_quad, 16);
+    __m128i t0 = _mm_slli_epi32(packedHalf8.m_quad, 16);
     t1 = _mm_slli_epi32(t1, 16);
-    lo.m_quad = _mm_castsi128_ps(t0);
-    hi.m_quad = _mm_castsi128_ps(t1);
+    v1.m_quad = _mm_castsi128_ps(t0);
+    v0.m_quad = _mm_castsi128_ps(t1);
 }
 
 // @f4 0x1417a91f0  Havok/common/base/math/vector/sse/hkssehalf8futil.inl:129
-void hkHalf8Util_unpackFirstInterleaved_hknpMxContactSolver(const __m128i* src, __m128i* dst)
+void hkHalf8Util_unpackFirstInterleaved_hknpMxContactSolver(const __m128i* packedHalf8, __m128i* dst)
 {
-    __m128i value = _mm_load_si128(src);
+    __m128i value = _mm_load_si128(packedHalf8);
     value = _mm_srli_epi32(value, 16);
     value = _mm_slli_epi32(value, 16);
     _mm_store_ps((float*)dst, _mm_castsi128_ps(value));

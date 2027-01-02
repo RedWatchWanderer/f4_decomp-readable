@@ -81,9 +81,9 @@ extern float fCombatDiveBombChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0xC4 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatDiveBombChanceMin_uValue_str and fCombatDiveBombChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcDiveBombChance(void* object)
+float CombatAIFormulas_CalcDiveBombChance(void* apActor)
 {
-    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->FlightData.fDiveBombChance, fCombatDiveBombChanceMin_uValue_str, fCombatDiveBombChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(apActor)->FlightData.fDiveBombChance, fCombatDiveBombChanceMin_uValue_str, fCombatDiveBombChanceMax_uValue_str);
 }
 
 // @f4 0x14123d3b0  game/ai/combat/CombatAIFormulas_Flight.cpp:62
@@ -96,9 +96,9 @@ extern float fCombatHoverChanceMax_uValue_str;
 
 // src: PDB 1.10.155 (name) (passes the float at offset 0xC0 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatHoverChanceMin_uValue_str and fCombatHoverChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas::CalcHoverChance(Actor* object)
+float CombatAIFormulas::CalcHoverChance(Actor* apActor)
 {
-    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->FlightData.fHoverChance, fCombatHoverChanceMin_uValue_str, fCombatHoverChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(apActor)->FlightData.fHoverChance, fCombatHoverChanceMin_uValue_str, fCombatHoverChanceMax_uValue_str);
 }
 
 
@@ -144,9 +144,9 @@ extern float fCombatGroundAttackChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0xC8 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatGroundAttackChanceMin_uValue_str and fCombatGroundAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcGroundAttackChance(void* object)
+float CombatAIFormulas_CalcGroundAttackChance(void* apActor)
 {
-    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->FlightData.fGroundAttackChance, fCombatGroundAttackChanceMin_uValue_str, fCombatGroundAttackChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(apActor)->FlightData.fGroundAttackChance, fCombatGroundAttackChanceMin_uValue_str, fCombatGroundAttackChanceMax_uValue_str);
 }
 
 // @f4 0x14123d490  game/ai/combat/CombatAIFormulas_Flight.cpp:108
@@ -176,9 +176,9 @@ extern float fCombatPerchAttackChanceMax_uValue_str;
 
 // src: PDB 1.10.155 (name) (passes the float at offset 0xD4 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatPerchAttackChanceMin_uValue_str and fCombatPerchAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas::CalcPerchAttackChance(Actor* object)
+float CombatAIFormulas::CalcPerchAttackChance(Actor* apActor)
 {
-    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->FlightData.fPerchAttackChance, fCombatPerchAttackChanceMin_uValue_str, fCombatPerchAttackChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(apActor)->FlightData.fPerchAttackChance, fCombatPerchAttackChanceMin_uValue_str, fCombatPerchAttackChanceMax_uValue_str);
 }
 
 
@@ -215,9 +215,9 @@ extern float fCombatFlyingAttackChanceMax_uValue_str;
 
 // src: PDB 1.10.155 (name) (passes the float at offset 0xDC of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatFlyingAttackChanceMin_uValue_str and fCombatFlyingAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas::CalcFlyingAttackChance(Actor* object)
+float CombatAIFormulas::CalcFlyingAttackChance(Actor* apActor)
 {
-    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(object)->FlightData.fFlyingAttackChance, fCombatFlyingAttackChanceMin_uValue_str, fCombatFlyingAttackChanceMax_uValue_str);
+    return CombatAIFormulas_Interpolate(Actor_GetCombatStyle(apActor)->FlightData.fFlyingAttackChance, fCombatFlyingAttackChanceMin_uValue_str, fCombatFlyingAttackChanceMax_uValue_str);
 }
 
 
@@ -225,10 +225,10 @@ float CombatAIFormulas::CalcFlyingAttackChance(Actor* object)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool CombatAIFormulas_Flight_lambda_166e4d1c_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* appObject)
+bool CombatAIFormulas_Flight_lambda_166e4d1c_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_CpuBuffer* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -482,12 +482,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatAIFormulas_Flight()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatAIFormulas_Flight
 
 // @f4 0x142bee0e0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

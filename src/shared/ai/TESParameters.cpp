@@ -733,14 +733,14 @@ void BSFixedString_dtor(ConditionString* string);                             //
 // Sets one parameter of a condition. Functions with more than two parameters pack the first two as 16-bit halves
 // and keep the third whole. Otherwise a string parameter keeps its own heap string (made, reassigned or freed when
 // the text is empty), and any other parameter is stored as given.
-void TESParameters_SetParameter(FUNCTION_DATA& condition, uint32_t auiParam, void* apData)
+void TESParameters_SetParameter(FUNCTION_DATA& arFuncData, uint32_t auiParam, void* apData)
 {
-    const uint16_t function = condition.iFunction;
+    const uint16_t function = arFuncData.iFunction;
     if (scriptFunctions[function].paramCount <= 2) {
         if (auiParam < scriptFunctions[function].paramCount) {
             const uint32_t type = scriptFunctions[function].params[auiParam].type;
             if (type == 0x4A || type == 0 || type == 0x53) {
-                ConditionString** slot = reinterpret_cast<ConditionString**>(&condition.pParam[auiParam]);
+                ConditionString** slot = reinterpret_cast<ConditionString**>(&arFuncData.pParam[auiParam]);
                 ConditionString* string = *slot;
                 const char* text = static_cast<const char*>(apData);
                 if (text && *text) {
@@ -763,20 +763,20 @@ void TESParameters_SetParameter(FUNCTION_DATA& condition, uint32_t auiParam, voi
                 return;
             }
         }
-        condition.pParam[auiParam] = apData;
+        arFuncData.pParam[auiParam] = apData;
         return;
     }
     switch (auiParam) {
     case 0:
-        *reinterpret_cast<uint64_t*>(&condition.pParam[0]) =
-            (*reinterpret_cast<uint64_t*>(&condition.pParam[0]) & 0xFFFF0000) | static_cast<uint16_t>(reinterpret_cast<uintptr_t>(apData));
+        *reinterpret_cast<uint64_t*>(&arFuncData.pParam[0]) =
+            (*reinterpret_cast<uint64_t*>(&arFuncData.pParam[0]) & 0xFFFF0000) | static_cast<uint16_t>(reinterpret_cast<uintptr_t>(apData));
         break;
     case 1:
-        *reinterpret_cast<uint64_t*>(&condition.pParam[0]) =
-            (*reinterpret_cast<uint64_t*>(&condition.pParam[0]) & 0xFFFF) | (reinterpret_cast<uint64_t>(apData) << 16);
+        *reinterpret_cast<uint64_t*>(&arFuncData.pParam[0]) =
+            (*reinterpret_cast<uint64_t*>(&arFuncData.pParam[0]) & 0xFFFF) | (reinterpret_cast<uint64_t>(apData) << 16);
         break;
     case 2:
-        condition.pParam[1] = apData;
+        arFuncData.pParam[1] = apData;
         break;
     }
 }
@@ -804,9 +804,9 @@ void TESParameters_SplitParameter(unsigned int apParam, Arg1* arusParam1, Arg2* 
 
 // @f4 0x14072e060  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* TESParameters_lambda_9e2c02ee_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESParameters_lambda_9e2c02ee_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 

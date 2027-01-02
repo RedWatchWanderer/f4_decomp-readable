@@ -31,11 +31,11 @@ struct CallbackHolder
     void (*m_finishLoadedObjectFunction)(void*, uint32_t);
 };
 
-void hkTypeInfo_finishLoadedObject(CallbackHolder* holder, void* context, uint32_t value)
+void hkTypeInfo_finishLoadedObject(CallbackHolder* holder, void* ptr, uint32_t finishFlag)
 {
     void (*callback)(void*, uint32_t) = holder->m_finishLoadedObjectFunction;
     if (callback != NULL)
-        callback(context, value);
+        callback(ptr, finishFlag);
 }
 
 // @f4 0x1417c6340  Havok/common/base/reflection/hkTypeInfo.cpp:42

@@ -539,8 +539,8 @@ struct DestructibleData {
 };
 
 // src: PC_PDB_2019 0x14013cb10
-bool BGSDestructibleObjectForm_IsDangerousObject(void* self) {
-    DestructibleData* pdestructionForm = BGSDestructibleObjectForm_GetDestructionForm(self);
+bool BGSDestructibleObjectForm_IsDangerousObject(void* apForm) {
+    DestructibleData* pdestructionForm = BGSDestructibleObjectForm_GetDestructionForm(apForm);
     if (pdestructionForm && pdestructionForm->pData) {
         uint32_t count = pdestructionForm->pData->cNumStages;
         for (uint32_t i = 0; i < count; ++i) {

@@ -471,10 +471,10 @@ struct BSModifyOnceModifier_isValid_Struct {
     void* m_pOnDeactivateModifier;
 };
 
-extern "C" bool BSModifyOnceModifier_isValid(BSModifyOnceModifier_isValid_Struct* self, void* unused, void* logTarget)
+extern "C" bool BSModifyOnceModifier_isValid(BSModifyOnceModifier_isValid_Struct* self, void* unused, void* arErrorString)
 {
     if (self->m_pOnActivateModifier == nullptr && self->m_pOnDeactivateModifier == nullptr) {
-        hkStringPtr_operator_assign_char(logTarget, "Need to provide a activate or deactivate modifier");
+        hkStringPtr_operator_assign_char(arErrorString, "Need to provide a activate or deactivate modifier");
     }
     if (self->m_pOnActivateModifier == nullptr && self->m_pOnDeactivateModifier == nullptr) {
         return false;

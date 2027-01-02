@@ -97,25 +97,25 @@ Info* BGSHazard_GetData(void* entry);
 int MagicItem_GetLongestDuration(void* arg);
 int MagicItem_GetLargestArea(void* arg);
 
-void SpawnData::InheritAndScale(MagicItem* arg, EffectSetting* mod, bool flag, float multiplier)
+void SpawnData::InheritAndScale(MagicItem* apSpell, EffectSetting* apEffect, bool abDualCast, float afScale)
 {
-    if (pHazard != 0 && arg != 0)
+    if (pHazard != 0 && apSpell != 0)
     {
         void* entry = pHazard;
         Info* info = BGSHazard_GetData(entry);
         if (((uint8_t)(info->uiFlags >> 1) & 1) != 0)
-            fDuration = (float)MagicItem_GetLongestDuration(arg);
+            fDuration = (float)MagicItem_GetLongestDuration(apSpell);
 
         info = BGSHazard_GetData(pHazard);
         if (((uint8_t)(info->uiFlags >> 3) & 1) != 0)
-            fRadius = (float)MagicItem_GetLargestArea(arg);
+            fRadius = (float)MagicItem_GetLargestArea(apSpell);
 
-        if (flag && mod != 0)
+        if (abDualCast && apEffect != 0)
         {
-            if (((uint8_t)(mod->data_iFlags >> 0x16) & 1) != 0)
-                fDuration = multiplier * fDuration;
-            if (((uint8_t)(mod->data_iFlags >> 0x15) & 1) != 0)
-                fMagnitude = multiplier * fMagnitude;
+            if (((uint8_t)(apEffect->data_iFlags >> 0x16) & 1) != 0)
+                fDuration = afScale * fDuration;
+            if (((uint8_t)(apEffect->data_iFlags >> 0x15) & 1) != 0)
+                fMagnitude = afScale * fMagnitude;
         }
     }
 }
@@ -1465,15 +1465,15 @@ struct Hazard_ProcessEvent_Event
 // Reasoned: an event sink: flags this object when the event comes from the watched object; continues.
 struct Hazard_ProcessEvent_Sink
 {
-    int32_t Hazard_ProcessEvent(const Hazard_ProcessEvent_Event* event);
+    int32_t Hazard_ProcessEvent(const Hazard_ProcessEvent_Event* arEventC);
 
     uint8_t  unk000[0x110];
     uint32_t flags; // 0x110
 };
 
-int32_t Hazard_ProcessEvent_Sink::Hazard_ProcessEvent(const Hazard_ProcessEvent_Event* event)
+int32_t Hazard_ProcessEvent_Sink::Hazard_ProcessEvent(const Hazard_ProcessEvent_Event* arEventC)
 {
-    if (event->source == FixedStrings_strEndAnim)
+    if (arEventC->source == FixedStrings_strEndAnim)
         flags |= 2;
     return Continue;
 }
@@ -2674,10 +2674,10 @@ namespace
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool Hazard_lambda_775c0392_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* appObject)
+bool Hazard_lambda_775c0392_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_BSAnimationDBData* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -2759,9 +2759,9 @@ bool Hazard_lambda_cf73f06b_helper_func_cdecl(ManagedObject* const& aHandle)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool Hazard_lambda_c159825e_operator_call(void*, void** handle)
+bool Hazard_lambda_c159825e_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return true;
 }
 
@@ -2978,12 +2978,12 @@ bool UIntArray::IsInArray_Hazard(const uint32_t& a_item,
 
 // @f4 0x140fbd220  bscore/bstarrayalg.h:310
 // src: PDB 1.10.155 name IsInArray; description (ours): reports whether an entry has a matching key.
-bool IsInArray_BSPointerHandle_Hazard_BSTArrayHeapAllocator(const BSTArrayHeapAllocator* entries, const layout::BSPointerHandle_Hazard* key) {
-    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+bool IsInArray_BSPointerHandle_Hazard_BSTArrayHeapAllocator(const BSTArrayHeapAllocator* arArray, const layout::BSPointerHandle_Hazard* arValue) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(arArray + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
-        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
-        if (data[static_cast<size_t>(i) * 1 + 0] == key->iBits) {
+        const uint32_t* data = static_cast<const uint32_t*>(arArray->data);
+        if (data[static_cast<size_t>(i) * 1 + 0] == arValue->iBits) {
             result = i;
         }
     }
@@ -3028,11 +3028,11 @@ extern "C" void BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandl
 
 // Compares a stored handle with the handle of the given object.  src: reasoned
 // name (handle equality test)
-bool ArrayEqualFunctor_operator_call_Hazard(void* unused, const uint32_t* value, Hazard** arTwo)
+bool ArrayEqualFunctor_operator_call_Hazard(void* unused, const uint32_t* arOne, Hazard** arTwo)
 {
     (void)unused;
 
-    uint32_t stored = *value;
+    uint32_t stored = *arOne;
     Hazard* object = *arTwo;
 
     if (object) {

@@ -11,10 +11,10 @@
 
 void hkbMoveBoneAttachmentModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-void finishLoadedObjecthkbMoveBoneAttachmentModifier(void* apThis)
+void finishLoadedObjecthkbMoveBoneAttachmentModifier(void* p)
 {
-	if (apThis)
-		hkbMoveBoneAttachmentModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+	if (p)
+		hkbMoveBoneAttachmentModifier_ctor_hkFinishLoadedObjectFlag(p);
 }
 
 // @f4 0x141de5a20  Havok/behavior/behavior/classes/reflections/hkbMoveBoneAttachmentModifierReflection.cpp:134

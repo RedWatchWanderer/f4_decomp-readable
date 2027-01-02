@@ -19,9 +19,9 @@
 // @f4 0x1413ced10  game/script/bindings/BGSIngredientItemBindings.cpp:20
 // src: STRING "Ingredient" (the script object type name it passes); reasoned name. It forwards the type id 0x21 and
 // that name to virtual slot 7 of the object held at offset 0 (a script type registration shape).
-void GameScript_BindIngredientItemTypeToScript(void** owner)
+void GameScript_BindIngredientItemTypeToScript(void** apVM)
 {
-    void* vm = *owner;
+    void* vm = *apVM;
     reinterpret_cast<BSScript::IVirtualMachine*>(vm)->RegisterObjectType(0x21, "Ingredient");
 }
 
@@ -887,14 +887,14 @@ bool BSScript_NativeFunction1_IngredientItem_void_unsigned_int_HasStub(BSScript_
 }   // namespace ns_BSScript_NativeFunction1_IngredientItem_void_unsigned_int_HasStub
 
 // @f4 0x1413cfac0  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_IngredientItem_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_IngredientItem_IsValid()
+bool SelfTraits::BSScript_SelfTraits_IngredientItem_IsValid()
 {
     return vtable != 0;
 }

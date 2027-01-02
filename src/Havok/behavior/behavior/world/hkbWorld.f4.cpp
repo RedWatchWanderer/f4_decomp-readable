@@ -720,32 +720,32 @@ public:
     uint8_t m_unk91[0x27];
     hkbSymbolLinker m_characterPropertyLinker;
 
-    void link(hkbCharacter* character, hkbBehaviorGraph* behavior);
+    void link(hkbCharacter* character, hkbBehaviorGraph* templateBehavior);
 };
 
-void hkbWorld::link(hkbCharacter* character, hkbBehaviorGraph* behavior) {
-    if (!behavior) {
+void hkbWorld::link(hkbCharacter* character, hkbBehaviorGraph* templateBehavior) {
+    if (!templateBehavior) {
         return;
     }
-    if (behavior->m_isLinked) {
-        hkbBehaviorLinkingUtils::unlinkCharacterAndBehaviors(*character, behavior);
+    if (templateBehavior->m_isLinked) {
+        hkbBehaviorLinkingUtils::unlinkCharacterAndBehaviors(*character, templateBehavior);
     }
-    hkbBehaviorLinkingUtils::linkCharacterAndBehaviors(*character, behavior, &m_attributeLinker, &m_variableLinker, &m_eventLinker, &m_characterPropertyLinker);
-    behavior->setGlobalTransitionData(0);
-    behavior->initializeGlobalTransitionData();
+    hkbBehaviorLinkingUtils::linkCharacterAndBehaviors(*character, templateBehavior, &m_attributeLinker, &m_variableLinker, &m_eventLinker, &m_characterPropertyLinker);
+    templateBehavior->setGlobalTransitionData(0);
+    templateBehavior->initializeGlobalTransitionData();
     int uniqueId = 0;
-    behavior->computeUniqueNodeIds(uniqueId);
+    templateBehavior->computeUniqueNodeIds(uniqueId);
     {
         hkbContext context(character, 0, 0);
-        context.m_rootBehavior = behavior;
-        hkbBehaviorLinkingUtils::precomputeNodeTemplates(context, behavior);
+        context.m_rootBehavior = templateBehavior;
+        hkbBehaviorLinkingUtils::precomputeNodeTemplates(context, templateBehavior);
         if (character->getAnimationBindingSet()) {
             hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(character->accessAnimationBindingSet(), m_eventLinker_m_nameToIdMap);
         }
-        hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(*behavior, m_eventLinker_m_nameToIdMap);
+        hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(*templateBehavior, m_eventLinker_m_nameToIdMap);
     }
     for (int i = 0; i < m_listeners.getSize(); ++i) {
-        m_listeners[i]->postLinkCallback(character, behavior);
+        m_listeners[i]->postLinkCallback(character, templateBehavior);
     }
 }
 }   // namespace ns_hkbWorld_link

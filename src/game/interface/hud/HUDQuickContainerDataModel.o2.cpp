@@ -2682,12 +2682,12 @@ struct Obj_aa3c60 {
 
 extern "C" void __fastcall BSTOptional_ViewCasterUpdateData_SetValue(Opt_aa3c60* dst, Opt_aa3c60* src);
 
-void __fastcall BSTValueEventSink_ViewCasterUpdateEvent_OnEventReceived(Obj_aa3c60* self, Opt_aa3c60* src) {
+void __fastcall BSTValueEventSink_ViewCasterUpdateEvent_OnEventReceived(Obj_aa3c60* self, Opt_aa3c60* arRHS) {
     LockGuard guard(&self->DataLock);
     Opt_aa3c60* dst = &self->EventDataStruct_OptionalValue;
-    if (src != dst) {
-        if (src->has) {
-            BSTOptional_ViewCasterUpdateData_SetValue(dst, src);
+    if (arRHS != dst) {
+        if (arRHS->has) {
+            BSTOptional_ViewCasterUpdateData_SetValue(dst, arRHS);
         } else if (dst->has) {
             if (dst->flag30) {
                 dst->flag30 = 0;
@@ -4120,12 +4120,12 @@ void init_workshop_SC()
 }   // namespace ns_init_workshop_SC
 
 // @f4 0x142bcaa90
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

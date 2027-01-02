@@ -479,10 +479,10 @@ void hkAlgorithm_quickSortRecursive_hkTrackerScanSnapshot(void* object, int star
 
 void orderBlocks(void* object, int index);
 
-void hkTrackerScanSnapshot_orderBlocks(void* object, int count)
+void hkTrackerScanSnapshot_orderBlocks(void* blocksIn, int numBlocks)
 {
-    if (count > 1)
-        hkAlgorithm_quickSortRecursive_hkTrackerScanSnapshot(object, 0, count - 1, orderBlocks);
+    if (numBlocks > 1)
+        hkAlgorithm_quickSortRecursive_hkTrackerScanSnapshot(blocksIn, 0, numBlocks - 1, orderBlocks);
 }
 
 // @f4 0x141abaad0  Havok/common/base/memory/tracker/scancalculator/hkTrackerScanSnapshot.cpp:129
@@ -610,7 +610,7 @@ public:
 namespace hkAlgorithm {
 
 template <class T, class Compare>
-void quickSort(T* array, int n, Compare compare);
+void quickSort(T* pArr, int iSize, Compare cmpLess);
 
 template <class T, class Compare>
 void quickSortRecursive(T* array, int lb, int ub, Compare compare);
@@ -623,10 +623,10 @@ typedef hkBool (*BlockCompare)(const hkTrackerScanSnapshot::Block*, const hkTrac
 // src: PC_PDB_2019 0x141abab90
 template <>
 void hkAlgorithm::quickSort<const hkTrackerScanSnapshot::Block*, hkAlgorithm::BlockCompare>(
-    const hkTrackerScanSnapshot::Block** array, int n, hkAlgorithm::BlockCompare compare)
+    const hkTrackerScanSnapshot::Block** pArr, int iSize, hkAlgorithm::BlockCompare cmpLess)
 {
-    if (n > 1)
-        hkAlgorithm::quickSortRecursive(array, 0, n - 1, compare);
+    if (iSize > 1)
+        hkAlgorithm::quickSortRecursive(pArr, 0, iSize - 1, cmpLess);
 }
 }   // namespace ns_hkAlgorithm_quickSort_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot
 
@@ -865,14 +865,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkTrackerScanSnapshot_operator_delete(GameObject* object, uint64_t index)
+void hkTrackerScanSnapshot_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141abb240
@@ -906,7 +906,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141abb2c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141abb2c0
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -934,7 +934,7 @@ void hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate(ValueBuffer* buf
 
 // @f4 0x141abb320  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate_2 {
-// addr: 0x141505ed0
+// addr: 0x141abb320
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -981,7 +981,7 @@ struct LocalHashTable
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkTrackerScanSnapshot_Block_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkTrackerScanSnapshot_Block_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
@@ -989,7 +989,7 @@ LocalHashSlot* hkArrayBase_hkTrackerScanSnapshot_Block_reserve(LocalHashTable* t
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
+        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, capacity, 8);
     }
     else
     {

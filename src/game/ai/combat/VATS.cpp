@@ -876,20 +876,20 @@ struct NiRefObject
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 unsigned char ActionPoints_IsAttackAction(int);
 
-unsigned char VATS_IsValidForCritical(VATSCommand* apArg1)
+unsigned char VATS_IsValidForCritical(VATSCommand* arCommand)
 {
     void* value2;
     void* value;
     NiRefObject* sub;
     long result;
     TESObjectREFR* tmp = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&apArg1->m8, &tmp);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&arCommand->m8, &tmp);
     Object3* value3;
     unsigned char value4;
     if (tmp != 0)
     {
         value = tmp;
-        if (!((((tmp->IsDead(0) == 0 && ActionPoints_IsAttackAction(apArg1->eAction) != 0) && (apArg1->m122 & 2) == 0) && (apArg1->m122 & 1) == 0) && (apArg1->m122 & 4) == 0))
+        if (!((((tmp->IsDead(0) == 0 && ActionPoints_IsAttackAction(arCommand->eAction) != 0) && (arCommand->m122 & 2) == 0) && (arCommand->m122 & 1) == 0) && (arCommand->m122 & 4) == 0))
         {
             value2 = value;
             goto L_64;
@@ -2568,7 +2568,7 @@ void BGSCameraShot_SetCameraLocation(SceneSettings* settings, SceneNode* node);
 void BGSCameraShot_SetCameraTarget(SceneSettings* settings, SceneNode* node);
 void VATSCameraContext_StartCameraImagespaceMod(SceneController* controller);
 
-uint32_t VATS_ProcessEvent(SceneObserver* observer, Reference* const& loadedReference)
+uint32_t VATS_ProcessEvent(SceneObserver* observer, Reference* const& arEvent)
 {
     Reference* const* selected = &observer->primary;
     if (!observer->primary)
@@ -2578,7 +2578,7 @@ uint32_t VATS_ProcessEvent(SceneObserver* observer, Reference* const& loadedRefe
 
     SceneSettings* settings = observer->controller->pCamera;
     Reference* pfollowProjectile = *selected;
-    if (settings && pfollowProjectile && pfollowProjectile == loadedReference)
+    if (settings && pfollowProjectile && pfollowProjectile == arEvent)
     {
         if (settings->Data_eLocation == 1 && !BGSCameraShot_GetLocationNode(settings))
         {
@@ -5220,16 +5220,16 @@ struct SegmentedDwordArray {
 };
 
 // description (ours): (index of the element equal to *value in read order, -1 when absent)
-int Find_BSPointerHandle_TESObjectREFR_ArrayEqualFunctor_BSPointerHandle_TESObjectREFR(SegmentedDwordArray* array, const uint32_t* value,
+int Find_BSPointerHandle_TESObjectREFR_ArrayEqualFunctor_BSPointerHandle_TESObjectREFR(SegmentedDwordArray* arObjectArena, const uint32_t* arValue,
     const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
     unsigned int iretIndex = 0;
-    SegmentIterator it = array->Begin();
-    uint32_t* end = array->Normalize(array->writeCursor);
+    SegmentIterator it = arObjectArena->Begin();
+    uint32_t* end = arObjectArena->Normalize(arObjectArena->writeCursor);
     uint32_t* current = it.current;
     DwordBlock* block = it.block;
     while (current != end) {
-        if (*current == *value)
+        if (*current == *arValue)
             return iretIndex;
         ++current;
         ++iretIndex;
@@ -6867,9 +6867,9 @@ void* Projectile_GetImpactData_VATS_Object::Projectile_GetImpactData_VATS() cons
 void* Projectile_GetImpacts(void* self) { return (char*)self + 0x110; }
 
 // @f4 0x140fec330  bscore/BSTArray.inl:865
-int64_t BSTArray_GetIndex_VATSCommand(uintptr_t rcx, uintptr_t rdx)
+int64_t BSTArray_GetIndex_VATSCommand(uintptr_t rcx, uintptr_t aWhere)
 {
-    int64_t a = *reinterpret_cast<int64_t*>(rdx);
+    int64_t a = *reinterpret_cast<int64_t*>(aWhere);
     int64_t b = *reinterpret_cast<int64_t*>(rcx);
     return (a - b) >> 3;
 }
@@ -7485,7 +7485,7 @@ template void BSTArray<BSTEventSink<VATSCommand>*, BSTArrayHeapAllocator>::Remov
 
 // @f4 0x140fed630  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator {
-// addr: 0x140fdee10
+// addr: 0x140fed630
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
 struct Item

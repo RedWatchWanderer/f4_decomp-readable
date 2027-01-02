@@ -109,9 +109,9 @@ struct UInt32Array
 };
 
 // Appends one value to the array, growing it through the heap allocator when needed; returns the new index.
-uint32_t BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_Add(UInt32Array* array, const uint32_t* value)
+uint32_t BSTArray_INTERFACE_LIGHT_SCHEME_BSTArrayHeapAllocator_Add(UInt32Array* array, const uint32_t* aValue)
 {
-	return array->PushBack(*value);
+	return array->PushBack(*aValue);
 }
 
 // @f4 0x1412b7cc0  bscore/BSTArray.inl:731

@@ -271,17 +271,17 @@ void hkaAnimation::hkaAnimation_setSkeleton()
 void hkaAnnotationTrack_ctor_2(unsigned __int64, unsigned __int64);
 
 // hkArrayUtil::constructWithArray<hkaAnnotationTrack> in the 2019 PC symbols; placeholder name kept (template: hkArrayUtil::constructWithArray<hkaAnnotationTrack>)
-void hkArrayUtil_constructWithArray_hkaAnnotationTrack(unsigned __int64 apArg1, int apArg2, unsigned __int64 apArg3)
+void hkArrayUtil_constructWithArray_hkaAnnotationTrack(unsigned __int64 t, int n, unsigned __int64 tcopy)
 {
-    if (apArg2 > 0)
+    if (n > 0)
     {
-        unsigned __int64 cur = apArg1;
-        unsigned __int64 cur2 = (unsigned int)apArg2;
+        unsigned __int64 cur = t;
+        unsigned __int64 cur2 = (unsigned int)n;
         do
         {
             if (cur != 0)
             {
-                hkaAnnotationTrack_ctor_2(cur, (apArg3 - apArg1) + cur);
+                hkaAnnotationTrack_ctor_2(cur, (tcopy - t) + cur);
             }
             cur += 0x18;
             --cur2;
@@ -369,7 +369,7 @@ struct HashTable
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkaAnnotationTrack_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkaAnnotationTrack_reserve(HashTable* table, HashSlot* slot, void* alloc, int capacity)
 {
     const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
@@ -377,7 +377,7 @@ HashSlot* hkArrayBase_hkaAnnotationTrack_reserve(HashTable* table, HashSlot* slo
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x18);
+        hkArrayUtil_reserve(slot, alloc, table, capacity, 0x18);
     }
     else
     {

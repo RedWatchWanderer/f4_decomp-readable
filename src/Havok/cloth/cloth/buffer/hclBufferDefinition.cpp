@@ -134,19 +134,19 @@ hkBool* hclBufferDefinition_checkBufferValidity(hclBufferDefinition* apArg1, hkB
 
 // @f4 0x141f80710  Havok/cloth/cloth/buffer/hclBufferDefinition.cpp:21
 // Returns the part of the object for the slot: +0x38, +0x50 or +0x68 for slots 1 to 3, +0x10 for any other slot.
-char* getVectorBuffer(char* object, int slot)
+char* getVectorBuffer(char* buffer, int element)
 {
-    switch (slot) {
+    switch (element) {
     case 0:
-        return object + 0x10;
+        return buffer + 0x10;
     case 1:
-        return object + 0x38;
+        return buffer + 0x38;
     case 2:
-        return object + 0x50;
+        return buffer + 0x50;
     case 3:
-        return object + 0x68;
+        return buffer + 0x68;
     }
-    return object + 0x10;
+    return buffer + 0x10;
 }
 
 // @f4 0x141f80740  Havok/cloth/cloth/buffer/hclBufferDefinition.cpp:55
@@ -180,12 +180,12 @@ unsigned char buffersOverlap(Object* bufferA, hclVectorBuffer* bufferB)
 
 // @f4 0x141f80770  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
 // Returns the larger of two unsigned values.
-unsigned int hkMath_max2_unsigned_int_unsigned_int_hclBufferDefinition(unsigned int a, unsigned int b)
+unsigned int hkMath_max2_unsigned_int_unsigned_int_hclBufferDefinition(unsigned int x, unsigned int y)
 {
-    if (a > b) {
-        b = a;
+    if (x > y) {
+        y = x;
     }
-    return b;
+    return y;
 }
 
 // @f4 0x141f80780  Havok/common/base/types/hkBaseTypes.h:759
@@ -225,11 +225,11 @@ struct Bool {
 
 struct Flags {
     char entries[1];
-    Bool hclBufferUsage_isComponentUsed(int index) const;
+    Bool hclBufferUsage_isComponentUsed(int component) const;
 };
 
 // Answers (as a one-byte boolean returned by value) whether flag byte `index` is set.
-Bool Flags::hclBufferUsage_isComponentUsed(int index) const
+Bool Flags::hclBufferUsage_isComponentUsed(int component) const
 {
-    return Bool(entries[index] != 0);
+    return Bool(entries[component] != 0);
 }

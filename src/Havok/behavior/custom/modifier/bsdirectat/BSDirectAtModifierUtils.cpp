@@ -361,10 +361,10 @@ void SetOutputVariables(void* arCharacterDir, void* arSourceDir, BSDirectAtModif
 
 void BSCustomUtils_DrawDebugTripod(void* arg, float value);
 
-void DrawDebugVisuals(uint8_t* object, void* arg)
+void DrawDebugVisuals(uint8_t* arMod, void* arSourceBonePose)
 {
-    if (reinterpret_cast<BSDirectAtModifier*>(object)->m_drawDebugInfo != 0)
-        BSCustomUtils_DrawDebugTripod(arg, 15.0f);
+    if (reinterpret_cast<BSDirectAtModifier*>(arMod)->m_drawDebugInfo != 0)
+        BSCustomUtils_DrawDebugTripod(arSourceBonePose, 15.0f);
 }
 
 // @f4 0x142008a80  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:405

@@ -110,21 +110,21 @@ struct Node
 
 typedef void (*Callback)(Node* node, void* arg);
 
-Node* hknpConstraintSolver_iterateAllocateTemps(Callback callback, Node* node, void* arg)
+Node* hknpConstraintSolver_iterateAllocateTemps(Callback impl, Node* jacRange_, void* writer)
 {
-    uint8_t key = node->key;
+    uint8_t key = jacRange_->key;
 
-    while (node != 0)
+    while (jacRange_ != 0)
     {
-        if (callback != 0)
-            callback(node, arg);
+        if (impl != 0)
+            impl(jacRange_, writer);
 
-        node = node->next;
-        if (node == 0 || node->key != key)
+        jacRange_ = jacRange_->next;
+        if (jacRange_ == 0 || jacRange_->key != key)
             break;
     }
 
-    return node;
+    return jacRange_;
 }
 
 // @f4 0x141764cf0  Havok/physics/physics/dynamics/solver/hknpConstraintSolver.inl:65

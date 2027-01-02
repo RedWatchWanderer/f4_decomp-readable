@@ -215,18 +215,18 @@ struct StackObj20
 
 void* hkQueue_hkbEvent_enqueue(void*, void*);
 
-void BSEventOnFalseToTrueModifier_update(Object4* apArg1, Object* __restrict apArg2)
+void BSEventOnFalseToTrueModifier_update(Object4* apArg1, Object* __restrict arContext)
 {
     StackObj20 tmp;
-    void* value = apArg2->m_eventQueue;
-    if (apArg2->m_eventQueue == 0)
+    void* value = arContext->m_eventQueue;
+    if (arContext->m_eventQueue == 0)
     {
-        value = apArg2->m_character->mb8;
+        value = arContext->m_character->mb8;
     }
-    Object3* value2 = apArg2->m_behavior;
-    if (apArg2->m_behavior != 0)
+    Object3* value2 = arContext->m_behavior;
+    if (arContext->m_behavior != 0)
     {
-        value2 = (Object3*)apArg2->m_behavior->mf0;
+        value2 = (Object3*)arContext->m_behavior->mf0;
     }
     if (0 != value)
     {
@@ -315,7 +315,7 @@ public:
     virtual void deactivate();
     virtual void getMaxNumChildren();
     virtual void getChildren();
-    virtual bool isValid(void* unused, hkStringPtr* report);
+    virtual bool isValid(void* unused, hkStringPtr* arErrorString);
 
     char pad08[0x60 - 0x8];
     int m_EventToSend1_m_id;             // 0x60
@@ -325,11 +325,11 @@ public:
     int m_EventToSend3_m_id;             // 0x90
 };
 
-bool BSEventOnFalseToTrueModifier::isValid(void* unused, hkStringPtr* report)
+bool BSEventOnFalseToTrueModifier::isValid(void* unused, hkStringPtr* arErrorString)
 {
     if (m_EventToSend1_m_id == -1 && m_EventToSend2_m_id == -1 && m_EventToSend3_m_id == -1)
-        hkStringPtr_operator_assign_char(report, "At least one event has to be valid.");
-    return hkStringPtr_getLength(report) == 0;
+        hkStringPtr_operator_assign_char(arErrorString, "At least one event has to be valid.");
+    return hkStringPtr_getLength(arErrorString) == 0;
 }
 
 // @f4 0x141f678f0

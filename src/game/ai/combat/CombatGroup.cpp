@@ -359,15 +359,15 @@ static inline float Higher(float current, float update)
 
 class CombatTarget {
 public:
-    uint32_t targetHandle;
-    float level, stealthPoints;
-    uint32_t state;
+    uint32_t hActor;
+    float fWeightedDPS, fCombatStrength;
+    uint32_t Flags;
     DetectionLevels detection;
-    float minimumValue;
-    BGSWorldLocation lastKnown, location30, location48, location60, location78, location90;
-    AITimeStamp pairedLocationTime, location30Time, lastKnownTime, location78Time, location90Time;
-    AITimeStamp timeBC, timeC0;
-    uint32_t attackedMember;
+    float fStealthPoints;
+    BGSWorldLocation lastKnown, LastDetectedLocation, LastSeenLocation, LastVisibleLocation, LastAttackLocation, LastDetectedEventLocation;
+    AITimeStamp fLastSeenTimeStamp, fLastDetectedTimeStamp, fLastKnownTimeStamp, fLastAttackTimeStamp, fLastDetectedEventTimeStamp;
+    AITimeStamp fSuspectedTimeStamp, fLostTimeStamp;
+    uint32_t hDetectingMember;
     uint16_t attackerCount, flags;
 
     void Merge(const CombatTarget& incoming);
@@ -377,39 +377,39 @@ public:
 // CommonLib's CombatTarget and BGSWorldLocation names describe the corresponding record types.
 void CombatTarget::Merge(const CombatTarget& arCombatTarget)
 {
-    level = Higher(level, arCombatTarget.level);
-    stealthPoints = Higher(stealthPoints, arCombatTarget.stealthPoints);
+    fWeightedDPS = Higher(fWeightedDPS, arCombatTarget.fWeightedDPS);
+    fCombatStrength = Higher(fCombatStrength, arCombatTarget.fCombatStrength);
     DetectionLevels_Merge(&detection, arCombatTarget.detection);
-    if (!(arCombatTarget.minimumValue >= minimumValue))
-        minimumValue = arCombatTarget.minimumValue;
+    if (!(arCombatTarget.fStealthPoints >= fStealthPoints))
+        fStealthPoints = arCombatTarget.fStealthPoints;
 
-    if (arCombatTarget.location30Time.IsNewerThan(location30Time)) {
-        location30Time = arCombatTarget.location30Time;
-        location30 = arCombatTarget.location30;
+    if (arCombatTarget.fLastDetectedTimeStamp.IsNewerThan(fLastDetectedTimeStamp)) {
+        fLastDetectedTimeStamp = arCombatTarget.fLastDetectedTimeStamp;
+        LastDetectedLocation = arCombatTarget.LastDetectedLocation;
     }
-    if (arCombatTarget.pairedLocationTime.IsNewerThan(pairedLocationTime)) {
-        pairedLocationTime = arCombatTarget.pairedLocationTime;
-        location48 = arCombatTarget.location48;
-        location60 = arCombatTarget.location60;
+    if (arCombatTarget.fLastSeenTimeStamp.IsNewerThan(fLastSeenTimeStamp)) {
+        fLastSeenTimeStamp = arCombatTarget.fLastSeenTimeStamp;
+        LastSeenLocation = arCombatTarget.LastSeenLocation;
+        LastVisibleLocation = arCombatTarget.LastVisibleLocation;
     }
-    if (arCombatTarget.lastKnownTime.IsNewerThan(lastKnownTime)) {
-        lastKnownTime = arCombatTarget.lastKnownTime;
+    if (arCombatTarget.fLastKnownTimeStamp.IsNewerThan(fLastKnownTimeStamp)) {
+        fLastKnownTimeStamp = arCombatTarget.fLastKnownTimeStamp;
         lastKnown = arCombatTarget.lastKnown;
     }
-    if (arCombatTarget.timeBC.IsNewerThan(timeBC))
-        timeBC = arCombatTarget.timeBC;
-    if (arCombatTarget.timeC0.IsNewerThan(timeC0))
-        timeC0 = arCombatTarget.timeC0;
-    if (arCombatTarget.location78Time.IsNewerThan(location78Time)) {
-        location78Time = arCombatTarget.location78Time;
-        location78 = arCombatTarget.location78;
+    if (arCombatTarget.fSuspectedTimeStamp.IsNewerThan(fSuspectedTimeStamp))
+        fSuspectedTimeStamp = arCombatTarget.fSuspectedTimeStamp;
+    if (arCombatTarget.fLostTimeStamp.IsNewerThan(fLostTimeStamp))
+        fLostTimeStamp = arCombatTarget.fLostTimeStamp;
+    if (arCombatTarget.fLastAttackTimeStamp.IsNewerThan(fLastAttackTimeStamp)) {
+        fLastAttackTimeStamp = arCombatTarget.fLastAttackTimeStamp;
+        LastAttackLocation = arCombatTarget.LastAttackLocation;
     }
-    if (arCombatTarget.location90Time.IsNewerThan(location90Time)) {
-        location90Time = arCombatTarget.location90Time;
-        location90 = arCombatTarget.location90;
+    if (arCombatTarget.fLastDetectedEventTimeStamp.IsNewerThan(fLastDetectedEventTimeStamp)) {
+        fLastDetectedEventTimeStamp = arCombatTarget.fLastDetectedEventTimeStamp;
+        LastDetectedEventLocation = arCombatTarget.LastDetectedEventLocation;
     }
     attackerCount += arCombatTarget.attackerCount;
-    state = arCombatTarget.state;
+    Flags = arCombatTarget.Flags;
 }
 }   // namespace ns_CombatTarget_MergeData
 
@@ -1406,7 +1406,7 @@ struct CombatGroup {
   CombatGroup(unsigned groupID);
 };
 // src: detection-listener RTTI, combat timer and group layouts.
-CombatGroup::CombatGroup(unsigned groupID) : uiGroupID(groupID), uiGroupNum(0), spDetectionListener(0),
+CombatGroup::CombatGroup(unsigned auiGroupID) : uiGroupID(auiGroupID), uiGroupNum(0), spDetectionListener(0),
   fMemberTotalHealth(-1.f), fMemberWeightedDPS(-1.f), fMemberCombatStrength(-1.f), fTargetTotalHealth(-1.f),
   fTargetWeightedDPS(-1.f), fTargetCombatStrength(-1.f), uiSearchCount(0),
    fSearchRadius(0.f), uiInitializedMemberCount(0), uiFleeingMemberCount(0), uiNonFleeingMemberCount(0), cCombatMusicState(0xff), Lock(BSReadWriteLock_ctor()) {
@@ -2124,13 +2124,13 @@ class CombatGroup;
 extern "C" void* Actor_GetActorHandle(void* self, void* out);
 extern "C" CombatTarget* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21(void* self, void* arg);
 
-extern "C" void CombatGroup_IncrementAttackerCount(CombatGroup* self, Actor* arg)
+extern "C" void CombatGroup_IncrementAttackerCount(CombatGroup* self, Actor* apTarget)
 {
-    if (arg == nullptr) {
+    if (apTarget == nullptr) {
         return;
     }
     void* out;
-    void* result = Actor_GetActorHandle(arg, &out);
+    void* result = Actor_GetActorHandle(apTarget, &out);
     CombatTarget* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21(self, result);
     if (pcombatTarget != nullptr) {
         ++pcombatTarget->usAttackerCount;
@@ -2147,13 +2147,13 @@ class CombatGroup;
 extern "C" void* Actor_GetActorHandle(void* self, void* out);
 extern "C" CombatTarget* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21(void* self, void* arg);
 
-extern "C" void CombatGroup_DecrementAttackerCount(CombatGroup* self, Actor* arg)
+extern "C" void CombatGroup_DecrementAttackerCount(CombatGroup* self, Actor* apTarget)
 {
-    if (arg == nullptr) {
+    if (apTarget == nullptr) {
         return;
     }
     void* out;
-    void* p = Actor_GetActorHandle(arg, &out);
+    void* p = Actor_GetActorHandle(apTarget, &out);
     CombatTarget* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21(self, p);
     if (pcombatTarget != nullptr) {
         pcombatTarget->usAttackerCount += 0xFFFF;
@@ -2194,7 +2194,7 @@ struct Actor
 // CombatTarget: only the leading handle is used here. // src: PDB 1.10.155
 struct CombatTarget
 {
-    unsigned int handle;
+    unsigned int hActor;
     char pad[0xcc];
 };
 
@@ -2220,20 +2220,20 @@ bool CombatGroup_CanAddTarget(CombatGroup* group, Actor* actor);
 }
 
 // CombatGroup::CanMergeGroups // src: PDB 1.10.155
-bool CombatGroup_CanMergeGroups(CombatGroup* apCombatGroup1, CombatGroup* group2)
+bool CombatGroup_CanMergeGroups(CombatGroup* apCombatGroup1, CombatGroup* apCombatGroup2)
 {
     bool canMerge = true;
     unsigned int i = 0;
 
-    if (group2->TargetArray.base.size > 0)
+    if (apCombatGroup2->TargetArray.base.size > 0)
     {
         do
         {
             if (!canMerge)
                 break;
-            CombatTarget* target = (CombatTarget*)group2->TargetArray.allocator.data + i;
+            CombatTarget* target = (CombatTarget*)apCombatGroup2->TargetArray.allocator.data + i;
             BSPointerHandle_Actor handle;
-            handle.iBits = target->handle;
+            handle.iBits = target->hActor;
             CombatHandlePtr_Actor sptarget;
             sptarget.m_pObject = nullptr;
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &sptarget);
@@ -2247,7 +2247,7 @@ bool CombatGroup_CanMergeGroups(CombatGroup* apCombatGroup1, CombatGroup* group2
                 if ((_InterlockedDecrement(&refObject->m_uiRefCount) & 0x3ff) == 0)
                     refObject->DeleteThis();
             }
-        } while (++i < group2->TargetArray.base.size);
+        } while (++i < apCombatGroup2->TargetArray.base.size);
         if (!canMerge)
             return canMerge;
     }
@@ -2261,7 +2261,7 @@ bool CombatGroup_CanMergeGroups(CombatGroup* apCombatGroup1, CombatGroup* group2
                 break;
             CombatTarget* target = (CombatTarget*)apCombatGroup1->TargetArray.allocator.data + i;
             BSPointerHandle_Actor handle;
-            handle.iBits = target->handle;
+            handle.iBits = target->hActor;
             CombatHandlePtr_Actor sptarget;
             sptarget.m_pObject = nullptr;
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &sptarget);
@@ -2269,7 +2269,7 @@ bool CombatGroup_CanMergeGroups(CombatGroup* apCombatGroup1, CombatGroup* group2
             sptarget.pObject = actor;
             if (actor != nullptr)
             {
-                if (!CombatGroup_CanAddTarget(group2, actor))
+                if (!CombatGroup_CanAddTarget(apCombatGroup2, actor))
                     canMerge = false;
                 BSHandleRefObject* refObject = &actor->handleRefObject;
                 if ((_InterlockedDecrement(&refObject->m_uiRefCount) & 0x3ff) == 0)
@@ -2294,12 +2294,12 @@ class CombatGroup;
 extern "C" void* Actor_GetActorHandle(void* self, void* out);
 extern "C" void* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(void* self, void* key);
 
-extern "C" bool CombatGroup_GetTargetLost(void* self, Actor* arg)
+extern "C" bool CombatGroup_GetTargetLost(void* self, Actor* apTarget)
 {
     bool result = true;
-    if (arg != nullptr) {
+    if (apTarget != nullptr) {
         void* key;
-        void* entry = Actor_GetActorHandle(arg, &key);
+        void* entry = Actor_GetActorHandle(apTarget, &key);
         void* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(self, entry);
         if (pcombatTarget != nullptr) {
             result = ((reinterpret_cast<CombatTarget*>(pcombatTarget)->Flags >> 0x11) & 1) != 0;
@@ -2332,15 +2332,15 @@ Entry* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandl
 
 struct CombatGroup
 {
-    bool CombatGroup_GetTargetKnown(Actor* source);
+    bool CombatGroup_GetTargetKnown(Actor* apTarget);
 };
 
-bool CombatGroup::CombatGroup_GetTargetKnown(Actor* source)
+bool CombatGroup::CombatGroup_GetTargetKnown(Actor* apTarget)
 {
-    if (source)
+    if (apTarget)
     {
         Key key;
-        Entry* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(this, Actor_GetActorHandle(source, &key));
+        Entry* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(this, Actor_GetActorHandle(apTarget, &key));
         if (pcombatTarget)
         {
             return pcombatTarget->IsEnabled();
@@ -2467,18 +2467,18 @@ TrackedKey* Actor_GetActorHandle(SourceObject* source, uint32_t* keyOut);
 
 struct CombatGroup
 {
-    float CombatGroup_GetTargetLastKnownTime(SourceObject* source);
+    float CombatGroup_GetTargetLastKnownTime(SourceObject* apTarget);
 };
 
 CombatTarget* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(CombatGroup* tracker, TrackedKey* key);
 
 // Time since the source started being tracked: 0 when finished, the largest float when not tracked.
-float CombatGroup::CombatGroup_GetTargetLastKnownTime(SourceObject* source)
+float CombatGroup::CombatGroup_GetTargetLastKnownTime(SourceObject* apTarget)
 {
-    if (source)
+    if (apTarget)
     {
         uint32_t key;
-        CombatTarget* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(this, Actor_GetActorHandle(source, &key));
+        CombatTarget* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(this, Actor_GetActorHandle(apTarget, &key));
         if (pcombatTarget)
         {
             if (pcombatTarget->flags & 1)
@@ -2535,13 +2535,13 @@ class CombatGroup  // src: RTTI
 {
 public:
 	const CombatTarget* GetCombatTargetForActor(BSPointerHandle<Actor> a_handle) const;
-	float GetTargetLastAttackTime(Actor* a_actor);
+	float GetTargetLastAttackTime(Actor* apTarget);
 };
 
-float CombatGroup::GetTargetLastAttackTime(Actor* a_actor)
+float CombatGroup::GetTargetLastAttackTime(Actor* apTarget)
 {
-	if (a_actor) {
-		const CombatTarget* pcombatTarget = GetCombatTargetForActor(a_actor->GetActorHandle());
+	if (apTarget) {
+		const CombatTarget* pcombatTarget = GetCombatTargetForActor(apTarget->GetActorHandle());
 		if (pcombatTarget) {
 			AITimeStamp lastSeen = pcombatTarget->fLastAttackTimeStamp;
 			return AITimer_fTimer - lastSeen.fTimeStamp;
@@ -2668,12 +2668,12 @@ extern float fCombatStealthPointMax_uValue_str;
 const ReferenceHandle* Actor_GetActorHandle(const Reference* reference, ReferenceHandle* handle);
 const ReferenceSettings* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(const ReferenceSettingsTable* table, const ReferenceHandle* handle);
 
-float CombatGroup_GetTargetStealthPoints(const ReferenceSettingsTable* table, const Reference* reference)
+float CombatGroup_GetTargetStealthPoints(const ReferenceSettingsTable* table, const Reference* apTarget)
 {
-    if (reference)
+    if (apTarget)
     {
         ReferenceHandle handle;
-        const ReferenceSettings* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(table, Actor_GetActorHandle(reference, &handle));
+        const ReferenceSettings* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(table, Actor_GetActorHandle(apTarget, &handle));
         if (pcombatTarget)
             return pcombatTarget->weight;
     }
@@ -2765,16 +2765,16 @@ struct BGSWorldLocation {
     uint64_t pSpace;
 };
 
-bool CombatGroup_GetTargetLastDetectedLocation(void* list, Actor* form, BGSWorldLocation& arLastDetectedLocation, float afMaxTime)
+bool CombatGroup_GetTargetLastDetectedLocation(void* list, Actor* apTarget, BGSWorldLocation& arLastDetectedLocation, float afMaxTime)
 {
     void* obj;
-    if (form == 0) {
+    if (apTarget == 0) {
         obj = 0;
         goto done;
     }
     {
         uint32_t key;
-        void* id = Actor_GetActorHandle(form, &key);
+        void* id = Actor_GetActorHandle(apTarget, &key);
         obj = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(list, id);
         if (obj != 0 && !(AITimer_fTimer - *(float*)((char*)obj + 0xAC) >= afMaxTime)) {
             arLastDetectedLocation.Point_x = *(uint32_t*)((char*)obj + 0x30);
@@ -2902,14 +2902,14 @@ CombatTarget* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPoint
 
 struct CombatGroup
 {
-	bool CombatGroup_GetTargetLastVisibleLocation(TESObjectREFR* a_ref, BGSWorldLocation& a_out, float a_maxAge);
+	bool CombatGroup_GetTargetLastVisibleLocation(TESObjectREFR* apTarget, BGSWorldLocation& arLastVisibleLocation, float afMaxTime);
 };
 
 // Copies out what is cached for the reference when it is younger than the given age.
-bool CombatGroup::CombatGroup_GetTargetLastVisibleLocation(TESObjectREFR* a_ref, BGSWorldLocation& arLastVisibleLocation, float afMaxTime)
+bool CombatGroup::CombatGroup_GetTargetLastVisibleLocation(TESObjectREFR* apTarget, BGSWorldLocation& arLastVisibleLocation, float afMaxTime)
 {
 	uint32_t handle;
-	CombatTarget* pcombatTarget = a_ref ? CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(this, Actor_GetActorHandle(a_ref, &handle)) : 0;
+	CombatTarget* pcombatTarget = apTarget ? CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(this, Actor_GetActorHandle(apTarget, &handle)) : 0;
 	if (pcombatTarget && !(AITimer_fTimer - pcombatTarget->fLastSeenTimeStamp >= afMaxTime)) {
 		arLastVisibleLocation.Point = pcombatTarget->LastVisibleLocation_Point;
 		arLastVisibleLocation.pSpace = pcombatTarget->LastVisibleLocation_pSpace;
@@ -3611,16 +3611,16 @@ struct CombatGroup_FindMembersNearLocation_Search
 struct CombatGroup_FindMembersNearLocation_Index
 {
     void CombatGroup_ForEachActiveMemberT_lambda_65dba650(CombatGroup_FindMembersNearLocation_Search* search, void* filter);
-    bool CombatGroup_FindMembersNearLocation(void* key, float radius, CombatGroup_FindMembersNearLocation_Results* results, void* filter);
+    bool CombatGroup_FindMembersNearLocation(void* arWorldLoc, float afRadius, CombatGroup_FindMembersNearLocation_Results* arMemberArray, void* apIgnoreMember);
 };
 
-bool CombatGroup_FindMembersNearLocation_Index::CombatGroup_FindMembersNearLocation(void* key, float radius, CombatGroup_FindMembersNearLocation_Results* results, void* filter)
+bool CombatGroup_FindMembersNearLocation_Index::CombatGroup_FindMembersNearLocation(void* arWorldLoc, float afRadius, CombatGroup_FindMembersNearLocation_Results* arMemberArray, void* apIgnoreMember)
 {
-    if (results->pBuffer)
-        results->iSize = 0;
-    CombatGroup_FindMembersNearLocation_Search search = { key, &radius, results };
-    CombatGroup_ForEachActiveMemberT_lambda_65dba650(&search, filter);
-    return results->iSize != 0;
+    if (arMemberArray->pBuffer)
+        arMemberArray->iSize = 0;
+    CombatGroup_FindMembersNearLocation_Search search = { arWorldLoc, &afRadius, arMemberArray };
+    CombatGroup_ForEachActiveMemberT_lambda_65dba650(&search, apIgnoreMember);
+    return arMemberArray->iSize != 0;
 }
 
 // @f4 0x141029f20  game/ai/combat/CombatGroup.cpp:2548
@@ -3783,7 +3783,7 @@ public:
     void CombatGroup_ComputeMemberBoundingBox(NiPoint3* apCorners, bool abFlag) const;
 };
 
-// addr: 0x14102abf0
+// addr: 0x14102ab20
 // src: reasoned from PC_PDB_2019 0x14102abf0 (CombatGroup::ComputeTargetBoundingSphere)
 // The center is the midpoint of the two opposite box corners, the result is the squared span.
 float CombatGroup::CombatGroup_ComputeMemberBoundingSphere(NiPoint3& arCenter) const
@@ -4509,11 +4509,11 @@ void* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle
 
 // src: PDB 1.10.155 (name). Returns CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21(owner, the value Actor_GetActorHandle resolves for the key), or null for
 // no key.
-void* CombatGroup_GetCombatTargetForActor(CombatGroup* owner, ResolvedKey* key)
+void* CombatGroup_GetCombatTargetForActor(CombatGroup* owner, ResolvedKey* apActor)
 {
-    if (key) {
+    if (apActor) {
         void* extra;
-        return CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21(owner, Actor_GetActorHandle(key, &extra));
+        return CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21(owner, Actor_GetActorHandle(apActor, &extra));
     }
     return 0;
 }
@@ -4626,11 +4626,11 @@ void* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle
 
 // src: the function's name is not known. Returns CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(owner, the value Actor_GetActorHandle resolves for the key), or null for
 // no key.
-void* CombatGroup_GetCombatTargetForActor_2(void* owner, ResolvedKey* key)
+void* CombatGroup_GetCombatTargetForActor_2(void* owner, ResolvedKey* apActor)
 {
-    if (key) {
+    if (apActor) {
         void* extra;
-        return CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(owner, Actor_GetActorHandle(key, &extra));
+        return CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(owner, Actor_GetActorHandle(apActor, &extra));
     }
     return 0;
 }
@@ -7620,7 +7620,7 @@ typedef uint64_t code_t(...);
 
 uint64_t BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint64_t, uint64_t);
 unsigned char Actor_IsFleeing(uint64_t);
-uint32_t BSTArray_Add_CombatTarget(int64_t a1, uint64_t a2, int64_t* __restrict a3);
+uint32_t BSTArray_Add_CombatTarget(int64_t a1, uint64_t aP0, int64_t* __restrict aP1);
 
 int CombatGroup_lambda_23519efa_operator_call(lambda_23519efa* self, layout::CombatTarget* arTarget)
 {
@@ -8348,14 +8348,14 @@ struct ItemRegistry
     BSReadWriteLock Lock;
 
     ItemGroup* CombatBlackboard_GetData_Actor(const void* owner);
-    void CombatBlackboard_Add_Actor(const void* owner, RegisteredItem* item);
+    void CombatBlackboard_Add_Actor(const void* arKey, RegisteredItem* arData);
 };
 
-void ItemRegistry::CombatBlackboard_Add_Actor(const void* owner, RegisteredItem* item)
+void ItemRegistry::CombatBlackboard_Add_Actor(const void* arKey, RegisteredItem* arData)
 {
     WriteLockScope scope = { &Lock };
     scope.lock->LockForWrite();
-    CombatBlackboard_GetData_Actor(owner)->items.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_CombatGroup_2(item->iBits, item);
+    CombatBlackboard_GetData_Actor(arKey)->items.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_CombatGroup_2(arData->iBits, arData);
     if (scope.lock)
         scope.lock->UnlockWrite();
 }
@@ -8883,14 +8883,14 @@ struct BSTSetBase {
 void BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_BSPointerHandle_Actor(void* left, void* right);
 void BSTScatterTableBase_ForEachImpl_Actor_CopyValues(void* target, void* context);
 
-void BSTSetBase_CopyTo_Actor(BSTSetBase* holder, BSTSetBase* other)
+void BSTSetBase_CopyTo_Actor(BSTSetBase* holder, BSTSetBase* arRhs)
 {
-    if (holder == other)
+    if (holder == arRhs)
         return;
 
-    Entry* entry = other->pTable;
+    Entry* entry = arRhs->pTable;
     if (entry != 0) {
-        uint32_t remaining = other->uiSize;
+        uint32_t remaining = arRhs->uiSize;
         while (remaining != 0) {
             --remaining;
             if (entry->second != 0) {
@@ -8900,14 +8900,14 @@ void BSTSetBase_CopyTo_Actor(BSTSetBase* holder, BSTSetBase* other)
             ++entry;
         }
     } else {
-        other->uiSize = 0;
+        arRhs->uiSize = 0;
     }
 
-    uint32_t total = other->uiSize;
-    other->uiFree = total;
-    other->uiLastFree = total;
+    uint32_t total = arRhs->uiSize;
+    arRhs->uiFree = total;
+    arRhs->uiLastFree = total;
 
-    BSTSetBase* source = other;
+    BSTSetBase* source = arRhs;
     BSTSetBase** slot = &source;
     BSTScatterTableBase_ForEachImpl_Actor_CopyValues(&holder->field08, &slot);
 }
@@ -9424,7 +9424,7 @@ public:
 };
 
 template <class T, class F, class Allocator, class K>
-unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arKey, const F& arFunctor, bool& arbFoundExact);
+unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, const K& arValue, const F& arFunctor, bool& arbFoundExact);
 
 template <class Array, class K, class F>
 static inline int SearchRange(const Array& array, const K& key, const F& compare,
@@ -9451,7 +9451,7 @@ static inline int SearchRange(const Array& array, const K& key, const F& compare
 
 // src: PC_PDB_2019 0x1410351f0
 template <>
-unsigned int FindFirstGreaterEqualSorted<BSTTuple<Actor*, float>, TupleUtils::SecondObjectSortingFunctor<Actor*, float>, BSScrapArrayAllocator, BSTTuple<Actor*, float> >(const BSTArray<BSTTuple<Actor*, float>, BSScrapArrayAllocator>& arArray, const BSTTuple<Actor*, float>& arKey, const TupleUtils::SecondObjectSortingFunctor<Actor*, float>& arFunctor, bool& arbFoundExact)
+unsigned int FindFirstGreaterEqualSorted<BSTTuple<Actor*, float>, TupleUtils::SecondObjectSortingFunctor<Actor*, float>, BSScrapArrayAllocator, BSTTuple<Actor*, float> >(const BSTArray<BSTTuple<Actor*, float>, BSScrapArrayAllocator>& arArray, const BSTTuple<Actor*, float>& arValue, const TupleUtils::SecondObjectSortingFunctor<Actor*, float>& arFunctor, bool& arbFoundExact)
 {
     arbFoundExact = false;
     int iFound = -1;
@@ -9462,7 +9462,7 @@ unsigned int FindFirstGreaterEqualSorted<BSTTuple<Actor*, float>, TupleUtils::Se
         uiResult = iLow;
     else {
         --iHigh;
-        iLow = SearchRange(arArray, arKey, arFunctor, iLow, iHigh, iFound, arbFoundExact);
+        iLow = SearchRange(arArray, arValue, arFunctor, iLow, iHigh, iFound, arbFoundExact);
         if (iFound != -1)
             uiResult = iFound;
         else
@@ -10471,8 +10471,8 @@ unsigned int CombatGroup_ForEachActiveMemberT_lambda_5a3e80a7(CombatGroup const*
 
 // @f4 0x141035d40  game/ai/combat/CombatGroup.h:614
 namespace ns_CombatGroup_ForEachActiveMemberT_lambda_65dba650 {
-// addr: 0x1409b75d0
-// src: RTTI, PC_PDB_2019 0x1409b75d0
+// addr: 0x141035d40
+// src: RTTI, PC_PDB_2019 0x141035d40
 
 class TESFileArray;
 class TESForm {
@@ -10836,8 +10836,8 @@ int CombatGroup::ForEachActiveMemberT(const Functor& arFunctor, Actor* apIgnoreM
 
 // @f4 0x141035f50  game/ai/combat/CombatGroup.h:614
 namespace ns_CombatGroup_ForEachActiveMemberT_lambda_abdbd35d {
-// addr: 0x1409b75d0
-// src: RTTI, PC_PDB_2019 0x1409b75d0
+// addr: 0x141035f50
+// src: RTTI, PC_PDB_2019 0x141035f50
 
 class TESFileArray;
 class TESForm {
@@ -13202,14 +13202,14 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     BSTScatterTableEntry* sentinel;
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const BSPointerHandle_Actor* key);
+    bool SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSPointerHandle_Actor* aKey);
 };
 
 // src: PC_PDB_2019 0x141037a30
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSPointerHandle_Actor* aKey) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSPointerHandle_Actor* aKey) {
     bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+    if (apTable) {
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & (capacity - 1)];
         if (!phead->pNext) {
             new (phead) BSTScatterTableEntry(*aKey, sentinel);
             --freeCount;
@@ -13224,11 +13224,11 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
                 cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_BSPointerHandle_Actor(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_BSPointerHandle_Actor(this, apTable);
                 if (freeEntry) {
                     uint32_t existingHash;
                     BSCRC32_GenerateCRC_2(&existingHash, phead->Item.iBits, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSTScatterTableEntry* pcoll = &apTable[existingHash & (capacity - 1)];
                     if (phead == pcoll) {
                         new (freeEntry) BSTScatterTableEntry(*aKey, phead->pNext);
                         phead->pNext = freeEntry;
@@ -13259,11 +13259,11 @@ struct ArrayEntry;
 extern int32_t FindFirstGreaterEqualSorted_Actor_SecondObjectSortingFunctor(const SortedArray* entries, const ArrayEntry& entry);
 extern void BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_Insert(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
 
-int32_t SortedInsert_Actor_SecondObjectSortingFunctor(SortedArray* entries, const ArrayEntry& entry)
+int32_t SortedInsert_Actor_SecondObjectSortingFunctor(SortedArray* arArray, const ArrayEntry& arValue)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_Actor_SecondObjectSortingFunctor(entries, entry);
+    const int32_t index = FindFirstGreaterEqualSorted_Actor_SecondObjectSortingFunctor(arArray, arValue);
     if (index != -1)
-        BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_Insert(entries, index, entry);
+        BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_Insert(arArray, index, arValue);
     return index;
 }
 
@@ -14555,17 +14555,17 @@ struct RefObject {
 struct RefPtr {
     RefObject* pPtr;
 
-    RefPtr* BSTSmartPointer_operator_assign_CombatGroup(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_CombatGroup(RefObject* apRhs);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_CombatGroup(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_CombatGroup(RefObject* apRhs)
 {
     RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->iRefCount);
-        pPtr = other;
+    if (apRhs != ptmp) {
+        if (apRhs)
+            _InterlockedIncrement(&apRhs->iRefCount);
+        pPtr = apRhs;
         if (ptmp && _InterlockedDecrement(&ptmp->iRefCount) == 0)
             delete ptmp;
     }
@@ -15838,13 +15838,13 @@ uint32_t BSTArray_CombatTarget_BSTArrayHeapAllocator_Add(CombatTargetArray* arra
 extern void BSTArray_CombatTarget_BSTArrayHeapAllocator_ConstructItems_CombatTarget(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
-uint32_t BSTArray_CombatTarget_BSTArrayHeapAllocator_Add(uint8_t* fields, const void* value) {
+uint32_t BSTArray_CombatTarget_BSTArrayHeapAllocator_Add(uint8_t* fields, const void* aValue) {
     BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t iindex = entries->AddUninitialized(callback, heap->capacity, 0xd0);
     if (iindex != UINT32_MAX) {
-        BSTArray_CombatTarget_BSTArrayHeapAllocator_ConstructItems_CombatTarget(fields, iindex, 1, value);
+        BSTArray_CombatTarget_BSTArrayHeapAllocator_ConstructItems_CombatTarget(fields, iindex, 1, aValue);
     }
     return iindex;
 }

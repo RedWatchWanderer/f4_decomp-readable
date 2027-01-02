@@ -328,16 +328,16 @@ struct RecordArray
     int32_t m_size;
     int32_t m_capacityAndFlags;
 
-    void hkArrayBase_hclCompressibleLinkConstraintSetMx_Single_clearAndDeallocate(BlockAllocator* allocator);
+    void hkArrayBase_hclCompressibleLinkConstraintSetMx_Single_clearAndDeallocate(BlockAllocator* alloc);
 };
 
-void RecordArray::hkArrayBase_hclCompressibleLinkConstraintSetMx_Single_clearAndDeallocate(BlockAllocator* allocator)
+void RecordArray::hkArrayBase_hclCompressibleLinkConstraintSetMx_Single_clearAndDeallocate(BlockAllocator* alloc)
 {
     m_size = 0;
     const int32_t storage = m_capacityAndFlags;
     if (storage >= 0)
     {
-        allocator->dispatch->bufFree(allocator, m_data, (storage & 0x3fffffff) * 20u);
+        alloc->dispatch->bufFree(alloc, m_data, (storage & 0x3fffffff) * 20u);
     }
     m_data = 0;
     m_capacityAndFlags = INT32_MIN;

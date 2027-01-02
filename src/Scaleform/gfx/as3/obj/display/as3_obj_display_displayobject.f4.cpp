@@ -25944,7 +25944,7 @@ struct DisplayObj {
     }
 };
 
-struct Stage {
+struct LoaderInfo {
     char pad00[0x60];
     DisplayObj* Content; // +0x60
 
@@ -25955,7 +25955,7 @@ struct Stage {
     void frameRateGet(double& result);
 };
 
-void Stage::frameRateGet(double& result) {
+void LoaderInfo::frameRateGet(double& result) {
     if (Content) {
         MovieImpl* pmovie = GetMovieImpl();
         result = pmovie->GetResourceMovieDef()->GetFrameRate();
@@ -30813,7 +30813,7 @@ public:
     public:
         Error(ErrorID id, VM& vm);
     };
-    void ThrowUninitializedError(const Error& error);
+    void ThrowTypeError(const Error& error);
 };
 class Traits {
     char TraitState[0x70];
@@ -30877,7 +30877,7 @@ void DisplayObjectContainer::removeChild(Value& result, unsigned argc, const Val
 {
     if (argc < 1 || argv[0].IsNullOrUndefined() || !argv[0].IsObject()) {
         VM& vm = GetTraits().GetVM();
-        vm.ThrowUninitializedError(VM::Error(VM::eNullPointerError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eNullPointerError, vm));
         return;
     }
     Object* object = argv[0].GetObject();
@@ -30992,7 +30992,7 @@ public:
         Error(ErrorID id, VM& vm);
     };
 
-    void ThrowSecurityError(const Error& error);
+    void ThrowRangeError(const Error& error);
 };
 
 class Traits {
@@ -31085,7 +31085,7 @@ void DisplayObjectContainer::removeChildAt(SPtr<DisplayObject>& result, long ind
         avatar->RemoveChildAt(index);
     } else {
         VM& vm = GetVM();
-        vm.ThrowSecurityError(VM::Error(VM::eIndexOutOfRangeError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eIndexOutOfRangeError, vm));
     }
 }
 }

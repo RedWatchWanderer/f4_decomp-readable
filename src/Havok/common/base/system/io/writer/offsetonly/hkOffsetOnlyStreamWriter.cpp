@@ -74,18 +74,18 @@ struct Gauge
     int32_t m_eofOffset;
 };
 
-int32_t* hkOffsetOnlyStreamWriter_seek(Gauge* gauge, int32_t* out, int32_t value, uint32_t mode)
+int32_t* hkOffsetOnlyStreamWriter_seek(Gauge* gauge, int32_t* out, int32_t offset, uint32_t whence)
 {
-    switch (mode)
+    switch (whence)
     {
     case 0:
-        gauge->m_offset = value;
+        gauge->m_offset = offset;
         break;
     case 1:
-        gauge->m_offset += value;
+        gauge->m_offset += offset;
         break;
     case 2:
-        gauge->m_offset = gauge->m_eofOffset - value;
+        gauge->m_offset = gauge->m_eofOffset - offset;
         break;
     }
     int32_t max = gauge->m_eofOffset;
@@ -115,14 +115,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkOffsetOnlyStreamWriter_operator_delete(GameObject* object, uint64_t index)
+void hkOffsetOnlyStreamWriter_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1419348f0

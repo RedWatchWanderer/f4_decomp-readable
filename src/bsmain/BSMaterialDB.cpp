@@ -809,9 +809,9 @@ void BSMaterialDB_NameContext_dtor()
 
 // @f4 0x141c9d850  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* BSMaterialDB_lambda_f80d9ef2_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSMaterialDB_lambda_f80d9ef2_ctor(unsigned int* self, const unsigned int* _AeNewPriority)
 {
-    *self = *source;
+    *self = *_AeNewPriority;
     return self;
 }
 
@@ -819,10 +819,10 @@ unsigned int* BSMaterialDB_lambda_f80d9ef2_ctor(unsigned int* self, const unsign
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool BSMaterialDB_lambda_f80d9ef2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* appObject)
+bool BSMaterialDB_lambda_f80d9ef2_operator_call(unsigned int* apValue, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-	if (appObject->pEntry)
-		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, appObject->pEntry, *apValue);
+	if (aHandle->pEntry)
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, aHandle->pEntry, *apValue);
 	return false;
 }
 
@@ -846,9 +846,9 @@ bool BSMaterialDB_lambda_25672203_operator_call(lambda_25672203* apValue, layout
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool BSMaterialDB_lambda_d3b361bb_operator_call(void*, void** handle)
+bool BSMaterialDB_lambda_d3b361bb_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, aHandle);
     return true;
 }
 
@@ -872,9 +872,9 @@ bool BSMaterialDB_lambda_d3b361bb_helper_func_cdecl(void* aHandle)
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool BSMaterialDB_lambda_a4564b34_operator_call(void*, void** handle)
+bool BSMaterialDB_lambda_a4564b34_operator_call(void*, void** aHandle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, aHandle);
     return true;
 }
 
@@ -4014,7 +4014,7 @@ extern void* BSResource_REntryCache_Acquire_lambda_c4e56dbc(char* table, void* k
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 
 // Finds or creates an entry and stores it through the output pointer.
-bool BSResource_EntryDBBase_GetEntry_BSMaterialDB(Owner* owner, void* arNameID, void** output, bool abCreateIfNotExist)
+bool BSResource_EntryDBBase_GetEntry_BSMaterialDB(Owner* owner, void* arNameID, void** arpEntry, bool abCreateIfNotExist)
 {
     void* pentry;
     if (abCreateIfNotExist) {
@@ -4031,7 +4031,7 @@ bool BSResource_EntryDBBase_GetEntry_BSMaterialDB(Owner* owner, void* arNameID, 
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.value);
         }
     }
-    *output = pentry;
+    *arpEntry = pentry;
     return pentry != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BSMaterialDB
@@ -4293,9 +4293,9 @@ uint32_t EntryDBBase::QueueToStreamer(const char* apNameText, Entry* apEntry, ui
 
 // @f4 0x141ca11e0  bsresource/bsresourceentrycache.h:725
 namespace ns_BSResource_REntryCache_Remove_BSShaderData {
-// addr: 0x14036ea70
-// src: PC_PDB_2019 0x14036ea70
-// src: public symbol name, PC_PDB_2019 0x14036ea70
+// addr: 0x141ca11e0
+// src: PC_PDB_2019 0x141ca11e0
+// src: public symbol name, PC_PDB_2019 0x141ca11e0
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 

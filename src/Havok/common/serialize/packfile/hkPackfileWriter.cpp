@@ -309,17 +309,17 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*
 void hkPackfileWriter_setSectionForClass(hkPackfileWriter* apArg1, void* k, void* sectionTag)
 {
     int result = hkPackfileWriter_sectionTagToIndex(apArg1, sectionTag, sectionTag);
-    void* result2 = hkClass_getName(k);
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(apArg1->m_sectionOverrideByType, result2, result);
+    void* name = hkClass_getName(k);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(apArg1->m_sectionOverrideByType, name, result);
 }
 }   // namespace ns_hkPackfileWriter_setSectionForClass
 
 // @f4 0x1417c6aa0  Havok/common/serialize/packfile/hkPackfileWriter.cpp:300
 void hkString_snprintf(void*, void*, const char*, const char*);
 
-void hkPackfileWriter_getCurrentVersion(void* apArg1, void* apArg2)
+void hkPackfileWriter_getCurrentVersion(void* buf, void* bufLen)
 {
-    hkString_snprintf(apArg1, apArg2, "%s", "hk_2014.1.0-r1");
+    hkString_snprintf(buf, bufLen, "%s", "hk_2014.1.0-r1");
 }
 
 // @f4 0x1417c6ac0  Havok/common/serialize/packfile/hkPackfileWriter.cpp:104
@@ -524,7 +524,7 @@ extern void* hkOstream_operator_shl_char_2(void* string, const char* text);
 extern int hkError_messageError(uint32_t code, void* buffer, const char* file, uint32_t line);
 extern void hkErrStream_dtor(void* string);
 extern int hkMapBase_getWithDefault_uint64(void* list, void* object, int64_t index);
-extern void hkMapBase_insert_uint64(void* list, void* key, void* value, int64_t param);
+extern void hkMapBase_insert_uint64(void* list, void* alloc, void* key, int64_t val);
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void* table, const char* name, void* object);
 
 extern const char hkContainerHeapAllocator_s_alloc;
@@ -1111,14 +1111,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkPackfileWriter_operator_delete(GameObject* object, uint64_t index)
+void hkPackfileWriter_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1417c7d70
@@ -1222,7 +1222,7 @@ template void hkArrayBase<ns_hkArrayBase_hkRelocationInfo_Import_clearAndDealloc
 
 // @f4 0x1417c7f60  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRelocationInfo_Local_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1417c7f60
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -1258,7 +1258,7 @@ template void hkArrayBase<ns_hkArrayBase_hkPackfileWriter_PendingWrite_clearAndD
 
 // @f4 0x1417c8010  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkPackfileWriter {
-// addr: 0x141505ed0
+// addr: 0x1417c8010
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -1594,12 +1594,12 @@ public:
 
     // Adds v to the front of the chain of k.
     // src: PC_PDB_2019 0x1417c8710
-    hkBool32 insert(K k, const V& v)
+    hkBool32 insert(K k, const V& value)
     {
         int next = m_indexMap.getWithDefault(k, -1);
         int i = getFreeIndex();
         Value& slot = m_valueChain[i];
-        slot.value = v;
+        slot.value = value;
         slot.next = next;
         return m_indexMap.insert(k, i);
     }

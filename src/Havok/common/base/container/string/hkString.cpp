@@ -70,11 +70,11 @@ int hkString_vsnprintf(char* buf, int len, const char* fmt, void* hkargs)
 // @f4 0x141654810  Havok/common/base/container/string/hkString.cpp:100
 extern _locale_t cLocale;
 
-int hkString_sprintf(char* buffer, const char* format, ...)
+int hkString_sprintf(char* buf, const char* fmt, ...)
 {
     va_list args;
-    va_start(args, format);
-    int result = _vsprintf_l(buffer, format, cLocale, args);
+    va_start(args, fmt);
+    int result = _vsprintf_l(buf, fmt, cLocale, args);
     va_end(args);
     return result;
 }
@@ -700,16 +700,16 @@ void hkString_memSet(void* dst, void* c, uint32_t n)
 // @f4 0x1416550d0  Havok/common/base/container/string/hkString.cpp:463
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 
-void hkString_memClear128(uint8_t* dest, int byteCount)
+void hkString_memClear128(uint8_t* dst, int numBytes)
 {
     __m128 value = g_vectorfConstants_2_m128_f32_0;
-    int count = (byteCount >> 4) - 1;
+    int count = (numBytes >> 4) - 1;
     if (count >= 0)
     {
         do
         {
-            uint8_t* p = dest;
-            dest += 16;
+            uint8_t* p = dst;
+            dst += 16;
             --count;
             _mm_store_ps((float*)p, value);
         } while (count >= 0);

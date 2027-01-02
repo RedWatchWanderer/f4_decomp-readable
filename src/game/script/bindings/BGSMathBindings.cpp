@@ -552,13 +552,13 @@ typedef int (*StubProc)(void* vm, uint32_t stackId, void* unused, float arg);
 // src: PC_PDB_2019 0x1413d6140
 bool BSScript_NativeFunction1_StubHandler_CallStub_int_float(
     void* formal,
-    StubProc stub,
+    StubProc apStub,
     float p1,
     void* apVM,
     uint32_t auiStackID,
     Variable* arRetValue)
 {
-    int result = stub(apVM, auiStackID, 0, p1);
+    int result = apStub(apVM, auiStackID, 0, p1);
 
     TypeInfo info = {};
     info.fields.rawType = 3;

@@ -8109,14 +8109,14 @@ struct EventBinding
 
 void BSFixedString_ctor_2(FixedString* destination, const FixedString& source);
 
-void BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_256(EventBinding* binding, EventContext* context, const FixedString& name,
-    EventSource* const& source)
+void BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_256(EventBinding* apEntry, EventContext* apNext, const FixedString& aKey,
+    EventSource* const& aValue)
 {
-    if (binding)
+    if (apEntry)
     {
-        BSFixedString_ctor_2(&binding->name, name);
-        binding->Value = source;
-        binding->pNext = context;
+        BSFixedString_ctor_2(&apEntry->name, aKey);
+        apEntry->Value = aValue;
+        apEntry->pNext = apNext;
     }
 }
 

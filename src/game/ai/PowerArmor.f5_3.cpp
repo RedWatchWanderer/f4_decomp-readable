@@ -236,7 +236,7 @@ class BGSInventoryItem {
 class ActorValue {
   public:
     char pad[0x190];
-    ActorValueInfo *pBatteryInfo;
+    ActorValueInfo *pPOWER_ARMOR_BATTERY;
 };
 
 extern ActorValue &BSTSingletonImplicit_ActorValue_QInstance();
@@ -268,7 +268,7 @@ void BatteryModifiedCallback(Actor *apActor, const ActorValueInfo &, float afOri
                              const ActorValueInfo &) {
     if (!apActor)
         return;
-    const ActorValueInfo &battery = *BSTSingletonImplicit_ActorValue_QInstance().pBatteryInfo;
+    const ActorValueInfo &battery = *BSTSingletonImplicit_ActorValue_QInstance().pPOWER_ARMOR_BATTERY;
     float fbatteryBase = apActor->avOwner.GetBaseActorValue(battery);
     bool bUpdate = false;
     float fbatteryVal = afOriginalValue + afDelta;
@@ -285,13 +285,13 @@ void BatteryModifiedCallback(Actor *apActor, const ActorValueInfo &, float afOri
             if (pfirstBattery) {
                 const ExtraDataList *pfirstBatteryExtra = BGSInventoryItem_GetExtraDataAt(pfirstBattery, 0);
                 float fbatteryHealth = pfirstBatteryExtra ? ExtraDataList_GetHealthPerc(pfirstBatteryExtra) : -1.0f;
-                Actor_DeleteModifiers(apActor, *BSTSingletonImplicit_ActorValue_QInstance().pBatteryInfo);
+                Actor_DeleteModifiers(apActor, *BSTSingletonImplicit_ActorValue_QInstance().pPOWER_ARMOR_BATTERY);
                 float base = PowerArmor_fNewBatteryCapacity_uValue_str;
-                const ActorValueInfo &setInfo = *BSTSingletonImplicit_ActorValue_QInstance().pBatteryInfo;
+                const ActorValueInfo &setInfo = *BSTSingletonImplicit_ActorValue_QInstance().pPOWER_ARMOR_BATTERY;
                 apActor->avOwner.SetActorValue(setInfo, base);
                 if (fbatteryHealth >= 0.0f) {
                     float full = PowerArmor_fNewBatteryCapacity_uValue_str;
-                    const ActorValueInfo &modInfo = *BSTSingletonImplicit_ActorValue_QInstance().pBatteryInfo;
+                    const ActorValueInfo &modInfo = *BSTSingletonImplicit_ActorValue_QInstance().pPOWER_ARMOR_BATTERY;
                     apActor->avOwner.ModActorValue(2, modInfo, full * fbatteryHealth - full);
                 }
                 if (apActor == TESObjectREFR_pPlayerRefr) {
@@ -317,7 +317,7 @@ void BatteryModifiedCallback(Actor *apActor, const ActorValueInfo &, float afOri
     if (bUpdate || (!(afOriginalValue > -1.0f) && fbatteryVal != -1.0f))
         Actor_ForceUpdateCachedMovementType(apActor);
     if (fbatteryVal < -1.0f)
-        Actor_DeleteModifiers(apActor, *BSTSingletonImplicit_ActorValue_QInstance().pBatteryInfo);
+        Actor_DeleteModifiers(apActor, *BSTSingletonImplicit_ActorValue_QInstance().pPOWER_ARMOR_BATTERY);
 }
 } // namespace PowerArmor
 }   // namespace ns_PowerArmor_BatteryModifiedCallback

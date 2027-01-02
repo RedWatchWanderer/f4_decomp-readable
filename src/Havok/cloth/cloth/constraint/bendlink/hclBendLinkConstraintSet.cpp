@@ -121,7 +121,7 @@ void solveBendLinkBatch(int32_t count, void* buffers, void* links, void* constra
 // src: Havok (hclBendLinkConstraintSet: the links at 0x20, their count at 0x28)
 struct hclBendLinkConstraintSet_apply_BendLinks
 {
-    void hclBendLinkConstraintSet_apply(hclBendLinkConstraintSet_apply_Input* input, void*, void*, float dt);
+    void hclBendLinkConstraintSet_apply(hclBendLinkConstraintSet_apply_Input* simClothInstance, void*, void*, float constraintStiffness);
 
     uint8_t unk00[0x20];
     void*   constraints; // 0x20
@@ -129,15 +129,15 @@ struct hclBendLinkConstraintSet_apply_BendLinks
 };
 
 // Solves the bend links for the time step, inside a "TtSolve Bend Links" timer.
-void hclBendLinkConstraintSet_apply_BendLinks::hclBendLinkConstraintSet_apply(hclBendLinkConstraintSet_apply_Input* input, void*, void*, float dt)
+void hclBendLinkConstraintSet_apply_BendLinks::hclBendLinkConstraintSet_apply(hclBendLinkConstraintSet_apply_Input* simClothInstance, void*, void*, float constraintStiffness)
 {
-    if (dt > 0.0f)
+    if (constraintStiffness > 0.0f)
     {
-        void* buffers = input->buffers;
-        void* links = input->setup->links;
+        void* buffers = simClothInstance->buffers;
+        void* links = simClothInstance->setup->links;
         LocalHkMonitorStream& stream = *static_cast<LocalHkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
         stream.Marker("TtSolve Bend Links");
-        __m128 step = _mm_set1_ps(dt);
+        __m128 step = _mm_set1_ps(constraintStiffness);
         solveBendLinkBatch(count, buffers, links, constraints, step);
         stream.Marker("Et");
     }

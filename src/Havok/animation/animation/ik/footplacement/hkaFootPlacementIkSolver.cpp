@@ -562,14 +562,14 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkaFootPlacementIkSolver_operator_delete(GameObject* object, uint64_t index)
+void hkaFootPlacementIkSolver_operator_delete(GameObject* object, uint64_t nbytes)
 {
     uint16_t stored = object->storedIndex;
     if (stored != 0xffff)
-        index = stored;
+        nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->blockFree(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1417202b0
@@ -631,12 +631,12 @@ struct Input
 };
 
 // Forwards the arguments to one of two interface methods.  src: reasoned name
-bool hkaFootPlacementIkSolver_castRay(const hkaFootPlacementIkSolver* context, Input* object, uint64_t fromWS, uint64_t toWS,
+bool hkaFootPlacementIkSolver_castRay(const hkaFootPlacementIkSolver* context, Input* input, uint64_t fromWS, uint64_t toWS,
                    uint64_t hitFractionOut, uint64_t normalWSOut)
 {
     Local local;
-    if (object->m_useCollisionFilterInfo)
-        return *object->m_raycastInterface->castRay(&local, fromWS, toWS, object->m_collisionFilterInfo, hitFractionOut, normalWSOut) != 0;
-    return *object->m_raycastInterface->plain(&local, fromWS, toWS, hitFractionOut, normalWSOut) != 0;
+    if (input->m_useCollisionFilterInfo)
+        return *input->m_raycastInterface->castRay(&local, fromWS, toWS, input->m_collisionFilterInfo, hitFractionOut, normalWSOut) != 0;
+    return *input->m_raycastInterface->plain(&local, fromWS, toWS, hitFractionOut, normalWSOut) != 0;
 }
 }   // namespace ns_hkaFootPlacementIkSolver_castRay

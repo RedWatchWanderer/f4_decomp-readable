@@ -84,7 +84,7 @@ extern "C" {
 void* BGSPrimitive_CreateBox(const NiPoint3& extents, const NiColorA& color);
 void* BGSPrimitive_CreateSphere(float radius, const NiColorA& color);
 void* BGSPrimitive_CreatePlane(const NiPoint2& extents, const NiColorA& color);
-void* BGSPrimitive_CreateLine(float radius, const NiColorA& color);
+void* BGSPrimitive_CreateLine(float fLength, const NiColorA& aColor);
 void* BGSPrimitive_CreateEllipsoid(const NiPoint3& extents, const NiColorA& color);
 }
 
@@ -386,9 +386,9 @@ BGSPrimitiveSphere* BGSPrimitiveSphere_ctor(BGSPrimitiveSphere* apThis)
 extern NiColorA BGSPrimitive_Color;
 
 
-void BGSPrimitiveSphere::SetColor(const NiColorA& color)
+void BGSPrimitiveSphere::SetColor(const NiColorA& aColor)
 {
-    BGSPrimitive_Color = color;
+    BGSPrimitive_Color = aColor;
 }
 
 // @f4 0x1401bcb90  shared/misc/BGSPrimitive.cpp:568

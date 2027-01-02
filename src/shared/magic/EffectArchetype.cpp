@@ -40,9 +40,9 @@ struct E {
 
 extern "C" E EffectArchetypes_Archetypes_0_pFixedActorValue[];
 
-void* EffectArchetypes_GetFixedActorValue(int idx)
+void* EffectArchetypes_GetFixedActorValue(int aeID)
 {
-    return EffectArchetypes_Archetypes_0_pFixedActorValue[idx].ptr;
+    return EffectArchetypes_Archetypes_0_pFixedActorValue[aeID].ptr;
 }
 
 // @f4 0x14006c3c0  shared/magic/EffectArchetype.cpp:185
@@ -55,9 +55,9 @@ struct TypeTableEntry {
 extern TypeTableEntry EffectArchetypes_Archetypes_0_iFlags[];
 
 // Tests whether any of the given flag bits are set for the entry at index.
-bool EffectArchetypes_IsFlagSet(uint32_t index, uint32_t mask)
+bool EffectArchetypes_IsFlagSet(uint32_t aeID, uint32_t aiFlag)
 {
-    return (EffectArchetypes_Archetypes_0_iFlags[index].flags & mask) != 0;
+    return (EffectArchetypes_Archetypes_0_iFlags[aeID].flags & aiFlag) != 0;
 }
 
 // @f4 0x14006c3e0  shared/magic/EffectArchetype.cpp:157

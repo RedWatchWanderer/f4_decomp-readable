@@ -632,7 +632,7 @@ public:
 
 class FindTriangleForLocationTraversableFilter : public FindTriangleForLocationFilter {
 public:
-    FindTriangleForLocationTraversableFilter(unsigned char aucTraversalFlags, float afMinZ, float afMaxZ);
+    FindTriangleForLocationTraversableFilter(unsigned char aucTraversalFlags, float afMaxDistAbove, float afMaxDistBelow);
     virtual bool IsValidTri(const NiPoint3& arLocation, const BSNavmesh& arNavmesh, unsigned short ausTriangle, const NiPoint3& arTriLocation);
 
     unsigned char ucTraversalFlags;
