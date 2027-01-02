@@ -89,14 +89,6 @@ namespace ns_BSNavmeshInfo_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);               // destructor
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator); // destructor
 
-// src: modding community (NiRefObject: reference count at 0x08)
-struct BSPathingCell
-{
-    virtual ~BSPathingCell(); // slot 0, deleting destructor
-
-    volatile long uiRefCount; // 0x08
-};
-
 struct BSCompressedNavmeshBounds
 {
     void BSCompressedNavmeshBounds_dtor(); // destructor
@@ -141,7 +133,7 @@ void BSNavmeshInfo::BSNavmeshInfo_dtor()
         MemoryManager::Instance().Deallocate(object, false);
     }
     BSPathingCell* reference = spCell;
-    if (reference && _InterlockedDecrement(&reference->uiRefCount) == 0)
+    if (reference && _InterlockedDecrement((long*)&reference->uiRefCount) == 0)
     {
         delete reference;
     }
@@ -349,12 +341,6 @@ void BSNavmeshInfo_PrintDebugText(FormEntry* form, char* out, uint32_t size) {
 
 // @f4 0x14250f0d0  bspathfinding/BSNavmeshInfo.cpp:314
 namespace ns_BSNavmeshArrayLock_ctor {
-class BSNavmesh
-{
-public:
-    virtual ~BSNavmesh();
-    volatile long uiRefCount;       // 0x08
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -367,14 +353,14 @@ public:
     {
         T* newPtr = rhs.ptr;
         if (newPtr)
-            _InterlockedIncrement(&newPtr->uiRefCount);
+            _InterlockedIncrement((long*)&newPtr->uiRefCount);
         T* oldPtr = ptr;
         if (oldPtr != newPtr)
         {
             ptr = newPtr;
             newPtr = oldPtr;
         }
-        if (newPtr && _InterlockedDecrement(&newPtr->uiRefCount) == 0)
+        if (newPtr && _InterlockedDecrement((long*)&newPtr->uiRefCount) == 0)
             delete newPtr;
         return *this;
     }

@@ -150887,7 +150887,7 @@
 "?MemoryManager_Instance_uiinitFence@ns_BSNavmeshInfo_RemoveAdjacentMeshByIndex@@3IA":"0x1438cce00",
 "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z":"0x141b10d10",
 "?NiPoint3_ZERO@ns_BSNavmeshInfo_ctor@@3VNiPoint3@@B":"0x145c08da0",
-"?SetSize@?$BSTArray@V?$BSTSmartPointer@VBSNavmesh@ns_BSNavmeshArrayLock_ctor@@UBSTSmartPointerIntrusiveRefCount@2@@ns_BSNavmeshArrayLock_ctor@@V?$BSTSmallArrayHeapAllocator@$0BAA@@2@@ns_BSNavmeshArrayLock_ctor@@QEAA_NI@Z":"0x14250f990",
+"?SetSize@?$BSTArray@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@ns_BSNavmeshArrayLock_ctor@@@ns_BSNavmeshArrayLock_ctor@@V?$BSTSmallArrayHeapAllocator@$0BAA@@2@@ns_BSNavmeshArrayLock_ctor@@QEAA_NI@Z":"0x14250f990",
 "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
 "?UpdateInitState@MemoryManager@ns_BSNavmeshInfo_RemoveAdjacentMeshByIndex@@KAXPEADPEAI@Z":"0x141b0f450",
 "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA":"0x1438cc980",

@@ -11,21 +11,26 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "NiPointer.h"
 #include "BSTObjectArena.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "shared/BSPrecisionTimer.h"
+#include "shared/CombatPathingGoalPolicy.h"
+#include "shared/FindTriangleForLocationFilter.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingRestrictions.h"
+#include "types/BSPathingSearchAreaRestrictions.h"
+#include "types/BSPathingStart.h"
+#include "types/MeanderSettingsData.h"
+#include "types/MovementActorAvoidanceParameters.h"
 
 // @f4 0x1411ee870  game/ai/combat/CombatPathingRequest.cpp:507
 namespace ns_CombatPathingRequestMultiGoal_StartSearch {
 // src: PC_PDB_2019 0x1411ee870
 
-class BSNavmesh;
-class BSNavmeshInfo;
-class BSPathingAvoidNodeArray;
-class BSPathingCell;
 class BSPathingLockData;
 class BSPathingSolution;
 class CombatNavmeshSearch;
 class CombatPathBuilder;
 class CombatPathingSearchArea;
-class IMovementParameters;
 
 template <unsigned int UI_INDEX_BITS, unsigned int UI_GEN_BITS>
 class BSUntypedPointerHandle {
@@ -75,17 +80,6 @@ struct CombatFlagsT {
     T Flags;
 };
 
-struct BSFastNavmeshTriHandle {
-    BSFastNavmeshTriHandle& operator=(const BSFastNavmeshTriHandle& arOther) {
-        pNavMesh = arOther.pNavMesh;
-        usTriangle = arOther.usTriangle;
-        return *this;
-    }
-
-    BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-};
-
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
     static inline void CopyPoint(NiPoint3& arDst, const NiPoint3& arSrc) {
         arDst.x = arSrc.x;
@@ -102,10 +96,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
     NiPoint3 Location;
 };
 
-
-struct FindTriangleForLocationFilter {
-    virtual bool CheckTriangle() const;
-};
 
 struct FindTriangleForLocationFilterCheckDeltaZ : public FindTriangleForLocationFilter {
     float fMaxDistAbove;
@@ -132,54 +122,6 @@ public:
     unsigned short usTriangle;
     unsigned char uiFlags;
     unsigned char uiClientData;
-};
-
-class BSPathingStart {
-public:
-    BSPathingLocation Location;
-    float Tangent;
-};
-
-class BSPathingGoal {
-public:
-    NiPoint3 TargetPoint;
-    float fTargetAngleTolerance;
-    BSPathingLocation Location;
-    float fZDelta;
-    float fGoalRadius;
-    float fNormalizedSpeedAtGoal;
-};
-
-struct BSPathingSearchAreaRestrictions {
-    void* pArea1;
-    void* pArea2;
-};
-
-class BSPathingRestrictions {
-public:
-    NiPointer<BSPathingAvoidNodeArray> spAvoidNodeArray;
-    BSPathingSearchAreaRestrictions AreaRestrictions;
-};
-
-class BSPathingSearchParameters {
-public:
-    float fPreferredCostFactor;
-    float fTangentSmoothingFactor;
-    unsigned short uiRetryCount;
-    unsigned short uiFlags;
-};
-
-
-class MovementActorAvoidanceParameters {
-public:
-    BSTSmallArray<unsigned int, 1> Actors;
-    unsigned int uiFlags;
-};
-
-struct MeanderSettingsData {
-    int eType;
-    NiPoint2 AmplitudeRange;
-    NiPoint2 WavelengthRange;
 };
 
 class BSPathingRequest : public BSIntrusiveRefCounted {
@@ -231,11 +173,6 @@ public:
     float fCost;
 };
 
-class CombatPathingGoalPolicy {
-public:
-    virtual ~CombatPathingGoalPolicy();
-};
-
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {
 public:
     BSFastNavmeshTriLocation Goal;
@@ -284,12 +221,6 @@ class AStarQueue {
 public:
     float fMaxFitness;
     AStarNode<TNode, TLink>* Buckets[20];
-};
-
-class BSPrecisionTimer {
-public:
-    __int64 iStartTime;
-    __int64 iTargetTime;
 };
 
 template <class TNode, class TLink, unsigned int UI_MAX_LINKS>

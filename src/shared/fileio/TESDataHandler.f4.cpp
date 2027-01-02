@@ -70,6 +70,12 @@
 #include "types/BGSKeyword.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/NiFile.h"
+#include "AIProcess.h"
+#include "types/BGSListForm.h"
+#include "types/FORM.h"
+#include "types/NiPath.h"
+#include "types/TES.h"
+#include "types/TESWorldSpace.h"
 
 // @f4 0x14010e140  shared/fileio/TESDataHandler.cpp:713
 namespace ns_TESDataHandler_ctor {
@@ -623,107 +629,6 @@ struct WaterUpdateSet
     uint64_t unk28;
 };
 
-class TESObjectCELL
-{
-public:
-    virtual void v00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void v05();
-    virtual void v06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered(bool abAltered);          // +0x148
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void v50();
-    virtual void v51();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual void GetFormEditorID();
-    virtual void SetEditorID(const char* apName);     // +0x1D8
-
-    TESObjectCELL();
-
-    void SetInterior(bool abInterior);
-    void CreateCellData();
-
-    uint64_t SourceFiles_pArray;                    // +0x08
-    uint64_t unk10;                    // +0x10
-    uint64_t unk18;                    // +0x18
-    uint64_t unk20;                    // +0x20
-    uint64_t strFullName_StringData_pData;                    // +0x28
-    BSSpinLock GrassCreateLock;        // +0x30
-    BSSpinLock GrassTaskLock;          // +0x38
-    unsigned short sCellFlags;         // +0x40
-    unsigned short sCellGameFlags;     // +0x42
-    unsigned char cCellState;          // +0x44
-    bool bAutoWaterLoaded;             // +0x45
-    bool bCellDetached;                // +0x46
-    unsigned char unk47;               // +0x47
-    uint64_t spExtraList_pPtr;                    // +0x48
-    uint64_t pCellDataInterior;                    // +0x50
-    uint64_t pCellLand;                    // +0x58
-    float fWaterHeight;                // +0x60
-    unsigned int unk64;                // +0x64
-    uint64_t pNavMeshes;                    // +0x68
-    CellReferenceArray ReferencesA;    // +0x70
-    uint64_t spAutoWater_pPtr;                    // +0x88
-    WaterUpdateSet WaterSet;           // +0x90
-    BSSpinLock kSpinLock;              // +0xC0
-    uint64_t unkC8;                    // +0xC8
-    uint64_t pLoadedData;                    // +0xD0
-    uint64_t pLightingTemplate;                    // +0xD8
-    uint64_t hVisibilityData_pEntry;                    // +0xE0
-    unsigned int RootVisibilityCellID; // +0xE8
-    unsigned short usVisCalcDate;      // +0xEC
-    unsigned short usPreCombineDate;   // +0xEE
-};
-
 class TESDataHandler
 {
 public:
@@ -754,7 +659,7 @@ TESObjectCELL* TESDataHandler::NewCell(const char* apName)
     void* pMemory = MemoryManager::Instance().Allocate(sizeof(TESObjectCELL), 0, false);
     TESObjectCELL* pCell = pMemory ? new (pMemory) TESObjectCELL() : 0;
 
-    pCell->SetEditorID(apName);
+    pCell->SetFormEditorID(apName);
     pCell->SetInterior(true);
     pCell->sCellFlags &= kCellFlagsMask;
     pCell->CreateCellData();
@@ -772,7 +677,6 @@ namespace ns_TESDataHandler_GetExtCellDataFromFileByEditorID {
 // src: PC_PDB_2019 0x140112fb0 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, member and method names, layouts)
 
-class TESWorldSpace;
 
 extern uint32_t formEnumString_2_iFormString; // GRUP
 extern uint32_t formEnumString_74_iFormString; // WRLD
@@ -792,17 +696,6 @@ struct AutoMemContext
         etMemContextS = uiPreviousContext;
     }
     uint32_t uiPreviousContext;
-};
-
-struct FORM
-{
-    uint32_t form;
-    uint32_t length;
-    uint32_t flags;
-    uint32_t iFormID;
-    uint32_t iVersionControl;
-    uint16_t sFormVersion;
-    uint16_t sVCVersion;
 };
 
 struct FORM_GROUP
@@ -882,14 +775,6 @@ struct TESFileCollection
             pFile = FileA[auiIndex];
         return pFile;
     }
-};
-
-class TESWorldSpace : public TESForm
-{
-public:
-    bool GetExtCellDataFromFileByEditorID(const char* apCellID, int& aiOutX, int& aiOutY);
-
-    uint8_t unknown020[0x2d0 - sizeof(TESForm)];
 };
 
 bool GetExecutableDirectory(char* apPath, unsigned __int64 auiSize);
@@ -1581,7 +1466,6 @@ void TES::LoadCell(TESObjectCELL* cell)
 #pragma push_macro("SLOTS8")
 namespace ns_TESDataHandler_CreateReferenceAtLocation {
 class Actor;
-class AIProcess;
 class BGSPrimitive;
 class BSExtraData;
 class NiAVObject;
@@ -1590,8 +1474,6 @@ class TESBoundObject;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
-class TBO_InstanceData;
-class TESContainer;
 
 
 class __declspec(align(16)) NiMatrix3 {
@@ -1779,7 +1661,6 @@ enum ENUM_FORM_ID : uint8_t {
 #define SLOTS32(p) SLOTS16(p##a) SLOTS16(p##b)
 #define SLOTS64(p) SLOTS32(p##a) SLOTS32(p##b)
 
-class TESFileArray;
 class TESForm {
 public:
     SLOTS8(A) SLOTS4(B) SLOT(C)
@@ -2015,11 +1896,6 @@ public:
 };
 
 enum RESET_3D_FLAGS { kUpdatePlacement3D = 0x41 };
-
-class AIProcess {
-public:
-    void Set3DUpdateFlag(RESET_3D_FLAGS flags);
-};
 
 class bhkNPCollisionObject {
 public:
@@ -2775,7 +2651,6 @@ namespace ns_TESDataHandler_CompileFiles {
 enum TES_RETURN_CODE : int;
 enum MEM_CONTEXT : int { MC_GAME_MASTERFILE = 0x61 };
 
-class TESWorldSpace;
 class TESFile;
 class NiFile
 {
@@ -2852,18 +2727,6 @@ public:
 
     TESFileArray FileA;
     TESFileArray SmallFileA;
-};
-
-class TES
-{
-public:
-    void ClearAllCells(bool bClearInterior, bool bClearExterior);
-    void InitVars();
-
-    uint8_t unknown000[0x58];
-    TESObjectCELL* pInteriorCell;
-    uint8_t unknown060[0xD8 - 0x60];
-    TESWorldSpace* pWorldSpace;
 };
 
 extern TES* tes;
@@ -3956,7 +3819,6 @@ public:
 };
 
 class TESForm;
-class TESBoundObject;
 
 class TESForm
 {
@@ -4162,13 +4024,6 @@ public:
     uint8_t unkc0[0x10];
     NiPoint3 kLocation;
     uint8_t unkdc[0x34];
-};
-
-class BGSListForm
-{
-public:
-    uint32_t QSizeOfArray() const;
-    TESForm* GetItemAtFormListIndex(uint32_t auiIndex);
 };
 
 class PackageLocation
@@ -5920,14 +5775,6 @@ public:
 };
 
 class TESWorldSpace : public TESForm {};
-
-class NiPath
-{
-public:
-    static bool GetExecutableDirectory(char* apOut, size_t auiSize);
-    static void RemoveDotDots(char* apPath);
-};
-
 
 class FixedLengthMemoryManagementPol
 {

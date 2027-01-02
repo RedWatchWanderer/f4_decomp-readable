@@ -67,6 +67,10 @@
 #include "layout/NiPointer_CombatCoverSearch.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "types/BSNavmeshCoverEdge.h"
+#include "types/BSPathingStreamWrite.h"
+#include "types/CombatNavmeshSearchNode.h"
+#include "types/MovementActorAvoidanceParameters.h"
 
 // @f4 0x14101f4e0  game/ai/combat/CombatPath.h:259
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
@@ -752,7 +756,6 @@ public:
 };
 
 
-class BSPathingAvoidNodeArray;
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 BSTArray layout
 template <class T>
@@ -771,13 +774,6 @@ struct Unknown_SmallArray {
     };
     BSTArrayBase base;
 };
-
-// The actors a path avoids.  src: PC_PDB_2019 MovementActorAvoidanceParameters
-struct MovementActorAvoidanceParameters {
-    Unknown_SmallArray Actors;
-    uint32_t uiFlags;
-};
-
 
 // A request for a path.  src: PC_PDB_2019 BSPathingRequest, f4decomp_symbols.json (CopyTo)
 class BSPathingRequest : public BSIntrusiveRefCounted {
@@ -857,19 +853,6 @@ public:
     }
 
     NiPointer<CombatCoverSearch> spCoverSearch;
-};
-
-// Search policy: the standard search.  src: PC_PDB_2019 CombatPathingSearchPolicyStandard
-class CombatPathingSearchPolicyStandard : public CombatPathingSearchPolicy {
-public:
-    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    CombatPathingRequest* pRequest;
-    bool bBackwardSearch;
-    bool bLargeActor;
-    bool bCanWalk;
-    bool bCanSwim;
-    bool bCanFloat;
 };
 
 // A combat pathing request with a goal policy and a search policy.  src: PC_PDB_2019 CombatPathingRequestGeneric
@@ -1141,17 +1124,14 @@ namespace ns_BSNavmeshCoverEdge_QContinuous_CombatCoverUtilities {
 extern uint32_t BSNavmeshCoverEdgeBase_CONTINUOUS_MASK;
 extern uint32_t BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask;
 
-struct BSNavmeshCoverEdge {
-    int usVertexArray;
-    uint32_t uiData;
-    uint32_t QContinuous() const;
-};
+}   // namespace ns_BSNavmeshCoverEdge_QContinuous_CombatCoverUtilities
 
-uint32_t BSNavmeshCoverEdge::QContinuous() const
+unsigned int BSNavmeshCoverEdge::QContinuous() const
 {
+    using namespace ns_BSNavmeshCoverEdge_QContinuous_CombatCoverUtilities;
     return (BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask | BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) & uiData;
 }
-}   // namespace ns_BSNavmeshCoverEdge_QContinuous_CombatCoverUtilities
+
 
 // @f4 0x1410206c0  game/ai/combat/CombatCoverUtilities.h:386
 // An 88-byte record held in an array by the owner below.
@@ -1321,17 +1301,12 @@ const uint64_t* GetQwordArrayEntryAtA0Stride18(const uint64_t* const* fields, ui
 }   // namespace ns_CombatCoverSearch_QCoverEdgeSegment
 
 // @f4 0x141020740  game/ai/combat/CombatCoverUtilities.h:232
-namespace ns_CombatCoverEdgeLocation_QCoverEdgeSegmentIndex {
-struct CombatCoverEdgeLocation {
-    uint16_t usCoverEdgeIndex;
-    uint16_t usCoverEdgeSegmentIndex;
-    unsigned int QCoverEdgeSegmentIndex();
-};
 
-unsigned int CombatCoverEdgeLocation::QCoverEdgeSegmentIndex() {
+unsigned short CombatCoverEdgeLocation::QCoverEdgeSegmentIndex() const
+{
     return usCoverEdgeSegmentIndex;
 }
-}   // namespace ns_CombatCoverEdgeLocation_QCoverEdgeSegmentIndex
+
 
 // @f4 0x141020750  game/ai/combat/CombatCoverUtilities.h:147
 namespace ns_CombatNavmeshCoverEdge_QCoverKey {
@@ -1749,37 +1724,28 @@ struct BSNavmeshCoverEdge_QHasLOS_uint_Info
 
 extern const BSNavmeshCoverEdge_QHasLOS_uint_Info BSNavmeshCoverEdgeBase_LOS_MASK[]; // 16-byte entries
 
-// Reasoned: this object's flags (0x04) under the mask for entry i.
-struct BSNavmeshCoverEdge
-{
-    uint32_t BSNavmeshCoverEdge_QHasLOS_uint(uint32_t index) const;
+}   // namespace ns_BSNavmeshCoverEdge_QHasLOS_uint
 
-    uint32_t usVertexArray;
-    uint32_t uiData; // 0x04
-};
-
-uint32_t BSNavmeshCoverEdge::BSNavmeshCoverEdge_QHasLOS_uint(uint32_t auiDirection) const
+unsigned int BSNavmeshCoverEdge::QHasLOS(unsigned int auiDirection) const
 {
+    using namespace ns_BSNavmeshCoverEdge_QHasLOS_uint;
     return BSNavmeshCoverEdgeBase_LOS_MASK[auiDirection].mask & uiData;
 }
-}   // namespace ns_BSNavmeshCoverEdge_QHasLOS_uint
+
 
 // @f4 0x141020990  bspathfinding/BSNavmeshCoverEdge.h:83
 namespace ns_BSNavmeshCoverEdge_QHasLOS_CombatCoverUtilities {
 extern uint32_t BSNavmeshCoverEdgeBase_LOS_MASK;
 extern uint32_t BSNavmeshCoverEdgeBase_LOS_MASK_1_uiMask;
 
-struct BSNavmeshCoverEdge {
-    int usVertexArray;
-    uint32_t uiData;
-    uint32_t QHasLOS() const;
-};
+}   // namespace ns_BSNavmeshCoverEdge_QHasLOS_CombatCoverUtilities
 
-uint32_t BSNavmeshCoverEdge::QHasLOS() const
+unsigned int BSNavmeshCoverEdge::QHasLOS() const
 {
+    using namespace ns_BSNavmeshCoverEdge_QHasLOS_CombatCoverUtilities;
     return (BSNavmeshCoverEdgeBase_LOS_MASK_1_uiMask | BSNavmeshCoverEdgeBase_LOS_MASK) & uiData;
 }
-}   // namespace ns_BSNavmeshCoverEdge_QHasLOS_CombatCoverUtilities
+
 
 // @f4 0x1410209a0  game/ai/combat/CombatCoverUtilities.h:281
 namespace ns_CombatCoverSearchData_QHighCoverHeight {
@@ -1902,18 +1868,12 @@ const void* BGSProcedureRangeExecState::FixedStrings_QMantleHeight() const
 }   // namespace ns_FixedStrings_QMantleHeight
 
 // @f4 0x141020a30  game/ai/combat/CombatCoverUtilities.h:112
-namespace ns_CombatCoverData_QMaxCoverHeight {
-struct CombatCoverData {
-    uint32_t eCoverType;
-    uint8_t ucMinCoverHeight;
-    uint8_t ucMaxCoverHeight;
-    unsigned int QMaxCoverHeight();
-};
 
-unsigned int CombatCoverData::QMaxCoverHeight() {
+unsigned char CombatCoverData::QMaxCoverHeight() const
+{
     return ucMaxCoverHeight;
 }
-}   // namespace ns_CombatCoverData_QMaxCoverHeight
+
 
 // @f4 0x141020a40  game/ai/combat/CombatCoverUtilities.cpp:1617
 namespace ns_CoverHeightArray_QMaxHeight {
@@ -1943,17 +1903,12 @@ unsigned int CombatCoverSearchData::QMidCoverHeight() {
 }   // namespace ns_CombatCoverSearchData_QMidCoverHeight
 
 // @f4 0x141020a60  game/ai/combat/CombatCoverUtilities.h:111
-namespace ns_CombatCoverData_QMinCoverHeight {
-struct CombatCoverData {
-    uint32_t eCoverType;
-    uint8_t ucMinCoverHeight;
-    unsigned int QMinCoverHeight();
-};
 
-unsigned int CombatCoverData::QMinCoverHeight() {
+unsigned char CombatCoverData::QMinCoverHeight() const
+{
     return ucMinCoverHeight;
 }
-}   // namespace ns_CombatCoverData_QMinCoverHeight
+
 
 // @f4 0x141020a70  game/ai/combat/CombatCoverUtilities.h:276
 namespace ns_CombatCoverSearchData_QMinCoverHeight {
@@ -2030,22 +1985,12 @@ const BSNavmesh* CombatNavmeshCoverEdge::QNavmesh() {
 }
 
 // @f4 0x141020ac0  game/ai/combat/CombatCoverUtilities.h:171
-namespace ns_CombatCoverEdge_QNormal {
-struct CombatCoverEdge {
-    uint64_t hEdge_pNavMeshInfo;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    unsigned char Normal[0xc];
-    void* QNormal();
-};
 
-void* CombatCoverEdge::QNormal() {
+const NiPoint3& CombatCoverEdge::QNormal() const
+{
     return Normal;
 }
-}   // namespace ns_CombatCoverEdge_QNormal
+
 
 // @f4 0x141020ad0  game/ai/combat/CombatCoverUtilities.h:509
 namespace ns_CombatCoverLocation_QPartialCover {
@@ -2277,21 +2222,12 @@ extern "C" uint8_t CombatCoverSearch_QTraversalFlags(ContainerStruct* self)
 }
 
 // @f4 0x141020bd0  game/ai/combat/CombatPathBuilder.h:272
-namespace ns_CombatNavmeshSearchNode_QUserData {
-struct CombatNavmeshSearchNode {
-    uint64_t pNavMesh;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t fDistance;
-    uint16_t usUserData;
-    unsigned int QUserData();
-};
 
-unsigned int CombatNavmeshSearchNode::QUserData() {
+unsigned short CombatNavmeshSearchNode::QUserData() const
+{
     return usUserData;
 }
-}   // namespace ns_CombatNavmeshSearchNode_QUserData
+
 
 // @f4 0x141020be0  bspathfinding/BSNavmeshCoverEdge.h:72
 namespace ns_BSNavmeshCoverEdge_QVertex {
@@ -3931,23 +3867,6 @@ void BSPathingStream_Trait_BSNavmeshInfo_Write_Object::BSPathingStream_Trait_BSN
 
 // @f4 0x1410222e0  bspathfinding/bspathingstreamhelper.h:161
 namespace ns_BSPathingStream_Trait_BSNavmeshEdgeHandle_Write {
-// Output stream interface: 32-bit writes at slot 5, 16-bit writes at slot 6, identifier writes at slot 11.
-class BSPathingStreamWrite
-{
-public:
-    virtual void Unk00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void WriteUInt32(uint32_t value);
-    virtual void WriteUInt16(uint16_t value);
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void DoWriteNumericID(uint32_t id);
-};
 
 
 // Writes the record: the object's identifier (zero when none), the kind, then the value.
@@ -3958,8 +3877,8 @@ bool BSPathingStream_Trait_BSNavmeshEdgeHandle_Write(BSPathingStreamWrite* arStr
     if (object)
         id = object->NavMeshID;
     arStream->DoWriteNumericID(id);
-    arStream->WriteUInt16(arVal->usTriangle);
-    arStream->WriteUInt32(arVal->iEdgeIndex);
+    arStream->DoWrite(arVal->usTriangle);
+    arStream->DoWrite(arVal->iEdgeIndex);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshEdgeHandle_Write

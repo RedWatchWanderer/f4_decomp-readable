@@ -62,6 +62,10 @@
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
 #include "BSTObjectArena.h"
+#include "types/BSPathingRequest.h"
+#include "types/CombatNavmeshSearchNode.h"
+#include "types/CombatPathingRequest.h"
+#include "types/MovementActorAvoidanceParameters.h"
 
 // @f4 0x1408ab830  game/ai/combat/CombatCoveredPath.cpp:654
 namespace ns_CombatCoveredPath_GetPathDistance {
@@ -533,7 +537,6 @@ public:
 
 
 
-class BSPathingAvoidNodeArray;
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 BSTArray layout
 template <class T>
@@ -557,35 +560,6 @@ struct Unknown_SmallArray {
     BSTArrayBase base;
 };
 
-// The actors a path avoids.  src: PC_PDB_2019 MovementActorAvoidanceParameters
-struct MovementActorAvoidanceParameters {
-    Unknown_SmallArray Actors;
-    uint32_t uiFlags;
-};
-
-
-// A request for a path.  src: PC_PDB_2019 BSPathingRequest, f4decomp_symbols.json (CopyTo)
-class BSPathingRequest : public BSIntrusiveRefCounted {
-public:
-    virtual ~BSPathingRequest();
-    virtual void CopyTo(BSPathingRequest* apOther) const;
-
-    BSPathingStart Start;
-    BSPathingGoal Goal;
-    BSPathingRestrictions Restrictions;
-    BSPathingSearchParameters SearchParameters;
-    BSPathingActorAttributes ActorAttributes;
-    MovementActorAvoidanceParameters ActorAvoidanceParameters;
-    BSTSmartPointer<IMovementParameters> spDefaultParameters;
-    MeanderSettingsData MeanderSettings;
-    Unknown_HeapArray<BSPathingStart> OptionalStartArray;
-    bool bShouldMotionCorrectStartIdle;
-    bool bRequiresPathStartIdle;
-    bool bDisablePathEndIdle;
-};
-
-class CombatPathingSearchArea;
-class CombatNavmeshSearch;
 
 // A handle to an actor.  src: PC_PDB_2019 BSPointerHandle
 template <class T>
@@ -618,20 +592,6 @@ public:
 
 // src: PC_PDB_2019 (CombatCoverSearch)
 class CombatCoverSearch : public CombatObject {
-};
-
-// A combat request for a path.  src: PC_PDB_2019 CombatPathingRequest
-class CombatPathingRequest : public BSPathingRequest {
-public:
-    virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-
-    BSPointerHandle<Actor> hActor;
-    CombatFlagsT<int> Flags;
-    float fTargetHeight;
-    float fSearchRadius;
-    float fSearchDistance;
-    NiPointer<CombatPathingSearchArea> spSearchArea;
-    BSTSmartPointer<BSPathingSolution> spUpdatingPath;
 };
 
 // A stream a pathing object is read from.  src: RTTI (BSPathingStreamRead), RTTI (vtable order)
@@ -995,17 +955,6 @@ struct __declspec(align(8)) NodeInfo {
     uint16_t usUserData;
     uint8_t ucGoalIndex;
     uint8_t Flags;
-};
-
-class CombatNavmeshSearchNode {
-public:
-    CombatNavmeshSearchNode(const CombatNavmeshSearchNode& arSource)
-        : pNavMesh(arSource.pNavMesh), usTriangle(arSource.usTriangle), Position(arSource.Position), Info(arSource.Info) {}
-
-    BSNavmesh* pNavMesh;
-    uint16_t usTriangle;
-    NiPoint3 Position;
-    NodeInfo Info;
 };
 
 template <class T, class Allocator>
@@ -2339,17 +2288,6 @@ public:
 };
 
 
-struct BSIntrusiveRefCounted
-{
-    long uiRefCount;
-};
-
-class BSPathingRequest : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSPathingRequest();
-};
-class CombatPathingRequest : public BSPathingRequest {};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -2360,7 +2298,7 @@ public:
     BSTSmartPointer(const BSTSmartPointer<U, Policy>& aOther) : pPtr(aOther.pPtr)
     {
         if (pPtr)
-            _InterlockedIncrement(&pPtr->uiRefCount);
+            _InterlockedIncrement((long*)&pPtr->uiRefCount);
     }
     ~BSTSmartPointer()
     {
@@ -2368,14 +2306,12 @@ public:
     }
     static void Release(T* apObject)
     {
-        if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
+        if (apObject && _InterlockedDecrement((long*)&apObject->uiRefCount) == 0)
             delete apObject;
     }
     T* pPtr;
 };
 
-class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 class TESForm
 {
 public:

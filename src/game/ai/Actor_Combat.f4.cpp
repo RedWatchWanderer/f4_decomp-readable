@@ -77,6 +77,10 @@
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "enums/PACK_INTERRUPT_OVERRIDES.h"
 #include "enums/PC_FACTION_FLAG.h"
+#include "Actor.h"
+#include "TESObjectREFR.h"
+#include "types/AMMO_DATA.h"
+#include "types/CombatUtilities.h"
 
 // @f4 0x140dfd310  game/ai/Actor_Combat.cpp:2598
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -349,8 +353,6 @@ bool Actor::ReloadWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSE
 
 // @f4 0x140dfdf90  game/ai/Actor_Combat.cpp:2852
 namespace ns_Actor_EquipAmmo {
-class TESBoundObject;
-class BGSProjectile;
 
 class TBO_InstanceData {
 public:
@@ -374,12 +376,6 @@ public:
   T *GetObject() const { return reinterpret_cast<T *>(pObject); }
 };
 
-struct AMMO_DATA {
-  BGSProjectile *pProjectile;
-  unsigned int uiHealth;
-  char cFlags;
-  float fDamage;
-};
 class TESAmmo {
 public:
   char pad000[0x160];
@@ -395,12 +391,6 @@ public:
   };
   char pad000[0x198];
   InstanceData weaponData;
-};
-
-class TESObjectREFR {
-public:
-  const BGSInventoryItem *GetInventoryItem(const TESBoundObject *apObject) const;
-  const BGSEquipSlot *GetEquipSlot(BGSEquipIndex aEquipIndex) const;
 };
 
 class Actor;
@@ -2061,11 +2051,6 @@ private:
     T* m_pObject;
 };
 
-struct BSIntrusiveRefCounted
-{
-    long uiRefCount;
-};
-
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
@@ -2074,19 +2059,12 @@ public:
     ~BSTSmartPointer()
     {
         T* pObject = pPtr;
-        if (pObject && _InterlockedDecrement(&pObject->uiRefCount) == 0)
+        if (pObject && _InterlockedDecrement((long*)&pObject->uiRefCount) == 0)
             delete pObject;
     }
     T* pPtr;
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
-
-class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
 class TESBoundObject : public TESForm {};
@@ -2144,32 +2122,8 @@ public:
     bool cNotifying;
 };
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
-
-
-
-class BSActiveGraphIfInactiveEvent;
-class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-class TESObjectCELL;
-class LOADED_REF_DATA;
-class BGSInventoryList;
-class ExtraDataList;
-
-struct OBJ_REFR
-{
-    uint64_t uiUnknown00;  // meaning unknown
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-    uint64_t uiUnknown18;  // meaning unknown
-    uint64_t uiUnknown20;  // meaning unknown
-    uint64_t uiUnknown28;  // meaning unknown
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -2194,26 +2148,7 @@ public:
 
 
 
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();
-};
-
-class BSMovementDataChangedEvent;
-class BSTransformDeltaEvent;
-class BSSubGraphActivationUpdate;
-class bhkCharacterMoveFinishEvent;
-class bhkNonSupportContactEvent;
-class bhkCharacterStateChangeEvent;
-class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
-class ActorCPMEvent;
-class MovementControllerNPC;
-class TESPackage;
-class CombatController;
-class TESFaction;
-class SpellItem;
 
 class Actor : public TESObjectREFR,
               public MagicTarget,
@@ -2264,7 +2199,6 @@ public:
     BSPointerHandle<Actor> hCurrentCombatTarget;         // +380
 };
 
-class HandleManager;
 struct HandleEntry
 {
     uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
@@ -2332,8 +2266,6 @@ void Actor::WeaponSwingCallBack(BGSEquipIndex aEquipIndex)
 // @f4 0x140e00590  game/ai/Actor_Combat.cpp:1220
 namespace ns_Actor_AnticipateHit {
 
-class TESIdleForm;
-class Actor;
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class RefCount> class BSTSmartPointer {
@@ -2415,22 +2347,13 @@ public:
     TESForm* objects[kTotalDefaultObjects];
 };
 
-class CombatUtilities {
-public:
-    static bool IsTargetWithinStrikeAngle(Actor* actor, TESObjectREFR* target, BGSAttackData* attackData, float angleMultiplier,
-                                          float* angle, bool checkHeading);
-};
-
-
-class Actor : public TESObjectREFR {
-public:
-    bool GetBlocking() const;
-    void AnticipateHit(Actor* attacker);
-};
+}   // namespace ns_Actor_AnticipateHit
 
 // src: PC_PDB_2019 0x140e00590
 void Actor::AnticipateHit(Actor* apAttacker)
 {
+    using namespace ns_Actor_AnticipateHit;
+    using ns_Actor_AnticipateHit::BGSDefaultObjectManager;
     if (apAttacker && GetBlocking() &&
         CombatUtilities::IsTargetWithinStrikeAngle(this, apAttacker, nullptr, 1.0f, nullptr, false)) {
         const BGSDefaultObjectManager& defaults = BGSDefaultObjectManager::QInstance();
@@ -2440,7 +2363,7 @@ void Actor::AnticipateHit(Actor* apAttacker)
         actionData.DoIt();
     }
 }
-}   // namespace ns_Actor_AnticipateHit
+
 
 // @f4 0x140e014e0  game/ai/Actor_Combat.cpp:853
 namespace ns_Actor_FindMeleeTarget {
@@ -3092,7 +3015,6 @@ public:
  void* spRef;void* spTargetRef;BGSAction* pAction;ACTIONPRIORITY ePriority;Data ActionData;
 protected:ActionInput(ACTIONPRIORITY,TESObjectREFR*,BGSAction*,TESObjectREFR*,Data);
 };
-class TESIdleForm;
 class ActionOutput {
 public:BSFixedString AnimEvent,TargetAnimEvent;int iResult;TESIdleForm* pSequence;const TESIdleForm* pAnimObjIdle;unsigned int uiSequenceIndex;
  ActionOutput():iResult(0),pSequence(0),pAnimObjIdle(0),uiSequenceIndex(0){}
@@ -3108,24 +3030,24 @@ public:TESActionData(ACTIONPRIORITY priority,TESObjectREFR* ref,BGSAction* actio
  virtual ~TESActionData(){}
  virtual bool DoIt();
 };
-class Actor:public TESObjectREFR {public:bool PerformAction(BGSAction*,TESObjectREFR*);};
+}   // namespace ns_Actor_PerformAction_BGSAction
+
 // src: PC_PDB_2019 0x140e04fb0
-bool Actor::PerformAction(BGSAction* apAction,TESObjectREFR* apTarget) {
+bool Actor::PerformAction(BGSAction* apAction, TESObjectREFR* apTarget)
+{
+    using namespace ns_Actor_PerformAction_BGSAction;
  TESActionData actionData(ActionInput::kNormal,this,apAction,apTarget,ActionInput::Data());
  return actionData.DoIt();
 }
-}   // namespace ns_Actor_PerformAction_BGSAction
+
 
 // @f4 0x140e05300  game/ai/Actor_Combat.cpp:594
 namespace ns_Actor_AttackedBy {
 class Actor;
-class ExtraDataList;
 class PlayerCharacter;
 class ProcessLists;
 class TESActorBase;
-class TESFaction;
 class TESForm;
-class TESNPC;
 class TESObjectREFR;
 template <class T> class NiPointer;
 template <int Bits, int Age> class BSUntypedPointerHandle {
@@ -3281,29 +3203,6 @@ public:
   char refData[0x100 - 0x30];
   ExtraDataList *spExtraList;
   char refData108[8];
-};
-class ActorState {
-public:
-  virtual void State0(); virtual void State1(); virtual void State2(); virtual void State3();
-  virtual void State4(); virtual void State5(); virtual void State6(); virtual void State7();
-  virtual void State8(); virtual void State9(); virtual void State10(); virtual void State11();
-  virtual void State12(); virtual void State13(); virtual void State14(); virtual void State15();
-  virtual void State16(); virtual void State17(); virtual void State18(); virtual void State19();
-  virtual void State20(); virtual void State21(); virtual void State22(); virtual void State23();
-  virtual void State24(); virtual void State25(); virtual void State26(); virtual void State27();
-  virtual void State28(); virtual void State29(); virtual void State30(); virtual void State31();
-  virtual void State32(); virtual void State33(); virtual void State34(); virtual void State35();
-  virtual int DoGetSitSleepState() const;
-  unsigned moveMode : 14;
-  unsigned flyState : 3;
-  unsigned lifeState : 4;
-  unsigned knockState : 4;
-  unsigned meleeAttackState : 3;
-  unsigned talkingToPlayer : 1;
-  unsigned forceRun : 1;
-  unsigned forceSneak : 1;
-  unsigned headTracking : 1;
-  unsigned moreState;
 };
 class TESRace {
 public:
@@ -3510,8 +3409,8 @@ void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceT_TESObjectWEAP
         }
       }
     }
-    if (DoGetSitSleepState() != 0 && !ActorUtils_InCanUseForCombatFurniture(*this) && lifeState != 6 &&
-        lifeState != 3 && !(this == TESObjectREFR_pPlayerRefr && Actor_IsOnMount(this)) &&
+    if (DoGetSitSleepState() != 0 && !ActorUtils_InCanUseForCombatFurniture(*this) && nLifeState != 6 &&
+        nLifeState != 3 && !(this == TESObjectREFR_pPlayerRefr && Actor_IsOnMount(this)) &&
         !PowerArmor_OccupiedFurnitureIsPowerArmor(*this) && !Actor_IsOnFlyingMount(this))
       Actor_StopInteractingQuick(this, false, true, true);
     if (bsendalarm) {
@@ -3980,11 +3879,10 @@ namespace BSContainer {
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-struct TBO_InstanceData { virtual ~TBO_InstanceData(); mutable long uiRefCount; };
 struct BGSObjectInstance {
     ~BGSObjectInstance() {
         TBO_InstanceData* pData = spInstanceData;
-        if (pData && _InterlockedDecrement(&pData->uiRefCount) == 0) delete pData;
+        if (pData && _InterlockedDecrement((long*)&pData->uiRefCount) == 0) delete pData;
     }
     TESForm* pObject;
     TBO_InstanceData* spInstanceData;

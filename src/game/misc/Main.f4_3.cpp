@@ -15,6 +15,8 @@
 #include "types/ScrapHeap.h"
 #include "types/BSSaveDataSystemUtilityImage.h"
 #include "MemoryManager.h"
+#include "types/ArchiveManager.h"
+#include "types/TaskQueueInterface.h"
 
 // @f4 0x140d35c10  game/misc/Main.cpp:3197
 namespace ns_Main_ctor {
@@ -356,7 +358,6 @@ public:
 
 extern BGSFootstepManager* BSTSingletonSDMBase_pinstanceS_BGSFootstepManager;
 extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_BGSImpactManager;
-class NiNode;
 extern NiNode* Main_pLandLOD;
 extern NiNode* Main_pObjectLOD;
 extern NiNode* Main_pWaterLOD;
@@ -365,19 +366,9 @@ extern NiPointer<NiRefObject> Main_spSkyRoot;
 extern NiPointer<NiRefObject> Main_spWeatherRoot;
 extern NiPointer<NiRefObject> Main_spFog;
 
-class ArchiveManager {
-public:
-    static void CloseAll();
-};
-
 namespace BGSAnimSoundStateManager {
     void KillSDM();
 }
-
-class TaskQueueInterface {
-public:
-    static void Shutdown();
-};
 
 namespace DrawWorld {
     void Shutdown();

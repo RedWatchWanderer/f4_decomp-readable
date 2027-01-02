@@ -694,7 +694,7 @@
 },
 {
 "address":"0x14251c1c0",
-"symbol":"?Setup@BSPathingLOSGrid@ns_BSPathingLOSGrid_Setup_BSTSmartPointer@@QEAAXAEBV?$BSTSmartPointer@VBSNavmesh@ns_BSPathingLOSGrid_Setup_BSTSmartPointer@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z",
+"symbol":"?Setup@BSPathingLOSGrid@ns_BSPathingLOSGrid_Setup_BSTSmartPointer@@QEAAXAEBV?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@ns_BSPathingLOSGrid_Setup_BSTSmartPointer@@@2@@Z",
 "size":417
 },
 {
@@ -719,7 +719,7 @@
 },
 {
 "address":"0x14251cdb0",
-"symbol":"?BSPathingLOSGridCell_SetLocationSeen@BSPathingLOSGridCell@ns_BSPathingLOSGridCell_SetLocationSeen@@QEAA_NPEAUBSPathingLocation@2@_N@Z",
+"symbol":"?BSPathingLOSGridCell_SetLocationSeen@BSPathingLOSGridCell@ns_BSPathingLOSGridCell_SetLocationSeen@@QEAA_NPEAVBSPathingLocation@@_N@Z",
 "size":290
 },
 {
@@ -773,7 +773,6 @@
 "?BSNavmeshInfo_GetNavMesh_BSTSmartPointer@ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles@@YA_NPEBVBSNavmeshInfo@@AEAV?$BSTSmartPointer@VBSNavmesh@ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles@@UBSTSmartPointerIntrusiveRefCount@2@@1@@Z":"0x14250edb0",
 "?BSNavmesh_GetTrianglesForGridCell@ns_BSPathingLOSGridCell_SetLocationSeen@@YAPEAUIdArray@1@PEAVBSNavmesh@1@I@Z":"0x1424b6fb0",
 "?BSNavmesh_GetTrianglesForGridCell@ns_BSPathingLOSGridCell_SetLocationSeen@@YAPEAUIdArray@1@PEAVLocalShared@1@I@Z":"0x1424b6fb0",
-"?BSNavmesh_QNavmeshInfo@ns_BSPathingLOSGrid_Setup_BSTSmartPointer@@YAPEAVBSNavmeshInfo@1@PEAVBSNavmesh@1@@Z":"0x1424acdf0",
 "?BSPathingLOSGrid_SetLOSMapFromSeenTriangles@ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles@@YA_NPEAVBSPathingLOSGrid@1@AEAV?$BSTSmartPointer@VBSPathingLOSMap@ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles@@UBSTSmartPointerIntrusiveRefCount@2@@1@@Z":"0x14251c400",
 "?BSPathingLOSGrid_SetLOSMapFromSeenTriangles@ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles@@YA_NPEAVBSPathingLOSGrid@@AEAV?$BSTSmartPointer@VBSPathingLOSMap@@UBSTSmartPointerIntrusiveRefCount@ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles@@@1@@Z":"0x14251c400",
 "?BSPathingLOSMap_Setup@ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles@@YA_NPEAVBSPathingLOSMap@1@AEBUMeshArena@1@@Z":"0x14251f850",
@@ -805,7 +804,7 @@
 "?GetArrayForNavMesh@BSPathingLOSMap@ns_BSPathingLOSGridCell_SetSeenTrianglesFromLOSMap@@QEAAPEADI@Z":"0x14251fde0",
 "?GetArrayForNavMesh@BSPathingLOSMap@ns_BSPathingLOSGrid_SetLOSMapFromSeenTriangles@@QEAAPEADI@Z":"0x14251fde0",
 "?GetArrayForNavMesh@BSPathingLOSMap@ns_BSPathingLOSGrid_SetSeenTrianglesFromLOSMap@@QEAAPEADI@Z":"0x14251fde0",
-"?GetGridCellCount@BSNavmesh@ns_BSPathingLOSGrid_Setup_BSTSmartPointer@@QEBAIXZ":"0x1424b6fa0",
+"?GetGridCellCount@BSNavmesh@@QEBAIXZ":"0x1424b6fa0",
 "?GetGridIndicesForTriangle@BSNavmesh@ns_BSPathingLOSGrid_SetLocationSeen@@QEBAIGAEAV?$BSScrapArray@I@2@@Z":"0x1424b7020",
 "?GetNavMesh@BSNavmeshInfo@ns_BSPathingLOSGridCell_SetLOSMapFromSeenTriangles@@QEBA_NAEAV?$BSTSmartPointer@VBSNavmesh@ns_BSPathingLOSGridCell_SetLOSMapFromSeenTriangles@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z":"0x14250edb0",
 "?GetNavMesh@BSNavmeshInfo@ns_BSPathingLOSGridCell_SetSeenTrianglesFromLOSMap@@QEBA_NAEAV?$BSTSmartPointer@VBSNavmesh@ns_BSPathingLOSGridCell_SetSeenTrianglesFromLOSMap@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z":"0x14250edb0",
@@ -819,6 +818,7 @@
 "?GetTrianglesForGridCell@BSNavmesh@ns_BSPathingLOSGrid_SetSeenTrianglesFromLOSMap@@QEBAPEBV?$BSTArray@GVBSTArrayHeapAllocator@@@2@I@Z":"0x1424b6fb0",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?LockForWrite@BSReadWriteLock@@QEAAXXZ":"0x141b109b0",
+"?QNavmeshInfo@BSNavmesh@@QEBAPEAVBSNavmeshInfo@@XZ":"0x1424acdf0",
 "?QNavmeshInfo@BSNavmesh@ns_BSPathingLOSGridMap_SetSeenTrianglesFromLOSMap@@QEAAPEAVBSNavmeshInfo@2@XZ":"0x1424acdf0",
 "?QNavmeshInfo@BSNavmesh@ns_BSPathingLOSGridMap_SetSeenTrianglesFromLOSMap@@QEAAPEAVBSNavmeshInfo@@XZ":"0x1424acdf0",
 "?Read@?$Trait@V?$BSTHashMap@IPEAVBSPathingLOSGrid@ns_BSPathingStream_Trait_Read_BSPathingLOSGrid@@UBSTDefaultScatterTable@2@@ns_BSPathingStream_Trait_Read_BSPathingLOSGrid@@@BSPathingStream@ns_BSPathingStream_Trait_Read_BSPathingLOSGrid@@SA_NAEAVBSPathingStreamRead@3@AEAV?$BSTHashMap@IPEAVBSPathingLOSGrid@ns_BSPathingStream_Trait_Read_BSPathingLOSGrid@@UBSTDefaultScatterTable@2@@3@@Z":"0x14251ee20",
@@ -11643,7 +11643,7 @@
 },
 {
 "address":"0x1424d1760",
-"symbol":"??$Add@UBSFastNavmeshVertHandle@ns_BSTArray_Add_PathEdgeVert@@UBSFastNavmeshEdgeHandle@2@@?$BSTArray@UPathEdgeVert@ns_BSTArray_Add_PathEdgeVert@@VBSScrapArrayAllocator@@@ns_BSTArray_Add_PathEdgeVert@@QEAAIUBSFastNavmeshVertHandle@1@UBSFastNavmeshEdgeHandle@1@@Z",
+"symbol":"??$Add@UBSFastNavmeshVertHandle@ns_BSTArray_Add_PathEdgeVert@@UBSFastNavmeshEdgeHandle@@@?$BSTArray@UPathEdgeVert@ns_BSTArray_Add_PathEdgeVert@@VBSScrapArrayAllocator@@@ns_BSTArray_Add_PathEdgeVert@@QEAAIUBSFastNavmeshVertHandle@1@UBSFastNavmeshEdgeHandle@@@Z",
 "size":145
 },
 {

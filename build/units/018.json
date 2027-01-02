@@ -29602,7 +29602,7 @@
 },
 {
 "address":"0x1404e0bb0",
-"symbol":"?ClearVariableList@ScriptLocals@ns_ScriptLocals_ClearVariableList@@QEAAXXZ",
+"symbol":"?ClearVariableList@ScriptLocals@@QEAAXXZ",
 "size":288
 },
 {
@@ -29662,7 +29662,7 @@
 },
 {
 "address":"0x1404e1780",
-"symbol":"?ReleaseReferences@Script@ns_Script_ClearData@@QEAAXXZ",
+"symbol":"?ClearData@Script@@UEAAXXZ",
 "size":139
 },
 {
@@ -29692,7 +29692,7 @@
 },
 {
 "address":"0x1404e2250",
-"symbol":"?SetText@Script@ns_Script_SetText@@QEAAXPEBD@Z",
+"symbol":"?SetText@Script@@QEAAXPEBD@Z",
 "size":242
 },
 {
@@ -29702,7 +29702,7 @@
 },
 {
 "address":"0x1404e2410",
-"symbol":"?CreateLocalList@Script@ns_Script_CreateLocalList@@QEAAPEAV?$BSSimpleList@PEAUSCRIPT_LOCAL@ns_Script_CreateLocalList@@@@XZ",
+"symbol":"?CreateLocalList@Script@ns_Script_CreateLocalList@@QEAAPEAV?$BSSimpleList@PEAUSCRIPT_LOCAL@@@@XZ",
 "size":443
 },
 {
@@ -29817,7 +29817,7 @@
 },
 {
 "address":"0x1404e5120",
-"symbol":"?ClearAllProfilerTimers@Script@ns_Script_ClearAllProfilerTimers@@SAXXZ",
+"symbol":"?ClearAllProfilerTimers@Script@@SAXXZ",
 "size":105
 },
 {
@@ -30743,7 +30743,7 @@
 "?ConcreteObjectFormFactory_TESGlobal_11_58_4_vftable@ns_init_sGlobalFactory@@3PAPEAXA":"0x142c97648",
 "?ConcreteObjectFormFactory_TESLoadScreen_84_26_4_vftable@ns_init_sLoadScreenFactory@@3PAPEAXA":"0x142c97aa8",
 "?ConsoleLog_PrintLine@ns_ScriptCompiler_StandardCompile@@YAXPEAUConsoleManager@1@PEBDZZ":"0x141262e90",
-"?ContainerCanHoldType@TESContainer@ns_Script_ParseParameters@@SA_NW4ENUM_FORM_ID@@@Z":"0x14014f1f0",
+"?ContainerCanHoldType@TESContainer@@SA_NW4ENUM_FORM_ID@@@Z":"0x14014f1f0",
 "?CreateLocalList@Script@ns_Script_CloneLocals@@QEAAPEAV?$BSSimpleList@PEAUSCRIPT_LOCAL@ns_Script_CloneLocals@@@2@XZ":"0x1404e2410",
 "?CreateLocalList@Script@ns_Script_CloneLocals@@QEAAPEAV?$BSSimpleList@PEAUSCRIPT_LOCAL@ns_Script_CloneLocals@@@@XZ":"0x1404e2410",
 "?DEG_15_TESConditionFunctions@ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESConditionFunctions@@3MA":"0x1459d9d30",
@@ -159259,7 +159259,7 @@
 },
 {
 "address":"0x1403faaa0",
-"symbol":"?RemoveOutfitItems@TESObjectREFR@ns_TESObjectREFR_RemoveOutfitItems@@QEAAXPEAVBGSOutfit@2@@Z",
+"symbol":"?RemoveOutfitItems@TESObjectREFR@ns_TESObjectREFR_RemoveOutfitItems@@QEAAXPEAVBGSOutfit@@@Z",
 "size":432
 },
 {
@@ -159269,7 +159269,7 @@
 },
 {
 "address":"0x1403fe8d0",
-"symbol":"?RemoveMostValuableItem@TESObjectREFR@ns_TESObjectREFR_RemoveMostValuableItem@@QEAAPEAVTESBoundObject@2@PEAV12@_NPEAVBGSKeyword@@1@Z",
+"symbol":"?RemoveMostValuableItem@TESObjectREFR@ns_TESObjectREFR_RemoveMostValuableItem@@QEAAPEAVTESBoundObject@@PEAV12@_NPEAVBGSKeyword@@1@Z",
 "size":616
 },
 {
@@ -159327,7 +159327,7 @@
 "?ExtraDataList_SetCount@ns_TESObjectREFR_DropItemIntoWorld@@YAXPEAVExtraDataList@1@F@Z":"0x140086fb0",
 "?ExtraDataList_dtor@ns_TESObjectREFR_DropItemIntoWorld@@YAXPEAVExtraDataList@1@@Z":"0x140080790",
 "?ForEachStack@BGSInventoryItem@ns_InventoryScoringFunctor_operator_call@@QEBAXAEAUCollectLambda@2@@Z":"0x140421390",
-"?GetDroppedWeapon@ExtraDataList@ns_TESObjectREFR_RemoveMostValuableItem@@QEAAXAEAV?$NiPointer@VTESObjectREFR@ns_TESObjectREFR_RemoveMostValuableItem@@@2@PEBVTESBoundObject@2@@Z":"0x14008cf20",
+"?GetDroppedWeapon@ExtraDataList@ns_TESObjectREFR_RemoveMostValuableItem@@QEAAXAEAV?$NiPointer@VTESObjectREFR@ns_TESObjectREFR_RemoveMostValuableItem@@@2@PEBVTESBoundObject@@@Z":"0x14008cf20",
 "?GetNPC@Actor@ns_TESObjectREFR_RemoveStolenItems@@QEBAPEAVTESNPC@2@XZ":"0x140da4320",
 "?GetOutfitItem@ExtraDataList@ns_FindOutfitFunctor_operator_call_ExtraDataList@@QEBAPEAVExtraOutfitItem@2@XZ":"0x14008b230",
 "?GetOwner@TESObjectREFR@ns_TESObjectREFR_RemoveStolenItems@@QEBAPEAVTESForm@2@XZ":"0x14047ed20",
@@ -169425,7 +169425,7 @@
 },
 {
 "address":"0x140430fb0",
-"symbol":"?ReleaseAllAnimSounds@TESObjectREFR@ns_TESObjectREFR_ReleaseAllAnimSounds@@QEAAXXZ",
+"symbol":"?ReleaseAllAnimSounds@TESObjectREFR@@IEAAXXZ",
 "size":179
 },
 {
@@ -170142,7 +170142,7 @@
 "?GetAnimationSaveDetails@@YAX_K000@Z":"0x140432270",
 "?GetAnimationSaveDetails@TESObjectREFR@ns_TESObjectREFR_ShouldSaveAnimationOnUnloading@@QEAAXPEA_N00@Z":"0x140432270",
 "?GetAnimationSaveDetails@ns_TESObjectREFR_ShouldSaveAnimationOnSaving@@YAX_K000@Z":"0x140432270",
-"?GetByType@ExtraDataList@ns_TESObjectREFR_UpdateAnimation_float@@QEAAPEAVBSExtraData@@E@Z":"0x1400436a0",
+"?GetExtraData@ExtraDataList@@QEBAPEAVBSExtraData@@E@Z":"0x1400436a0",
 "?GetHandle@TESObjectREFR@ns_TESObjectREFR_ProcessEvent_BSAnimationGraphEvent@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@ns_TESObjectREFR_ProcessEvent_BSAnimationGraphEvent@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@XZ":"0x140411410",
 "?GetLastFinishedSequence@ExtraDataList@@QEBAPEBDXZ":"0x14008b890",
 "?GetLastFinishedSequence@ExtraDataList@ns_GetAnimationSaveDetails@@QEBAPEBDXZ":"0x14008b890",
@@ -170251,7 +170251,7 @@
 "?TESObjectREFR_GetAnimationGraphPath@ns_TESObjectREFR_PopulateGraphProjectsToLoad@@YAEPEAUTESObjectREFR@1@_KPEAX@Z":"0x1404315d0",
 "?TESObjectREFR_GetEditorDead@ns_TESObjectREFR_InitAnimation@@YA_NPEAUTESObjectREFR@1@@Z":"0x1403f3ae0",
 "?TESObjectREFR_GetHandle@ns_TESObjectREFR_PostChangeAnimationManager@@YA_K_K0@Z":"0x140411410",
-"?TESObjectREFR_GetHandle@ns_TESObjectREFR_ReleaseAllAnimSounds@@YAPEAUBSPointerHandle_TESObjectREFR@1@PEAUTESObjectREFR@1@PEAUOut@1@@Z":"0x140411410",
+"?TESObjectREFR_GetHandle@ns_TESObjectREFR_ReleaseAllAnimSounds@@YAPEAUBSPointerHandle_TESObjectREFR@1@PEAVTESObjectREFR@@PEAUOut@1@@Z":"0x140411410",
 "?TESObjectREFR_GetHandle@ns_TESObjectREFR_ReleaseAllAnimSounds@@YAPEAUNode@1@PEAUContext@1@PEAUOut@1@@Z":"0x140411410",
 "?TESObjectREFR_GetHasMandatoryAnimUpdate@ns_TESObjectREFR_SetupAnimationUpdateDataForReference@@YAEXZ":"0x1404082e0",
 "?TESObjectREFR_GetModel@ns_TESObjectREFR_GetAnimationGraphPath@@YAPEAXPEAUReference@1@@Z":"0x140408360",
@@ -199713,7 +199713,7 @@
 },
 {
 "address":"0x1407dc130",
-"symbol":"??0TESWaterDisplacement@ns_TESWaterDisplacement_ctor@@QEAA@MPEAXPEAVBSWaterShaderMaterial@1@@Z",
+"symbol":"??0TESWaterDisplacement@ns_TESWaterDisplacement_ctor@@QEAA@MPEAXPEAVBSWaterShaderMaterial@@@Z",
 "size":247
 },
 {
@@ -199763,7 +199763,7 @@
 "??2NiAVObject@ns_TESWaterReflections_Update@@SAPEAX_K@Z":"0x140042a00",
 "??4?$NiPointer@VBSCubeMapCamera@ns_TESWaterReflections_Update@@@@QEAAAEAV0@PEAVBSCubeMapCamera@ns_TESWaterReflections_Update@@@Z":"0x1407e3ef0",
 "??4?$NiPointer@VBSCubeMapCamera@ns_TESWaterReflections_Update@@@ns_TESWaterReflections_Update@@QEAAAEAV01@PEAVBSCubeMapCamera@1@@Z":"0x1407e3ef0",
-"??4?$NiPointer@VNiAVObject@ns_TESWaterSystem_ctor@@@ns_TESWaterSystem_ctor@@QEAAAEAV01@PEAVNiAVObject@1@@Z":"0x140042a70",
+"??4?$NiPointer@VNiAVObject@@@ns_TESWaterSystem_ctor@@QEAAAEAV01@PEAVNiAVObject@@@Z":"0x140042a70",
 "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@":"0x142c4a948",
 "??_7?$NiTMapBase@V?$NiTPointerAllocator@_K@ns_TESWaterSystem_ctor@@V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@ns_TESWaterSystem_ctor@@@@PEAVWadingWaterData@2@@ns_TESWaterSystem_ctor@@6B@":"0x142d02ae8",
 "??_7?$NiTMapBase@V?$NiTPointerAllocator@_K@ns_TESWaterSystem_ctor@@V?$BSPointerHandle@VActor@ns_TESWaterSystem_ctor@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@PEAVWadingWaterData@2@@ns_TESWaterSystem_ctor@@6B@":"0x142d02ae8",
@@ -199780,7 +199780,7 @@
 "??_C@_05IAJGPPOC@WATER?$AA@":"0x142c9e4f0",
 "??_C@_06BFJIMMNM@Meshes?$AA@":"0x142c7b71c",
 "??_C@_0BH@JIHNOEMI@?$CFs?2Water?2Water2048?4NIF?$AA@":"0x142d02f90",
-"?Add@NiObjectGarbage@ns_TESWaterSystem_RemoveWater@@SA_NAEBV?$NiPointer@VNiRefObject@@@2@@Z":"0x141ba5830",
+"?Add@NiObjectGarbage@@SA_NAEBV?$NiPointer@VNiRefObject@@@@@Z":"0x141ba5830",
 "?AddCubeMapScene@BSCubeMapCamera@ns_TESWaterReflections_Update@@QEAAXPEAVNiAVObject@2@@Z":"0x1407e4b50",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z":"0x141b10d80",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
@@ -199796,10 +199796,10 @@
 "?CreateQuad@BGSAutoWater@ns_TESWaterSystem_ctor@@SAPEAVBSTriShape@2@MMI_N0@Z":"0x1407d1400",
 "?Demand@BSModelDB@ns_TESWaterSystem_ctor@@YA?AW4ErrorCode@BSResource@2@PEBDAEAV?$NiPointer@VNiNode@ns_TESWaterSystem_ctor@@@2@AEBUArgsType@DBTraits@12@@Z":"0x141c8e0c0",
 "?Demand@BSTextureDB@ns_TESWaterReflections_ctor@@YA?AW4ErrorCode@BSResource@2@PEBDAEAV?$NiPointer@VNiTexture@ns_TESWaterReflections_ctor@@@2@_N2I222@Z":"0x141c963b0",
+"?GetTerrainManager@TESWorldSpace@@QEAAPEAVBGSTerrainManager@@_N@Z":"0x140493070",
 "?GetTerrainManager@TESWorldSpace@ns_TESWaterReflections_Update@@QEAAPEAVBGSTerrainManager@2@_N@Z":"0x140493070",
-"?GetTerrainManager@TESWorldSpace@ns_TESWaterReflections_Update@@QEAAPEAVBGSTerrainManager@@_N@Z":"0x140493070",
-"?GetTimer@BSPrecisionTimer@ns_TESWaterReflections_Update@@SA_JXZ":"0x141b158f0",
-"?GetWorldSpace@TES@ns_TESWaterReflections_Update@@QEBAPEAVTESWorldSpace@2@XZ":"0x1400f7a80",
+"?GetTimer@BSPrecisionTimer@@SA_JXZ":"0x141b158f0",
+"?GetWorldSpace@TES@ns_TESWaterReflections_Update@@QEBAPEAVTESWorldSpace@@XZ":"0x1400f7a80",
 "?InitCollection@?$SettingT@VINISettingCollection@@@@KAXXZ":"0x140024120",
 "?Lock@BSSpinLock@@QEAAXPEBD@Z":"0x1400244d0",
 "?Main_WorldRootCamera@ns_TESWaterReflections_Update@@YAPEAVNiCamera@1@XZ":"0x140d3c6b0",
@@ -199810,7 +199810,7 @@
 "?NiRefObject_ms_uiObjects@NiRefObject@ns_TESWaterNormals_ctor@@2JA":"0x145c08e70",
 "?NiRefObject_ms_uiObjects@NiRefObject@ns_TESWaterReflections_ctor@@2JA":"0x145c08e70",
 "?NiRefObject_ms_uiObjects@ns_TESWaterDisplacement_ctor@@3JA":"0x145c08e70",
-"?RegisterDynamicObject@MultiCellVisibilityData@BSPrecomputedVisibility@ns_TESWaterSystem_ctor@@QEAAXPEAVNiAVObject@3@@Z":"0x1427af460",
+"?RegisterDynamicObject@MultiCellVisibilityData@BSPrecomputedVisibility@ns_TESWaterSystem_ctor@@QEAAXPEAVNiAVObject@@@Z":"0x1427af460",
 "?RemoveFast@?$BSTArray@V?$NiPointer@VTESWaterDisplacement@ns_TESWaterSystem_RemoveWater@@@ns_TESWaterSystem_RemoveWater@@VBSTArrayHeapAllocator@@@ns_TESWaterSystem_RemoveWater@@QEAAXII@Z":"0x1407e5cd0",
 "?Request@BSTextureDB@ns_TESWaterNormals_ctor@@YA?AW4ErrorCode@BSResource@2@PEBDAEAV?$RHandleType@V?$Entry@V?$NiPointer@VNiTexture@ns_TESWaterNormals_ctor@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@ns_TESWaterNormals_ctor@@V?$EntryDB@UDBTraits@BSTextureDB@ns_TESWaterNormals_ctor@@@BSResource@3@@BSResource@ns_TESWaterNormals_ctor@@@BSResource@ns_TESWaterNormals_ctor@@V?$EntryDB@UDBTraits@BSTextureDB@ns_TESWaterNormals_ctor@@@23@@42@_N2II222@Z":"0x141c96040",
 "?Request@BSTextureDB@ns_TESWaterNormals_ctor@@YA?AW4ErrorCode@BSResource@2@PEBDAEAV?$RHandleType@V?$Entry@V?$NiPointer@VNiTexture@ns_TESWaterNormals_ctor@@@ns_TESWaterNormals_ctor@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@ns_TESWaterNormals_ctor@@V?$EntryDB@UDBTraits@BSTextureDB@ns_TESWaterNormals_ctor@@@BSResource@3@@BSResource@2@@BSResource@ns_TESWaterNormals_ctor@@V?$EntryDB@UDBTraits@BSTextureDB@ns_TESWaterNormals_ctor@@@23@@42@_N2II222@Z":"0x141c96040",

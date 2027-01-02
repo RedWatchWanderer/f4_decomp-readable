@@ -53,6 +53,10 @@
 #include "BSTScatterTable.h"
 #include "BSTScrapHashMap.h"
 #include "BSTHashMap.h"
+#include "TESObjectREFR.h"
+#include "types/BGSStoryManagerTreeForm.h"
+#include "types/BaseExtraList.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x140128760  bsresource/BSResourceEntryDB.h:966
 namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BShkbHkxDB {
@@ -806,16 +810,10 @@ extern "C" void NEW_REFR_DATA_HandlePre3D(NEW_REFR_DATA*, TESObjectREFR*)
 }   // namespace ns_NEW_REFR_DATA_HandlePre3D
 
 // @f4 0x140129220  shared/tesforms/world/TESObjectREFR.h:1091
-namespace ns_TESObjectREFR_HasInventoryChanges {
-class BGSInventoryList;
-struct TESObjectREFR {
-    char m_pad_0x0[0xf8];
-    BGSInventoryList* pInventoryList;
-    bool HasInventoryChanges();
-};
 
-bool TESObjectREFR::HasInventoryChanges() { return pInventoryList != 0; }
-}   // namespace ns_TESObjectREFR_HasInventoryChanges
+bool TESObjectREFR::HasInventoryChanges() const
+{ return pInventoryList != 0; }
+
 
 // @f4 0x140129230  bscore/BSTScatterTable.h:217
 template BSTDefaultScatterTable<unsigned int, TESForm*>::TableEntry* BSTDefaultScatterTable<unsigned int, TESForm*>::TableKernel::HashToEntry(BSTDefaultScatterTable<unsigned int, TESForm*>::TableEntry*, unsigned int);
@@ -965,36 +963,22 @@ bool NiTListBase_DFALL_NiTListItem_TESForm_TESForm_IsEmpty(NiTListBase_DFALL_NiT
 }   // namespace ns_NiTListBase_DFALL_NiTListItem_TESForm_TESForm_IsEmpty
 
 // @f4 0x1401297e0  shared/extradata/ExtraDataList.h:808
-namespace ns_BaseExtraList_IsExtraListEmpty {
-struct BaseExtraList {
-    long long pHead;
-    bool IsExtraListEmpty();
-};
 
 // src: reasoned — bool test of a qword field at offset 0
-bool BaseExtraList::IsExtraListEmpty()
+bool BaseExtraList::IsExtraListEmpty() const
 {
     return pHead == 0;
 }
-}   // namespace ns_BaseExtraList_IsExtraListEmpty
+
 
 // @f4 0x1401297f0  shared/extradata/ExtraDataList.h:853
-namespace ns_ExtraDataList_IsExtraListEmpty {
-class BSExtraData;
-struct ExtraDataList
-{
-    bool ExtraDataList_IsExtraListEmpty() const;
-
-    uint8_t unk00[0x8];
-    BSExtraData* ExtraData_pHead; // 0x08
-};
 
 // Compares the field with zero.
-bool ExtraDataList::ExtraDataList_IsExtraListEmpty() const
+bool ExtraDataList::IsExtraListEmpty() const
 {
-    return ExtraData_pHead == NULL;
+    return ExtraData.pHead == NULL;
 }
-}   // namespace ns_ExtraDataList_IsExtraListEmpty
+
 
 // @f4 0x140129800  shared/formcomponents/TESFileContainer.h:51
 extern "C" {
@@ -1971,16 +1955,11 @@ int BGSStoryManagerBranchNode_QChildCount(const BGSStoryManagerBranchNode* p) { 
 }   // namespace ns_BGSStoryManagerBranchNode_QChildCount
 
 // @f4 0x14012aa20  shared/radiant story/BGSStoryManagerTreeForm.h:35
-namespace ns_BGSStoryManagerTreeForm_QChildCount {
-// src: RTTI
-class BGSStoryManagerTreeForm {
-public:
-    virtual int QChildCount();
-};
 
 // Base implementation of the tree-form query: reports zero.
-int BGSStoryManagerTreeForm::QChildCount() { return 0; }
-}   // namespace ns_BGSStoryManagerTreeForm_QChildCount
+unsigned int BGSStoryManagerTreeForm::QChildCount() const
+{ return 0; }
+
 
 // @f4 0x14012aa30  shared/radiant story/BGSStoryManagerNodeBase.h:67
 class BGSStoryManagerNodeBase {
