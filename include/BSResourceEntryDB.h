@@ -14,13 +14,19 @@
 #include "enums/BSResource_ResourceState.h"
 
 class NiNode;
+class NiTexture;
 class BSAnimationDBData;
+class BSShaderData;
+class LipSynchAnim;
 template<class T> class NiPointer;
 
 // The kinds of files, and what an entry of each database holds
 namespace BSModelDB { struct DBTraits; }
 namespace BShkbHkxDB { struct DBTraits; }
 namespace BSStaticTriShapeDB { struct DBTraits; struct CpuBuffer; }
+namespace BSMaterialDB { struct DBTraits; }
+namespace BSTextureDB { struct DBTraits; }
+namespace LipSynchAnimDB { struct DBTraits; }
 
 namespace BSResource {
 class Location;
@@ -55,6 +61,9 @@ template <class Traits> struct DataOf;
 template <> struct DataOf<BSModelDB::DBTraits> { typedef NiPointer<NiNode> Type; enum { RequestCount = 4096 }; };
 template <> struct DataOf<BShkbHkxDB::DBTraits> { typedef BSAnimationDBData* Type; enum { RequestCount = 1024 }; };
 template <> struct DataOf<BSStaticTriShapeDB::DBTraits> { typedef BSStaticTriShapeDB::CpuBuffer* Type; enum { RequestCount = 16384 }; };
+template <> struct DataOf<BSMaterialDB::DBTraits> { typedef BSShaderData* Type; enum { RequestCount = 8192 }; };
+template <> struct DataOf<BSTextureDB::DBTraits> { typedef NiPointer<NiTexture> Type; enum { RequestCount = 1024 }; };
+template <> struct DataOf<LipSynchAnimDB::DBTraits> { typedef LipSynchAnim* Type; enum { RequestCount = 64 }; };
 
 // Loads the requested files in the order of their priority. The requests that wait form a tree, sorted by their keys.
 template <class HandleT, unsigned int N> struct StreamerTraits;
@@ -138,6 +147,8 @@ public:
     }
 };
 
-// Here ForceLoadEntry is part of Force, which is therefore too large to be inlined (0x140004050)
-template <> ErrorCode EntryDB<BSStaticTriShapeDB::DBTraits>::Force(const HandleType& arHandle);
+// In these databases ForceLoadEntry is part of Force, which is therefore too large to be inlined
+template <> ErrorCode EntryDB<BSStaticTriShapeDB::DBTraits>::Force(const HandleType& arHandle);   // 0x140004050
+template <> ErrorCode EntryDB<BSMaterialDB::DBTraits>::Force(const HandleType& arHandle);         // 0x140109b50
+template <> ErrorCode EntryDB<BSTextureDB::DBTraits>::Force(const HandleType& arHandle);          // 0x1400ee6d0
 }
