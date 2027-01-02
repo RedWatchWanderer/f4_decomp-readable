@@ -104,6 +104,7 @@
 #include "layout/NiPointer_Actor.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -3375,7 +3376,7 @@ bool CombatController::PreferSecondDirection(const NiPoint3& arDirection1,
         CombatCluster_GetPosition(pcluster, attackerPosition, reference->position);
         const float absY = _mm_cvtss_f32(_mm_and_ps(_mm_load_ss(&attackerPosition.y), xmm_7fffffff7fffffff7fffffff7fffffff));
         const float absX = _mm_cvtss_f32(_mm_and_ps(_mm_load_ss(&attackerPosition.x), xmm_7fffffff7fffffff7fffffff7fffffff));
-        if ((absX > absY ? absX : absY) > fCombatClusterChooseDirectionThreshold_uValue_str)
+        if ((BSMAX(absX, absY)) > fCombatClusterChooseDirectionThreshold_uValue_str)
         {
             __m128 originPosition;
             originPosition.m128_f32[0] = pcluster->position.x;

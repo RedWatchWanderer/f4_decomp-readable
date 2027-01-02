@@ -111,6 +111,7 @@
 #include "types/BSTriShape.h"
 #include "BSTObjectArena.h"
 #include "types/BSMultiBoundNode.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -10804,7 +10805,7 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
             fscaleRegion = MaximumWeight(fscaleRegion, ftemp);
             pcurrentRPL = pcurrentRPL->GetNext();
         }
-        if(fcurrentScale >= fscaleRegion) fcurrentScale=fscaleRegion;
+        fcurrentScale = BSMIN(fcurrentScale, fscaleRegion);
         pcurrent = pcurrent->GetNext();
     }
     if (!(fcurrentScale >= 0.0f))

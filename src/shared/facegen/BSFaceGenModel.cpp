@@ -1,4 +1,6 @@
 // Functions of shared/facegen/BSFaceGenModel in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiBound.h"
@@ -30,6 +32,8 @@
 #include "fields/BSFaceGenModel.h"
 #include "types/BSFaceGenModelMeshData.h"
 #include "NiPointer.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x14067e7f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenModel_lambda_3917b636_operator_call {
@@ -747,9 +751,7 @@ void BSFaceGenModelExtraData_dtor(BSFaceGenModelExtraData* apArg1)
 
 // @f4 0x14067f950  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSFaceGenModel {
-struct BSFaceGenModelMeshData {
-    uint32_t uiRefCount;
-};
+struct BSFaceGenModelMeshData : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_BSFaceGenModelMeshData {
     BSFaceGenModelMeshData* pPtr;
@@ -763,9 +765,7 @@ BSTSmartPointer_BSFaceGenModelMeshData* BSTSmartPointer_operator_assign_BSFaceGe
     BSFaceGenModelMeshData* incoming = aRhs->pPtr;
     BSFaceGenModelMeshData* previous = handle->pPtr;
     if (incoming != previous) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<BSFaceGenModelMeshData>::Acquire(incoming);
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BSFaceGenModelMeshData_dtor(previous);
             MemoryManager::Instance().Deallocate(previous, false);

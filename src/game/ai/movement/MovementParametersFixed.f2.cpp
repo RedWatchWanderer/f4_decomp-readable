@@ -1,6 +1,7 @@
 // Functions of game/ai/movement/MovementParametersFixed in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "shared/bscoremath.h"
 
 // @f4 0x1409c3f60  game/ai/movement/MovementParametersFixed.cpp:127
 // Read: reads the fixed movement parameters from a stream: three floats at +0x1c, +0x20 and +0x24, then the
@@ -38,17 +39,8 @@ void MovementParametersFixed::Read(BSPathingStreamRead& arStream)
     arStream.DoRead(MaxRotationSpeedMult_x);
     arStream.DoRead(MaxRotationSpeedMult_y);
     arStream.DoRead(MaxRotationSpeedMult_z);
-    if (MaxRotationSpeedMult_x > 1.0f)
-        MaxRotationSpeedMult_x = 1.0f;
-    else if (MaxRotationSpeedMult_x < 0.0f)
-        MaxRotationSpeedMult_x = 0.0f;
-    if (MaxRotationSpeedMult_y > 1.0f)
-        MaxRotationSpeedMult_y = 1.0f;
-    else if (MaxRotationSpeedMult_y < 0.0f)
-        MaxRotationSpeedMult_y = 0.0f;
-    if (MaxRotationSpeedMult_z > 1.0f)
-        MaxRotationSpeedMult_z = 1.0f;
-    else if (MaxRotationSpeedMult_z < 0.0f)
-        MaxRotationSpeedMult_z = 0.0f;
+    BSClamp(MaxRotationSpeedMult_x, 0.0f, 1.0f);
+    BSClamp(MaxRotationSpeedMult_y, 0.0f, 1.0f);
+    BSClamp(MaxRotationSpeedMult_z, 0.0f, 1.0f);
     arStream.DoRead(fAngleAcceleration);
 }

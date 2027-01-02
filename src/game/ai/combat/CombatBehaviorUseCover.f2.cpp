@@ -85,6 +85,7 @@
 #include "types/CombatBehaviorThread.h"
 #include "types/CombatPath.h"
 #include "NiPointer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1411b9eb0  game/ai/combat/CombatBehaviorUseCover.cpp:263
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -639,8 +640,7 @@ void CombatBehaviorContextCover::Update()
                     if (fcurrentCoverOffset == fcoverAttackOffset) { if (fcurrentCoverOffset == fdistance) bAnimOk = anim.Check(); else bAnimOk = anim.Check(); } else bAnimOk = anim.Check();
                     if (bAnimOk)
                     {
-                        if (fdistance >= fCombatCoverShuffleDistanceMax_uValue_str)
-                            fdistance = fCombatCoverShuffleDistanceMax_uValue_str;
+                        fdistance = BSMIN(fdistance, fCombatCoverShuffleDistanceMax_uValue_str);
                         if (!bdirection)
                             fdistance = -fdistance;
 
@@ -3877,11 +3877,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchP
     const CombatNavmeshSearchNode& parentNode = apParentNode->kNode;
     NiPoint3 diff = parentNode.Location - arNode.Location;
     float fCost = kSearchPolicy.CalculateCost(parentNode, arNode, arLink, diff.Length());
-    if (fCost > 1073741824.0f) {
-        fCost = 1073741824.0f;
-    } else if (fCost < 0.0f) {
-        fCost = 0.0f;
-    }
+    BSClamp(fCost, 0.0f, 1073741824.0f);
     float fParentCost = apParentNode->fCost;
     uint32_t uikey = (arNode.pNavMesh->QNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);
@@ -4016,11 +4012,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchP
     const CombatNavmeshSearchNode& parentNode = apParentNode->kNode;
     NiPoint3 diff = parentNode.Location - arNode.Location;
     float fCost = kSearchPolicy.CalculateCost(parentNode, arNode, arLink, diff.Length());
-    if (fCost > 1073741824.0f) {
-        fCost = 1073741824.0f;
-    } else if (fCost < 0.0f) {
-        fCost = 0.0f;
-    }
+    BSClamp(fCost, 0.0f, 1073741824.0f);
     float fParentCost = apParentNode->fCost;
     uint32_t uikey = (arNode.pNavMesh->QNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = kGoalPolicy.GetHeuristic(arNode);

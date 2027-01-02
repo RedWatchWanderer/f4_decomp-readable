@@ -21,6 +21,7 @@
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140e986d0  game/ai/PlayerCharacter.cpp:1094
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -569,7 +570,6 @@ public:
     ~ViewCaster();
 };
 
-extern ViewCaster* BSTSingletonSDMBase_pinstanceS_ViewCaster;
 
 class PlayerCamera
 {
@@ -577,7 +577,6 @@ public:
     virtual ~PlayerCamera();
 };
 
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 class UIManager
 {
@@ -1064,16 +1063,8 @@ PlayerCharacter::~PlayerCharacter()
     delete pLastUsedPowerArmorMarkerPath;
     pLastUsedPowerArmorMarkerPath = nullptr;
 
-    if (BSTSingletonSDMBase_pinstanceS_ViewCaster)
-    {
-        BSTSingletonSDMBase_pinstanceS_ViewCaster->~ViewCaster();
-        BSTSingletonSDMBase_pinstanceS_ViewCaster = nullptr;
-    }
-    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera)
-    {
-        BSTSingletonSDMBase_pinstanceS_PlayerCamera->~PlayerCamera();
-        BSTSingletonSDMBase_pinstanceS_PlayerCamera = nullptr;
-    }
+    BSTSingletonSDM<ViewCaster, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+    BSTSingletonSDM<PlayerCamera, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unknown018.UnregisterSink(static_cast<BSTEventSink<MenuOpenCloseEvent>*>(this));

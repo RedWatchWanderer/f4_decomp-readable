@@ -34,6 +34,7 @@
 #include "BSTArray.inl"
 #include "shared/IBSTCreator.h"
 #include "BSTScatterTable.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141af1270  bsaudio/xaudio2/BSXAudio2Audio.cpp:775
 namespace ns_BSXAudio2Audio_GetSystemName {
@@ -2809,7 +2810,7 @@ void MonitorAPO_Reset(Fade_141af4530* fade, float afDecayHalflife)
 {
     fade->unk30 = 0;
     fade->fPeakDecayScalar = 0;
-    fade->fPeakDecayHalflife = afDecayHalflife > 0.001f ? afDecayHalflife : 0.001f;
+    fade->fPeakDecayHalflife = BSMAX(afDecayHalflife, 0.001f);
 }
 
 // @f4 0x141af47a0  bscore/BSTScatterTable.h:370

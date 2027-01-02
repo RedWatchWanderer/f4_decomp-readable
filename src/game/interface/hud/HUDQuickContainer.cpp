@@ -37,6 +37,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class Event> class BSTValueRequestEvent;
@@ -4195,7 +4196,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ControlsRemappedEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4203,10 +4203,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ControlsRemappedEvent >::Proces
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ControlsRemappedEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ControlsRemappedEvent_ProcessEvent
@@ -4255,7 +4252,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<QuickContainerStateEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4263,10 +4259,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<QuickContainerStateEvent >::Pro
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<QuickContainerStateEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_QuickContainerStateEvent_ProcessEvent

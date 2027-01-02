@@ -4,6 +4,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "types/ScrapHeap.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1416ebf90  bsanimation/AnimationSpeedInformation.cpp:25
 namespace ns_AreDirectionsCloseEnough {
@@ -20,10 +21,7 @@ bool AreDirectionsCloseEnough(const float afDirection1C, const float afDirection
     const float minimum = -3.14159265f;
     const float maximum = 3.14159265f;
     float difference = afDirection1C - afDirection2C;
-    if (difference > maximum)
-        difference = fmodf(difference - minimum, maximum - minimum) + minimum;
-    else if (difference < minimum)
-        difference = fmodf(difference - minimum, maximum - minimum) + maximum;
+    BSWrap(difference, minimum, maximum);
     return fabsf(difference) < fMaxDirectionAngleDifferenceToConsiderForSpeedSC;
 }
 
@@ -39,14 +37,7 @@ bool AreDirectionsAligned(float afDirection1C, float afDirection2C)
     const float lowerLimit = -pi;
     const float fullTurn = 6.28318548f;
     float difference = afDirection1C - afDirection2C;
-    if (difference > pi)
-    {
-        difference = fmodf(difference - lowerLimit, fullTurn) - pi;
-    }
-    else if (difference < lowerLimit)
-    {
-        difference = fmodf(difference - lowerLimit, fullTurn) + pi;
-    }
+    BSWrap(difference, lowerLimit, pi);
     return fabsf(difference) < fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformation;
 }
 

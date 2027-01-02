@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "NiPoint3A.h"
 #include "types/PlayerCamera.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140fa1b80  game/ai/animation/FootIKUtils.cpp:67
 class hkbFootIkDriver {
@@ -98,7 +99,7 @@ FootIKUtilFunctor::operator()(BShkbAnimationGraph &arhkbGraph) {
             curGain = raised < real_3f333333 ? raised : real_3f333333;
           } else {
             float lowered = curGain - appTimer_fDelta;
-            curGain = lowered > 0.2f ? lowered : 0.2f;
+            curGain = BSMAX(lowered, 0.2f);
           }
           BShkbAnimationGraph_SetVariableImpl_float(&arhkbGraph, footIKPlantedGainSC, curGain);
         }

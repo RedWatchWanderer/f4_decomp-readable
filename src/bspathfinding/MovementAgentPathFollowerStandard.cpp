@@ -4,6 +4,8 @@
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPathingLocation.h"
 #include <intrin.h>
@@ -65,6 +67,8 @@
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
 #include "types/MovementTweenerAgentOutputData.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -4697,10 +4701,8 @@ void PathIdleData::PathIdleData_dtor()
 
 // @f4 0x14250b820  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_MovementAgentPathFollowerStandard {
-struct PathIdleData
-{
-    long uiRefCount;
-};
+struct PathIdleData : public BSIntrusiveRefCounted
+{};
 
 struct BSTSmartPointer_PathIdleData
 {
@@ -4714,9 +4716,7 @@ BSTSmartPointer_PathIdleData* BSTSmartPointer_operator_assign_MovementAgentPathF
     PathIdleData* previous = self->pPtr;
     if (apRhs != previous)
     {
-        if (apRhs != NULL)
-            _InterlockedIncrement(&apRhs->uiRefCount);
-        self->pPtr = apRhs;
+        self->pPtr = BSTSmartPointerIntrusiveRefCount<PathIdleData>::Acquire(apRhs);
         BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(previous);
     }
     return self;

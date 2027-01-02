@@ -12,6 +12,7 @@
 #include "fields/BGSTerrainNode.h"
 #include "enums/BSResource.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1407c5010  shared/distantterrain/BGSTerrainNode.cpp:134
 namespace ns_BGSTerrainNode_dtor {
@@ -357,8 +358,7 @@ public:
 void BGSTerrainNode::UpdateFade()
 {
     float fStep = BSShaderManager_St_fTimerValues_1 / fFadeSeconds_uValue_str;
-    if (fStep >= 0.1f)
-        fStep = 0.1f;
+    fStep = BSMIN(fStep, 0.1f);
 
     if (GetState(NS_FADING_IN))
     {

@@ -127,6 +127,7 @@
 #include "layout/NiPointer_CombatTargetLocationSearch.h"
 #include "shared/BSTTuple.h"
 #include "BSTScatterTable.h"
+#include "shared/bscoremath.h"
 
 class BSPathingSolution;
 
@@ -2329,8 +2330,7 @@ void CombatBehaviorWithdraw::Update()
             float distance = CombatAIFormulas_CalcChargeDistance(attacker, target);
             if (bRelentMode) {
                 const float relentDistance = CombatAIFormulas::CalcRelentDistance(attacker, target);
-                if (!(distance > relentDistance))
-                    distance = relentDistance;
+                distance = BSMAX(distance, relentDistance);
             }
 
             if (CombatUtilities::CalculateDistanceSquared(attacker, target) >= distance * distance)

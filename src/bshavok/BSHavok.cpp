@@ -1,4 +1,6 @@
 // Functions of bshavok/BSHavok in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
@@ -18,6 +20,9 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "layout/BSTTuple_bhkThreadMemoryRouter.h"
 #include "BSTScatterTable.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x141dbacf0  bshavok/bshavok.cpp:110
 namespace ns_BSHavok_InitSDM {
@@ -57,7 +62,7 @@ void InitializeHavokSystem()
 // @f4 0x141dbad60  bshavok/bshavok.cpp:118
 namespace ns_BSHavok_KillSDM {
 struct HavokThreadMemorySink {
-    virtual void Destroy(uint32_t flags);
+    virtual ~HavokThreadMemorySink();
 };
 
 extern HavokThreadMemorySink* BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink;  // the current instance
@@ -68,10 +73,7 @@ void bhkWorld_QuitSystem();
 // bhkWorld_QuitSystem.
 void BSHavok_KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink) {
-        BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink->Destroy(0);
-        BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink = 0;
-    }
+    BSTSingletonSDM<HavokThreadMemorySink, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     bhkWorld_QuitSystem();
 }
 }   // namespace ns_BSHavok_KillSDM
@@ -762,10 +764,8 @@ BSTSmartPointer_bhkThreadMemoryRouter* BSTSmartPointer_operator_assign_BSHavok(B
 namespace ns_BSTSmartPointer_operator_assign_BSHavok_2 {
 // Intrusive ref-counted smart pointer assignment (refcount at offset 0); frees the old object when its count reaches zero.
 
-struct bhkThreadMemoryRouter
-{
-    volatile long uiRefCount;
-};
+struct bhkThreadMemoryRouter : public BSIntrusiveRefCounted
+{};
 
 void bhkThreadMemoryRouter_dtor(bhkThreadMemoryRouter* a_object);
 
@@ -778,10 +778,7 @@ BSTSmartPointer_bhkThreadMemoryRouter* BSTSmartPointer_operator_assign_BSHavok_2
 {
     bhkThreadMemoryRouter* old = a_this->pPtr;
     if (apRhs != old) {
-        if (apRhs) {
-            _InterlockedIncrement(&apRhs->uiRefCount);
-        }
-        a_this->pPtr = apRhs;
+        a_this->pPtr = BSTSmartPointerIntrusiveRefCount<bhkThreadMemoryRouter>::Acquire(apRhs);
         if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
             bhkThreadMemoryRouter_dtor(old);
             MemoryManager::Instance().Deallocate(old, false);

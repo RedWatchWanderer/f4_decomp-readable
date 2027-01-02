@@ -19,6 +19,7 @@
 #include "layout/ExtraAttachedArrows3D_DataItem.h"
 #include "layout/NiPointer_NiAVObject.h"
 #include "layout/NiTFlags_unsigned_int64.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1400b7e30  shared/extradata/ExtraDataObjects.cpp:523
 struct ObjectReference;
@@ -578,10 +579,7 @@ void ExtraRefrPath::SetupSpline(const NiPoint3& arStartPos,
     else if (endY < lower)
         endY = fmodf(endY - lower, 2.0f * pi) + pi;
     float& endZ = this->end.angles.axis[2];
-    if (endZ > pi)
-        endZ = fmodf(endZ - lower, 2.0f * pi) - pi;
-    else if (endZ < lower)
-        endZ = fmodf(endZ - lower, 2.0f * pi) + pi;
+    BSWrap(endZ, lower, pi);
 
     NiMatrix3 startRot, goalRot;
     NiMatrix3_FromEulerAnglesXYZ(&startRot, this->start.angles.axis[0], this->start.angles.axis[1], this->start.angles.axis[2]);

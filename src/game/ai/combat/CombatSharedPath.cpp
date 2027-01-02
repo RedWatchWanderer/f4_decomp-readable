@@ -18,6 +18,7 @@
 #include "BSPointerHandle.h"
 #include "enums/BSContainer.h"
 #include "layout/BSPointerHandle_Actor.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1409b3f60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatSharedPath_lambda_3917b636_operator_call {
@@ -213,7 +214,7 @@ CombatPath *CombatSharedPath::CreatePartnerPath(const Actor &arActor, Actor &arP
     AssignLocation(ppath->GetRequest()->Start.Location, arStart);
     float fRadius = arRequest.ActorAttributes.fRadius;
     float fPathRadius = ppath->GetRequest()->ActorAttributes.fRadius;
-    ppath->GetRequest()->ActorAttributes.fRadius = fPathRadius > fRadius ? fPathRadius : fRadius;
+    ppath->GetRequest()->ActorAttributes.fRadius = BSMAX(fPathRadius, fRadius);
     unsigned int uiActorID = arActor.formID;
     ppath->GetRequest()->SetActorAvoidanceParametersIgnoreOneActor(uiActorID);
     ppath->GetRequest()->SetActorLockData(arRequest.ActorAttributes.spLockData);

@@ -70,6 +70,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "fields/TESObjectMISC.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1402f1550  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -3219,7 +3220,7 @@ uint32_t ModChanceEvaluator::BGSMod_Object_lambda_92c7de05_operator_call(BGSKeyw
                 }
                 else
                 {
-                    *uichance = (*uichance > auiChance) ? *uichance : auiChance;
+                    *uichance = BSMAX(*uichance, auiChance);
                 }
             }
             else if (*apParentMod != nullptr && (*apParentMod)->keywords.HasKeyword(apKey))
@@ -3231,7 +3232,7 @@ uint32_t ModChanceEvaluator::BGSMod_Object_lambda_92c7de05_operator_call(BGSKeyw
                 }
                 else
                 {
-                    *uichance = (*uichance > remaining) ? *uichance : remaining;
+                    *uichance = BSMAX(*uichance, remaining);
                 }
             }
         }

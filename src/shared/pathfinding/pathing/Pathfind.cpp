@@ -2837,19 +2837,16 @@ bool Pathfind_lambda_e637cd72_helper_func_cdecl(void* const& aHandle)
 
 // @f4 0x14076d520  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_BSPathingCell_PathingCell {
-struct BSPathingCell
+struct BSPathingCell : public BSIntrusiveRefCounted
 {
 	virtual ~BSPathingCell();
-	long uiRefCount;
 };
 
 BSPathingCell** BSTSmartPointer_operator_assign_BSPathingCell_PathingCell(BSPathingCell** apThis, BSPathingCell* const* aRhs)
 {
 	BSPathingCell* pNew = *aRhs;
 	BSPathingCell* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
+	*apThis = BSTSmartPointerIntrusiveRefCount<BSPathingCell>::Acquire(pNew);
 	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
 		delete ptmp;
 	return apThis;
@@ -6232,14 +6229,13 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingCell_BSTSmartPointerIntru
 
 // @f4 0x1407731a0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_PathingSpace_BSTSmartPointerIntrusiveRefCount {
-struct PathingSpace
+struct PathingSpace : public BSIntrusiveRefCounted
 {
     virtual void GetType();
     virtual void IsEqual();
     virtual void GetFlightMaximumHeightAtPosition();
     virtual void unk18(int mode);
 
-    uint32_t uiRefCount;
 };
 
 struct BSTSmartPointer_PathingSpace
@@ -6253,10 +6249,7 @@ BSTSmartPointer_PathingSpace* BSTSmartPointer_operator_assign_PathingSpace_BSTSm
 
     if (apRhs != ptmp)
     {
-        if (apRhs != 0)
-            _InterlockedIncrement((long*)&apRhs->uiRefCount);
-
-        slot->pPtr = apRhs;
+        slot->pPtr = BSTSmartPointerIntrusiveRefCount<PathingSpace>::Acquire(apRhs);
 
         if (ptmp != 0 && _InterlockedDecrement((long*)&ptmp->uiRefCount) == 0)
             ptmp->unk18(1);

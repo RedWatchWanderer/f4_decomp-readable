@@ -10,6 +10,7 @@
 #include "types/BSPathingFaceTarget.h"
 #include "types/MovementParameters.h"
 #include "NiPoint3A.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x142502ca0  bspathfinding/MovementAgentActorState.cpp:237
 namespace ns_MovementAgentActorState_CanIgnoreFaceTarget {
@@ -41,8 +42,7 @@ bool MovementAgentActorState::CanIgnoreFaceTarget() const {
         if(pqueryPath && pqueryPath->methods->GetPathTangent(pqueryPath,pathTangent) && (pathTangent.x!=0 || pathTangent.y!=0)) fpathAngle=pathTangent.GetZAngleFromVector();
     }
     float fpathAngleDelta=fpathAngle-targetAngle.z;
-    if(fpathAngleDelta>3.1415927f) fpathAngleDelta=fmodf(fpathAngleDelta- -3.1415927f,6.2831855f)-3.1415927f;
-    else if(fpathAngleDelta<-3.1415927f) fpathAngleDelta=fmodf(fpathAngleDelta- -3.1415927f,6.2831855f)+3.1415927f;
+    BSWrap(fpathAngleDelta, -3.1415927f, 3.1415927f);
     float fbackPedalAngleC=DEG_TO_RAD_MovementAgentActorState*fBackPedalAngle_uValue_str;
     return !GetFaceTarget().HasFaceTarget() || (!state->CanStrafe() && !ePriority && (fabsf(fpathAngleDelta)<fbackPedalAngleC || !state->CanMoveBackwards()));
 }

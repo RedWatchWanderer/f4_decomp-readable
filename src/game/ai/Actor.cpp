@@ -188,6 +188,7 @@
 #include "layout/BSTSmartPointer_MovementControllerNPC.h"
 #include "layout/NiTFlags_unsigned_int.h"
 #include "layout/OBJ_REFR.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140d6d930  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_lambda_3917b636_operator_call {
@@ -25521,13 +25522,13 @@ void Actor::AdjustSpeedForFollowing(Actor *arLeader,
   float fdistanceToStop = afMinRadius;
   float actorSpeed = movement.methods->DoGetMovementSpeed(&movement);
   movement.methods->DoShouldDecelerateToStop(&movement, actorSpeed, fdistanceToStop);
-  if (fdistanceToStop > afMinRadius) afMinRadius = fdistanceToStop;
-  afMaxRadius = afMaxRadius > afMinRadius ? afMaxRadius : afMinRadius;
+  afMinRadius = BSMAX(fdistanceToStop, afMinRadius);
+  afMaxRadius = BSMAX(afMaxRadius, afMinRadius);
   float fslowdownZoneOuterRadius = (afMinRadius + afMaxRadius) * 0.5f;
   float leaderSpeed = arLeader->movement.methods->DoGetMovementSpeed(&arLeader->movement);
   float leaderScale = TESObjectREFR_GetScale(arLeader);
   leaderSpeed *= leaderScale / TESObjectREFR_GetScale(this);
-  if (fspeed > leaderSpeed) leaderSpeed = fspeed;
+  leaderSpeed = BSMAX(fspeed, leaderSpeed);
   bool special = (ActorState_DoGetMoveMode(&movement) & 0x80) != 0;
   float fmaxSpeed = (special ? fFollowRunMaxSpeedupMultiplier_uValue_str : fFollowWalkMaxSpeedupMultiplier_uValue_str) * leaderSpeed;
   float fminSpeed = (special ? fFollowRunMinSlowdownMultiplier_uValue_str : fFollowWalkMinSlowdownMultiplier_uValue_str) * leaderSpeed;
@@ -25537,7 +25538,7 @@ void Actor::AdjustSpeedForFollowing(Actor *arLeader,
     float fslowdownZoneWidth = fslowdownZoneOuterRadius - afMinRadius;
     if (fslowdownZoneWidth > 0.0f) {
       float base = fspeed;
-      if (base >= leaderSpeed) base = leaderSpeed;
+      base = BSMIN(base, leaderSpeed);
       fspeed = (fdistFromStopZone / fslowdownZoneWidth) * base;
     }
     else fspeed = fminSpeed;
@@ -25549,8 +25550,7 @@ void Actor::AdjustSpeedForFollowing(Actor *arLeader,
       fspeed = ((afDistToTarget - fslowdownZoneOuterRadius) / fmatchSpeedZoneWidth * fFollowExtraCatchUpSpeedMult_uValue_str + 1.0f) * leaderSpeed;
     else fspeed = leaderSpeed;
   }
-  if (fspeed > fmaxSpeed) fspeed = fmaxSpeed;
-  else if (!(fspeed >= fminSpeed)) fspeed = fminSpeed;
+  BSClamp(fspeed, fminSpeed, fmaxSpeed);
 }
 }   // namespace ns_Actor_AdjustSpeedForFollowing
 
@@ -30225,8 +30225,7 @@ bool Actor::IsRagdollAtRest()
             else
                 fRootVelocitySqr = 0.0f;   // Q14: mirrors inlined GetVelocitySqr and weights fRootVelocitySqr into xmm6
         }
-        if (!(fHeadVelocitySqr > fRootVelocitySqr))
-            fHeadVelocitySqr = fRootVelocitySqr;
+        fHeadVelocitySqr = BSMAX(fHeadVelocitySqr, fRootVelocitySqr);
         bool bres;
         bool bInWater = (((m_uFlags & 0x40000) >> 18) != 0);   // Q14: bool temp keeps shr/test al,1 and separate epilogues
         if (bInWater)

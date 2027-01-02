@@ -22,6 +22,7 @@
 #include "shared/CombatPathingSearchPolicyStandard.h"
 #include "types/CombatPathingGoalPolicyMultiGoal.h"
 #include "enums/BSContainer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1411f0ab0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSFastNavmeshTriLocation {
@@ -811,10 +812,7 @@ void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyMultiGoal_CombatPathing
         cost = policy->defaultCost;
     else
         cost = CombatPathingSearchPolicyStandard_CalculateCost(policy, parentNode, arNode, arLink, sqrtf(dx * dx + dy * dy + dz * dz));
-    if (cost > fCombatPathingAddNodeMaxCost_uValue_str)
-        cost = fCombatPathingAddNodeMaxCost_uValue_str;
-    else if (!(cost >= 0.0f))
-        cost = 0.0f;
+    BSClamp(cost, 0.0f, fCombatPathingAddNodeMaxCost_uValue_str);
     float base = apParentNode->fCost;
     unsigned int id = arNode->pNavMesh->QNavmeshID();
     unsigned int uikey = arNode->usTriangle | (id << 16);
@@ -906,10 +904,7 @@ void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyMultiGoal_CombatPathing
     float dz = parentNode->z - arNode->z;
     Policy_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyStandard* policy = &self->policy;
     float cost = CombatPathingSearchPolicyStandard_CalculateCost(policy, parentNode, arNode, arLink, sqrtf(dx * dx + dy * dy + dz * dz));
-    if (cost > fCombatPathingAddNodeMaxCost_uValue_str)
-        cost = fCombatPathingAddNodeMaxCost_uValue_str;
-    else if (!(cost >= 0.0f))
-        cost = 0.0f;
+    BSClamp(cost, 0.0f, fCombatPathingAddNodeMaxCost_uValue_str);
     float base = apParentNode->fCost;
     unsigned int id = arNode->pNavMesh->QNavmeshID();
     unsigned int uikey = arNode->usTriangle | (id << 16);

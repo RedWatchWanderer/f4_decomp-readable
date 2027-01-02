@@ -53,6 +53,7 @@
 #include "NiPoint3.h"
 #include "BSTSmartPointer.h"
 #include "BSIntrusiveRefCounted.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141afab40  bsaudio/xaudio2/BSXAudio2GameSound.cpp:83
 namespace ns_BSXAudio2GameSound_ctor {
@@ -774,7 +775,7 @@ void BSXAudio2GameSound::SeekForClone(const BSGameSound& arSrcSound) {
             const uint32_t cloneLoopLength = dstLoopEnd - dstLoopBegin;
             const float fraction = static_cast<float>(srcSampleOffset - srcLoopBegin) / static_cast<float>(srcLoopEnd - srcLoopBegin);
             const uint32_t remapped = dstLoopBegin + static_cast<uint32_t>(fraction * static_cast<float>(cloneLoopLength));
-            dstSampleOffset = remapped < lastLoopSample ? remapped : lastLoopSample;
+            dstSampleOffset = BSMIN(remapped, lastLoopSample);
         } else if (srcSampleOffset >= srcLoopEnd) {
             dstSampleOffset += dstLoopEnd - srcLoopEnd;
         }
@@ -2192,10 +2193,8 @@ template const BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>&
 
 // @f4 0x141affa30  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSXAudio2GameSound {
-struct BSXAudio2StreamState
-{
-    volatile long uiRefCount;
-};
+struct BSXAudio2StreamState : public BSIntrusiveRefCounted
+{};
 
 void BSXAudio2StreamState_dtor(BSXAudio2StreamState* resource);
 
@@ -2212,9 +2211,7 @@ BSTSmartPointer_BSXAudio2StreamState& BSTSmartPointer_BSXAudio2StreamState::BSTS
     BSXAudio2StreamState* previous = pPtr;
     if (replacement != previous)
     {
-        if (replacement)
-            _InterlockedIncrement(&replacement->uiRefCount);
-        pPtr = replacement;
+        pPtr = BSTSmartPointerIntrusiveRefCount<BSXAudio2StreamState>::Acquire(replacement);
         if (previous && !_InterlockedDecrement(&previous->uiRefCount))
         {
             BSXAudio2StreamState_dtor(previous);
@@ -2227,9 +2224,8 @@ BSTSmartPointer_BSXAudio2StreamState& BSTSmartPointer_BSXAudio2StreamState::BSTS
 
 // @f4 0x141affab0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSXAudio2GameSound_2 {
-struct BSXAudio2StreamState {
+struct BSXAudio2StreamState : public BSIntrusiveRefCounted {
     ~BSXAudio2StreamState() throw();
-    volatile long uiRefCount;
     static void operator delete(void* memory)
     {
         MemoryManager::Instance().Deallocate(memory, false);
@@ -2245,9 +2241,7 @@ BSTSmartPointer_BSXAudio2StreamState* BSTSmartPointer_BSXAudio2StreamState::BSTS
 {
     BSXAudio2StreamState* old = pPtr;
     if (apRhs != old) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->uiRefCount);
-        pPtr = apRhs;
+        pPtr = BSTSmartPointerIntrusiveRefCount<BSXAudio2StreamState>::Acquire(apRhs);
         if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
             delete old;
         }

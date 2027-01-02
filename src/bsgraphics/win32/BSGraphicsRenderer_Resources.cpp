@@ -15,6 +15,7 @@
 #include "layout/BSGraphics_RendererData.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "shared/NiBinaryStream.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141d35ac0  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:85
 namespace ns_BSGraphics_Renderer_SetTextureLoadLevel {
@@ -1058,9 +1059,9 @@ void GetMipSizes(unsigned int* apOutSizes, TextureHeader const& aHeader)
         unsigned int rowSize, numRows;
         if (compressed) {
             unsigned int w = 0;
-            if (uiw) { w = (uiw + 3) >> 2; if (w < minimum) w = minimum; }
+            if (uiw) { w = (uiw + 3) >> 2; w = BSMAX(minimum, w); }
             unsigned int h = 0;
-            if (uih) { h = (uih + 3) >> 2; if (h < minimum) h = minimum; }
+            if (uih) { h = (uih + 3) >> 2; h = BSMAX(minimum, h); }
             rowSize = w * blockSize;
             numRows = h;
         } else {

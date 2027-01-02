@@ -17,6 +17,7 @@
 #include "types/NiNode.h"
 #include "enums/BGSBodyPartDefs.h"
 #include "NiPoint3.h"
+#include "shared/bscoremath.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_ConeProjectile[16 * 4]; }
 
 // @f4 0x140fa80f0  game/ai/combat/ConeProjectile.cpp:325
@@ -349,8 +350,7 @@ bool ConeProjectile::HandleHits(const hknpAllHitsCollector &arCollector, const N
                     NiPoint3 hitDirection = pos;
                     hitDirection.Unitize();
                     float fangle = acosf(hitDirection.Dot(direction)) * DEG_TO_RAD_ConeProjectile;
-                    if (fangle < 90.0f)
-                        fangle = 90.0f;
+                    fangle = BSMAX(90.0f, fangle);
                     float fForce = ((90.0f - fangle) * fConeProjectileForceMult.uValue.f + fConeProjectileForceBase.uValue.f) * Projectile_GetProjectileBase(this)->fForce;
                     const hknpMotion &motion = pWorld->spWorldNP->getMotion(body.m_motionId);
                     CFilter filter;

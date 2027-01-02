@@ -21,6 +21,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "BSTObjectArena.h"
 #include "MemoryManager.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x1414aeae0  bsanimation/BSAnimationSystemUtils.cpp:105
 namespace ns_AnimationSystemUtils_BSAnimationInitSDM {
@@ -42,16 +43,12 @@ void AnimationSystemUtils_BSAnimationInitSDM()
 namespace ns_AnimationSystemUtils_BSAnimationKillSDM {
 class AnimationFileListener {
 public:
-    virtual void Destroy(bool releaseStorage);
+    virtual ~AnimationFileListener();
 };
-extern AnimationFileListener* BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void AnimationSystemUtils_BSAnimationKillSDM() {
-    if (BSTSingletonSDMBase_pinstanceS_AnimationFileListener) {
-        BSTSingletonSDMBase_pinstanceS_AnimationFileListener->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_AnimationFileListener = nullptr;
-    }
+    BSTSingletonSDM<AnimationFileListener, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 }
 }   // namespace ns_AnimationSystemUtils_BSAnimationKillSDM
 

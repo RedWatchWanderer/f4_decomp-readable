@@ -33,6 +33,7 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "MemoryManager.h"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class CompanionMenuEnabled;
@@ -1009,7 +1010,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<CompanionMenuEnabled >* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -1017,10 +1017,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<CompanionMenuEnabled >::Process
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CompanionMenuEnabled_ProcessEvent

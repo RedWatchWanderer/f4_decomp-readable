@@ -18,6 +18,7 @@
 #include "shared/BSTDerivedCreator.h"
 #include "fields/MovementTweenerAgentFixedDelta.h"
 #include "IMovementState.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1424f7ec0  bspathfinding/MovementTweenerAgentFixedDelta.cpp:53
 namespace ns_IMovementSetCorrectionData_dtor {
@@ -542,7 +543,7 @@ float MovementTweenerAgentFixedDelta_GetTweenerTimeRemaining(MovementTweenerAgen
     const float* fields = reinterpret_cast<const float*>(object);
     float second = fields[0x64 / 4];
     float first = fields[0x5C / 4];
-    float end = first > second ? first : second;
+    float end = BSMAX(first, second);
     float left = end - fields[2];
     if (left > 0.0f) {
         return left;

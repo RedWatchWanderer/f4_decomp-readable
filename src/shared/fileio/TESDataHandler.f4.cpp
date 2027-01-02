@@ -3461,7 +3461,6 @@ extern BGSEncounterZone* BGSEncounterZone_pNoZone;
 extern void *pDefaultWater;
 extern FormArray<NamedEntry *> *BGSDefaultObject_pAllObjectsA;
 extern ProjectileManager *BSTSingletonSDMBase_pinstanceS_Projectile;
-extern PlayerRegionState *BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 extern MainState *appMain;
 extern BGSCreatedObjectManager *BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 extern NavMeshObstacleManager *BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
@@ -3567,10 +3566,7 @@ bool TESDataHandler::ClearData() {
     Projectile_Manager_ForceCleanup(BSTSingletonSDMBase_pinstanceS_Projectile);
   DeferredDeleter_DeleteAll();
   NiObjectGarbage_ClearAll(false);
-  if (BSTSingletonSDMBase_pinstanceS_PlayerRegionState) {
-    BSTSingletonSDMBase_pinstanceS_PlayerRegionState->~PlayerRegionState();
-    BSTSingletonSDMBase_pinstanceS_PlayerRegionState = 0;
-  }
+  BSTSingletonSDM<PlayerRegionState, BSTSingletonSDMOpStaticBuffer>::KillSDM();
   BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(ObjectRefHandle(hPlayer));
   pPlayer.Reset();
   if (!appMain->bKeepCreatedObjects) {

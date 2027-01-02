@@ -23,6 +23,7 @@
 #include "types/BSPathingNode.h"
 #include "types/MovementMessage.h"
 #include "enums/RAYCAST_REQUEST_TYPE.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x142555720  bspathfinding/BSPathingSearchRayCast.cpp:68
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -273,7 +274,7 @@ RAYCASTPATH_RESULT BSPathingSearchRayCast::BuildPath(BSRayCastPathRequest& aRequ
         float gz = goal.z;
         float sz = start.z;
         float fzmin = (sz < gz) ? sz : gz;
-        float zMax = (sz > gz) ? sz : gz;
+        float zMax = BSMAX(sz, gz);
         // Q14: 3D center with Z midpoint (dead-stored after BoundsMin.z/BoundsMax.z overrides) matches the XMM register/schedule order in the direct bounds block
         NiPoint3 c((start.x + goal.x) * 0.5f, (start.y + goal.y) * 0.5f, (fzmin + zMax) * 0.5f);
         NiPoint3 h(maxXY * 0.5f, maxXY * 0.5f, 0.0f);

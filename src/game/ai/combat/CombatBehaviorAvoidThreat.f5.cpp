@@ -18,6 +18,7 @@
 #include "shared/CombatViewController.h"
 #include "types/CombatAimController.h"
 #include "types/CombatPath.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1410e1810  game/ai/combat/CombatBehaviorAvoidThreat.cpp:494
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -460,7 +461,7 @@ void CombatBehaviorDodgeThreat::Enter() {
         float fHeadingDot = delta.Dot(threatHeading);
         float fProj = fDistSq / fHeadingDot;
         float fSideSq = fProj * fProj - fDistSq;
-        float fthreatPerpDistance = sqrtf(fSideSq > 0.0f ? fSideSq : 0.0f);
+        float fthreatPerpDistance = sqrtf(BSMAX(fSideSq, 0.0f));
         float fSideSign = Cross(delta, NiPoint3::UNIT_Z).Dot(threatHeading);
         if (fSideSign < 0.0f)
           fthreatPerpDistance = -fthreatPerpDistance;

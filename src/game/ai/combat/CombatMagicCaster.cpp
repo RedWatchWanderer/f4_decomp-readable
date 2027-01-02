@@ -50,6 +50,7 @@
 #include "enums/MagicSystem.h"
 #include "types/CombatInventoryItem.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141053a70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatMagicCaster_lambda_3917b636_operator_call {
@@ -504,7 +505,7 @@ void CombatMagicItemData::AddEffect(EffectItem* apEffect, CombatMagicEffectData*
     else
     {
         weight = (float)EffectItem_GetDuration(apEffect);
-        weight = (weight > 1.0f) ? weight : 1.0f;
+        weight = BSMAX(weight, 1.0f);
     }
 
     MagicItem* setting = apEffect->pEffectSetting;

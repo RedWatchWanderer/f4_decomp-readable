@@ -79,6 +79,7 @@
 #include "BSTScatterTable.h"
 #include "BSTSet.h"
 #include "types/CombatInventoryResourceManager.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct FindEquippedItemFunctor;
@@ -3383,7 +3384,7 @@ float Owner::GetLargestValue(int32_t aeCategory)
         CombatInventoryItem* pitem = lists[aeCategory][i];
         if (CombatInventory_IsItemValid(pitem)) {
             float value = pitem->GetMaxRange();
-            largest = value < largest ? largest : value;
+            largest = BSMAX(largest, value);
         }
     }
     return largest;

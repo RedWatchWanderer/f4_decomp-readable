@@ -8,6 +8,7 @@
 #include "f4_common.h"
 #include "Actor.h"
 #include "hkPlanarPrelude.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14083fac0  game/ai/camera/VATSCameraStates.cpp:66
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -75,8 +76,8 @@ bool GetBoundValues(const TESObjectREFR& arRefr, NiPoint3& arCenter, float& arMa
     arCenter = NiPoint3A(_mm_mul_ps(_mm_add_ps(_mm_load_ps(&boundMin.x), _mm_load_ps(&boundMax.x)), xmm_3f0000003f0000003f0000003f000000));
     arCenter += arRefr.data.Location;
     __declspec(align(16)) NiPoint3A extents(_mm_sub_ps(_mm_load_ps(&boundMax.x), _mm_load_ps(&boundMin.x)));
-    float maximum = extents.x > extents.y ? extents.x : extents.y;
-    arMaxExtent = (maximum > extents.z ? maximum : extents.z) + margin;
+    float maximum = BSMAX(extents.x, extents.y);
+    arMaxExtent = (BSMAX(maximum, extents.z)) + margin;
     return true;
 }
 }

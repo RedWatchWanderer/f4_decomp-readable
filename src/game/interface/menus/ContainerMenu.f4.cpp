@@ -88,6 +88,7 @@
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "enums/ITEM_REMOVE_REASON.h"
 #include "shared/BGSOpenCloseForm.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141263750  game/interface/menus/ContainerMenu.cpp:347
 namespace ns_ContainerMenu_ctor {
@@ -1103,7 +1104,7 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
         bool banyTempStack = false;
         ForEachStack(arEntry, StackFunc(uistackCount, this, spdroppedItem, spcontainer, pitemAliasExtra, banyTempStack,
                                         data));
-        const unsigned int uicount = bplantExplosive ? 1 : (auiAmount < uistackCount ? auiAmount : uistackCount);
+        const unsigned int uicount = bplantExplosive ? 1 : (BSMIN(auiAmount, uistackCount));
         data.iNumber = uicount;
         if (abFromContainer)
           pPlayer->PlayPickUpSound(pobj, true, false);

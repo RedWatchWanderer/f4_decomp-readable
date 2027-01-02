@@ -38,6 +38,7 @@
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -376,7 +377,7 @@ void BGSProcedureStayAway::UpdateExecState(BGSProcessContext &arContext) const {
   IntData *pData3 = static_cast<IntData *>(Parameters.GetParam(3, ppackData));
   IntData *pData1 = static_cast<IntData *>(Parameters.GetParam(1, ppackData));
   rexecState->fData14 =
-      pDistance->value > fAIDistanceRadiusMinLocation_uValue_str ? pDistance->value : fAIDistanceRadiusMinLocation_uValue_str;
+      BSMAX(pDistance->value, fAIDistanceRadiusMinLocation_uValue_str);
   rexecState->iData18 = pData3->value;
   rexecState->iData10 = pData1->value;
   rexecState->bData38 = GetBool(arContext, 4);

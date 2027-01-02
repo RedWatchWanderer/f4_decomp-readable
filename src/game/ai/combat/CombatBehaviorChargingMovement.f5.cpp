@@ -42,6 +42,7 @@
 #include "types/BSPathingNode.h"
 #include "types/CombatPath.h"
 #include "TESObjectREFR.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1408467a0  game/ai/combat/CombatBehaviorChargingMovement.cpp:416
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -517,7 +518,7 @@ void CombatBehaviorContextChargingMovement::Update()
     else
     {
         float fTime = fTimeInCloseProximityToTarget - appTimer_fDelta;
-        fTimeInCloseProximityToTarget = fTime >= 0.0f ? fTime : 0.0f;
+        fTimeInCloseProximityToTarget = BSMAX(0.0f, fTime);
     }
 
     if (fdistSqFromTarget <= fgoCloseIfNotHittingDistanceSq)
@@ -528,7 +529,7 @@ void CombatBehaviorContextChargingMovement::Update()
     else
     {
         float fTime = fTimeNearTargetWithoutHitting - appTimer_fDelta;
-        fTimeNearTargetWithoutHitting = fTime < 0.0f ? 0.0f : fTime;
+        fTimeNearTargetWithoutHitting = BSMAX(0.0f, fTime);
     }
 
     ProblematicFlipThrowTargets.Update();

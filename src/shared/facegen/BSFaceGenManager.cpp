@@ -1,5 +1,7 @@
 // Functions of shared/facegen/BSFaceGenManager in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -48,6 +50,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 #include "BSTObjectArena.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1406784e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenManager_lambda_3917b636_operator_call {
@@ -2932,9 +2936,7 @@ void BSFaceGenDB_TRI_QueuedHandles_dtor(QueuedHandles* self)
 
 // @f4 0x14067d260  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSFaceGenManager {
-struct BSFaceGenUtils_FaceGenData {
-    uint32_t uiRefCount;
-};
+struct BSFaceGenUtils_FaceGenData : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_BSFaceGenUtils_FaceGenData {
     BSFaceGenUtils_FaceGenData* pPtr;
@@ -2948,9 +2950,7 @@ BSTSmartPointer_BSFaceGenUtils_FaceGenData* BSTSmartPointer_operator_assign_BSFa
     BSFaceGenUtils_FaceGenData* incoming = aRhs->pPtr;
     BSFaceGenUtils_FaceGenData* ptmp = handle->pPtr;
     if (incoming != ptmp) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<BSFaceGenUtils_FaceGenData>::Acquire(incoming);
         if (ptmp && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
             BSFaceGenUtils_FaceGenData_dtor(ptmp);
             MemoryManager::Instance().Deallocate(ptmp, false);

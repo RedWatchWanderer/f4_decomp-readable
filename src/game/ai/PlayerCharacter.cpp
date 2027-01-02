@@ -134,6 +134,7 @@
 #include "layout/NiPointer_BSLight.h"
 #include "layout/PlayerCharacter.h"
 #include "layout/TES.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140e958a0  VC/time.inl:132
 // The linker folds every out-of-line copy of the VC++ 2012 CRT inline
@@ -3556,7 +3557,7 @@ bool PlayerCharacter_ReloadWeapon(PlayerCharacter* self, BGSObjectInstanceT_TESO
         {
             unsigned int limit = Actor_GetCurrentAmmoCount(self, BGSEquipIndex_DEFAULT);
             int32_t count = self->EquippingAmmoCount;
-            Actor_SetCurrentAmmoCount(self, BGSEquipIndex_DEFAULT, limit < (unsigned int)count ? limit : (unsigned int)count);
+            Actor_SetCurrentAmmoCount(self, BGSEquipIndex_DEFAULT, BSMIN(limit, (unsigned int)count));
             self->EquippingAmmoCount = -1;
         }
     }
@@ -19533,7 +19534,7 @@ bool PlayerCharacter::ObjectCloseEnoughToPickUp(TESObjectREFR const* apRef) cons
         _mm_store_ps(&delta.x, vDelta);
 
         // Reach is the larger of the player's pick-up distance and the base reach.
-        float fMax = fActivatePickLength_G_uValue_str > this->fTelekinesisDistance ? fActivatePickLength_G_uValue_str : this->fTelekinesisDistance;
+        float fMax = BSMAX(fActivatePickLength_G_uValue_str, this->fTelekinesisDistance);
 
         float fSqrDist = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
         if (fSqrDist <= fMax * fMax)

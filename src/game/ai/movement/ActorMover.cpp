@@ -1,5 +1,7 @@
 // Functions of game/ai/movement/ActorMover in the original source (src: PDB 1.10.155).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
@@ -47,6 +49,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_IMovementParameters.h"
+#include "BSTSmartPointer.h"
 
 // @f4 0x140f1ebd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorMover_lambda_3917b636_operator_call {
@@ -1983,19 +1986,16 @@ uint32_t ActorMover_lambda_d5ae8381_operator_call(Functor* self, Form** arEquipp
 }   // namespace ns_ActorMover_lambda_d5ae8381_operator_call
 
 // @f4 0x140f23070  bssystem/BSTSmartPointer.h:224
-struct RefCounted
+struct RefCounted : public BSIntrusiveRefCounted
 {
 	virtual ~RefCounted();
-	long uiRefCount;
 };
 
 RefCounted** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFly(RefCounted** apThis, RefCounted* const* apOther)
 {
 	RefCounted* pNew = *apOther;
 	RefCounted* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
+	*apThis = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(pNew);
 	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
 		delete ptmp;
 	return apThis;

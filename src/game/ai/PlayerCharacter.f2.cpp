@@ -45,6 +45,7 @@
 #include "layout/PlayerCharacter.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140e9ea70  game/ai/PlayerCharacter.cpp:14029
 namespace ns_PlayerCharacter_UpdateISM {
@@ -378,10 +379,7 @@ float PlayerCharacter::GetDialogueViewingOffsetAngle()
                 viewingOffset = lookDelta.GetZAngleFromVector() - yaw;
                 const float pi = 3.14159265358979323846f;
                 const float twoPi = 2.0f * pi;
-                if (viewingOffset > pi)
-                    viewingOffset = fmodf(viewingOffset - (-pi), twoPi) - pi;
-                else if (viewingOffset < -pi)
-                    viewingOffset = fmodf(viewingOffset - (-pi), twoPi) + pi;
+                BSWrap(viewingOffset, -pi, pi);
             }
         }
     }
@@ -1028,7 +1026,7 @@ struct Entity
 void PlayerCharacter_LockOutOfTerminal(Entity* entity, uint32_t* input)
 {
     float raw = (float)iTerminalLockoutTime_uValue_str;
-    float limit = raw < 0.0f ? 0.0f : raw;
+    float limit = BSMAX(0.0f, raw);
 
     BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_TERMINAL_LOCKOUT_TIME, entity, &limit);
 
@@ -1609,10 +1607,7 @@ void PlayerCharacter::UpdateControllerSprint()
             direction = 0.0f;
         } else {
             direction = atan2f(controls->Data_MoveInputVec_x, controls->Data_MoveInputVec_y);
-            if (direction > pi)
-                direction = fmodf(direction - -pi, twoPi) - pi;
-            else if (!(direction >= -pi))
-                direction = fmodf(direction - -pi, twoPi) + pi;
+            BSWrap(direction, -pi, pi);
         }
 
         const ActorValueInfo& rinfo = GetActionCostActorValue();
@@ -1792,10 +1787,7 @@ void PlayerCharacter::FilterControllerOutput(const MovementData &arPreviousFrame
             && arPreviousFrameData.fMovementSpeed >= 5.0f
             && !bTurning)
         {
-            if (arInOutData.MovementRotation.z > 1.5707964f)
-                arInOutData.MovementRotation.z = 1.5707964f;
-            else if (arInOutData.MovementRotation.z < -1.5707964f)
-                arInOutData.MovementRotation.z = -1.5707964f;
+            BSClamp(arInOutData.MovementRotation.z, -1.5707964f, 1.5707964f);
         }
     }
 
@@ -2191,7 +2183,7 @@ bool PlayerCharacter::DampenInput(float& arAcceleration, float& arDeceleration) 
         {
             float fMaxSpeed = maxSpeeds.Speeds[Movement::MaxSpeeds::DIRECTION_FORWARD][Movement::MaxSpeeds::SPEED_RUN];
             arAcceleration = fMaxSpeed / dampenAccelerationTime;
-            arDeceleration = (fMaxSpeed > currentSpeedC ? fMaxSpeed : currentSpeedC) / dampenDecelerationTime;
+            arDeceleration = (BSMAX(fMaxSpeed, currentSpeedC)) / dampenDecelerationTime;
         }
         else
         {

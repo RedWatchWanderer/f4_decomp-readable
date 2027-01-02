@@ -9,6 +9,7 @@
 #include <float.h>
 #include <math.h>
 #include "types/BSPathingSpline.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1424d62b0  bspathfinding/BSPathingSpline.cpp:99
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -121,8 +122,7 @@ float BSPathingSpline_ApproxLength(const CubicPath *path, float afStartParam, fl
     for (unsigned i = 0; i < aiSubdivisions; ++i) {
         float step = 1.0f / aiSubdivisions;
         float t = afStartParam + (afEndParam - afStartParam) * (i + 1) * step;
-        if (t > 1.0f) t = 1.0f;
-        else if (t < 0.0f) t = 0.0f;
+        BSClamp(t, 0.0f, 1.0f);
         CurvePoint newPoint;
         path->evaluate(t, newPoint);
         float x = newPoint.x - lastPoint.x;
@@ -167,10 +167,7 @@ float BSPathingSpline::ApproxXYLength(float afStartParam, float afEndParam,
   while (i < aiSubdivisions) {
     ++i;
     float t = afStartParam + (afEndParam - afStartParam) * i / aiSubdivisions;
-    if (t > 1.0f)
-      t = 1.0f;
-    else if (t < 0.0f)
-      t = 0.0f;
+    BSClamp(t, 0.0f, 1.0f);
     NiPoint3 newPoint;
     Evaluate(t, newPoint);
     float dx = newPoint.x - lastPoint.x;

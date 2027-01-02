@@ -41,6 +41,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTSmartPointer.h"
 #include "BSIntrusiveRefCounted.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140bb6d50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ScopeMenu_lambda_3917b636_operator_call {
@@ -1239,8 +1240,7 @@ void FadeCallback::Transition(int32_t aeTargetState)
                 else
                     speed = TESObjectWEAP_fDefaultSightedTransitionSeconds;
                 ffadeTime = speed - 0.1f;
-                if (!(ffadeTime > 0.1f))
-                    ffadeTime = 0.1f;
+                ffadeTime = BSMAX(ffadeTime, 0.1f);
             }
             else
             {

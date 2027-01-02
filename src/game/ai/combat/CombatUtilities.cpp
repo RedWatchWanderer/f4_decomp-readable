@@ -111,6 +111,7 @@
 #include "layout/EquippedItem.h"
 #include "shared/BSTTuple.h"
 #include "BSTArray.inl"
+#include "shared/bscoremath.h"
 
 // @f4 0x1410ae0e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatUtilities_lambda_3917b636_operator_call {
@@ -5247,7 +5248,7 @@ int AvoidLambda::CombatUtilities_lambda_5d91e673_operator_call(const AvoidNode& 
                                  NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
             if (CombatMathUtilities::CalculateIntersection(*movingSphere, s.shape, fintersectionMult)) {
 
-float cur = *fminIntersectionMult; if (fintersectionMult <= cur) cur = fintersectionMult; *fminIntersectionMult = cur;
+float cur = *fminIntersectionMult; cur = BSMIN(cur, fintersectionMult); *fminIntersectionMult = cur;
                 *bresult = (*afMinDistance >= 0.0f && fintersectionMult * *fdistance >= *afMinDistance) ? 1 : 0;
             }
         }
@@ -5998,7 +5999,7 @@ int MaxRangeFunctor::operator()(const BGSObjectInstance& arEquippedItem) const
     {
         float fitemRange = CombatUtilities::CalculateItemAccurateRange(*arRangeFunctor->arAttacker, *arRangeFunctor->apTarget, arEquippedItem, 0);
         float cur = *frange;
-        *frange = cur > fitemRange ? cur : fitemRange;
+        *frange = BSMAX(cur, fitemRange);
     }
     return 1;
 }
@@ -6045,8 +6046,7 @@ int Visitor::CombatUtilities_lambda_287b762c_operator_call(Form** form)
         CombatUtilities_CalculateItemRanges(in->first, form, &r, 0);
         float v = r.fMaxRange;
         float cur = *frange;
-        if (!(cur > v))
-            cur = v;
+        cur = BSMAX(cur, v);
         *frange = cur;
     }
     return BSContainer::Continue;
@@ -6192,7 +6192,7 @@ int ItemRangeClosure::CombatUtilities_lambda_3a5c52fb_operator_call( const Equip
 		CombatActorRef* pOwner = *pSelf->arRangeFunctor;
 		float fRange = GetItemMaxRange( pOwner->pActor, rpItem->Item );
 		float& rfMax = *pSelf->frange;
-		rfMax = rfMax > fRange ? rfMax : fRange;
+		rfMax = BSMAX(rfMax, fRange);
 	}
 	return BSContainer::Continue;
 }
@@ -7140,11 +7140,9 @@ namespace CombatNavmeshUtilities {
         if (pNavmesh->Triangles_pBuffer[arIntersectionEdgeLocation.usTriangle].ucTraversalFlags & 4) {
             float fWater = tes->GetWaterHeight(arIntersectionEdgeLocation.Location);
             float fZ = arEndLocation.z;
-            if (fZ >= fWater)
-                fZ = fWater;
+            fZ = BSMIN(fZ, fWater);
             float fHeight = arIntersectionEdgeLocation.Location.z;
-            if (!(fHeight > fZ))
-                fHeight = fZ;
+            fHeight = BSMAX(fHeight, fZ);
             arIntersectionEdgeLocation.Location.z = fHeight;
         } else if (!bresult) {
             pNavmesh->ComputeTriangleZForLocation(arIntersectionEdgeLocation.usTriangle, arIntersectionEdgeLocation.Location, arIntersectionEdgeLocation.Location.z);
@@ -7248,11 +7246,9 @@ namespace CombatNavmeshUtilities {
         if (pNavmesh->Triangles_pBuffer[arIntersectionEdgeLocation.usTriangle].ucTraversalFlags & 4) {
             float fWater = tes->GetWaterHeight(arIntersectionEdgeLocation.Location);
             float fZ = arEndLocation.z;
-            if (fZ >= fWater)
-                fZ = fWater;
+            fZ = BSMIN(fZ, fWater);
             float fHeight = arIntersectionEdgeLocation.Location.z;
-            if (!(fHeight > fZ))
-                fHeight = fZ;
+            fHeight = BSMAX(fHeight, fZ);
             arIntersectionEdgeLocation.Location.z = fHeight;
         } else if (!bresult) {
             pNavmesh->ComputeTriangleZForLocation(arIntersectionEdgeLocation.usTriangle, arIntersectionEdgeLocation.Location, arIntersectionEdgeLocation.Location.z);
@@ -7400,11 +7396,9 @@ namespace CombatNavmeshUtilities {
         if (pNavmesh->Triangles_pBuffer[arIntersectionEdgeLocation.usTriangle].ucTraversalFlags & 4) {
             float fWater = tes->GetWaterHeight(arIntersectionEdgeLocation.Location);
             float fZ = arEndLocation.z;
-            if (fZ >= fWater)
-                fZ = fWater;
+            fZ = BSMIN(fZ, fWater);
             float fHeight = arIntersectionEdgeLocation.Location.z;
-            if (!(fHeight > fZ))
-                fHeight = fZ;
+            fHeight = BSMAX(fHeight, fZ);
             arIntersectionEdgeLocation.Location.z = fHeight;
         } else if (!bresult) {
             pNavmesh->ComputeTriangleZForLocation(arIntersectionEdgeLocation.usTriangle, arIntersectionEdgeLocation.Location, arIntersectionEdgeLocation.Location.z);

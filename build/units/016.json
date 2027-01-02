@@ -33392,7 +33392,8 @@
 "vHk2BSScaleSC_m128_f32_2_BGSProcedureStayAway":"0x1458ceb78",
 "vHk2BSScaleSC_m128_f32_2_BGSSceneFiller":"0x1458cebf8",
 "vHk2BSScaleSC_m128_f32_2_CellHfCollision":"0x1458cf178",
-"vHk2BSScaleSC_m128_f32_2_HeightFieldCaster":"0x1458cf1b8"
+"vHk2BSScaleSC_m128_f32_2_HeightFieldCaster":"0x1458cf1b8",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@UAnimationDataSetupEvent@ns_BSTGlobalEvent_EventSource_AnimationDataSetupEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_AnimationDataSetupEvent_ProcessEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@UAnimationDataSetupEvent@ns_BSTGlobalEvent_EventSource_AnimationDataSetupEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_AnimationDataSetupEvent_ProcessEvent@@@@@@@@2PEAV?$EventSource@UAnimationDataSetupEvent@ns_BSTGlobalEvent_EventSource_AnimationDataSetupEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_AnimationDataSetupEvent_ProcessEvent@@EA":"0x1458cec78"
 }
 },
 {
@@ -47223,7 +47224,8 @@
 "vHk2BSScaleSC_m128_f32_2_BGSProcedureStayAway":"0x1458ceb78",
 "vHk2BSScaleSC_m128_f32_2_BGSSceneFiller":"0x1458cebf8",
 "vHk2BSScaleSC_m128_f32_2_CellHfCollision":"0x1458cf178",
-"vHk2BSScaleSC_m128_f32_2_HeightFieldCaster":"0x1458cf1b8"
+"vHk2BSScaleSC_m128_f32_2_HeightFieldCaster":"0x1458cf1b8",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@UDynamicIdleDataSingletonHelper@ns_DynamicIdleDataSingleton_KillSDM@@U?$BSTSingletonSDMOpStaticBuffer@UDynamicIdleDataSingletonHelper@ns_DynamicIdleDataSingleton_KillSDM@@@@@@@@2PEAUDynamicIdleDataSingletonHelper@ns_DynamicIdleDataSingleton_KillSDM@@EA":"0x1458cede0"
 }
 },
 {
@@ -122736,7 +122738,8 @@
 "sImpactParticleWoodDefault_uValue_str":"0x143727b90",
 "sSplashParticles_uValue_str":"0x14372b550",
 "tes":"0x145aa4288",
-"uGridsToLoad_uValue_str":"0x1436d9b50"
+"uGridsToLoad_uValue_str":"0x1436d9b50",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VTESIdleManager@ns_TES_KillSDM@@U?$BSTSingletonSDMOpStaticBuffer@VTESIdleManager@ns_TES_KillSDM@@@@@@@@2PEAVTESIdleManager@ns_TES_KillSDM@@EA":"0x1458d0aa0"
 }
 },
 {
@@ -131282,7 +131285,8 @@
 "__real@461c4000":"0x142c57a78",
 "_tls_index":"0x1467347b4",
 "atexit":"0x142936bcc",
-"memset":"0x142936d38"
+"memset":"0x142936d38",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@UPlayerRegionState@ns_TESDataHandler_ClearData@@U?$BSTSingletonSDMOpStaticBuffer@UPlayerRegionState@ns_TESDataHandler_ClearData@@@@@@@@2PEAUPlayerRegionState@ns_TESDataHandler_ClearData@@EA":"0x1458d3300"
 }
 },
 {
@@ -167186,7 +167190,8 @@
 "vHk2BSScaleSC_m128_f32_2_TESForm":"0x1458d4158",
 "vHk2BSScaleSC_m128_f32_2_TESLeveledList":"0x1458d41f8",
 "vHk2BSScaleSC_m128_f32_2_TESProduceForm":"0x1458d4248",
-"vHk2BSScaleSC_m128_f32_2_TESSpellList":"0x1458d4388"
+"vHk2BSScaleSC_m128_f32_2_TESSpellList":"0x1458d4388",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@UPickRefStateChangedEvent@ns_BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ProcessEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@UPickRefStateChangedEvent@ns_BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ProcessEvent@@@@@@@@2PEAV?$EventSource@UPickRefStateChangedEvent@ns_BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ProcessEvent@@EA":"0x1458d42c0"
 }
 },
 {

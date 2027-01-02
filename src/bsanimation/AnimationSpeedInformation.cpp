@@ -37,6 +37,7 @@
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "shared/bscoremath.h"
 
 template <class T0, class T1> struct BSTTuple;
 namespace AnimationSpeedInformationTypes { struct RequestedSpeed; }
@@ -337,7 +338,7 @@ float AnimationSpeedContour::CompareSpeedToContour(
                 float fAdjustment = 0.0f;
                 if (fRatio >= 0.0f)
                 {
-                    fAdjustment = (-fRatio > -fSameBinAdjustmentFactorS_uValue_str) ? -fRatio : -fSameBinAdjustmentFactorS_uValue_str;
+                    fAdjustment = BSMAX(-fRatio, -fSameBinAdjustmentFactorS_uValue_str);
                 }
                 else
                 {

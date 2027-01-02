@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <math.h>
+#include "shared/bscoremath.h"
 
 // @f4 0x1412506c0  game/ai/camera/PlayerCameraTransitionState.cpp:65
 struct NiPoint3 {
@@ -137,10 +138,7 @@ void PlayerCameraTransitionState::Update(StatePtr &aspNextState) {
   float fprogress = 1.0f;
   if (uiDuration) {
     fprogress = float(appTimer_uiLastTime - uiStartTime) / float(uiDuration);
-    if (fprogress > 1.0f)
-      fprogress = 1.0f;
-    else if (fprogress < 0.0f)
-      fprogress = 0.0f;
+    BSClamp(fprogress, 0.0f, 1.0f);
     switch (eInterpolation) {
     case SmoothStep:
       fprogress = (3.0f - 2.0f * fprogress) * (fprogress * fprogress);

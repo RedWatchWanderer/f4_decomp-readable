@@ -86,6 +86,7 @@
 #include "types/ActionInput.h"
 #include "types/MovementMessageFreezeDirection.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140d6ddb0  game/ai/Actor.cpp:1262
 namespace ns_WeaponHandlerHelper_WeaponSheatheHandler {
@@ -20211,18 +20212,12 @@ void Actor::Actor_SetLooking(float afAngle)
         if (state >= 3 && state <= 4)
             fmaxLookingDown = fSittingMaxLookingDown.uValue.f * DEG_1_Actor;
     }
-    if (afAngle > fmaxLookingDown)
-        afAngle = fmaxLookingDown;
-    else if (!(afAngle >= maxUp))
-        afAngle = maxUp;
+    BSClamp(afAngle, maxUp, fmaxLookingDown);
     if (this == TESObjectREFR_pPlayerRefr)
     {
         float playerDown = -(fPlayerMaxLookDown.uValue.f * DEG_TO_RAD_Actor);
         float playerUp = -(fPlayerMaxLookUp.uValue.f * DEG_TO_RAD_Actor);
-        if (afAngle > playerDown)
-            afAngle = playerDown;
-        else if (!(afAngle >= playerUp))
-            afAngle = playerUp;
+        BSClamp(afAngle, playerUp, playerDown);
     }
     TESObjectREFR_SetAngleOnReferenceX(afAngle);
     if (this == TESObjectREFR_pPlayerRefr || (sprider.m_pObject && sprider.m_pObject == pPlayer))

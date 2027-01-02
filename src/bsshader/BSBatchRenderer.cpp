@@ -25,6 +25,7 @@
 #include "enums/BATCHRENDERER_CREATION_MODE.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTArray.inl"
+#include "shared/bscoremath.h"
 
 // @f4 0x14287daf0  bsshader/BSBatchRenderer.cpp:115
 namespace ns_BSBatchRenderer_ctor {
@@ -2186,8 +2187,7 @@ float BSBatchRenderer::GetNextAlphaDepth(const NiPoint3& arViewDir, float afRadi
         fDepth = fViewX * kBound.m_kCenter.x + fViewY * kBound.m_kCenter.y + fViewZ * kBound.m_kCenter.z - afRadiusMultiplier * kBound.m_fRadius;
         if (uiGroupingAlphasGroupCount) {
             float fgroupDepth = pGroupingAlphasGroup[uiGroupingAlphasGroupCount - 1].fDepth;
-            if (fgroupDepth > fDepth)
-                fDepth = fgroupDepth;
+            fDepth = BSMAX(fgroupDepth, fDepth);
         }
     } else if (uiGroupingAlphasGroupCount)
         fDepth = pGroupingAlphasGroup[uiGroupingAlphasGroupCount - 1].fDepth;

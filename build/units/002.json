@@ -19121,7 +19121,8 @@
 "__real@7f7fffff":"0x142c48d68",
 "__xmm@7fffffff7fffffff7fffffff7fffffff":"0x142c48f30",
 "__xmm@80000000800000008000000080000000":"0x142c49190",
-"atan2f":"0x142936e22"
+"atan2f":"0x142936e22",
+"fmodf":"0x142936d50"
 }
 },
 {
@@ -112642,7 +112643,8 @@
 "imp_memmove_s":"0x142c18040",
 "inflate":"0x141b56d40",
 "inflateEnd":"0x141b586a0",
-"memset_2":"0x142936d38"
+"memset_2":"0x142936d38",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VThreadCursor@ns_BSResource_SDirectory2_KillSDM@@U?$BSTSingletonSDMOpStaticBuffer@VThreadCursor@ns_BSResource_SDirectory2_KillSDM@@@@@@@@2PEAVThreadCursor@ns_BSResource_SDirectory2_KillSDM@@EA":"0x145c05ff0"
 }
 },
 {

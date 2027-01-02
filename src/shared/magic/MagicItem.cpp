@@ -36,6 +36,7 @@
 #include "enums/MagicSystem.h"
 #include "types/MagicItem.h"
 #include "BSTArray.inl"
+#include "shared/bscoremath.h"
 
 // @f4 0x1400775e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicItem_lambda_3917b636_operator_call {
@@ -3530,8 +3531,7 @@ uint32_t LargestAreaFunctor::operator()(const EffectItem* apItem)
 {
     int32_t largest = area;
     int32_t current = EffectItem_GetArea(apItem);
-    if (current > largest)
-        largest = current;
+    largest = BSMAX(current, largest);
     area = largest;
     return 1;
 }
@@ -3554,8 +3554,7 @@ uint32_t LongestDurationFunctor::operator()(const EffectItem* apItem)
 {
     int32_t largest = duration;
     int32_t current = EffectItem_GetDuration(apItem);
-    if (current > largest)
-        largest = current;
+    largest = BSMAX(current, largest);
     duration = largest;
     return 1;
 }

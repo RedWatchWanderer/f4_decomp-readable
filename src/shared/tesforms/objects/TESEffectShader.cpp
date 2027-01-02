@@ -16,6 +16,7 @@
 #include "layout/TESEffectShader.h"
 #include "fields/BSEffectShaderData.h"
 #include "MemoryManager.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14030fe40  bsmain/BSModelDB.h:365
 namespace ns_TESEffectShader_lambda_3763db3e_ctor {
@@ -1153,7 +1154,7 @@ float TESEffectShader::GetFadeInTime()
 {
     float fedgeTime = Data_fEdgeAlphaFullTime + Data_fEdgeAlphaFadeInTime;
     float ffillTime = Data_fFillAlphaFullTime + Data_fFillAlphaFadeInTime;
-    return fedgeTime > ffillTime ? fedgeTime : ffillTime;
+    return BSMAX(fedgeTime, ffillTime);
 }
 }   // namespace ns_TESEffectShader_GetFadeInTime
 

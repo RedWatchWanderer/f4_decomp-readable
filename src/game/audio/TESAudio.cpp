@@ -2,6 +2,8 @@
 #define BSPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSoundHandle.h"
 #include "BSReadWriteLock.h"
@@ -96,6 +98,8 @@
 #include "BSTScatterTable.h"
 #include "BSTSet.h"
 #include "BSTScrapHashMap.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class MenuModeCounterChangedEvent;
@@ -10625,9 +10629,7 @@ void* BSTScatterTableEntry_operator_assign_TESAudio(void* apArg1, void* aRhs)
 namespace ns_BSTSmartPointer_operator_assign_ChildMarkerSet_BSTSmartPointerIntrusiveRefCount_TESAudio {
 extern "C" void BSTScatterTableBase_dtor_PipboyMapData(void* self);
 
-struct RefCounted {
-    volatile long uiRefCount;
-};
+struct RefCounted : public BSIntrusiveRefCounted {};
 
 struct Cls {
     RefCounted* pPtr;
@@ -10638,10 +10640,7 @@ extern "C" Cls* BSTSmartPointer_operator_assign_ChildMarkerSet_BSTSmartPointerIn
     RefCounted* rax = *aRhs;
     RefCounted* ptmp = self->pPtr;
     if (rax != ptmp) {
-        if (rax != nullptr) {
-            _InterlockedIncrement(&rax->uiRefCount);
-        }
-        self->pPtr = rax;
+        self->pPtr = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(rax);
         if (ptmp != nullptr) {
             if (_InterlockedDecrement(&ptmp->uiRefCount) == 0) {
                 BSTScatterTableBase_dtor_PipboyMapData(reinterpret_cast<uint8_t*>(ptmp) + 0x10);
@@ -10657,9 +10656,7 @@ extern "C" Cls* BSTSmartPointer_operator_assign_ChildMarkerSet_BSTSmartPointerIn
 namespace ns_BSTSmartPointer_operator_assign_ChildMarkerSet_BSTSmartPointerIntrusiveRefCount_TESAudio_2 {
 extern "C" void BSTScatterTableBase_dtor_PipboyMapData(void* self);
 
-struct RefCounted {
-    volatile long uiRefCount;
-};
+struct RefCounted : public BSIntrusiveRefCounted {};
 
 struct Cls {
     RefCounted* pPtr;
@@ -10669,10 +10666,7 @@ extern "C" Cls* BSTSmartPointer_operator_assign_ChildMarkerSet_BSTSmartPointerIn
 {
     RefCounted* ptmp = self->pPtr;
     if (apRhs != ptmp) {
-        if (apRhs != nullptr) {
-            _InterlockedIncrement(&apRhs->uiRefCount);
-        }
-        self->pPtr = apRhs;
+        self->pPtr = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(apRhs);
         if (ptmp != nullptr) {
             if (_InterlockedDecrement(&ptmp->uiRefCount) == 0) {
                 BSTScatterTableBase_dtor_PipboyMapData(reinterpret_cast<uint8_t*>(ptmp) + 0x10);
@@ -10690,8 +10684,7 @@ extern "C" {
     void BSSoundHandle_FadeOutAndRelease(void* a, uint32_t size);
 }
 
-struct RefObj {
-    volatile long uiRefCount;
+struct RefObj : public BSIntrusiveRefCounted {
     int32_t CurrSound_iSoundID;
 };
 
@@ -10703,9 +10696,7 @@ RefPtr& BSTSmartPointer_operator_assign_TESAudio(RefPtr* self, const RefPtr& aRh
     RefObj* newPtr = aRhs.pPtr;
     RefObj* ptmp = self->pPtr;
     if (newPtr != ptmp) {
-        if (newPtr)
-            _InterlockedIncrement(&newPtr->uiRefCount);
-        self->pPtr = newPtr;
+        self->pPtr = BSTSmartPointerIntrusiveRefCount<RefObj>::Acquire(newPtr);
         if (ptmp) {
             if (_InterlockedDecrement(&ptmp->uiRefCount) == 0) {
                 if (ptmp->CurrSound_iSoundID != -1)
@@ -10726,8 +10717,7 @@ struct Cls {
     void* pPtr;
 };
 
-struct RefCounted {
-    volatile long uiRefCount;
+struct RefCounted : public BSIntrusiveRefCounted {
     uint32_t CurrSound_iSoundID;
 };
 
@@ -10735,10 +10725,7 @@ extern "C" Cls* BSTSmartPointer_operator_assign_TESAudio_2(Cls* self, RefCounted
 {
     RefCounted* ptmp = static_cast<RefCounted*>(self->pPtr);
     if (apRhs != ptmp) {
-        if (apRhs != nullptr) {
-            _InterlockedIncrement(&apRhs->uiRefCount);
-        }
-        self->pPtr = apRhs;
+        self->pPtr = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(apRhs);
         if (ptmp != nullptr) {
             if (_InterlockedDecrement(&ptmp->uiRefCount) == 0) {
                 if (ptmp->CurrSound_iSoundID != 0xFFFFFFFFU) {

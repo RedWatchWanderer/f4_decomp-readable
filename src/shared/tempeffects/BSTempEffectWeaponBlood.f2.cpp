@@ -3,6 +3,7 @@
 #include "types/TESObjectCELL.h"
 #include "NiAVObject.h"
 #include "types/BSTempEffectWeaponBlood.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1407392b0  shared/tempeffects/BSTempEffectWeaponBlood.cpp:133
 namespace ns_BSTempEffectWeaponBlood_SetBlood {
@@ -28,11 +29,7 @@ struct BSTempEffectWeaponBlood {
 
 // Sets the fade amount (clamped to 0..1).
 void BSTempEffectWeaponBlood::BSTempEffectWeaponBlood_SetBlood(float afStrength, bool abResetLifetime) {
-    if (afStrength > 1.0f) {
-        afStrength = 1.0f;
-    } else if (!(afStrength >= 0.0f)) {
-        afStrength = 0.0f;
-    }
+    BSClamp(afStrength, 0.0f, 1.0f);
     if (abResetLifetime || afStrength < fBloodAmount) {
         fBloodAmount = afStrength;
         BSShaderUtil_SetWeaponBloodAmount(spWeapon, afStrength);

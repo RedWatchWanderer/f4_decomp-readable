@@ -54,6 +54,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "fields/CombatManager.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141083fd0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -752,12 +753,11 @@ float CombatManager::GetTargetLostPercentage(Actor* apTarget) const
         if (pgroup && !pgroup->GetTargetLost(apTarget))
         {
             float fgroupLastKnownTime = pgroup->GetTargetLastKnownTime(apTarget);
-            if (flastKnownTime >= fgroupLastKnownTime)
-                flastKnownTime = fgroupLastKnownTime;
+            flastKnownTime = BSMIN(flastKnownTime, fgroupLastKnownTime);
         }
     }
     float fResult = flastKnownTime / fCombatDetectionLostTimeLimit_uValue_str;
-    return fResult >= 1.0f ? 1.0f : fResult;
+    return BSMIN(fResult, 1.0f);
 }
 }   // namespace ns_CombatManager_GetTargetLostPercentage
 
@@ -787,8 +787,7 @@ float CombatManager::GetStealthPoints(Actor* apTarget)
         if (pgroup != nullptr)
         {
             float fgroupStealthPoints = pgroup->GetTargetStealthPoints(apTarget);
-            if (fstealthPoints >= fgroupStealthPoints)
-                fstealthPoints = fgroupStealthPoints;
+            fstealthPoints = BSMIN(fstealthPoints, fgroupStealthPoints);
         }
     }
     return fstealthPoints;

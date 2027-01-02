@@ -37,6 +37,7 @@
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSContainer.h"
 #include "types/TESObjectCELL.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141370d60  game/script/BGSGameVM.cpp:846
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -842,18 +843,9 @@ GameVM::GameVM()
     TESObjectREFR_Events_RegisterForInitScript(this);
     TESObjectREFR_Events_RegisterForFormIDRemap(this);
 
-    if (fVMUpdateBudgetMS.uValue.f > 10.0f)
-        fVMUpdateBudgetMS.uValue.f = 10.0f;
-    else if (!(fVMUpdateBudgetMS.uValue.f >= 0.1f))
-        fVMUpdateBudgetMS.uValue.f = 0.1f;
-    if (fVMExtraTaskletBudgetMS.uValue.f > 10.0f)
-        fVMExtraTaskletBudgetMS.uValue.f = 10.0f;
-    else if (!(fVMExtraTaskletBudgetMS.uValue.f >= 0.1f))
-        fVMExtraTaskletBudgetMS.uValue.f = 0.1f;
-    if (fVMPostLoadUpdateTimeMS.uValue.f > 10000.0f)
-        fVMPostLoadUpdateTimeMS.uValue.f = 10000.0f;
-    else if (!(fVMPostLoadUpdateTimeMS.uValue.f >= 0.1f))
-        fVMPostLoadUpdateTimeMS.uValue.f = 0.1f;
+    BSClamp(fVMUpdateBudgetMS.uValue.f, 0.1f, 10.0f);
+    BSClamp(fVMExtraTaskletBudgetMS.uValue.f, 0.1f, 10.0f);
+    BSClamp(fVMPostLoadUpdateTimeMS.uValue.f, 0.1f, 10000.0f);
 
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> messageBuffer;
     messageBuffer.SPrintF("Update budget: %fms (Extra tasklet budget: %fms, Load screen budget: %fms)",

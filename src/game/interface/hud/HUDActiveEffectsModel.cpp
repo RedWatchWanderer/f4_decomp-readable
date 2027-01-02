@@ -27,6 +27,7 @@
 #include "types/HUDInventoryChangeMessageEvent.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 struct EndLoadGameEvent;
 
@@ -2665,7 +2666,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<EndLoadGameEvent >* BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent_global;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -2673,10 +2673,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<EndLoadGameEvent >::ProcessEven
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent_global) {
-        BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent_global->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent_global = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<EndLoadGameEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_EndLoadGameEvent_ProcessEvent

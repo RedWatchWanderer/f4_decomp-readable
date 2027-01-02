@@ -51,6 +51,7 @@
 #include "BSTArray.inl"
 #include "BSFixedString.h"
 #include "BSTScatterTable.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1628,8 +1629,7 @@ int VatsEffectControl_lambda_a800e53e_operator_call(Object* object, BSGeometry* 
             if (psegmentData->bIgnoreSegments == 0)
                 value = psegmentData->uiNumSegments;
             uint32_t* current = object->uimaxSegmentCount;
-            if (*current > value)
-                value = *current;
+            value = BSMAX(*current, value);
             *current = value;
         }
     }
@@ -1720,7 +1720,7 @@ uint32_t VatsEffectControl_lambda_9371c7c0_operator_call(const ShapeKeyVisitor* 
             {
                 const uint32_t entry = BSGeometrySegmentData_GetSubSegmentCount(table, index);
                 uint32_t* largest = visitor->uimaxSubSegmentCount;
-                *largest = *largest > entry ? *largest : entry;
+                *largest = BSMAX(*largest, entry);
             }
         }
     }

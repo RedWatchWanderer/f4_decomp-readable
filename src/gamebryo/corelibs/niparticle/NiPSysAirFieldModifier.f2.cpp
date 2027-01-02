@@ -16,6 +16,7 @@
 #include "types/NiPSysModifier.h"
 #include "types/NiParticleInfo.h"
 #include "shared/NiColorA.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141c685b0  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:411
 namespace ns_NiPSysAirFieldModifier_IsEqual {
@@ -850,8 +851,7 @@ void NiPSysAirFieldModifier::UpdateNoAttenuationNoInheritNoSpreadNoMaxDistance(f
     for (unsigned short us = 0; us < pkData->m_usActive; ++us) {
         NiParticleInfo &pkCurrentParticle = pkData->m_pkParticleInfo[us];
         float delta = fTime - pkCurrentParticle.m_fLastUpdate;
-        if (delta < 0.0f)
-            delta = 0.0f;
+        delta = BSMAX(0.0f, delta);
         const NiPoint3 &velocity = pkCurrentParticle.m_kVelocity;
         NiPoint3 difference = velocity - kDir;
         if (delta != 0.0f &&

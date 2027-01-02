@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "types/BSStreamParserData.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1422e72f0  bsmenu/BSScaleformTranslator.cpp:20
 extern "C" void* BSScaleformTranslator_vftable;
@@ -86,7 +87,7 @@ bool BSStreamParser<wchar_t>::BufferStream()
     {
         uint64_t uiMax = 0x1fe;
         uint64_t uiLeft = StreamSizeInBytes - pstream->GetPosition();
-        uint64_t uiToRead = uiLeft > uiMax ? uiMax : uiLeft;
+        uint64_t uiToRead = BSMIN(uiMax, uiLeft);
         uint64_t uiRead = pstream->DoRead(pReadBufferA, uiToRead);
         pstream->uiBytesRead += uiRead;
         uicharsRead = uiRead >> 1;

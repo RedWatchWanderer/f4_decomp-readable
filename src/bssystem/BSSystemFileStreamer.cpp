@@ -28,6 +28,7 @@
 #include "layout/ControlRequestTree_Node.h"
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
+#include "shared/bscoremath.h"
 
 namespace BSSystemFileStreamer { struct ControlRequest; }
 namespace BSSystemFileStreamer { struct PhysicalRequest; }
@@ -4479,7 +4480,7 @@ bool Streamer::Request(const BSSystemFile* apFile, const ID& arID, void* apBuffe
                 Entry* pEntry = AcquirePinnedEntry(arID, uioffset, uiFileVersion);
                 if (pEntry) {
                     unsigned __int64 uiAvailable = uipageOffset < pEntry->uiTotalBytes ? pEntry->uiTotalBytes - uipageOffset : 0;
-                    unsigned __int64 uitocopy = uiChunkSize < uiAvailable ? uiChunkSize : uiAvailable;
+                    unsigned __int64 uitocopy = BSMIN(uiChunkSize, uiAvailable);
                     if (uitocopy) {
                         memcpy_s(pBufferCursor, uitocopy, static_cast<char*>(pEntry->pBuffer) + uipageOffset, uitocopy);
                         uibytesCopied += uitocopy;

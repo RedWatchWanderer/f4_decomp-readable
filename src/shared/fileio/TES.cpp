@@ -43,6 +43,7 @@
 #include "shared/GridArray.h"
 #include "enums/BSResource.h"
 #include "BSTArray.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -4732,7 +4733,6 @@ public:
     ~TESIdleManager() throw();
 };
 
-extern TESIdleManager* BSTSingletonSDMBase_pinstanceS_TESIdleManager;   // TESIdleManager::pinstanceS
 
 // src: PC_PDB_2019 (namespaces BGSBttDB, BGSBtoDB, BGSBtrDB)
 namespace BGSBttDB { void KillSDM() throw(); }
@@ -4763,11 +4763,7 @@ void TES::KillSDM()
     BSFaceGenAnimationData::KillSDM();
     BSFaceGenModelExtraData::KillSDM();
     BSFaceGenBaseMorphExtraData::KillSDM();
-    if (BSTSingletonSDMBase_pinstanceS_TESIdleManager)
-    {
-        BSTSingletonSDMBase_pinstanceS_TESIdleManager->~TESIdleManager();
-        BSTSingletonSDMBase_pinstanceS_TESIdleManager = 0;
-    }
+    BSTSingletonSDM<TESIdleManager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     BGSAddonNodeSoundHandleExtra::KillSDM();
     BSSplatterExtraData::KillSDM();
 }

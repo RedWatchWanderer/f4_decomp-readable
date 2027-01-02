@@ -68,6 +68,7 @@
 #include "layout/MovementData.h"
 #include "layout/MovementTweenerOutputData.h"
 #include "types/TESTopicInfo.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140e34a20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_High_lambda_3917b636_operator_call {
@@ -15367,8 +15368,7 @@ void AIProcess_SetAbsorbTimer(layout::AIProcess* self, float value)
 {
     HighProcessData* node = self->pHigh;
     if (node) {
-        if (!(value > 0.0f))
-            value = 0.0f;
+        value = BSMAX(value, 0.0f);
         node->fAbsorbVisualTimer = value;
     }
 }

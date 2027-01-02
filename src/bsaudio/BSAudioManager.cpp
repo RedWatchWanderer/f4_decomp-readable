@@ -1,5 +1,7 @@
 // Functions of bsaudio/BSAudioManager in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
@@ -72,6 +74,9 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace BSAudioUtil { struct MasterVolumeChangedEvent; }
@@ -4311,7 +4316,7 @@ void ApplyResolutionToGameSound(
                 (unsigned int)((float)ucstatAttnVar * 100.0f));
             unsigned int maximum = 0xffffu;
             unsigned int value = random + usstatAttn;
-            usstatAttn = (unsigned short)((value < maximum) ? value : maximum);
+            usstatAttn = (unsigned short)(BSMIN(value, maximum));
         }
         apSound->ucFreqVariance = arResolution.pPlayback->GetPriority();
         apSound->usDistanceAttenuation = usstatAttn;
@@ -13405,8 +13410,7 @@ extern "C" void** BSTSmartPointer_operator_assign_CategoryFadeDesc_BSTSmartPoint
 namespace ns_BSTSmartPointer_operator_assign_BSAudioManager {
 extern uint8_t BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils;
 
-struct SharedBlock {
-    int32_t uiRefCount;
+struct SharedBlock : public BSIntrusiveRefCounted {
     int32_t field_04;
     int32_t field_08;
     int32_t field_0c;
@@ -13421,9 +13425,7 @@ SharedBlock** BSTSmartPointer_operator_assign_BSAudioManager(SharedBlock** self,
     SharedBlock* block = *aRhs;
     SharedBlock* ptmp = *self;
     if (block != ptmp) {
-        if (block)
-            _InterlockedIncrement(reinterpret_cast<long*>(&block->uiRefCount));
-        *self = block;
+        *self = BSTSmartPointerIntrusiveRefCount<SharedBlock>::Acquire(block);
         if (ptmp && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
             BSTScatterTableBase_KillTable_BSISoundCategoryUtils(ptmp->payload, &BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils, true);
             MemoryManager::Instance().Deallocate(ptmp, false);

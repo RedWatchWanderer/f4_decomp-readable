@@ -17,6 +17,7 @@
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "enums/EDGE_EXTRA_INFO_TYPE.h"
 #include "enums/CREATE_ASTARNODE_RESULT.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14078aed0  shared/pathfinding/searches/NavMeshSearchLOS.cpp:170
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -325,7 +326,7 @@ bool NavMeshSearchLOS::GetNodeConnections(const Node *apNode,
       deltaToGoal.Unitize();
       deltaToNode.Unitize();
       fcost *= 1.0f - deltaToNode.Dot(deltaToGoal);
-      fcost = fcost > 0.0f ? fcost : 0.0f;
+      fcost = BSMAX(fcost, 0.0f);
     }
     fcost = (apNode->fCost + fcost) * (1.0f + avoidance);
     Node *pnode;

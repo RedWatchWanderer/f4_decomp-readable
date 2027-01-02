@@ -21,6 +21,7 @@
 #include "types/MovementAgent.h"
 #include "types/MovementHandlerAgent.h"
 #include "types/IMovementSetPlayerControls.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140283b00  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:272
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -479,10 +480,7 @@ void MovementHandlerAgentPlayerControls::Update(const MovementHandlerOutputDataS
         const float pi = 3.14159265358979323846f;
         const float minAngle = -pi;
         float delta = CurrentFrameToDirection - LastSelectedIdleToDirection;
-        if (delta > pi)
-            delta = fmodf(delta - minAngle, 2.0f * pi) - pi;
-        else if (delta < minAngle)
-            delta = fmodf(delta - minAngle, 2.0f * pi) + pi;
+        BSWrap(delta, minAngle, pi);
 
         const float minTurn = -maxTurn;
         if (delta > maxTurn)

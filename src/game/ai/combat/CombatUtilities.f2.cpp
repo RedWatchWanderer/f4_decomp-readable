@@ -57,6 +57,7 @@
 #include "types/TESObjectCELL.h"
 #include "enums/BSContainer.h"
 #include "enums/WEAPON_TYPE.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1410aebd0  game/ai/combat/CombatUtilities.cpp:864
 namespace ns_CombatUtilities_GetAngleToTarget {
@@ -2377,7 +2378,7 @@ void CombatUtilities::CalculateItemRanges(Actor *apAttacker,
     }
   }
   float limit = arRange.fMaxRange - fCombatRangeSize_uValue_str;
-  limit = limit > 0.f ? limit : 0.f;
+  limit = BSMAX(limit, 0.f);
   arRange.fMinRange = arRange.fMinRange < limit ? arRange.fMinRange : limit;
 }
 }   // namespace ns_CombatUtilities_CalculateItemRanges
@@ -2529,10 +2530,7 @@ void CombatUtilities_GetAimAnglesFromVector(const NiPoint3& arVector, float& arf
     }
     arfVerticalAngle = -fPitch;
 
-    if (arfHorizontalAngle > 3.14159265f)
-        arfHorizontalAngle = fmodf(arfHorizontalAngle - -3.1415927f, 6.2831855f) - 3.14159265f;
-    else if (arfHorizontalAngle < -3.1415927f)
-        arfHorizontalAngle = fmodf(arfHorizontalAngle - -3.1415927f, 6.2831855f) + 3.14159265f;
+    BSWrap(arfHorizontalAngle, -3.1415927f, 3.14159265f);
 }
 }   // namespace ns_CombatUtilities_GetAimAnglesFromVector
 

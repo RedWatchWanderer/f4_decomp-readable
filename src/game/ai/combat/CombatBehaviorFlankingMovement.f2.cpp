@@ -33,6 +33,7 @@
 #include "BSScrapArray.h"
 #include "enums/BSContainer.h"
 #include "types/CombatNavmeshSearch.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14111a9d0  game/ai/combat/CombatBehaviorFlankingMovement.cpp:274
 namespace ns_CombatFlankingSearchData_Setup {
@@ -100,7 +101,7 @@ void CombatFlankingSearchData::Setup(const NiPoint3& arStartLocation, const NiPo
     fGoalAngle = fCombatFlankingGoalAngleNear.uValue.f;
     fCurrentAngle = 0.0f;
     if (fStartDistance > fCombatFlankingNearDistance.uValue.f + fRange) {
-        fFlankDistance = fFlankDistance >= fStartDistance ? fStartDistance : fFlankDistance;
+        fFlankDistance = BSMIN(fFlankDistance, fStartDistance);
         fGoalAngle = CombatAIFormulas_Interpolate(fStartDistance, fCombatFlankingGoalAngleFarMinDistance.uValue.f,
             fCombatFlankingGoalAngleFarMaxDistance.uValue.f, fCombatFlankingGoalAngleFarMin.uValue.f,
             fCombatFlankingGoalAngleFarMax.uValue.f);
@@ -1224,10 +1225,7 @@ CombatAStarNode *CombatNavmeshSearchT<CombatPathingGoalPolicyDistract, CombatPat
 {
     const CombatNavmeshSearchNode &parentNode = apParentNode->NodeData;
     float fCost = CalculateCost(parentNode, arNode, arLink, GetDistance(parentNode.position, arNode.position));
-    if (fCost > 1073741824.0f)
-        fCost = 1073741824.0f;
-    else if (fCost < 0.0f)
-        fCost = 0.0f;
+    BSClamp(fCost, 0.0f, 1073741824.0f);
     fCost = fCost * afCostMult + apParentNode->fCost;
     unsigned uiKey = MakeKey(arNode, GetLayer());
     CombatAStarNode *pnode = AStarSearch::AddNode(uiKey, arNode, fCost, GetHeuristic(arNode));
@@ -1556,10 +1554,7 @@ CombatAStarNode *CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathin
 {
     const CombatNavmeshSearchNode &parentNode = apParentNode->NodeData;
     float fCost = CalculateCost(parentNode, arNode, arLink, GetDistance(parentNode.position, arNode.position));
-    if (fCost > 1073741824.0f)
-        fCost = 1073741824.0f;
-    else if (fCost < 0.0f)
-        fCost = 0.0f;
+    BSClamp(fCost, 0.0f, 1073741824.0f);
     fCost = fCost * afCostMult + apParentNode->fCost;
     unsigned uiKey = MakeKey(arNode, GetLayer());
     CombatAStarNode *pnode = AStarSearch::AddNode(uiKey, arNode, fCost, GetHeuristic(arNode));
@@ -1845,10 +1840,7 @@ AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>*
 CombatNavmeshSearchT<CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::AddNode(const CombatNavmeshSearchNode& arNode, const BSFastNavmeshEdgeHandle& arLink, AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* apParentNode, float afCostMult)
 {
     float fCost = CalculateCost(apParentNode->NodeData, arNode, arLink);
-    if (fCost > 1073741824.0f)
-        fCost = 1073741824.0f;
-    else if (fCost < 0.0f)
-        fCost = 0.0f;
+    BSClamp(fCost, 0.0f, 1073741824.0f);
     float fParentCost = apParentNode->fCost;
     uint32_t uikey = (arNode.pMesh->QNavmeshID() << 16) | arNode.usTriIndex;
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* pnode = CombatNavmeshSearch::AddNode(uikey, arNode, fCost * afCostMult + fParentCost, 0.0f);
@@ -2024,10 +2016,7 @@ CombatAStarNode* CombatNavmeshSearchT<CombatPathingGoalPolicyFlankDistant, Comba
     const CombatNavmeshSearchNode& parentNode = apParentNode->NodeData;
     const float fDistance = (parentNode.Location - arNode.Location).Length();
     float fCost = CalculateCost(parentNode, arNode, arLink, fDistance);
-    if (fCost > fCombatPathingAddNodeMaxCost_uValue_str)
-        fCost = fCombatPathingAddNodeMaxCost_uValue_str;
-    else if (!(fCost >= 0.0f))
-        fCost = 0.0f;
+    BSClamp(fCost, 0.0f, fCombatPathingAddNodeMaxCost_uValue_str);
     const float fParentCost = apParentNode->fCost;
     CombatAStarNode* pnode = AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(
         arNode.GetKey(), arNode, fParentCost + fCost * afCostMult, 0.0f);

@@ -28,6 +28,7 @@
 #include "types/TESBoundObject.h"
 #include "layout/BGSObjectInstance.h"
 #include "layout/EquippedItem.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1404c6dc0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5035
 namespace ns_Script_IsInCritStageConditionFunction {
@@ -2672,10 +2673,7 @@ bool Script_GetPathingTargetSpeedAngleConditionFunction(PathingForm** arData, si
 			value = 0.0f;
 			goto store;
 		}
-		if (value > 360.0f)
-			value = fmodf(value, 360.0f);
-		else if (value < 0.0f)
-			value = fmodf(value, 360.0f) + 360.0f;
+		BSWrap(value, 0.0f, 360.0f);
 	store:
 		*afReturnValue = value;
 		if (Script_m_bSystemOutput)
@@ -2820,10 +2818,7 @@ bool GetPathingCurrentSpeedAngle_Condition(ConditionCheckParams *arData,
           degrees = 0.0f;
           break;
         }
-        if (degrees > 360.0f)
-          degrees = fmodf(degrees, 360.0f);
-        else if (degrees < 0.0f)
-          degrees = fmodf(degrees, 360.0f) + 360.0f;
+        BSWrap(degrees, 0.0f, 360.0f);
         afReturnValue = degrees;
         if (Script_m_bSystemOutput)
           ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,
@@ -2884,10 +2879,7 @@ bool Cmd_GetLastBumpDirection_Eval(ConditionCheckParams& arData, void* apParam1,
         if (pactor) {
             if (pactor->m_currentProcess) {
                 float freturnValue = pactor->m_currentProcess->GetLastBumpDirection() * RAD_TO_DEG_TESConditionFunctions;
-                if (freturnValue > 360.0f)
-                    freturnValue = fmodf(freturnValue, 360.0f);
-                else if (freturnValue < 0)
-                    freturnValue = fmodf(freturnValue, 360.0f) + 360.0f;
+                BSWrap(freturnValue, 0, 360.0f);
                 afReturnValue = freturnValue;
                 if (Script_m_bSystemOutput)
                     BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetLastBumpDirection >> %0.2f", freturnValue);

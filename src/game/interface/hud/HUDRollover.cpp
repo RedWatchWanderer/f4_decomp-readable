@@ -38,6 +38,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class HUDRolloverStateEvent;
@@ -2538,7 +2539,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -2546,10 +2546,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<MultiActiv
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_MultiActivateUseRolloverEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_MultiActivateUseRolloverEvent
@@ -2598,7 +2595,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<HUDRolloverStateEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -2606,10 +2602,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDRolloverStateEvent >::Proces
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDRolloverStateEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<HUDRolloverStateEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDRolloverStateEvent_ProcessEvent
@@ -2658,7 +2651,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<MultiActivateUseRolloverEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -2666,10 +2658,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<MultiActivateUseRolloverEvent >
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_MultiActivateUseRolloverEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<MultiActivateUseRolloverEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_MultiActivateUseRolloverEvent_ProcessEvent

@@ -25,6 +25,7 @@
 #include "NiRefObject.h"
 #include "types/PlayerCharacter.h"
 #include "Actor.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140d360a0  game/misc/Main.cpp:9316
 namespace ns_Main_StartUp {
@@ -1678,7 +1679,7 @@ void Main::OnIdle()
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler)
         BSPlatform_BSBethesdaPlatform_Update(BSTSingletonSDMBase_pinstanceS_BSPlatform);
 
-    Main_OnIdle_UpdateHighActorsArraySorted(this, fMaxFocusShadowMapDistance_uValue_str > fMaxActorVegetationCollisionDistance_uValue_str ? fMaxFocusShadowMapDistance_uValue_str : fMaxActorVegetationCollisionDistance_uValue_str);
+    Main_OnIdle_UpdateHighActorsArraySorted(this, BSMAX(fMaxFocusShadowMapDistance_uValue_str, fMaxActorVegetationCollisionDistance_uValue_str));
     Main_Swap(this);
 
     bool bAIThreadsWereRunning = JobListManager_CheckState(JobListManager::RS_NONE);

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3A.h"
 #include <math.h>
+#include "shared/bscoremath.h"
 
 // @f4 0x142534790  bspathfinding/BSPathingFaceTarget.cpp:85
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -132,10 +133,7 @@ bool BSPathingFaceTarget::BSPathingFaceTarget_IsWithinTolerance(IMovementState* 
     BSPathingFaceTarget_ComputeTargetAngle_IMovementState(this, arState, &targetAngle);
     arState->DoGetEulerAngles(&euler);
     float fdeltaAngle = targetAngle.z - euler.z;
-    if (fdeltaAngle > 3.1415927f)
-        fdeltaAngle = fmodf(fdeltaAngle - -3.1415927f, 6.2831855f) - 3.1415927f;
-    else if (fdeltaAngle < -3.1415927f)
-        fdeltaAngle = fmodf(fdeltaAngle - -3.1415927f, 6.2831855f) + 3.1415927f;
+    BSWrap(fdeltaAngle, -3.1415927f, 3.1415927f);
     if (-fAngleToleranceCCW > fdeltaAngle || fdeltaAngle > fAngleToleranceCW)
         return false;
     return true;

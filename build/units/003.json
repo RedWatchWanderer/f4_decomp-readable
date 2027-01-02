@@ -171348,7 +171348,8 @@
 "bhkNPCollisionObject_IsTrigger":"0x141d80870",
 "hkArrayUtil_reserve":"0x1414d7140",
 "hkContainerHeapAllocator_s_alloc":"0x14382a4d0",
-"onManifoldEvent_hknpEventHandlerInput_hknpEvent":"0x140f9c4a0"
+"onManifoldEvent_hknpEventHandlerInput_hknpEvent":"0x140f9c4a0",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSRagdollContactListenerModifierInterface@ns_BSRagdollContactListenerModifierInterface_KillSDM@@U?$BSTSingletonSDMOpStaticBuffer@VBSRagdollContactListenerModifierInterface@ns_BSRagdollContactListenerModifierInterface_KillSDM@@@@@@@@2PEAVBSRagdollContactListenerModifierInterface@ns_BSRagdollContactListenerModifierInterface_KillSDM@@EA":"0x1459d6e08"
 }
 },
 {

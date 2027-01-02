@@ -3,6 +3,8 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiRefObject.h"
@@ -34,6 +36,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSStaticArray_unsigned_int.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
 
 // @f4 0x141cff910  bsmain/BSCombinedTriShape.cpp:57
 namespace ns_BSCombinedTriShape_TextureArrayDescription_Initialize {
@@ -1228,9 +1231,7 @@ BSCombinedTriShape::TextureFileNameArray::~TextureFileNameArray()
 
 // @f4 0x141d01960  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSCombinedTriShape {
-struct BSCombinedTriShape_TextureFileNameArray {
-    uint32_t uiRefCount;
-};
+struct BSCombinedTriShape_TextureFileNameArray : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_BSCombinedTriShape_TextureFileNameArray {
     BSCombinedTriShape_TextureFileNameArray* pPtr;
@@ -1244,9 +1245,7 @@ BSTSmartPointer_BSCombinedTriShape_TextureFileNameArray* BSTSmartPointer_operato
     BSCombinedTriShape_TextureFileNameArray* incoming = aRhs->pPtr;
     BSCombinedTriShape_TextureFileNameArray* previous = handle->pPtr;
     if (incoming != previous) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<BSCombinedTriShape_TextureFileNameArray>::Acquire(incoming);
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BSCombinedTriShape_TextureFileNameArray_dtor(previous);
             MemoryManager::Instance().Deallocate(previous, false);

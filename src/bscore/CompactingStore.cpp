@@ -25,6 +25,7 @@
 #include "shared/RefCounted.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/HeapStats.h"
+#include "shared/bscoremath.h"
 
 namespace CompactingStore { class BatchDeallocateOperation; }
 
@@ -1425,8 +1426,7 @@ void Store::CompactingStore_Store_TryDecommit()
     uint64_t uiaddr = (uint64_t)block + 0x18;
     uint64_t uistartDecommit = pAllocEndMin;
     uint64_t aligned = (uiaddr + 0xffff) & 0xffff0000ULL;
-    if (aligned > uistartDecommit)
-        uistartDecommit = aligned;
+    uistartDecommit = BSMAX(aligned, uistartDecommit);
     if (uistartDecommit >= uiaddr && uistartDecommit < uiendDecommit)
     {
         uint64_t uisizeDecommit = uiendDecommit - uistartDecommit;

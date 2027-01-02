@@ -128,6 +128,7 @@
 #include "layout/TESQuest.h"
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace QuestStatus { struct Event; }
@@ -10028,7 +10029,7 @@ namespace
                 uiget = static_cast<BGSRefCollectionAlias*>(apAlias)->ucMaxInitialFillCount;
                 if (!uiget)
                     uiget = auiValidCount;
-                AllocateSufficient_TESObjectREFR(*apOutRefA, uiget < auiValidCount ? uiget : auiValidCount);
+                AllocateSufficient_TESObjectREFR(*apOutRefA, BSMIN(uiget, auiValidCount));
             }
         }
         return uiget;

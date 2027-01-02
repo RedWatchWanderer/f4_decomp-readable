@@ -73,6 +73,7 @@
 #include "BSTScatterTable.h"
 #include "BSTSet.h"
 #include "BSTHashMap.h"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct PlayerUpdateEvent;
@@ -5894,7 +5895,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<PlayerUpdateEvent >* BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent_global;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -5902,10 +5902,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerUpdateEvent >::ProcessEve
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent_global) {
-        BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent_global->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent_global = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<PlayerUpdateEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerUpdateEvent_ProcessEvent

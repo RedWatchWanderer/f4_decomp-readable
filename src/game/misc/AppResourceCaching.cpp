@@ -37,6 +37,7 @@
 #include "BSFixedString.h"
 #include "BSTSmartPointer.h"
 #include "BSIntrusiveRefCounted.h"
+#include "BSTSingletonSDM.h"
 
 class BSFixedString;
 namespace BSResource { class Location; }
@@ -206,16 +207,12 @@ void AppResourceCaching_Exit()
 namespace ns_AppResourceCaching_KillSDM {
 class Manager {
 public:
-    virtual void Destroy(bool releaseStorage);
+    virtual ~Manager();
 };
-extern Manager* BSTSingletonSDMBase_pinstanceS_AppResourceCaching;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void AppResourceCaching_KillSDM() {
-    if (BSTSingletonSDMBase_pinstanceS_AppResourceCaching) {
-        BSTSingletonSDMBase_pinstanceS_AppResourceCaching->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_AppResourceCaching = nullptr;
-    }
+    BSTSingletonSDM<Manager, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 }
 }   // namespace ns_AppResourceCaching_KillSDM
 

@@ -77,6 +77,7 @@
 #include "BSTObjectArena.h"
 #include "types/BSAudioInit.h"
 #include "types/BSParticleSystemManager.h"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct BGSFootstepEvent;
@@ -1690,10 +1691,7 @@ void ShutdownStaticServices() {
         BSInputDeviceManager_dtor(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
         BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager = 0;
     }
-    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer) {
-        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->~UI();
-        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = 0;
-    }
+    BSTSingletonSDM<UI, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue) {
         UIMessageQueue_dtor(BSTSingletonSDMBase_pinstanceS_UIMessageQueue);
         BSTSingletonSDMBase_pinstanceS_UIMessageQueue = 0;

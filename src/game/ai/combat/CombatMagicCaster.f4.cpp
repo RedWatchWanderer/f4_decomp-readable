@@ -46,6 +46,7 @@
 #include "types/CombatDelegateBase.h"
 #include "types/TBO_InstanceData.h"
 #include "types/TESObjectCELL.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141053b90  game/ai/combat/CombatMagicCaster.cpp:362
 namespace ns_CombatMagicItemData_GatherData {
@@ -5174,7 +5175,7 @@ bool CombatMagicCasterParalyze::CheckShouldEquip(const CombatController* apComba
             CheckTargetValid(apCombatController, sptarget.pActor, apMagicItem)) {
             CombatTargetPtr spattacker(apCombatController->GetAttacker());
             float fDistance = CombatUtilities_CalculateAttackRange(sptarget.pActor, spattacker.pActor);
-            float fRange = fDistance > apCombatController->pCombatInventory->fMaximumOffensiveRange ? fDistance : apCombatController->pCombatInventory->fMaximumOffensiveRange;
+            float fRange = BSMAX(fDistance, apCombatController->pCombatInventory->fMaximumOffensiveRange);
             if (fCombatMagicParalyzeDistance_uValue_str + fRange > apCombatController->pCombatInventory->fEffectiveDistanceMin) {
                 bresult = true;
             }

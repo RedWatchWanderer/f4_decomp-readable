@@ -77,6 +77,8 @@
 #include "layout/TESObjectCELL.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct AutoLoadDoorRolloverEvent;
@@ -1914,8 +1916,7 @@ void TESObjectDOOR::LinkRandomTeleportDoors(TESObjectREFR *apDoor1,
     return;
   float distance = fRandomDoorDistance_uValue_str;
   float automatic = fAutoDoorActivateDistance_uValue_str + 100.0f;
-  if (distance > automatic)
-    automatic = distance;
+  automatic = BSMAX(distance, automatic);
   float f180 = DEG_TO_RAD_TESObjectDOOR * 180.0f;
 
   ptel1->hLinkedDoor = apDoor2->GetHandle();
@@ -5121,7 +5122,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -5129,10 +5129,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent >::Pr
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<AutoLoadDoorRolloverEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ProcessEvent
@@ -5181,7 +5178,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ClearQuickContainerEvent >* BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -5189,10 +5185,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ClearQuickContainerEvent >::Pro
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent) {
-        BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ClearQuickContainerEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_ProcessEvent

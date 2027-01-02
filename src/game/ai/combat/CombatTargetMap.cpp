@@ -114,6 +114,7 @@
 #include "shared/BSTTuple.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "shared/bscoremath.h"
 
 class CombatTargetReservation;
 
@@ -741,7 +742,7 @@ float CombatTargetLocationSearch_CalculateActorSize(Object* apActor)
     float fradiusSize = Actor_GetRadius(apActor) * 2.0f * firstScale;
     float secondScale = fCombatTargetLocationWidthSizeMult_uValue_str;
     float fwidthSize = Actor_GetWidth(apActor) * secondScale;
-    return fradiusSize > fwidthSize ? fradiusSize : fwidthSize;
+    return BSMAX(fradiusSize, fwidthSize);
 }
 }   // namespace ns_CombatTargetLocationSearch_CalculateActorSize
 

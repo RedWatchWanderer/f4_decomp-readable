@@ -22,6 +22,7 @@
 #include "shared/CombatPathingGoalPolicy.h"
 #include "BSScrapArray.h"
 #include "enums/BSContainer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141178730  game/ai/combat/CombatPathBuilder.inl:266
 namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFindValidLocation_CombatPathingSearchPolicyTunnel {
@@ -730,10 +731,7 @@ AStarNode* CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFindValidLocation
 		fStepCost = CombatPathingSearchPolicyStandard_CalculateCost(pPolicy, parentNode, arNode, arLink,
 		                          sqrtf(dx * dx + dy * dy + dz * dz));
 
-	if (fStepCost > fCombatPathingAddNodeMaxCost_uValue_str)
-		fStepCost = fCombatPathingAddNodeMaxCost_uValue_str;
-	else if (fStepCost < 0.0f)
-		fStepCost = 0.0f;
+	BSClamp(fStepCost, 0.0f, fCombatPathingAddNodeMaxCost_uValue_str);
 
 	float fCost = apParentNode->fCost;
 	uint32_t uiNavmeshID = arNode->pNavMesh->QNavmeshID();
@@ -840,11 +838,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindValidLocation, CombatPathingSear
     const CombatNavmeshSearchNode& parentNode = apParentNode->kNode;
     NiPoint3 diff = parentNode.Location - arNode.Location;
     float fCost = kSearchPolicy.CalculateCost(parentNode, arNode, arLink, diff.Length());
-    if (fCost > 1073741824.0f) {
-        fCost = 1073741824.0f;
-    } else if (fCost < 0.0f) {
-        fCost = 0.0f;
-    }
+    BSClamp(fCost, 0.0f, 1073741824.0f);
     float fParentCost = apParentNode->fCost;
     uint32_t uikey = (arNode.pNavMesh->QNavmeshID() << 16) | arNode.usTriangle;
     float fHeur = 0.0f;
@@ -932,10 +926,7 @@ AStarNode* CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyReturnToCombatAre
 		fStepCost = CombatPathingSearchPolicyStandard_CalculateCost(pPolicy, parentNode, arNode, arLink,
 		                          sqrtf(dx * dx + dy * dy + dz * dz));
 
-	if (fStepCost > fCombatPathingAddNodeMaxCost_uValue_str)
-		fStepCost = fCombatPathingAddNodeMaxCost_uValue_str;
-	else if (fStepCost < 0.0f)
-		fStepCost = 0.0f;
+	BSClamp(fStepCost, 0.0f, fCombatPathingAddNodeMaxCost_uValue_str);
 
 	float fCost = apParentNode->fCost;
 	uint32_t uiNavmeshID = arNode->pNavMesh->QNavmeshID();
@@ -1031,10 +1022,7 @@ void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyReturnToCombatArea_Comb
     float dz = parentNode->z - arNode->z;
     Policy_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyStandard* policy = &self->policy;
     float cost = CombatPathingSearchPolicyStandard_CalculateCost(policy, parentNode, arNode, arLink, sqrtf(dx * dx + dy * dy + dz * dz));
-    if (cost > fCombatPathingAddNodeMaxCost_uValue_str)
-        cost = fCombatPathingAddNodeMaxCost_uValue_str;
-    else if (!(cost >= 0.0f))
-        cost = 0.0f;
+    BSClamp(cost, 0.0f, fCombatPathingAddNodeMaxCost_uValue_str);
     float base = apParentNode->fCost;
     unsigned int id = arNode->pNavMesh->QNavmeshID();
     unsigned int uikey = arNode->usTriangle | (id << 16);

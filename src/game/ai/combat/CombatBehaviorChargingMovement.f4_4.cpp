@@ -14,6 +14,7 @@
 #include "shared/CombatBehaviorContextChild.h"
 #include "types/CombatBehaviorContextChargingMovement.h"
 #include "shared/CombatBehaviorEventSink.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1408499f0  game/ai/combat/CombatBehaviorChargingMovement.cpp:2055
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -810,8 +811,7 @@ void CombatBehaviorWithdraw::Initialize()
     if (bRelentMode)
     {
         const float fRelentDistance = CombatAIFormulas::CalcRelentDistance(spattacker, sptarget);
-        if (!(fDistance > fRelentDistance))
-            fDistance = fRelentDistance;
+        fDistance = BSMAX(fDistance, fRelentDistance);
     }
 
     CombatPathDestinationLocation destination(sptarget->GetWorldLocation(), CombatPath_DEFAULT_RADIUS);

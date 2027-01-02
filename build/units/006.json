@@ -28339,7 +28339,8 @@
 "std_Func_impl_vftable_lambda_b1f3e94a":"0x142d2ba88",
 "std_Func_impl_vftable_lambda_c0f98d04":"0x142d2ba48",
 "std_Func_impl_vftable_lambda_d254e71f":"0x142d2bac8",
-"std_Func_impl_vftable_lambda_ed11d247":"0x142d2bb08"
+"std_Func_impl_vftable_lambda_ed11d247":"0x142d2bb08",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@UPlayerUpdateEvent@ns_BSTGlobalEvent_EventSource_PlayerUpdateEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_PlayerUpdateEvent_ProcessEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@UPlayerUpdateEvent@ns_BSTGlobalEvent_EventSource_PlayerUpdateEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_PlayerUpdateEvent_ProcessEvent@@@@@@@@2PEAV?$EventSource@UPlayerUpdateEvent@ns_BSTGlobalEvent_EventSource_PlayerUpdateEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_PlayerUpdateEvent_ProcessEvent@@EA":"0x145a697b0"
 }
 },
 {
@@ -32412,7 +32413,8 @@
 "__real@3f800000":"0x142c48d60",
 "__real@41700000":"0x142c494e8",
 "hPlayer":"0x145aa4390",
-"pPlayer":"0x145aa4388"
+"pPlayer":"0x145aa4388",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@UPerkPointIncreaseEvent@ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ProcessEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@UPerkPointIncreaseEvent@ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ProcessEvent@@@@@@@@2PEAV?$EventSource@UPerkPointIncreaseEvent@ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ProcessEvent@@EA":"0x145a69a68"
 }
 },
 {
@@ -45318,7 +45320,8 @@
 "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA":"0x1438cce00",
 "ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier":"0x140396c50",
 "__real@3f800000":"0x142c48d60",
-"_tls_index":"0x1467347b4"
+"_tls_index":"0x1467347b4",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@UBlurEvent@ns_BSTGlobalEvent_EventSource_BlurEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_BlurEvent_ProcessEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@UBlurEvent@ns_BSTGlobalEvent_EventSource_BlurEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_BlurEvent_ProcessEvent@@@@@@@@2PEAV?$EventSource@UBlurEvent@ns_BSTGlobalEvent_EventSource_BlurEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_BlurEvent_ProcessEvent@@EA":"0x145adc510"
 }
 },
 {
@@ -101394,7 +101397,8 @@
 "bFootstepSoundsEnabled":"0x14378a820",
 "bOutputSaveGameScreenshot":"0x143789bf8",
 "std_Error_objects_int_Generic_object":"0x14378a2c8",
-"std_Error_objects_int_System_object":"0x14378a2d0"
+"std_Error_objects_int_System_object":"0x14378a2d0",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VManager@ns_AppResourceCaching_KillSDM@@U?$BSTSingletonSDMOpStaticBuffer@VManager@ns_AppResourceCaching_KillSDM@@@@@@@@2PEAVManager@ns_AppResourceCaching_KillSDM@@EA":"0x145a738d0"
 }
 },
 {
@@ -124197,7 +124201,10 @@
 "bUsePlayerFlyMountSpeedScale_uValue_str":"0x14378f038",
 "fPlayerFlyMountMinSpeed_uValue_str":"0x14378f068",
 "iPlayerFlyMountHighQueuedRefCount_uValue_str":"0x14378f050",
-"tes":"0x145aa4288"
+"tes":"0x145aa4288",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VGameVM@ns_Main_PerformGameReset@@U?$BSTSingletonSDMOpStaticBuffer@VGameVM@ns_Main_PerformGameReset@@@@@@@@2PEAVGameVM@ns_Main_PerformGameReset@@EA":"0x1458d3308",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VCalendar@ns_Main_PerformGameReset@@U?$BSTSingletonSDMOpStaticBuffer@VCalendar@ns_Main_PerformGameReset@@@@@@@@2PEAVCalendar@ns_Main_PerformGameReset@@EA":"0x1458d0ac0",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VDynamicNavmesh@ns_Main_PerformGameReset@@U?$BSTSingletonSDMOpStaticBuffer@VDynamicNavmesh@ns_Main_PerformGameReset@@@@@@@@2PEAVDynamicNavmesh@ns_Main_PerformGameReset@@EA":"0x1458e0ae8"
 }
 },
 {
@@ -124368,7 +124375,9 @@
 "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA":"0x1438cce00",
 "__imp_GetCurrentThreadId":"0x142c175c0",
 "_tls_index":"0x1467347b4",
-"memset":"0x142936d38"
+"memset":"0x142936d38",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBGSImpactManager@ns_Main_dtor@@U?$BSTSingletonSDMOpStaticBuffer@VBGSImpactManager@ns_Main_dtor@@@@@@@@2PEAVBGSImpactManager@ns_Main_dtor@@EA":"0x1459da120",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBGSFootstepManager@ns_Main_dtor@@U?$BSTSingletonSDMOpStaticBuffer@VBGSFootstepManager@ns_Main_dtor@@@@@@@@2PEAVBGSFootstepManager@ns_Main_dtor@@EA":"0x145aa4718"
 }
 },
 {
@@ -129383,7 +129392,8 @@
 "sUnessentialFileCacheList_uValue_str":"0x14378e690",
 "tes":"0x145aa4288",
 "tes_2":"0x145aa4288",
-"testFileA":"0x14378e3b0"
+"testFileA":"0x14378e3b0",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@UUI@ns_Main_Shutdown_UI_Systems@@U?$BSTSingletonSDMOpStaticBuffer@UUI@ns_Main_Shutdown_UI_Systems@@@@@@@@2PEAUUI@ns_Main_Shutdown_UI_Systems@@EA":"0x1458d0898"
 }
 },
 {

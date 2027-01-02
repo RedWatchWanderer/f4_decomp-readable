@@ -78,6 +78,7 @@
 #include "shared/BSTTuple.h"
 #include "types/LoadedBehavior.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0, class T1> struct BSTTuple;
@@ -1343,7 +1344,7 @@ class BShkbAnimationGraph { unsigned short BlendPoses(float,hkbGeneratorOutput&,
 unsigned short BShkbAnimationGraph::BlendPoses(float afPercent,hkbGeneratorOutput& arBlendedOutput,unsigned short ausNumBones) const {
     int oldCount=previous().boneCount();
     int newCount=current().boneCount();
-    unsigned short available=(unsigned short)(newCount<oldCount?newCount:oldCount);
+    unsigned short available=(unsigned short)(BSMIN(newCount, oldCount));
     unsigned short count=ausNumBones<available?ausNumBones:available;
     SetNumData(arBlendedOutput,0,skeleton());
     hkbGeneratorOutputUtils::blendOutputs(skeleton(),previous(),current(),afPercent,arBlendedOutput);

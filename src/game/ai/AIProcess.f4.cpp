@@ -51,6 +51,7 @@
 #include "BSReadWriteLock.h"
 #include "enums/PACK_LOC_TYPE.h"
 #include "enums/PROCESS_TYPE.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140e28af0  game/ai/AIProcess.cpp:444
 namespace ns_AIProcess_VisitProcedureTree {
@@ -3102,7 +3103,7 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* apActor, GuardActorPack
     }
 
     fguardRadius *= 0.5f;
-    fguardRadius = fguardRadius > 15.0f ? fguardRadius : 15.0f;
+    fguardRadius = BSMAX(fguardRadius, 15.0f);
     if (!apActor->IsImmobile()) {
         if (preferenceForLocation) {
             MemoryContextScope context(0x4a);

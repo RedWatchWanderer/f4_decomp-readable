@@ -4886,7 +4886,8 @@
 "__imp_QueryPerformanceFrequency":"0x142c17128",
 "__imp_VirtualAlloc":"0x142c17410",
 "__imp_VirtualFree":"0x142c17408",
-"imp_VirtualFree":"0x142c17408"
+"imp_VirtualFree":"0x142c17408",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSTGlobalEvent@ns_BSCore_KillSDM@@U?$BSTSingletonSDMOpStaticBuffer@VBSTGlobalEvent@ns_BSCore_KillSDM@@@@@@@@2PEAVBSTGlobalEvent@ns_BSCore_KillSDM@@EA":"0x1458cec18"
 }
 },
 {
@@ -7436,7 +7437,8 @@
 "__imp_VirtualAlloc":"0x142c17410",
 "__imp_VirtualFree":"0x142c17408",
 "imp_DeleteCriticalSection":"0x142c17318",
-"imp_VirtualFree":"0x142c17408"
+"imp_VirtualFree":"0x142c17408",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VSource@ns_BSThreadEvent_KillSDM@@U?$BSTSingletonSDMOpStaticBuffer@VSource@ns_BSThreadEvent_KillSDM@@@@@@@@2PEAVSource@ns_BSThreadEvent_KillSDM@@EA":"0x145b5bd38"
 }
 },
 {
@@ -70717,7 +70719,8 @@
 "__real@3f800000":"0x142c48d60",
 "__real@41200000":"0x142c52e94",
 "__real@42f00000":"0x142c5617c",
-"_tls_index":"0x1467347b4"
+"_tls_index":"0x1467347b4",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@UHavokThreadMemorySink@ns_BSHavok_KillSDM@@U?$BSTSingletonSDMOpStaticBuffer@UHavokThreadMemorySink@ns_BSHavok_KillSDM@@@@@@@@2PEAUHavokThreadMemorySink@ns_BSHavok_KillSDM@@EA":"0x1465442f0"
 }
 },
 {
@@ -121175,7 +121178,8 @@
 "memcpy":"0x142936d44",
 "memset":"0x142936d38",
 "sBSPointerAllocatorSingleThreadInstance":"0x145c0a5e0",
-"sBSPointerAllocatorSingleThreadInstance_pInitialChunkStart":"0x145c0a600"
+"sBSPointerAllocatorSingleThreadInstance_pInitialChunkStart":"0x145c0a600",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VManager@ns_BSTextureStreamer_KillSDM@@U?$BSTSingletonSDMOpStaticBuffer@VManager@ns_BSTextureStreamer_KillSDM@@@@@@@@2PEAVManager@ns_BSTextureStreamer_KillSDM@@EA":"0x145fff158"
 }
 },
 {
@@ -133544,7 +133548,8 @@
 "__real@43340000":"0x142c54434",
 "__real@43870000":"0x142c97380",
 "__real@43b40000":"0x142c66a6c",
-"memset":"0x142936d38"
+"memset":"0x142936d38",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EventSource@UApplyColorUpdateEvent@ns_BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ProcessEvent@@U?$BSTSingletonSDMOpStaticBuffer@V?$EventSource@UApplyColorUpdateEvent@ns_BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ProcessEvent@@@@@@@@2PEAV?$EventSource@UApplyColorUpdateEvent@ns_BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ProcessEvent@@@BSTGlobalEvent@ns_BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ProcessEvent@@EA":"0x146577df0"
 }
 },
 {

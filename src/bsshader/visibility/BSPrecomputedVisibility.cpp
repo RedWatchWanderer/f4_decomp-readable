@@ -1,5 +1,7 @@
 // Functions of bsshader/visibility/BSPrecomputedVisibility in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "MemoryManager.h"
@@ -45,6 +47,8 @@
 #include "BSTArray.inl"
 #include "BSTSet.h"
 #include "BSTObjectArena.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace Umbra { class Tome; }
@@ -3031,9 +3035,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_dto
 
 // @f4 0x1427b41b0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSPrecomputedVisibility {
-struct BSPrecomputedVisibility_TomeCollection {
-    uint32_t uiRefCount;
-};
+struct BSPrecomputedVisibility_TomeCollection : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_BSPrecomputedVisibility_TomeCollection {
     BSPrecomputedVisibility_TomeCollection* pPtr;
@@ -3047,9 +3049,7 @@ BSTSmartPointer_BSPrecomputedVisibility_TomeCollection* BSTSmartPointer_operator
     BSPrecomputedVisibility_TomeCollection* incoming = aRhs->pPtr;
     BSPrecomputedVisibility_TomeCollection* previous = handle->pPtr;
     if (incoming != previous) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<BSPrecomputedVisibility_TomeCollection>::Acquire(incoming);
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BSPrecomputedVisibility_TomeCollection_dtor(previous);
             MemoryManager::Instance().Deallocate(previous, false);

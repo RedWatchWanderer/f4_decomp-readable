@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/objects/BGSAddonNode in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
@@ -28,6 +30,8 @@
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "layout/NiPointer_NiAVObject.h"
 #include "BSTScatterTable.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1402e11d0  shared/tesforms/objects/BGSAddonNode.cpp:37
 namespace ns_BGSAddonNode_ctor {
@@ -2026,10 +2030,8 @@ ConcreteFormFactory<BGSAddonNode, 97>::~ConcreteFormFactory()
 
 // @f4 0x1402e3890  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_AddonLoopingSoundEntry {
-struct AddonLoopingSoundEntry
-{
-    long uiRefCount;
-};
+struct AddonLoopingSoundEntry : public BSIntrusiveRefCounted
+{};
 
 struct RefPtr
 {
@@ -2044,9 +2046,7 @@ RefPtr* BSTSmartPointer_operator_assign_AddonLoopingSoundEntry(RefPtr* self, Ref
     AddonLoopingSoundEntry* oldObject = self->pPtr;
     if (newObject != oldObject)
     {
-        if (newObject != NULL)
-            _InterlockedIncrement(&newObject->uiRefCount);
-        self->pPtr = newObject;
+        self->pPtr = BSTSmartPointerIntrusiveRefCount<AddonLoopingSoundEntry>::Acquire(newObject);
         BSTSmartPointerIntrusiveRefCount_AddonLoopingSoundEntry_Release(oldObject);
     }
     return self;

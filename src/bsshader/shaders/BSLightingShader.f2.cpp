@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "shared/BSShader.h"
 #include "types/ID3D11Buffer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14289dd10  bsshader/shaders/BSLightingShader.cpp:595
 namespace ns_BSLightingShader_SetupGeometry {
@@ -795,8 +796,8 @@ void BSLightingShader::GeometrySetupConstantTreeParams(BSGraphics::ConstantGroup
     float fAmplitude = pleafanimnode ? pleafanimnode->GetAdjustedAmplitude() : 1.0f;
     float fScaled = (0.0f - fAmplitude) * ((ftreedist - fstart) / (fend - fstart)) + fAmplitude;
     float fClamped = 0.0f;
-    if (fScaled >= fClamped) fClamped = fScaled;
-    if (fAmplitude >= fClamped) fAmplitude = fClamped;
+    fClamped = BSMAX(fClamped, fScaled);
+    fAmplitude = BSMIN(fAmplitude, fClamped);
     pParams[2] = fAmplitude;
     pParams[3] = pleafanimnode ? pleafanimnode->fLeafFrequency : 1.0f;
 }

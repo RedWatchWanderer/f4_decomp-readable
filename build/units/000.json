@@ -151943,7 +151943,8 @@
 "hkSingletonRegisterhkError":"0x14382c858",
 "hkSingletonRegisterhkError_m_next":"0x14382c868",
 "hkSingletonRegisterhkFileSystem":"0x14382c8a0",
-"hkSingletonRegisterhkFileSystem_m_next":"0x14382c8b0"
+"hkSingletonRegisterhkFileSystem_m_next":"0x14382c8b0",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VAnimationFileLookupSingletonHelper@ns_AnimationFileLookupSingleton_KillSDM@@U?$BSTSingletonSDMOpStaticBuffer@VAnimationFileLookupSingletonHelper@ns_AnimationFileLookupSingleton_KillSDM@@@@@@@@2PEAVAnimationFileLookupSingletonHelper@ns_AnimationFileLookupSingleton_KillSDM@@EA":"0x145b03168"
 }
 },
 {
@@ -165057,7 +165058,8 @@
 "hkSingletonRegisterhkBuiltinTypeRegistry":"0x14382a5c8",
 "hkSingletonRegisterhkBuiltinTypeRegistry_m_next":"0x14382a5d8",
 "imp_0id_locale_std_QEAA_K_Z":"0x142c17798",
-"std_num_put_id_char":"0x145a73890"
+"std_num_put_id_char":"0x145a73890",
+"?pinstanceS@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VAnimationFileListener@ns_AnimationSystemUtils_BSAnimationKillSDM@@U?$BSTSingletonSDMOpStaticBuffer@VAnimationFileListener@ns_AnimationSystemUtils_BSAnimationKillSDM@@@@@@@@2PEAVAnimationFileListener@ns_AnimationSystemUtils_BSAnimationKillSDM@@EA":"0x145b02980"
 }
 },
 {

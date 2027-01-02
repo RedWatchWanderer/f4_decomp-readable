@@ -5,6 +5,7 @@
 #include "MagicTarget.h"
 #include "NiPoint2.h"
 #include "IMovementInterface.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1408422f0  game/ai/combat/AimModel.cpp:103
 namespace ns_AimModel_Update {
@@ -175,8 +176,7 @@ void AimModel::Update(float afDeltaSec)
     if (fLastShotDeltaMs > static_cast<float>(AimModelData.uAimModelConeDecreaseDelayMs))
     {
         float fNewCone = fFireConeSize - afDeltaSec * AimModelData.fAimModelConeDecreasePerSec;
-        if (fNewCone < 0.0f)
-            fNewCone = 0.0f;
+        fNewCone = BSMAX(0.0f, fNewCone);
         fFireConeSize = fNewCone;
     }
 
@@ -188,10 +188,7 @@ void AimModel::Update(float afDeltaSec)
     else
     {
         fnormalizedSpeed = rActor.NormalizeSpeed(rActor.GetMovementSpeed()) * 0.5f;
-        if (fnormalizedSpeed > 1.0f)
-            fnormalizedSpeed = 1.0f;
-        else if (fnormalizedSpeed < 0.0f)
-            fnormalizedSpeed = 0.0f;
+        BSClamp(fnormalizedSpeed, 0.0f, 1.0f);
     }
 
     if (&rActor == TESObjectREFR_pPlayerRefr)
@@ -200,7 +197,7 @@ void AimModel::Update(float afDeltaSec)
             fnormalizedSpeed *= fAimModelPlayerMovementIronSightsConeMult.uValue.f;
     }
 
-    fFireConeSize = fnormalizedSpeed > fFireConeSize ? fnormalizedSpeed : fFireConeSize;
+    fFireConeSize = BSMAX(fnormalizedSpeed, fFireConeSize);
 
     if (fLastShotDeltaMs > static_cast<float>(uAimModelContinuousShotBreakMs.uValue.u))
         uiContinuousShots = 0;

@@ -54,6 +54,7 @@
 #include "layout/NiPointer_CombatThreat.h"
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1410a6260  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatThreatMap_lambda_3917b636_operator_call {
@@ -964,8 +965,7 @@ void CombatThreatLOF_Initialize(CombatThreatLOF* self, const void* arThreatData)
     uint32_t* tail = &self->Flags;
     CombatThreat_Initialize(self, arThreatData);
     float v = self->fLength;
-    if (v >= fCombatThreatLOFMaxLength_uValue_str)
-        v = fCombatThreatLOFMaxLength_uValue_str;
+    v = BSMIN(v, fCombatThreatLOFMaxLength_uValue_str);
     self->fLength = v;
     union { float f; uint32_t u; } pun;
     pun.f = AITimer_fTimer + fCombatThreatLOFExpireTime_uValue_str;

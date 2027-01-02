@@ -51,6 +51,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
 #include "types/ImageSpaceModifierInstanceDOF.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140efaff0  bsmain/BSModelDB.h:365
 TwoPointers* PlayerCharacter_Combat_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -888,8 +889,7 @@ extern "C" void PlayerCharacter_UpdateCover(PlayerCharacter* player, float afDel
                 moveLocation = &player->CoverData.CoverLocation;
 
             float ratio = newTimer / fPlayerCoverPeekTime_uValue_str;
-            if (ratio >= 1.0f)
-                ratio = 1.0f;
+            ratio = BSMIN(ratio, 1.0f);
             __m128 scale = _mm_set1_ps(ratio);
 
             __declspec(align(16)) NiPoint3 vec;

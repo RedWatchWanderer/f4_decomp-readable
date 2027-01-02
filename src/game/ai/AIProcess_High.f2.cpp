@@ -39,6 +39,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "enums/BUMP_TYPE.h"
 #include "ActorValueOwner.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140e3bf70  game/ai/AIProcess_High.cpp:7154
 struct Node
@@ -62,11 +63,9 @@ void AIProcess_DelayPackAndProcEval(Container* object, float value)
     {
         float fpackEvalTimer = node->fPackageEvalTimer;
         float fprocEvalTimer = node->fProcedureEvalTimer;
-        if (fpackEvalTimer <= value)
-            fpackEvalTimer = value;
+        fpackEvalTimer = BSMAX(fpackEvalTimer, value);
         object->pHigh->fPackageEvalTimer = fpackEvalTimer;
-        if (fprocEvalTimer <= value)
-            fprocEvalTimer = value;
+        fprocEvalTimer = BSMAX(fprocEvalTimer, value);
         object->pHigh->fProcedureEvalTimer = fprocEvalTimer;
     }
 }
@@ -725,10 +724,7 @@ bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(AIProcess *tracker, const 
         } else {
           float fmaxRotThisFrame = dt * TWOPI_AIProcess_High;
           float lower = -fmaxRotThisFrame;
-          if (turn > fmaxRotThisFrame)
-            turn = fmaxRotThisFrame;
-          else if (turn < lower)
-            turn = lower;
+          BSClamp(turn, lower, fmaxRotThisFrame);
         }
         out.fSpeed = fspeed;
         out.fDirection = turn + sample.fPreviousDirection;

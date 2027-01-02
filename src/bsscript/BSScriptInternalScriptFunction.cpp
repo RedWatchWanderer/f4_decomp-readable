@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "types/BSScript_IFunction.h"
 #include "BSFixedString.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1427ac7e0  bsscript/BSScriptInternalScriptFunction.cpp:31
 namespace ns_BSScript_Internal_ScriptFunction_CreationParameters_ctor {
@@ -592,7 +593,7 @@ bool BSScript::Internal::ScriptFunction::TranslateIPToLineNumber(unsigned int au
     {
         unsigned int uiLast = uiLineNumberCount - 1;
         unsigned int uiInstruction = kInstructions.GetInstructionNumberForOffset(auiIP);
-        aruiLineNumber = pLineNumbersA[uiInstruction < uiLast ? uiInstruction : uiLast];
+        aruiLineNumber = pLineNumbersA[BSMIN(uiInstruction, uiLast)];
     }
     else
     {

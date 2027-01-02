@@ -99,6 +99,7 @@
 #include "BSTObjectArena.h"
 #include "shared/BSTTuple3.h"
 #include "types/CombatSearchDoor.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141023eb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatGroup_lambda_3917b636_operator_call {
@@ -3219,8 +3220,7 @@ void CombatGroup::NotifyMemberAttacked(Actor* apMember, Actor* apAttacker)
 
     float* pT = &pcombatTarget->fStealthPoints;
     float fTimer = *pT;
-    if (fTimer >= fCombatStealthPointAttackedMaxValue_uValue_str)
-        fTimer = fCombatStealthPointAttackedMaxValue_uValue_str;
+    fTimer = BSMIN(fTimer, fCombatStealthPointAttackedMaxValue_uValue_str);
     *pT = fTimer;
 
     if (uiSearchCount > 0) {

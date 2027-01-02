@@ -33,6 +33,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140f62670  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorAnimationChannels_lambda_3917b636_operator_call {
@@ -1440,10 +1441,7 @@ V PlayerControllerYSmoothedChannel<T, V>::GetCurrentMovementDelta(const T& arAct
         if (NiAbs(fcontrollerYSpeed) > 1.0f)
         {
             freturnVal = fcontrollerYSpeed + this->kValue;
-            if (freturnVal > 180.0f)
-                freturnVal = 180.0f;
-            else if (!(freturnVal >= -180.0f))
-                freturnVal = -180.0f;
+            BSClamp(freturnVal, -180.0f, 180.0f);
         }
     }
     return freturnVal;

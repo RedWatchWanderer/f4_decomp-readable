@@ -56,6 +56,7 @@
 #include "layout/hknpBodyId.h"
 #include "BSTSet.h"
 #include "BSTScatterTable.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140f9bc80  game/ai/animation/BSRagdollContactListenerModifierInterface.cpp:205
 namespace ns_BSRagdollContactListenerModifierInterface_ctor {
@@ -169,7 +170,6 @@ extern BSTSmallArray<ContactListenerData, 20> ContactListenerDataA;   // Contact
 extern BSIRagdollContactListenerModifierSingleton* BSIRagdollContactListenerModifierSingleton_pInstanceS;   // the registered modifier
 
 class BSRagdollContactListenerModifierInterface;
-extern BSRagdollContactListenerModifierInterface* BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface;      // pinstanceS
 
 // src: PC_PDB_2019 (BSRagdollContactListenerModifierInterface)
 class BSRagdollContactListenerModifierInterface : public BSIRagdollContactListenerModifierSingleton
@@ -183,10 +183,7 @@ public:
 void BSRagdollContactListenerModifierInterface::KillSDM()
 {
     BSIRagdollContactListenerModifierSingleton_pInstanceS = 0;
-    if (BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface) {
-        BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface->~BSRagdollContactListenerModifierInterface();
-        BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface = 0;
-    }
+    BSTSingletonSDM<BSRagdollContactListenerModifierInterface, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     ContactListenerDataA.Clear(true);
 }
 }   // namespace ns_BSRagdollContactListenerModifierInterface_KillSDM

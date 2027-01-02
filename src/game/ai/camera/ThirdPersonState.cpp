@@ -37,6 +37,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_Actor.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1412509a0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1526,10 +1527,7 @@ void ThirdPersonState::ThirdPersonState_HandleFreeRotationInput(const NiPoint2* 
         if (bInvertYValues_G_uValue_str)
             zoomdelta *= -1.0f;
         fTargetZoomOffset -= zoomdelta;
-        if (fTargetZoomOffset > 1.0f)
-            fTargetZoomOffset = 1.0f;
-        else if (!(fTargetZoomOffset >= fMinCurrentZoom_G_uValue_str))
-            fTargetZoomOffset = fMinCurrentZoom_G_uValue_str;
+        BSClamp(fTargetZoomOffset, fMinCurrentZoom_G_uValue_str, 1.0f);
         float change = fTargetZoomOffset - fCurrentZoomOffset;
         fZoomChange += change < 0.0f ? -change : change;
         fCurrentZoomOffset = fTargetZoomOffset;

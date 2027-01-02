@@ -5,6 +5,8 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
@@ -102,6 +104,8 @@
 #include "types/BSOcclusionShape.h"
 #include "NiRefObject.h"
 #include "types/NiNode.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -10100,9 +10104,7 @@ void** BSTSmartPointer_operator_assign_BSInputEnableLayer(layout::BSTSmartPointe
 
 // @f4 0x1400acad0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList {
-struct BipedAnim {
-    uint32_t uiRefCount;
-};
+struct BipedAnim : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_BipedAnim {
     BipedAnim* pPtr;
@@ -10116,9 +10118,7 @@ BSTSmartPointer_BipedAnim* BSTSmartPointer_operator_assign_BipedAnim_ExtraDataLi
     BipedAnim* incoming = aRhs->pPtr;
     BipedAnim* previous = handle->pPtr;
     if (incoming != previous) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<BipedAnim>::Acquire(incoming);
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BipedAnim_dtor(previous);
             MemoryManager::Instance().Deallocate(previous, false);

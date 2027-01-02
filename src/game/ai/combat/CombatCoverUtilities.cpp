@@ -118,6 +118,7 @@
 #include "layout/CombatCoverSearch.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141007f70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatCoverUtilities_lambda_3917b636_operator_call {
@@ -3558,7 +3559,7 @@ struct Actor {
 float Actor::CombatCoverActorUtilities_CalculateActorCoverRadius() {
     float base = Actor_GetForwardLength();
     float scaled = Actor_GetWidth() * 0.5f;
-    return scaled > base ? scaled : base;
+    return BSMAX(scaled, base);
 }
 }   // namespace ns_CombatCoverActorUtilities_CalculateActorCoverRadius
 

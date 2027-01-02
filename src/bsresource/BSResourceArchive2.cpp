@@ -50,6 +50,8 @@
 #include "types/BSResource_Stream.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
+#include "shared/bscoremath.h"
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
 template <class L, class R> struct ArrayEqualFunctor;
@@ -1006,8 +1008,7 @@ BSResource::ErrorCode BSResource::Archive2::ReaderStream::StandardRead(void* apB
         if (!uiBuffered)
             break;
         unsigned __int64 tocopy = uiBuffered;
-        if (aBytes < tocopy)
-            tocopy = aBytes;
+        tocopy = BSMIN(aBytes, tocopy);
         if (pdest) {
             memcpy_s(pdest, tocopy, pCtx->pCurrentOut, tocopy);
             pdest += tocopy;
@@ -1314,16 +1315,12 @@ void BSResource_SDirectory2_InitSDM()
 namespace ns_BSResource_SDirectory2_KillSDM {
 class ThreadCursor {
 public:
-    virtual void Destroy(bool releaseStorage);
+    virtual ~ThreadCursor();
 };
-extern ThreadCursor* BSTSingletonSDMBase_pinstanceS_SDirectory2;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void BSResource_SDirectory2_KillSDM() {
-    if (BSTSingletonSDMBase_pinstanceS_SDirectory2) {
-        BSTSingletonSDMBase_pinstanceS_SDirectory2->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_SDirectory2 = nullptr;
-    }
+    BSTSingletonSDM<ThreadCursor, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 }
 }   // namespace ns_BSResource_SDirectory2_KillSDM
 
@@ -9504,7 +9501,7 @@ ErrorCode ReaderStream::StandardContext::UpdateInput(
                 TagVals[WhichWait] = 0;
                 Tags[WhichWait] = 0;
                 unsigned int uiRemain = RemainIn;
-                unsigned int toread = uiRemain < InputSize ? uiRemain : InputSize;
+                unsigned int toread = BSMIN(uiRemain, InputSize);
                 RemainIn = uiRemain - toread;
                 ZStream.avail_in = toread;
                 ZStream.next_in = (unsigned char*)pInputBufferA[WhichWait];

@@ -45,6 +45,7 @@
 #include "enums/COVER_TYPE.h"
 #include "enums/ACTOR_STANCE.h"
 #include "types/CombatPath.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1411bb7a0  game/ai/combat/CombatBehaviorUseCover.cpp:654
 namespace ns_CombatBehaviorContextCover_ShouldMoveInCover {
@@ -1083,8 +1084,7 @@ void CombatBehaviorCoverRush::Enter() {
     const CombatRange *pOptimalRange = &optimalRange;
     float limit =
         pOptimalRange->fMaxRange * fCombatCoverRushOptimalRangeMult.uValue.f;
-    if (limit >= controller->pCombatInventory->fDetectionRange)
-      limit = controller->pCombatInventory->fDetectionRange;
+    limit = BSMIN(limit, controller->pCombatInventory->fDetectionRange);
     float ftargetDistanceSquared = CombatUtilities_CalculateDistanceSquared_NiPoint3(attacker, targetLocation);
     if (ftargetDistanceSquared > limit * limit) {
       const float detection = controller->pCombatInventory->fDetectionRange;

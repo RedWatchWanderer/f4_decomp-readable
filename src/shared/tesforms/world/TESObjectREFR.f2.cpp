@@ -83,6 +83,7 @@
 #include "enums/COMMAND_TYPE.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "MemoryManager.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1403eebb0  shared/tesforms/world/TESObjectREFR.cpp:14376
 namespace ns_TESObjectREFR_UpdateSoundCallBack {
@@ -274,7 +275,7 @@ void TESObjectREFR::UpdateSoundCallBack(bool abEndSceneAction) {
         psayextra->fVoiceTimer = 4.0f;
       else {
         float adjustedTime = fGameplayVoiceFilePadding.uValue.f + soundDurationSecs;
-        psayextra->fVoiceTimer = adjustedTime > 4.0f ? adjustedTime : 4.0f;
+        psayextra->fVoiceTimer = BSMAX(adjustedTime, 4.0f);
       }
       psayextra->fVoiceLengthTotal = psayextra->fVoiceTimer;
     }

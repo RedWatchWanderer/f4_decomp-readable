@@ -53,6 +53,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "enums/COMBAT_STANCE.h"
 #include "types/CombatPath.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14118b300  game/ai/combat/CombatBehaviorRangedMovement.cpp:185
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1181,11 +1182,9 @@ bool CombatBehaviorMaintainOptimalRange::CreatePath()
             {
                 float fOffsetAngle = fCombatMaintainOptimalRangeLateralRotateMult.uValue.f * fWidthRatio;
                 float fRemainingAngle = fCombatMaintainOptimalRangeLateralAimAngleMin.uValue.f * DEG_1_CombatBehaviorRangedMovement - fAngleDiff;
-                if (fOffsetAngle >= fRemainingAngle)
-                    fOffsetAngle = fRemainingAngle;
+                fOffsetAngle = BSMIN(fOffsetAngle, fRemainingAngle);
                 float fSideAngle = baimDirectionRight ? funreservedRightAngle : funreservedLeftAngle;
-                if (fOffsetAngle >= fSideAngle)
-                    fOffsetAngle = fSideAngle;
+                fOffsetAngle = BSMIN(fOffsetAngle, fSideAngle);
                 fAngleOffset = fOffsetAngle;
                 bool brotateRight = funreservedRightAngle > funreservedLeftAngle;
                 if (brotateRight == baimDirectionRight)
@@ -1198,11 +1197,9 @@ bool CombatBehaviorMaintainOptimalRange::CreatePath()
                             if (funreservedLeftAngle > fTestAngle)
                             {
                                 float fValue = foffsetAngle - funreservedRightAngle;
-                                if (fValue >= fOffsetLimit)
-                                    fValue = fOffsetLimit;
+                                fValue = BSMIN(fValue, fOffsetLimit);
                                 float fHalfDifference = (funreservedLeftAngle - funreservedRightAngle) * 0.5f;
-                                if (fValue >= fHalfDifference)
-                                    fValue = fHalfDifference;
+                                fValue = BSMIN(fValue, fHalfDifference);
                                 if (fAngleOffset <= fValue)
                                     fAngleOffset = fValue;
                             }
@@ -1214,13 +1211,10 @@ bool CombatBehaviorMaintainOptimalRange::CreatePath()
                         if (funreservedRightAngle > fTestAngle)
                         {
                             float fValue = foffsetAngle - funreservedLeftAngle;
-                            if (fValue >= fOffsetLimit)
-                                fValue = fOffsetLimit;
+                            fValue = BSMIN(fValue, fOffsetLimit);
                             float fHalfDifference = (funreservedRightAngle - funreservedLeftAngle) * 0.5f;
-                            if (fValue >= fHalfDifference)
-                                fValue = fHalfDifference;
-                            if (fAngleOffset <= fValue)
-                                fAngleOffset = fValue;
+                            fValue = BSMIN(fValue, fHalfDifference);
+                            fAngleOffset = BSMAX(fAngleOffset, fValue);
                         }
                     }
                 }
@@ -1258,15 +1252,13 @@ bool CombatBehaviorMaintainOptimalRange::CreatePath()
                     if (funreservedLeftAngle < foffsetAngle)
                     {
                         fAngleOffset = foffsetAngle - funreservedLeftAngle;
-                        if (fAngleOffset >= fOffsetLimit)
-                            fAngleOffset = fOffsetLimit;
+                        fAngleOffset = BSMIN(fAngleOffset, fOffsetLimit);
                         fAngleOffset = -fAngleOffset;
                     }
                     else if (funreservedRightAngle < foffsetAngle)
                     {
                         fAngleOffset = foffsetAngle - funreservedRightAngle;
-                        if (fAngleOffset >= fOffsetLimit)
-                            fAngleOffset = fOffsetLimit;
+                        fAngleOffset = BSMIN(fAngleOffset, fOffsetLimit);
                     }
                 }
                 if (baimDirectionRight)
@@ -2820,8 +2812,7 @@ void CombatBehaviorAdjustRange::Enter()
                 if (frangeDelta > fminMove * factorRadius)
                 {
                     float fmove = BSRandom::Float(fminMove, fCombatAdjustRangeDistanceMultMax.Float()) * factorRadius;
-                    if (fmove >= frangeDelta)
-                        fmove = frangeDelta;
+                    fmove = BSMIN(fmove, frangeDelta);
 
                     NiPoint3 newLocation = bforward ? rattackerLocation - targetVec * fmove
                                                     : targetVec * fmove + rattackerLocation;
@@ -2855,10 +2846,8 @@ void CombatBehaviorAdjustRange::Enter()
                             const float fanimDistance = shuffleAnim.fMovementDistance;
                             float fminDistance = fanimDistance * fCombatAdjustRangeShuffleDistanceMult.Float();
                             const float fmaxShort = fanimDistance - fCombatAdjustRangeShuffleDistanceOffset.Float();
-                            if (fminDistance >= fmaxShort)
-                                fminDistance = fmaxShort;
-                            if (!(fminDistance > 0.0f))
-                                fminDistance = 0.0f;
+                            fminDistance = BSMIN(fminDistance, fmaxShort);
+                            fminDistance = BSMAX(fminDistance, 0.0f);
 
                             if (shuffleAnim.FindAnimation(fminDistance, fanimDistance, 0.0f, DEG_180_CombatBehaviorRangedMovement) &&
                                 pcombatController->CheckLocation(shuffleAnim.EndLocation, shuffleAnim.GetLength(), iflags))

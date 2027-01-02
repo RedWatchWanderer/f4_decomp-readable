@@ -78,6 +78,7 @@
 #include "types/NavMeshArray.h"
 #include "layout/TESObjectLAND.h"
 #include "BSTArray.inl"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -3116,8 +3117,8 @@ void MergeLandTextureLayers(const LandTexture *apDefText, LandTexture **apTextA,
       apTexWeightA[itex][vertex] = apTexWeightA[itex - 1][vertex];
     }
     int remainder = 255 - iinvbaseweight;
-    remainder = remainder < 0 ? 0 : remainder;
-    apTexWeightA[0][vertex] = static_cast<unsigned char>(remainder > 255 ? 255 : remainder);
+    remainder = BSMAX(0, remainder);
+    apTexWeightA[0][vertex] = static_cast<unsigned char>(BSMIN(255, remainder));
   }
 }
 }   // namespace ns_TESObjectLAND_MergeMatchingTextures

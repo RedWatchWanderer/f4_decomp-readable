@@ -1,6 +1,8 @@
 // Functions of shared/tesforms/objects/BGSStaticCollection in the original source (src: PDB 1.10.155).
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSReadWriteLock.h"
@@ -62,6 +64,8 @@
 #include "NiAVObject.h"
 #include "enums/COL_LAYER.h"
 #include "BSTObjectArena.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1402fc770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStaticCollection_lambda_3917b636_operator_call {
@@ -3940,10 +3944,8 @@ void BGSStaticCollection_RootFacade_dtor(RootFacade* self) {
 
 // @f4 0x140302da0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BGSStaticCollection {
-struct BGSStaticCollection_RootFacade_HandleArray
-{
-    long uiRefCount;
-};
+struct BGSStaticCollection_RootFacade_HandleArray : public BSIntrusiveRefCounted
+{};
 
 struct BSTSmartPointer_BGSStaticCollection_RootFacade_HandleArray
 {
@@ -3958,9 +3960,7 @@ BSTSmartPointer_BGSStaticCollection_RootFacade_HandleArray* BSTSmartPointer_oper
     BGSStaticCollection_RootFacade_HandleArray* oldObject = self->pPtr;
     if (newObject != oldObject)
     {
-        if (newObject != NULL)
-            _InterlockedIncrement(&newObject->uiRefCount);
-        self->pPtr = newObject;
+        self->pPtr = BSTSmartPointerIntrusiveRefCount<BGSStaticCollection_RootFacade_HandleArray>::Acquire(newObject);
         BSTSmartPointerIntrusiveRefCount_Release_BGSStaticCollection(oldObject);
     }
     return self;
