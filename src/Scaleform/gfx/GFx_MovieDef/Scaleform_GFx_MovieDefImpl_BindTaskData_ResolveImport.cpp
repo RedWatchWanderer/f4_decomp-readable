@@ -1098,6 +1098,11 @@ public:
                     pLoadData->ResourceLock.DoLock();
                 }
             }
+            ~ResourceLocker()
+            {
+                if (pLoadData)
+                    pLoadData->ResourceLock.Unlock();
+            }
         };
     };
     Ptr<LoadTaskData>  pData;

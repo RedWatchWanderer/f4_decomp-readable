@@ -2,6 +2,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include <math.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "ActorValueOwner.h"
@@ -24,6 +25,14 @@ public:
     TESWorldSpace* GetParentWorldSimple() const;
 };
 extern float fPotentialVassalDistance_uValue_str;
+
+// src: PC_PDB_2019 (the member this file uses)
+struct PlayerCharacter
+{
+    unsigned char unk000[0x8b0];
+    TESWorldSpace* pCachedWorldspace;   // 0x8b0
+};
+extern PlayerCharacter* pPlayer;
 class BGSLocation;
 class ActorValueInfo;
 
@@ -381,24 +390,28 @@ bool lambda_cee154a69a2c89ef8887db0d52f61c00::operator()(
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > aOwnedWorkshop,
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > aCompareWorkshop) const
 {
-    if (!aOwnedWorkshop || !aCompareWorkshop) return false;
-    bool bSameWorld = false;
-    TESWorldSpace* pWS = TESObjectREFR_GetWorldspace_TESObjectREFR_GetWorldSpace(aOwnedWorkshop);
-    while (pWS && !bSameWorld)
+    bool bMatchingParents = false;
+    TESWorldSpace* pTestWorld2 = TESObjectREFR_GetWorldspace_TESObjectREFR_GetWorldSpace(aOwnedWorkshop);
+    if (!pTestWorld2)
+        pTestWorld2 = pPlayer->pCachedWorldspace;
+    while (aCompareWorkshop && !bMatchingParents && pTestWorld2)
     {
-        TESWorldSpace* pWS2 = TESObjectREFR_GetWorldspace_TESObjectREFR_GetWorldSpace(aCompareWorkshop);
-        while (pWS2 && !bSameWorld)
+        TESWorldSpace* pTestWorld1 = TESObjectREFR_GetWorldspace_TESObjectREFR_GetWorldSpace(aCompareWorkshop);
+        while (!bMatchingParents && pTestWorld1)
         {
-            bSameWorld = (pWS2 == pWS);
-            pWS2 = pWS2->GetParentWorldSimple();
+            bMatchingParents = pTestWorld1 == pTestWorld2;
+            pTestWorld1 = pTestWorld1->GetParentWorldSimple();
         }
-        pWS = pWS->GetParentWorldSimple();
+        pTestWorld2 = pTestWorld2->GetParentWorldSimple();
     }
-    if (!bSameWorld || aCompareWorkshop == aOwnedWorkshop) return false;
-    if (bcheckIsRaider)
-    {
-        if (!HasKeyword(aCompareWorkshop, raider)) return false;
-        if (aCompareWorkshop->GetActorValue(QWorkshopPlayerOwnedAV()) == 0.0f) return false;
-    }
-    return fPotentialVassalDistance_uValue_str != 0.0f;
+    if (!bMatchingParents || !aCompareWorkshop || aCompareWorkshop == aOwnedWorkshop)
+        return false;
+    if (bcheckIsRaider && (!HasKeyword(aCompareWorkshop, raider) || aCompareWorkshop->GetActorValue(QWorkshopPlayerOwnedAV()) == 0.0f))
+        return false;
+    const NiPoint3& rCompare = aCompareWorkshop->data.Location;
+    const NiPoint3& rOwned = aOwnedWorkshop->data.Location;
+    const float fX = rCompare.x - rOwned.x;
+    const float fY = rCompare.y - rOwned.y;
+    const float fZ = rCompare.z - rOwned.z;
+    return sqrtf(fX * fX + fY * fY + fZ * fZ) < fPotentialVassalDistance_uValue_str;
 }

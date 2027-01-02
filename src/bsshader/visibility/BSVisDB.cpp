@@ -750,6 +750,11 @@ void BSPrecomputedVisibility_BSVisDB_Request_char(unsigned __int64 apNameText, u
 
 // @f4 0x1427b6a30  bsshader/visibility/BSVisDB.cpp:122
 namespace ns_BSPrecomputedVisibility_BSVisDB_Demand_ID {
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
+void* DAP_Allocate(unsigned int);
+void DAP_Deallocate(void*);
+extern unsigned char BSResource_REntryCache_deadbeef_BSPrecomputedVisibility[];   // the mark of a removed entry
+
 struct BSTSmartPointerIntrusiveRefCount;
 
 namespace BSResource
@@ -791,13 +796,40 @@ struct EntryDBTraits
     struct CArgs;
 };
 
+void EntryBase_ctor(void* apEntry, const ID& arID) throw();   // EntryBase::EntryBase: the ID, the count and the stream
+
 template <typename Data, typename Args>
 class Entry
 {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
-    void* pStream;
+    explicit Entry(const ID& arID) throw() : NameID(arID), pNext(0), pData(0), UserFlags(0) { EntryBase_ctor(this, arID); }
+
+    ID NameID;                                   // 0x00
+    BSTAtomicValue<volatile unsigned int> Ctrl;  // 0x0c
+    void* pStream;                               // 0x10
+    Entry* pNext;                                // 0x18
+    void* pData;                                 // 0x20, a Data
+    unsigned int UserFlags;                      // 0x28
+};
+
+// Gives the processor away between two tries; after 10,000 tries it sleeps for a millisecond.
+struct BSSafeSleep
+{
+    BSSafeSleep() : uiAttempts(0) {}
+    void Wait()
+    {
+        if (uiAttempts < 10000)
+        {
+            ++uiAttempts;
+            Sleep(0);
+        }
+        else
+        {
+            Sleep(1);
+        }
+    }
+
+    unsigned int uiAttempts;
 };
 
 template <typename EntryType, typename DBType>
@@ -906,57 +938,124 @@ public:
 
     EntryType* AcquireIfExist(const ID& arID) throw();
     EntryType* Create(const ID& arID) throw();
+    void RemoveTombstones() throw();
 
-    // Q14: header template definition visible in the TU (as in REntryCache.h) so interprocedural alias analysis
-    // proves arFunctor does not escape and coalesces the closure with ArgsType in the rcx home slot.
+    // The entry with the ID, counted once more; if there is none it is made (the table grows first when it is full) and given
+    // to the functor.
+    // src: PC_PDB_2019 0x1427b6f50, defined in the header in front of its caller, as in the original
     template <typename Functor>
     EntryType* Acquire(const ID& arID, const Functor& arFunctor) throw()
     {
-        while ((Ctrl & 0x80000000u) != 0)
-        {
-            EntryType** ppEarly = Search(arID, 0);
-            if (ppEarly && *ppEarly)
-            {
-                return *ppEarly;
+        EntryType* result = 0;
+        BSSafeSleep spins;
+        do {
+            AcquireReadCtrl(spins);
+            EntryType** slot = Search(arID, reinterpret_cast<EntryType*>(BSResource_REntryCache_deadbeef_BSPrecomputedVisibility));
+            EntryType* old = 0;
+            unsigned reused = 0;
+            if (slot) {
+                old = *slot;
+                reused = old == reinterpret_cast<EntryType*>(BSResource_REntryCache_deadbeef_BSPrecomputedVisibility);
             }
-        }
-        EntryType** ppSlot = Search(arID, 0);
-        if (ppSlot && *ppSlot)
-        {
-            return *ppSlot;
-        }
-        if (Active + 1 >= MaxActive)
-        {
-            EntryType* pFallback = Create(arID);
-            if (pFallback)
-            {
-                arFunctor(*pFallback);
-                return pFallback;
+            if (!reused && old) {
+                old->Ctrl.increment();
+                result = old;
+                _mm_mfence();
+                Ctrl.decrement();
+            } else if (slot && Active + 1 < MaxActive) {
+                if (!TryAcquireWriteOrResetCtrl(spins)) {
+                    continue;
+                }
+                result = Create(arID);
+                arFunctor(*result);
+                if (TableSize > 32 && TombstoneCount > TableSize / 2) {
+                    RemoveTombstones();
+                    insert(ppTable, TableSize, result);
+                } else {
+                    *slot = result;
+                    TombstoneCount -= reused;
+                }
+                ++Active;
+                ++Misses;
+                Ctrl.releaseWriter(0);
+            } else {
+                if (!TryAcquireWriteOrResetCtrl(spins)) {
+                    continue;
+                }
+                const unsigned oldSize = TableSize;
+                const unsigned count = oldSize << 1;
+                EntryType** slots = static_cast<EntryType**>(DAP_Allocate(count * unsigned(sizeof(EntryType*))));
+                memset(slots, 0, size_t(count) * sizeof(*slots));
+                for (unsigned ui = 0; ui < TableSize; ++ui) {
+                    EntryType* const& old = ppTable[ui];
+                    if (old && old != reinterpret_cast<EntryType*>(BSResource_REntryCache_deadbeef_BSPrecomputedVisibility))
+                        insert(slots, count, old);
+                }
+                result = new EntryType(arID);
+                arFunctor(*result);
+                insert(slots, count, result);
+                DAP_Deallocate(ppTable);
+                TableSize = count;
+                ppTable = slots;
+                TombstoneCount = 0;
+                unsigned limit = count * 2 / 3;
+                MaxActive = limit < 16 ? 16 : limit;
+                ++Active;
+                ++Misses;
+                Ctrl.releaseWriter(0);
             }
-        }
-        EntryType* pEntry = Create(arID);
-        if (pEntry)
-        {
-            arFunctor(*pEntry);
-            return pEntry;
-        }
-        ppSlot = Search(arID, 0);
-        if (ppSlot && *ppSlot)
-        {
-            arFunctor(**ppSlot);
-            return *ppSlot;
-        }
-        return 0;
+        } while (!result);
+        return result;
     }
 
-    uint32_t Ctrl;
-    uint32_t unk04;
-    uint64_t ppTable;
-    uint64_t unk10;
-    uint32_t Active;
-    uint32_t MaxActive;
+    BSTAtomicValue<volatile unsigned int> Ctrl;
+    EntryType** ppTable;
+    unsigned int TableSize;
+    unsigned int TombstoneCount;
+    unsigned int Active;
+    unsigned int MaxActive;
+    unsigned int Misses;
 
 private:
+    void AcquireReadCtrl(BSSafeSleep& arSleeper) {
+        unsigned prior = Ctrl.value;
+        for (;;) {
+            prior &= 0x7fffffffu;
+            const unsigned expected = prior;
+            const unsigned desired = prior + 1;
+            const unsigned observed = Ctrl.compareExchange(expected, desired);
+            if (observed == expected)
+                break;
+            if (observed & 0x80000000u) {
+                arSleeper.Wait();
+                prior = Ctrl.value;
+                continue;
+            }
+            prior = observed;
+        }
+    }
+    bool TryAcquireWriteOrResetCtrl(BSSafeSleep& arSleeper) {
+        bool acquired = Ctrl.compareExchange(1, 0x80000000u) == 1;
+        if (!acquired) {
+            Ctrl.decrement();
+            arSleeper.Wait();
+        } else
+            _mm_mfence();
+        return acquired;
+    }
+    static void insert(EntryType** slots, unsigned count, EntryType* entry) {
+        unsigned mask = count - 1;
+        unsigned index = mask & entry->NameID.uiFile;
+        unsigned left = mask;
+        do {
+            if (!slots[index]) {
+                slots[index] = entry;
+                left = 1;
+            } else
+                index = (index * 5 + 1) & mask;
+        } while (--left);
+    }
+
     EntryType** Search(const ID& arID, const EntryType* const apSentinel) const throw();
 };
 

@@ -2914,21 +2914,44 @@ struct OcclusionQueryFunctor {
   OcclusionQueryFunctor() {}
 };
 
-struct PartEntry {
-  virtual void Update(uint32_t index) = 0;
-  virtual void Finish(uint32_t index) = 0;
-  virtual void Reset(uint32_t index) = 0;
+struct VatsEffectTarget {
+  char pad0[0x88];
+  void* m_a88;
+  void* m_a90;
 };
 
-struct PartArray {
-  PartEntry** data;
-  uint32_t capacity;
-  uint32_t size;
+struct VATSMenuPrivate_PartInfo {
+  char pad0[0x10];
+  VatsEffectTarget* spVatsEffectTarget;
+  char pad1[0x20];
 };
+
+// A BSTSmallArray: up to sixteen parts lie in the array itself, more of them on the heap.
+struct PartArray {
+  VATSMenuPrivate_PartInfo* begin() const {
+    return size == 0 ? 0 : (capacityAndLocalBit & 0x80000000) ? (VATSMenuPrivate_PartInfo*)local : heap;
+  }
+  VATSMenuPrivate_PartInfo* end() const { return size == 0 ? 0 : begin() + size; }
+
+  uint32_t capacityAndLocalBit;
+  union {
+    VATSMenuPrivate_PartInfo* heap;
+    char local[0x380];
+  };
+  uint32_t size;    // 0x388
+};
+
+void VatsEffectTarget_CreateOcclusionQueries(VatsEffectTarget* target);
+void TaskQueueInterface_QueueVATSOcclusionQuery(void* owner, VatsEffectTarget** target);
+void VATSMenuPrivate_PartInfo_IssueRaycast(VATSMenuPrivate_PartInfo* part);
+
+class TaskQueueInterface;
+extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 struct VatsMenuObj {
   uint8_t pad0[0x310];
-  uint8_t parts[0x129c];
+  PartArray TargetBodyPartsA;   // 0x310
+  uint8_t pad6a0[0xf0c];
   float fPartChanceUpdateTimer;
   float fOccQueryIssueTimer;
     void UpdateOcclusionQueries(float deltaTime);
@@ -2936,33 +2959,20 @@ struct VatsMenuObj {
 
 extern float fVATSOcclusionQueryIssueSec_uValue_str;
 
-void BSTArray_ForEach_PartInfo(void* rawArray, const OcclusionQueryFunctor&)
+// What the lambda in UpdateOcclusionQueries does with every shown part: a part without occlusion queries gets them, and then
+// its ray is cast.
+int BSTArray_ForEach_PartInfo(PartArray* apParts, const OcclusionQueryFunctor&)
 {
-  PartArray* array = reinterpret_cast<PartArray*>(rawArray);
-  for (uint32_t i = 0; i < array->size; ++i) {
-    PartEntry* entry = array->data[i];
-    if (!entry) {
-      continue;
+  VATSMenuPrivate_PartInfo* pend = apParts->end();
+  for (VATSMenuPrivate_PartInfo* ppart = apParts->begin(); ppart != pend; ++ppart) {
+    VatsEffectTarget*& target = ppart->spVatsEffectTarget;
+    if (target->m_a88 == 0 && target->m_a90 == 0) {
+      VatsEffectTarget_CreateOcclusionQueries(target);
+      TaskQueueInterface_QueueVATSOcclusionQuery(TaskQueueInterface_pInstance, &target);
     }
-    entry->Update(i);
-    entry->Finish(i + 1);
-    entry->Reset(i + 2);
-    entry->Update(i + 3);
-    entry->Finish(i + 4);
-    entry->Reset(i + 5);
-    entry->Update(i + 6);
-    entry->Finish(i + 7);
-    entry->Reset(i + 8);
-    entry->Update(i + 9);
-    entry->Finish(i + 10);
-    entry->Reset(i + 11);
-    entry->Update(i + 12);
-    entry->Finish(i + 13);
-    entry->Reset(i + 14);
-    entry->Update(i + 15);
-    entry->Finish(i + 16);
-    entry->Reset(i + 17);
+    VATSMenuPrivate_PartInfo_IssueRaycast(ppart);
   }
+  return 1;   // go on
 }
 
 void VatsMenuObj::UpdateOcclusionQueries(float afTimeDelta)
@@ -2971,7 +2981,7 @@ void VatsMenuObj::UpdateOcclusionQueries(float afTimeDelta)
   fOccQueryIssueTimer += afTimeDelta;
   if (fOccQueryIssueTimer >= fVATSOcclusionQueryIssueSec_uValue_str) {
     fOccQueryIssueTimer = 0.0f;
-    BSTArray_ForEach_PartInfo(&parts, OcclusionQueryFunctor());
+    BSTArray_ForEach_PartInfo(&TargetBodyPartsA, OcclusionQueryFunctor());
   }
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_UpdateOcclusionQueries

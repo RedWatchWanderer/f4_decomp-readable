@@ -13,6 +13,7 @@ extern unsigned char BSTScatterTableKernel_deadbeef_UnlinkedTypes_Function[]; //
 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_71dece70_vftable[];   // CachedErrorMessageImpl<lambda_71de...> vftable
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_216c63ee_vftable[];   // CachedErrorMessageImpl<lambda_216c...> vftable
+extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_86f5c463_vftable[];   // CachedErrorMessageImpl<lambda_86f5...> vftable
 
 // src: PC_PDB_2019 0x141b10830
 namespace BSCRC32
@@ -117,7 +118,10 @@ namespace BSScript
 
     namespace UnlinkedTypes
     {
-        struct Function;
+        struct Function
+        {
+            ~Function();
+        };
     }
 
     struct FunctionPtr
@@ -197,8 +201,9 @@ namespace BSScript
     {
         struct LinkedType
         {
-            char pad000[0x198];
-            StateMap States;   // 0x198
+            char pad000[0xd8];
+            char PropertyMap[0xc0];   // 0xd8, BSTScrapHashMap<BSFixedString, unsigned int>
+            StateMap States;          // 0x198
         };
 
         class VirtualMachine
@@ -253,6 +258,36 @@ namespace BSScript
 
     class LinkerProcessor;
 
+    class IFunction
+    {
+    public:
+        virtual ~IFunction();
+
+        volatile long uiRefCount;   // 0x08
+    };
+
+    // BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount>
+    struct ConvertedFunctionPtr
+    {
+        ConvertedFunctionPtr() : pPtr(0) {}
+        ~ConvertedFunctionPtr()
+        {
+            IFunction* p = pPtr;
+            if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
+                delete p;
+        }
+
+        IFunction* pPtr;
+    };
+
+    struct ConvertFunctionLambda;
+}
+
+void BSTScatterTableBase_KillTable_lambda_0ab67797(ScrapTable<BSScript::UnlinkedTypes::Function*>* apTable, BSScript::ConvertFunctionLambda& arFunctor, bool abFreeMemory);
+
+namespace BSScript
+{
+    // What the lambda of ConvertState holds; its body stands in KillTable below, where the game has it too
     struct ConvertFunctionLambda
     {
         LinkerProcessor* __this;
@@ -268,7 +303,11 @@ namespace BSScript
         virtual ~LinkerProcessor();
 
     protected:
+        friend void ::BSTScatterTableBase_KillTable_lambda_0ab67797(ScrapTable<UnlinkedTypes::Function*>*, ConvertFunctionLambda&, bool);
+
         bool ConvertState(UnlinkedTypes::Object& aUnlinkedClass, const BSFixedString& asStateName, Internal::LinkedType& arLinkerOutput);
+        bool ConvertFunction(const UnlinkedTypes::Object& aUnlinkedClass, UnlinkedTypes::Function& arFunction, const BSFixedString& arFunctionName, const BSFixedString& asStateName, const void* apPropertyMap, ConvertedFunctionPtr& arConvertedFunction);
+        bool AddFunction(const ConvertedFunctionPtr& aspFunction, Internal::LinkedType& arLinkerOutput);
 
     private:
         void* pVM;
@@ -278,98 +317,66 @@ namespace BSScript
 
 
 void ScrapHeap_Deallocate(ScrapHeap* apHeap, void* apMem);   // ScrapHeap::Deallocate
-void BSSwap_BSScript_PropertyTypeInfo_Permissions(const BSScript::ConvertFunctionLambda* apFunctor, const BSFixedString& aKey, BSScript::UnlinkedTypes::Function* apValue);
-void ClearArray_FunctionDebugInfo(BSFixedString* apKey);
+void BSTScatterTableKernel_NoOpFunctor_UnlinkedTypes_Function(ScrapEntry<BSScript::UnlinkedTypes::Function*>* apEntry, BSScript::UnlinkedTypes::Function** apValue);   // does nothing
 
-// Same-unit stand-in bodies for the ForEach walk and the table dtor: with their bodies visible, VC2012's
-// interprocedural mod/ref sees that stateToConvert does not escape, so its size/free stay in registers.
-// BSSwap_BSScript_PropertyTypeInfo_Permissions/ClearArray_FunctionDebugInfo are placeholders for the lambda call and the key dtor, not game functions.
-// BSTScatterTableBase<...UnlinkedTypes::Function*...>::ForEach-style walk (same unit)
-void BSTScatterTableBase_KillTable_lambda_0ab67797(ScrapTable<BSScript::UnlinkedTypes::Function*>* apTable, BSScript::ConvertFunctionLambda& arFunctor, bool abFlag)
+struct FunctionErrorLambda
 {
-    typedef ScrapTable<BSScript::UnlinkedTypes::Function*>::EntryType EntryType;
+    const BSFixedString& rFunctionName;
+    const BSFixedString& rStateName;
+    const BSScript::UnlinkedTypes::Object& rUnlinkedClass;
+};
+
+// BSTScatterTableBase::KillTable with the lambda that ConvertState hands it, and the table's destructor (KillTable with a
+// functor that does nothing), in front of their caller as in the original file.
+// Converts every function of the state and adds it to the output; a function that cannot be converted is reported and makes the
+// state invalid. The unlinked functions are freed, the entries emptied, and the table's memory goes back to its heap.
+void BSTScatterTableBase_KillTable_lambda_0ab67797(ScrapTable<BSScript::UnlinkedTypes::Function*>* apTable, BSScript::ConvertFunctionLambda& arFunctor, bool abFreeMemory)
+{
+    using namespace BSScript;
+    typedef ScrapTable<UnlinkedTypes::Function*>::EntryType EntryType;
     EntryType* pEntry = apTable->pTable;
     if (pEntry)
     {
-        EntryType* pEnd = pEntry + apTable->uiSize;
-        for (; pEntry != pEnd; ++pEntry)
+        for (unsigned int n = apTable->uiSize; n != 0; ++pEntry)
         {
+            --n;
             if (pEntry->pNext)
             {
-                BSSwap_BSScript_PropertyTypeInfo_Permissions(&arFunctor, pEntry->Key, pEntry->Value);
-                if (abFlag)
+                UnlinkedTypes::Function* pfunction = pEntry->Value;
+                if (pfunction)
                 {
-                    ClearArray_FunctionDebugInfo(&pEntry->Key);
-                    BSSwap_BSScript_PropertyTypeInfo_Permissions(&arFunctor, pEntry->Key, pEntry->Value);
-                    ClearArray_FunctionDebugInfo(&pEntry->Key);
+                    ConvertedFunctionPtr spFunction;
+                    if (!arFunctor.__this->ConvertFunction(arFunctor.aUnlinkedClass, *pfunction, pEntry->Key, arFunctor.asStateName, arFunctor.arLinkerOutput.PropertyMap, spFunction))
+                    {
+                        FunctionErrorLambda klambda = { pEntry->Key, arFunctor.asStateName, arFunctor.aUnlinkedClass };
+                        Internal::PostLambdaError(arFunctor.__this->rErrorHandler, BSScript_Internal_CachedErrorMessageImpl_lambda_86f5c463_vftable, klambda, ErrorLogger::ERR_ERROR);
+                        arFunctor.bfuncsValid = false;
+                    }
+                    if (arFunctor.bfuncsValid)
+                        arFunctor.__this->AddFunction(spFunction, arFunctor.arLinkerOutput);
+
+                    // made with the thread's scrap heap: the heap stands in the eight bytes before the function
+                    pfunction->~Function();
+                    ScrapHeap** pBlock = reinterpret_cast<ScrapHeap**>(pfunction) - 1;
+                    ScrapHeap_Deallocate(*pBlock, pBlock);
                 }
+                pEntry->pNext = 0;
+                pEntry->Key.~BSFixedString();
             }
         }
-        if (abFlag)
+        if (abFreeMemory)
         {
-            for (pEntry = apTable->pTable; pEntry != pEnd; ++pEntry)
-            {
-                ClearArray_FunctionDebugInfo(&pEntry->Key);
-                BSSwap_BSScript_PropertyTypeInfo_Permissions(&arFunctor, pEntry->Key, pEntry->Value);
-            }
-        }
-        if (abFlag)
-        {
-            for (pEntry = apTable->pTable; pEntry != pEnd; ++pEntry)
-            {
-                ClearArray_FunctionDebugInfo(&pEntry->Key);
-                BSSwap_BSScript_PropertyTypeInfo_Permissions(&arFunctor, pEntry->Key, pEntry->Value);
-            }
-        }
-        if (abFlag)
-        {
-            for (pEntry = apTable->pTable; pEntry != pEnd; ++pEntry)
-            {
-                ClearArray_FunctionDebugInfo(&pEntry->Key);
-                BSSwap_BSScript_PropertyTypeInfo_Permissions(&arFunctor, pEntry->Key, pEntry->Value);
-            }
-        }
-        if (abFlag)
-        {
-            for (pEntry = apTable->pTable; pEntry != pEnd; ++pEntry)
-            {
-                ClearArray_FunctionDebugInfo(&pEntry->Key);
-                BSSwap_BSScript_PropertyTypeInfo_Permissions(&arFunctor, pEntry->Key, pEntry->Value);
-            }
-        }
-        if (abFlag)
-        {
-            for (pEntry = apTable->pTable; pEntry != pEnd; ++pEntry)
-            {
-                ClearArray_FunctionDebugInfo(&pEntry->Key);
-                BSSwap_BSScript_PropertyTypeInfo_Permissions(&arFunctor, pEntry->Key, pEntry->Value);
-            }
-        }
-        if (abFlag)
-        {
-            for (pEntry = apTable->pTable; pEntry != pEnd; ++pEntry)
-            {
-                ClearArray_FunctionDebugInfo(&pEntry->Key);
-                BSSwap_BSScript_PropertyTypeInfo_Permissions(&arFunctor, pEntry->Key, pEntry->Value);
-            }
-        }
-        if (abFlag)
-        {
-            for (pEntry = apTable->pTable; pEntry != pEnd; ++pEntry)
-            {
-                ClearArray_FunctionDebugInfo(&pEntry->Key);
-                BSSwap_BSScript_PropertyTypeInfo_Permissions(&arFunctor, pEntry->Key, pEntry->Value);
-            }
-        }
-        if (abFlag)
-        {
-            for (pEntry = apTable->pTable; pEntry != pEnd; ++pEntry)
-            {
-                ClearArray_FunctionDebugInfo(&pEntry->Key);
-                BSSwap_BSScript_PropertyTypeInfo_Permissions(&arFunctor, pEntry->Key, pEntry->Value);
-            }
+            ScrapHeap_Deallocate(apTable->pHeap, apTable->pTable);
+            apTable->uiSize = 0;
+            apTable->pTable = 0;
         }
     }
+    else
+    {
+        apTable->uiSize = 0;
+    }
+    apTable->uiFree = apTable->uiSize;
+    apTable->uiLastFree = apTable->uiSize;
 }
 
 void BSScript::BSTScatterTableBase_dtor_UnlinkedTypes_Function(ScrapTable<UnlinkedTypes::Function*>* apThis)
@@ -378,22 +385,27 @@ void BSScript::BSTScatterTableBase_dtor_UnlinkedTypes_Function(ScrapTable<Unlink
     EntryType* pEntry = apThis->pTable;
     if (pEntry)
     {
-        unsigned int n = apThis->uiSize;
-        for (; n; --n, ++pEntry)
+        for (unsigned int n = apThis->uiSize; n != 0; ++pEntry)
         {
+            --n;
             if (pEntry->pNext)
             {
+                BSTScatterTableKernel_NoOpFunctor_UnlinkedTypes_Function(pEntry, &pEntry->Value);
                 pEntry->pNext = 0;
-                ClearArray_FunctionDebugInfo(&pEntry->Key);
-                ClearArray_FunctionDebugInfo(&pEntry->Key);
+                pEntry->Key.~BSFixedString();
             }
         }
         ScrapHeap_Deallocate(apThis->pHeap, apThis->pTable);
+        apThis->uiSize = 0;
+        apThis->uiFree = 0;
         apThis->pTable = 0;
-        ScrapHeap_Deallocate(apThis->pHeap, apThis->pTable);
     }
-    apThis->uiSize = 0;
-    apThis->uiFree = 0;
+    else
+    {
+        apThis->uiSize = 0;
+        apThis->uiFree = 0;
+    }
+    apThis->uiLastFree = 0;
 }
 
 struct StateErrorLambda

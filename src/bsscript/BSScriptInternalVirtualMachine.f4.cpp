@@ -7655,7 +7655,7 @@ inline void BSScript::Internal::VirtualMachine::CreateStackImpl(uint32_t uiStack
 {
     BSAutoLock<BSSpinLock> kLock(kRunningStacksLock);
     BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spExisting;
-    if (!kAllRunningStacks.GetAt(uiStackID, spExisting))
+    if (!kAllRunningStacks.GetAt(uiStackID, spExisting) || !spExisting)
     {
         AutoMemContext kMemContext(MC_VM_SYSTEM);
         rStack = new Stack(rkMemoryPagePolicy, pProfilePolicy, uiStackID, eStackType, rCallback, rObj);
@@ -7672,11 +7672,11 @@ inline void BSScript::Internal::VirtualMachine::CreateStack(Stack::StackType eSt
     CreateStackImpl(uiNextStackID, eStackType, rCallback, rObj, rStack);
     ++uiNextStackID;
     BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spExisting;
-    while (kAllRunningStacks.GetAt(uiNextStackID, spExisting))
+    while (kAllRunningStacks.GetAt(uiNextStackID, spExisting) && spExisting)
     {
         char swarningText[1024];
         BSsprintf(swarningText, sizeof(swarningText), "warning: stack id %u already used - checking next one", uiNextStackID);
-        rkErrorLogger.PostError(swarningText, ErrorLogger::kError);
+        rkErrorLogger.PostError(swarningText, ErrorLogger::kWarning);
         ++uiNextStackID;
     }
 }
