@@ -5,6 +5,10 @@
 #include "TESForm.h"
 #include "BSTSingletonImplicit.h"
 #include "BSFixedString.h"
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 
 // src: PC_PDB_2019 0x140e86640 (Game/AI/AIProcess_MiddleHigh.cpp)
 
@@ -32,6 +36,9 @@ public:
     };
 
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget, Data aData);
@@ -67,6 +74,8 @@ public:
     {
     }
     virtual ~BGSActionData() {}
+    virtual BGSActionData* CreateCopy() const;
+    virtual bool DoIt();
 };
 
 // src: PC_PDB_2019 (TESActionData)
@@ -79,6 +88,10 @@ public:
     {
     }
     virtual ~TESActionData() {}
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 
     unsigned int uiFlags;   // 58

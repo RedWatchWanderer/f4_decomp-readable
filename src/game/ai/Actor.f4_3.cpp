@@ -798,10 +798,10 @@ struct hknpRayCastQuery : hknpCollisionQuery {
 class hknpCollisionQueryCollector : public hkBaseObject {
 public:
   hknpCollisionQueryCollector() : m_hints(0) {}
-  virtual void addHit(const hknpCollisionResult &);
+  virtual void reset() = 0;
+  virtual void addHit(const hknpCollisionResult &) = 0;
   unsigned m_hints;
   hkSimdFloat32 m_earlyOutThreshold;
-  virtual void reset() = 0;
 };
 class hknpAllHitsCollector : public hknpCollisionQueryCollector {
 public:
@@ -811,8 +811,8 @@ public:
   __forceinline hknpAllHitsCollector() { reset(); }
   ~hknpAllHitsCollector() { reset(); }
   void reset() {
-    m_hits.clear();
     m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+    m_hits.clear();
   }
 };
 
@@ -2411,6 +2411,9 @@ bool Actor::SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphM
 }   // namespace ns_Actor_SetAnimationGraphManagerImpl
 
 // @f4 0x140dc49c0  game/ai/Actor.cpp:37058
+class ActionQueue;
+class ActorState;
+class BGSAnimationSequencer;
 namespace ns_Actor_PollDefaultArchetypeChange {
 class Actor;
 class AIProcess;
@@ -2473,6 +2476,9 @@ public:
     };
 
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apRef, BGSAction* apAction, TESObjectREFR* apTargetRef,
@@ -2529,6 +2535,9 @@ public:
     {
     }
     virtual ~TESActionData() {}
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
     virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 };

@@ -45161,7 +45161,15 @@
 "??_7BGSActionData@@6B@":"0x142c4a270",
 "??_7TESActionData@@6B@":"0x142c4a2a8",
 "?AnimationSystemUtils_GetDefaultObjectForActionInstantInitializeToBaseState@@YAPEAVBGSAction@@XZ":"0x140802c50",
+"?CreateCopy@BGSActionData@@UEBAPEAV1@XZ":"0x140014580",
+"?CreateCopy@TESActionData@@UEBAPEAVBGSActionData@@XZ":"0x140f1e760",
 "?DoIt@TESActionData@@UEAA_NXZ":"0x140f1e880",
+"?GetActionQueue@ActionInput@@UEBAPEAVActionQueue@@XZ":"0x140014670",
+"?GetActionQueue@TESActionData@@UEBAPEAVActionQueue@@XZ":"0x140f1e850",
+"?GetActorState@ActionInput@@UEBAPEAVActorState@@XZ":"0x140014680",
+"?GetActorState@TESActionData@@UEBAPEAVActorState@@XZ":"0x140f1e820",
+"?GetAnimationSequencer@ActionInput@@UEBAPEAVBGSAnimationSequencer@@XZ":"0x140014690",
+"?GetAnimationSequencer@TESActionData@@UEBAPEAVBGSAnimationSequencer@@XZ":"0x140f1e860",
 "?TESObjectREFR_GetHandle@@YAPEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@PEAVTESObjectREFR@@PEAV1@@Z":"0x140411410"
 }
 },
@@ -155020,6 +155028,7 @@
 "?Deallocate@BSScrapArrayAllocator@ns_CALCED_OBJECT_scalar_deleting_dtor@@QEAAXXZ":"0x141b114b0",
 "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ":"0x141b111f0",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
+"?GetFormComponentType@BaseFormComponent@ns_TESActorBaseData_dtor@@UEBAIXZ":"0x140048e60",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z":"0x141b0f450",
 "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA":"0x1438cc980",

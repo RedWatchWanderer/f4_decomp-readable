@@ -20,6 +20,8 @@
 #include "types/TESFullName.h"
 
 // @f4 0x14030edc0  shared/tesforms/objects/TESCombatStyle.cpp:169
+class BaseFormComponent;
+class TESForm;
 namespace ns_TESCombatStyle_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -28,6 +30,13 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESForm();
     virtual ~TESForm();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
+    virtual void InitializeData();
     // src: PC_PDB_2019 (bound name)
     void SetInitialized(bool initialized);
     uint8_t pad08[0x12];

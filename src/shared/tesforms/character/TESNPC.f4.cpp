@@ -89,12 +89,21 @@
 #include "enums/SOUND_LEVEL.h"
 
 // @f4 0x1405ae800  shared/tesforms/character/TESNPC.cpp:566
+class BaseFormComponent;
+class TESForm;
 namespace ns_TESNPC_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
 class TESForm {
 public:
     virtual ~TESForm();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
+    virtual void InitializeData();
     // src: PC_PDB_2019 (bound name)
     void SetInitialized(bool initialized);
     uint8_t pad08[0x12];
@@ -120,6 +129,12 @@ public:
 class TESFullName : public BaseFormComponent {
 public:
     virtual ~TESFullName();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     BGSLocalizedString fullName;   // +08
 };
 // A form's model with material swaps.  src: PC_PDB_2019 (class name)
@@ -145,6 +160,12 @@ class BGSPropertySheet : public BaseFormComponent {
 public:
     BGSPropertySheet() : properties(0) {}
     virtual ~BGSPropertySheet();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     void* properties;   // +08
 };
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
@@ -154,6 +175,12 @@ public:
     // src: PC_PDB_2019 (bound name)
     BGSForcedLocRefType();
     virtual ~BGSForcedLocRefType();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     BGSLocationRefType* forcedType;
 };
 // A form's terminal.  src: PC_PDB_2019 (class name)
@@ -163,6 +190,12 @@ public:
     // src: PC_PDB_2019 (bound name)
     BGSNativeTerminalForm();
     virtual ~BGSNativeTerminalForm();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     BGSTerminal* terminal;
 };
 
@@ -172,6 +205,12 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESActorBaseData();
     virtual ~TESActorBaseData();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     uint8_t pad08[0x60];
 };
 // A form's inventory.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -180,6 +219,12 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESContainer();
     virtual ~TESContainer();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     uint8_t pad08[0x10];
 };
 // A form's spells.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -188,6 +233,12 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESSpellList();
     virtual ~TESSpellList();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     uint8_t pad08[0x8];
 };
 // A form's skin.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -196,6 +247,12 @@ public:
     // src: PC_PDB_2019 (bound name)
     BGSSkinForm();
     virtual ~BGSSkinForm();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     uint8_t pad08[0x8];
 };
 // A form's perks.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -204,6 +261,12 @@ public:
     // src: PC_PDB_2019 (bound name)
     BGSPerkRankArray();
     virtual ~BGSPerkRankArray();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     uint8_t pad08[0x10];
 };
 // A form's race.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -212,6 +275,12 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESRaceForm();
     virtual ~TESRaceForm();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     uint8_t pad08[0x8];
 };
 // A form's override packages.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -220,6 +289,12 @@ public:
     // src: PC_PDB_2019 (bound name)
     BGSOverridePackCollection();
     virtual ~BGSOverridePackCollection();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     uint8_t pad08[0x30];
 };
 
@@ -229,6 +304,12 @@ public:
     // src: PC_PDB_2019 (bound names)
     TESAIForm();
     virtual ~TESAIForm();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     void SetAggression(unsigned char aggression, bool modified);
     void SetConfidence(unsigned char confidence, bool modified);
     void SetEnergyLevel(unsigned char energyLevel, bool modified);

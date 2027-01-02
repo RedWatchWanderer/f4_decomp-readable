@@ -10,12 +10,21 @@
 #include "shared/TESMagicTargetForm.h"
 
 // @f4 0x140331710  shared/tesforms/objects/TESObjectARMO.cpp:80
+class BaseFormComponent;
+class TESForm;
 namespace ns_TESObjectARMO_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
 class TESForm {
 public:
     virtual ~TESForm();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
+    virtual void InitializeData();
     // src: PC_PDB_2019 (bound name)
     void SetInitialized(bool initialized);
     uint8_t pad08[0x12];
@@ -41,6 +50,12 @@ public:
 class TESFullName : public BaseFormComponent {
 public:
     virtual ~TESFullName();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     BGSLocalizedString fullName;   // +08
 };
 // A form's model with material swaps.  src: PC_PDB_2019 (class name)
@@ -58,6 +73,12 @@ public:
     // src: PC_PDB_2019 (bound name)
     BGSDestructibleObjectForm();
     virtual ~BGSDestructibleObjectForm();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     DestructibleObjectData* data;
 };
 // A form with keywords.  src: PC_PDB_2019 (class name)
@@ -100,6 +121,12 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESRaceForm();
     virtual ~TESRaceForm();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     uint8_t pad08[0x8];
 };
 // A part of a form.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -108,6 +135,12 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESEnchantableForm();
     virtual ~TESEnchantableForm();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     uint8_t pad08[0x10];
 };
 // A part of a form.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -116,6 +149,12 @@ public:
     // src: PC_PDB_2019 (bound name)
     BGSPickupPutdownSounds();
     virtual ~BGSPickupPutdownSounds();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     uint8_t pad08[0x10];
 };
 // A part of a form.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -124,6 +163,12 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESBipedModelForm();
     virtual ~TESBipedModelForm();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     uint8_t pad08[0x100];
 };
 // A part of a form.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -132,6 +177,12 @@ public:
     // src: PC_PDB_2019 (bound name)
     BGSEquipType();
     virtual ~BGSEquipType();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     uint8_t pad08[0x8];
 };
 // A part of a form.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -140,6 +191,12 @@ public:
     // src: PC_PDB_2019 (bound name)
     BGSBipedObjectForm();
     virtual ~BGSBipedObjectForm();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     uint8_t pad08[0x8];
 };
 // A part of a form.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -148,6 +205,12 @@ public:
     // src: PC_PDB_2019 (bound name)
     BGSBlockBashData();
     virtual ~BGSBlockBashData();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     uint8_t pad08[0x10];
 };
 // A part of a form.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -156,6 +219,12 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESDescription();
     virtual ~TESDescription();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     uint8_t pad08[0x10];
 };
 // A part of a form.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
@@ -164,6 +233,12 @@ public:
     // src: PC_PDB_2019 (bound name)
     BGSInstanceNamingRulesForm();
     virtual ~BGSInstanceNamingRulesForm();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     uint8_t pad08[0x8];
 };
 

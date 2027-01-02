@@ -9,6 +9,10 @@
 #include "shared/HandleManager.h"
 #include "BSTSingletonImplicit.h"
 #include "types/ActorMover.h"
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 
 class BGSAction;
 class ExtraDataList;
@@ -54,6 +58,9 @@ public:
     };
 
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget, Data akData);
@@ -88,6 +95,8 @@ public:
     BGSActionData(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget, Data akData = Data(0.0f))
         : ActionInput(aePriority, apSource, apAction, apTarget, akData) {}
     virtual ~BGSActionData() {}
+    virtual BGSActionData* CreateCopy() const;
+    virtual bool DoIt();
 };
 
 // src: PC_PDB_2019 (TESActionData)
@@ -96,6 +105,10 @@ public:
     TESActionData(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* const& apAction, TESObjectREFR* apTarget)
         : BGSActionData(aePriority, apSource, apAction, apTarget) {}
     virtual ~TESActionData() {}
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 };
 
