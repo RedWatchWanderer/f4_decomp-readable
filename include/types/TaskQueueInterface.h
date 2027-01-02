@@ -5,11 +5,11 @@
 #include "f4_common.h"
 #include "enums/BIPED_PART.h"
 #include "enums/COL_LAYER.h"
-#include "shared/BGSObjectInstanceT.h"
 #include "enums/MagicSystem.h"
 #include "enums/FLY_STATE.h"
 #include "enums/DEFAULT_OBJECT.h"
 
+template <class T> class BGSObjectInstanceT;
 template <class T> class NiPointer;
 template<class T0, class T1> class BSPointerHandle;
 template<class T0, template<class> class T1> class BSTSmartPointer;

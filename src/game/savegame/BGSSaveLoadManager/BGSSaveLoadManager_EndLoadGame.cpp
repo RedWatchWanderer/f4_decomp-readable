@@ -216,10 +216,6 @@ struct CameraHolder {
     NiAVObject* pCameraRoot;     // 0x140
 };
 
-enum IO_TASK_PRIORITY {
-    IO_PRIORITY_LOADGAME = 5
-};
-
 class IOManager {
 public:
     void LoadQueuedPriority(IO_TASK_PRIORITY aePriority);
@@ -828,7 +824,7 @@ void BGSSaveLoadManager::EndLoadGame()
         pworldSpace->GetTerrainManager(false)->Update(Main_spWorldRoot->pCameraRoot->m_kWorld.m_Translate, BGSTerrainManager::UPDATE_LOAD, false);
         tes->UpdateCurrentGridCell(pPlayer->data.Location, true, 0);
     }
-    pIOManager->LoadQueuedPriority(IO_PRIORITY_LOADGAME);
+    pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_VERY_LOW);
     tes->HideLoadingMenu(TESObjectREFR_GetCurrentLocation(pPlayer), false, -1.0f, false);
     BSTSingletonSDMBase_pinstanceS_ProcessLists->RebuildActorsCloseToPlayer();
     pSaveLoadGame->uiFlags &= ~0x40u;

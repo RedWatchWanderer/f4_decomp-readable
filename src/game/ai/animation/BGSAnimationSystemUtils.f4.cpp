@@ -3572,7 +3572,8 @@ enum IO_TASK_PRIORITY {
 };
 
 void SubgraphIdentifier_ctor_BSSubGraphDataTypes(struct SubgraphIdentifier* aIdentifier);   // SubgraphIdentifier::SubgraphIdentifier
-void SubgraphHandle_ctor_BSSubGraphDataTypes(struct SubgraphHandle* aHandle);           // SubgraphHandle::SubgraphHandle
+struct SubgraphHandle;
+void SubgraphHandle_ctor_BSSubGraphDataTypes(SubgraphHandle* aHandle);           // SubgraphHandle::SubgraphHandle
 
 struct SubgraphIdentifier
 {
