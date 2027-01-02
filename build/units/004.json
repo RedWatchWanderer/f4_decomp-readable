@@ -65866,9 +65866,11 @@
 }
 ],
 "symbols":{
+"??0CombatBehaviorTreeNode@@QEAA@XZ":"0x1410cb900",
+"??1CombatBehaviorTreeNode@@UEAA@XZ":"0x1410cb940",
 "??_7?$CombatBehaviorTreeNodeObject1@VCombatBehaviorChargePast@@_N@@6B@":"0x142d0b708",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
-"?CombatBehaviorTreeNode_ctor@@YAXPEAX@Z":"0x1410cb900",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?MemoryManager_Instance_cbuffer@@3VMemoryManager@@A":"0x1438cc980",
 "?MemoryManager_Instance_uiinitFence@@3IA":"0x1438cce00",
 "?MemoryManager_UpdateInitState@@YAXPEAVMemoryManager@@PEAI@Z":"0x141b0f450"

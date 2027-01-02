@@ -67,13 +67,11 @@ public:
     virtual const uint64_t& QType(); // +0xb8
 };
 
-
 template <class Key, class Creator, int N, template <class> class Singleton>
 class BSTFactoryManager {
 public:
     void* Find(const uint64_t& key);
 };
-
 
 class BGSProcedureActivateExecState_Factory {
 public:
@@ -146,8 +144,6 @@ public:
     T* pPtr;
 };
 
-
-
 // Q14: the invalid handle value has no name in the symbol map
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
@@ -164,7 +160,6 @@ class BSUntypedPointerHandle;
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
-
 
 template <class T, class M>
 class BSPointerHandleManagerInterface {
@@ -316,7 +311,6 @@ public:
     TESBoundObject* pObjectReference;   // e0
 };
 
-
 class Actor : public TESObjectREFR {
 public:
     virtual void unk608();
@@ -381,7 +375,6 @@ struct TargetContext {
     void* pQuest;      // 08
 };
 
-
 class BGSProcessContext {
 public:
     void SetNodeSucceeded();
@@ -424,7 +417,6 @@ static __forceinline ObjectRefHandle GetTarget(const IAITarget* apTarget, const 
         return apTarget->GetRefOrContainer(arContext);
     return ObjectRefHandle();
 }
-
 
 class BGSProcedureActivateExecState {
 public:
@@ -561,8 +553,6 @@ struct MemoryContext {
   ~MemoryContext() { etMemContextS = previous; }
 };
 
-
-
 template <int I, int J> class BSUntypedPointerHandle {
 public:
   BSUntypedPointerHandle() : iBits(0) {}
@@ -574,13 +564,11 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T> &aHandle,
                               NiPointer<T> &spSmartPointerOut);
 };
-
 
 class IAIWorldLocation {
 public:
@@ -875,7 +863,6 @@ public:
   unsigned value;
 };
 
-
 template <class T> class NiPointer {
 public:
   T *m_pObject;
@@ -897,7 +884,6 @@ public:
   operator T *() const throw() { return m_pObject; }
   T *operator->() const throw() { return m_pObject; }
 };
-
 
 class TESBoundObject {
 public:
@@ -927,7 +913,6 @@ public:
   bool ActivateRef(TESObjectREFR *apActionRef, TESBoundObject *apObjecttoGet, int aiCount,
                    bool abDefaultProcessingOnly, bool abFromScript, bool abLooping) throw();
 };
-
 
 class Actor : public TESObjectREFR {
 public:
@@ -985,7 +970,6 @@ struct Event {
 };
 }
 extern void AttachReference_UnregisterSink(BSTEventSink<AttachReference::Event> *apSink) throw();
-
 
 class BSPathingRequest;
 class BGSProcedureActivateExecState
@@ -1089,8 +1073,6 @@ public:
     Handle m_handle;
 };
 
-
-
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
 class NiPointer
@@ -1159,7 +1141,6 @@ struct TESFurnitureEvent
     NiPointer<TESObjectREFR> hTargetFurniture;  // 08
     FurnitureEventType eType;                   // 10
 };
-
 
 // src: PC_PDB_2019 (BSTEventSink<TESFurnitureEvent>)
 template <class Event>
@@ -1261,7 +1242,6 @@ public:
 
     Handle m_handle;
 };
-
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; bit 11 of the form flags marks a disabled form)
@@ -1385,53 +1365,3 @@ bool ShouldExitPowerArmor(Actor& arActor, BSPointerHandle<TESObjectREFR> ahTarge
 
 }
 }   // namespace ns_ShouldExitPowerArmor
-
-// @f4 0x1406c7cd0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedureActivate_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureActivate : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureActivate();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureActivate_IProcedure_Create()
-{
-    return new BGSProcedureActivate();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureActivate_IProcedure_Create

@@ -155,7 +155,6 @@ struct FormTypeScope
 
 class TESObjectCELL;
 
-
 // src: symbol map (PTYPE)
 enum PTYPE
 {
@@ -905,7 +904,6 @@ public:
     PACK_LOC_TYPE GetLocType() const;
 };
 
-
 class TESPackage : public TESForm
 {
 public:
@@ -958,7 +956,6 @@ struct PACKAGE_DATA
     uint16_t iFOBehaviorFlags;         // 8
     uint16_t iPackageSpecificFlags;    // A
 };
-
 
 // src: RTTI (TESDialoguePackageData; TESPackageData first); fields are named by their offset
 class TESTopic;
@@ -1047,7 +1044,6 @@ struct PACKAGE_DATA
     uint16_t iFOBehaviorFlags;         // 8
     uint16_t iPackageSpecificFlags;    // A
 };
-
 
 // src: RTTI (TESDialoguePackageData; TESPackageData first); fields are named by their offset
 class TESTopic;
@@ -1366,7 +1362,6 @@ void TESPackage::SetPackageLocation(void* apPackLoc)
 namespace ns_TESPackage_SetPackageSecondLocation {
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
-
 
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA
@@ -1721,7 +1716,6 @@ namespace ns_TESPackage_SetDialogueTopic {
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA
 {
@@ -1779,9 +1773,6 @@ namespace ns_TESPackage_SetDialogueNoHeadTrack {
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-
-
-
 // src: symbol map (TESDialoguePackageData)
 class TESDialoguePackageData : public TESPackageData
 {
@@ -1826,7 +1817,6 @@ void TESPackage::SetDialogueNoHeadTrack(bool abHead)
 namespace ns_TESPackage_SetDialogueFOV {
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
-
 
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA
@@ -2125,7 +2115,6 @@ void* AllocateDefaultAlignedBytes(size_t size);
 // src: reasoned name (thread flag read by InitializeData)
 extern __declspec(thread) bool TESDataHandler_bSaveLoad;
 
-
 // src: symbol map (TESDataHandler)
 class TESDataHandler
 {
@@ -2344,7 +2333,6 @@ class TESQuest : public TESForm
 class TESCombatStyle : public TESForm
 {
 };
-
 
 // src: PC_PDB_2019 (PackageLocation)
 class PackageLocation
@@ -2596,7 +2584,6 @@ namespace ns_TESPackage_GetOrCreateUseWeaponPackageData {
 // src: symbol map (AllocateDefaultAlignedBytes)
 void* AllocateDefaultAlignedBytes(size_t size);
 
-
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA
 {
@@ -2706,7 +2693,6 @@ namespace ns_TESPackage_GetCustomPackageData {
 // The package's own data, for package types 0x12 and 0x13 only; null for the others.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
 
-
 // Private stand-ins until include/ has the types.
 
 // src: CommonLibF4 TESPackages.h
@@ -2719,7 +2705,6 @@ struct PACKAGE_DATA
     uint16_t iFOBehaviorFlags;         // 8
     uint16_t iPackageSpecificFlags;    // A
 };
-
 
 // src: RTTI (TESPackageData)
 
@@ -2780,7 +2765,6 @@ public:
 
 class TESFile;
 
-
 class BGSKeyword;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -2802,7 +2786,6 @@ public:
 
     T* m_pObject;
 };
-
 
 // src: symbol map (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>)
 template <class T, class Manager>
@@ -2908,7 +2891,6 @@ public:
 };
 
 class TESFile;
-
 
 class BGSKeyword;
 class TESPackage;
@@ -3088,7 +3070,6 @@ class BSPointerHandle
 public:
     Handle m_handle;
 };
-
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes, the members of TESPackage start at 20)
 // src: modding-community layout (the members)
@@ -3564,7 +3545,6 @@ public:
     Handle m_handle;
 };
 
-
 // src: PC_PDB_2019 (TESForm; 0x20 bytes, the members of TESPackage start at 20)
 // src: modding-community layout (the members)
 class TESFileArray;
@@ -4008,7 +3988,6 @@ public:
 };
 
 class TESFile;
-
 
 class TESPackage;
 
@@ -4767,7 +4746,6 @@ struct PACKAGE_DATA
     uint16_t iPackageSpecificFlags;    // A
 };
 
-
 // src: RTTI (TESEscortPackageData)
 class TESEscortPackageData : public TESPackageData
 {
@@ -5378,7 +5356,6 @@ public:
     PACK_SCHED_DATA SchedData;  // 00
 };
 
-
 class TESPackage : public TESForm
 {
 public:
@@ -5461,7 +5438,6 @@ public:
 
 // src: symbol map (TESDataHandler::pinstanceS)
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-
 
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -5783,7 +5759,6 @@ public:
 
 class TESFile;
 
-
 class BGSKeyword;
 class TESPackage;
 class Actor;
@@ -6012,7 +5987,6 @@ unsigned TESPackage_GetObjectTypeFromForm(InventoryForm *form) {
 namespace ns_TESPackage_GetObjectTypeName {
 // The name of the package's type, from the table of package type names.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
 
 // Private stand-ins until include/ has the types.
 
@@ -8363,38 +8337,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Package()
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Package
 
-// @f4 0x142a62770  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package {
-struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_ctor(GlobalObject* object);
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package();
-int atexit_atonexit(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package()
-{
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package
-
-// @f4 0x142a62790  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package {
-struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes;
-void BSFixedString_ctor(GlobalObject* object);
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package();
-int atexit_atonexit(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package()
-{
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package
-
 // @f4 0x142a627b0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_Package {
 struct GlobalObject;
@@ -8770,26 +8712,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package()
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Package()
 {
 }
-
-// @f4 0x142bbc870
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package
-
-// @f4 0x142bbc880
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureHoldPositionParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package
 
 // @f4 0x142bbc890
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_Package {

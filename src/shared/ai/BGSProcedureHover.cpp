@@ -9,12 +9,7 @@
 #include <atomic>
 #include <stdint.h>
 #include <new>
-#include "BSTArray.h"
-#include "shared/AutoRegisterFactory.h"
-#include "shared/BGSProcedureParamInfo.h"
-#include "shared/FactoryBase.h"
 #include "shared/Form.h"
-#include "shared/IProcedure.h"
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
@@ -120,8 +115,6 @@ struct Record {
     volatile uint32_t Ctrl;
 };
 
-
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -139,23 +132,6 @@ bool BGSProcedureHover_lambda_4b841932_operator_call(void* unused, Record** aHan
     return true;
 }
 }   // namespace ns_BGSProcedureHover_lambda_4b841932_operator_call
-
-// @f4 0x1406e5170  shared/ai/BGSProcedureHover.cpp:83
-namespace ns_BGSProcedureHover_GetNumParamsExpected {
-// src: RTTI .?AVBGSProcedureHover@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureHover {
-public:
-    virtual uint32_t GetNumParamsExpected();  // vtable slot 17
-    virtual bool BGSProcedureHover_GetContinueWhenDone();  // vtable slot 23
-};
-
-// Returns the constant 2 for this class.
-uint32_t BGSProcedureHover::GetNumParamsExpected()
-{
-    return 2;
-}
-}   // namespace ns_BGSProcedureHover_GetNumParamsExpected
 
 // @f4 0x1406e5180  shared/ai/BGSProcedureHover.cpp:102
 namespace ns_BGSProcedureHover_InitExecState {
@@ -409,16 +385,6 @@ uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
     return callResult3;
 }
 
-// @f4 0x1406e5440  shared/ai/BGSProcedureHover.cpp:238
-namespace ns_BGSProcedureHover_GetContinueWhenDone {
-class BGSProcedureHover;
-
-bool BGSProcedureHover_GetContinueWhenDone(const BGSProcedureHover*)
-{
-    return true;
-}
-}   // namespace ns_BGSProcedureHover_GetContinueWhenDone
-
 // @f4 0x1406e5450  shared/ai/BGSProcedureHover.cpp:248
 namespace ns_BGSProcedureHover_Process {
 // The target object, with the state word far into it.
@@ -491,114 +457,6 @@ extern "C" void BGSProcedureHover_Process(BGSProcedureHover* self, BGSProcessCon
     }
 }
 }   // namespace ns_BGSProcedureHover_Process
-
-// @f4 0x1406e5520  shared/ai/BGSProcedureHover.cpp:88
-namespace ns_BGSProcedureHover_InitSDM {
-template <class Derived, class Base> struct BSTDerivedCreator {};
-class BGSProcedureHover; // src: RTTI
-
-class BSFixedString // src: RTTI
-{
-public:
-    uint64_t data;
-
-    void Assign( const char* text );
-};
-
-struct ProcedureFactoryTable; // src: reasoned
-
-extern "C" BSFixedString* BSFixedString_ctor_char( BSFixedString* outStr, const char* text );
-extern "C" void           BSFixedString_operator_assign_2( BSFixedString* dst, const BSFixedString* src );
-extern "C" void           BSFixedString_dtor( BSFixedString* str );
-extern "C" void           BSCRC32_GenerateCRC_uint64( uint32_t* outHash, uint64_t key, uint32_t seed );
-extern "C" bool           BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(
-    ProcedureFactoryTable* table,
-    void*                  entries,
-    uint32_t               hash,
-    const BSFixedString*   key,
-    void* const*           value,
-    bool*                  existingOut );
-extern "C" void BSTScatterTableBase_Rehash_IProcedure( ProcedureFactoryTable* table );
-extern "C" int  atexit_atonexit( void ( *func )() );
-
-inline void BSFixedString::Assign( const char* text )
-{
-    BSFixedString temp;
-    BSFixedString_operator_assign_2( this, BSFixedString_ctor_char( &temp, text ) );
-    BSFixedString_dtor( &temp );
-}
-
-struct ProcedureFactoryTable // src: reasoned
-{
-    uint8_t headerBytes[0x1818];
-    void*   pTable;
-};
-
-template <class Key, class Base, unsigned int Capacity>
-class BSTCreateFactoryManager // src: RTTI
-{
-public:
-    uint64_t              headerWord00;
-    ProcedureFactoryTable table;
-};
-
-typedef BSTCreateFactoryManager<BSFixedString, IProcedure, 256> ProcedureFactoryManager;
-typedef BSTDerivedCreator<BGSProcedureHover, IProcedure>        ProcedureHoverCreator;
-
-extern "C" ProcedureFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-
-extern "C" BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes;
-extern "C" uint64_t      autoRegBGSProcedureHover;
-extern "C" uint32_t      S17_BGSProcedureHover;
-extern "C" void          atexit_BGSProcedureHover_InitSDM_autoRegBGSProcedureHover();
-
-// The first virtual function of a creator is its destructor; Create comes after it.
-template <class Base>
-class IBSTCreator // src: RTTI
-{
-public:
-    virtual ~IBSTCreator() {}
-    virtual void* Create() const;
-};
-
-template <class Creator, class FactoryManager>
-class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
-{
-public:
-    AutoRegisterFactory() {}
-};
-
-template <class Product, class FactoryManager>
-class AutoRegisterCreator // src: RTTI
-    : public AutoRegisterFactory<BSTDerivedCreator<Product, IProcedure>, FactoryManager>
-{
-public:
-    AutoRegisterCreator() {}
-};
-
-void RegisterProcedureHoverFactory() // src: RTTI
-{
-    BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes.Assign( "Hover" );
-
-    if ( ( S17_BGSProcedureHover & 1 ) == 0 )
-    {
-        S17_BGSProcedureHover |= 1;
-        void* self = new ( &autoRegBGSProcedureHover )
-            AutoRegisterFactory<ProcedureHoverCreator, ProcedureFactoryManager>();
-        ProcedureFactoryTable* table = &BSTSingletonImplicit_QInstance_IProcedure()->table;
-        uint32_t               crc;
-        BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes.data, 0 );
-        uint32_t hash = crc;
-        bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes, &self, &existing ) )
-        {
-            BSTScatterTableBase_Rehash_IProcedure( table );
-        }
-        new ( &autoRegBGSProcedureHover ) AutoRegisterCreator<BGSProcedureHover, ProcedureFactoryManager>();
-        atexit_atonexit( &atexit_BGSProcedureHover_InitSDM_autoRegBGSProcedureHover );
-    }
-}
-}   // namespace ns_BGSProcedureHover_InitSDM
 
 // @f4 0x1406e5f60  shared/ai/BGSProcedureHover.cpp:415
 namespace ns_BGSProcedureHoverExecState_ctor {
@@ -897,7 +755,6 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
 };
 
-
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
 class BSTFactoryManager
@@ -947,9 +804,7 @@ public:
     Entry* m_entries;           // 1a0
 };
 
-
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
-
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -967,7 +822,6 @@ struct BSTSmartPointer
 
     T* pPtr;
 };
-
 
 // src: PC_PDB_2019 (BGSProcedureHoverExecState)
 class BGSProcedureHoverExecState : public IProcedureTreeExecState
@@ -1238,260 +1092,6 @@ PathingRequest** BSTSmartPointer_operator_assign_PathingRequestFlyHover(PathingR
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingRequestFlyHover
 
-// @f4 0x1406e67c0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_BGSProcedureHover {
-class BGSProcedureHover;
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(BSFixedString& key, IBSTCreator<IProcedure>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<BGSProcedureHover, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > : public BSTDerivedCreator<BGSProcedureHover, IProcedure > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<IProcedure>* creator = this;
-        BSTSingletonImplicit_QInstance_IProcedure()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<BGSProcedureHover, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > : public AutoRegisterFactory<BSTDerivedCreator<BGSProcedureHover, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<BGSProcedureHover, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<BGSProcedureHover, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureHover
-
-// @f4 0x1406e6810  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BGSProcedureHover {
-// Constructs an auto-registering factory object: stores its vtable, runs the base
-// initialiser, then registers the object's subobject with the manager passed in.
-// Returns the object.
-
-extern void* AutoRegisterFactory_vftable_BGSProcedureHover;
-
-FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
-
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureHover(AutoRegisterFactory* object, void* aIdentifier) {
-    object->vtable = &AutoRegisterFactory_vftable_BGSProcedureHover;
-    AutoRegisterFactory* self = object;
-    FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedure(object);
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, aIdentifier, &self);
-    return object;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureHover
-
-// @f4 0x1406e6860
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureHoverParamTypes_ctor {
-// The constructor of BGSProcedureTyped<BGSProcedureBase, kProcedureHoverParamTypes>: builds the procedure base
-// (an empty parameter array, a cleared flag and two cleared fields), then sets its own vtable.
-// src: RTTI (the two vtables it stores and the template arguments in their names)
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator's constructor
-void BSTArrayBase_ctor(BSTArrayBase* a_base);                 // BSTArrayBase's constructor
-
-struct BGSProcedureParamInfo;  // src: RTTI (the template argument's type)
-extern const BGSProcedureParamInfo kProcedureHoverParamTypes[];  // src: RTTI (the template argument)
-
-// One BSTArray: its heap block, then its count.
-struct ParamArray {
-    ParamArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-    ~ParamArray();
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase          base;       // 10
-};
-
-// The procedure's parameters and whether they are set.
-struct ParameterArray {
-    ParameterArray() { bPointerMode = false; }
-
-    ParamArray ParametersA;  // 00
-    bool                 bPointerMode;   // 18
-};
-
-// The base of every AI procedure.  src: RTTI
-class BGSProcedureBase {
-public:
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray  Parameters;  // 08
-    uint32_t             uiFlags;   // 28
-    uint64_t             pFlagOverrides;   // 30
-};
-
-// A procedure with a fixed table of parameter types.  src: RTTI
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-class BGSProcedureTyped : public Base {
-public:
-    BGSProcedureTyped();
-    virtual ~BGSProcedureTyped();
-};
-
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-BGSProcedureTyped<Base, PARAMS>::BGSProcedureTyped()
-{
-}
-
-template BGSProcedureTyped<BGSProcedureBase, kProcedureHoverParamTypes>::BGSProcedureTyped();
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureHoverParamTypes_ctor
-
-// @f4 0x1406e68f0  shared/ai/BGSProcedureHover.h:50
-namespace ns_BGSProcedureHover_ctor {
-// src: RTTI (vtable names BGSProcedureBase and BGSProcedureHover)
-
-
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct ParameterArray
-{
-    ParameterArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BGSProcedureBaseUnknown28
-{
-    BGSProcedureBaseUnknown28() : count(0), data(0) {}
-
-    uint32_t count;
-    void* data;
-};
-
-class BGSProcedureBase
-{
-public:
-    BGSProcedureBase() : Parameters_bPointerMode(false)
-    {
-    }
-    virtual ~BGSProcedureBase();
-
-    ParameterArray unknown08;
-    bool Parameters_bPointerMode;
-    BGSProcedureBaseUnknown28 unknown28;
-};
-
-// src: RTTI
-class BGSProcedureHover : public BGSProcedureBase
-{
-public:
-    BGSProcedureHover();
-};
-
-BGSProcedureHover::BGSProcedureHover()
-{
-}
-}   // namespace ns_BGSProcedureHover_ctor
-
-// @f4 0x1406e6a20
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureHover {
-extern char IBSTCreator_IProcedure_vftable;
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureHover(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &IBSTCreator_IProcedure_vftable;
-
-    if ((flags & 1) != 0)
-    {
-        operator delete(object);
-    }
-
-    return object;
-}
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureHover
-
-// @f4 0x1406e6a70
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHover {
-extern char IBSTCreator_IProcedure_vftable;
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHover(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &IBSTCreator_IProcedure_vftable;
-
-    if ((flags & 1) != 0)
-    {
-        operator delete(object);
-    }
-
-    return object;
-}
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHover
-
-// @f4 0x1406e6ac0
-namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureHoverParamTypes {
-void BGSProcedureBase_dtor(void*, int);
-
-void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureHoverParamTypes(void* apArg1, int apArg2)
-{
-    BGSProcedureBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        operator delete(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureHoverParamTypes
-
 // @f4 0x1406e6b20
 namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureHoverExecState {
 extern char IProcedureTreeExecState_vftable;
@@ -1510,65 +1110,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureHoverExecState(PolymorphicOb
 }
 }   // namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureHoverExecState
 
-// @f4 0x1406e6b70
-namespace ns_BSTDerivedCreator_BGSProcedureHover_IProcedure_scalar_deleting_dtor {
-
-// Returns memory to the game heap, setting the heap up first if needed.
-inline void GameHeapFree(void* memory)
-{
-    operator delete(memory);
-}
-
-
-// Factory creator interface (RTTI name IBSTCreator<T>).
-template <class T>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator() {}
-};
-
-// BSTDerivedCreator<BGSProcedureHover, IProcedure> (RTTI name).
-class ProcedureHoverCreator : public IBSTCreator<IProcedure>
-{
-public:
-    ProcedureHoverCreator* BSTDerivedCreator_BGSProcedureHover_IProcedure_scalar_deleting_dtor(uint32_t flags);
-};
-
-// Deleting destructor: tears down to the creator interface and frees the object when asked to.
-ProcedureHoverCreator* ProcedureHoverCreator::BSTDerivedCreator_BGSProcedureHover_IProcedure_scalar_deleting_dtor(uint32_t flags)
-{
-    this->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1)
-        GameHeapFree(this);
-    return this;
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureHover_IProcedure_scalar_deleting_dtor
-
-// @f4 0x1406e6bc0
-namespace ns_BGSProcedureHover_scalar_deleting_dtor {
-// The base class destructor, called on this object.
-void BGSProcedureBase_dtor(void* object);
-
-// src: RTTI (BGSProcedureHover, vtable slot 0 is its scalar deleting destructor)
-class BGSProcedureHover
-{
-public:
-	virtual ~BGSProcedureHover() { BGSProcedureBase_dtor(this); }
-
-	void* BGSProcedureHover_scalar_deleting_dtor(unsigned int flags);
-};
-
-void* BGSProcedureHover::BGSProcedureHover_scalar_deleting_dtor(unsigned int flags)
-{
-	this->BGSProcedureHover::~BGSProcedureHover();
-	if (flags & 1) {
-		operator delete(this);
-	}
-	return this;
-}
-}   // namespace ns_BGSProcedureHover_scalar_deleting_dtor
-
 // @f4 0x1406e6c20
 namespace ns_BGSProcedureHoverExecState_scalar_deleting_dtor {
 struct BGSProcedureHoverExecState;
@@ -1586,7 +1127,6 @@ struct PathingRequest
     virtual void* vf0(int);
     int uiRefCount; // +0x8
 };
-
 
 extern unsigned char IProcedureTreeExecState_vftable[];
 extern unsigned char BGSProcedureHoverExecState_vftable[];
@@ -1612,20 +1152,6 @@ void* BGSProcedureHoverExecState_scalar_deleting_dtor(BGSProcedureHoverExecState
     return apArg1;
 }
 }   // namespace ns_BGSProcedureHoverExecState_scalar_deleting_dtor
-
-// @f4 0x1406e6d60  bssystem/bstcreatefactory.h:111
-class BGSProcedureHover;
-template void BSTDerivedCreator<BGSProcedureHover, IProcedure>::Destroy(const IProcedure*) const;
-
-// @f4 0x1406e6d80  shared/ai/BGSProcedure.h:354
-namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureHoverParamTypes {
-extern const BGSProcedureParamInfo kProcedureHoverParamTypes[];
-
-uint8_t BGSProcedureTyped_GetParamRequired_kProcedureHoverParamTypes(const void*, uint32_t iparamIndex)
-{
-    return kProcedureHoverParamTypes[iparamIndex].type;
-}
-}   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureHoverParamTypes
 
 // @f4 0x1406e6da0  bspathfinding/IMovementState.h:113
 namespace ns_IMovementState_IsHovering {
@@ -1669,86 +1195,11 @@ struct IMovementState
     void IsHovering();
 };
 
-
 void IMovementState::IsHovering()
 {
     DoIsHovering();
 }
 }   // namespace ns_IMovementState_IsHovering
-
-// @f4 0x1406e6db0  shared/ai/BGSProcedure.h:342
-namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureHoverParamTypes {
-extern const BGSProcedureParamInfo kProcedureHoverParamTypes[];
-
-const char* BGSProcedureTyped_QExpectedParamName_kProcedureHoverParamTypes(const void*, uint32_t iparamIndex)
-{
-    return kProcedureHoverParamTypes[iparamIndex].name;
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureHoverParamTypes
-
-// @f4 0x1406e6dd0  shared/ai/BGSProcedure.h:336
-extern "C" {
-    extern void* kProcedureHoverParamTypes_0_pTypeCheck[];
-}
-
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureHoverParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
-    return kProcedureHoverParamTypes_0_pTypeCheck[index];
-}
-
-// @f4 0x1406e6df0  shared/ai/BGSProcedure.h:348
-namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoverParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoverParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureHoverParamTypes_0_pTypeCheck.
-// src: reasoned (name unknown)
-class IPackageDataTypeCheck {
-public:
-    virtual void Unk00();
-    virtual void GetTypeName();  // 08
-};
-
-struct Entry {
-    IPackageDataTypeCheck* object;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-};
-
-extern Entry kProcedureHoverParamTypes_0_pTypeCheck[];
-
-struct Object {
-    uint64_t unk00;  // 00
-
-    void BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoverParamTypes(uint32_t a_index);
-};
-
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoverParamTypes(uint32_t iparamIndex)
-{
-    kProcedureHoverParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureHoverParamTypes
-
-// @f4 0x1406e6e10  shared/ai/BGSProcedure.h:313
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureHoverParamTypes_QType {
-class BSFixedString;
-extern BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes;
-
-class BGSProcedureBase;
-struct BGSProcedureParamInfo;
-extern const BGSProcedureParamInfo kProcedureHoverParamTypes[];
-
-template <class Base, const BGSProcedureParamInfo* Params>
-class BGSProcedureTyped;
-
-template <>
-class BGSProcedureTyped<BGSProcedureBase, kProcedureHoverParamTypes> {
-public:
-    virtual const BSFixedString& QType() const;
-};
-
-const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureHoverParamTypes>::QType() const
-{
-    return BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes;
-}
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureHoverParamTypes_QType
 
 // @f4 0x1406e6e20  shared/ai/BGSTypedItem.h:46
 namespace ns_BGSTypedItem_BGSProcedureHoverExecState_IProcedureTreeExecState_QType {
@@ -1772,17 +1223,6 @@ const BSFixedString& BGSTypedItem<BGSProcedureHoverExecState, IProcedureTreeExec
     return BGSTypedItem_BGSProcedureHoverExecState_IProcedureTreeExecState_TypeName;
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureHoverExecState_IProcedureTreeExecState_QType
-
-// @f4 0x1406e6e30  shared/ai/BGSProcedure.h:314
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureHoverParamTypes_QTypeS {
-// Returns the address of the static data object bound at this address.
-extern "C" const char BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes;
-
-const char* BGSProcedureTyped_BGSProcedureBase_kProcedureHoverParamTypes_QTypeS()
-{
-    return &BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes;
-}
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureHoverParamTypes_QTypeS
 
 // @f4 0x1406e6e40  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestFlyHover_Release {
@@ -1886,34 +1326,6 @@ void* atexit_atonexit(void*);
 void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHover(void) {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHover);
 }
-
-// @f4 0x142a5cbf0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureHover {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureHover();
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureHover()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureHover);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureHover
-
-// @f4 0x142a5cc10  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes_BGSProcedureHover {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes[];
-void BSFixedString_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes_BGSProcedureHover();
-
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes_BGSProcedureHover()
-{
-    BSFixedString_ctor(BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes_BGSProcedureHover);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes_BGSProcedureHover
 
 // @f4 0x142a5cc30  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSProcedureHover {
@@ -2289,24 +1701,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHover()
 }
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureHover
 
-// @f4 0x142bbabc0
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureHover {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureHover() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureHover
-
-// @f4 0x142bbabd0
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureHoverParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes_BGSProcedureHover() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureHoverParamTypes); }
-
 // @f4 0x142bbabe0
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSProcedureHover {
 // Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationRefRadius,BGSAIWorldLocation>::TypeName'
@@ -2426,16 +1820,3 @@ void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureHover() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState); }
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureHover
-
-// @f4 0x142bbaca0
-namespace ns_atexit_BGSProcedureHover_InitSDM_autoRegBGSProcedureHover {
-// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSProcedureHover::InitSDM::autoRegBGSProcedureHover'
-
-extern char IBSTCreator_IProcedure_vftable;
-extern void* autoRegBGSProcedureHover;
-
-void atexit_BGSProcedureHover_InitSDM_autoRegBGSProcedureHover()
-{
-    autoRegBGSProcedureHover = &IBSTCreator_IProcedure_vftable;
-}
-}   // namespace ns_atexit_BGSProcedureHover_InitSDM_autoRegBGSProcedureHover

@@ -101,7 +101,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 }
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefrHandles;
 
-
 struct TargetContext {
   Actor *actor;
   TESPackage *package;
@@ -355,53 +354,3 @@ void BGSProcedurePursue::Process(BGSProcessContext& arContext) const
     }
 }
 }   // namespace ns_BGSProcedurePursue_Process
-
-// @f4 0x1406f2e70  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedurePursue_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedurePursue : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedurePursue();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedurePursue_IProcedure_Create()
-{
-    return new BGSProcedurePursue();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedurePursue_IProcedure_Create

@@ -237,8 +237,6 @@ public:
     uint32_t uiPrevious;
 };
 
-
-
 class BSIntrusiveRefCounted
 {
 public:
@@ -393,7 +391,6 @@ public:
     virtual void v02();
     virtual IMovementQueryPathingState* QueryInterface(const void* apType);
 };
-
 
 extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 
@@ -670,7 +667,6 @@ public:
     void DecRefCount() { handleRefObject.DecRefCount(); }
 };
 
-
 class Actor : public TESObjectREFR
 {
 public:
@@ -890,8 +886,6 @@ public:
     T* pPtr;
 };
 
-
-
 // Q14: the invalid handle value has no name in the symbol map
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
@@ -908,7 +902,6 @@ class BSUntypedPointerHandle;
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
-
 
 template <class T, class M>
 class BSPointerHandleManagerInterface {
@@ -1035,7 +1028,6 @@ enum FLY_STATE {
     FLY_STATE_NONE = 0
 };
 
-
 class Actor : public TESObjectREFR {
 public:
     // Actor::DoesFly
@@ -1118,7 +1110,6 @@ public:
     unsigned __int64 pEditorLocation;
     AIProcess* pCurrentProcess;        // 300
 };
-
 
 // BGSAIOperationsMeter::pinstanceS
 extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
@@ -1214,53 +1205,3 @@ void BGSProcedureFlightGrab::ProcessLow(BGSProcessContext& arContext) const
     }
 }
 }   // namespace ns_BGSProcedureFlightGrab_ProcessLow
-
-// @f4 0x1406da1b0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_BGSProcedureFlightGrab_IProcedure_Create {
-BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct UnkArray
-{
-    UnkArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct ParameterArray
-{
-    ParameterArray() { bPointerMode = false; }
-
-    UnkArray ParametersA;
-    bool bPointerMode;
-};
-
-class BGSProcedureBase
-{
-public:
-    void operator delete(void* memory);
-
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray Parameters;
-    uint32_t uiFlags;
-    uint64_t pFlagOverrides;
-};
-
-class BGSProcedureFlightGrab : public BGSProcedureBase
-{
-public:
-    virtual ~BGSProcedureFlightGrab();
-};
-
-BGSProcedureBase* BSTDerivedCreator_BGSProcedureFlightGrab_IProcedure_Create()
-{
-    return new BGSProcedureFlightGrab();
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureFlightGrab_IProcedure_Create

@@ -15,12 +15,9 @@
 #include "BSScrapArray.h"
 #include <math.h>
 #include "shared/ArrayCount.h"
-#include "shared/AutoRegisterFactory.h"
 #include "shared/EntryManager.h"
-#include "shared/FactoryBase.h"
 #include "shared/Form.h"
 #include "shared/IPackageData.h"
-#include "shared/IProcedure.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
@@ -38,7 +35,6 @@
 #include "BSTSingletonImplicit.h"
 #include "BSHandleRefObject.h"
 #include "AITimeStamp.h"
-#include "shared/BGSProcedureParamInfo.h"
 #include "MemoryManager.h"
 #include "NewOverloads.h"
 #include "types/TESPackage.h"
@@ -85,8 +81,6 @@ struct Record {
     volatile uint32_t Ctrl;
 };
 
-
-
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
@@ -104,22 +98,6 @@ bool BGSProcedureUseIdleMarker_lambda_4b841932_operator_call(void* unused, Recor
     return true;
 }
 }   // namespace ns_BGSProcedureUseIdleMarker_lambda_4b841932_operator_call
-
-// @f4 0x1407094f0  shared/ai/BGSProcedureUseIdleMarker.cpp:69
-namespace ns_BGSProcedureUseIdleMarker_GetNumParamsExpected {
-// src: RTTI .?AVBGSProcedureUseIdleMarker@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureUseIdleMarker {
-public:
-    virtual uint32_t GetNumParamsExpected();  // vtable slot 17
-};
-
-// Returns the constant 1 for this class.
-uint32_t BGSProcedureUseIdleMarker::GetNumParamsExpected()
-{
-    return 1;
-}
-}   // namespace ns_BGSProcedureUseIdleMarker_GetNumParamsExpected
 
 // @f4 0x140709500  shared/ai/BGSProcedureUseIdleMarker.cpp:84
 namespace ns_BGSProcedureUseIdleMarker_InitExecState {
@@ -169,7 +147,6 @@ struct BSPointerHandle_TESObjectREFR
 
     uint32_t iBits;
 };
-
 
 // src: PC_PDB_2019 (BGSProcessParams, reduced)
 class TESQuest;
@@ -379,116 +356,6 @@ void BGSProcedureUseIdleMarker::Process(BGSProcessContext& arContext)
 }
 }   // namespace ns_BGSProcedureUseIdleMarker_Process
 
-// @f4 0x140709700  shared/ai/BGSProcedureUseIdleMarker.cpp:74
-namespace ns_BGSProcedureUseIdleMarker_InitSDM {
-template <class Derived, class Base> struct BSTDerivedCreator {};
-class BGSProcedureUseIdleMarker; // src: RTTI
-
-class BSFixedString // src: RTTI
-{
-public:
-    uint64_t data;
-
-    void Assign( const char* text );
-};
-
-struct ProcedureFactoryTable; // src: reasoned
-
-extern "C" BSFixedString* BSFixedString_ctor_char( BSFixedString* outStr, const char* text );
-extern "C" void           BSFixedString_operator_assign_2( BSFixedString* dst, const BSFixedString* src );
-extern "C" void           BSFixedString_dtor( BSFixedString* str );
-extern "C" void           BSCRC32_GenerateCRC_uint64( uint32_t* outHash, uint64_t key, uint32_t seed );
-extern "C" bool           BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(
-    ProcedureFactoryTable* table,
-    void*                  entries,
-    uint32_t               hash,
-    const BSFixedString*   key,
-    void* const*           value,
-    bool*                  existingOut );
-extern "C" void BSTScatterTableBase_Rehash_IProcedure( ProcedureFactoryTable* table );
-extern "C" int  atexit_atonexit( void ( *func )() );
-
-inline void BSFixedString::Assign( const char* text )
-{
-    BSFixedString temp;
-    BSFixedString_operator_assign_2( this, BSFixedString_ctor_char( &temp, text ) );
-    BSFixedString_dtor( &temp );
-}
-
-struct ProcedureFactoryTable // src: reasoned
-{
-    uint8_t headerBytes[0x1818];
-    void*   pTable;
-};
-
-template <class Key, class Base, unsigned int Capacity>
-class BSTCreateFactoryManager // src: RTTI
-{
-public:
-    uint64_t              headerWord00;
-    ProcedureFactoryTable table;
-};
-
-typedef BSTCreateFactoryManager<BSFixedString, IProcedure, 256> ProcedureFactoryManager;
-typedef BSTDerivedCreator<BGSProcedureUseIdleMarker, IProcedure>
-    ProcedureUseIdleMarkerCreator;
-
-extern "C" ProcedureFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-
-extern "C" BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes;
-extern "C" uint64_t      autoRegBGSProcedureUseIdleMarker;
-extern "C" uint32_t      S14_BGSProcedureUseIdleMarker;
-extern "C" void          atexit_BGSProcedureUseIdleMarker_InitSDM_autoRegBGSProcedureUseIdleMarker();
-
-// The first virtual function of a creator is its destructor; Create comes after it.
-template <class Base>
-class IBSTCreator // src: RTTI
-{
-public:
-    virtual ~IBSTCreator() {}
-    virtual void* Create() const;
-};
-
-template <class Creator, class FactoryManager>
-class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
-{
-public:
-    AutoRegisterFactory() {}
-};
-
-template <class Product, class FactoryManager>
-class AutoRegisterCreator // src: RTTI
-    : public AutoRegisterFactory<BSTDerivedCreator<Product, IProcedure>, FactoryManager>
-{
-public:
-    AutoRegisterCreator() {}
-};
-
-void RegisterProcedureUseIdleMarkerFactory() // src: RTTI
-{
-    BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes.Assign( "UseIdleMarker" );
-
-    if ( ( S14_BGSProcedureUseIdleMarker & 1 ) == 0 )
-    {
-        S14_BGSProcedureUseIdleMarker |= 1;
-        void* self = new ( &autoRegBGSProcedureUseIdleMarker )
-            AutoRegisterFactory<ProcedureUseIdleMarkerCreator, ProcedureFactoryManager>();
-        ProcedureFactoryTable* table = &BSTSingletonImplicit_QInstance_IProcedure()->table;
-        uint32_t               crc;
-        BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes.data, 0 );
-        uint32_t hash = crc;
-        bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes, &self, &existing ) )
-        {
-            BSTScatterTableBase_Rehash_IProcedure( table );
-        }
-        new ( &autoRegBGSProcedureUseIdleMarker )
-            AutoRegisterCreator<BGSProcedureUseIdleMarker, ProcedureFactoryManager>();
-        atexit_atonexit( &atexit_BGSProcedureUseIdleMarker_InitSDM_autoRegBGSProcedureUseIdleMarker );
-    }
-}
-}   // namespace ns_BGSProcedureUseIdleMarker_InitSDM
-
 // @f4 0x1407098a0  shared/ai/BGSProcedureUseIdleMarker.cpp:607
 namespace ns_BGSProcedureUseIdleMarkerExecState_Init {
 class BSIntrusiveRefCounted
@@ -602,7 +469,6 @@ public:
     BSUntypedPointerHandle() throw() : handle(0) {}
     uint32_t handle;
 };
-
 
 class TESObjectREFR
 {
@@ -900,8 +766,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-
-
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
 struct BSTSmartPointer
@@ -946,9 +810,6 @@ struct PathingStreamSaveGame
     void* m_vtable;                 // 00
     BGSSaveGameBuffer* m_buffer;    // 08
 };
-
-
-
 
 // src: PC_PDB_2019 (AITimeStamp)
 struct AITimeStamp
@@ -1041,8 +902,6 @@ public:
     Handle m_handle;
 };
 
-
-
 // src: symbol map (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
 {
@@ -1070,11 +929,6 @@ class IPackageDataAIWorldLocationHandleBase
 public:
     virtual ~IPackageDataAIWorldLocationHandleBase();
 };
-
-
-
-
-
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1125,9 +979,7 @@ public:
     Entry* m_entries;           // 1a0
 };
 
-
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
-
 
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
@@ -1192,7 +1044,6 @@ struct AITimeStamp
 
     float fTimeStamp;
 };
-
 
 // src: RTTI (TESForm)
 class TESForm
@@ -1714,155 +1565,6 @@ bool BGSLoadGameBuffer_LoadFormID_TESIdleForm_BGSProcedureUseIdleMarker(void* a_
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESIdleForm_BGSProcedureUseIdleMarker
 
-// @f4 0x14070af30  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_BGSProcedureUseIdleMarker {
-class BGSProcedureUseIdleMarker;
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(BSFixedString& key, IBSTCreator<IProcedure>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseIdleMarker, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > : public BSTDerivedCreator<BGSProcedureUseIdleMarker, IProcedure > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<IProcedure>* creator = this;
-        BSTSingletonImplicit_QInstance_IProcedure()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<BGSProcedureUseIdleMarker, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > : public AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseIdleMarker, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<BGSProcedureUseIdleMarker, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseIdleMarker, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureUseIdleMarker
-
-// @f4 0x14070af80  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseIdleMarker {
-// Constructs an auto-registering factory object: stores its vtable, runs the base
-// initialiser, then registers the object's subobject with the manager passed in.
-// Returns the object.
-
-extern void* AutoRegisterFactory_vftable_BGSProcedureUseIdleMarker;
-
-FactoryBase* BSTSingletonImplicit_QInstance_IProcedure(AutoRegisterFactory* object);
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void* subobject, void* manager, AutoRegisterFactory** owner);
-
-AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureUseIdleMarker(AutoRegisterFactory* object, void* aIdentifier) {
-    object->vtable = &AutoRegisterFactory_vftable_BGSProcedureUseIdleMarker;
-    AutoRegisterFactory* self = object;
-    FactoryBase* base = BSTSingletonImplicit_QInstance_IProcedure(object);
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&base->field_08, aIdentifier, &self);
-    return object;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseIdleMarker
-
-// @f4 0x14070afd0
-namespace ns_BGSProcedureTyped_ctor_kProcedureUseIdleMarkerParamTypes {
-// The constructor of BGSProcedureTyped<BGSProcedureBase, kProcedureUseIdleMarkerParamTypes>: builds the procedure base
-// (an empty parameter array, a cleared flag and two cleared fields), then sets its own vtable.
-// src: RTTI (the two vtables it stores and the template arguments in their names)
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator's constructor
-void BSTArrayBase_ctor(BSTArrayBase* a_base);                 // BSTArrayBase's constructor
-
-struct BGSProcedureParamInfo;  // src: RTTI (the template argument's type)
-extern const BGSProcedureParamInfo kProcedureUseIdleMarkerParamTypes[];  // src: RTTI (the template argument)
-
-// One BSTArray: its heap block, then its count.
-struct ParamArray {
-    ParamArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-    ~ParamArray();
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase          base;       // 10
-};
-
-// The procedure's parameters and whether they are set.
-struct ParameterArray {
-    ParameterArray() { bPointerMode = false; }
-
-    ParamArray ParametersA;  // 00
-    bool                 bPointerMode;   // 18
-};
-
-// The base of every AI procedure.  src: RTTI
-class BGSProcedureBase {
-public:
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray  Parameters;  // 08
-    uint32_t             uiFlags;   // 28
-    uint64_t             pFlagOverrides;   // 30
-};
-
-// A procedure with a fixed table of parameter types.  src: RTTI
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-class BGSProcedureTyped : public Base {
-public:
-    BGSProcedureTyped();
-    virtual ~BGSProcedureTyped();
-};
-
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-BGSProcedureTyped<Base, PARAMS>::BGSProcedureTyped()
-{
-}
-
-template BGSProcedureTyped<BGSProcedureBase, kProcedureUseIdleMarkerParamTypes>::BGSProcedureTyped();
-}   // namespace ns_BGSProcedureTyped_ctor_kProcedureUseIdleMarkerParamTypes
-
 // @f4 0x14070b030  bscore/BSScrapArray.inl:48
 void BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_BGSProcedureUseIdleMarker(void* apThis, unsigned int, unsigned int);
 
@@ -1912,60 +1614,6 @@ ScrapArray::ScrapArray(uint32_t aiReserveSize, uint32_t aiInitialSize)
         base.iSize = aiInitialSize;
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_BGSProcedureUseIdleMarker
-
-// @f4 0x14070b0f0  shared/ai/BGSProcedureUseIdleMarker.h:59
-namespace ns_BGSProcedureUseIdleMarker_ctor {
-// src: RTTI (vtable names BGSProcedureBase and BGSProcedureUseIdleMarker)
-
-
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct ParameterArray
-{
-    ParameterArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BGSProcedureBaseUnknown28
-{
-    BGSProcedureBaseUnknown28() : count(0), data(0) {}
-
-    uint32_t count;
-    void* data;
-};
-
-class BGSProcedureBase
-{
-public:
-    BGSProcedureBase() : Parameters_bPointerMode(false)
-    {
-    }
-    virtual ~BGSProcedureBase();
-
-    ParameterArray unknown08;
-    bool Parameters_bPointerMode;
-    BGSProcedureBaseUnknown28 unknown28;
-};
-
-// src: RTTI
-class BGSProcedureUseIdleMarker : public BGSProcedureBase
-{
-public:
-    BGSProcedureUseIdleMarker();
-};
-
-BGSProcedureUseIdleMarker::BGSProcedureUseIdleMarker()
-{
-}
-}   // namespace ns_BGSProcedureUseIdleMarker_ctor
 
 // @f4 0x14070b180
 namespace ns_BSScrapArray_TESIdleForm_dtor_BGSProcedureUseIdleMarker {
@@ -2017,74 +1665,6 @@ void BSTArray_TESIdleForm_ptr_BSScrapArrayAllocator::BSTArray_TESIdleForm_BSScra
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_dtor_BGSProcedureUseIdleMarker
 
-// @f4 0x14070b220
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseIdleMarker {
-
-// Interface for factory creators producing objects of type T0.
-template <class T0>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator() {}
-};
-
-// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
-//   AutoRegisterCreator<BGSProcedureUseIdleMarker, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
-// The derived destructor is empty, so only the IBSTCreator vtable store remains.
-IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureUseIdleMarker_BSTCreateFactoryManager_BSFixedString_IProcedure_256_ScalarDeletingDestructor(IBSTCreator<IProcedure>* object, uint32_t flags)
-{
-    object->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        operator delete(object);
-    }
-    return object;
-}
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseIdleMarker
-
-// @f4 0x14070b270
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseIdleMarker {
-
-inline void ReleaseMemory(void* memory)
-{
-    operator delete(memory);
-}
-
-// Creator base for IProcedure factories: the virtual destructor releases the object when the delete flag is set.
-template <class T>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator() {}
-
-    IBSTCreator* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseIdleMarker(uint8_t deleteFlags)
-    {
-        this->IBSTCreator::~IBSTCreator();
-        if (deleteFlags & 1)
-        {
-            ReleaseMemory(this);
-        }
-        return this;
-    }
-};
-
-template class IBSTCreator<IProcedure>;
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseIdleMarker
-
-// @f4 0x14070b2c0
-namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseIdleMarkerParamTypes {
-void BGSProcedureBase_dtor(void*, int);
-
-void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseIdleMarkerParamTypes(void* apArg1, int apArg2)
-{
-    BGSProcedureBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        operator delete(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseIdleMarkerParamTypes
-
 // @f4 0x14070b320
 namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseIdleMarkerExecState {
 extern char IProcedureTreeExecState_vftable;
@@ -2102,46 +1682,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseIdleMarkerExecState(Polym
     return object;
 }
 }   // namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseIdleMarkerExecState
-
-// @f4 0x14070b370
-extern char IBSTCreator_IProcedure_vftable;
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureUseIdleMarker(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &IBSTCreator_IProcedure_vftable;
-
-    if ((flags & 1) != 0)
-    {
-        operator delete(object);
-    }
-
-    return object;
-}
-
-// @f4 0x14070b3c0
-namespace ns_BGSProcedureUseIdleMarker_scalar_deleting_dtor {
-// The base class destructor, called on this object.
-void BGSProcedureBase_dtor(void* object);
-
-// src: RTTI (BGSProcedureUseIdleMarker, vtable slot 0 is its scalar deleting destructor)
-class BGSProcedureUseIdleMarker
-{
-public:
-	virtual ~BGSProcedureUseIdleMarker() { BGSProcedureBase_dtor(this); }
-
-	void* BGSProcedureUseIdleMarker_scalar_deleting_dtor(unsigned int flags);
-};
-
-void* BGSProcedureUseIdleMarker::BGSProcedureUseIdleMarker_scalar_deleting_dtor(unsigned int flags)
-{
-	this->BGSProcedureUseIdleMarker::~BGSProcedureUseIdleMarker();
-	if (flags & 1) {
-		operator delete(this);
-	}
-	return this;
-}
-}   // namespace ns_BGSProcedureUseIdleMarker_scalar_deleting_dtor
 
 // @f4 0x14070b420
 namespace ns_BGSProcedureUseIdleMarkerExecState_scalar_deleting_dtor {
@@ -2167,7 +1707,6 @@ struct PathingRequest
     virtual void* vf0(int);
     int uiRefCount; // +0x8
 };
-
 
 extern unsigned char IProcedureTreeExecState_vftable[];
 extern unsigned char BSTEventSink_TESPickNewIdleEvent_vftable[];
@@ -2214,10 +1753,6 @@ float BSAngleWrap(float aAngle)
 // @f4 0x14070b5a0  bscore/BSTArray.inl:1188
 template void BSTArray<TESIdleForm*, BSScrapArrayAllocator>::Clear(bool);
 
-// @f4 0x14070b680  bssystem/bstcreatefactory.h:111
-class BGSProcedureUseIdleMarker;
-template void BSTDerivedCreator<BGSProcedureUseIdleMarker, IProcedure>::Destroy(const IProcedure*) const;
-
 // @f4 0x14070b6a0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
 template void BSTArray<TESIdleForm*, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
@@ -2238,76 +1773,11 @@ uint32_t BGSIdleCollection::BGSIdleCollection_GetDoOnce() const
     return flag;
 }
 
-// @f4 0x14070b6c0  shared/ai/BGSProcedure.h:354
-namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureUseIdleMarkerParamTypes {
-struct Entry18b
-{
-	unsigned char ucValue;
-	char acPad[23];
-};
-extern Entry18b kProcedureUseIdleMarkerParamTypes_0_bRequired[];
-
-unsigned char BGSProcedureTyped_GetParamRequired_kProcedureUseIdleMarkerParamTypes(void* apThis, unsigned int iparamIndex)
-{
-	return kProcedureUseIdleMarkerParamTypes_0_bRequired[iparamIndex].ucValue;
-}
-}   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureUseIdleMarkerParamTypes
-
 // @f4 0x14070b6e0  bscore/BSTArray.inl:1486
 template bool BSTArray<TESIdleForm*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14070b720  bscore/BSTArray.inl:1495
 template bool BSTArray<TESIdleForm*, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
-
-// @f4 0x14070b790  shared/ai/BGSProcedure.h:342
-extern "C" {
-    extern void* kProcedureUseIdleMarkerParamTypes[];
-}
-
-extern "C" void* BGSProcedureTyped_QExpectedParamName_kProcedureUseIdleMarkerParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
-    return kProcedureUseIdleMarkerParamTypes[index];
-}
-
-// @f4 0x14070b7b0  shared/ai/BGSProcedure.h:336
-extern "C" {
-    extern void* kProcedureUseIdleMarkerParamTypes_0_pTypeCheck[];
-}
-
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureUseIdleMarkerParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
-    return kProcedureUseIdleMarkerParamTypes_0_pTypeCheck[index];
-}
-
-// @f4 0x14070b7d0  shared/ai/BGSProcedure.h:348
-namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseIdleMarkerParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseIdleMarkerParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureUseIdleMarkerParamTypes_0_pTypeCheck.
-// src: reasoned (name unknown)
-class IPackageDataTypeCheck {
-public:
-    virtual void Unk00();
-    virtual void GetTypeName();  // 08
-};
-
-struct Entry {
-    IPackageDataTypeCheck* object;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-};
-
-extern Entry kProcedureUseIdleMarkerParamTypes_0_pTypeCheck[];
-
-struct Object {
-    uint64_t unk00;  // 00
-
-    void BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseIdleMarkerParamTypes(uint32_t a_index);
-};
-
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseIdleMarkerParamTypes(uint32_t iparamIndex)
-{
-    kProcedureUseIdleMarkerParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseIdleMarkerParamTypes
 
 // @f4 0x14070b7f0  shared/formcomponents/BGSIdleCollection.h:105
 struct Self {
@@ -2320,30 +1790,6 @@ float BGSIdleCollection_QTimerCheckForIdle(Self* self)
 {
     return self->fTimerCheckForIdle;
 }
-
-// @f4 0x14070b800  shared/ai/BGSProcedure.h:313
-namespace ns_BGSProcedureTyped_QType_kProcedureUseIdleMarkerParamTypes {
-class BSFixedString;
-extern BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes;
-
-class BGSProcedureBase;
-struct BGSProcedureParamInfo;
-extern const BGSProcedureParamInfo kProcedureUseIdleMarkerParamTypes[];
-
-template <class Base, const BGSProcedureParamInfo* Params>
-class BGSProcedureTyped;
-
-template <>
-class BGSProcedureTyped<BGSProcedureBase, kProcedureUseIdleMarkerParamTypes> {
-public:
-    virtual const BSFixedString& QType() const;
-};
-
-const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureUseIdleMarkerParamTypes>::QType() const
-{
-    return BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes;
-}
-}   // namespace ns_BGSProcedureTyped_QType_kProcedureUseIdleMarkerParamTypes
 
 // @f4 0x14070b810  shared/ai/BGSTypedItem.h:46
 class BSFixedString;
@@ -2442,36 +1888,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureUseIdleMar
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureUseIdleMarker);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureUseIdleMarker
-
-// @f4 0x142a607d0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseIdleMarker {
-struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_ctor(GlobalObject* object);
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseIdleMarker();
-int atexit_atonexit(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseIdleMarker()
-{
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseIdleMarker);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseIdleMarker
-
-// @f4 0x142a607f0  shared/ai/BGSProcedure.h:361
-struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes;
-void BSFixedString_ctor(GlobalObject* object);
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes_BGSProcedureUseIdleMarker();
-int atexit_atonexit(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes_BGSProcedureUseIdleMarker()
-{
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes_BGSProcedureUseIdleMarker);
-}
 
 // @f4 0x142a60810  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseIdleMarker {
@@ -2855,26 +2271,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureUseIdleM
 }
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureUseIdleMarker
 
-// @f4 0x142bbbf80
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseIdleMarker {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseIdleMarker() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseIdleMarker
-
-// @f4 0x142bbbf90
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes_BGSProcedureUseIdleMarker {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureUseIdleMarkerParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes_BGSProcedureUseIdleMarker() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes_BGSProcedureUseIdleMarker
-
 // @f4 0x142bbbfa0
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseIdleMarker {
 // Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName'
@@ -2982,14 +2378,3 @@ void BSFixedString_dtor(void *object);
 
 void atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState_BGSProcedureUseIdleMarker() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState); }
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState_BGSProcedureUseIdleMarker
-
-// @f4 0x142bbc050
-// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSProcedureUseIdleMarker::InitSDM::autoRegBGSProcedureUseIdleMarker'
-
-extern char IBSTCreator_IProcedure_vftable;
-extern void* autoRegBGSProcedureUseIdleMarker;
-
-void atexit_BGSProcedureUseIdleMarker_InitSDM_autoRegBGSProcedureUseIdleMarker()
-{
-    autoRegBGSProcedureUseIdleMarker = &IBSTCreator_IProcedure_vftable;
-}

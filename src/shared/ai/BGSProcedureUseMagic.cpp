@@ -18,7 +18,6 @@
 #include "BSSpinLock.h"
 #include "shared/Form.h"
 #include "shared/IPackageData.h"
-#include "shared/IProcedure.h"
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
@@ -133,22 +132,6 @@ bool BGSProcedureUseMagic_lambda_4b841932_operator_call(void* context, ManagedOb
     return true;
 }
 }   // namespace ns_BGSProcedureUseMagic_lambda_4b841932_operator_call
-
-// @f4 0x14070b930  shared/ai/BGSProcedureUseMagic.cpp:136
-namespace ns_BGSProcedureUseMagic_GetNumParamsExpected {
-// src: RTTI .?AVBGSProcedureUseMagic@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BGSProcedureUseMagic {
-public:
-    virtual uint32_t GetNumParamsExpected();  // vtable slot 17
-};
-
-// Returns the constant 11 for this class.
-uint32_t BGSProcedureUseMagic::GetNumParamsExpected()
-{
-    return 11;
-}
-}   // namespace ns_BGSProcedureUseMagic_GetNumParamsExpected
 
 // @f4 0x14070b940  shared/ai/BGSProcedureUseMagic.cpp:191
 namespace ns_BGSProcedureUseMagic_InitExecState {
@@ -357,114 +340,6 @@ extern "C" void BGSProcedureUseMagic_Process(void* self, layout::BGSProcessConte
     BGSProcedureUseMagic_ProcessHigh(self, arg);
 }
 
-// @f4 0x14070bb60  shared/ai/BGSProcedureUseMagic.cpp:143
-namespace ns_BGSProcedureUseMagic_InitSDM {
-template <class Derived, class Base> struct BSTDerivedCreator {};
-class BGSProcedureUseMagic; // src: RTTI
-
-class BSFixedString // src: RTTI
-{
-public:
-    uint64_t data;
-
-    void Assign( const char* text );
-};
-
-struct ProcedureFactoryTable; // src: reasoned
-
-extern "C" BSFixedString* BSFixedString_ctor_char( BSFixedString* outStr, const char* text );
-extern "C" void           BSFixedString_operator_assign_2( BSFixedString* dst, const BSFixedString* src );
-extern "C" void           BSFixedString_dtor( BSFixedString* str );
-extern "C" void           BSCRC32_GenerateCRC_uint64( uint32_t* outHash, uint64_t key, uint32_t seed );
-extern "C" bool           BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(
-    ProcedureFactoryTable* table,
-    void*                  entries,
-    uint32_t               hash,
-    const BSFixedString*   key,
-    void* const*           value,
-    bool*                  existingOut );
-extern "C" void BSTScatterTableBase_Rehash_IProcedure( ProcedureFactoryTable* table );
-extern "C" int  atexit_atonexit( void ( *func )() );
-
-inline void BSFixedString::Assign( const char* text )
-{
-    BSFixedString temp;
-    BSFixedString_operator_assign_2( this, BSFixedString_ctor_char( &temp, text ) );
-    BSFixedString_dtor( &temp );
-}
-
-struct ProcedureFactoryTable // src: reasoned
-{
-    uint8_t headerBytes[0x1818];
-    void*   pTable;
-};
-
-template <class Key, class Base, unsigned int Capacity>
-class BSTCreateFactoryManager // src: RTTI
-{
-public:
-    uint64_t              headerWord00;
-    ProcedureFactoryTable table;
-};
-
-typedef BSTCreateFactoryManager<BSFixedString, IProcedure, 256> ProcedureFactoryManager;
-typedef BSTDerivedCreator<BGSProcedureUseMagic, IProcedure>     ProcedureUseMagicCreator;
-
-extern "C" ProcedureFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-
-extern "C" BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes;
-extern "C" uint64_t      autoRegBGSProcedureUseMagic;
-extern "C" uint32_t      S14_BGSProcedureUseMagic;
-extern "C" void          atexit_BGSProcedureUseMagic_InitSDM_autoRegBGSProcedureUseMagic();
-
-// The first virtual function of a creator is its destructor; Create comes after it.
-template <class Base>
-class IBSTCreator // src: RTTI
-{
-public:
-    virtual ~IBSTCreator() {}
-    virtual void* Create() const;
-};
-
-template <class Creator, class FactoryManager>
-class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
-{
-public:
-    AutoRegisterFactory() {}
-};
-
-template <class Product, class FactoryManager>
-class AutoRegisterCreator // src: RTTI
-    : public AutoRegisterFactory<BSTDerivedCreator<Product, IProcedure>, FactoryManager>
-{
-public:
-    AutoRegisterCreator() {}
-};
-
-void RegisterProcedureUseMagicFactory() // src: RTTI
-{
-    BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes.Assign( "UseMagic" );
-
-    if ( ( S14_BGSProcedureUseMagic & 1 ) == 0 )
-    {
-        S14_BGSProcedureUseMagic |= 1;
-        void* self = new ( &autoRegBGSProcedureUseMagic )
-            AutoRegisterFactory<ProcedureUseMagicCreator, ProcedureFactoryManager>();
-        ProcedureFactoryTable* table = &BSTSingletonImplicit_QInstance_IProcedure()->table;
-        uint32_t               crc;
-        BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes.data, 0 );
-        uint32_t hash = crc;
-        bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes, &self, &existing ) )
-        {
-            BSTScatterTableBase_Rehash_IProcedure( table );
-        }
-        new ( &autoRegBGSProcedureUseMagic ) AutoRegisterCreator<BGSProcedureUseMagic, ProcedureFactoryManager>();
-        atexit_atonexit( &atexit_BGSProcedureUseMagic_InitSDM_autoRegBGSProcedureUseMagic );
-    }
-}
-}   // namespace ns_BGSProcedureUseMagic_InitSDM
-
 // @f4 0x14070cc60  shared/ai/BGSProcedureUseMagic.cpp:921
 namespace ns_BGSProcedureUseMagic_ProcessLow {
 class BSFixedString {
@@ -507,7 +382,6 @@ public:
   void Init(const IAIWorldLocation *apDestination);
   void Process(BGSProcessContext &arContext, bool abRideHorse);
 };
-
 
 struct ExecStateCreator {
   virtual void dummy();
@@ -998,8 +872,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-
-
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
 struct BSTSmartPointer
@@ -1237,8 +1109,6 @@ public:
     Handle m_handle;
 };
 
-
-
 // src: symbol map (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
 {
@@ -1266,8 +1136,6 @@ class IPackageDataAIWorldLocationHandleBase
 public:
     virtual ~IPackageDataAIWorldLocationHandleBase();
 };
-
-
 
 class CustomActorPackageData;
 
@@ -1303,7 +1171,6 @@ public:
     // src: reasoned name (slot 25, reads the location back)
     virtual void LoadGame(BGSLoadFormBuffer* buffer);
 };
-
 
 // src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1364,7 +1231,6 @@ public:
 
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
 
-
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
 struct BSTSmartPointer
@@ -1387,7 +1253,6 @@ struct BSTSmartPointer
 
     T* m_pointer;
 };
-
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState
@@ -2185,284 +2050,6 @@ bool BGSLoadGameBuffer_LoadFormID_MagicItem(BGSLoadGameBuffer* a_stream, MagicIt
 }
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_MagicItem
 
-// @f4 0x14070e5f0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_BGSProcedureUseMagic {
-class BGSProcedureUseMagic;
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(BSFixedString& key, IBSTCreator<IProcedure>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseMagic, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > : public BSTDerivedCreator<BGSProcedureUseMagic, IProcedure > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<IProcedure>* creator = this;
-        BSTSingletonImplicit_QInstance_IProcedure()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<BGSProcedureUseMagic, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > : public AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseMagic, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<BGSProcedureUseMagic, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseMagic, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureUseMagic
-
-// @f4 0x14070e640  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseMagic {
-// The constructor of the factory that registers the BGSProcedureUseMagic creator with the procedure factory
-// manager under its name (class names from RTTI).
-
-class BGSProcedureUseMagic;
-
-template <class Derived, class Base>
-struct BSTDerivedCreator  // src: RTTI
-{
-    virtual Base* Create() const;
-};
-
-class CreatorTable
-{
-public:
-    void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(const BSFixedString& name, const void* const& creator);  // inserts name -> creator
-};
-
-template <class Key, class Base, int Size>
-class BSTCreateFactoryManager  // src: RTTI
-{
-public:
-    void* unknown000;
-    CreatorTable creators;
-};
-
-typedef BSTCreateFactoryManager<BSFixedString, IProcedure, 256> ProcedureFactoryManager;
-
-ProcedureFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();  // the manager singleton
-
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator  // src: RTTI
-{
-public:
-    AutoRegisterFactory(const BSFixedString& name);
-};
-
-template <>
-AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseMagic, IProcedure>, ProcedureFactoryManager>::AutoRegisterFactory(
-    const BSFixedString& name)
-{
-    BSTSingletonImplicit_QInstance_IProcedure()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(name, this);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseMagic
-
-// @f4 0x14070e690
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureUseMagicParamTypes_ctor {
-// The constructor of BGSProcedureTyped<BGSProcedureBase, kProcedureUseMagicParamTypes>: builds the procedure base
-// (an empty parameter array, a cleared flag and two cleared fields), then sets its own vtable.
-// src: RTTI (the two vtables it stores and the template arguments in their names)
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator's constructor
-void BSTArrayBase_ctor(BSTArrayBase* a_base);                 // BSTArrayBase's constructor
-
-struct BGSProcedureParamInfo;  // src: RTTI (the template argument's type)
-extern const BGSProcedureParamInfo kProcedureUseMagicParamTypes[];  // src: RTTI (the template argument)
-
-// One BSTArray: its heap block, then its count.
-struct ParamArray {
-    ParamArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-    ~ParamArray();
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase          base;       // 10
-};
-
-// The procedure's parameters and whether they are set.
-struct ParameterArray {
-    ParameterArray() { bPointerMode = false; }
-
-    ParamArray ParametersA;  // 00
-    bool                 bPointerMode;   // 18
-};
-
-// The base of every AI procedure.  src: RTTI
-class BGSProcedureBase {
-public:
-    BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
-    virtual ~BGSProcedureBase();
-
-    ParameterArray  Parameters;  // 08
-    uint32_t             uiFlags;   // 28
-    uint64_t             pFlagOverrides;   // 30
-};
-
-// A procedure with a fixed table of parameter types.  src: RTTI
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-class BGSProcedureTyped : public Base {
-public:
-    BGSProcedureTyped();
-    virtual ~BGSProcedureTyped();
-};
-
-template <class Base, const BGSProcedureParamInfo* PARAMS>
-BGSProcedureTyped<Base, PARAMS>::BGSProcedureTyped()
-{
-}
-
-template BGSProcedureTyped<BGSProcedureBase, kProcedureUseMagicParamTypes>::BGSProcedureTyped();
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureUseMagicParamTypes_ctor
-
-// @f4 0x14070e710  shared/ai/BGSProcedureUseMagic.h:66
-namespace ns_BGSProcedureUseMagic_ctor {
-// src: RTTI (vtable names BGSProcedureBase and BGSProcedureUseMagic)
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-struct ParameterArray
-{
-    ParameterArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BGSProcedureBaseUnknown28
-{
-    BGSProcedureBaseUnknown28() : count(0), data(0) {}
-
-    uint32_t count;
-    void* data;
-};
-
-class BGSProcedureBase
-{
-public:
-    BGSProcedureBase() : Parameters_bPointerMode(false)
-    {
-    }
-    virtual ~BGSProcedureBase();
-
-    ParameterArray unknown08;
-    bool Parameters_bPointerMode;
-    BGSProcedureBaseUnknown28 unknown28;
-};
-
-// src: RTTI
-class BGSProcedureUseMagic : public BGSProcedureBase
-{
-public:
-    BGSProcedureUseMagic();
-};
-
-BGSProcedureUseMagic::BGSProcedureUseMagic()
-{
-}
-}   // namespace ns_BGSProcedureUseMagic_ctor
-
-// @f4 0x14070e7f0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseMagic {
-extern char IBSTCreator_IProcedure_vftable;
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseMagic(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &IBSTCreator_IProcedure_vftable;
-
-    if ((flags & 1) != 0)
-    {
-        operator delete(object);
-    }
-
-    return object;
-}
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseMagic
-
-// @f4 0x14070e840
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseMagic {
-extern char IBSTCreator_IProcedure_vftable;
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseMagic(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &IBSTCreator_IProcedure_vftable;
-
-    if ((flags & 1) != 0)
-    {
-        operator delete(object);
-    }
-
-    return object;
-}
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseMagic
-
-// @f4 0x14070e890
-namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseMagicParamTypes {
-void BGSProcedureBase_dtor(void*, int);
-
-void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseMagicParamTypes(void* apArg1, int apArg2)
-{
-    BGSProcedureBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        operator delete(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseMagicParamTypes
-
 // @f4 0x14070e8f0
 namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseMagicExecState {
 extern char IProcedureTreeExecState_vftable;
@@ -2481,30 +2068,6 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseMagicExecState(Polymorphi
 }
 }   // namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseMagicExecState
 
-// @f4 0x14070e940
-namespace ns_BSTDerivedCreator_BGSProcedureUseMagic_IProcedure_scalar_deleting_dtor {
-
-// Interface for factory creators producing objects of type T.
-template <class T>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator() {}
-};
-
-// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
-//   BSTDerivedCreator<BGSProcedureUseMagic, IProcedure>
-// The derived destructor is empty, so only the IBSTCreator vtable store remains.
-IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureUseMagic_ScalarDeletingDestructor(IBSTCreator<IProcedure>* creator, uint32_t flags)
-{
-    creator->IBSTCreator<IProcedure>::~IBSTCreator();
-    if (flags & 1) {
-        operator delete(creator);
-    }
-    return creator;
-}
-}   // namespace ns_BSTDerivedCreator_BGSProcedureUseMagic_IProcedure_scalar_deleting_dtor
-
 // @f4 0x14070e990
 namespace ns_BSTEventSink_TESSpellCastEvent_scalar_deleting_dtor {
 extern char BSTEventSink_TESSpellCastEvent_vftable;
@@ -2522,28 +2085,6 @@ void* BSTEventSink_TESSpellCastEvent_scalar_deleting_dtor(PolymorphicObject* obj
     return object;
 }
 }   // namespace ns_BSTEventSink_TESSpellCastEvent_scalar_deleting_dtor
-
-// @f4 0x14070e9e0
-namespace ns_BGSProcedureUseMagic_scalar_deleting_dtor {
-class BGSProcedureUseMagic;
-void BGSProcedureBase_dtor(BGSProcedureUseMagic* procedure);   // base procedure destructor
-
-// src: RTTI BGSProcedureUseMagic
-class BGSProcedureUseMagic {
-public:
-    virtual ~BGSProcedureUseMagic() { BGSProcedureBase_dtor(this); }
-};
-
-// src: RTTI (BGSProcedureUseMagic vtable slot 0, the scalar deleting destructor)
-BGSProcedureUseMagic* BGSProcedureUseMagic_ScalarDeletingDestructor(BGSProcedureUseMagic* procedure, uint32_t flags)
-{
-    procedure->BGSProcedureUseMagic::~BGSProcedureUseMagic();
-    if (flags & 1) {
-        operator delete(procedure);
-    }
-    return procedure;
-}
-}   // namespace ns_BGSProcedureUseMagic_scalar_deleting_dtor
 
 // @f4 0x14070ea40
 namespace ns_BGSProcedureUseMagicExecState_scalar_deleting_dtor {
@@ -2578,10 +2119,6 @@ void* BGSProcedureUseMagicExecState_scalar_deleting_dtor(BGSProcedureUseMagicExe
 }
 }   // namespace ns_BGSProcedureUseMagicExecState_scalar_deleting_dtor
 
-// @f4 0x14070eb80  bssystem/bstcreatefactory.h:111
-class BGSProcedureUseMagic;
-template void BSTDerivedCreator<BGSProcedureUseMagic, IProcedure>::Destroy(const IProcedure*) const;
-
 // @f4 0x14070eba0  game/ai/Actor.h:2183
 namespace ns_Actor_GetMagicCaster_BGSEquipSlot {
 uint64_t Actor_GetMagicCastingSource_BGSEquipSlot();
@@ -2595,69 +2132,6 @@ void Actor_GetMagicCaster(uint64_t self)
     reinterpret_cast<HelperCallback_2b>(value3)(self, static_cast<uint32_t>(callResult1));
 }
 }   // namespace ns_Actor_GetMagicCaster_BGSEquipSlot
-
-// @f4 0x14070ebd0  shared/ai/BGSProcedure.h:354
-struct Entry18b
-{
-	unsigned char ucValue;
-	char acPad[23];
-};
-extern Entry18b kProcedureUseMagicParamTypes_0_bRequired[];
-
-unsigned char BGSProcedureTyped_GetParamRequired_kProcedureUseMagicParamTypes(void* apThis, unsigned int auiIndex)
-{
-	return kProcedureUseMagicParamTypes_0_bRequired[auiIndex].ucValue;
-}
-
-// @f4 0x14070ebf0  shared/ai/BGSProcedure.h:342
-extern "C" {
-    extern void* kProcedureUseMagicParamTypes[];
-}
-
-extern "C" void* BGSProcedureTyped_QExpectedParamName_kProcedureUseMagicParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
-    return kProcedureUseMagicParamTypes[index];
-}
-
-// @f4 0x14070ec10  shared/ai/BGSProcedure.h:336
-extern "C" {
-    extern void* kProcedureUseMagicParamTypes_0_pTypeCheck[];
-}
-
-extern "C" void* BGSProcedureTyped_QExpectedParamType_kProcedureUseMagicParamTypes(void* unused_rcx, uint32_t edx) {
-    uint64_t index = (uint64_t)edx * 3;
-    return kProcedureUseMagicParamTypes_0_pTypeCheck[index];
-}
-
-// @f4 0x14070ec30  shared/ai/BGSProcedure.h:348
-namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseMagicParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseMagicParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureUseMagicParamTypes_0_pTypeCheck.
-// src: reasoned (name unknown)
-class IPackageDataTypeCheck {
-public:
-    virtual void Unk00();
-    virtual void GetTypeName();  // 08
-};
-
-struct Entry {
-    IPackageDataTypeCheck* object;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-};
-
-extern Entry kProcedureUseMagicParamTypes_0_pTypeCheck[];
-
-struct Object {
-    uint64_t unk00;  // 00
-
-    void BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseMagicParamTypes(uint32_t a_index);
-};
-
-void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseMagicParamTypes(uint32_t iparamIndex)
-{
-    kProcedureUseMagicParamTypes_0_pTypeCheck[iparamIndex].object->GetTypeName();
-}
-}   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseMagicParamTypes
 
 // @f4 0x14070ec50  shared/ai/Package.h:608
 struct GetObjectbyPackObjTypeFunctor {
@@ -2725,30 +2199,6 @@ void* BGSEquipSlot::BGSEquipSlot_QParent(uint32_t auiIndex)
 }
 }   // namespace ns_BGSEquipSlot_QParent
 
-// @f4 0x14070ec90  shared/ai/BGSProcedure.h:313
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureUseMagicParamTypes_QType {
-class BSFixedString;
-extern BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes;
-
-class BGSProcedureBase;
-struct BGSProcedureParamInfo;
-extern const BGSProcedureParamInfo kProcedureUseMagicParamTypes[];
-
-template <class Base, const BGSProcedureParamInfo* Params>
-class BGSProcedureTyped;
-
-template <>
-class BGSProcedureTyped<BGSProcedureBase, kProcedureUseMagicParamTypes> {
-public:
-    virtual const BSFixedString& QType() const;
-};
-
-const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureUseMagicParamTypes>::QType() const
-{
-    return BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes;
-}
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureUseMagicParamTypes_QType
-
 // @f4 0x14070eca0  shared/ai/BGSTypedItem.h:46
 namespace ns_BGSTypedItem_BGSProcedureUseMagicExecState_IProcedureTreeExecState_QType {
 class BSFixedString;
@@ -2771,18 +2221,6 @@ const BSFixedString& BGSTypedItem<BGSProcedureUseMagicExecState, IProcedureTreeE
     return BGSTypedItem_TypeName_BGSProcedureUseMagicExecState;
 }
 }   // namespace ns_BGSTypedItem_BGSProcedureUseMagicExecState_IProcedureTreeExecState_QType
-
-// @f4 0x14070ecb0  shared/ai/BGSProcedure.h:314
-namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureUseMagicParamTypes_QTypeS {
-// src: reasoned name
-
-extern unsigned char BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes[];
-
-void* BGSProcedureTyped_BGSProcedureBase_kProcedureUseMagicParamTypes_QTypeS()
-{
-    return BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes;
-}
-}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureUseMagicParamTypes_QTypeS
 
 // @f4 0x142a60b10  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureUseMagic {
@@ -2860,54 +2298,6 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureUseMagic()
     atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureUseMagic);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureUseMagic
-
-// @f4 0x142a60b90  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseMagic {
-struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_ctor(GlobalObject* object);
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseMagic();
-int atexit_atonexit(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseMagic()
-{
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseMagic);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseMagic
-
-// @f4 0x142a60bb0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseMagic {
-struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes;
-void BSFixedString_ctor(GlobalObject* object);
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseMagic();
-int atexit_atonexit(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseMagic()
-{
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseMagic);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseMagic
-
-// @f4 0x142a60bd0  shared/ai/BGSProcedure.h:361
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes_BGSProcedureUseMagic {
-struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes;
-void BSFixedString_ctor(GlobalObject* object);
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes_BGSProcedureUseMagic();
-int atexit_atonexit(void (*function)());
-
-// Constructs a global object and schedules its destruction.
-void init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes_BGSProcedureUseMagic()
-{
-    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes);
-    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes_BGSProcedureUseMagic);
-}
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes_BGSProcedureUseMagic
 
 // @f4 0x142a60bf0  shared/ai/BGSTypedItem.h:57
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseMagic {
@@ -3448,36 +2838,6 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureUseMagic
 }
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureUseMagic
 
-// @f4 0x142bbc100
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseMagic {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseMagic() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseMagic
-
-// @f4 0x142bbc110
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseMagic {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureTravelParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseMagic() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseMagic
-
-// @f4 0x142bbc120
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes_BGSProcedureUseMagic {
-// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureUseMagicParamTypes>::ProcedureTypeName'
-
-extern char BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes;
-void BSFixedString_dtor(void *object);
-
-void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes_BGSProcedureUseMagic() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes_BGSProcedureUseMagic
-
 // @f4 0x142bbc130
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseMagic {
 // Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName'
@@ -3605,16 +2965,3 @@ void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
 
 void atexit_BSAttachTechniques_AttachTechniqueM_BGSProcedureUseMagic() { BSTScatterTableBase_dtor_BSAttachTechniques(&AttachTechniqueM_at_8_BGSProcedureUseMagic); }
 }   // namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_BGSProcedureUseMagic
-
-// @f4 0x142bbc200
-namespace ns_atexit_BGSProcedureUseMagic_InitSDM_autoRegBGSProcedureUseMagic {
-// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSProcedureUseMagic::InitSDM::autoRegBGSProcedureUseMagic'
-
-extern char IBSTCreator_IProcedure_vftable;
-extern void* autoRegBGSProcedureUseMagic;
-
-void atexit_BGSProcedureUseMagic_InitSDM_autoRegBGSProcedureUseMagic()
-{
-    autoRegBGSProcedureUseMagic = &IBSTCreator_IProcedure_vftable;
-}
-}   // namespace ns_atexit_BGSProcedureUseMagic_InitSDM_autoRegBGSProcedureUseMagic
