@@ -65,19 +65,20 @@ public:
     virtual void Populate(bool);
     virtual void DoClearData();
     virtual void DoClearSink();
-    virtual BSEventNotifyControl ProcessEvent(const ActorValueEvents::ActorValueChangedEvent&, BSTEventSource<ActorValueEvents::ActorValueChangedEvent>*);
-    virtual BSEventNotifyControl ProcessEvent(const BGSInventoryListEvent::Event&, BSTEventSource<BGSInventoryListEvent::Event>*);
-    virtual BSEventNotifyControl ProcessEvent(const ActorEquipManagerEvent::Event&, BSTEventSource<ActorEquipManagerEvent::Event>*);
-    virtual BSEventNotifyControl ProcessEvent(const LevelIncrease::Event&, BSTEventSource<LevelIncrease::Event>*);
-    virtual BSEventNotifyControl ProcessEvent(const PerkPointIncreaseEvent&, BSTEventSource<PerkPointIncreaseEvent>*);
-    virtual BSEventNotifyControl ProcessEvent(const PerkValueEvents::PerkEntryUpdatedEvent&, BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>*);
-    virtual BSEventNotifyControl ProcessEvent(const HourPassed::Event&, BSTEventSource<HourPassed::Event>*);
-    virtual BSEventNotifyControl ProcessEvent(const SPECIALMenuEvent::NameChangedEvent&, BSTEventSource<SPECIALMenuEvent::NameChangedEvent>*);
-    virtual BSEventNotifyControl ProcessEvent(const PlayerUpdateEvent&, BSTEventSource<PlayerUpdateEvent>*);
-    virtual BSEventNotifyControl ProcessEvent(const BGSInventoryItemEvent::Event&, BSTEventSource<BGSInventoryItemEvent::Event>*);
-    virtual BSEventNotifyControl ProcessEvent(const PlayerActiveEffectChanged::Event&, BSTEventSource<PlayerActiveEffectChanged::Event>*);
-    virtual BSEventNotifyControl ProcessEvent(const PlayerCharacterQuestEvent::Event&, BSTEventSource<PlayerCharacterQuestEvent::Event>*);
-    virtual BSEventNotifyControl ProcessEvent(const PlayerDifficultySettingChanged::Event&, BSTEventSource<PlayerDifficultySettingChanged::Event>*);
+    // Each of these takes the place of ProcessEvent in the sink of its event.
+    BSEventNotifyControl ProcessEvent(const ActorValueEvents::ActorValueChangedEvent&, BSTEventSource<ActorValueEvents::ActorValueChangedEvent>*);
+    BSEventNotifyControl ProcessEvent(const BGSInventoryListEvent::Event&, BSTEventSource<BGSInventoryListEvent::Event>*);
+    BSEventNotifyControl ProcessEvent(const ActorEquipManagerEvent::Event&, BSTEventSource<ActorEquipManagerEvent::Event>*);
+    BSEventNotifyControl ProcessEvent(const LevelIncrease::Event&, BSTEventSource<LevelIncrease::Event>*);
+    BSEventNotifyControl ProcessEvent(const PerkPointIncreaseEvent&, BSTEventSource<PerkPointIncreaseEvent>*);
+    BSEventNotifyControl ProcessEvent(const PerkValueEvents::PerkEntryUpdatedEvent&, BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>*);
+    BSEventNotifyControl ProcessEvent(const HourPassed::Event&, BSTEventSource<HourPassed::Event>*);
+    BSEventNotifyControl ProcessEvent(const SPECIALMenuEvent::NameChangedEvent&, BSTEventSource<SPECIALMenuEvent::NameChangedEvent>*);
+    BSEventNotifyControl ProcessEvent(const PlayerUpdateEvent&, BSTEventSource<PlayerUpdateEvent>*);
+    BSEventNotifyControl ProcessEvent(const BGSInventoryItemEvent::Event&, BSTEventSource<BGSInventoryItemEvent::Event>*);
+    BSEventNotifyControl ProcessEvent(const PlayerActiveEffectChanged::Event&, BSTEventSource<PlayerActiveEffectChanged::Event>*);
+    BSEventNotifyControl ProcessEvent(const PlayerCharacterQuestEvent::Event&, BSTEventSource<PlayerCharacterQuestEvent::Event>*);
+    BSEventNotifyControl ProcessEvent(const PlayerDifficultySettingChanged::Event&, BSTEventSource<PlayerDifficultySettingChanged::Event>*);
 
     const PipboyObject& QDataObject() const;
 

@@ -123,7 +123,7 @@ template struct BSResource::StreamerTraits<BSResource::EntryDB<BSTextureDB::DBTr
 // @f4 0x142a8c5f0  bscore/bstsingleton.h:138
 template class Scaleform::Render::Matrix3x4<float>;
 
-// Start-up functions of the constants in the shared headers
+// Start-up functions of the constants in the shared headers, and those of the map in BSAttachTechniques.h
 // @f4 0x142a8c6d0  bscore/bscoremath.h:47
 // @f4 0x142a8c6f0  bscore/bscoremath.h:44
 // @f4 0x142a8c710  bsanimation/BSSubGraphDataTypes.h:71
