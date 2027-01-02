@@ -2454,7 +2454,7 @@ struct hkpPointToPathConstraintData;
 struct Object
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -2483,7 +2483,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 hkpPointToPathConstraintData* hkpConstraintDataUtils_copyAtoms_hkpPointToPathConstraintData(Object3* constraintIn)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* memory = result->m58->blockAlloc(0xd0);
+    void* memory = result->m_heap->blockAlloc(0xd0);
     hkpPointToPathConstraintData* value5;
     if (memory != 0)
     {

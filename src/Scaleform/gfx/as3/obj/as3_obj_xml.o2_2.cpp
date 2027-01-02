@@ -1658,7 +1658,7 @@ struct Scaleform_GFx_AS3_Instances_fl_XMLAttr
     uint8_t pad0[0x28];
     Scaleform_GFx_AS3_Traits* pTraits; // +0x28
     uint8_t pad30[0x10];
-    unsigned char m40; // +0x40
+    unsigned char Text; // +0x40
     uint8_t pad41[0xf];
     void* Ns; // +0x50
     unsigned char m58; // +0x58
@@ -1705,7 +1705,7 @@ void* Scaleform_GFx_AS3_Instances_fl_XMLAttr_DeepCopy(Scaleform_GFx_AS3_Instance
     void* result = apArg1->pTraits->pVM->MHeap->vf10(0 + 0x60, 0);
     if (result != 0)
     {
-        void* result2 = Scaleform_GFx_AS3_Instances_fl_XMLAttr_ctor(result, value, ns, &apArg1->m40, &apArg1->m58, parent);
+        void* result2 = Scaleform_GFx_AS3_Instances_fl_XMLAttr_ctor(result, value, ns, &apArg1->Text, &apArg1->m58, parent);
         apArg2->pV = result2;
     }
     else

@@ -114,7 +114,7 @@ struct WorkbenchMenuBase
     uint8_t pad8[0x8];
     void* m10; // +0x10
     uint8_t pad18[0x38];
-    unsigned char m50; // +0x50
+    unsigned char MenuName; // +0x50
     uint8_t pad51[0x8f];
     TESObjectREFR* spSharedContainerRef_m_pObject; // +0xe0
     Object9* spWorkbenchContainerRef_m_pObject; // +0xe8
@@ -262,7 +262,7 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
     SendHUDMessage_PopHudMode(HUDMode_QInspectMode());
     void* uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     UIMessageQueue_AddMessage(uiMessageQueue, InterfaceStrings_QVignetteMenu(), UIMT_HIDE);
-    void* result14 = TESImageSpaceModifier_GetInspectIMod(BSFixedString_QString(&apThis->m50));
+    void* result14 = TESImageSpaceModifier_GetInspectIMod(BSFixedString_QString(&apThis->MenuName));
     ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(result14);
     ImageSpaceManager_pInstance->pEffectList_m_pBase->m50->m8 = bMotionBlurActive;
     --ImageSpaceManager_pInstance->ForceNoBokehDepthOfField;

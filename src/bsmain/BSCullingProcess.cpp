@@ -2849,7 +2849,7 @@ struct BatchCull
     uint8_t pad21[0x17];
     unsigned char BatchCompleteEvent; // +0x38
     uint8_t pad39[0x7];
-    unsigned char m40; // +0x40
+    unsigned char BatchList; // +0x40
     uint8_t pad41[0x7];
     int SubGroupAllocLock; // +0x48
 };
@@ -2906,7 +2906,7 @@ BatchCull* CullingJob_BatchCull_ctor(BatchCull* apArg1)
     BSTArrayBase_InitialReserve(&sub2->m10, &tmp, 0x100, 0x28);
     BSEventFlag* sub3 = (BSEventFlag*)&apArg1->BatchCompleteEvent;
     sub3->hEvent = CreateEventA(0, 0 + 1, 0, 0);
-    BSJobs_JobList_ctor(&apArg1->m40, BSFixedString_ctor_char(&tmp2, "BatchCull"), 0, 4, 0x4000, 0x800, 0, sub3, 1);
+    BSJobs_JobList_ctor(&apArg1->BatchList, BSFixedString_ctor_char(&tmp2, "BatchCull"), 0, 4, 0x4000, 0x800, 0, sub3, 1);
     BSFixedString_dtor(&tmp2);
     apArg1->SubGroupAllocLock = 0;
     return apArg1;

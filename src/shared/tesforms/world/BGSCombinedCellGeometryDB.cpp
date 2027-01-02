@@ -14039,7 +14039,7 @@ struct CDXInfoKey
 struct Type4_8
 {
 	unsigned __int64 u0;
-	unsigned __int64 u8;
+	unsigned __int64 LowBits;
 	char pad10[0xa90];
 	unsigned __int64 uaa0;
 	unsigned __int64 uaa8;
@@ -14066,7 +14066,7 @@ void BSBTreeFile_BPTree_NewRoot_BGSCombinedCellGeometryDB(Object* apThis, BGSCom
 	if (root)
 	{
 	root->u0 = arKey->HighBits;
-	root->u8 = arKey->u8;
+	root->LowBits = arKey->u8;
 	}
 	root->uaa0 = v2;
 	root->uaa8 = auiRight;

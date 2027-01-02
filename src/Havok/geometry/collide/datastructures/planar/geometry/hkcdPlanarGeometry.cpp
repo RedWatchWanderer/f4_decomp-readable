@@ -767,7 +767,7 @@ struct Object7;
 struct Object
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -840,7 +840,7 @@ static inline void HkRemoveReference(void* p)
 void hkcdPlanarGeometry::copyVerticesCacheFrom(Object5* other)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkcdPlanarGeometry_VertexStorage* memory = result->m58->blockAlloc(0x20);
+    hkcdPlanarGeometry_VertexStorage* memory = result->m_heap->blockAlloc(0x20);
     hkcdPlanarGeometry_VertexStorage* value4;
     if (memory != 0)
     {

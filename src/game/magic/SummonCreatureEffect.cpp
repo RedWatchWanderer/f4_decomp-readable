@@ -674,7 +674,7 @@ struct Object4
 struct Object5
 {
     uint8_t pad0[0x300];
-    void* m300; // +0x300
+    void* pCurrentProcess; // +0x300
 };
 
 struct Object6
@@ -750,7 +750,7 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
             BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp3, pownerActor);
             value12 = (Object5*)value9;
         }
-        AIProcess_SetCommandingActor(value12->m300, &tmp3, value12, apThis);
+        AIProcess_SetCommandingActor(value12->pCurrentProcess, &tmp3, value12, apThis);
         value17 = value12;
     }
     else

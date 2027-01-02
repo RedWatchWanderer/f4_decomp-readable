@@ -5913,7 +5913,7 @@ struct REF_ACTIVATE_DATA
 struct ExtraMissingRefIDs
 {
     uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
+    unsigned char ActivateParentA; // +0x18
     uint8_t pad19[0x17];
     unsigned int uiEnableParentID; // +0x30
 };
@@ -6027,7 +6027,7 @@ void TESObjectREFR::RemoveParentsFromPersistentChildren()
                     if (result3 != 0)
                     {
                         result4 = ExtraDataList_GetOrCreateMissingIDExtra(value5->spExtraList);
-                        BSTArray_Add_ExtraMissingRefIDs(&result4->m18, iFormID, result3->fActivateDelay);
+                        BSTArray_Add_ExtraMissingRefIDs(&result4->ActivateParentA, iFormID, result3->fActivateDelay);
                     }
                     ExtraDataList_RemoveActivateParent(value5->spExtraList, this);
                     value10 = result3;

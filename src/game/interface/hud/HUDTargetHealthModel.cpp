@@ -3194,7 +3194,7 @@ struct Object4
 
 struct Object5
 {
-    void* m0;
+    void* m_pObject;
     unsigned char hasValue;
     uint8_t pad9[0x7];
     void* Functor;
@@ -3215,7 +3215,7 @@ struct Object7
 
 struct Object8
 {
-    void* m0;
+    void* m_pObject;
     unsigned char hasValue;
     uint8_t pad9[0x7];
     void* Functor;
@@ -3260,7 +3260,7 @@ unsigned char HUDTargetHealthModel_lambda_592c41d3_operator_call(Object* apArg1)
             Object5* value5 = apArg1->isHostileToPlayer->Functor;
             void* value6 = pPlayer;
             Object6* result = BSTCachedCalculation_lambda_bf069a7c_operator_call(apArg1->isHostileToPlayer->Functor->Functor, value3);
-            (&value5->m0)[0] = GetAsActor_TESForm(result->m0);
+            (&value5->m_pObject)[0] = GetAsActor_TESForm(result->m0);
             if (value5->hasValue == 0)
             {
                 value5->hasValue = 1;
@@ -3269,7 +3269,7 @@ unsigned char HUDTargetHealthModel_lambda_592c41d3_operator_call(Object* apArg1)
             value10 = value5;
             value11 = value6;
         }
-        (&value9->AlignedBuffer)[0] = Actor_GetHostileToActor(value10->m0, value11);
+        (&value9->AlignedBuffer)[0] = Actor_GetHostileToActor(value10->m_pObject, value11);
         value23 = (Object9*)value9;
     }
     else
@@ -3287,7 +3287,7 @@ unsigned char HUDTargetHealthModel_lambda_592c41d3_operator_call(Object* apArg1)
             Object8* value14 = apArg1->inCombat->Functor;
             void* value15 = pPlayer;
             Object6* result4 = BSTCachedCalculation_lambda_bf069a7c_operator_call(apArg1->inCombat->Functor->Functor, value3);
-            (&value14->m0)[0] = GetAsActor_TESForm(result4->m0);
+            (&value14->m_pObject)[0] = GetAsActor_TESForm(result4->m0);
             if (value14->hasValue == 0)
             {
                 value14->hasValue = 1;
@@ -3296,7 +3296,7 @@ unsigned char HUDTargetHealthModel_lambda_592c41d3_operator_call(Object* apArg1)
             value19 = value14;
             value20 = value15;
         }
-        (&value18->AlignedBuffer)[0] = Actor_IsInCombatWithActor(value19->m0, value20);
+        (&value18->AlignedBuffer)[0] = Actor_IsInCombatWithActor(value19->m_pObject, value20);
         value23 = (Object9*)value18;
     }
     if (value23->hasValue == 0)

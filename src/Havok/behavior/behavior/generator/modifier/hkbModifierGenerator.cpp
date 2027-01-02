@@ -412,7 +412,7 @@ struct hkbModifierGenerator
 struct Object4
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58;
+    hkMemoryAllocator* m_heap;
 };
 
 struct hkMemoryAllocator
@@ -494,7 +494,7 @@ void hkbModifierGenerator_updateSync(hkbModifierGenerator* apArg1, hkbContext* c
     if (apArg1->m_syncInfo == 0)
     {
         result = (Object4*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        memory = result->m58->blockAlloc(0xa8);
+        memory = result->m_heap->blockAlloc(0xa8);
         value5 = memory;
         if (memory != 0)
         {

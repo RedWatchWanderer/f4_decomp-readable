@@ -875,7 +875,7 @@ struct RefCounted {
 };
 
 struct Item {
-    void* unk00;
+    void* CellKey_HighBits;
     void* unk08;
     void* spLoadTask;
 };
@@ -899,7 +899,7 @@ extern "C" bool BSTCommonStaticMessageQueue_TryPop_PreloadTask(BSTCommonStaticMe
     if (bresult) {
         Item* item = reinterpret_cast<Item*>(rbx);
         long dec = -1;
-        aMessage->CellKey_HighBits = item->unk00;
+        aMessage->CellKey_HighBits = item->CellKey_HighBits;
         aMessage->CellKey_LowBits = item->unk08;
         void* old = (&aMessage->spLoadTask)[0];
         void* nw = item->spLoadTask;

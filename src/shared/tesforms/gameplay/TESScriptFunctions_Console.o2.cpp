@@ -3136,7 +3136,7 @@ struct IObjectHandlePolicy
     virtual void unk20();
     virtual void unk28();
     virtual void unk30();
-    virtual void* unk38(int, void*);
+    virtual void* GetHandleForObject(int, void*);
 };
 
 void* PrintPapyrusValues_lambda_28a33824(void*, void*, void*, void*);
@@ -3148,7 +3148,7 @@ int PrintPapyrusObjectsOnMagicEffectToConsole_operator_call(Object3* apArg1, BST
     {
         tmp = apArg2;
         IObjectHandlePolicy* result = apArg1->pvm->unk198(apArg2);
-        PrintPapyrusValues_lambda_28a33824(result->unk38(0xa3, apArg2->pPtr), apArg1, apArg1->sPapyrusVarAndScriptName, &tmp);
+        PrintPapyrusValues_lambda_28a33824(result->GetHandleForObject(0xa3, apArg2->pPtr), apArg1, apArg1->sPapyrusVarAndScriptName, &tmp);
     }
     return BSContainer::Continue;
 }

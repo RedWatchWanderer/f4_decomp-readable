@@ -4569,7 +4569,7 @@ struct NiObject
 struct Object6
 {
     uint8_t pad0[0x128];
-    Object7* m128;
+    Object7* m_kChildren_m_pBase;
 };
 
 struct Object7
@@ -4696,7 +4696,7 @@ unsigned int BGSBtoDB_EnableBlockVisibilityFunctor_operator_call(void* apArg1, v
             {
                 NiObject* sub = (NiObject*)(((void**)cur2->spNode->m_kChildren_m_pBase)[i]);
                 Object6* result = sub->IsNode(cur2, cur2->spNode);
-                subIndexTriShape = result->m128->m0->IsSubIndexTriShape();
+                subIndexTriShape = result->m_kChildren_m_pBase->m0->IsSubIndexTriShape();
             }
             else
             {

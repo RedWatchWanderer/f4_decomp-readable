@@ -9353,7 +9353,7 @@ struct hkMemoryAllocator;
 struct Object
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -9375,7 +9375,7 @@ void* hkLuaMemoryCallback(void* userData, void* oldMemory, void* oldSize, void* 
         if (newSize != 0)
         {
             Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            void* memory = result->m58->blockAlloc((int)(__int64)newSize);
+            void* memory = result->m_heap->blockAlloc((int)(__int64)newSize);
             if (oldMemory != 0)
             {
                 hkString_memCpy(memory, oldMemory, 0);
@@ -9387,7 +9387,7 @@ void* hkLuaMemoryCallback(void* userData, void* oldMemory, void* oldSize, void* 
     if (oldMemory != 0)
     {
         Object* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        memoryRouter->m58->blockFree(oldMemory, (int)(__int64)oldSize);
+        memoryRouter->m_heap->blockFree(oldMemory, (int)(__int64)oldSize);
     }
     return 0;
 }

@@ -1499,7 +1499,7 @@ struct Arg4;
 struct Type
 {
 	char pad00[0x54];
-	float f54;
+	float Data_LookInputVecNormalized_x;
 };
 
 struct Arg4
@@ -1511,7 +1511,7 @@ extern Type* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 Arg4* PlayerControllerXRawChannel_Actor_float_operator_call(void*, void*, void*, void*, Arg4* arfVariableToSet)
 {
-	arfVariableToSet->f0 = BSTSingletonSDMBase_pinstanceS_PlayerControls->f54 * 100.0f;
+	arfVariableToSet->f0 = BSTSingletonSDMBase_pinstanceS_PlayerControls->Data_LookInputVecNormalized_x * 100.0f;
 	return arfVariableToSet;
 }
 }   // namespace ns_PlayerControllerXRawChannel_Actor_float_operator_call

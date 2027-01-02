@@ -7310,7 +7310,7 @@ struct hkbEventProperty
 
 struct Object3
 {
-    int m0;
+    int m_id;
     uint8_t pad4[0x4];
     void* m_payload;
 };
@@ -7362,7 +7362,7 @@ void hkArrayBase_hkbEventProperty_pushBack(hkArrayBase_hkbEventProperty* apArg1,
     {
         int id = t->m_id;
         (&value7->m_payload)[0] = 0;
-        (&value7->m0)[0] = id;
+        (&value7->m_id)[0] = id;
         void* value5 = t->m_payload;
         if (t->m_payload != 0)
         {

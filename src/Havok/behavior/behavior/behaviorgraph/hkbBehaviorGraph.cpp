@@ -4095,7 +4095,7 @@ struct IBehaviorGraphSymbolSwapSingleton;
 struct Object
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -4124,7 +4124,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int, void*);
 void* hkbBehaviorGraph_cloneNode(hkbBehaviorGraph* apArg1, void* rootBehavior)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter, rootBehavior);
-    void* memory = result->m58->blockAlloc(0x1b0);
+    void* memory = result->m_heap->blockAlloc(0x1b0);
     void* value5;
     if (memory != 0)
     {

@@ -106,8 +106,8 @@ struct SaveStorageWrapper {
 
 struct Sub {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Buffer;
+    uint64_t pHead;
 };
 
 extern "C" uint64_t SaveStorageWrapper_GetPosition(const SaveStorageWrapper* self)
@@ -116,7 +116,7 @@ extern "C" uint64_t SaveStorageWrapper_GetPosition(const SaveStorageWrapper* sel
     if (self->UseStreamBuffer != 0) {
         Sub* p = static_cast<Sub*>(self->upStreamBuffer);
         if (p != nullptr) {
-            currentPositionAdjust = p->unk10 - p->unk08;
+            currentPositionAdjust = p->pHead - p->Buffer;
         }
     }
     uint32_t v = BGSSaveLoadFile_GetFilePosition(self->rFile);

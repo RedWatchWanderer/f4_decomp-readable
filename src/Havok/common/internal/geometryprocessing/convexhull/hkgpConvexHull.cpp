@@ -269,7 +269,7 @@ struct IUserObject;
 struct Object
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -319,7 +319,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 Object3* hkgpConvexHull::clone() const
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* memory = result->m58->blockAlloc(0x28);
+    void* memory = result->m_heap->blockAlloc(0x28);
     Object3* value5;
     if (memory != 0)
     {
@@ -335,7 +335,7 @@ Object3* hkgpConvexHull::clone() const
         void* value6 = value5->m_data;
         hkgpConvexHullImpl_dtor(value5->m_data);
         Object* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        memoryRouter->m58->blockFree(value6, 0x1f0);
+        memoryRouter->m_heap->blockFree(value6, 0x1f0);
         value10 = value6;
     }
     value5->m_data = 0;

@@ -1560,7 +1560,7 @@ struct Object2
 
 struct Object3
 {
-    Object4* m0;
+    Object4* m_pObject;
 };
 
 struct Object4
@@ -1583,15 +1583,15 @@ bool BSTPriorityQueue_Peek_NiPointer(Object* arElement, Object2* apArg1)
         return false;
     }
     Object3* value3 = arElement->HeapArray_pBuffer;
-    if (apArg1->m_pObject != (void*)value3->m0)
+    if (apArg1->m_pObject != (void*)value3->m_pObject)
     {
-        void* value4 = value3->m0;
+        void* value4 = value3->m_pObject;
         ActorKnowledge* value5 = apArg1->m_pObject;
-        if (value3->m0 != 0)
+        if (value3->m_pObject != 0)
         {
             void* value2 = apArg1->m_pObject;
-            void* value6 = value3->m0;
-            _InterlockedIncrement((long*)&value3->m0->m8);
+            void* value6 = value3->m_pObject;
+            _InterlockedIncrement((long*)&value3->m_pObject->m8);
             value4 = value6;
             value5 = (ActorKnowledge*)value2;
         }
@@ -1632,7 +1632,7 @@ struct Object2
 
 struct Object3
 {
-    Object4* m0;
+    Object4* m_pObject;
 };
 
 struct Object4
@@ -1656,15 +1656,15 @@ bool BSTBinaryHeap_PeekImpl_NiPointer(Object* arElement, Object2* apArg1)
         return false;
     }
     Object3* value3 = arElement->HeapArray_pBuffer;
-    if (apArg1->m_pObject != (void*)value3->m0)
+    if (apArg1->m_pObject != (void*)value3->m_pObject)
     {
-        void* value4 = value3->m0;
+        void* value4 = value3->m_pObject;
         ActorKnowledge* value5 = apArg1->m_pObject;
-        if (value3->m0 != 0)
+        if (value3->m_pObject != 0)
         {
             void* value2 = apArg1->m_pObject;
-            void* value6 = value3->m0;
-            _InterlockedIncrement((long*)&value3->m0->m8);
+            void* value6 = value3->m_pObject;
+            _InterlockedIncrement((long*)&value3->m_pObject->m8);
             value4 = value6;
             value5 = (ActorKnowledge*)value2;
         }

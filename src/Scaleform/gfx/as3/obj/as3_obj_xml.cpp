@@ -13635,7 +13635,7 @@ struct Function
     uint8_t pad8[0x70];
     int TraitsType; // +0x78
     uint8_t pad7c[0xc];
-    unsigned char m88; // +0x88
+    unsigned char pConstructor; // +0x88
     uint8_t pad89[0x67];
     int MethodInfoInd; // +0xf0
     uint8_t padf4[0x4];
@@ -13680,7 +13680,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_Function_ctor_VMAbcFile(Function* apArg1,
         gos->RefCount = (gos->RefCount + 1) & 0x8fbfffff;
     }
     void* constructor = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(file->VMRef->TraitsFunction->ITraits);
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(&apArg1->m88, constructor);
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(&apArg1->pConstructor, constructor);
     apArg1->TraitsType = Scaleform::GFx::AS3::Traits_Function;
     Scaleform_GFx_AS3_InstanceTraits_Function_RegisterSlots(apArg1);
     return apArg1;
@@ -14545,7 +14545,7 @@ struct GlobalObjectScript
 {
     void* m0;
     uint8_t pad8[0x80];
-    uint8_t m88;
+    uint8_t pConstructor;
     uint8_t pad89[0x1f];
     uint8_t InitScope;
     uint8_t pada9[0x47];
@@ -14591,7 +14591,7 @@ extern "C" void* Scaleform_GFx_AS3_InstanceTraits_fl_GlobalObjectScript_ctor(Glo
     uintptr_t traitsAddr = (uintptr_t)vm->TraitsObject;
     void* classPtr = *(void**)(traitsAddr + 0xc8);
     void* constructor = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(classPtr);
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(&apArg1->m88, constructor);
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(&apArg1->pConstructor, constructor);
     Object4* sub = (Object4*)&apArg1->InitScope;
     Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(sub, sub->m18, 0);
     apArg1->m0 = Scaleform_GFx_AS3_InstanceTraits_fl_GlobalObjectScript_vftable;

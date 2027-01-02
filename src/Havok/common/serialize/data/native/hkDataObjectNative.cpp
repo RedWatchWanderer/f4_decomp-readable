@@ -457,7 +457,7 @@ struct Object4;
 struct Object
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -486,7 +486,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int, void*, void*
 void* hkDataWorldNative_findObject(void* apArg1, hkDataObject* apArg2, void* handle)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2, handle);
-    void* memory = result->m58->blockAlloc(0x30);
+    void* memory = result->m_heap->blockAlloc(0x30);
     Object4* value4 = (Object4*)memory;
     if (memory != 0)
     {
@@ -2044,7 +2044,7 @@ struct hkClassMember
 struct hkDataWorldNative
 {
     uint8_t pad0[0x158];
-    unsigned char m158; // +0x158
+    unsigned char m_buffer; // +0x158
 };
 
 int hkClassMember_getCstyleArraySize(void*);
@@ -2060,7 +2060,7 @@ void hkDataObjectNative_asVec(hkDataObjectNative* apArg1, hkClassMember* handle)
     hkDataWorldNative* value3 = apArg1->m_world;
     void* address = hkClassMemberAccessor_getAddress(acc);
     int result3 = hkClassMember_getCstyleArraySize(handle);
-    hkVariantDataUtil_getReals(handleType, result3, address, &value3->m158);
+    hkVariantDataUtil_getReals(handleType, result3, address, &value3->m_buffer);
 }
 }   // namespace ns_hkDataObjectNative_asVec
 

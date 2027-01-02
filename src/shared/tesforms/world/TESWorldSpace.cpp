@@ -2962,8 +2962,8 @@ struct Arg3;
 
 struct Localm38
 {
-	float f0;
-	float f4;
+	float x;
+	float y;
 	float f8;
 	unsigned int uc;
 	unsigned __int64 u10;
@@ -2994,9 +2994,9 @@ void TESWorldSpace_FindClosestLandingZones(void*, NiPoint3* arLocation, Arg2* ar
 	functor.u10 = 0;
 	functor.u18 = 0x7f7fffff;
 	functor.u20 = 0;
-	functor.f0 = locationX;
+	functor.x = locationX;
 	float locationZ = arLocation->z;
-	functor.f4 = locationY;
+	functor.y = locationY;
 	functor.f8 = locationZ;
 	TESWorldSpace_ForEachDragonLandZone_FindClosestLandingZoneFunctor(locationZ, &functor);
 	arpClosestLandMarker->u0 = functor.u10;

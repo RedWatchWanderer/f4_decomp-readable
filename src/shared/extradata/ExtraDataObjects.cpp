@@ -5614,7 +5614,7 @@ struct ExtraPoison
 struct Type
 {
 	char pad00[0x360];
-	unsigned int u360;
+	unsigned int iGlobalFlags;
 };
 
 extern Type* pSaveLoadGame;
@@ -5633,7 +5633,7 @@ void ExtraPoison::SetPoison(unsigned __int64 apItem)
 	unsigned char created = TESForm_IsCreated(u202);
 	if (created)
 	{
-	if (!pSaveLoadGame || !((unsigned char)(pSaveLoadGame->u360 >> 1) & 1))
+	if (!pSaveLoadGame || !((unsigned char)(pSaveLoadGame->iGlobalFlags >> 1) & 1))
 	{
 	BGSCreatedObjectManager_DecrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, pPoison);
 	}
@@ -5645,7 +5645,7 @@ void ExtraPoison::SetPoison(unsigned __int64 apItem)
 	unsigned char created2 = TESForm_IsCreated(apItem);
 	if (created2)
 	{
-	if (!pSaveLoadGame || !((unsigned char)(pSaveLoadGame->u360 >> 1) & 1))
+	if (!pSaveLoadGame || !((unsigned char)(pSaveLoadGame->iGlobalFlags >> 1) & 1))
 	{
 	BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, pPoison);
 	}

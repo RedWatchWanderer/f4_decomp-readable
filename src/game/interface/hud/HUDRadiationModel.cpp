@@ -1030,7 +1030,7 @@ struct Object5
 
 struct Object6
 {
-    float m0;
+    float AlignedBuffer;
     unsigned char m4;
     uint8_t pad5[0x3];
     void* m8;
@@ -1085,14 +1085,14 @@ float HUDRadiationModel_lambda_caf07508_operator_call(Object* apArg1)
         if (apArg1->environmentalDamage->m4 == 0)
         {
             Object6* value9 = apArg1->environmentalDamage;
-            value9->m0 = HUDRadiationModel_CalculateEnvironmentalDamage(apArg1->environmentalDamage->m8);
+            value9->AlignedBuffer = HUDRadiationModel_CalculateEnvironmentalDamage(apArg1->environmentalDamage->m8);
             if (value9->m4 == 0)
             {
                 value9->m4 = 1;
             }
             value10 = value9;
         }
-        result = value6 + value10->m0;
+        result = value6 + value10->AlignedBuffer;
         value12 = value10;
     }
     return result;

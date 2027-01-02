@@ -4015,7 +4015,7 @@ struct LookaheadReader
     uint32_t m_read;
     uint32_t unk1c;
     void* m_lastReadData;
-    uint8_t unk28;
+    uint8_t m_lastReadSize;
 };
 
 typedef void* (*Callback)(void* a, void* b, void* out);
@@ -4027,7 +4027,7 @@ LookaheadReader* hkbInternal_hks_LookaheadReader_ctor(LookaheadReader* self, voi
     self->unk10 = userData;
     self->m_read = 1;
     Callback callback = (Callback)readerFunction;
-    self->m_lastReadData = callback(s, userData, &self->unk28);
+    self->m_lastReadData = callback(s, userData, &self->m_lastReadSize);
     return self;
 }
 }   // namespace ns_hkbInternal_hks_LookaheadReader_ctor
@@ -11242,7 +11242,7 @@ struct Object3;
 struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
 {
     uint8_t pad0[0x1708];
-    unsigned char m1708; // +0x1708
+    unsigned char m_loopStack; // +0x1708
     uint8_t pad1709[0x8f];
     Object3* m_loopStack_m_bufferCurrentPlace; // +0x1798
 };
@@ -11266,7 +11266,7 @@ hkbInternal_hks_CodeGenerator_LoopState* hkbInternal_hks_HksDynamicVector_increm
 void hkbInternal_hks_CodeGenerator_onIfStart(void* apArg1)
 {
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    hkbInternal_hks_CodeGenerator_LoopState* loopState = hkbInternal_hks_HksDynamicVector_increment_LoopState(&result->m1708);
+    hkbInternal_hks_CodeGenerator_LoopState* loopState = hkbInternal_hks_HksDynamicVector_increment_LoopState(&result->m_loopStack);
     if (loopState != 0)
     {
         loopState->m_kind = 3;
@@ -11419,7 +11419,7 @@ struct hkbInternal_hks_CodeGenerator_LoopState;
 struct Object
 {
     uint8_t pad0[0x1708];
-    unsigned char m1708; // +0x1708
+    unsigned char m_loopStack; // +0x1708
 };
 
 struct hkbInternal_hks_CodeGenerator_LoopState
@@ -11435,7 +11435,7 @@ hkbInternal_hks_CodeGenerator_LoopState* hkbInternal_hks_HksDynamicVector_increm
 void hkbInternal_hks_CodeGenerator_onWhileStart()
 {
     Object* result = hkbInternal_hks_CodeGenerator_getTopFun();
-    hkbInternal_hks_CodeGenerator_LoopState* loopState = hkbInternal_hks_HksDynamicVector_increment_LoopState(&result->m1708);
+    hkbInternal_hks_CodeGenerator_LoopState* loopState = hkbInternal_hks_HksDynamicVector_increment_LoopState(&result->m_loopStack);
     if (loopState != 0)
     {
         loopState->m_kind = 1;
@@ -12354,7 +12354,7 @@ struct Object3;
 struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
 {
     uint8_t pad0[0x1708];
-    unsigned char m1708; // +0x1708
+    unsigned char m_loopStack; // +0x1708
     uint8_t pad1709[0x8f];
     Object3* m_loopStack_m_bufferCurrentPlace; // +0x1798
 };
@@ -12380,7 +12380,7 @@ hkbInternal_hks_CodeGenerator_LoopState* hkbInternal_hks_HksDynamicVector_increm
 void hkbInternal_hks_CodeGenerator_onRepeatStart(void* apArg1)
 {
     hkbInternal_hks_CodeGenerator_FunctionGenerationState* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    hkbInternal_hks_CodeGenerator_LoopState* loopState = hkbInternal_hks_HksDynamicVector_increment_LoopState(&result->m1708);
+    hkbInternal_hks_CodeGenerator_LoopState* loopState = hkbInternal_hks_HksDynamicVector_increment_LoopState(&result->m_loopStack);
     if (loopState != 0)
     {
         loopState->m_kind = 2;
