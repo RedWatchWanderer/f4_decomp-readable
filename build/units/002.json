@@ -56978,7 +56978,8 @@
 "/GS-",
 "/MD",
 "/EHsc",
-"/GR"
+"/GR",
+"/fp:fast"
 ],
 "functions":[
 {

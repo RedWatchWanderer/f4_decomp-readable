@@ -4964,10 +4964,14 @@
 "source":"src/Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp",
 "compiler":"vs2012",
 "flags":[
-"/O2",
-"/GS-",
+"/Ox",
+"/Ob1",
+"/Oi",
+"/Ot",
+"/GF",
 "/MD",
-"/EHsc",
+"/GS-",
+"/fp:fast",
 "/GR"
 ],
 "functions":[

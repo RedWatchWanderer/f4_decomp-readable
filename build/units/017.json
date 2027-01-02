@@ -61586,7 +61586,8 @@
 "/GS-",
 "/MD",
 "/EHsc",
-"/GR"
+"/GR",
+"/fp:fast"
 ],
 "functions":[
 {
@@ -132579,7 +132580,8 @@
 "/GS-",
 "/MD",
 "/EHsc",
-"/GR"
+"/GR",
+"/fp:fast"
 ],
 "functions":[
 {
@@ -137805,7 +137807,8 @@
 "/GS-",
 "/MD",
 "/EHsc",
-"/GR"
+"/GR",
+"/fp:fast"
 ],
 "functions":[
 {
@@ -137863,7 +137866,8 @@
 "/GS-",
 "/MD",
 "/EHsc",
-"/GR"
+"/GR",
+"/fp:fast"
 ],
 "functions":[
 {
@@ -144883,7 +144887,8 @@
 "/O2",
 "/GS-",
 "/MD",
-"/GR"
+"/GR",
+"/fp:fast"
 ],
 "functions":[
 {
@@ -197600,7 +197605,6 @@
 "/O2",
 "/GS-",
 "/MD",
-"/EHsc",
 "/GR"
 ],
 "functions":[

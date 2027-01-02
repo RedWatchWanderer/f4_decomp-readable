@@ -186587,7 +186587,6 @@
 "/O2",
 "/GS-",
 "/MD",
-"/EHsc",
 "/GR"
 ],
 "functions":[
@@ -195382,7 +195381,6 @@
 "/O2",
 "/GS-",
 "/MD",
-"/EHsc",
 "/GR"
 ],
 "functions":[
@@ -206768,7 +206766,7 @@
 "compiler":"vs2012",
 "flags":[
 "/O2",
-"/GS-",
+"/GS",
 "/MD",
 "/EHsc",
 "/GR"
@@ -206795,7 +206793,10 @@
 "?FullEndpointPath@BaseHttpRequest@bnet@@KA?AV?$NetString@$0HNA@$00$00@2@PEBVIHttpConnectionProvider@2@W4BNetServer@2@PEBD@Z":"0x14267f250",
 "?GetConnectionProvider@GlobalInfo@bnet@@QEBAAEBVIHttpConnectionProvider@2@XZ":"0x14264bb10",
 "?GetNetworkPlatformInfo@GlobalInfo@bnet@@QEBAAEBUPlatformInfo@ConnectionInfo@2@XZ":"0x14264bc00",
-"?Set@?$FixedWString@$0HNA@$00$00V?$StdAllocator@_W@_impl@bnet@@@_impl@bnet@@QEAAXPEBD_K@Z":"0x14260edc0"
+"?Set@?$FixedWString@$0HNA@$00$00V?$StdAllocator@_W@_impl@bnet@@@_impl@bnet@@QEAAXPEBD_K@Z":"0x14260edc0",
+"__GSHandlerCheck_EH":"0x142937714",
+"__security_check_cookie":"0x1429377c0",
+"__security_cookie":"0x1438cc190"
 }
 },
 {

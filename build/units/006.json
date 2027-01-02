@@ -32508,7 +32508,8 @@
 "/O2",
 "/GS-",
 "/MD",
-"/GR"
+"/GR",
+"/fp:fast"
 ],
 "functions":[
 {
@@ -73437,7 +73438,8 @@
 "/O2",
 "/GS-",
 "/MD",
-"/GR"
+"/GR",
+"/fp:fast"
 ],
 "functions":[
 {
@@ -73638,7 +73640,8 @@
 "/GS-",
 "/MD",
 "/EHsc",
-"/GR"
+"/GR",
+"/fp:fast"
 ],
 "functions":[
 {
@@ -133209,7 +133212,8 @@
 "/GS-",
 "/MD",
 "/EHsc",
-"/GR"
+"/GR",
+"/fp:fast"
 ],
 "functions":[
 {
@@ -136594,9 +136598,10 @@
 "compiler":"vs2012",
 "flags":[
 "/O2",
-"/GS-",
+"/GF",
 "/MD",
-"/EHsc",
+"/GS-",
+"/fp:fast",
 "/GR"
 ],
 "functions":[
@@ -151979,7 +151984,6 @@
 "/O2",
 "/GS-",
 "/MD",
-"/EHsc",
 "/GR"
 ],
 "functions":[
@@ -164047,7 +164051,6 @@
 "/O2",
 "/GS-",
 "/MD",
-"/EHsc",
 "/GR"
 ],
 "functions":[
