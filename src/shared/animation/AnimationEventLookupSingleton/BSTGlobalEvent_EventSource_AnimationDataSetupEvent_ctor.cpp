@@ -121,7 +121,8 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<Event>::ProcessEvent(const Kill
     if (source) {
         source->~EventSource();
         BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent = NULL;
-    }    return Continue;
+    }
+    return Continue;
 }
 
 template struct BSTGlobalEvent::EventSource<AnimationDataSetupEvent>;
