@@ -25593,7 +25593,7 @@ public:
     virtual void CollectPickNodes();
     virtual HandData* GetHandData(bool leftHand);   // slot 161 (+0x508)
 
-    void DoReparentWeapon(void* target, BGSEquipIndex value, bool flag);
+    void DoReparentWeapon(void* apWeapon, BGSEquipIndex aEquipIndex, bool abWeaponDrawn);
     void Actor_ReparentWeaponHelper(void* target, BGSEquipIndex value, bool flag, HandData* hand);
 };
 

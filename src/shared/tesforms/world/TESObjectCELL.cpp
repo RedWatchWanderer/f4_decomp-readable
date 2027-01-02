@@ -9470,7 +9470,7 @@ void *TESObjectCELL_QAutoWater(const layout::TESObjectCELL* object) {
 // @f4 0x1403b8e10  shared/tesforms/world/TESObjectCELL.cpp:14164
 namespace ns_TESObjectCELL_SetWaterObjectsDisabled {
 struct ToggleableEntry;
-void BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(ToggleableEntry* entry, bool enabled);
+void BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(ToggleableEntry* entry, bool abDisabled);
 
 struct TableSlot
 {
@@ -9539,7 +9539,7 @@ struct TESObjectCELL
     void* owner;
     EntryTable entries;
 
-    void TESObjectCELL_SetWaterObjectsDisabled(bool enabled);
+    void TESObjectCELL_SetWaterObjectsDisabled(bool abDisabled);
 };
 
 void TESObjectCELL::TESObjectCELL_SetWaterObjectsDisabled(bool abDisabled)

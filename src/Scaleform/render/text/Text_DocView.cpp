@@ -5208,7 +5208,7 @@ struct Scaleform_ArrayBase_Iterator
     int64_t CurIndex;
 };
 
-void Scaleform_Render_Text_StyledText_GetParagraphByIndex(void* data, Scaleform_ArrayBase_Iterator* result, void* key, int64_t* outOffset);
+void Scaleform_Render_Text_StyledText_GetParagraphByIndex(void* data, Scaleform_ArrayBase_Iterator* result, void* index, int64_t* pindexInParagraph);
 
 int64_t DocView::GetFirstCharInParagraph(void* indexOfChar)
 {

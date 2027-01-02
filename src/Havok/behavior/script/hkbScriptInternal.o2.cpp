@@ -4165,7 +4165,7 @@ protected:
     unsigned int appendCode(unsigned int code, unsigned int position);
 
 protected:
-    unsigned int appendCodeAsBx(unsigned int a, int b, int c);
+    unsigned int appendCodeAsBx(unsigned int op, int a, int sBx);
 };
 
 unsigned int CodeGenerator::appendCodeAsBx(unsigned int op, int a, int sBx)

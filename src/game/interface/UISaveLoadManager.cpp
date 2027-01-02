@@ -456,7 +456,7 @@ public:
 
 extern BGSSaveLoadManager* pSaveLoadManager;
 
-bool Scaleform_GFx_Value_ObjectInterface_RemoveElements(void* object, void* data, uint32_t count, int mode);
+bool Scaleform_GFx_Value_ObjectInterface_RemoveElements(void* object, void* pdata, uint32_t idx, int count);
 void Scaleform_GFx_Movie_CreateObject(void* movie, GfxValue* value, uint32_t arg2, uint32_t arg3, uint32_t arg4);
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* object, void* data, const char* name, const GfxValue* value, bool flag);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* object, GfxValue* value, void* data);

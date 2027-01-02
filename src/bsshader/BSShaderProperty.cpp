@@ -467,7 +467,7 @@ public:
     class RenderPassArray
     {
     public:
-        BSRenderPass* Add(BSShader* shader, BSShaderProperty* property, BSGeometry* geometry, unsigned int flags, unsigned char alpha, BSLight* light1, BSLight* light2, BSLight* light3, BSLight* light4);
+        BSRenderPass* Add(BSShader* apShader, BSShaderProperty* apShaderProperty, BSGeometry* apGeometry, unsigned int auiPassEnum, unsigned char aucNumLights, BSLight* apSceneLight, BSLight* apSceneLight1, BSLight* apSceneLight2, BSLight* apSceneLight3);
     };
 };
 

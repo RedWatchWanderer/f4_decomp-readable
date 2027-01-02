@@ -1710,7 +1710,7 @@ struct ValuePair
 };
 
 GrowResult* hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_resizeTable(Container* container, GrowContext* context, void* key, uint32_t newCapacity);
-uint32_t hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(Container* container, void* key, ValuePair value, uint32_t arg4);
+uint32_t hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(Container* container, void* alloc, ValuePair key, uint32_t val);
 
 uint32_t hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_tryInsert(Container* container, void* alloc, const ValuePair* key, uint32_t val, layout::hkResult* res)
 {

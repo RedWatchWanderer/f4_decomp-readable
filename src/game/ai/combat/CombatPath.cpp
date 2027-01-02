@@ -2082,7 +2082,7 @@ struct TESObjectREFR {
 };
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint32_t* handle, TESObjectREFR** result);
-float IMovementState_NormalizeSpeed(void* animation, float time);
+float IMovementState_NormalizeSpeed(void* animation, float afSpeed);
 extern const float fCombatPathingSpeedValueFastRun_uValue_str;
 
 struct CombatPath {
@@ -2354,7 +2354,7 @@ struct CombatPath
 {
     const CombatControllerOperations* operations;
 
-    void CombatPath_SetSearchDistance(float responseTime);
+    void CombatPath_SetSearchDistance(float afDistance);
 };
 
 void CombatPath::CombatPath_SetSearchDistance(float afDistance)

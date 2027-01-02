@@ -4550,7 +4550,7 @@ public:
 // stand-in: the combat manager
 class CombatManager {
 public:
-    bool GetWantToHelpTarget(Actor* attacker, Actor* target);    // whether the attacker should attack the target
+    bool GetWantToHelpTarget(Actor* apActor, Actor* apAttacker);    // whether the attacker should attack the target
 };
 
 extern CombatManager* BSTSingletonSDMBase_pinstanceS_CombatManager;    // the combat manager singleton
@@ -21161,7 +21161,7 @@ unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 arData, __
 namespace ns_Script_GetDialogueTargetDistanceConditionFunction {
 class ConsoleLog;
 bool ResolveHandle(unsigned int const *, SmartPtr &);
-bool Script_GetDialogueTargetDistanceConditionFunction(uint8_t *a1,uint8_t *a2,uint8_t *a3,float *a4);
+bool Script_GetDialogueTargetDistanceConditionFunction(uint8_t *arData,uint8_t *apParam1,uint8_t *apParam2,float *afReturnValue);
 class ConsoleLog {
 public:
     void PrintLine(char const *, ...);

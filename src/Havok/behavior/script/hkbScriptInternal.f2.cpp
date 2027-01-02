@@ -51,8 +51,8 @@ enum HksRelOp {
 	M_LT = 0xE  // src: reasoned, "<"
 };
 
-HksObject* hkbInternal_hks_getrelhandler(HksObject* result, lua_State* s, const HksObject* a, const HksObject* b, int op,
-						 const char* name);
+HksObject* hkbInternal_hks_getrelhandler(HksObject* result, lua_State* s, const HksObject* bv, const HksObject* cv, int event,
+						 const char* op);
 HksObject hkbInternal_hks_call_meta_two(lua_State* s, const HksObject* func, const HksObject* a, const HksObject* b);
 int hkbInternal_hks_compareString(const char* a, const char* b);
 int hks_obj_lessthan(lua_State* s, const HksObject* a, const HksObject* b);

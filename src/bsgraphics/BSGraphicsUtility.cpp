@@ -1838,7 +1838,7 @@ namespace BSGraphics
 {
 namespace Utility
 {
-    bool CreateCustomizationRemapData(BSTriShape* source, BSTriShape* target, unsigned char* remapData);
+    bool CreateCustomizationRemapData(BSTriShape* apDestTriShape, BSTriShape* apSrcTriShape, unsigned char* apDataOut);
     void AttachCustomizationRemapExtraData(BSTriShape* source, BSTriShape* target);
 }
 }
@@ -5615,7 +5615,7 @@ void* BSStaticStringT_128_operator_add_assign(void* apThis)
 
 // @f4 0x141d2f580  bscore/bsstring.h:869
 extern "C" {
-bool __fastcall BSStringT_char_128_FixedLengthMemoryManagementPol_Set(void* self, const char* str, size_t minSize);
+bool __fastcall BSStringT_char_128_FixedLengthMemoryManagementPol_Set(void* self, const char* apString, size_t auiMaxLen);
 }
 
 struct LocalBSStringT {

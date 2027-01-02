@@ -2224,7 +2224,7 @@ struct ByteRecord
 
 void hkClassMemberAccessor_ctor_hkClassMember(void* local, void* text, void* source);
 uint64_t hkClassMemberAccessor_getAddress(void* local);
-void hkVariantDataUtil_setString(uint32_t flag, uint64_t value, void* output);
+void hkVariantDataUtil_setString(uint32_t type, uint64_t data, void* value);
 
 void hkDataObjectNative_assign_char(hkDataObjectNative* holder, ByteRecord* handle, void* output)
 {

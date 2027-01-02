@@ -2189,7 +2189,7 @@ namespace ns_BGSCharacterTint_Template_Palette_CopyData {
 extern "C" void BSFixedStringCS_operator_assign(void* dst, void* src);
 extern "C" void TESCondition_Copy(void* dst, void* src, uint32_t a);
 extern "C" void BSFixedString_operator_assign(void* dst, void* src);
-extern "C" void BSTArray_CopyTo_BGSCharacterTint(void* dst, void* src);
+extern "C" void BSTArray_CopyTo_BGSCharacterTint(void* self, void* arDestArray);
 
 struct Cls {
     uint8_t unk00[8];

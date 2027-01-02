@@ -2943,8 +2943,8 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-void BSNavmesh_GetEdgeVertices_NiPoint3(BSNavmesh* pNavMesh, unsigned short usTriangle, int iEdgeIndex,
-                   NiPoint3* pVertex0, NiPoint3* pVertex1);
+void BSNavmesh_GetEdgeVertices_NiPoint3(BSNavmesh* pNavMesh, unsigned short ausTriIndex, int aiEdgeIndex,
+                   NiPoint3* apRetVert1, NiPoint3* apRetVert2);
 bool BSNavmeshMath_Find2DIntersection_NiPoint3(const NiPoint3* pEdge0, const NiPoint3* pEdge1, const NiPoint3* pQuery,
                    const NiPoint3* pVertices, NiPoint3* pIntersection);
 void CombatCoveredPath_lambda_b88b80e0_operator_call(void* pEdgeHandler, const BSFastNavmeshTriLocation* pEdge,

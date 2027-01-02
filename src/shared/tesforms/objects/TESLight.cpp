@@ -1803,7 +1803,7 @@ struct NiPointLight
 	float f17c;
 	float f180;
 	float f184;
-    void SetAnimOffsets(float afArg1, float afArg2, float afArg3);
+    void SetAnimOffsets(float afOffset0, float afOffset1, float afOffset2);
 };
 
 void NiPointLight::SetAnimOffsets(float afOffset0, float afOffset1, float afOffset2)

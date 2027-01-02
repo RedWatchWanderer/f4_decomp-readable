@@ -831,7 +831,7 @@ struct StaticTextureIndexed {
     void CopyFrom(StaticTextureIndexed* source, bool shareMemory);
 };
 
-void BSTArray_AppendTo_BSResource(ContainedIDsArray* destination, ContainedIDsArray* source);
+void BSTArray_AppendTo_BSResource(ContainedIDsArray* destination, ContainedIDsArray* arDestArray);
 void BSTSmartPointer_operator_assign_BSResource_TESDataHandler(void* destination, const void* source);
 void BSGraphics_Renderer_IncRef_Texture(void* renderer, void* texture);
 void BSGraphics_Renderer_DecRef_Texture(void* renderer, void* texture);
@@ -4375,9 +4375,9 @@ struct PGFSEDL : PageBasics<Key, PageSize> {
     typedef typename PageBasics<Key, PageSize>::InteriorNode InteriorNode;
     typedef Entry EntryType;
     struct LeafNode { Entry EntryA[(PageSize - 32) / sizeof(Entry)]; };
-    static bool BalancedInsert(LeafNode* __restrict left, LeafNode* __restrict right,
-                               LeafNode* __restrict leaf, Entry const& entry, unsigned pos,
-                               InteriorNode* __restrict parent, unsigned childPos, unsigned& dirtyMask);
+    static bool BalancedInsert(LeafNode* __restrict apLeft, LeafNode* __restrict apRight,
+                               LeafNode* __restrict apNode, Entry const& arEntry, unsigned auiPos,
+                               InteriorNode* __restrict apParent, unsigned auiParentPos, unsigned& aruiDirtyFlags);
 };
 
 template<class Pager, class Policy, unsigned MaxDepth>

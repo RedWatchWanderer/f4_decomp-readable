@@ -5672,7 +5672,7 @@ public:
 	int m_selectResult;
 };
 
-extern "C" void hkGeometryProcessing_squaredDistanceFromPointToTriangle(hkSimdFloat32& result, const hkVector4f& p0, const hkVector4f& p1, const hkVector4f& p2, const hkVector4f& p3, hkVector4f& p4, hkVector4f* p5);
+extern "C" void hkGeometryProcessing_squaredDistanceFromPointToTriangle(hkSimdFloat32& result, const hkVector4f& p, const hkVector4f& p0, const hkVector4f& p1, const hkVector4f& p2, hkVector4f& normalOut, hkVector4f* baryOut);
 
 __declspec(align(16)) struct LeafFrame
 {

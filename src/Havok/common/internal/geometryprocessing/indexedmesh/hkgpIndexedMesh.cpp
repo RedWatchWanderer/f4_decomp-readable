@@ -245,7 +245,7 @@ namespace hkGeometry
 
 struct hkgpIndexedMesh
 {
-    struct hkgpIndexedMeshDefinitions::Triangle* appendTriangle(uint64_t const* const indices, uint64_t material, int indexA, int indexB);
+    struct hkgpIndexedMeshDefinitions::Triangle* appendTriangle(uint64_t const* const indices, uint64_t index, int material, int flags);
 };
 
 struct hkgpIndexedMeshDefinitions::Triangle* hkgpIndexedMesh_appendTriangle_hkGeometry(hkgpIndexedMesh* object, const hkGeometry::Triangle& triangle, uint64_t index)

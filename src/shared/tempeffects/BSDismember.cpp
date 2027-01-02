@@ -11243,7 +11243,7 @@ namespace ns_NiMatrix3_GetRow_NiPoint3 {
 // A 3x3 rotation matrix stored as three padded rows.  src: modding community (NiMatrix3)
 struct NiMatrix3 {
     float m_pEntry[3][4];
-    void GetRow(uint32_t column, NiPoint3* out) const;
+    void GetRow(uint32_t uiRow, NiPoint3* row) const;
 };
 
 // Copies one column of the matrix into the point.

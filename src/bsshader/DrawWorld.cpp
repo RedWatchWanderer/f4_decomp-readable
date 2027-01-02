@@ -1477,7 +1477,7 @@ namespace BSGraphics
 class State
 {
 public:
-    void SetCameraData(const NiCamera* camera, bool useWorldOffset, float widthScale, float heightScale);
+    void SetCameraData(const NiCamera* apCamera, bool aAddJitter, float aDepthNear, float aDepthFar);
 };
 
 class Renderer

@@ -2500,7 +2500,7 @@ class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
 TESForm* ExtraDataList_GetOwner(void* handle);
 TESForm* TESObjectREFR_GetOwner(TESForm* form);
-bool PlayerCharacter_IsFriendAnOwner(void* player, TESForm* target, uint32_t count);
+bool PlayerCharacter_IsFriendAnOwner(void* player, TESForm* apOwner, uint32_t aiValue);
 
 // Resolves the activation target and records whether the player may activate it; returns 1 to keep notifying.
 inline TESForm* AsReference(TESForm* form) {

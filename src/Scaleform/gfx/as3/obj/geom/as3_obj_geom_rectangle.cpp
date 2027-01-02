@@ -8740,7 +8740,7 @@ struct PerspectiveProjection
     uint8_t projectionState[0x50];
     double fieldOfView;
 
-    double Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_CalculateFocalLength(float viewportHeight) const;
+    double Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_CalculateFocalLength(float stageWidth) const;
 };
 
 double PerspectiveProjection::Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_CalculateFocalLength(float stageWidth) const

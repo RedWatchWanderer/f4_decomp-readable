@@ -54,9 +54,9 @@ public:
 };
 
 // hkOArchive::write8u, write32, write64u (not bound in the shared map)
-void hkOArchive_write8u(hkOArchive* ar, hkUint8 v);
+void hkOArchive_write8u(hkOArchive* ar, hkUint8 u);
 void hkOArchive_write32(hkOArchive* ar, hkInt32 v);
-void hkOArchive_write64u(hkOArchive* ar, hkUint64 v);
+void hkOArchive_write64u(hkOArchive* ar, hkUint64 u);
 
 // Havok 2014.1 hkGeometry.h
 class hkGeometry
@@ -214,9 +214,9 @@ class hkDisplaySerializeOStream : public hkOArchive
 };
 
 // hkOArchive::write8u, write32, write64u (not bound in the shared map)
-void hkOArchive_write8u(hkOArchive* ar, hkUint8 v);
+void hkOArchive_write8u(hkOArchive* ar, hkUint8 u);
 void hkOArchive_write32(hkOArchive* ar, hkInt32 v);
-void hkOArchive_write64u(hkOArchive* ar, hkUint64 v);
+void hkOArchive_write64u(hkOArchive* ar, hkUint64 u);
 
 // Havok 2014.1 hkProcess.h
 class hkDisplaySerializeIStream;
@@ -617,10 +617,10 @@ class hkDisplaySerializeOStream : public hkOArchive
 };
 
 // hkOArchive::write8u, write32, write32u, write64u, writeArrayFloat32 (not bound in the shared map)
-void hkOArchive_write8u(hkOArchive* ar, hkUint8 v);
+void hkOArchive_write8u(hkOArchive* ar, hkUint8 u);
 void hkOArchive_write32(hkOArchive* ar, hkInt32 v);
-void hkOArchive_write32u(hkOArchive* ar, hkUint32 v);
-void hkOArchive_write64u(hkOArchive* ar, hkUint64 v);
+void hkOArchive_write32u(hkOArchive* ar, hkUint32 u);
+void hkOArchive_write64u(hkOArchive* ar, hkUint64 u);
 void hkOArchive_writeArrayFloat32(hkOArchive* ar, const hkFloat32* buf, int nelem);
 
 // Havok 2014.1 hkVisualDebuggerProtocol.h
@@ -1564,10 +1564,10 @@ public:
 };
 
 // hkOArchive::write8u, write32, write32u, write64u (not bound in the shared map)
-void hkOArchive_write8u(hkOArchive* ar, hkUint8 v);
+void hkOArchive_write8u(hkOArchive* ar, hkUint8 u);
 void hkOArchive_write32(hkOArchive* ar, hkInt32 v);
-void hkOArchive_write32u(hkOArchive* ar, hkUint32 v);
-void hkOArchive_write64u(hkOArchive* ar, hkUint64 v);
+void hkOArchive_write32u(hkOArchive* ar, hkUint32 u);
+void hkOArchive_write64u(hkOArchive* ar, hkUint64 u);
 
 // Havok 2014.1 hkProcess.h
 class hkDisplaySerializeIStream;

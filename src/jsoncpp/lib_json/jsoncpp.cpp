@@ -6161,7 +6161,7 @@ struct Value
 
 extern void Json_Value_CommentInfo_dtor(void*);
 
-extern "C" void std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(void* data, uint32_t* local, void* second, void* first);
+extern "C" void std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(void* data, uint32_t* local, void* _First, void* _Last);
 extern "C" void operator_delete_BGSAIWorldLocation(void* block);
 void eh_vector_destructor_iterator(void* object, uint32_t alignment, uint32_t count, void (*callback)(void*));
 void operator_delete_array(void* block);

@@ -1427,7 +1427,7 @@ struct NiPointer_BGSAttackData
     BGSAttackData* m_pObject;
 };
 
-float CombatFormulas_CalcWeaponDamage(void* actor, void* target, float arg2, float arg3);
+float CombatFormulas_CalcWeaponDamage(void* apActorForm, void* apWeapon, float afCondition, float afDamageMultiplier);
 float Actor_GetAttackReach(void* actor, BGSObjectInstanceT_TESObjectWEAP* controller);
 float Actor_GetForwardLength(void* actor);
 float Actor_GetHeight(void* actor);

@@ -11047,9 +11047,9 @@ extern "C" char __fastcall Script_ParseParameters(
 extern "C" void __fastcall ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams *thisPtr, TESObjectREFR *apRefObject);
 
 extern "C" char __fastcall Script_GetStolenItemValueCrimeConditionFunction(
-    ConditionCheckParams *kdata,
-    TESFaction *pfaction,
-    void *param3,
+    ConditionCheckParams *arData,
+    TESFaction *apParam1,
+    void *apParam2,
     float *afReturnValue);
 
 // Script::GetStolenItemValueCrimeFunction  // src: PDB 1.10.155

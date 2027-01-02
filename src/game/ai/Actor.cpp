@@ -15428,7 +15428,7 @@ struct Holder
 
 bool TESPackage_IsInterruptPackage(void* q);
 bool TESPackage_GetUnlockDoorsAtStart(void* q);
-void TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(void* manager, void* r, void* d0, float f, void* d0b, float f2, void (*callback)(), void* self);
+void TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(void* manager, void* apPoint1Cell, void* aPoint1, float afRadius1, void* aPoint2, float afRadius2, void (*apfnEnumFunc)(), void* aiEnumData);
 void AIProcessUtils_UnLockDoorsatLocation();
 
 class TESObjectCELL;

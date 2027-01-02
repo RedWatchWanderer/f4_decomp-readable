@@ -29,7 +29,7 @@ float MovementUtils_ComputeRotationFromDelta_2(float angle, float duration)
 }
 
 // @f4 0x1424e9b50  bspathfinding/MovementUtils.cpp:72
-extern "C" void MovementUtils_ComputeRotationFromEulerAngles(float x, float y, float z, void* out);
+extern "C" void MovementUtils_ComputeRotationFromEulerAngles(float afZAngle, float afXAngle, float afYAngle, void* arOutRotation);
 
 extern "C" void MovementUtils_ComputeDirectionFromEulerAngles(const NiPoint3* aAngles, NiPoint3* arOutDirection)
 {

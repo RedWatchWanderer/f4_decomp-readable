@@ -125,7 +125,7 @@ inline void GameDelete(T* object) {
 
 class CombatGroup {
 public:
-    void DecrementAttackerCount(Actor* attacker);
+    void DecrementAttackerCount(Actor* apTarget);
     void RemoveMember(Actor* member);
 };
 class CombatState { public: ~CombatState(); };

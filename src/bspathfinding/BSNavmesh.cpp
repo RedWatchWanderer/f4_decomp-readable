@@ -2964,8 +2964,8 @@ public:
 };
 
 void BSNavmeshGrid_GetTriangleData(BSNavmeshGrid* grid, const NiPoint3* point, TriangleIndexArray** triangles);
-bool BSNavmeshMath_IsPointInsideTriangle(const NiPoint3* corner0, const NiPoint3* corner1, const NiPoint3* corner2, const NiPoint3* point,
-                   float* distance, float tolerance, float maxDistance);
+bool BSNavmeshMath_IsPointInsideTriangle(const NiPoint3* aTriVert1Loc, const NiPoint3* aTriVert2Loc, const NiPoint3* aTriVert3Loc, const NiPoint3* aLocation,
+                   float* afZDiff, float afMaxZdistAbove, float afMaxZdistBelow);
 
 bool BSNavmesh_ComputeNavMeshZForLocation_FindTriangleForLocationFilter(BSNavmesh* mesh, const NiPoint3* arLocation, FindTriangleForLocationFilter* arFilter, float* arfRetZCoord)
 {

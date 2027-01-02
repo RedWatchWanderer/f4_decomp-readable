@@ -1791,7 +1791,7 @@ enum DETECTION_TYPE
 class CombatUtilities
 {
 public:
-    static void CalculateClosestProjectileLocation(const Projectile& arProjectile, const NiPoint3& arPoint, float afSpeed, NiPoint3& arLocation);
+    static void CalculateClosestProjectileLocation(const Projectile& arProjectile, const NiPoint3& arLocation, float afTime, NiPoint3& arProjectileLocation);
 };
 
 extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer;   // player actor handle

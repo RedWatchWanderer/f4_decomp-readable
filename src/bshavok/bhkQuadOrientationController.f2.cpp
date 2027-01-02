@@ -189,7 +189,7 @@ public:
     float ComputeTiltUsingSupport(bhkCharacterController& arCharCon, int aiSupportIdx0, int aiSupportIdx1, float afPrevAngle, float afTiltMult, float afClamp);
 
 private:
-    bool FindSupportPoint(bhkCharacterController& arCharCon, unsigned int auiSupportIdx, const hkVector4f& arQueryPos, hkVector4f& arContact);
+    bool FindSupportPoint(bhkCharacterController& arCharCon, unsigned int aiSupportIdx, const hkVector4f& arContact, hkVector4f& arPos);
 
 public:
     hkVector4f SupportQueryPosA_WS[4];      // 0x10

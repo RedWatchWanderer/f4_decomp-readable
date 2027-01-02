@@ -697,7 +697,7 @@ struct CurveInfo
     unsigned int Speeds[0x1c];
 };
 
-float MovementUtils_DenormalizeSpeed(float a_time, CurveInfo* a_info, bool a_mode);
+float MovementUtils_DenormalizeSpeed(float afSpeedC, CurveInfo* arCurrentMaxSpeedsC, bool abSprintingC);
 
 class CurveSource
 {

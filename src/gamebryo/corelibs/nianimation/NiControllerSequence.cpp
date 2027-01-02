@@ -2033,7 +2033,7 @@ namespace ns_NiControllerSequence_ProcessClone {
 // src: CommonLibF4 include/RE/B/BSTHashMap.h (BSTScatterTableDefaultHashPolicy, BSTScatterTableKernel structure)
 
 namespace BSCRC32 {
-    void GenerateCRC(unsigned int& auiCRC, unsigned __int64 aiSize, unsigned int aiCRC);
+    void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
 
 class NiCloningProcess;

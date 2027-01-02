@@ -21052,7 +21052,7 @@ struct Preprocessor
     CompilerParseAcceptor* m_nextAcceptor;
 };
 
-extern "C" void hkbInternal_hks_Preprocessor_Action_initBoolUint(Message* message, uint32_t kind, void* context, uint32_t arg2, uint32_t arg3);
+extern "C" void hkbInternal_hks_Preprocessor_Action_initBoolUint(Message* message, uint32_t type, void* stateInterface, uint32_t arg1, uint32_t arg2);
 extern "C" int hkbInternal_hks_Preprocessor_onIncomingAction(Preprocessor* owner, Message message);
 
 void hkbInternal_hks_Preprocessor_onFunctionBodystatStart(Preprocessor* owner, int arg1, uint32_t arg2)

@@ -2810,7 +2810,7 @@ struct LocalMapCamera
     uint64_t unk100;
     uint64_t unk108;
 
-    void SetMinFrustum(float minimumHeight, float maximumHeight);
+    void SetMinFrustum(float afWidth, float afHeight);
     void SetExtents(const NiPoint3* minimum, const NiPoint3* maximum);
     void Reset();
     void SetInitialPosition(const void* rotation);

@@ -192,8 +192,8 @@ class hkOArchive
 public:
     int writeRaw(const void* buf, int nbytes);
 };
-void hkOArchive_write8u(hkOArchive* a, unsigned char v);
-void hkOArchive_write16u(hkOArchive* a, unsigned short v);
+void hkOArchive_write8u(hkOArchive* a, unsigned char u);
+void hkOArchive_write16u(hkOArchive* a, unsigned short u);
 void hkOArchive_write32(hkOArchive* a, unsigned int v);
 
 class hkServerProcessHandler

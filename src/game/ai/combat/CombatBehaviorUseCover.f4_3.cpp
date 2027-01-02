@@ -1987,7 +1987,7 @@ public:
 class CombatCoverUtilities
 {
 public:
-	static void GetConnectedCoverHeight(const CombatCoverEdge& arEdge, float afHeight, const CombatCoverEdge& arConnectedEdge, float afConnectedHeight, unsigned int auiDirection, unsigned char& arucMaxHeight, unsigned char& arucMinHeight);
+	static void GetConnectedCoverHeight(const CombatCoverEdge& arStartCoverEdge, float afStartOffset, const CombatCoverEdge& arEndCoverEdge, float afEndOffset, unsigned int auiDirection, unsigned char& arucMinHeight, unsigned char& arucMaxHeight);
 };
 
 class BSNavmeshCoverEdge

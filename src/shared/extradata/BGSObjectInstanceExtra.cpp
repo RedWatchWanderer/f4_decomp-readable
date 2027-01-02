@@ -4787,7 +4787,7 @@ struct Context {
 };
 
 void* TESForm_GetFormByNumericID(uint32_t formId);
-void BGSMod_Attachment_Mod_Demand3D(FormRecord* record, void* arg, uint8_t first, uint8_t second);
+void BGSMod_Attachment_Mod_Demand3D(FormRecord* record, void* arData, uint8_t abHighResLODModel, uint8_t abFirstPerson);
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_16ba4b32(BGSObjectInstanceExtra* object, Context** arFunctor)
 {

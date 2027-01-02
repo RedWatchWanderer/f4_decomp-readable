@@ -2598,7 +2598,7 @@ struct PerkRankData {
     uint8_t cCurrentRank;
 };
 
-void TaskQueueInterface_QueueApplyPerk(Manager* manager, void* target, BGSPerk* owner, uint8_t oldLevel, uint8_t newLevel);
+void TaskQueueInterface_QueueApplyPerk(Manager* manager, void* apOwner, BGSPerk* apPerk, uint8_t acOldRank, uint8_t acNewRank);
 
 // Moves the record to the source's level when it belongs to the same owner and the level is allowed.
 uint32_t BGSPerk_AddPerkVisitor_operator_call(BGSPerk_AddPerkVisitor* source, PerkRankData* apPerkRankData)

@@ -1211,7 +1211,7 @@ class IFadeDoneCallback;
 
 namespace SendUIMessage
 {
-    void StartLoadingScreenFade(bool abFadeIn, float afFadeTime, IFadeDoneCallback* apCallback, float afDelay);
+    void StartLoadingScreenFade(bool abFadeOut, float afFadeDuration, IFadeDoneCallback* apCallback, float afMinSeconds);
 }
 
 namespace BSPrecomputedVisibility
@@ -2040,7 +2040,7 @@ public:
 
 class bhkWorld {
 public:
-    bool AddObjects(NiAVObject* apObject, bool abRecurse, bool abForce, unsigned int auiGroup, bool abActivate,
+    bool AddObjects(NiAVObject* apObject, bool abRecurse, bool abNotify, unsigned int aiGroup, bool abForce,
                     const bhkIAddToWorld* apAddToWorld);
 };
 

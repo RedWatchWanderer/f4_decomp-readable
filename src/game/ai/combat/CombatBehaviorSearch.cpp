@@ -668,7 +668,7 @@ void CombatBehaviorSearchCenter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 namespace ns_CombatBehaviorSearchInvestigateDoor_SaveGame {
 extern "C" void CombatObjectT_Save_CombatObject(void* self, void* arg);
 extern "C" void AITimer_SaveGame(void* self, void* arg);
-extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* out, void* in);
+extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* aHandle, void* spSmartPointerOut);
 extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* arg, uint32_t flags);
 
 class CombatPath;
@@ -1876,7 +1876,7 @@ void CombatPathingGoalPolicySearch::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer
 
 // @f4 0x14119b9d0  game/ai/combat/CombatBehaviorSearch.cpp:312
 namespace ns_CombatPathingGoalPolicySearch_operator_assign {
-extern "C" void BSTArray_CopyTo_NiPoint3(void* dst, void* src);
+extern "C" void BSTArray_CopyTo_NiPoint3(void* self, void* arDestArray);
 extern "C" void BSTSmartPointer_operator_assign_CombatBehaviorSearch(void* dst, void* src);
 
 struct CombatPathingGoalPolicySearch {

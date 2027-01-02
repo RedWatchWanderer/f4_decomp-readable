@@ -7667,7 +7667,7 @@ BSTSmartPointer_BSScript_Object* BSScript_Variable_AsObjectReference(void* value
 BSFixedString* BSScript_Variable_AsStringReference(void* value);
 void BSFixedString_ctor_char(BSFixedString* str, const char* text);
 void atexit_atonexit(char* target);
-int BSScript_NativeFunction2_StubHandler_CallStub_Object_BSFixedString_0(void* a1, void* a2, void* a3, BSFixedString* a4, void* a5, uint32_t a6, void* a7);
+int BSScript_NativeFunction2_StubHandler_CallStub_Object_BSFixedString_0(void* arSelf, void* apStub, void* p1, BSFixedString* p2, void* apVM, uint32_t auiStackID, void* arRetValue);
 }
 
 int BSScript_NativeFunction2_MarshallAndDispatch_Object_BSFixedString(BSScript_NativeFunction2* ctx, void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
@@ -8168,7 +8168,7 @@ const BSFixedString* BSScript_Variable_AsStringReference(const Variable* var);
 void BSFixedString_ctor_char(BSFixedString* dst, const char* src);
 int atexit_atonexit(void (*fn)());
 void* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(const Variable* var, void* vm);
-bool BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_TESObjectREFR_BSFixedString(Variable* self, void* callback, void* a0, const BSFixedString* a1, void* vm, uint32_t stackId, Variable* outResult);
+bool BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_TESObjectREFR_BSFixedString(Variable* arSelf, void* apStub, void* p1, const BSFixedString* p2, void* apVM, uint32_t auiStackID, Variable* arRetValue);
 }
 
 static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_t idx, uint32_t baseIdx) {
@@ -8402,7 +8402,7 @@ const BSFixedString* BSScript_Variable_AsStringReference(const Variable* var);
 void BSFixedString_ctor_char(BSFixedString* dst, const char* src);
 int atexit_atonexit(void (*fn)());
 void* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(const Variable* var, void* vm);
-bool BSScript_NativeFunction4_StubHandler_CallStub_Object_BSFixedString(Variable* self, void* callback, void* a0, void* a1, const BSFixedString* a2, const BSFixedString* a3, void* vm, uint32_t stackId, Variable* outResult);
+bool BSScript_NativeFunction4_StubHandler_CallStub_Object_BSFixedString(Variable* arSelf, void* apStub, void* p1, void* p2, const BSFixedString* p3, const BSFixedString* p4, void* apVM, uint32_t auiStackID, Variable* arRetValue);
 }
 
 static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_t idx, uint32_t baseIdx) {

@@ -1637,7 +1637,7 @@ public:
 class hkbStateMachine : public hkbNode {
 public:
     // src: PC_PDB_2019 0x14170e8c0
-    void setState(int stateId, const hkbContext& context, bool resetLocalTime, bool ignoreTransitionDelays, bool forceTransition);
+    void setState(int stateId, const hkbContext& context, bool ignoreTransitions, bool forceTransition, bool clearStateHistory);
 };
 
 // src: Havok (class name)
@@ -1648,7 +1648,7 @@ public:
     // src: PC_PDB_2019 0x14173d880
     hkbNode* getNodeClone(hkbNode* nodeTemplate) const;
 
-    void setStateOfStateMachine(hkbBehaviorGraph* rootBehavior, hkbStateMachine* stateMachine, int stateId, const hkbContext& context, bool resetLocalTime, bool ignoreTransitionDelays, bool forceTransition);
+    void setStateOfStateMachine(hkbBehaviorGraph* parentBehaviorOfStateMachine, hkbStateMachine* stateMachineTemplate, int stateId, const hkbContext& context, bool ignoreTransitions, bool forceTransition, bool clearStateHistory);
 
 private:
     void updateActiveNodes(const hkbContext& context, hkPointerMap<short, const hkbNodeInternalStateInfo*, hkContainerHeapAllocator>* internalStateInfoMap);
@@ -1801,10 +1801,10 @@ public:
     void initializeGlobalTransitionData();
 
 private:
-    int collectStateMachinesRootFirstInternal(hkbGenerator* generator, hkbBehaviorGraph* behaviorReference,
-        int parentStateMachineIndex, int parentStateIndex, hkPointerMap<hkbGenerator*, int>& visited,
-        bool& hasNestedTransitions, hkPointerMap<hkbGenerator*, int>& generatorToStateMachineIndex,
-        bool collectGlobalTransitions);
+    int collectStateMachinesRootFirstInternal(hkbGenerator* generator, hkbBehaviorGraph* behavior,
+        int parentStateMachineInfoIndex, int childIndex, hkPointerMap<hkbGenerator*, int>& generatorToIndexMap,
+        bool& foundNestedTransitions, hkPointerMap<hkbGenerator*, int>& generatorToNestedStateMachineInfoIndexMap,
+        bool abLinkGlobalTransitions);
 
     hkInt8 m_variableMode;
     hkArray<hkUint16> m_uniqueIdPool;

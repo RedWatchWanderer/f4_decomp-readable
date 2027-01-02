@@ -3582,7 +3582,7 @@ struct AIProcess;
 void* ActorUtils_GetSynchronizedAnimationPartner(Actor* actor);
 bool Actor_IsDeferredKill(Actor* actor);
 void AIProcess_ResetDeferredKillStatus(AIProcess* process);
-void Actor_Kill(Actor* actor, void* target, float delay, bool force, bool hasTarget);
+void Actor_Kill(Actor* actor, void* apAttacker, float afDamage, bool abSendEvent, bool abRagdollInstant);
 
 struct ActorAccess {
     uint8_t unk00[0x300];

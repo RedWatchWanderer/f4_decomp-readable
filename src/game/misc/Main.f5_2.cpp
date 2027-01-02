@@ -1130,7 +1130,7 @@ class BSTArray : public Allocator, public BSTArrayBase
 public:
     // src: PC_PDB_2019 0x140d42f40
     template <class A1, class A2>
-    uint32_t Add(A1 a1, A2 a2);
+    uint32_t Add(A1 aP0, A2 aP1);
 };
 
 // src: reasoned layout (the object whose list of nearby actors the lambda fills; the list is at 08)

@@ -455,8 +455,8 @@ public:
         uint32_t uiTargetIndex;   // 08
     };
 
-    bool BGSInventoryItem_FindAndWriteStackData(StackDataCompareFunctor& compare, StackDataWriteFunctor& write, bool manualMerge,
-                       BSPointerHandle_TESObjectREFR mergeTarget);
+    bool BGSInventoryItem_FindAndWriteStackData(StackDataCompareFunctor& arCompareFunc, StackDataWriteFunctor& arWriteFunc, bool abManualMerge,
+                       BSPointerHandle_TESObjectREFR ahListOwner);
 };
 
 // src: RTTI (SetPlayerHasTakenStackFunctor)

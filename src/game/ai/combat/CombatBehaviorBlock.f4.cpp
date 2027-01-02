@@ -996,7 +996,7 @@ class CombatUtilities
 public:
 	static bool IsTargetWithinStrikeAngle(Actor* apAttacker, TESObjectREFR* apTarget, BGSAttackData* apAttackData,
 		float afAngleScale, float* apStrikeAngle, bool abCheckReach);
-	static bool CalculateAnticipatedMeleeAttackResult(Actor* apTarget, Actor* apAttacker);
+	static bool CalculateAnticipatedMeleeAttackResult(Actor* apAttacker, Actor* apTarget);
 };
 
 class ActionInput

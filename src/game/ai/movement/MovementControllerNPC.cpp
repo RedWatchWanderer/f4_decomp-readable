@@ -3635,7 +3635,7 @@ struct MovementControllerNPC
     std::aligned_storage<0x48, 8>::type queryState;
     ActorState* actor;
 
-    bool MovementControllerNPC_GetGraphRotationDelta(NiPoint3& position);
+    bool MovementControllerNPC_GetGraphRotationDelta(NiPoint3& arOutRotationDelta);
 };
 
 extern NiPoint3 NiPoint3_ZERO;

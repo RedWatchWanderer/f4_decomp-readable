@@ -2686,7 +2686,7 @@ public:
     void InterruptCastingAnimation();
 };
 
-void SourceActionMap_DoAction(ModeTarget* target, uint32_t actionId);
+void SourceActionMap_DoAction(ModeTarget* apCaster, uint32_t aeAction);
 
 // Applies the current mode's action to the target, except for modes 3 and 4 and the 0x18a action.
 void ActorMagicCaster::InterruptCastingAnimation()

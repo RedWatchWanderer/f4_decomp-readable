@@ -1462,7 +1462,7 @@ void* BSStaticStringT_260_operator_add_assign_char(void* self)
 // @f4 0x1400395c0  bscore/bsstring.h:869
 namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign {
 extern "C" {
-bool __fastcall BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* self, const char* str, size_t minSize);
+bool __fastcall BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* self, const char* apString, size_t auiMaxLen);
 }
 
 struct BSStringT_char_260_FixedLengthMemoryManagementPol {

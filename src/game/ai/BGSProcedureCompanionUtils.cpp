@@ -153,13 +153,13 @@ struct CompanionWarpUtil
     uint16_t FailCount;
     uint16_t FailThreshold;
 
-    bool CompanionWarpUtil_ProcessPathFailureWarpRequest(MovementContext* context, Actor* actor, float timeStep, bool allowUpdate);
+    bool CompanionWarpUtil_ProcessPathFailureWarpRequest(MovementContext* aWarpSubject, Actor* aWarpToTarget, float aDistanceBehindTarget, bool aCheckLOS);
 };
 
 extern bool bUseCompanionWarping_uValue_str;
 extern float fDistanceModForInteriorCompanionWarping_uValue_str;
 bool TESObjectREFR_GetInterior(Actor* actor);
-void MakeRearOffsetVector(__m128* direction, Actor* actor, float timeStep);
+void MakeRearOffsetVector(__m128* direction, Actor* aWarpToTarget, float aDistanceBehind);
 bool CompanionWarpUtil_ProcessWarpRequestInternal(CompanionWarpUtil* probe, MovementContext* context, Actor* actor,
                    const __m128* direction, bool allowUpdate);
 

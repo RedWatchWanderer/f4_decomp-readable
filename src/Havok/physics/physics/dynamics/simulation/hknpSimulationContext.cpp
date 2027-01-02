@@ -544,8 +544,8 @@ public:
 class hknpSimulationThreadContext
 {
 public:
-    void resetCommandStreamAndWriter(hkThreadLocalBlockStreamAllocator* allocator,
-                                     hkThreadLocalBlockStreamAllocator* tempAllocator);
+    void resetCommandStreamAndWriter(hkThreadLocalBlockStreamAllocator* tempAllocator,
+                                     hkThreadLocalBlockStreamAllocator* heapAllocator);
 
     std::aligned_storage<0x270, 16>::type m_simulationState;
     hkThreadLocalBlockStreamAllocator* m_tempAllocator;

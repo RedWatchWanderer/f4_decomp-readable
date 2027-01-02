@@ -601,8 +601,8 @@ public:
 class hknpScaledConvexShapeBase : public hknpShape
 {
 public:
-    virtual void queryPointImpl(hknpCollisionQueryContext* context, const hknpPointQuery& query,
-                                const hknpQueryFilterData& filterData, const hknpShapeQueryInfo& queryInfo,
+    virtual void queryPointImpl(hknpCollisionQueryContext* queryContext, const hknpPointQuery& query,
+                                const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo,
                                 hknpCollisionQueryCollector* collector) const;
 };
 

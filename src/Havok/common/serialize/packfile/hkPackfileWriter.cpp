@@ -524,7 +524,7 @@ extern void* hkOstream_operator_shl_char_2(void* string, const char* text);
 extern int hkError_messageError(uint32_t code, void* buffer, const char* file, uint32_t line);
 extern void hkErrStream_dtor(void* string);
 extern int hkMapBase_getWithDefault_uint64(void* list, void* object, int64_t index);
-extern void hkMapBase_insert_uint64(void* list, void* key, void* value, int64_t param);
+extern void hkMapBase_insert_uint64(void* list, void* alloc, void* key, int64_t val);
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void* table, const char* name, void* object);
 
 extern const char hkContainerHeapAllocator_s_alloc;

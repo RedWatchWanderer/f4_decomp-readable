@@ -2569,7 +2569,7 @@ struct Arg1;
 
 struct CombatBehaviorStack
 {
-	Arg1 CombatBehaviorStack_Allocate_CombatBehaviorResetResource_BSFixedString(unsigned __int64 auiArg2);
+	Arg1 CombatBehaviorStack_Allocate_CombatBehaviorResetResource_BSFixedString(unsigned __int64 arData1);
 	unsigned __int64 pBuffer;
 	char pad08[0x4];
 	unsigned int uiSize;

@@ -312,7 +312,7 @@ inline float BSAngleWrapAndAbs(float afAngle)
 }
 
 // src: PC_PDB_2019 `anonymous namespace'::DampenFacingVelocity
-void DampenFacingVelocity_float(float afCurrentVelocity, float afAngleToTarget, float afTimeDelta, float afMinVelocity, float afMaxVelocity, float afAcceleration, float& arfResult);
+void DampenFacingVelocity_float(float aCurrentYawVelocityC, float aYawDistanceRemainingC, float afTimeDelta, float aMaxVelocityCCW, float aMaxVelocityCW, float afMaxAngularAcceleration, float& arDampedYawVelocity);
 
 
 // stand-in: the movement controller object the agent points at

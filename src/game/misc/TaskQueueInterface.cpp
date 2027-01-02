@@ -1424,7 +1424,7 @@ public:
     BSPackedTaskQueue* pActiveQueue;    // +0x10
 
     static void TaskUnpackFunc(const BSPackedTask& task);
-    void QueueActorKnockExplosion(Actor* __restrict apActor, float afLocationZ, float afMagnitude, float afLocationX, float afLocationY);
+    void QueueActorKnockExplosion(Actor* __restrict apActor, float afLocationX, float afLocationY, float afLocationZ, float afMagnitude);
 };
 
 // src: PC_PDB_2019 0x140d598b0
@@ -2498,7 +2498,7 @@ struct BSPackedTaskQueue {
 struct TaskQueueInterface {
     char unk00[0x10];
     BSPackedTaskQueue* pActiveQueue;
-    void QueueAttachWeapon(Actor* source, const EventTarget& target, uint32_t value);
+    void QueueAttachWeapon(Actor* apActor, const EventTarget& arWeapon, uint32_t aEquipIndex);
 };
 
 extern bool TaskQueueInterface_bActive;
@@ -3179,7 +3179,7 @@ struct TaskQueueInterface
     char pad00[0x10];
     BSPackedTaskQueue* pActiveQueue;
 
-    void TaskQueueInterface_QueueActorSetRotation(Actor* target, const NiPoint3& position);
+    void TaskQueueInterface_QueueActorSetRotation(Actor* arActor, const NiPoint3& arRotation);
 };
 
 void TaskQueueInterface::TaskQueueInterface_QueueActorSetRotation(Actor* arActor, const NiPoint3& arRotation)

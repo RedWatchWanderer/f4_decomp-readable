@@ -301,7 +301,7 @@ template <class T, class Allocator>
 class BSTArray : public Allocator
 {
 public:
-    template <class A1, class A2, class A3> uint32_t Add(A1 aArg1, A2 aArg2, A3 aArg3);
+    template <class A1, class A2, class A3> uint32_t Add(A1 aP0, A2 aP1, A3 aP2);
 };
 
 class FindObjectIterator

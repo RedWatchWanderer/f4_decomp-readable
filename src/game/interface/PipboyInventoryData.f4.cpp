@@ -4329,11 +4329,11 @@ struct ItemEntrySorter {
     int ItemEntrySorter_operator_call(PipboyObject* apP0, PipboyObject* apP1) const;
 };
 
-int ItemEntrySorter_HealthSorter(const ItemEntrySorter* self, const BGSInventoryItem* item0, uint32_t stack0,
-                  const BGSInventoryItem* item1, uint32_t stack1);
+int ItemEntrySorter_HealthSorter(const ItemEntrySorter* self, const BGSInventoryItem* apItem1, uint32_t auiStackID1,
+                  const BGSInventoryItem* apItem2, uint32_t auiStackID2);
 int ItemEntrySorter_ItemCardValueSorter(const ItemEntrySorter* self, PipboyObject* apP0, PipboyObject* apP1, const uint64_t& key);
-int ItemEntrySorter_StackCountSorter(const ItemEntrySorter* self, const BGSInventoryItem* item0, uint32_t stack0,
-                  const BGSInventoryItem* item1, uint32_t stack1);
+int ItemEntrySorter_StackCountSorter(const ItemEntrySorter* self, const BGSInventoryItem* apItem1, uint32_t auiStackID1,
+                  const BGSInventoryItem* apItem2, uint32_t auiStackID2);
 
 inline int ComparePtrPresence(const void* a, const void* b) {
     int res = 0;

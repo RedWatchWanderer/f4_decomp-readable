@@ -2744,9 +2744,9 @@ struct hknpCollisionQueryContext;
 // stand-in: the dispatcher of shape queries
 struct hknpCollisionQueryDispatcher {
     // runs the query against a shape (not bound yet)
-    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
-        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget,
-        bool swapped, void* collector);
+    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+        const void* targetShape, const void* targetShapeFilterData, const void* targetShapeInfo, const hkTransformf& queryToTarget,
+        bool queryAndTargetSwapped, void* collector);
 };
 
 struct hknpCollisionQueryContext {
@@ -3920,7 +3920,7 @@ struct hknpMinMaxQuadTree
     float m_multiplier;
     float m_invMultiplier;
 
-    void updateRegion(int minX, int minY, int maxX, int maxY, float* newMinOut, float* newMaxOut);
+    void updateRegion(int x0, int z0, int x1, int z1, float* newMinOut, float* newMaxOut);
     void buildTree(float* newMinOut, float* newMaxOut);
 };
 

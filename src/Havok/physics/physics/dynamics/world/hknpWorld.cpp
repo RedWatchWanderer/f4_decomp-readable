@@ -4284,7 +4284,7 @@ template <typename TArg1, typename TArg2>
 class hkSignal2 : public hkSignal
 {
 public:
-    void fire(TArg1 arg1, TArg2 arg2);
+    void fire(TArg1 p0, TArg2 p1);
 };
 
 class hknpWorldSignals

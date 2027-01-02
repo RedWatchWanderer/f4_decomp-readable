@@ -5555,7 +5555,7 @@ struct FunctionBase {
     uint8_t unk08[0x18];
 };
 
-void BSGFxFunctionBase_ctor(void* function, VatsCallbackTarget* target, void* arg1, void* arg2);
+void BSGFxFunctionBase_ctor(void* function, VatsCallbackTarget* arOwner, void* arFuncName, void* arFlashTarget);
 
 // A member function of an object, called back later.  src: RTTI (class key)
 template <class T>

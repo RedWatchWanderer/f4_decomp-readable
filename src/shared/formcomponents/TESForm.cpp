@@ -2949,7 +2949,7 @@ public:
     const TESFileArray* SourceFiles;
     uint32_t iFormFlags;
 public:
-    void SetDisabled(bool enabled);
+    void SetDisabled(bool abDisabled);
 };
 #endif
 

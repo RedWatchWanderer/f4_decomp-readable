@@ -516,7 +516,7 @@ void** Scaleform_Render_Stroker_scalar_deleting_dtor(void** apThis, unsigned int
 // @f4 0x142385ec0  Scaleform/render/Render_Stroker.cpp:580
 struct Grad {
     void Scaleform_Render_StrokeSorter_AddVertexNV(float x, float y, int mode);
-    void Scaleform_Render_StrokeSorter_AddCubic(float x0, float y0, float x1, float y1, float x2, float y2);
+    void Scaleform_Render_StrokeSorter_AddCubic(float x2, float y2, float x3, float y3, float x4, float y4);
 };
 void Grad::Scaleform_Render_StrokeSorter_AddCubic(float self, float y0, float x1, float y1, float y3, float y2) {
     Scaleform_Render_StrokeSorter_AddVertexNV(self, y0, 3);

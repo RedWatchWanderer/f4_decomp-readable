@@ -3285,7 +3285,7 @@ void Scaleform_ArrayBase_PopBack_InteractiveObject(Scaleform_ArrayBase* self, ui
 
 // @f4 0x1420be7d0  Scaleform/kernel/sf_array.h:519
 namespace ns_Scaleform_ArrayBase_PopBack_Value {
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(void* self, uint64_t newSize, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(void* self, uint64_t pheapAddr, uint64_t newSize);
 
 struct Value {
     uint32_t Flags;
@@ -14094,7 +14094,7 @@ struct GASRefCountBase {
 };
 
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* obj);
-void Scaleform_ArrayDataBase_ResizeNoConstruct_VMAppDomain(void* array, const void* newSize, unsigned long long size);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_VMAppDomain(void* array, const void* pheapAddr, unsigned long long newSize);
 
 struct DomainArray {
     SPtr<VMAppDomain>* Data;

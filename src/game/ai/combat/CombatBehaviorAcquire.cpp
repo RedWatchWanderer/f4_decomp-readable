@@ -2115,7 +2115,7 @@ struct Arg1;
 
 struct CombatBehaviorStack
 {
-	Arg1 CombatBehaviorStack_Allocate_CombatBehaviorAcquireResource(unsigned __int64 auiArg2, Arg3* apArg3, Arg4* apArg4);
+	Arg1 CombatBehaviorStack_Allocate_CombatBehaviorAcquireResource(unsigned __int64 arData1, Arg3* arData2, Arg4* arData3);
 	unsigned __int64 pBuffer;
 	char pad08[0x4];
 	unsigned int uiSize;

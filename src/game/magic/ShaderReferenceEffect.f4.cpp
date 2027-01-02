@@ -404,7 +404,7 @@ public:
 class TESObjectCELL {
 public:
     // src: PC_PDB_2019 0x1403e0090
-    void AttachReference3D(TESObjectREFR* apRef, bool abQueueAttach, bool abSkipUpdateTree);
+    void AttachReference3D(TESObjectREFR* apRef, bool abOnTop, bool abQueueAttach);
 };
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer)

@@ -3510,7 +3510,7 @@ public:
     uint32_t pad14;
     uint64_t unk18;
 
-    FindTriangleForLocationTraversableFilter(unsigned char aucTraversalFlags, float afMinHeight, float afMaxHeight);
+    FindTriangleForLocationTraversableFilter(unsigned char aucTraversalFlags, float afMaxDistAbove, float afMaxDistBelow);
 };
 
 class BSPathingLocation

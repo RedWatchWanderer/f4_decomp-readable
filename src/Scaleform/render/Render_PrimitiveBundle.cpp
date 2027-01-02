@@ -5804,7 +5804,7 @@ struct BlendModeBundle
     void* child;
 };
 
-extern "C" void Scaleform_Render_CacheablePrimitive_Remove(void* field, uint64_t value, uint64_t index);
+extern "C" void Scaleform_Render_CacheablePrimitive_Remove(void* field, uint64_t index, uint64_t count);
 extern "C" void Scaleform_Render_Bundle_RemoveEntries(BlendModeBundle* object, uint64_t value, void* target);
 
 void Scaleform_Render_BlendModeBundle_RemoveEntries(BlendModeBundle* object, uint64_t index, void* count)
@@ -5834,7 +5834,7 @@ struct FilterBundle
     void* child;
 };
 
-extern "C" void Scaleform_Render_CacheablePrimitive_Remove(void* field, uint64_t value, uint64_t index);
+extern "C" void Scaleform_Render_CacheablePrimitive_Remove(void* field, uint64_t index, uint64_t count);
 extern "C" void Scaleform_Render_Bundle_RemoveEntries(FilterBundle* object, uint64_t value, void* target);
 
 void Scaleform_Render_FilterBundle_RemoveEntries(FilterBundle* object, uint64_t index, void* count)
@@ -5852,7 +5852,7 @@ struct MaskBundle
     void* child;
 };
 
-extern "C" void Scaleform_Render_MaskPrimitive_Remove(void* field, uint64_t value, uint64_t index);
+extern "C" void Scaleform_Render_MaskPrimitive_Remove(void* field, uint64_t index, uint64_t count);
 extern "C" void Scaleform_Render_Bundle_RemoveEntries(MaskBundle* object, uint64_t value, void* target);
 
 void Scaleform_Render_MaskBundle_RemoveEntries(MaskBundle* object, uint64_t index, void* count)
@@ -6218,7 +6218,7 @@ bool SKI_BlendMode::UpdateBundleEntry(void* d, BundleEntry* p, void* tr, void* r
 // @f4 0x14239b640  Scaleform/render/Render_PrimitiveBundle.cpp:345
 namespace ns_Scaleform_Render_SKI_ComplexPrimitive_UpdateBundleEntry {
 extern "C" void* Scaleform_Render_ComplexPrimitiveBundle_ctor(void* self);
-extern "C" void Scaleform_Render_BundleEntry_SetBundle(void* self, void* a, uint32_t b);
+extern "C" void Scaleform_Render_BundleEntry_SetBundle(void* self, void* b, uint32_t indexHint);
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* self);
 namespace Scaleform { class MemoryHeap; }
 extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -6564,7 +6564,7 @@ namespace ns_Scaleform_Render_SKI_ProjectionMatrix3D_UpdateBundleEntry {
 namespace Scaleform { class MemoryHeap; }
 extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void* Scaleform_Render_ProjectionMatrix3DBundle_ctor(void* self, void* a);
-extern "C" void Scaleform_Render_BundleEntry_SetBundle(void* self, void* a, uint32_t b);
+extern "C" void Scaleform_Render_BundleEntry_SetBundle(void* self, void* b, uint32_t indexHint);
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* self);
 
 struct BundleEntry {

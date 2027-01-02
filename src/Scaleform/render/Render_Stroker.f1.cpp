@@ -280,8 +280,8 @@ namespace Scaleform
             virtual void unknown078() = 0;
         };
 
-        void TessellateQuadCurve(TessBase* tess, const ToleranceParams& tolerance, float x1, float y1, float x2, float y2);
-        void TessellateCubicCurve(TessBase* tess, const ToleranceParams& tolerance, float x1, float y1, float x2, float y2, float x3, float y3);
+        void TessellateQuadCurve(TessBase* con, const ToleranceParams& param, float x2, float y2, float x3, float y3);
+        void TessellateCubicCurve(TessBase* con, const ToleranceParams& param, float x2, float y2, float x3, float y3, float x4, float y4);
 
         class DashGenerator;
 

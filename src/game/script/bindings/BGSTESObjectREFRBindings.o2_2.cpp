@@ -11689,7 +11689,7 @@ const BSFixedString* __fastcall BSScript_Variable_AsStringReference(const Variab
 void __fastcall BSFixedString_ctor_char(BSFixedString* dst, const char* src);
 int __fastcall atexit_atonexit(void (*fn)());
 void* __fastcall BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(const Variable* var, void* vm);
-bool __fastcall BSScript_NativeFunction2_StubHandler_CallStub_GameScript_RefrOrInventoryObj_TESForm(Variable* self, void* callback, const BSFixedString* a0, void* a1, void* vm, uint32_t stackId, Variable* outResult);
+bool __fastcall BSScript_NativeFunction2_StubHandler_CallStub_GameScript_RefrOrInventoryObj_TESForm(Variable* arSelf, void* apStub, const BSFixedString* p1, void* p2, void* apVM, uint32_t auiStackID, Variable* arRetValue);
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern void (*atexit_BSFixedString_QEmptyString_empty)();
@@ -14771,7 +14771,7 @@ const BSFixedString* BSScript_Variable_AsStringReference(const Variable* var);
 void BSFixedString_ctor_char(BSFixedString* dst, const char* src);
 int atexit_atonexit(void (*fn)());
 void* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(const Variable* var, void* vm);
-bool BSScript_NativeFunction3_StubHandler_CallStub_GameScript_RefrOrInventoryObj_BSFixedString(Variable* self, void* callback, void* a0, const BSFixedString* a1, const BSFixedString* a2, void* vm, uint32_t stackId, Variable* outResult);
+bool BSScript_NativeFunction3_StubHandler_CallStub_GameScript_RefrOrInventoryObj_BSFixedString(Variable* arSelf, void* apStub, void* p1, const BSFixedString* p2, const BSFixedString* p3, void* apVM, uint32_t auiStackID, Variable* arRetValue);
 }
 
 static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_t idx, uint32_t baseIdx) {
@@ -14912,7 +14912,7 @@ const BSFixedString* __fastcall BSScript_Variable_AsStringReference(const Variab
 void __fastcall BSFixedString_ctor_char(BSFixedString* dst, const char* src);
 int __fastcall atexit_atonexit(void (*fn)());
 void* __fastcall BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(const Variable* var, void* vm);
-bool __fastcall BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings(Variable* self, void* callback, const BSFixedString* a0, void* a1, const BSFixedString* a2, void* vm, uint32_t stackId, Variable* outResult);
+bool __fastcall BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings(Variable* arSelf, void* apStub, const BSFixedString* p1, void* p2, const BSFixedString* p3, void* apVM, uint32_t auiStackID, Variable* arRetValue);
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern void (*atexit_BSFixedString_QEmptyString_empty)();
@@ -15090,7 +15090,7 @@ const BSFixedString* BSScript_Variable_AsStringReference(const Variable* var);
 void BSFixedString_ctor_char(BSFixedString* dst, const char* src);
 int atexit_atonexit(void (*fn)());
 void* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(const Variable* var, void* vm);
-bool BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2(Variable* self, void* callback, void* a0, const BSFixedString* a1, const BSFixedString* a2, void* vm, uint32_t stackId, Variable* outResult);
+bool BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2(Variable* arSelf, void* apStub, void* p1, const BSFixedString* p2, const BSFixedString* p3, void* apVM, uint32_t auiStackID, Variable* arRetValue);
 }
 
 static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_t idx, uint32_t baseIdx) {
@@ -16064,7 +16064,7 @@ Variable* __fastcall BSScript_Stack_GetStackFrameVariable(void* parent, const St
 void* __fastcall BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(const Variable* var, void* vm);
 void* __fastcall BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(const Variable* var, void* vm);
 uint32_t __fastcall BSScript_TypeInfo_GetRawType(const Variable* var);
-bool __fastcall BSScript_NativeFunction4_StubHandler_CallStub_TESObjectREFR_TESForm(Variable* self, void* callback, void* a0, uint32_t a1, bool a2, void* a3, void* vm, uint32_t stackId, Variable* outResult);
+bool __fastcall BSScript_NativeFunction4_StubHandler_CallStub_TESObjectREFR_TESForm(Variable* arSelf, void* apStub, void* p1, uint32_t p2, bool p3, void* p4, void* apVM, uint32_t auiStackID, Variable* arRetValue);
 }
 
 static inline uint32_t UnpackUInt(const Variable* var) {
@@ -16842,7 +16842,7 @@ const BSFixedString* BSScript_Variable_AsStringReference(const Variable* var);
 void BSFixedString_ctor_char(BSFixedString* dst, const char* src);
 int atexit_atonexit(void (*fn)());
 void* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(const Variable* var, void* vm);
-bool BSScript_NativeFunction5_StubHandler_CallStub_bool_BSFixedString(Variable* self, void* callback, const BSFixedString* a0, const BSFixedString* a1, void* a2, const BSFixedString* a3, const BSFixedString* a4, void* vm, uint32_t stackId, Variable* outResult);
+bool BSScript_NativeFunction5_StubHandler_CallStub_bool_BSFixedString(Variable* arSelf, void* apStub, const BSFixedString* p1, const BSFixedString* p2, void* p3, const BSFixedString* p4, const BSFixedString* p5, void* apVM, uint32_t auiStackID, Variable* arRetValue);
 }
 
 static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_t idx, uint32_t baseIdx) {
@@ -16926,7 +16926,7 @@ void __fastcall BSFixedString_ctor_char(BSFixedString* dst, const char* src);
 int __fastcall atexit_atonexit(void (*fn)());
 uint32_t __fastcall BSScript_TypeInfo_GetRawType(const Variable* var);
 void* __fastcall BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(const Variable* var, void* vm);
-bool __fastcall BSScript_NativeFunction7_StubHandler_CallStub(Variable* self, void* callback, const BSFixedString* a0, void* a1, uint32_t a2, bool a3, bool a4, bool a5, bool a6, void* vm, uint32_t stackId, Variable* outResult);
+bool __fastcall BSScript_NativeFunction7_StubHandler_CallStub(Variable* arSelf, void* apStub, const BSFixedString* p1, void* p2, uint32_t p3, bool p4, bool p5, bool p6, bool p7, void* apVM, uint32_t auiStackID, Variable* arRetValue);
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern void (*atexit_BSFixedString_QEmptyString_empty_address)();

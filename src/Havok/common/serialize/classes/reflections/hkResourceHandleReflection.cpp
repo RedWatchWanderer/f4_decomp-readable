@@ -401,10 +401,10 @@ namespace ns_init_hkMemoryResourceHandleExternalLinkClass {
 extern char hkMemoryResourceHandleExternalLinkClass[];
 extern char hkMemoryResourceHandle_ExternalLinkClass_Members[];
 
-extern void* hkClass_ctor(void* dest, const char* name, void* flags, uint32_t tag,
-                           void* slot0, uint32_t field14, void* field18, uint32_t field20,
-                           void* record, uint32_t kind, void* field38, void* field40,
-                           uint32_t field48, uint32_t field4c);
+extern void* hkClass_ctor(void* dest, const char* className, void* parentClass, uint32_t objectSizeInBytes,
+                           void* implementedInterfaces, uint32_t numImplementedInterfaces, void* declaredEnums, uint32_t numDeclaredEnums,
+                           void* members, uint32_t numMembers, void* defaults, void* attrs,
+                           uint32_t flags, uint32_t version);
 
 void init_hkMemoryResourceHandleExternalLinkClass()
 {

@@ -124,8 +124,8 @@ public:
     // src: PC_PDB_2019 0x1428cf2d0
     void SetTexture(int index, ImageSpaceTexture* texture, BSGraphics::TextureFilterMode filterMode);
     // src: PC_PDB_2019 0x1428cee80
-    void SetEffectInputs(int index, int input0, int input1, BSGraphics::TextureFilterMode filterMode0,
-                         BSGraphics::TextureFilterMode filterMode1);
+    void SetEffectInputs(int aiEffectIndex, int aiInput1, int aiInput2, BSGraphics::TextureFilterMode aiFilterMode1,
+                         BSGraphics::TextureFilterMode aiFilterMode2);
     // src: PC_PDB_2019 0x1428ce830
     void SetEffect(int index, ImageSpaceEffect* effect, ImageSpaceEffectParam* param, int target);
 

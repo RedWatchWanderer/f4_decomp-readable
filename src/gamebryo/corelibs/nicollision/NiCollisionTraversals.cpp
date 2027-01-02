@@ -2678,8 +2678,8 @@ extern "C" bool NiCollisionData_TestOBBCollisions(CollisionObject* first, float 
                               void* secondData, uint32_t firstExtra,
                               uint32_t secondExtra);
 // Runs the general intersection test.  src: traced callee
-extern "C" bool NiCollisionUtils_TriToBndVolTestIntersect(float distance, NiAVObject* first,
-                              NiAVObject* second, ExtraParams* extra);
+extern "C" bool NiCollisionUtils_TriToBndVolTestIntersect(float fTime, NiAVObject* pkTBG,
+                              NiAVObject* pkOther, ExtraParams* bCollision);
 
 // Tests two collision sources against each other, using the quick path when
 // both objects have their bounding data.  src: reasoned name
@@ -2888,17 +2888,17 @@ namespace NiCollisionUtils
 
 namespace NiCollisionTraversals
 {
-    int Find_NIBOUNDvsNIBOUND(float fDeltaTime, NiAVObject* pkObj0, NiAVObject* pkObj1, bool bCalcNormals,
+    int Find_NIBOUNDvsNIBOUND(float fDeltaTime, NiAVObject* pkObj1, NiAVObject* pkObj2, bool bCalcNormals,
         NiCollisionGroup::Intersect& kIntr, bool& bCollision);
-    int Find_OBBvsOBB(float fDeltaTime, NiAVObject* pkObj0, NiAVObject* pkObj1, NiCollisionGroup::Record& kRecord0,
+    int Find_OBBvsOBB(float fDeltaTime, NiAVObject* pkObj1, NiAVObject* pkObj2, NiCollisionGroup::Record& kRecord0,
         NiCollisionGroup::Record& kRecord1, bool& bCollision);
-    int Find_OBBvsTRI(float fDeltaTime, NiAVObject* pkObj0, NiAVObject* pkObj1, NiCollisionGroup::Record& kRecord0,
+    int Find_OBBvsTRI(float fDeltaTime, NiAVObject* pkObj1, NiAVObject* pkObj2, NiCollisionGroup::Record& kRecord0,
         NiCollisionGroup::Record& kRecord1, bool& bCollision);
-    int Find_OBBvsABV(float fDeltaTime, NiAVObject* pkObj0, NiAVObject* pkObj1, NiCollisionGroup::Record& kRecord0,
-        NiCollisionGroup::Record& kRecord1, bool bCalcNormals, NiCollisionGroup::Intersect& kIntr, bool& bCollision);
-    int Find_TRIvsTRI(float fDeltaTime, NiAVObject* pkObj0, NiAVObject* pkObj1, bool bCalcNormals,
+    int Find_OBBvsABV(float fDeltaTime, NiAVObject* pkObj1, NiAVObject* pkObj2, NiCollisionGroup::Record& kRecord0,
+        NiCollisionGroup::Record& kRecord1, bool bNormals, NiCollisionGroup::Intersect& kIntr, bool& bCollision);
+    int Find_TRIvsTRI(float fDeltaTime, NiAVObject* pkObj1, NiAVObject* pkObj2, bool bNormals,
         NiCollisionGroup::Intersect& kIntr, bool& bCollision);
-    int Find_ABVvsABV(float fDeltaTime, NiAVObject* pkObj0, NiAVObject* pkObj1, bool bCalcNormals,
+    int Find_ABVvsABV(float fDeltaTime, NiAVObject* pkObj1, NiAVObject* pkObj2, bool bCalcNormals,
         NiCollisionGroup::Intersect& kIntr, bool& bCollision);
 
     int HandleCollisions(float fDeltaTime, NiCollisionGroup::Record& kRecord0, NiCollisionGroup::Record& kRecord1,

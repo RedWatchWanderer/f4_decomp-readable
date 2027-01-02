@@ -14676,7 +14676,7 @@ public:
     void InitiateFavorPackage(TESObjectREFR* apTarget, COMMAND_TYPE aeType);
     bool GetShouldAttackActor(Actor* apTarget, char acReason);
     void TrespassAlarm(TESObjectREFR* apRef, TESForm* apOwner, int aiCrime);
-    void AttackAlarm(Actor* apTarget, bool abForce);
+    void AttackAlarm(Actor* apAttacker, bool abMinor);
     void ForceDetect(Actor* apTarget, bool abForce, float afTime);
     bool StartCombat(Actor* apTarget, Actor* apHelper);
     void EvaluatePackage(bool abImmediate, bool abResetAI);
@@ -19709,7 +19709,7 @@ public:
 
 class BGSTrespassEvent {
 public:
-  BGSTrespassEvent(TESObjectREFR *apTrespasser, TESObjectREFR *apActor, BGSLocation *apLocation, bool abFlag);
+  BGSTrespassEvent(TESObjectREFR *apVictim, TESObjectREFR *apTrespasser, BGSLocation *apLocation, bool abCrime);
   char data[0x20];
 };
 
@@ -27991,7 +27991,7 @@ struct FindTriangleForLocationFilter {
 };
 
 struct FindTriangleForLocationWaterFilter : public FindTriangleForLocationFilter {
-    FindTriangleForLocationWaterFilter(float afWaterHeight, uint8_t aTraversalFlags, float afMinHeight, float afMaxHeight);
+    FindTriangleForLocationWaterFilter(float afWaterHeight, uint8_t aucTraversalFlags, float afMaxDistAbove, float afMaxDistBelow);
 
     char pad08[0x20 - 0x08];
 };
@@ -31979,7 +31979,7 @@ public:
     bool MakeInventoryChanges();
     bool HasOutfitItems(BGSOutfit* apOutfit);
     void AddWornOutfit(BGSOutfit* apOutfit, bool abForceUpdate);
-    BGSObjectInstanceT<TESObjectWEAP> GetBestWeapon(COMBAT_WEAPON_TYPE aeCombatType, WEAPON_TYPE aeType, bool abCheckAmmo, float* apfValue) const;
+    BGSObjectInstanceT<TESObjectWEAP> GetBestWeapon(COMBAT_WEAPON_TYPE aeType, WEAPON_TYPE aeWeaponType, bool abUseCanNotWear, float* apfScore) const;
     bool WearingObject(TESBoundObject* apObject, unsigned int* apuiStackID) const;
     TESAmmo* GetBestAmmo(unsigned int* apuiStackID) const;
     unsigned int GetInventoryObjectCount(const TESBoundObject* apObject) const;

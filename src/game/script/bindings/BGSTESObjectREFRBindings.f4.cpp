@@ -14827,7 +14827,7 @@ class ExtraRefrPath : public BSExtraData
 {
 public:
     ExtraRefrPath();
-    void SetupSpline(const NiPoint3& arStartPos, const NiPoint3& arStartRot, const NiPoint3& arGoalPos, const NiPoint3& arGoalRot, float afSpeed, float afMaxRotSpeed, float afCurveFactor);
+    void SetupSpline(const NiPoint3& arStartPos, const NiPoint3& arStartEuler, const NiPoint3& arGoalPos, const NiPoint3& arGoalEuler, float afTangentMagnitude, float afSpeed, float afMaxRotSpeed);
 
     NiPoint3 StartPos;
     NiPoint3 StartTangent;

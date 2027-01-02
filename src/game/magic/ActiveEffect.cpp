@@ -578,7 +578,7 @@ EffectSetting* ActiveEffect::ActiveEffect_QEffectSetting()
 namespace ns_ActiveEffect_GetMagnitude {
 class MagicFormulas {
 public:
-    static float CalcActiveEffectMagnitude(float afMagnitude, float afTimeRemaining, float afTaperCurve, float afTaperWeight, float afTaperDuration);
+    static float CalcActiveEffectMagnitude(float afEffectMagnitude, float afMeasuredValue, float afTaperThreshold, float afTaperWeight, float afTaperCurve);
 };class EffectSetting {
 public:
     uint8_t pad00[0x70];

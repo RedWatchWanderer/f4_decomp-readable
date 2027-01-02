@@ -413,11 +413,11 @@ namespace hkcdSimdTreeUtils
 
 	template <typename COMPACT, bool B0, bool B1, bool HAS_FLUSH, typename QUERY>
 	void aabbOverlaps_Internal(
-		const hkcdSimdTree::TransposedAabb& aabb,
+		const hkcdSimdTree::TransposedAabb& aabbT,
 		const hkcdSimdTree::Node* nodes,
 		QUERY& query,
-		const unsigned int* stack,
-		unsigned int* __restrict top);
+		const unsigned int* stackBase,
+		unsigned int* __restrict stack);
 
 	template <>
 	void aabbOverlaps_Internal<CompactAndCount_SSE42, true, false, false, hknpExternMeshShapeInternals::AabbOverlaps<hkArray<unsigned int, hkContainerHeapAllocator> >>(

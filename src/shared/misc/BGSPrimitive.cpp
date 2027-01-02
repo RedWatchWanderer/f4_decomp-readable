@@ -84,7 +84,7 @@ extern "C" {
 void* BGSPrimitive_CreateBox(const NiPoint3& extents, const NiColorA& color);
 void* BGSPrimitive_CreateSphere(float radius, const NiColorA& color);
 void* BGSPrimitive_CreatePlane(const NiPoint2& extents, const NiColorA& color);
-void* BGSPrimitive_CreateLine(float radius, const NiColorA& color);
+void* BGSPrimitive_CreateLine(float fLength, const NiColorA& aColor);
 void* BGSPrimitive_CreateEllipsoid(const NiPoint3& extents, const NiColorA& color);
 }
 

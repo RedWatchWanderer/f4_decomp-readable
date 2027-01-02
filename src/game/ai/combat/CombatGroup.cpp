@@ -7620,7 +7620,7 @@ typedef uint64_t code_t(...);
 
 uint64_t BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint64_t, uint64_t);
 unsigned char Actor_IsFleeing(uint64_t);
-uint32_t BSTArray_Add_CombatTarget(int64_t a1, uint64_t a2, int64_t* __restrict a3);
+uint32_t BSTArray_Add_CombatTarget(int64_t a1, uint64_t aP0, int64_t* __restrict aP1);
 
 int CombatGroup_lambda_23519efa_operator_call(lambda_23519efa* self, layout::CombatTarget* arTarget)
 {

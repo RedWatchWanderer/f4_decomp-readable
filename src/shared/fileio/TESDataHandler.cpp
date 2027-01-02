@@ -320,7 +320,7 @@ struct HandleStub
     HandleStub() {}
 };
 
-void BSCoreMessage_Command(const char* a1, unsigned __int64 a2, unsigned __int64 a3, unsigned __int64 a4);
+void BSCoreMessage_Command(const char* apMessage, unsigned __int64 aParam0, unsigned __int64 aParam1, unsigned __int64 aParam2);
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(const HandleStub& handle);
 extern "C" void NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_RemoveAll(void* list);
 
@@ -12049,7 +12049,7 @@ struct NiTArray_BGSAddonNode_ptr_NiTMallocInterface_BGSAddonNode {
     uint16_t m_usGrowBy;
 };
 
-void NiTArray_BGSAddonNode_NiTMallocInterface_BGSAddonNode_SetSize(NiTArray_BGSAddonNode_ptr_NiTMallocInterface_BGSAddonNode* list, uint32_t minCapacity);
+void NiTArray_BGSAddonNode_NiTMallocInterface_BGSAddonNode_SetSize(NiTArray_BGSAddonNode_ptr_NiTMallocInterface_BGSAddonNode* list, uint32_t uiMaxSize);
 
 // Stores *item in the first free slot, or appends it. Returns the slot index, or -1 for a null item.
 uint32_t NiTArray_BGSAddonNode_NiTMallocInterface_BGSAddonNode_AddFirstEmpty(NiTArray_BGSAddonNode_ptr_NiTMallocInterface_BGSAddonNode* list, void* const* element) {

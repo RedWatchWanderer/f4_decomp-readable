@@ -44,7 +44,7 @@ struct LookupContext
     StringNode* node;
 };
 uint64_t Scaleform_String_BernsteinHashFunctionCIS(const char*,size_t,uint32_t);
-void Scaleform_HashSetBase_add_FontManager_NodePtr_NodePtrHashOp_FontHandle(void* arg1, void* arg2, LookupContext* arg3, uint64_t key);
+void Scaleform_HashSetBase_add_FontManager_NodePtr_NodePtrHashOp_FontHandle(void* arg1, void* pmemAddr, LookupContext* key, uint64_t hashValue);
 
 void Scaleform_HashSetBase_Add_FontHandle(void* self, void* pmemAddr, LookupContext* key)
 {

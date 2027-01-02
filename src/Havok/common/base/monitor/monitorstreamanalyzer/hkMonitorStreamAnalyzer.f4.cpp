@@ -1306,9 +1306,9 @@ public:
 };
 
 // getNodeSampledAtTick (file-local in hkMonitorStreamAnalyzer.cpp)
-hkMonitorStreamAnalyzer::Node* getNodeSampledAtTick(hkMonitorStreamFrameInfo* frameInfos, int frameIndex, int pixelX,
+hkMonitorStreamAnalyzer::Node* getNodeSampledAtTick(hkMonitorStreamFrameInfo* info, int frameIndex, int tick,
                                              hkArray<hkMonitorStreamAnalyzer::Node*, hkContainerHeapAllocator>& nodes,
-                                             int pixelWidth, float maxFrameTime, float frameTime);
+                                             int maxX, float frameTime, float absoluteFrameStartTimes);
 
 hkMonitorStreamAnalyzer::Node* hkMonitorStreamAnalyzer::reverseLookupNodeAtTgaSample(
     int x, int y, const hkArrayBase<Node*>& nodeList, const ThreadDrawInput& input,

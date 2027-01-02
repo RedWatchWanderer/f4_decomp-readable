@@ -3587,7 +3587,7 @@ struct Graphics {
     uint8_t unk00[0x40];
     void* pDrawing;
     void* pDispObj;
-    void curveTo(double x, double y, double z, double w);
+    void curveTo(double controlX, double controlY, double anchorX, double anchorY);
 };
 
 void Graphics::curveTo(double controlX, double controlY, double anchorX, double anchorY)
@@ -15089,7 +15089,7 @@ public:
 }
 
 extern "C" void* Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateEventObject(void* self, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::Event>* event,
-                               const Scaleform::GFx::ASString* name, bool suspend, bool bubbles);
+                               const Scaleform::GFx::ASString* type, bool bubbles, bool cancelable);
 extern "C" bool Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_fl_events(void* self, Scaleform::GFx::AS3::Instances::fl_events::Event* event, Scaleform::GFx::DisplayObject_263df0* target);
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(const Scaleform::GFx::AS3::RefCountBaseGC* object);
 

@@ -106,8 +106,8 @@ public:
     uint32_t unka4;
     uint32_t fGoalRadius;
     bool bInterrupted;
-    void FindClosestPointOnPathXY(const NiPoint3A& arLocation, float afStart, float& arParameter, NiPoint3A& arPoint) const;
-    void FindClosestPointOnPath(const NiPoint3A& arLocation, float afStart, float& arParameter, NiPoint3A& arPoint) const;
+    void FindClosestPointOnPathXY(const NiPoint3A& arPoint, float afMinParameter, float& arfReturnParameter, NiPoint3A& arReturnPoint) const;
+    void FindClosestPointOnPath(const NiPoint3A& arPoint, float afMinParameter, float& arfReturnParameter, NiPoint3A& arReturnPoint) const;
 };
 
 typedef BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> BSPathingRequestPtr;

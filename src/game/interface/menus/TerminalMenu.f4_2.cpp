@@ -3157,7 +3157,7 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
     template <class A1, class A2>
-    uint32_t Add(A1 arg1, A2 arg2);
+    uint32_t Add(A1 aP0, A2 aP1);
 };
 
 class TerminalMenu {

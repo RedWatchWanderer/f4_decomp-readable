@@ -57,7 +57,7 @@ class hkgpMesh : public hkReferencedObject
 public:
     hkgpMesh();
     virtual ~hkgpMesh();
-    void appendFromGeometry(const hkGeometry& geometry, const hkTransformf& transform, int materialIndex, bool weldVertices, bool transformVertices);
+    void appendFromGeometry(const hkGeometry& geom, const hkTransformf& xform, int partId, bool flipOrientation, bool removeInvalidTriangles);
     void assignVertexNormals();
     void rebuildTrianglesTree(float margin);
     hkUint8 unknown010[0x30];
@@ -721,7 +721,7 @@ template <typename STORAGE> struct Tree : public STORAGE
         m_numLeaves = 0;
     }
 
-    hkResult rebuildBranchSAH(Handle root, hkBool useSah, int maxLeavesPerBranch, int numBins);
+    hkResult rebuildBranchSAH(Handle branch, hkBool minimize, int numBins, int bottomUpThreshold);
     void compactIndices();
 
     Index getRoot() const

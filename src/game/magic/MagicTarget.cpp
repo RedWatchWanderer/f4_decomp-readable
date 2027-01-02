@@ -2818,7 +2818,7 @@ class EffectSetting;
 class EffectSetting
 {
 public:
-    bool CheckConditions(TESObjectREFR* caster, TESObjectREFR* target);
+    bool CheckConditions(TESObjectREFR* apEffectTarget, TESObjectREFR* apSpellCaster);
     const ActorValueInfo* GetResistanceVariable() const;
 
     unsigned char unk_000[0x1A8];

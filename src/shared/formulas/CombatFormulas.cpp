@@ -425,7 +425,7 @@ struct Base
 
 
 const Object2& Actor_GetCurrentAttackData(const Actor* actor);
-int32_t CombatFormulas_CalcStagger(ActorValueOwner* victim, ActorValueOwner* attacker, int32_t damage);
+int32_t CombatFormulas_CalcStagger(ActorValueOwner* apAttacker, ActorValueOwner* apTarget, int32_t aiStaggerMagnitude);
 
 int32_t CombatFormulas::CalcAttackStagger(ActorValueOwner* victim, ActorValueOwner* attacker,
                       const BGSObjectInstance& weapon)
@@ -527,7 +527,7 @@ extern int32_t Actor_GetCurrentAmmoCount(void* manager, uint32_t actionId);
 extern float PlayerControls_GetRightAttackLastHeldSeconds(void* controls);
 extern float PlayerControls_GetRightAttackHeldSeconds(void* controls);
 extern float CombatFormulas_CalcWeaponAnimationSpeed(void* manager, const BGSObjectInstance* instance, uint32_t equipIndex);
-extern float CombatFormulas_CalcArrowPower(float heldTime, float maxTime);
+extern float CombatFormulas_CalcArrowPower(float afButtonHeldSecs, float afWeaponSpeedMult);
 
 // Computes the normalized weapon charge progress in [0.0, 1.0].  // src: reasoned name
 float GetEquippedWeaponChargeProgress(const EquippedItem* arEquippedWeapon, const Actor* arFiringActor,

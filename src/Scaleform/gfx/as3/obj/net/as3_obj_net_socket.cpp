@@ -5424,7 +5424,7 @@ struct Scaleform_GFx_AS3_DefArgs4
     void* m20;
     void* m28;
     uint8_t m30;
-    void* Scaleform_GFx_AS3_DefArgs4_ctor_ASString(ASString* __restrict apArg2, Scaleform_GFx_ASString* apArg3, Value* apArg4, unsigned char apArg5);
+    void* Scaleform_GFx_AS3_DefArgs4_ctor_ASString(ASString* __restrict a0, Scaleform_GFx_ASString* a1, Value* a2, unsigned char a3);
 };
 
 struct ASStringNode

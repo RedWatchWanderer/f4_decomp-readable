@@ -891,7 +891,7 @@ namespace BSThread {
 namespace BSJobs {
     class JobThread {
     public:
-        void Start(BSThread::StackSize aeStackSize, int32_t aiPriority, int32_t aiAffinity, uint32_t auiIndex);
+        void Start(BSThread::StackSize aeStackSize, int32_t aiCore, int32_t aiPriority, uint32_t aThreadNum);
     };
 }
 
@@ -1523,8 +1523,8 @@ namespace BSJobs {
         };
 
         // src: PC_PDB_2019 (bound names)
-        JobListLocal(const BSFixedString& arName, unsigned char aucPriority, unsigned int auiMaxThreads,
-            unsigned int auiExtraJobs, unsigned int auiMaxJobs, BSEventFlag* apDoneFlag, bool abForceParallel);
+        JobListLocal(const BSFixedString& arName, unsigned char aPriority, unsigned int aNumThreads,
+            unsigned int auiMaxJobs, unsigned int auiMaxSyncs, BSEventFlag* apEventFlag, bool abFavorSecondaryIfAvailable);
         void Reset();
 
         BSTArray<JobInstance> JobA;                                 // +00

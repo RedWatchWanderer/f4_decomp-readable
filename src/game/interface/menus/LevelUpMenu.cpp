@@ -686,7 +686,7 @@ uint32_t SortedFind(const BSTArray<T, Alloc>& arr, const T& val);
 
 class PipboyPerksData {
 public:
-    static void GetPerkRankInfo(const BGSPerk* perk, const BGSPerk*& outPerk, uint32_t& curRank, uint32_t& maxRank);
+    static void GetPerkRankInfo(const BGSPerk* apPerk, const BGSPerk*& arLowestPerkInChain, uint32_t& aruiHighestEquippedRank, uint32_t& aruiRankCount);
 };
 
 class PerkAccumulatorFunc {

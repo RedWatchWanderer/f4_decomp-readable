@@ -105,7 +105,7 @@ void FreeCameraState_End()
 // @f4 0x141245560  game/ai/camera/FreeCameraState.cpp:184
 namespace ns_FreeCameraState_GetRotation {
 
-void NiMatrix3_FromEulerAnglesZXY(NiMatrix3* matrix, float x, float y, float z); // FromEulerAnglesXYZ
+void NiMatrix3_FromEulerAnglesZXY(NiMatrix3* matrix, float fZAngle, float fXAngle, float fYAngle); // FromEulerAnglesXYZ
 void NiQuaternion_FromRotation(void* rotation, const NiMatrix3* matrix);      // NiQuaternion::FromRotation
 
 // src: RTTI

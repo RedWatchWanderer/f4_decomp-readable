@@ -18183,7 +18183,7 @@ enum Boolean3
     kTrue = 2
 };
 
-CheckResult AbstractLessThan(Boolean3& result, const Value& a, const Value& b);
+CheckResult AbstractLessThan(Boolean3& result, const Value& l, const Value& r);
 
 class Value
 {
@@ -18756,7 +18756,7 @@ enum Boolean3
     kTrue = 2
 };
 
-CheckResult AbstractLessThan(Boolean3& result, const Value& a, const Value& b);
+CheckResult AbstractLessThan(Boolean3& result, const Value& l, const Value& r);
 
 class Value
 {
@@ -24308,7 +24308,7 @@ void VM::exec_rshift()
 
 // @f4 0x1420ecb90  Scaleform/gfx/as3/as3_tracer.cpp:2359
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_setglobalslot {
-void Scaleform_GFx_AS3_Tracer_PushNewOpCode_uint64_AS3_All_2(void *arg0, uint32_t arg1, uint32_t arg2);
+void Scaleform_GFx_AS3_Tracer_PushNewOpCode_uint64_AS3_All_2(void *arg0, uint32_t opcode, uint32_t arg1);
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(void *array, void *allocator, uint64_t newSize);
 
 struct Value {

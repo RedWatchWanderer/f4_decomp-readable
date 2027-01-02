@@ -964,10 +964,10 @@ extern uint8_t hkpSetLocalTranslationsConstraintAtomClass[];
 extern uint8_t hkpConstraintAtomClass[];
 extern uint8_t hkpSetLocalTranslationsConstraintAtomClass_Members[];
 
-void hkClass_ctor(void* dst, const char* name, void* vtable, uint32_t size,
-                   uint64_t a5, uint32_t a6, uint64_t a7, uint32_t a8,
-                   const void* info, uint32_t flags, uint64_t a11, uint64_t a12,
-                   uint32_t a13, uint32_t a14);
+void hkClass_ctor(void* dst, const char* className, void* parentClass, uint32_t objectSizeInBytes,
+                   uint64_t implementedInterfaces, uint32_t numImplementedInterfaces, uint64_t declaredEnums, uint32_t numDeclaredEnums,
+                   const void* members, uint32_t numMembers, uint64_t defaults, uint64_t attrs,
+                   uint32_t flags, uint32_t version);
 
 // src: "hkpSetLocalTranslationsConstraintAtom" string in the executable
 void hkpSetLocalTranslationsConstraintAtom_Register()

@@ -3515,13 +3515,13 @@ namespace BSSystemFileStreamer
 extern "C"
 {
     bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer(BSSystemFileStreamer::ControlRequest*& arpTreeRoot,
-                       BSSystemFileStreamer::ControlRequest*& pcurrent,
-                       BSSystemFileStreamer::ControlRequest*& pparent,
-                       BSSystemFileStreamer::ControlRequest* apNode);
+                       BSSystemFileStreamer::ControlRequest*& apNode,
+                       BSSystemFileStreamer::ControlRequest*& apParent,
+                       BSSystemFileStreamer::ControlRequest* apGrandparent);
     bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer_2(BSSystemFileStreamer::ControlRequest*& arpTreeRoot,
-                       BSSystemFileStreamer::ControlRequest*& pcurrent,
-                       BSSystemFileStreamer::ControlRequest*& pparent,
-                       BSSystemFileStreamer::ControlRequest* apNode);
+                       BSSystemFileStreamer::ControlRequest*& apNode,
+                       BSSystemFileStreamer::ControlRequest*& apParent,
+                       BSSystemFileStreamer::ControlRequest* apGrandparent);
 }
 
 // src: PC_PDB_2019 0x141b4bd50

@@ -14981,7 +14981,7 @@ namespace Classes { namespace fl_gfx {
 class FocusManager
 {
 public:
-    void disableFocusKeysSet(const Value& result, bool enable);
+    void disableFocusKeysSet(const Value& result, bool disable);
 
     uint64_t unk00, unk08, unk10, unk18, unk20;
     Traits* pTraits;   // +0x28

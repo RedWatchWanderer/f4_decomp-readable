@@ -280,7 +280,7 @@ struct PlayerCharacter {
 extern PlayerCharacter* pPlayer;
 extern float RAD_TO_DEG_FirstPersonState;
 extern char strPitchOffset[];
-void NiMatrix3_ToEulerAnglesZXY(void* rotate, float* x, float* y, float* z);
+void NiMatrix3_ToEulerAnglesZXY(void* rotate, float* rfZAngle, float* rfXAngle, float* rfYAngle);
 float Actor_GetLooking(PlayerCharacter* player);
 void FirstPersonState_CalculatePitchOffsetChaseValue(FirstPersonState* tracker);
 void IAnimationGraphManagerHolder_SetGraphVariable_float(void* holder, void* variable, float value);

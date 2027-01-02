@@ -11389,7 +11389,7 @@ private:
 
     void markState_extend(lua_State* state, VisitData_Header* data, unsigned __int64 work);
     void markTable_extend(HashTable* table, VisitData_Header* data, unsigned __int64 work);
-    void markUserdata_extend(UserData* userdata, VisitData_Header* data, unsigned __int64 work);
+    void markUserdata_extend(UserData* data, VisitData_Header* prev, unsigned __int64 depthCount);
     void markClosure_extend(HksClosure* closure, VisitData_Header* data, unsigned __int64 work);
     void markCClosure_extend(cclosure* closure, VisitData_Header* data, unsigned __int64 work);
     void markStruct_extend(StructInst* instance, VisitData_Header* data, unsigned __int64 work);
@@ -14864,7 +14864,7 @@ struct HksObject {
 };
 
 void* hkbInternal_hks_StructInst_ensureBackTableForArrayInsert(void* object, void* first, uint32_t zero1, uint32_t zero2, uint32_t value);
-void* hkbInternal_hks_HashTable_insertInteger(void* result, void* first, uint32_t value, void* fourth);
+void* hkbInternal_hks_HashTable_insertInteger(void* result, void* s, uint32_t key, void* value);
 
 void hkbInternal_hks_obj_rawseti(void* s, HksObject* tbl, int key, void* value)
 {

@@ -423,7 +423,7 @@ struct Renderer
     unsigned char NeedsLightSetup; // +0x59
     uint8_t pad5a[0x26];
     NiRefObject* spScreenAttachedElementRoot; // +0x80
-    void MainScreen_SetScreenAttached3D(NiAVObject* apArg2);
+    void MainScreen_SetScreenAttached3D(NiAVObject* apRoot3D);
 };
 
 
@@ -3199,7 +3199,7 @@ extern "C" void Interface3D_Renderer_CloseOffScreenDebugMode()
 namespace ns_Interface3D_EnumerateRenderers {
 typedef std::function<void(void*&)> HandlerCallback;
 
-int Interface3D_EnumerateRenderersT(HandlerCallback* callback, bool skipDisabled);
+int Interface3D_EnumerateRenderersT(HandlerCallback* arFn, bool abEnabledOnly);
 
 // Invokes every registered handler through the callback, then destroys the
 // callback object; returns the number of handlers invoked.

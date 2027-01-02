@@ -771,10 +771,10 @@ public:
     template <class T, class F>
     struct IFunction;
 
-    static bool generateUniformDistribution(const hkGeometry& geometry, int detail,
+    static bool generateUniformDistribution(const hkGeometry& geometry, int numPoints,
                                             hkArray<hkVector4f, hkContainerHeapAllocator>& points,
-                                            int seed, int flags,
-                                            const IFunction<hkVector4f, float>* function);
+                                            int maxIterations, int seed,
+                                            const IFunction<hkVector4f, float>* densityFunction);
 };
 
 bool hkGeometryProcessing_generateRandomDistribution(const hkGeometry& geometry, int numPoints,

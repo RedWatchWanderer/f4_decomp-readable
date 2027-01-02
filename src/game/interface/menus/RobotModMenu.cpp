@@ -3159,7 +3159,7 @@ struct BGSMod_ObjectIndexData {
 };
 
 extern void* BGSConstructibleObject_FindRecipe(BGSMod::Attachment::Mod* a2);
-extern void BSTArray_Add_ExamineMenu(void* p, void* r, BGSMod::Attachment::Mod* a2, uint8_t b04);
+extern void BSTArray_Add_ExamineMenu(void* p, void* aP0, BGSMod::Attachment::Mod* aP1, uint8_t aP2);
 
 // src: reasoned from disassembly
 int RobotModMenu_lambda_8c5fcc8b_operator_call(Obj* obj, BGSMod::Attachment::Mod* arMod, BGSMod_ObjectIndexData* arData) {
@@ -3200,7 +3200,7 @@ struct BGSMod_ObjectIndexData {
 };
 
 extern void* BGSConstructibleObject_FindRecipe(BGSMod::Attachment::Mod* a2);
-extern void BSTArray_Add_ExamineMenu(void* p, void* r, BGSMod::Attachment::Mod* a2, uint8_t b04);
+extern void BSTArray_Add_ExamineMenu(void* p, void* aP0, BGSMod::Attachment::Mod* aP1, uint8_t aP2);
 
 // src: reasoned from disassembly
 int RobotModMenu_lambda_19891e11_operator_call(Obj* obj, BGSMod::Attachment::Mod* arMod, BGSMod_ObjectIndexData* arData) {

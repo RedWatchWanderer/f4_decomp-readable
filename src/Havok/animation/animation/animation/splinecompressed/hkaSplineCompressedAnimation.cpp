@@ -1463,7 +1463,7 @@ private:
     static void evaluateSimple3(float u, int p, const float* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
 
 public:
-    void readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 mask, float u, float u2, hkUint8 flags, hkQuaternionf& out) const;
+    void readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 quantizedTime, float frameDuration, float u, hkUint8 mask, hkQuaternionf& out) const;
 };
 
 void hkaSplineCompressedAnimation::readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 quantizedTime, float frameDuration, float u, hkUint8 mask, hkQuaternionf& out) const {
@@ -1512,7 +1512,7 @@ private:
     static void evaluateSimple3(float u, int p, const float* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
 
 public:
-    void readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 mask, float u, float u2, hkUint8 flags, hkQuaternionf& out) const;
+    void readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 quantizedTime, float frameDuration, float u, hkUint8 mask, hkQuaternionf& out) const;
 };
 
 void hkaSplineCompressedAnimation::readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 quantizedTime, float frameDuration, float u, hkUint8 mask, hkQuaternionf& out) const {
@@ -1562,7 +1562,7 @@ private:
     static void evaluateSimple3(float u, int p, const float* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
 
 public:
-    void readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 mask, float u, float u2, hkUint8 flags, hkQuaternionf& out) const;
+    void readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 quantizedTime, float frameDuration, float u, hkUint8 mask, hkQuaternionf& out) const;
 };
 
 void hkaSplineCompressedAnimation::readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 quantizedTime, float frameDuration, float u, hkUint8 mask, hkQuaternionf& out) const {
@@ -1611,7 +1611,7 @@ private:
     static void evaluateSimple3(float u, int p, const float* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
 
 public:
-    void readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 mask, float u, float u2, hkUint8 flags, hkQuaternionf& out) const;
+    void readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 quantizedTime, float frameDuration, float u, hkUint8 mask, hkQuaternionf& out) const;
 };
 
 void hkaSplineCompressedAnimation::readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 quantizedTime, float frameDuration, float u, hkUint8 mask, hkQuaternionf& out) const {

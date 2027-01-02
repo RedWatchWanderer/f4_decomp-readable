@@ -5324,7 +5324,7 @@ void* BSStaticStringT_21_operator_add_assign(void* apThis)
 
 // @f4 0x140bd1820  bscore/bsstring.h:869
 extern "C" {
-bool __fastcall BSStringT_char_21_FixedLengthMemoryManagementPol_Set(void* self, const char* str, size_t minSize);
+bool __fastcall BSStringT_char_21_FixedLengthMemoryManagementPol_Set(void* self, const char* apString, size_t auiMaxLen);
 }
 
 struct LocalBSStringT {

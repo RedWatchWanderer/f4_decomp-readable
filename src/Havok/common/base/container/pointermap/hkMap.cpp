@@ -882,7 +882,7 @@ struct hkMapBase {
 };
 
 extern int* hkMapBase_resizeTable_uint64(hkMapBase* map, int* local, void* key, int32_t newSize);
-extern int hkMapBase_insert_uint64(hkMapBase* map, void* key, void* arg3, void* arg4);
+extern int hkMapBase_insert_uint64(hkMapBase* map, void* alloc, void* key, void* val);
 
 int hkMapBase_tryInsert_uint64(hkMapBase* map, void* alloc, void* key, void* val, layout::hkResult* res)
 {

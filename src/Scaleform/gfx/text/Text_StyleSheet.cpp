@@ -1022,7 +1022,7 @@ struct StyleManager
     uint8_t entries[8]; // 0x08
 };
 
-void Scaleform_HashSetBase_add_StyleKey(void* entries, void* where, Arguments* arguments, void* key);
+void Scaleform_HashSetBase_add_StyleKey(void* entries, void* pmemAddr, Arguments* key, void* hashValue);
 
 struct TextStyleParserHandlerBase
 {

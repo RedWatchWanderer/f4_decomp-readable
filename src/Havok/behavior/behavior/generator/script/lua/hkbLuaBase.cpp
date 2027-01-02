@@ -803,7 +803,7 @@ namespace hkbInternal
     int lua_isthread(lua_State* L, int index);
     int luaL_checkinteger(lua_State* L, int index);
     const char* luaL_checklstring(lua_State* L, int index, size_t* length);
-    void lua_pushstring(lua_State* L, const char* s);
+    void lua_pushstring(lua_State* s, const char* str);
 }
 
 
@@ -1680,7 +1680,7 @@ namespace hkbInternal
 {
     struct lua_State;
 
-    void lua_pushstring(lua_State* L, const char* s);
+    void lua_pushstring(lua_State* s, const char* str);
 }
 
 

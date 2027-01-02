@@ -83,7 +83,7 @@ public:
 
     int FindExitEdge(unsigned short ausTri, const NiPoint3& arRayStart, const NiPoint3& arRayEnd, NiPoint3& arIntersection);
     bool ComputeTriangleZForLocation(unsigned short ausTri, const NiPoint3& arLocation, float& arfZ) const;
-    bool GetEdgeVertices(unsigned short ausTri, int aiEdge, NiPoint3* apVert0, NiPoint3* apVert1);
+    bool GetEdgeVertices(unsigned short ausTriIndex, int aiEdgeIndex, NiPoint3* apRetVert1, NiPoint3* apRetVert2);
     static EDGE_EXTRA_INFO_TYPE GetEdgeType(const BSFastNavmeshEdgeHandle& arEdge);
     static bool GetMatchingEdge(const BSFastNavmeshEdgeHandle& arEdge, BSFastNavmeshEdgeHandle& arMatchingEdge);
 
@@ -103,7 +103,7 @@ public:
 // src: PC_PDB_2019 symbols (BSNavmeshMath::LineSegmentToLine2DIntersection)
 class BSNavmeshMath {
 public:
-    static bool LineSegmentToLine2DIntersection(const NiPoint3& arSegment0, const NiPoint3& arSegment1, const NiPoint3& arLine0, const NiPoint3& arLine1, float& arfParameter);
+    static bool LineSegmentToLine2DIntersection(const NiPoint3& arSegment1, const NiPoint3& arSegment2, const NiPoint3& arLine1, const NiPoint3& arLine2, float& arfReturnParameter);
 };
 
 // The edge handles (names: PC_PDB_2019; layouts from the bytes; reasoned field names).

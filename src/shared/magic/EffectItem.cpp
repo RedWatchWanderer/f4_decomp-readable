@@ -1311,7 +1311,7 @@ void EffectItemReplaceTagsFunc::EffectItemReplaceTagsFunc_dtor()
 
 // @f4 0x14006e150  bscore/bsstring.h:869
 extern "C" {
-bool __fastcall BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* str, size_t minSize);
+bool __fastcall BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* apString, size_t auiMaxLen);
 }
 
 struct LocalBSStringT {

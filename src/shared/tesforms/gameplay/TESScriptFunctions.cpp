@@ -4061,7 +4061,7 @@ namespace ns_Script_GetSecondsPassedFunction {
 extern "C" void* ConditionCheckParams_ctor_TESCondition(void* aRecord);
 
 // Fills the scratch record and reports the result.  src: reasoned name
-extern "C" void Script_GetSecondsPassedConditionFunction(void* aRecord, void* a2, void* a3, void* a4);
+extern "C" void Script_GetSecondsPassedConditionFunction(void* arData, void* apParam1, void* apParam2, void* afReturnValue);
 
 // The scratch record.  src: reasoned name
 struct Scratch
@@ -10713,7 +10713,7 @@ extern "C" bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo,
                               Script* scriptObj,
                               ScriptLocals* locals,
                               ...);
-extern "C" void Actor_AttackAlarm(Actor* actor, Actor* target, bool flag);
+extern "C" void Actor_AttackAlarm(Actor* actor, Actor* apAttacker, bool abMinor);
 extern "C" void AIProcess_EnterCombat(AIProcess* process, Actor* actor, Actor* target, void* extra);
 extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ObjectRefHandle& handle, Actor** outRef);
 extern "C" ObjectRefHandle* ProcessLists_GetActorRefInHigh_TESFaction(ProcessLists* lists,
@@ -13124,7 +13124,7 @@ extern "C" void* ConditionCheckParams_ctor_TESCondition(void* aRecord);
 
 // Fills the scratch record and copies the result to the output.
 // src: reasoned name
-extern "C" bool Script_IsPCAMurdererConditionFunction(void* aRecord, void* a2, void* a3, void* aOut);
+extern "C" bool Script_IsPCAMurdererConditionFunction(void* arData, void* apParam1, void* apParam2, void* afReturnValue);
 
 // The scratch record.  src: reasoned name
 struct Scratch

@@ -53,7 +53,7 @@ struct BSBlendTreadTransfInterpolator
 {
     uint8_t unknown000[0x48];
     uint32_t fCurrLerp;
-    void CopyMembers(BSBlendTreadTransfInterpolator* source, NiCloningProcess& kCloning);
+    void CopyMembers(BSBlendTreadTransfInterpolator* pkDest, NiCloningProcess& kCloning);
 };
 
 void NiBlendInterpolator_CopyMembers(BSBlendTreadTransfInterpolator* object, BSBlendTreadTransfInterpolator* source, NiCloningProcess&);

@@ -860,7 +860,7 @@ struct HksCharacterBuffer {
     void* m_dataLen;
 };
 
-void* hkbInternal_hks_getMemoryNoHeader(void* begin, void* end, uint32_t size);
+void* hkbInternal_hks_getMemoryNoHeader(void* s, void* size, uint32_t allocType);
 
 HksCharacterBuffer* hkbInternal_hks_HksCharacterBuffer_ctor(HksCharacterBuffer* self, void* s, void* initSize)
 {

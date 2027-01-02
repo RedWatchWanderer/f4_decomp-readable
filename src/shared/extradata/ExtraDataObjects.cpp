@@ -5055,7 +5055,7 @@ struct AllocationTagScope {
     AllocationTagScope(int aTag) : saved(etMemContextS) { etMemContextS = aTag; }
 };
 
-extern void BSSimpleList_TESObjectREFR_RemoveAll(void* apList, void* apArg, void* apFunction);  // BSSimpleList<TESObjectREFR*>::RemoveAll
+extern void BSSimpleList_TESObjectREFR_RemoveAll(void* apList, void* apDeallocateFn, void* apArg);  // BSSimpleList<TESObjectREFR*>::RemoveAll
 extern void MemoryManager_Deallocate(void* apHeap, void* apBlock, bool abNoFlags);   // MemoryManager::Deallocate
 extern void MemoryManager_UpdateInitState(void* apState, void* apFence);                 // MemoryManager::UpdateInitState
 

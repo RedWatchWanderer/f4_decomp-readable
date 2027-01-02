@@ -13476,7 +13476,7 @@ public:
     Node* pAvailNodes;
 
 private:
-    static void ShiftLeft(Node* apNode, unsigned int auiStart, unsigned int auiEnd);
+    static void ShiftLeft(Node* apNode, unsigned int auiEnd, unsigned int auiStart);
     void HandleUnderflow(Node* apNode, Node* apChild, unsigned int& aruiHeightModified, unsigned int auiIndex);
     void RemoveEntryFromNonLeaf(Node* apNode, Node* apChild, unsigned int& aruiHeightModified, unsigned int auiIndex);
     template <class Functor>
@@ -15368,10 +15368,10 @@ struct ShapeTagCodec;
 struct HitCollector;
 struct ContactCollector;
 
-void hknpCompressedMeshShape_castShapeImpl(const CollisionContext* context, const CollisionInput* input,
-                  const CollisionBody* queryBody, const CollisionBody* targetBody,
-                  const ShapeKeyPath* queryPath, const ShapeKeyPath* targetPath,
-                  bool swapped, HitCollector* hits, ContactCollector* contacts);
+void hknpCompressedMeshShape_castShapeImpl(const CollisionContext* queryContext, const CollisionInput* query,
+                  const CollisionBody* queryShapeInfo, const CollisionBody* targetShape,
+                  const ShapeKeyPath* targetShapeFilterData, const ShapeKeyPath* targetShapeInfo,
+                  bool queryAndTargetSwapped, HitCollector* collector, ContactCollector* startCollector);
 
 void hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_Workshop(const CollisionContext* context, const CollisionInput* input,
                   const CollisionBody* queryBody, const CollisionBody* targetBody,
@@ -16528,14 +16528,14 @@ public:
 };
 
 extern "C" void hknpClosestPointFuncs_externMeshVsShape_Workshop(
-    hknpCollisionQueryContext* context,
-    const hknpClosestPointsQuery* targetInfo,
-    const hknpShapeQueryInfo* queryInfoA,
-    const hknpShape* shapeB,
-    const hknpQueryFilterData* keyInfoB,
-    const hknpShapeQueryInfo* queryInfoB,
-    const hkTransformf* aTb,
-    bool flipped,
+    hknpCollisionQueryContext* queryContext,
+    const hknpClosestPointsQuery* query,
+    const hknpShapeQueryInfo* queryShapeInfo,
+    const hknpShape* targetShape,
+    const hknpQueryFilterData* targetShapeFilterData,
+    const hknpShapeQueryInfo* targetShapeInfo,
+    const hkTransformf* queryToTarget,
+    bool queryAndTargetSwapped,
     hknpCollisionQueryCollector* collector);
 
 // hknpCollisionQueryContext::getClosestPointsFlipped  // src: reasoned
