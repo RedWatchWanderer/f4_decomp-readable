@@ -322,10 +322,6 @@ bool NiExtraData::NiExtraData_IsEqual(NiObject* pObject)
 
 // @f4 0x141b965e0  gamebryo/corelibs/nimain/NiExtraData.cpp:257
 namespace ns_NiExtraData_ctor {
-struct BSFixedString
-{
-	char pData[0x8];
-};
 
 struct NiExtraData
 {

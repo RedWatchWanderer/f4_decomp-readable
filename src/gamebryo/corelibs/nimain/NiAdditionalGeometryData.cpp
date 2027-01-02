@@ -498,21 +498,7 @@ public:
         void SetFlags(unsigned char flags) { Flags = flags; }
     };
 
-    // One geometry stream: how it is read, its size, and where it lands in the block.
-    class NiAGDDataStream {
-    public:
-        NiTFlagsU8 m_uFlags;          // +0
-        unsigned char m_uiType;       // +1
-        unsigned char m_uiUnitSize;   // +2
-        unsigned char m_uiStride;     // +3
-        unsigned int m_uiTotalSize;   // +4
-        unsigned int m_uiBlockOffset; // +8
-        NiAGDDataStream() : m_uiType(0), m_uiUnitSize(0), m_uiStride(0),
-                            m_uiTotalSize(0), m_uiBlockOffset(0) {
-            m_uFlags.SetFlags(2);
-        }
-        void LoadBinary(NiStream&);
-    };
+    class NiAGDDataStream;
 
     // The packed block the streams read from.
     class NiAGDDataBlock {

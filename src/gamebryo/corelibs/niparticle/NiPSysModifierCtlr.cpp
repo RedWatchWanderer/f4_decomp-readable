@@ -120,11 +120,6 @@ void NiPSysModifierCtlr_RegisterStreamables(void)
 namespace ns_NiPSysModifierCtlr_SaveBinary {
 struct NiPSysModifierCtlr;
 
-struct BSFixedString
-{
-	char pData[0x8];
-};
-
 struct NiPSysModifierCtlr
 {
 	char pad00[0x50];
@@ -520,10 +515,6 @@ NiPSysModifierCtlr* NiPSysModifierCtlr_ctor_BSFixedString(NiPSysModifierCtlr* ap
 
 // @f4 0x141c64c10  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:30
 namespace ns_NiPSysModifierCtlr_ctor {
-struct BSFixedString
-{
-	char pData[0x8];
-};
 
 struct NiPSysModifierCtlr
 {
@@ -593,15 +584,6 @@ struct NiObjectNET : NiObject
     NiTimeController* m_spControllers;          // 0x18
     NiExtraDataContainer* pExtra;                   // 0x20
 };
-
-struct NiTimeController : NiObject
-{
-    char m_kFlagsAndTimes[0x38 - sizeof(NiObject)];
-    NiObjectNET* m_pkTarget;        // 0x38
-    NiTimeController* m_spNext;                 // 0x40
-};
-
-
 
 struct NiPSysModifier : NiObject
 {

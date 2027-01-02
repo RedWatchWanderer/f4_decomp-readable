@@ -109,11 +109,7 @@ void BSAnimNoteListener_dtor(__int64 obj)
 namespace ns_BSAnimNoteListener_Register {
 class BSAnimNoteListener;
 
-class IBSAnimNoteReceiver
-{
-public:
-    virtual ~IBSAnimNoteReceiver();
-};
+class IBSAnimNoteReceiver;
 
 namespace BSAnimNote
 {
@@ -230,7 +226,7 @@ bool BSAnimNoteListener::Register(BSAnimNote::AnimNoteType aeType, IBSAnimNoteRe
 
 // @f4 0x141c27020  gamebryo/corelibs/nianimation/BSAnimNoteListener.cpp:66
 namespace ns_BSAnimNoteListener_Unregister {
-struct IBSAnimNoteReceiver {};
+class IBSAnimNoteReceiver;
 
 namespace BSAnimNote
 {

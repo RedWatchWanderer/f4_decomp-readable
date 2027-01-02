@@ -157,9 +157,7 @@ class TESObjectWEAP : public TESForm
 {
 };
 
-class TESAmmo : public TESForm
-{
-};
+class TESAmmo;
 
 // src: PC_PDB_2019 (BGSObjectInstance)
 class BGSObjectInstance
@@ -458,16 +456,7 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
 class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };

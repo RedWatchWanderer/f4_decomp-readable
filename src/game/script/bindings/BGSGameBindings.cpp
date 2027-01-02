@@ -11383,16 +11383,7 @@ extern "C" void BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_f
 // @f4 0x1413cd4f0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSSoundDescriptorForm {
 
-struct Variable {
-    uint64_t VarType;
-    union {
-        int32_t intVal;
-        uint32_t uintVal;
-        float floatVal;
-        uint8_t boolVal;
-        uint64_t raw;
-    };
-};
+struct Variable;
 
 struct StackFrame {
     void* rkParent;
@@ -11873,15 +11864,6 @@ public:
     uint16_t usUniqueID;
 };
 
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
-
 }  // namespace GameScript
 
 namespace BSScript {
@@ -12076,15 +12058,6 @@ namespace GameScript {
 class FormOrInventoryObj {
 public:
     TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
     uint16_t usUniqueID;
 };
 
@@ -12525,15 +12498,6 @@ public:
     uint16_t usUniqueID;
 };
 
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
-
 }  // namespace GameScript
 
 namespace BSScript {
@@ -12895,15 +12859,6 @@ namespace GameScript {
 class FormOrInventoryObj {
 public:
     TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
     uint16_t usUniqueID;
 };
 

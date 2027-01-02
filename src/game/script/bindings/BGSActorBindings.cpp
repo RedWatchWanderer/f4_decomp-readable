@@ -1190,11 +1190,7 @@ enum CAUSE_OF_DEATH
 };
 }
 
-class BGSBodyPartData
-{
-public:
-    BGSBodyPart* GetBodyPart(BGSBodyPartDefs::LIMB_ENUM aeLimb) const;
-};
+class BGSBodyPartData;
 
 
 class HitData
@@ -1974,17 +1970,6 @@ namespace ns_GameScript_mem_Actor_IsAlarmed {
 
 // Private stand-ins until include/ has the types.
 
-// src: CommonLibF4 TESPackages.h
-struct PACKAGE_DATA
-{
-    uint32_t iPackFlags;               // 0
-    int8_t cPackType;                  // 4
-    int8_t cInterruptOverrideType;     // 5
-    int8_t ucMaxSpeed;                  // 6
-    uint16_t iFOBehaviorFlags;         // 8
-    uint16_t iPackageSpecificFlags;    // A
-};
-
 // src: RTTI (TESPackage), members after CommonLibF4 TESPackages.h
 class TESPackage
 {
@@ -2094,131 +2079,6 @@ template <class T0> struct BSTSmartPointerIntrusiveRefCount;
 template <int I0, int I1> class BSUntypedPointerHandle;
 
 // The virtual functions a reference adds to a form, in the order of its table
-class TESObjectREFR : public TESForm
-{
-public:
-    struct RemoveItemData;
-
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual bool GetEditorLocation(NiPoint3& arOriginalLocation, NiPoint3& arOriginalAngle, TESForm*& arpLocationForm, TESForm* apLocationForm);
-    virtual BGSLocation* GetEditorLocation() const;
-    virtual bool IsTalking() const;
-    virtual void ForceEditorLocation(BGSLocation* apLocation);
-    virtual void Update3DPosition(bool abWarp);
-    virtual void UpdateSoundCallBack(bool abEndSceneAction);
-    virtual bool SetDialoguewithPlayer(bool abFlag, bool, TESTopicInfo* apTopicInfo);
-    virtual void AddDynamicIdleCRC(unsigned int auiCRC);
-    virtual void GetPreviousDynamicIdleCRCS(unsigned int* apCRCA, unsigned int auiRequestSize) const;
-    virtual bool GetFullLODRef() const;
-    virtual void SetFullLODRef(bool abVal);
-    virtual BGSAnimationSequencer* GetSequencer() const;
-    virtual bool QCanUpdateSync() const;
-    virtual bool GetAllowPromoteToPersistent() const;
-    virtual bool DoesFloat() const;
-    virtual TESPackage* CheckForCurrentAliasPackage();
-    virtual BGSScene* GetCurrentScene() const;
-    virtual void SetCurrentScene(BGSScene* apScene);
-    virtual bool UpdateInDialogue(DialogueResponse* apResponse, bool);
-    virtual BGSDialogueBranch* GetExclusiveBranch() const;
-    virtual void SetExclusiveBranch(BGSDialogueBranch* apExclusiveBranch);
-    virtual void StopCurrentDialogue(bool aForce);
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause(ActorCause* apActorCause);
-    virtual ActorCause* GetActorCause() const;
-    virtual float GetActorWidthOrRefDiameter() const;
-    virtual float GetActorHeightOrRefBound() const;
-    virtual NiPoint3 GetStartingAngle();
-    virtual NiPoint3 GetStartingLocation();
-    virtual void SetStartingPosition(const NiPoint3& aposition);
-    virtual void UpdateRefLight(float afDelta);
-    virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RemoveItem(TESObjectREFR::RemoveItemData& arData);
-    virtual void AddWornOutfitImpl(BGSOutfit* apOutfit, bool);
-    virtual bool AddWornItem(TESBoundObject* apObject, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra, int aiNumber, bool abForceEquip, BGSEquipIndex aEquipIndex);
-    virtual void DoTrap(TrapEntry*, TargetEntry*);
-    virtual void DoTrap(TrapData&);
-    virtual void SetEquipStateLocked(TESBoundObject* apObject, bool abLock);
-    virtual void SendContainerChangedEvent(const TESObjectREFR* apOldContainer, const TESObjectREFR* apNewContainer, const TESBoundObject* apBaseObject, int aiCount, unsigned int auiReferenceFormID, unsigned short ausUniqueID) const;
-    virtual void UnequipArmorFromSlot(BIPED_OBJECT, bool);
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject(const BGSObjectInstance&, const BGSEquipSlot*);
-    virtual void Set3DUpdateFlag(RESET_3D_FLAGS);
-    virtual void ClearAll3DUpdateFlags();
-    virtual float AdjustItemWeight(TESBoundObject&, const BGSInventoryItem::Stack&, float, bool*);
-    virtual void AddObjecttoContainer(TESBoundObject* apObj, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra, int aicount, TESObjectREFR* apOldContainer, ITEM_REMOVE_REASON);
-    virtual NiPoint3 GetLookingAtLocation() const;
-    virtual MagicCaster* GetMagicCaster(MagicSystem::CastingSource);
-    virtual MagicTarget* GetMagicTarget();
-    virtual bool IsChild() const;
-    virtual TESActorBase* GetTemplateActorBase();
-    virtual void SetTemplateActorBase(TESActorBase*);
-    virtual BSFaceGenNiNode* GetFaceNodeSkinned();
-    virtual BSFaceGenNiNode* GetFaceNode();
-    virtual bool ClampToGround();
-    virtual bool DetachHavok(NiAVObject* ap3d);
-    virtual void InitHavok();
-    virtual NiAVObject* Load3D(bool abBackgroundLoading);
-    virtual void Release3DRelatedData();
-    virtual void Set3D(NiAVObject* apObject, bool abQueue3DTasks);
-    virtual bool ShouldBackgroundClone() const;
-    virtual bool IsReadyForAttach(const IO_TASK_PRIORITY&) const;
-    virtual NiAVObject* Get3D() const;
-    virtual NiAVObject* Get3D(bool abFirstPerson) const;
-    virtual NiAVObject* GetFullyLoaded3D() const;
-    virtual bool Is3rdPersonVisible() const;
-    virtual bool PopulateGraphProjectsToLoad(const NiAVObject* ap3D, BSScrapArray<BSStaticStringT<260> >& arProjectFilenameA) const;
-    virtual TESModel* GetTESModel() const;
-    virtual TESRace* GetVisualsRace() const;
-    virtual void GetPhysicsTransform(NiTransform& arOutTransform) const;
-    virtual NiPoint3 GetBoundMin() const;
-    virtual NiPoint3 GetBoundMax() const;
-    virtual bool GetBehaviorRootNameOverrides(BSScrapArray<BSFixedString>&) const;
-    virtual bool GetBehaviorRootNameReplacement(BSFixedString&) const;
-    virtual bool GetBehaviorRootData(bool, BSScrapArray<BGSBehaviorRootData>& arBehaviorRootA) const;
-    virtual void OnHeadInitialized();
-    virtual bool InitNonNPCAnimation(NiNode& arNodeForAnim);
-    virtual bool CheckAndFixSkinAndBoneOrder(NiNode& arNodeToTest);
-    virtual void ModifyAnimationUpdateData(BSAnimationUpdateData&);
-    virtual bool ShouldSaveAnimationOnUnloading() const;
-    virtual bool ShouldSaveAnimationOnSaving() const;
-    virtual bool ShouldPerformRevert() const;
-    virtual void UpdateAnimation(float afDelta);
-    virtual void CollectPickNodes();
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetBiped() const;
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetBiped(bool abFirstPerson) const;
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetCurrentBiped() const;
-    virtual void SetBiped(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& aspBiped);
-    virtual void AttachWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSEquipIndex aEquipIndex);
-    virtual void RemoveWeapon(const BGSObjectInstanceT<TESObjectWEAP>&, BGSEquipIndex, bool);
-    virtual void CreateInventoryList(const TESContainer* apContainer);
-    virtual void DestroyInventoryList();
-    virtual void SetRunsInLow(bool);
-    virtual void SetObjectReference(TESBoundObject* apObject);
-    virtual void MoveHavok(bool abForceRec);
-    virtual void GetLinearVelocity(NiPoint3& arVelocity) const;
-    virtual void ApplyMovementDelta(float afTimeDelta, const NiPoint3A& arDelta, const NiPoint3& arAngleDelta);
-    virtual void SetActionComplete(bool);
-    virtual void SetMovementComplete(bool);
-    virtual void Disable();
-    virtual void ResetInventory(bool abLeveledOnly);
-    virtual NiAVObject* GetCurrent3D() const;
-    virtual Explosion* IsExplosion();
-    virtual const Explosion* IsExplosion() const;
-    virtual Projectile* IsProjectile();
-    virtual const Projectile* IsProjectile() const;
-    virtual bool OnAddCellPerformQueueReference(TESObjectCELL&) const;
-    virtual void DoMoveToHigh();
-    virtual void TryMoveToMiddleLow();
-    virtual bool TryChangeSkyCellActorsProcessLevel();
-    virtual void SetDisplayGeometry(bool);
-    virtual void TryUpdateActorLastSeenTime();
-    virtual void SaveGameTest();
-    virtual TESObjectCELL* GetSaveParentCell() const;
-    virtual void SetParentCell(TESObjectCELL* apCell);
-    virtual bool IsDead(bool) const;
-};
 
 namespace GameScript {
 
@@ -3239,70 +3099,7 @@ uint32_t GameScript_mem_Actor_SendAssaultAlarm(char* apVM, char* auiStackID, lay
 
 // @f4 0x14138a790  game/script/bindings/BGSActorBindings.cpp:2075
 namespace ns_GameScript_mem_Actor_SetAllowFlying {
-// Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
-struct VirtualMachine {
-    virtual void Slot00() {}
-    virtual void SetLoader() {}
-    virtual void SetLinkedCallback() {}
-    virtual void Update() {}
-    virtual void UpdateTasklets() {}
-    virtual void SetOverstressed() {}
-    virtual void IsCompletelyFrozen() {}
-    virtual void RegisterObjectType() {}
-    virtual void Slot08() {}
-    virtual void Slot09() {}
-    virtual void Slot10() {}
-    virtual void Slot11() {}
-    virtual void GetTypeIDForScriptObject() {}
-    virtual void GetScriptObjectsWithATypeID() {}
-    virtual void GetParentNativeType() {}
-    virtual void TypeIsValid() {}
-    virtual void ReloadType() {}
-    virtual void TasksToJobs() {}
-    virtual void CalculateFullReloadList() {}
-    virtual void GetScriptStructType() {}
-    virtual void GetScriptStructTypeNoLoad() {}
-    virtual void GetChildStructTypes() {}
-    virtual void Slot22() {}
-    virtual void Slot23() {}
-    virtual void CreateStruct() {}
-    virtual void Slot25() {}
-    virtual void Slot26() {}
-    virtual void BindNativeMethod() {}
-    virtual void Slot28() {}
-    virtual void Slot29() {}
-    virtual void ForEachBoundObject() {}
-    virtual void FindBoundObject() {}
-    virtual void MoveBoundObjects() {}
-    virtual void ResetAllBoundObjects() {}
-    virtual void CastObject() {}
-    virtual void SetPropertyValue() {}
-    virtual void GetPropertyValue() {}
-    virtual void Slot37() {}
-    virtual void Slot38() {}
-    virtual void HandleImplementsEvent() {}
-    virtual void AddEventRelay() {}
-    virtual void RemoveEventRelay() {}
-    virtual void RemoveAllEventRelays() {}
-    virtual void SendEvent() {}
-    virtual void DispatchStaticCall() {}
-    virtual void Slot45() {}
-    virtual void Slot46() {}
-    virtual void DispatchUnboundMethodCall() {}
-    virtual void IsWaitingOnLatent() {}
-    virtual void ReturnFromLatent() {}
-    virtual void GetErrorLogger() {}
-    virtual void Slot51() {}
-    virtual void Slot52() {}
-    virtual void Slot53() {}
-    virtual void Slot54() {}
-    virtual void GetSavePatcherInterface() {}
-    virtual void RegisterForLogEvent() {}
-    virtual void UnregisterForLogEvent() {}
-    virtual void RegisterForStatsEvent() {}
-    virtual void UnregisterForStatsEvent() {}
-    virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
-};
+struct VirtualMachine;
 
 struct Actor {
     unsigned char field_00[0x10];
@@ -4314,9 +4111,7 @@ void GameScript_mem_Actor_SetSubGraphFloatVariable(VirtualMachine* apVM, unsigne
 
 // @f4 0x14138b500  game/script/bindings/BGSActorBindings.cpp:2561
 namespace ns_GameScript_mem_Actor_SetUnconscious {
-struct VirtualMachine {
-    void** vtable;
-};
+struct VirtualMachine;
 
 struct HandlerOwner;
 
@@ -5008,136 +4803,6 @@ template <class T0> struct BSTSmartPointerIntrusiveRefCount;
 template <int I0, int I1> class BSUntypedPointerHandle;
 
 // The virtual functions a reference adds to a form, in the order of its table
-class TESObjectREFR : public TESForm
-{
-public:
-    struct RemoveItemData;
-
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual bool GetEditorLocation(NiPoint3& arOriginalLocation, NiPoint3& arOriginalAngle, TESForm*& arpLocationForm, TESForm* apLocationForm);
-    virtual BGSLocation* GetEditorLocation() const;
-    virtual bool IsTalking() const;
-    virtual void ForceEditorLocation(BGSLocation* apLocation);
-    virtual void Update3DPosition(bool abWarp);
-    virtual void UpdateSoundCallBack(bool abEndSceneAction);
-    virtual bool SetDialoguewithPlayer(bool abFlag, bool, TESTopicInfo* apTopicInfo);
-    virtual void AddDynamicIdleCRC(unsigned int auiCRC);
-    virtual void GetPreviousDynamicIdleCRCS(unsigned int* apCRCA, unsigned int auiRequestSize) const;
-    virtual bool GetFullLODRef() const;
-    virtual void SetFullLODRef(bool abVal);
-    virtual BGSAnimationSequencer* GetSequencer() const;
-    virtual bool QCanUpdateSync() const;
-    virtual bool GetAllowPromoteToPersistent() const;
-    virtual bool DoesFloat() const;
-    virtual TESPackage* CheckForCurrentAliasPackage();
-    virtual BGSScene* GetCurrentScene() const;
-    virtual void SetCurrentScene(BGSScene* apScene);
-    virtual bool UpdateInDialogue(DialogueResponse* apResponse, bool);
-    virtual BGSDialogueBranch* GetExclusiveBranch() const;
-    virtual void SetExclusiveBranch(BGSDialogueBranch* apExclusiveBranch);
-    virtual void StopCurrentDialogue(bool aForce);
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause(ActorCause* apActorCause);
-    virtual ActorCause* GetActorCause() const;
-    virtual float GetActorWidthOrRefDiameter() const;
-    virtual float GetActorHeightOrRefBound() const;
-    virtual NiPoint3 GetStartingAngle();
-    virtual NiPoint3 GetStartingLocation();
-    virtual void SetStartingPosition(const NiPoint3& aposition);
-    virtual void UpdateRefLight(float afDelta);
-    virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RemoveItem(TESObjectREFR::RemoveItemData& arData);
-    virtual void AddWornOutfitImpl(BGSOutfit* apOutfit, bool);
-    virtual bool AddWornItem(TESBoundObject* apObject, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra, int aiNumber, bool abForceEquip, BGSEquipIndex aEquipIndex);
-    virtual void DoTrap(TrapEntry*, TargetEntry*);
-    virtual void DoTrap(TrapData&);
-    virtual void SetEquipStateLocked(TESBoundObject* apObject, bool abLock);
-    virtual void SendContainerChangedEvent(const TESObjectREFR* apOldContainer, const TESObjectREFR* apNewContainer, const TESBoundObject* apBaseObject, int aiCount, unsigned int auiReferenceFormID, unsigned short ausUniqueID) const;
-    virtual void UnequipArmorFromSlot(BIPED_OBJECT, bool);
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject(const BGSObjectInstance&, const BGSEquipSlot*);
-    virtual void Set3DUpdateFlag(RESET_3D_FLAGS);
-    virtual void ClearAll3DUpdateFlags();
-    virtual float AdjustItemWeight(TESBoundObject&, const BGSInventoryItem::Stack&, float, bool*);
-    virtual void AddObjecttoContainer(TESBoundObject* apObj, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra, int aicount, TESObjectREFR* apOldContainer, ITEM_REMOVE_REASON);
-    virtual NiPoint3 GetLookingAtLocation() const;
-    virtual MagicCaster* GetMagicCaster(MagicSystem::CastingSource);
-    virtual MagicTarget* GetMagicTarget();
-    virtual bool IsChild() const;
-    virtual TESActorBase* GetTemplateActorBase();
-    virtual void SetTemplateActorBase(TESActorBase*);
-    virtual BSFaceGenNiNode* GetFaceNodeSkinned();
-    virtual BSFaceGenNiNode* GetFaceNode();
-    virtual bool ClampToGround();
-    virtual bool DetachHavok(NiAVObject* ap3d);
-    virtual void InitHavok();
-    virtual NiAVObject* Load3D(bool abBackgroundLoading);
-    virtual void Release3DRelatedData();
-    virtual void Set3D(NiAVObject* apObject, bool abQueue3DTasks);
-    virtual bool ShouldBackgroundClone() const;
-    virtual bool IsReadyForAttach(const IO_TASK_PRIORITY&) const;
-    virtual NiAVObject* Get3D() const;
-    virtual NiAVObject* Get3D(bool abFirstPerson) const;
-    virtual NiAVObject* GetFullyLoaded3D() const;
-    virtual bool Is3rdPersonVisible() const;
-    virtual bool PopulateGraphProjectsToLoad(const NiAVObject* ap3D, BSScrapArray<BSStaticStringT<260> >& arProjectFilenameA) const;
-    virtual TESModel* GetTESModel() const;
-    virtual TESRace* GetVisualsRace() const;
-    virtual void GetPhysicsTransform(NiTransform& arOutTransform) const;
-    virtual NiPoint3 GetBoundMin() const;
-    virtual NiPoint3 GetBoundMax() const;
-    virtual bool GetBehaviorRootNameOverrides(BSScrapArray<BSFixedString>&) const;
-    virtual bool GetBehaviorRootNameReplacement(BSFixedString&) const;
-    virtual bool GetBehaviorRootData(bool, BSScrapArray<BGSBehaviorRootData>& arBehaviorRootA) const;
-    virtual void OnHeadInitialized();
-    virtual bool InitNonNPCAnimation(NiNode& arNodeForAnim);
-    virtual bool CheckAndFixSkinAndBoneOrder(NiNode& arNodeToTest);
-    virtual void ModifyAnimationUpdateData(BSAnimationUpdateData&);
-    virtual bool ShouldSaveAnimationOnUnloading() const;
-    virtual bool ShouldSaveAnimationOnSaving() const;
-    virtual bool ShouldPerformRevert() const;
-    virtual void UpdateAnimation(float afDelta);
-    virtual void CollectPickNodes();
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetBiped() const;
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetBiped(bool abFirstPerson) const;
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetCurrentBiped() const;
-    virtual void SetBiped(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& aspBiped);
-    virtual void AttachWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSEquipIndex aEquipIndex);
-    virtual void RemoveWeapon(const BGSObjectInstanceT<TESObjectWEAP>&, BGSEquipIndex, bool);
-    virtual void CreateInventoryList(const TESContainer* apContainer);
-    virtual void DestroyInventoryList();
-    virtual void SetRunsInLow(bool);
-    virtual void SetObjectReference(TESBoundObject* apObject);
-    virtual void MoveHavok(bool abForceRec);
-    virtual void GetLinearVelocity(NiPoint3& arVelocity) const;
-    virtual void ApplyMovementDelta(float afTimeDelta, const NiPoint3A& arDelta, const NiPoint3& arAngleDelta);
-    virtual void SetActionComplete(bool);
-    virtual void SetMovementComplete(bool);
-    virtual void Disable();
-    virtual void ResetInventory(bool abLeveledOnly);
-    virtual NiAVObject* GetCurrent3D() const;
-    virtual Explosion* IsExplosion();
-    virtual const Explosion* IsExplosion() const;
-    virtual Projectile* IsProjectile();
-    virtual const Projectile* IsProjectile() const;
-    virtual bool OnAddCellPerformQueueReference(TESObjectCELL&) const;
-    virtual void DoMoveToHigh();
-    virtual void TryMoveToMiddleLow();
-    virtual bool TryChangeSkyCellActorsProcessLevel();
-    virtual void SetDisplayGeometry(bool);
-    virtual void TryUpdateActorLastSeenTime();
-    virtual void SaveGameTest();
-    virtual TESObjectCELL* GetSaveParentCell() const;
-    virtual void SetParentCell(TESObjectCELL* apCell);
-    virtual bool IsDead(bool) const;
-    virtual bool ProcessInWater(hknpBodyId aBodyId, float afWaterHeight, float afDeltaTime);
-    virtual bool ApplyCurrent(float, const hkVector4f&, const hkVector4f&);
-    virtual BGSDecalGroup* GetDecalGroup() const;
-    virtual void InitDefaultWornImpl(bool abWeapon, bool abAllowChanges);
-    virtual bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& aspAnimGraph);
-};
 
 // The virtual functions an actor adds, in the order of its table
 
@@ -6732,65 +6397,6 @@ template <class T0> struct BSTSmartPointerIntrusiveRefCount;
 template <int I0, int I1> class BSUntypedPointerHandle;
 
 // The virtual functions a reference adds to a form, in the order of its table
-class TESObjectREFR : public TESForm
-{
-public:
-    struct RemoveItemData;
-
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual bool GetEditorLocation(NiPoint3& arOriginalLocation, NiPoint3& arOriginalAngle, TESForm*& arpLocationForm, TESForm* apLocationForm);
-    virtual BGSLocation* GetEditorLocation() const;
-    virtual bool IsTalking() const;
-    virtual void ForceEditorLocation(BGSLocation* apLocation);
-    virtual void Update3DPosition(bool abWarp);
-    virtual void UpdateSoundCallBack(bool abEndSceneAction);
-    virtual bool SetDialoguewithPlayer(bool abFlag, bool, TESTopicInfo* apTopicInfo);
-    virtual void AddDynamicIdleCRC(unsigned int auiCRC);
-    virtual void GetPreviousDynamicIdleCRCS(unsigned int* apCRCA, unsigned int auiRequestSize) const;
-    virtual bool GetFullLODRef() const;
-    virtual void SetFullLODRef(bool abVal);
-    virtual BGSAnimationSequencer* GetSequencer() const;
-    virtual bool QCanUpdateSync() const;
-    virtual bool GetAllowPromoteToPersistent() const;
-    virtual bool DoesFloat() const;
-    virtual TESPackage* CheckForCurrentAliasPackage();
-    virtual BGSScene* GetCurrentScene() const;
-    virtual void SetCurrentScene(BGSScene* apScene);
-    virtual bool UpdateInDialogue(DialogueResponse* apResponse, bool);
-    virtual BGSDialogueBranch* GetExclusiveBranch() const;
-    virtual void SetExclusiveBranch(BGSDialogueBranch* apExclusiveBranch);
-    virtual void StopCurrentDialogue(bool aForce);
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause(ActorCause* apActorCause);
-    virtual ActorCause* GetActorCause() const;
-    virtual float GetActorWidthOrRefDiameter() const;
-    virtual float GetActorHeightOrRefBound() const;
-    virtual NiPoint3 GetStartingAngle();
-    virtual NiPoint3 GetStartingLocation();
-    virtual void SetStartingPosition(const NiPoint3& aposition);
-    virtual void UpdateRefLight(float afDelta);
-    virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RemoveItem(TESObjectREFR::RemoveItemData& arData);
-    virtual void AddWornOutfitImpl(BGSOutfit* apOutfit, bool);
-    virtual bool AddWornItem(TESBoundObject* apObject, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra, int aiNumber, bool abForceEquip, BGSEquipIndex aEquipIndex);
-    virtual void DoTrap(TrapEntry*, TargetEntry*);
-    virtual void DoTrap(TrapData&);
-    virtual void SetEquipStateLocked(TESBoundObject* apObject, bool abLock);
-    virtual void SendContainerChangedEvent(const TESObjectREFR* apOldContainer, const TESObjectREFR* apNewContainer, const TESBoundObject* apBaseObject, int aiCount, unsigned int auiReferenceFormID, unsigned short ausUniqueID) const;
-    virtual void UnequipArmorFromSlot(BIPED_OBJECT, bool);
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject(const BGSObjectInstance&, const BGSEquipSlot*);
-    virtual void Set3DUpdateFlag(RESET_3D_FLAGS);
-    virtual void ClearAll3DUpdateFlags();
-    virtual float AdjustItemWeight(TESBoundObject&, const BGSInventoryItem::Stack&, float, bool*);
-    virtual void AddObjecttoContainer(TESBoundObject* apObj, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra, int aicount, TESObjectREFR* apOldContainer, ITEM_REMOVE_REASON);
-    virtual NiPoint3 GetLookingAtLocation() const;
-    virtual MagicCaster* GetMagicCaster(MagicSystem::CastingSource);
-    virtual MagicTarget* GetMagicTarget();
-    virtual bool IsChild() const;
-};
 
 namespace GameScript {
 
@@ -6974,136 +6580,6 @@ template <class T0> struct BSTSmartPointerIntrusiveRefCount;
 template <int I0, int I1> class BSUntypedPointerHandle;
 
 // The virtual functions a reference adds to a form, in the order of its table
-class TESObjectREFR : public TESForm
-{
-public:
-    struct RemoveItemData;
-
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual bool GetEditorLocation(NiPoint3& arOriginalLocation, NiPoint3& arOriginalAngle, TESForm*& arpLocationForm, TESForm* apLocationForm);
-    virtual BGSLocation* GetEditorLocation() const;
-    virtual bool IsTalking() const;
-    virtual void ForceEditorLocation(BGSLocation* apLocation);
-    virtual void Update3DPosition(bool abWarp);
-    virtual void UpdateSoundCallBack(bool abEndSceneAction);
-    virtual bool SetDialoguewithPlayer(bool abFlag, bool, TESTopicInfo* apTopicInfo);
-    virtual void AddDynamicIdleCRC(unsigned int auiCRC);
-    virtual void GetPreviousDynamicIdleCRCS(unsigned int* apCRCA, unsigned int auiRequestSize) const;
-    virtual bool GetFullLODRef() const;
-    virtual void SetFullLODRef(bool abVal);
-    virtual BGSAnimationSequencer* GetSequencer() const;
-    virtual bool QCanUpdateSync() const;
-    virtual bool GetAllowPromoteToPersistent() const;
-    virtual bool DoesFloat() const;
-    virtual TESPackage* CheckForCurrentAliasPackage();
-    virtual BGSScene* GetCurrentScene() const;
-    virtual void SetCurrentScene(BGSScene* apScene);
-    virtual bool UpdateInDialogue(DialogueResponse* apResponse, bool);
-    virtual BGSDialogueBranch* GetExclusiveBranch() const;
-    virtual void SetExclusiveBranch(BGSDialogueBranch* apExclusiveBranch);
-    virtual void StopCurrentDialogue(bool aForce);
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause(ActorCause* apActorCause);
-    virtual ActorCause* GetActorCause() const;
-    virtual float GetActorWidthOrRefDiameter() const;
-    virtual float GetActorHeightOrRefBound() const;
-    virtual NiPoint3 GetStartingAngle();
-    virtual NiPoint3 GetStartingLocation();
-    virtual void SetStartingPosition(const NiPoint3& aposition);
-    virtual void UpdateRefLight(float afDelta);
-    virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RemoveItem(TESObjectREFR::RemoveItemData& arData);
-    virtual void AddWornOutfitImpl(BGSOutfit* apOutfit, bool);
-    virtual bool AddWornItem(TESBoundObject* apObject, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra, int aiNumber, bool abForceEquip, BGSEquipIndex aEquipIndex);
-    virtual void DoTrap(TrapEntry*, TargetEntry*);
-    virtual void DoTrap(TrapData&);
-    virtual void SetEquipStateLocked(TESBoundObject* apObject, bool abLock);
-    virtual void SendContainerChangedEvent(const TESObjectREFR* apOldContainer, const TESObjectREFR* apNewContainer, const TESBoundObject* apBaseObject, int aiCount, unsigned int auiReferenceFormID, unsigned short ausUniqueID) const;
-    virtual void UnequipArmorFromSlot(BIPED_OBJECT, bool);
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject(const BGSObjectInstance&, const BGSEquipSlot*);
-    virtual void Set3DUpdateFlag(RESET_3D_FLAGS);
-    virtual void ClearAll3DUpdateFlags();
-    virtual float AdjustItemWeight(TESBoundObject&, const BGSInventoryItem::Stack&, float, bool*);
-    virtual void AddObjecttoContainer(TESBoundObject* apObj, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra, int aicount, TESObjectREFR* apOldContainer, ITEM_REMOVE_REASON);
-    virtual NiPoint3 GetLookingAtLocation() const;
-    virtual MagicCaster* GetMagicCaster(MagicSystem::CastingSource);
-    virtual MagicTarget* GetMagicTarget();
-    virtual bool IsChild() const;
-    virtual TESActorBase* GetTemplateActorBase();
-    virtual void SetTemplateActorBase(TESActorBase*);
-    virtual BSFaceGenNiNode* GetFaceNodeSkinned();
-    virtual BSFaceGenNiNode* GetFaceNode();
-    virtual bool ClampToGround();
-    virtual bool DetachHavok(NiAVObject* ap3d);
-    virtual void InitHavok();
-    virtual NiAVObject* Load3D(bool abBackgroundLoading);
-    virtual void Release3DRelatedData();
-    virtual void Set3D(NiAVObject* apObject, bool abQueue3DTasks);
-    virtual bool ShouldBackgroundClone() const;
-    virtual bool IsReadyForAttach(const IO_TASK_PRIORITY&) const;
-    virtual NiAVObject* Get3D() const;
-    virtual NiAVObject* Get3D(bool abFirstPerson) const;
-    virtual NiAVObject* GetFullyLoaded3D() const;
-    virtual bool Is3rdPersonVisible() const;
-    virtual bool PopulateGraphProjectsToLoad(const NiAVObject* ap3D, BSScrapArray<BSStaticStringT<260> >& arProjectFilenameA) const;
-    virtual TESModel* GetTESModel() const;
-    virtual TESRace* GetVisualsRace() const;
-    virtual void GetPhysicsTransform(NiTransform& arOutTransform) const;
-    virtual NiPoint3 GetBoundMin() const;
-    virtual NiPoint3 GetBoundMax() const;
-    virtual bool GetBehaviorRootNameOverrides(BSScrapArray<BSFixedString>&) const;
-    virtual bool GetBehaviorRootNameReplacement(BSFixedString&) const;
-    virtual bool GetBehaviorRootData(bool, BSScrapArray<BGSBehaviorRootData>& arBehaviorRootA) const;
-    virtual void OnHeadInitialized();
-    virtual bool InitNonNPCAnimation(NiNode& arNodeForAnim);
-    virtual bool CheckAndFixSkinAndBoneOrder(NiNode& arNodeToTest);
-    virtual void ModifyAnimationUpdateData(BSAnimationUpdateData&);
-    virtual bool ShouldSaveAnimationOnUnloading() const;
-    virtual bool ShouldSaveAnimationOnSaving() const;
-    virtual bool ShouldPerformRevert() const;
-    virtual void UpdateAnimation(float afDelta);
-    virtual void CollectPickNodes();
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetBiped() const;
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetBiped(bool abFirstPerson) const;
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetCurrentBiped() const;
-    virtual void SetBiped(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& aspBiped);
-    virtual void AttachWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSEquipIndex aEquipIndex);
-    virtual void RemoveWeapon(const BGSObjectInstanceT<TESObjectWEAP>&, BGSEquipIndex, bool);
-    virtual void CreateInventoryList(const TESContainer* apContainer);
-    virtual void DestroyInventoryList();
-    virtual void SetRunsInLow(bool);
-    virtual void SetObjectReference(TESBoundObject* apObject);
-    virtual void MoveHavok(bool abForceRec);
-    virtual void GetLinearVelocity(NiPoint3& arVelocity) const;
-    virtual void ApplyMovementDelta(float afTimeDelta, const NiPoint3A& arDelta, const NiPoint3& arAngleDelta);
-    virtual void SetActionComplete(bool);
-    virtual void SetMovementComplete(bool);
-    virtual void Disable();
-    virtual void ResetInventory(bool abLeveledOnly);
-    virtual NiAVObject* GetCurrent3D() const;
-    virtual Explosion* IsExplosion();
-    virtual const Explosion* IsExplosion() const;
-    virtual Projectile* IsProjectile();
-    virtual const Projectile* IsProjectile() const;
-    virtual bool OnAddCellPerformQueueReference(TESObjectCELL&) const;
-    virtual void DoMoveToHigh();
-    virtual void TryMoveToMiddleLow();
-    virtual bool TryChangeSkyCellActorsProcessLevel();
-    virtual void SetDisplayGeometry(bool);
-    virtual void TryUpdateActorLastSeenTime();
-    virtual void SaveGameTest();
-    virtual TESObjectCELL* GetSaveParentCell() const;
-    virtual void SetParentCell(TESObjectCELL* apCell);
-    virtual bool IsDead(bool) const;
-    virtual bool ProcessInWater(hknpBodyId aBodyId, float afWaterHeight, float afDeltaTime);
-    virtual bool ApplyCurrent(float, const hkVector4f&, const hkVector4f&);
-    virtual BGSDecalGroup* GetDecalGroup() const;
-    virtual void InitDefaultWornImpl(bool abWeapon, bool abAllowChanges);
-    virtual bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& aspAnimGraph);
-};
 
 // The virtual functions an actor adds, in the order of its table
 class Actor : public TESObjectREFR
@@ -7353,46 +6829,6 @@ namespace Movement
 }
 
 // The movement state of an actor: its virtual functions in the order of the table, up to the one called here
-struct IMovementState : public IMovementInterface
-{
-    virtual void unresolved_vfunc_1();
-    virtual void unresolved_vfunc_2();
-    virtual void unresolved_vfunc_3();
-    virtual void unresolved_vfunc_4();
-    virtual void unresolved_vfunc_5();
-    virtual void unresolved_vfunc_6();
-    virtual void unresolved_vfunc_7();
-    virtual void unresolved_vfunc_8();
-    virtual void unresolved_vfunc_9();
-    virtual bool DoGetCurrentMaxSpeeds(Movement::MaxSpeeds& arRetMaxSpeeds) const;
-    virtual float DoGetMovementRadius() const;
-    virtual float DoGetMovementWidth() const;
-    virtual float DoGetMovementLength() const;
-    virtual float DoGetMovementHeight() const;
-    virtual void unresolved_vfunc_15();
-    virtual float DoGetLookingHeight() const;
-    virtual float DoGetPathingRadius() const;
-    virtual void unresolved_vfunc_18();
-    virtual void unresolved_vfunc_19();
-    virtual float DoGetFlightAngleGain() const;
-    virtual void unresolved_vfunc_21();
-    virtual void unresolved_vfunc_22();
-    virtual void unresolved_vfunc_23();
-    virtual bool DoCanRotate() const;
-    virtual void unresolved_vfunc_25();
-    virtual void DoGetFaceTargetSource(NiPoint3& arLocation, NiPoint3& arOrientation) const;
-    virtual void unresolved_vfunc_27();
-    virtual bool DoShouldDecelerateToStop(float afCurrentSpeed, float& arfStopDistance) const;
-    virtual void DoGetMaxAngles(NiPoint3& arMaxAngles) const;
-    virtual void unresolved_vfunc_30();
-    virtual bool DoGetSprinting() const;
-};
-class ActorState : public IMovementState
-{
-public:
-    unsigned int uiMovementFlags;
-    unsigned int uiWeaponFlags;
-};
 
 namespace GameScript {
 
@@ -10122,9 +9558,7 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSScript_ICachedErrorMessage_dtor(void* self);
 extern "C" uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 
-struct IVirtualMachine {
-    uint8_t unk00[0x1e0];
-};
+struct IVirtualMachine;
 
 struct CachedErrorMessage {
     void* vftable;
@@ -13420,9 +12854,7 @@ struct Variable {
     Variable() : VarType(0) { uiValue = 0; }
 };
 
-struct Context {
-    uint64_t VarType;
-};
+struct Context;
 
 typedef void (*Callback)(void* target, uint32_t index, void* found, void* extra, bool flag);
 
@@ -13623,9 +13055,7 @@ struct Variable {
     Variable() : VarType(0) { uiValue = 0; }
 };
 
-struct Context {
-    uint64_t VarType;
-};
+struct Context;
 
 typedef void (*Callback)(void* target, uint32_t index, void* found, void* extra, bool flag);
 
@@ -13738,9 +13168,7 @@ struct Variable {
     Variable() : VarType(0) { uiValue = 0; }
 };
 
-struct Context {
-    uint64_t VarType;
-};
+struct Context;
 
 typedef void (*Callback)(void* target, uint32_t index, void* found, void* extra, bool flag);
 
@@ -14432,9 +13860,7 @@ struct Variable {
     Variable() : VarType(0) { uiValue = 0; }
 };
 
-struct Context {
-    uint64_t VarType;
-};
+struct Context;
 
 typedef void (*Callback)(void* target, uint32_t index, void* found, void* extra, bool flag);
 

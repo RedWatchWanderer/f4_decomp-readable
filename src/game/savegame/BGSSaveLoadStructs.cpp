@@ -469,7 +469,7 @@ extern "C" BGSSaveLoadStatsMap* BGSSaveLoadStatsMap_ctor(BGSSaveLoadStatsMap* se
 
 // @f4 0x140cffae0  game/savegame/BGSSaveLoadStructs.cpp:373
 namespace ns_BGSSaveLoadStatsMap_dtor {
-struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};void Free(void* p){MemoryManager::Instance().Deallocate(p,false);}void NiFree_NiMemoryDefines(void*);extern void* BGSSaveLoadStatsMap_vftable[];extern void* NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable[];extern void* NiTMapBase_vftable_ENUM_FORM_ID[];struct List{void* data;List* next;void FreeData(){for(List* p=this;p;p=p->next)Free(p->data);}void BSSimpleList_MiscSaveStat_dtor();};struct NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr{NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* m_pkNext;unsigned m_key;List* m_val;};struct BSFile{virtual ~BSFile();};struct BGSSaveLoadStatsMap;struct MapVtable{void* slot0;unsigned (*Hash)(const BGSSaveLoadStatsMap*,unsigned);};struct BGSSaveLoadStatsMap{MapVtable* vtable;unsigned m_uiHashSize,field0c;NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr** m_ppkHashTable;void* field18;List MiscSaveStats;BSFile* pFile;NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* First()const{for(unsigned i=0;i<m_uiHashSize;++i)if(m_ppkHashTable[i])return m_ppkHashTable[i];return 0;}void Next(NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr*& pos,unsigned& key,List*& value)const{NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* item=pos;key=item->m_key;value=item->m_val;if(item->m_pkNext){pos=item->m_pkNext;return;}unsigned i=vtable->Hash(this,item->m_key);for(++i;i<m_uiHashSize;++i){item=m_ppkHashTable[i];if(item){pos=item;return;}}pos=0;}void NiTMapBase_RemoveAll_ENUM_FORM_ID();void BGSSaveLoadStatsMap_dtor();};void BGSSaveLoadStatsMap::BGSSaveLoadStatsMap_dtor(){vtable=(MapVtable*)BGSSaveLoadStatsMap_vftable;delete pFile;NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* pos=First();while(pos){unsigned key;List* value;Next(pos,key,value);if(value)value->FreeData();}MiscSaveStats.FreeData();MiscSaveStats.BSSimpleList_MiscSaveStat_dtor();vtable=(MapVtable*)NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable;NiTMapBase_RemoveAll_ENUM_FORM_ID();vtable=(MapVtable*)NiTMapBase_vftable_ENUM_FORM_ID;NiTMapBase_RemoveAll_ENUM_FORM_ID();NiFree_NiMemoryDefines(m_ppkHashTable);}
+void Free(void* p){MemoryManager::Instance().Deallocate(p,false);}void NiFree_NiMemoryDefines(void*);extern void* BGSSaveLoadStatsMap_vftable[];extern void* NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable[];extern void* NiTMapBase_vftable_ENUM_FORM_ID[];struct List{void* data;List* next;void FreeData(){for(List* p=this;p;p=p->next)Free(p->data);}void BSSimpleList_MiscSaveStat_dtor();};struct NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr{NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* m_pkNext;unsigned m_key;List* m_val;};struct BSFile{virtual ~BSFile();};struct BGSSaveLoadStatsMap;struct MapVtable{void* slot0;unsigned (*Hash)(const BGSSaveLoadStatsMap*,unsigned);};struct BGSSaveLoadStatsMap{MapVtable* vtable;unsigned m_uiHashSize,field0c;NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr** m_ppkHashTable;void* field18;List MiscSaveStats;BSFile* pFile;NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* First()const{for(unsigned i=0;i<m_uiHashSize;++i)if(m_ppkHashTable[i])return m_ppkHashTable[i];return 0;}void Next(NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr*& pos,unsigned& key,List*& value)const{NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* item=pos;key=item->m_key;value=item->m_val;if(item->m_pkNext){pos=item->m_pkNext;return;}unsigned i=vtable->Hash(this,item->m_key);for(++i;i<m_uiHashSize;++i){item=m_ppkHashTable[i];if(item){pos=item;return;}}pos=0;}void NiTMapBase_RemoveAll_ENUM_FORM_ID();void BGSSaveLoadStatsMap_dtor();};void BGSSaveLoadStatsMap::BGSSaveLoadStatsMap_dtor(){vtable=(MapVtable*)BGSSaveLoadStatsMap_vftable;delete pFile;NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* pos=First();while(pos){unsigned key;List* value;Next(pos,key,value);if(value)value->FreeData();}MiscSaveStats.FreeData();MiscSaveStats.BSSimpleList_MiscSaveStat_dtor();vtable=(MapVtable*)NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable;NiTMapBase_RemoveAll_ENUM_FORM_ID();vtable=(MapVtable*)NiTMapBase_vftable_ENUM_FORM_ID;NiTMapBase_RemoveAll_ENUM_FORM_ID();NiFree_NiMemoryDefines(m_ppkHashTable);}
 }   // namespace ns_BGSSaveLoadStatsMap_dtor
 
 // @f4 0x140cffc70  game/savegame/BGSSaveLoadStructs.cpp:411
@@ -764,17 +764,7 @@ void BGSSaveLoadStatsMap_SaveForm(BGSSaveLoadStatsMap* apThis, TESForm* apForm, 
 
 // @f4 0x140d01f10  game/savegame/BGSSaveLoadStructs.cpp:921
 namespace ns_BGSSaveLoadStatsMap_WriteFile {
-struct BSFile
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(const char* source, uint32_t length);
-    uint64_t m_uiAbsoluteCurrentPos;
-};
+class BSFile;
 
 struct BGSSaveLoadStatsMap
 {

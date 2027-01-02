@@ -229,11 +229,7 @@ class NiTLargeArray {
 // src: modding community (Gamebryo pointer map layout)
 template <class Key, class Value>
 class NiTPointerMap {
-    struct Item {
-        Item* next;
-        Key key;
-        Value value;
-    };
+    struct Item;
 
     virtual ~NiTPointerMap();
 

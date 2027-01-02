@@ -503,11 +503,7 @@ extern "C" void* NiTimeController_vftable;
 extern "C" void* NiRefObject_vftable;
 extern "C" long NiRefObject_ms_uiObjects;
 
-struct NiTimeController {
-    void* vtable;
-    long m_uiRefCount;
-    uint32_t pad0c;
-};
+class NiTimeController;
 
 struct NiTimeController_141ba6950 {
     void* vtable;

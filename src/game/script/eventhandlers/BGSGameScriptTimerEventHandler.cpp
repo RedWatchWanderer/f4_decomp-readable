@@ -2053,9 +2053,7 @@ int BGSGameScriptTimerEventHandler_lambda_be1fd3be_operator_call(Object2* apArg1
 
 // @f4 0x14146fbb0  game/script/eventhandlers/BGSGameScriptTimerEventHandler.cpp:708
 namespace ns_BGSGameScriptTimerEventHandler_lambda_7b9ecf76_operator_call {
-struct String {
-    const char* pData;
-};
+struct String;
 
 void BSFixedString_operator_shl(String* string, const char* str);
 

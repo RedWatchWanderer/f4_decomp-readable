@@ -439,25 +439,7 @@ public:
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
-class NiStream
-{
-public:
-    virtual ~NiStream();
-    virtual bool Load(const char* fileName);
-    virtual bool Load(char* buffer, uint64_t bufferSize);
-    virtual bool Load(NiBinaryStream* input);
-    virtual bool Save(const char* fileName);
-    virtual bool Save(char*& buffer, uint64_t& bufferSize);
-    virtual bool Save(NiBinaryStream* output);
-    virtual bool RegisterFixedString(const BSFixedString& string);
-    virtual bool RegisterSaveObject(NiObject* object);
-    virtual void ChangeObject(NiObject* newObject);
-    virtual uint32_t GetLinkIDFromObject(const NiObject* object) const;
-    virtual void SaveLinkID(const NiObject* object);
-
-    unsigned char unknown008[0x398];
-    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
-};
+class NiStream;
 
 // src: RTTI (BSGeometry)
 class BSGeometry : public NiObject

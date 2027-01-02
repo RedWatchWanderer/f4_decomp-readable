@@ -1767,9 +1767,7 @@ void mem_ScriptObject_UnregisterForDistanceEvents(IVirtualMachine *apVM, unsigne
 namespace ns_GameScript_mem_ScriptObject_UnregisterForLooksMenuEvent {
 struct ListenerRegistry;
 
-struct Listener {
-    uint64_t unk00;
-};
+struct Listener;
 
 extern ListenerRegistry* BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
 
@@ -7056,18 +7054,7 @@ class Object;
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -7288,10 +7275,6 @@ struct BSScript_NativeFunction2 {
     uint64_t unk40;
     uint64_t sDocString;
     void* pStub;
-};
-
-struct Global {
-    uint64_t unk00;
 };
 
 extern TextValue BSFixedString_QEmptyString_empty;
@@ -7743,18 +7726,7 @@ class Object;
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -7821,18 +7793,7 @@ class Object;
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -7956,18 +7917,7 @@ class Object;
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:
@@ -8205,15 +8155,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_Object_bool(BSScript_NativeFun
 // @f4 0x1413e4a80  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_Object_bool_TESObjectREFR_BSFixedString {
 
-struct Variable {
-    uint64_t VarType;
-    union {
-        int32_t intVal;
-        float floatVal;
-        uint8_t boolVal;
-        uint64_t raw;
-    };
-};
+struct Variable;
 
 struct StackFrame {
     void* rkParent;
@@ -8447,15 +8389,7 @@ bool BSScript::NativeFunction4<BSScript::Object, void, BSScript::Object*, BSScri
 // @f4 0x1413e4df0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction4_MarshallAndDispatch_Object_BSFixedString {
 
-struct Variable {
-    uint64_t VarType;
-    union {
-        int32_t intVal;
-        float floatVal;
-        uint8_t boolVal;
-        uint64_t raw;
-    };
-};
+struct Variable;
 
 struct StackFrame {
     void* rkParent;

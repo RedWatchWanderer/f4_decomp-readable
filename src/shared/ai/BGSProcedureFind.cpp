@@ -237,9 +237,7 @@ void BGSProcedureFind::InitActorLocation(BGSProcessContext* arContext)
 
 // @f4 0x1406d1c10  shared/ai/BGSProcedureFind.cpp:182
 namespace ns_BGSProcedureFind_InitActorAnimPose {
-struct BGSProcedureFind {
-    void* vtable;
-};
+class BGSProcedureFind;
 
 extern "C" void BGSProcedureFind_InitActorAnimPose(BGSProcedureFind* self, layout::BGSProcessContext* arContext)
 {

@@ -53,10 +53,7 @@ class BGSShaderParticleGeometryData;
 
 namespace BSScript {
 
-class ObjectTypeInfo : public BSIntrusiveRefCounted {
-public:
-    virtual ~ObjectTypeInfo();
-};
+class ObjectTypeInfo;
 
 class TypeInfo {
 public:

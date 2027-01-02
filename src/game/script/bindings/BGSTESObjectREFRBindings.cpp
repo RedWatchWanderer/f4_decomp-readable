@@ -4767,12 +4767,7 @@ void GameScript_mem_ObjectReference_IsFanMotorOn(void* apVM, void* auiStackID, v
 
 // @f4 0x141403640  game/script/bindings/BGSTESObjectREFRBindings.cpp:3894
 namespace ns_GameScript_mem_ObjectReference_ApplyConveyorBelt {
-// The script VM.  src: PC_PDB_2019
-class IVirtualMachine
-{
-public:
-    char pad000[0x10];
-};
+class IVirtualMachine;
 
 
 // The conveyor-belt add.  src: PC_PDB_2019
@@ -9836,12 +9831,6 @@ namespace BSScript
         };
     }
 
-    // src: PDB 1.10.155 (member)
-    struct BSIntrusiveRefCounted
-    {
-        unsigned int uiRefCount;
-    };
-
     // src: PDB 1.10.155 (class, virtual slots; the PostCachedErrorToLogger overloads are declared in descending slot order)
     class IVirtualMachine : public BSIntrusiveRefCounted
     {
@@ -14892,11 +14881,6 @@ struct Form
 	uint8_t cFormType;           // 0x1a
 };
 
-struct Item
-{
-	char pad[0x18];
-};
-
 struct BGSInventoryItem_Stack
 {
 	char pad00[0x10];
@@ -16409,19 +16393,6 @@ class TESBoundObject
 {
 };
 
-class TESActorBase : public TESBoundObject
-{
-};
-
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    void GetUniqueID(unsigned short& arusUniqueID, unsigned int& aruiOwnerFormID) const;
-    TESActorBase* GetLevCreaOriginalBase() const;
-    bool HasOwnerRef() const;
-};
-
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes; a stack's next stack at 0x10, its extra data list at 0x18)
 class BGSInventoryItem
 {
@@ -16621,21 +16592,7 @@ class TESBoundObject;
 
 class TESContainer;
 
-class TESBoundObject
-{
-};
-
-class TESActorBase : public TESBoundObject
-{
-};
-
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    void GetUniqueID(unsigned short& arusUniqueID, unsigned int& aruiOwnerFormID) const;
-    TESActorBase* GetLevCreaOriginalBase() const;
-};
+class TESBoundObject;
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes; a stack's next stack at 0x10, its extra data list at 0x18)
 class BGSInventoryItem
@@ -16831,19 +16788,6 @@ class TESContainer;
 
 class TESBoundObject
 {
-};
-
-class TESActorBase : public TESBoundObject
-{
-};
-
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-public:
-    void GetUniqueID(unsigned short& arusUniqueID, unsigned int& aruiOwnerFormID) const;
-    TESActorBase* GetLevCreaOriginalBase() const;
-    bool HasQuestObjectAlias() const;
 };
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes; a stack's next stack at 0x10, its extra data list at 0x18)
@@ -17565,11 +17509,6 @@ struct BGSInventoryItem {
         if (spStackData)
             spStackData->uiCount = count < 1 ? 1 : count;
     }
-};
-
-struct ContainerObject {
-    uint32_t i_count;
-    void* pObj;
 };
 
 struct TESContainer {

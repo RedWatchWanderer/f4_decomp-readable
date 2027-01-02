@@ -346,9 +346,7 @@ struct ScriptVirtualMachine {
     void** vtable;
 };
 
-struct Profiler {
-    void** vtable;
-};
+struct Profiler;
 
 struct ErrorMessage {
     char* vtable;
@@ -401,9 +399,7 @@ struct ScriptVirtualMachine {
     void** vtable;
 };
 
-struct Profiler {
-    void** vtable;
-};
+struct Profiler;
 
 struct ErrorMessage {
     char* vtable;

@@ -737,9 +737,7 @@ public:
     BSPointerHandle<TESObjectREFR> GetHandle();
 };
 
-class TESBoundObject : public TESForm
-{
-};
+class TESBoundObject;
 
 // TESForm::GetFormByNumericID (static; the shared TESForm.h does not declare it)
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
@@ -1771,22 +1769,7 @@ namespace BSScript
         } kValue;         // 08
     };
 
-    class IVirtualMachine
-    {
-    public:
-        VSLOT(0) VSLOT(1) VSLOT(2) VSLOT(3) VSLOT(4) VSLOT(5) VSLOT(6) VSLOT(7) VSLOT(8) VSLOT(9)
-        VSLOT(10) VSLOT(11) VSLOT(12) VSLOT(13) VSLOT(14) VSLOT(15) VSLOT(16) VSLOT(17) VSLOT(18) VSLOT(19)
-        VSLOT(20) VSLOT(21) VSLOT(22) VSLOT(23) VSLOT(24) VSLOT(25) VSLOT(26) VSLOT(27) VSLOT(28) VSLOT(29)
-        VSLOT(30) VSLOT(31) VSLOT(32) VSLOT(33) VSLOT(34) VSLOT(35) VSLOT(36) VSLOT(37) VSLOT(38) VSLOT(39)
-        VSLOT(40) VSLOT(41) VSLOT(42) VSLOT(43) VSLOT(44) VSLOT(45) VSLOT(46) VSLOT(47) VSLOT(48) VSLOT(49)
-        VSLOT(50) VSLOT(51) VSLOT(52) VSLOT(53) VSLOT(54) VSLOT(55) VSLOT(56) VSLOT(57) VSLOT(58) VSLOT(59)
-        virtual void TraceStack(const ICachedErrorMessage& arMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);   // +0x1e0
-
-        void TraceStack(const char* apMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity)
-        {
-            TraceStack(Internal::CachedErrorMessageImpl<const char*>(apMessage), auiStackID, aeSeverity);
-        }
-    };
+    class IVirtualMachine;
 }
 
 
@@ -2035,22 +2018,7 @@ namespace BSScript
         } kValue;         // 08
     };
 
-    class IVirtualMachine
-    {
-    public:
-        VSLOT(0) VSLOT(1) VSLOT(2) VSLOT(3) VSLOT(4) VSLOT(5) VSLOT(6) VSLOT(7) VSLOT(8) VSLOT(9)
-        VSLOT(10) VSLOT(11) VSLOT(12) VSLOT(13) VSLOT(14) VSLOT(15) VSLOT(16) VSLOT(17) VSLOT(18) VSLOT(19)
-        VSLOT(20) VSLOT(21) VSLOT(22) VSLOT(23) VSLOT(24) VSLOT(25) VSLOT(26) VSLOT(27) VSLOT(28) VSLOT(29)
-        VSLOT(30) VSLOT(31) VSLOT(32) VSLOT(33) VSLOT(34) VSLOT(35) VSLOT(36) VSLOT(37) VSLOT(38) VSLOT(39)
-        VSLOT(40) VSLOT(41) VSLOT(42) VSLOT(43) VSLOT(44) VSLOT(45) VSLOT(46) VSLOT(47) VSLOT(48) VSLOT(49)
-        VSLOT(50) VSLOT(51) VSLOT(52) VSLOT(53) VSLOT(54) VSLOT(55) VSLOT(56) VSLOT(57) VSLOT(58) VSLOT(59)
-        virtual void TraceStack(const ICachedErrorMessage& arMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);   // +0x1e0
-
-        void TraceStack(const char* apMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity)
-        {
-            TraceStack(Internal::CachedErrorMessageImpl<const char*>(apMessage), auiStackID, aeSeverity);
-        }
-    };
+    class IVirtualMachine;
 }
 
 
@@ -2758,22 +2726,6 @@ namespace BSScript
         } kValue;         // 08
     };
 
-    class IVirtualMachine
-    {
-    public:
-        VSLOT(0) VSLOT(1) VSLOT(2) VSLOT(3) VSLOT(4) VSLOT(5) VSLOT(6) VSLOT(7) VSLOT(8) VSLOT(9)
-        VSLOT(10) VSLOT(11) VSLOT(12) VSLOT(13) VSLOT(14) VSLOT(15) VSLOT(16) VSLOT(17) VSLOT(18) VSLOT(19)
-        VSLOT(20) VSLOT(21) VSLOT(22) VSLOT(23) VSLOT(24) VSLOT(25) VSLOT(26) VSLOT(27) VSLOT(28) VSLOT(29)
-        VSLOT(30) VSLOT(31) VSLOT(32) VSLOT(33) VSLOT(34) VSLOT(35) VSLOT(36) VSLOT(37) VSLOT(38) VSLOT(39)
-        VSLOT(40) VSLOT(41) VSLOT(42) VSLOT(43) VSLOT(44) VSLOT(45) VSLOT(46) VSLOT(47) VSLOT(48) VSLOT(49)
-        VSLOT(50) VSLOT(51) VSLOT(52) VSLOT(53) VSLOT(54) VSLOT(55) VSLOT(56) VSLOT(57) VSLOT(58) VSLOT(59)
-        virtual void TraceStack(const ICachedErrorMessage& arMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);   // +0x1e0
-
-        void TraceStack(const char* apMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity)
-        {
-            TraceStack(Internal::CachedErrorMessageImpl<const char*>(apMessage), auiStackID, aeSeverity);
-        }
-    };
 }
 
 
@@ -3117,22 +3069,6 @@ namespace BSScript
         } kValue;         // 08
     };
 
-    class IVirtualMachine
-    {
-    public:
-        VSLOT(0) VSLOT(1) VSLOT(2) VSLOT(3) VSLOT(4) VSLOT(5) VSLOT(6) VSLOT(7) VSLOT(8) VSLOT(9)
-        VSLOT(10) VSLOT(11) VSLOT(12) VSLOT(13) VSLOT(14) VSLOT(15) VSLOT(16) VSLOT(17) VSLOT(18) VSLOT(19)
-        VSLOT(20) VSLOT(21) VSLOT(22) VSLOT(23) VSLOT(24) VSLOT(25) VSLOT(26) VSLOT(27) VSLOT(28) VSLOT(29)
-        VSLOT(30) VSLOT(31) VSLOT(32) VSLOT(33) VSLOT(34) VSLOT(35) VSLOT(36) VSLOT(37) VSLOT(38) VSLOT(39)
-        VSLOT(40) VSLOT(41) VSLOT(42) VSLOT(43) VSLOT(44) VSLOT(45) VSLOT(46) VSLOT(47) VSLOT(48) VSLOT(49)
-        VSLOT(50) VSLOT(51) VSLOT(52) VSLOT(53) VSLOT(54) VSLOT(55) VSLOT(56) VSLOT(57) VSLOT(58) VSLOT(59)
-        virtual void TraceStack(const ICachedErrorMessage& arMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);   // +0x1e0
-
-        void TraceStack(const char* apMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity)
-        {
-            TraceStack(Internal::CachedErrorMessageImpl<const char*>(apMessage), auiStackID, aeSeverity);
-        }
-    };
 }
 
 
@@ -4987,17 +4923,6 @@ namespace BSStringPool
 
 namespace BSScript
 {
-    class ErrorLogger
-    {
-    public:
-        enum Severity
-        {
-            kInfo = 0,
-            kWarning,
-            kError,
-            kFatal
-        };
-    };
 
     class ICachedErrorMessage
     {
@@ -5058,22 +4983,7 @@ namespace BSScript
         } kValue;         // 08
     };
 
-    class IVirtualMachine
-    {
-    public:
-        VSLOT(0) VSLOT(1) VSLOT(2) VSLOT(3) VSLOT(4) VSLOT(5) VSLOT(6) VSLOT(7) VSLOT(8) VSLOT(9)
-        VSLOT(10) VSLOT(11) VSLOT(12) VSLOT(13) VSLOT(14) VSLOT(15) VSLOT(16) VSLOT(17) VSLOT(18) VSLOT(19)
-        VSLOT(20) VSLOT(21) VSLOT(22) VSLOT(23) VSLOT(24) VSLOT(25) VSLOT(26) VSLOT(27) VSLOT(28) VSLOT(29)
-        VSLOT(30) VSLOT(31) VSLOT(32) VSLOT(33) VSLOT(34) VSLOT(35) VSLOT(36) VSLOT(37) VSLOT(38) VSLOT(39)
-        VSLOT(40) VSLOT(41) VSLOT(42) VSLOT(43) VSLOT(44) VSLOT(45) VSLOT(46) VSLOT(47) VSLOT(48) VSLOT(49)
-        VSLOT(50) VSLOT(51) VSLOT(52) VSLOT(53) VSLOT(54) VSLOT(55) VSLOT(56) VSLOT(57) VSLOT(58) VSLOT(59)
-        virtual void TraceStack(const ICachedErrorMessage& arMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);   // +0x1e0
-
-        void TraceStack(const char* apMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity)
-        {
-            TraceStack(Internal::CachedErrorMessageImpl<const char*>(apMessage), auiStackID, aeSeverity);
-        }
-    };
+    class IVirtualMachine;
 }
 
 
@@ -6022,29 +5932,6 @@ namespace BSScript
 class IVirtualMachine;
 }
 
-class TESForm
-{
-public:
-    virtual void vfn00();
-    virtual void vfn01();
-    virtual void vfn02();
-    virtual void vfn03();
-    virtual void vfn04();
-    virtual void vfn05();
-    virtual void vfn06();
-    virtual void vfn07();
-    virtual void vfn08();
-    virtual void vfn09();
-    virtual void vfn10();
-    virtual void vfn11();
-    virtual void vfn12();
-    virtual bool AddChange(uint32_t auiFlags);
-
-    uint64_t SourceFiles_pArray;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
 class BGSInventoryList;
 class TESObjectREFR : public TESForm
 {
@@ -6913,15 +6800,6 @@ public:
     T* pPtr;
 };
 
-class TESObjectREFR
-{
-public:
-    uint64_t unk00;
-    uint64_t SourceFiles_pArray;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-};
-
 namespace BSScript
 {
     class IVirtualMachine : public BSIntrusiveRefCounted
@@ -7366,14 +7244,6 @@ public:
 class TESFileArray;
 
 
-// src: PC_PDB_2019 (OBJ_REFR)
-struct OBJ_REFR
-{
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
-};
-
 class TESObjectCELL;
 
 
@@ -7699,12 +7569,6 @@ class TESFileArray;
 
 // src: PC_PDB_2019 (OBJ_REFR)
 class TESBoundObject;
-struct OBJ_REFR
-{
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
-};
 
 class TESObjectCELL;
 
@@ -8787,15 +8651,6 @@ public:
 
 typedef BSTObjectArena<const BGSKeyword*, BSTObjectArenaScrapAlloc, 32> KeywordArena;
 
-// src: PC_PDB_2019 (IKeywordFormBase)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
-};
-
-
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
 {
@@ -8940,13 +8795,7 @@ public:
 
 namespace GameScript
 {
-// src: PC_PDB_2019 (GameScript::RefrOrInventoryObj)
-struct RefrOrInventoryObj
-{
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    unsigned short usUniqueID;
-};
+class RefrOrInventoryObj;
 } // namespace GameScript
 
 
@@ -11569,73 +11418,7 @@ public:
     };
 };
 
-class IVirtualMachine
-{
-public:
-    virtual void Slot00();
-    virtual void SetLoader();
-    virtual void SetLinkedCallback();
-    virtual void Update();
-    virtual void UpdateTasklets();
-    virtual void SetOverstressed();
-    virtual void IsCompletelyFrozen();
-    virtual void RegisterObjectType();
-    virtual void Slot40();
-    virtual void Slot48();
-    virtual void Slot50();
-    virtual void Slot58();
-    virtual void GetTypeIDForScriptObject();
-    virtual void GetScriptObjectsWithATypeID();
-    virtual void GetParentNativeType();
-    virtual void TypeIsValid();
-    virtual void ReloadType();
-    virtual void TasksToJobs();
-    virtual void CalculateFullReloadList();
-    virtual void GetScriptStructType();
-    virtual void GetScriptStructTypeNoLoad();
-    virtual void GetChildStructTypes();
-    virtual void SlotB0();
-    virtual void SlotB8();
-    virtual void CreateStruct();
-    virtual void SlotC8();
-    virtual void SlotD0();
-    virtual void BindNativeMethod();
-    virtual void SlotE0();
-    virtual void SlotE8();
-    virtual void ForEachBoundObject();
-    virtual void FindBoundObject();
-    virtual void MoveBoundObjects();
-    virtual void ResetAllBoundObjects();
-    virtual void CastObject();
-    virtual void SetPropertyValue();
-    virtual void GetPropertyValue();
-    virtual void Slot128();
-    virtual void Slot130();
-    virtual void HandleImplementsEvent();
-    virtual void AddEventRelay();
-    virtual void RemoveEventRelay();
-    virtual void RemoveAllEventRelays();
-    virtual void SendEvent();
-    virtual void DispatchStaticCall();
-    virtual void Slot168();
-    virtual void Slot170();
-    virtual void DispatchUnboundMethodCall();
-    virtual void IsWaitingOnLatent();
-    virtual void ReturnFromLatent();
-    virtual void GetErrorLogger();
-    virtual void Slot198();
-    virtual void Slot1A0();
-    virtual void Slot1A8();
-    virtual void Slot1B0();
-    virtual void GetSavePatcherInterface();
-    virtual void RegisterForLogEvent();
-    virtual void UnregisterForLogEvent();
-    virtual void RegisterForStatsEvent();
-    virtual void UnregisterForStatsEvent();
-    virtual void PostCachedErrorToLogger(const ICachedErrorMessage& arErrorFunctor, unsigned int auiStackID, ErrorLogger::Severity aeSeverity);
-
-    template <class T> void PostErrorToLogger(const T& arMessage, unsigned int auiStackID, ErrorLogger::Severity aeSeverity) const;
-};
+class IVirtualMachine;
 } // namespace BSScript
 
 // src: PC_PDB_2019 (IAnimationGraphManagerHolder)
@@ -11674,12 +11457,6 @@ public:
     char pad050[0xba];
     unsigned char eModelState;
 };
-
-class Actor : public TESObjectREFR
-{
-};
-
-
 
 // src: PC_PDB_2019 (BSStringT)
 template <class T, unsigned int N, class Policy> class BSStringT
@@ -12980,9 +12757,7 @@ struct TESObjectREFR {
     ExtraDataList* spExtraList;
 };
 
-struct IVirtualMachine {
-    uint64_t unk00;
-};
+struct IVirtualMachine;
 
 extern bool BSAnimationGraphManager_RemoveDependentManager(BSAnimationGraphManager* self, const DependentManagerPtr& other);
 extern void ExtraDataList_RemoveScriptedAnimDependentRefr(ExtraDataList* self, TESObjectREFR& refr);
@@ -13315,7 +13090,7 @@ struct BSAutoReadLockPolicy {
     static void Unlock(T& a_lock) { a_lock.UnlockRead(); }
 };
 
-class TESBoundObject {};
+class TESBoundObject;
 
 class BaseExtraList {
 public:
@@ -13335,7 +13110,7 @@ public:
 
 namespace BGSMod {
 namespace Attachment {
-class Mod {};
+class Mod;
 }
 }
 
@@ -21150,9 +20925,7 @@ public:
 class TESBoundObject;
 
 
-class TESBoundObject
-{
-};
+class TESBoundObject;
 
 class TESForm
 {
@@ -21598,9 +21371,7 @@ public:
 class TESBoundObject;
 
 
-class TESBoundObject
-{
-};
+class TESBoundObject;
 
 class TESForm
 {
@@ -22899,25 +22670,9 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 
 namespace BGSMod {
 namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
 }
 }
 
@@ -23167,31 +22922,14 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 
 namespace BGSMod {
 namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
 }
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -23446,16 +23184,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -23768,15 +23496,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -24038,16 +23757,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -24309,30 +24018,13 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 
 namespace BGSMod {
 namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
 }
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -24686,15 +24378,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
@@ -24957,31 +24640,14 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 
 namespace BGSMod {
 namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
 }
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -25385,30 +25051,13 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 
 namespace BGSMod {
 namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
 }
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -25764,15 +25413,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -26088,25 +25728,9 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 
 namespace BGSMod {
 namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
 }
 }
 
@@ -26411,16 +26035,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class Actor { public: enum { kTypeID = 0x41 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -26791,16 +26405,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -27115,15 +26719,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -27387,15 +26982,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
@@ -27660,15 +27246,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -27932,15 +27509,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -28360,30 +27928,13 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 
 namespace BGSMod {
 namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
 }
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -28629,16 +28180,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -28899,15 +28440,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
@@ -29171,31 +28703,14 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 
 namespace BGSMod {
 namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
 }
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -29496,15 +29011,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -29768,15 +29274,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSLocationRefType { public: enum { kTypeID = 0x05 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -30038,16 +29535,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -30307,16 +29794,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -30576,30 +30053,13 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 
 namespace BGSMod {
 namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
 }
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -30845,31 +30305,14 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 
 namespace BGSMod {
 namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
 }
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -31115,30 +30558,13 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 
 namespace BGSMod {
 namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
 }
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -31384,16 +30810,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -31653,16 +31069,7 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
 class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class Actor { public: enum { kTypeID = 0x41 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -31925,16 +31332,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -32196,31 +31593,14 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 
 namespace BGSMod {
 namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
 }
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -32467,31 +31847,14 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 
 namespace BGSMod {
 namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
 }
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -32739,15 +32102,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -33009,15 +32363,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -33281,30 +32626,13 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 
 namespace BGSMod {
 namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
 }
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -33551,31 +32879,14 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 
 namespace BGSMod {
 namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
 }
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -33824,15 +33135,6 @@ struct BSAutoMemContext {
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
 class BGSKeyword { public: enum { kTypeID = 0x04 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
 class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
 class Actor { public: enum { kTypeID = 0x41 }; };
@@ -34099,16 +33401,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
 class Actor { public: enum { kTypeID = 0x41 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
@@ -34486,31 +33778,14 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
 
 namespace BGSMod {
 namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
 }
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -34761,16 +34036,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
 class TESEffectShader { public: enum { kTypeID = 0x57 }; };
@@ -35144,11 +34409,6 @@ namespace BSScript
             uint64_t raw;
             uint32_t type;
         };
-    };
-
-    struct VM
-    {
-        virtual void slot0();
     };
 
     TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* self, ObjectTypeInfoPtr* typeInfo, bool flag) throw();
@@ -36251,12 +35511,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -36698,12 +35952,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -37148,12 +36396,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -37594,12 +36836,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -38044,12 +37280,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -38492,12 +37722,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -38938,12 +38162,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -39389,12 +38607,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -39835,12 +39047,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -40285,12 +39491,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -40733,12 +39933,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -41179,12 +40373,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -41630,12 +40818,6 @@ struct IHandleReader {
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -42078,12 +41260,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -42818,12 +41994,6 @@ struct IHandleReader {
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -43267,12 +42437,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -43791,12 +42955,6 @@ struct IHandleReader {
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -44313,12 +43471,6 @@ struct IHandleReader {
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -44763,12 +43915,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -45209,12 +44355,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -45659,12 +44799,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -46105,12 +45239,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -46629,12 +45757,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -47075,12 +46197,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -47525,12 +46641,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -47971,12 +47081,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -48421,12 +47525,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -48867,12 +47965,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -49317,12 +48409,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -49763,12 +48849,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -50213,12 +49293,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -50659,12 +49733,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -51111,12 +50179,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -51547,12 +50609,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -51997,12 +51053,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -52443,12 +51493,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -52893,12 +51937,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -53339,12 +52377,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -53791,12 +52823,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -54237,12 +53263,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -54687,12 +53707,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -55133,12 +54147,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -55585,12 +54593,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -56033,12 +55035,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -56479,12 +55475,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -56931,12 +55921,6 @@ struct IHandleReader {
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -57381,12 +56365,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -57827,12 +56805,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -58277,12 +57249,6 @@ struct IHandleReader {
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -58715,12 +57681,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -59163,12 +58123,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -60509,12 +59463,6 @@ struct IHandleReader {
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -60959,12 +59907,6 @@ struct IHandleReader {
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -61407,12 +60349,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {

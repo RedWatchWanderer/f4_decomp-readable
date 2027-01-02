@@ -3906,17 +3906,6 @@ struct GetEventSourcePointersFunctor {
 }
 
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-    virtual bool NotifyAnimationGraphImpl(const BSFixedString& aEventName);
-    virtual void EventSuccessfullyProcessed();
-    virtual void ModifyInitialAnimationStateImpl(bool abUnk);
-    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspManager) const;
-};
-
-
-
 struct BSTScatterTableDefaultKVStorage {
     template <class E>
     static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }

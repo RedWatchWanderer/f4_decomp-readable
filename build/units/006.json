@@ -185842,9 +185842,9 @@
 "?QForm@BGSStoryEvent@ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_9@@QEBAPEAVTESForm@@I@Z":"0x1407ec700",
 "?QForm@BGSStoryEvent@ns_GameScript_StoryEventArguments_operator_call_KeywordStoryEventArgConverter@@QEBAPEAVTESForm@@I@Z":"0x1407ec700",
 "?QForm@BGSStoryEvent@ns_GameScript_StoryEventArguments_operator_call_LocationStoryEventArgConverter_EmptyStoryEventArgConverter@@QEBAPEAVTESForm@@I@Z":"0x1407ec700",
-"?QKeyword@BGSStoryEvent@ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils@@QEBAPEAVBGSKeyword@2@I@Z":"0x1407ec6f0",
-"?QKeyword@BGSStoryEvent@ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_19@@QEBAPEAVBGSKeyword@2@I@Z":"0x1407ec6f0",
-"?QKeyword@BGSStoryEvent@ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_2@@QEBAPEAVBGSKeyword@2@I@Z":"0x1407ec6f0",
+"?QKeyword@BGSStoryEvent@ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils@@QEBAPEAVBGSKeyword@@I@Z":"0x1407ec6f0",
+"?QKeyword@BGSStoryEvent@ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_19@@QEBAPEAVBGSKeyword@@I@Z":"0x1407ec6f0",
+"?QKeyword@BGSStoryEvent@ns_GameScript_StoryEventArguments_operator_call_BGSGameScriptUtils_2@@QEBAPEAVBGSKeyword@@I@Z":"0x1407ec6f0",
 "?QKeyword@BGSStoryEvent@ns_GameScript_StoryEventArguments_operator_call_FormStoryEventArgConverter_EmptyStoryEventArgConverter@@QEBAPEAVBGSKeyword@2@I@Z":"0x1407ec6f0",
 "?QKeyword@BGSStoryEvent@ns_GameScript_StoryEventArguments_operator_call_FormStoryEventArgConverter_EmptyStoryEventArgConverter@@QEBAPEAVBGSKeyword@@I@Z":"0x1407ec6f0",
 "?QKeyword@BGSStoryEvent@ns_GameScript_StoryEventArguments_operator_call_KeywordStoryEventArgConverter@@QEBAPEAVBGSKeyword@2@I@Z":"0x1407ec720",
@@ -270739,7 +270739,7 @@
 "functions":[
 {
 "address":"0x1413edf80",
-"symbol":"?mem_Form_HasKeyword@GameScript@ns_GameScript_mem_Form_HasKeyword@@YA_NPEAVIVirtualMachine@BSScript@2@IPEAURefrOrInventoryObj@12@PEAVBGSKeyword@@@Z",
+"symbol":"?mem_Form_HasKeyword@GameScript@ns_GameScript_mem_Form_HasKeyword@@YA_NPEAVIVirtualMachine@BSScript@2@IPEAVRefrOrInventoryObj@12@PEAVBGSKeyword@@@Z",
 "size":324
 },
 {
@@ -270817,8 +270817,8 @@
 "?GetRawType@TypeInfo@BSScript@ns_BSScript_NativeFunction0_StubHandler_CallStub_TESForm_0_BGSTESFormBindings@@QEBA?AW4RawType@123@XZ":"0x1404de1a0",
 "?GetRawType@TypeInfo@BSScript@ns_BSScript_NativeFunction0_StubHandler_CallStub_TESForm_int@@QEBA?AW4RawType@123@XZ":"0x1404de1a0",
 "?GetRawType@TypeInfo@BSScript@ns_BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings_2@@QEBA?AW4RawType@123@XZ":"0x1404de1a0",
-"?HasKeywordsImpl@GameScript@ns_GameScript_mem_Form_HasKeyword@@YA_NPEAURefrOrInventoryObj@12@AEBV?$BSTObjectArena@PEBVBGSKeyword@@UBSTObjectArenaScrapAlloc@@$0CA@@@@Z":"0x1413edd20",
 "?HasKeywordsImpl@GameScript@ns_GameScript_mem_Form_HasKeyword@@YA_NPEAURefrOrInventoryObj@12@AEBV?$BSTObjectArena@PEBVBGSKeyword@ns_GameScript_mem_Form_HasKeyword@@UBSTObjectArenaScrapAlloc@2@$0CA@@2@@Z":"0x1413edd20",
+"?HasKeywordsImpl@GameScript@ns_GameScript_mem_Form_HasKeyword@@YA_NPEAVRefrOrInventoryObj@12@AEBV?$BSTObjectArena@PEBVBGSKeyword@@UBSTObjectArenaScrapAlloc@@$0CA@@@@Z":"0x1413edd20",
 "BSScript_TypeTraits_TESFaction_ExtractFromVariable":"0x14139fb90",
 "_tls_index":"0x1467347b4"
 }
@@ -290474,9 +290474,6 @@
 "?GetUniqueID@ExtraDataList@ns_BGSTESObjectREFRBindings_lambda_356215e0_operator_call@@QEBAXAEAGAEAI@Z":"0x140097c20",
 "?GetUniqueID@ExtraDataList@ns_BGSTESObjectREFRBindings_lambda_cc1291a8_operator_call@@QEBAXAEAGAEAI@Z":"0x140097c20",
 "?GetUniqueID@ExtraDataList@ns_BGSTESObjectREFRBindings_lambda_e419f8ef_operator_call@@QEBAXAEAGAEAI@Z":"0x140097c20",
-"?GetUniqueID@ExtraDataList@ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_356215e0@@QEBAXAEAGAEAI@Z":"0x140097c20",
-"?GetUniqueID@ExtraDataList@ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4843f1a1@@QEBAXAEAGAEAI@Z":"0x140097c20",
-"?GetUniqueID@ExtraDataList@ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4856fa62@@QEBAXAEAGAEAI@Z":"0x140097c20",
 "?GetUniqueID@ExtraDataList@ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ca0d0b9c@@QEBAXAEAGAEAI@Z":"0x140097c20",
 "?GetUniqueID@ExtraDataList@ns_GameScript_FindInventoryObj@@QEBAXAEAGAEAI@Z":"0x140097c20",
 "?GetVisible@MapMarkerData@@QEBA_NXZ":"0x1400dea40",
@@ -290485,8 +290482,8 @@
 "?GridCellArray_Get@ns_GridCellArray_ForEachCell_lambda_c1995f41@@YAPEAPEAUTESObjectCELL@1@PEAUGridCellArray@1@II@Z":"0x1401d2d00",
 "?HasKeyWordOnAlias@ExtraDataList@ns_BGSTESObjectREFRBindings_lambda_15176b79_operator_call@@QEBA_NPEBVBGSKeyword@2@@Z":"0x1400988c0",
 "?HasKeyWordOnAlias@ExtraDataList@ns_BGSTESObjectREFRBindings_lambda_15176b79_operator_call@@QEBA_NPEBVBGSKeyword@@@Z":"0x1400988c0",
-"?HasOwnerRef@ExtraDataList@ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4856fa62@@QEBA_NXZ":"0x14008b0d0",
-"?HasQuestObjectAlias@ExtraDataList@ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4843f1a1@@QEBA_NXZ":"0x1400989a0",
+"?HasOwnerRef@ExtraDataList@@QEBA_NXZ":"0x14008b0d0",
+"?HasQuestObjectAlias@ExtraDataList@@QEBA_NXZ":"0x1400989a0",
 "?IAnimationGraphManagerHolder_GetAnimationGraphProjectName@ns_GameScript_latentMem_ObjectReference_PlayAnimationAndWait@@YAXPEBUIAnimationGraphManagerHolder@1@PEAUBSFixedString@1@@Z":"0x14081ce00",
 "?IAnimationGraphManagerHolder_GetAnimationGraphProjectName@ns_GameScript_latentMem_ObjectReference_PlayAnimationAndWait@@YAXPEBUIAnimationGraphManagerHolder@1@PEAVBSFixedString@@@Z":"0x14081ce00",
 "?IAnimationGraphManagerHolder_HasAnimationGraphManager@ns_GameScript_latentMem_ObjectReference_PlayAnimationAndWait@@YA_NPEBUIAnimationGraphManagerHolder@1@@Z":"0x14081cdb0",
@@ -290913,7 +290910,7 @@
 },
 {
 "address":"0x141407cc0",
-"symbol":"?BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call@ns_BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call@@YAHPEAVLambda@1@PEAUActorValueInfo@1@@Z",
+"symbol":"?BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call@ns_BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call@@YAHPEAVLambda@1@PEAVActorValueInfo@1@@Z",
 "size":205
 },
 {
@@ -291193,7 +291190,7 @@
 },
 {
 "address":"0x1414085f0",
-"symbol":"?mem_ObjectReference_HasKeyword@GameScript@ns_GameScript_mem_ObjectReference_HasKeyword@@YA_NPEAVIVirtualMachine@BSScript@2@IPEAURefrOrInventoryObj@12@PEAVBGSKeyword@@@Z",
+"symbol":"?mem_ObjectReference_HasKeyword@GameScript@ns_GameScript_mem_ObjectReference_HasKeyword@@YA_NPEAVIVirtualMachine@BSScript@2@IPEAVRefrOrInventoryObj@12@PEAVBGSKeyword@@@Z",
 "size":324
 },
 {
@@ -293603,8 +293600,8 @@
 "?GameScript_GetFadeStatus@ns_GameScript_EnableImpl@@YAII@Z":"0x1413ffd30",
 "?GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_lambda_de9c7ddf@?A0x@GameScript@ns_GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_operator_call@@YA_NPEAVGetWorkshopResourceObjectsLinkedRefChildVisitor@123@AEAVTESObjectREFR@@AEBVActorValueInfo@3@AEBUAddResourceObjectFunctor@123@@Z":"0x14141bc40",
 "?GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_operator_call@ns_ExtraDataList_ForEachLinkedRefChild_GetWorkshopResourceObjectsLinkedRefChildVisitor@@YAHPEAXPEAI@Z":"0x14142cfa0",
-"?GameScript_HasKeywordsImpl_RefrOrInventoryObj@GameScript@ns_GameScript_mem_ObjectReference_HasKeyword@@YA_NPEAURefrOrInventoryObj@12@AEBV?$BSTObjectArena@PEBVBGSKeyword@@UBSTObjectArenaScrapAlloc@@$0CA@@@@Z":"0x141408290",
 "?GameScript_HasKeywordsImpl_RefrOrInventoryObj@GameScript@ns_GameScript_mem_ObjectReference_HasKeyword@@YA_NPEAURefrOrInventoryObj@12@AEBV?$BSTObjectArena@PEBVBGSKeyword@ns_GameScript_mem_ObjectReference_HasKeyword@@UBSTObjectArenaScrapAlloc@2@$0CA@@2@@Z":"0x141408290",
+"?GameScript_HasKeywordsImpl_RefrOrInventoryObj@GameScript@ns_GameScript_mem_ObjectReference_HasKeyword@@YA_NPEAVRefrOrInventoryObj@12@AEBV?$BSTObjectArena@PEBVBGSKeyword@@UBSTObjectArenaScrapAlloc@@$0CA@@@@Z":"0x141408290",
 "?GameScript_HasKeywordsImpl_RefrOrInventoryObj@ns_GameScript_mem_ObjectReference_HasKeywordInFormList@@YA_NAEBURefrOrInventoryObj@GameScript@1@AEBV?$BSTObjectArena@PEBVBGSKeyword@@UBSTObjectArenaScrapAlloc@@$0CA@@@@Z":"0x141408290",
 "?GameScript_HasKeywordsImpl_RefrOrInventoryObj@ns_GameScript_mem_ObjectReference_HasKeywordInFormList@@YA_NAEBURefrOrInventoryObj@GameScript@1@AEBV?$BSTObjectArena@PEBVBGSKeyword@ns_GameScript_mem_ObjectReference_HasKeywordInFormList@@UBSTObjectArenaScrapAlloc@2@$0CA@@1@@Z":"0x141408290",
 "?GameScript_LogFormError_TESForm@ns_GameScript_mem_ObjectReference_RemoveDependentAnimatedObjectReference@@YAXPEBUObjectRef@1@PEBDPEAULocalVM@1@II@Z":"0x141359110",

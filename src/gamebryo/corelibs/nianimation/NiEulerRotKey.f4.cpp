@@ -5,13 +5,7 @@
 
 // @f4 0x141c4d610  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:276
 namespace ns_NiEulerRotKey_CreateFromStream {
-class NiStream {
-public:
-    virtual ~NiStream();
-    char pad08[0x390];
-    NiBinaryStream* m_pkIstr;
-    NiBinaryStream* m_pkOstr;
-};
+class NiStream;
 
 template <class T>
 inline void NiStreamLoadBinary(NiStream& stream, T& value)

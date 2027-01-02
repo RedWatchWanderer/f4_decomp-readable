@@ -459,10 +459,7 @@ public:
     unsigned char pad00[4];
 };
 
-class NiFloatKey : public NiAnimationKey {
-public:
-    float m_fValue;
-};
+class NiFloatKey;
 
 class NiObject {
 public:

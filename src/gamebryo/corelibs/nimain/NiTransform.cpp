@@ -166,11 +166,6 @@ struct VTable {
     uint64_t (*DoWrite)(void* self, void* dest, uint32_t size);
 };
 
-struct Object {
-    void* vtable;
-    uint64_t unk08;
-};
-
 struct Stream {
     VTable* vtable;
     uint64_t offset;

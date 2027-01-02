@@ -1442,10 +1442,6 @@ void NiGeometry::ProcessClone(NiCloningProcess &kCloning) {
 
 // @f4 0x141bc7a00  gamebryo/corelibs/nimain/NiGeometry.cpp:329
 namespace ns_NiGeometry_PostLinkObject {
-struct NiProperty {
-    char base[0x18];
-    void* m_spControllers;
-};
 
 struct NiGeometry {
     char base[0x108];

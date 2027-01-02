@@ -1291,15 +1291,6 @@ struct NiAVObject
     virtual void Accept(NiUpdateData* v);
 };
 
-struct Node
-{
-    char pad00[0x18];
-    NiTimeController* children;    // 0x18
-    char pad20[0x108];
-    NiAVObject** items;           // 0x128
-    uint16_t itemCount;               // 0x130 (+0x132 in original layout)
-};
-
 struct NiNode
 {
     char pad00[0x18];

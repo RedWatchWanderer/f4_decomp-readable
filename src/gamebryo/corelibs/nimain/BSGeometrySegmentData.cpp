@@ -2555,11 +2555,7 @@ struct BSGeometrySegmentData
         unsigned char ucDisabledCount;   // 0x10
     };
 
-    struct DrawData
-    {
-        unsigned int uiStartIndex;    // 0x00
-        unsigned int uiNumPrimitives; // 0x04
-    };
+    struct DrawData;
 
     char niObjectBase[0x10];                          // 0x00 NiObject
     BSGeometrySegmentSharedData* spSharedData;        // 0x10
@@ -3161,13 +3157,6 @@ struct Segment
     uint32_t uiChildCount;
     uint8_t ucDisabledCount;
 };
-struct BSGeometrySegmentSharedData
-{
-    void* allocator;
-    void* SSFFileName;
-    uint64_t countAndCapacity;
-    uint32_t* pSegmentStarts;
-};
 struct BSGeometrySegmentData
 {
     void* allocator;
@@ -3226,12 +3215,6 @@ struct BSGeometrySegmentData_Segment
     uint32_t uiChildCount;
     uint8_t ucDisabledCount;
     uint8_t reserved1[3];
-};
-
-struct BSGeometrySegmentSharedData
-{
-    uint8_t reserved[0x18];
-    uint32_t* pSegmentStarts; // first record of each group
 };
 
 struct BSGeometrySegmentData
@@ -3992,11 +3975,6 @@ namespace ns_BSTScatterTableBase_ForEachImpl_lambda_ca1f0a0e {
 struct Segment {
   unsigned uiFirstIndex, uiTriangles, uiParent, uiChildren;
   unsigned char ucDisabledCount;
-};
-
-struct BSGeometrySegmentSharedData {
-  void *pMetadata[3];
-  unsigned *pSegmentStarts;
 };
 
 struct BSGeometrySegmentData {

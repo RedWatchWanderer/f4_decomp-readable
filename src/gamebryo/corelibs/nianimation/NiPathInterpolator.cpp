@@ -1192,19 +1192,9 @@ struct KeyGroup
     uint8_t keySize;
 };
 
-// src: RTTI (NiPosData); its key group as nif.xml names it (Data)
-class NiPosData : public NiObject
-{
-public:
-    KeyGroup data;
-};
+class NiPosData;
 
-// src: RTTI (NiFloatData); its key group as nif.xml names it (Data)
-class NiFloatData : public NiObject
-{
-public:
-    KeyGroup data;
-};
+class NiFloatData;
 
 // Makes a float data's keys cover a time range.
 void NiFloatData_GuaranteeKeysAtStartAndEnd(NiFloatData* data, float start, float end);

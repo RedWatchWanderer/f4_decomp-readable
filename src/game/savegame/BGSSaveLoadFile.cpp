@@ -73,14 +73,7 @@ struct BSFileVtbl {
     __int64(__fastcall* DoWrite)(void* apFile, const void* apBuffer, unsigned __int64 aiBytes);
 };
 
-struct BSFile {
-    BSFileVtbl* vtable;             // 0x00
-    __int64 m_uiAbsoluteCurrentPos; // 0x08
-
-    __int64 DoWrite(const void* apBuffer, unsigned __int64 aiBytes) {
-        return vtable->DoWrite(this, apBuffer, aiBytes);
-    }
-};
+class BSFile;
 
 // src: PDB 1.10.155
 struct BGSSaveLoadFile {

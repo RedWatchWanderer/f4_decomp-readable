@@ -72,11 +72,7 @@ public:
 
 namespace BSScript
 {
-    class Object
-    {
-    public:
-        uint64_t GetHandle() const;
-    };
+    class Object;
 
     bool IsTypeOrParentType(const BSFixedString& arTypeName, const Object& arObject);
 

@@ -1484,16 +1484,9 @@ namespace ns_GameScript_HitFilterSet_Load {
 
 namespace BSScript
 {
-    class IVMSaveLoadInterface
-    {
-    public:
-        virtual ~IVMSaveLoadInterface() {}
-    };
+    class IVMSaveLoadInterface;
 
-    struct IHandleReaderWriter
-    {
-        virtual ~IHandleReaderWriter() {}
-    };
+    struct IHandleReaderWriter;
 
     struct IObjectHandlePolicy
     {

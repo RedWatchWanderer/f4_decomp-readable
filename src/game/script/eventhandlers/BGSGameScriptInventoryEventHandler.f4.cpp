@@ -136,10 +136,7 @@ public:
 namespace BSScript {
 class Object;
 class IVirtualMachine;
-class IVMSaveLoadInterface {
-public:
-  virtual ~IVMSaveLoadInterface();
-};
+class IVMSaveLoadInterface;
 } // namespace BSScript
 
 namespace BSContainer {

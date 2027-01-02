@@ -2825,10 +2825,7 @@ struct SequenceVTable {
     void* reserved[40];
     bool (*Deactivate)(NiControllerSequence*, float, bool);
 };
-class NiControllerSequence {
-public:
-    SequenceVTable* vtable;
-};
+class NiControllerSequence;
 
 namespace BSCRC32
 {
@@ -4146,11 +4143,7 @@ RefCell42a* NiPointer_NiControllerSequence_operator_assign_NiControllerManager_2
 namespace ns_NiPointer_NiControllerSequence_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-struct NiTexture
-{
-    void** vtbl;
-    volatile long m_uiRefCount;
-};
+class NiTexture;
 
 struct NiPointer
 {

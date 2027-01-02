@@ -833,8 +833,8 @@ protected:
 
 namespace BSScript
 {
-    class IVMSaveLoadInterface { public: virtual ~IVMSaveLoadInterface(); };
-    struct IHandleReaderWriter { virtual ~IHandleReaderWriter(); };
+    class IVMSaveLoadInterface;
+    struct IHandleReaderWriter;
 }
 
 struct Entry

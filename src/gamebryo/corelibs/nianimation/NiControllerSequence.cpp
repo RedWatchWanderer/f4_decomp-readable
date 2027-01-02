@@ -144,14 +144,6 @@ public:
     virtual bool IsEqual(NiObject* a_object);
 };
 
-class NiInterpolator : public NiObject
-{
-};
-
-class NiInterpController : public NiObject
-{
-};
-
 class NiBlendInterpolator;
 class NiTextKeyExtraData : public NiObject
 {
@@ -1789,14 +1781,7 @@ public:
         uint8_t unk10[0x20 - 0x10];
     };
 
-    // The names that bind a slot to its target (40 bytes).  Reasoned layout.
-    struct IDTag {
-        BSFixedString m_kAVObjectName;
-        BSFixedString m_kPropertyType;
-        BSFixedString m_kCtlrType;
-        BSFixedString m_kCtlrID;
-        BSFixedString m_kInterpolatorID;
-    };
+    class IDTag;
 
     enum CycleType {
     };
@@ -3973,11 +3958,7 @@ InterpArrayItem* NiControllerSequence_InterpArrayItem_operator_assign(InterpArra
 namespace ns_NiPointer_BSAnimNote_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-struct NiTexture
-{
-    void** vtbl;
-    volatile long m_uiRefCount;
-};
+class NiTexture;
 
 struct NiPointer
 {

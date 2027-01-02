@@ -830,12 +830,7 @@ bool LOSDirectEventData::Update(bool& arPerformedLOSCheck, const BSScript::IObje
 
 // @f4 0x141331d80  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:563
 namespace ns_GameScript_Internal_LOSDirectEventData_PreSave {
-// The save string table.  src: PC_PDB_2019
-class WritableStringTable
-{
-public:
-    void AddToStringTable(BSFixedString const& str);
-};
+class WritableStringTable;
 
 // The save/load interface.  src: PC_PDB_2019
 class IVMSaveLoadInterface
@@ -881,10 +876,7 @@ void LOSDirectEventData::PreSave(IVMSaveLoadInterface& arSaveLoadInterface) cons
 // @f4 0x141331de0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:575
 namespace ns_GameScript_Internal_LOSDirectEventData_Save {
 
-struct WritableStringTable
-{
-    uint64_t spStringTable;
-};
+struct WritableStringTable;
 
 struct IVMSaveLoadInterface
 {

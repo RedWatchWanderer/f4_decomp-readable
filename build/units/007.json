@@ -27355,7 +27355,7 @@
 "?GameScript_Internal_CallbackList_scalar_deleting_dtor@ns_BSTSmartPointer_operator_assign_GameScript_Internal_CallbackList_BGSGameScriptAnimCallbackMgr@@YAXPEAUGameScript_Internal_CallbackList@1@H@Z":"0x1412d1420",
 "?GameScript_Internal_CallbackList_scalar_deleting_dtor@ns_BSTSmartPointer_operator_assign_GameScript_Internal_CallbackList_BGSGameScriptAnimCallbackMgr_2@@YAXPEAXH@Z":"0x1412d1420",
 "?GameScript_Internal_LatentAnimationCallback_Save@ns_GameScript_SaveArrayFunctor_operator_call@@YA_NPEBULatentAnimationCallback@Internal@GameScript@1@PEAUBSStorage@1@@Z":"0x1412c8c60",
-"?GameScript_Internal_LatentAnimationCallback_Save@ns_GameScript_SaveArrayFunctor_operator_call@@YA_NPEBULatentAnimationCallback@Internal@GameScript@1@PEAVBSStorage@@@Z":"0x1412c8c60",
+"?GameScript_Internal_LatentAnimationCallback_Save@ns_GameScript_SaveArrayFunctor_operator_call@@YA_NPEBVLatentAnimationCallback@Internal@GameScript@1@PEAVBSStorage@@@Z":"0x1412c8c60",
 "?GameScript_PersistObject_data@ns_atexit_GameScript_kPersistedInputLayers@@3HA":"0x145adcac0",
 "?GameScript_PersistObject_data@ns_init_GameScript_kPersistedInputLayers@@3PAEA":"0x145adcac0",
 "?GameScript_bDelayFunctorFactoriesInitialized@ns_GameScript_DelayFunctorFactory_UnregisterFactory@@3EA":"0x145adc900",
@@ -38623,7 +38623,7 @@
 },
 {
 "address":"0x1412ed110",
-"symbol":"?GameScript_HitFilterSet_Save@HitFilterSet@ns_GameScript_HitFilterSet_Save@@QEBA_NAEBUIVMSaveLoadInterface@BSScript@2@AEBUIHandleReaderWriter@42@AEAUBSStorage@2@@Z",
+"symbol":"?GameScript_HitFilterSet_Save@HitFilterSet@ns_GameScript_HitFilterSet_Save@@QEBA_NAEBVIVMSaveLoadInterface@BSScript@2@AEBUIHandleReaderWriter@42@AEAUBSStorage@2@@Z",
 "size":209
 },
 {
@@ -39478,12 +39478,12 @@
 },
 {
 "address":"0x1412fb4c0",
-"symbol":"?SaveMap@GameScript@ns_GameScript_SaveMap_HitFilterSet@@YA_NAEBV?$BSTHashMap@V?$BSTSmartPointer@VObject@BSScript@ns_GameScript_SaveMap_HitFilterSet@@UBSTSmartPointerIntrusiveRefCount@3@@ns_GameScript_SaveMap_HitFilterSet@@V?$BSTSmartPointer@VHitFilterSet@?A0x@GameScript@ns_GameScript_SaveMap_HitFilterSet@@UBSTSmartPointerIntrusiveRefCount@4@@2@UBSTDefaultScatterTable@2@@2@AEBUSortBySaveIDFunctor@12@AEBUlambda_d3ac920323600563096ad98bae52a445@12@AEBVIVMSaveLoadInterface@BSScript@2@AEBUIHandleReaderWriter@72@AEAUBSStorage@2@@Z",
+"symbol":"?SaveMap@GameScript@ns_GameScript_SaveMap_HitFilterSet@@YA_NAEBV?$BSTHashMap@V?$BSTSmartPointer@VObject@BSScript@ns_GameScript_SaveMap_HitFilterSet@@UBSTSmartPointerIntrusiveRefCount@3@@ns_GameScript_SaveMap_HitFilterSet@@V?$BSTSmartPointer@VHitFilterSet@?A0x@GameScript@ns_GameScript_SaveMap_HitFilterSet@@UBSTSmartPointerIntrusiveRefCount@4@@2@UBSTDefaultScatterTable@2@@2@AEBVSortBySaveIDFunctor@12@AEBUlambda_d3ac920323600563096ad98bae52a445@12@AEBVIVMSaveLoadInterface@BSScript@2@AEBUIHandleReaderWriter@72@AEAUBSStorage@2@@Z",
 "size":673
 },
 {
 "address":"0x1412fb770",
-"symbol":"?SaveMap@GameScript@ns_GameScript_SaveMap_MagicEffectApplyFilterSet@@YA_NAEBV?$BSTHashMap@V?$BSTSmartPointer@VObject@BSScript@ns_GameScript_SaveMap_MagicEffectApplyFilterSet@@UBSTSmartPointerIntrusiveRefCount@3@@ns_GameScript_SaveMap_MagicEffectApplyFilterSet@@V?$BSTSmartPointer@VMagicEffectApplyFilterSet@?A0x@GameScript@ns_GameScript_SaveMap_MagicEffectApplyFilterSet@@UBSTSmartPointerIntrusiveRefCount@4@@2@UBSTDefaultScatterTable@2@@2@AEBUSortBySaveIDFunctor@12@AEBUlambda_a93e9d24ccf3292806f50092f1fb0717@12@AEBVIVMSaveLoadInterface@BSScript@2@AEBUIHandleReaderWriter@72@AEAUBSStorage@2@@Z",
+"symbol":"?SaveMap@GameScript@ns_GameScript_SaveMap_MagicEffectApplyFilterSet@@YA_NAEBV?$BSTHashMap@V?$BSTSmartPointer@VObject@BSScript@ns_GameScript_SaveMap_MagicEffectApplyFilterSet@@UBSTSmartPointerIntrusiveRefCount@3@@ns_GameScript_SaveMap_MagicEffectApplyFilterSet@@V?$BSTSmartPointer@VMagicEffectApplyFilterSet@?A0x@GameScript@ns_GameScript_SaveMap_MagicEffectApplyFilterSet@@UBSTSmartPointerIntrusiveRefCount@4@@2@UBSTDefaultScatterTable@2@@2@AEBVSortBySaveIDFunctor@12@AEBUlambda_a93e9d24ccf3292806f50092f1fb0717@12@AEBVIVMSaveLoadInterface@BSScript@2@AEBUIHandleReaderWriter@72@AEAUBSStorage@2@@Z",
 "size":673
 },
 {
@@ -45815,7 +45815,7 @@
 "?BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptLOSEventHandler@@3PAEA":"0x1438cd038",
 "?BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSGameScriptLOSEventHandler@@3PAEA":"0x1438cd028",
 "?BSReadWriteLock_ctor@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSGameScriptLOSEventHandler@@YAXPEAX@Z":"0x141b10910",
-"?BSScript_ArrayWrapper_ReplaceArray@ns_BGSGameScriptCustomEventHandler_lambda_b71d28fc_operator_call@@YAXPEAUVariable@BSScript@1@PEBUScrapVarArray@1@PEAUIVirtualMachine@31@@Z":"0x141317920",
+"?BSScript_ArrayWrapper_ReplaceArray@ns_BGSGameScriptCustomEventHandler_lambda_b71d28fc_operator_call@@YAXPEAUVariable@BSScript@1@PEBUScrapVarArray@1@PEAVIVirtualMachine@31@@Z":"0x141317920",
 "?BSScript_ArrayWrapper_ReplaceArray@ns_BSScript_ArrayWrapper_BSScript_Variable_ctor_BSScrapArrayAllocator@@YAXPEAX@Z":"0x141317920",
 "?BSScript_Array_dtor@ns_BSScript_Array_scalar_deleting_dtor@@YAXPEAUArray@1@@Z":"0x142718050",
 "?BSScript_Array_dtor@ns_BSScript_Array_scalar_deleting_dtor@@YAXPEAUScriptType@1@@Z":"0x142718050",
@@ -49805,7 +49805,7 @@
 },
 {
 "address":"0x14130dba0",
-"symbol":"?std_Func_class_Do_alloc_SingleActorArgument@ns_std_Func_class_Do_alloc_SingleActorArgument@@YAXPEAUstd__Func_class@1@AEAUSingleActorArgument@GameScript@1@U?$BSTThreadScrapSTLAllocator@X@std@1@@Z",
+"symbol":"?std_Func_class_Do_alloc_SingleActorArgument@ns_std_Func_class_Do_alloc_SingleActorArgument@@YAXPEAUstd__Func_class@1@AEAVSingleActorArgument@GameScript@1@U?$BSTThreadScrapSTLAllocator@X@std@1@@Z",
 "size":160
 },
 {
@@ -49855,7 +49855,7 @@
 },
 {
 "address":"0x14130e3e0",
-"symbol":"?std_Func_class_Reset_alloc_SingleActorArgument@ns_std_Func_class_Reset_alloc_SingleActorArgument@@YAXPEAUstd__Func_class@1@AEAUSingleActorArgument@GameScript@1@U?$BSTThreadScrapSTLAllocator@X@std@1@@Z",
+"symbol":"?std_Func_class_Reset_alloc_SingleActorArgument@ns_std_Func_class_Reset_alloc_SingleActorArgument@@YAXPEAUstd__Func_class@1@AEAVSingleActorArgument@GameScript@1@U?$BSTThreadScrapSTLAllocator@X@std@1@@Z",
 "size":160
 },
 {
@@ -77252,7 +77252,7 @@
 },
 {
 "address":"0x141c27020",
-"symbol":"?Unregister@BSAnimNoteListener@ns_BSAnimNoteListener_Unregister@@QEAA_NW4AnimNoteType@BSAnimNote@2@PEAUIBSAnimNoteReceiver@2@@Z",
+"symbol":"?Unregister@BSAnimNoteListener@ns_BSAnimNoteListener_Unregister@@QEAA_NW4AnimNoteType@BSAnimNote@2@PEAVIBSAnimNoteReceiver@2@@Z",
 "size":213
 },
 {

@@ -1219,18 +1219,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 {
 };
 
-// src: PDB 1.10.155 (class NiObjectNET and its enumerators)
-class NiObjectNET
-{
-public:
-    enum CopyType
-    {
-        COPY_NONE = 0,
-        COPY_EXACT = 1,
-        COPY_UNIQUE = 2
-    };
-};
-
 // src: PDB 1.10.155 (class NiCloningProcess: its nested table type, the members at their offsets, the size, 0x78)
 class NiCloningProcess
 {

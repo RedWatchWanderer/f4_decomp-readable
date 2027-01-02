@@ -115,15 +115,6 @@ public:
     float m_afExtent[3];
 };
 
-// src: PDB 1.10.155 (members)
-class NiSphere
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
-
 // src: PDB 1.10.155 (base, member, GetBox)
 class NiBoxBV : public NiBoundingVolume
 {

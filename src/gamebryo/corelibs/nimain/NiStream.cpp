@@ -1451,12 +1451,7 @@ struct StreamObjectGroups
 // src: reasoned name from the stream's object-to-link-ID map
 class RegisteredObjectMap
 {
-    struct Entry
-    {
-        Entry* next;
-        const NiObject* object;
-        uint32_t linkID;
-    };
+    struct Entry;
 
     virtual ~RegisteredObjectMap();
     uint32_t bucketCount;
@@ -1693,13 +1688,6 @@ struct NiObject {
     virtual void SaveBinary(NiStream* stream);
 
     long m_uiRefCount;
-};
-
-struct NiBinaryStream {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void Seek();
-    virtual uint64_t GetPosition();
 };
 
 struct ObjectSizes {
@@ -2536,17 +2524,7 @@ extern "C" void NiStream_SaveObjectGroups(NiStream* self)
 }   // namespace ns_NiStream_SaveObjectGroups
 
 // @f4 0x141bbca80  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
-struct Stream
-{
-	virtual void F0();
-	virtual void F1();
-	virtual void F2();
-	virtual void F3();
-	virtual void F4();
-	virtual void F5();
-	virtual __int64 DoWrite(const void* apBuffer, unsigned __int64 auiSize);
-	__int64 m_uiAbsoluteCurrentPos;
-};
+struct Stream;
 
 void NiBinaryStreamSave_bool(Stream* os, const void* pValue, unsigned int uiNumEls)
 {
@@ -5654,11 +5632,7 @@ uint32_t NiTArray_SetAtGrow_NiStream(NiTArray* object, uint32_t uiIndex, void* e
 
 // @f4 0x141bbf470  gamebryo/corelibs/nimain/NiTLargeArray.inl:185
 namespace ns_NiTLargeArray_SetAtGrow {
-// A slot of the sparse array: one reference-counted pointer.
-struct Slot
-{
-    void* m_pObject;  // 0x00
-};
+struct Slot;
 
 // The sparse slot array; only the fields this wrapper touches are modelled.
 struct NiTLargeArray

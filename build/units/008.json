@@ -21293,7 +21293,7 @@
 },
 {
 "address":"0x141baf2c0",
-"symbol":"?AppendTextureSet@NiGeometryData@ns_NiGeometryData_AppendTextureSet@@QEAAXPEAUNiPoint2@2@@Z",
+"symbol":"?AppendTextureSet@NiGeometryData@ns_NiGeometryData_AppendTextureSet@@QEAAXPEAVNiPoint2@2@@Z",
 "size":134
 },
 {
@@ -80791,7 +80791,7 @@
 "?NiMemManager_ms_pkMemManager@ns_NiExternalAlignedRealloc@@3PEAVNiMemManager@1@EA":"0x145b67290",
 "?NiMemManager_ms_pkMemManager@ns_NiExternalFree@@3PEAPEAVAllocator@1@EA":"0x145b67290",
 "?NiMemManager_ms_pkMemManager@ns_NiExternalFree@@3PEAPEAVNiAllocator@1@EA":"0x145b67290",
-"?NiMemManager_ms_pkMemManager@ns_NiExternalMalloc@@3PEIAUNiMemManager@1@EIA":"0x145b67290",
+"?NiMemManager_ms_pkMemManager@ns_NiExternalMalloc@@3PEIAVNiMemManager@1@EIA":"0x145b67290",
 "?NiMemManager_ms_pkMemManager@ns_NiExternalRealloc@@3PEAVNiMemManager@1@EA":"0x145b67290",
 "?NiMemManager_ms_pkMemManager@ns_NiFree@@3PEAVNiMemManager@1@EA":"0x145b67290",
 "?NiMemManager_ms_pkMemManager@ns_NiMalloc@@3PEIAVNiMemManager@1@EIA":"0x145b67290",

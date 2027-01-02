@@ -843,47 +843,6 @@ public:
   virtual void InitiateGetUpPackage() throw();
   char refrData[0x120];
 };
-class ActorState {
-public:
-  virtual void state00();
-  virtual void state01();
-  virtual void state02();
-  virtual void state03();
-  virtual void state04();
-  virtual void state05();
-  virtual void state06();
-  virtual void state07();
-  virtual void state08();
-  virtual void state09();
-  virtual void state0a();
-  virtual void state0b();
-  virtual void state0c();
-  virtual void state0d();
-  virtual void state0e();
-  virtual void state0f();
-  virtual void state10();
-  virtual void state11();
-  virtual void state12();
-  virtual void state13();
-  virtual void state14();
-  virtual void state15();
-  virtual void state16();
-  virtual void state17();
-  virtual void state18();
-  virtual void state19();
-  virtual void state1a();
-  virtual void state1b();
-  virtual void state1c();
-  virtual void state1d();
-  virtual void state1e();
-  virtual void state1f();
-  virtual void state20();
-  virtual void state21();
-  virtual void state22();
-  virtual void state23();
-  virtual unsigned int DoGetSitSleepState() const throw();
-  char stateData[8];
-};
 class Actor : public RefrStub, public ActorState {
 public:
   bool IsInSittingSleepingState(bool abIncludeMount) throw();
@@ -1577,11 +1536,6 @@ public:
 };
 
 
-// src: RTTI (PathingRequest)
-class PathingRequest : public BSPathingRequest
-{
-};
-
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
 struct BSTSmartPointer
@@ -1836,14 +1790,7 @@ public:
 };
 
 
-// src: PC_PDB_2019 (CustomActorPackageData)
-class CustomActorPackageData
-{
-public:
-    void* m_vtable;                     // 00 (ActorPackageData)
-    BGSPackageDataList PackageData;     // 08
-    IProcedureTreeExecState* pProcedureExecState;          // 20
-};
+class CustomActorPackageData;
 
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation
