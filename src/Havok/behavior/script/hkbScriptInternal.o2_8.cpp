@@ -505,43 +505,34 @@ void hkbInternal_hks_BytecodeWriter_dumpChar(uint64_t self,uint8_t x)
 
 // @f4 0x141a1d5d0  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:164
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpInt {
-struct Object;
 namespace hkbInternal { namespace hks {
 
-static void endianSwap(Object* o, void* p)
+// Reverses the bytes of a value of 2, 4 or 8 bytes.
+static void endianSwap(char* x, unsigned __int64 size)
 {
-    unsigned char* b = (unsigned char*)o;
-    unsigned __int64 n = (unsigned __int64)p;
-    if (n <= 1) {
-        return;
-    }
-    unsigned char* lo = b;
-    unsigned char* hi = b + n - 1;
-    if (b[0] == 1) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 2) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 3) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 4) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 5) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 6) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 7) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 8) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
+    char t;
+    switch (size)
+    {
+    case 2:
+        t = x[0]; x[0] = x[1]; x[1] = t;
+        break;
+    case 4:
+        t = x[0]; x[0] = x[3]; x[3] = t;
+        t = x[1]; x[1] = x[2]; x[2] = t;
+        break;
+    case 8:
+        t = x[0]; x[0] = x[7]; x[7] = t;
+        t = x[1]; x[1] = x[6]; x[6] = t;
+        t = x[2]; x[2] = x[5]; x[5] = t;
+        t = x[3]; x[3] = x[4]; x[4] = t;
+        break;
     }
 }
 
 template <typename T>
 inline T swapEndian(T v)
 {
-    endianSwap((Object*)&v, (void*)sizeof(T));
+    endianSwap((char*)&v, sizeof(T));
     return v;
 }
 
@@ -572,43 +563,34 @@ void BytecodeWriter::dumpInt(int x)
 
 // @f4 0x141a1d620  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:169
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpUint64 {
-struct Object;
 namespace hkbInternal { namespace hks {
 
-static void endianSwap(Object* o, void* p)
+// Reverses the bytes of a value of 2, 4 or 8 bytes.
+static void endianSwap(char* x, unsigned __int64 size)
 {
-    unsigned char* b = (unsigned char*)o;
-    unsigned __int64 n = (unsigned __int64)p;
-    if (n <= 1) {
-        return;
-    }
-    unsigned char* lo = b;
-    unsigned char* hi = b + n - 1;
-    if (b[0] == 1) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 2) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 3) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 4) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 5) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 6) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 7) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 8) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
+    char t;
+    switch (size)
+    {
+    case 2:
+        t = x[0]; x[0] = x[1]; x[1] = t;
+        break;
+    case 4:
+        t = x[0]; x[0] = x[3]; x[3] = t;
+        t = x[1]; x[1] = x[2]; x[2] = t;
+        break;
+    case 8:
+        t = x[0]; x[0] = x[7]; x[7] = t;
+        t = x[1]; x[1] = x[6]; x[6] = t;
+        t = x[2]; x[2] = x[5]; x[5] = t;
+        t = x[3]; x[3] = x[4]; x[4] = t;
+        break;
     }
 }
 
 template <typename T>
 inline T swapEndian(T v)
 {
-    endianSwap((Object*)&v, (void*)sizeof(T));
+    endianSwap((char*)&v, sizeof(T));
     return v;
 }
 
@@ -639,43 +621,34 @@ void BytecodeWriter::dumpUint64(unsigned __int64 x)
 
 // @f4 0x141a1d670  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:174
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpNumber {
-struct Object;
 namespace hkbInternal { namespace hks {
 
-static void endianSwap(Object* o, void* p)
+// Reverses the bytes of a value of 2, 4 or 8 bytes.
+static void endianSwap(char* x, unsigned __int64 size)
 {
-    unsigned char* b = (unsigned char*)o;
-    unsigned __int64 n = (unsigned __int64)p;
-    if (n <= 1) {
-        return;
-    }
-    unsigned char* lo = b;
-    unsigned char* hi = b + n - 1;
-    if (b[0] == 1) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 2) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 3) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 4) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 5) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 6) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 7) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 8) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
+    char t;
+    switch (size)
+    {
+    case 2:
+        t = x[0]; x[0] = x[1]; x[1] = t;
+        break;
+    case 4:
+        t = x[0]; x[0] = x[3]; x[3] = t;
+        t = x[1]; x[1] = x[2]; x[2] = t;
+        break;
+    case 8:
+        t = x[0]; x[0] = x[7]; x[7] = t;
+        t = x[1]; x[1] = x[6]; x[6] = t;
+        t = x[2]; x[2] = x[5]; x[5] = t;
+        t = x[3]; x[3] = x[4]; x[4] = t;
+        break;
     }
 }
 
 template <typename T>
 inline T swapEndian(T v)
 {
-    endianSwap((Object*)&v, (void*)sizeof(T));
+    endianSwap((char*)&v, sizeof(T));
     return v;
 }
 
@@ -706,43 +679,34 @@ void BytecodeWriter::dumpNumber(float x)
 
 // @f4 0x141a1d6c0  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:179
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpSize {
-struct Object;
 namespace hkbInternal { namespace hks {
 
-static void endianSwap(Object* o, void* p)
+// Reverses the bytes of a value of 2, 4 or 8 bytes.
+static void endianSwap(char* x, unsigned __int64 size)
 {
-    unsigned char* b = (unsigned char*)o;
-    unsigned __int64 n = (unsigned __int64)p;
-    if (n <= 1) {
-        return;
-    }
-    unsigned char* lo = b;
-    unsigned char* hi = b + n - 1;
-    if (b[0] == 1) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 2) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 3) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 4) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 5) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 6) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 7) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else if (b[0] == 8) {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
-    } else {
-        while (lo < hi) { unsigned char t = *lo; *lo++ = *hi; *hi-- = t; }
+    char t;
+    switch (size)
+    {
+    case 2:
+        t = x[0]; x[0] = x[1]; x[1] = t;
+        break;
+    case 4:
+        t = x[0]; x[0] = x[3]; x[3] = t;
+        t = x[1]; x[1] = x[2]; x[2] = t;
+        break;
+    case 8:
+        t = x[0]; x[0] = x[7]; x[7] = t;
+        t = x[1]; x[1] = x[6]; x[6] = t;
+        t = x[2]; x[2] = x[5]; x[5] = t;
+        t = x[3]; x[3] = x[4]; x[4] = t;
+        break;
     }
 }
 
 template <typename T>
 inline T swapEndian(T v)
 {
-    endianSwap((Object*)&v, (void*)sizeof(T));
+    endianSwap((char*)&v, sizeof(T));
     return v;
 }
 

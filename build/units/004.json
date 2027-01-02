@@ -69019,6 +69019,7 @@
 "?GenerateCRC@BSCRC32@ns_BuildThreadMap@@YAXAEAIII@Z":"0x141b107a0",
 "?GenerateCRC@BSCRC32@ns_CombatBehaviorController_GetResourcePriority@@YAXAEAI_KI@Z":"0x141b10830",
 "?GetInitialUpdate@CombatBehaviorThread@ns_CombatBehavior_CheckTargetChanged@@QEBA_NXZ":"0x1410c7cf0",
+"?GetNewEntry@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IPEAVCombatBehaviorThread@ns_BuildThreadMap@@UBSTScatterTableDefaultKVStorage@2@U?$BSTScatterTableDefaultHashPolicy@I@2@V?$BSTScatterTableScrapAllocator@U?$BSTScatterTableEntry@IPEAVCombatBehaviorThread@ns_BuildThreadMap@@UBSTScatterTableDefaultKVStorage@2@@ns_BuildThreadMap@@@2@$07@ns_BuildThreadMap@@@ns_BuildThreadMap@@QEAAPEAU?$BSTScatterTableEntry@IPEAVCombatBehaviorThread@ns_BuildThreadMap@@UBSTScatterTableDefaultKVStorage@2@@2@PEAU32@@Z":"0x1410c28e0",
 "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@XZ":"0x141b0e470",
 "?IBSTCreator_BSPathingRequest_vftable@ns_atexit_autoRegisterCombatPathingGoalPolicyAvoidThreat@@3PAEA":"0x142c69d18",
 "?IBSTCreator_CombatObjectBase_vftable@ns_atexit_autoRegisterCombatPathingGoalPolicyAvoidThreat@@3PAEA":"0x142d096b8",

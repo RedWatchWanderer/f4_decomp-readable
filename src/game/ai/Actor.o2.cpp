@@ -372,12 +372,12 @@ extern void* BSTSingletonSDMBase_pinstanceS_ActorMediator;
 
 class TESActionData {
 public:
-    virtual void vf() {}
+    virtual void vf();
 };
 
 class BGSActionData {
 public:
-    virtual void vf() {}
+    virtual void vf();
 };
 
 struct ActionMember {

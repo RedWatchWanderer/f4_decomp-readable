@@ -1001,7 +1001,7 @@ namespace Scaleform
         template <class Container>
         inline unsigned int PathDataEncoder<Container>::WriteUInt15(unsigned int value)
         {
-            if (value < (1 << 7))
+            if (value <= 127)
             {
                 Data->PushBack((unsigned char)(value << 1));
                 return 1;
@@ -1855,7 +1855,7 @@ namespace Scaleform
         template <class Container>
         inline unsigned int PathDataEncoder<Container>::WriteUInt15(unsigned int value)
         {
-            if (value < (1 << 7))
+            if (value <= 127)
             {
                 Data->PushBack((unsigned char)(value << 1));
                 return 1;

@@ -24,8 +24,8 @@ class TESWorldSpace;
 
 struct BSHandleEntry
 {
-    BSHandleRefObject* pObject;
     uint32_t uiFlags;
+    BSHandleRefObject* pObject;
 };
 extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
@@ -41,27 +41,26 @@ bool BSPointerHandleManagerInterface<T, U>::GetSmartPointer(
     const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle,
     NiPointer<T>& spSmartPointerOut)
 {
-    uint32_t uiHandle = aHandle.iBits;
+    const uint32_t uiHandle = aHandle.iBits;
     if (uiHandle != 0)
     {
-        uint32_t uiIndex = uiHandle & 0x1FFFFF;
-        uint32_t uiAge = uiHandle & 0x3E00000;
+        const uint32_t uiIndex = uiHandle & 0x1FFFFF;
+        const uint32_t uiAge = uiHandle & 0x3E00000;
         BSHandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-        BSHandleRefObject* pObj = rEntry.pObject;
-        spSmartPointerOut = pObj ? static_cast<T*>(pObj) : 0;
-        uint32_t uiEntryFlags = rEntry.uiFlags;
-        if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
+        spSmartPointerOut = static_cast<T*>(rEntry.pObject);
+
+        // the entry must still be in use, of the handle's age, and the object must still name this entry
+        const uint32_t uiState = rEntry.uiFlags;
+        if (!(uiState & 0x04000000) || (uiState & 0x3E00000) != uiAge ||
+            (static_cast<uint32_t>(spSmartPointerOut->m_uiRefCount) >> 11) != uiIndex)
         {
-            T* p = spSmartPointerOut;
-            if (p && (static_cast<uint32_t>(p->m_uiRefCount) >> 11) == uiIndex)
-            {
-                return spSmartPointerOut != 0;
-            }
+            spSmartPointerOut = 0;
         }
-        spSmartPointerOut = 0;
-        return spSmartPointerOut != 0;
     }
-    spSmartPointerOut = 0;
+    else
+    {
+        spSmartPointerOut = 0;
+    }
     return spSmartPointerOut != 0;
 }
 

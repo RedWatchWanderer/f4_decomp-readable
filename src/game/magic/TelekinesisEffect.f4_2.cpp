@@ -740,6 +740,7 @@ class hknpCollisionQueryCollector
 public:
     hknpCollisionQueryCollector() : m_hints(0) {}
     virtual ~hknpCollisionQueryCollector() {}
+    virtual void __first_virtual_table_function__();
     virtual void reset() = 0;
     virtual void addHit(const hknpCollisionResult& arHit) = 0;
     virtual bool hasHit() const = 0;
@@ -757,8 +758,8 @@ public:
     ~hknpAllHitsCollector() { reset(); }
     virtual void reset()
     {
-        m_hits.clear();
         m_earlyOutHitFraction.m_real = g_vectorfConstants_34_m128_f32_0;
+        m_hits.clear();
     }
     virtual void addHit(const hknpCollisionResult& arHit);
     virtual bool hasHit() const;

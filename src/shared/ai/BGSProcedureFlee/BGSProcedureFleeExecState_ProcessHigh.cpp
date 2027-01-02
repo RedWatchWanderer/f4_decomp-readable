@@ -86,7 +86,7 @@ public:
         H_AGE_BITS = AgeBits,
         H_AGE_OFFSET = IndexBits,
         H_ARRAY_MASK = (1 << IndexBits) - 1,
-        H_AGE_MASK = ((1 << IndexBits) - 1) << IndexBits
+        H_AGE_MASK = ((1 << AgeBits) - 1) << IndexBits
     };
 
     static const BSUntypedPointerHandle<IndexBits, AgeBits> hNull;
@@ -202,7 +202,7 @@ inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const H
 
         // the entry must still be in use, of the handle's age, and the object must still name this entry
         if (!rEntry.IsValid(uiAge) ||
-            static_cast<BSHandleRefObject*>(spSmartPointerOut)->QHandleEntryIndex() != uiIndex)
+            spSmartPointerOut->QHandleEntryIndex() != uiIndex)
         {
             spSmartPointerOut = 0;
         }

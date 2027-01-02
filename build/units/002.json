@@ -126592,6 +126592,7 @@
 "?FormatTextBuffer@ns_BSScript_FormatError_Stack@@YAHPEAD_KPEBDZZ":"0x1400431d0",
 "?GenerateCRC@BSCRC32@ns_BSScript_ErrorLogger_GetThreadWarningCount@@YAXAEAIII@Z":"0x141b107a0",
 "?GenerateCRC@BSCRC32@ns_BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger@@YAXAEAIII@Z":"0x141b107a0",
+"?GetNewEntry@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IUPerThreadErrorCounts@ErrorLogger@BSScript@ns_BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger@@UBSTScatterTableDefaultKVStorage@4@U?$BSTScatterTableDefaultHashPolicy@I@4@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IUPerThreadErrorCounts@ErrorLogger@BSScript@ns_BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger@@UBSTScatterTableDefaultKVStorage@4@@ns_BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger@@@4@$07@ns_BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger@@@ns_BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger@@QEAAPEAU?$BSTScatterTableEntry@IUPerThreadErrorCounts@ErrorLogger@BSScript@ns_BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger@@UBSTScatterTableDefaultKVStorage@4@@2@PEAU32@@Z":"0x14270cab0",
 "?Instance@MemoryManager@@SAAEAV1@XZ":"0x1400048a0",
 "?Lock@BSSpinLock@@QEAAXPEBD@Z":"0x1400244d0",
 "?MemoryManager_Instance_cbuffer@ns_BSScript_ErrorLogger_Reset@@3PADA":"0x1438cc980",

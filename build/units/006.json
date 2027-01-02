@@ -96162,6 +96162,7 @@
 "?NotifyGuardsAboutActivation@ExtraDataList@@QEAAXPEAVTESObjectREFR@@0_N@Z":"0x1400977e0",
 "?NotifyGuardsAboutActivation@ExtraDataList@ns_TelekinesisEffect_CreateSpring@@QEAAXPEAVTESObjectREFR@2@0_N@Z":"0x1400977e0",
 "?ZERO@NiPoint3@@2V1@B":"0x145c08da0",
+"?__first_virtual_table_function__@hknpCollisionQueryCollector@@UEAAXXZ":"0x140026ed0",
 "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ":"0x1414b2500",
 "?acquireReadAccess@hknpThreadSafetyCheck@ns_TelekinesisEffect_CreateSpring@@QEAAXXZ":"0x1414b2500",
 "?bhkNPCollisionObject_GetWorld@@YAPEAVhknpBSWorld@@PEAVbhkNPCollisionObject@@@Z":"0x141d7f860",
