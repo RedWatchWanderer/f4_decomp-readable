@@ -2761,7 +2761,7 @@ void PersistentStringInfo_ResolveID(__int64 self, unsigned int auiID, __int64 ar
     unsigned int v1003;
     __int64 v1005;
     __int64 v1006;
-    unsigned char bSFixedStringCS;
+    unsigned char found;
     unsigned char t2;
     if (auiID == (unsigned int)0) {
         v1003 = (unsigned int)(*(int*)BSFixedStringCS_QEmptyString_local_static_guard);
@@ -2776,8 +2776,8 @@ void PersistentStringInfo_ResolveID(__int64 self, unsigned int auiID, __int64 ar
         BSFixedStringCS_operator_assign(arString, (__int64)BSFixedStringCS_QEmptyString_empty);
         return;
     }
-    bSFixedStringCS = BSTScatterTableBase_GetAtImpl_uint_BSFixedStringCS(self + (__int64)8, (void*)(&auiID));
-    if (bSFixedStringCS == (unsigned char)0) {
+    found = BSTScatterTableBase_GetAtImpl_uint_BSFixedStringCS(self + (__int64)8, (void*)(&auiID));
+    if (found == (unsigned char)0) {
         BSFixedStringCS_operator_assign(arString, (__int64)ErrorStringC);
         return;
     }

@@ -391,10 +391,10 @@ unsigned char TestConditions(unsigned __int64 apConditions)
 {
 	if (apConditions)
 	{
-	unsigned char tESObjectREFR = TESCondition_IsTrue_TESObjectREFR(apConditions, pPlayer, pPlayer);
-	if (!tESObjectREFR)
+	unsigned char conditionsTrue = TESCondition_IsTrue_TESObjectREFR(apConditions, pPlayer, pPlayer);
+	if (!conditionsTrue)
 	{
-	return tESObjectREFR;
+	return conditionsTrue;
 	}
 	}
 	return 1;

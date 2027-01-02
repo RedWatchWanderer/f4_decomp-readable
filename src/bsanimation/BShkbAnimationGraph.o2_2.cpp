@@ -5318,7 +5318,7 @@ void init_registerBShkbAnimationGraphLoadScrapper(void)
         __int64 v1036;
         __int64 v1037;
         __int64 v1039;
-        unsigned char bShkbAnimationGraph;
+        unsigned char inserted;
         __int64 v1068;
         __int64 v1069;
         __int64 v1070;
@@ -5334,8 +5334,8 @@ void init_registerBShkbAnimationGraphLoadScrapper(void)
         v1036 = (__int64)&v_lh0;
         v1037 = (__int64)BShkbAnimationGraph_GraphTypeName;
         v1039 = (__int64)&v_lh2;
-        bShkbAnimationGraph = BSTScatterTableKernel_SetAt_BShkbAnimationGraph(v1020, v1035, (int)(v1034), v1037, v1039, v1036);
-        if (bShkbAnimationGraph == (unsigned char)0) {
+        inserted = BSTScatterTableKernel_SetAt_BShkbAnimationGraph(v1020, v1035, (int)(v1034), v1037, v1039, v1036);
+        if (inserted == (unsigned char)0) {
             do {
                 BSTScatterTableBase_Rehash_BSAnimationGraphLoadScrapper(v1020);
                 v1068 = *(__int64*)((char*)(v1020) + 216);

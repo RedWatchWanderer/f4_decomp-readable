@@ -759,7 +759,7 @@ uint32_t BGSTESObjectREFRBindings_lambda_740c9704_operator_call(lambda_740c9704*
     uint64_t t7;
     BSScrapArray_TESForm* t8;
     BSScrapArray_BGSComponent* t9;
-    uint32_t bGSComponent;
+    uint32_t addedIndex;
     uint64_t t11;
     uint64_t t12;
     uint64_t r13;
@@ -789,8 +789,8 @@ uint32_t BGSTESObjectREFRBindings_lambda_740c9704_operator_call(lambda_740c9704*
                     t8 = self->scrapRemoveA;
                     TESObjectREFR_GetComponentItems((uint8_t*)t7, a1_in, (uint8_t*)t8);
                     t9 = self->scrapComponents;
-                    bGSComponent = BSTArray_BGSComponent_BSScrapArrayAllocator_Add_BGSComponent((uint8_t*)t9, a1_in);
-                    v1 = (uint64_t)bGSComponent;
+                    addedIndex = BSTArray_BGSComponent_BSScrapArrayAllocator_Add_BGSComponent((uint8_t*)t9, a1_in);
+                    v1 = (uint64_t)addedIndex;
                 } else {
                     v1 = t6;
                 }

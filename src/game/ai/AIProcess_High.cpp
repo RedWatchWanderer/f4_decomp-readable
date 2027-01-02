@@ -4297,8 +4297,8 @@ unsigned char AIProcess::IsActorInSpokenList(unsigned __int64 apActor)
 	if (apActor)
 	{
 	unsigned __int64 handle = TESObjectREFR_GetHandle(apActor, &kLocal8);
-	unsigned char tESObjectREFR = IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_TESObjectREFR(&pHigh->LastSpokenToArray, handle);
-	if (tESObjectREFR)
+	unsigned char inArray = IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_TESObjectREFR(&pHigh->LastSpokenToArray, handle);
+	if (inArray)
 	{
 	return 1;
 	}

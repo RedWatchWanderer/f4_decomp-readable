@@ -11645,8 +11645,8 @@ unsigned char TESObjectCELL_FindInFileFast(TESObjectCELL* apThis, TESFile* apFil
 	TESWorldSpace_FindCellInFile(uc82, apFile, icellX, icellY);
 	}
 	}
-	unsigned int tESForm = TESFile_GetTESForm(apFile);
-	if (tESForm == 0x3f)
+	unsigned int formType = TESFile_GetTESForm(apFile);
+	if (formType == 0x3f)
 	{
 	unsigned int u142 = apThis->iFormID;
 	if (apFile->m_currentform_iFormID == u142)

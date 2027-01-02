@@ -818,8 +818,8 @@ unsigned char MenuTopicManager_IsCraftingMenuOpen()
 {
 	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 workshopMenu = InterfaceStrings_QWorkshopMenu();
-	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v0, workshopMenu);
-	if (!bSFixedString)
+	unsigned char menuOpen = UI_GetMenuOpen_BSFixedString(v0, workshopMenu);
+	if (!menuOpen)
 	{
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 cookingMenu = InterfaceStrings_QCookingMenu();

@@ -2248,8 +2248,8 @@ void nsPauseMenu_UserDisengagedCallback_operator_call()
 	instance->UserEngaged = 0;
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 pauseMenu = InterfaceStrings_QPauseMenu();
-	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v1, pauseMenu);
-	if (!bSFixedString)
+	unsigned char menuOpen = UI_GetMenuOpen_BSFixedString(v1, pauseMenu);
+	if (!menuOpen)
 	{
 	PauseMenu_TogglePauseMenu();
 	}

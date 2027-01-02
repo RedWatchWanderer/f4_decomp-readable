@@ -266,7 +266,7 @@ void MenuControls_ForcePauseGame(__int64 self)
     __int64 v1005;
     __int64 faderMenu;
     __int64 v1019;
-    unsigned char bSFixedString;
+    unsigned char menuOpen;
     __int64 v1034;
     __int64 v1035;
     unsigned int v1036;
@@ -294,8 +294,8 @@ void MenuControls_ForcePauseGame(__int64 self)
     if ((unsigned int)*(int*)((char*)(v1005) + 480) <= (unsigned int)0) {
         faderMenu = InterfaceStrings_QFaderMenu();
         v1019 = v1005;
-        bSFixedString = UI_GetMenuOpen_BSFixedString(v1019, faderMenu);
-        if (bSFixedString == (unsigned char)0) {
+        menuOpen = UI_GetMenuOpen_BSFixedString(v1019, faderMenu);
+        if (menuOpen == (unsigned char)0) {
             v1034 = (unsigned int)0;
             v1035 = (__int64)IDEvent_vftable;
             *(int*)((char*)((__int64)&pauseEvent) + 8) = -1;
@@ -3312,7 +3312,7 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
     unsigned char pipboyActive;
     __int64 v1059;
     __int64 vATSMenu;
-    unsigned char bSFixedString;
+    unsigned char menuOpen;
     __int64 v1088;
     __int64 v1089;
     unsigned char cameraEquals;
@@ -3350,8 +3350,8 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
                             if (pipboyActive == (unsigned char)0) {
                                 v1059 = *(__int64*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
                                 vATSMenu = InterfaceStrings_QVATSMenu();
-                                bSFixedString = (unsigned char)UI_GetMenuOpen_BSFixedString(v1059, vATSMenu);
-                                if (bSFixedString == (unsigned char)0) {
+                                menuOpen = (unsigned char)UI_GetMenuOpen_BSFixedString(v1059, vATSMenu);
+                                if (menuOpen == (unsigned char)0) {
                                     v1088 = *(__int64*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
                                     if ((unsigned int)reinterpret_cast<UI*>(v1088)->uiMenuMode <= (unsigned int)0) {
                                         v1089 = *(__int64*)BSTSingletonSDMBase_pinstanceS_PlayerCamera;

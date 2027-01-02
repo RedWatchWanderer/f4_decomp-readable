@@ -4369,9 +4369,9 @@ unsigned int VATSMenu_lambda_0e8115cd_operator_call(Object* apThis, BSPointerHan
 	if (r0)
 	{
 	unsigned __int64 handle = TESObjectREFR_GetHandle(aspProjectile->m_pObject, &kLocal8);
-	unsigned char tESObjectREFR = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(handle, 1);
-	apThis->btargetInFrustum->u0 = tESObjectREFR;
-	v1 = tESObjectREFR;
+	unsigned char validTarget = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(handle, 1);
+	apThis->btargetInFrustum->u0 = validTarget;
+	v1 = validTarget;
 	}
 	}
 	return !apThis->btargetInFrustum->u0;
@@ -4920,9 +4920,9 @@ unsigned int VATSMenu_lambda_95bba1a9_operator_call(Object* apThis, BSPointerHan
 	if (r1)
 	{
 	unsigned __int64 handle = TESObjectREFR_GetHandle(aspProjectile->m_pObject, &kLocal18);
-	unsigned char tESObjectREFR = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(handle, 1);
-	v0->btargetInFrustum->u0 = tESObjectREFR;
-	v2 = tESObjectREFR;
+	unsigned char validTarget = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(handle, 1);
+	v0->btargetInFrustum->u0 = validTarget;
+	v2 = validTarget;
 	}
 	v3 = v2;
 	}

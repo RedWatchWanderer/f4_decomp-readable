@@ -4100,8 +4100,8 @@ void Actor_SettleActorAtLocation(Actor*);
 void VATSUtils_ApplyPathStraightLine(NiPointer_Actor* aspVATSAttacker, NiPointer_TESObjectREFR* aspTargetRef, float afRadius)
 {
 	Localm18 newPos;
-	unsigned char tESObjectREFR = Pathing_FindSafeStraightLinePathPoint_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, aspVATSAttacker->m_pObject, aspTargetRef->m_pObject, afRadius, &newPos);
-	if (!tESObjectREFR)
+	unsigned char foundPoint = Pathing_FindSafeStraightLinePathPoint_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, aspVATSAttacker->m_pObject, aspTargetRef->m_pObject, afRadius, &newPos);
+	if (!foundPoint)
 	{
 	TESObjectREFR* targetRef = aspTargetRef->m_pObject;
 	newPos.f0 = aspTargetRef->m_pObject->data_Location_x;

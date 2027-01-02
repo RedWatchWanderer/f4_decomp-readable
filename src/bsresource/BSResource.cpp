@@ -3791,8 +3791,8 @@ void BSResource_GlobalPaths_AddPath(int64_t self,uint64_t apPath)
 
   BSFixedString_ctor((uint64_t)(auStackX_8));
   BSResource_GlobalPaths_MakeName((uint64_t)(self),(uint64_t)(auStackX_8),apPath);
-  char bSTArrayHeapAllocator = (char)(IsInSortedArray_BSFixedString_BSTArrayHeapAllocator((uint64_t)(self + 0x18),(uint64_t)(auStackX_8)));
-  if (bSTArrayHeapAllocator == '\0') {
+  char found = (char)(IsInSortedArray_BSFixedString_BSTArrayHeapAllocator((uint64_t)(self + 0x18),(uint64_t)(auStackX_8)));
+  if (found == '\0') {
     SortedInsert_BSFixedString_BSTArrayHeapAllocator((uint64_t)(self + 0x18),(uint64_t)(auStackX_8));
   }
   BSFixedString_dtor((uint64_t)(auStackX_8));

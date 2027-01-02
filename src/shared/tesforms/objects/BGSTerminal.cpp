@@ -1156,11 +1156,11 @@ void TESCondition_InitItem(uint64_t, uint64_t);
 uint64_t BGSTerminal_lambda_9ea1470d_operator_call(lambda_9ea1470d* self,MenuItem* arItem)
 
 {
-  char bGSTerminal;
+  char initialized;
 
   if ((arItem->ucFlags & 4) != 0) {
-    bGSTerminal = (char)(TESForm_InitItemTT_BGSTerminal_TESForm_DefaultFormIDResolver_BGSTerminal((uint64_t)(reinterpret_cast<int64_t>(arItem) + 0x10),(uint64_t)(self->itempint),(uint64_t)(self->__this)));
-    if (bGSTerminal == '\0') goto finish;
+    initialized = (char)(TESForm_InitItemTT_BGSTerminal_TESForm_DefaultFormIDResolver_BGSTerminal((uint64_t)(reinterpret_cast<int64_t>(arItem) + 0x10),(uint64_t)(self->itempint),(uint64_t)(self->__this)));
+    if (initialized == '\0') goto finish;
   }
   if ((arItem->ucFlags & 0x20) != 0) {
     TESForm_InitItemTT_BGSNote_TESForm_DefaultFormIDResolver_BGSNote((uint64_t)(reinterpret_cast<int64_t>(arItem) + 0x10),(uint64_t)(self->itempint),(uint64_t)(self->__this));

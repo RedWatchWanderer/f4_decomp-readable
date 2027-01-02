@@ -3006,14 +3006,14 @@ uint64_t BGSMod_Attachment_Mod_Attach3D_NiNode(uint64_t, uint64_t, uint64_t, uin
 bool BGSMod_Object_lambda_1f42233b_operator_call(uint64_t *self,int64_t *apObject)
 
 {
-  uint32_t niNode;
+  uint32_t attachResult;
   int64_t ppotParent;
 
   if (apObject != nullptr) {
     ppotParent = reinterpret_cast<uint64_t>(reinterpret_cast<NiAVObject*>(apObject)->IsNode());
     if ((ppotParent != 0) && (ppotParent != *(int64_t *)*self)) {
-      niNode = (uint32_t)(BGSMod_Attachment_Mod_Attach3D_NiNode((uint64_t)(self[2]),(uint64_t)(ppotParent),(uint64_t)(*(int64_t *)*self),(uint64_t)(*(uint64_t *)self[3])));
-      *(uint32_t *)self[1] = niNode;
+      attachResult = (uint32_t)(BGSMod_Attachment_Mod_Attach3D_NiNode((uint64_t)(self[2]),(uint64_t)(ppotParent),(uint64_t)(*(int64_t *)*self),(uint64_t)(*(uint64_t *)self[3])));
+      *(uint32_t *)self[1] = attachResult;
     }
   }
   return *(int *)self[1] == 0;

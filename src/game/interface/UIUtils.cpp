@@ -3763,7 +3763,7 @@ int32_t UpdateHPGainFunctor_operator_call(UpdateHPGainFunctor* self, layout::BST
     uint64_t v0;
     uint64_t v1;
     uint64_t t0;
-    bool tESObjectREFR;
+    bool conditionsTrue;
     uint64_t t2;
     uint64_t t3;
     bool checkConditions;
@@ -3775,8 +3775,8 @@ int32_t UpdateHPGainFunctor_operator_call(UpdateHPGainFunctor* self, layout::BST
     if (v0 != (uint64_t)0) {
         if ((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)*(uint64_t*)((uint8_t*)v0 + 0x10) + 0x70) >> (uint8_t)0xf) & (uint8_t)0x1) == (uint8_t)0x0) {
             t0 = pPlayer;
-            tESObjectREFR = TESCondition_IsTrue_TESObjectREFR((uint8_t*)(v0 + (uint64_t)0x20), (uint8_t*)t0, (uint8_t*)t0);
-            if ((uint8_t)tESObjectREFR != (uint8_t)0x0) {
+            conditionsTrue = TESCondition_IsTrue_TESObjectREFR((uint8_t*)(v0 + (uint64_t)0x20), (uint8_t*)t0, (uint8_t*)t0);
+            if ((uint8_t)conditionsTrue != (uint8_t)0x0) {
                 t2 = pPlayer;
                 t3 = *(uint64_t*)((uint8_t*)v0 + 0x10);
                 checkConditions = EffectSetting_CheckConditions((uint8_t*)t3, (uint8_t*)t2, (uint8_t*)t2);

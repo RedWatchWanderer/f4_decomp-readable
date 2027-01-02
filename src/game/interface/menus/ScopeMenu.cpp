@@ -632,7 +632,7 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
 {
     uint64_t t2;
     uint8_t* vATSMenu;
-    bool bSFixedString;
+    bool menuOpen;
     uint64_t t5;
     uint64_t r7;
     uint64_t t8;
@@ -642,8 +642,8 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
     if ((uint8_t)cameraEquals == (uint8_t)0x0) {
         t2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         vATSMenu = InterfaceStrings_QVATSMenu();
-        bSFixedString = UI_GetMenuOpen_BSFixedString((uint8_t*)t2, vATSMenu);
-        if ((uint8_t)bSFixedString == (uint8_t)0x0) {
+        menuOpen = UI_GetMenuOpen_BSFixedString((uint8_t*)t2, vATSMenu);
+        if ((uint8_t)menuOpen == (uint8_t)0x0) {
             t5 = pPlayer;
             r7 = ((PlayerCharacter *)t5)->IsDead(false);
             if ((uint8_t)r7 == (uint8_t)0x0) {

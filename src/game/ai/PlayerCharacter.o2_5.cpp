@@ -5760,8 +5760,8 @@ unsigned char PerkUtilities_CanHighlightObjects()
 {
 	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 vATSMenu = InterfaceStrings_QVATSMenu();
-	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v0, vATSMenu);
-	if (!bSFixedString)
+	unsigned char menuOpen = UI_GetMenuOpen_BSFixedString(v0, vATSMenu);
+	if (!menuOpen)
 	{
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 examineMenu = InterfaceStrings_QExamineMenu();

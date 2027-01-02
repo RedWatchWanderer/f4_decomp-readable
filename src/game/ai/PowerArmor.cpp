@@ -4151,7 +4151,7 @@ uint32_t PowerArmor_lambda_0c6a0be4_operator_call(lambda_0c6a0be4* self, uint64_
     uint32_t t3;
     uint8_t* modFromID;
     BSScrapArray_NiAVObject* t5;
-    uint32_t bSScrapArrayAllocator;
+    uint32_t addedIndex;
     uint64_t t7;
     BSScrapArray_NiAVObject* t8;
     uint32_t bSScrapArrayAllocator2;
@@ -4166,7 +4166,7 @@ uint32_t PowerArmor_lambda_0c6a0be4_operator_call(lambda_0c6a0be4* self, uint64_
                     modFromID = BGSObjectInstanceExtra_GetModFromID(t3);
                     if ((uint64_t)modFromID == *(uint64_t*)((uint8_t*)self->pmod)) {
                         t5 = self->nodesToRemove;
-                        bSScrapArrayAllocator = AddUnique_NiAVObject_BSScrapArrayAllocator((uint8_t*)t5, (uint8_t*)&pobj);
+                        addedIndex = AddUnique_NiAVObject_BSScrapArrayAllocator((uint8_t*)t5, (uint8_t*)&pobj);
                         if (*(extraData + 0x2d) != (uint8_t)0x0) {
                             t7 = *(uint64_t*)(extraData + 0x20);
                             pobj = t7;
@@ -4179,7 +4179,7 @@ uint32_t PowerArmor_lambda_0c6a0be4_operator_call(lambda_0c6a0be4* self, uint64_
                             }
                             v1 = v0;
                         } else {
-                            v1 = (uint64_t)bSScrapArrayAllocator;
+                            v1 = (uint64_t)addedIndex;
                         }
                         v2 = (uint8_t*)v1;
                     } else {

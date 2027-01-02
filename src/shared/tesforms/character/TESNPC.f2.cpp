@@ -61,7 +61,7 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
     __int64 v1062;
     __int64 v1064;
     __int64 v1065;
-    unsigned char noOpPreviousValueFunctor;
+    unsigned char inserted;
     __int64 v1079;
     __int64 v1093;
     __int64 v1094;
@@ -119,8 +119,8 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
             v1062 = (__int64)&auiSliderID;
             v1064 = (__int64)&afValue;
             v1065 = v1045;
-            noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1065, v1060, (int)(v1059), v1062, v1064, v1061);
-            while (!noOpPreviousValueFunctor) {
+            inserted = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1065, v1060, (int)(v1059), v1062, v1064, v1061);
+            while (!inserted) {
                 v1079 = v1045;
                 BSTScatterTableBase_Rehash_uint_float(v1079);
                 v1093 = *(__int64*)((char*)(v1045) + 32);
@@ -129,7 +129,7 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
                 v1096 = (__int64)&auiSliderID;
                 v1097 = v1059;
                 v1098 = v1045;
-                noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1098, v1093, (int)(v1097), v1096, v1095, v1094);
+                inserted = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1098, v1093, (int)(v1097), v1096, v1095, v1094);
             }
         } else {
         morphSliderValues = reinterpret_cast<__int64&>(reinterpret_cast<fields::TESNPC *>(self)->pMorphSliderValues);

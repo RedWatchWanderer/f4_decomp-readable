@@ -580,14 +580,14 @@ void Actor_SetSelectedSpell(uint64_t, uint64_t, uint64_t);
 uint64_t EnhanceWeaponEffect_lambda_b87a6658_operator_call(lambda_b87a6658* self,EquippedItem* arEquippedItem)
 
 {
-  uint32_t bGSEquipIndex;
+  uint32_t castingSource;
 
   const lambda_83504d80* functor = self->arFunctor;
   int64_t currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment(*(uint64_t *)functor->ptargetActor,(uint64_t)(arEquippedItem->EquipIndex.uiIndex));
   if (currentWeaponEnchantment == *(int64_t *)functor->penchantment) {
     Actor_SetCurrentWeaponEnchantment(*(uint64_t *)functor->ptargetActor,(uint64_t)(0),(uint64_t)(arEquippedItem->EquipIndex.uiIndex));
-    bGSEquipIndex = (uint32_t)(Actor_GetMagicCastingSource_BGSEquipIndex(*(uint64_t *)functor->ptargetActor,(uint64_t)(arEquippedItem->EquipIndex.uiIndex)));
-    Actor_SetSelectedSpell(*(uint64_t *)functor->ptargetActor,(uint64_t)(bGSEquipIndex),(uint64_t)(0));
+    castingSource = (uint32_t)(Actor_GetMagicCastingSource_BGSEquipIndex(*(uint64_t *)functor->ptargetActor,(uint64_t)(arEquippedItem->EquipIndex.uiIndex)));
+    Actor_SetSelectedSpell(*(uint64_t *)functor->ptargetActor,(uint64_t)(castingSource),(uint64_t)(0));
   }
   return BSContainer::Continue;
 }
