@@ -912,8 +912,8 @@ struct LegacyDDS
 extern const LegacyDDS g_LegacyDDSMap[44];   // g_LegacyDDSMap
 
 const uint32_t DDS_PAL8 = 0x20;
-const uint32_t DDS_FLAGS_NO_LEGACY_EXPANSION = 0x1;
-const uint32_t DDS_FLAGS_NO_R10B10G10A2_FIXUP = 0x2;
+const uint32_t DDS_FLAGS_NO_LEGACY_EXPANSION = 0x2;
+const uint32_t DDS_FLAGS_NO_R10B10G10A2_FIXUP = 0x4;
 
 static DXGI_FORMAT _GetDXGIFormat(const DDS_PIXELFORMAT& ddpf, unsigned long flags, unsigned long* convFlags)
 {

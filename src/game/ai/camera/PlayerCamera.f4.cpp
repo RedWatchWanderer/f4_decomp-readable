@@ -1274,8 +1274,8 @@ public:
   T *m_pObject;
   NiPointer() throw() : m_pObject(0) {}
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (value != old) {
+    if (m_pObject != value) {
+      T *old = m_pObject;
       if (value)
         _InterlockedIncrement(&value->refCount);
       m_pObject = value;

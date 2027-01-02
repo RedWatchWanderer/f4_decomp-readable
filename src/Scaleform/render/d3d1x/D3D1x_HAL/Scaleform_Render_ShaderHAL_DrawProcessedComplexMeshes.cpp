@@ -1370,8 +1370,8 @@ struct ShaderDesc
     ST_TexTGTexTGEAlpha = 545,
     ST_TexTGVertex = 1025,
     ST_TexTGVertexEAlpha = 1057,
-    ST_Vertex = 65537,
-    ST_VertexEAlpha = 65569,
+    ST_Vertex = 32769,
+    ST_VertexEAlpha = 32801,
     ST_Solid = 131072,
     ST_Text = 133120,
     ST_TexUV = 135168

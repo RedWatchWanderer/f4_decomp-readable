@@ -1,3 +1,5 @@
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -13,6 +15,7 @@
 #include "shared/BSIntToType.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
+#include "BSTArray.inl"
 #include "shared/BSAutoLockWriteLockPolicy.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.

@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptCombatEventHandler in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -24,6 +25,7 @@
 #include "TESObjectREFR.h"
 #include "shared/EffectSetting.h"
 #include "BSTArray_inst.h"
+#include "BSTArray.inl"
 #include "shared/AlwaysMatchFunctor.h"
 #include "TESForm.h"
 #include "shared/HandleManager.h"

@@ -174,7 +174,6 @@ bool QueueWithOverflow<T, Capacity>::Pop(T& arItem)
     if (pItem)
     {
         arItem = *pItem;
-        *pItem = T();
         ItemQueue.FreeObject(pItem);
         bresult = true;
     }
