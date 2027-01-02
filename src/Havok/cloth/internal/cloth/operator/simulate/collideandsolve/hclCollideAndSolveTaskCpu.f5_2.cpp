@@ -114,7 +114,7 @@ public:
 	uint64_t unk18;
 	uint64_t unk20;
 	uint64_t unk28;
-	uint64_t m_name_m_stringAndFlag;
+	uint64_t m_name;
 	hkArray<ParticleData> m_particleDatas;
 	uint64_t m_fixedParticles_m_data;
 	uint64_t unk50;
@@ -1309,7 +1309,7 @@ public:
 	uint64_t unk18;
 	uint64_t unk20;
 	uint64_t unk28;
-	uint64_t m_name_m_stringAndFlag;
+	uint64_t m_name;
 	hkArray<ParticleData> m_particleDatas;
 	uint64_t m_fixedParticles_m_data;
 	uint64_t unk50;

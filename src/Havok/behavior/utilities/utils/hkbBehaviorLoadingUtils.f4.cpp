@@ -75,12 +75,12 @@ class hkbGenerator : public hkbNode {
 // src: PC_PDB_2019 (class name)
 class hkbBehaviorGraph : public hkbGenerator {
 public:
-    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_variableBindingSet;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t m_userData;
-    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_name;
     uint64_t unk40;
     uint64_t m_nodeInfo;
     uint64_t unk50;
@@ -106,12 +106,12 @@ public:
     // src: PC_PDB_2019 0x1418a9dc0
     void setBehavior(hkbBehaviorGraph* behavior);
 
-    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_variableBindingSet;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t m_userData;
-    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_name;
     uint64_t unk40;
     uint64_t m_nodeInfo;
     uint64_t unk50;
@@ -339,7 +339,7 @@ public:
 
 class hkaAnimationBinding : public hkReferencedObject {
 public:
-  char m_pad[0x08];
+  char m_originalSkeletonName[0x08];
   hkaAnimation *m_animation;
 };
 

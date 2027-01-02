@@ -34,9 +34,9 @@ public:
 class hkbModifier : public hkbNode
 {
 public:
-    hkbModifier(hkbNodeType c0) : hkbNode(c0), m_enable_m_bool((uint8_t)0x1) {}
+    hkbModifier(hkbNodeType c0) : hkbNode(c0), m_enable((uint8_t)0x1) {}
 
-    uint8_t m_enable_m_bool;   // 50
+    uint8_t m_enable;   // 50
     uint8_t pad51[0x7];
 };
 
@@ -377,7 +377,7 @@ namespace ns_hkbStateDependentModifier_ctor_hkFinishLoadedObjectFlag {
 // Tells the behavior graph which kind of node this is.
 enum hkbNodeType : unsigned char
 {
-    HKB_NODE_TYPE_STATE_DEPENDENT_MODIFIER = 0x67
+    HKB_NODE_TYPE_OTHER_MODIFIER = 0x67
 };
 
 class hkbNode
@@ -405,7 +405,7 @@ hkbStateDependentModifier::hkbStateDependentModifier(hkFinishLoadedObjectFlag fl
 {
     if (flag.m_finishing)
     {
-        m_nodeType = HKB_NODE_TYPE_STATE_DEPENDENT_MODIFIER;
+        m_nodeType = HKB_NODE_TYPE_OTHER_MODIFIER;
     }
 }
 }   // namespace ns_hkbStateDependentModifier_ctor_hkFinishLoadedObjectFlag

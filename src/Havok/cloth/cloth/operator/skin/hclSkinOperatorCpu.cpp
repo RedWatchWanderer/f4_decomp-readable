@@ -66,7 +66,7 @@ unsigned char* hclSkinOperator_spuSupported(const void* context, unsigned char* 
 // @f4 0x141e36c50  Havok/cloth/cloth/operator/skin/hclSkinOperatorCpu.cpp:252
 namespace ns_hclSkinOperator_getBufferUsage {
 struct hclBufferUsage {
-    enum Component : int { POSITION, NORMAL, TANGENT, BITANGENT };
+    enum Component : int { COMPONENT_POSITION, COMPONENT_NORMAL, COMPONENT_TANGENT, COMPONENT_BITANGENT };
 };
 
 
@@ -106,20 +106,20 @@ void hclSkinOperator::getBufferUsage(hclBufferUsageTracker& tracker) const
         if (influenceCount == 0)
             continue;
         if (m_skinPositions) {
-            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::POSITION);
-            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::POSITION);
+            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::COMPONENT_POSITION);
+            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::COMPONENT_POSITION);
         }
         if (m_skinNormals) {
-            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::NORMAL);
-            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::NORMAL);
+            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::COMPONENT_NORMAL);
+            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::COMPONENT_NORMAL);
         }
         if (m_skinTangents) {
-            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::TANGENT);
-            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::TANGENT);
+            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::COMPONENT_TANGENT);
+            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::COMPONENT_TANGENT);
         }
         if (m_skinBiTangents) {
-            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::BITANGENT);
-            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::BITANGENT);
+            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::COMPONENT_BITANGENT);
+            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::COMPONENT_BITANGENT);
         }
     }
 }

@@ -411,7 +411,7 @@ public:
 
 protected:
     char m_reserved[0x3B];
-    unsigned char m_nodeType;   // +0x43
+    unsigned char m_type;   // +0x43
 };
 
 class hkbDelayedModifier : public hkbNode
@@ -428,7 +428,7 @@ hkbDelayedModifier::hkbDelayedModifier(hkFinishLoadedObjectFlag flag) : hkbNode(
 {
     if (flag.m_finishing)
     {
-        m_nodeType = 0x48;
+        m_type = 0x48;
     }
 }
 

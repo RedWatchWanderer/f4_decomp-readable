@@ -2007,7 +2007,7 @@ void hkArrayBase<hkbVariableBounds>::_pushBack(hkMemoryAllocator& alloc, hkbVari
 // @f4 0x1418b66a0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbEventInfo_pushBack {
 struct hkbEventInfo {
-    uint32_t f[1];   // size 0x4
+    uint32_t m_flags[1];   // size 0x4
 };
 }   // namespace ns_hkArrayBase_hkbEventInfo_pushBack
 template void hkArrayBase<ns_hkArrayBase_hkbEventInfo_pushBack::hkbEventInfo>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkbEventInfo_pushBack::hkbEventInfo&);
@@ -2405,7 +2405,7 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 // @f4 0x1418b6fb0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbEventInfo_hkContainerHeapAllocator_pushBack {
 struct hkbEventInfo {
-    uint32_t f[1];   // size 0x4
+    uint32_t m_flags[1];   // size 0x4
 };
 }   // namespace ns_hkArray_hkbEventInfo_hkContainerHeapAllocator_pushBack
 template void hkArray<ns_hkArray_hkbEventInfo_hkContainerHeapAllocator_pushBack::hkbEventInfo, hkContainerHeapAllocator>::pushBack(const ns_hkArray_hkbEventInfo_hkContainerHeapAllocator_pushBack::hkbEventInfo&);

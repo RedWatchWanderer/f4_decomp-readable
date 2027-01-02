@@ -258,7 +258,7 @@ struct LuaOptions
 struct hkbCharacter
 {
     uint8_t pad0[0x88];
-    hkbProjectData* m_projectData_m_pntr; // +0x88
+    hkbProjectData* m_projectData; // +0x88
 };
 
 struct hkbProjectData
@@ -270,7 +270,7 @@ struct hkbProjectData
 struct hkbProjectStringData
 {
     uint8_t pad0[0x68];
-    void* m_scriptsPath_m_stringAndFlag; // +0x68
+    void* m_scriptsPath; // +0x68
 };
 
 void* hkbCharacter_getSpatialQueryInterface(hkbCharacter*, hkbCharacter*, void*, void*);
@@ -281,8 +281,8 @@ LuaOptions* hkbLuaBase_LuaOptions_ctor_hkbCharacter(LuaOptions* apArg1, hkbChara
     apArg1->m_output = 0;
     apArg1->m_event = 0;
     apArg1->m_internalData = 0;
-    void* value = character->m_projectData_m_pntr->m_stringData;
-    apArg1->m_rootPath = ((unsigned __int64)character->m_projectData_m_pntr->m_stringData->m_scriptsPath_m_stringAndFlag) & 0xfffffffffffffffe;
+    void* value = character->m_projectData->m_stringData;
+    apArg1->m_rootPath = ((unsigned __int64)character->m_projectData->m_stringData->m_scriptsPath) & 0xfffffffffffffffe;
     void* result = hkbCharacter_getSpatialQueryInterface(character, character, context, value);
     apArg1->m_queryInterface = result;
     apArg1->m_context = context;
@@ -1966,7 +1966,7 @@ class hkbContext
 {
 public:
     char m_reserved0[0x10];
-    hkbContext* m_context;
+    hkbContext* m_behavior;
     char m_reserved1[0xe8];
     hkbSymbolIdMap* m_table;
 };

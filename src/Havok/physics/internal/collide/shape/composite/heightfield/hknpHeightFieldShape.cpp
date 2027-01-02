@@ -98,7 +98,7 @@ public:
 class hknpMinMaxQuadTree
 {
     struct Level;
-    hkArrayBase<Level> m_levels;
+    hkArrayBase<Level> m_coarseTreeData;
     char m_treeData[0x20];
 };
 
@@ -163,7 +163,7 @@ public:
     __forceinline void setMinMax(int x, int z, const hkSimdFloat32& minHeight, const hkSimdFloat32& maxHeight);
     void updateRegion(int minX, int minZ, int maxX, int maxZ, float* minHeight, float* maxHeight);
 
-    hkArray<MinMaxLevel> m_levels;
+    hkArray<MinMaxLevel> m_coarseTreeData;
     hkVector4f m_offset;
     float m_multiplier;
     float m_invMultiplier;
@@ -181,8 +181,8 @@ private:
     hkAabb m_aabb;
     hkVector4f m_floatToIntScale;
     hkVector4f m_intToFloatScale;
-    int m_xResolution;
-    int m_zResolution;
+    int m_intSizeX;
+    int m_intSizeZ;
     int m_numBitsX;
     int m_numBitsZ;
     hknpMinMaxQuadTree m_minMaxTree;
@@ -192,7 +192,7 @@ private:
 __forceinline void hknpMinMaxQuadTree::setMinMax(
     int x, int z, const hkSimdFloat32& minHeight, const hkSimdFloat32& maxHeight)
 {
-    MinMaxLevel& level = m_levels[0];
+    MinMaxLevel& level = m_coarseTreeData[0];
     const int index = 4 * (x / 2 * level.m_zResolution + z / 2);
     const int child = (x & 1) + 2 * (z & 1);
     const hkSimdFloat32 inverseScale = hkSimdFloat32::fromFloat(m_invMultiplier);
@@ -231,8 +231,8 @@ void hknpHeightFieldShape::buildMinMaxTree()
 {
     const int targetCoarseness = m_minMaxTreeCoarseness;
     const int grid = 1 << targetCoarseness;
-    int xGridRes = (m_xResolution - 1 + grid) / grid;
-    int zGridRes = (m_zResolution - 1 + grid) / grid;
+    int xGridRes = (m_intSizeX - 1 + grid) / grid;
+    int zGridRes = (m_intSizeZ - 1 + grid) / grid;
     if (xGridRes & 1) {
         ++xGridRes;
     }
@@ -259,10 +259,10 @@ void hknpHeightFieldShape::buildMinMaxTree()
 
     float minHeight;
     float maxHeight;
-    m_minMaxTree.updateRegion(0, 0, m_minMaxTree.m_levels[0].m_xResolution - 1,
-        m_minMaxTree.m_levels[0].m_zResolution - 1, &minHeight, &maxHeight);
+    m_minMaxTree.updateRegion(0, 0, m_minMaxTree.m_coarseTreeData[0].m_xResolution - 1,
+        m_minMaxTree.m_coarseTreeData[0].m_zResolution - 1, &minHeight, &maxHeight);
     m_aabb.m_min.set(0.0f, minHeight, 0.0f, 0.0f);
-    m_aabb.m_max.set(float(m_xResolution), maxHeight, float(m_zResolution), 0.0f);
+    m_aabb.m_max.set(float(m_intSizeX), maxHeight, float(m_intSizeZ), 0.0f);
     m_aabb.m_min.mul(m_intToFloatScale);
     m_aabb.m_max.mul(m_intToFloatScale);
 }

@@ -52,7 +52,7 @@ struct Object2;
 struct hkbMoveBoneAttachmentModifier
 {
     uint8_t pad0[0x50];
-    unsigned char m_enable_m_bool; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
     int m_activateEventId; // +0x58
     uint8_t pad5c[0x4];
@@ -83,7 +83,7 @@ void* hkbMoveBoneAttachmentModifier_ctor_2(Object2* apArg1, hkbMoveBoneAttachmen
 {
     hkbNode_ctor(apArg1, other);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m_enable = other->m_enable_m_bool;
+    apArg1->m_enable = other->m_enable;
     apArg1->m0 = hkbMoveBoneAttachmentModifier_vftable;
     apArg1->m_activateEventId = other->m_activateEventId;
     hkStringPtr_ctor_2(&apArg1->m_attachment, &other->m60);
@@ -284,7 +284,7 @@ struct hkbMoveBoneAttachmentModifier
     uint16_t allocSize;
     uint8_t unk0c[0x54];
     void* m_attachment;
-    uint8_t unk68[0x08];
+    uint8_t m_localFrame[0x08];
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -294,7 +294,7 @@ void hkbNode_dtor(hkbMoveBoneAttachmentModifier* object);
 
 hkbMoveBoneAttachmentModifier* hkbMoveBoneAttachmentModifier_scalar_deleting_dtor(hkbMoveBoneAttachmentModifier* object, unsigned int deleteFlags)
 {
-    hkStringPtr_dtor(&object->unk68[0]);
+    hkStringPtr_dtor(&object->m_localFrame[0]);
     hkStringPtr_dtor(&object->m_attachment);
     hkbNode_dtor(object);
     if (deleteFlags & 1)

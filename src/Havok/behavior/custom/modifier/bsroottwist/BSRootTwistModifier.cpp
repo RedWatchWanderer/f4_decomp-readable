@@ -24,7 +24,7 @@ public:
     BSRootTwistModifier();
 
     uint8_t base00[0x50];   // hkbNode (constructor 0x1418bb520)
-    uint8_t m_enable_m_bool;   // 50
+    uint8_t m_enable;   // 50
     uint8_t pad51[0x7];
     float m_rootTwistAngle;   // 58
     struct { uint8_t unk00; uint8_t pad01[0x3]; } m_twistType;   // 5C hkEnum<enum BSRootTwistModifier::SetTwistMethod,signed char>
@@ -34,7 +34,7 @@ public:
 BSRootTwistModifier::BSRootTwistModifier()
 {
     hkbNode_ctor_hkbNodeType(this, (hkbNodeType)0x79);
-    m_enable_m_bool = (uint8_t)0x1;
+    m_enable = (uint8_t)0x1;
     m_rootTwistAngle = 0.0f;
     ((void**)this)[0] = BSRootTwistModifier_vftable;
     m_twistType.unk00 = 0;
@@ -150,7 +150,7 @@ class hkbModifier {
 public:
 	void* vtable;
 	uint8_t data[72];
-	uint8_t m_enable_m_bool;
+	uint8_t m_enable;
 	uint8_t pad51[7];
 	hkbModifier(const hkbModifier& other);
 };
@@ -159,7 +159,7 @@ inline hkbModifier::hkbModifier(const hkbModifier& other)
 {
 	hkbNode_ctor(this, &other);
 	vtable = (void*)hkbModifier_vftable;
-	m_enable_m_bool = other.m_enable_m_bool;
+	m_enable = other.m_enable;
 	vtable = (void*)BSRootTwistModifier_vftable;
 }
 

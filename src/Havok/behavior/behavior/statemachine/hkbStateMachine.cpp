@@ -202,7 +202,7 @@ struct hkbStateMachine
     uint8_t pad0[0x30];
     void* m_userData; // +0x30
     uint8_t pad38[0x90];
-    unsigned char m_isActive_m_bool; // +0xc8
+    unsigned char m_isActive; // +0xc8
     uint8_t padc9[0x2f];
     int m_activeTransitions_m_size; // +0xf8
     uint8_t padfc[0x4];
@@ -242,7 +242,7 @@ void* hkbStateMachine_sendCurrentStateOnExit(hkbStateMachine*, void*);
 void hkbStateMachine::deactivate(void* context)
 {
     __int64 tmp;
-    if (this->m_isActive_m_bool != 0)
+    if (this->m_isActive != 0)
     {
         if (this->m_userData != 0 && IStateMachineCallbackSingleton_pInstance != 0)
         {
@@ -261,7 +261,7 @@ void hkbStateMachine::deactivate(void* context)
         {
             hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, sub2, 0, 1);
         }
-        this->m_isActive_m_bool = 0;
+        this->m_isActive = 0;
     }
 }
 }   // namespace ns_hkbStateMachine_deactivate
@@ -1020,7 +1020,7 @@ class hkbStateMachine : public hkbGenerator {
 public:
     virtual void getActiveVariablesSpecial(hkPointerMap<int, bool, hkContainerHeapAllocator>& activeVariables) const;
     uint64_t unk08;
-    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_variableBindingSet;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
@@ -3031,8 +3031,8 @@ class hkbStateMachine : public hkbGenerator
     int m_previousStateId;
     hkBool m_stateOrTransitionChanged;
     hkBool m_echoNextUpdate;
-    hkBool m_hasEventlessTransitions;
-    hkUint16 m_currentStateIndexAndOnEnterEventSent;
+    hkBool m_hasEventlessWildcardTransitions;
+    hkUint16 m_sCurrentStateIndexAndEntered;
 
     void removeTransitionsToState(int stateId);
 
@@ -3057,9 +3057,9 @@ void hkbStateMachine::removeState(int stateId)
 
     if (stateIndex < m_states.getSize()) {
         m_stateIdToIndexMap->insert(m_states[stateIndex]->m_stateId, stateIndex);
-        if (m_isActive && (m_currentStateIndexAndOnEnterEventSent >> CURRENT_STATE_INDEX_SHIFT) == m_states.getSize()) {
-            m_currentStateIndexAndOnEnterEventSent = static_cast<hkUint16>(
-                (m_currentStateIndexAndOnEnterEventSent & ON_ENTER_EVENT_SENT) | (stateIndex << CURRENT_STATE_INDEX_SHIFT));
+        if (m_isActive && (m_sCurrentStateIndexAndEntered >> CURRENT_STATE_INDEX_SHIFT) == m_states.getSize()) {
+            m_sCurrentStateIndexAndEntered = static_cast<hkUint16>(
+                (m_sCurrentStateIndexAndEntered & ON_ENTER_EVENT_SENT) | (stateIndex << CURRENT_STATE_INDEX_SHIFT));
         }
     }
 }
@@ -3532,7 +3532,7 @@ struct GlobalTransitionData {
 
 class hkbBehaviorGraph {
 public:
-    uint64_t f00, f08, m_variableBindingSet_m_pntr, m_cachedBindables_m_data, f20, f28, m_userData, m_name;
+    uint64_t f00, f08, m_variableBindingSet, m_cachedBindables_m_data, f20, f28, m_userData, m_name;
     uint64_t f40, m_nodeInfo, f50, f58, f60, f68, f70, m_syncInfo;
     uint64_t f80, f88, m_uniqueIdPool_m_data, f98, m_idToStateMachineTemplateMap, m_mirroredExternalIdMap_m_data, fB0, m_pseudoRandomGenerator;
     uint64_t m_rootGenerator, m_data, m_template, m_rootGeneratorClone, m_activeNodes;
@@ -3581,7 +3581,7 @@ public:
         uint64_t m_variableBindingSet_m_pntr;
     };
 
-    uint64_t f00, f08, m_variableBindingSet_m_pntr, m_cachedBindables_m_data, f20, f28, m_userData, m_name;
+    uint64_t f00, f08, m_variableBindingSet, m_cachedBindables_m_data, f20, f28, m_userData, m_name;
     uint64_t f40, m_nodeInfo, f50, f58, f60, f68, f70, m_syncInfo;
     uint64_t f80, f88, m_eventToSendWhenStateOrTransitionChanges_m_payload, m_eventToSendWhenStateOrTransitionChanges_m_sender, m_startStateIdSelector, fA8, fB0, fB8;
     uint64_t fC0, fC8;
@@ -5340,7 +5340,7 @@ public:
     void* m_unk30;
     void* m_unk38;
     void* m_unk40;
-    hkbNodeInfo* m_unk48;
+    hkbNodeInfo* m_nodeInfo;
     void* m_unk50;
     void* m_unk58;
     void* m_unk60;
@@ -7160,7 +7160,7 @@ namespace ns_hkArrayBase_hkbEventProperty_clearAndDeallocate {
 class hkbEventProperty {
 public:
     uint8_t pad00[0x8];  // src: reasoned (the pointer's offset)
-    hkRefPtr<hkReferencedObject> m_object;  // src: reasoned (the one member with a destructor)
+    hkRefPtr<hkReferencedObject> m_payload;  // src: reasoned (the one member with a destructor)
 };
 }   // namespace ns_hkArrayBase_hkbEventProperty_clearAndDeallocate
 template void hkArrayBase<ns_hkArrayBase_hkbEventProperty_clearAndDeallocate::hkbEventProperty>::_clearAndDeallocate(hkMemoryAllocator&);
@@ -7589,7 +7589,7 @@ public:
 class hkbEventProperty {
 public:
     uint8_t pad00[0x8];  // src: reasoned (the pointer's offset)
-    hkRefPtr<hkReferencedObject> m_object;  // src: reasoned (the one member with a destructor)
+    hkRefPtr<hkReferencedObject> m_payload;  // src: reasoned (the one member with a destructor)
 };
 }   // namespace ns_hkArrayBase_hkbEventProperty_clear
 template void hkArrayBase<ns_hkArrayBase_hkbEventProperty_clear::hkbEventProperty>::clear();

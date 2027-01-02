@@ -186,7 +186,7 @@ struct hkSignal1
 class hknpShapeSignals
 {
 public:
-    hkSignal1<unsigned char> uiUnknown00;  // meaning unknown
+    hkSignal1<unsigned char> m_shapeMutated;  // meaning unknown
 };
 
 class hknpCompoundShape : public hknpCompositeShape
@@ -250,7 +250,7 @@ void hknpDynamicCompoundShape::addInstances(const hknpShapeInstance* instances,
     unsigned char mutationFlags = 2;
     if (updateAabb())
         mutationFlags = 3;
-    m_mutationSignals.uiUnknown00.fire(mutationFlags);
+    m_mutationSignals.m_shapeMutated.fire(mutationFlags);
 }
 }   // namespace ns_hknpDynamicCompoundShape_addInstances
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")

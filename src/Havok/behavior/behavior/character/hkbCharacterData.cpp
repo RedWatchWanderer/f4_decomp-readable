@@ -42,10 +42,10 @@ public:
     uint64_t unk078;
     uint64_t m_numBonesPerLod_m_data;
     uint64_t unk088;
-    uint64_t m_characterPropertyValues_m_pntr;
-    uint64_t m_footIkDriverInfo_m_pntr;
-    uint64_t m_handIkDriverInfo_m_pntr;
-    uint64_t m_aiControlDriverInfo_m_pntr;
+    uint64_t m_characterPropertyValues;
+    uint64_t m_footIkDriverInfo;
+    uint64_t m_handIkDriverInfo;
+    uint64_t m_aiControlDriverInfo;
     hkRefPtr<hkbCharacterStringData> m_stringData;
 };
 
@@ -87,10 +87,10 @@ public:
     uint64_t unk078;
     uint64_t m_numBonesPerLod_m_data;
     uint64_t unk088;
-    uint64_t m_characterPropertyValues_m_pntr;
-    uint64_t m_footIkDriverInfo_m_pntr;
-    uint64_t m_handIkDriverInfo_m_pntr;
-    uint64_t m_aiControlDriverInfo_m_pntr;
+    uint64_t m_characterPropertyValues;
+    uint64_t m_footIkDriverInfo;
+    uint64_t m_handIkDriverInfo;
+    uint64_t m_aiControlDriverInfo;
     uint64_t m_stringData_m_pntr;
     hkRefPtr<hkbMirroredSkeletonInfo> m_mirroredSkeletonInfo;
 };

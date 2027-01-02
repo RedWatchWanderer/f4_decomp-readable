@@ -132,7 +132,7 @@ struct Object2;
 struct hkbTwistModifier
 {
     uint8_t pad0[0x50];
-    unsigned char m_enable_m_bool; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0xf];
     unsigned char m60; // +0x60
 };
@@ -164,7 +164,7 @@ void* hkbTwistModifier_ctor(Object2* apArg1, hkbTwistModifier* mod)
 {
     hkbNode_ctor(apArg1, mod);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m_enable = mod->m_enable_m_bool;
+    apArg1->m_enable = mod->m_enable;
     apArg1->m0 = hkbTwistModifier_vftable;
     (&apArg1->m_boneChainIndices_m_capacityAndFlags)[0] = 0x80000000;
     apArg1->m_boneChainIndices_m_data = 0;
@@ -384,9 +384,9 @@ public:
     virtual ~hkbNode();
 
     unsigned char m_padding08_30[0x30 - 0x08];
-    unsigned __int64 m_flags;
+    unsigned __int64 m_userData;
     unsigned char m_padding38_43[0x43 - 0x38];
-    unsigned char m_flagsByte;
+    unsigned char m_type;
     unsigned char m_padding44_50[0x50 - 0x44];
 };
 
@@ -435,8 +435,8 @@ hkbTwistModifier::hkbTwistModifier(hkFinishLoadedObjectFlag flag)
     , m_parentBoneIndices(flag)
 {
     if (flag.m_finishing)
-        m_flagsByte = 0x5b;
-    m_flags |= 1;
+        m_type = 0x5b;
+    m_userData |= 1;
 }
 }   // namespace ns_hkbTwistModifier_ctor_hkFinishLoadedObjectFlag
 

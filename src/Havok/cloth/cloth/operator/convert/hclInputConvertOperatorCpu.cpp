@@ -176,7 +176,7 @@ class hclBuffer : public hkReferencedObject {
 };
 
 struct hclRuntimeConversionInfo {
-    enum VectorConversion { FLOAT4, FLOAT3, UNORM8X4, SNORM16X3, HALF3 };
+    enum VectorConversion { VC_FLOAT4, VC_FLOAT3, VC_BYTE4, VC_SHORT3, VC_HFLOAT3 };
     struct SlotConversion {
         hkUint8 m_elements[4], m_numElements, m_index;
         hkBool m_partialWrite;
@@ -218,14 +218,14 @@ void hclInputConvertOperator::executeCpu(const hclBuffer &userBuffer, const hclB
         hkUint8 *dst = static_cast<hkUint8 *>(shadow.m_bufferStart);
         hkUint8 dstStride = shadow.m_stride;
         switch (element.m_conversion) {
-        case hclRuntimeConversionInfo::FLOAT4:
+        case hclRuntimeConversionInfo::VC_FLOAT4:
             for (unsigned j = 0; j < count; ++j) {
                 *reinterpret_cast<hkVector4f *>(dst) = *reinterpret_cast<const hkVector4f *>(src);
                 dst += dstStride;
                 src += srcStride;
             }
             break;
-        case hclRuntimeConversionInfo::FLOAT3:
+        case hclRuntimeConversionInfo::VC_FLOAT3:
             for (unsigned j = 0; j < count; ++j) {
                 hkVector4f v;
                 v.load<3, HK_IO_BYTE_ALIGNED>(reinterpret_cast<const float *>(src));
@@ -234,7 +234,7 @@ void hclInputConvertOperator::executeCpu(const hclBuffer &userBuffer, const hclB
                 src += srcStride;
             }
             break;
-        case hclRuntimeConversionInfo::UNORM8X4:
+        case hclRuntimeConversionInfo::VC_BYTE4:
             for (unsigned j = 0; j < count; ++j) {
                 hkIntVector components;
                 components.setZero();
@@ -251,7 +251,7 @@ void hclInputConvertOperator::executeCpu(const hclBuffer &userBuffer, const hclB
                 src += srcStride;
             }
             break;
-        case hclRuntimeConversionInfo::SNORM16X3:
+        case hclRuntimeConversionInfo::VC_SHORT3:
             for (unsigned j = 0; j < count; ++j) {
                 const hkInt16 *data = reinterpret_cast<const hkInt16 *>(src);
                 hkVector4f xyz;
@@ -262,7 +262,7 @@ void hclInputConvertOperator::executeCpu(const hclBuffer &userBuffer, const hclB
                 src += srcStride;
             }
             break;
-        case hclRuntimeConversionInfo::HALF3:
+        case hclRuntimeConversionInfo::VC_HFLOAT3:
             for (unsigned j = 0; j < count; ++j) {
                 hkUint32 *out = reinterpret_cast<hkUint32 *>(dst);
                 const hkFloat16 *in = reinterpret_cast<const hkFloat16 *>(src);

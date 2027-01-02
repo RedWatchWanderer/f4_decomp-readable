@@ -317,7 +317,7 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // src: reasoned name
 struct hkaBone
 {
-    uint64_t m_name_m_stringAndFlag; // src: reasoned name
+    uint64_t m_name; // src: reasoned name
     uint64_t unk08; // src: reasoned name
 };
 
@@ -327,7 +327,7 @@ class hkaSkeleton
 public:
     uint64_t unk00;              // src: reasoned name
     uint64_t unk08;              // src: reasoned name
-    uint64_t m_name_m_stringAndFlag;              // src: reasoned name
+    uint64_t m_name;              // src: reasoned name
     uint64_t m_parentIndices_m_data;              // src: reasoned name
     uint64_t unk20;              // src: reasoned name
     hkArray<hkaBone> m_bones;    // src: reasoned name

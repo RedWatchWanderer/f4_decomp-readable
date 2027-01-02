@@ -87,7 +87,7 @@ struct hclClothState
 {
     uint64_t unk0;
     uint64_t unk8;
-    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_name;
     hkArray<int, ContainerHeap> m_operators;
     uint64_t m_usedBuffers_m_data;
     uint64_t unk30;
@@ -99,7 +99,7 @@ class hclClothData
 public:
     uint64_t unk0;
     uint64_t unk8;
-    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_name;
     uint64_t m_simClothDatas_m_data;
     uint64_t unk20;
     uint64_t m_bufferDefinitions_m_data;

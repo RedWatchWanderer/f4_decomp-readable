@@ -180,7 +180,7 @@ public:
     unsigned char m_motionState[0x38];  // +0x08
     unsigned char m_cacheFlags;         // +0x40
     unsigned char m_shapeState[0x3b];   // +0x41
-    short m_cachedPriority;             // +0x7c
+    short m_radiusOfComCenteredBoundingSphere;             // +0x7c
     unsigned char m_trailingState[0x12];// +0x7e
 };
 
@@ -283,8 +283,8 @@ int hknpPairCollisionFilter::disableCollisionsBetween(hknpWorld* world, hknpBody
         {
             BodyPriority priorityA;
             BodyPriority priorityB;
-            priorityB.m_bits = bodyB->m_cachedPriority << 16;
-            priorityA.m_bits = bodyA->m_cachedPriority << 16;
+            priorityB.m_bits = bodyB->m_radiusOfComCenteredBoundingSphere << 16;
+            priorityA.m_bits = bodyA->m_radiusOfComCenteredBoundingSphere << 16;
             if (priorityA.m_value > priorityB.m_value)
                 rebuiltId = bodyIdB;
         }
@@ -644,7 +644,7 @@ class hknpCollisionFilter;
 struct hknpPairCollisionFilter
 {
     uint8_t unknown000[0x28];
-    hknpCollisionFilter* m_childFilter_m_pntr;
+    hknpCollisionFilter* m_childFilter;
 };
 
 struct hknpCollisionFilter
@@ -661,7 +661,7 @@ struct hknpCollisionFilter
 
 bool hknpPairCollisionFilter_isCollisionEnabled_hknpQueryFilterData(const hknpPairCollisionFilter* object, hknpCollisionQueryType::Enum queryType, const hknpQueryFilterData& queryFilterData, const hknpBody& body)
 {
-    hknpCollisionFilter* callback = object->m_childFilter_m_pntr;
+    hknpCollisionFilter* callback = object->m_childFilter;
     if (callback != NULL)
     {
         if (!callback->unknown038())

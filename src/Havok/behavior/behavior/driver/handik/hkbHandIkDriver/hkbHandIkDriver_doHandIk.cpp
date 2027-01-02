@@ -41,7 +41,7 @@ class hkaSkeleton
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_name;
     uint64_t m_parentIndices_m_data;
     uint64_t unk20;
     uint64_t m_bones_m_data;
@@ -217,7 +217,7 @@ public:
     uint64_t unk88;
     uint64_t m_characterPropertyValues_m_pntr;
     uint64_t m_footIkDriverInfo_m_pntr;
-    const hkbHandIkDriverInfo* handIk;
+    const hkbHandIkDriverInfo* m_handIkDriverInfo;
 };
 class hkbCharacterSetup
 {
@@ -226,7 +226,7 @@ public:
     uint64_t unk08;
     uint64_t m_retargetingSkeletonMappers_m_data;
     uint64_t unk18;
-    const hkaSkeleton* skeleton;
+    const hkaSkeleton* m_animationSkeleton;
     uint64_t m_ragdollToAnimationSkeletonMapper_m_pntr;
     uint64_t m_animationToRagdollSkeletonMapper_m_pntr;
     uint64_t m_animationBindingSet_m_pntr;
@@ -242,7 +242,7 @@ public:
     uint64_t m_userData;
     uint64_t unk28;
     uint64_t m_generatorOutput;
-    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_name;
     uint64_t m_ragdollDriver_m_pntr;
     uint64_t m_ragdollInterface_m_pntr;
     uint64_t m_characterControllerDriver_m_pntr;
@@ -251,7 +251,7 @@ public:
     uint64_t m_dockingDriver_m_pntr;
     uint64_t m_aiControlDriver_m_pntr;
     const hkbCharacterSetup* setup;
-    __forceinline const hkaSkeleton* getSkeleton() const { return setup->skeleton; }
+    __forceinline const hkaSkeleton* getSkeleton() const { return setup->m_animationSkeleton; }
 };
 typedef hkPointerMap<hkbCharacter*,hkbGeneratorOutput*,hkContainerHeapAllocator> CharacterOutputs;
 
@@ -365,7 +365,7 @@ static_assert(sizeof(hkaPose) == 0x50, "Pose members");
 static_assert(offsetof(hkaSkeleton, m_floatSlots_m_size) == 0x60, "Skeleton float slot count");
 static_assert(offsetof(hkbHandIkControlData, m_fixUp) == 0x51, "Control fix-up flag");
 static_assert(offsetof(hkbHandIkDriverInfo::Hand, shoulder) == 0x48, "Hand bone indices");
-static_assert(offsetof(hkbCharacterData, handIk) == 0xa0, "Hand IK driver info");
+static_assert(offsetof(hkbCharacterData, m_handIkDriverInfo) == 0xa0, "Hand IK driver info");
 static_assert(offsetof(hkbCharacterSetup, data) == 0x40, "Character data");
 static_assert(offsetof(hkbCharacter, setup) == 0x78, "Character setup");
 static_assert(offsetof(hkbHandIkDriver::InternalHandData, handle) == 0x30, "Hand target handle");
@@ -395,7 +395,7 @@ static __forceinline void fadeValue(float target, float& current, float fadeIn, 
 void hkbHandIkDriver::doHandIk(const hkbContext& context, hkbGeneratorOutput& inOut,
     const CharacterOutputs& characterOutputs, float timestep, bool fixup)
 {
-    const hkbHandIkDriverInfo* info = context.m_character->setup->data->handIk;
+    const hkbHandIkDriverInfo* info = context.m_character->setup->data->m_handIkDriverInfo;
     if (info && inOut.m_tracks->enabled(8))
     {
     hkMonitorStream& monitorStream = *hkMonitorStream__m_instance.getData();
@@ -409,16 +409,16 @@ void hkbHandIkDriver::doHandIk(const hkbContext& context, hkbGeneratorOutput& in
         return;
     if (!m_isSetUp)
         resetInternal(context,*info);
-    const hkaSkeleton& skeleton = *context.m_character->setup->skeleton;
-    PoseBuffer buffer(hkaPose::sizeFor(skeleton));
-    hkaPose pose(skeleton,reinterpret_cast<hkQsTransformf*>(buffer.data));
+    const hkaSkeleton& m_animationSkeleton = *context.m_character->setup->m_animationSkeleton;
+    PoseBuffer buffer(hkaPose::sizeFor(m_animationSkeleton));
+    hkaPose pose(m_animationSkeleton,reinterpret_cast<hkQsTransformf*>(buffer.data));
     bool initialized = false;
     for (int i=0; i<info->m_hands.getSize(); ++i)
     {
         const hkbHandIkDriverInfo::Hand& hand = info->m_hands[i];
         short elbow = hand.elbow, wrist = hand.wrist, shoulder = hand.shoulder;
-        if (!hkbGeneratorOutputUtils::isBoneWithinRange(inOut,skeleton,wrist,0) || !hkbGeneratorOutputUtils::isBoneWithinRange(inOut,skeleton,elbow,0) ||
-            !hkbGeneratorOutputUtils::isBoneWithinRange(inOut,skeleton,shoulder,0))
+        if (!hkbGeneratorOutputUtils::isBoneWithinRange(inOut,m_animationSkeleton,wrist,0) || !hkbGeneratorOutputUtils::isBoneWithinRange(inOut,m_animationSkeleton,elbow,0) ||
+            !hkbGeneratorOutputUtils::isBoneWithinRange(inOut,m_animationSkeleton,shoulder,0))
             continue;
         InternalHandData& state = m_internalHandData[i];
         hkQuaternionf targetRotationMS = hkQuaternionf::getIdentity();
@@ -514,13 +514,13 @@ void hkbHandIkDriver::doHandIk(const hkbContext& context, hkbGeneratorOutput& in
         {
             if (!initialized)
             {
-                const int numBones = skeleton.m_bones_m_size;
+                const int numBones = m_animationSkeleton.m_bones_m_size;
                 hkQsTransformf* poseLocal = hkaPose_accessUnsyncedPoseLocalSpace(pose).begin();
                 hkbGeneratorOutput::Tracks* tracks = inOut.m_tracks;
                 hkQsTransformf* posesBegin = tracks->poses();
                 const int numWeights = tracks->enabled(2) ? tracks->header(2).count + 1 : 0;
                 const float* weights = reinterpret_cast<const float*>(posesBegin+tracks->header(2).count);
-                hkbLodUtils::initPoseFromPartialPoseLocal(inOut,&skeleton,
+                hkbLodUtils::initPoseFromPartialPoseLocal(inOut,&m_animationSkeleton,
                     *reinterpret_cast<const hkbGeneratorPartitionInfo*>(weights+hkaPose::padded(numWeights)),
                     poseLocal,numBones);
                 initialized = true;

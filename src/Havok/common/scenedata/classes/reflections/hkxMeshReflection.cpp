@@ -383,8 +383,8 @@ struct hkMemoryAllocator;
 
 struct hkxAttribute
 {
-    uint8_t pad0[0x8];
-    hkReferencedObject* m_value_m_pntr; // +0x8
+    uint8_t m_name[0x8];
+    hkReferencedObject* m_value; // +0x8
 };
 
 struct Object2
@@ -425,11 +425,11 @@ static inline void HkRemoveReference(void* p)
 
 hkxAttribute* hkxAttribute_scalar_deleting_dtor(hkxAttribute* apArg1, int apArg2)
 {
-    if (apArg1->m_value_m_pntr != 0)
+    if (apArg1->m_value != 0)
     {
-        HkRemoveReference(apArg1->m_value_m_pntr);
+        HkRemoveReference(apArg1->m_value);
     }
-    apArg1->m_value_m_pntr = 0;
+    apArg1->m_value = 0;
     hkStringPtr_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
@@ -516,7 +516,7 @@ struct hkxAttributeGroup
 {
     ~hkxAttributeGroup();
 
-    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_name;
     uint64_t m_attributes_m_data;
     uint64_t unk10;
 };
@@ -531,7 +531,7 @@ struct hkxAttributeGroup
 public:
     ~hkxAttributeGroup();
 
-    void* m_name_m_stringAndFlag;
+    void* m_name;
     hkxAttribute* m_attributes_m_data;
     void* unk10;
 };

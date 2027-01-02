@@ -387,13 +387,13 @@ private:
 class hkbAuxiliaryNodeInfo
 {
 public:
-    hkbAuxiliaryNodeInfo(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
+    hkbAuxiliaryNodeInfo(hkFinishLoadedObjectFlag flag) : m_referenceBehaviorName(flag) {}
 
     virtual void Slot0();
 
 private:
     char m_pad[0x10];
-    hkStringPtr m_name;
+    hkStringPtr m_referenceBehaviorName;
     char m_rest[8];
 };
 
@@ -928,13 +928,13 @@ private:
 class hkbEventRaisedInfo
 {
 public:
-    hkbEventRaisedInfo(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
+    hkbEventRaisedInfo(hkFinishLoadedObjectFlag flag) : m_eventName(flag) {}
 
     virtual void Slot0();
 
 private:
     char m_pad[0x10];
-    hkStringPtr m_name;
+    hkStringPtr m_eventName;
     char m_rest[8];
 };
 

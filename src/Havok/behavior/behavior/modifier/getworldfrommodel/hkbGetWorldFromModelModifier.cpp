@@ -29,7 +29,7 @@ public:
     hkbGetWorldFromModelModifier();
 
     uint8_t base00[0x50];   // hkbNode (constructor 0x1418bb520)
-    uint8_t m_enable_m_bool;   // 50
+    uint8_t m_enable;   // 50
     uint8_t pad51[0xf];
     struct { __m128 unk00; } m_translationOut;   // 60 hkVector4f
     struct { __m128 unk00; } m_rotationOut;   // 70 hkQuaternionf
@@ -38,7 +38,7 @@ public:
 hkbGetWorldFromModelModifier::hkbGetWorldFromModelModifier()
 {
     hkbNode_ctor_hkbNodeType(this, (hkbNodeType)HKB_NODE_TYPE_GET_WORLD_FROM_MODEL_MODIFIER);
-    m_enable_m_bool = (uint8_t)0x1;
+    m_enable = (uint8_t)0x1;
     ((void**)this)[0] = hkbGetWorldFromModelModifier_vftable;
     m_translationOut.unk00 = g_vectorfConstants_2_m128_f32_0;
     m_rotationOut.unk00 = g_vectorfConstants_32_m128_f32_0;
@@ -152,7 +152,7 @@ class hkbNode {
 public:
   virtual ~hkbNode();
   char pad[0x3b];
-  char m_flagByte; // 0x43
+  char m_type; // 0x43
   char pad2[0xc];
   hkbNode(hkFinishLoadedObjectFlag f);
 };
@@ -170,7 +170,7 @@ public:
 hkbGetWorldFromModelModifier::hkbGetWorldFromModelModifier(hkFinishLoadedObjectFlag f)
   : hkbModifier(f)
 {
-  if (f.m_finishing) m_flagByte = 0x4d;
+  if (f.m_finishing) m_type = 0x4d;
 }
 
 // @f4 0x141edefe0  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifier.h:21

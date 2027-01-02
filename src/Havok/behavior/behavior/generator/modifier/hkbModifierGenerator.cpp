@@ -640,7 +640,7 @@ struct hkbContext
 struct hkbCharacter
 {
     uint8_t pad0[0x80];
-    hkbBehaviorGraph* m_behaviorGraph_m_pntr; // +0x80
+    hkbBehaviorGraph* m_behaviorGraph; // +0x80
 };
 
 struct hkbBehaviorGraph
@@ -682,7 +682,7 @@ void hkbModifierGenerator_computePartitionInfo(hkbModifierGenerator* apArg1, hkA
             value5 = context->m_rootBehavior;
             if (context->m_rootBehavior == 0)
             {
-                value5 = context->m_character->m_behaviorGraph_m_pntr;
+                value5 = context->m_character->m_behaviorGraph;
             }
             if (value5->m_checkNodeValidity != 0)
             {
@@ -724,12 +724,12 @@ class hkbModifierGenerator : public hkReferencedObject
 public:
     void setModifier(hkbModifier* mod);
 
-    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_variableBindingSet;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
     uint64_t m_userData;
-    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_name;
     uint64_t unk040;
     uint64_t m_nodeInfo;
     uint64_t unk050;
@@ -765,12 +765,12 @@ class hkbModifierGenerator : public hkReferencedObject
 public:
     void setGenerator(hkbGenerator* gen);
 
-    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_variableBindingSet;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
     uint64_t m_userData;
-    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_name;
     uint64_t unk040;
     uint64_t m_nodeInfo;
     uint64_t unk050;
@@ -780,7 +780,7 @@ public:
     uint64_t unk070;
     uint64_t m_syncInfo;
     uint64_t unk080;
-    uint64_t m_modifier_m_pntr;
+    uint64_t m_modifier;
     hkRefPtr<hkbGenerator> m_generator;
 };
 

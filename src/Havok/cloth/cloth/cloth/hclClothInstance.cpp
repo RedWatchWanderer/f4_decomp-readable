@@ -283,7 +283,7 @@ class hclOperator:public hkReferencedObject {public:
 class hclSimulateOperator:public hclOperator {public:unsigned m_simClothIndex;};
 class hclClothState {public:
  unsigned __int64 field00,field08,field10;
- hkArray<int,hkContainerHeapAllocator> m_operatorIndices;
+ hkArray<int,hkContainerHeapAllocator> m_operators;
  unsigned __int64 field28,field30,field38,field40,field48;
  int m_numSimCloths;
 };
@@ -301,8 +301,8 @@ void hclClothInstance::getActiveSimClothIndices(unsigned stateIndex,hkArray<unsi
  if(int(stateIndex)>=m_clothData->m_clothStateDatas.getSize())return;
  hclClothState* state=m_clothData->m_clothStateDatas[int(stateIndex)];
  if(state->m_numSimCloths<=0)return;
- for(int i=0;i<state->m_operatorIndices.getSize();++i){
-  hclOperator* op=m_clothData->m_operators[state->m_operatorIndices[i]];
+ for(int i=0;i<state->m_operators.getSize();++i){
+  hclOperator* op=m_clothData->m_operators[state->m_operators[i]];
   if(op->m_type==HCL_OPERATOR_SIMULATE)simClothIndices.pushBack(static_cast<hclSimulateOperator*>(op)->m_simClothIndex);
  }
 }
@@ -580,11 +580,11 @@ public:
         hkUint64 uiUnknown18;      // meaning unknown
     };
 
-    hkUint64 uiUnknown10;   // meaning unknown
+    hkUint64 m_name;   // meaning unknown
     hkUint64 uiUnknown18;   // meaning unknown
     hkUint64 uiUnknown20;   // meaning unknown
-    hkArray<BufferEntry, hkContainerHeapAllocator> bufferEntries;                // name is a guess
-    hkArray<TransformSetAccess, hkContainerHeapAllocator> transformSetEntries;    // name is a guess
+    hkArray<BufferEntry, hkContainerHeapAllocator> m_usedBuffers;                // name is a guess
+    hkArray<TransformSetAccess, hkContainerHeapAllocator> m_usedTransformSets;    // name is a guess
 };
 
 class hclClothData : public hkReferencedObject
@@ -646,9 +646,9 @@ void hclClothInstance::_postExecuteCloth(hclOperatorExecutionData& executionData
     executionData.m_clothInstance->m_stateTiming = executionData.m_stateTiming;
 
     static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance))->recordTimer("TtDisplay Release");
-    for (int i = 0; i < state->bufferEntries.getSize(); i++)
+    for (int i = 0; i < state->m_usedBuffers.getSize(); i++)
     {
-        const hclClothState::BufferEntry& entry = state->bufferEntries[i];
+        const hclClothState::BufferEntry& entry = state->m_usedBuffers[i];
         const int bufferIndex = entry.iBufferIdx;
         const int shadowIndex = entry.iShadowIdx;
         if (executionData.m_onTheFlyNotifications)
@@ -677,9 +677,9 @@ void hclClothInstance::_postExecuteCloth(hclOperatorExecutionData& executionData
 
     if (executionData.m_onTheFlyNotifications)
     {
-        for (int i = 0; i < state->transformSetEntries.getSize(); i++)
+        for (int i = 0; i < state->m_usedTransformSets.getSize(); i++)
         {
-            const int transformSetIndex = state->transformSetEntries[i].iTransformSetIdx;
+            const int transformSetIndex = state->m_usedTransformSets[i].iTransformSetIdx;
             executionData.m_clothInstance->m_transformSets[transformSetIndex]->notifyEndAccess();
         }
     }

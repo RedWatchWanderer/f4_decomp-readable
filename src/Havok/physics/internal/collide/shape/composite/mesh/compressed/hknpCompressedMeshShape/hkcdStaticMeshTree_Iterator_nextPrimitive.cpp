@@ -129,13 +129,13 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
     };
     struct Primitive
     {
-        enum Type : __int64 { TYPE_NONE = 0, TYPE_A = 1, TYPE_B = 2, TYPE_C = 3 };
+        enum Type : __int64 { INVALID = 0, TRIANGLE = 1, QUAD = 2, CUSTOM = 3 };
         unsigned char m_indices[4];
         __forceinline static Type getType(int i0, int i1, int i2, int i3)
         {
-            if (i3 == i2) { return (i2 == i1) ? TYPE_C : TYPE_A; }
-            if (i0 == 0xde && i1 == 0xad && i2 == 0xde && i3 == i1) { return TYPE_NONE; }
-            return TYPE_B;
+            if (i3 == i2) { return (i2 == i1) ? CUSTOM : TRIANGLE; }
+            if (i0 == 0xde && i1 == 0xad && i2 == 0xde && i3 == i1) { return INVALID; }
+            return QUAD;
         }
         __forceinline Type getType() const { return getType(m_indices[0], m_indices[1], m_indices[2], m_indices[3]); }
         __forceinline int getNumTriangles() const { return hkcdStaticMeshTreeBase_Primitive_g_typeToNumTriangles[getType()]; }

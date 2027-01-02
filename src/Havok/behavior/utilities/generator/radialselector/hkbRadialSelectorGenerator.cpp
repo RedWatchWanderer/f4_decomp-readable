@@ -68,14 +68,14 @@ struct hkbRadialSelectorGenerator;
 struct hkbRadialSelectorGenerator
 {
     uint8_t pad0[0xac];
-    unsigned char m_hasSetLocalTime_m_bool; // +0xac
+    unsigned char m_hasSetLocalTime; // +0xac
 };
 
 void hkbRadialSelectorGenerator_chooseBestPair(hkbRadialSelectorGenerator*);
 
 void hkbRadialSelectorGenerator_activate(hkbRadialSelectorGenerator* apArg1)
 {
-    apArg1->m_hasSetLocalTime_m_bool = 0;
+    apArg1->m_hasSetLocalTime = 0;
     hkbRadialSelectorGenerator_chooseBestPair(apArg1);
 }
 }   // namespace ns_hkbRadialSelectorGenerator_activate
@@ -205,12 +205,12 @@ public:
     };
     virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorString) const;
     uint64_t unk08;
-    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_variableBindingSet;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t m_userData;
-    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_name;
     uint64_t unk40;
     uint64_t m_nodeInfo;
     uint64_t unk50;
@@ -502,12 +502,12 @@ struct GeneratorPair {
 struct hkbRadialSelectorGenerator {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_variableBindingSet;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t m_userData;
-    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_name;
     uint64_t unk40;
     uint64_t m_nodeInfo;
     uint64_t unk50;

@@ -34,9 +34,9 @@ public:
 class hkbModifier : public hkbNode
 {
 public:
-    hkbModifier(hkbNodeType c0) : hkbNode(c0), m_enable_m_bool((uint8_t)0x1) {}
+    hkbModifier(hkbNodeType c0) : hkbNode(c0), m_enable((uint8_t)0x1) {}
 
-    uint8_t m_enable_m_bool;   // 50
+    uint8_t m_enable;   // 50
     uint8_t pad51[0x7];
 };
 
@@ -405,7 +405,7 @@ public:
     virtual ~hkbNode();
 
     unsigned char m_padding08_43[0x43 - 0x08];
-    unsigned char m_flagsByte;
+    unsigned char m_type;
     unsigned char m_padding44_58[0x58 - 0x44];
 };
 
@@ -435,7 +435,7 @@ hkbSequence::hkbSequence(hkFinishLoadedObjectFlag flag)
 {
     if (flag.m_finishing)
     {
-        m_flagsByte = 0x62;
+        m_type = 0x62;
     }
 }
 }   // namespace ns_hkbSequence_ctor_hkFinishLoadedObjectFlag

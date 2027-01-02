@@ -240,14 +240,14 @@ class hkaSkeleton : public hkReferencedObject
 class hkaAnimation : public hkReferencedObject
 {
 public:
-    char m_pad[0x4];
+    char m_type[0x4];
     float m_duration;
 };
 
 class hkaAnimationBinding : public hkReferencedObject
 {
 public:
-    char m_pad0[0x8];
+    char m_originalSkeletonName[0x8];
     hkaAnimation* m_animation;
     hkArray<hkInt16> m_transformTrackToBoneIndices;
     hkArray<hkInt16> m_floatTrackToFloatSlotIndices;
@@ -2863,9 +2863,9 @@ struct hkbClipTrigger
     int m_event_m_id; // +0x8
     uint8_t padc[0x4];
     hkbEventPayload* m_event_m_payload; // +0x10
-    unsigned char m_relativeToEndOfClip_m_bool; // +0x18
-    unsigned char m_acyclic_m_bool; // +0x19
-    unsigned char m_isAnnotation_m_bool; // +0x1a
+    unsigned char m_relativeToEndOfClip; // +0x18
+    unsigned char m_acyclic; // +0x19
+    unsigned char m_isAnnotation; // +0x1a
 };
 
 struct Object2
@@ -2932,9 +2932,9 @@ void* hkbClipTrigger_ctor_hkbClipGenerator(Object2* apArg1, const hkbClipTrigger
         HkRemoveReference(apArg1->m_event_m_payload);
     }
     apArg1->m_event_m_payload = value3;
-    apArg1->m_relativeToEndOfClip = trigger.m_relativeToEndOfClip_m_bool;
-    apArg1->m_acyclic = trigger.m_acyclic_m_bool;
-    apArg1->m_isAnnotation = trigger.m_isAnnotation_m_bool;
+    apArg1->m_relativeToEndOfClip = trigger.m_relativeToEndOfClip;
+    apArg1->m_acyclic = trigger.m_acyclic;
+    apArg1->m_isAnnotation = trigger.m_isAnnotation;
     return apArg1;
 }
 }   // namespace ns_hkbClipTrigger_ctor_hkbClipGenerator

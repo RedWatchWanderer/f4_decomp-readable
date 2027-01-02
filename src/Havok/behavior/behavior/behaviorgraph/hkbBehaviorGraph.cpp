@@ -52,16 +52,16 @@ Map* m_idToStateMachineTemplateMap;
 Array m_mirroredExternalIdMap;
 hkPseudoRandomGenerator* m_pseudoRandomGenerator;
 hkbNode* m_rootGenerator;
-hkbNode* pc8;
+hkbNode* m_data;
 hkbNode* m_template;
 hkbGenerator* m_rootGeneratorClone;
 hkArray_hkbNodeInfo_ptr* m_activeNodes;
-hkbNode* pe8;
-hkbNode* pf0;
-hkbNode* pf8;
-hkbNode* p100;
-hkbNode* p108;
-hkbNode* p110;
+hkbNode* m_globalTransitionData;
+hkbNode* m_eventIdMap;
+hkbNode* m_attributeIdMap;
+hkbNode* m_variableIdMap;
+hkbNode* m_characterPropertyIdMap;
+hkbNode* m_variableValueSet;
 Map* m_nodeTemplateToCloneMap;
 Map* m_stateListenerTemplateToCloneMap;
 Array m_recentlyCreatedClones;
@@ -85,13 +85,13 @@ void hkbBehaviorGraph::hkbBehaviorGraph_dtor(){
  if(m_rootGenerator){Reset(m_rootGenerator);if(m_rootGeneratorClone){hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator nodeInfo;m_rootGeneratorClone->hkbUtils_collectNodesLeafFirst(this,8,&nodeInfo);for(__int64 i=0,n=nodeInfo.m_size;i<n;++i)nodeInfo.m_data[i].m_nodeTemplate->Delete(0);nodeInfo.Clear();void* result;hkDeepCopier_freeDeepCopy(&result,m_rootGeneratorClone);}}
  if(m_pseudoRandomGenerator)PoolFree(m_pseudoRandomGenerator,8);
  hkbBehaviorGraph_setEventIdMap(0);hkbBehaviorGraph_setAttributeIdMap(0);hkbBehaviorGraph_setVariableIdMap(0);hkbBehaviorGraph_setCharacterPropertyIdMap(0);hkbBehaviorGraph_setData(0);hkbBehaviorGraph_setGlobalTransitionData(0);hkbBehaviorGraph_deleteOnDeactivate();
- if(p110)p110->Drop();
+ if(m_variableValueSet)m_variableValueSet->Drop();
  if(!m_nodeTemplateToCloneMap&&m_idToStateMachineTemplateMap)m_idToStateMachineTemplateMap->Destroy();m_idToStateMachineTemplateMap=0;
  if(m_nodeTemplateToCloneMap)m_nodeTemplateToCloneMap->Destroy();
  if(m_stateListenerTemplateToCloneMap){for(__int64 i=m_stateListenerTemplateToCloneMap->Next(0);(int)i<=m_stateListenerTemplateToCloneMap->last;i=m_stateListenerTemplateToCloneMap->Next((int)i+1))m_stateListenerTemplateToCloneMap->data[(int)i].val->Drop();if(m_stateListenerTemplateToCloneMap)m_stateListenerTemplateToCloneMap->Destroy();}
  hkbBehaviorGraph_clearAllJobs();
  m_internalToRootAttributeIdMap.Clear(4);m_internalToCharacterCharacterPropertyIdMap.Clear(4);m_internalToRootVariableIdMap.Clear(4);m_allPartitionMemory.Clear(8);m_jobs.Clear(8);m_intermediateOutputSizes.Clear(2);m_recentlyCreatedClones.Clear(8);
- Reset(p108);Reset(p100);Reset(pf8);Reset(pf0);Reset(pe8);Reset(m_template);Reset(pc8);Reset(m_rootGenerator);
+ Reset(m_characterPropertyIdMap);Reset(m_variableIdMap);Reset(m_attributeIdMap);Reset(m_eventIdMap);Reset(m_globalTransitionData);Reset(m_template);Reset(m_data);Reset(m_rootGenerator);
  m_mirroredExternalIdMap.Clear(4);m_uniqueIdPool.Clear(2);hkbGenerator_dtor();
 }
 }   // namespace ns_hkbBehaviorGraph_dtor
@@ -99,7 +99,7 @@ void hkbBehaviorGraph::hkbBehaviorGraph_dtor(){
 // @f4 0x14173e6f0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:3376
 struct hkbContext
 {
-    char pad0[0x8];
+    char m_character[0x8];
     int64_t m_rootBehavior; // +0x8
     int64_t m_behavior; // +0x10
     char pad18[0x20];
@@ -3588,12 +3588,12 @@ class hkbSequence : public hkReferencedObject
 public:
     void setEventIdMap(hkbSymbolIdMap* eventIdMap);
 
-    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_variableBindingSet;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
     uint64_t m_userData;
-    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_name;
     uint64_t unk040;
     uint64_t m_nodeInfo;
     uint64_t unk050;
@@ -3606,8 +3606,8 @@ public:
     uint64_t m_intVariableSequencedData_m_data;
     uint64_t unk090;
     uint64_t unk098;
-    uint64_t m_stringData_m_pntr;
-    uint64_t m_variableIdMap_m_pntr;
+    uint64_t m_stringData;
+    uint64_t m_variableIdMap;
     hkRefPtr<hkbSymbolIdMap> m_eventIdMap;
 };
 
@@ -3701,12 +3701,12 @@ class hkbSequence : public hkReferencedObject
 public:
     void setVariableIdMap(hkbSymbolIdMap* variableIdMap);
 
-    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_variableBindingSet;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk020;
     uint64_t unk028;
     uint64_t m_userData;
-    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_name;
     uint64_t unk040;
     uint64_t m_nodeInfo;
     uint64_t unk050;
@@ -3719,7 +3719,7 @@ public:
     uint64_t m_intVariableSequencedData_m_data;
     uint64_t unk090;
     uint64_t unk098;
-    uint64_t m_stringData_m_pntr;
+    uint64_t m_stringData;
     hkRefPtr<hkbSymbolIdMap> m_variableIdMap;
 };
 
@@ -3952,12 +3952,12 @@ private:
     void removeRootNodeReference(const hkbContext& context, hkbNode* rootNode);
     void deleteOnDeactivate();
 public:
-    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_variableBindingSet;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
     void* m_userData;                       // 30
-    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_name;
     uint64_t unk40;
     uint64_t m_nodeInfo;
     uint64_t unk50;
@@ -3985,7 +3985,7 @@ public:
     uint64_t m_globalTransitionData_m_pntr;
     uint64_t m_eventIdMap_m_pntr;
     uint64_t m_attributeIdMap_m_pntr;
-    uint64_t m_variableIdMap_m_pntr;
+    uint64_t m_variableIdMap;
     uint64_t m_characterPropertyIdMap_m_pntr;
     hkRefPtr<hkbVariableValueSet> m_variableValueSet;   // 110
     uint64_t m_nodeTemplateToCloneMap;
@@ -4199,7 +4199,7 @@ struct hkbBehaviorGraph
     uint8_t pad0[0x78];
     hkbGeneratorSyncInfo* m_syncInfo; // +0x78
     uint8_t pad80[0x40];
-    hkbGenerator* m_rootGenerator_m_pntr; // +0xc0
+    hkbGenerator* m_rootGenerator; // +0xc0
 };
 
 struct Object4
@@ -4240,7 +4240,7 @@ void hkbBehaviorGraph::updateSync(const hkbContext& context)
     {
         value = context.m_character->m_behaviorGraph;
     }
-    Object4* result = hkbBehaviorGraph_getNodeClone(value, this->m_rootGenerator_m_pntr);
+    Object4* result = hkbBehaviorGraph_getNodeClone(value, this->m_rootGenerator);
     void* value8 = result->m78;
     if (this->m_syncInfo == 0)
     {

@@ -290,7 +290,7 @@ struct hkbExpressionData
 {
     uint64_t m_expression_m_stringAndFlag;                  // 0x00
     uint64_t unk08;                  // 0x08
-    uint8_t m_eventMode_m_storage;                   // 0x10
+    uint8_t m_eventMode;                   // 0x10
     uint8_t m_raisedEvent;        // 0x11
     uint8_t m_wasTrueInPreviousFrame;           // 0x12
     uint8_t unk13;                   // 0x13
@@ -741,9 +741,9 @@ class hkbNode {
 public:
   virtual ~hkbNode();
   char pad[0x28];
-  uint64_t m_flags; // 0x30
+  uint64_t m_userData; // 0x30
   char pad1[0xb];
-  char m_flagByte; // 0x43
+  char m_type; // 0x43
   char pad2[0xc];
   hkbNode(hkFinishLoadedObjectFlag f);
 };
@@ -768,8 +768,8 @@ hkbEvaluateExpressionModifier::hkbEvaluateExpressionModifier(hkFinishLoadedObjec
   m_internalExpressionsData_m_data = 0;
   m_internalExpressionsData_m_size = 0;
   m_internalExpressionsData_m_capacityAndFlags = 0x80000000;
-  if (f.m_finishing) m_flagByte = 0x49;
-  m_flags |= 2;
+  if (f.m_finishing) m_type = 0x49;
+  m_userData |= 2;
 }
 
 // @f4 0x141ed1ea0  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.cpp:468
@@ -827,12 +827,12 @@ struct Object2;
 
 struct hkbExpressionData
 {
-    uint8_t pad0[0x8];
+    uint8_t m_expression[0x8];
     int m_assignmentVariableIndex; // +0x8
     int m_assignmentEventIndex; // +0xc
-    unsigned char m_eventMode_m_storage; // +0x10
-    unsigned char m_raisedEvent_m_bool; // +0x11
-    unsigned char m_wasTrueInPreviousFrame_m_bool; // +0x12
+    unsigned char m_eventMode; // +0x10
+    unsigned char m_raisedEvent; // +0x11
+    unsigned char m_wasTrueInPreviousFrame; // +0x12
 };
 
 struct Object2
@@ -852,9 +852,9 @@ void* hkbExpressionData_ctor_hkbEvaluateExpressionModifier(Object2* apArg1, hkbE
     hkStringPtr_ctor_2(apArg1, apArg2);
     apArg1->m_assignmentVariableIndex = apArg2->m_assignmentVariableIndex;
     apArg1->m_assignmentEventIndex = apArg2->m_assignmentEventIndex;
-    apArg1->m_eventMode = apArg2->m_eventMode_m_storage;
-    apArg1->m_raisedEvent = apArg2->m_raisedEvent_m_bool;
-    apArg1->m_wasTrueInPreviousFrame = apArg2->m_wasTrueInPreviousFrame_m_bool;
+    apArg1->m_eventMode = apArg2->m_eventMode;
+    apArg1->m_raisedEvent = apArg2->m_raisedEvent;
+    apArg1->m_wasTrueInPreviousFrame = apArg2->m_wasTrueInPreviousFrame;
     return apArg1;
 }
 }   // namespace ns_hkbExpressionData_ctor_hkbEvaluateExpressionModifier
@@ -1031,7 +1031,7 @@ struct Object
 
 struct hkbExpressionData
 {
-    uint8_t pad0[0x8];
+    uint8_t m_expression[0x8];
     int m_assignmentVariableIndex; // +0x8
     int m_assignmentEventIndex; // +0xc
     unsigned char m_eventMode; // +0x10

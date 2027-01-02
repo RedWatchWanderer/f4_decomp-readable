@@ -1318,7 +1318,7 @@ struct hknpDeactivationManager {
 };
 
 struct hknpBody {
-    uint8_t unk00[0x40];
+    uint8_t m_transform[0x40];
     uint32_t m_flags;         // 0x40
     uint8_t unk44[0x34];
     int32_t m_indexIntoActiveListOrDeactivatedIslandId;       // 0x78
@@ -4038,7 +4038,7 @@ struct hknpActivationMode
 
 struct hknpBody
 {
-    hkUint8 pad0[0x40];
+    hkUint8 m_transform[0x40];
     hkFlags<int, hkUint32> m_flags;
     hkUint8 pad44[0x28];
     hkUint32 m_motionId;
@@ -10571,7 +10571,7 @@ public:
 class hknpMaskedShape : public hknpShape
 {
 public:
-    __declspec(align(16)) const hknpShape* m_childShape;
+    __declspec(align(16)) const hknpShape* m_coreShape;
     hknpShapeKeyMask* m_childShapeKeyMask;
     const hknpShapeKeyMask* m_shapeKeyMask;
 };
@@ -10733,7 +10733,7 @@ void unwrapMaskedShapeShapeCastFunc<1>(
 
     const hknpMaskedShape* maskedTargetShape = static_cast<const hknpMaskedShape*>(targetShape);
     updatedTargetShapeInfo.m_shapeKeyMask = maskedTargetShape->m_shapeKeyMask;
-    targetShape = maskedTargetShape->m_childShape;
+    targetShape = maskedTargetShape->m_coreShape;
 
     const hknpCollisionQueryDispatcherBase* dispatcher = queryContext->m_dispatcher;
     if (updatedQuery.m_filter)
@@ -11142,7 +11142,7 @@ public:
 class hknpMaskedShape : public hknpShape
 {
 public:
-    __declspec(align(16)) const hknpShape* m_shape;
+    __declspec(align(16)) const hknpShape* m_coreShape;
     const void* m_maskOwner; // not read by these functions
     const hknpShapeKeyMask* m_mask;
 };
@@ -11407,7 +11407,7 @@ public:
 class hknpMaskedShape : public hknpShape
 {
 public:
-    __declspec(align(16)) const hknpShape* m_shape;
+    __declspec(align(16)) const hknpShape* m_coreShape;
     const void* m_maskOwner; // not read by these functions
     const hknpShapeKeyMask* m_mask;
 };
@@ -16323,7 +16323,7 @@ struct hkMemoryRouter;
 struct hknpConstraint
 {
     uint8_t pad0[0x8];
-    hkpConstraintData* m_data_m_pntr; // +0x8
+    hkpConstraintData* m_data; // +0x8
     uint8_t pad10[0x16];
     unsigned short m_runtimeSize; // +0x26
     void* m_runtime; // +0x28
@@ -16371,11 +16371,11 @@ hknpConstraint* hknpConstraint_ScalarDeletingDestructor(hknpConstraint* self, in
         TlsGetValue(hkMemoryRouter_s_memoryRouter)->m_heap->blockFree(value, runtimeSize);
         value3 = value;
     }
-    if (self->m_data_m_pntr != 0)
+    if (self->m_data != 0)
     {
-        HkRemoveReference(self->m_data_m_pntr);
+        HkRemoveReference(self->m_data);
     }
-    self->m_data_m_pntr = 0;
+    self->m_data = 0;
     if ((flags & 1) != 0)
     {
         TlsGetValue(hkMemoryRouter_s_memoryRouter)->m_heap->blockFree(self, 0x38);

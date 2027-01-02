@@ -318,12 +318,12 @@ class hkbSequence
 public:
     uint64_t unk00; // src: reasoned name
     uint64_t unk08; // src: reasoned name
-    uint64_t m_variableBindingSet_m_pntr; // src: reasoned name
+    uint64_t m_variableBindingSet; // src: reasoned name
     uint64_t m_cachedBindables_m_data; // src: reasoned name
     uint64_t unk20; // src: reasoned name
     uint64_t unk28; // src: reasoned name
     uint64_t m_userData; // src: PDB 1.10.155 (name)
-    uint64_t m_name_m_stringAndFlag; // src: reasoned name
+    uint64_t m_name; // src: reasoned name
     uint64_t unk40; // src: reasoned name
     uint64_t m_nodeInfo; // src: PDB 1.10.155 (name)
     uint64_t unk50; // src: reasoned name
@@ -396,7 +396,7 @@ public:
   hkbNode *m_rootGenerator;
   char m_pad2[0x1a8 - 0xc8];
   hkUint16 m_nextUniqueId;
-  char m_pad3[1];
+  char m_isActive[1];
   hkBool m_isLinked;
 };
 
@@ -483,12 +483,12 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t m_variableBindingSet_m_pntr;
+    uint64_t m_variableBindingSet;
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t m_userData;
-    uint64_t m_name_m_stringAndFlag;
+    uint64_t m_name;
     uint16_t m_id;
     uint8_t m_cloneState_m_storage;
     uint8_t m_type;  // src: PDB 1.10.155 (name)
@@ -561,7 +561,7 @@ public:
     uint64_t unkA8;
     uint64_t unkB0;
     uint32_t m_userControlledTimeFraction;
-    int16_t m_animationInternalId;  // src: reasoned name
+    int16_t m_animationBindingIndex;  // src: reasoned name
     uint8_t m_mode_m_storage;
     uint8_t m_flags;  // src: PDB 1.10.155 (name)
     uint64_t m_animDatas_m_data;
@@ -608,7 +608,7 @@ void hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(
         }
         hkbClipGenerator* clip = static_cast<hkbClipGenerator*>(node);
         if (clip->m_binding && clip->m_binding->m_binding
-            && (clip->m_flags & hkbClipGenerator::FLAG_IGNORE_ANNOTATIONS) == 0 && clip->m_animationInternalId < 0) {
+            && (clip->m_flags & hkbClipGenerator::FLAG_IGNORE_ANNOTATIONS) == 0 && clip->m_animationBindingIndex < 0) {
             convertAnnotationsToTriggers(*clip, annotationToEventIdMap, nodeInfo[i].m_behavior->m_eventIdMap);
         }
     }
@@ -680,7 +680,7 @@ public:
 
 class hkaAnimationBinding : public hkReferencedObject {
 public:
-  char m_pad[0x8];
+  char m_originalSkeletonName[0x8];
   hkRefPtr<hkaAnimation> m_animation;
 };
 
@@ -1036,7 +1036,7 @@ public:
     hkBool m_checkNodeValidity;
 };
 
-enum hkbNodeType { NODE_TYPE_CLIP_GENERATOR = 4, NODE_TYPE_PARAMETRIC_MOTION_GENERATOR = 12 };
+enum hkbNodeType { HKB_NODE_TYPE_CLIP_GENERATOR = 4, HKB_NODE_TYPE_PARAMETRIC_MOTION_GENERATOR = 12 };
 
 class hkbNode {
 public:
@@ -1131,14 +1131,14 @@ void hkbBehaviorLinkingUtils::reactivateClips(const hkArrayBase<hkbCharacter *> 
             for (int j = 0; j < nodeInfos.getSize(); j++) {
                 hkbNode *nodeTemplate = nodeInfos[j]->m_nodeTemplate;
                 switch (nodeTemplate->m_type) {
-                case NODE_TYPE_PARAMETRIC_MOTION_GENERATOR: {
+                case HKB_NODE_TYPE_PARAMETRIC_MOTION_GENERATOR: {
                     hkbNode *nodeClone = hkbBehaviorGraph_getNodeClone(behavior, nodeTemplate);
                     nodeTemplate->precomputeSafe(context);
                     if (nodeClone)
                         hkbParametricMotionGenerator_copyNode(nodeClone, *nodeTemplate, true);
                     break;
                 }
-                case NODE_TYPE_CLIP_GENERATOR: {
+                case HKB_NODE_TYPE_CLIP_GENERATOR: {
                     hkbClipGenerator *clip = static_cast<hkbClipGenerator *>(nodeTemplate);
                     hkbClipGenerator *clipClone = static_cast<hkbClipGenerator *>(hkbBehaviorGraph_getNodeClone(behavior, nodeTemplate));
                     int idx = clip->m_animationBindingIndex;

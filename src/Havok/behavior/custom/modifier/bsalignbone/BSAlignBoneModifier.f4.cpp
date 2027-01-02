@@ -11,7 +11,7 @@ class hkbNodeInternalStateInfo;
 // src: reasoned name (Havok behavior node type id 0x7e passed to hkbNode::hkbNode)
 enum hkbNodeType
 {
-    HKB_NODE_TYPE_BS_ALIGN_BONE_MODIFIER = 0x7e
+    HKB_NODE_TYPE_BS_ALIGN_BONE = 0x7e
 };
 
 // Havok behavior base classes (layouts only; hkbModifier is 0x58 bytes in the PDB).
@@ -59,7 +59,7 @@ public:
     // src: reasoned name (enumerator values not in the PDB facts)
     enum CONTEXT
     {
-        CONTEXT_0 = 0
+        None = 0
     };
 
     BSAlignBoneModifier();
@@ -82,8 +82,8 @@ public:
 
 // src: PC_PDB_2019 0x141f5b370
 BSAlignBoneModifier::BSAlignBoneModifier()
-    : hkbModifier(HKB_NODE_TYPE_BS_ALIGN_BONE_MODIFIER)
-    , m_context(CONTEXT_0)
+    : hkbModifier(HKB_NODE_TYPE_BS_ALIGN_BONE)
+    , m_context(None)
     , m_boneIndex(-1)
     , m_rotation(true)
     , m_translation(true)
@@ -136,22 +136,22 @@ public:
     BSAlignBoneModifier(const BSAlignBoneModifier& other);
     virtual ~BSAlignBoneModifier();
 
-    uint8_t m_context_m_storage;                    // 0x58
+    uint8_t m_context;                    // 0x58
     uint16_t m_boneIndex;                   // 0x5a
     char pad5c[4];
     hkStringPtr m_targetName;    // 0x60
-    uint8_t m_rotation_m_bool;
-    uint8_t m_translation_m_bool;
-    uint8_t m_mirrored_m_bool;
+    uint8_t m_rotation;
+    uint8_t m_translation;
+    uint8_t m_mirrored;
     char pad6b;
     uint16_t m_weaponBoneIndex;
     uint16_t m_weaponMirroredBoneIndex;
-    uint8_t m_debugVisuals_m_bool;
-    uint8_t m_debugMode_m_bool;
+    uint8_t m_debugVisuals;
+    uint8_t m_debugMode;
     char pad72[0x80 - 0x72];
     __m128 m_debugTargetLocation;
     __m128 m_debugTargetRotation;
-    uint8_t m_hasTarget_m_bool;
+    uint8_t m_hasTarget;
     char pada1[0xb0 - 0xa1];
     __m128 m_targetMS_m_translation;
     __m128 m_targetMS_m_rotation;
@@ -159,9 +159,9 @@ public:
 };
 
 BSAlignBoneModifier::BSAlignBoneModifier(const BSAlignBoneModifier& mod)
-    : hkbModifier(mod), m_context_m_storage(mod.m_context_m_storage), m_boneIndex(mod.m_boneIndex), m_targetName(mod.m_targetName), m_rotation_m_bool(mod.m_rotation_m_bool), m_translation_m_bool(mod.m_translation_m_bool),
-      m_mirrored_m_bool(mod.m_mirrored_m_bool), m_weaponBoneIndex(mod.m_weaponBoneIndex), m_weaponMirroredBoneIndex(mod.m_weaponMirroredBoneIndex), m_debugVisuals_m_bool(mod.m_debugVisuals_m_bool), m_debugMode_m_bool(mod.m_debugMode_m_bool), m_debugTargetLocation(mod.m_debugTargetLocation), m_debugTargetRotation(mod.m_debugTargetRotation),
-      m_hasTarget_m_bool(mod.m_hasTarget_m_bool), m_targetMS_m_translation(mod.m_targetMS_m_translation), m_targetMS_m_rotation(mod.m_targetMS_m_rotation), m_targetMS_m_scale(mod.m_targetMS_m_scale)
+    : hkbModifier(mod), m_context(mod.m_context), m_boneIndex(mod.m_boneIndex), m_targetName(mod.m_targetName), m_rotation(mod.m_rotation), m_translation(mod.m_translation),
+      m_mirrored(mod.m_mirrored), m_weaponBoneIndex(mod.m_weaponBoneIndex), m_weaponMirroredBoneIndex(mod.m_weaponMirroredBoneIndex), m_debugVisuals(mod.m_debugVisuals), m_debugMode(mod.m_debugMode), m_debugTargetLocation(mod.m_debugTargetLocation), m_debugTargetRotation(mod.m_debugTargetRotation),
+      m_hasTarget(mod.m_hasTarget), m_targetMS_m_translation(mod.m_targetMS_m_translation), m_targetMS_m_rotation(mod.m_targetMS_m_rotation), m_targetMS_m_scale(mod.m_targetMS_m_scale)
 {
 }
 }   // namespace ns_BSAlignBoneModifier_ctor_2
