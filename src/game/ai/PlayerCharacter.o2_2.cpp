@@ -3154,13 +3154,13 @@ float ProcessLists::QPlayerActionsCommentTimer()
 namespace ns_FixedStrings_QPlayerResponse {
 extern char FixedStrings_strPlayerResponse;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QPlayerResponse() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QPlayerResponse() const
+const void* FixedStrings::FixedStrings_QPlayerResponse() const
 {
     return &FixedStrings_strPlayerResponse;
 }
@@ -3281,13 +3281,13 @@ unsigned char ThirdPersonState_QSkipDialogueCamera(void* self) {
 namespace ns_FixedStrings_QSnapToDirectAtTarget {
 extern char FixedStrings_strSnapToDirectAtTarget;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QSnapToDirectAtTarget() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QSnapToDirectAtTarget() const
+const void* FixedStrings::FixedStrings_QSnapToDirectAtTarget() const
 {
     return &FixedStrings_strSnapToDirectAtTarget;
 }

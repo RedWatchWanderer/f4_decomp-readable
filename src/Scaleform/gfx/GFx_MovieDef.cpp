@@ -3601,10 +3601,10 @@ extern void Scaleform_GFx_Resource_AddRef(void*);
 uint32_t * Scaleform_HashNode_ctor_ResourceId_ResourceHandle_HashOp_NodeRef(layout::HashNode_ResourceId_ResourceHandle* self,NodeRef* src)
 {
   self->First.Id = src->pFirst->Id;
-  const layout::ResourceHandle* value2 = src->pSecond;
-  int hType = value2->HType;
+  const layout::ResourceHandle* second = src->pSecond;
+  int hType = second->HType;
   self->Second.HType = hType;
-  int64_t resource = *(int64_t *)(reinterpret_cast<const int*>(value2) + 2);
+  int64_t resource = *(int64_t *)(reinterpret_cast<const int*>(second) + 2);
   *(int64_t *)(reinterpret_cast<uint32_t*>(self) + 4) = resource;
   if ((hType == 0) && (resource != 0)) {
     Scaleform_GFx_Resource_AddRef((void*)resource);
@@ -3777,11 +3777,11 @@ uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_Render_ShapeMeshProvider_Ptr_No
 {
   self->NextInChain = next;
   self->Value.First = reinterpret_cast<layout::Render_ShapeMeshProvider*>(*(uint64_t *)keyRef->pFirst);
-  const layout::Ptr_ShapeMeshProvider* value1 = keyRef->pSecond;
-  if (value1->pObject != 0) {
-    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(value1->pObject) + 0x10))->AddRef();
+  const layout::Ptr_ShapeMeshProvider* second = keyRef->pSecond;
+  if (second->pObject != 0) {
+    ((Scaleform::Render::MeshProvider *)(reinterpret_cast<int64_t>(second->pObject) + 0x10))->AddRef();
   }
-  self->Value.Second.pObject = value1->pObject;
+  self->Value.Second.pObject = second->pObject;
   return reinterpret_cast<uint64_t*>(self);
 }
 
@@ -4591,10 +4591,10 @@ uint64_t * Scaleform_HashsetNodeEntry_ctor_ResourceId_ResourceHandle_HashOp_Node
 {
   self->NextInChain = next;
   self->Value.First.Id = keyRef->pFirst->Id;
-  const layout::ResourceHandle* value2 = keyRef->pSecond;
-  int hType = value2->HType;
+  const layout::ResourceHandle* second = keyRef->pSecond;
+  int hType = second->HType;
   self->Value.Second.HType = hType;
-  int64_t resource = *(int64_t *)(reinterpret_cast<const int*>(value2) + 2);
+  int64_t resource = *(int64_t *)(reinterpret_cast<const int*>(second) + 2);
   reinterpret_cast<uint64_t*>(self)[3] = resource;
   if ((hType == 0) && (resource != 0)) {
     Scaleform_GFx_Resource_AddRef((void*)resource);
@@ -4771,10 +4771,10 @@ extern void Scaleform_GFx_Resource_AddRef(void*);
 int64_t Scaleform_StringLH_HashNode_ctor_GFx_ResourceHandle_NodeRef(Scaleform_StringLH_HashNode* self,NodeRef* src)
 {
   Scaleform_StringLH_CopyConstructHelper((uint64_t)(self), (uint64_t)(src->pFirst));
-  const layout::ResourceHandle* value2 = src->pSecond;
-  int hType = value2->HType;
+  const layout::ResourceHandle* second = src->pSecond;
+  int hType = second->HType;
   self->Second.HType = hType;
-  int64_t resource = *(int64_t *)(reinterpret_cast<const int*>(value2) + 2);
+  int64_t resource = *(int64_t *)(reinterpret_cast<const int*>(second) + 2);
   *(int64_t *)(reinterpret_cast<int64_t>(self) + 0x10) = resource;
   if ((hType == 0) && (resource != 0)) {
     Scaleform_GFx_Resource_AddRef((void*)resource);
@@ -12216,7 +12216,7 @@ bool ResourceData::CreateResource(ResourceBindData* pbindData, LoadStates* plp, 
 }   // namespace ns_Scaleform_GFx_ResourceData_CreateResource
 
 // @f4 0x1421f85b0  Scaleform/gfx/GFx_CharacterDef.h:127
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_CharacterDef_DefPointTestLocal()
 {
     return false;
@@ -15020,13 +15020,13 @@ const char* GFxMovieDataDefFileKeyInterface::GetFileURL(void* hdata) const
 
 // @f4 0x1421f9dc0  Scaleform/gfx/GFx_Resource.h:275
 namespace ns_Scaleform_GFx_ResourceKey_KeyInterface_GetFileURL {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// KeyInterface virtual slot 2: returns zero.
+class KeyInterface {
 public:
     virtual int Scaleform_GFx_ResourceKey_KeyInterface_GetFileURL();
 };
 
-int BGSActionData::Scaleform_GFx_ResourceKey_KeyInterface_GetFileURL() {
+int KeyInterface::Scaleform_GFx_ResourceKey_KeyInterface_GetFileURL() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_ResourceKey_KeyInterface_GetFileURL
@@ -15597,7 +15597,7 @@ struct StringHeader
     char m_chars[1];                   // 0x0c
 };
 
-class StringLH_HashNode
+class HashNode
 {
 public:
     unsigned __int64 GetHash() const;
@@ -15607,7 +15607,7 @@ private:
 };
 
 // Hashes the node's string with the case-insensitive Bernstein function.
-unsigned __int64 StringLH_HashNode::GetHash() const
+unsigned __int64 HashNode::GetHash() const
 {
     StringHeader const* pHeader = reinterpret_cast<StringHeader const*>(
         reinterpret_cast<uintptr_t>(First) & ~static_cast<uintptr_t>(3));
@@ -16412,18 +16412,18 @@ namespace GFx {
 namespace ResourceKey {
 
 enum KeyType {
-    KEY_TYPE_2 = 2
+    Key_File = 2
 };
 
 } // namespace ResourceKey
 
-class GFxMovieDefImplKeyInterface {
+class GFxMovieDataDefFileKeyInterface {
 public:
     virtual ResourceKey::KeyType GetKeyType(void* hdata) const;
 };
 
-ResourceKey::KeyType GFxMovieDefImplKeyInterface::GetKeyType(void* hdata) const {
-    return ResourceKey::KEY_TYPE_2;
+ResourceKey::KeyType GFxMovieDataDefFileKeyInterface::GetKeyType(void* hdata) const {
+    return ResourceKey::Key_File;
 }
 
 } // namespace GFx
@@ -16990,13 +16990,13 @@ void* Scaleform_GFx_MovieDataDef_GetResourceHeap(MovieDataDef* apArg1)
 
 // @f4 0x1421fb5f0  Scaleform/gfx/GFx_Resource.h:490
 namespace ns_Scaleform_GFx_ResourceReport_GetResourceHeap {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// ResourceReport virtual slot 2: returns zero.
+class ResourceReport {
 public:
     virtual int Scaleform_GFx_ResourceReport_GetResourceHeap();
 };
 
-int BGSActionData::Scaleform_GFx_ResourceReport_GetResourceHeap() {
+int ResourceReport::Scaleform_GFx_ResourceReport_GetResourceHeap() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_ResourceReport_GetResourceHeap

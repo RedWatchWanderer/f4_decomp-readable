@@ -151,7 +151,7 @@ namespace Scaleform
                     ASString Message;
                 };
 
-                void ThrowUninitializedError(const Error& error);   // the source calls ThrowTypeError here; the map gives this address the name ThrowUninitializedError
+                void ThrowTypeError(const Error& error);   // the source calls ThrowTypeError here; the map gives this address the name ThrowTypeError
             };
 
             // src: PDB 1.10.155 (member, GetVM)
@@ -204,7 +204,7 @@ namespace Scaleform
                     {
                         if (!lhs)
                         {
-                            return GetVM().ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
+                            return GetVM().ThrowTypeError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
                         }
 
                         // fold the other matrix in, then hand the new one to a display object bound to us

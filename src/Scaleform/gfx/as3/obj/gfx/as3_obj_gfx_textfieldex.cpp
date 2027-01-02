@@ -6898,19 +6898,19 @@ template class UnboxArgV6<SPtr<Instances::fl_display::InteractiveObject>, const 
 
 // @f4 0x14240ea60  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_displayobjectex.cpp:152
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_gfx_DisplayObjectEx_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_gfx_DisplayObjectEx_vftable[];
 
-struct CombatInventoryItem {
+struct DisplayObjectEx {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_gfx_DisplayObjectEx_ctor();
+    DisplayObjectEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_DisplayObjectEx_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(DisplayObjectEx* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_DisplayObjectEx_ctor()
+// Constructor.
+DisplayObjectEx* DisplayObjectEx::Scaleform_GFx_AS3_ClassTraits_fl_gfx_DisplayObjectEx_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_gfx_DisplayObjectEx_vftable;
@@ -6920,7 +6920,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_D
 
 // @f4 0x14240ea90  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_displayobjectex.cpp:35
 namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_DisplayObjectEx_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_Classes_fl_gfx_DisplayObjectEx_vftable[];
 
 struct DisplayObjectEx {
@@ -6931,7 +6931,7 @@ struct DisplayObjectEx {
 // Base class constructor.
 void Scaleform_GFx_AS3_Class_ctor(DisplayObjectEx* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 DisplayObjectEx* DisplayObjectEx::Scaleform_GFx_AS3_Classes_fl_gfx_DisplayObjectEx_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
@@ -6942,19 +6942,19 @@ DisplayObjectEx* DisplayObjectEx::Scaleform_GFx_AS3_Classes_fl_gfx_DisplayObject
 
 // @f4 0x14240eac0  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_extensions.cpp:321
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_gfx_Extensions_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_gfx_Extensions_vftable[];
 
-struct CombatInventoryItem {
+struct Extensions {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_gfx_Extensions_ctor();
+    Extensions* Scaleform_GFx_AS3_ClassTraits_fl_gfx_Extensions_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(Extensions* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_Extensions_ctor()
+// Constructor.
+Extensions* Extensions::Scaleform_GFx_AS3_ClassTraits_fl_gfx_Extensions_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_gfx_Extensions_vftable;
@@ -6990,19 +6990,19 @@ extern "C" Extensions* Scaleform_GFx_AS3_Classes_fl_gfx_Extensions_ctor(Extensio
 
 // @f4 0x14240eb30  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_focuseventex.cpp:96
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusEventEx_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusEventEx_vftable[];
 
-struct CombatInventoryItem {
+struct FocusEventEx {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusEventEx_ctor();
+    FocusEventEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusEventEx_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_events_FocusEvent_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_events_FocusEvent_ctor(FocusEventEx* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusEventEx_ctor()
+// Constructor.
+FocusEventEx* FocusEventEx::Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusEventEx_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_FocusEvent_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusEventEx_vftable;
@@ -7012,19 +7012,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_F
 
 // @f4 0x14240eb60  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_focuseventex.cpp:74
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_gfx_FocusEventEx_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_gfx_FocusEventEx_vftable[];
 
-struct CombatInventoryItem {
+struct FocusEventEx {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_gfx_FocusEventEx_ctor();
+    FocusEventEx* Scaleform_GFx_AS3_InstanceTraits_fl_gfx_FocusEventEx_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_events_FocusEvent_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_events_FocusEvent_ctor(FocusEventEx* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_gfx_FocusEventEx_ctor()
+// Constructor.
+FocusEventEx* FocusEventEx::Scaleform_GFx_AS3_InstanceTraits_fl_gfx_FocusEventEx_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_events_FocusEvent_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_gfx_FocusEventEx_vftable;
@@ -7054,19 +7054,19 @@ FocusEventEx* Scaleform_GFx_AS3_Instances_fl_gfx_FocusEventEx_ctor(FocusEventEx*
 
 // @f4 0x14240ebc0  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_focusmanager.cpp:540
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusManager_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusManager_vftable[];
 
-struct CombatInventoryItem {
+struct FocusManager {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusManager_ctor();
+    FocusManager* Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusManager_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(FocusManager* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusManager_ctor()
+// Constructor.
+FocusManager* FocusManager::Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusManager_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_gfx_FocusManager_vftable;
@@ -7076,7 +7076,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_F
 
 // @f4 0x14240ebf0  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_focusmanager.cpp:36
 namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_vftable[];
 
 struct FocusManager {
@@ -7087,7 +7087,7 @@ struct FocusManager {
 // Base class constructor.
 void Scaleform_GFx_AS3_Class_ctor(FocusManager* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 FocusManager* FocusManager::Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
@@ -7098,19 +7098,19 @@ FocusManager* FocusManager::Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_ctor(S
 
 // @f4 0x14240ec20  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_gamepad.cpp:134
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_gfx_GamePad_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_gfx_GamePad_vftable[];
 
-struct CombatInventoryItem {
+struct GamePad {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_gfx_GamePad_ctor();
+    GamePad* Scaleform_GFx_AS3_ClassTraits_fl_gfx_GamePad_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(GamePad* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_GamePad_ctor()
+// Constructor.
+GamePad* GamePad::Scaleform_GFx_AS3_ClassTraits_fl_gfx_GamePad_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_gfx_GamePad_vftable;
@@ -7220,19 +7220,19 @@ GamePad* Scaleform_GFx_AS3_Classes_fl_gfx_GamePad_ctor(GamePad* object, void* t)
 
 // @f4 0x14240f5a0  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_gamepadanalogevent.cpp:296
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_gfx_GamePadAnalogEvent_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_gfx_GamePadAnalogEvent_vftable[];
 
-struct CombatInventoryItem {
+struct GamePadAnalogEvent {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_gfx_GamePadAnalogEvent_ctor();
+    GamePadAnalogEvent* Scaleform_GFx_AS3_ClassTraits_fl_gfx_GamePadAnalogEvent_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_events_Event_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_events_Event_ctor(GamePadAnalogEvent* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_GamePadAnalogEvent_ctor()
+// Constructor.
+GamePadAnalogEvent* GamePadAnalogEvent::Scaleform_GFx_AS3_ClassTraits_fl_gfx_GamePadAnalogEvent_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_Event_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_gfx_GamePadAnalogEvent_vftable;
@@ -7263,19 +7263,19 @@ Object* Scaleform_GFx_AS3_Classes_fl_gfx_GamePadAnalogEvent_ctor(Object* apThis,
 
 // @f4 0x14240f600  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_gamepadanalogevent.cpp:256
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_gfx_GamePadAnalogEvent_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_gfx_GamePadAnalogEvent_vftable[];
 
-struct CombatInventoryItem {
+struct GamePadAnalogEvent {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_gfx_GamePadAnalogEvent_ctor();
+    GamePadAnalogEvent* Scaleform_GFx_AS3_InstanceTraits_fl_gfx_GamePadAnalogEvent_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_events_Event_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_events_Event_ctor(GamePadAnalogEvent* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_gfx_GamePadAnalogEvent_ctor()
+// Constructor.
+GamePadAnalogEvent* GamePadAnalogEvent::Scaleform_GFx_AS3_InstanceTraits_fl_gfx_GamePadAnalogEvent_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_events_Event_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_gfx_GamePadAnalogEvent_vftable;
@@ -7285,19 +7285,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_gf
 
 // @f4 0x14240f630  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_gamepadanalogevent.cpp:59
 namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_vftable[];
 
-struct CombatInventoryItem {
+struct GamePadAnalogEvent {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_ctor();
+    GamePadAnalogEvent* Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Instances_fl_events_Event_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Instances_fl_events_Event_ctor(GamePadAnalogEvent* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_ctor()
+// Constructor.
+GamePadAnalogEvent* GamePadAnalogEvent::Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_ctor()
 {
     Scaleform_GFx_AS3_Instances_fl_events_Event_ctor(this);
     vftable = Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_vftable;
@@ -7328,19 +7328,19 @@ IMECandidateListStyle* IMECandidateListStyle::Scaleform_GFx_AS3_ClassTraits_fl_g
 
 // @f4 0x14240f690  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_imecandidateliststyle.cpp:76
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_gfx_IMECandidateListStyle_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_gfx_IMECandidateListStyle_vftable[];
 
-struct CombatInventoryItem {
+struct IMECandidateListStyle {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_gfx_IMECandidateListStyle_ctor();
+    IMECandidateListStyle* Scaleform_GFx_AS3_InstanceTraits_fl_gfx_IMECandidateListStyle_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(IMECandidateListStyle* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_gfx_IMECandidateListStyle_ctor()
+// Constructor.
+IMECandidateListStyle* IMECandidateListStyle::Scaleform_GFx_AS3_InstanceTraits_fl_gfx_IMECandidateListStyle_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_gfx_IMECandidateListStyle_vftable;
@@ -7378,19 +7378,19 @@ IMECandidateListStyle* Scaleform_GFx_AS3_Instances_fl_gfx_IMECandidateListStyle_
 
 // @f4 0x14240f710  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_imeeventex.cpp:112
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_gfx_IMEEventEx_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_gfx_IMEEventEx_vftable[];
 
-struct CombatInventoryItem {
+struct IMEEventEx {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_gfx_IMEEventEx_ctor();
+    IMEEventEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_IMEEventEx_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_events_Event_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_events_Event_ctor(IMEEventEx* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_IMEEventEx_ctor()
+// Constructor.
+IMEEventEx* IMEEventEx::Scaleform_GFx_AS3_ClassTraits_fl_gfx_IMEEventEx_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_Event_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_gfx_IMEEventEx_vftable;
@@ -7442,19 +7442,19 @@ IMEEventEx* Scaleform_GFx_AS3_Classes_fl_gfx_IMEEventEx_ctor(IMEEventEx* apThis)
 
 // @f4 0x14240f7c0  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_imeeventex.cpp:58
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_gfx_IMEEventEx_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_gfx_IMEEventEx_vftable[];
 
-struct CombatInventoryItem {
+struct IMEEventEx {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_gfx_IMEEventEx_ctor();
+    IMEEventEx* Scaleform_GFx_AS3_InstanceTraits_fl_gfx_IMEEventEx_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_events_Event_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_events_Event_ctor(IMEEventEx* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_gfx_IMEEventEx_ctor()
+// Constructor.
+IMEEventEx* IMEEventEx::Scaleform_GFx_AS3_InstanceTraits_fl_gfx_IMEEventEx_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_events_Event_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_gfx_IMEEventEx_vftable;
@@ -7498,19 +7498,19 @@ extern "C" void* Scaleform_GFx_AS3_Instances_fl_gfx_IMEEventEx_ctor(IMEEventEx* 
 
 // @f4 0x14240f840  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_imeex.cpp:287
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_gfx_IMEEx_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_gfx_IMEEx_vftable[];
 
-struct CombatInventoryItem {
+struct IMEEx {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_gfx_IMEEx_ctor();
+    IMEEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_IMEEx_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(IMEEx* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_IMEEx_ctor()
+// Constructor.
+IMEEx* IMEEx::Scaleform_GFx_AS3_ClassTraits_fl_gfx_IMEEx_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_gfx_IMEEx_vftable;
@@ -7520,7 +7520,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_I
 
 // @f4 0x14240f870  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_imeex.cpp:38
 namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_IMEEx_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_Classes_fl_gfx_IMEEx_vftable[];
 
 struct IMEEx {
@@ -7531,7 +7531,7 @@ struct IMEEx {
 // Base class constructor.
 void Scaleform_GFx_AS3_Class_ctor(IMEEx* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 IMEEx* IMEEx::Scaleform_GFx_AS3_Classes_fl_gfx_IMEEx_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
@@ -7542,19 +7542,19 @@ IMEEx* IMEEx::Scaleform_GFx_AS3_Classes_fl_gfx_IMEEx_ctor(Scaleform::GFx::AS3::C
 
 // @f4 0x14240f8a0  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_interactiveobjectex.cpp:124
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_gfx_InteractiveObjectEx_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_gfx_InteractiveObjectEx_vftable[];
 
-struct CombatInventoryItem {
+struct InteractiveObjectEx {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_gfx_InteractiveObjectEx_ctor();
+    InteractiveObjectEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_InteractiveObjectEx_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(InteractiveObjectEx* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_InteractiveObjectEx_ctor()
+// Constructor.
+InteractiveObjectEx* InteractiveObjectEx::Scaleform_GFx_AS3_ClassTraits_fl_gfx_InteractiveObjectEx_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_gfx_InteractiveObjectEx_vftable;
@@ -7564,7 +7564,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_I
 
 // @f4 0x14240f8d0  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_interactiveobjectex.cpp:36
 namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_InteractiveObjectEx_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_Classes_fl_gfx_InteractiveObjectEx_vftable[];
 
 struct InteractiveObjectEx {
@@ -7575,7 +7575,7 @@ struct InteractiveObjectEx {
 // Base class constructor.
 void Scaleform_GFx_AS3_Class_ctor(InteractiveObjectEx* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 InteractiveObjectEx* InteractiveObjectEx::Scaleform_GFx_AS3_Classes_fl_gfx_InteractiveObjectEx_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
@@ -7586,19 +7586,19 @@ InteractiveObjectEx* InteractiveObjectEx::Scaleform_GFx_AS3_Classes_fl_gfx_Inter
 
 // @f4 0x14240f900  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_keyboardeventex.cpp:95
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_gfx_KeyboardEventEx_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_gfx_KeyboardEventEx_vftable[];
 
-struct CombatInventoryItem {
+struct KeyboardEventEx {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_gfx_KeyboardEventEx_ctor();
+    KeyboardEventEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_KeyboardEventEx_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_events_KeyboardEvent_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_events_KeyboardEvent_ctor(KeyboardEventEx* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_KeyboardEventEx_ctor()
+// Constructor.
+KeyboardEventEx* KeyboardEventEx::Scaleform_GFx_AS3_ClassTraits_fl_gfx_KeyboardEventEx_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_KeyboardEvent_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_gfx_KeyboardEventEx_vftable;
@@ -7608,19 +7608,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_K
 
 // @f4 0x14240f930  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_keyboardeventex.cpp:73
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_gfx_KeyboardEventEx_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_gfx_KeyboardEventEx_vftable[];
 
-struct CombatInventoryItem {
+struct KeyboardEventEx {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_gfx_KeyboardEventEx_ctor();
+    KeyboardEventEx* Scaleform_GFx_AS3_InstanceTraits_fl_gfx_KeyboardEventEx_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_events_KeyboardEvent_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_events_KeyboardEvent_ctor(KeyboardEventEx* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_gfx_KeyboardEventEx_ctor()
+// Constructor.
+KeyboardEventEx* KeyboardEventEx::Scaleform_GFx_AS3_InstanceTraits_fl_gfx_KeyboardEventEx_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_events_KeyboardEvent_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_gfx_KeyboardEventEx_vftable;
@@ -7650,19 +7650,19 @@ KeyboardEventEx* Scaleform_GFx_AS3_Instances_fl_gfx_KeyboardEventEx_ctor(Keyboar
 
 // @f4 0x14240f990  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_mousecursorevent.cpp:102
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_gfx_MouseCursorEvent_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_gfx_MouseCursorEvent_vftable[];
 
-struct CombatInventoryItem {
+struct MouseCursorEvent {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_gfx_MouseCursorEvent_ctor();
+    MouseCursorEvent* Scaleform_GFx_AS3_ClassTraits_fl_gfx_MouseCursorEvent_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_events_Event_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_events_Event_ctor(MouseCursorEvent* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_MouseCursorEvent_ctor()
+// Constructor.
+MouseCursorEvent* MouseCursorEvent::Scaleform_GFx_AS3_ClassTraits_fl_gfx_MouseCursorEvent_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_Event_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_gfx_MouseCursorEvent_vftable;
@@ -7748,19 +7748,19 @@ extern "C" MouseCursorEvent* Scaleform_GFx_AS3_Instances_fl_gfx_MouseCursorEvent
 
 // @f4 0x14240fa80  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_mouseeventex.cpp:127
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_gfx_MouseEventEx_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_gfx_MouseEventEx_vftable[];
 
-struct CombatInventoryItem {
+struct MouseEventEx {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_gfx_MouseEventEx_ctor();
+    MouseEventEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_MouseEventEx_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_events_MouseEvent_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_events_MouseEvent_ctor(MouseEventEx* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_MouseEventEx_ctor()
+// Constructor.
+MouseEventEx* MouseEventEx::Scaleform_GFx_AS3_ClassTraits_fl_gfx_MouseEventEx_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_MouseEvent_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_gfx_MouseEventEx_vftable;
@@ -7794,19 +7794,19 @@ MouseEventEx* Scaleform_GFx_AS3_Classes_fl_gfx_MouseEventEx_ctor(MouseEventEx* a
 
 // @f4 0x14240faf0  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_mouseeventex.cpp:83
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_gfx_MouseEventEx_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_gfx_MouseEventEx_vftable[];
 
-struct CombatInventoryItem {
+struct MouseEventEx {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_gfx_MouseEventEx_ctor();
+    MouseEventEx* Scaleform_GFx_AS3_InstanceTraits_fl_gfx_MouseEventEx_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_events_MouseEvent_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_events_MouseEvent_ctor(MouseEventEx* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_gfx_MouseEventEx_ctor()
+// Constructor.
+MouseEventEx* MouseEventEx::Scaleform_GFx_AS3_InstanceTraits_fl_gfx_MouseEventEx_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_events_MouseEvent_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_gfx_MouseEventEx_vftable;
@@ -7838,19 +7838,19 @@ MouseEventEx* Scaleform_GFx_AS3_Instances_fl_gfx_MouseEventEx_ctor(MouseEventEx*
 
 // @f4 0x14240fb50  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_systemex.cpp:188
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_gfx_SystemEx_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_gfx_SystemEx_vftable[];
 
-struct CombatInventoryItem {
+struct SystemEx {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_gfx_SystemEx_ctor();
+    SystemEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_SystemEx_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(SystemEx* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_SystemEx_ctor()
+// Constructor.
+SystemEx* SystemEx::Scaleform_GFx_AS3_ClassTraits_fl_gfx_SystemEx_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_gfx_SystemEx_vftable;
@@ -7886,19 +7886,19 @@ SystemEx* Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_ctor(SystemEx* apThis, Scale
 
 // @f4 0x14240fbc0  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_texteventex.cpp:117
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_gfx_TextEventEx_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_gfx_TextEventEx_vftable[];
 
-struct CombatInventoryItem {
+struct TextEventEx {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_gfx_TextEventEx_ctor();
+    TextEventEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_TextEventEx_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_events_TextEvent_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_events_TextEvent_ctor(TextEventEx* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_TextEventEx_ctor()
+// Constructor.
+TextEventEx* TextEventEx::Scaleform_GFx_AS3_ClassTraits_fl_gfx_TextEventEx_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_events_TextEvent_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_gfx_TextEventEx_vftable;
@@ -7932,19 +7932,19 @@ TextEventEx* Scaleform_GFx_AS3_Classes_fl_gfx_TextEventEx_ctor(TextEventEx* apTh
 
 // @f4 0x14240fc30  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_texteventex.cpp:75
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_gfx_TextEventEx_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_gfx_TextEventEx_vftable[];
 
-struct CombatInventoryItem {
+struct TextEventEx {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_gfx_TextEventEx_ctor();
+    TextEventEx* Scaleform_GFx_AS3_InstanceTraits_fl_gfx_TextEventEx_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_events_TextEvent_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_events_TextEvent_ctor(TextEventEx* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_gfx_TextEventEx_ctor()
+// Constructor.
+TextEventEx* TextEventEx::Scaleform_GFx_AS3_InstanceTraits_fl_gfx_TextEventEx_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_events_TextEvent_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_gfx_TextEventEx_vftable;
@@ -7977,19 +7977,19 @@ TextEventEx* Scaleform_GFx_AS3_Instances_fl_gfx_TextEventEx_ctor(TextEventEx* se
 
 // @f4 0x14240fc90  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_textfieldex.cpp:697
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_gfx_TextFieldEx_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_gfx_TextFieldEx_vftable[];
 
-struct CombatInventoryItem {
+struct TextFieldEx {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_gfx_TextFieldEx_ctor();
+    TextFieldEx* Scaleform_GFx_AS3_ClassTraits_fl_gfx_TextFieldEx_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(TextFieldEx* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_gfx_TextFieldEx_ctor()
+// Constructor.
+TextFieldEx* TextFieldEx::Scaleform_GFx_AS3_ClassTraits_fl_gfx_TextFieldEx_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_gfx_TextFieldEx_vftable;

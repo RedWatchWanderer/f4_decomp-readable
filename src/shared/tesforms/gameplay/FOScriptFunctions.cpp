@@ -476,14 +476,14 @@ struct Slot {
 };
 
 // One-past-the-end marker of the 0x200000-entry table.
-extern Slot BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern Slot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Releases every table reference by decrementing object counts and invoking the zero-count hook.
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name
 void ReleaseAllTableRefs()
 {
-    int i = 0x1fffff;
-    Slot* slot = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    Slot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     do {
         RefCounted* obj = (--slot)->object;
         if (obj) {

@@ -119,7 +119,7 @@ void hkHalf8Util::unpackSecond(const hkHalf16* packedHalf8, hkVector4f& v1) {
 
 // @f4 0x1417a91c0  Havok/common/base/math/vector/sse/hkssehalf8futil.inl:139
 
-// addr: 0x141997c40
+// addr: 0x1417a91c0
 // src: reasoned from instruction sequence matching
 void hkHalf8Util_unpackInterleaved_hknpMxContactSolver(const hkIntVector& packedHalf8, hkVector4f& v0, hkVector4f& v1) {
     __m128i t1 = _mm_srli_epi32(packedHalf8.m_quad, 16);

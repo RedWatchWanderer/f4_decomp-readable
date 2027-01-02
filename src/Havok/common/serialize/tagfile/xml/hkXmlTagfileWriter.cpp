@@ -271,7 +271,7 @@ int64_t hkDataClass_scalar_deleting_dtor(int64_t argument1,uint64_t argument2)
 
 // @f4 0x1417f2370  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkDataClass_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1417f2370
 // src: reasoned name
 
 void hkArrayBase_hkDataClass_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)

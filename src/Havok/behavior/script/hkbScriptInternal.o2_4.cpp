@@ -3413,13 +3413,13 @@ void Visitor::pre(CallStack&) {}
 // @f4 0x141a5bef0  Havok/script/vm/virtualmachine/visitors/HeapVisitor.h:327
 namespace ns_hkbInternal_hks_Visitor_pre_WeakStack {
 // A visitor base whose pre hook has nothing to do: it just returns.
-class hkBaseObject {
+class Visitor {
 public:
     virtual void hkbInternal_hks_Visitor_pre_WeakStack();
 };
 
 // src: PC_PDB_2019 0x141a5bef0
-void hkBaseObject::hkbInternal_hks_Visitor_pre_WeakStack() {}
+void Visitor::hkbInternal_hks_Visitor_pre_WeakStack() {}
 }   // namespace ns_hkbInternal_hks_Visitor_pre_WeakStack
 
 // @f4 0x141a5bf00  Havok/script/vm/virtualmachine/visitors/HeapVisitor.h:347
@@ -3442,12 +3442,12 @@ void hkbInternal::hks::Visitor::pre(hkbInternal::hks::MemoryManager&) {}
 // @f4 0x141a5bf10  Havok/script/vm/virtualmachine/visitors/HeapVisitor.h:339
 namespace ns_hkbInternal_hks_Visitor_pre_GarbageCollector {
 // src: PC_PDB_2019 0x141a5bf10
-class hkBaseObject {
+class Visitor {
 public:
     virtual void hkbInternal_hks_Visitor_pre_GarbageCollector();
 };
 
-void hkBaseObject::hkbInternal_hks_Visitor_pre_GarbageCollector() {}
+void Visitor::hkbInternal_hks_Visitor_pre_GarbageCollector() {}
 }   // namespace ns_hkbInternal_hks_Visitor_pre_GarbageCollector
 
 // @f4 0x141a5bf20  Havok/script/vm/virtualmachine/visitors/HeapVisitor.h:338
@@ -4773,14 +4773,14 @@ namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_setLexer {
 namespace hkbInternal { namespace hks { class CompilerLexer; } }
 namespace hkbInternal {
 namespace hks {
-class SimpleCompilerState {
+class PreprocessorStateProxy {
 public:
     virtual void setLexer(class hkbInternal::hks::CompilerLexer *);
 };
 }
 }
 
-void hkbInternal::hks::SimpleCompilerState::setLexer(class hkbInternal::hks::CompilerLexer * lexer)
+void hkbInternal::hks::PreprocessorStateProxy::setLexer(class hkbInternal::hks::CompilerLexer * lexer)
 {
     *reinterpret_cast<class hkbInternal::hks::CompilerLexer **>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x10) = lexer;
 }

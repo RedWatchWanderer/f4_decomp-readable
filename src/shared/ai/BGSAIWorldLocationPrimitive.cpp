@@ -1980,12 +1980,12 @@ struct CountedEntry {
     uint64_t field_8;
 };
 
-extern CountedEntry BSTSingletonSDMBase_pinstanceS_Pathing;
+extern CountedEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Walks the table backwards from its end, releasing each object reference.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIWorldLocationPrimitive() {
     int index = 0x1fffff;
-    CountedEntry* cursor = &BSTSingletonSDMBase_pinstanceS_Pathing;
+    CountedEntry* cursor = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; index >= 0; --index) {
         --cursor;
         NiRefObject* object = cursor->object;

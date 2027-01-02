@@ -1308,13 +1308,13 @@ void* BSTSingletonSDMBase_QInstance_SoundCallbackMgr()
 namespace ns_BSTSingletonSDMBase_QInstancePtr_SoundCallbackMgr {
 extern char BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_SoundCallbackMgr() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_SoundCallbackMgr() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_SoundCallbackMgr() const
 {
     return &BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr;
 }

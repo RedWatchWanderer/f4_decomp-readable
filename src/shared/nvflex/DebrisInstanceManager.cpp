@@ -1075,7 +1075,7 @@ void NiPointerBSGeometryArray::BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocat
 
 // @f4 0x140264d30  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_DebrisInstanceGroup {
-// addr: 0x140364e60
+// addr: 0x140264d30
 // src: reasoned from PC_PDB_2019 0x140364e60 (BSTScatterTableBase destructor, BSGeometry to NiPointer of BSFadeNode)
 
 // src: reasoned from PC_PDB_2019 0x140364e60

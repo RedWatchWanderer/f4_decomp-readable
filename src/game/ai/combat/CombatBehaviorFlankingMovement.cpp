@@ -8489,19 +8489,19 @@ CombatNavmeshSearchT(CombatPathBuilder* apBuilder, const BSTSmartPointer<CombatP
 
 // @f4 0x141122360  game/ai/combat/CombatTunnelPath.inl:96
 namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyDistract {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyDistract[];
 
-struct CombatInventoryItem {
+struct CombatNavmeshSearchTunnel {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyDistract();
+    CombatNavmeshSearchTunnel* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyDistract();
 };
 // Base class constructor.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyDistract_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyDistract_CombatPathingSearchPolicyTunnel(CombatNavmeshSearchTunnel* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyDistract()
+// Constructor.
+CombatNavmeshSearchTunnel* CombatNavmeshSearchTunnel::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyDistract()
 {
     CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyDistract_CombatPathingSearchPolicyTunnel(this);
     vftable = CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyDistract;
@@ -12736,7 +12736,7 @@ void CombatPathRequestGeneric_dtor_CombatPathingGoalPolicyDistract(void* request
 // Base class destructor.
 void CombatCoveredPath_dtor(CombatPath* path);
 
-// src: RTTI - CombatPathT<...Flank..., CombatPathDestinationActor> destructor.
+// Destructor.
 void CombatPath::CombatPathT_dtor_CombatPathingGoalPolicyDistract()
 {
     vftable = CombatPathT_vftable_28;
@@ -12775,7 +12775,7 @@ void CombatPathRequestGeneric_dtor_CombatPathingGoalPolicyFlank(void* request);
 // Base class destructor.
 void CombatCoveredPath_dtor(CombatPath* path);
 
-// src: RTTI - CombatPathT<...Flank..., CombatPathDestinationActor> destructor.
+// Destructor.
 void CombatPath::CombatPathT_dtor_CombatPathingGoalPolicyFlank()
 {
     vftable = CombatPathT_vftable_20;
@@ -12816,7 +12816,7 @@ void CombatPath_Fail(CombatPath* path);
 // Base class destructor.
 void CombatCoveredPath_dtor(CombatCoveredPath* path);
 
-// src: RTTI - CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation> destructor.
+// Destructor.
 void CombatPathT::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant()
 {
     vftable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant;

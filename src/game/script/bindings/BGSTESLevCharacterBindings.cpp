@@ -504,14 +504,14 @@ bool NativeFunction2::BSScript_NativeFunction2_HasStub_TESLevCharacter()
 }   // namespace ns_BSScript_NativeFunction2_HasStub_TESLevCharacter
 
 // @f4 0x1413f2a10  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_TESLevCharacter_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_TESLevCharacter_IsValid()
+bool SelfTraits::BSScript_SelfTraits_TESLevCharacter_IsValid()
 {
     return vtable != 0;
 }

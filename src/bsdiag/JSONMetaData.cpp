@@ -1705,7 +1705,7 @@ bool BSTBTreePolicy_InsertEntryAtRoot_Json(BSTBTreePolicy* pool, void* arKey, vo
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_Json
 
 // @f4 0x142970ed0  bscore/bstbtree.h:966
-// addr: 0x140063c60
+// addr: 0x142970ed0
 // src: reasoned from disassembly
 class TESObjectREFR;
 
@@ -1852,8 +1852,8 @@ BlockTree* BSTScrapSet_Json_Value_ctor(BlockTree* tree)
 
 // @f4 0x142971100  bscore/bstbtree.h:237
 namespace ns_BSTBTreePolicy_dtor_Json {
-// addr: 0x140065150
-// src: public symbol PC_PDB_2019 0x140065150
+// addr: 0x142971100
+// src: public symbol PC_PDB_2019 0x142971100
 
 struct Node {
     char pad[0x30];

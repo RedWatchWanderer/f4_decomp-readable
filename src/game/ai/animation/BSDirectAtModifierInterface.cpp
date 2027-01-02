@@ -418,13 +418,13 @@ struct RefObject {
     uint32_t refCount;
 };
 
-extern HandleEntry BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Releases every object still held by the global handle table.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDirectAtModifierInterface()
 {
     int i = 0x1FFFFF;
-    HandleEntry* slot = BSTSingletonSDMBase_pinstanceS_Pathing;
+    HandleEntry* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i)
     {
         --slot;

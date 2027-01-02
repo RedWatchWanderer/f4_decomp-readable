@@ -2288,8 +2288,8 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_B
 
 // @f4 0x140059480  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt_2 {
-// addr: 0x140df2ed0
-// src: public symbol PC_PDB_2019 0x140df2ed0
+// addr: 0x140059480
+// src: public symbol PC_PDB_2019 0x140059480
 // BSTScatterTableBase<...ActorMovementMessageMap<16>...>::SetAtImpl(aKey, aValue)
 
 struct RawMessageHandlerElem;

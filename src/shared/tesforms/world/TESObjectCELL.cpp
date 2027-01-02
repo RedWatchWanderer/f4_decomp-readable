@@ -2658,12 +2658,12 @@ public:
 		return 0;
 	}
 
-	float GetDataFogHighNearColorScale() const
+	float GetDataFogNearColorScale() const
 	{
 		if (IsInterior() && pCellDataInterior)
 		{
 			if ((pCellDataInterior->iInheritFlags & INHERIT_FOG_NEAR_COLOR) && pLightingTemplate)
-				return pLightingTemplate->GetDataFogHighNearColorScale();
+				return pLightingTemplate->GetDataFogNearColorScale();
 			return pCellDataInterior->fFogHighNearScale;
 		}
 		return 0.0f;
@@ -2686,7 +2686,7 @@ void TESObjectCELL::GetDataFogNearColor(NiColor& acolColor)
 	acolColor.g = (uint8_t)((uint16_t)iColor >> 8) * (1.0f / 255.0f);
 	acolColor.b = (uint8_t)(iColor >> 16) * (1.0f / 255.0f);
 
-	float fScale = GetDataFogHighNearColorScale();
+	float fScale = GetDataFogNearColorScale();
 	acolColor.r *= fScale;
 	acolColor.g *= fScale;
 	acolColor.b *= fScale;
@@ -12268,7 +12268,7 @@ public:
 
 class BSGeometryListCullingProcess;
 namespace DrawWorld {
-    BSGeometryListCullingProcess* QGeometryListCullingProcess();
+    BSGeometryListCullingProcess* QWorldAccum();
 }
 
 class BSShaderManager {
@@ -12334,7 +12334,7 @@ bool TESObjectCELL::RenderTestPosRot(TESObjectCELL* apCell, const NiPoint3& aTes
 
     unsigned __int64 istarttime = GetTickCount64();
     appMain->Swap();
-    DrawWorld::QGeometryListCullingProcess();
+    DrawWorld::QWorldAccum();
     BSShaderManager::UpdateTimers(true);
 
     RENDER_FAILURE_DATA faildata;
@@ -20770,7 +20770,7 @@ template unsigned int BSTObjectArena<NiPointer<TESObjectREFR>, BSTObjectArenaScr
 
 // @f4 0x1403cd2f0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_NiPointer_TESObjectREFR_BSScrapArrayAllocator {
-// addr: 0x140354cd0
+// addr: 0x1403cd2f0
 // src: RTTI BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable, reasoned from disassembly
 
 class BSScrapArrayAllocator;

@@ -1599,7 +1599,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1417f89d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkVersionPatchManager_PatchInfo_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1417f89d0
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -1638,7 +1638,7 @@ template void hkArrayBase<UidItem>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1417f8af0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkVersionPatchManager {
-// addr: 0x141505ed0
+// addr: 0x1417f8af0
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -1666,7 +1666,7 @@ void hkArrayBase_clearAndDeallocate_hkVersionPatchManager(ValueBuffer* buffer, h
 
 // @f4 0x1417f8b50  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_char {
-// addr: 0x141505ed0
+// addr: 0x1417f8b50
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -1694,7 +1694,7 @@ void hkArrayBase_clearAndDeallocate_char(ValueBuffer* buffer, hkMemoryAllocator*
 
 // @f4 0x1417f8bb0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkSerializeMultiMap_uint64_hkPointerMap_Value {
-// addr: 0x141505ed0
+// addr: 0x1417f8bb0
 // src: reasoned name
 
 class hkMemoryAllocator {

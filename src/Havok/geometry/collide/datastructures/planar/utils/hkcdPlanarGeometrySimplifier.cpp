@@ -749,7 +749,7 @@ void hkndPlanarSimplificationImpl_Simplifier_dtor(Simplifier* apArg1)
 
 // @f4 0x141ff09e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141ff09e0
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -777,7 +777,7 @@ void hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_clearAndDeallocate(Va
 
 // @f4 0x141ff0a40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkndPlanarSimplificationImpl_PolyMtlPair_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141ff0a40
 // src: reasoned name
 
 class hkMemoryAllocator {

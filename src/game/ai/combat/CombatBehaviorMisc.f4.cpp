@@ -4563,10 +4563,10 @@ struct CombatPathT {
 
     // Loads object fields and optional legacy versioned stream attachment.
     // src: RTTI
-    void LoadVersionedStream(void* s);
+    void SaveGame(void* s);
 };
 
-void CombatPathT::LoadVersionedStream(void* apSaveGameBuffer) {
+void CombatPathT::SaveGame(void* apSaveGameBuffer) {
     CombatSharedPathT_CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyReturnToCombatArea(sub1, apSaveGameBuffer);
     CombatPathDestinationLocation_SaveGame(sub2, apSaveGameBuffer);
@@ -4693,10 +4693,10 @@ struct CombatPathT {
 
     // Loads object fields and optional legacy versioned stream attachment.
     // src: RTTI
-    void LoadVersionedStream(void* s);
+    void SaveGame(void* s);
 };
 
-void CombatPathT::LoadVersionedStream(void* apSaveGameBuffer) {
+void CombatPathT::SaveGame(void* apSaveGameBuffer) {
     CombatSharedPathT_CombatPath_SaveGame(this, apSaveGameBuffer);
     CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyReturnToCombatArea(sub1, apSaveGameBuffer);
     CombatPathDestinationLocation_SaveGame(sub2, apSaveGameBuffer);

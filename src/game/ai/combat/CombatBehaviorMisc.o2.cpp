@@ -5013,13 +5013,13 @@ unsigned int BSTScatterTableBase_QSizeImpl_AITimeStamp(const BSTScatterTableBase
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_AITimeStamp {
 extern char BSTScatterTableKernel_deadbeef_AITimeStamp;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_AITimeStamp() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_AITimeStamp() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_AITimeStamp() const
 {
     return &BSTScatterTableKernel_deadbeef_AITimeStamp;
 }
@@ -7404,8 +7404,8 @@ void CombatPathingGoalPolicyReturnToCombatArea_Setup(layout::CombatPathingGoalPo
 {
     self->pSearch = reinterpret_cast<CombatNavmeshSearch*>(apSearch);
     CombatPathingGoalPolicyLocation_SetupGoal(reinterpret_cast<uint64_t>(self), apSearch->spRequest.pPtr);
-    layout::CombatNavmeshSearch* value4 = reinterpret_cast<layout::CombatNavmeshSearch*>(self->pSearch);
-    layout::CombatPathBuilder* builder = reinterpret_cast<layout::CombatPathBuilder*>(value4->pBuilder);
+    layout::CombatNavmeshSearch* search = reinterpret_cast<layout::CombatNavmeshSearch*>(self->pSearch);
+    layout::CombatPathBuilder* builder = reinterpret_cast<layout::CombatPathBuilder*>(search->pBuilder);
     builder->spSolution.pPtr->bRequestGoalUnused = true;
 }
 

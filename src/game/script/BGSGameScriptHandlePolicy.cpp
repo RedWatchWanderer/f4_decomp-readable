@@ -2242,11 +2242,11 @@ extern "C" uint32_t Find_BSInputEnableLayer(BSTArray* arArray, uint32_t* arValue
 
 // @f4 0x1412e5bf0  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_GameScript_FindActiveEffectFunctor {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_FindActiveEffectFunctor(TESObjectREFR* refr);
+void BSTArray_ForEach_FindActiveEffectFunctor(ActiveEffectList* refr);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_GameScript_FindActiveEffectFunctor();
 
@@ -2254,7 +2254,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_GameScript_FindActiveEffectFunctor()
+void ActiveEffectList::ActiveEffectList_ForEach_GameScript_FindActiveEffectFunctor()
 {
     unk18++;
     BSTArray_ForEach_FindActiveEffectFunctor(this);
@@ -4019,12 +4019,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameScriptHandlePolicy()
 
 // @f4 0x142bf6f30
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptHandlePolicy {
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

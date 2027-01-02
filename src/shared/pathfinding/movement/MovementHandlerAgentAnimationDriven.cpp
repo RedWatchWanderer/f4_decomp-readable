@@ -1361,12 +1361,12 @@ void BSTDerivedCreator_Destroy_MovementHandlerAgentAnimationDriven(void*, Moveme
 namespace ns_BSTScatterTableKernel_DestructEntry_MovementAgent {
 void BSFixedString_dtor(void*);
 
-class TESObjectREFR {
+class BSTScatterTableKernel {
 public:
     void BSTScatterTableKernel_DestructEntry_MovementAgent();
 };
 
-void TESObjectREFR::BSTScatterTableKernel_DestructEntry_MovementAgent()
+void BSTScatterTableKernel::BSTScatterTableKernel_DestructEntry_MovementAgent()
 {
     *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x10) = nullptr;
     BSFixedString_dtor(this);

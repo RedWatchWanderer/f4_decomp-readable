@@ -4005,11 +4005,11 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSm
 
 // @f4 0x140dfb100  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_HoldWardSpellsActiveEffectVisitor {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(TESObjectREFR* refr);
+void BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(ActiveEffectList* refr);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_HoldWardSpellsActiveEffectVisitor();
 
@@ -4017,7 +4017,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_HoldWardSpellsActiveEffectVisitor()
+void ActiveEffectList::ActiveEffectList_ForEach_HoldWardSpellsActiveEffectVisitor()
 {
     unk18++;
     BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(this);
@@ -4141,8 +4141,8 @@ void ActorValue_ForEachActorValue_lambda_14b1c3db(Owner* arFunctor, int aeType)
 
 // @f4 0x140dfb2a0  shared/ai/ActorValue.h:330
 namespace ns_ActorValue_ForEachActorValue_lambda_2af2606a {
-// addr: 0x140bb2c10
-// src: public symbol name, PC_PDB_2019 0x140bb2c10
+// addr: 0x140dfb2a0
+// src: public symbol name, PC_PDB_2019 0x140dfb2a0
 // ActorValue::ForEachActorValue<lambda>(arFunctor, aeType)
 
 struct ActorValueInfo
@@ -5930,12 +5930,12 @@ void init_bhkConvert_vHk2BSScaleSC_Actor_ActorValueOwner()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Actor_ActorValueOwner
 
 // @f4 0x142bde7c0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -2118,7 +2118,7 @@ template void hkArrayBase<ns_hkArrayBase_hkgpIndexedMeshDefinitions_Triangle_app
 
 // @f4 0x14197bc40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkgpIndexedMeshDefinitions_Triangle_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x14197bc40
 // src: reasoned name
 
 class hkMemoryAllocator {

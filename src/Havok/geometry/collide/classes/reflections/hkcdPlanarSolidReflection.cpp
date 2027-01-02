@@ -113,7 +113,7 @@ void cleanupLoadedObjecthkcdPlanarSolid(hkcdPlanarSolid* p)
 
 // @f4 0x141de9bb0  Havok/geometry/collide/classes/reflections/hkcdPlanarSolidReflection.cpp:236
 namespace ns_getVtablehkcdPlanarSolid {
-// addr: 0x141de5db0
+// addr: 0x141de9bb0
 // src: reasoned from disassembly of hkGeometry construction
 
 struct hkFinishLoadedObjectFlag

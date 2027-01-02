@@ -6250,9 +6250,9 @@ void** BSTObjectArena_Reserve_BGSDistantTreeBlock(BSTObjectArena* queue)
 
 // @f4 0x1407b7c00  bsresource/bsresourcestreamer.h:325
 namespace ns_BSResource_Streamer_ScheduleRequest_BGSDistantTreeBlock {
-// addr: 0x1400f31f0
-// src: PC_PDB_2019 0x1400f31f0
-// src: public symbol name, PC_PDB_2019 0x1400f31f0
+// addr: 0x1407b7c00
+// src: PC_PDB_2019 0x1407b7c00
+// src: public symbol name, PC_PDB_2019 0x1407b7c00
 
 // request used as the key when a null request is compared
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock;

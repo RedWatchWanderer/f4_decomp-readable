@@ -848,14 +848,14 @@ bool BSScript_NativeFunction1_BGSLocAlias_void_BGSLocation_HasStub(BSScript_Nati
 }   // namespace ns_BSScript_NativeFunction1_BGSLocAlias_void_BGSLocation_HasStub
 
 // @f4 0x1413aa410  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_BGSLocAlias_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_BGSLocAlias_IsValid()
+bool SelfTraits::BSScript_SelfTraits_BGSLocAlias_IsValid()
 {
     return vtable != 0;
 }

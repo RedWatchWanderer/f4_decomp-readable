@@ -552,8 +552,8 @@ extern "C" void BGSProcedureUnlock_Process(BGSProcedureUnlock* self, BGSProcessC
 
 // @f4 0x1406e8790  shared/ai/BGSProcedureLockUnlock.cpp:254
 namespace ns_BGSProcedureUnlock_CreateExecState {
-// addr: 0x1406e8500
-// src: public symbol name, PC_PDB_2019 0x1406e8500
+// addr: 0x1406e8790
+// src: public symbol name, PC_PDB_2019 0x1406e8790
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;

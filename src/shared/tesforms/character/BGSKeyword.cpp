@@ -1794,7 +1794,7 @@ extern "C" void BSTArray_BGSKeyword_BSTArrayHeapAllocator_DestructItems(void* se
 extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
-extern "C" uint8_t BGSLocAlias_Type;
+extern "C" uint8_t BGSKeyword_pTypedKeywordsA[0x1c8];
 
 struct BSTArray_BGSKeyword_ptr {
     void* pBuffer;
@@ -1806,7 +1806,7 @@ struct BSTArray_BGSKeyword_ptr {
 
 extern "C" void atexit_BGSKeyword_pTypedKeywordsA()
 {
-    BSTArray_BGSKeyword_ptr* entry = reinterpret_cast<BSTArray_BGSKeyword_ptr*>(&BGSLocAlias_Type);
+    BSTArray_BGSKeyword_ptr* entry = reinterpret_cast<BSTArray_BGSKeyword_ptr*>(BGSKeyword_pTypedKeywordsA + sizeof(BGSKeyword_pTypedKeywordsA));
     int32_t count = 0x12;
     do {
         entry = reinterpret_cast<BSTArray_BGSKeyword_ptr*>(reinterpret_cast<uint8_t*>(entry) - 0x18);

@@ -2970,8 +2970,8 @@ extern "C" void* AStarSearch_BuildNodePath_BSFastNavmeshTriLocation(AStarSearch_
 
 // @f4 0x140784390  bspathfinding/astarsearch.h:502
 namespace ns_AStarSearch_BuildPathStart_BSFastNavmeshTriLocation {
-// addr: 0x1407881e0
-// src: public PC_PDB_2019 0x1407881e0
+// addr: 0x140784390
+// src: public PC_PDB_2019 0x140784390
 // AStarSearch<BSFastNavmeshTriLocation,void *,3>::BuildPathStart
 
 struct AStarNode {

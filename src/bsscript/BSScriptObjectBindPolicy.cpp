@@ -47,7 +47,7 @@ void std_vector_Umove_JsonBuilder(void* apThis, void* apA, void* apB, void* apC)
 
 // @f4 0x1426749d0
 namespace ns_std_Uninit_move_JsonBuilder {
-// addr: 0x1425e85f0
+// addr: 0x1426749d0
 // src: Fallout copy helper
 
 void* std_Uninit_move_JsonBuilder(const uint64_t* begin, const uint64_t* end, uint64_t* output)
@@ -306,7 +306,7 @@ int std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Ucopy_wchar_t(void* a_cont
 }   // namespace ns_std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Ucopy_wchar_t
 
 // @f4 0x14267dae0
-// addr: 0x1425e85f0
+// addr: 0x14267dae0
 // src: Fallout copy helper
 
 void* std_Uninit_copy_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_Nonscalar_ptr_iterator_tag(const uint64_t* begin, const uint64_t* end, uint64_t* output)
@@ -1702,7 +1702,7 @@ DynFixedString* std_Uninit_copy_32_0(const char* const* first, const char* const
 }   // namespace ns_std_Uninit_copy_32_0
 
 // @f4 0x142687af0
-// addr: 0x1425e85f0
+// addr: 0x142687af0
 // src: Fallout copy helper
 
 void* std_Uninit_move_char_char_bnet_impl_StdAllocator_char_char(const uint64_t* begin, const uint64_t* end, uint64_t* output)
@@ -4015,7 +4015,7 @@ void std_Uninitialized_move_Catalog_Item(void* a_arg1, void* a_arg2, void* a_arg
 
 // @f4 0x14268e3c0
 namespace ns_std_Wrap_alloc_construct_bnet_VCCS_AssociatedMedia {
-// addr: 0x1426d1710
+// addr: 0x14268e3c0
 // src: reasoned
 
 struct S_bnet_VCCS_AssociatedMedia_ctor
@@ -4031,7 +4031,7 @@ void std_Wrap_alloc_construct_bnet_VCCS_AssociatedMedia(void* unused, S_bnet_VCC
 
 // @f4 0x14268e3f0
 namespace ns_std_allocator_traits_construct_bnet_VCCS_AssociatedMedia {
-// addr: 0x1426d1710
+// addr: 0x14268e3f0
 // src: reasoned
 
 struct S_bnet_VCCS_AssociatedMedia_ctor

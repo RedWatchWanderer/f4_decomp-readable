@@ -136,39 +136,39 @@ void hkDummyMemoryTrackerImpl_clearTypeDefinitions() {
 
 // @f4 0x141ac35a0  Havok/common/base/memory/tracker/hkMemoryTracker.cpp:25
 namespace ns_hkDummyMemoryTrackerImpl_findTypeDefinition {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkDummyMemoryTrackerImpl virtual slot 2: returns zero.
+class hkDummyMemoryTrackerImpl {
 public:
     virtual int hkDummyMemoryTrackerImpl_findTypeDefinition();
 };
 
-int BGSActionData::hkDummyMemoryTrackerImpl_findTypeDefinition() {
+int hkDummyMemoryTrackerImpl::hkDummyMemoryTrackerImpl_findTypeDefinition() {
     return 0;
 }
 }   // namespace ns_hkDummyMemoryTrackerImpl_findTypeDefinition
 
 // @f4 0x141ac35b0  Havok/common/base/memory/tracker/hkMemoryTracker.h:112
 namespace ns_hkMemoryTracker_getClassType {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkMemoryTracker virtual slot 2: returns zero.
+class hkMemoryTracker {
 public:
     virtual int hkMemoryTracker_getClassType();
 };
 
-int BGSActionData::hkMemoryTracker_getClassType() {
+int hkMemoryTracker::hkMemoryTracker_getClassType() {
     return 0;
 }
 }   // namespace ns_hkMemoryTracker_getClassType
 
 // @f4 0x141ac35c0  Havok/common/base/memory/tracker/hkMemoryTracker.cpp:26
 namespace ns_hkDummyMemoryTrackerImpl_getTypeDefinitions {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkDummyMemoryTrackerImpl virtual slot 2: returns zero.
+class hkDummyMemoryTrackerImpl {
 public:
     virtual int hkDummyMemoryTrackerImpl_getTypeDefinitions();
 };
 
-int BGSActionData::hkDummyMemoryTrackerImpl_getTypeDefinitions() {
+int hkDummyMemoryTrackerImpl::hkDummyMemoryTrackerImpl_getTypeDefinitions() {
     return 0;
 }
 }   // namespace ns_hkDummyMemoryTrackerImpl_getTypeDefinitions

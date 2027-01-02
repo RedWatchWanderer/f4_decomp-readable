@@ -982,8 +982,8 @@ uint64_t BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager(l
     self->pString = nullptr;
     self->sLen = 0;
     self->sMaxLen = 0;
-    const uint64_t value3 = reinterpret_cast<uint64_t>(arString->pString);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(""), 0);
+    const uint64_t string = reinterpret_cast<uint64_t>(arString->pString);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (string != 0) ? string : reinterpret_cast<uintptr_t>(""), 0);
     return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager
@@ -1326,12 +1326,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSStoryEventManager()
 }
 
 // @f4 0x142bc1ec0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

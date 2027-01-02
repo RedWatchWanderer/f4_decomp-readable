@@ -130,7 +130,7 @@ extern "C" intptr_t hkVersionReporter_receiveVersionInformation_hkDisplaySeriali
 
 // @f4 0x141a788f0  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_char_4096_hkContainerHeapAllocator_dtor {
-// addr: 0x1416dd8e0
+// addr: 0x141a788f0
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {

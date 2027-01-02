@@ -9859,7 +9859,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatPathingGoalPolicyFindCover(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatPathingGoalPolicyFindCover(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatCoveredPath_3;

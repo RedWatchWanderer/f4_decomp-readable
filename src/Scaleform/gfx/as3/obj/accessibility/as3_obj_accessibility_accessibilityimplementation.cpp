@@ -538,19 +538,19 @@ void Scaleform_GFx_AS3_Value_Pick_AccessibilityProperties(void* a_first, void* a
 
 // @f4 0x1423bc970  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibility.cpp:61
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_vftable[];
 
-struct CombatInventoryItem {
+struct Accessibility {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_ctor();
+    Accessibility* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(Accessibility* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_ctor()
+// Constructor.
+Accessibility* Accessibility::Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_accessibility_Accessibility_vftable;
@@ -560,7 +560,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_acces
 
 // @f4 0x1423bc9a0  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibility.cpp:35
 namespace ns_Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_vftable[];
 
 struct Accessibility {
@@ -571,7 +571,7 @@ struct Accessibility {
 // Base class constructor.
 void Scaleform_GFx_AS3_Class_ctor(Accessibility* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 Accessibility* Accessibility::Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
@@ -582,19 +582,19 @@ Accessibility* Accessibility::Scaleform_GFx_AS3_Classes_fl_accessibility_Accessi
 
 // @f4 0x1423bc9d0  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibilityimplementation.cpp:114
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_vftable[];
 
-struct CombatInventoryItem {
+struct AccessibilityImplementation {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_ctor();
+    AccessibilityImplementation* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(AccessibilityImplementation* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_ctor()
+// Constructor.
+AccessibilityImplementation* AccessibilityImplementation::Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityImplementation_vftable;
@@ -604,19 +604,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_acces
 
 // @f4 0x1423bca00  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibilityimplementation.cpp:92
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_vftable[];
 
-struct CombatInventoryItem {
+struct AccessibilityImplementation {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_ctor();
+    AccessibilityImplementation* Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(AccessibilityImplementation* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_ctor()
+// Constructor.
+AccessibilityImplementation* AccessibilityImplementation::Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityImplementation_vftable;
@@ -648,19 +648,19 @@ AccessibilityImplementation* Scaleform_GFx_AS3_Instances_fl_accessibility_Access
 
 // @f4 0x1423bca60  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibilityproperties.cpp:90
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityProperties_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityProperties_vftable[];
 
-struct CombatInventoryItem {
+struct AccessibilityProperties {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityProperties_ctor();
+    AccessibilityProperties* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityProperties_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(AccessibilityProperties* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityProperties_ctor()
+// Constructor.
+AccessibilityProperties* AccessibilityProperties::Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityProperties_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityProperties_vftable;
@@ -670,19 +670,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_acces
 
 // @f4 0x1423bca90  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_accessibilityproperties.cpp:68
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_vftable[];
 
-struct CombatInventoryItem {
+struct AccessibilityProperties {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_ctor();
+    AccessibilityProperties* Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(AccessibilityProperties* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_ctor()
+// Constructor.
+AccessibilityProperties* AccessibilityProperties::Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_accessibility_AccessibilityProperties_vftable;
@@ -758,19 +758,19 @@ extern "C" AccessibilityProperties* Scaleform_GFx_AS3_Instances_fl_accessibility
 
 // @f4 0x1423bcb50  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_isearchabletext.cpp:51
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_vftable[];
 
-struct CombatInventoryItem {
+struct ISearchableText {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_ctor();
+    ISearchableText* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ISearchableText* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_ctor()
+// Constructor.
+ISearchableText* ISearchableText::Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISearchableText_vftable;
@@ -780,19 +780,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_acces
 
 // @f4 0x1423bcb80  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_isimpletextselection.cpp:53
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_vftable[];
 
-struct CombatInventoryItem {
+struct ISimpleTextSelection {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_ctor();
+    ISimpleTextSelection* Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(ISimpleTextSelection* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_ctor()
+// Constructor.
+ISimpleTextSelection* ISimpleTextSelection::Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_vftable;

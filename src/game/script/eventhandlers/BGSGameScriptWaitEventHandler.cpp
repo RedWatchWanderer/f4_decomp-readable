@@ -579,7 +579,7 @@ CachedErrorMessageImpl_231741e1* CachedErrorMessageImpl_231741e1::ScalarDeleting
 
 // @f4 0x141480d60
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_4c3a9600 {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_BSScrapArray[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -589,7 +589,7 @@ struct EventSink {
     EventSink* std_Func_impl_scalar_deleting_dtor_lambda_4c3a9600(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_4c3a9600(uint32_t flags)
 {
     vftable = std_Func_base_vftable_BSScrapArray;

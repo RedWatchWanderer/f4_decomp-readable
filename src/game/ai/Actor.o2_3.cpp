@@ -9579,7 +9579,7 @@ void* ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_Movemen
 
 // @f4 0x140de7c10
 namespace ns_ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_MovementMessageSetStaticPath {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const ActorMovementMessageMap_IMessageHandlerWrapper_vftable[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -9589,7 +9589,7 @@ struct EventSink {
     EventSink* ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_MovementMessageSetStaticPath(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::ActorMovementMessageMap_MessageHandlerWrapper_scalar_deleting_dtor_MovementMessageSetStaticPath(uint32_t flags)
 {
     vftable = ActorMovementMessageMap_IMessageHandlerWrapper_vftable;

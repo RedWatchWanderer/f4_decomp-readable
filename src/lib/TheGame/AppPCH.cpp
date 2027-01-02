@@ -377,13 +377,13 @@ void* std_System_error_category_name()
 namespace ns_std_system_category {
 extern char std_Error_objects_int_System_object;
 
-class BGSProcedureRangeExecState
+class std
 {
 public:
     const void* std_system_category() const;
 };
 
-const void* BGSProcedureRangeExecState::std_system_category() const
+const void* std::std_system_category() const
 {
     return &std_Error_objects_int_System_object;
 }

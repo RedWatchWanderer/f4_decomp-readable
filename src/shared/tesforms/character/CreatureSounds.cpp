@@ -547,8 +547,8 @@ template bool BSTArray<CREATURE_SOUND, BSTArrayHeapAllocator>::SetAllocSize(unsi
 
 // @f4 0x1405a22e0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetSize {
-// addr: 0x14025cae0
-// src: public symbol name, PC_PDB_2019 0x14025cae0
+// addr: 0x1405a22e0
+// src: public symbol name, PC_PDB_2019 0x1405a22e0
 
 inline void* operator new(size_t, void* apPlace) throw() { return apPlace; }
 inline void operator delete(void*, void*) throw() {}

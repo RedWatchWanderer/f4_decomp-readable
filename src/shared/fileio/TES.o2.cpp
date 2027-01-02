@@ -1791,9 +1791,9 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
 
 // @f4 0x14010d2d0  bsresource/bsresourcestreamer.h:325
 namespace ns_BSResource_Streamer_ScheduleRequest_BSShaderData {
-// addr: 0x1400f31f0
-// src: PC_PDB_2019 0x1400f31f0
-// src: public symbol name, PC_PDB_2019 0x1400f31f0
+// addr: 0x14010d2d0
+// src: PC_PDB_2019 0x14010d2d0
+// src: public symbol name, PC_PDB_2019 0x14010d2d0
 
 // request used as the key when a null request is compared
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_BSShaderData;
@@ -2779,13 +2779,13 @@ struct HandleSlot
 };
 
 // One past the last slot of the 0x200000-entry handle table.
-extern HandleSlot BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern HandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Exit-time teardown of the handle table: releases every slot from the last to the first.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES()
 {
     int remaining = 0x1fffff;
-    HandleSlot* slot = BSTSingletonSDMBase_pinstanceS_Pathing;
+    HandleSlot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; remaining >= 0; --remaining)
     {
         --slot;

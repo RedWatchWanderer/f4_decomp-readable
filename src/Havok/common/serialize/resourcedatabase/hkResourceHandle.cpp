@@ -1455,7 +1455,7 @@ uint64_t * hkResourceMap_scalar_deleting_dtor(uint64_t *argument1,uint64_t argum
 
 // @f4 0x141efa450  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkResourceHandle_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141efa450
 // src: reasoned name
 
 class hkMemoryAllocator {

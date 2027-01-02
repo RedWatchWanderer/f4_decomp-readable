@@ -547,10 +547,10 @@ extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
 
 layout::ComplexPrimitiveBundle_InstanceEntry* Scaleform_Render_ComplexPrimitiveBundle_InstanceEntry_ctor(layout::ComplexPrimitiveBundle_InstanceEntry* self, layout::ComplexPrimitiveBundle_InstanceEntry* arg2)
 {
-    layout::MatrixPoolImpl_EntryHandle* value101 = arg2->M.pHandle;
-    self->M.pHandle = value101;
-    if (reinterpret_cast<uint64_t>(value101) != reinterpret_cast<uintptr_t>(Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle)) {
-        const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value101);
+    layout::MatrixPoolImpl_EntryHandle* handle = arg2->M.pHandle;
+    self->M.pHandle = handle;
+    if (reinterpret_cast<uint64_t>(handle) != reinterpret_cast<uintptr_t>(Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle)) {
+        const uint64_t value341 = *reinterpret_cast<const uint64_t*>(handle);
         *reinterpret_cast<uint32_t*>(value341 + 0x8) = (*reinterpret_cast<const uint32_t*>(value341 + 0x8) + 1);
     }
     if (arg2->pMesh.pObject != 0) {

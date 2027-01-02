@@ -1795,7 +1795,7 @@ namespace ns_BSPrecomputedNavmeshInfoSearch_scalar_deleting_dtor {
 // The base class destructor, called on this object.
 void AStarSearch_dtor(void* object);
 
-// src: RTTI (BSNavmeshInfoSearch, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (BSPrecomputedNavmeshInfoSearch, vtable slot 0 is its scalar deleting destructor)
 class BSNavmeshInfoSearch
 {
 public:
@@ -1944,8 +1944,8 @@ void AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavm
 
 // @f4 0x1424fde80  bspathfinding/astarsearch.h:323
 namespace ns_AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch_2 {
-// addr: 0x14077ee30
-// src: PC_PDB_2019 0x14077ee30
+// addr: 0x1424fde80
+// src: PC_PDB_2019 0x1424fde80
 // src: reasoned layout
 // AStarSearch<ParentSpaceNode,TeleportLink,1>::AddStartNode
 
@@ -2196,8 +2196,8 @@ Result* AStarSearch::AStarSearch_BuildNodePath_BSNavmeshInfo()
 
 // @f4 0x1424fe0d0  bspathfinding/astarsearch.h:502
 namespace ns_AStarSearch_BuildPathStart_BSNavmeshInfo {
-// addr: 0x1407881e0
-// src: public PC_PDB_2019 0x1407881e0
+// addr: 0x1424fe0d0
+// src: public PC_PDB_2019 0x1424fe0d0
 // AStarSearch<BSFastNavmeshTriLocation,void *,3>::BuildPathStart
 
 struct AStarNode {

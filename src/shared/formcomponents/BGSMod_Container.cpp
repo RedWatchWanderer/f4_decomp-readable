@@ -2481,8 +2481,8 @@ int Container::BGSMod_Container_ForEachPropertyMod_lambda_37a9abd6(RecordFixup& 
 
 // @f4 0x14004d4d0  shared/formcomponents/BGSMod_Container.h:269
 namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_95fc2f7a {
-// addr: 0x14004d570
-// src: reasoned, PC_PDB_2019 0x14004d570
+// addr: 0x14004d4d0
+// src: reasoned, PC_PDB_2019 0x14004d4d0
 // BGSMod::Container::ForEachPropertyMod, instantiated for the mod-saving functor
 
 namespace BSContainer

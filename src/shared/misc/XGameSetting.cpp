@@ -46,7 +46,7 @@ struct GameSettingCollection {
     bool GameSettingCollection_Close();
 };
 
-// src: RTTI - INISettingCollection, virtual function slot 6: close (forget the file handle); always succeeds.
+// Close (forget the file handle); always succeeds.
 bool GameSettingCollection::GameSettingCollection_Close()
 {
     pHandle = NULL;

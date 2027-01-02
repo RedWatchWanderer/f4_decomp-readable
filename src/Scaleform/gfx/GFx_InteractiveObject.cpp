@@ -1575,14 +1575,14 @@ void Scaleform_GFx_InteractiveObject_MoveNameHandle(Scaleform_GFx_InteractiveObj
     void* value5 = apArg1->pNameHandle;
     if (apArg1->pNameHandle != 0)
     {
-        Scaleform_GFx_CharacterHandle* value2 = apArg1->pNameHandle;
+        Scaleform_GFx_CharacterHandle* nameHandle = apArg1->pNameHandle;
         --apArg1->pNameHandle->RefCount;
-        if (value2->RefCount <= 0)
+        if (nameHandle->RefCount <= 0)
         {
-            Scaleform_GFx_CharacterHandle_dtor(value2);
-            Scaleform_Memory_pGlobalHeap->Free(value2);
+            Scaleform_GFx_CharacterHandle_dtor(nameHandle);
+            Scaleform_Memory_pGlobalHeap->Free(nameHandle);
         }
-        value5 = value2;
+        value5 = nameHandle;
     }
     apArg1->pNameHandle = (Scaleform_GFx_CharacterHandle*)poldChar->pNameHandle;
     void* value9 = poldChar->pNameHandle;

@@ -13607,8 +13607,8 @@ int FlaggedList5e7ad0::BSTArray_BGSScene_BSTArrayHeapAllocator_ForEach_lambda_64
 
 // @f4 0x1405e7b40  bscore/BSTArray.h:700
 namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_72ddcbe0 {
-// addr: 0x1405e77c0
-// src: public symbol PC_PDB_2019 0x1405e77c0
+// addr: 0x1405e7b40
+// src: public symbol PC_PDB_2019 0x1405e7b40
 // BSTArray<TESTopic*>::ForEach with the lambda that reloads every info of a topic
 
 
@@ -14341,8 +14341,8 @@ int BSTArray_BGSScene_BSTArrayHeapAllocator_ForEach_lambda_f52152e5(Group* self)
 
 // @f4 0x1405e8320  bscore/BSTArray.h:712
 namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_f5e8f026 {
-// addr: 0x1405e77c0
-// src: public symbol PC_PDB_2019 0x1405e77c0
+// addr: 0x1405e8320
+// src: public symbol PC_PDB_2019 0x1405e8320
 // BSTArray<TESTopic*>::ForEach with the lambda that reloads every info of a topic
 
 
@@ -14492,8 +14492,8 @@ BSContainer::ForEachResult BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambd
 
 // @f4 0x1405e8470  bscore/BSTArray.h:712
 namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_fe8e86d2 {
-// addr: 0x1405e77c0
-// src: public symbol PC_PDB_2019 0x1405e77c0
+// addr: 0x1405e8470
+// src: public symbol PC_PDB_2019 0x1405e8470
 // BSTArray<TESTopic*>::ForEach with the lambda that reloads every info of a topic
 
 
@@ -17233,8 +17233,8 @@ void BSTScatterTableBase<TopicTraits>::ForEachImpl<TESQuest::ForEachTopicFunctor
 
 // @f4 0x1405ea0e0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_HasGreetingsFunctor {
-// addr: 0x1405ea1a0
-// src: public symbol PC_PDB_2019 0x1405ea1a0
+// addr: 0x1405ea0e0
+// src: public symbol PC_PDB_2019 0x1405ea0e0
 
 
 struct TESTopic
@@ -17694,8 +17694,8 @@ void ExtraDataList::ExtraDataList_ForEachLinkedRef_CheckRefAgainstConditionsFunc
 
 // @f4 0x1405ea440  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_CheckRefAgainstConditionsFunc {
-// addr: 0x14053fd70
-// src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
+// addr: 0x1405ea440
+// src: Fallout4 PC_PDB_2019 0x1405ea440 TES::ForEachLoadedCell
 
 
 struct ForEachReferenceFunc {

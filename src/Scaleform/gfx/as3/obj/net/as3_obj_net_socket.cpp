@@ -9584,10 +9584,10 @@ void Scaleform_HashNode_dtor_SPtr(Scaleform_HashNode* apArg1)
             }
         }
     }
-    void* value4 = apArg1->First;
+    void* first = apArg1->First;
     if (--apArg1->First->RefCount == 0)
     {
-        Scaleform_GFx_ASStringNode_ReleaseNode(value4);
+        Scaleform_GFx_ASStringNode_ReleaseNode(first);
         return;
     }
 }
@@ -11295,7 +11295,7 @@ TraitsSub::~TraitsSub() {
 
 // @f4 0x1421c4910
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequestHeader_dtor {
-// addr: 0x14216aae0
+// addr: 0x1421c4910
 // src: FUN
 
 struct ASStringNode
@@ -17028,7 +17028,7 @@ private:
 };
 
 class VMAppDomain;
-namespace Instances { namespace fl_utils { class ByteArray; } }
+namespace Instances { namespace fl_net { class Socket; } }
 
 // src: PC_PDB_2019 (Scaleform::GFx::AS3::VM, reduced to the members used here)
 class VM
@@ -17039,7 +17039,7 @@ public:
     void Throw(const Value& v) { HandleException = true; ExceptionObj.Assign(v); }
 
 private:
-    friend class Instances::fl_utils::ByteArray;
+    friend class Instances::fl_net::Socket;
     bool Construct(const char* gname, VMAppDomain& domain, Value& result, unsigned int argc, const Value* argv, bool extCall) throw();
 
 public:
@@ -17075,17 +17075,17 @@ public:
 };
 }
 
-namespace fl_utils {
+namespace fl_net {
 
-// src: PC_PDB_2019 (Scaleform::GFx::AS3::Instances::fl_utils::ByteArray)
-class ByteArray : public fl::Object
+// src: PC_PDB_2019 (Scaleform::GFx::AS3::Instances::fl_net::Socket)
+class Socket : public fl::Object
 {
 protected:
     void ThrowEOFError();
 };
 
 // src: PC_PDB_2019 0x1421c8c30
-void ByteArray::ThrowEOFError()
+void Socket::ThrowEOFError()
 {
     Value v;
     VM& vm = GetVM();
@@ -17095,7 +17095,7 @@ void ByteArray::ThrowEOFError()
         GetVM().Throw(v);
 }
 
-}}   // Instances::fl_utils
+}}   // Instances::fl_net
 
 }}}   // Scaleform::GFx::AS3
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_ThrowEOFError

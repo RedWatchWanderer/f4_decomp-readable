@@ -2251,13 +2251,13 @@ void* NiGeometry::QNiShadeProperty() { return m_value; }
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiGeometry {
 extern char BSTScatterTableKernel_deadbeef_NiGeometry;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_NiGeometry() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_NiGeometry() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_NiGeometry() const
 {
     return &BSTScatterTableKernel_deadbeef_NiGeometry;
 }

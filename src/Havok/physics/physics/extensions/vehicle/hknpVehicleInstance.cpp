@@ -5430,7 +5430,7 @@ void hkInplaceArray_float_32_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 
 // @f4 0x141f9b620  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_hkBool_32_hkContainerHeapAllocator_dtor {
-// addr: 0x1416dd8e0
+// addr: 0x141f9b620
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {

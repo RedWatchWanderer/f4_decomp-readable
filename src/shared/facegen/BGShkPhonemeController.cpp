@@ -911,12 +911,12 @@ void BSTDerivedCreator_Destroy_BGShkPhonemeController(void*, BShkNonTransformCon
 namespace ns_BSTScatterTableKernel_DestructEntry_BShkNonTransformController {
 void BSFixedString_dtor(void*);
 
-class TESObjectREFR {
+class BSTScatterTableKernel {
 public:
     void BSTScatterTableKernel_DestructEntry_BShkNonTransformController();
 };
 
-void TESObjectREFR::BSTScatterTableKernel_DestructEntry_BShkNonTransformController()
+void BSTScatterTableKernel::BSTScatterTableKernel_DestructEntry_BShkNonTransformController()
 {
     *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x10) = nullptr;
     BSFixedString_dtor(this);

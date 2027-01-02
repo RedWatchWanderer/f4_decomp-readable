@@ -4703,13 +4703,13 @@ void* DetectionState::QLastVisibleLocation() {
 namespace ns_FixedStrings_QLeftWeaponSpeed {
 extern char FixedStrings_strLeftWeaponSpeed;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QLeftWeaponSpeed() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QLeftWeaponSpeed() const
+const void* FixedStrings::FixedStrings_QLeftWeaponSpeed() const
 {
     return &FixedStrings_strLeftWeaponSpeed;
 }
@@ -4750,13 +4750,13 @@ void* MovementMessageWarpToLocation::QLocation() {
 namespace ns_FixedStrings_QLookAtOutOfRange {
 extern char FixedStrings_strLookAtOutOfRange;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QLookAtOutOfRange() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QLookAtOutOfRange() const
+const void* FixedStrings::FixedStrings_QLookAtOutOfRange() const
 {
     return &FixedStrings_strLookAtOutOfRange;
 }
@@ -4860,13 +4860,13 @@ uint8_t PlayerCharacter_QSpeechChallengeReward(const void* object)
 namespace ns_FixedStrings_QStaggerMagnitude {
 extern char FixedStrings_strStaggerMagnitude;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QStaggerMagnitude() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QStaggerMagnitude() const
+const void* FixedStrings::FixedStrings_QStaggerMagnitude() const
 {
     return &FixedStrings_strStaggerMagnitude;
 }
@@ -4991,13 +4991,13 @@ float bhkCharacterController_QSwimFloatHeight(const bhkCharacterController* self
 namespace ns_FixedStrings_QSyncForwardState {
 extern char FixedStrings_strSyncForwardState;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QSyncForwardState() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QSyncForwardState() const
+const void* FixedStrings::FixedStrings_QSyncForwardState() const
 {
     return &FixedStrings_strSyncForwardState;
 }
@@ -5007,13 +5007,13 @@ const void* BGSProcedureRangeExecState::FixedStrings_QSyncForwardState() const
 namespace ns_FixedStrings_QSyncJumpState {
 extern char FixedStrings_strSyncJumpState;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QSyncJumpState() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QSyncJumpState() const
+const void* FixedStrings::FixedStrings_QSyncJumpState() const
 {
     return &FixedStrings_strSyncJumpState;
 }
@@ -5023,13 +5023,13 @@ const void* BGSProcedureRangeExecState::FixedStrings_QSyncJumpState() const
 namespace ns_FixedStrings_QSyncLocomotionState {
 extern char FixedStrings_strSyncLocomotionState;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QSyncLocomotionState() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QSyncLocomotionState() const
+const void* FixedStrings::FixedStrings_QSyncLocomotionState() const
 {
     return &FixedStrings_strSyncLocomotionState;
 }
@@ -5039,13 +5039,13 @@ const void* BGSProcedureRangeExecState::FixedStrings_QSyncLocomotionState() cons
 namespace ns_FixedStrings_QSyncSightedState {
 extern char FixedStrings_strSyncSightedState;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QSyncSightedState() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QSyncSightedState() const
+const void* FixedStrings::FixedStrings_QSyncSightedState() const
 {
     return &FixedStrings_strSyncSightedState;
 }
@@ -5055,13 +5055,13 @@ const void* BGSProcedureRangeExecState::FixedStrings_QSyncSightedState() const
 namespace ns_FixedStrings_QSyncStrafeState {
 extern char FixedStrings_strSyncStrafeState;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QSyncStrafeState() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QSyncStrafeState() const
+const void* FixedStrings::FixedStrings_QSyncStrafeState() const
 {
     return &FixedStrings_strSyncStrafeState;
 }
@@ -5071,13 +5071,13 @@ const void* BGSProcedureRangeExecState::FixedStrings_QSyncStrafeState() const
 namespace ns_FixedStrings_QSyncTurnState {
 extern char FixedStrings_strSyncTurnState;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QSyncTurnState() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QSyncTurnState() const
+const void* FixedStrings::FixedStrings_QSyncTurnState() const
 {
     return &FixedStrings_strSyncTurnState;
 }
@@ -5087,13 +5087,13 @@ const void* BGSProcedureRangeExecState::FixedStrings_QSyncTurnState() const
 namespace ns_BSBoneMap_QTag {
 extern char BSBoneMap_TagS;
 
-class BGSProcedureRangeExecState
+class BSBoneMap
 {
 public:
     const void* BSBoneMap_QTag() const;
 };
 
-const void* BGSProcedureRangeExecState::BSBoneMap_QTag() const
+const void* BSBoneMap::BSBoneMap_QTag() const
 {
     return &BSBoneMap_TagS;
 }
@@ -5210,13 +5210,13 @@ Handle RefrInteraction::RefrInteraction_QTargetHandle()
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSTFreeListElem {
 extern char BSTScatterTableKernel_deadbeef_BSTFreeListElem;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_BSTFreeListElem() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSTFreeListElem() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_BSTFreeListElem() const
 {
     return &BSTScatterTableKernel_deadbeef_BSTFreeListElem;
 }
@@ -5332,13 +5332,13 @@ uint16_t TESFaction::TESFaction_QTrespassCrimeGold()
 namespace ns_FixedStrings_QTweenPosition {
 extern char FixedStrings_strTweenPosition;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QTweenPosition() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QTweenPosition() const
+const void* FixedStrings::FixedStrings_QTweenPosition() const
 {
     return &FixedStrings_strTweenPosition;
 }
@@ -5348,13 +5348,13 @@ const void* BGSProcedureRangeExecState::FixedStrings_QTweenPosition() const
 namespace ns_FixedStrings_QTweenRotation {
 extern char FixedStrings_strTweenRotation;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QTweenRotation() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QTweenRotation() const
+const void* FixedStrings::FixedStrings_QTweenRotation() const
 {
     return &FixedStrings_strTweenRotation;
 }
@@ -5531,13 +5531,13 @@ float bhkCharacterController::QVelocityTime()
 namespace ns_FixedStrings_QVelocityZ {
 extern char FixedStrings_strVelocityZ;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QVelocityZ() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QVelocityZ() const
+const void* FixedStrings::FixedStrings_QVelocityZ() const
 {
     return &FixedStrings_strVelocityZ;
 }

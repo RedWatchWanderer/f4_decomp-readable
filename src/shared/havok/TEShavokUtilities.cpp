@@ -2723,9 +2723,9 @@ public:
     uint32_t uiSystemBodyIdx;                   // 0x28
 };
 
-// addr: 0x14063ed30
-// src: public symbol name, PC_PDB_2019 0x14063ed30
-// bhkNPCollisionObject::GetProperty<unsigned int>(key, arPropOut)
+// addr: 0x14063ee00
+// src: public symbol name, PC_PDB_2019 0x14063ee00
+// bhkNPCollisionObject::GetProperty<float>(key, arPropOut)
 bool bhkNPCollisionObject::bhkNPCollisionObject_GetProperty_float(unsigned short key, unsigned int& arPropOut) const
 {
     uint32_t* prop = 0;
@@ -2742,8 +2742,8 @@ bool bhkNPCollisionObject::bhkNPCollisionObject_GetProperty_float(unsigned short
 
 // @f4 0x14063f110  bshavok/bhkNPCollisionObject.h:316
 namespace ns_bhkNPCollisionObject_SetProperty_unsigned_int {
-// addr: 0x14063f190
-// src: public symbol names, PC_PDB_2019 0x14063f190
+// addr: 0x14063f110
+// src: public symbol names, PC_PDB_2019 0x14063f110
 
 struct BodyId {
     unsigned int m_value;
@@ -2858,8 +2858,8 @@ bool bhkNPCollisionObject::bhkNPCollisionObject_SetProperty_float(unsigned short
 
 // @f4 0x14063f210  bshavok/bhkNPCollisionObject.h:316
 namespace ns_bhkNPCollisionObject_SetProperty_bool {
-// addr: 0x14063f190
-// src: public symbol names, PC_PDB_2019 0x14063f190
+// addr: 0x14063f210
+// src: public symbol names, PC_PDB_2019 0x14063f210
 
 struct BodyId {
     unsigned int m_value;
@@ -3581,8 +3581,8 @@ template bool* hknpBodyManager::getProperty<bool>(hknpBodyId, unsigned short) co
 
 // @f4 0x14063fb60  Havok/physics/physics/dynamics/world/hknpWorld.inl:431
 namespace ns_hknpWorld_setBodyProperty_unsigned_int {
-// addr: 0x14063fbd0
-// src: public symbol names, PC_PDB_2019 0x14063fbd0
+// addr: 0x14063fb60
+// src: public symbol names, PC_PDB_2019 0x14063fb60
 
 struct hknpBodyId {
     unsigned int m_value;
@@ -3665,8 +3665,8 @@ void hknpWorld::hknpWorld_setBodyProperty_float(hknpBodyId bodyId, unsigned shor
 
 // @f4 0x14063fc40  Havok/physics/physics/dynamics/world/hknpWorld.inl:431
 namespace ns_hknpWorld_setBodyProperty_bool {
-// addr: 0x14063fbd0
-// src: public symbol names, PC_PDB_2019 0x14063fbd0
+// addr: 0x14063fc40
+// src: public symbol names, PC_PDB_2019 0x14063fc40
 
 struct hknpBodyId {
     unsigned int m_value;
@@ -4162,12 +4162,10 @@ void init_bhkConvert_vHk2BSScaleSC_TEShavokUtilities()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TEShavokUtilities
 
 // @f4 0x142b70600
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

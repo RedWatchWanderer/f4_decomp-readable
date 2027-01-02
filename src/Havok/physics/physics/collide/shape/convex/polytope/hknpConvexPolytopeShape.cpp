@@ -734,7 +734,7 @@ bool checkForDegenerateTriangles(const hkgpConvexHull* hull)
 
 // @f4 0x141657790  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_unsigned_char_64_hkContainerHeapAllocator_dtor {
-// addr: 0x1416dd8e0
+// addr: 0x141657790
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {

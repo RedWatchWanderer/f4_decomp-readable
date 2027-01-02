@@ -6891,8 +6891,8 @@ void InventoryUserUIInterfaceEntry::ForEachEntryStack(const void* arFunctor) con
 
 // @f4 0x140a98af0  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_49a499ea {
-// addr: 0x140b01300
-// src: public symbol name, PC_PDB_2019 0x140b01300
+// addr: 0x140a98af0
+// src: public symbol name, PC_PDB_2019 0x140a98af0
 
 enum ForEachResult { Stop = 0, Continue = 1 };
 
@@ -6963,8 +6963,8 @@ ForEachResult BGSInventoryItem_ForEachStack_lambda_49a499ea(const BGSInventoryIt
 
 // @f4 0x140a98ba0  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_9e6bff8b {
-// addr: 0x140b01300
-// src: public symbol name, PC_PDB_2019 0x140b01300
+// addr: 0x140a98ba0
+// src: public symbol name, PC_PDB_2019 0x140a98ba0
 
 enum ForEachResult { Stop = 0, Continue = 1 };
 

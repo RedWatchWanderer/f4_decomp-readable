@@ -781,7 +781,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1418e0770  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaDefaultAnimationControlListener_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1418e0770
 // src: reasoned name
 
 class hkMemoryAllocator {

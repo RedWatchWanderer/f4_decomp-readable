@@ -413,7 +413,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141e07600  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpTyremarksWheel_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141e07600
 // src: reasoned name
 
 class hkMemoryAllocator {

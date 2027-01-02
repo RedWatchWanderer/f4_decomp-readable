@@ -20760,7 +20760,7 @@
 },
 {
 "address":"0x141bc9670",
-"symbol":"?BSTScatterTableKernel_QTerminatorAddr_NiGeometry@BGSProcedureRangeExecState@ns_BSTScatterTableKernel_QTerminatorAddr_NiGeometry@@QEBAPEBXXZ",
+"symbol":"?BSTScatterTableKernel_QTerminatorAddr_NiGeometry@BSTScatterTableKernel@ns_BSTScatterTableKernel_QTerminatorAddr_NiGeometry@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -41806,7 +41806,7 @@
 },
 {
 "address":"0x141bc9bb0",
-"symbol":"?NiTriBasedGeom_ctor_NiTriBasedGeomData@CombatInventoryItem@ns_NiTriBasedGeom_ctor_NiTriBasedGeomData@@QEAAPEAU12@XZ",
+"symbol":"?NiTriBasedGeom_ctor_NiTriBasedGeomData@NiTriBasedGeom@ns_NiTriBasedGeom_ctor_NiTriBasedGeomData@@QEAAPEAU12@XZ",
 "size":33
 },
 {
@@ -41969,7 +41969,7 @@
 "?NiGeometry_SetModelData@@YAXXZ":"0x141bc7070",
 "?NiGeometry_SetModelData@ns_NiTriBasedGeom_SetModelData@@YAXXZ":"0x141bc7070",
 "?NiGeometry_ctor@ns_NiTriBasedGeom_ctor@@YAXPEAUNiTriBasedGeom@1@@Z":"0x141bc8690",
-"?NiGeometry_ctor_NiGeometryData@ns_NiTriBasedGeom_ctor_NiTriBasedGeomData@@YAXPEAUCombatInventoryItem@1@@Z":"0x141bc8730",
+"?NiGeometry_ctor_NiGeometryData@ns_NiTriBasedGeom_ctor_NiTriBasedGeomData@@YAXPEAUNiTriBasedGeom@1@@Z":"0x141bc8730",
 "?NiGeometry_dtor@ns_NiGeometry_scalar_deleting_dtor@@YAXPEAXH@Z":"0x141bc6e80",
 "?NiGeometry_dtor@ns_NiTriBasedGeom_dtor@@YAXPEAUDispatchObject@@@Z":"0x141bc6e80",
 "?NiGeometry_dtor@ns_NiTriBasedGeom_scalar_deleting_dtor@@YAXPEAX@Z":"0x141bc6e80",
@@ -42716,7 +42716,7 @@
 },
 {
 "address":"0x141bca440",
-"symbol":"?NiTriShape_ctor_NiTriShapeData@CombatInventoryItem@ns_NiTriShape_ctor_NiTriShapeData@@QEAAPEAU12@XZ",
+"symbol":"?NiTriShape_ctor_NiTriShapeData@NiTriShape@ns_NiTriShape_ctor_NiTriShapeData@@QEAAPEAU12@XZ",
 "size":33
 },
 {
@@ -43006,7 +43006,7 @@
 "?NiTriBasedGeom_ctor_NiTriBasedGeomData@ns_NiTriShape_ctor_NiColorA_DataFlags@@YAXPEAX0@Z":"0x141bc9bb0",
 "?NiTriBasedGeom_ctor_NiTriBasedGeomData@ns_NiTriShape_ctor_NiColorA_NiPoint2_DataFlags@@YAXPEAX0@Z":"0x141bc9bb0",
 "?NiTriBasedGeom_ctor_NiTriBasedGeomData@ns_NiTriShape_ctor_NiPoint2_DataFlags@@YAXPEAX0@Z":"0x141bc9bb0",
-"?NiTriBasedGeom_ctor_NiTriBasedGeomData@ns_NiTriShape_ctor_NiTriShapeData@@YAXPEAUCombatInventoryItem@1@@Z":"0x141bc9bb0",
+"?NiTriBasedGeom_ctor_NiTriBasedGeomData@ns_NiTriShape_ctor_NiTriShapeData@@YAXPEAUNiTriShape@1@@Z":"0x141bc9bb0",
 "?NiTriBasedGeom_ctor_NiTriBasedGeomData@ns_NiTriShape_ctor_ushort_NiColorA@@YAXPEAX0@Z":"0x141bc9bb0",
 "?NiTriBasedGeom_ctor_NiTriBasedGeomData@ns_NiTriShape_ctor_ushort_NiPoint2@@YAXPEAX0@Z":"0x141bc9bb0",
 "?NiTriBasedGeom_dtor@ns_NiTriBasedGeom_dtor@@YAXPEAUDispatchObject@1@@Z":"0x141bc9b50",
@@ -87337,8 +87337,8 @@
 "?deinterleaveFloat@hkaSplineCompressedAnimation@ns_hkaSplineCompressedAnimation_initialize_PerTrackCompressionParams@@CAXPEBMHHHHAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z":"0x141ec96d0",
 "?deinterleaveTransform@hkaSplineCompressedAnimation@ns_hkaSplineCompressedAnimation_initialize_PerTrackCompressionParams@@CAXPEBVhkQsTransformf@@HHHHAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@11@Z":"0x141ec9600",
 "?g_vectorfConstants@@3QBT__m128@@B":"0x143828450",
-"?getMax@hkaSplineCompressedAnimation@ns_hkaSplineCompressedAnimation_initialize_PerTrackCompressionParams@@CA?AVhkVector4f@@AEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z":"0x141ec9a80",
 "?getMean@hkaSplineCompressedAnimation@ns_hkaSplineCompressedAnimation_initialize_PerTrackCompressionParams@@CA?AVhkVector4f@@AEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z":"0x141ec9a10",
+"?getMin@hkaSplineCompressedAnimation@ns_hkaSplineCompressedAnimation_initialize_PerTrackCompressionParams@@CA?AVhkVector4f@@AEBV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z":"0x141ec9a80",
 "?hkSse_floatHalf@hkMath@@3QBHB":"0x142db9eb0",
 "?hkSse_floatThree@hkMath@@3QBHB":"0x142db9ea0",
 "?initialize@hkaSplineCompressedAnimation@ns_hkaSplineCompressedAnimation_ctor_PerTrackCompressionParams@@AEAAXAEBVhkaInterleavedUncompressedAnimation@2@AEBUPerTrackCompressionParams@12@AEBUAnimationCompressionParams@12@@Z":"0x141ec8790",
@@ -101022,7 +101022,7 @@
 },
 {
 "address":"0x141fbff70",
-"symbol":"?hkVector4f_getConstant_9@BGSProcedureRangeExecState@ns_hkVector4f_getConstant_9@@QEBAPEBXXZ",
+"symbol":"?hkVector4f_getConstant_9@hkVector4f@ns_hkVector4f_getConstant_9@@QEBAPEBXXZ",
 "size":8
 },
 {

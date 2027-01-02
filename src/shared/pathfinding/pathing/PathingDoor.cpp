@@ -1302,7 +1302,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_PathingDoor(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_PathingDoor(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_PathingDoor;

@@ -6632,7 +6632,7 @@ template BSTArrayIterator<Scaleform::Ptr<IMenu> > BSTArray<Scaleform::Ptr<IMenu>
 
 // @f4 0x14204a020  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_RemoveAt {
-// addr: 0x140fdee10
+// addr: 0x14204a020
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
 
@@ -6682,7 +6682,7 @@ BSTArrayIterator_BSFixedString Array::BSTArray_BSFixedString_BSTArrayHeapAllocat
 
 // @f4 0x14204a090  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
-// addr: 0x140fdee10
+// addr: 0x14204a090
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
 struct Item

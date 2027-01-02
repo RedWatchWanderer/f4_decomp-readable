@@ -7352,13 +7352,13 @@ int MovementControllerAI::QArbiterCount() const
 namespace ns_IMovementDirectControl_QClassType {
 extern char IMovementDirectControl_TypeString;
 
-class BGSProcedureRangeExecState
+class IMovementDirectControl
 {
 public:
     const void* IMovementDirectControl_QClassType() const;
 };
 
-const void* BGSProcedureRangeExecState::IMovementDirectControl_QClassType() const
+const void* IMovementDirectControl::IMovementDirectControl_QClassType() const
 {
     return &IMovementDirectControl_TypeString;
 }
@@ -7368,13 +7368,13 @@ const void* BGSProcedureRangeExecState::IMovementDirectControl_QClassType() cons
 namespace ns_IMovementPlannerDirectControl_QClassType {
 extern char IMovementPlannerDirectControl_TypeString;
 
-class BGSProcedureRangeExecState
+class IMovementPlannerDirectControl
 {
 public:
     const void* IMovementPlannerDirectControl_QClassType() const;
 };
 
-const void* BGSProcedureRangeExecState::IMovementPlannerDirectControl_QClassType() const
+const void* IMovementPlannerDirectControl::IMovementPlannerDirectControl_QClassType() const
 {
     return &IMovementPlannerDirectControl_TypeString;
 }
@@ -7384,13 +7384,13 @@ const void* BGSProcedureRangeExecState::IMovementPlannerDirectControl_QClassType
 namespace ns_IMovementQueryAnimDeltas_QClassType {
 extern char IMovementQueryAnimDeltas_TypeString;
 
-class BGSProcedureRangeExecState
+class IMovementQueryAnimDeltas
 {
 public:
     const void* IMovementQueryAnimDeltas_QClassType() const;
 };
 
-const void* BGSProcedureRangeExecState::IMovementQueryAnimDeltas_QClassType() const
+const void* IMovementQueryAnimDeltas::IMovementQueryAnimDeltas_QClassType() const
 {
     return &IMovementQueryAnimDeltas_TypeString;
 }

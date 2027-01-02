@@ -539,7 +539,7 @@ private:
 
 class hkpRagdollConstraintData : public hkpConstraintData {
 public:
-    hkpConstraintMotor* getPlaneMotor() const;
+    hkpConstraintMotor* getTwistMotor() const;
 };
 
 extern hkpConstraintMotor* hkpRagdollConstraintData_getConeMotor(const hkpRagdollConstraintData*); // Cone motor getter.
@@ -559,7 +559,7 @@ hkResult getConstraintMotors(const hkpConstraintData* data, hkpConstraintMotor*&
         break;
     case hkpConstraintData::CONSTRAINT_TYPE_RAGDOLL: {
         const hkpRagdollConstraintData* ragdoll = static_cast<const hkpRagdollConstraintData*>(data);
-        motor0 = ragdoll->getPlaneMotor();
+        motor0 = ragdoll->getTwistMotor();
         motor1 = hkpRagdollConstraintData_getConeMotor(ragdoll);
         motor2 = hkpRagdollConstraintData_getPlaneMotor(ragdoll);
         break;

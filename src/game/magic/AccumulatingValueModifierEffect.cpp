@@ -825,11 +825,11 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSm
 
 // @f4 0x140c4dd00  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_FindMaxMagnitudeVisitor {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_FindMaxMagnitudeVisitor(TESObjectREFR* refr);
+void BSTArray_ForEach_FindMaxMagnitudeVisitor(ActiveEffectList* refr);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_FindMaxMagnitudeVisitor();
 
@@ -837,7 +837,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_FindMaxMagnitudeVisitor()
+void ActiveEffectList::ActiveEffectList_ForEach_FindMaxMagnitudeVisitor()
 {
     unk18++;
     BSTArray_ForEach_FindMaxMagnitudeVisitor(this);
@@ -897,11 +897,11 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 
 // @f4 0x140c4de00  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_FinishActiveEffectVisitor {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_FinishActiveEffectVisitor(TESObjectREFR* refr);
+void BSTArray_ForEach_FinishActiveEffectVisitor(ActiveEffectList* refr);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_FinishActiveEffectVisitor();
 
@@ -909,7 +909,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_FinishActiveEffectVisitor()
+void ActiveEffectList::ActiveEffectList_ForEach_FinishActiveEffectVisitor()
 {
     unk18++;
     BSTArray_ForEach_FinishActiveEffectVisitor(this);
@@ -1254,12 +1254,12 @@ void init_bhkConvert_vHk2BSScaleSC_AccumulatingValueModifierEffect()
 }
 
 // @f4 0x142bd4710
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

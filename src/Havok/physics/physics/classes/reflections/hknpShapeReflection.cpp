@@ -10,13 +10,13 @@
 namespace ns_hknpShape_staticClass {
 extern char hknpShapeClass;
 
-class BGSProcedureRangeExecState
+class hknpShape
 {
 public:
     const void* hknpShape_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hknpShape_staticClass() const
+const void* hknpShape::hknpShape_staticClass() const
 {
     return &hknpShapeClass;
 }

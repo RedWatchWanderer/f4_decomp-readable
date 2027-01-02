@@ -1019,7 +1019,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_e6907606<SetFor
 
 // @f4 0x1403cfe40  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_lambda_9d229b4f {
-// addr: 0x140cf5760
+// addr: 0x1403cfe40
 
 namespace BSContainer
 {
@@ -7858,7 +7858,7 @@ namespace ns_BSTArray_GetIndex_TESObjectCELL {
 typedef uint8_t Entry[16];
 
 // src: REASONED counts the entries between the two referenced pointers.
-ptrdiff_t Count10ByteEntriesFrom8To0(const Entry* const* start, const Entry* const* aWhere) {
+ptrdiff_t GetIndex(const Entry* const* start, const Entry* const* aWhere) {
     return aWhere[0] - start[1];
 }
 }   // namespace ns_BSTArray_GetIndex_TESObjectCELL
@@ -7868,7 +7868,7 @@ namespace ns_BSTArray_GetIndex_BSPointerHandle {
 typedef uint8_t Entry[4];
 
 // src: REASONED counts the entries between the two referenced pointers.
-ptrdiff_t Count4ByteEntriesFrom0To0(const Entry* const* start, const Entry* const* aWhere) {
+ptrdiff_t GetIndex(const Entry* const* start, const Entry* const* aWhere) {
     return aWhere[0] - start[0];
 }
 }   // namespace ns_BSTArray_GetIndex_BSPointerHandle
@@ -8958,7 +8958,7 @@ ReferenceHandleIterator ReferenceHandleArray::RemoveFast(ReferenceHandleIterator
 
 // @f4 0x1403dcd50  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
-// addr: 0x140fdee10
+// addr: 0x1403dcd50
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
 struct Item

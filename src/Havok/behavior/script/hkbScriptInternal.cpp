@@ -2398,7 +2398,7 @@ namespace hks {
         unsigned int m_counter;
         char m_padDC[0xc];
     };
-    void* getMemoryNoSweep(lua_State*, size_t, AllocTypes);
+    void* getMemory(lua_State*, size_t, AllocTypes);
 }
 
 struct lua_State {
@@ -2423,7 +2423,7 @@ void hkbInternal_init_state_common(hkbInternal::lua_State*, hkbInternal::lua_Sta
 }
 
 lua_State* hksi_lua_newthread(lua_State* s) {
-    lua_State* thread = (lua_State*)hks::getMemoryNoSweep(
+    lua_State* thread = (lua_State*)hks::getMemory(
         s, sizeof(lua_State), hks::Alloc_State);
     memset((char*)thread + 0x10, 0, 0xd8);
     thread->m_name = hkbInternal_hks_StaticStringCache_s_strings_35_m_flags;
@@ -6072,7 +6072,7 @@ enum AllocTypes {
     Alloc_IFunction_DebugInfo = 37
 };
 void *getMemoryNoHeader(lua_State *, size_t, AllocTypes);
-void *getMemoryNoSweep(lua_State *, size_t, AllocTypes);
+void *getMemory(lua_State *, size_t, AllocTypes);
 class StringTable {
   public:
     InternString *internHashed(lua_State *, const char *, size_t, unsigned);
@@ -6267,7 +6267,7 @@ void hksi_hks_combine(lua_State *s, int numFuncs, const char *source) {
     s->top = slot + 1;
 
     Method *stored =
-        static_cast<Method *>(getMemoryNoSweep(s, sizeof(Method), Alloc_IFunction_Hdr));
+        static_cast<Method *>(getMemory(s, sizeof(Method), Alloc_IFunction_Hdr));
     stored->copyBody(method);
     closure->m_method = stored;
 
@@ -15493,7 +15493,7 @@ struct InternString;
 
 enum AllocTypes { Alloc_CClosure = 3 };
 
-void* getMemoryNoSweep(lua_State* s, unsigned __int64 size, AllocTypes type);
+void* getMemory(lua_State* s, unsigned __int64 size, AllocTypes type);
 HashTable* GetCurrentCallingEvironment(lua_State* s);
 
 struct ChunkHeader
@@ -15527,7 +15527,7 @@ struct cclosure : ChunkHeader
 // src: PC_PDB_2019 0x141a0bf30
 cclosure* cclosure::Create(lua_State* s, int (*function)(lua_State*), int num_upvalues, int internal, int profilerTreatClosureAsFunc)
 {
-    cclosure* c = (cclosure*)getMemoryNoSweep(s, ((__int64)num_upvalues + 3) * sizeof(HksObject), Alloc_CClosure);
+    cclosure* c = (cclosure*)getMemory(s, ((__int64)num_upvalues + 3) * sizeof(HksObject), Alloc_CClosure);
     c->m_function = function;
     c->m_env = GetCurrentCallingEvironment(s);
     c->m_numUpvalues = (short)num_upvalues;

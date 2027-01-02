@@ -654,7 +654,7 @@ public:
         ~Error() throw() { Message->Release(); }
     };
     Traits& GetValueTraits(Value const& v) const throw();
-    void ThrowUninitializedError(Error const& e) throw();
+    void ThrowTypeError(Error const& e) throw();
 };
 
 extern "C" Class* Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All_2(Traits* tr) throw();
@@ -674,7 +674,7 @@ void Object::AS3isPrototypeOf(ThunkInfo const& ti, VM& vm, Value const& _this,
 {
     (void)ti;
     if (_this.IsNullish()) {
-        vm.ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eConvertNullToObjectError, vm));
         return;
     }
     if (argc < 1) {

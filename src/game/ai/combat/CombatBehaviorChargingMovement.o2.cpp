@@ -1707,7 +1707,7 @@ void CombatPath_Fail(CombatPath* path);
 // Base class destructor.
 void CombatCoveredPath_dtor(CombatCoveredPath* path);
 
-// src: RTTI - CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation> destructor.
+// Destructor.
 void CombatPathT::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw()
 {
     vftable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw;
@@ -8550,8 +8550,8 @@ void CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoal
 
 // @f4 0x14086baf0  bspathfinding/astarsearch.h:502
 namespace ns_AStarSearch_BuildPathStart_CombatNavmeshSearchNode {
-// addr: 0x1407881e0
-// src: public PC_PDB_2019 0x1407881e0
+// addr: 0x14086baf0
+// src: public PC_PDB_2019 0x14086baf0
 // AStarSearch<BSFastNavmeshTriLocation,void *,3>::BuildPathStart
 
 struct AStarNode {

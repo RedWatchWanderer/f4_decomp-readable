@@ -11,13 +11,13 @@
 namespace ns_hclClothData_staticClass {
 extern char hclClothDataClass;
 
-class BGSProcedureRangeExecState
+class hclClothData
 {
 public:
     const void* hclClothData_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hclClothData_staticClass() const
+const void* hclClothData::hclClothData_staticClass() const
 {
     return &hclClothDataClass;
 }

@@ -3555,13 +3555,13 @@ struct Slot {
 };
 
 // The global entry table; the sweep walks it from the last slot down to the first.
-extern Slot BSTSingletonSDMBase_pinstanceS_Pathing;
+extern Slot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Teardown sweep: drops one reference from every table entry and destroys the entries
 // whose reference count's low ten bits just reached zero.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrapListener() {
-    int i = 0x1fffff;
-    Slot* it = &BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    Slot* it = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         NiRefObject* node = (--it)->node;
         if (node != 0) {

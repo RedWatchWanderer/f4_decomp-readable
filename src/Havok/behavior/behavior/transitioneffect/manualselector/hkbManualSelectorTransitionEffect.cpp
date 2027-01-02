@@ -837,7 +837,7 @@ void* hkbManualSelectorTransitionEffect_scalar_deleting_dtor(hkbManualSelectorTr
 
 // @f4 0x141eef190  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbTransitionEffect_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141eef190
 // src: reasoned name
 
 class hkMemoryAllocator {

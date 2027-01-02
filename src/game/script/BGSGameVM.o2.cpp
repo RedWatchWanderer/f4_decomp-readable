@@ -1078,13 +1078,13 @@ struct NiRefObject {
 };
 
 // One-past-the-end marker of the slot array walked backwards by the cleanup loop.
-extern LockSlot BSTSingletonSDMBase_pinstanceS_Pathing;
+extern LockSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // src: reasoned name - releases the lock count held on every populated slot.
 void ReleaseAllSlotLocks()
 {
-    int i = 0x1fffff;
-    LockSlot* slot = &BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    LockSlot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         LockSlot* cur = --slot;
         NiRefObject* obj = cur->object;

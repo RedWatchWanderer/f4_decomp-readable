@@ -181,14 +181,14 @@ bool BSScript_NativeFunction0_TESFurniture_TESForm_HasStub(Attached12ed* self)
 }
 
 // @f4 0x1413f0960  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_TESFurniture_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_TESFurniture_IsValid()
+bool SelfTraits::BSScript_SelfTraits_TESFurniture_IsValid()
 {
     return vtable != 0;
 }

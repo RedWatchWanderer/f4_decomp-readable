@@ -1162,8 +1162,8 @@ bool TESForm_InitItemTT_EnchantmentItem(FormReference<EnchantmentItem>& apData, 
 
 // @f4 0x1400744c0  bscore/bstarrayalg.h:428
 namespace ns_RemoveAllEqual_EnchantmentItem {
-// addr: 0x1402d7870
-// src: public symbol RemoveAllEqual for an array of BGSMaterialSwap pointers, PC_PDB_2019 0x1402d7870
+// addr: 0x1400744c0
+// src: public symbol RemoveAllEqual for an array of BGSMaterialSwap pointers, PC_PDB_2019 0x1400744c0
 
 
 // BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>

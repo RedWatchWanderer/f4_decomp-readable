@@ -132,7 +132,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x141a9cb60  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkObjectSerialize_LocalFixup_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141a9cb60
 // src: reasoned name
 
 class hkMemoryAllocator {

@@ -1271,7 +1271,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSPathingSolution(OwnedObject* o
 
 // @f4 0x140f40de0
 namespace ns_PathingStreamLoadGame_scalar_deleting_dtor {
-// src: RTTI (BSPathingStreamRead, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (PathingStreamLoadGame, vtable slot 16 is its scalar deleting destructor)
 class BSPathingStreamRead
 {
 public:
@@ -1292,7 +1292,7 @@ void* BSPathingStreamRead::PathingStreamLoadGame_scalar_deleting_dtor(unsigned i
 
 // @f4 0x140f40e30
 namespace ns_PathingStreamSaveGame_scalar_deleting_dtor {
-// src: RTTI (BSPathingStreamWrite, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (PathingStreamSaveGame, vtable slot 15 is its scalar deleting destructor)
 class BSPathingStreamWrite
 {
 public:

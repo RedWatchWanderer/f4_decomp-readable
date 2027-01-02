@@ -1309,7 +1309,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1418ea830
 namespace ns_hkProcess_scalar_deleting_dtor {
-// addr: 0x1400663b0
+// addr: 0x1418ea830
 // src: RTTI
 
 

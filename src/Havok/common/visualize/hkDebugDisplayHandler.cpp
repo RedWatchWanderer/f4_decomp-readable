@@ -811,7 +811,7 @@ hkLocalBuffer<hkMatrix4f>::~hkLocalBuffer()
 }   // namespace ns_hkLocalBuffer_hkMatrix4f_dtor
 
 // @f4 0x1419d0c00  Havok/common/base/container/array/hkarray.inl:169
-// addr: 0x141505ed0
+// addr: 0x1419d0c00
 // src: reasoned name
 
 class Allocator {

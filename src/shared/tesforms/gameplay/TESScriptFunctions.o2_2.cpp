@@ -2792,13 +2792,13 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 // src: public modding-community name. The allocator behind scrap-heap arrays; this instance serves arrays
 // of 16-byte elements, and its deallocate twin follows it.
-class BSScrapArrayAllocator {
+class BSTThreadScrapSTLAllocator {
 public:
-    void* BSTThreadScrapSTLAllocator_allocate_lambda_fad6a62d(size_t count, const void*);  // BSScrapArrayAllocator::Allocate
+    void* BSTThreadScrapSTLAllocator_allocate_lambda_fad6a62d(size_t count, const void*);  // BSTThreadScrapSTLAllocator::Allocate
 };
 
 // Takes room for count 16-byte elements, 8-byte aligned, from the calling thread's scrap heap.
-void* BSScrapArrayAllocator::BSTThreadScrapSTLAllocator_allocate_lambda_fad6a62d(size_t aiCount, const void*)
+void* BSTThreadScrapSTLAllocator::BSTThreadScrapSTLAllocator_allocate_lambda_fad6a62d(size_t aiCount, const void*)
 {
     size_t uiallocSizeC = aiCount * 16;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2828,13 +2828,13 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 // src: public modding-community name. The allocator behind scrap-heap arrays; its allocate twin sits just
 // before this function and requests count * 16 bytes from the same scrap heap.
-class BSScrapArrayAllocator {
+class BSTThreadScrapSTLAllocator {
 public:
-    void BSTThreadScrapSTLAllocator_deallocate_lambda_fad6a62d(void* block, unsigned __int64);  // BSScrapArrayAllocator::Deallocate
+    void BSTThreadScrapSTLAllocator_deallocate_lambda_fad6a62d(void* block, unsigned __int64);  // BSTThreadScrapSTLAllocator::Deallocate
 };
 
 // Returns an array buffer to the calling thread's scrap heap.
-void BSScrapArrayAllocator::BSTThreadScrapSTLAllocator_deallocate_lambda_fad6a62d(void* apPointer, unsigned __int64)
+void BSTThreadScrapSTLAllocator::BSTThreadScrapSTLAllocator_deallocate_lambda_fad6a62d(void* apPointer, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

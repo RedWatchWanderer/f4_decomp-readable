@@ -3239,7 +3239,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1418c5ed0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbSceneCharacters_SceneCharacterInfo_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1418c5ed0
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -3267,7 +3267,7 @@ void hkArrayBase_hkbSceneCharacters_SceneCharacterInfo_clearAndDeallocate(ValueB
 
 // @f4 0x1418c5f30  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbWorldListener_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1418c5f30
 // src: reasoned name
 
 class hkMemoryAllocator {

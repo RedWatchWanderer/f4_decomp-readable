@@ -8722,13 +8722,13 @@ uint32_t SubtractDwordFieldsAt4And8(const BSTScatterTableBase* fields) {
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllocator {
 extern char BSTScatterTableKernel_deadbeef_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllocator;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllocator() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllocator() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllocator() const
 {
     return &BSTScatterTableKernel_deadbeef_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllocator;
 }
@@ -8738,13 +8738,13 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_ReadableTypeTable {
 extern char BSTScatterTableKernel_deadbeef_ReadableTypeTable;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_ReadableTypeTable() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_ReadableTypeTable() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_ReadableTypeTable() const
 {
     return &BSTScatterTableKernel_deadbeef_ReadableTypeTable;
 }
@@ -8754,13 +8754,13 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Re
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator {
 extern char BSTScatterTableKernel_deadbeef_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator() const
 {
     return &BSTScatterTableKernel_deadbeef_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator;
 }

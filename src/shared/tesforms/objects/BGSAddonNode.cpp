@@ -2569,7 +2569,7 @@ OBJECT_TYPE ConcreteObjectFormFactory_BGSAddonNode_GetObjectType(const IFormFact
 }
 
 // @f4 0x1402e4100  bscore/BSTScatterTable.h:171
-// addr: 0x140cd2190
+// addr: 0x1402e4100
 // src: reasoned name
 
 struct Node140cd2190 {

@@ -5350,7 +5350,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatThreatExplosion(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatThreatExplosion(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_CombatThreatExplosion;
@@ -5762,7 +5762,7 @@ AutoRegisterFactory<BSTDerivedCreator<CombatThreatProjectile, CombatObjectBase >
 
 // @f4 0x1410ac400  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_CombatThreat {
-// addr: 0x140364e60
+// addr: 0x1410ac400
 // src: reasoned from PC_PDB_2019 0x140364e60 (BSTScatterTableBase destructor, BSGeometry to NiPointer of BSFadeNode)
 
 // src: reasoned from PC_PDB_2019 0x140364e60

@@ -10494,7 +10494,7 @@ void* MenuControls_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140d4a510
 namespace ns_MessageMenuCallback_scalar_deleting_dtor {
-// src: RTTI (IMessageBoxCallback, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (MessageMenuCallback, vtable slot 0 is its scalar deleting destructor)
 class IMessageBoxCallback
 {
 public:

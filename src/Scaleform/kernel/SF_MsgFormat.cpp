@@ -5469,14 +5469,14 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_Formatter_GetParent()
 }
 
 // @f4 0x1421b85b0  Scaleform/kernel/SF_MsgFormat.cpp:208
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Formatter_GetParentPos()
 {
     return false;
 }
 
 // @f4 0x1421b85c0  Scaleform/kernel/SF_MsgFormat.cpp:202
-// BGSActionData virtual slot 2: returns zero.
+// Always returns zero.
 class BGSActionData {
 public:
     virtual int Scaleform_Formatter_GetParentRef();
@@ -5522,7 +5522,7 @@ Scaleform_StringDataPtr* Scaleform_Formatter_GetPrevStr(void* apArg1, Scaleform_
 }   // namespace ns_Scaleform_Formatter_GetPrevStr
 
 // @f4 0x1421b85f0  Scaleform/kernel/SF_MsgFormat.cpp:179
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Formatter_GetRequirements()
 {
     return false;
@@ -5908,14 +5908,14 @@ namespace ns_Scaleform_DoubleFormatter_InitString {
 // src: PC_PDB_2019 0x1421b87b0
 namespace Scaleform {
 
-struct LongFormatter {
+struct DoubleFormatter {
     unsigned __int64 unk08;    // offset 0x08
     const char* pData;        // offset 0x10
 
     virtual void InitString(char* pbuffer, unsigned __int64 size) const;
 };
 
-void LongFormatter::InitString(char* pbuffer, unsigned __int64 size) const
+void DoubleFormatter::InitString(char* pbuffer, unsigned __int64 size) const
 {
     const unsigned char* pHeader = reinterpret_cast<const unsigned char*>(this) - 8;
     if (*pHeader)

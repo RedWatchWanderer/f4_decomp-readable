@@ -12427,13 +12427,13 @@ template BSTDefaultScatterTable<unsigned int, BGSCharacterTint::Template::Group 
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSChargenUtils {
 extern char BSTScatterTableKernel_deadbeef_BGSChargenUtils;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_BGSChargenUtils() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BGSChargenUtils() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_BGSChargenUtils() const
 {
     return &BSTScatterTableKernel_deadbeef_BGSChargenUtils;
 }
@@ -12443,13 +12443,13 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BG
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_LooksMenuEvent {
 extern char BSTScatterTableKernel_deadbeef_LooksMenuEvent;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_LooksMenuEvent() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_LooksMenuEvent() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_LooksMenuEvent() const
 {
     return &BSTScatterTableKernel_deadbeef_LooksMenuEvent;
 }
@@ -13504,12 +13504,12 @@ void init_bhkConvert_vHk2BSScaleSC_ChargenUtils()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ChargenUtils
 
 // @f4 0x142bd7550
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -764,14 +764,14 @@ bool BSScript_NativeFunction2_HasStub_TESImageSpaceModifier(Attached12ed* self)
 
 // @f4 0x1413f1ef0  bsscript/bsscripttypetraits.h:94
 namespace ns_BSScript_SelfTraits_TESImageSpaceModifier_IsValid {
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_TESImageSpaceModifier_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_TESImageSpaceModifier_IsValid()
+bool SelfTraits::BSScript_SelfTraits_TESImageSpaceModifier_IsValid()
 {
     return vtable != 0;
 }

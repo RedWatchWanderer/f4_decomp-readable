@@ -8800,7 +8800,7 @@ struct TargetHandle { unsigned int TargetId; char pad04[0x4]; BSTAtomicValue_int
 
 // src: reasoned name (lock-free compare-and-swap on a reference count: claims the count if it is
 
-bool TryAcquireOwner(TargetHandle* arHandle, uint32_t aTarget, uint32_t* arId, void** apReservation)
+bool AcquireTarget(TargetHandle* arHandle, uint32_t aTarget, uint32_t* arId, void** apReservation)
 {
     uint32_t* count = reinterpret_cast<uint32_t*>(&arHandle->Reserved);
     uint32_t observed = static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(count), static_cast<long>(aTarget), -1));

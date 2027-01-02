@@ -133,7 +133,7 @@ void* target(void* self, uint32_t flags) {
 
 // @f4 0x141def300  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdStaticPvs_BlockHeader_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141def300
 // src: reasoned name
 
 class hkMemoryAllocator {

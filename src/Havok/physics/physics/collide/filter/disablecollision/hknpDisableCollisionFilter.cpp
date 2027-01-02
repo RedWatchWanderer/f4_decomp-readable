@@ -34,7 +34,7 @@ hknpDisableCollisionFilter* hknpDisableCollisionFilter_ctor(hknpDisableCollision
 }   // namespace ns_hknpDisableCollisionFilter_ctor
 
 // @f4 0x141f928b0  Havok/physics/physics/collide/filter/disablecollision/hknpDisableCollisionFilter.cpp:30
-// BGSActionData virtual slot 2: returns zero.
+// Always returns zero.
 class BGSActionData {
 public:
     virtual int hknpDisableCollisionFilter_filterBodyPairs();
@@ -45,28 +45,28 @@ int BGSActionData::hknpDisableCollisionFilter_filterBodyPairs() {
 }
 
 // @f4 0x141f928c0  Havok/physics/physics/collide/filter/disablecollision/hknpDisableCollisionFilter.cpp:39
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool hknpDisableCollisionFilter_isCollisionEnabled_uchar()
 {
     return false;
 }
 
 // @f4 0x141f928d0  Havok/physics/physics/collide/filter/disablecollision/hknpDisableCollisionFilter.cpp:49
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool hknpDisableCollisionFilter_isCollisionEnabled_hknpBodyId()
 {
     return false;
 }
 
 // @f4 0x141f928e0  Havok/physics/physics/collide/filter/disablecollision/hknpDisableCollisionFilter.cpp:59
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool hknpDisableCollisionFilter_isCollisionEnabled_hknpQueryFilterData()
 {
     return false;
 }
 
 // @f4 0x141f928f0  Havok/physics/physics/collide/filter/disablecollision/hknpDisableCollisionFilter.cpp:70
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool hknpDisableCollisionFilter_isCollisionEnabled_bool()
 {
     return false;

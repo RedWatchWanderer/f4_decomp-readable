@@ -2823,8 +2823,8 @@ template bool BSTArray<float, NVFlex::PinnedArrayAllocator>::SetSize(uint32_t);
 
 // @f4 0x1402708c0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize {
-// addr: 0x14025cae0
-// src: public symbol name, PC_PDB_2019 0x14025cae0
+// addr: 0x1402708c0
+// src: public symbol name, PC_PDB_2019 0x1402708c0
 
 inline void* operator new(size_t, void* apPlace) throw() { return apPlace; }
 inline void operator delete(void*, void*) throw() {}

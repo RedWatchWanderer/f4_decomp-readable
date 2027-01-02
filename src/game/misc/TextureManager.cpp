@@ -4076,12 +4076,12 @@ void init_bhkConvert_vHk2BSScaleSC_TextureManager()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TextureManager
 
 // @f4 0x142bdcb20
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -4213,7 +4213,7 @@ namespace ns_atexit_DetachedCellIDA {
 // `anonymous namespace'::`dynamic atexit destructor for 'DetachedCellIDA''
 // Game/Misc/TextureManager.cpp: releases the static list of detached cell ids.
 
-extern "C" char TextureUpdateInProgress[];
+extern "C" char DetachedCellIDA[0x30];
 extern "C" void BSTArrayBase_dtor(void* self);   // BSTArrayBase::~BSTArrayBase
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);   // BSTArrayHeapAllocator::~BSTArrayHeapAllocator
 
@@ -4228,15 +4228,15 @@ private:
     friend void atexit_DetachedCellIDA();
 };
 
-typedef BSTArray<unsigned int, BSTArrayHeapAllocator> DetachedCellIDA;
+typedef BSTArray<unsigned int, BSTArrayHeapAllocator> CellIDArray;
 
 void atexit_DetachedCellIDA()
 {
-    DetachedCellIDA* p = reinterpret_cast<DetachedCellIDA*>(TextureUpdateInProgress);
+    CellIDArray* p = reinterpret_cast<CellIDArray*>(DetachedCellIDA + sizeof(DetachedCellIDA));
     int i = 1;
     do {
         --p;
-        DetachedCellIDA& ids = *p;
+        CellIDArray& ids = *p;
         if (ids.data) {
             ids.DestructItems(0, ids.base.size);
             ids.Deallocate();

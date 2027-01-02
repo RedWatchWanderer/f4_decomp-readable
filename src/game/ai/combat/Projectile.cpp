@@ -12140,7 +12140,7 @@ template void BSTArray<ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocato
 
 // @f4 0x140fdec40  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_RemoveAt_BSPointerHandleSmartPointer {
-// addr: 0x140fdee10
+// addr: 0x140fdec40
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
 struct Item

@@ -635,7 +635,7 @@ void* VertexInfo::hkgpCgoInternal_VertexInfo_scalar_deleting_dtor(unsigned flags
 
 // @f4 0x14197eb90  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkgpCgoInternal_EdgeInfo_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x14197eb90
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -672,7 +672,7 @@ template void hkArrayBase<ns_hkArrayBase_hkgpCgoInternal_EdgeInfo_clearAndDeallo
 
 // @f4 0x14197ec40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkgpCgoInternal_HTriangle_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x14197ec40
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -746,7 +746,7 @@ template class hkArrayBase<Elem>;
 
 // @f4 0x14197ecf0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkgpCgoInternal_Set_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x14197ecf0
 // src: reasoned name
 
 class hkMemoryAllocator {

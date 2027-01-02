@@ -4027,16 +4027,16 @@ public:
 };
 
 // src: RTTI
-class BGSPackageDataInt : public BGSNamedPackageData<IPackageData>
+class BGSPackageDataBool : public BGSNamedPackageData<IPackageData>
 {
 public:
-    BGSPackageDataInt* BGSPackageDataBool_scalar_deleting_dtor(uint32_t flags);
+    BGSPackageDataBool* BGSPackageDataBool_scalar_deleting_dtor(uint32_t flags);
 
     int32_t value; // 0x10
 };
 
 // Virtual slot 0, the scalar deleting destructor: destroys the base part and frees the block when asked.
-BGSPackageDataInt* BGSPackageDataInt::BGSPackageDataBool_scalar_deleting_dtor(uint32_t flags)
+BGSPackageDataBool* BGSPackageDataBool::BGSPackageDataBool_scalar_deleting_dtor(uint32_t flags)
 {
     this->BGSNamedPackageData<IPackageData>::~BGSNamedPackageData();
     if (flags & 1)

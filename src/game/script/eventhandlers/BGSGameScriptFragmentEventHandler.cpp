@@ -5012,7 +5012,7 @@ void* BSTEventSink<TerminalMenuItemRunEvent>::BSTEventSink_TerminalMenuItemRunEv
 
 // @f4 0x14130fae0
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_099db766 {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_BSScrapArray[];
 
 // The global heap and its singleton state (2 = initialised).
@@ -5030,7 +5030,7 @@ struct EventSink {
     EventSink* std_Func_impl_scalar_deleting_dtor_lambda_099db766(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_099db766(uint32_t flags)
 {
     vftable = std_Func_base_vftable_BSScrapArray;
@@ -5152,7 +5152,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_53c4cd4f(void** self, uint32_t f
 
 // @f4 0x14130fc70
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_5b7ab3e5 {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_BSFixedString[];
 
 // The global heap and its singleton state (2 = initialised).
@@ -5170,7 +5170,7 @@ struct EventSink {
     EventSink* std_Func_impl_scalar_deleting_dtor_lambda_5b7ab3e5(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_5b7ab3e5(uint32_t flags)
 {
     vftable = std_Func_base_vftable_BSFixedString;
@@ -9986,12 +9986,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameScriptFragmentEventHandler()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSGameScriptFragmentEventHandler
 
 // @f4 0x142bf7250
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

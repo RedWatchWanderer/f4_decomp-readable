@@ -3413,7 +3413,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESLeveledList()
 
 // @f4 0x142b57d90
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLeveledList {
-extern unsigned char BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 
 // An entry of the handle table holds an atomically reference-counted object pointer.
 struct RefCountedHandle {
@@ -3433,7 +3433,7 @@ typedef void (__fastcall *HandleDestructor)(RefCountedHandle*);
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLeveledList()
 {
     int index = 0x1FFFFF;
-    HandleSlot* cursor = reinterpret_cast<HandleSlot*>(BSTSingletonSDMBase_pinstanceS_Pathing);
+    HandleSlot* cursor = reinterpret_cast<HandleSlot*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
 
     do
     {

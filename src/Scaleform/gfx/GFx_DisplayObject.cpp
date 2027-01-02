@@ -2001,7 +2001,7 @@ bool DisplayObjectBase::GetCacheAsBitmap() const
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetCacheAsBitmap
 
 // @f4 0x1421e5990  Scaleform/gfx/GFx_DisplayObject.h:371
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_DisplayObjectBase_GetContinueAnimationFlag()
 {
     return false;
@@ -6051,7 +6051,7 @@ bool Scaleform_GFx_DisplayObjectBase_IsBatchingDisabled()
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_IsBatchingDisabled
 
 // @f4 0x1421e7300  Scaleform/gfx/GFx_DisplayObject.h:643
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_DisplayObjectBase_IsUsedAsMask()
 {
     return false;
@@ -6282,7 +6282,7 @@ bool Scaleform::GFx::DisplayObject::OnEvent(const EventId& id)
 }   // namespace ns_Scaleform_GFx_DisplayObject_OnEvent
 
 // @f4 0x1421e7a10  Scaleform/gfx/GFx_DisplayObject.h:567
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_DisplayObjectBase_OnEvent()
 {
     return false;

@@ -2092,13 +2092,13 @@ bool ModelReferenceEffect_IsFlagSet(const ModelReferenceEffect* fields, uint32_t
 namespace ns_FixedStrings_QEndAnim {
 extern char FixedStrings_strEndAnim;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QEndAnim() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QEndAnim() const
+const void* FixedStrings::FixedStrings_QEndAnim() const
 {
     return &FixedStrings_strEndAnim;
 }
@@ -2108,13 +2108,13 @@ const void* BGSProcedureRangeExecState::FixedStrings_QEndAnim() const
 namespace ns_FixedStrings_QStopEffect {
 extern char FixedStrings_strStopEffect;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QStopEffect() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QStopEffect() const
+const void* FixedStrings::FixedStrings_QStopEffect() const
 {
     return &FixedStrings_strStopEffect;
 }
@@ -2418,12 +2418,12 @@ void init_bhkConvert_vHk2BSScaleSC_ModelReferenceEffect()
 
 // @f4 0x142bd57c0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ModelReferenceEffect {
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -1387,7 +1387,7 @@ hkbBoneWeightArray* hkbBoneWeightArray_scalar_deleting_dtor(hkbBoneWeightArray* 
 
 // @f4 0x1418ce4e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbBlenderGeneratorChild_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1418ce4e0
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -1415,7 +1415,7 @@ void hkArrayBase_hkbBlenderGeneratorChild_clearAndDeallocate(ValueBuffer* buffer
 
 // @f4 0x1418ce540  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbGenerator_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1418ce540
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -1443,7 +1443,7 @@ void hkArrayBase_hkbGenerator_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAl
 
 // @f4 0x1418ce5a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbGeneratorSyncInfo_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1418ce5a0
 // src: reasoned name
 
 class hkMemoryAllocator {

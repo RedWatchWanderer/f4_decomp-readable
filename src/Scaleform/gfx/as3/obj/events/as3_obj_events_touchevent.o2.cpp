@@ -16666,12 +16666,12 @@ struct ASStringNode { int pad[6]; int RefCount; void ReleaseNode(); };
 struct ASString { ASStringNode* pNode; };
 namespace AS3 { namespace Instances { namespace fl_events {
 struct Event { char b[96]; };
-struct TextEvent : Event {
+struct IOErrorEvent : Event {
     char pad2[16];
     ASString Text;
     void textGet(ASString& result);
 };
-void TextEvent::textGet(ASString& result) {
+void IOErrorEvent::textGet(ASString& result) {
     ASStringNode* n = Text.pNode;
     n->RefCount++;
     ASStringNode* old = result.pNode;

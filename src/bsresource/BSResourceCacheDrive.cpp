@@ -54,13 +54,13 @@ BSResource::ICacheDriveOp::~ICacheDriveOp()
 namespace ns_BSResource_QCacheEventSource {
 extern char BSResource_CacheEventSource;
 
-class BGSProcedureRangeExecState
+class BSResource
 {
 public:
     const void* BSResource_QCacheEventSource() const;
 };
 
-const void* BGSProcedureRangeExecState::BSResource_QCacheEventSource() const
+const void* BSResource::BSResource_QCacheEventSource() const
 {
     return &BSResource_CacheEventSource;
 }

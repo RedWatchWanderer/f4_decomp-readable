@@ -2230,14 +2230,14 @@ bool NativeFunction2::BSScript_NativeFunction2_TESNPC_void_BGSOutfit_bool_HasStu
 }   // namespace ns_BSScript_NativeFunction2_TESNPC_void_BGSOutfit_bool_HasStub
 
 // @f4 0x1413f6fc0  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_TESNPC_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_TESNPC_IsValid()
+bool SelfTraits::BSScript_SelfTraits_TESNPC_IsValid()
 {
     return vtable != 0;
 }

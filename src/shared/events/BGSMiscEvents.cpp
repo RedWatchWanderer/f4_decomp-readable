@@ -5275,13 +5275,13 @@ struct HandleEntry
     uint64_t state;
 };
 
-extern HandleEntry BSTSingletonSDMBase_pinstanceS_Pathing;
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSMiscEvents()
 {
 
     int32_t remaining = 0x1fffff;
-    HandleEntry* entry = &BSTSingletonSDMBase_pinstanceS_Pathing;
+    HandleEntry* entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; remaining >= 0; --remaining)
     {
         HandleObject* object = (--entry)->object;

@@ -2236,8 +2236,8 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(GridC
 
 // @f4 0x1412607e0  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_059ee313 {
-// addr: 0x14053fd70
-// src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
+// addr: 0x1412607e0
+// src: Fallout4 PC_PDB_2019 0x1412607e0 TES::ForEachLoadedCell
 
 
 struct ForEachReferenceFunc {
@@ -2934,12 +2934,12 @@ void ConsoleHotkey_dtor(ConsoleHotkey* self)
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
         self->Command.pString = nullptr;
     }
-    char* value5 = self->Hotkey.pString;
-    if (value5 != 0) {
+    char* string = self->Hotkey.pString;
+    if (string != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value5, false);
+        MemoryManager_Instance_cbuffer.Deallocate(string, false);
         self->Hotkey.pString = nullptr;
     }
 }
@@ -2966,12 +2966,12 @@ void ConsoleMacro_dtor(ConsoleMacro* self)
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
         self->Text.pString = nullptr;
     }
-    char* value5 = self->Macro.pString;
-    if (value5 != 0) {
+    char* string = self->Macro.pString;
+    if (string != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value5, false);
+        MemoryManager_Instance_cbuffer.Deallocate(string, false);
         self->Macro.pString = nullptr;
     }
 }

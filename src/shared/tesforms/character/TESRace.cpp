@@ -7467,7 +7467,7 @@ uint32_t Group::BGSCharacterTint_Template_Group_ForEachEntry_lambda_dd857c46(Sou
 
 // @f4 0x14060a540  shared/tesforms/character/BGSCharacterTint.h:219
 namespace ns_BGSCharacterTint_Template_Groups_ForEachEntry_lambda_dd857c46 {
-// addr: 0x1402a9010
+// addr: 0x14060a540
 // src: reasoned name
 
 extern "C" void BSTArray_ForEach_lambda_df889c68(void*, void*);
@@ -8855,11 +8855,11 @@ layout::BShkbHkxDB_DBTraits_ArgsType* BShkbHkxDB_DBTraits_ArgsType_ctor_bool(lay
 {
     self->pLoadedToken = reinterpret_cast<bool*>(apLoadedToken);
     BSFixedString_ctor_2((reinterpret_cast<uint64_t>(&self->DBDataType)), arDBDataType);
-    const uint64_t value3 = reinterpret_cast<uint64_t>(self->pLoadedToken);
-    if (value3 == 0) {
+    const uint64_t loadedToken = reinterpret_cast<uint64_t>(self->pLoadedToken);
+    if (loadedToken == 0) {
         return self;
     }
-    *reinterpret_cast<uint8_t*>(value3) = 0;
+    *reinterpret_cast<uint8_t*>(loadedToken) = 0;
     return self;
 }
 }   // namespace ns_BShkbHkxDB_DBTraits_ArgsType_ctor_bool

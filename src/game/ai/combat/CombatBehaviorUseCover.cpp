@@ -4050,8 +4050,8 @@ void CombatPathingGoalPolicyFindFlankCover_SaveGame(CombatPathingGoalPolicyFindF
     if (!((bufferPosition + 4) <= apSaveGameBuffer->iBufferSize)) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (bufferPosition + 4));
     }
-    const uint64_t value551 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
-    *reinterpret_cast<float*>(static_cast<uint64_t>(apSaveGameBuffer->iBufferPosition) + value551) = threatHeading;
+    const uint64_t buffer = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
+    *reinterpret_cast<float*>(static_cast<uint64_t>(apSaveGameBuffer->iBufferPosition) + buffer) = threatHeading;
     apSaveGameBuffer->iBufferPosition = (bufferPosition + 4);
 }
 }   // namespace ns_CombatPathingGoalPolicyFindFlankCover_SaveGame
@@ -5114,17 +5114,17 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorAttackFromCover(layout::Comb
     arg1->uiSize = (size + 0x20);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
-    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(oldSize) + value7) == 0) {
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    if ((static_cast<uint64_t>(oldSize) + buffer) == 0) {
         return arg2;
     }
-    CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest((static_cast<uint64_t>(oldSize) + value7) + 0x1);
-    CombatBehaviorEventSink_ctor_CombatActorHitEvent((static_cast<uint64_t>(oldSize) + value7) + 0x2);
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x4) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x8) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0xc) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x10) = 0xff7fffffu;
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x18) = 0;
+    CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest((static_cast<uint64_t>(oldSize) + buffer) + 0x1);
+    CombatBehaviorEventSink_ctor_CombatActorHitEvent((static_cast<uint64_t>(oldSize) + buffer) + 0x2);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x4) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x8) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0xc) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x10) = 0xff7fffffu;
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x18) = 0;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAttackFromCover
@@ -5143,17 +5143,17 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorBlindFireFromCover(layout::C
     arg1->uiSize = (size + 0x20);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
-    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(oldSize) + value7) == 0) {
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    if ((static_cast<uint64_t>(oldSize) + buffer) == 0) {
         return arg2;
     }
-    CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest((static_cast<uint64_t>(oldSize) + value7) + 0x1);
-    CombatBehaviorEventSink_ctor_CombatActorHitEvent((static_cast<uint64_t>(oldSize) + value7) + 0x2);
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x4) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x8) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0xc) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x10) = 0xff7fffffu;
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x18) = 0;
+    CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest((static_cast<uint64_t>(oldSize) + buffer) + 0x1);
+    CombatBehaviorEventSink_ctor_CombatActorHitEvent((static_cast<uint64_t>(oldSize) + buffer) + 0x2);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x4) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x8) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0xc) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x10) = 0xff7fffffu;
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x18) = 0;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorBlindFireFromCover
@@ -8327,8 +8327,8 @@ void AIProcess_ForEachAimModel_lambda_e09ee06f(void* owner, void* arFunctor)
 
 // @f4 0x1411c8020  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_559abf46 {
-// addr: 0x140d23300
-// src: public symbol name, PC_PDB_2019 0x140d23300
+// addr: 0x1411c8020
+// src: public symbol name, PC_PDB_2019 0x1411c8020
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 

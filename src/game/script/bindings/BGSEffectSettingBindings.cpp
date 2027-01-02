@@ -364,14 +364,14 @@ bool BSScript_NativeFunction0_EffectSetting_bool_HasStub(Attached12ed* self)
 }
 
 // @f4 0x1413bf370  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_EffectSetting_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_EffectSetting_IsValid()
+bool SelfTraits::BSScript_SelfTraits_EffectSetting_IsValid()
 {
     return vtable != 0;
 }

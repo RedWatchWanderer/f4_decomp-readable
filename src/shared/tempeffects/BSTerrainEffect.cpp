@@ -1929,12 +1929,12 @@ struct HandleEntry {
 };
 
 const int32_t handleCount = 0x200000;
-extern HandleEntry BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTerrainEffect() {
     // The global end marker follows the last handle entry.
     int32_t index = handleCount - 1;
-    HandleEntry* entry = BSTSingletonSDMBase_pinstanceS_Pathing;
+    HandleEntry* entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     do {
         (--entry)->~HandleEntry();
     } while (--index >= 0);

@@ -10058,11 +10058,11 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 
 // @f4 0x140ecdc70  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_247a5d98 {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_247a5d98(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_247a5d98(ActiveEffectList* refr);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_247a5d98();
 
@@ -10070,7 +10070,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_247a5d98()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_247a5d98()
 {
     unk18++;
     BSTArray_ForEach_lambda_247a5d98(this);
@@ -11776,9 +11776,9 @@ int AIProcess_ForEachEquippedItem_lambda_d835c3fd(void* container, uint8_t aeFor
 
 // @f4 0x140ecfc20  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_f601dcb3 {
-// addr: 0x140e676f0
-// src: PC_PDB_2019 0x140e676f0
-// src: public symbol name, PC_PDB_2019 0x140e676f0
+// addr: 0x140ecfc20
+// src: PC_PDB_2019 0x140ecfc20
+// src: public symbol name, PC_PDB_2019 0x140ecfc20
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 

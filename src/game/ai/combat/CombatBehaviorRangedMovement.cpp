@@ -1816,13 +1816,13 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorMovementIdle_CombatBehaviorC
     arg1->uiSize = (size + 16);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
-    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(oldSize) + value7) == 0) {
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    if ((static_cast<uint64_t>(oldSize) + buffer) == 0) {
         return arg2;
     }
-    CombatBehaviorIdle_ctor((static_cast<uint64_t>(oldSize) + value7), 0.25f);
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x8) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0xc) = 0xff7fffffu;
+    CombatBehaviorIdle_ctor((static_cast<uint64_t>(oldSize) + buffer), 0.25f);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x8) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0xc) = 0xff7fffffu;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorMovementIdle_CombatBehaviorCheckRangedTarget
@@ -2092,12 +2092,12 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorContextRangedMovement(layout
     arg1->uiSize = (((((memberSize + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + size);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
-    const uint64_t value9 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(oldSize) + value9) == 0) {
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    if ((static_cast<uint64_t>(oldSize) + buffer) == 0) {
         return arg2;
     }
-    CombatStaticBlackboard_ctor_CombatBehaviorContextRangedMovement((static_cast<uint64_t>(oldSize) + value9));
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value9)) = 0;
+    CombatStaticBlackboard_ctor_CombatBehaviorContextRangedMovement((static_cast<uint64_t>(oldSize) + buffer));
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer)) = 0;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextRangedMovement
@@ -7481,7 +7481,7 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_LoadGame(C
 
 // @f4 0x141195650  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextRangedMovement {
-// addr: 0x140886780
+// addr: 0x141195650
 // src: reasoned name
 
 extern "C" {
@@ -8945,12 +8945,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedMovement()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedMovement
 
 // @f4 0x142becf70
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

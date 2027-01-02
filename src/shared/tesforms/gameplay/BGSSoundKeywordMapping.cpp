@@ -929,8 +929,8 @@ uint32_t BSTArray_Add_uint_BGSKeyword(ScrapArray* array, uint32_t aP0, const BGS
 
 // @f4 0x1402dbfb0  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_lambda_838ded05 {
-// addr: 0x140830ab0
-// src: public PC_PDB_2019 0x140830ab0 symbol name
+// addr: 0x1402dbfb0
+// src: public PC_PDB_2019 0x1402dbfb0 symbol name
 // ArrayPartitionRecursive<BSTTuple<unsigned int,BGSKeyword const *>,<lambda>,BSScrapArrayAllocator>
 // The sort functor is inlined: it compares the tuple keys as a signed difference.
 

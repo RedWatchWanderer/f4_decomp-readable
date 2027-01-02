@@ -909,7 +909,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x141f28450  Havok/geometry/collide/datastructures/planar/predicates/hkcdPlanarGeometryPredicates.h:65
 namespace ns_hkcdPlanarGeometryPredicates_OrientationCacheBase_12_operator_delete {
-// addr: 0x1400656d0
+// addr: 0x141f28450
 // src: reasoned
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;

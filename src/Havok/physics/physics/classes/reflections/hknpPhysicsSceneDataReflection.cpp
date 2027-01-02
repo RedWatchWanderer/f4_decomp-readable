@@ -41,7 +41,7 @@ void cleanupLoadedObjecthknpPhysicsSceneData(hknpPhysicsSceneData* p)
 
 // @f4 0x141e06ea0  Havok/physics/physics/classes/reflections/hknpPhysicsSceneDataReflection.cpp:83
 namespace ns_getVtablehknpPhysicsSceneData {
-// addr: 0x141de5db0
+// addr: 0x141e06ea0
 // src: reasoned from disassembly of hkGeometry construction
 
 

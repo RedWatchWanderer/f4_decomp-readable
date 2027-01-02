@@ -1205,11 +1205,11 @@ int BSTArray_ForEach_lambda_7136aa7d(ElementList* list, void* functor)
 
 // @f4 0x140a0b490  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_lambda_7136aa7d {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_7136aa7d(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_7136aa7d(ActiveEffectList* refr);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_7136aa7d();
 
@@ -1217,7 +1217,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_7136aa7d()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_7136aa7d()
 {
     unk18++;
     BSTArray_ForEach_lambda_7136aa7d(this);

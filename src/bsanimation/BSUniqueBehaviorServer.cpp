@@ -762,9 +762,9 @@ void BSTScatterTableBase_SetAtImpl_BSUniqueBehaviorServer(ScatterTable* table, c
 
 // @f4 0x141718a60  bssystem/IDeferredDeleter.h:513
 namespace ns_CleanupQueue_ctor_BehaviorGraphQueuePolicy {
-// addr: 0x140d261c0
-// src: PC_PDB_2019 0x140d261c0
-// src: public symbol name, PC_PDB_2019 0x140d261c0
+// addr: 0x141718a60
+// src: PC_PDB_2019 0x141718a60
+// src: public symbol name, PC_PDB_2019 0x141718a60
 // CleanupQueue<AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::CleanupQueue
 
 extern const void* const IGCQueue_vftable;   // IGCQueue vftable

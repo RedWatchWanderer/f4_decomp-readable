@@ -1126,7 +1126,7 @@ hkbAttachmentInstance* hkbAttachmentInstance_scalar_deleting_dtor(hkbAttachmentI
 }   // namespace ns_hkbAttachmentInstance_scalar_deleting_dtor
 
 // @f4 0x1418c8c00  Havok/common/base/container/array/hkarray.inl:169
-// addr: 0x141505ed0
+// addr: 0x1418c8c00
 // src: reasoned name
 
 class Allocator {

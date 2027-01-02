@@ -2705,9 +2705,9 @@ void* BSTSmallArray_MagicItem_4_ctor(void* apArg1)
 
 // @f4 0x140ed8380  bscore/BSTValueEvent.h:332
 namespace ns_BSTValueEventSource_PlayerAutoAimActorEvent_ctor {
-// addr: 0x140ed8400
-// src: public symbol PC_PDB_2019 0x140ed8400
-// BSTValueEventSource<PlayerCommandTypeEvent>::BSTValueEventSource<PlayerCommandTypeEvent>(arValue)
+// addr: 0x140ed8380
+// src: public symbol PC_PDB_2019 0x140ed8380
+// BSTValueEventSource<PlayerAutoAimActorEvent>::BSTValueEventSource<PlayerAutoAimActorEvent>(arValue)
 
 struct LocalEventSource;
 

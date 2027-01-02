@@ -6339,13 +6339,13 @@ bool Counter::GameScript_Internal_CustomEventRelay_QHasRelays() const
 namespace ns_BSTSingletonSDMBase_QInstancePtr_CustomEventHandler {
 extern char BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_CustomEventHandler() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_CustomEventHandler() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_CustomEventHandler() const
 {
     return &BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
 }
@@ -6427,13 +6427,13 @@ unsigned int BSTScatterTableBase_QSizeImpl_CustomEventTargets(const Record* reco
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_CustomEventRelay {
 extern char BSTScatterTableKernel_deadbeef_CustomEventRelay;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_CustomEventRelay() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_CustomEventRelay() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_CustomEventRelay() const
 {
     return &BSTScatterTableKernel_deadbeef_CustomEventRelay;
 }
@@ -6443,13 +6443,13 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Cu
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_CustomEventTargets {
 extern char BSTScatterTableKernel_deadbeef_CustomEventTargets;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_CustomEventTargets() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_CustomEventTargets() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_CustomEventTargets() const
 {
     return &BSTScatterTableKernel_deadbeef_CustomEventTargets;
 }

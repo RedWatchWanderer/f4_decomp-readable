@@ -4293,9 +4293,9 @@ uint32_t EntryDBBase::QueueToStreamer(const char* apNameText, Entry* apEntry, ui
 
 // @f4 0x141ca11e0  bsresource/bsresourceentrycache.h:725
 namespace ns_BSResource_REntryCache_Remove_BSShaderData {
-// addr: 0x14036ea70
-// src: PC_PDB_2019 0x14036ea70
-// src: public symbol name, PC_PDB_2019 0x14036ea70
+// addr: 0x141ca11e0
+// src: PC_PDB_2019 0x141ca11e0
+// src: public symbol name, PC_PDB_2019 0x141ca11e0
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 

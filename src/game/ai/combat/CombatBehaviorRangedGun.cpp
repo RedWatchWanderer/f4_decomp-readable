@@ -3996,15 +3996,15 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorGunReloadBehindCover(layout:
     arg1->uiSize = (size + 0x20);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
-    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(oldSize) + value7) == 0) {
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    if ((static_cast<uint64_t>(oldSize) + buffer) == 0) {
         return arg2;
     }
-    CombatBehaviorEventSink_ctor_CombatBehaviorGunReload((static_cast<uint64_t>(oldSize) + value7) + 0x1);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x8) = 0;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(oldSize) + value7) + 0x10) = NiPoint3_ZERO;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(oldSize) + value7) + 0x14) = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(oldSize) + value7) + 0x18) = NiPoint3_ZERO_z;
+    CombatBehaviorEventSink_ctor_CombatBehaviorGunReload((static_cast<uint64_t>(oldSize) + buffer) + 0x1);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x8) = 0;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldSize) + buffer) + 0x10) = NiPoint3_ZERO;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldSize) + buffer) + 0x14) = NiPoint3_ZERO_y;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldSize) + buffer) + 0x18) = NiPoint3_ZERO_z;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunReloadBehindCover
@@ -8943,7 +8943,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorGunSuppressiveFireC
 
 // @f4 0x140898ce0  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextGun {
-// addr: 0x140886780
+// addr: 0x140898ce0
 // src: reasoned name
 
 extern "C" {
@@ -9982,12 +9982,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedGun()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorRangedGun
 
 // @f4 0x142bc53c0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

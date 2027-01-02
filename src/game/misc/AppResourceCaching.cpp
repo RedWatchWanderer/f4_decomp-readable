@@ -2343,13 +2343,13 @@ int Manager::ProcessEvent() const
 namespace ns_BSTSingletonSDMOpStaticBuffer_AppResourceCaching_Manager_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_AppResourceCaching_Manager_QBuffer_cBuffer;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_AppResourceCaching_Manager_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_AppResourceCaching_Manager_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_AppResourceCaching_Manager_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_AppResourceCaching_Manager_QBuffer_cBuffer;
 }
@@ -2379,13 +2379,13 @@ void* BSTSingletonSDMBase_QInstance_AppResourceCaching()
 namespace ns_BSTSingletonSDMBase_QInstancePtr_AppResourceCaching {
 extern char BSTSingletonSDMBase_pinstanceS_AppResourceCaching;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_AppResourceCaching() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_AppResourceCaching() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_AppResourceCaching() const
 {
     return &BSTSingletonSDMBase_pinstanceS_AppResourceCaching;
 }
@@ -2439,13 +2439,13 @@ UnkObject* BSTSetKeyValuePolicy_BSResource_ID_BSResource_ID_QKey(UnkObject* self
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_AppResourceCaching_HPol {
 extern char BSTScatterTableKernel_deadbeef_AppResourceCaching_HPol;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_AppResourceCaching_HPol() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_AppResourceCaching_HPol() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_AppResourceCaching_HPol() const
 {
     return &BSTScatterTableKernel_deadbeef_AppResourceCaching_HPol;
 }
@@ -2455,13 +2455,13 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Ap
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_ID_AppResourceCaching {
 extern char BSTScatterTableKernel_deadbeef_ID_AppResourceCaching;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_ID_AppResourceCaching() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_ID_AppResourceCaching() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_ID_AppResourceCaching() const
 {
     return &BSTScatterTableKernel_deadbeef_ID_AppResourceCaching;
 }
@@ -2471,13 +2471,13 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_ID
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSResource_ID {
 extern char BSTScatterTableKernel_deadbeef_BSResource_ID;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_BSResource_ID() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSResource_ID() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_BSResource_ID() const
 {
     return &BSTScatterTableKernel_deadbeef_BSResource_ID;
 }

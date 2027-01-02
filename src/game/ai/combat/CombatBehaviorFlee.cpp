@@ -5380,7 +5380,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatPathingGoalPolicyFlee(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatPathingGoalPolicyFlee(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_CombatPath_CombatPathingGoalPolicyFlee_CombatPathDestinationNone;
@@ -6512,19 +6512,19 @@ CombatBlackboardKeyView_AITimeStamp* CombatBlackboardKey_BSTTuple_TESObjectREFR_
 
 // @f4 0x1411439a0  game/ai/combat/CombatBlackboard.h:54
 namespace ns_CombatBlackboardMember_ctor_BSTTuple {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatBlackboardMember_vftable_BSTTuple[];
 
-struct CombatInventoryItem {
+struct CombatBlackboardMember {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBlackboardMember_ctor_BSTTuple();
+    CombatBlackboardMember* CombatBlackboardMember_ctor_BSTTuple();
 };
 // Base class constructor.
-void CombatBlackboardMemberBase_ctor(CombatInventoryItem* item);
+void CombatBlackboardMemberBase_ctor(CombatBlackboardMember* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBlackboardMember_ctor_BSTTuple()
+// Constructor.
+CombatBlackboardMember* CombatBlackboardMember::CombatBlackboardMember_ctor_BSTTuple()
 {
     CombatBlackboardMemberBase_ctor(this);
     vftable = CombatBlackboardMember_vftable_BSTTuple;
@@ -7695,7 +7695,7 @@ void CombatPath_Fail(CombatPath* path);
 // Base class destructor.
 void CombatCoveredPath_dtor(CombatCoveredPath* path);
 
-// src: RTTI - CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation> destructor.
+// Destructor.
 void CombatPathT::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee()
 {
     vftable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee;

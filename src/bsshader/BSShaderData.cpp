@@ -4638,11 +4638,11 @@ void BSLightingShaderProperty::BSLightingShaderProperty_SetBackLightPower(float 
 namespace ns_BSEffectShaderProperty_SetBaseColor_NiColorA {
 void BSEffectShaderProperty_SetBaseColor_NiColorA(BSEffectShaderProperty* self, uint64_t aBaseColor)
 {
-    const uint64_t value2 = reinterpret_cast<uint64_t>(self->pMaterial);
-    *reinterpret_cast<uint32_t*>(value2 + 0x48) = *reinterpret_cast<const uint32_t*>(aBaseColor);
-    *reinterpret_cast<uint32_t*>(value2 + 0x4c) = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x4);
-    *reinterpret_cast<uint32_t*>(value2 + 0x50) = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x8);
-    *reinterpret_cast<uint32_t*>(value2 + 0x54) = *reinterpret_cast<const uint32_t*>(aBaseColor + 0xc);
+    const uint64_t material = reinterpret_cast<uint64_t>(self->pMaterial);
+    *reinterpret_cast<uint32_t*>(material + 0x48) = *reinterpret_cast<const uint32_t*>(aBaseColor);
+    *reinterpret_cast<uint32_t*>(material + 0x4c) = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x4);
+    *reinterpret_cast<uint32_t*>(material + 0x50) = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x8);
+    *reinterpret_cast<uint32_t*>(material + 0x54) = *reinterpret_cast<const uint32_t*>(aBaseColor + 0xc);
 }
 }   // namespace ns_BSEffectShaderProperty_SetBaseColor_NiColorA
 

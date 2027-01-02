@@ -109,7 +109,7 @@ void target(hkbFootIkControlsModifier_Leg* self) {
 
 // @f4 0x141de3cd0  Havok/behavior/behavior/modifier/footik/hkbFootIkControlsModifier.h:73
 namespace ns_hkbFootIkControlsModifier_Leg_operator_delete {
-// addr: 0x1400656d0
+// addr: 0x141de3cd0
 // src: reasoned
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;

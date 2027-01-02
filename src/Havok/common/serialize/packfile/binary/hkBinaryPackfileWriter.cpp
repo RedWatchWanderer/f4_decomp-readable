@@ -686,7 +686,7 @@ template class hkArray<hkRelocationInfo, hkContainerHeapAllocator>;
 
 // @f4 0x1417e1750  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_char_32_hkContainerHeapAllocator_dtor {
-// addr: 0x1416dd8e0
+// addr: 0x1417e1750
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {

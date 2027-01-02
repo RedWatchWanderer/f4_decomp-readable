@@ -1728,9 +1728,9 @@ template hkResult hkArrayBase<hknpBodyId>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x14063ab90  Havok/physics/physics/dynamics/world/hknpWorld.inl:137
 namespace ns_hknpWorld_accessBody {
-// addr: 0x14005b500
-// src: PC_PDB_2019 0x14005b500
-// src: public symbol name, PC_PDB_2019 0x14005b500
+// addr: 0x14063ab90
+// src: PC_PDB_2019 0x14063ab90
+// src: public symbol name, PC_PDB_2019 0x14063ab90
 // hknpWorld::getBodyUnchecked(bodyId): read-locked body lookup by body id
 
 
@@ -2106,12 +2106,12 @@ void atexit_LoadedAreaBound_BroadphaseExitSet() { BSTScatterTableBase_dtor_hknpB
 
 // @f4 0x142b70400
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LoadedAreaBound {
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

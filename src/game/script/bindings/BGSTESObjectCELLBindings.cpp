@@ -2097,14 +2097,14 @@ bool NativeFunction6::BSScript_NativeFunction6_HasStub_TESObjectCELL()
 }   // namespace ns_BSScript_NativeFunction6_HasStub_TESObjectCELL
 
 // @f4 0x1413fa3a0  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_TESObjectCELL_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_TESObjectCELL_IsValid()
+bool SelfTraits::BSScript_SelfTraits_TESObjectCELL_IsValid()
 {
     return vtable != 0;
 }

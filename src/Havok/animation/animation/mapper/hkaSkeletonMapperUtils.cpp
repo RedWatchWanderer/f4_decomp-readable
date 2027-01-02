@@ -1241,7 +1241,7 @@ template hkArray<ns_hkArray_operator_assign_UserMapping::UserMapping,hkContainer
 
 // @f4 0x1419aa8d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_Match_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1419aa8d0
 // src: reasoned name
 
 class hkMemoryAllocator {

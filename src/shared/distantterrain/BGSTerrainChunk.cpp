@@ -8065,9 +8065,9 @@ void** BSTObjectArena_Reserve_BGSTerrainChunk(BSTObjectArena* queue)
 
 // @f4 0x1407c0650  bsresource/bsresourcestreamer.h:325
 namespace ns_BSResource_Streamer_ScheduleRequest_BGSTerrainChunk {
-// addr: 0x1400f31f0
-// src: PC_PDB_2019 0x1400f31f0
-// src: public symbol name, PC_PDB_2019 0x1400f31f0
+// addr: 0x1407c0650
+// src: PC_PDB_2019 0x1407c0650
+// src: public symbol name, PC_PDB_2019 0x1407c0650
 
 // request used as the key when a null request is compared
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk;
@@ -8314,7 +8314,7 @@ Entry* BSResource_Streamer_TableFind_BGSTerrainChunk(BSResource_Streamer* self, 
 
 // @f4 0x1407c0bf0  bsresource/bsresourceentrycache.h:156
 namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSTerrainChunk {
-// addr: 0x1414ae500
+// addr: 0x1407c0bf0
 // src: reasoned
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);

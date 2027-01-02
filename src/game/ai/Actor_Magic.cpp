@@ -8411,11 +8411,11 @@ ForEachResult BSTArray_ForEach_CanCastWornEnchantmentVisitor(BSTArray* this_, Ca
 
 // @f4 0x140e17590  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_CanCastWornEnchantmentVisitor {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_CanCastWornEnchantmentVisitor(TESObjectREFR* refr);
+void BSTArray_ForEach_CanCastWornEnchantmentVisitor(ActiveEffectList* refr);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_CanCastWornEnchantmentVisitor();
 
@@ -8423,7 +8423,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_CanCastWornEnchantmentVisitor()
+void ActiveEffectList::ActiveEffectList_ForEach_CanCastWornEnchantmentVisitor()
 {
     unk18++;
     BSTArray_ForEach_CanCastWornEnchantmentVisitor(this);
@@ -8458,11 +8458,11 @@ int BSTArray_ForEach_CheckSummonedActorEffect(ElementList* list, void* functor)
 
 // @f4 0x140e17620  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_CheckSummonedActorEffect {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_CheckSummonedActorEffect(TESObjectREFR* refr);
+void BSTArray_ForEach_CheckSummonedActorEffect(ActiveEffectList* refr);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_CheckSummonedActorEffect();
 
@@ -8470,7 +8470,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_CheckSummonedActorEffect()
+void ActiveEffectList::ActiveEffectList_ForEach_CheckSummonedActorEffect()
 {
     unk18++;
     BSTArray_ForEach_CheckSummonedActorEffect(this);
@@ -12212,7 +12212,7 @@ void* HasSpellVisitor::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140e1a170
 namespace ns_StopStartEquipabilityFunctor_scalar_deleting_dtor {
-// src: RTTI (MagicItemTraversalFunctor, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (StopStartEquipabilityFunctor, vtable slot 0 is its scalar deleting destructor)
 class MagicItemTraversalFunctor
 {
 public:
@@ -13534,12 +13534,12 @@ void init_bhkConvert_vHk2BSScaleSC_Actor_Magic()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_Actor_Magic
 
 // @f4 0x142bded80
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

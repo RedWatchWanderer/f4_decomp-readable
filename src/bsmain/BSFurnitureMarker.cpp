@@ -541,13 +541,13 @@ const NiRTTI* BSFurnitureMarkerNode::GetRTTI() const
 namespace ns_BSFurnitureMarkerNode_GetTag {
 extern char BSFurnitureMarkerNode_TagS;
 
-class BGSProcedureRangeExecState
+class BSFurnitureMarkerNode
 {
 public:
     const void* BSFurnitureMarkerNode_GetTag() const;
 };
 
-const void* BGSProcedureRangeExecState::BSFurnitureMarkerNode_GetTag() const
+const void* BSFurnitureMarkerNode::BSFurnitureMarkerNode_GetTag() const
 {
     return &BSFurnitureMarkerNode_TagS;
 }

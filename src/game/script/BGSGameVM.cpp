@@ -6452,8 +6452,8 @@ void BSTScatterTableBase_ForEachImpl_SaveUserLogFunctor(BSTScatterTableBase* tab
 
 // @f4 0x14137a1a0  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_d9281a0a {
-// addr: 0x14053fd70
-// src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
+// addr: 0x14137a1a0
+// src: Fallout4 PC_PDB_2019 0x14137a1a0 TES::ForEachLoadedCell
 
 
 struct ForEachReferenceFunc {
@@ -12341,7 +12341,7 @@ void* EventRelayFunctor_scalar_deleting_dtor(EventRelayFunctor* apArg1, int apAr
 
 // @f4 0x1413807f0
 namespace ns_ExitToMainMenuCallback_scalar_deleting_dtor {
-// src: RTTI (IMessageBoxCallback, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (ExitToMainMenuCallback, vtable slot 0 is its scalar deleting destructor)
 class IMessageBoxCallback
 {
 public:

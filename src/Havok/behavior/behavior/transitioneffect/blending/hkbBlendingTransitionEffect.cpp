@@ -511,7 +511,7 @@ float hkbBlendingTransitionEffect_getToGeneratorBlendInTime(hkbBlendingTransitio
 }   // namespace ns_hkbBlendingTransitionEffect_getToGeneratorBlendInTime
 
 // @f4 0x141ecd830  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:282
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool hkbBlendingTransitionEffect_useFromGeneratorToSyncOnly()
 {
     return false;

@@ -5721,7 +5721,7 @@ void CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPa
 
 // @f4 0x1411d4e90  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextCover {
-// addr: 0x140886780
+// addr: 0x1411d4e90
 // src: reasoned name
 
 extern "C" {

@@ -50516,7 +50516,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1415d7220  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.h:64
 namespace ns_hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage5_dtor {
-// addr: 0x1415d7160
+// addr: 0x1415d7220
 // src: reasoned name; array clear-and-deallocate, element size 5
 
 class hkMemoryAllocator {
@@ -50813,7 +50813,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1415d74c0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdStaticTree_Codec3Axis5_hkContainerHeapAllocator_dtor {
-// addr: 0x1415d7160
+// addr: 0x1415d74c0
 // src: reasoned name; array clear-and-deallocate, element size 5
 
 class hkMemoryAllocator {
@@ -50964,7 +50964,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1415d7640  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_dtor {
-// addr: 0x1400603a0
+// addr: 0x1415d7640
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -51886,7 +51886,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1415d84e0
 namespace ns_hkcdStaticTree_DynamicStorage5_dtor {
-// addr: 0x1415d7160
+// addr: 0x1415d84e0
 // src: reasoned name; array clear-and-deallocate, element size 5
 
 class hkMemoryAllocator {

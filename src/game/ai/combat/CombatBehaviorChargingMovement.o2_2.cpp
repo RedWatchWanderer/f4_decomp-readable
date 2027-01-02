@@ -369,7 +369,7 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_Comb
 
 // @f4 0x14086ee40  game/ai/combat/CombatBehaviorTreeNode.inl:214
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement {
-// addr: 0x14088c6a0
+// addr: 0x14086ee40
 // src: reasoned from PC_PDB_2019 0x14088c6a0 (CombatBehaviorTreeConditionalNode grenade expression Enter)
 
 struct ValueEntry
@@ -471,7 +471,7 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_Comb
 
 // @f4 0x14086eee0  game/ai/combat/CombatBehaviorTreeNode.inl:214
 namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_CombatBehaviorChargingMovement_2 {
-// addr: 0x14088c6a0
+// addr: 0x14086eee0
 // src: reasoned from PC_PDB_2019 0x14088c6a0 (CombatBehaviorTreeConditionalNode grenade expression Enter)
 
 struct ValueEntry

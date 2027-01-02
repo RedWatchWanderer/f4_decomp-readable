@@ -7818,7 +7818,7 @@ bool CTraits::SupportsInterface(const Traits& itraits) const
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_CTraits_SupportsInterface
 
 // @f4 0x1420d7c60  Scaleform/gfx/as3/as3_instance.cpp:90
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_InstanceTraits_Traits_SupportsInterface()
 {
     return false;
@@ -10870,7 +10870,7 @@ namespace GFx
 {
 namespace NumberUtil
 {
-double POSITIVE_INFINITY(); // src: PC_PDB_2019 0x1421ae900
+double NaN(); // src: PC_PDB_2019 0x1421ae900
 double POSITIVE_ZERO();     // src: PC_PDB_2019 0x1421ae940
 }
 
@@ -10942,7 +10942,7 @@ CheckResult Value::ToNumberValueInline()
     switch (kind)
     {
     case kUndefined:
-        number = NumberUtil::POSITIVE_INFINITY();
+        number = NumberUtil::NaN();
         break;
     case kBoolean:
         number = value.boolean ? 1.0 : NumberUtil::POSITIVE_ZERO();
@@ -11236,7 +11236,7 @@ template void Matrix2x4<float>::TransformByInverse(Point<float>* result, const P
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_TransformByInverse_AS3_All_2
 
 // @f4 0x1420da720  Scaleform/render/Render_Image.h:1364
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_Image_Unmap()
 {
     return false;
@@ -14181,7 +14181,7 @@ namespace GFx {
 
 namespace NumberUtil {
     double __cdecl POSITIVE_ZERO();
-    double __cdecl POSITIVE_INFINITY();
+    double __cdecl NaN();
 }
 
 namespace AS3 {
@@ -14224,7 +14224,7 @@ public:
         KindType k = GetKind();
         switch (k) {
         case kUndefined:
-            result = NumberUtil::POSITIVE_INFINITY();
+            result = NumberUtil::NaN();
             break;
         case kBoolean:
             result = VBool ? 1.0 : NumberUtil::POSITIVE_ZERO();
@@ -19196,7 +19196,7 @@ namespace GFx {
 
 namespace NumberUtil {
     double __cdecl POSITIVE_ZERO();
-    double __cdecl POSITIVE_INFINITY();
+    double __cdecl NaN();
 }
 
 namespace AS3 {
@@ -19239,7 +19239,7 @@ public:
         KindType k = GetKind();
         switch (k) {
         case kUndefined:
-            result = NumberUtil::POSITIVE_INFINITY();
+            result = NumberUtil::NaN();
             break;
         case kBoolean:
             result = VBool ? 1.0 : NumberUtil::POSITIVE_ZERO();

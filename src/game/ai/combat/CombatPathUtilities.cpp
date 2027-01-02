@@ -12009,7 +12009,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_36;
@@ -13319,7 +13319,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatPath(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatPathT_CombatSharedPathT_CombatPath(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_35;
@@ -21376,7 +21376,7 @@ void CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(void* goal, const vo
 // CombatPathDestinationFollowActor constructor.
 void CombatPathDestinationFollowActor_ctor_CombatPathUtilities(const void* const** destinationPart, void* destination);
 
-// src: RTTI - CombatPathT<CombatSharedPathT<CombatCoveredPath>, ...Follow..., CombatPathDestinationFollowActor> constructor.
+// Constructor.
 CombatPath* CombatPath::CombatPathT_ctor_CombatPathUtilities(void* apActor, const CombatPathRequestGeneric& arRequest, void* arDestination, void* aParameters)
 {
     CombatSharedPathT_CombatCoveredPath_ctor_Actor(this, apActor, aParameters);

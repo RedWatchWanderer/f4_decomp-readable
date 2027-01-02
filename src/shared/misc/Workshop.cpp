@@ -6220,8 +6220,8 @@ void ActorValue_ForEachActorValue_lambda_b030d93a(EntryVisitor* arFunctor, uint3
 
 // @f4 0x140223890  shared/ai/ActorValue.h:330
 namespace ns_ActorValue_ForEachActorValue_lambda_fda6ddcd {
-// addr: 0x140bb2c10
-// src: public symbol name, PC_PDB_2019 0x140bb2c10
+// addr: 0x140223890
+// src: public symbol name, PC_PDB_2019 0x140223890
 // ActorValue::ForEachActorValue<lambda>(arFunctor, aeType)
 
 struct ActorValueInfo
@@ -9061,8 +9061,8 @@ void ExtraDataList::ExtraDataList_ForEachLinkedRefChildPair_lambda_6a510735(void
 
 // @f4 0x140226a40  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_0d86108d {
-// addr: 0x14053fd70
-// src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
+// addr: 0x140226a40
+// src: Fallout4 PC_PDB_2019 0x140226a40 TES::ForEachLoadedCell
 
 
 struct ForEachReferenceFunc {
@@ -9099,8 +9099,8 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartC
 
 // @f4 0x140226ad0  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_e6d372fb {
-// addr: 0x14053fd70
-// src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
+// addr: 0x140226ad0
+// src: Fallout4 PC_PDB_2019 0x140226ad0 TES::ForEachLoadedCell
 
 
 struct ForEachReferenceFunc {

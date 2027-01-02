@@ -1174,7 +1174,7 @@ enum DIALOGUE_SUBTYPE { RefuseAction = 20, RefuseOwned = 22 };
 class AIProcess {
 public:
     bool ProcessGreet(Actor*, DIALOGUE_TYPE, DIALOGUE_SUBTYPE, TESObjectREFR*, BGSDialogueBranch*, bool, bool, bool, bool);
-    void SetPCapLineFired(bool);
+    void SetDoingCommand(bool);
 };
 class ActorValueOwner {
 public:
@@ -1243,11 +1243,11 @@ COMMAND_REFUSAL_TYPE TESObjectDOOR::CalculateDoFavor(Actor* apActor, bool abOwne
         }
         eUseItem = COMMAND_REFUSAL_IMPOSSIBLE;
         apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseAction, pPlayer, 0, false, false, true, false);
-        apActor->pCurrentProcess->SetPCapLineFired(false);
+        apActor->pCurrentProcess->SetDoingCommand(false);
     } else if (pTel) {
         eUseItem = COMMAND_REFUSAL_ANY;
         apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseAction, pPlayer, 0, false, false, true, false);
-        apActor->pCurrentProcess->SetPCapLineFired(false);
+        apActor->pCurrentProcess->SetDoingCommand(false);
     }
 done:
     return eUseItem;
@@ -5749,12 +5749,10 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectDOOR()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectDOOR
 
 // @f4 0x142b65150
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

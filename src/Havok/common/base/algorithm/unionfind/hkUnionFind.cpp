@@ -354,7 +354,7 @@ int hkUnionFind::collapseTree()
 
 // @f4 0x1418e42a0  Havok/common/base/algorithm/unionfind/hkUnionFind.cpp:111
 namespace ns_hkUnionFind_unionRoots_2 {
-// addr: 0x1418e4030
+// addr: 0x1418e42a0
 
 class hkUnionFind {
 public:

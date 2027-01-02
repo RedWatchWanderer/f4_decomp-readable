@@ -186,13 +186,13 @@ void ReferenceEffectController_SwitchAttachedRoot(ReferenceEffectController* obj
 namespace ns_ReferenceEffectController_GetSourcePosition {
 extern char NiPoint3_ZERO;
 
-class BGSProcedureRangeExecState
+class ReferenceEffectController
 {
 public:
     const void* ReferenceEffectController_GetSourcePosition() const;
 };
 
-const void* BGSProcedureRangeExecState::ReferenceEffectController_GetSourcePosition() const
+const void* ReferenceEffectController::ReferenceEffectController_GetSourcePosition() const
 {
     return &NiPoint3_ZERO;
 }
@@ -626,13 +626,13 @@ void ReferenceEffectController_SetWindPoint(ReferenceEffectController* object)
 namespace ns_ReferenceEffectController_GetWindPoint {
 extern char NiPoint3_ZERO;
 
-class BGSProcedureRangeExecState
+class ReferenceEffectController
 {
 public:
     const void* ReferenceEffectController_GetWindPoint() const;
 };
 
-const void* BGSProcedureRangeExecState::ReferenceEffectController_GetWindPoint() const
+const void* ReferenceEffectController::ReferenceEffectController_GetWindPoint() const
 {
     return &NiPoint3_ZERO;
 }

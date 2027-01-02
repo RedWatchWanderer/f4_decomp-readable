@@ -94,7 +94,7 @@ void* hkbEventPayloadList_scalar_deleting_dtor(hkReferencedObject* self, unsigne
 }   // namespace ns_hkbEventPayloadList_scalar_deleting_dtor
 
 // @f4 0x141872310  Havok/common/base/container/array/hkarray.inl:169
-// addr: 0x141505ed0
+// addr: 0x141872310
 // src: reasoned name
 
 class Allocator {

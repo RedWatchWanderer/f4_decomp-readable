@@ -90,13 +90,13 @@ void BSScaleformFileOpener_OpenFile(BSScaleformFileOpener* apArg1, void* purl, i
 
 // @f4 0x142114710  bsmenu/BSScaleformFileOpener.cpp:158
 namespace ns_BSScaleformFileOpener_GetFileModifyTime {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// BSScaleformFileOpener virtual slot 2: returns zero.
+class BSScaleformFileOpener {
 public:
     virtual int BSScaleformFileOpener_GetFileModifyTime();
 };
 
-int BGSActionData::BSScaleformFileOpener_GetFileModifyTime() {
+int BSScaleformFileOpener::BSScaleformFileOpener_GetFileModifyTime() {
     return 0;
 }
 }   // namespace ns_BSScaleformFileOpener_GetFileModifyTime
@@ -816,9 +816,9 @@ ST::StreamRequest* (*forceIter)(ST::StreamRequest*) = TREE::Force::get();
 
 // @f4 0x142115480  bsresource/bsresourceentryqueue.h:275
 namespace ns_BSResource_EntryBucketQueue_Process_ScaleformFile {
-// addr: 0x140d54b60
-// src: PC_PDB_2019 0x140d54b60
-// src: public symbol name, PC_PDB_2019 0x140d54b60
+// addr: 0x142115480
+// src: PC_PDB_2019 0x142115480
+// src: public symbol name, PC_PDB_2019 0x142115480
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -3580,13 +3580,13 @@ void BSTLocklessQueue_ObjQueueBase_Consume(BSTLocklessQueue_ObjQueueBase* apArg1
 
 // @f4 0x142117a70  Scaleform/src/kernel/SF_File.h:442
 namespace ns_Scaleform_MemoryFile_CopyFromStream {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// MemoryFile virtual slot 2: returns zero.
+class MemoryFile {
 public:
     virtual int Scaleform_MemoryFile_CopyFromStream();
 };
 
-int BGSActionData::Scaleform_MemoryFile_CopyFromStream() {
+int MemoryFile::Scaleform_MemoryFile_CopyFromStream() {
     return 0;
 }
 }   // namespace ns_Scaleform_MemoryFile_CopyFromStream
@@ -4456,7 +4456,7 @@ unsigned char MemoryFile::Scaleform_MemoryFile_IsValid()
 }   // namespace ns_Scaleform_MemoryFile_IsValid
 
 // @f4 0x142118530  Scaleform/src/kernel/SF_File.h:424
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_MemoryFile_IsWritable()
 {
     return false;
@@ -5764,9 +5764,9 @@ void* BSTObjectArena_Reserve_ScaleformFile(BSTObjectArena* apArg1)
 
 // @f4 0x142119f60  bsresource/bsresourcestreamer.h:325
 namespace ns_BSResource_Streamer_ScheduleRequest_ScaleformFile {
-// addr: 0x1400f31f0
-// src: PC_PDB_2019 0x1400f31f0
-// src: public symbol name, PC_PDB_2019 0x1400f31f0
+// addr: 0x142119f60
+// src: PC_PDB_2019 0x142119f60
+// src: public symbol name, PC_PDB_2019 0x142119f60
 
 // request used as the key when a null request is compared
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_ScaleformFile;
@@ -6426,26 +6426,26 @@ void BSResource_Streamer_UnscheduleRequest_ScaleformFile(BSResource_Streamer* ap
 
 // @f4 0x14211a5b0  bsresource/BSResourceEntryDB.h:1377
 namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_UserFlush {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// EntryDB virtual slot 2: returns zero.
+class EntryDB {
 public:
     virtual int BSResource_EntryDB_ScaleformFile_DBTraits_UserFlush();
 };
 
-int BGSActionData::BSResource_EntryDB_ScaleformFile_DBTraits_UserFlush() {
+int EntryDB::BSResource_EntryDB_ScaleformFile_DBTraits_UserFlush() {
     return 0;
 }
 }   // namespace ns_BSResource_EntryDB_ScaleformFile_DBTraits_UserFlush
 
 // @f4 0x14211a5c0  Scaleform/src/kernel/SF_File.h:447
 namespace ns_Scaleform_MemoryFile_Write {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// MemoryFile virtual slot 2: returns zero.
+class MemoryFile {
 public:
     virtual int Scaleform_MemoryFile_Write();
 };
 
-int BGSActionData::Scaleform_MemoryFile_Write() {
+int MemoryFile::Scaleform_MemoryFile_Write() {
     return 0;
 }
 }   // namespace ns_Scaleform_MemoryFile_Write

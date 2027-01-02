@@ -85,11 +85,11 @@ bool BSReference_IsEqual(BSReference* self, uint64_t apObject)
 {
     const uint64_t callResult1 = NiObject_IsEqual();
     if (static_cast<uint8_t>(callResult1) != 0) {
-        const uint64_t value2 = reinterpret_cast<uint64_t>(self->pName);
-        if (value2 != 0) {
+        const uint64_t name = reinterpret_cast<uint64_t>(self->pName);
+        if (name != 0) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apObject + 0x10);
             if (value3 != 0) {
-                const uint32_t callResult2 = static_cast<uint32_t>(_stricmp(reinterpret_cast<const char*>(value2), reinterpret_cast<const char*>(value3)));
+                const uint32_t callResult2 = static_cast<uint32_t>(_stricmp(reinterpret_cast<const char*>(name), reinterpret_cast<const char*>(value3)));
                 return callResult2 == 0;
             }
             return static_cast<bool>(0);

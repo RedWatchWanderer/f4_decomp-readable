@@ -89,7 +89,7 @@ hkbHandIkControlsModifier::hkbHandIkControlsModifier(hkFinishLoadedObjectFlag fl
 
 // @f4 0x141edffc0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbHandIkControlsModifier_Hand_hkContainerHeapAllocator_dtor {
-// addr: 0x1400603a0
+// addr: 0x141edffc0
 // src: reasoned name
 
 class hkMemoryAllocator {

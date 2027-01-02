@@ -41,14 +41,14 @@
 #include "layout/WeakPtr_DisplayObject.h"
 
 // @f4 0x1420bc880  Scaleform/gfx/as3/as3_movieroot.cpp:422
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_MovieRoot_OnOpCode()
 {
     return false;
 }
 
 // @f4 0x1420bc890  Scaleform/gfx/as3/as3_tracer.cpp:8842
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_Tracer_OnOpCode()
 {
     return false;
@@ -3109,7 +3109,7 @@ void Value::PickUnsafe(void* v)
 }   // namespace ns_Scaleform_GFx_AS3_Value_PickUnsafe_Object
 
 // @f4 0x1420be4f0  Scaleform/gfx/GFx_DisplayObject.h:478
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_DisplayObjectBase_PointTestLocal()
 {
     return false;
@@ -4607,7 +4607,7 @@ void Scaleform_GFx_DisplayObjectBase_PropagateScale9GridExists() {
 }
 
 // @f4 0x1420c1320  Scaleform/render/Render_Context.h:437
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_ContextImpl_EntryData_PropagateUp()
 {
     return false;

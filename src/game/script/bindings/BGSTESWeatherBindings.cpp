@@ -1649,14 +1649,14 @@ bool BSScript_NativeFunction2_TESWeather_void_bool_bool_HasStub(BSScript_NativeF
 }   // namespace ns_BSScript_NativeFunction2_TESWeather_void_bool_bool_HasStub
 
 // @f4 0x141451270  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_TESWeather_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_TESWeather_IsValid()
+bool SelfTraits::BSScript_SelfTraits_TESWeather_IsValid()
 {
     return vtable != 0;
 }
@@ -2272,12 +2272,12 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWeatherBindings(
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWeatherBindings
 
 // @f4 0x142bfb1f0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

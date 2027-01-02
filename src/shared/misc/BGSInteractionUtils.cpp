@@ -4351,7 +4351,7 @@ uint32_t HitRecordArray::BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAlloca
 
 // @f4 0x1401a1460  bscore/BSTArray.inl:616
 namespace ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_Add {
-// vftable of BSTArrayBase::IAllocatorFunctor (what the functor's destructor leaves behind).  src: RTTI
+// The table of virtual functions.
 extern const void* const BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // BSTArrayBase constructor (not declared in BSTArray.h yet).

@@ -13234,7 +13234,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_06ab170b_operator_call()
 
 // @f4 0x140ac6420  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_074410dc_operator_call {
-// addr: 0x140a9e540
+// addr: 0x140ac6420
 // src: reasoned from disassembly; PC_PDB_2019 0x140a9e540 (cached calculation call operator)
 
 struct BSHandleRefObject {

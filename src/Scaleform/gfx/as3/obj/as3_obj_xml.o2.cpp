@@ -12743,7 +12743,7 @@ public:
         void *header;
         ASStringNode *Message;
     };
-    void ThrowUninitializedError(const Error &error) throw();
+    void ThrowTypeError(const Error &error) throw();
 };
 } } }
 using namespace Scaleform::GFx;
@@ -12763,7 +12763,7 @@ void XMLList::AS3addNamespace(void *result, void *ns)
 {
     if (List_Data_Size != 1) {
         VM *vm = pTraits->pVM;
-        vm->ThrowUninitializedError(VM::Error(VM::eUninitializedError, *vm));
+        vm->ThrowTypeError(VM::Error(VM::eUninitializedError, *vm));
     } else {
         Scaleform_GFx_AS3_Instances_fl_XML_AS3addNamespace(*List_Data_Data, result, ns);
     }
@@ -12840,7 +12840,7 @@ public:
         ASStringNode* Message;      // 0x08
     };
 
-    void ThrowUninitializedError(const Error& err) throw();
+    void ThrowTypeError(const Error& err) throw();
 };
 
 struct VMHolder
@@ -12893,7 +12893,7 @@ XMLPtr XMLList::AS3appendChild(const Value& child)
     result.pObject = 0;
     if (List_Data_Size != 1) {
         VM& vm = GetVM();
-        vm.ThrowUninitializedError(VM::Error(VM::eXMLOnlyWorksWithOneItemLists, vm));
+        vm.ThrowTypeError(VM::Error(VM::eXMLOnlyWorksWithOneItemLists, vm));
     } else {
         XMLPtr tmp;
         List_Data_Data[0].pObject->AppendChild(tmp, child);
@@ -15648,7 +15648,7 @@ public:
         void *header;
         ASStringNode *Message;
     };
-    void ThrowUninitializedError(const Error &error) throw();
+    void ThrowTypeError(const Error &error) throw();
 };
 } } }
 using namespace Scaleform::GFx;
@@ -15668,7 +15668,7 @@ void XMLList::AS3inScopeNamespaces(void *result, void *second)
 {
     if (count != 1) {
         VM *vm = holder->vm;
-        vm->ThrowUninitializedError(VM::Error(VM::eUninitializedError, *vm));
+        vm->ThrowTypeError(VM::Error(VM::eUninitializedError, *vm));
     } else {
         Scaleform_GFx_AS3_Instances_fl_XML_AS3inScopeNamespaces_SPtr(*children, result, second);
     }
@@ -15949,7 +15949,7 @@ public:
         void *header;
         ASStringNode *Message;
     };
-    void ThrowUninitializedError(const Error &error) throw();
+    void ThrowTypeError(const Error &error) throw();
 };
 } } }
 using namespace Scaleform::GFx;
@@ -15969,7 +15969,7 @@ void XMLList::AS3insertChildBefore(void *result, void *child1)
 {
     if (count != 1) {
         VM *vm = holder->vm;
-        vm->ThrowUninitializedError(VM::Error(VM::eUninitializedError, *vm));
+        vm->ThrowTypeError(VM::Error(VM::eUninitializedError, *vm));
     } else {
         Scaleform_GFx_AS3_Instances_fl_XML_AS3insertChildBefore(*children, result, child1);
     }
@@ -16122,7 +16122,7 @@ public:
         ASStringNode* Message;      // 0x08
     };
 
-    void ThrowUninitializedError(const Error& err) throw();
+    void ThrowTypeError(const Error& err) throw();
 };
 
 struct VMHolder
@@ -16169,7 +16169,7 @@ void XMLList::AS3localName(ASString& result)
 {
     if (List_Data_Size != 1) {
         VM& vm = GetVM();
-        vm.ThrowUninitializedError(VM::Error(VM::eXMLOnlyWorksWithOneItemLists, vm));
+        vm.ThrowTypeError(VM::Error(VM::eXMLOnlyWorksWithOneItemLists, vm));
         return;
     }
     result = List_Data_Data[0].pObject->Text;
@@ -16287,7 +16287,7 @@ public:
         void *header;
         ASStringNode *Message;
     };
-    void ThrowUninitializedError(const Error &error) throw();
+    void ThrowTypeError(const Error &error) throw();
 };
 } } }
 using namespace Scaleform::GFx;
@@ -16307,7 +16307,7 @@ void XMLList::AS3name(void *result, void *second)
 {
     if (count != 1) {
         VM *vm = holder->vm;
-        vm->ThrowUninitializedError(VM::Error(VM::eUninitializedError, *vm));
+        vm->ThrowTypeError(VM::Error(VM::eUninitializedError, *vm));
     } else {
         Scaleform_GFx_AS3_Instances_fl_XML_AS3name_SPtr(*children, result, second);
     }
@@ -16419,7 +16419,7 @@ public:
         void *header;
         ASStringNode *Message;
     };
-    void ThrowUninitializedError(const Error &error) throw();
+    void ThrowTypeError(const Error &error) throw();
 };
 } } }
 using namespace Scaleform::GFx;
@@ -16439,7 +16439,7 @@ void XMLList::AS3namespaceDeclarations(void *result, void *second)
 {
     if (count != 1) {
         VM *vm = holder->vm;
-        vm->ThrowUninitializedError(VM::Error(VM::eUninitializedError, *vm));
+        vm->ThrowTypeError(VM::Error(VM::eUninitializedError, *vm));
     } else {
         Scaleform_GFx_AS3_Instances_fl_XML_AS3namespaceDeclarations_SPtr(*children, result, second);
     }
@@ -16475,7 +16475,7 @@ public:
         void *header;
         ASStringNode *Message;
     };
-    void ThrowUninitializedError(const Error &error) throw();
+    void ThrowTypeError(const Error &error) throw();
 };
 } } }
 using namespace Scaleform::GFx;
@@ -16494,7 +16494,7 @@ void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3namespace(XMLList *self, void *re
 {
     if (self->count != 1) {
         VM *vm = self->holder->vm;
-        vm->ThrowUninitializedError(VM::Error(VM::eUninitializedError, *vm));
+        vm->ThrowTypeError(VM::Error(VM::eUninitializedError, *vm));
     } else {
         Scaleform_GFx_AS3_Instances_fl_XML_AS3namespace(*self->children, result, argc);
     }
@@ -16580,7 +16580,7 @@ public:
         void *header;
         ASStringNode *Message;
     };
-    void ThrowUninitializedError(const Error &error) throw();
+    void ThrowTypeError(const Error &error) throw();
 };
 } } }
 using namespace Scaleform::GFx;
@@ -16600,7 +16600,7 @@ void XMLList::AS3nodeKind(void *result, void *second)
 {
     if (count != 1) {
         VM *vm = holder->vm;
-        vm->ThrowUninitializedError(VM::Error(VM::eUninitializedError, *vm));
+        vm->ThrowTypeError(VM::Error(VM::eUninitializedError, *vm));
     } else {
         Scaleform_GFx_AS3_Instances_fl_XML_AS3nodeKind(*children, result, second);
     }
@@ -18740,7 +18740,7 @@ public:
         void *header;
         ASStringNode *Message;
     };
-    void ThrowUninitializedError(const Error &error) throw();
+    void ThrowTypeError(const Error &error) throw();
 };
 } } }
 using namespace Scaleform::GFx;
@@ -18760,7 +18760,7 @@ void XMLList::AS3replace(void *result, void *propertyName)
 {
     if (count != 1) {
         VM *vm = holder->vm;
-        vm->ThrowUninitializedError(VM::Error(VM::eUninitializedError, *vm));
+        vm->ThrowTypeError(VM::Error(VM::eUninitializedError, *vm));
     } else {
         Scaleform_GFx_AS3_Instances_fl_XML_AS3replace(*children, result, propertyName);
     }
@@ -19266,7 +19266,7 @@ public:
         ASStringNode* Message;      // 0x08
     };
 
-    void ThrowUninitializedError(const Error& err) throw();
+    void ThrowTypeError(const Error& err) throw();
 };
 
 struct VMHolder
@@ -19312,7 +19312,7 @@ void XMLList::AS3setLocalName(const Value& result, const Value& name)
 {
     if (List_Data_Size != 1) {
         VM& vm = GetVM();
-        vm.ThrowUninitializedError(VM::Error(VM::eXMLOnlyWorksWithOneItemLists, vm));
+        vm.ThrowTypeError(VM::Error(VM::eXMLOnlyWorksWithOneItemLists, vm));
         return;
     }
     List_Data_Data[0].pObject->AS3setLocalName(result, name);
@@ -19450,7 +19450,7 @@ public:
         void *header;
         ASStringNode *Message;
     };
-    void ThrowUninitializedError(const Error &error) throw();
+    void ThrowTypeError(const Error &error) throw();
 };
 } } }
 using namespace Scaleform::GFx;
@@ -19470,7 +19470,7 @@ void XMLList::AS3setName(void *result, void *name)
 {
     if (List_Data_Size != 1) {
         VM *vm = pTraits->pVM;
-        vm->ThrowUninitializedError(VM::Error(VM::eUninitializedError, *vm));
+        vm->ThrowTypeError(VM::Error(VM::eUninitializedError, *vm));
     } else {
         Scaleform_GFx_AS3_Instances_fl_XML_AS3setName_AS3_Obj_All(*List_Data_Data, result, name);
     }
@@ -19506,7 +19506,7 @@ public:
         void *header;
         ASStringNode *Message;
     };
-    void ThrowUninitializedError(const Error &error) throw();
+    void ThrowTypeError(const Error &error) throw();
 };
 } } }
 using namespace Scaleform::GFx;
@@ -19526,7 +19526,7 @@ void XMLList::AS3setNamespace(void *result, void *ns)
 {
     if (List_Data_Size != 1) {
         VM *vm = pTraits->pVM;
-        vm->ThrowUninitializedError(VM::Error(VM::eUninitializedError, *vm));
+        vm->ThrowTypeError(VM::Error(VM::eUninitializedError, *vm));
     } else {
         Scaleform_GFx_AS3_Instances_fl_XML_AS3setNamespace(*List_Data_Data, result, ns);
     }
@@ -20516,7 +20516,7 @@ public:
         int ID;
         ASString Message;
     };
-    void ThrowUninitializedError(const Error& e) throw();
+    void ThrowTypeError(const Error& e) throw();
 };
 
 namespace InstanceTraits { namespace fl {
@@ -20530,7 +20530,7 @@ void Namespace::AS3toString(const ThunkInfo& ti, VM& vm, const Value& _this, Val
 {
     if (_this.GetKind() != Value::kNamespace)
     {
-        vm.ThrowUninitializedError(VM::Error(VM::eInvokeOnIncompatibleObjectError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eInvokeOnIncompatibleObjectError, vm));
         return;
     }
     result.Assign(_this.AsNamespace().GetUri());
@@ -22185,12 +22185,12 @@ void Scaleform_ArrayBase_Append_AS3_Obj_All(layout::ArrayBase_ArrayDataDH_Value*
 {
   int64_t value3;
 
-  int64_t value1 = other->Data.Size;
+  int64_t size = other->Data.Size;
   layout::AS3_Value* value2 = other->Data.Data;
-  if (value1 != 0) {
+  if (size != 0) {
     value3 = self->Data.Size;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH((uint64_t)(self), (uint64_t)(self->Data.pHeap), (uint64_t)(value3 + value1));
-    Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_ConstructArray((uint64_t)(value3 * 0x20 + reinterpret_cast<int64_t>(self->Data.Data)), (uint64_t)(value1), (uint64_t)(value2));
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH((uint64_t)(self), (uint64_t)(self->Data.pHeap), (uint64_t)(value3 + size));
+    Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_ConstructArray((uint64_t)(value3 * 0x20 + reinterpret_cast<int64_t>(self->Data.Data)), (uint64_t)(size), (uint64_t)(value2));
   }
 }
 
@@ -25226,7 +25226,7 @@ bool Scaleform_GFx_AS3_Instances_fl_ChildGetFirst_Call(ChildGetFirst* obj, uint6
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ChildGetFirst_Call
 
 // @f4 0x142181440  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:809
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_Instances_fl_EmptyCallBack_Call()
 {
     return false;
@@ -25775,7 +25775,7 @@ public:
 namespace Classes {
 namespace fl {
 
-class int_ : public Class {
+class XMLList : public Class {
 public:
     virtual void Call(const Value& __formal, Value& result, unsigned argc, const Value* const argv);
 };
@@ -25787,7 +25787,7 @@ public:
 } // namespace Scaleform
 
 // src: PC_PDB_2019 0x142181830
-void Scaleform::GFx::AS3::Classes::fl::int_::Call(const Scaleform::GFx::AS3::Value& _this,
+void Scaleform::GFx::AS3::Classes::fl::XMLList::Call(const Scaleform::GFx::AS3::Value& _this,
                                                   Scaleform::GFx::AS3::Value& result, unsigned argc,
                                                   const Scaleform::GFx::AS3::Value* const argv)
 {

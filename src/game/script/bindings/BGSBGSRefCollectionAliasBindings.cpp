@@ -1023,14 +1023,14 @@ bool BSScript_NativeFunction1_HasStub_BGSRefCollectionAlias(BSScript_NativeFunct
 }   // namespace ns_BSScript_NativeFunction1_HasStub_BGSRefCollectionAlias
 
 // @f4 0x1413b4610  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_BGSRefCollectionAlias_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_BGSRefCollectionAlias_IsValid()
+bool SelfTraits::BSScript_SelfTraits_BGSRefCollectionAlias_IsValid()
 {
     return vtable != 0;
 }

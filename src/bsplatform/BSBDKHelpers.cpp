@@ -5100,13 +5100,13 @@ template const BSPlatform::BNetResult& BSTScatterTableEntry<BSPlatform::BNetResu
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_bnet {
 extern char BSTScatterTableKernel_deadbeef_bnet;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_bnet() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_bnet() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_bnet() const
 {
     return &BSTScatterTableKernel_deadbeef_bnet;
 }
@@ -5116,13 +5116,13 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_bn
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSPlatform_324 {
 extern char BSTScatterTableKernel_deadbeef_BSPlatform_324;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_BSPlatform_324() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSPlatform_324() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_BSPlatform_324() const
 {
     return &BSTScatterTableKernel_deadbeef_BSPlatform_324;
 }

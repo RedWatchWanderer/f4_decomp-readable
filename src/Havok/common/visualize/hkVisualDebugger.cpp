@@ -924,7 +924,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1419c7320  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkClass {
-// addr: 0x141505ed0
+// addr: 0x1419c7320
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -952,7 +952,7 @@ void hkArrayBase_clearAndDeallocate_hkClass(ValueBuffer* buffer, hkMemoryAllocat
 
 // @f4 0x1419c7380  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkProcess_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1419c7380
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -980,7 +980,7 @@ void hkArrayBase_hkProcess_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAlloc
 
 // @f4 0x1419c73e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkProcessContext_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1419c73e0
 // src: reasoned name
 
 class hkMemoryAllocator {

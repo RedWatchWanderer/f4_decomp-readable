@@ -161,7 +161,7 @@ void NiFloatInterpController_CreateBlendInterpolator(const NiFloatInterpControll
 }   // namespace ns_NiFloatInterpController_CreateBlendInterpolator
 
 // @f4 0x141c565e0  gamebryo/corelibs/nianimation/NiFloatInterpController.cpp:27
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const NiFloatInterpController_vftable[];
 
 struct CombatInventoryItem {
@@ -172,7 +172,7 @@ struct CombatInventoryItem {
 // Base class constructor.
 void NiSingleInterpController_ctor(CombatInventoryItem* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 CombatInventoryItem* CombatInventoryItem::NiFloatInterpController_ctor()
 {
     NiSingleInterpController_ctor(this);

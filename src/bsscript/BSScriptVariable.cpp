@@ -1691,7 +1691,7 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
 }   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_lambda_e0c11438
 
 // @f4 0x1426f1cf0  bscore/bstbtree.h:966
-// addr: 0x140063c60
+// addr: 0x1426f1cf0
 // src: reasoned from disassembly
 class TESObjectREFR;
 

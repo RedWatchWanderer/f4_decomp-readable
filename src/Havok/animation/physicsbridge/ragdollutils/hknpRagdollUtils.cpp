@@ -798,7 +798,7 @@ void hknpRagdollUtils_ConstraintTreeNode_operator_new(void)
 
 // @f4 0x1419c44d0  Havok/animation/physicsbridge/ragdollutils/hknpRagdollUtils.cpp:29
 namespace ns_hknpRagdollUtils_ConstraintTreeNode_operator_delete {
-// addr: 0x1400656d0
+// addr: 0x1419c44d0
 // src: reasoned
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -858,7 +858,7 @@ void* target(void* self, uint32_t flags) {
 
 // @f4 0x1419c4580  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpRagdollUtils_ConstraintTreeNode_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1419c4580
 // src: reasoned name
 
 class hkMemoryAllocator {

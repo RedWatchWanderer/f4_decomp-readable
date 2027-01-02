@@ -1500,7 +1500,7 @@ void BSTScatterTableBase_GetAtImpl_BSScaleformImageLoader(int64_t self,uint32_t 
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSScaleformImageLoader
 
 // @f4 0x1422e6be0  Scaleform/src/gfx/GFx_ImageCreator.h:161
-// BGSActionData virtual slot 2: returns zero.
+// Always returns zero.
 class BGSActionData {
 public:
     virtual int Scaleform_GFx_ImageCreator_GetBindKey();
@@ -1586,13 +1586,13 @@ uint32_t BSScaleformExternalTexture::QRenderTarget() const
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSScaleformImageLoader {
 extern char BSTScatterTableKernel_deadbeef_BSScaleformImageLoader;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_BSScaleformImageLoader() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSScaleformImageLoader() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_BSScaleformImageLoader() const
 {
     return &BSTScatterTableKernel_deadbeef_BSScaleformImageLoader;
 }

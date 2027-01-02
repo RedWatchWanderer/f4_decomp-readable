@@ -128,7 +128,7 @@ template struct hkArray<Elem, hkContainerTempAllocator>;
 
 // @f4 0x1417e8cd0
 namespace ns_Writer_MemberWriteFlags_dtor {
-// addr: 0x1416dd8e0
+// addr: 0x1417e8cd0
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {
@@ -457,7 +457,7 @@ void* hkDataObject::hkDataObject_scalar_deleting_dtor(uint32_t flags)
 
 // @f4 0x1417e91d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkDataObject_clearAndDeallocate_hkBinaryTagfileWriter {
-// addr: 0x141505ed0
+// addr: 0x1417e91d0
 // src: reasoned name
 
 class hkMemoryAllocator {

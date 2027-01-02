@@ -13005,7 +13005,7 @@ namespace hkbInternal
             HKS_ALLOC_CLOSURE = 4
         };
 
-        void* getMemoryNoSweep(lua_State* L, unsigned __int64 size, AllocTypes type);
+        void* getMemory(lua_State* L, unsigned __int64 size, AllocTypes type);
 
         // A compiled function prototype (only the fields read here).
         struct Method
@@ -13045,7 +13045,7 @@ namespace hkbInternal
         HksClosure* createHksClosure(lua_State* s, Method* method, HashTable* globals)
         {
             const unsigned int numUpvals = method->num_upvals;
-            HksClosure* closure = static_cast<HksClosure*>(getMemoryNoSweep(s, offsetof(HksClosure, m_upvalues) + numUpvals * sizeof(UpValue*), HKS_ALLOC_CLOSURE));
+            HksClosure* closure = static_cast<HksClosure*>(getMemory(s, offsetof(HksClosure, m_upvalues) + numUpvals * sizeof(UpValue*), HKS_ALLOC_CLOSURE));
             closure->m_method = method;
             closure->m_mayHaveUpvalues = 0;
             closure->m_env = globals;
@@ -14078,7 +14078,7 @@ struct BytecodeReader {
     Method* getReadMethod();
 };
 
-void* getMemoryNoSweep(lua_State* L, size_t size, AllocTypes type);
+void* getMemory(lua_State* L, size_t size, AllocTypes type);
 HksClosure* createHksClosure(lua_State* L, Method* method, HashTable* env);
 } // namespace hks
 
@@ -14134,7 +14134,7 @@ void BytecodeLoaderFuncInner(lua_State* s, BytecodeLoaderArgs* arg, int /*__form
 
     void** upvalues = closure->m_upvalues;
     do {
-        hks::Upval* up = (hks::Upval*)getMemoryNoSweep(s, sizeof(hks::Upval), hks::ALLOC_UPVALUE);
+        hks::Upval* up = (hks::Upval*)getMemory(s, sizeof(hks::Upval), hks::ALLOC_UPVALUE);
         memset(&up->data, 0, sizeof(up->data));
         if (s->m_global->m_collector_m_phase == 1)
             up->flags |= 1;
@@ -18589,10 +18589,10 @@ void Serializer::unpersistNext() {
 // @f4 0x141a32790  Havok/script/vm/virtualmachine/serialization/Serializer.cpp:145
 void hkbInternal_hks_Serializer_unpersistNil(layout::hks_Serializer* self)
 {
-  layout::hkbInternal_lua_State* value1 = self->m_state;
-  layout::hkbInternal_HksObject* value2 = value1->m_apistack.top;
+  layout::hkbInternal_lua_State* state = self->m_state;
+  layout::hkbInternal_HksObject* value2 = state->m_apistack.top;
   value2->t = 0;
-  value1->m_apistack.top = reinterpret_cast<layout::hkbInternal_HksObject*>(reinterpret_cast<uint32_t*>(value2) + 4);
+  state->m_apistack.top = reinterpret_cast<layout::hkbInternal_HksObject*>(reinterpret_cast<uint32_t*>(value2) + 4);
 }
 
 // @f4 0x141a327b0  Havok/script/vm/virtualmachine/serialization/Serializer.cpp:150
@@ -19577,7 +19577,7 @@ inline void *hksi_lua_touserdata(lua_State *L, int idx) {
 }
 namespace hks {
 enum AllocTypes {};
-extern void *getMemoryNoSweep(lua_State *, size_t, AllocTypes);
+extern void *getMemory(lua_State *, size_t, AllocTypes);
 class Serializer {
   lua_State *m_state;
   void *m_reader;
@@ -19612,7 +19612,7 @@ UpValue *Serializer::unpersistUpValue(HksClosure *cl, int upvalueIndex,
   switch (tag) {
   case 18: {
     up = static_cast<UpValue *>(
-        getMemoryNoSweep(m_state, sizeof(UpValue), static_cast<AllocTypes>(::hkbInternal::hks::Alloc_Upvalue)));
+        getMemory(m_state, sizeof(UpValue), static_cast<AllocTypes>(::hkbInternal::hks::Alloc_Upvalue)));
     up->m_storage.t = 0;
     up->loc = &up->m_storage;
     up->m_next = 0;

@@ -12382,7 +12382,7 @@ extern "C" void CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicySear
 
 // @f4 0x1411b5d50  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextSearch {
-// addr: 0x140886780
+// addr: 0x1411b5d50
 // src: reasoned name
 
 extern "C" {

@@ -160,8 +160,8 @@ uint32_t BGSProcedureGuard::GetNumParamsExpected()
 
 // @f4 0x1406e1ba0  shared/ai/BGSProcedureGuard.cpp:120
 namespace ns_BGSProcedureGuard_CreateExecState {
-// addr: 0x1406e8500
-// src: public symbol name, PC_PDB_2019 0x1406e8500
+// addr: 0x1406e1ba0
+// src: public symbol name, PC_PDB_2019 0x1406e1ba0
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;
@@ -632,8 +632,8 @@ uint32_t BGSProcedureGuardArea::GetNumParamsExpected()
 
 // @f4 0x1406e2040  shared/ai/BGSProcedureGuard.cpp:337
 namespace ns_BGSProcedureGuardArea_CreateExecState {
-// addr: 0x1406e8500
-// src: public symbol name, PC_PDB_2019 0x1406e8500
+// addr: 0x1406e2040
+// src: public symbol name, PC_PDB_2019 0x1406e2040
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;
@@ -2159,7 +2159,7 @@ public:
     HighProcessData* pHigh;
 };
 
-// addr: 0x1406e93f0
+// addr: 0x1406e3240
 // src: reasoned from PC_PDB_2019 0x1406e93f0 (AIProcess::ForEachActorKnowledge<LockUtils::FindActorToWarn>)
 void AIProcess::AIProcess_ForEachActorKnowledge_GuardUtils_FindActorToWarn(FindActorToWarn& arFunctor)
 {

@@ -5182,7 +5182,7 @@ Object* BSTSmartPointer_scalar_deleting_dtor_ScriptNode(Object* object, uint32_t
 
 // @f4 0x14275ffa0
 namespace ns_BSTStaticFreeList_scalar_deleting_dtor_BSScript {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const BSTFreeList_BSScript_Internal_FunctionMessage_vftable[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -5192,7 +5192,7 @@ struct EventSink {
     EventSink* BSTStaticFreeList_scalar_deleting_dtor_BSScript(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::BSTStaticFreeList_scalar_deleting_dtor_BSScript(uint32_t flags)
 {
     vftable = BSTFreeList_BSScript_Internal_FunctionMessage_vftable;

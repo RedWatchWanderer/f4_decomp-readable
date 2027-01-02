@@ -2763,7 +2763,7 @@ hkbCustomTestGeneratorSimpleTypes* hkbCustomTestGeneratorSimpleTypes_scalar_dele
 
 // @f4 0x141f4f710  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbCustomIdSelector_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141f4f710
 // src: reasoned name
 
 class hkMemoryAllocator {

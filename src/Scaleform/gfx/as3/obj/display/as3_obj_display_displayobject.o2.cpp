@@ -11603,9 +11603,9 @@ public:
     fl::Object* pObject;  // 0x80
 };
 
-namespace fl_net
+namespace fl_display
 {
-class URLLoader  // src: PDB 1.10.155
+class LoaderInfo  // src: PDB 1.10.155
 {
 public:
     char pad00[0x28];
@@ -11615,7 +11615,7 @@ public:
 };
 
 // Dispatches the complete event when the loader has a listener.
-void URLLoader::ExecuteCompleteEvent()
+void LoaderInfo::ExecuteCompleteEvent()
 {
     ASString evtName;
     evtName.pNode = this->pTraits->pObject->pVM->pEventName;
@@ -11641,7 +11641,7 @@ void URLLoader::ExecuteCompleteEvent()
     if (--evtName.pNode->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((__int64)pNode);
 }
-}  // namespace fl_net
+}  // namespace fl_display
 }  // namespace Instances
 }  // namespace AS3
 }  // namespace GFx
@@ -13187,7 +13187,7 @@ bool Scaleform_GFx_AS3_Instances_fl_display_MovieClip_GetFrameScript(void* base,
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_MovieClip_GetFrameScript
 
 // @f4 0x142251cb0  Scaleform/gfx/as3/obj/display/as3_obj_display_sprite.h:123
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_Instances_fl_display_Sprite_GetFrameScript()
 {
     return false;
@@ -13600,7 +13600,7 @@ bool Scaleform_GFx_AS3_Instances_fl_display_MovieClip_HasFrameScript(MovieClip* 
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_MovieClip_HasFrameScript
 
 // @f4 0x1422528a0  Scaleform/gfx/as3/obj/display/as3_obj_display_sprite.h:122
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_Instances_fl_display_Sprite_HasFrameScript()
 {
     return false;
@@ -13726,7 +13726,7 @@ bool Scaleform_GFx_AS3_Instances_fl_display_MovieClip_IsMovieClip()
 }
 
 // @f4 0x142252b30  Scaleform/gfx/as3/obj/display/as3_obj_display_sprite.h:124
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_Instances_fl_display_Sprite_IsMovieClip()
 {
     return false;
@@ -18912,7 +18912,7 @@ public:
             Message->Release();
         }
     };
-    void ThrowUninitializedError(const Error& err) throw();
+    void ThrowTypeError(const Error& err) throw();
 };
 
 class Traits {
@@ -18991,7 +18991,7 @@ void DisplayObjectContainer::addChild(SPtr<DisplayObject>& result, DisplayObject
 {
     if (!child) {
         VM* vm = pTraits->pVM;
-        vm->ThrowUninitializedError(VM::Error(static_cast<VM::ErrorID>(2007), *vm));
+        vm->ThrowTypeError(VM::Error(static_cast<VM::ErrorID>(2007), *vm));
         return;
     }
     if (child == this) {

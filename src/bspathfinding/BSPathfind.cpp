@@ -4450,7 +4450,7 @@ bool FindMatchingEdgeFunctorKeepSmartPointers::operator()(const BSFastNavmeshEdg
 
 // @f4 0x14249a4f0
 namespace ns_BSTAlignedScrapArrayAllocator_AllocatorFunctor_scalar_deleting_dtor {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -4460,7 +4460,7 @@ struct EventSink {
     EventSink* BSTAlignedScrapArrayAllocator_AllocatorFunctor_scalar_deleting_dtor(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::BSTAlignedScrapArrayAllocator_AllocatorFunctor_scalar_deleting_dtor(uint32_t flags)
 {
     vftable = BSTArrayBase_IAllocatorFunctor_vftable;

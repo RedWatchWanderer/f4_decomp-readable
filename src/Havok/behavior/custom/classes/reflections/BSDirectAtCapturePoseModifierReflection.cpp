@@ -7,13 +7,13 @@
 namespace ns_BSDirectAtCapturePoseModifier_staticClass {
 extern char BSDirectAtCapturePoseModifierClass;
 
-class BGSProcedureRangeExecState
+class BSDirectAtCapturePoseModifier
 {
 public:
     const void* BSDirectAtCapturePoseModifier_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::BSDirectAtCapturePoseModifier_staticClass() const
+const void* BSDirectAtCapturePoseModifier::BSDirectAtCapturePoseModifier_staticClass() const
 {
     return &BSDirectAtCapturePoseModifierClass;
 }

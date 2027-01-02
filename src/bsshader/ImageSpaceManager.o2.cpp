@@ -3101,14 +3101,14 @@ struct ShadowMapShaderContext {
 extern __declspec(thread) ShadowMapShaderContext* BSGraphics_pCurContext;
 extern ShadowMapShaderContext* BSGraphics_pDefaultContext;
 
-struct BSImagespaceShaderCopyShadowMapToArray {
+struct BSImagespaceShaderCopyStencil {
     void BSImagespaceShaderCopyStencil_RestoreTechnique();
 };
 
-void BSShader_EndTechnique(BSImagespaceShaderCopyShadowMapToArray* shader);
+void BSShader_EndTechnique(BSImagespaceShaderCopyStencil* shader);
 
 // BSImagespaceShaderCopyStencil::RestoreTechnique in the 2019 PC symbols; placeholder name kept (member without a this parameter in the source)
-void BSImagespaceShaderCopyShadowMapToArray::BSImagespaceShaderCopyStencil_RestoreTechnique()
+void BSImagespaceShaderCopyStencil::BSImagespaceShaderCopyStencil_RestoreTechnique()
 {
     ShadowMapShaderContext* context = BSGraphics_pCurContext;
     ShadowMapShaderState& renderState = context ? context->state : BSGraphics_pDefaultContext->state;

@@ -658,7 +658,7 @@ namespace ns_ActorState_scalar_deleting_dtor {
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
-// src: RTTI (IMovementState, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (ActorState, vtable slot 0 is its scalar deleting destructor)
 class IMovementState
 {
 public:

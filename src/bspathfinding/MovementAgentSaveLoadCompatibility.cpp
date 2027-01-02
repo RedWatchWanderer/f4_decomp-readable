@@ -209,7 +209,7 @@ struct AutoRegisterCreator14252fba0 {
     AutoRegisterCreator14252fba0* AutoRegisterCreator_ctor_MovementHandlerAgentLargeDeltaLoadScrapper(const BSFixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 AutoRegisterCreator14252fba0* AutoRegisterCreator14252fba0::AutoRegisterCreator_ctor_MovementHandlerAgentLargeDeltaLoadScrapper(const BSFixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_MovementHandlerAgentLargeDeltaLoadScrapper;
@@ -244,7 +244,7 @@ struct AutoRegisterCreator14252fbf0 {
     AutoRegisterCreator14252fbf0* AutoRegisterCreator_ctor_MovementHandlerAgentTranslationControllerLoadScrapper(const BSFixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 AutoRegisterCreator14252fbf0* AutoRegisterCreator14252fbf0::AutoRegisterCreator_ctor_MovementHandlerAgentTranslationControllerLoadScrapper(const BSFixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_MovementHandlerAgentTranslationControllerLoadScrapper;

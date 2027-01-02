@@ -236,7 +236,7 @@ namespace ns_hkDisplaySerializeOStream_writeDisplayGeometry {
 class hkOArchive {
 public:
     hkUint8 m_pad[0x20];
-    void write8u(hkUint8 u);
+    void write8(hkUint8 u);
     int writeRaw(const void* buf, int nbytes);
 };
 
@@ -344,7 +344,7 @@ public:
 
 void hkDisplaySerializeOStream::writeDisplayGeometry(hkDisplayGeometry* dg) {
     int type = dg->m_type;
-    write8u((hkUint8)type);
+    write8((hkUint8)type);
     hkVector4f tmp1, tmp3;
     switch (type) {
     case 6:

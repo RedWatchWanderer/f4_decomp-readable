@@ -1700,14 +1700,14 @@ bool NativeFunction1::BSScript_NativeFunction1_TESForm_bool_BGSListForm_HasStub(
 }   // namespace ns_BSScript_NativeFunction1_TESForm_bool_BGSListForm_HasStub
 
 // @f4 0x1413efd40  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_TESForm_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_TESForm_IsValid()
+bool SelfTraits::BSScript_SelfTraits_TESForm_IsValid()
 {
     return vtable != 0;
 }

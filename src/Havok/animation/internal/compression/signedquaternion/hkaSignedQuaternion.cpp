@@ -598,13 +598,13 @@ __m128* hkSimdFloat32_getConstant_9(__m128* out)
 namespace ns_hkVector4f_getConstant_9 {
 extern char g_vectorfConstants_9_m128_f32_0;
 
-class BGSProcedureRangeExecState
+class hkVector4f
 {
 public:
     const void* hkVector4f_getConstant_9() const;
 };
 
-const void* BGSProcedureRangeExecState::hkVector4f_getConstant_9() const
+const void* hkVector4f::hkVector4f_getConstant_9() const
 {
     return &g_vectorfConstants_9_m128_f32_0;
 }

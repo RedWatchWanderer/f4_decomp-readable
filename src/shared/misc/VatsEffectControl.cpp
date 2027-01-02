@@ -4893,7 +4893,7 @@ template void BSTArray<BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiv
 
 // @f4 0x1401ed740  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_RemoveAt_VatsEffectTarget {
-// addr: 0x140fdee10
+// addr: 0x1401ed740
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
 struct Item
@@ -4947,7 +4947,7 @@ BSTArrayIterator Array::BSTArray_RemoveAt_VatsEffectTarget(BSTArrayIterator aWhe
 
 // @f4 0x1401ed7b0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSTSmartPointer_VatsEffectTarget {
-// addr: 0x140fdee10
+// addr: 0x1401ed7b0
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
 struct Item

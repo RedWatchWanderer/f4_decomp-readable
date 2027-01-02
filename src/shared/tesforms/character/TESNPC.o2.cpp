@@ -1091,7 +1091,7 @@ namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_GetIndex {
 typedef uint8_t Entry[8];
 
 // src: REASONED counts the entries between the two referenced pointers.
-ptrdiff_t Count8ByteEntriesFrom8To0(const Entry* const* start, const Entry* const* aWhere) {
+ptrdiff_t GetIndex(const Entry* const* start, const Entry* const* aWhere) {
     return aWhere[0] - start[1];
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_GetIndex
@@ -4014,13 +4014,13 @@ struct EntryStub
     void *unk8;
 };
 
-extern "C" EntryStub BSTSingletonSDMBase_pinstanceS_Pathing[1];
+extern "C" EntryStub BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name - walks the global entry table backwards and releases every reference-counted pointer.
 void ReleaseGlobalEntries()
 {
-    int i = 0x1fffff;
-    EntryStub *e = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    EntryStub *e = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         EntryStub *cur = e - 1;
         RefStub *p = cur->ref;

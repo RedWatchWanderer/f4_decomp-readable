@@ -893,7 +893,7 @@ namespace ns_BSScrapArray_ShortVert_dtor {
 // src: PC_PDB_2019 0x142935d80
 
 
-// BSScrapArray<FR2Vect3TC<float> >::~BSScrapArray<FR2Vect3TC<float> >()
+// BSScrapArray<ShortVert>::~BSScrapArray<ShortVert>()
 // TriFileIO.obj
 //
 // The array's destructor: free the allocator's block (clearing the element count), then run the

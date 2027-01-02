@@ -669,7 +669,7 @@ void hkcdConvexCellsTree2D_operator_new(unsigned long long nbytes)
 
 // @f4 0x141fed7b0  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarGeometryBooleanUtil.cpp:35
 namespace ns_hkcdBspBooleanImpl_operator_delete {
-// addr: 0x1400656d0
+// addr: 0x141fed7b0
 // src: reasoned
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;

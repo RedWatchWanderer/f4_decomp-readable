@@ -8656,7 +8656,7 @@ void CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFlankDistant(ui
 
 // @f4 0x141136580  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextFlankingMovement {
-// addr: 0x140886780
+// addr: 0x141136580
 // src: reasoned name
 
 extern "C" {

@@ -109,7 +109,7 @@ hkSkinnedRefMeshShape* hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag(hkSki
 }   // namespace ns_hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f638e0  Havok/common/geometryutilities/mesh/skin/hkSkinnedRefMeshShape.cpp:121
-// BGSActionData virtual slot 2: returns zero.
+// Always returns zero.
 class BGSActionData {
 public:
     virtual int hkSkinnedRefMeshShape_getNumSections();

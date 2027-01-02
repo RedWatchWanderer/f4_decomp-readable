@@ -849,9 +849,9 @@ PipboyPrimitiveThrottledValue<bool>::PipboyPrimitiveThrottledValue(PipboyThrottl
 
 // @f4 0x140c30340  game/interface/pipboyprimitivethrottledvalue.h:108
 namespace ns_PipboyPrimitiveThrottledValue_unsigned_char_Update {
-// addr: 0x140c304d0
-// src: public symbol PC_PDB_2019 0x140c304d0
-// PipboyPrimitiveThrottledValue<bool>::Update()
+// addr: 0x140c30340
+// src: public symbol PC_PDB_2019 0x140c30340
+// PipboyPrimitiveThrottledValue<unsigned char>::Update()
 
 extern float real_bf800000;
 extern float BSPrecisionTimer_fFrequencyMS;

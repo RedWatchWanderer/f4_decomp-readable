@@ -765,7 +765,7 @@ template struct hkArrayBase<Elem>;
 
 // @f4 0x141917220  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_expandOne_PtrPair {
-// addr: 0x1414f8f70
+// addr: 0x141917220
 // src: reasoned name -- Havok array expand-by-one for a 16-byte element type
 
 
@@ -839,7 +839,7 @@ template void hkArrayBase<const hknpHybridAabbTreeNode*>::_pushBack(hkMemoryAllo
 
 // @f4 0x1419172c0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16_pushBack {
-// addr: 0x1418a6030
+// addr: 0x1419172c0
 // src: reasoned from the exported symbol name and instruction flow
 
 
@@ -1783,7 +1783,7 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 
 // @f4 0x1419193a0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_OptimizeStruct {
-// addr: 0x1418a60a0
+// addr: 0x1419193a0
 // src: reasoned from Havok hkArray pushBack of a 32-byte element
 
 struct Entry
@@ -1865,7 +1865,7 @@ unsigned int hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::NodeManag
 }   // namespace ns_hknpHybridAabbTree_NodeManager_pushBack
 
 // @f4 0x14191a7d0  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridAabbTree.cpp:1015
-// addr: 0x1418fb330
+// addr: 0x14191a7d0
 // src: reasoned name
 
 struct SubTask

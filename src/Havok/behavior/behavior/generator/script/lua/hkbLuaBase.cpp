@@ -800,7 +800,7 @@ namespace hkbInternal
     struct lua_State;
 
     int lua_isnumber(lua_State* L, int index);
-    int lua_isthread(lua_State* L, int index);
+    int lua_isstring(lua_State* L, int index);
     int luaL_checkinteger(lua_State* L, int index);
     const char* luaL_checklstring(lua_State* L, int index, size_t* length);
     void lua_pushstring(lua_State* s, const char* str);
@@ -856,7 +856,7 @@ private:
 int hkbLuaBase::hklua_hkbGetBoneName(hkbInternal::lua_State* L)
 {
     checkNumArgs(L, 1, "getBoneName");
-    hklua_error(L, hkbInternal::lua_isnumber(L, 1) || hkbInternal::lua_isthread(L, 1), "Expected name or number for bone identifier");
+    hklua_error(L, hkbInternal::lua_isnumber(L, 1) || hkbInternal::lua_isstring(L, 1), "Expected name or number for bone identifier");
 
     if (hkbInternal::lua_isnumber(L, 1))
     {
@@ -888,7 +888,7 @@ namespace hkbInternal
     struct lua_State;
 
     int lua_isnumber(lua_State* L, int index);
-    int lua_isthread(lua_State* L, int index);
+    int lua_isstring(lua_State* L, int index);
     int luaL_checkinteger(lua_State* L, int index);
     const char* luaL_checklstring(lua_State* L, int index, size_t* length);
     void lua_pushinteger(lua_State* L, int n);
@@ -927,7 +927,7 @@ private:
 int hkbLuaBase::hklua_hkbGetBoneParent(hkbInternal::lua_State* L)
 {
     checkNumArgs(L, 1, "getBoneParent");
-    hklua_error(L, hkbInternal::lua_isnumber(L, 1) || hkbInternal::lua_isthread(L, 1), "Expected name or number for bone identifier");
+    hklua_error(L, hkbInternal::lua_isnumber(L, 1) || hkbInternal::lua_isstring(L, 1), "Expected name or number for bone identifier");
 
     const hkaSkeleton* skeleton = accessSkeleton(L, getOptions(L));
     int boneIndex;
@@ -2000,7 +2000,7 @@ private:
 
     static int checkNumArgs(hkbInternal::lua_State*, int, int, const char*);
     static const LuaOptions* getOptions(hkbInternal::lua_State*);
-    static const hkbBehaviorGraph* accessBehavior(hkbInternal::lua_State*, const hkbContext*);
+    static const hkbBehaviorGraph* accessContext(hkbInternal::lua_State*, const hkbContext*);
     static const hkbCharacter* accessCharacter(hkbInternal::lua_State*, const hkbContext*);
     static int hklua_error(hkbInternal::lua_State*, bool, const char*, ...);
     static void setVariableValueInternal(hkbInternal::lua_State*, int, int, int, bool, const hkbContext&);
@@ -2015,7 +2015,7 @@ int hkbLuaBase::hklua_hkbSetVariable(hkbInternal::lua_State* L)
     int nArgs = checkNumArgs(L, 2, 3, "setVariable");
     const char* name = hkbInternal::luaL_checklstring(L, 1, 0);
     const LuaOptions* options = getOptions(L);
-    const hkbContext* behavior = accessBehavior(L, options);
+    const hkbContext* behavior = accessContext(L, options);
     const hkbCharacter* character = accessCharacter(L, behavior);
     int variableId = character->m_world->getVariableId(name);
     hklua_error(L, variableId >= 0, "Variable \"%s\" was not found", name);
@@ -8131,7 +8131,7 @@ void hkbPlaneDockingTarget_operator_new(unsigned long long nbytes)
 
 // @f4 0x141a021f0  Havok/common/base/math/qstransform/hkQsTransformf.h:30
 namespace ns_hkQsTransformf_operator_delete {
-// addr: 0x1400656d0
+// addr: 0x141a021f0
 // src: reasoned
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;

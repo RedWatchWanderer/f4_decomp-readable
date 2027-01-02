@@ -5031,7 +5031,7 @@ class AIProcess {
 public:
     bool ProcessGreet(Actor* actor, DIALOGUE_TYPE type, DIALOGUE_SUBTYPE subtype, TESObjectREFR* target,
                       BGSDialogueBranch* branch, bool force, bool allowCombat, bool command, bool forceSubtitle);
-    void SetPCapLineFired(bool fired);
+    void SetDoingCommand(bool fired);
 };
 
 class Actor : public TESObjectREFR {
@@ -5069,7 +5069,7 @@ COMMAND_REFUSAL_TYPE TESNPC::CalculateDoFavor(Actor* apActor, bool, TESObjectREF
         if (efight == kAlly || efight == kFriend) {
             apActor->pCurrentProcess->ProcessGreet(apActor, kFavor, kFavorRefusal, pPlayer,
                                                           nullptr, false, false, true, false);
-            apActor->pCurrentProcess->SetPCapLineFired(false);
+            apActor->pCurrentProcess->SetDoingCommand(false);
             return COMMAND_REFUSAL_ANY;
         }
         if (targetActor->GetCrimeTrackingFaction() && afMoralityMult > 0.0f) {
@@ -12077,7 +12077,7 @@ int TESNPC_lambda_31775d25_operator_call(WorkerContext* context, BGSMod_Attachme
 
 // @f4 0x1405c4270  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_TESNPC_lambda_b05b8bcf_operator_call {
-// addr: 0x1403546d0
+// addr: 0x1405c4270
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -17193,7 +17193,7 @@ bool RemoveFirstEqual_TESBoundObject_BSTArrayHeapAllocator_TESBoundObject(Pointe
 
 // @f4 0x1405c9850  bscore/bstbtree.h:966
 namespace ns_BSTBTreePolicy_Search_BGSCharacterMorph {
-// addr: 0x140063c60
+// addr: 0x1405c9850
 // src: reasoned from disassembly
 class TESObjectREFR;
 

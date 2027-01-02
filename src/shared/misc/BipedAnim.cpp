@@ -924,8 +924,8 @@ extern "C" void BipedAnim_RemoveBipedAmmo(BipedAnim* rcx)
 
 // @f4 0x1401c15b0  shared/misc/BipedAnim.cpp:1196
 namespace ns_BipedAnim_GetShieldObject {
-// addr: 0x1401c1650
-// src: Fallout 4 PC_PDB_2019 0x1401c1650 (BipedAnim::GetBodyObject); Gamebryo (NiPointer<T>)
+// addr: 0x1401c15b0
+// src: Fallout 4 PC_PDB_2019 0x1401c15b0 (BipedAnim::GetBodyObject); Gamebryo (NiPointer<T>)
 
 struct BSHandleRefObject {
     virtual void V00();

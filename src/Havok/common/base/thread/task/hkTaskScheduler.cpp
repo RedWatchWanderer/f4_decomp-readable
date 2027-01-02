@@ -520,7 +520,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1418e6c40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTaskScheduler_TaskDepth_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1418e6c40
 // src: reasoned name
 
 class hkMemoryAllocator {

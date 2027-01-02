@@ -504,7 +504,7 @@ bool MagicCaster::CastSpell(MagicItem *apSpell, TESObjectREFR *apDesiredTarget,
 
 // @f4 0x140c63250  game/magic/MagicCaster.cpp:251
 namespace ns_MagicCaster_CastAbility {
-// addr: 0x140c632f0
+// addr: 0x140c63250
 
 class TESObjectREFR;
 class LocalActor;
@@ -4085,11 +4085,11 @@ int BSTArray_ForEach_lambda_6aec5a6b(ElementList* list, void* functor)
 
 // @f4 0x140c695b0  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_6aec5a6b {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_6aec5a6b(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_6aec5a6b(ActiveEffectList* refr);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_6aec5a6b();
 
@@ -4097,7 +4097,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_6aec5a6b()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_6aec5a6b()
 {
     unk18++;
     BSTArray_ForEach_lambda_6aec5a6b(this);

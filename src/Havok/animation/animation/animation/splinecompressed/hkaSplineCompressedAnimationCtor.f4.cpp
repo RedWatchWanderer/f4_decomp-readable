@@ -263,7 +263,7 @@ private:
     static void __cdecl deinterleaveTransform(const hkQsTransformf* transforms, int numTracks, int numFrames, int firstFrame, int track, hkArray<hkVector4f>& tOut, hkArray<hkVector4f>& rOut, hkArray<hkVector4f>& sOut);
     static void __cdecl deinterleaveFloat(const hkReal* floats, int numTracks, int numFrames, int firstFrame, int track, hkArray<hkVector4f>& fOut);
     static hkVector4f __cdecl getMean(const hkArray<hkVector4f>& P);
-    static hkVector4f __cdecl getMax(const hkArray<hkVector4f>& P);
+    static hkVector4f __cdecl getMin(const hkArray<hkVector4f>& P);
 
     static hkUint8 __cdecl isStatic(const hkVector4f& mean, const hkVector4f& minp, const hkVector4f& maxp, hkReal tol, const hkVector4f& I);
     // Same-TU pure bit-packing helper does not access memory
@@ -371,7 +371,7 @@ void hkaSplineCompressedAnimation::initialize(
                 for (int subTrack = 0; subTrack < numSubTracks; ++subTrack)
                 {
                     hkVector4f mean = getMean(samplePoints[subTrack]);
-                    hkVector4f minp = getMax(samplePoints[subTrack]);
+                    hkVector4f minp = getMin(samplePoints[subTrack]);
                     hkVector4f maxp;
                     hkaSplineCompressedAnimation_getMax(&maxp, samplePoints[subTrack]);
 
@@ -439,7 +439,7 @@ void hkaSplineCompressedAnimation::initialize(
                     {
                         if (mask & 0xf0)
                         {
-                            minp = getMax(controlPoints);
+                            minp = getMin(controlPoints);
                             hkVector4f tmpMin;
                             maxp.m_quad = hkaSplineCompressedAnimation_getMax(&tmpMin, controlPoints)->m_quad;
                         }

@@ -2790,7 +2790,7 @@ struct Array : BSTArrayHeapAllocator, BSTArrayBase {
     }
 
     // src: reasoned name
-    bool __fastcall Resize(uint32_t a_newSize);
+    bool __fastcall SetSize(uint32_t a_newSize);
 };
 
 extern "C" {
@@ -2808,7 +2808,7 @@ static __forceinline void ConstructRange(uint64_t* a_start, uint32_t a_count) {
     }
 }
 
-bool __fastcall Array::Resize(uint32_t aiNewSize) {
+bool __fastcall Array::SetSize(uint32_t aiNewSize) {
     bool bres = true;
     if (aiNewSize == 0) {
         clear();

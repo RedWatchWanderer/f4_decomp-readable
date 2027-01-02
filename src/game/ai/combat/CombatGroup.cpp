@@ -3783,7 +3783,7 @@ public:
     void CombatGroup_ComputeMemberBoundingBox(NiPoint3* apCorners, bool abFlag) const;
 };
 
-// addr: 0x14102abf0
+// addr: 0x14102ab20
 // src: reasoned from PC_PDB_2019 0x14102abf0 (CombatGroup::ComputeTargetBoundingSphere)
 // The center is the midpoint of the two opposite box corners, the result is the squared span.
 float CombatGroup::CombatGroup_ComputeMemberBoundingSphere(NiPoint3& arCenter) const
@@ -10473,8 +10473,8 @@ unsigned int CombatGroup_ForEachActiveMemberT_lambda_5a3e80a7(CombatGroup const*
 
 // @f4 0x141035d40  game/ai/combat/CombatGroup.h:614
 namespace ns_CombatGroup_ForEachActiveMemberT_lambda_65dba650 {
-// addr: 0x1409b75d0
-// src: RTTI, PC_PDB_2019 0x1409b75d0
+// addr: 0x141035d40
+// src: RTTI, PC_PDB_2019 0x141035d40
 
 class TESFileArray;
 class TESForm {
@@ -10838,8 +10838,8 @@ int CombatGroup::ForEachActiveMemberT(const Functor& arFunctor, Actor* apIgnoreM
 
 // @f4 0x141035f50  game/ai/combat/CombatGroup.h:614
 namespace ns_CombatGroup_ForEachActiveMemberT_lambda_abdbd35d {
-// addr: 0x1409b75d0
-// src: RTTI, PC_PDB_2019 0x1409b75d0
+// addr: 0x141035f50
+// src: RTTI, PC_PDB_2019 0x141035f50
 
 class TESFileArray;
 class TESForm {

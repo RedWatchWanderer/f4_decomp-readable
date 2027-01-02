@@ -88,7 +88,7 @@ void * getVtablehkbTestIdSelector()
 
 // @f4 0x141def580  Havok/behavior/utilities/utils/hkbTestIdSelector.h:49
 namespace ns_hkbTestIdSelector_ctor {
-// addr: 0x141a98a50
+// addr: 0x141def580
 // src: RTTI (hkxVertexAnimation constructor)
 
 
@@ -181,7 +181,7 @@ bool hkbTestIdSelector::canSelect(hkbNodeType nodeType)
 }   // namespace ns_hkbTestIdSelector_canSelect
 
 // @f4 0x141def6d0  Havok/behavior/utilities/utils/hkbTestIdSelector.h:36
-// BGSActionData virtual slot 2: returns zero.
+// Always returns zero.
 class BGSActionData {
 public:
     virtual int hkbTestIdSelector_selectCustomId();

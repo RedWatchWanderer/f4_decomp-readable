@@ -508,14 +508,14 @@ bool BSScript_NativeFunction5_HasStub_BGSKeyword_bool_BGSLocation_uint(BSScript_
 }   // namespace ns_BSScript_NativeFunction5_HasStub_BGSKeyword_bool_BGSLocation_uint
 
 // @f4 0x1413a91e0  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_BGSKeyword_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_BGSKeyword_IsValid()
+bool SelfTraits::BSScript_SelfTraits_BGSKeyword_IsValid()
 {
     return vtable != 0;
 }

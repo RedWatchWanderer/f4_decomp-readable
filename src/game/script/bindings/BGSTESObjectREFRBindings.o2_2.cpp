@@ -5449,7 +5449,7 @@ namespace ns_BSTArray_TESForm_BSScrapArrayAllocator_GetIndex {
 typedef uint8_t Entry[8];
 
 // src: REASONED counts the entries between the two referenced pointers.
-ptrdiff_t Count8ByteEntriesFrom8To0(const Entry* const* start, const Entry* const* aWhere) {
+ptrdiff_t GetIndex(const Entry* const* start, const Entry* const* aWhere) {
     return aWhere[0] - start[1];
 }
 }   // namespace ns_BSTArray_TESForm_BSScrapArrayAllocator_GetIndex

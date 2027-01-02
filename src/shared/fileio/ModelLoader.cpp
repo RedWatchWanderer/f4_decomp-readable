@@ -8220,9 +8220,9 @@ void* BSAutoQueuedResourceCollection_operator_arrow_BSTextureDB(BSAutoQueuedReso
             IOTask* value7 = apArg1->spCollection;
             if (value5 != 0)
             {
-                void* value6 = apArg1->spCollection;
+                void* collection = apArg1->spCollection;
                 _InterlockedIncrement((long*)&value5->iRefCount);
-                value7 = (IOTask*)value6;
+                value7 = (IOTask*)collection;
             }
             apArg1->spCollection = (IOTask*)value5;
             if (value7 != 0)
@@ -9071,7 +9071,7 @@ struct BSResource_EntryDBTraits_CArgs {
 // ICachedErrorMessage destructor.
 void BSFixedString_dtor(BSResource_EntryDBTraits_CArgs* message);
 
-// src: RTTI - BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs::BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_TRI(uint32_t flags)
 {
     BSFixedString_dtor(&NameText);
@@ -14934,9 +14934,9 @@ void AttachDistant3DTask_Run()
 
 // @f4 0x1400f30d0  bsresource/bsresourcestreamer.h:325
 namespace ns_BSResource_Streamer_ScheduleRequest_ModelDB {
-// addr: 0x1400f31f0
-// src: PC_PDB_2019 0x1400f31f0
-// src: public symbol name, PC_PDB_2019 0x1400f31f0
+// addr: 0x1400f30d0
+// src: PC_PDB_2019 0x1400f30d0
+// src: public symbol name, PC_PDB_2019 0x1400f30d0
 
 // request used as the key when a null request is compared
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_ModelDB;

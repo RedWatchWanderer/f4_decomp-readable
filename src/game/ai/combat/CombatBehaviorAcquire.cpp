@@ -1642,7 +1642,7 @@ unsigned int Expr::CombatBehaviorBinaryExpression_operator_cast_unsigned_int_uns
 
 // @f4 0x1410d2bb0  game/ai/combat/CombatBehaviorExpression.h:63
 namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorContextAcquireObject {
-// addr: 0x1410d2b50
+// addr: 0x1410d2bb0
 // src: reasoned from PC_PDB_2019 0x1410d2b50 (CombatBehaviorBinaryExpression operator unsigned int)
 
 struct Entry {
@@ -8175,7 +8175,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_LoadGame(void* /*s
 
 // @f4 0x1410d8bc0  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextAcquireObject {
-// addr: 0x140886780
+// addr: 0x1410d8bc0
 // src: reasoned name
 
 extern "C" {
@@ -9153,12 +9153,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorAcquire()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorAcquire
 
 // @f4 0x142beb790
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

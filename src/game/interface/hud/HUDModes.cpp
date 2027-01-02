@@ -4698,11 +4698,11 @@ void atexit_pActionPointsMeterModesA()
 // @f4 0x142bc9a50
 namespace ns_atexit_pActivatePromptModesA {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" uint8_t pItemInfoListModesA;
+extern "C" uint8_t pActivatePromptModesA[0x50];
 
 extern "C" void atexit_pActivatePromptModesA()
 {
-    uint8_t* p = &pItemInfoListModesA;
+    uint8_t* p = pActivatePromptModesA + sizeof(pActivatePromptModesA);
     int count = 9;
     do {
         p -= 8;
@@ -4717,11 +4717,11 @@ namespace ns_atexit_pActiveEffectsWidgetModesA {
 struct FixedStringHandle;
 void BSFixedString_dtor(FixedStringHandle* str);
 
-extern char pExplosiveIndicatorsModesA;
+extern char pActiveEffectsWidgetModesA[0x48];
 
 void atexit_pActiveEffectsWidgetModesA()
 {
-    char* cursor = &pExplosiveIndicatorsModesA;
+    char* cursor = pActiveEffectsWidgetModesA + sizeof(pActiveEffectsWidgetModesA);
     int i = 8;
     do {
         cursor -= 8;
@@ -4736,11 +4736,11 @@ namespace ns_atexit_pAmmoTextModesA {
 struct FixedStringHandle;
 void BSFixedString_dtor(FixedStringHandle* str);
 
-extern uint8_t pExplosiveAmmoTextModesA;
+extern uint8_t pAmmoTextModesA[0x40];
 
 void atexit_pAmmoTextModesA()
 {
-    char* cursor = (char*)&pExplosiveAmmoTextModesA;
+    char* cursor = (char*)(pAmmoTextModesA + sizeof(pAmmoTextModesA));
     int i = 7;
     do {
         cursor -= 8;
@@ -4758,11 +4758,11 @@ struct FixedStringHandle {
 
 void BSFixedString_dtor(FixedStringHandle* str);
 
-extern FixedStringHandle pFQMModesA;
+extern FixedStringHandle pCompassModesA[4];
 
 void atexit_pCompassModesA()
 {
-    FixedStringHandle* cursor = &pFQMModesA;
+    FixedStringHandle* cursor = pCompassModesA + 4;
     int i = 3;
     do {
         --cursor;
@@ -4778,11 +4778,11 @@ struct FixedStringHandle;
 
 void BSFixedString_dtor(FixedStringHandle* str);
 
-extern uint8_t pActivatePromptModesA;
+extern uint8_t pCritMeterModesA[0x18];
 
 void atexit_pCritMeterModesA()
 {
-    char* cursor = (char*)&pActivatePromptModesA;
+    char* cursor = (char*)(pCritMeterModesA + sizeof(pCritMeterModesA));
     int i = 2;
     do {
         cursor -= 8;
@@ -4795,11 +4795,11 @@ void atexit_pCritMeterModesA()
 // @f4 0x142bc9b90
 namespace ns_atexit_pCrosshairModesA {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" uint8_t pMessagesModesA;
+extern "C" uint8_t pCrosshairModesA[0x50];
 
 extern "C" void atexit_pCrosshairModesA()
 {
-    uint8_t* p = &pMessagesModesA;
+    uint8_t* p = pCrosshairModesA + sizeof(pCrosshairModesA);
     int count = 9;
     do {
         p -= 8;
@@ -4845,11 +4845,11 @@ struct FixedStringHandle;
 struct LocalFixedStringHandle;
 void BSFixedString_dtor(FixedStringHandle*);
 
-extern uint8_t pCrosshairModesA;
+extern uint8_t pEnemyHealthMeterModesA[0x50];
 
 void atexit_pEnemyHealthMeterModesA()
 {
-    char* cursor = (char*)&pCrosshairModesA;
+    char* cursor = (char*)(pEnemyHealthMeterModesA + sizeof(pEnemyHealthMeterModesA));
     int i = 9;
     do {
         cursor -= 8;
@@ -4883,12 +4883,12 @@ namespace ns_atexit_pExplosiveAmmoTextModesA {
 void BSFixedString_dtor(BSFixedString* str);
 
 // Element array of the HUD mode list, released from the back.
-extern BSFixedString pDirectionalHitIndicatorsModesA;  // src: PDB 1.10.155
+extern BSFixedString pExplosiveAmmoTextModesA[9];  // src: PDB 1.10.155
 
 // Dynamic atexit destructor for the explosive ammo text mode strings.
 void ExplosiveAmmoTextModesDestructor()  // src: PDB 1.10.155
 {
-	BSFixedString* item = &pDirectionalHitIndicatorsModesA;
+	BSFixedString* item = pExplosiveAmmoTextModesA + 9;
 
 	for (int i = 8; i >= 0; --i)
 		BSFixedString_dtor(--item);
@@ -4919,11 +4919,11 @@ struct FixedStringHandle;
 struct LocalFixedStringHandle;
 void BSFixedString_dtor(FixedStringHandle*);
 
-extern uint8_t pPerkVaultBoyModesA;
+extern uint8_t pFQMModesA[0x50];
 
 void atexit_pFQMModesA()
 {
-    char* cursor = (char*)&pPerkVaultBoyModesA;
+    char* cursor = (char*)(pFQMModesA + sizeof(pFQMModesA));
     int i = 9;
     do {
         cursor -= 8;
@@ -4935,7 +4935,7 @@ void atexit_pFQMModesA()
 
 // @f4 0x142bc9d60
 namespace ns_atexit_pFlashLightWidgetModesA {
-extern unsigned char pTutorialTextModesA[];
+extern unsigned char pFlashLightWidgetModesA[];
 
 extern "C" void BSFixedString_dtor(unsigned char* p);
 
@@ -4943,7 +4943,7 @@ extern "C" void BSFixedString_dtor(unsigned char* p);
 // Real name: `anonymous namespace'::`dynamic atexit destructor for 'pFlashLightWidgetModesA''  // src: PDB 1.10.155
 void FlashLightWidgetModesAtexitDestructor()
 {
-    unsigned char* p = pTutorialTextModesA;
+    unsigned char* p = pFlashLightWidgetModesA + 8 * 8;
     for (int i = 7; i >= 0; --i) {
         p -= 8;
         BSFixedString_dtor(p);
@@ -4959,12 +4959,12 @@ struct LocalFixedStringHandle {
     void* unk00;
 };
 
-extern LocalFixedStringHandle pEnemyHealthMeterModesA;
+extern LocalFixedStringHandle pHealthMeterModesA[8];
 void BSFixedString_dtor(FixedStringHandle*);
 
 void atexit_pHealthMeterModesA()
 {
-    LocalFixedStringHandle* cursor = &pEnemyHealthMeterModesA;
+    LocalFixedStringHandle* cursor = pHealthMeterModesA + 8;
     int count = 7;
     do {
         --cursor;
@@ -4980,11 +4980,11 @@ struct FixedStringHandle;
 
 void BSFixedString_dtor(FixedStringHandle* str);
 
-extern uint8_t pCompassModesA;
+extern uint8_t pHitIndicatorModesA[0x20];
 
 void atexit_pHitIndicatorModesA()
 {
-    char* cursor = (char*)&pCompassModesA;
+    char* cursor = (char*)(pHitIndicatorModesA + sizeof(pHitIndicatorModesA));
     int index = 3;
     do {
         cursor -= 8;
@@ -4999,11 +4999,11 @@ namespace ns_atexit_pItemInfoListModesA {
 struct FixedStringHandle;
 void BSFixedString_dtor(FixedStringHandle* str);
 
-extern uint8_t pHitIndicatorModesA;
+extern uint8_t pItemInfoListModesA[0x30];
 
 void atexit_pItemInfoListModesA()
 {
-    char* cursor = (char*)&pHitIndicatorModesA;
+    char* cursor = (char*)(pItemInfoListModesA + sizeof(pItemInfoListModesA));
     int i = 5;
     do {
         cursor -= 8;
@@ -5020,11 +5020,11 @@ struct FixedStringHandle;
 struct LocalFixedStringHandle;
 void BSFixedString_dtor(FixedStringHandle*);
 
-extern uint8_t pHealthMeterModesA;
+extern uint8_t pLocationTextModesA[0x38];
 
 void atexit_pLocationTextModesA()
 {
-    char* cursor = (char*)&pHealthMeterModesA;
+    char* cursor = (char*)(pLocationTextModesA + sizeof(pLocationTextModesA));
     int i = 6;
     do {
         cursor -= 8;
@@ -5039,11 +5039,11 @@ namespace ns_atexit_pMessagesModesA {
 struct FixedStringHandle;
 void BSFixedString_dtor(FixedStringHandle* str);
 
-extern uint8_t pActionPointsMeterModesA;
+extern uint8_t pMessagesModesA[0xa8];
 
 void atexit_pMessagesModesA()
 {
-    char* cursor = (char*)&pActionPointsMeterModesA;
+    char* cursor = (char*)(pMessagesModesA + sizeof(pMessagesModesA));
     int i = 20;
     do {
         cursor -= 8;
@@ -5060,11 +5060,11 @@ struct FixedStringHandle;
 struct LocalFixedStringHandle;
 void BSFixedString_dtor(FixedStringHandle*);
 
-extern uint8_t pQuestUpdateModesA;
+extern uint8_t pPerkVaultBoyModesA[0xa0];
 
 void atexit_pPerkVaultBoyModesA()
 {
-    char* cursor = (char*)&pQuestUpdateModesA;
+    char* cursor = (char*)(pPerkVaultBoyModesA + sizeof(pPerkVaultBoyModesA));
     int count = 0x13;
     do {
         cursor -= 8;
@@ -5081,11 +5081,11 @@ struct FixedStringHandle;
 struct LocalFixedStringHandle;
 void BSFixedString_dtor(FixedStringHandle*);
 
-extern char pLocationTextModesA;
+extern char pPowerArmorGeometryModesA[0x48];
 
 void atexit_pPowerArmorGeometryModesA()
 {
-    char* cursor = &pLocationTextModesA;
+    char* cursor = pPowerArmorGeometryModesA + sizeof(pPowerArmorGeometryModesA);
     int i = 8;
     do {
         cursor -= 8;
@@ -5100,11 +5100,11 @@ namespace ns_atexit_pQuestUpdateModesA {
 struct FixedStringHandle;
 void BSFixedString_dtor(FixedStringHandle* str);
 
-extern uint8_t pActiveEffectsWidgetModesA;
+extern uint8_t pQuestUpdateModesA[0xa0];
 
 void atexit_pQuestUpdateModesA()
 {
-    char* cursor = (char*)&pActiveEffectsWidgetModesA;
+    char* cursor = (char*)(pQuestUpdateModesA + sizeof(pQuestUpdateModesA));
     int i = 19;
     do {
         cursor -= 8;
@@ -5120,12 +5120,12 @@ struct FixedStringHandle;
 
 struct LocalFixedStringHandle;
 
-extern uint8_t pExperienceMeterModesA;
+extern uint8_t pRadiationMeterModesA[0x50];
 void BSFixedString_dtor(FixedStringHandle*);
 
 void atexit_pRadiationMeterModesA()
 {
-    char* cursor = (char*)&pExperienceMeterModesA;
+    char* cursor = (char*)(pRadiationMeterModesA + sizeof(pRadiationMeterModesA));
     int i = 9;
     do {
         cursor -= 8;
@@ -5142,11 +5142,11 @@ struct FixedStringHandle;
 struct LocalFixedStringHandle;
 void BSFixedString_dtor(FixedStringHandle*);
 
-extern uint8_t pPowerArmorGeometryModesA;
+extern uint8_t pStealthMeterModesA[0x28];
 
 void atexit_pStealthMeterModesA()
 {
-    char* cursor = (char*)&pPowerArmorGeometryModesA;
+    char* cursor = (char*)(pStealthMeterModesA + sizeof(pStealthMeterModesA));
     int i = 4;
     do {
         cursor -= 8;
@@ -5161,11 +5161,11 @@ namespace ns_atexit_pSubtitlesModesA {
 struct FixedStringHandle;
 void BSFixedString_dtor(FixedStringHandle* str);
 
-extern uint8_t pCritMeterModesA;
+extern uint8_t pSubtitlesModesA[0x78];
 
 void atexit_pSubtitlesModesA()
 {
-    char* cursor = (char*)&pCritMeterModesA;
+    char* cursor = (char*)(pSubtitlesModesA + sizeof(pSubtitlesModesA));
     int i = 0xe;
     do {
         cursor -= 8;
@@ -5184,12 +5184,12 @@ public:
     ~BSFixedString();
 };
 
-extern BSFixedString pVaultBoyConditionImageModesA[];
+extern BSFixedString pTutorialTextModesA[21];
 
 // src: PC_PDB_2019 0x142bca060
 void atexit_pTutorialTextModesA()
 {
-    BSFixedString* item = pVaultBoyConditionImageModesA;
+    BSFixedString* item = pTutorialTextModesA + 21;
     int remaining = 20;
     do
     {

@@ -2312,7 +2312,7 @@ template void hkArrayBase<hkTrackerLayoutBlock const*>::_append(hkMemoryAllocato
 
 // @f4 0x141ac0560  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkMemoryTracker_TypeDefinition_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141ac0560
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -2340,7 +2340,7 @@ void hkArrayBase_hkMemoryTracker_TypeDefinition_clearAndDeallocate(ValueBuffer* 
 
 // @f4 0x141ac05c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTrackerLayoutBlock_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141ac05c0
 // src: reasoned name
 
 class hkMemoryAllocator {

@@ -4610,7 +4610,7 @@ void* BShkbAnimationGraph_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14163b8c0
 namespace ns_BShkbAnimationGraphLoadScrapper_scalar_deleting_dtor {
-// src: RTTI (BSAnimationGraphLoadScrapper, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (BShkbAnimationGraphLoadScrapper, vtable slot 0 is its scalar deleting destructor)
 class BSAnimationGraphLoadScrapper
 {
 public:

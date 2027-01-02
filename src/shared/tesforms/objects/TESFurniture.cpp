@@ -2073,7 +2073,7 @@ int TESFurniture_lambda_6df4dd12_operator_call(WorkerContext* context, BGSMod_At
 
 // @f4 0x1403177e0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_TESFurniture_lambda_218a9c1c_operator_call {
-// addr: 0x1403546d0
+// addr: 0x1403177e0
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -5259,12 +5259,12 @@ void init_bhkConvert_vHk2BSScaleSC_TESFurniture()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESFurniture
 
 // @f4 0x142b63de0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

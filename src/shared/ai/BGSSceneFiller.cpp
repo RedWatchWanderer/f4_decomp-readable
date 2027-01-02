@@ -805,12 +805,12 @@ struct HandleEntry
 };
 
 static const int32_t handleCapacity = 0x200000;
-extern HandleEntry BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneFiller()
 {
     int32_t remaining = handleCapacity - 1;
-    uintptr_t entry = reinterpret_cast<uintptr_t>(BSTSingletonSDMBase_pinstanceS_Pathing);
+    uintptr_t entry = reinterpret_cast<uintptr_t>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21));
     do
     {
         entry -= sizeof(HandleEntry);

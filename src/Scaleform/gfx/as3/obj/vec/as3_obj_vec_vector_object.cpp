@@ -6874,7 +6874,7 @@ public:
         ASStringNode* Message;   // 0x08
     };
 
-    void ThrowSecurityError(const Error& err) throw();
+    void ThrowRangeError(const Error& err) throw();
 };
 
 class ArrayBase
@@ -6902,7 +6902,7 @@ void VectorBase<T>::Shift(R& result)
     if (Fixed)
     {
         VM& vm = *pVM;
-        vm.ThrowSecurityError(VM::Error(VM::eSecurityError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eSecurityError, vm));
     }
     if (!Fixed && ValueA.Size)
     {
@@ -6974,7 +6974,7 @@ public:
         ASStringNode* Message;   // 0x08
     };
 
-    void ThrowSecurityError(const Error& err) throw();
+    void ThrowRangeError(const Error& err) throw();
 };
 
 class ArrayBase
@@ -7002,7 +7002,7 @@ void VectorBase<T>::Shift(R& result)
     if (Fixed)
     {
         VM& vm = *pVM;
-        vm.ThrowSecurityError(VM::Error(VM::eSecurityError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eSecurityError, vm));
     }
     if (!Fixed && ValueA.Size)
     {
@@ -7075,7 +7075,7 @@ public:
         ASStringNode* Message;   // 0x08
     };
 
-    void ThrowSecurityError(const Error& err) throw();
+    void ThrowRangeError(const Error& err) throw();
 };
 
 class ArrayBase
@@ -7103,7 +7103,7 @@ void VectorBase<T>::Shift(R& result)
     if (Fixed)
     {
         VM& vm = *pVM;
-        vm.ThrowSecurityError(VM::Error(VM::eSecurityError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eSecurityError, vm));
     }
     if (!Fixed && ValueA.Size)
     {
@@ -14675,7 +14675,7 @@ public:
         ASString Message;
     };
 
-    __declspec(nothrow) void ThrowSecurityError(const Error& error);
+    __declspec(nothrow) void ThrowRangeError(const Error& error);
 };
 
 class ArrayBase
@@ -14692,7 +14692,7 @@ protected:
         if (Fixed)
         {
             VM& vm = VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
         }
     }
 };
@@ -14914,7 +14914,7 @@ public:
         ASString Message;
     };
 
-    __declspec(nothrow) void ThrowSecurityError(const Error& error);
+    __declspec(nothrow) void ThrowRangeError(const Error& error);
 };
 
 class ArrayBase
@@ -14931,7 +14931,7 @@ protected:
         if (Fixed)
         {
             VM& vm = VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
         }
     }
 };
@@ -18441,7 +18441,7 @@ public:
         ASStringNode* Message;   // 0x08
     };
 
-    void ThrowSecurityError(const Error& err) throw();
+    void ThrowRangeError(const Error& err) throw();
 };
 
 class ArrayBase
@@ -18467,7 +18467,7 @@ void VectorBase<T>::Append(const VectorBase<T>& other)
     if (Fixed)
     {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eSecurityError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eSecurityError, vm));
     }
     if (!Fixed)
     {
@@ -18568,7 +18568,7 @@ public:
         ASStringNode* Message;   // 0x08
     };
 
-    void ThrowSecurityError(const Error& err) throw();
+    void ThrowRangeError(const Error& err) throw();
 };
 
 class ArrayBase
@@ -18594,7 +18594,7 @@ void VectorBase<T>::Append(const VectorBase<T>& other)
     if (Fixed)
     {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eSecurityError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eSecurityError, vm));
     }
     if (!Fixed)
     {
@@ -18705,9 +18705,9 @@ public:
     };
 
     const ClassTraits::Traits& GetClassTraits(const Value& value) const; // src: PC_PDB_2019 0x1420a3550
-    void ThrowSecurityError(const Error& error) throw(); // src: PC_PDB_2019 0x1420d87c0
+    void ThrowRangeError(const Error& error) throw(); // src: PC_PDB_2019 0x1420d87c0
     // Q14: The error is reported through the VM without unwinding.
-    void ThrowUninitializedError(const Error& error) throw(); // src: PC_PDB_2019 0x1420d8800
+    void ThrowTypeError(const Error& error) throw(); // src: PC_PDB_2019 0x1420d8800
 };
 
 // src: CheckResult is the return type of the ArrayBase validation methods.
@@ -18752,7 +18752,7 @@ inline bool ArrayBase::CanChangeLength() const
     if (Fixed)
     {
         VM& vm = VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::kVectorFixedError, vm));
+        vm.ThrowRangeError(VM::Error(VM::kVectorFixedError, vm));
     }
     return !Fixed;
 }
@@ -18765,7 +18765,7 @@ __forceinline bool ArrayBase::CheckArgumentTypes(unsigned int argc, const Value*
         if (!tr.IsParentTypeOf(VMRef.GetClassTraits(argv[index])))
         {
             VM& vm = VMRef;
-            vm.ThrowUninitializedError(VM::Error(VM::kCheckTypeFailedError, vm));
+            vm.ThrowTypeError(VM::Error(VM::kCheckTypeFailedError, vm));
             return false;
         }
     }
@@ -19304,7 +19304,7 @@ public:
         Error(ErrorID id, VM& vm) throw();
         ~Error() throw() { Message->Release(); }
     };
-    void ThrowUninitializedError(const Error& e) throw();
+    void ThrowTypeError(const Error& e) throw();
     Classes::fl_vec::Vector_uint& GetClassVectorUInt() const throw();
 
     char pad[0x1d8];
@@ -19349,13 +19349,13 @@ Class& Classes::fl_vec::VectorX::Scaleform_GFx_AS3_Classes_fl_vec_Vector_ApplyTy
 {
     if (argc != 1) {
         VM& vm = *((VMHolder*)this)->pTraits->pVM;
-        vm.ThrowUninitializedError(VM::Error(VM::eWrongTypeArgCount, vm));
+        vm.ThrowTypeError(VM::Error(VM::eWrongTypeArgCount, vm));
         return *this;
     }
     const Value& arg = argv[0];
     if (!arg.IsObject() && !arg.IsNullOrUndefined()) {
         VM& vm = *((VMHolder*)this)->pTraits->pVM;
-        vm.ThrowUninitializedError(VM::Error(VM::eTypeAppOfNonType, vm));
+        vm.ThrowTypeError(VM::Error(VM::eTypeAppOfNonType, vm));
         return *this;
     }
     Class* elem;
@@ -19540,7 +19540,7 @@ public:
         ASStringNode* Message;      // 0x08
     };
 
-    void ThrowUninitializedError(const Error& err) throw();
+    void ThrowTypeError(const Error& err) throw();
     const ClassTraits::Traits& GetClassTraits(const Value& v) const throw();
 };
 
@@ -19590,7 +19590,7 @@ CheckResult ArrayBase::CheckCorrectType(const Instances::fl::Array& arr, const C
         if (!tr.IsParentTypeOf(VMRef.GetClassTraits(v)))
         {
             VM& vm = VMRef;
-            vm.ThrowUninitializedError(VM::Error(VM::eVectorTypeError, vm));
+            vm.ThrowTypeError(VM::Error(VM::eVectorTypeError, vm));
             result = false;
             break;
         }

@@ -906,7 +906,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141abb2c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141abb2c0
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -934,7 +934,7 @@ void hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate(ValueBuffer* buf
 
 // @f4 0x141abb320  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTrackerScanSnapshot_Block_clearAndDeallocate_2 {
-// addr: 0x141505ed0
+// addr: 0x141abb320
 // src: reasoned name
 
 class hkMemoryAllocator {

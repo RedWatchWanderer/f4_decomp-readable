@@ -10653,19 +10653,19 @@ ConstructedObject* Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeS
 
 // @f4 0x14205a8d0  Scaleform/render/Render_Context.h:960
 namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeShape_EntryData {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_TreeShape[];
 
-struct CombatInventoryItem {
+struct ContextData_ImplMixin {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeShape_EntryData();
+    ContextData_ImplMixin* Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeShape_EntryData();
 };
 // Base class constructor.
-void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(CombatInventoryItem* item);
+void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(ContextData_ImplMixin* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeShape_EntryData()
+// Constructor.
+ContextData_ImplMixin* ContextData_ImplMixin::Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeShape_EntryData()
 {
     Scaleform_Render_TreeNode_NodeData_ctor_EntryData(this);
     vftable = Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_TreeShape;
@@ -11086,29 +11086,29 @@ uint64_t Scaleform_HashNode_ctor_GFx_AS3_Object_DynAttrsKey_Value_HashFunctor_No
     const uint64_t value111 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
     typed1->First_Name = value111;
     *reinterpret_cast<uint32_t*>(value111 + 0x18) = (*reinterpret_cast<const uint32_t*>(value111 + 0x18) + 1);
-    const uint64_t value221 = src->pSecond;
-    typed1->Second_Flags = *reinterpret_cast<const uint32_t*>(value221);
-    typed1->Second_Bonus = *reinterpret_cast<const uint64_t*>(value221 + 0x8);
-    typed1->field20 = *reinterpret_cast<const uint64_t*>(value221 + 0x10);
-    typed1->Second_value_2 = *reinterpret_cast<const uint64_t*>(value221 + 0x18);
-    const uint32_t flags = *reinterpret_cast<const uint32_t*>(value221);
+    const uint64_t second = src->pSecond;
+    typed1->Second_Flags = *reinterpret_cast<const uint32_t*>(second);
+    typed1->Second_Bonus = *reinterpret_cast<const uint64_t*>(second + 0x8);
+    typed1->field20 = *reinterpret_cast<const uint64_t*>(second + 0x10);
+    typed1->Second_value_2 = *reinterpret_cast<const uint64_t*>(second + 0x18);
+    const uint32_t flags = *reinterpret_cast<const uint32_t*>(second);
     if (!(static_cast<int32_t>((flags & 0x1f)) <= 9)) {
         if ((static_cast<uint8_t>((flags >> 9)) & 1) != 0) {
-            const uint64_t value771 = reinterpret_cast<Scaleform::GFx::AS3::Value*>(value221)->Bonus;
+            const uint64_t value771 = reinterpret_cast<Scaleform::GFx::AS3::Value*>(second)->Bonus;
             *reinterpret_cast<uint32_t*>(value771) = (*reinterpret_cast<const uint32_t*>(value771) + 1);
         } else {
             if ((flags & 0x1f) != 10) {
                 if (!(static_cast<int32_t>((flags & 0x1f)) <= 10)) {
                     if (!(static_cast<int32_t>((flags & 0x1f)) <= 15)) {
                         if (!(static_cast<int32_t>((flags & 0x1f)) > 0x11)) {
-                            const uint64_t value1041 = *reinterpret_cast<const uint64_t*>(value221 + 0x18);
+                            const uint64_t value1041 = *reinterpret_cast<const uint64_t*>(second + 0x18);
                             if (value1041 != 0) {
                                 const uint32_t refCount = *reinterpret_cast<const uint32_t*>(value1041 + 0x20);
                                 *reinterpret_cast<uint32_t*>(value1041 + 0x20) = ((refCount + 1) & 0x8fbfffffu);
                             }
                         }
                     } else {
-                        const uint64_t value1101 = *reinterpret_cast<const uint64_t*>(value221 + 0x10);
+                        const uint64_t value1101 = *reinterpret_cast<const uint64_t*>(second + 0x10);
                         if (value1101 != 0) {
                             const uint32_t value1191 = *reinterpret_cast<const uint32_t*>(value1101 + 0x20);
                             *reinterpret_cast<uint32_t*>(value1101 + 0x20) = ((value1191 + 1) & 0x8fbfffffu);
@@ -11116,7 +11116,7 @@ uint64_t Scaleform_HashNode_ctor_GFx_AS3_Object_DynAttrsKey_Value_HashFunctor_No
                     }
                 }
             } else {
-                const uint64_t value1361 = *reinterpret_cast<const uint64_t*>(value221 + 0x10);
+                const uint64_t value1361 = *reinterpret_cast<const uint64_t*>(second + 0x10);
                 *reinterpret_cast<uint32_t*>(value1361 + 0x18) = (*reinterpret_cast<const uint32_t*>(value1361 + 0x18) + 1);
             }
         }
@@ -11492,9 +11492,9 @@ struct ObservedLayout1 {
 
 uint64_t Scaleform_HashNode_ctor_GFx_ASString_AS3_AS3_All(ObservedLayout1* typed1, const Scaleform_HashNode* src)
 {
-    const uint64_t value1 = src->First;
-    typed1->First = value1;
-    *reinterpret_cast<uint32_t*>(value1 + 0x18) = (*reinterpret_cast<const uint32_t*>(value1 + 0x18) + 1);
+    const uint64_t first = src->First;
+    typed1->First = first;
+    *reinterpret_cast<uint32_t*>(first + 0x18) = (*reinterpret_cast<const uint32_t*>(first + 0x18) + 1);
     typed1->Second_Flags = src->Second_Flags;
     typed1->Second_Bonus = src->Second_Bonus;
     typed1->field18 = src->field18;
@@ -11565,29 +11565,29 @@ uint64_t Scaleform_HashNode_ctor_GFx_ASString_AS3_Value_ASStringHashFunctor_Node
     const uint64_t node = *reinterpret_cast<const uint64_t*>(src->pFirst);
     typed1->First = node;
     *reinterpret_cast<uint32_t*>(node + 0x18) = (*reinterpret_cast<const uint32_t*>(node + 0x18) + 1);
-    const uint64_t value161 = src->pSecond;
-    typed1->Second_Flags = *reinterpret_cast<const uint32_t*>(value161);
-    typed1->Second_Bonus = *reinterpret_cast<const uint64_t*>(value161 + 0x8);
-    typed1->field18 = *reinterpret_cast<const uint64_t*>(value161 + 0x10);
-    typed1->Second_value_2 = *reinterpret_cast<const uint64_t*>(value161 + 0x18);
-    const uint32_t flags = *reinterpret_cast<const uint32_t*>(value161);
+    const uint64_t second = src->pSecond;
+    typed1->Second_Flags = *reinterpret_cast<const uint32_t*>(second);
+    typed1->Second_Bonus = *reinterpret_cast<const uint64_t*>(second + 0x8);
+    typed1->field18 = *reinterpret_cast<const uint64_t*>(second + 0x10);
+    typed1->Second_value_2 = *reinterpret_cast<const uint64_t*>(second + 0x18);
+    const uint32_t flags = *reinterpret_cast<const uint32_t*>(second);
     if (!(static_cast<int32_t>((flags & 0x1f)) <= 9)) {
         if ((static_cast<uint8_t>((flags >> 9)) & 1) != 0) {
-            const uint64_t value711 = reinterpret_cast<Scaleform::GFx::AS3::Value*>(value161)->Bonus;
+            const uint64_t value711 = reinterpret_cast<Scaleform::GFx::AS3::Value*>(second)->Bonus;
             *reinterpret_cast<uint32_t*>(value711) = (*reinterpret_cast<const uint32_t*>(value711) + 1);
         } else {
             if ((flags & 0x1f) != 10) {
                 if (!(static_cast<int32_t>((flags & 0x1f)) <= 10)) {
                     if (!(static_cast<int32_t>((flags & 0x1f)) <= 15)) {
                         if (!(static_cast<int32_t>((flags & 0x1f)) > 0x11)) {
-                            const uint64_t value981 = *reinterpret_cast<const uint64_t*>(value161 + 0x18);
+                            const uint64_t value981 = *reinterpret_cast<const uint64_t*>(second + 0x18);
                             if (value981 != 0) {
                                 const uint32_t refCount = *reinterpret_cast<const uint32_t*>(value981 + 0x20);
                                 *reinterpret_cast<uint32_t*>(value981 + 0x20) = ((refCount + 1) & 0x8fbfffffu);
                             }
                         }
                     } else {
-                        const uint64_t value1041 = *reinterpret_cast<const uint64_t*>(value161 + 0x10);
+                        const uint64_t value1041 = *reinterpret_cast<const uint64_t*>(second + 0x10);
                         if (value1041 != 0) {
                             const uint32_t value1131 = *reinterpret_cast<const uint32_t*>(value1041 + 0x20);
                             *reinterpret_cast<uint32_t*>(value1041 + 0x20) = ((value1131 + 1) & 0x8fbfffffu);
@@ -11595,7 +11595,7 @@ uint64_t Scaleform_HashNode_ctor_GFx_ASString_AS3_Value_ASStringHashFunctor_Node
                     }
                 }
             } else {
-                const uint64_t value1301 = *reinterpret_cast<const uint64_t*>(value161 + 0x10);
+                const uint64_t value1301 = *reinterpret_cast<const uint64_t*>(second + 0x10);
                 *reinterpret_cast<uint32_t*>(value1301 + 0x18) = (*reinterpret_cast<const uint32_t*>(value1301 + 0x18) + 1);
             }
         }
@@ -14882,19 +14882,19 @@ AvmStage* Scaleform_GFx_AS3_AvmStage_ctor(AvmStage* object, DisplayObjContainer*
 
 // @f4 0x14205ee60  Scaleform/gfx/as3/as3_avmstatictext.cpp:24
 namespace ns_Scaleform_GFx_AS3_AvmStaticText_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_AvmStaticText_vftable[];
 
-struct CombatInventoryItem {
+struct AvmStaticText {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_AvmStaticText_ctor();
+    AvmStaticText* Scaleform_GFx_AS3_AvmStaticText_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_AvmDisplayObj_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_AvmDisplayObj_ctor(AvmStaticText* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_AvmStaticText_ctor()
+// Constructor.
+AvmStaticText* AvmStaticText::Scaleform_GFx_AS3_AvmStaticText_ctor()
 {
     Scaleform_GFx_AS3_AvmDisplayObj_ctor(this);
     vftable = Scaleform_GFx_AS3_AvmStaticText_vftable;

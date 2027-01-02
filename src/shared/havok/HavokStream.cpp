@@ -2648,7 +2648,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140635b50
-void HavokError::programFlowMessage(char const* tl, int, char const* contactImpulses, char const* frictionFactor, int aiLine) {}
+void HavokError::programFlowMessage(char const* apWhat, int, char const* apDescription, char const* apFile, int aiLine) {}
 }   // namespace ns_hknpModifier_postContactSolve
 
 // @f4 0x140635b60  shared/havok/HavokError.h:234
@@ -3036,12 +3036,12 @@ void init_bhkConvert_vHk2BSScaleSC_HavokStream()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HavokStream
 
 // @f4 0x142b70250
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

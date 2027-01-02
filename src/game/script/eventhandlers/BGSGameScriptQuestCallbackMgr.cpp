@@ -5144,13 +5144,13 @@ void* BSTSingletonSDMBase_QInstance_QuestCallbackMgr()
 namespace ns_BSTSingletonSDMBase_QInstancePtr_QuestCallbackMgr {
 extern char BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_QuestCallbackMgr() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_QuestCallbackMgr() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_QuestCallbackMgr() const
 {
     return &BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr;
 }
@@ -5290,13 +5290,13 @@ template BSTDefaultScatterTable<unsigned int, BSTSmartPointer<GameScript::QuestM
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_WaitingOnQuestStageItemScripts {
 extern char BSTScatterTableKernel_deadbeef_WaitingOnQuestStageItemScripts;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_WaitingOnQuestStageItemScripts() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_WaitingOnQuestStageItemScripts() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_WaitingOnQuestStageItemScripts() const
 {
     return &BSTScatterTableKernel_deadbeef_WaitingOnQuestStageItemScripts;
 }

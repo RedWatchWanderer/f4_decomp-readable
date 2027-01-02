@@ -2631,7 +2631,7 @@ bool IAnimationGraphManagerHolder_GetGraphVariableHelper_bool(IAnimationGraphMan
 
 // @f4 0x14081f720  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_f09aa8c3 {
-// addr: 0x141c9e280
+// addr: 0x14081f720
 // src: reasoned name
 
 extern "C" {

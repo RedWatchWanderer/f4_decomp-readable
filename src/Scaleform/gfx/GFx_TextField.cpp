@@ -910,12 +910,12 @@ int64_t Scaleform_StringLH_HashNode_ctor_Ptr_Render_Text_ImageDesc_NodeRef(Strin
   int *value1;
 
   Scaleform_StringLH_CopyConstructHelper((uint64_t)(self), (uint64_t)(src->pFirst));
-  const layout::Ptr_ImageDesc* value2 = src->pSecond;
-  if (value2->pObject != 0) {
-    value1 = (int *)(reinterpret_cast<int64_t>(value2->pObject) + 8);
+  const layout::Ptr_ImageDesc* second = src->pSecond;
+  if (second->pObject != 0) {
+    value1 = (int *)(reinterpret_cast<int64_t>(second->pObject) + 8);
     ++*value1;
   }
-  self->Second.pObject = value2->pObject;
+  self->Second.pObject = second->pObject;
   return reinterpret_cast<int64_t>(self);
 }
 }   // namespace ns_Scaleform_StringLH_HashNode_ctor_Ptr_Render_Text_ImageDesc_NodeRef
@@ -8065,7 +8065,7 @@ bool TextField::IsFocusEnabled(FocusMovedType fmt) const {
 }   // namespace ns_Scaleform_GFx_TextField_IsFocusEnabled
 
 // @f4 0x1422956a0  Scaleform/gfx/GFx_TextField.h:331
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_TextField_IsFocusRectEnabled()
 {
     return false;
@@ -13084,7 +13084,7 @@ void Scaleform_GFx_TextField_TextDocumentListener_View_OnHScroll(uint8_t* base)
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_View_OnHScroll
 
 // @f4 0x14229b520  Scaleform/render/text/Text_DocView.h:220
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_Text_DocView_DocumentListener_View_OnLineFormat()
 {
     return false;
@@ -13217,7 +13217,7 @@ void Scaleform_GFx_TextField_TextDocumentListener_View_OnVScroll(uint8_t* base)
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_View_OnVScroll
 
 // @f4 0x14229b710  Scaleform/render/text/Text_DocView.h:233
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_Text_DocView_DocumentListener_View_PrepareBidiText()
 {
     return false;

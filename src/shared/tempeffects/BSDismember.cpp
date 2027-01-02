@@ -3723,8 +3723,8 @@ int BSDismember_lambda_c4d368fb_operator_call(Outer* self, Geometry* apGeoemtry)
 
 // @f4 0x1402b33f0  shared/tempeffects/BSDismember.cpp:1449
 namespace ns_BSDismember_lambda_ecf340cc_operator_call {
-// addr: 0x1402b3360
-// src: reasoned; PC_PDB_2019 0x1402b3360 (lambda operator() in BSDismember, param apGeoemtry)
+// addr: 0x1402b33f0
+// src: reasoned; PC_PDB_2019 0x1402b33f0 (lambda operator() in BSDismember, param apGeoemtry)
 struct Item;
 struct Inner
 {
@@ -12350,12 +12350,12 @@ void init_bhkConvert_vHk2BSScaleSC_BSDismember()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BSDismember
 
 // @f4 0x142b61f40
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

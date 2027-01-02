@@ -19337,13 +19337,13 @@ bool RadiationDamageRegistrationList::GameScript_Internal_RadiationDamageRegistr
 namespace ns_BSTSingletonSDMBase_QInstancePtr_CombatEventHandler {
 extern char BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_CombatEventHandler() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_CombatEventHandler() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_CombatEventHandler() const
 {
     return &BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
 }

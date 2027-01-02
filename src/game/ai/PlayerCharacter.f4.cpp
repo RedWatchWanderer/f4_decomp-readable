@@ -12410,8 +12410,8 @@ BSContainer::ForEachResult LocalUnknown_Lambda::PlayerCharacter_lambda_5f30213e_
 
 // @f4 0x140ec93c0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_PlayerCharacter_lambda_8e9c9783_operator_call {
-// addr: 0x14070dfe0
-// src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
+// addr: 0x140ec93c0
+// src: reasoned; PC_PDB_2019 0x140ec93c0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
 
 struct BSHandleRefObject {
     virtual void V00();

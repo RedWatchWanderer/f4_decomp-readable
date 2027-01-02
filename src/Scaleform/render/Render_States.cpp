@@ -88,19 +88,19 @@ ConstructedObject* Scaleform_Render_StateData_Interface_RefCountImpl_ctor(Constr
 
 // @f4 0x142326300  Scaleform/render/Render_StateBag.h:103
 namespace ns_Scaleform_Render_StateData_Interface_Value_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_Render_StateData_Interface_Value_vftable[];
 
-struct CombatInventoryItem {
+struct Interface_Value {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_Render_StateData_Interface_Value_ctor();
+    Interface_Value* Scaleform_Render_StateData_Interface_Value_ctor();
 };
 // Base class constructor.
-void Scaleform_Render_StateData_Interface_ctor(CombatInventoryItem* item);
+void Scaleform_Render_StateData_Interface_ctor(Interface_Value* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_Render_StateData_Interface_Value_ctor()
+// Constructor.
+Interface_Value* Interface_Value::Scaleform_Render_StateData_Interface_Value_ctor()
 {
     Scaleform_Render_StateData_Interface_ctor(this);
     vftable = Scaleform_Render_StateData_Interface_Value_vftable;

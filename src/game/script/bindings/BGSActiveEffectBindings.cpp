@@ -1383,14 +1383,14 @@ bool BSScript_NativeFunction0_ActiveEffect_void_HasStub(BSScript_NativeFunction0
 }   // namespace ns_BSScript_NativeFunction0_ActiveEffect_void_HasStub
 
 // @f4 0x141385ed0  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_ActiveEffect_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_ActiveEffect_IsValid()
+bool SelfTraits::BSScript_SelfTraits_ActiveEffect_IsValid()
 {
     return vtable != 0;
 }

@@ -5765,7 +5765,7 @@ uint32_t ExamineMenu_lambda_7d93f1b6_operator_call(lambda_7d93f1b6* self, layout
 
 // @f4 0x140b28c70  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_ExamineMenu_lambda_a687f2d4_operator_call {
-// addr: 0x140333c40
+// addr: 0x140b28c70
 // src: reasoned
 
 struct TESForm
@@ -5826,7 +5826,7 @@ int EntryVisitor::ExamineMenu_lambda_a687f2d4_operator_call(const BGSMod_ObjectI
 
 // @f4 0x140b28d00  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_ExamineMenu_lambda_ad144527_operator_call {
-// addr: 0x1403546d0
+// addr: 0x140b28d00
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -6035,7 +6035,7 @@ int32_t ExamineMenu_lambda_1107c60e_operator_call(ChainOwner* self, BGSMod_Objec
 
 // @f4 0x140b28ec0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_ExamineMenu_lambda_e785bbf9_operator_call {
-// addr: 0x140333c40
+// addr: 0x140b28ec0
 // src: reasoned
 
 struct TESForm
@@ -6314,7 +6314,7 @@ int AddFormDataFunctor::operator()(const BGSMod_ObjectIndexData& entry)
 
 // @f4 0x140b297a0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_ExamineMenu_lambda_2100c132_operator_call {
-// addr: 0x1403546d0
+// addr: 0x140b297a0
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -12858,12 +12858,12 @@ void ExamineMenu_PropertyModInfo_dtor(char*);
 void BSTTuple_dtor_BSStringT(BSTTuple* self)
 {
     ExamineMenu_PropertyModInfo_dtor((reinterpret_cast<char*>(&self->Second)));
-    char* value2 = self->First.pString;
-    if (value2 != 0) {
+    char* string = self->First.pString;
+    if (string != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value2, false);
+        MemoryManager_Instance_cbuffer.Deallocate(string, false);
         self->First.pString = nullptr;
     }
 }
@@ -13129,12 +13129,12 @@ void ExamineMenu_PropertyModInfo_dtor(PropertyModInfo* self)
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
         self->Value.pString = nullptr;
     }
-    char* value5 = self->Label.pString;
-    if (value5 != 0) {
+    char* string = self->Label.pString;
+    if (string != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value5, false);
+        MemoryManager_Instance_cbuffer.Deallocate(string, false);
         self->Label.pString = nullptr;
     }
 }
@@ -14720,12 +14720,12 @@ void init_bhkConvert_vHk2BSScaleSC_ExamineMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ExamineMenu
 
 // @f4 0x142bcbfb0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

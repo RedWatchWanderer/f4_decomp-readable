@@ -5567,7 +5567,7 @@ void CombatPath_Fail(CombatPath* path);
 // Base class destructor.
 void CombatCoveredPath_dtor(CombatCoveredPath* path);
 
-// src: RTTI - CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation> destructor.
+// Destructor.
 void CombatPathT::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat()
 {
     vftable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat;
@@ -9848,7 +9848,7 @@ void CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyRetreat(Object*
 
 // @f4 0x141104a10  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextCloseMovement {
-// addr: 0x140886780
+// addr: 0x141104a10
 // src: reasoned name
 
 extern "C" {
@@ -11772,12 +11772,12 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorCloseMovement()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehaviorCloseMovement
 
 // @f4 0x142bebe50
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -1287,8 +1287,8 @@ float NiBlendInterpolator_GetTime(layout::NiBlendInterpolator* self, uint64_t uc
         const float value4 = *reinterpret_cast<const float*>((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(ucIndex))) << 5) + value3 + 0x18);
         return value4;
     }
-    const uint64_t value2 = reinterpret_cast<uint64_t>(self->m_pkInterpArray);
-    const float value3 = *reinterpret_cast<const float*>((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(ucIndex))) << 5) + value2 + 0x18);
+    const uint64_t interpArray = reinterpret_cast<uint64_t>(self->m_pkInterpArray);
+    const float value3 = *reinterpret_cast<const float*>((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(ucIndex))) << 5) + interpArray + 0x18);
     return value3;
 }
 

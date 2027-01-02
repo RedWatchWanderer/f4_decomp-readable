@@ -5389,7 +5389,7 @@ void* BSScript_UnlinkedTypes_CollectStringsFunctor_scalar_deleting_dtor(void** s
 
 // @f4 0x142792880
 namespace ns_BSScript_UnlinkedTypes_CountInstructionInfo_scalar_deleting_dtor {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const BSScript_UnlinkedTypes_InstructionStream_InstructionFunctor_vftable[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -5399,7 +5399,7 @@ struct CountInstructionInfo {
     CountInstructionInfo* BSScript_UnlinkedTypes_CountInstructionInfo_scalar_deleting_dtor(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 CountInstructionInfo* CountInstructionInfo::BSScript_UnlinkedTypes_CountInstructionInfo_scalar_deleting_dtor(uint32_t flags)
 {
     vftable = BSScript_UnlinkedTypes_InstructionStream_InstructionFunctor_vftable;

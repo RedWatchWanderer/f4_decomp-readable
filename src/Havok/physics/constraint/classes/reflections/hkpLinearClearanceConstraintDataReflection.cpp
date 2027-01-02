@@ -53,7 +53,7 @@ void cleanupLoadedObjecthkpLinearClearanceConstraintData(hkpLinearClearanceConst
 
 // @f4 0x141df2530  Havok/physics/constraint/data/clearance/hkpLinearClearanceConstraintData.h:100
 namespace ns_hkpLinearClearanceConstraintData_ctor_hkFinishLoadedObjectFlag {
-// addr: 0x141de8820
+// addr: 0x141df2530
 // src: reasoned from disassembly of prismatic constraint data construction
 
 

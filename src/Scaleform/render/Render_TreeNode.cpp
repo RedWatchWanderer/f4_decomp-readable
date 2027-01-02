@@ -1470,7 +1470,7 @@ TreeNode* Scaleform_Render_TreeContainer_NodeData_CloneCreate(const NodeData* se
 }   // namespace ns_Scaleform_Render_TreeContainer_NodeData_CloneCreate
 
 // @f4 0x1421cd5b0  Scaleform/render/Render_TreeNode.cpp:166
-// BGSActionData virtual slot 2: returns zero.
+// Always returns zero.
 class BGSActionData {
 public:
     virtual int Scaleform_Render_TreeNode_NodeData_CloneCreate();
@@ -2468,10 +2468,10 @@ int Scaleform_Render_ProjectionMatrix3DState_GetType_Static()
 // @f4 0x1421ce1c0  Scaleform/render/Render_States.h:99
 namespace ns_Scaleform_Render_Scale9State_GetType_Static {
 namespace Scaleform { namespace Render {
-enum StateType { ViewMatrix3D = 2 };
-class ViewMatrix3DState { public: static StateType GetType_Static(); };
+enum StateType { State_Scale9 = 2 };
+class Scale9State { public: static StateType GetType_Static(); };
 // src: PC_PDB_2019 0x1421ce1c0
-StateType ViewMatrix3DState::GetType_Static() { return ViewMatrix3D; }
+StateType Scale9State::GetType_Static() { return State_Scale9; }
 } }
 }   // namespace ns_Scaleform_Render_Scale9State_GetType_Static
 

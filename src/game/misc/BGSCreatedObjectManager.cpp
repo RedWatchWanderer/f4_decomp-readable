@@ -1400,12 +1400,12 @@ void MagicItemCreationHelpers_SaveCreatedItem(BGSSaveGameBuffer* apSaveGameBuffe
     {
         BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, arData.pCreatedItem, 0);
         uint32_t value5 = apSaveGameBuffer->iBufferPosition + 4;
-        uint32_t value6 = arData.uiCount;
+        uint32_t count = arData.uiCount;
         if (value5 > apSaveGameBuffer->iBufferSize)
         {
             BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, value5);
         }
-        (*(uint32_t*)((uint8_t*)apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition)) = value6;
+        (*(uint32_t*)((uint8_t*)apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition)) = count;
         apSaveGameBuffer->iBufferPosition = value5;
         uint32_t uieffectcount = arData.pCreatedItem->listOfEffects_iSize;
         BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, uieffectcount);
@@ -3191,13 +3191,13 @@ unsigned int BSTScatterTableBase_QSizeImpl_BGSCreatedObjectManager(const BSTScat
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSCreatedObjectManager {
 extern char BSTScatterTableKernel_deadbeef_BGSCreatedObjectManager;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_BGSCreatedObjectManager() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BGSCreatedObjectManager() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_BGSCreatedObjectManager() const
 {
     return &BSTScatterTableKernel_deadbeef_BGSCreatedObjectManager;
 }

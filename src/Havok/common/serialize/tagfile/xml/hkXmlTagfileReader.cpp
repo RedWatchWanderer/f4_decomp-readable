@@ -1313,9 +1313,9 @@ void* Reader_setReferencedObject(void* apArg1, hkResult* apArg2, void* id, hkDat
         apArg2->m_enum = 1;
         return apArg2;
     }
-    void* value2 = obj->m_impl;
+    void* impl = obj->m_impl;
     apArg2->m_enum = 0;
-    result->m_object = value2;
+    result->m_object = impl;
     return apArg2;
 }
 }   // namespace ns_Reader_setReferencedObject
@@ -1863,7 +1863,7 @@ template hkArrayOut<RefPtr, hkContainerHeapAllocator>::~hkArrayOut();
 
 // @f4 0x1417efe50  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_char_128_hkContainerHeapAllocator_dtor {
-// addr: 0x1416dd8e0
+// addr: 0x1417efe50
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {
@@ -2261,7 +2261,7 @@ void* target(void* self, uint32_t flags) {
 
 // @f4 0x1417f02a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkXmlStreamParser_SubString_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1417f02a0
 // src: reasoned name
 
 class hkMemoryAllocator {

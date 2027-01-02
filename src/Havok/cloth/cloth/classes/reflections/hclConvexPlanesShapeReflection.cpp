@@ -11,13 +11,13 @@
 namespace ns_hclConvexPlanesShape_staticClass {
 extern char hclConvexPlanesShapeClass;
 
-class BGSProcedureRangeExecState
+class hclConvexPlanesShape
 {
 public:
     const void* hclConvexPlanesShape_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hclConvexPlanesShape_staticClass() const
+const void* hclConvexPlanesShape::hclConvexPlanesShape_staticClass() const
 {
     return &hclConvexPlanesShapeClass;
 }

@@ -2236,9 +2236,9 @@ RefCountedHolder* BSTTuple_hkbBehaviorGraph_SymbolMapCollection_ctor(RefCountedH
 
 // @f4 0x1416f7960  bssystem/IDeferredDeleter.h:513
 namespace ns_CleanupQueue_ctor_GlobalTransitionDataQueuePolicy {
-// addr: 0x140d261c0
-// src: PC_PDB_2019 0x140d261c0
-// src: public symbol name, PC_PDB_2019 0x140d261c0
+// addr: 0x1416f7960
+// src: PC_PDB_2019 0x1416f7960
+// src: public symbol name, PC_PDB_2019 0x1416f7960
 // CleanupQueue<AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::CleanupQueue
 
 extern const void* const IGCQueue_vftable;   // IGCQueue vftable

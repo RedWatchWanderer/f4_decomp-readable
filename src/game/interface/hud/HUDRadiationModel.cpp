@@ -1811,11 +1811,11 @@ int BSTArray_ForEach_lambda_5cc831d3(ElementList* list, void* functor)
 
 // @f4 0x140aac790  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_lambda_5cc831d3 {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_5cc831d3(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_5cc831d3(ActiveEffectList* refr);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_5cc831d3();
 
@@ -1823,7 +1823,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_5cc831d3()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_5cc831d3()
 {
     unk18++;
     BSTArray_ForEach_lambda_5cc831d3(this);
@@ -3377,7 +3377,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1
 
 // @f4 0x140aae1e0
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_128 {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -3387,7 +3387,7 @@ struct EventSink {
     EventSink* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_128(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_128(uint32_t flags)
 {
     vftable = BSTArrayBase_IAllocatorFunctor_vftable;

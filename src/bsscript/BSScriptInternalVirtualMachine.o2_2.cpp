@@ -17418,7 +17418,7 @@ bool BSScript_Internal_ProcessCleanup_Struct(float afTimeBudget, TimedEntryArray
 
 // @f4 0x142756250  bscore/bstbtree.h:966
 namespace ns_BSTBTreePolicy_Search_BSScript {
-// addr: 0x140063c60
+// addr: 0x142756250
 // src: reasoned from disassembly
 class TESObjectREFR;
 

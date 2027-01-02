@@ -6548,8 +6548,8 @@ extern "C" int32_t PowerArmor_lambda_58ed5df1_operator_call(void* self, Node** n
 
 // @f4 0x1409d6de0  game/ai/PowerArmor.cpp:2343
 namespace ns_PowerArmor_lambda_37ec90b4_operator_call {
-// addr: 0x1409d6e90
-// src: reasoned, PC_PDB_2019 0x1409d6e90
+// addr: 0x1409d6de0
+// src: reasoned, PC_PDB_2019 0x1409d6de0
 // PowerArmor lambda operator(), checks a stack entry and forwards it
 
 
@@ -6701,7 +6701,7 @@ int PowerArmor_lambda_85c388a5_operator_call(TypeMatcher* matcher, Form** arEqui
 
 // @f4 0x1409d6f90  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_PowerArmor_lambda_60a61ec4_operator_call {
-// addr: 0x1403546d0
+// addr: 0x1409d6f90
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -6759,7 +6759,7 @@ int32_t EntryVisitor::PowerArmor_lambda_60a61ec4_operator_call(const BGSMod_Obje
 
 // @f4 0x1409d7010  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_PowerArmor_lambda_e8c66abf_operator_call {
-// addr: 0x1403546d0
+// addr: 0x1409d7010
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -6890,7 +6890,7 @@ int32_t PowerArmor_lambda_35866f85_operator_call(VisitClosure* self, ContainerOb
 
 // @f4 0x1409d7140  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_PowerArmor_lambda_ae2713e4_operator_call {
-// addr: 0x1403546d0
+// addr: 0x1409d7140
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -15472,13 +15472,13 @@ struct atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_P
     void* reserved;
 };
 
-extern atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor_Slot BSTSingletonSDMBase_pinstanceS_Pathing[1];
+extern atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor_Slot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Exit-time destructor of a global array of two million smart pointers, released from the last element to the first.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor()
 {
     int index = 0x1fffff;
-    atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor_Slot* slot = BSTSingletonSDMBase_pinstanceS_Pathing;
+    atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor_Slot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     do {
         --slot;
         NiRefObject* object = slot->object;

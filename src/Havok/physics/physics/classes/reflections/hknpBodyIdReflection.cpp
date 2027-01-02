@@ -13,13 +13,13 @@
 namespace ns_hknpBodyReference_staticClass {
 extern char hknpBodyReferenceClass;
 
-class BGSProcedureRangeExecState
+class hknpBodyReference
 {
 public:
     const void* hknpBodyReference_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hknpBodyReference_staticClass() const
+const void* hknpBodyReference::hknpBodyReference_staticClass() const
 {
     return &hknpBodyReferenceClass;
 }

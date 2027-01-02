@@ -6917,13 +6917,13 @@ void* BSTSingletonSDMBase_QInstance_AnimCallbackMgr()
 namespace ns_BSTSingletonSDMBase_QInstancePtr_AnimCallbackMgr {
 extern char BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_AnimCallbackMgr() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_AnimCallbackMgr() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_AnimCallbackMgr() const
 {
     return &BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
 }

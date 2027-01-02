@@ -5274,7 +5274,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_LoadGame(voi
 
 // @f4 0x141164230  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextMagic {
-// addr: 0x140886780
+// addr: 0x141164230
 // src: reasoned name
 
 extern "C" {
@@ -5948,12 +5948,12 @@ struct NiRefObject {
     long m_uiRefCount;
 };
 
-extern char BSTSingletonSDMBase_pinstanceS_Pathing;
+extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x2000000];
 
 // Walks the registration table backwards, releasing every live entry.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMagic() {
-    int i = 0x1fffff;
-    TableEntry* cursor = reinterpret_cast<TableEntry*>(&BSTSingletonSDMBase_pinstanceS_Pathing);
+    int i = (1 << 21) - 1;
+    TableEntry* cursor = reinterpret_cast<TableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + sizeof(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject));
     for (; i >= 0; --i) {
         TableEntry* entry = --cursor;
         NiRefObject* object = reinterpret_cast<NiRefObject*>(entry->obj);

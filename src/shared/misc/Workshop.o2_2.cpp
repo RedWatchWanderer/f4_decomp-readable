@@ -8670,8 +8670,8 @@ Item* Allocator::std_allocator_allocate_lambda_1e2e2f32(size_t _Count)
 // @f4 0x140251f50  VC/xmemory0:590
 #pragma push_macro("LocalMemoryManager")
 namespace ns_std_allocator_allocate_lambda_8ecb0e8b {
-// addr: 0x1402522d0
-// src: Fallout allocator wrapper (PC_PDB_2019 0x1402522d0)
+// addr: 0x140251f50
+// src: Fallout allocator wrapper (PC_PDB_2019 0x140251f50)
 
 namespace std { __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc(); }
 
@@ -8751,8 +8751,8 @@ Item* Allocator::std_allocator_allocate_lambda_929d9fe2(size_t _Count)
 // @f4 0x140252030  VC/xmemory0:590
 #pragma push_macro("LocalMemoryManager")
 namespace ns_std_allocator_allocate_lambda_9656ec23 {
-// addr: 0x1402522d0
-// src: Fallout allocator wrapper (PC_PDB_2019 0x1402522d0)
+// addr: 0x140252030
+// src: Fallout allocator wrapper (PC_PDB_2019 0x140252030)
 
 namespace std { __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc(); }
 
@@ -8795,8 +8795,8 @@ Elem24* std_allocator_allocate_lambda_9656ec23(void* self, unsigned __int64 _Cou
 // @f4 0x1402520a0  VC/xmemory0:590
 #pragma push_macro("LocalMemoryManager")
 namespace ns_std_allocator_allocate_lambda_99b9e662 {
-// addr: 0x140251e00
-// src: Fallout allocator wrapper (PC_PDB_2019 0x140251e00)
+// addr: 0x1402520a0
+// src: Fallout allocator wrapper (PC_PDB_2019 0x1402520a0)
 
 namespace std { __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc(); }
 
@@ -8899,8 +8899,8 @@ Item* Allocator::std_allocator_allocate_lambda_ad2bacf6(size_t _Count)
 // @f4 0x1402521f0  VC/xmemory0:590
 #pragma push_macro("LocalMemoryManager")
 namespace ns_std_allocator_allocate_lambda_c29ad068 {
-// addr: 0x140251e00
-// src: Fallout allocator wrapper (PC_PDB_2019 0x140251e00)
+// addr: 0x1402521f0
+// src: Fallout allocator wrapper (PC_PDB_2019 0x1402521f0)
 
 namespace std { __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc(); }
 

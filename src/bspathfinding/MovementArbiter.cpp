@@ -669,13 +669,13 @@ void BSTScatterTableKernel_NoOpFunctor_uchar_6()
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_uchar {
 extern char BSTScatterTableKernel_deadbeef_uchar_6;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_uchar() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_uchar() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_uchar() const
 {
     return &BSTScatterTableKernel_deadbeef_uchar_6;
 }

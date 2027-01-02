@@ -455,7 +455,7 @@ bool ASConstString::IsEmpty()
 }   // namespace ns_Scaleform_GFx_ASConstString_IsEmpty
 
 // @f4 0x1420b3780  Scaleform/render/render_shapedatadefs.h:224
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_ShapeDataInterface_IsEmpty()
 {
     return false;
@@ -1220,7 +1220,7 @@ template void InstantiateVtable<ThunkOwner>();
 }   // namespace ns_Scaleform_GFx_AS3_AvmButton_IsFocusEnabled_AS3_All_2
 
 // @f4 0x1420b3b30  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:102
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_AvmDisplayObjContainer_IsFocusEnabled()
 {
     return false;
@@ -1436,7 +1436,7 @@ template void InstantiateVtable<Scaleform::GFx::AS3::AvmTextField>();
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_IsFocusEnabled_AS3_All_2
 
 // @f4 0x1420b3bd0  Scaleform/gfx/as3/as3_avmstage.h:70
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_Stage_IsFocusEnabled()
 {
     return false;
@@ -1587,7 +1587,7 @@ bool Scaleform_GFx_AS3_SlotInfo_IsGetter(const uint32_t* value)
 }
 
 // @f4 0x1420b3c70  Scaleform/gfx/as3/as3_traits.cpp:232
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_Traits_IsGlobal()
 {
     return false;
@@ -2146,7 +2146,7 @@ bool Scaleform::GFx::AS3::TypeInfo::IsInterface() const
 }   // namespace ns_Scaleform_GFx_AS3_TypeInfo_IsInterface
 
 // @f4 0x1420b3f00  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:77
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_AvmDisplayObjContainer_IsLevelMovie()
 {
     return false;
@@ -2213,7 +2213,7 @@ template void InstantiateVtable<Scaleform::GFx::AS3::AvmSprite>();
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_IsLevelMovie_AS3_All_2
 
 // @f4 0x1420b3f30  Scaleform/gfx/GFx_Log.h:190
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_IsLogNotNull()
 {
     return false;
@@ -2512,7 +2512,7 @@ bool MovieImpl::IsMouseSupportEnabled()
 }   // namespace ns_Scaleform_GFx_MovieImpl_IsMouseSupportEnabled
 
 // @f4 0x1420b4050  Scaleform/kernel/sf_allocator.h:456
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_ConstructorCPP_Scaleform_GFx_Value_IsMovable()
 {
     return false;
@@ -3015,12 +3015,12 @@ namespace Scaleform {
 namespace GFx {
 
 // A movie's runtime implementation. Its state runs up to the flag word; only that word is read here.
-class MovieImpl {
+class InteractiveObject {
 public:
-    bool IsNoInvisibleAdvanceFlagSet() const;
+    bool IsNoAdvanceGlobalFlagSet() const;
 
 private:
-    unsigned char m_movieState[0xB8];
+    unsigned char unk00[0xB8];
     unsigned int Flags;   // +0xB8
 };
 
@@ -3028,7 +3028,7 @@ private:
 } // namespace Scaleform
 
 // src: PC_PDB_2019 0x1420b43b0
-bool Scaleform::GFx::MovieImpl::IsNoInvisibleAdvanceFlagSet() const
+bool Scaleform::GFx::InteractiveObject::IsNoAdvanceGlobalFlagSet() const
 {
     return (Flags >> 3) & 1;
 }
@@ -5397,7 +5397,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_IsSprite
 
 // @f4 0x1420b5420  Scaleform/gfx/as3/as3_avminteractiveobj.h:122
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_AvmInteractiveObj_IsStage()
 {
     return false;
@@ -9821,7 +9821,7 @@ Pickable<Instances::fl::XMLList> XMLSupportImpl::MakeXMLList() const
 }   // namespace ns_Scaleform_GFx_AS3_XMLSupportImpl_MakeXMLList
 
 // @f4 0x1420b7bf0  Scaleform/render/Render_Image.h:1360
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_Image_Map()
 {
     return false;
@@ -10668,7 +10668,7 @@ bool Scaleform_GFx_AS3_AvmSprite_MustBeInPlaylist(AvmSprite* sub)
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_MustBeInPlaylist
 
 // @f4 0x1420b93d0  Scaleform/gfx/GFx_Sprite.h:62
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AvmSpriteBase_MustBeInPlaylist()
 {
     return false;
@@ -11881,7 +11881,7 @@ bool AS3::AvmTextField::OnCharEvent(wchar_t wcharCode, unsigned controllerIdx) {
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_OnCharEvent
 
 // @f4 0x1420ba050  Scaleform/gfx/GFx_InteractiveObject.h:281
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_InteractiveObject_OnCharEvent()
 {
     return false;
@@ -14323,14 +14323,14 @@ public:
     virtual void OnEventUnload();
 };
 
-class AvmInteractiveObj : public AvmDisplayObj
+class AvmDisplayObjContainer : public AvmDisplayObj
 {
 public:
     virtual void OnEventUnload() override;
 };
 
 // src: PC_PDB_2019 0x1420bb310
-void AvmInteractiveObj::OnEventUnload()
+void AvmDisplayObjContainer::OnEventUnload()
 {
     AvmDisplayObj::OnEventUnload();
 }
@@ -15167,28 +15167,28 @@ void Scaleform::GFx::AS3::MovieRoot::OnKeyDown(Scaleform::GFx::InteractiveObject
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_OnKeyDown
 
 // @f4 0x1420bbe70  Scaleform/gfx/as3/as3_avmbutton.h:104
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_AvmButton_OnKeyEvent()
 {
     return false;
 }
 
 // @f4 0x1420bbe80  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:128
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_AvmDisplayObjContainer_OnKeyEvent()
 {
     return false;
 }
 
 // @f4 0x1420bbe90  Scaleform/gfx/as3/as3_avminteractiveobj.h:107
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_AvmInteractiveObj_OnKeyEvent()
 {
     return false;
 }
 
 // @f4 0x1420bbea0  Scaleform/gfx/as3/as3_avmsprite.h:137
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_AvmSprite_OnKeyEvent()
 {
     return false;
@@ -15707,7 +15707,7 @@ void Scaleform_GFx_InteractiveObject_OnMouseEvent(InteractiveObject* apArg1)
 }   // namespace ns_Scaleform_GFx_InteractiveObject_OnMouseEvent
 
 // @f4 0x1420bc830  Scaleform/gfx/GFx_InteractiveObject.h:284
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_InteractiveObject_OnMouseWheelEvent()
 {
     return false;

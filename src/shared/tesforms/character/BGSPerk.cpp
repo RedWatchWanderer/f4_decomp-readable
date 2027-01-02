@@ -3096,8 +3096,8 @@ uint32_t BSTArray_BGSPerkEntry_ptr::Find_BGSPerkEntry_BSTArrayHeapAllocator_BGSP
 
 // @f4 0x140572040  bscore/bstarrayalg.inl:262
 namespace ns_FindFirstGreaterEqualSorted_BGSPerkEntry {
-// addr: 0x140cf51f0
-// src: Fallout 4 PC_PDB_2019 0x140cf51f0 (FindFirstGreaterEqualSorted, BGSSaveLoadFileEntry pointer array with a comparison function)
+// addr: 0x140572040
+// src: Fallout 4 PC_PDB_2019 0x140572040 (FindFirstGreaterEqualSorted, BGSSaveLoadFileEntry pointer array with a comparison function)
 
 class BGSSaveLoadFileEntry;
 
@@ -5334,12 +5334,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSPerk()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSPerk
 
 // @f4 0x142b6d590
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

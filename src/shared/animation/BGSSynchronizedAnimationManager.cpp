@@ -8449,13 +8449,13 @@ struct RefSlot
 };
 
 // One past the last slot of the table (0x200000 slots).
-extern RefSlot BSTSingletonSDMBase_pinstanceS_Pathing;
+extern RefSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Exit-time destructor for the table: releases every slot from the last to the first.
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSynchronizedAnimationManager()
 {
-	int i = 0x1fffff;
-	RefSlot* slot = &BSTSingletonSDMBase_pinstanceS_Pathing;
+	int i = (1 << 21) - 1;
+	RefSlot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
 	do
 	{
 		--slot;

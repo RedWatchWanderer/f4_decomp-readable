@@ -7702,7 +7702,7 @@ template void hkArrayBase<int>::_append(hkMemoryAllocator&, const int*, int);
 
 // @f4 0x141825750  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkgpConvexHullImpl_Triangle_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141825750
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -7730,7 +7730,7 @@ void hkArrayBase_hkgpConvexHullImpl_Triangle_clearAndDeallocate(ValueBuffer* buf
 
 // @f4 0x1418257b0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkgpConvexHullImpl_Vertex_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1418257b0
 // src: reasoned name
 
 class hkMemoryAllocator {

@@ -12900,7 +12900,7 @@ template BSTSet<BGSSoundCategory*>::TableEntry* BSTSet<BGSSoundCategory*>::Table
 
 // @f4 0x140c9be10  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_SnapTransitionData {
-// addr: 0x140cd2190
+// addr: 0x140c9be10
 // src: reasoned name
 
 struct Node {
@@ -12924,7 +12924,7 @@ template BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::
 
 // @f4 0x140c9be50  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_RepeaterData {
-// addr: 0x140cd2190
+// addr: 0x140c9be50
 // src: reasoned name
 
 struct Node {

@@ -1502,7 +1502,7 @@ hkcdPlanarSolid::ArrayMgr::~ArrayMgr() throw()
 
 // @f4 0x141f01990
 namespace ns_hkcdConvexCellsCollection_dtor {
-// addr: 0x1415d86a0
+// addr: 0x141f01990
 // src: reasoned from RTTI (hkBaseObject-derived array holder destructor)
 
 class hkMemoryAllocator {
@@ -2469,7 +2469,7 @@ void hkFreeListArray<hkcdPlanarSolid::ArraySlot,
 
 // @f4 0x141f028c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_ArraySlot {
-// addr: 0x141505ed0
+// addr: 0x141f028c0
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -2634,7 +2634,7 @@ template void hkArrayBase<ns_hkArrayBase_hkcdPlanarCsgOperand_GeomSource_clearAn
 
 // @f4 0x141f02b30  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdOperandImpl_SrcPoly_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141f02b30
 // src: reasoned name
 
 class hkMemoryAllocator {

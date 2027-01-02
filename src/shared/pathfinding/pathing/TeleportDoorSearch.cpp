@@ -2361,8 +2361,8 @@ extern "C" void* AStarSearch_ParentSpaceNode_TeleportLink_1_BuildNodePath(AStarS
 
 // @f4 0x14077f080  bspathfinding/astarsearch.h:502
 namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_BuildPathStart {
-// addr: 0x1407881e0
-// src: public PC_PDB_2019 0x1407881e0
+// addr: 0x14077f080
+// src: public PC_PDB_2019 0x14077f080
 // AStarSearch<BSFastNavmeshTriLocation,void *,3>::BuildPathStart
 
 struct AStarNode {
@@ -3130,12 +3130,12 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TeleportDoorSearch()
 
 // @f4 0x142bbe270
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TeleportDoorSearch {
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

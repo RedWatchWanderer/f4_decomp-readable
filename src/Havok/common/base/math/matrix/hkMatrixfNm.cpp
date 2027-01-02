@@ -1062,7 +1062,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1418cabb0  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_unsigned_char_4_hkContainerHeapAllocator_dtor {
-// addr: 0x1416dd8e0
+// addr: 0x1418cabb0
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {
@@ -1141,7 +1141,7 @@ hkInplaceArray<float*, 32, hkContainerHeapAllocator>::~hkInplaceArray() {
 
 // @f4 0x1418cad60  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_float_clearAndDeallocate_hkMatrixfNm {
-// addr: 0x141505ed0
+// addr: 0x1418cad60
 // src: reasoned name
 
 class hkMemoryAllocator {

@@ -2432,14 +2432,14 @@ template void BSTDefaultScatterTable<BGSLocation*, bool>::TableKernel::Initializ
 
 // @f4 0x1413ae1e0  bsscript/bsscripttypetraits.h:94
 namespace ns_BSScript_SelfTraits_BGSLocation_IsValid {
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_BGSLocation_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_BGSLocation_IsValid()
+bool SelfTraits::BSScript_SelfTraits_BGSLocation_IsValid()
 {
     return vtable != 0;
 }

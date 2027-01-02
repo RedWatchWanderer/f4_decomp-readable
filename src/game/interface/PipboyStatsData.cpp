@@ -2371,11 +2371,11 @@ BSTArray<BSTSmartPointer<ActiveEffect>, BSTArrayHeapAllocator>::ForEach(PipboySt
 
 // @f4 0x140c429f0  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_PipboyStatsData_PopulateActiveEffectsFunctor {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_PipboyStatsData(TESObjectREFR* refr);
+void BSTArray_ForEach_PipboyStatsData(ActiveEffectList* refr);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_PipboyStatsData_PopulateActiveEffectsFunctor();
 
@@ -2383,7 +2383,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_PipboyStatsData_PopulateActiveEffectsFunctor()
+void ActiveEffectList::ActiveEffectList_ForEach_PipboyStatsData_PopulateActiveEffectsFunctor()
 {
     unk18++;
     BSTArray_ForEach_PipboyStatsData(this);

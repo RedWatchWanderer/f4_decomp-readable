@@ -7679,13 +7679,13 @@ void* BSTScatterTableKernel_QTerminatorAddr_SimpleValue()
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_Variable {
 extern char BSTScatterTableKernel_deadbeef_Variable;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_Variable() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Variable() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_Variable() const
 {
     return &BSTScatterTableKernel_deadbeef_Variable;
 }

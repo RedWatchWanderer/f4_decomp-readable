@@ -2247,12 +2247,12 @@ uint64_t CombatBehaviorStack_Allocate_CombatNewThreatEvent(layout::CombatBehavio
     arg1->uiSize = (size + 8);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
-    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(oldSize) + value7) == 0) {
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    if ((static_cast<uint64_t>(oldSize) + buffer) == 0) {
         return arg2;
     }
-    CombatBehaviorEventSink_ctor_CombatNewThreatEvent((static_cast<uint64_t>(oldSize) + value7) + 0x1);
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x4) = 3;
+    CombatBehaviorEventSink_ctor_CombatNewThreatEvent((static_cast<uint64_t>(oldSize) + buffer) + 0x1);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x4) = 3;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatNewThreatEvent
@@ -2380,12 +2380,12 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorContextAvoidThreat(layout::C
     arg1->uiSize = (((((memberSize + 3) & 0xfffffffcu) + 8) & 0xfffffffcu) + size);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
-    const uint64_t value9 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(oldSize) + value9) == 0) {
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    if ((static_cast<uint64_t>(oldSize) + buffer) == 0) {
         return arg2;
     }
-    CombatStaticBlackboard_ctor_CombatBehaviorContextAvoidThreat((static_cast<uint64_t>(oldSize) + value9));
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value9)) = 0;
+    CombatStaticBlackboard_ctor_CombatBehaviorContextAvoidThreat((static_cast<uint64_t>(oldSize) + buffer));
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer)) = 0;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextAvoidThreat
@@ -5758,19 +5758,19 @@ Search* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyAvoidThreat_CombatPathi
 
 // @f4 0x1410e8210  game/ai/combat/CombatTunnelPath.inl:96
 namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyAvoidThreat {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyAvoidThreat[];
 
-struct CombatInventoryItem {
+struct CombatNavmeshSearchTunnel {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyAvoidThreat();
+    CombatNavmeshSearchTunnel* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyAvoidThreat();
 };
 // Base class constructor.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel(CombatNavmeshSearchTunnel* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyAvoidThreat()
+// Constructor.
+CombatNavmeshSearchTunnel* CombatNavmeshSearchTunnel::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyAvoidThreat()
 {
     CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyTunnel(this);
     vftable = CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyAvoidThreat;
@@ -6725,7 +6725,7 @@ void CombatPath_Fail(CombatPath* path);
 // Base class destructor.
 void CombatCoveredPath_dtor(CombatCoveredPath* path);
 
-// src: RTTI - CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation> destructor.
+// Destructor.
 void CombatPathT::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat()
 {
     vftable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat;
@@ -14919,7 +14919,7 @@ void CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyAvoidThreat(Com
 
 // @f4 0x1410efdd0  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextAvoidThreat {
-// addr: 0x140886780
+// addr: 0x1410efdd0
 // src: reasoned name
 
 extern "C" {

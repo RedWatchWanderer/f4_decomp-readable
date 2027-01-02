@@ -12277,8 +12277,8 @@ uint32_t PushMatchingEffectsFunctor_operator_call(PushMatchingEffectsFunctor* ar
     if (apEffect != 0) {
         const uint64_t callResult271 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackable();
         if (static_cast<uint8_t>(callResult271) != 0) {
-            BSTempEffect* value401 = arg1->pEffect;
-            const uint64_t callResult461 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackableMatch(value401);
+            BSTempEffect* effect = arg1->pEffect;
+            const uint64_t callResult461 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackableMatch(effect);
             if (static_cast<uint8_t>(callResult461) != 0) {
                 reinterpret_cast<BSTempEffect*>(apEffect)->Push();
             }
@@ -13511,7 +13511,7 @@ namespace ns_BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_GetInd
 typedef uint8_t Entry[24];
 
 // src: REASONED counts the entries between the two referenced pointers.
-ptrdiff_t Count18ByteEntriesFrom0To0(const Entry* const* start, const Entry* const* aWhere) {
+ptrdiff_t GetIndex(const Entry* const* start, const Entry* const* aWhere) {
     return aWhere[0] - start[0];
 }
 }   // namespace ns_BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_GetIndex
@@ -14471,7 +14471,7 @@ void BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_RemoveFast_uin
 
 // @f4 0x140f1bbe0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSTSmartPointer_SyncQueueObj_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator {
-// addr: 0x140fdee10
+// addr: 0x140f1bbe0
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
 struct Item
@@ -15171,12 +15171,12 @@ void atexit_LowListIndex_EndEvent()
 }   // namespace ns_atexit_LowListIndex_EndEvent
 
 // @f4 0x142be44c0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

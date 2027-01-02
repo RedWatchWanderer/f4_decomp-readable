@@ -618,19 +618,19 @@ ConstructedObject* Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeC
 
 // @f4 0x1420f6830  Scaleform/render/Render_Context.h:960
 namespace ns_Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_EntryData_EntryType {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_TreeContainer_TreeNode[];
 
-struct CombatInventoryItem {
+struct ContextData_ImplMixin {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_EntryData_EntryType();
+    ContextData_ImplMixin* Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_EntryData_EntryType();
 };
 // Base class constructor.
-void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(CombatInventoryItem* item);
+void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(ContextData_ImplMixin* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_EntryData_EntryType()
+// Constructor.
+ContextData_ImplMixin* ContextData_ImplMixin::Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_EntryData_EntryType()
 {
     Scaleform_Render_TreeNode_NodeData_ctor_EntryData(this);
     vftable = Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_TreeContainer_TreeNode;

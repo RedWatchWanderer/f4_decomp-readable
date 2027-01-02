@@ -2405,8 +2405,8 @@ bool TargetQueue::Pop(NiPointer<BSSubBehaviorGraphSingletonData>& arItem)
 
 // @f4 0x141716910  bssystem/IDeferredDeleter.h:567
 namespace ns_CleanupQueue_PumpQueue_BSSubBehaviorGraphSingletonDataQueuePolicy {
-// addr: 0x140d33590
-// src: public symbols, PC_PDB_2019 0x140d33590
+// addr: 0x141716910
+// src: public symbols, PC_PDB_2019 0x141716910
 // CleanupQueue<QueuedFileQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::PumpQueue
 
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context

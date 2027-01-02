@@ -2280,10 +2280,10 @@ extern char* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t RobotModMenu_lambda_fec4ffef_helper_func_cdecl(layout::BSTTuple_TESBoundObject* RequiredItem)
 {
-    TESBoundObject* value1 = RequiredItem->First;
-    uint8_t result3 = FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, value1);
+    TESBoundObject* first = RequiredItem->First;
+    uint8_t result3 = FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, first);
     if (result3 == 0) {
-        FavoritesManager_ToggleComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, value1);
+        FavoritesManager_ToggleComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, first);
     }
     return BSContainer::Continue;
 }
@@ -3237,7 +3237,7 @@ int RobotModMenu_lambda_9df4f32c_operator_call(TypeMatcher* matcher, Form** arEq
 
 // @f4 0x140bb1aa0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_RobotModMenu_lambda_42dfe06b_operator_call {
-// addr: 0x1403546d0
+// addr: 0x140bb1aa0
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -4506,8 +4506,8 @@ int BSTArray_ForEach_lambda_e93a25ee(const ModArray* mods, const Functor* functo
 
 // @f4 0x140bb2b30  shared/ai/ActorValue.h:330
 namespace ns_ActorValue_ForEachActorValue_lambda_544ecaf4 {
-// addr: 0x140bb2c10
-// src: public symbol name, PC_PDB_2019 0x140bb2c10
+// addr: 0x140bb2b30
+// src: public symbol name, PC_PDB_2019 0x140bb2b30
 // ActorValue::ForEachActorValue<lambda>(arFunctor, aeType)
 
 struct ActorValueInfo
@@ -6597,13 +6597,13 @@ template BSTDefaultScatterTable<BGSKeyword const*, unsigned int>::TableEntry* BS
 // @f4 0x140bb5c10  game/interface/menus/RobotModMenu.h:70
 namespace ns_RobotModMenu_GetRankSuffix {
 
-class BGSProcedureRangeExecState
+class RobotModMenu
 {
 public:
     const void* RobotModMenu_GetRankSuffix() const;
 };
 
-const void* BGSProcedureRangeExecState::RobotModMenu_GetRankSuffix() const
+const void* RobotModMenu::RobotModMenu_GetRankSuffix() const
 {
     return "";
 }
@@ -6996,12 +6996,12 @@ void init_bhkConvert_vHk2BSScaleSC_RobotModMenu()
 
 // @f4 0x142bcfd20
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RobotModMenu {
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

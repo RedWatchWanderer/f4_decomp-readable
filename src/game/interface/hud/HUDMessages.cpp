@@ -4558,7 +4558,7 @@ BSTEventSink<ClearHUDMessagesEvent>* BSTEventSink<ClearHUDMessagesEvent>::BSTEve
 
 // @f4 0x140a42f70
 namespace ns_BSTEventSink_scalar_deleting_dtor_CanDisplayNextHUDMessage {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const BSTEventSink_BSTValueRequestEvent_CanDisplayNextHUDMessage_vftable[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -4568,7 +4568,7 @@ struct EventSink {
     EventSink* BSTEventSink_scalar_deleting_dtor_CanDisplayNextHUDMessage(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::BSTEventSink_scalar_deleting_dtor_CanDisplayNextHUDMessage(uint32_t flags)
 {
     vftable = BSTEventSink_BSTValueRequestEvent_CanDisplayNextHUDMessage_vftable;
@@ -8083,12 +8083,10 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDMessages()
 }
 
 // @f4 0x142bc9590
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

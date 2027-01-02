@@ -6326,8 +6326,8 @@ int BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_5aacbcfe(Cursor* arFu
 
 // @f4 0x140af6790  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_8e1ca40c {
-// addr: 0x140b01300
-// src: public symbol name, PC_PDB_2019 0x140b01300
+// addr: 0x140af6790
+// src: public symbol name, PC_PDB_2019 0x140af6790
 
 enum ForEachResult { Stop = 0, Continue = 1 };
 
@@ -6492,8 +6492,8 @@ ForEachResult BGSInventoryItem_ForEachStack_lambda_9f88af28(const BGSInventoryIt
 
 // @f4 0x140af6c80  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_fcae2324 {
-// addr: 0x140b01300
-// src: public symbol name, PC_PDB_2019 0x140b01300
+// addr: 0x140af6c80
+// src: public symbol name, PC_PDB_2019 0x140af6c80
 
 enum ForEachResult { Stop = 0, Continue = 1 };
 
@@ -8505,12 +8505,12 @@ void init_bhkConvert_vHk2BSScaleSC_InventoryUserUIInterface()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_InventoryUserUIInterface
 
 // @f4 0x142bcb710
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

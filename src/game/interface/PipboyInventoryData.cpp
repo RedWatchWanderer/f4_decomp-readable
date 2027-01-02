@@ -11038,12 +11038,12 @@ struct CountedTableObject {
 };
 
 // Marks the end of the backwards-walked table.  src: table address in the executable
-extern CountedTableEntry BSTSingletonSDMBase_pinstanceS_Pathing;
+extern CountedTableEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyInventoryData()
 {
     int index = 0x1fffff;
-    CountedTableEntry* entry = &BSTSingletonSDMBase_pinstanceS_Pathing;
+    CountedTableEntry* entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; index >= 0; --index) {
         CountedTableEntry* current = entry - 1;
         void* object = current->object;

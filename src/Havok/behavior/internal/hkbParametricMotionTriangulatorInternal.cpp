@@ -332,7 +332,7 @@ void hkPointerMap_dtor_hkgpTriangulatorType(void* apArg1)
 }
 
 // @f4 0x141a682a0  Havok/common/base/container/array/hkarray.inl:169
-// addr: 0x141505ed0
+// addr: 0x141a682a0
 // src: reasoned name
 
 class Allocator {

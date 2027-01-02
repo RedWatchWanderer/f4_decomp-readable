@@ -1447,7 +1447,7 @@ void* BSTLocklessQueue_PtrMultiProdCons_ctor_BGSTerrainVisibilityData(void* apAr
 
 // @f4 0x1407cd420  bsresource/bsresourceentrycache.h:341
 namespace ns_BSResource_REntryCache_ctor_BGSTerrainVisibilityData {
-// addr: 0x14066f5a0
+// addr: 0x1407cd420
 // src: public symbol (BSResource::REntryCache constructor, DAP allocator, 64 buckets)
 
 void* BSResource_DAP_Allocate(uint32_t size);

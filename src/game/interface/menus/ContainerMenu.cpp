@@ -2157,8 +2157,8 @@ void BGSListForm_ForEachInList_lambda_d94bfea7(BGSListForm *pListForm, TransferI
 
 // @f4 0x1412689e0  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_e684aac8 {
-// addr: 0x140b01300
-// src: public symbol name, PC_PDB_2019 0x140b01300
+// addr: 0x1412689e0
+// src: public symbol name, PC_PDB_2019 0x1412689e0
 
 enum ForEachResult { Stop = 0, Continue = 1 };
 
@@ -2758,7 +2758,7 @@ void* ScalarDeletingDestructor(nsContainerMenu::CanPickPocketAliasChecker* objec
 
 // @f4 0x1412697e0
 namespace ns_nsContainerMenu_ConfirmTakeAllTheThingsCallback_scalar_deleting_dtor {
-// src: RTTI (IMessageBoxCallback, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (ConfirmTakeAllTheThingsCallback, vtable slot 0 is its scalar deleting destructor)
 class IMessageBoxCallback
 {
 public:
@@ -2805,7 +2805,7 @@ namespace ns_OpenContainerMenuMessage_scalar_deleting_dtor {
 // The base class destructor, called on this object.
 void UIMessage_dtor(void* object);
 
-// src: RTTI (IUIMessageData, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (OpenContainerMenuMessage, vtable slot 0 is its scalar deleting destructor)
 class IUIMessageData
 {
 public:
@@ -3287,12 +3287,12 @@ void init_bhkConvert_vHk2BSScaleSC_ContainerMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ContainerMenu
 
 // @f4 0x142bf0f10
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

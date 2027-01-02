@@ -3341,7 +3341,7 @@ bool std_less_unsigned_int64_operator_call(void* a_unused, const unsigned __int6
 
 // @f4 0x142579e30
 namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_scalar_deleting_dtor {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const bnet_BaseCallback_vftable[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -3351,7 +3351,7 @@ struct EventSink {
     EventSink* bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_scalar_deleting_dtor(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_scalar_deleting_dtor(uint32_t flags)
 {
     vftable = bnet_BaseCallback_vftable;

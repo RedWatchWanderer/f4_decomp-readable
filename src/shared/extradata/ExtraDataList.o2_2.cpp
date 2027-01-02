@@ -7415,7 +7415,7 @@ void BSTArray_RemoveFast_ExtraLinkedRefChildren(InlineArray* self, uint32_t aiIn
 
 // @f4 0x1400b5360  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSTSmartPointer_RefrInteraction {
-// addr: 0x140fdee10
+// addr: 0x1400b5360
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
 struct Item

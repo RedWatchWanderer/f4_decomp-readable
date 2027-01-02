@@ -1900,7 +1900,7 @@ hkbInternal_hks_HksDynamicVector_iterator* hkbInternal_hks_HksDynamicVector_getS
 
 // @f4 0x141a4ff60  Havok/script/vm/virtualmachine/compiler/hksbuffer.h:733
 namespace ns_hkbInternal_hks_HksDynamicVector_getStartIterator_NamePart {
-// addr: 0x141a4fea0
+// addr: 0x141a4ff60
 // src: hkbInternal_hks_HksDynamicVector_getStartIterator_NamePart game code layout
 
 struct hkbInternal_hks_HksDynamicVector_Node

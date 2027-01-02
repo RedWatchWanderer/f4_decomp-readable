@@ -1141,7 +1141,7 @@ void init_bhkConvert_vHk2BSScaleSC_MovementTweenerAgentNodeFollower()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementTweenerAgentNodeFollower {
 // Dynamic atexit destructor for singleton reference counting // src: PDB 1.10.155
 
-extern unsigned char BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 
 struct SingletonEntry
 {
@@ -1152,7 +1152,7 @@ struct SingletonEntry
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementTweenerAgentNodeFollower(void)
 {
 	int i = 0x1fffff;
-	uint64_t **pSingleton = (uint64_t **)&BSTSingletonSDMBase_pinstanceS_Pathing[-0x10];
+	uint64_t **pSingleton = (uint64_t **)&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[16 * ((1 << 21) - 1)];
 	pSingleton += 2;
 	do
 	{

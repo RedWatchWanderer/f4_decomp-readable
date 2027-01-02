@@ -1812,7 +1812,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1418b63f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbBehaviorGraph_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1418b63f0
 // src: reasoned name
 
 class hkMemoryAllocator {

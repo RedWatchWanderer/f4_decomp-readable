@@ -4960,7 +4960,7 @@ namespace PowerArmor
 namespace InteractionUtils
 {
     // src: PC_PDB_2019 0x14019bee0 (the shared map's name for the passenger seat keyword)
-    const BGSKeyword* GetPassengerSeatKeyword();
+    const BGSKeyword* GetPassengerMountKeyword();
     // src: PC_PDB_2019 0x140199140
     bool CollectInteractionData(const TESRace& arRaceC, const SEX aeSexC, const bool abFirstC,
                                 const BGSAnimationSubGraphDataSingleton::Role aeRoleC, const unsigned int auiActionC,
@@ -5016,7 +5016,7 @@ bool AIProcess::CalculateMountPosition(Actor& arRider, Actor& arMount, float fXO
     bool bResult = false;
     if (pMiddleHigh)
     {
-        const BGSKeyword* passengerKeyword = InteractionUtils::GetPassengerSeatKeyword();
+        const BGSKeyword* passengerKeyword = InteractionUtils::GetPassengerMountKeyword();
         if (arMount.HasKeyword(passengerKeyword, 0))
         {
             BGSKeyword* pseatKeyword = PassengerInteraction::DetermineSeatKeyword(arRider, arMount);

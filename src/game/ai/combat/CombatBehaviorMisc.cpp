@@ -762,8 +762,8 @@ void CombatBehaviorEnableBlackboardFlag_Exit(CombatBehaviorEnableBlackboardFlag*
 {
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(CombatBehaviorController_pCurrentThread + 0x158);
     const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value291 + 0x68);
-    const uint64_t value401 = reinterpret_cast<uint64_t>(self->pFlag);
-    const uint32_t value431 = *reinterpret_cast<const uint32_t*>(value401 + 0x8);
+    const uint64_t flag = reinterpret_cast<uint64_t>(self->pFlag);
+    const uint32_t value431 = *reinterpret_cast<const uint32_t*>(flag + 0x8);
     const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value361 + 0x58);
     *reinterpret_cast<uint32_t*>(value461 + 0x48) = (*reinterpret_cast<const uint32_t*>(value461 + 0x48) & (~value431));
 }
@@ -2406,12 +2406,12 @@ uint64_t CombatPathingGoalPolicyReturnToCombatArea_SaveGame(layout::CombatPathin
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (bufferPosition + 12));
     }
     const uint32_t oldBufferPosition = apSaveGameBuffer->iBufferPosition;
-    const uint64_t value841 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
-    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + value841)) = goalLocationX;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + value841) + 0x4) = goalLocationY;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + value841) + 0x8) = goalLocationZ;
+    const uint64_t buffer = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + buffer)) = goalLocationX;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + buffer) + 0x4) = goalLocationY;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(oldBufferPosition) + buffer) + 0x8) = goalLocationZ;
     apSaveGameBuffer->iBufferPosition = (bufferPosition + 12);
-    return (static_cast<uint64_t>(oldBufferPosition) + value841);
+    return (static_cast<uint64_t>(oldBufferPosition) + buffer);
 }
 }   // namespace ns_CombatPathingGoalPolicyReturnToCombatArea_SaveGame
 
@@ -2887,12 +2887,12 @@ uint64_t CombatBehaviorStack_Allocate_CombatUnreachableTargetAddedEvent(layout::
     arg1->uiSize = (size + 8);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
-    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(oldSize) + value7) == 0) {
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    if ((static_cast<uint64_t>(oldSize) + buffer) == 0) {
         return arg2;
     }
-    CombatBehaviorEventSink_ctor_CombatBehaviorWaitForEvent_CombatUnreachableTargetAddedEvent((static_cast<uint64_t>(oldSize) + value7) + 0x1);
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x4) = 3;
+    CombatBehaviorEventSink_ctor_CombatBehaviorWaitForEvent_CombatUnreachableTargetAddedEvent((static_cast<uint64_t>(oldSize) + buffer) + 0x1);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x4) = 3;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatUnreachableTargetAddedEvent
@@ -2913,20 +2913,20 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorCheckUnreachableTarget(layou
     arg1->uiSize = (size + 0x50);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
-    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(oldSize) + value7) == 0) {
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    if ((static_cast<uint64_t>(oldSize) + buffer) == 0) {
         return arg2;
     }
-    CombatBehaviorEventSink_ctor_CombatBehaviorCheckUnreachableTarget_CombatUnreachableTargetAddedEvent((static_cast<uint64_t>(oldSize) + value7) + 0x1);
-    CombatBehaviorEventSink_ctor_CombatAreaChangedEvent((static_cast<uint64_t>(oldSize) + value7) + 0x2);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x14) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x1c) = 0;
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x30) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x20) = reinterpret_cast<uintptr_t>(BSTScatterTableKernel_deadbeef_AITimeStamp);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x38) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x40) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x44) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x48) = 0;
+    CombatBehaviorEventSink_ctor_CombatBehaviorCheckUnreachableTarget_CombatUnreachableTargetAddedEvent((static_cast<uint64_t>(oldSize) + buffer) + 0x1);
+    CombatBehaviorEventSink_ctor_CombatAreaChangedEvent((static_cast<uint64_t>(oldSize) + buffer) + 0x2);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x14) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x1c) = 0;
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x30) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x20) = reinterpret_cast<uintptr_t>(BSTScatterTableKernel_deadbeef_AITimeStamp);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x38) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x40) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x44) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x48) = 0;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCheckUnreachableTarget
@@ -7573,19 +7573,19 @@ extern "C" Cls* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyReturnToCombatA
 
 // @f4 0x141174510  game/ai/combat/CombatTunnelPath.inl:96
 namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindValidLocation {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFindValidLocation[];
 
-struct CombatInventoryItem {
+struct CombatNavmeshSearchTunnel {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindValidLocation();
+    CombatNavmeshSearchTunnel* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindValidLocation();
 };
 // Base class constructor.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindValidLocation_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindValidLocation_CombatPathingSearchPolicyTunnel(CombatNavmeshSearchTunnel* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindValidLocation()
+// Constructor.
+CombatNavmeshSearchTunnel* CombatNavmeshSearchTunnel::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFindValidLocation()
 {
     CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindValidLocation_CombatPathingSearchPolicyTunnel(this);
     vftable = CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFindValidLocation;
@@ -7595,19 +7595,19 @@ CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatP
 
 // @f4 0x141174540  game/ai/combat/CombatTunnelPath.inl:96
 namespace ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyReturnToCombatArea {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyReturnToCombatArea[];
 
-struct CombatInventoryItem {
+struct CombatNavmeshSearchTunnel {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyReturnToCombatArea();
+    CombatNavmeshSearchTunnel* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyReturnToCombatArea();
 };
 // Base class constructor.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyTunnel(CombatInventoryItem* item);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyTunnel(CombatNavmeshSearchTunnel* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyReturnToCombatArea()
+// Constructor.
+CombatNavmeshSearchTunnel* CombatNavmeshSearchTunnel::CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyReturnToCombatArea()
 {
     CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyTunnel(this);
     vftable = CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyReturnToCombatArea;
@@ -9907,7 +9907,7 @@ void CombatPath_Fail(CombatPath* path);
 // Base class destructor.
 void CombatCoveredPath_dtor(CombatCoveredPath* path);
 
-// src: RTTI - CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation> destructor.
+// Destructor.
 void CombatPathT::CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation()
 {
     vftable = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation;

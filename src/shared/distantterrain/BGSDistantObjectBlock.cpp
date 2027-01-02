@@ -1082,8 +1082,8 @@ void BGSDistantObjectBlock_DisableBlockVisibility()
 
 // @f4 0x1407a8060  shared/distantterrain/BGSDistantObjectBlock.cpp:310
 namespace ns_BGSDistantObjectBlock_EnableBlockVisibility {
-// addr: 0x1407a7fc0
-// src: PC_PDB_2019 0x1407a7fc0
+// addr: 0x1407a8060
+// src: PC_PDB_2019 0x1407a8060
 
 // src: reasoned name
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *entry);
@@ -7388,9 +7388,9 @@ void** PointerBlockPool_AllocateSlot(BSTObjectArena* pool)
 
 // @f4 0x1407aedc0  bsresource/bsresourcestreamer.h:325
 namespace ns_BSResource_Streamer_ScheduleRequest_BGSDistantObjectBlock {
-// addr: 0x1400f31f0
-// src: PC_PDB_2019 0x1400f31f0
-// src: public symbol name, PC_PDB_2019 0x1400f31f0
+// addr: 0x1407aedc0
+// src: PC_PDB_2019 0x1407aedc0
+// src: public symbol name, PC_PDB_2019 0x1407aedc0
 
 // request used as the key when a null request is compared
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock;

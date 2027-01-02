@@ -2526,7 +2526,7 @@ unsigned int BSQueuedResourceCollection::BSQueuedResourceCollection_ProcessBusyH
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_29a6501f {
 struct lambda_29a6501f { int aeNewPriority; };   // the members used here
 
-// addr: 0x141c9e280
+// addr: 0x141c99050
 // src: reasoned name
 
 extern "C" {

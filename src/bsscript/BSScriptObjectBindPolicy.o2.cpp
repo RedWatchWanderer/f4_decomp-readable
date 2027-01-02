@@ -4390,7 +4390,7 @@ void std_Wrap_alloc_construct_bnet_VCCS_AssociatedMedia_2(void* unused, S_bnet_V
 
 // @f4 0x1426d1740
 namespace ns_std_allocator_traits_construct_bnet_VCCS_AssociatedMedia_2 {
-// addr: 0x1426d1710
+// addr: 0x1426d1740
 // src: reasoned
 
 struct S_bnet_VCCS_AssociatedMedia_ctor

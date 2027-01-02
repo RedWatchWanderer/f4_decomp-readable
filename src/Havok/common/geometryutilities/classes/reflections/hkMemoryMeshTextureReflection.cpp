@@ -169,7 +169,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkMeshTexture_scalar_deleting_dtor
 
 // @f4 0x141df09a0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.h:89
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool hkMemoryMeshTexture_isReadOnly()
 {
     return false;

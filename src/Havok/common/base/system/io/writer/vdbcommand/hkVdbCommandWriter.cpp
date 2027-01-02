@@ -138,7 +138,7 @@ int hkVdbCommandWriter::write(const void* buf, int nbytes)
 
 // @f4 0x141a9e270  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_char_hkContainerDebugAllocator_dtor {
-// addr: 0x1416dd8e0
+// addr: 0x141a9e270
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {
@@ -213,7 +213,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141a9e390  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_char_hkContainerDebugAllocator_clearAndDeallocate {
-// addr: 0x1416dd8e0
+// addr: 0x141a9e390
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {

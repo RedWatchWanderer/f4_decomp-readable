@@ -2330,8 +2330,8 @@ uint32_t TESContainer_ForEachContainerObject_lambda_186ccedc(TESContainer* list,
 
 // @f4 0x140712f00  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_3d582481 {
-// addr: 0x140d23300
-// src: public symbol name, PC_PDB_2019 0x140d23300
+// addr: 0x140712f00
+// src: public symbol name, PC_PDB_2019 0x140712f00
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 
@@ -2471,7 +2471,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_BGSProcedureUseWeapon(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BGSProcedureUseWeapon(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BGSProcedureUseWeapon;
@@ -4186,12 +4186,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureUseWeapon()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureUseWeapon
 
 // @f4 0x142bbc210
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

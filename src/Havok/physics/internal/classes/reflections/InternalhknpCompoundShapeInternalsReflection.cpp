@@ -1774,7 +1774,7 @@ void hknpDynamicCompoundShapeTree_operator_delete(void* p)
 
 // @f4 0x1419970b0  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:31
 namespace ns_hknpStaticCompoundShapeTree_operator_delete {
-// addr: 0x1400656d0
+// addr: 0x1419970b0
 // src: reasoned
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;

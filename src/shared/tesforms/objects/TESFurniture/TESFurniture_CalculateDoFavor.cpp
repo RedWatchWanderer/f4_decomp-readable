@@ -139,7 +139,7 @@ public:
         bool abArg8,
         bool abArg9);
 
-    void SetPCapLineFired(bool abFired);
+    void SetDoingCommand(bool abFired);
 };
 
 class TESObjectREFR : public TESForm
@@ -286,7 +286,7 @@ COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned
     {
         apActor->pCurrentProcess->ProcessGreet(
             apActor, DT_FAVORS, kSubtype_Refuse, pPlayer, 0, false, false, true, false);
-        apActor->pCurrentProcess->SetPCapLineFired(false);
+        apActor->pCurrentProcess->SetDoingCommand(false);
         eResult = COMMAND_REFUSAL_IMPOSSIBLE;
     }
 

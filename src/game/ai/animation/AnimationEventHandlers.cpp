@@ -8088,7 +8088,7 @@ public:
     DialogueItem* GetGreetingInfo();
     void StopSoundHandle(ACTOR_SOUND_HANDLE aeHandle);
     void PlayVoiceFile(DialogueResponse* apResponse, Actor* apSpeaker, BGSSoundOutput* apOutputModel, bool abFlag);
-    void SetPlayingPCap(bool abPlaying);
+    void SetPCapLineFired(bool abPlaying);
     void SetPCapLineFailed(bool abFailed); // AIProcess::SetPCapLineFailed (not in the map)
 };
 
@@ -8126,7 +8126,7 @@ bool StartPCapVoiceHandler::executeHandler(Actor& arActor, const BSFixedString&)
                 }
             }
         }
-        arActor.QCurrentProcess()->SetPlayingPCap(true);
+        arActor.QCurrentProcess()->SetPCapLineFired(true);
         arActor.QCurrentProcess()->SetPCapLineFailed(false);
     }
     return true;
@@ -12878,7 +12878,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_AttackWinStartHandler(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_AttackWinStartHandler(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_AttackWinStartHandler;
@@ -13427,7 +13427,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_BowReleaseHandler(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BowReleaseHandler(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BowReleaseHandler;
@@ -14844,7 +14844,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_EndSummonAnimationHandler(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_EndSummonAnimationHandler(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_EndSummonAnimationHandler;
@@ -16079,7 +16079,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_HeadTrackingRotationOffHandler(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_HeadTrackingRotationOffHandler(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_HeadTrackingRotationOffHandler;
@@ -18574,7 +18574,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_RagdollStartHandler(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_RagdollStartHandler(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_RagdollStartHandler;
@@ -19557,7 +19557,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_StartFloatingHandler(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_StartFloatingHandler(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_StartFloatingHandler;
@@ -20029,7 +20029,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_UncullFurnitureBoneHandler(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_UncullFurnitureBoneHandler(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_UncullFurnitureBoneHandler;
@@ -20866,7 +20866,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_WeaponFireHandler(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_WeaponFireHandler(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_WeaponFireHandler;
@@ -20973,7 +20973,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_WeaponSwingHandler(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_WeaponSwingHandler(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_WeaponSwingHandler;

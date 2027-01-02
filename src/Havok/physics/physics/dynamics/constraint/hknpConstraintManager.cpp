@@ -522,12 +522,12 @@ struct hkHandle {
 namespace hkMath {
 
 template <typename T, typename U>
-T max2(T x, U y);
+T min2(T x, U y);
 
 // src: PC_PDB_2019 0x141761d20
 template <>
 hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>
-max2<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>, unsigned int>(
+min2<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>, unsigned int>(
     hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> x,
     unsigned int y) {
     return (x < y) ? x : hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>(y);

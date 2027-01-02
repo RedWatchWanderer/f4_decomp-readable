@@ -12592,8 +12592,8 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartC
 
 // @f4 0x14053fe00  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_573b1479 {
-// addr: 0x14053fd70
-// src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
+// addr: 0x14053fe00
+// src: Fallout4 PC_PDB_2019 0x14053fe00 TES::ForEachLoadedCell
 
 
 struct ForEachReferenceFunc {
@@ -12630,8 +12630,8 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartC
 
 // @f4 0x14053fe90  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_a5f6bec2 {
-// addr: 0x14053fd70
-// src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
+// addr: 0x14053fe90
+// src: Fallout4 PC_PDB_2019 0x14053fe90 TES::ForEachLoadedCell
 
 
 struct ForEachReferenceFunc {
@@ -14671,7 +14671,7 @@ void BSResource_EntryBucketQueue_Process_lambda_f0b46634(BSResource_EntryBucketQ
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_02dfc106 {
 struct lambda_02dfc106 { int aeNewPriority; };   // the members used here
 
-// addr: 0x141c9e280
+// addr: 0x1405457f0
 // src: reasoned name
 
 extern "C" {

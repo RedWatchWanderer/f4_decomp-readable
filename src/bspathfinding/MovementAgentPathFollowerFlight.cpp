@@ -1477,13 +1477,13 @@ void BSTDerivedCreator_MovementAgentPathFollowerFlight_MovementAgent_Destroy(voi
 namespace ns_IMovementQueryFlight_QClassType {
 extern char IMovementQueryFlight_TypeString;
 
-class BGSProcedureRangeExecState
+class IMovementQueryFlight
 {
 public:
     const void* IMovementQueryFlight_QClassType() const;
 };
 
-const void* BGSProcedureRangeExecState::IMovementQueryFlight_QClassType() const
+const void* IMovementQueryFlight::IMovementQueryFlight_QClassType() const
 {
     return &IMovementQueryFlight_TypeString;
 }

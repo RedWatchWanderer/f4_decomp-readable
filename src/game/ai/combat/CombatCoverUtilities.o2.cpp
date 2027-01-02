@@ -1839,13 +1839,13 @@ unsigned int CombatCoverSearchData::QLowNarrowCoverHeight() {
 namespace ns_FixedStrings_QMantleDistance {
 extern char FixedStrings_strMantleDistance;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QMantleDistance() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QMantleDistance() const
+const void* FixedStrings::FixedStrings_QMantleDistance() const
 {
     return &FixedStrings_strMantleDistance;
 }
@@ -1855,13 +1855,13 @@ const void* BGSProcedureRangeExecState::FixedStrings_QMantleDistance() const
 namespace ns_FixedStrings_QMantleHeight {
 extern char FixedStrings_strMantleHeight;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QMantleHeight() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QMantleHeight() const
+const void* FixedStrings::FixedStrings_QMantleHeight() const
 {
     return &FixedStrings_strMantleHeight;
 }
@@ -2007,13 +2007,13 @@ unsigned CombatCoverLocation::QPartialCover() { return (Flags >> 10) & 1; }
 namespace ns_FixedStrings_QPartialCover {
 extern char FixedStrings_strPartialCover;
 
-class BGSProcedureRangeExecState
+class FixedStrings
 {
 public:
     const void* FixedStrings_QPartialCover() const;
 };
 
-const void* BGSProcedureRangeExecState::FixedStrings_QPartialCover() const
+const void* FixedStrings::FixedStrings_QPartialCover() const
 {
     return &FixedStrings_strPartialCover;
 }

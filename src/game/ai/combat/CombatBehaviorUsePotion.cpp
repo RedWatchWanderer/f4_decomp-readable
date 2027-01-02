@@ -1225,14 +1225,14 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeCreateContextNode1<CombatBehavi
 
 // @f4 0x1411d8560
 namespace ns_CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor_CombatBehaviorContextUsePotion {
-struct CombatBehaviorTreeNode
+struct CombatBehaviorTreeCreateContextNode
 {
-    CombatBehaviorTreeNode* CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor_CombatBehaviorContextUsePotion(uint32_t deleteFlags);
+    CombatBehaviorTreeCreateContextNode* CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor_CombatBehaviorContextUsePotion(uint32_t deleteFlags);
 };
 
-void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeNode* node);
+void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeCreateContextNode* node);
 
-CombatBehaviorTreeNode* CombatBehaviorTreeNode::CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor_CombatBehaviorContextUsePotion(uint32_t deleteFlags)
+CombatBehaviorTreeCreateContextNode* CombatBehaviorTreeCreateContextNode::CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor_CombatBehaviorContextUsePotion(uint32_t deleteFlags)
 {
     CombatBehaviorTreeNode_dtor(this);
     if (deleteFlags & 1)
@@ -1885,7 +1885,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorUsePotion()
 
 // @f4 0x142bed6d0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorUsePotion {
-extern char BSTSingletonSDMBase_pinstanceS_Pathing;
+extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x2000000];
 
 // Stand-in for the refcounted objects the table holds (Q5 flagged until include/ has the class).
 class NiRefObject {
@@ -1898,8 +1898,8 @@ public:
 
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorUsePotion()
 {
-    int i = 0x1fffff;
-    char* end = &BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    char* end = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + sizeof(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
     for (; i >= 0; i--) {
         end -= 0x10;
         NiRefObject* node = *(NiRefObject**)end;

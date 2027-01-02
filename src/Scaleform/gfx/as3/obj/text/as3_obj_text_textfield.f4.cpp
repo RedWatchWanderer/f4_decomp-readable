@@ -737,7 +737,7 @@ namespace GFx
 {
 namespace NumberUtil
 {
-double POSITIVE_INFINITY();
+double NaN();
 }
 
 namespace AS3
@@ -890,7 +890,7 @@ void ThunkFunc2<Instances::fl_text::TextField, 69, long, double, double>::Func(c
     Instances::fl_text::TextField* self = reinterpret_cast<Instances::fl_text::TextField*>(obj.GetObject());
     UnboxArgV2<long, double, double> args(
         vm, result, argc, argv,
-        DefArgs2<double, double>(NumberUtil::POSITIVE_INFINITY(), NumberUtil::POSITIVE_INFINITY()));
+        DefArgs2<double, double>(NumberUtil::NaN(), NumberUtil::NaN()));
     if (!vm.IsException())
         (self->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_69)(args.r, args.a0, args.a1);
 }
@@ -1223,7 +1223,7 @@ namespace GFx
 {
 namespace NumberUtil
 {
-double POSITIVE_INFINITY();
+double NaN();
 }
 
 namespace AS3
@@ -1376,7 +1376,7 @@ void ThunkFunc2<Instances::fl_text::TextField, 72, long, double, double>::Func(c
     Instances::fl_text::TextField* self = reinterpret_cast<Instances::fl_text::TextField*>(obj.GetObject());
     UnboxArgV2<long, double, double> args(
         vm, result, argc, argv,
-        DefArgs2<double, double>(NumberUtil::POSITIVE_INFINITY(), NumberUtil::POSITIVE_INFINITY()));
+        DefArgs2<double, double>(NumberUtil::NaN(), NumberUtil::NaN()));
     if (!vm.IsException())
         (self->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextField_72)(args.r, args.a0, args.a1);
 }
@@ -1882,7 +1882,7 @@ namespace Scaleform {
 namespace GFx {
 
 namespace NumberUtil {
-    double POSITIVE_INFINITY();
+    double NaN();
 }
 
 namespace AS3 {
@@ -1947,7 +1947,7 @@ struct UnboxResult {
     Value& result;
     double res;
 
-    UnboxResult(VM& v, Value& r) : vm(v), result(r), res(NumberUtil::POSITIVE_INFINITY()) {}
+    UnboxResult(VM& v, Value& r) : vm(v), result(r), res(NumberUtil::NaN()) {}
     ~UnboxResult() {
         if (!vm.IsException()) {
             result.AssignUnsafe(res);
@@ -2000,7 +2000,7 @@ struct ThunkFunc3 {
 template <class T, int N, class R, class A1, class A2, class A3>
 void ThunkFunc3<T, N, R, A1, A2, A3>::Func(const ThunkInfo&, VM& vm, const Value& obj, Value& result, unsigned int argc, const Value* argv) {
     T* pThis = static_cast<T*>(obj.value.VObj);
-    UnboxArgV3<R, A1, A2, A3> args(vm, result, argc, argv, NumberUtil::POSITIVE_INFINITY(), NumberUtil::POSITIVE_INFINITY());
+    UnboxArgV3<R, A1, A2, A3> args(vm, result, argc, argv, NumberUtil::NaN(), NumberUtil::NaN());
     if (!vm.IsException()) {
         (pThis->*Scaleform_GFx_AS3_ThunkFunc3_Method_TextSnapshot_6)(args.res, args.a1, args.a2, args.a3);
     }

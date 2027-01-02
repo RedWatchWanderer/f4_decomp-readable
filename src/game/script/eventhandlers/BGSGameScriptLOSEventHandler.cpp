@@ -3321,7 +3321,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
 
 // @f4 0x141335280
 namespace ns_std_Func_base_scalar_deleting_dtor_Object_TESObjectREFR {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_Object_TESObjectREFR[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -3331,7 +3331,7 @@ struct EventSink {
     EventSink* std_Func_base_scalar_deleting_dtor_Object_TESObjectREFR(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_base_scalar_deleting_dtor_Object_TESObjectREFR(uint32_t flags)
 {
     vftable = std_Func_base_vftable_Object_TESObjectREFR;
@@ -3345,7 +3345,7 @@ EventSink* EventSink::std_Func_base_scalar_deleting_dtor_Object_TESObjectREFR(ui
 
 // @f4 0x1413352d0
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_5016f41b {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_BSScrapArray[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -3355,7 +3355,7 @@ struct EventSink {
     EventSink* std_Func_impl_scalar_deleting_dtor_lambda_5016f41b(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_5016f41b(uint32_t flags)
 {
     vftable = std_Func_base_vftable_BSScrapArray;
@@ -3369,7 +3369,7 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_5016f41b(uint32_
 
 // @f4 0x141335320
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_ec6ecb62 {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_Object_TESObjectREFR[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -3379,7 +3379,7 @@ struct EventSink {
     EventSink* std_Func_impl_scalar_deleting_dtor_lambda_ec6ecb62(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_ec6ecb62(uint32_t flags)
 {
     vftable = std_Func_base_vftable_Object_TESObjectREFR;
@@ -4135,7 +4135,7 @@ template BSTArrayIterator<BSTSmartPointer<GameScript::Internal::LOSEventData, BS
 
 // @f4 0x141335de0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSTSmartPointer_GameScript_Internal_LOSEventData_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator {
-// addr: 0x140fdee10
+// addr: 0x141335de0
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
 struct Item

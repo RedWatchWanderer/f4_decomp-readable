@@ -1211,13 +1211,13 @@ unsigned int WriteSuspendedStackFunctor::QSuccess() {
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSTSmartPointer_BSScript_Stack {
 extern char BSTScatterTableKernel_deadbeef_BSScript_Stack_BSTSmartPointerIntrusiveRefCount;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_BSTSmartPointer_BSScript_Stack() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSTSmartPointer_BSScript_Stack() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_BSTSmartPointer_BSScript_Stack() const
 {
     return &BSTScatterTableKernel_deadbeef_BSScript_Stack_BSTSmartPointerIntrusiveRefCount;
 }
@@ -1227,13 +1227,13 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSScript_Stack_BSTScatterTableScrapAllocator {
 extern char BSTScatterTableKernel_deadbeef_BSScript_Stack_BSTScatterTableScrapAllocator;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_BSScript_Stack_BSTScatterTableScrapAllocator() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSScript_Stack_BSTScatterTableScrapAllocator() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_BSScript_Stack_BSTScatterTableScrapAllocator() const
 {
     return &BSTScatterTableKernel_deadbeef_BSScript_Stack_BSTScatterTableScrapAllocator;
 }
@@ -1247,13 +1247,13 @@ template BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSScript::ObjectT
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_ScriptNode {
 extern char BSTScatterTableKernel_deadbeef_ScriptNode;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_ScriptNode() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_ScriptNode() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_ScriptNode() const
 {
     return &BSTScatterTableKernel_deadbeef_ScriptNode;
 }
@@ -1267,13 +1267,13 @@ template BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSScript::StructT
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_TargetList {
 extern char BSTScatterTableKernel_deadbeef_TargetList;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_TargetList() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_TargetList() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_TargetList() const
 {
     return &BSTScatterTableKernel_deadbeef_TargetList;
 }
@@ -1283,13 +1283,13 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Ta
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_VirtualMachine {
 extern char BSTScatterTableKernel_deadbeef_VirtualMachine;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_VirtualMachine() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_VirtualMachine() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_VirtualMachine() const
 {
     return &BSTScatterTableKernel_deadbeef_VirtualMachine;
 }
@@ -1299,13 +1299,13 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Vi
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSTSmallSharedArray {
 extern char BSTScatterTableKernel_deadbeef_AttachedScript;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_BSTSmallSharedArray() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSTSmallSharedArray() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_BSTSmallSharedArray() const
 {
     return &BSTScatterTableKernel_deadbeef_AttachedScript;
 }
@@ -1319,13 +1319,13 @@ template BSTDefaultScatterTable<unsigned __int64, BSTSmartPointer<BSScript::Inte
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_uint64_Object {
 extern char BSTScatterTableKernel_deadbeef_uint64_Object;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_uint64_Object() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_uint64_Object() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_uint64_Object() const
 {
     return &BSTScatterTableKernel_deadbeef_uint64_Object;
 }

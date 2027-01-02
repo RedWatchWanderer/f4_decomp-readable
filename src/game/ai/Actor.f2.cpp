@@ -6132,8 +6132,8 @@ public:
     return pCurrentProcess && !IsOnMount() ? AIProcess_GetDesiredSpeed(pCurrentProcess)
                                            : 0.0f;
   }
-  float GetPitch() const {
-    return pCurrentProcess ? pCurrentProcess->GetPitch() : 0.0f;
+  float GetDirection() const {
+    return pCurrentProcess ? pCurrentProcess->GetDirection() : 0.0f;
   }
 
 protected:
@@ -6197,7 +6197,7 @@ bool Actor::InitializeAnimationGraphVariables(
     BShkbAnimationGraph_SetVariableImpl_int(aspAnimGraph.pPtr, FixedStrings_strSyncTurnState, direction);
     int steep = 0, downward = 0;
     if (moving) {
-      float fdirection = GetPitch();
+      float fdirection = GetDirection();
       const float pi = 3.14159265358979323846f;
       if (fdirection > pi)
         fdirection = fmodf(fdirection - -pi, 2 * pi) - pi;

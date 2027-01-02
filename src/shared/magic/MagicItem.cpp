@@ -2682,7 +2682,7 @@ BSContainer::ForEachResult BSTArray<EffectItem*, BSTArrayHeapAllocator>::ForEach
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_3917b636 {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
 
-// addr: 0x141c9e280
+// addr: 0x1400799f0
 // src: reasoned name
 
 extern "C" {

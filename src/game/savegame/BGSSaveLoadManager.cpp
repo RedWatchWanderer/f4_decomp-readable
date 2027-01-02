@@ -4868,8 +4868,8 @@ void TraverseEntries(Table* table) {
 
 // @f4 0x140cf56d0  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_50a8b7ee {
-// addr: 0x14053fd70
-// src: Fallout4 PC_PDB_2019 0x14053fd70 TES::ForEachLoadedCell
+// addr: 0x140cf56d0
+// src: Fallout4 PC_PDB_2019 0x140cf56d0 TES::ForEachLoadedCell
 
 
 struct ForEachReferenceFunc {
@@ -6352,7 +6352,7 @@ template BSTSet<BGSLocation*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140cf7e00  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uint64_CombatObjectBase {
-// addr: 0x140364e60
+// addr: 0x140cf7e00
 // src: reasoned from PC_PDB_2019 0x140364e60 (BSTScatterTableBase destructor, BSGeometry to NiPointer of BSFadeNode)
 
 // src: reasoned from PC_PDB_2019 0x140364e60
@@ -7127,7 +7127,7 @@ void* CombatObjectSharedSaveLoadManager_scalar_deleting_dtor(CombatObjectSharedS
 
 // @f4 0x140cf8e40
 namespace ns_LoadGameMissingContentCallBack_scalar_deleting_dtor {
-// src: RTTI (IMessageBoxCallback, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (LoadGameMissingContentCallBack, vtable slot 0 is its scalar deleting destructor)
 class IMessageBoxCallback
 {
 public:
@@ -7163,7 +7163,7 @@ void* BSScript_MergedBoundScript_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140cf8ef0
 namespace ns_ObsoleteSaveCallback_scalar_deleting_dtor {
-// src: RTTI (IMessageBoxCallback, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (ObsoleteSaveCallback, vtable slot 0 is its scalar deleting destructor)
 class IMessageBoxCallback
 {
 public:
@@ -8305,13 +8305,13 @@ unsigned int BSSaveDataSystemUtility::QActive() {
 namespace ns_BSTSingletonSDMOpStaticBuffer_CombatObjectSharedSaveLoadManager_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_CombatObjectSharedSaveLoadManager;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_CombatObjectSharedSaveLoadManager_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_CombatObjectSharedSaveLoadManager_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_CombatObjectSharedSaveLoadManager_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_cBuffer_CombatObjectSharedSaveLoadManager;
 }

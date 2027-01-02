@@ -328,14 +328,14 @@ bool BSScript_NativeFunction0_EnchantmentItem_bool_HasStub(Attached12ed* self)
 }
 
 // @f4 0x1413bf9d0  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_EnchantmentItem_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_EnchantmentItem_IsValid()
+bool SelfTraits::BSScript_SelfTraits_EnchantmentItem_IsValid()
 {
     return vtable != 0;
 }

@@ -88,13 +88,13 @@ template unsigned int BSTDefaultScatterTable<unsigned __int64, BSTSmartPointer<G
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_Object_BSTSetKeyValuePolicy {
 extern char BSTScatterTableKernel_deadbeef_Object_BSTSetKeyValuePolicy;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_Object_BSTSetKeyValuePolicy() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Object_BSTSetKeyValuePolicy() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_Object_BSTSetKeyValuePolicy() const
 {
     return &BSTScatterTableKernel_deadbeef_Object_BSTSetKeyValuePolicy;
 }
@@ -104,13 +104,13 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Ob
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_HitFilterSet {
 extern char BSTScatterTableKernel_deadbeef_HitFilterSet;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_HitFilterSet() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_HitFilterSet() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_HitFilterSet() const
 {
     return &BSTScatterTableKernel_deadbeef_HitFilterSet;
 }
@@ -120,13 +120,13 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Hi
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_MagicEffectApplyFilterSet {
 extern char BSTScatterTableKernel_deadbeef_MagicEffectApplyFilterSet;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_MagicEffectApplyFilterSet() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_MagicEffectApplyFilterSet() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_MagicEffectApplyFilterSet() const
 {
     return &BSTScatterTableKernel_deadbeef_MagicEffectApplyFilterSet;
 }
@@ -3562,12 +3562,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSGameScriptCombatEventHandler()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSGameScriptCombatEventHandler
 
 // @f4 0x142bf7130
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

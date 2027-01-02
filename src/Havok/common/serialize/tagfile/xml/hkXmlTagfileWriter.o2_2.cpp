@@ -154,7 +154,7 @@ void Context_dtor(Context* buffer)
 
 // @f4 0x1417f1fc0
 namespace ns_Indenter_dtor_hkXmlTagfileWriter {
-// addr: 0x1416dd8e0
+// addr: 0x1417f1fc0
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {

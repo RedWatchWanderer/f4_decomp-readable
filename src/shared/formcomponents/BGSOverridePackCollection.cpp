@@ -439,7 +439,7 @@ void ArrayOwner::BGSListForm_ForEachInList_PackListFilterFunc(Visitor* arFunc)
 
 // @f4 0x140146270  shared/tesforms/gameplay/BGSListForm.h:75
 namespace ns_BGSListForm_ForEachInList_lambda_c1e4796a {
-// addr: 0x1401f8300
+// addr: 0x140146270
 // src: reasoned
 
 void TESPackage_QInterruptOverrideType(void* item);

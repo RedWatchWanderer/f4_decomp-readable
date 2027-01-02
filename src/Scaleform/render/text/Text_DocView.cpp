@@ -7059,7 +7059,7 @@ namespace Scaleform {
 namespace Render {
 namespace Text {
 namespace LineBuffer {
-class LineData8 {
+class LineData32 {
 public:
     int GetOffsetY() const;
 };
@@ -7068,7 +7068,7 @@ public:
 }
 }
 
-int Scaleform::Render::Text::LineBuffer::LineData8::GetOffsetY() const
+int Scaleform::Render::Text::LineBuffer::LineData32::GetOffsetY() const
 {
     return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0xc);
 }

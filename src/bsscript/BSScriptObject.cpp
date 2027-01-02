@@ -1528,7 +1528,7 @@ void* std_Func_base_scalar_deleting_dtor_bool_Object(void** self, uint32_t flags
 
 // @f4 0x1426ee620
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_aa508c04 {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_bool_Object[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -1538,7 +1538,7 @@ struct EventSink {
     EventSink* std_Func_impl_scalar_deleting_dtor_lambda_aa508c04(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_aa508c04(uint32_t flags)
 {
     vftable = std_Func_base_vftable_bool_Object;

@@ -3526,13 +3526,13 @@ bool NavMeshObstacleManager_QIsPaused(const NavMeshObstacleManager* self)
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_ushort_BSTScatterTableScrapAllocator {
 extern char BSTScatterTableKernel_deadbeef_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_ushort_BSTScatterTableScrapAllocator() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_ushort_BSTScatterTableScrapAllocator() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_ushort_BSTScatterTableScrapAllocator() const
 {
     return &BSTScatterTableKernel_deadbeef_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator;
 }

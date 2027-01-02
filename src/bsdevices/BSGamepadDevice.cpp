@@ -364,13 +364,13 @@ template const BSFixedStringCS& BSTScatterTableEntry<BSFixedStringCS, unsigned i
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSInputDevice {
 extern char BSTScatterTableKernel_deadbeef_BSInputDevice;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_BSInputDevice() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSInputDevice() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_BSInputDevice() const
 {
     return &BSTScatterTableKernel_deadbeef_BSInputDevice;
 }

@@ -55,7 +55,7 @@ void cleanupLoadedObjecthkcdPlanarCsgOperand(hkcdPlanarCsgOperand* p)
 
 // @f4 0x141de9350  Havok/geometry/collide/classes/reflections/hkcdPlanarCsgOperandReflection.cpp:141
 namespace ns_getVtablehkcdPlanarCsgOperand {
-// addr: 0x141de9030
+// addr: 0x141de9350
 // src: reasoned from disassembly of hkMemoryResourceContainer construction
 
 struct hkFinishLoadedObjectFlag

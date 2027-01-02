@@ -2294,7 +2294,7 @@ template struct hkArrayBase<Elem>;
 
 // @f4 0x141f17bb0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkFindUniquePositionsUtil_Entry_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141f17bb0
 // src: reasoned name
 
 class hkMemoryAllocator {

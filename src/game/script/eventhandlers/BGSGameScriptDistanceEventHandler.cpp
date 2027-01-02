@@ -2962,7 +2962,7 @@ void* std_Func_impl_scalar_deleting_dtor_DistanceEventData(void** self, uint32_t
 
 // @f4 0x14147e7d0
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_a3690e09 {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_BSScrapArray[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -2972,7 +2972,7 @@ struct EventSink {
     EventSink* std_Func_impl_scalar_deleting_dtor_lambda_a3690e09(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_a3690e09(uint32_t flags)
 {
     vftable = std_Func_base_vftable_BSScrapArray;
@@ -3468,7 +3468,7 @@ template BSTArrayIterator<BSTSmartPointer<GameScript::Internal::DistanceEventDat
 }   // namespace ns_BSTArray_RemoveAt_DistanceEventData
 
 // @f4 0x14147efd0  bscore/BSTArray.inl:1121
-// addr: 0x140fdee10
+// addr: 0x14147efd0
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
 struct Item

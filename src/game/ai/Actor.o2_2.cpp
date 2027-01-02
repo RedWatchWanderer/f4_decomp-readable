@@ -12845,8 +12845,8 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem(unsigned char aeFormTy
 
 // @f4 0x140dd6f10  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_345806c1 {
-// addr: 0x140d23300
-// src: public symbol name, PC_PDB_2019 0x140d23300
+// addr: 0x140dd6f10
+// src: public symbol name, PC_PDB_2019 0x140dd6f10
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 
@@ -13013,8 +13013,8 @@ BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_407bc
 
 // @f4 0x140dd7280  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_55818fe8 {
-// addr: 0x140d23300
-// src: public symbol name, PC_PDB_2019 0x140d23300
+// addr: 0x140dd7280
+// src: public symbol name, PC_PDB_2019 0x140dd7280
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 
@@ -13576,8 +13576,8 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_916f0b18(void* object, FlagValue a
 
 // @f4 0x140dd7a10  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_b8a506a9 {
-// addr: 0x140d23300
-// src: public symbol name, PC_PDB_2019 0x140d23300
+// addr: 0x140dd7a10
+// src: public symbol name, PC_PDB_2019 0x140dd7a10
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 
@@ -13723,8 +13723,8 @@ void TESObjectREFR::ForEachEquippedItem(InventoryEntry* arFunctor)
 
 // @f4 0x140dd7d30  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_d7252f00 {
-// addr: 0x140d23300
-// src: public symbol name, PC_PDB_2019 0x140d23300
+// addr: 0x140dd7d30
+// src: public symbol name, PC_PDB_2019 0x140dd7d30
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 

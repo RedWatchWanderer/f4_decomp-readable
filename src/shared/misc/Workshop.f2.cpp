@@ -544,7 +544,7 @@ extern "C" BGSKeyword* CanBePowered_pForm;
 extern "C" ActorValueInfo* CanBePoweredAV_pForm;
 extern "C" BGSKeyword* Workshop_WorkshopItemKeyword_pForm;
 
-void* ResolveType41FormFromExtraData(const void*);
+void* ExtraDataList_GetOwnerAsRef(const void*);
 
 namespace Workshop {
 class ExtraData {
@@ -561,7 +561,7 @@ bool CanProduce(TESObjectREFR& arRefr)
     bool canSupplyResources;
     bool canProduce = !ItemNeedsRepair(&arRefr);
     if (canProduce && arRefr.keywords.HasKeyword(WorkShopObject_DO_pForm, nullptr)) {
-        const TESObjectREFR* actor = static_cast<const TESObjectREFR*>(ResolveType41FormFromExtraData(arRefr.spExtraList));
+        const TESObjectREFR* actor = static_cast<const TESObjectREFR*>(ExtraDataList_GetOwnerAsRef(arRefr.spExtraList));
         canProduce = actor && !actor->IsDead(false);
     }
 

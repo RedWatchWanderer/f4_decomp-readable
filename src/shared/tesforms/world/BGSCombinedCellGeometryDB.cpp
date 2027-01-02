@@ -3497,7 +3497,7 @@ int BSQueuedResourceCollection_ProcessBusyHandles_lambda_b6433731(SlotTable* tab
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_f095721b {
 struct lambda_f095721b { int aeNewPriority; };   // the members used here
 
-// addr: 0x141c9e280
+// addr: 0x140361290
 // src: reasoned name
 
 extern "C" {
@@ -10394,12 +10394,12 @@ uint64_t BSTObjectArena_ClearFront_CDXInfoKey(BSTObjectArena* arg1, uint8_t abFr
             reinterpret_cast<DispatchInterface_2b*>(value201)->Invoke(1);
         }
     }
-    Page* value451 = arg1->pHead;
+    Page* head = arg1->pHead;
     arg1->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(arg1->pCurrHeadPos) + 0x18);
     const uint64_t currHeadPos = reinterpret_cast<uint64_t>(arg1->pCurrHeadPos);
-    if (currHeadPos < (reinterpret_cast<uint64_t>(value451) + 0x300)) {
+    if (currHeadPos < (reinterpret_cast<uint64_t>(head) + 0x300)) {
         arg1->Size = (arg1->Size - 1);
-        return (reinterpret_cast<uint64_t>(value451) + 0x300);
+        return (reinterpret_cast<uint64_t>(head) + 0x300);
     } else {
         const uint64_t callResult731 = BSTObjectArena_RemoveHeadPage_CDXInfoKey(arg1, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
         arg1->Size = (arg1->Size - 1);
@@ -18119,9 +18119,9 @@ bool BGSCombinedCellGeometryDB_PreloadTask_Run(char* self)
 
 // @f4 0x140370030  bsresource/bsresourcestreamer.h:325
 namespace ns_BSResource_Streamer_ScheduleRequest_Data {
-// addr: 0x1400f31f0
-// src: PC_PDB_2019 0x1400f31f0
-// src: public symbol name, PC_PDB_2019 0x1400f31f0
+// addr: 0x140370030
+// src: PC_PDB_2019 0x140370030
+// src: public symbol name, PC_PDB_2019 0x140370030
 
 // request used as the key when a null request is compared
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_Data;

@@ -7308,13 +7308,13 @@ template unsigned int BSTDefaultScatterTable<BSFixedString, int>::TableBase::QSi
 namespace ns_BSBoneLODExtraData_QTag {
 extern char BSBoneLODExtraData_TagS;
 
-class BGSProcedureRangeExecState
+class BSBoneLODExtraData
 {
 public:
     const void* BSBoneLODExtraData_QTag() const;
 };
 
-const void* BGSProcedureRangeExecState::BSBoneLODExtraData_QTag() const
+const void* BSBoneLODExtraData::BSBoneLODExtraData_QTag() const
 {
     return &BSBoneLODExtraData_TagS;
 }

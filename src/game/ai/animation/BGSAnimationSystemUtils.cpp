@@ -4375,8 +4375,8 @@ uint64_t BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(u
 
 uint64_t BSStaticStringT_260_operator_add_assign_BGSAnimationSystemUtils(uint64_t self, BSStaticStringT* arString)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arString->pString);
-    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(self, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(""));
+    const uint64_t string = reinterpret_cast<uint64_t>(arString->pString);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(self, (string != 0) ? string : reinterpret_cast<uintptr_t>(""));
     return self;
 }
 }   // namespace ns_BSStaticStringT_260_operator_add_assign_BGSAnimationSystemUtils

@@ -498,8 +498,8 @@ bool BGSFormStreamer_lambda_6d5b4515_helper_func_cdecl(void** aHandle)
 
 // @f4 0x14030c280  bscore/BSTArray.h:712
 namespace ns_BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_401be432 {
-// addr: 0x14030c360
-// src: public symbol name, PC_PDB_2019 0x14030c360
+// addr: 0x14030c280
+// src: public symbol name, PC_PDB_2019 0x14030c280
 // BSTArray<TESFile*>::ForEach with a functor that streams each file name
 // as a length prefixed, null terminated string.
 

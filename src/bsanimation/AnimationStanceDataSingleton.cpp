@@ -78,13 +78,13 @@ void AnimationStanceDataSingleton_KillSDM()
 namespace ns_AnimationStanceDataSingleton_GetStanceDataTypeName {
 extern char AnimationStanceDBDataNameSC;
 
-class BGSProcedureRangeExecState
+class AnimationStanceDataSingleton
 {
 public:
     const void* AnimationStanceDataSingleton_GetStanceDataTypeName() const;
 };
 
-const void* BGSProcedureRangeExecState::AnimationStanceDataSingleton_GetStanceDataTypeName() const
+const void* AnimationStanceDataSingleton::AnimationStanceDataSingleton_GetStanceDataTypeName() const
 {
     return &AnimationStanceDBDataNameSC;
 }
@@ -651,7 +651,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_AnimationStanceDataSingletonDBData(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_AnimationStanceDataSingletonDBData(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_AnimationStanceDataSingletonDBData;
@@ -1791,13 +1791,13 @@ void BSTScatterTableKernel_NoOpFunctor_IAnimationStanceData_4()
 namespace ns_BSTSingletonSDMOpStaticBuffer_AnimationStanceDataHelperSingleton_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationStanceDataHelperSingleton;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_AnimationStanceDataHelperSingleton_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_AnimationStanceDataHelperSingleton_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_AnimationStanceDataHelperSingleton_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationStanceDataHelperSingleton;
 }

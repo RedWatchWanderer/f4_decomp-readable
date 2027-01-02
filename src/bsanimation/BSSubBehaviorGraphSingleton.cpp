@@ -1588,7 +1588,7 @@ void BSTScatterTableBase_KillTable_SubgraphHandle(BSTScatterTableBase* apArg1, v
 
 // @f4 0x141712280  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_506b6764 {
-// addr: 0x141c9e280
+// addr: 0x141712280
 // src: reasoned name
 
 extern "C" {
@@ -1966,9 +1966,9 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_ctor_hkbAnimati
 
 // @f4 0x141712e20  bssystem/IDeferredDeleter.h:513
 namespace ns_CleanupQueue_ctor_BSSubBehaviorGraphSingletonDataQueuePolicy {
-// addr: 0x140d261c0
-// src: PC_PDB_2019 0x140d261c0
-// src: public symbol name, PC_PDB_2019 0x140d261c0
+// addr: 0x141712e20
+// src: PC_PDB_2019 0x141712e20
+// src: public symbol name, PC_PDB_2019 0x141712e20
 // CleanupQueue<AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::CleanupQueue
 
 extern const void* const IGCQueue_vftable;   // IGCQueue vftable
@@ -3056,9 +3056,9 @@ void* BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_operator_arrow(Obj
             IOTask* value7 = apArg1->spCollection;
             if (value5 != 0)
             {
-                void* value6 = apArg1->spCollection;
+                void* collection = apArg1->spCollection;
                 _InterlockedIncrement((long*)&value5->iRefCount);
-                value7 = (IOTask*)value6;
+                value7 = (IOTask*)collection;
             }
             apArg1->spCollection = (IOTask*)value5;
             if (value7 != 0)

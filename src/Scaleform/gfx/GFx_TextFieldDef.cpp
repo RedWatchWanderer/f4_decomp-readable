@@ -1508,7 +1508,7 @@ int Scaleform_GFx_TextFieldDef_GetType()
 }
 
 // @f4 0x1422f7e60  Scaleform/gfx/GFx_Loader.h:985
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_Clipboard_HasFormat()
 {
     return false;

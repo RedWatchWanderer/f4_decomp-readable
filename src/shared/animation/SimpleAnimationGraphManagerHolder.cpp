@@ -490,7 +490,7 @@ int BSQueuedResourceCollection_ProcessBusyHandles_lambda_16bc7d47(SlotTable* tab
 
 // @f4 0x140821f10  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_add39a4f {
-// addr: 0x141c9e280
+// addr: 0x140821f10
 // src: reasoned name
 
 extern "C" {

@@ -1222,8 +1222,8 @@ int TESFile::GetChunkDataStructArrayStream(void* apData, int auiCount)
 
 // @f4 0x14048e5b0  bscore/bstarrayalg.h:428
 namespace ns_RemoveAllEqual_TESObjectSTAT {
-// addr: 0x1402d7870
-// src: public symbol RemoveAllEqual for an array of BGSMaterialSwap pointers, PC_PDB_2019 0x1402d7870
+// addr: 0x14048e5b0
+// src: public symbol RemoveAllEqual for an array of BGSMaterialSwap pointers, PC_PDB_2019 0x14048e5b0
 
 
 // BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>

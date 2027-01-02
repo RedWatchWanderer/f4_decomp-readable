@@ -2484,7 +2484,7 @@ void BSResource_EntryDBBase_CallFactoryCreate_BSStaticTriShapeDB(Context03b00 a_
 }
 
 // @f4 0x140003b30  bsresource/BSResourceEntryDB.h:620
-// addr: 0x14000dcf0
+// addr: 0x140003b30
 // src: reasoned name
 
 extern "C" void BShkbHkxDB_DBTraits_Create(void*, void*, void*, void*, void*);
@@ -4973,9 +4973,9 @@ void BGSSaveGameBuffer_SaveData(void* self, const uint8_t* apData, uint32_t auiS
 
 // @f4 0x140006c70  bsresource/bsresourcestreamer.h:325
 namespace ns_BSResource_Streamer_ScheduleRequest_BSStaticTriShapeDB {
-// addr: 0x1400f31f0
-// src: PC_PDB_2019 0x1400f31f0
-// src: public symbol name, PC_PDB_2019 0x1400f31f0
+// addr: 0x140006c70
+// src: PC_PDB_2019 0x140006c70
+// src: public symbol name, PC_PDB_2019 0x140006c70
 
 // request used as the key when a null request is compared
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB;
@@ -5012,9 +5012,9 @@ void Streamer::BSResource_Streamer_ScheduleRequest_BSStaticTriShapeDB(StreamRequ
 
 // @f4 0x140006d00  bsresource/bsresourcestreamer.h:325
 namespace ns_BSResource_Streamer_ScheduleRequest_BSAnimationDBData {
-// addr: 0x1400f31f0
-// src: PC_PDB_2019 0x1400f31f0
-// src: public symbol name, PC_PDB_2019 0x1400f31f0
+// addr: 0x140006d00
+// src: PC_PDB_2019 0x140006d00
+// src: public symbol name, PC_PDB_2019 0x140006d00
 
 // request used as the key when a null request is compared
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData;

@@ -845,7 +845,7 @@ public:
         int ID;
         ASString Message;
     };
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 
 namespace InstanceTraits { namespace fl {
@@ -872,7 +872,7 @@ void int_::toFixedProto(const ThunkInfo& ti, VM& vm, const Value& _this, Value& 
     VM& rvm = vm;
     Value coerced_this;
     if (!CoerceInt(_this, coerced_this))
-        return rvm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, rvm));
+        return rvm.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, rvm));
     AS3toFixed(ti, vm, coerced_this, result, argc, argv);
 }
 
@@ -893,7 +893,7 @@ namespace GFx
 {
 namespace NumberUtil
 {
-double POSITIVE_INFINITY();
+double NaN();
 }
 
 namespace AS3
@@ -975,7 +975,7 @@ inline void BoxArgV(Value& arResult, const T& arValue)
 template <class R>
 struct UnboxArgV0
 {
-    UnboxArgV0(VM& avm, Value& aresult) : vm(avm), result(aresult), r(NumberUtil::POSITIVE_INFINITY()) {}
+    UnboxArgV0(VM& avm, Value& aresult) : vm(avm), result(aresult), r(NumberUtil::NaN()) {}
     ~UnboxArgV0()
     {
         if (!vm.IsException())
@@ -1046,7 +1046,7 @@ void ThunkFunc2<Classes::fl::Math, 4, double, double, double>::Func(const ThunkI
     Classes::fl::Math* self = reinterpret_cast<Classes::fl::Math*>(obj.GetObject());
     UnboxArgV2<double, double, double> args(
         vm, result, argc, argv,
-        DefArgs2<double, double>(NumberUtil::POSITIVE_INFINITY(), NumberUtil::POSITIVE_INFINITY()));
+        DefArgs2<double, double>(NumberUtil::NaN(), NumberUtil::NaN()));
     if (!vm.IsException())
         (self->*Scaleform_GFx_AS3_ThunkFunc2_Method_Math_4)(args.r, args.a0, args.a1);
 }
@@ -1169,7 +1169,7 @@ public:
         int ID;
         ASString Message;
     };
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 
 namespace InstanceTraits { namespace fl {
@@ -1196,7 +1196,7 @@ void int_::toPrecisionProto(const ThunkInfo& ti, VM& vm, const Value& _this, Val
     VM& rvm = vm;
     Value coerced_this;
     if (!CoerceInt(_this, coerced_this))
-        return rvm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, rvm));
+        return rvm.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, rvm));
     AS3toPrecision(ti, vm, coerced_this, result, argc, argv);
 }
 
@@ -2437,7 +2437,7 @@ public:
         ASString Message;
     };
     Classes::fl::String& GetClassString() const;
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
     StringManager& GetStringManager() const { return *StringManagerRef; }
     virtual ~VM();
     char pad08[8];
@@ -2461,7 +2461,7 @@ void String::toStringProto(const ThunkInfo& ti, VM& vm, const Value& _this, Valu
     }
     if (!_this.IsString())
     {
-        vm.ThrowUninitializedError(VM::Error(VM::eIllegalOperandTypeError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eIllegalOperandTypeError, vm));
         return;
     }
     result.Assign(_this);
@@ -2546,7 +2546,7 @@ public:
         ASString Message;
     };
     Classes::fl::String& GetClassString() const;
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
     StringManager& GetStringManager() const { return *StringManagerRef; }
     virtual ~VM();
     char pad08[8];
@@ -2570,7 +2570,7 @@ void String::valueOfProto(const ThunkInfo& ti, VM& vm, const Value& _this, Value
     }
     if (!_this.IsString())
     {
-        vm.ThrowUninitializedError(VM::Error(VM::eIllegalOperandTypeError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eIllegalOperandTypeError, vm));
         return;
     }
     result.Assign(_this);
@@ -2739,7 +2739,7 @@ public:
         ASString Message;
     };
 
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 
     uint64_t unk00;
     uint64_t unk08;
@@ -2805,7 +2805,7 @@ void Scaleform::GFx::AS3::InstanceTraits::fl::XML::HasOwnPropertyProto(
             Scaleform_GFx_AS3_VM_ThrowArgumentError(vm, VM::Error(VM::eXMLIllegalPrefixPublicNamespace, vm));
         }
     } else {
-        vm.ThrowUninitializedError(VM::Error(VM::eInvokeOnIncompatibleObjectError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eInvokeOnIncompatibleObjectError, vm));
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_XML_HasOwnPropertyProto
@@ -2885,7 +2885,7 @@ public:
 
     Class& GetClassQName(); // Resolve the QName class.
     Traits& GetValueTraits(const Value& value) const;
-    void ThrowUninitializedError(const Error& error);
+    void ThrowTypeError(const Error& error);
     StringManager& GetStringManager() const
     {
         return **reinterpret_cast<StringManager* const*>(reinterpret_cast<const char*>(this) + 0x10);
@@ -2930,7 +2930,7 @@ void QName::toStringProto(const ThunkInfo&, VM& vm, const Value& _this, Value& r
         qname->AS3toString(name);
         result.Assign(name);
     } else {
-        vm.ThrowUninitializedError(VM::Error(VM::eIncompatibleObjectError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eIncompatibleObjectError, vm));
     }
 }
 
@@ -3309,7 +3309,7 @@ namespace GFx
 {
 namespace NumberUtil
 {
-double POSITIVE_INFINITY();
+double NaN();
 }
 
 namespace AS3
@@ -3391,7 +3391,7 @@ inline void BoxArgV(Value& arResult, const T& arValue)
 template <class R>
 struct UnboxArgV0
 {
-    UnboxArgV0(VM& avm, Value& aresult) : vm(avm), result(aresult), r(NumberUtil::POSITIVE_INFINITY()) {}
+    UnboxArgV0(VM& avm, Value& aresult) : vm(avm), result(aresult), r(NumberUtil::NaN()) {}
     ~UnboxArgV0()
     {
         if (!vm.IsException())
@@ -3462,7 +3462,7 @@ void ThunkFunc2<Classes::fl::Math, 14, double, double, double>::Func(const Thunk
     Classes::fl::Math* self = reinterpret_cast<Classes::fl::Math*>(obj.GetObject());
     UnboxArgV2<double, double, double> args(
         vm, result, argc, argv,
-        DefArgs2<double, double>(NumberUtil::POSITIVE_INFINITY(), NumberUtil::POSITIVE_INFINITY()));
+        DefArgs2<double, double>(NumberUtil::NaN(), NumberUtil::NaN()));
     if (!vm.IsException())
         (self->*Scaleform_GFx_AS3_ThunkFunc2_Method_Math_14)(args.r, args.a0, args.a1);
 }
@@ -4559,7 +4559,7 @@ public:
         int ID;
         ASString Message;
     };
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 
 namespace InstanceTraits { namespace fl {
@@ -4586,7 +4586,7 @@ void uint::toExponentialProto(const ThunkInfo& ti, VM& vm, const Value& _this, V
     VM& rvm = vm;
     Value coerced_this;
     if (!CoerceUInt(_this, coerced_this))
-        return rvm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, rvm));
+        return rvm.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, rvm));
     AS3toExponential(ti, vm, coerced_this, result, argc, argv);
 }
 
@@ -4826,7 +4826,7 @@ public:
         int ID;
         ASString Message;
     };
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 
 namespace InstanceTraits { namespace fl {
@@ -4853,7 +4853,7 @@ void uint::toFixedProto(const ThunkInfo& ti, VM& vm, const Value& _this, Value& 
     VM& rvm = vm;
     Value coerced_this;
     if (!CoerceUInt(_this, coerced_this))
-        return rvm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, rvm));
+        return rvm.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, rvm));
     AS3toFixed(ti, vm, coerced_this, result, argc, argv);
 }
 
@@ -4908,7 +4908,7 @@ public:
         Error(ErrorID id, VM& vm);
     };
 
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 
 class Value {
@@ -4992,7 +4992,7 @@ void Number_valueOf(void* ti, Scaleform::GFx::AS3::VM& vm, Scaleform::GFx::AS3::
         }
     }
     if (_this.GetKind() != Scaleform::GFx::AS3::Value::kNumber) {
-        vm.ThrowUninitializedError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eInvokeOnIncompatibleObjectError, vm));
+        vm.ThrowTypeError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eInvokeOnIncompatibleObjectError, vm));
         return;
     }
     result.Assign(_this);
@@ -5113,7 +5113,7 @@ public:
         int ID;
         ASString Message;
     };
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 
 namespace InstanceTraits { namespace fl {
@@ -5140,7 +5140,7 @@ void uint::toPrecisionProto(const ThunkInfo& ti, VM& vm, const Value& _this, Val
     VM& rvm = vm;
     Value coerced_this;
     if (!CoerceUInt(_this, coerced_this))
-        return rvm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, rvm));
+        return rvm.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, rvm));
     AS3toPrecision(ti, vm, coerced_this, result, argc, argv);
 }
 
@@ -5256,7 +5256,7 @@ public:
         int ID;
         ASString Message;
     };
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 
 namespace InstanceTraits { namespace fl {
@@ -5283,7 +5283,7 @@ void Number::toExponentialProto(const ThunkInfo& ti, VM& vm, const Value& _this,
     VM& rvm = vm;
     Value coerced_this;
     if (!CoerceNumber(_this, coerced_this))
-        return rvm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, rvm));
+        return rvm.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, rvm));
     AS3toExponential(ti, vm, coerced_this, result, argc, argv);
 }
 
@@ -5399,7 +5399,7 @@ public:
         int ID;
         ASString Message;
     };
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 
 namespace InstanceTraits { namespace fl {
@@ -5426,7 +5426,7 @@ void Number::toFixedProto(const ThunkInfo& ti, VM& vm, const Value& _this, Value
     VM& rvm = vm;
     Value coerced_this;
     if (!CoerceNumber(_this, coerced_this))
-        return rvm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, rvm));
+        return rvm.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, rvm));
     AS3toFixed(ti, vm, coerced_this, result, argc, argv);
 }
 
@@ -6691,7 +6691,7 @@ public:
         int ID;
         ASString Message;
     };
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 
 namespace InstanceTraits { namespace fl {
@@ -6718,7 +6718,7 @@ void Number::toPrecisionProto(const ThunkInfo& ti, VM& vm, const Value& _this, V
     VM& rvm = vm;
     Value coerced_this;
     if (!CoerceNumber(_this, coerced_this))
-        return rvm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, rvm));
+        return rvm.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, rvm));
     AS3toPrecision(ti, vm, coerced_this, result, argc, argv);
 }
 
@@ -8495,7 +8495,7 @@ public:
         return traits->GetInstanceTraits().GetConstructor();
     }
 
-    void ThrowUninitializedError(const Error& error);
+    void ThrowTypeError(const Error& error);
 };
 
 class Value
@@ -8547,7 +8547,7 @@ void Namespace::toStringProto(const ThunkInfo&, VM& vm, const Value& _this, Valu
     } else if (_this.IsNamespace()) {
         return result.Assign(_this.AsNamespace().GetUri());
     }
-    vm.ThrowUninitializedError(VM::Error(VM::eUndefinedVarError, vm));
+    vm.ThrowTypeError(VM::Error(VM::eUndefinedVarError, vm));
 }
 }
 }
@@ -8728,7 +8728,7 @@ public:
     char pad00[0x10];
     VMSub* StringManagerRef;
 
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 
 class Value {
@@ -8775,7 +8775,7 @@ void Boolean_toString(void* ti, Scaleform::GFx::AS3::VM& vm, Scaleform::GFx::AS3
         }
     }
     if (_this.GetKind() != Scaleform::GFx::AS3::Value::kBoolean) {
-        vm.ThrowUninitializedError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eInvokeOnIncompatibleObjectError, vm));
+        vm.ThrowTypeError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eInvokeOnIncompatibleObjectError, vm));
         return;
     }
     result.Assign(vm.StringManagerRef->Builtins[_this.VBool ? 4 : 5]);
@@ -16988,7 +16988,7 @@ public:
     VMAppDomain& GetCurrentAppDomain() const { return *CurrentDomain; }
 
     bool IsOfType(const Value& v, const char* type_name, VMAppDomain& appDomain);
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 
     uint64_t Header[2];
     StringManager* StringManagerRef;
@@ -17077,7 +17077,7 @@ void Scaleform::GFx::AS3::Instances::fl::RegExp::AS3Constructor(
         opt = re->optionFlagsGet();
 
         if (argc >= 2 && !argv[1].IsNullOrUndefined()) {
-            vm.ThrowUninitializedError(VM::Error(VM::eRegExpFlagsArgumentError, vm));
+            vm.ThrowTypeError(VM::Error(VM::eRegExpFlagsArgumentError, vm));
             return;
         }
     } else {
@@ -19432,7 +19432,7 @@ namespace Scaleform
 
                 bool IsException() const { return HandleException; }
                 // ThrowRangeError and friends are folded into this name in the symbol map
-                void ThrowUninitializedError(const Error& e);
+                void ThrowTypeError(const Error& e);
 
                 void* unk00[2];
                 StringManager& StringManagerRef;
@@ -19644,7 +19644,7 @@ namespace Scaleform
             {
                 VM& vm = GetVM();
                 if (arg.IsNullOrUndefined())
-                    return vm.ThrowUninitializedError(VM::Error(VM::eInvalidArgumentError, vm));
+                    return vm.ThrowTypeError(VM::Error(VM::eInvalidArgumentError, vm));
 
                 Multiname prop_name(vm, arg);
                 prop_name.Kind |= Abc::MN_QNameA;
@@ -19869,7 +19869,7 @@ public:
     };
 
     bool IsException() const { return HandleException; }
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 
     virtual ~VM();
 
@@ -20011,7 +20011,7 @@ void XMLList::AS3attribute(SPtr<XMLList>& result, const Value& arg)
     VM& vm = GetVM();
 
     if (arg.IsNullOrUndefined())
-        return vm.ThrowUninitializedError(VM::Error(VM::eInvalidArgumentError, vm));
+        return vm.ThrowTypeError(VM::Error(VM::eInvalidArgumentError, vm));
 
     Multiname prop_name(vm, arg);
     prop_name.SetAttr();
@@ -20658,7 +20658,7 @@ private:
     ASStringNode EmptyStringNode;
 };
 
-namespace NumberUtil { double POSITIVE_INFINITY(); }
+namespace NumberUtil { double NaN(); }
 
 namespace AS3 {
 struct ThunkInfo;
@@ -20761,7 +20761,7 @@ void String::AS3charCodeAt(const ThunkInfo&, VM& vm, const Value& _this,
     if (index >= 0 && static_cast<unsigned>(index) < thisStr.GetLength())
         result.SetNumber(thisStr.GetCharAt(index));
     else
-        result.Assign(NumberUtil::POSITIVE_INFINITY());
+        result.Assign(NumberUtil::NaN());
 }
 }} // namespace InstanceTraits::fl
 } // namespace AS3
@@ -20959,7 +20959,7 @@ public:
     };
 
     bool IsException() const { return HandleException; }
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 
     virtual ~VM();
     void* uiUnknown08;   // meaning unknown
@@ -21101,7 +21101,7 @@ void XML::AS3child(SPtr<XMLList>& result, const Value& propertyName)
     VM& vm = GetVM();
 
     if (propertyName.IsNullOrUndefined())
-        return vm.ThrowUninitializedError(VM::Error(VM::eInvalidArgumentError, vm));
+        return vm.ThrowTypeError(VM::Error(VM::eInvalidArgumentError, vm));
 
     Multiname prop_name(vm, propertyName);
     if (vm.IsException())
@@ -21474,7 +21474,7 @@ namespace Scaleform
                 };
 
                 // ThrowRangeError and friends are folded into this name in the symbol map
-                void ThrowUninitializedError(const Error& e);
+                void ThrowTypeError(const Error& e);
 
                 void* unk00[2];
                 StringManager& StringManagerRef;
@@ -21658,7 +21658,7 @@ namespace Scaleform
                         if (propertyName.IsNullOrUndefined())
                         {
                             VM& vm = GetVM();
-                            return vm.ThrowUninitializedError(VM::Error(VM::eInvalidArgumentError, vm));
+                            return vm.ThrowTypeError(VM::Error(VM::eInvalidArgumentError, vm));
                         }
 
                         Pickable<XMLList> list = MakeListX(GetInstanceTraits());
@@ -28816,7 +28816,7 @@ namespace Scaleform
 				};
 
 				void ThrowSecurityError(const Error& e);
-				void ThrowUninitializedError(const Error& e);
+				void ThrowTypeError(const Error& e);
 			};
 
 			class Value;
@@ -28854,7 +28854,7 @@ namespace Scaleform
 					void XMLList::AS3insertChildAfter(Value& result, const Value& child1, const Value& child2)
 					{
 						if (List_Data_Size != 1)
-							GetVM().ThrowUninitializedError(VM::Error(VM::eXMLOnlyWorksWithOneItemLists, GetVM()));
+							GetVM().ThrowTypeError(VM::Error(VM::eXMLOnlyWorksWithOneItemLists, GetVM()));
 						else
 							List_Data_Data[0]->AS3insertChildAfter(result, child1, child2);
 					}
@@ -32358,7 +32358,7 @@ public:
         ASString Message;
     };
 
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 
 class Traits {
@@ -32421,7 +32421,7 @@ void XMLList::AS3prependChild(SPtr<XML>& result, const Value& value)
     if (List.GetSize() != 1)
     {
         VM& vm = GetVM();
-        vm.ThrowUninitializedError(VM::Error(VM::eXMLOnlyWorksWithOneItemLists, vm));
+        vm.ThrowTypeError(VM::Error(VM::eXMLOnlyWorksWithOneItemLists, vm));
         return;
     }
 
@@ -41957,7 +41957,7 @@ namespace Scaleform
 				};
 
 				void ThrowSecurityError(const Error& e);
-				void ThrowUninitializedError(const Error& e);
+				void ThrowTypeError(const Error& e);
 			};
 
 			struct ThunkInfo;
@@ -41985,7 +41985,7 @@ namespace Scaleform
 					void String::AS3toString(const ThunkInfo&, VM& vm, const Value& _this, Value& result, unsigned, const Value*)
 					{
 						if (!_this.IsString())
-							vm.ThrowUninitializedError(VM::Error(VM::eIllegalOperandTypeError, vm));
+							vm.ThrowTypeError(VM::Error(VM::eIllegalOperandTypeError, vm));
 						else
 							result.Assign(_this);
 					}
@@ -42455,7 +42455,7 @@ public:
         int ID;
         ASString Message;
     };
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 namespace InstanceTraits { namespace fl {
 class Boolean {
@@ -42471,7 +42471,7 @@ using namespace Scaleform::GFx::AS3;
 // src: PC_PDB_2019 0x14217f3b0
 void InstanceTraits::fl::Boolean::AS3valueOf(const ThunkInfo&, VM& vm, const Value& _this, Value& result, unsigned, const Value*) {
     if (!_this.IsBool()) {
-        vm.ThrowUninitializedError(VM::Error(VM::eInvokeOnIncompatibleObjectError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eInvokeOnIncompatibleObjectError, vm));
         return;
     }
     result.Assign(_this);
@@ -42535,7 +42535,7 @@ namespace Scaleform {
                     ASString Message;  // 08
                 };
 
-                void ThrowUninitializedError(const Error& e);
+                void ThrowTypeError(const Error& e);
             };
 
             namespace InstanceTraits {
@@ -42552,7 +42552,7 @@ namespace Scaleform {
                                             unsigned int argc, const Value* argv)
                     {
                         if (!_this.IsNumber()) {
-                            return vm.ThrowUninitializedError(VM::Error(VM::eInvokeOnIncompatibleObjectError, vm));
+                            return vm.ThrowTypeError(VM::Error(VM::eInvokeOnIncompatibleObjectError, vm));
                         }
                         result.Assign(_this);
                     }
@@ -49569,7 +49569,7 @@ class VM {
         Error(ErrorID, VM &);
     };
     Traits &GetValueTraits(const Value &) const;
-    void ThrowUninitializedError(const Error &);
+    void ThrowTypeError(const Error &);
     ASStringNode *EmptyNode() const { return &StringManagerRef->pStringManager->EmptyStringNode; }
 };
 class Traits {
@@ -49673,7 +49673,7 @@ void XML::Construct(Value &_this, unsigned argc, const Value *argv, bool extCall
         if (traits.IsClassTraits()) {
             if (!extCall)
                 vm.OpStack.PopBack(argc);
-            vm.ThrowUninitializedError(VM::Error(VM::InvalidXML, vm));
+            vm.ThrowTypeError(VM::Error(VM::InvalidXML, vm));
             return;
         }
         if (argv->GetKind() && !argv->IsNull() && traits.IsInstanceTraits()) {
@@ -49725,7 +49725,7 @@ void XML::Construct(Value &_this, unsigned argc, const Value *argv, bool extCall
                 else {
                     if (!extCall)
                         vm.OpStack.PopBack(argc);
-                    vm.ThrowUninitializedError(VM::Error(VM::InvalidXML, vm));
+                    vm.ThrowTypeError(VM::Error(VM::InvalidXML, vm));
                 }
                 break;
             }
@@ -71810,7 +71810,7 @@ public:
         ASString Message;
     };
 
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 
 class CheckResult {
@@ -71875,7 +71875,7 @@ CheckResult XML::SetProperty(const Multiname& prop_name, const Value& value) {
     unsigned long ind;
     if (GetVectorInd(prop_name, ind)) {
         VM& vm = GetVM();
-        vm.ThrowUninitializedError(VM::Error(VM::eXMLAssignmentToIndexedXMLNotAllowed, vm));
+        vm.ThrowTypeError(VM::Error(VM::eXMLAssignmentToIndexedXMLNotAllowed, vm));
         return false;
     }
     return false;

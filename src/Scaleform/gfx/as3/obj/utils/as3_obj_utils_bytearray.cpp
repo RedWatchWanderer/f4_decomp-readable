@@ -12289,7 +12289,7 @@ public:
         Error(ErrorID id, VM& vm) throw();
         ~Error() throw() { Message->Release(); }
     };
-    void ThrowUninitializedError(const Error& e) throw();
+    void ThrowTypeError(const Error& e) throw();
 };
 
 namespace Instances {
@@ -12341,7 +12341,7 @@ void Instances::fl_utils::ByteArray::writeMultiByte(const Value& result, const A
         }
     }
     VM* vm = *(VM**)(*(char**)((char*)this + 0x28) + 0x80);
-    vm->ThrowUninitializedError(VM::Error(VM::eNotInitializedError, *vm));
+    vm->ThrowTypeError(VM::Error(VM::eNotInitializedError, *vm));
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeMultiByte
 
@@ -12553,7 +12553,7 @@ public:
         ASStringNode* Message;   // 0x08
     };
 
-    void ThrowSecurityError(const Error& err) throw();
+    void ThrowRangeError(const Error& err) throw();
 };
 
 class Value;
@@ -12590,7 +12590,7 @@ void ByteArray::writeUTF(const Value& result, const ASString& value)
     if (value.pNode->Size > 0xffff)
     {
         VM& vm = *pTraits->pVM;
-        vm.ThrowSecurityError(VM::Error(VM::eNotImplementedError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eNotImplementedError, vm));
         return;
     }
     unsigned short length = (unsigned short)value.pNode->Size;

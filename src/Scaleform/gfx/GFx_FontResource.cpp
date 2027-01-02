@@ -3597,10 +3597,10 @@ uint64_t Scaleform_HashNode_ctor_GFx_ResourceId_ResourcePtr_ImageResource_FixedS
 {
     const uint32_t value2 = src->pFirst->Id;
     self->First.Id = value2;
-    const layout::ResourcePtr_ImageResource* value4 = src->pSecond;
-    const uint32_t hType = value4->HType;
+    const layout::ResourcePtr_ImageResource* second = src->pSecond;
+    const uint32_t hType = second->HType;
     self->Second.HType = hType;
-    const uint64_t resource = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value4) + 0x8);
+    const uint64_t resource = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(second) + 0x8);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x10) = resource;
     if (hType != 0) {
         return reinterpret_cast<uint64_t>(self);
@@ -3645,10 +3645,10 @@ uint64_t Scaleform_HashsetCachedNodeEntry_ctor_ResourceId_ResourcePtr_ImageResou
     self->NextInChain = next;
     const uint32_t value3 = keyRef->pFirst->Id;
     self->Value.First.Id = value3;
-    const layout::ResourcePtr_ImageResource* value5 = keyRef->pSecond;
-    const uint32_t hType = value5->HType;
+    const layout::ResourcePtr_ImageResource* second = keyRef->pSecond;
+    const uint32_t hType = second->HType;
     self->Value.Second.HType = hType;
-    const uint64_t resource = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value5) + 0x8);
+    const uint64_t resource = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(second) + 0x8);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x20) = resource;
     if (hType != 0) {
         return reinterpret_cast<uint64_t>(self);

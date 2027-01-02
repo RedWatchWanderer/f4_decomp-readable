@@ -574,14 +574,14 @@ bool NativeFunction2::BSScript_NativeFunction2_HasStub_TESEffectShader()
 }   // namespace ns_BSScript_NativeFunction2_HasStub_TESEffectShader
 
 // @f4 0x1413e9b70  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_TESEffectShader_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_TESEffectShader_IsValid()
+bool SelfTraits::BSScript_SelfTraits_TESEffectShader_IsValid()
 {
     return vtable != 0;
 }

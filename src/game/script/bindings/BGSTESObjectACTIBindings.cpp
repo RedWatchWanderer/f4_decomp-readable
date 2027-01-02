@@ -349,14 +349,14 @@ bool NativeFunction0::BSScript_NativeFunction0_TESObjectACTI_bool_HasStub()
 }
 
 // @f4 0x1413f7a50  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_TESObjectACTI_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_TESObjectACTI_IsValid()
+bool SelfTraits::BSScript_SelfTraits_TESObjectACTI_IsValid()
 {
     return vtable != 0;
 }

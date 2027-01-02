@@ -99,13 +99,13 @@ void* AnimationClipDataSingletonUtils_GetPersistantSubgraphInfoAndOffsetDataFile
 namespace ns_AnimationClipDataSingletonUtils_GetSubgraphClipDataDBDataName {
 extern char SubgraphClipDataDBDataNameSC;
 
-class BGSProcedureRangeExecState
+class AnimationClipDataSingletonUtils
 {
 public:
     const void* AnimationClipDataSingletonUtils_GetSubgraphClipDataDBDataName() const;
 };
 
-const void* BGSProcedureRangeExecState::AnimationClipDataSingletonUtils_GetSubgraphClipDataDBDataName() const
+const void* AnimationClipDataSingletonUtils::AnimationClipDataSingletonUtils_GetSubgraphClipDataDBDataName() const
 {
     return &SubgraphClipDataDBDataNameSC;
 }
@@ -6275,12 +6275,12 @@ void BSTScatterTableEntry::BSTScatterTableKernel_DestructEntry_BoundAnimationDat
 namespace ns_BSTScatterTableKernel_DestructEntry_LoadedGraphData {
 void BSFixedString_dtor(void*);
 
-class TESObjectREFR {
+class BSTScatterTableKernel {
 public:
     void BSTScatterTableKernel_DestructEntry_LoadedGraphData();
 };
 
-void TESObjectREFR::BSTScatterTableKernel_DestructEntry_LoadedGraphData()
+void BSTScatterTableKernel::BSTScatterTableKernel_DestructEntry_LoadedGraphData()
 {
     *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x10) = nullptr;
     BSFixedString_dtor(this);
@@ -6291,12 +6291,12 @@ void TESObjectREFR::BSTScatterTableKernel_DestructEntry_LoadedGraphData()
 namespace ns_BSTScatterTableKernel_DestructEntry_ClipGeneratorData {
 void BSFixedString_dtor(void*);
 
-class TESObjectREFR {
+class BSTScatterTableKernel {
 public:
     void BSTScatterTableKernel_DestructEntry_ClipGeneratorData();
 };
 
-void TESObjectREFR::BSTScatterTableKernel_DestructEntry_ClipGeneratorData()
+void BSTScatterTableKernel::BSTScatterTableKernel_DestructEntry_ClipGeneratorData()
 {
     *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x10) = nullptr;
     BSFixedString_dtor(this);

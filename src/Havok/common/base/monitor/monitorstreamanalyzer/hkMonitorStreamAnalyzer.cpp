@@ -3176,7 +3176,7 @@ void hkPointerMap_char_unsigned_int_hkContainerHeapAllocator_dtor(void* apArg1)
 
 // @f4 0x141aa6a30
 namespace ns_Indenter_dtor_hkMonitorStreamAnalyzer {
-// addr: 0x1416dd8e0
+// addr: 0x141aa6a30
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {
@@ -3685,7 +3685,7 @@ void* target(void* self, uint32_t flags) {
 
 // @f4 0x141aa7360  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_double_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141aa7360
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -3713,7 +3713,7 @@ void hkArrayBase_double_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocato
 
 // @f4 0x141aa73c0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkMonitorStreamAnalyzer_Node_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141aa73c0
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -3741,7 +3741,7 @@ void hkArrayBase_hkMonitorStreamAnalyzer_Node_clearAndDeallocate(ValueBuffer* bu
 
 // @f4 0x141aa7420  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkMonitorStreamAnalyzerPrintByTypeInfo_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141aa7420
 // src: reasoned name
 
 class hkMemoryAllocator {

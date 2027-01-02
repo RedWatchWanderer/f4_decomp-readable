@@ -4172,7 +4172,7 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 }
 
 // src: reasoned name
-void* ResolveType41FormFromExtraData(const void* owner)
+void* ExtraDataList_GetOwnerAsRef(const void* owner)
 {
     void* result = 0;
     const uint8_t* extra = ExtraDataList_GetExtraData(owner, EXTRA_OWNERSHIP);

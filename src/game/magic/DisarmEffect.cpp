@@ -256,19 +256,19 @@ bool DisarmEffect_lambda_c01de567_helper_func_cdecl(ManagedObject* const& aHandl
 
 // @f4 0x140c5af00  game/magic/DisarmEffect.cpp:39
 namespace ns_DisarmEffect_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const DisarmEffect_vftable[];
 
-struct CombatInventoryItem {
+struct DisarmEffect {
     const void* const* vftable;
 
-    CombatInventoryItem* DisarmEffect_ctor();
+    DisarmEffect* DisarmEffect_ctor();
 };
 // Base class constructor.
-void StaggerEffect_ctor(CombatInventoryItem* item);
+void StaggerEffect_ctor(DisarmEffect* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::DisarmEffect_ctor()
+// Constructor.
+DisarmEffect* DisarmEffect::DisarmEffect_ctor()
 {
     StaggerEffect_ctor(this);
     vftable = DisarmEffect_vftable;
@@ -654,12 +654,12 @@ void init_bhkConvert_vHk2BSScaleSC_DisarmEffect()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DisarmEffect
 
 // @f4 0x142bd4e40
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

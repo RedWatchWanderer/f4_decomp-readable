@@ -3539,13 +3539,13 @@ bool Object::IsSkipped() const
 namespace ns_ArchiveManager_QMasterFilePath {
 extern char ArchiveManager_sMasterFilePath;
 
-class BGSProcedureRangeExecState
+class ArchiveManager
 {
 public:
     const void* ArchiveManager_QMasterFilePath() const;
 };
 
-const void* BGSProcedureRangeExecState::ArchiveManager_QMasterFilePath() const
+const void* ArchiveManager::ArchiveManager_QMasterFilePath() const
 {
     return &ArchiveManager_sMasterFilePath;
 }

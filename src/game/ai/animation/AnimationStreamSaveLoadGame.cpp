@@ -137,7 +137,7 @@ struct AnimationStreamLoadGame {
     bool AnimationStreamLoadGame_ReadImpl_uchar(void* buffer);
 };
 
-// src: RTTI - PathingStreamLoadGame, virtual function slot 10: read one byte from the save.
+// Read one byte from the save.
 bool AnimationStreamLoadGame::AnimationStreamLoadGame_ReadImpl_uchar(void* arByte)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, arByte, 1, 1);
@@ -159,7 +159,7 @@ struct AnimationStreamLoadGame {
     bool AnimationStreamLoadGame_ReadImpl_bool(void* buffer);
 };
 
-// src: RTTI - PathingStreamLoadGame, virtual function slot 10: read one byte from the save.
+// Read one byte from the save.
 bool AnimationStreamLoadGame::AnimationStreamLoadGame_ReadImpl_bool(void* arbBool)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, arbBool, 1, 1);

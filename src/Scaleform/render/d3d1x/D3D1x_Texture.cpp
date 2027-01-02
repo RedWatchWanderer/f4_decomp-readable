@@ -3644,7 +3644,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_D3D1x_Texture_Update
 
 // @f4 0x142145500  Scaleform/render/Render_Image.h:949
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_Texture_UpdateRenderTargetData()
 {
     return false;
@@ -3652,7 +3652,7 @@ bool Scaleform_Render_Texture_UpdateRenderTargetData()
 
 // @f4 0x142145510  Scaleform/render/Render_Image.h:950
 namespace ns_Scaleform_Render_Texture_UpdateStagingData {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_Texture_UpdateStagingData()
 {
     return false;

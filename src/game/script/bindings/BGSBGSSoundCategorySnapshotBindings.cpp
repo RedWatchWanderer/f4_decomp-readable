@@ -438,14 +438,14 @@ bool BSScript_NativeFunction1_BGSSoundCategorySnapshot_void_float_HasStub(BSScri
 }   // namespace ns_BSScript_NativeFunction1_BGSSoundCategorySnapshot_void_float_HasStub
 
 // @f4 0x1412c89d0  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_BGSSoundCategorySnapshot_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_BGSSoundCategorySnapshot_IsValid()
+bool SelfTraits::BSScript_SelfTraits_BGSSoundCategorySnapshot_IsValid()
 {
     return vtable != 0;
 }

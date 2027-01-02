@@ -267,7 +267,7 @@ template hkArray<ns_hkArray_operator_assign_hkbAttributeModifier::hkbAttributeMo
 
 // @f4 0x141ecc2a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbAttributeModifier_Assignment_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141ecc2a0
 // src: reasoned name
 
 class hkMemoryAllocator {

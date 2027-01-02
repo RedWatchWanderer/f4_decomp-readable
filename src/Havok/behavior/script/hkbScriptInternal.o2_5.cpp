@@ -2784,7 +2784,7 @@ enum AllocTypes
 {
     ALLOC_METHOD = 5
 };
-void* getMemoryNoSweep(lua_State*, size_t, AllocTypes);
+void* getMemory(lua_State*, size_t, AllocTypes);
 class InternString;
 struct Method
 {
@@ -2927,7 +2927,7 @@ int BytecodeReader::readBytecode(const char* chunkName)
     }
     else
     {
-        m_method = static_cast<Method*>(getMemoryNoSweep(m_state, sizeof(Method), ALLOC_METHOD));
+        m_method = static_cast<Method*>(getMemory(m_state, sizeof(Method), ALLOC_METHOD));
         memset(m_method->body, 0, sizeof(m_method->body));
         ok = readFunction(m_method, 0) && StructProto::undumpPrototypes(m_state, m_prototypesDataPlace, this);
         const HashTable* table = static_cast<const HashTable*>(hksi_lua_topointer(m_state, m_prototypesDataPlace));
@@ -2996,7 +2996,7 @@ enum AllocTypes {
   ChildAllocation = 11
 };
 void *getMemoryNoHeader(lua_State *, size_t, AllocTypes);
-void *getMemoryNoSweep(lua_State *, size_t, AllocTypes);
+void *getMemory(lua_State *, size_t, AllocTypes);
 struct Method {
   struct DebugInfo {
     char lineData[40];
@@ -3015,7 +3015,7 @@ struct Method {
   DebugInfo *m_debug;
   static void *operator new(size_t n, lua_State *state) {
     Method *fun =
-        static_cast<Method *>(getMemoryNoSweep(state, n, MethodAllocation));
+        static_cast<Method *>(getMemory(state, n, MethodAllocation));
     memset(&fun->num_upvals, 0, sizeof(Method) - sizeof(fun->gcHeader));
     return fun;
   }

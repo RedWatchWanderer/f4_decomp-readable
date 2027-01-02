@@ -5019,7 +5019,7 @@ int BuildABot_lambda_4c7f5157_operator_call(TypeMatcher* matcher, Form** arEquip
 
 // @f4 0x1409ee320  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_BuildABot_lambda_6698172e_operator_call {
-// addr: 0x1403546d0
+// addr: 0x1409ee320
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -5077,7 +5077,7 @@ int32_t EntryVisitor::BuildABot_lambda_6698172e_operator_call(const BGSMod_Objec
 
 // @f4 0x1409ee3a0  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_BuildABot_lambda_89f2ec48_operator_call {
-// addr: 0x1403546d0
+// addr: 0x1409ee3a0
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -5135,7 +5135,7 @@ int32_t EntryVisitor::BuildABot_lambda_89f2ec48_operator_call(const BGSMod_Objec
 
 // @f4 0x1409ee420  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_BuildABot_lambda_878728b6_operator_call {
-// addr: 0x1403546d0
+// addr: 0x1409ee420
 // src: reasoned
 
 struct BGSMod_Attachment_Mod
@@ -11597,12 +11597,12 @@ void init_bhkConvert_vHk2BSScaleSC_BuildABot()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BuildABot
 
 // @f4 0x142bc6dd0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

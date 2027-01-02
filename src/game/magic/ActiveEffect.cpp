@@ -2344,11 +2344,11 @@ ForEachResult ActiveEffectList::BSTArray_ForEach_FindAppropriateDisplaceEffect(F
 
 // @f4 0x140c512d0  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_FindAppropriateDisplaceEffect {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_FindAppropriateDisplaceEffect(TESObjectREFR* refr);
+void BSTArray_ForEach_FindAppropriateDisplaceEffect(ActiveEffectList* refr);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_FindAppropriateDisplaceEffect();
 
@@ -2356,7 +2356,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_FindAppropriateDisplaceEffect()
+void ActiveEffectList::ActiveEffectList_ForEach_FindAppropriateDisplaceEffect()
 {
     unk18++;
     BSTArray_ForEach_FindAppropriateDisplaceEffect(this);
@@ -2480,11 +2480,11 @@ Unknown_Result Unknown_Array::BSTArray_ForEach_CollectUsedUniqueIDsFunctor(Colle
 
 // @f4 0x140c513c0  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_CollectUsedUniqueIDsFunctor {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_CollectUsedUniqueIDsFunctor(TESObjectREFR* refr);
+void BSTArray_ForEach_CollectUsedUniqueIDsFunctor(ActiveEffectList* refr);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_CollectUsedUniqueIDsFunctor();
 
@@ -2492,7 +2492,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_CollectUsedUniqueIDsFunctor()
+void ActiveEffectList::ActiveEffectList_ForEach_CollectUsedUniqueIDsFunctor()
 {
     unk18++;
     BSTArray_ForEach_CollectUsedUniqueIDsFunctor(this);
@@ -3582,12 +3582,12 @@ void init_bhkConvert_vHk2BSScaleSC_ActiveEffect()
 
 // @f4 0x142bd47a0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActiveEffect {
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

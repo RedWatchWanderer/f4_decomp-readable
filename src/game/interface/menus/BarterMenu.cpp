@@ -5020,8 +5020,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_ec47b977<SumCou
 
 // @f4 0x140b010a0  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_347f0a91 {
-// addr: 0x140b01300
-// src: public symbol name, PC_PDB_2019 0x140b01300
+// addr: 0x140b010a0
+// src: public symbol name, PC_PDB_2019 0x140b010a0
 
 enum ForEachResult { Stop = 0, Continue = 1 };
 
@@ -5092,8 +5092,8 @@ ForEachResult BGSInventoryItem_ForEachStack_lambda_347f0a91(const BGSInventoryIt
 
 // @f4 0x140b01150  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_398977dd {
-// addr: 0x140b01300
-// src: public symbol name, PC_PDB_2019 0x140b01300
+// addr: 0x140b01150
+// src: public symbol name, PC_PDB_2019 0x140b01150
 
 enum ForEachResult { Stop = 0, Continue = 1 };
 
@@ -6826,7 +6826,7 @@ namespace ns_InventoryUpdateData_scalar_deleting_dtor {
 // The base class destructor, called on this object.
 void UIMessage_dtor(void* object);
 
-// src: RTTI (IUIMessageData, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (InventoryUpdateData, vtable slot 0 is its scalar deleting destructor)
 class IUIMessageData
 {
 public:
@@ -7324,7 +7324,7 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 template BSTDefaultScatterTable<unsigned int, int>::TableEntry* BSTDefaultScatterTable<unsigned int, int>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, int>::TableEntry*);
 
 // @f4 0x140b03a60  bscore/BSTScatterTable.h:171
-// addr: 0x140cd2190
+// addr: 0x140b03a60
 // src: reasoned name
 
 struct Node {
@@ -7463,13 +7463,13 @@ void IMenu_PostDisplay(BarterMenu* object)
 namespace ns_BSTSingletonSDMOpStaticBuffer_UI_QBuffer {
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMOpStaticBuffer
 {
 public:
     const void* BSTSingletonSDMOpStaticBuffer_UI_QBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_UI_QBuffer() const
+const void* BSTSingletonSDMOpStaticBuffer::BSTSingletonSDMOpStaticBuffer_UI_QBuffer() const
 {
     return &BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 }
@@ -8238,12 +8238,12 @@ void init_bhkConvert_vHk2BSScaleSC_BarterMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BarterMenu
 
 // @f4 0x142bcb920
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

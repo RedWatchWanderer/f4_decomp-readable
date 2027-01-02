@@ -1246,12 +1246,12 @@ extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
 
 layout::MatrixPoolImpl_HMatrix* Scaleform_Render_MatrixPoolImpl_HMatrix_ctor_Render_Primitive(layout::MatrixPoolImpl_HMatrix* self, layout::MatrixPoolImpl_HMatrix* other)
 {
-    layout::MatrixPoolImpl_EntryHandle* value1 = other->pHandle;
-    self->pHandle = value1;
-    if (reinterpret_cast<uint64_t>(value1) == reinterpret_cast<uintptr_t>(Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle)) {
+    layout::MatrixPoolImpl_EntryHandle* handle = other->pHandle;
+    self->pHandle = handle;
+    if (reinterpret_cast<uint64_t>(handle) == reinterpret_cast<uintptr_t>(Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle)) {
         return self;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(handle);
     *reinterpret_cast<uint32_t*>(value3 + 0x8) = (*reinterpret_cast<const uint32_t*>(value3 + 0x8) + 1);
     return self;
 }

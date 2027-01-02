@@ -1273,7 +1273,7 @@ struct HksFileSlot {
 
 void* luaL_checkudata(lua_State* s, int ud, const char* tname);
 int luaL_error(lua_State* s, const char* fmt, ...);
-int hksf_feof(HksFile* f);
+int hksf_pclose(HksFile* f);
 int hksf_fclose(HksFile* f, bool b);
 void hksi_lua_pushlstring(lua_State* s, const char* str, unsigned __int64 len);
 
@@ -1294,7 +1294,7 @@ int io_close_file(lua_State* s) {
         res = hksf_fclose(f, true);
         break;
     case 1:
-        res = hksf_feof(f);
+        res = hksf_pclose(f);
         break;
     case 2: {
         HksObject* top = s->top;
@@ -1613,9 +1613,9 @@ int luaL_error(lua_State* s, const char* fmt, ...);
 const char* luaL_optlstring(lua_State* s, int numArg, const char* def, size_t* l);
 int hksi_lua_isnumber(lua_State* s, int idx);
 int hksi_lua_tointeger(lua_State* s, int idx);
-int hksf_ftell(HksFile* f);
-int hksf_ungetc(int c, HksFile* f);
 int hksf_fgetc(HksFile* f);
+int hksf_ungetc(int c, HksFile* f);
+int hksf_feof(HksFile* f);
 size_t hks_obj_objlen(lua_State* s, const HksObject* obj);
 
 int hksf_ferror(HksFile* f);
@@ -1664,9 +1664,9 @@ int io_read_file(lua_State* s) {
         for (int i = 1; i <= nargs; ++i) {
             if (hksi_lua_isnumber(s, i)) {
                 size_t n = static_cast<size_t>(static_cast<intptr_t>(hksi_lua_tointeger(s, i)));
-                hksf_ungetc(hksf_ftell(f), f);
+                hksf_ungetc(hksf_fgetc(f), f);
                 io_readnchar(s, f, n);
-                if (hksf_fgetc(f) != 0) {
+                if (hksf_feof(f) != 0) {
                     const HksObject* topObj = s->m_apistack.top - 1;
                     if (topObj < s->m_apistack.base || hks_obj_objlen(s, topObj) == 0) {
                         hksi_lua_pop(s, 1);

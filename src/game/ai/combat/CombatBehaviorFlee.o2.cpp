@@ -2365,7 +2365,7 @@ void CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFlee(Object* se
 
 // @f4 0x14114cef0  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextFlee {
-// addr: 0x140886780
+// addr: 0x14114cef0
 // src: reasoned name
 
 extern "C" {
@@ -5297,12 +5297,12 @@ struct RefSlot {
 
 typedef void (*ReleaseMethod)(RefCountedObject* self);
 
-extern RefSlot BSTSingletonSDMBase_pinstanceS_Pathing;
+extern RefSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlee(void)
 {
-    int i = 0x1fffff;
-    RefSlot* slot = &BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    RefSlot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --slot;
         RefCountedObject* object = slot->object;

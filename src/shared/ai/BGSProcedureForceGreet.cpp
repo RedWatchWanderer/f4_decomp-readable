@@ -140,8 +140,8 @@ uint32_t BGSProcedureForceGreet::GetNumParamsExpected()
 
 // @f4 0x1406e0d30  shared/ai/BGSProcedureForceGreet.cpp:81
 namespace ns_BGSProcedureForceGreet_CreateExecState {
-// addr: 0x1406e8500
-// src: public symbol name, PC_PDB_2019 0x1406e8500
+// addr: 0x1406e0d30
+// src: public symbol name, PC_PDB_2019 0x1406e0d30
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;

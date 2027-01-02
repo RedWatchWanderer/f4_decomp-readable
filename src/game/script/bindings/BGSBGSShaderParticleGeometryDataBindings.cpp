@@ -242,14 +242,14 @@ bool BSScript_NativeFunction1_HasStub_BGSShaderParticleGeometryData(Attached12ed
 }
 
 // @f4 0x1413b77b0  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_BGSShaderParticleGeometryData_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_BGSShaderParticleGeometryData_IsValid()
+bool SelfTraits::BSScript_SelfTraits_BGSShaderParticleGeometryData_IsValid()
 {
     return vtable != 0;
 }

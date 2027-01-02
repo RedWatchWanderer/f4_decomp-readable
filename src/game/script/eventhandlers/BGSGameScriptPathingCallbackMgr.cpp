@@ -1386,13 +1386,13 @@ bool BSTSingletonSDMBase_QInitialized_BSPathEventManager()
 namespace ns_BSTSingletonSDMBase_QInstancePtr_PathingCallbackMgr {
 extern char BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_PathingCallbackMgr() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_PathingCallbackMgr() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_PathingCallbackMgr() const
 {
     return &BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr;
 }
@@ -1442,13 +1442,13 @@ unsigned char GameScript_SavePathingCallbackFunctor_QSuccess(const unsigned char
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_LatentPathingCallback {
 extern char BSTScatterTableKernel_deadbeef_LatentPathingCallback;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_LatentPathingCallback() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_LatentPathingCallback() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_LatentPathingCallback() const
 {
     return &BSTScatterTableKernel_deadbeef_LatentPathingCallback;
 }

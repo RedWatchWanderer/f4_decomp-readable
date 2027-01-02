@@ -1827,7 +1827,7 @@ uint8_t* Scaleform_GFx_AS3_InstanceTraits_ThunkFunction_GetThunkName(ThunkFuncti
 // @f4 0x1421a3ec0  Scaleform/gfx/as3/obj/as3_obj_date.cpp:1005
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_applyDateArg {
 namespace Scaleform { namespace GFx {
-namespace NumberUtil { double POSITIVE_INFINITY(); }
+namespace NumberUtil { double NaN(); }
 namespace AS3 { namespace Instances { namespace fl {
 class Date {
     char instanceState[64];
@@ -1852,7 +1852,7 @@ void Date::applyDateArg(DateEntry arg, double value, double tza) {
     union { double value; uint64_t bits; } number;
     number.value = result;
     if ((number.bits & 0x7ff0000000000000ULL) == 0x7ff0000000000000ULL || fabs(result) > 8.64e15)
-        TimeValue = NumberUtil::POSITIVE_INFINITY();
+        TimeValue = NumberUtil::NaN();
     else
         TimeValue = result > 0 ? floor(result) : ceil(result);
 }
@@ -2459,7 +2459,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_applyTimeArg {
 namespace Scaleform { namespace GFx {
 
 namespace NumberUtil {
-double POSITIVE_INFINITY();
+double NaN();
 
 inline bool IsNaNOrInfinity(double value)
 {
@@ -2511,7 +2511,7 @@ public:
     static double TimeClip(double time)
     {
         if (NumberUtil::IsNaNOrInfinity(time) || fabs(time) > 8.64e15)
-            return NumberUtil::POSITIVE_INFINITY();
+            return NumberUtil::NaN();
         return time > 0.0 ? floor(time) : ceil(time);
     }
 

@@ -711,7 +711,7 @@ namespace ns_Main_Run {
 class BSSystemMonitor { public: enum TIMER { TIMER_FRAME_DURATION = 0 }; static void StartTimer(TIMER t); static void StopTimer(TIMER t); };
 class BSShaderAccumulator { public: void ClearSunQueries(); };
 class BSGeometryListCullingProcess : public BSShaderAccumulator { };
-namespace DrawWorld { BSGeometryListCullingProcess* QGeometryListCullingProcess(); }
+namespace DrawWorld { BSGeometryListCullingProcess* QWorldAccum(); }
 namespace TESAudio { void PauseUnpauseAllAudio(bool b, unsigned int n); }
 class TES { public: char unk00[0xc5]; bool bFlagA; bool bFlagB; };
 class Main
@@ -751,7 +751,7 @@ void Main::Run()
             {
                 blostFocus = true;
                 TESAudio::PauseUnpauseAllAudio(blostFocus, 0);
-                DrawWorld::QGeometryListCullingProcess()->ClearSunQueries();
+                DrawWorld::QWorldAccum()->ClearSunQueries();
             }
             Sleep(50);
         }

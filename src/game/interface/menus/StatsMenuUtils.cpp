@@ -437,11 +437,11 @@ int BSTArray_ForEach_lambda_c70783ff(ElementList* list, void* functor)
 
 // @f4 0x140bc5430  game/magic/MagicTarget.h:69
 namespace ns_ActiveEffectList_ForEach_lambda_c70783ff {
-class TESObjectREFR;
+class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_c70783ff(TESObjectREFR* refr);
+void BSTArray_ForEach_lambda_c70783ff(ActiveEffectList* refr);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_lambda_c70783ff();
 
@@ -449,7 +449,7 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_lambda_c70783ff()
+void ActiveEffectList::ActiveEffectList_ForEach_lambda_c70783ff()
 {
     unk18++;
     BSTArray_ForEach_lambda_c70783ff(this);
@@ -784,12 +784,12 @@ void init_bhkConvert_vHk2BSScaleSC_StatsMenuUtils()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_StatsMenuUtils
 
 // @f4 0x142bd0ab0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

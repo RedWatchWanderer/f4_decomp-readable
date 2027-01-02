@@ -2379,7 +2379,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBowAttack_LoadGame(void*, Co
 
 // @f4 0x14118ac40  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorContextBow {
-// addr: 0x140886780
+// addr: 0x14118ac40
 // src: reasoned name
 
 extern "C" {

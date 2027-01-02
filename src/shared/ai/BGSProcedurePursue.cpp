@@ -138,8 +138,8 @@ uint32_t BGSProcedurePursue::GetNumParamsExpected()
 
 // @f4 0x1406f2240  shared/ai/BGSProcedurePursue.cpp:85
 namespace ns_BGSProcedurePursue_CreateExecState {
-// addr: 0x1406e8500
-// src: public symbol name, PC_PDB_2019 0x1406e8500
+// addr: 0x1406f2240
+// src: public symbol name, PC_PDB_2019 0x1406f2240
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;
@@ -1521,12 +1521,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedurePursue()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedurePursue
 
 // @f4 0x142bbb3a0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

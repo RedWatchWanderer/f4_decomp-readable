@@ -1282,7 +1282,7 @@ uint32_t GridCellArray_ForEachAttachedCell_BuildOverlayFunctor(GridCellArray* gr
 
 // @f4 0x1401df1e0  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_AccumulateSceneFunctor {
-// addr: 0x140cf5760
+// addr: 0x1401df1e0
 
 namespace BSContainer
 {
@@ -1340,7 +1340,7 @@ BSContainer::ForEachResult TES::TES_ForEachLoadedCell_AccumulateSceneFunctor(con
 
 // @f4 0x1401df270  shared/fileio/TES.h:522
 namespace ns_TES_ForEachLoadedCell_BuildOverlayFunctor {
-// addr: 0x140cf5760
+// addr: 0x1401df270
 
 namespace BSContainer
 {

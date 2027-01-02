@@ -195,7 +195,7 @@ void TweenMenuCameraState_ZoomInAndCloseCamera(char* self)
 
 // @f4 0x141256290
 namespace ns_TweenMenuCameraState_scalar_deleting_dtor {
-// src: RTTI (BSInputEventUser, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (TweenMenuCameraState, vtable slot 0 is its scalar deleting destructor)
 class BSInputEventUser
 {
 public:

@@ -13384,7 +13384,7 @@ Entry* BSTScatterTableKernel_GetNewEntry_Handles(Table* t, Entry* apTable) {
 
 // @f4 0x140cd2170  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_uint_SceneChannel {
-// addr: 0x140cd2190
+// addr: 0x140cd2170
 // src: reasoned name
 
 struct Node {
@@ -13426,7 +13426,7 @@ Node* BSTScatterTableKernel_GetOccupied_RangeInfo(Node* apStart, Node* apEnd)
 
 // @f4 0x140cd21b0  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_ReceiverData {
-// addr: 0x140cd2190
+// addr: 0x140cd21b0
 // src: reasoned name
 
 struct Node {
@@ -13447,7 +13447,7 @@ Node* BSTScatterTableKernel_GetOccupied_ReceiverData(Node* apStart, Node* apEnd)
 
 // @f4 0x140cd21d0  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_TransmitterData {
-// addr: 0x140cd2190
+// addr: 0x140cd21d0
 // src: reasoned name
 
 struct Node {

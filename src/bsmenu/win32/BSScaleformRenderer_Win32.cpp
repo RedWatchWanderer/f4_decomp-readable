@@ -1892,13 +1892,13 @@ template void BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAl
 
 // @f4 0x14204ed10  Scaleform/src/render/Render_Image.h:1150
 namespace ns_Scaleform_Render_TextureManager_CreateDSBuffer {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// TextureManager virtual slot 2: returns zero.
+class TextureManager {
 public:
     virtual int Scaleform_Render_TextureManager_CreateDSBuffer();
 };
 
-int BGSActionData::Scaleform_Render_TextureManager_CreateDSBuffer() {
+int TextureManager::Scaleform_Render_TextureManager_CreateDSBuffer() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_TextureManager_CreateDSBuffer

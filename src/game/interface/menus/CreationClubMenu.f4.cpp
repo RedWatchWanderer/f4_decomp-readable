@@ -711,7 +711,7 @@ public:
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler pinstanceS
 extern FileFinder* FileFinder_pFinder;       // FileFinder instance (real name unknown)
 
-namespace ModManagerPluginUtility {
+namespace CreationClubPluginUtility {
 
 // src: PC_PDB_2019 0x140b4b390
 void DeleteFilesUsingManifest(const char* strManifestFilename)

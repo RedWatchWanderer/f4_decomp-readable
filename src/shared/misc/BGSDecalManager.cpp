@@ -3624,9 +3624,9 @@ void* BSTempEffectScreenSpaceDecal_ctor_BSDeferredDecal(BSTempEffectScreenSpaceD
         NiRefObject* value5 = apThis->spDecal;
         if (apDecal != 0)
         {
-            void* value4 = apThis->spDecal;
+            void* decal = apThis->spDecal;
             _InterlockedIncrement((long*)&apDecal->m_uiRefCount);
-            value5 = (NiRefObject*)value4;
+            value5 = (NiRefObject*)decal;
         }
         apThis->spDecal = (NiRefObject*)apDecal;
         if (value5 != 0)

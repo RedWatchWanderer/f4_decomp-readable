@@ -785,7 +785,7 @@ namespace AS3
         MemoryHeap* GetMemoryHeap() const { return pHeap; }
         void Scaleform_GFx_AS3_VM_ThrowError(const Error& e);
         void ThrowError(const Error& e) { Scaleform_GFx_AS3_VM_ThrowError(e); }
-        void ThrowUninitializedError(const Error& e);
+        void ThrowTypeError(const Error& e);
 
         uint8_t VMHeader[0x30];
         MemoryHeap* pHeap;
@@ -905,7 +905,7 @@ void Scaleform::GFx::AS3::VectorBase<double>::Concat<Scaleform::GFx::AS3::Instan
 
             if (&ctr != &argClassTraits)
             {
-                GetVM().ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, GetVM()));
+                GetVM().ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, GetVM()));
                 return;
             }
 
@@ -915,7 +915,7 @@ void Scaleform::GFx::AS3::VectorBase<double>::Concat<Scaleform::GFx::AS3::Instan
         {
             if (!ctr.IsParentTypeOf(GetVM().GetClassTraits(arg)))
             {
-                GetVM().ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, GetVM()));
+                GetVM().ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, GetVM()));
                 return;
             }
 
@@ -2702,7 +2702,7 @@ public:
         ASString Message;
     };
 
-    void ThrowSecurityError(const Error& e);   // 0x1420d87c0, the name the shared symbols give this address
+    void ThrowRangeError(const Error& e);   // 0x1420d87c0, the name the shared symbols give this address
 };
 
 // src: PC_PDB_2019 (Scaleform::GFx::AS3::CheckResult)
@@ -2722,7 +2722,7 @@ public:
     bool CheckFixed() const
     {
         if (Fixed)
-            GetVM().ThrowSecurityError(VM::Error(VM::eVectorFixedError, GetVM()));
+            GetVM().ThrowRangeError(VM::Error(VM::eVectorFixedError, GetVM()));
         return !Fixed;
     }
 
@@ -2829,7 +2829,7 @@ public:
             }
         }
     };
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 template <class T>
 class VectorBase {
@@ -2843,7 +2843,7 @@ public:
     __forceinline bool CheckFixed() const {
         if (Fixed) {
             VM& vm = *VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
         }
         return !Fixed;
     }
@@ -2919,7 +2919,7 @@ namespace Scaleform
 					ASString Message;
 				};
 
-				void ThrowSecurityError(const Error& e);
+				void ThrowRangeError(const Error& e);
 			};
 
 			template <class T>
@@ -2929,7 +2929,7 @@ namespace Scaleform
 				bool CheckFixed() const
 				{
 					if (Fixed)
-						GetVM().ThrowSecurityError(VM::Error(VM::eVectorFixedError, GetVM()));
+						GetVM().ThrowRangeError(VM::Error(VM::eVectorFixedError, GetVM()));
 					return !Fixed;
 				}
 				VM& GetVM() const { return *pVM; }
@@ -3099,7 +3099,7 @@ public:
         ASString Message;
     };
 
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 
 class VectorBaseBase
@@ -3133,7 +3133,7 @@ void Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode
 {
     if (Fixed) {
         VM* vm = pVM;
-        vm->ThrowSecurityError(VM::Error(VM::eVectorFixedError, *vm));
+        vm->ThrowRangeError(VM::Error(VM::eVectorFixedError, *vm));
     }
 
     if (!Fixed && static_cast<uint32_t>(V.Size) > 0) {
@@ -3321,7 +3321,7 @@ public:
         ASString Message;
     };
 
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 
 class ArrayBase {
@@ -3331,7 +3331,7 @@ public:
     bool CheckFixed() const {
         if (Fixed) {
             VM& vm = GetVM();
-            vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
         }
         return !Fixed;
     }
@@ -3490,7 +3490,7 @@ public:
     };
 
     // ThrowRangeError is folded into this name in the symbol map
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 
 // stand-in: only the fields reached here
@@ -3539,7 +3539,7 @@ public:
     CheckResult CheckFixed() const
     {
         if (Fixed)
-            GetVM().ThrowSecurityError(VM::Error(VM::eVectorFixedError, GetVM()));
+            GetVM().ThrowRangeError(VM::Error(VM::eVectorFixedError, GetVM()));
         return !Fixed;
     }
 
@@ -3589,7 +3589,7 @@ void VectorBase<Ptr<ASStringNode> >::Splice<Instances::fl_vec::Vector_String>(Va
             return;
         const SInt32 end = startIndex + deleteCount;
         if (end < 0 || static_cast<UInt32>(end) > size)
-            return GetVM().ThrowSecurityError(VM::Error(VM::eOutOfRangeError, GetVM()));
+            return GetVM().ThrowRangeError(VM::Error(VM::eOutOfRangeError, GetVM()));
     }
     else
         deleteCount = size - startIndex;
@@ -3744,7 +3744,7 @@ public:
     };
 
     // ThrowRangeError is folded into this name in the symbol map
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 
 // stand-in: only the fields reached here
@@ -3793,7 +3793,7 @@ public:
     CheckResult CheckFixed() const
     {
         if (Fixed)
-            GetVM().ThrowSecurityError(VM::Error(VM::eVectorFixedError, GetVM()));
+            GetVM().ThrowRangeError(VM::Error(VM::eVectorFixedError, GetVM()));
         return !Fixed;
     }
 
@@ -3843,7 +3843,7 @@ void VectorBase<double>::Splice<Instances::fl_vec::Vector_double>(Value& result,
             return;
         const SInt32 end = startIndex + deleteCount;
         if (end < 0 || static_cast<UInt32>(end) > size)
-            return GetVM().ThrowSecurityError(VM::Error(VM::eOutOfRangeError, GetVM()));
+            return GetVM().ThrowRangeError(VM::Error(VM::eOutOfRangeError, GetVM()));
     }
     else
         deleteCount = size - startIndex;
@@ -3998,7 +3998,7 @@ public:
     };
 
     // ThrowRangeError is folded into this name in the symbol map
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 
 // stand-in: only the fields reached here
@@ -4047,7 +4047,7 @@ public:
     CheckResult CheckFixed() const
     {
         if (Fixed)
-            GetVM().ThrowSecurityError(VM::Error(VM::eVectorFixedError, GetVM()));
+            GetVM().ThrowRangeError(VM::Error(VM::eVectorFixedError, GetVM()));
         return !Fixed;
     }
 
@@ -4097,7 +4097,7 @@ void VectorBase<SInt32>::Splice<Instances::fl_vec::Vector_int>(Value& result, un
             return;
         const SInt32 end = startIndex + deleteCount;
         if (end < 0 || static_cast<UInt32>(end) > size)
-            return GetVM().ThrowSecurityError(VM::Error(VM::eOutOfRangeError, GetVM()));
+            return GetVM().ThrowRangeError(VM::Error(VM::eOutOfRangeError, GetVM()));
     }
     else
         deleteCount = size - startIndex;
@@ -4252,7 +4252,7 @@ public:
     };
 
     // ThrowRangeError is folded into this name in the symbol map
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 
 // stand-in: only the fields reached here
@@ -4301,7 +4301,7 @@ public:
     CheckResult CheckFixed() const
     {
         if (Fixed)
-            GetVM().ThrowSecurityError(VM::Error(VM::eVectorFixedError, GetVM()));
+            GetVM().ThrowRangeError(VM::Error(VM::eVectorFixedError, GetVM()));
         return !Fixed;
     }
 
@@ -4351,7 +4351,7 @@ void VectorBase<Value>::Splice<Instances::fl_vec::Vector_object>(Value& result, 
             return;
         const SInt32 end = startIndex + deleteCount;
         if (end < 0 || static_cast<UInt32>(end) > size)
-            return GetVM().ThrowSecurityError(VM::Error(VM::eOutOfRangeError, GetVM()));
+            return GetVM().ThrowRangeError(VM::Error(VM::eOutOfRangeError, GetVM()));
     }
     else
         deleteCount = size - startIndex;
@@ -4506,7 +4506,7 @@ public:
     };
 
     // ThrowRangeError is folded into this name in the symbol map
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 
 // stand-in: only the fields reached here
@@ -4555,7 +4555,7 @@ public:
     CheckResult CheckFixed() const
     {
         if (Fixed)
-            GetVM().ThrowSecurityError(VM::Error(VM::eVectorFixedError, GetVM()));
+            GetVM().ThrowRangeError(VM::Error(VM::eVectorFixedError, GetVM()));
         return !Fixed;
     }
 
@@ -4605,7 +4605,7 @@ void VectorBase<UInt32>::Splice<Instances::fl_vec::Vector_uint>(Value& result, u
             return;
         const SInt32 end = startIndex + deleteCount;
         if (end < 0 || static_cast<UInt32>(end) > size)
-            return GetVM().ThrowSecurityError(VM::Error(VM::eOutOfRangeError, GetVM()));
+            return GetVM().ThrowRangeError(VM::Error(VM::eOutOfRangeError, GetVM()));
     }
     else
         deleteCount = size - startIndex;
@@ -6810,7 +6810,7 @@ public:
             }
         }
     };
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 template <class T>
 class VectorBase {
@@ -6824,7 +6824,7 @@ public:
     __forceinline bool CheckFixed() const {
         if (Fixed) {
             VM& vm = *VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
         }
         return !Fixed;
     }
@@ -6908,7 +6908,7 @@ public:
             }
         }
     };
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 template <class T>
 class VectorBase {
@@ -6922,7 +6922,7 @@ public:
     __forceinline bool CheckFixed() const {
         if (Fixed) {
             VM& vm = *VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
         }
         return !Fixed;
     }
@@ -7024,7 +7024,7 @@ public:
         ASString Message;    // +0x08
     };
 
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 
     uint64_t reserved0;      // +0x00
     uint8_t sealed;          // +0x08
@@ -7048,7 +7048,7 @@ typedef Scaleform::GFx::AS3::VectorBase<unsigned long> VecT;
 void Scaleform_GFx_AS3_VectorBase_unsigned_long_Append(VecT* self, const ArrT& arr) {
     if (self->sealed) {
         Scaleform::GFx::AS3::VM* vm = self->self;
-        vm->ThrowSecurityError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::SecurityError, *vm));
+        vm->ThrowRangeError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::SecurityError, *vm));
     }
     if (self->sealed)
         return;
@@ -7123,7 +7123,7 @@ public:
             }
         }
     };
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 template <class T>
 class VectorBase {
@@ -7137,7 +7137,7 @@ public:
     __forceinline bool CheckFixed() const {
         if (Fixed) {
             VM& vm = *VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
         }
         return !Fixed;
     }
@@ -7221,7 +7221,7 @@ public:
             }
         }
     };
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 template <class T>
 class VectorBase {
@@ -7235,7 +7235,7 @@ public:
     __forceinline bool CheckFixed() const {
         if (Fixed) {
             VM& vm = *VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
         }
         return !Fixed;
     }
@@ -7316,7 +7316,7 @@ public:
             }
         }
     };
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 template <class T>
 class VectorBase {
@@ -7330,7 +7330,7 @@ public:
     __forceinline bool CheckFixed() const {
         if (Fixed) {
             VM& vm = *VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
         }
         return !Fixed;
     }
@@ -7432,7 +7432,7 @@ public:
             }
         }
     };
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 template <class T>
 class VectorBase {
@@ -7446,7 +7446,7 @@ public:
     __forceinline bool CheckFixed() const {
         if (Fixed) {
             VM& vm = *VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
         }
         return !Fixed;
     }
@@ -7681,7 +7681,7 @@ namespace Scaleform
                 StringManager& GetStringManager() const { return StringManagerRef; }
                 void ThrowUninitializedError(const Error& e);
                 // ThrowRangeError is folded into this name in the symbol map
-                void ThrowSecurityError(const Error& e);
+                void ThrowRangeError(const Error& e);
 
                 void* unk00[2];
                 StringManager& StringManagerRef;
@@ -7790,13 +7790,13 @@ namespace Scaleform
             public:
                 virtual void vf00();
 
-                // ThrowRangeError is folded into ThrowSecurityError in the symbol map
+                // ThrowRangeError is folded into ThrowRangeError in the symbol map
                 bool CheckFixed() const
                 {
                     if (Fixed)
                     {
                         VM& vm = VMRef;
-                        vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+                        vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
                     }
                     return !Fixed;
                 }
@@ -7935,10 +7935,10 @@ namespace Scaleform
                     ASString Message;
                 };
 
-                // the map names these two calls ThrowSecurityError and ThrowUninitializedError (the PDB: ThrowRangeError and
+                // the map names these two calls ThrowRangeError and ThrowTypeError (the PDB: ThrowRangeError and
                 // ThrowTypeError); the shared map's names are what the checker binds
-                void ThrowSecurityError(const Error& e);
-                void ThrowUninitializedError(const Error& e);
+                void ThrowRangeError(const Error& e);
+                void ThrowTypeError(const Error& e);
 
                 const ClassTraits::Traits& GetClassTraits(const Value& v) const;
 
@@ -8061,7 +8061,7 @@ namespace Scaleform
             CheckResult ArrayBase::CheckFixed() const
             {
                 if (GetFixed())
-                    GetVM().ThrowSecurityError(VM::Error(VM::eVectorFixedError, GetVM()));
+                    GetVM().ThrowRangeError(VM::Error(VM::eVectorFixedError, GetVM()));
 
                 return !GetFixed();
             }
@@ -8077,7 +8077,7 @@ namespace Scaleform
                 {
                     VM& machine = GetVM();
 
-                    machine.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, machine));
+                    machine.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, machine));
 
                     passed = false;
                 }
@@ -8152,8 +8152,8 @@ namespace Scaleform
                     ASString Message;
                 };
 
-                void ThrowSecurityError(const Error& e);
-                void ThrowUninitializedError(const Error& e);
+                void ThrowRangeError(const Error& e);
+                void ThrowTypeError(const Error& e);
             };
 
             class Value
@@ -8261,7 +8261,7 @@ namespace Scaleform
                     if (Fixed)
                     {
                         VM& vm = GetVM();
-                        vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+                        vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
                     }
                     return !Fixed;
                 }
@@ -8282,7 +8282,7 @@ namespace Scaleform
                 {
                     Value r;
                     if (!tr.Coerce(arr.At(i), r))
-                        return GetVM().ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, GetVM()));
+                        return GetVM().ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, GetVM()));
                     PushBack(r);
                 }
             }
@@ -8343,8 +8343,8 @@ public:
     ClassTraits::Traits* TraitsString;
 
     Traits& GetValueTraits(const Value& v) const;
-    void ThrowUninitializedError(const Error& e);
-    void ThrowSecurityError(const Error& e);
+    void ThrowTypeError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 
 class Value {
@@ -8448,13 +8448,13 @@ void Vector_String::Call(const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3:
                     result.Assign(v.pObject);
                 } else {
                     Scaleform::GFx::AS3::VM* vm2 = pTraits->pVM;
-                    vm2->ThrowUninitializedError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eTypeCoercionFailedError, *vm2));
+                    vm2->ThrowTypeError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eTypeCoercionFailedError, *vm2));
                 }
             }
         }
     } else {
         Scaleform::GFx::AS3::VM* vm = pTraits->pVM;
-        vm->ThrowSecurityError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eCoerceArgumentCountError, *vm));
+        vm->ThrowRangeError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eCoerceArgumentCountError, *vm));
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_vec_Vector_String_Call
@@ -8511,8 +8511,8 @@ public:
     ClassTraits::Traits* TraitsNumber;
 
     Traits& GetValueTraits(const Value& v) const;
-    void ThrowUninitializedError(const Error& e);
-    void ThrowSecurityError(const Error& e);
+    void ThrowTypeError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 
 class Value {
@@ -8616,13 +8616,13 @@ void Vector_double::Call(const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3:
                     result.Assign(v.pObject);
                 } else {
                     Scaleform::GFx::AS3::VM* vm2 = pTraits->pVM;
-                    vm2->ThrowUninitializedError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eTypeCoercionFailedError, *vm2));
+                    vm2->ThrowTypeError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eTypeCoercionFailedError, *vm2));
                 }
             }
         }
     } else {
         Scaleform::GFx::AS3::VM* vm = pTraits->pVM;
-        vm->ThrowSecurityError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eCoerceArgumentCountError, *vm));
+        vm->ThrowRangeError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eCoerceArgumentCountError, *vm));
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_vec_Vector_double_Call
@@ -8679,8 +8679,8 @@ public:
     ClassTraits::Traits* TraitsInt;
 
     Traits& GetValueTraits(const Value& v) const;
-    void ThrowUninitializedError(const Error& e);
-    void ThrowSecurityError(const Error& e);
+    void ThrowTypeError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 
 class Value {
@@ -8784,13 +8784,13 @@ void Vector_int::Call(const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3::Va
                     result.Assign(v.pObject);
                 } else {
                     Scaleform::GFx::AS3::VM* vm2 = pTraits->pVM;
-                    vm2->ThrowUninitializedError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eTypeCoercionFailedError, *vm2));
+                    vm2->ThrowTypeError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eTypeCoercionFailedError, *vm2));
                 }
             }
         }
     } else {
         Scaleform::GFx::AS3::VM* vm = pTraits->pVM;
-        vm->ThrowSecurityError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eCoerceArgumentCountError, *vm));
+        vm->ThrowRangeError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eCoerceArgumentCountError, *vm));
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_vec_Vector_int_Call
@@ -8845,8 +8845,8 @@ public:
     };
 
     Traits& GetValueTraits(const Value& v) const;
-    void ThrowUninitializedError(const Error& e);
-    void ThrowSecurityError(const Error& e);
+    void ThrowTypeError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 
 class Value {
@@ -8952,13 +8952,13 @@ void Vector_object::Call(const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3:
                     result.Assign(v.pObject);
                 } else {
                     Scaleform::GFx::AS3::VM* vm2 = pTraits->pVM;
-                    vm2->ThrowUninitializedError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eTypeCoercionFailedError, *vm2));
+                    vm2->ThrowTypeError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eTypeCoercionFailedError, *vm2));
                 }
             }
         }
     } else {
         Scaleform::GFx::AS3::VM* vm = pTraits->pVM;
-        vm->ThrowSecurityError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eCoerceArgumentCountError, *vm));
+        vm->ThrowRangeError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eCoerceArgumentCountError, *vm));
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_vec_Vector_object_Call
@@ -9015,8 +9015,8 @@ public:
     ClassTraits::Traits* TraitsUint;
 
     Traits& GetValueTraits(const Value& v) const;
-    void ThrowUninitializedError(const Error& e);
-    void ThrowSecurityError(const Error& e);
+    void ThrowTypeError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 
 class Value {
@@ -9120,13 +9120,13 @@ void Vector_uint::Call(const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3::V
                     result.Assign(v.pObject);
                 } else {
                     Scaleform::GFx::AS3::VM* vm2 = pTraits->pVM;
-                    vm2->ThrowUninitializedError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eTypeCoercionFailedError, *vm2));
+                    vm2->ThrowTypeError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eTypeCoercionFailedError, *vm2));
                 }
             }
         }
     } else {
         Scaleform::GFx::AS3::VM* vm = pTraits->pVM;
-        vm->ThrowSecurityError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eCoerceArgumentCountError, *vm));
+        vm->ThrowRangeError(Scaleform::GFx::AS3::VM::Error(Scaleform::GFx::AS3::VM::eCoerceArgumentCountError, *vm));
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_vec_Vector_uint_Call
@@ -9201,7 +9201,7 @@ public:
         ASString Message;
     };
 
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 
 class CheckResult {
@@ -9229,7 +9229,7 @@ CheckResult ArrayBase::CheckCallable(const Value& callback) const {
         return true;
     }
     VM& vm = GetVM();
-    vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
+    vm.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, vm));
     return false;
 }
 
@@ -9260,7 +9260,7 @@ public:
         Error(ErrorID,VM&);
         ~Error() { Message->Release(); }
     };
-    void ThrowUninitializedError(const Error&);
+    void ThrowTypeError(const Error&);
 };
 class CheckResult { bool result; public: CheckResult(bool value) : result(value) {} };
 class ArrayBase {
@@ -9272,7 +9272,7 @@ public:
 CheckResult ArrayBase::CheckCoerce(const ClassTraits::Traits& tr,const Value& v,Value& coerced) const {
     if (!tr.methods->Coerce(&tr,v,coerced)) {
         VM& machine = *VMRef;
-        machine.ThrowUninitializedError(VM::Error(VM::CheckTypeFailed,machine));
+        machine.ThrowTypeError(VM::Error(VM::CheckTypeFailed,machine));
         return false;
     }
     return true;
@@ -9339,7 +9339,7 @@ public:
     };
 
     const ClassTraits::Traits& GetClassTraits(const Value& v) const;
-    void ThrowUninitializedError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 
 class CheckResult {
@@ -9368,7 +9368,7 @@ CheckResult ArrayBase::CheckCorrectType(unsigned int argc, const Value* const ar
         for (; i < argc; ++i) {
             if (!tr.IsParentTypeOf(GetVM().GetClassTraits(argv[i]))) {
                 VM& vm = GetVM();
-                vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
+                vm.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, vm));
                 return false;
             }
         }
@@ -9431,7 +9431,7 @@ public:
         ASString Message;
     };
 
-    void ThrowSecurityError(const Error& error);
+    void ThrowRangeError(const Error& error);
 };
 
 class CheckResult
@@ -9458,7 +9458,7 @@ CheckResult ArrayBase::CheckFixed() const
     if (Fixed)
     {
         VM& vm = VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
     }
     return !Fixed;
 }
@@ -12251,7 +12251,7 @@ namespace GFx
 {
 namespace NumberUtil
 {
-double POSITIVE_INFINITY();
+double NaN();
 }
 
 namespace AS3
@@ -12405,7 +12405,7 @@ void ThunkFunc2<Instances::fl_vec::Vector_double, 21, long, double, long>::Func(
     Instances::fl_vec::Vector_double* self = reinterpret_cast<Instances::fl_vec::Vector_double*>(obj.GetObject());
     UnboxArgV2<long, double, long> args(
         vm, result, argc, argv,
-        DefArgs2<double, long>(NumberUtil::POSITIVE_INFINITY(), 0));
+        DefArgs2<double, long>(NumberUtil::NaN(), 0));
     if (!vm.IsException())
         (self->*Scaleform_GFx_AS3_ThunkFunc2_Method_Vector_double_21)(args.r, args.a0, args.a1);
 }
@@ -15511,7 +15511,7 @@ public:
         ASString Message;
         Error(ErrorID id, VM& vm);
     };
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 
 CheckResult GetVectorInd(const Multiname& prop_name, unsigned long& ind);
@@ -15555,7 +15555,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorObj_GP::Scaleform_GF
             return CheckResult(true);
         }
         VM& vm = *pTraits->pVM;
-        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eOutOfRangeError, vm));
         return CheckResult(false);
     }
     return Object::GetProperty(prop_name, value);
@@ -15609,7 +15609,7 @@ public:
         ASString Message;
         Error(ErrorID id, VM& vm);
     };
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 
 CheckResult GetVectorInd(const Multiname& prop_name, unsigned long& ind);
@@ -15655,7 +15655,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorObj_GP::Scaleform_GF
             return CheckResult(true);
         }
         VM& vm = *pTraits->pVM;
-        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eOutOfRangeError, vm));
         return CheckResult(false);
     }
     return Object::GetProperty(prop_name, value);
@@ -15709,7 +15709,7 @@ public:
         ASString Message;
         Error(ErrorID id, VM& vm);
     };
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 
 CheckResult GetVectorInd(const Multiname& prop_name, unsigned long& ind);
@@ -15755,7 +15755,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorObj_GP::Scaleform_GF
             return CheckResult(true);
         }
         VM& vm = *pTraits->pVM;
-        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eOutOfRangeError, vm));
         return CheckResult(false);
     }
     return Object::GetProperty(prop_name, value);
@@ -15814,7 +15814,7 @@ public:
         ASString Message;
         Error(ErrorID id, VM& vm);
     };
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 
 CheckResult GetVectorInd(const Multiname& prop_name, unsigned long& ind);
@@ -15858,7 +15858,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorObj_GP::Scaleform_GF
             return CheckResult(true);
         }
         VM& vm = *pTraits->pVM;
-        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eOutOfRangeError, vm));
         return CheckResult(false);
     }
     return Object::GetProperty(prop_name, value);
@@ -15946,7 +15946,7 @@ public:
         Scaleform::GFx::ASString     Message;   // +0x08
     };
 
-    void ThrowSecurityError(const Error& error);
+    void ThrowRangeError(const Error& error);
 };
 
 // The runtime's global object; it is the machine's own base.
@@ -16062,7 +16062,7 @@ CheckResult Vector_uint::GetProperty(const Multiname& prop_name, Value& value)
         }
 
         VM& vm = GetVM();
-        vm.ThrowSecurityError(VM::Error(VM::kVectorRangeError, vm));
+        vm.ThrowRangeError(VM::Error(VM::kVectorRangeError, vm));
         return CheckResult(false);
     }
     return Object::GetProperty(prop_name, value);
@@ -16263,8 +16263,8 @@ public:
         ASString Message;
         Error(ErrorID id, VM& vm);
     };
-    void ThrowSecurityError(const Error& e);
-    void ThrowUninitializedError(const Error& e);
+    void ThrowRangeError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 
 namespace ClassTraits {
@@ -16328,7 +16328,7 @@ void VectorBase<double>::PushBack(unsigned int argc, const Value* argv, const Cl
 {
     if (Fixed) {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
     }
     if (Fixed) {
         return;
@@ -16338,7 +16338,7 @@ void VectorBase<double>::PushBack(unsigned int argc, const Value* argv, const Cl
         Value v;
         if (!tr.Coerce(argv[i], v)) {
             VM& vm = *VMRef;
-            vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
+            vm.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, vm));
             return;
         }
         ValueA.PushBack(v.value.f64);
@@ -16406,7 +16406,7 @@ public:
             }
         }
     };
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 template <class T>
 class VectorBase {
@@ -16420,7 +16420,7 @@ public:
     __forceinline bool CheckFixed() const {
         if (Fixed) {
             VM& vm = *VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
         }
         return !Fixed;
     }
@@ -16555,8 +16555,8 @@ public:
             }
         }
     };
-    void ThrowSecurityError(const Error& e);
-    void ThrowUninitializedError(const Error& e);
+    void ThrowRangeError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 template <class T>
 class VectorBase {
@@ -16570,7 +16570,7 @@ public:
     __forceinline bool CheckFixed() const {
         if (Fixed) {
             VM& vm = *VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
         }
         return !Fixed;
     }
@@ -16591,7 +16591,7 @@ void Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode
         Value r;
         if (!tr.Coerce(argv[i], r)) {
             VM& vm = *VMRef;
-            vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
+            vm.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, vm));
             return;
         }
         ValueA.PushBack(Ptr<GFx::ASStringNode>(r.VStr));
@@ -16672,8 +16672,8 @@ public:
             }
         }
     };
-    void ThrowSecurityError(const Error& e);
-    void ThrowUninitializedError(const Error& e);
+    void ThrowRangeError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 template <class T>
 class VectorBase {
@@ -16686,7 +16686,7 @@ public:
     __forceinline bool CheckFixed() const {
         if (Fixed) {
             VM& vm = *VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
         }
         return !Fixed;
     }
@@ -16710,7 +16710,7 @@ void Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>::PushBack(
         Value r;
         if (!tr.Coerce(argv[i], r)) {
             VM& vm = *VMRef;
-            vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
+            vm.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, vm));
             return;
         }
         PushBackUnsafe(r);
@@ -16801,7 +16801,7 @@ public:
         ASString Message;       // 0x08
     };
 
-    void ThrowSecurityError(const Error& err);
+    void ThrowRangeError(const Error& err);
 };
 
 template <class T>
@@ -16813,7 +16813,7 @@ public:
         if (Fixed)
         {
             VM& vm = VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
         }
         return Fixed;
     }
@@ -17048,7 +17048,7 @@ public:
         ASString Message;
     };
 
-    void ThrowSecurityError(const Error& e);   // 0x1420d87c0, the name the shared symbols give this address
+    void ThrowRangeError(const Error& e);   // 0x1420d87c0, the name the shared symbols give this address
 };
 
 // src: PC_PDB_2019 (Scaleform::GFx::AS3::CheckResult)
@@ -17067,7 +17067,7 @@ public:
     bool CheckFixed() const
     {
         if (Fixed)
-            GetVM().ThrowSecurityError(VM::Error(VM::eVectorFixedError, GetVM()));
+            GetVM().ThrowRangeError(VM::Error(VM::eVectorFixedError, GetVM()));
         return !Fixed;
     }
 
@@ -17202,7 +17202,7 @@ public:
             }
         }
     };
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 template <class T>
 class VectorBase {
@@ -17216,7 +17216,7 @@ public:
     __forceinline bool CheckFixed() const {
         if (Fixed) {
             VM& vm = *VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
         }
         return !Fixed;
     }
@@ -17333,7 +17333,7 @@ public:
             }
         }
     };
-    void ThrowSecurityError(const Error& e);
+    void ThrowRangeError(const Error& e);
 };
 template <class T>
 class VectorBase {
@@ -17347,7 +17347,7 @@ public:
     __forceinline bool CheckFixed() const {
         if (Fixed) {
             VM& vm = *VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
         }
         return !Fixed;
     }
@@ -17464,8 +17464,8 @@ public:
             }
         }
     };
-    void ThrowSecurityError(const Error& e);
-    void ThrowUninitializedError(const Error& e);
+    void ThrowRangeError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 template <class T>
 class VectorBase {
@@ -17479,7 +17479,7 @@ public:
     __forceinline bool CheckFixed() const {
         if (Fixed) {
             VM& vm = *VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::eVectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eVectorFixedError, vm));
         }
         return !Fixed;
     }
@@ -17506,12 +17506,12 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<long>::Set(
 {
     if (Fixed && ind >= static_cast<uint32_t>(ValueA.Size)) {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eOutOfRangeError, vm));
         return false;
     }
     if (ind > static_cast<uint32_t>(ValueA.Size)) {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eOutOfRangeError, vm));
         return false;
     }
     if (ind == static_cast<uint32_t>(ValueA.Size)) {
@@ -17522,7 +17522,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<long>::Set(
     Value r;
     if (!tr.Coerce(v, r)) {
         VM& vm = *VMRef;
-        vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, vm));
         return false;
     }
     ValueA.Data[ind] = r.VInt;
@@ -17621,8 +17621,8 @@ public:
             }
         }
     };
-    void ThrowSecurityError(const Error& e);
-    void ThrowUninitializedError(const Error& e);
+    void ThrowRangeError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 template <class T>
 class VectorBase {
@@ -17646,12 +17646,12 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<double>::Set(
 {
     if (Fixed && ind >= static_cast<uint32_t>(ValueA.Size)) {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eOutOfRangeError, vm));
         return false;
     }
     if (ind > static_cast<uint32_t>(ValueA.Size)) {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eOutOfRangeError, vm));
         return false;
     }
     if (ind == static_cast<uint32_t>(ValueA.Size)) {
@@ -17662,7 +17662,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<double>::Set(
     Value r;
     if (!tr.Coerce(v, r)) {
         VM& vm = *VMRef;
-        vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, vm));
         return false;
     }
     ValueA.Data[ind] = r.VNumber;
@@ -17779,8 +17779,8 @@ public:
             }
         }
     };
-    void ThrowSecurityError(const Error& e);
-    void ThrowUninitializedError(const Error& e);
+    void ThrowRangeError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 template <class T>
 class VectorBase {
@@ -17804,12 +17804,12 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<
 {
     if (Fixed && ind >= static_cast<uint32_t>(ValueA.Size)) {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eOutOfRangeError, vm));
         return false;
     }
     if (ind > static_cast<uint32_t>(ValueA.Size)) {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eOutOfRangeError, vm));
         return false;
     }
     if (ind == static_cast<uint32_t>(ValueA.Size)) {
@@ -17820,7 +17820,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<Scaleform::Ptr<
     Value r;
     if (!tr.Coerce(v, r)) {
         VM& vm = *VMRef;
-        vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, vm));
         return false;
     }
     ValueA.Data[ind] = r.VStr;
@@ -17919,8 +17919,8 @@ public:
             }
         }
     };
-    void ThrowSecurityError(const Error& e);
-    void ThrowUninitializedError(const Error& e);
+    void ThrowRangeError(const Error& e);
+    void ThrowTypeError(const Error& e);
 };
 template <class T>
 class VectorBase {
@@ -17945,12 +17945,12 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<Scaleform::GFx:
 {
     if (Fixed && ind >= static_cast<unsigned long>(ValueA.Size)) {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eOutOfRangeError, vm));
         return false;
     }
     if (ind > static_cast<unsigned long>(ValueA.Size)) {
         VM& vm = *VMRef;
-        vm.ThrowSecurityError(VM::Error(VM::eOutOfRangeError, vm));
+        vm.ThrowRangeError(VM::Error(VM::eOutOfRangeError, vm));
         return false;
     }
     if (ind == static_cast<unsigned long>(ValueA.Size)) {
@@ -17961,7 +17961,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<Scaleform::GFx:
     Value r;
     if (!tr.Coerce(v, r)) {
         VM& vm = *VMRef;
-        vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, vm));
         return false;
     }
     SetUnsafe(ind, r);
@@ -18343,8 +18343,8 @@ public:
         ASString Message;
     };
     const ClassTraits::Traits& GetClassTraits(const Value& v) const;
-    void ThrowSecurityError(const Error& error);
-    void ThrowUninitializedError(const Error& error);
+    void ThrowRangeError(const Error& error);
+    void ThrowTypeError(const Error& error);
 };
 
 class CheckResult
@@ -18364,7 +18364,7 @@ public:
     {
         if (Fixed) {
             VM& vm = VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::FixedVectorErrorID, vm));
+            vm.ThrowRangeError(VM::Error(VM::FixedVectorErrorID, vm));
         }
         return !Fixed;
     }
@@ -18382,7 +18382,7 @@ public:
         if (OfCorrectType(argc, argv, tr))
             return true;
         VM& vm = VMRef;
-        vm.ThrowUninitializedError(VM::Error(VM::TypeErrorID, vm));
+        vm.ThrowTypeError(VM::Error(VM::TypeErrorID, vm));
         return false;
     }
 
@@ -18515,8 +18515,8 @@ public:
         ASString Message;
     };
     const ClassTraits::Traits& GetClassTraits(const Value& v) const;
-    void ThrowSecurityError(const Error& error);
-    void ThrowUninitializedError(const Error& error);
+    void ThrowRangeError(const Error& error);
+    void ThrowTypeError(const Error& error);
 };
 
 class CheckResult
@@ -18536,7 +18536,7 @@ public:
     {
         if (Fixed) {
             VM& vm = VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::FixedVectorErrorID, vm));
+            vm.ThrowRangeError(VM::Error(VM::FixedVectorErrorID, vm));
         }
         return !Fixed;
     }
@@ -18554,7 +18554,7 @@ public:
         if (OfCorrectType(argc, argv, tr))
             return true;
         VM& vm = VMRef;
-        vm.ThrowUninitializedError(VM::Error(VM::TypeErrorID, vm));
+        vm.ThrowTypeError(VM::Error(VM::TypeErrorID, vm));
         return false;
     }
 
@@ -18705,8 +18705,8 @@ public:
     };
 
     const ClassTraits::Traits& GetClassTraits(const Value& value) const; // src: PC_PDB_2019 0x1420a3550
-    void ThrowSecurityError(const Error& error) throw(); // Q14: exception specification for temporary cleanup. src: PC_PDB_2019 0x1420d87c0
-    void ThrowUninitializedError(const Error& error) throw(); // Q14: exception specification for temporary cleanup. src: PC_PDB_2019 0x1420d8800
+    void ThrowRangeError(const Error& error) throw(); // Q14: exception specification for temporary cleanup. src: PC_PDB_2019 0x1420d87c0
+    void ThrowTypeError(const Error& error) throw(); // Q14: exception specification for temporary cleanup. src: PC_PDB_2019 0x1420d8800
 };
 
 // src: PC_PDB_2019 0x1422c07e0
@@ -18734,7 +18734,7 @@ public:
         if (Fixed)
         {
             VM& vm = *VMRef;
-            vm.ThrowSecurityError(VM::Error(VM::VectorFixedError, vm));
+            vm.ThrowRangeError(VM::Error(VM::VectorFixedError, vm));
         }
         return CheckResult(!Fixed);
     }
@@ -18750,7 +18750,7 @@ public:
             if (!tr.IsParentTypeOf(valueTraits))
             {
                 VM& vm = *VMRef;
-                vm.ThrowUninitializedError(VM::Error(VM::TypeCheckFailedError, vm));
+                vm.ThrowTypeError(VM::Error(VM::TypeCheckFailedError, vm));
                 return CheckResult(false);
             }
         }

@@ -10,7 +10,7 @@ enum DIALOGUE_SUBTYPE {};
 enum DIALOGUE_TYPE {};
 class AIProcess {
 public:
-    void SetPCapLineFired(bool);
+    void SetDoingCommand(bool);
     bool ProcessGreet(::Actor *, ::DIALOGUE_TYPE, ::DIALOGUE_SUBTYPE, ::TESObjectREFR *, ::BGSDialogueBranch *, bool, bool, bool, bool);
 };
 class BGSTerminal {
@@ -39,7 +39,7 @@ extern PlayerCharacter* pPlayer;
         v1 = ((::TESObjectREFR *)(a3))->IsAnOwner((::Actor const *)(a1), true, true);
         if (!v1) {
             ((::AIProcess *)(*(uint8_t **)(a1 + 0x300)))->ProcessGreet((::Actor *)(a1), (::DIALOGUE_TYPE)(4), (::DIALOGUE_SUBTYPE)(0x14), (::TESObjectREFR *)(pPlayer), (::BGSDialogueBranch *)((uint8_t *)0x0), v1, v1, true, v1);
-            ((::AIProcess *)(*(uint8_t **)(a1 + 0x300)))->SetPCapLineFired(false);
+            ((::AIProcess *)(*(uint8_t **)(a1 + 0x300)))->SetDoingCommand(false);
             return (::COMMAND_REFUSAL_TYPE)(2);
         }
     }

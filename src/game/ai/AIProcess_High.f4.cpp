@@ -9633,8 +9633,8 @@ namespace
 
 // @f4 0x140e657f0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_AIProcess_High_lambda_6e130bc2_operator_call {
-// addr: 0x14070dfe0
-// src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
+// addr: 0x140e657f0
+// src: reasoned; PC_PDB_2019 0x140e657f0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
 
 struct BSHandleRefObject {
     virtual void V00();

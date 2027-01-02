@@ -8896,7 +8896,7 @@ namespace ns_BSTArray_GetIndex_BSTTuple {
 typedef uint8_t Entry[16];
 
 // src: REASONED counts the entries between the two referenced pointers.
-ptrdiff_t Count10ByteEntriesFrom0To0(const Entry* const* start, const Entry* const* aWhere) {
+ptrdiff_t GetIndex(const Entry* const* start, const Entry* const* aWhere) {
     return aWhere[0] - start[0];
 }
 }   // namespace ns_BSTArray_GetIndex_BSTTuple
@@ -8906,7 +8906,7 @@ namespace ns_BSTArray_SpecialRefData_BSTArrayHeapAllocator_GetIndex {
 typedef uint8_t Entry[24];
 
 // src: REASONED counts the entries between the two referenced pointers.
-ptrdiff_t Count18ByteEntriesFrom0To0(const Entry* const* start, const Entry* const* aWhere) {
+ptrdiff_t GetIndex(const Entry* const* start, const Entry* const* aWhere) {
     return aWhere[0] - start[0];
 }
 }   // namespace ns_BSTArray_SpecialRefData_BSTArrayHeapAllocator_GetIndex
@@ -11021,12 +11021,10 @@ void atexit_BGSLocation_EnableParentMap() { BSTScatterTableBase_dtor_EnableParen
 }   // namespace ns_atexit_BGSLocation_EnableParentMap
 
 // @f4 0x142b68250
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

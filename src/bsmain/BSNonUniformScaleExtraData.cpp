@@ -252,13 +252,13 @@ const NiRTTI* BSNonUniformScaleExtraData_GetRTTI(const BSNonUniformScaleExtraDat
 namespace ns_BSNonUniformScaleExtraData_QTag {
 extern char BSNonUniformScaleExtraData_TagS;
 
-class BGSProcedureRangeExecState
+class BSNonUniformScaleExtraData
 {
 public:
     const void* BSNonUniformScaleExtraData_QTag() const;
 };
 
-const void* BGSProcedureRangeExecState::BSNonUniformScaleExtraData_QTag() const
+const void* BSNonUniformScaleExtraData::BSNonUniformScaleExtraData_QTag() const
 {
     return &BSNonUniformScaleExtraData_TagS;
 }

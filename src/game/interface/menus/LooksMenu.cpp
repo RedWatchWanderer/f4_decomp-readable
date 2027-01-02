@@ -3290,12 +3290,12 @@ void init_bhkConvert_vHk2BSScaleSC_LooksMenu()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_LooksMenu
 
 // @f4 0x142bcc960
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -3396,7 +3396,7 @@ struct ArrayObject
     uint32_t unk14;
 };
 
-extern ArrayObject DoNotInterruptSC;
+extern ArrayObject LooksMenuUtils_FaceRegionPickMask[2];
 
 void BSTArray_unsigned_char_BSTArrayHeapAllocator_DestructItems(ArrayObject* object, uint32_t flags, uint32_t count);
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -3404,7 +3404,7 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 void atexit_LooksMenuUtils_FaceRegionPickMask()
 {
-    ArrayObject* object = &DoNotInterruptSC;
+    ArrayObject* object = LooksMenuUtils_FaceRegionPickMask + 2;
     int i = 1;
     do
     {

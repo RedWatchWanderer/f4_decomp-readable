@@ -1935,8 +1935,8 @@ void ReleaseThreadLocalBlocks(char* ptr, int n)
 
 // @f4 0x141a6f440  Havok/physics/physics/dynamics/world/hknpWorld.inl:431
 namespace ns_hknpWorld_setBodyProperty_hknpCharacterProxyProperty {
-// addr: 0x14063fbd0
-// src: public symbol names, PC_PDB_2019 0x14063fbd0
+// addr: 0x141a6f440
+// src: public symbol names, PC_PDB_2019 0x141a6f440
 
 
 struct hknpThreadSafetyCheck {

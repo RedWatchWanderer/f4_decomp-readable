@@ -4666,7 +4666,7 @@ BSContainer::ForEachResult TintGroupArray::BSTArray_ForEach_lambda_e19177ee(cons
 }   // namespace ns_BSTArray_ForEach_lambda_e19177ee
 
 // @f4 0x1402a8f50  shared/tesforms/character/BGSCharacterTint.h:219
-// addr: 0x1402a9010
+// addr: 0x1402a8f50
 // src: reasoned name
 
 extern "C" void BSTArray_ForEach_lambda_e19177ee(void*, void*);
@@ -4680,7 +4680,7 @@ void BGSCharacterTint_Template_Groups_ForEachEntry_lambda_7d5d05b2(void* a, void
 
 // @f4 0x1402a8fe0  shared/tesforms/character/BGSCharacterTint.h:219
 namespace ns_BGSCharacterTint_Template_Groups_ForEachEntry_lambda_81981a6f {
-// addr: 0x1402a9010
+// addr: 0x1402a8fe0
 // src: reasoned name
 
 extern "C" void BSTArray_ForEach_lambda_14051744(void*, void*);

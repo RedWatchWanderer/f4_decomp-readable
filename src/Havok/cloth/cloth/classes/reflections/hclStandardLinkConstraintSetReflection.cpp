@@ -7,13 +7,13 @@
 namespace ns_hclStandardLinkConstraintSet_staticClass {
 extern char hclStandardLinkConstraintSetClass;
 
-class BGSProcedureRangeExecState
+class hclStandardLinkConstraintSet
 {
 public:
     const void* hclStandardLinkConstraintSet_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hclStandardLinkConstraintSet_staticClass() const
+const void* hclStandardLinkConstraintSet::hclStandardLinkConstraintSet_staticClass() const
 {
     return &hclStandardLinkConstraintSetClass;
 }
@@ -23,13 +23,13 @@ const void* BGSProcedureRangeExecState::hclStandardLinkConstraintSet_staticClass
 namespace ns_hclStandardLinkConstraintSet_Link_staticClass {
 extern char hclStandardLinkConstraintSetLinkClass;
 
-class BGSProcedureRangeExecState
+class Link
 {
 public:
     const void* hclStandardLinkConstraintSet_Link_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hclStandardLinkConstraintSet_Link_staticClass() const
+const void* Link::hclStandardLinkConstraintSet_Link_staticClass() const
 {
     return &hclStandardLinkConstraintSetLinkClass;
 }

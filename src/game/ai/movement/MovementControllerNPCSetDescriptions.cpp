@@ -2289,7 +2289,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_2
 
 // @f4 0x140f36ee0
 namespace ns_BSPathingStreamSimpleBufferWrite_scalar_deleting_dtor {
-// src: RTTI (BSPathingStreamWrite, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (BSPathingStreamSimpleBufferWrite, vtable slot 15 is its scalar deleting destructor)
 class BSPathingStreamWrite
 {
 public:

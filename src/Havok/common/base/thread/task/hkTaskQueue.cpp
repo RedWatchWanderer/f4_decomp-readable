@@ -1769,7 +1769,7 @@ template class hkArrayBase<StandIn>;
 
 // @f4 0x141763cb0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTaskQueue_PrioritizedTask_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141763cb0
 // src: reasoned name
 
 class hkMemoryAllocator {

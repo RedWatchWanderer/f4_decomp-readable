@@ -2277,8 +2277,8 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_b416b61a(void* arFunctor)
 
 // @f4 0x140c3e0f0  shared/ai/ActorValue.h:330
 namespace ns_ActorValue_ForEachActorValue_lambda_bb1b755a {
-// addr: 0x140bb2c10
-// src: public symbol name, PC_PDB_2019 0x140bb2c10
+// addr: 0x140c3e0f0
+// src: public symbol name, PC_PDB_2019 0x140c3e0f0
 // ActorValue::ForEachActorValue<lambda>(arFunctor, aeType)
 
 struct ActorValueInfo
@@ -3986,12 +3986,12 @@ void atexit_PipboyPlayerInfoData_GoldKeySC() { BSFixedString_dtor(&PipboyPlayerI
 }   // namespace ns_atexit_PipboyPlayerInfoData_GoldKeySC
 
 // @f4 0x142bd3e20
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

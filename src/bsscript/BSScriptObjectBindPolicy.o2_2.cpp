@@ -823,13 +823,13 @@ template BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::Bo
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_MergedBoundScript {
 extern char BSTScatterTableKernel_deadbeef_MergedBoundScript;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_MergedBoundScript() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_MergedBoundScript() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_MergedBoundScript() const
 {
     return &BSTScatterTableKernel_deadbeef_MergedBoundScript;
 }

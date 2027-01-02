@@ -170,7 +170,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1415df5b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_Codec3Axis5 {
-// addr: 0x1415d7160
+// addr: 0x1415df5b0
 // src: reasoned name; array clear-and-deallocate, element size 5
 
 class hkMemoryAllocator {
@@ -243,7 +243,7 @@ template void hkArray<ns_hkArray_clearAndDeallocate_Links::Links, hkContainerHea
 
 // @f4 0x1415df730  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_clearAndDeallocate {
-// addr: 0x1400603a0
+// addr: 0x1415df730
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -1928,7 +1928,7 @@ int32_t* hkArray_expandOne_Primitive(hkArray_hkcdStaticMeshTreeBase_Primitive* a
 
 // @f4 0x1415e4a50  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkcdStaticMeshTree {
-// addr: 0x1414b88f0
+// addr: 0x1415e4a50
 // src: reasoned
 
 struct Elem12

@@ -96,13 +96,13 @@ void AnimationSystemUtils_RetrieveStanceInfoSubgraphsWithFiles(unsigned __int64 
 namespace ns_AnimationSystemUtils_GetDirectoryFileID {
 extern char DirectoryFileSC;
 
-class BGSProcedureRangeExecState
+class AnimationSystemUtils
 {
 public:
     const void* AnimationSystemUtils_GetDirectoryFileID() const;
 };
 
-const void* BGSProcedureRangeExecState::AnimationSystemUtils_GetDirectoryFileID() const
+const void* AnimationSystemUtils::AnimationSystemUtils_GetDirectoryFileID() const
 {
     return &DirectoryFileSC;
 }

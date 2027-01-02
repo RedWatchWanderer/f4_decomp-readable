@@ -10,13 +10,13 @@
 namespace ns_hclBendLinkConstraintSet_staticClass {
 extern char hclBendLinkConstraintSetClass;
 
-class BGSProcedureRangeExecState
+class hclBendLinkConstraintSet
 {
 public:
     const void* hclBendLinkConstraintSet_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hclBendLinkConstraintSet_staticClass() const
+const void* hclBendLinkConstraintSet::hclBendLinkConstraintSet_staticClass() const
 {
     return &hclBendLinkConstraintSetClass;
 }
@@ -26,13 +26,13 @@ const void* BGSProcedureRangeExecState::hclBendLinkConstraintSet_staticClass() c
 namespace ns_hclBendLinkConstraintSet_Link_staticClass {
 extern char hclBendLinkConstraintSetLinkClass;
 
-class BGSProcedureRangeExecState
+class Link
 {
 public:
     const void* hclBendLinkConstraintSet_Link_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::hclBendLinkConstraintSet_Link_staticClass() const
+const void* Link::hclBendLinkConstraintSet_Link_staticClass() const
 {
     return &hclBendLinkConstraintSetLinkClass;
 }

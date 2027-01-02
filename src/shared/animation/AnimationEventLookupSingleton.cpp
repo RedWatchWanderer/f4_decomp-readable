@@ -164,14 +164,14 @@ bool ImportantEventData::operator==(const ImportantEventData& arOther) const
 
 // @f4 0x14002ae50  shared/animation/AnimationEventLookupSingleton.cpp:119
 namespace ns_BehaviorDataUtils_SetEventDataFindEventFunctorFunction {
-class NiObject {
+class BehaviorDataUtils {
 public:
-    bool BehaviorDataUtils_SetEventDataFindEventFunctorFunction(const NiObject* other);
+    bool BehaviorDataUtils_SetEventDataFindEventFunctorFunction(const BehaviorDataUtils* other);
 
     void* vtable;
 };
 
-bool NiObject::BehaviorDataUtils_SetEventDataFindEventFunctorFunction(const NiObject* arEventName)
+bool BehaviorDataUtils::BehaviorDataUtils_SetEventDataFindEventFunctorFunction(const BehaviorDataUtils* arEventName)
 {
     return vtable == arEventName->vtable;
 }

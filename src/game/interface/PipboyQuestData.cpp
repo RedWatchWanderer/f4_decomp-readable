@@ -740,7 +740,7 @@ struct BGSInstancedQuestObjective {
 
 // Queries the object's value when it is in a queryable state.
 // src: reasoned name
-bool QueryOwner_GetValue(BGSInstancedQuestObjective* apQuestObjective, uint32_t* ariFormId)
+bool PipboyQuestData_GetQuestTargetInfo(BGSInstancedQuestObjective* apQuestObjective, uint32_t* ariFormId)
 {
     bool result = false;
 
@@ -2349,13 +2349,13 @@ template unsigned int BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSInstancedQuestObjective {
 extern char BSTScatterTableKernel_deadbeef_BGSInstancedQuestObjective;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_BGSInstancedQuestObjective() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BGSInstancedQuestObjective() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_BGSInstancedQuestObjective() const
 {
     return &BSTScatterTableKernel_deadbeef_BGSInstancedQuestObjective;
 }

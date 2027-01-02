@@ -309,8 +309,8 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*
 void hkPackfileWriter_setSectionForClass(hkPackfileWriter* apArg1, void* k, void* sectionTag)
 {
     int result = hkPackfileWriter_sectionTagToIndex(apArg1, sectionTag, sectionTag);
-    void* result2 = hkClass_getName(k);
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(apArg1->m_sectionOverrideByType, result2, result);
+    void* name = hkClass_getName(k);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(apArg1->m_sectionOverrideByType, name, result);
 }
 }   // namespace ns_hkPackfileWriter_setSectionForClass
 
@@ -1222,7 +1222,7 @@ template void hkArrayBase<ns_hkArrayBase_hkRelocationInfo_Import_clearAndDealloc
 
 // @f4 0x1417c7f60  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRelocationInfo_Local_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x1417c7f60
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -1258,7 +1258,7 @@ template void hkArrayBase<ns_hkArrayBase_hkPackfileWriter_PendingWrite_clearAndD
 
 // @f4 0x1417c8010  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkPackfileWriter {
-// addr: 0x141505ed0
+// addr: 0x1417c8010
 // src: reasoned name
 
 class hkMemoryAllocator {

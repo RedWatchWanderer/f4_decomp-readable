@@ -3570,7 +3570,7 @@ int BGSMod_Object_lambda_4f955614_operator_call(Holder* holder, void* apParent)
 
 // @f4 0x1402f4390  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_BGSMod_Object_lambda_93c84ac3_operator_call {
-// addr: 0x1403546d0
+// addr: 0x1402f4390
 // src: reasoned
 
 struct BGSMod_Attachment_Mod

@@ -246,14 +246,14 @@ bool BSScript_NativeFunction0_BGSMusicType_void_HasStub(Attached12ed* self)
 }
 
 // @f4 0x1413b1670  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_BGSMusicType_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_BGSMusicType_IsValid()
+bool SelfTraits::BSScript_SelfTraits_BGSMusicType_IsValid()
 {
     return vtable != 0;
 }

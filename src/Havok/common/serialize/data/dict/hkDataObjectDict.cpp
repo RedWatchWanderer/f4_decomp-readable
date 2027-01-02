@@ -2032,12 +2032,12 @@ extern unsigned char BasicArrayImplementation_unsigned_char_vftable[];
 void* BasicArrayImplementation_unsigned_char_dtor(BasicArrayImplementation_unsigned_char* apArg1)
 {
     apArg1->m0 = BasicArrayImplementation_unsigned_char_vftable;
-    hkMemoryAllocator* value3 = apArg1->m_world->m_allocator;
+    hkMemoryAllocator* allocator = apArg1->m_world->m_allocator;
     int value2 = (&apArg1->m_data_m_capacityAndFlags)[0];
     (&apArg1->m_data_m_size)[0] = 0;
     if (0 <= value2)
     {
-        value3->bufFree((apArg1->m_data_m_data), value2 & 0x3fffffff);
+        allocator->bufFree((apArg1->m_data_m_data), value2 & 0x3fffffff);
     }
     apArg1->m_data_m_data = 0;
     apArg1->m_data_m_capacityAndFlags = 0x80000000;
@@ -2068,13 +2068,13 @@ extern unsigned char BasicArrayImplementation_hkDataArrayImpl_vftable[];
 void* BasicArrayImplementation_hkDataArrayImpl_dtor(BasicArrayImplementation_hkDataArrayImpl_ptr* apArg1)
 {
     apArg1->m0 = BasicArrayImplementation_hkDataArrayImpl_vftable;
-    hkMemoryAllocator* value3 = apArg1->m_world->m_allocator;
+    hkMemoryAllocator* allocator = apArg1->m_world->m_allocator;
     int value2 = (&apArg1->m_data_m_capacityAndFlags)[0];
     (&apArg1->m_data_m_size)[0] = 0;
     if (value2 >= 0)
     {
         auto t1 = apArg1->m_data_m_data;
-        value3->bufFree(t1, 8 * (value2 & 0x3fffffff));
+        allocator->bufFree(t1, 8 * (value2 & 0x3fffffff));
     }
     apArg1->m_data_m_data = 0;
     apArg1->m_data_m_capacityAndFlags = 0x80000000;
@@ -2120,13 +2120,13 @@ extern unsigned char BasicArrayImplementation_hkDataObjectImpl_vftable[];
 void* BasicArrayImplementation_hkDataObjectImpl_dtor(BasicArrayImplementation_hkDataObjectImpl_ptr* apArg1)
 {
     apArg1->m0 = BasicArrayImplementation_hkDataObjectImpl_vftable;
-    hkMemoryAllocator* value3 = apArg1->m_world->m_allocator;
+    hkMemoryAllocator* allocator = apArg1->m_world->m_allocator;
     int value2 = (&apArg1->m_data_m_capacityAndFlags)[0];
     (&apArg1->m_data_m_size)[0] = 0;
     if (value2 >= 0)
     {
         auto t1 = apArg1->m_data_m_data;
-        value3->bufFree(t1, 8 * (value2 & 0x3fffffff));
+        allocator->bufFree(t1, 8 * (value2 & 0x3fffffff));
     }
     apArg1->m_data_m_data = 0;
     apArg1->m_data_m_capacityAndFlags = 0x80000000;
@@ -2728,12 +2728,12 @@ extern unsigned char BasicArrayImplementation_unsigned_char_vftable[];
 void* ByteArrayImplementation_dtor(ByteArrayImplementation* apArg1)
 {
     apArg1->m0 = BasicArrayImplementation_unsigned_char_vftable;
-    hkMemoryAllocator* value3 = apArg1->m_world->m_allocator;
+    hkMemoryAllocator* allocator = apArg1->m_world->m_allocator;
     int value2 = (&apArg1->m_data_m_capacityAndFlags)[0];
     (&apArg1->m_data_m_size)[0] = 0;
     if (0 <= value2)
     {
-        value3->bufFree((apArg1->m_data_m_data), value2 & 0x3fffffff);
+        allocator->bufFree((apArg1->m_data_m_data), value2 & 0x3fffffff);
     }
     apArg1->m_data_m_data = 0;
     apArg1->m_data_m_capacityAndFlags = 0x80000000;
@@ -9400,12 +9400,12 @@ void VariableIntArrayImplementation_clear(VariableIntArrayImplementation* apArg1
 {
     hkDataWorldDict* value = apArg1->m_world;
     apArg1->m_int32Array_m_size = 0;
-    hkMemoryAllocator* value3 = value->m_allocator;
+    hkMemoryAllocator* allocator = value->m_allocator;
     int value2 = (&apArg1->m_int64Array_m_capacityAndFlags)[0];
     apArg1->m_int64Array_m_size = 0;
     if (value2 >= 0)
     {
-        value3->bufFree(apArg1->m_int64Array_m_data, (value2 & 0x3fffffff) * 8);
+        allocator->bufFree(apArg1->m_int64Array_m_data, (value2 & 0x3fffffff) * 8);
     }
     apArg1->m_int64Array_m_data = 0;
     apArg1->m_int64Array_m_capacityAndFlags = 0x80000000;

@@ -196,7 +196,7 @@ void hkArray_hknpSparseCompactMapUtil_Entry_hkContainerHeapAllocator_dtor(hkArra
 
 // @f4 0x1414e3140  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_char_128_hkContainerTempAllocator_dtor {
-// addr: 0x1416dd8e0
+// addr: 0x1414e3140
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {
@@ -364,7 +364,7 @@ template void hkArrayBase<char>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x1414e3700  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_char_hkContainerTempAllocator_clearAndDeallocate_hknpCompositeShape {
-// addr: 0x1416dd8e0
+// addr: 0x1414e3700
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {

@@ -4496,9 +4496,9 @@ template void hkArray<ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_cl
 
 // @f4 0x140067ee0  Havok/physics/physics/dynamics/world/hknpWorld.inl:107
 namespace ns_hknpWorld_getBody {
-// addr: 0x14005b500
-// src: PC_PDB_2019 0x14005b500
-// src: public symbol name, PC_PDB_2019 0x14005b500
+// addr: 0x140067ee0
+// src: PC_PDB_2019 0x140067ee0
+// src: public symbol name, PC_PDB_2019 0x140067ee0
 // hknpWorld::getBodyUnchecked(bodyId): read-locked body lookup by body id
 
 struct hknpBody {

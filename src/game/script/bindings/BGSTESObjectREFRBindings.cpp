@@ -5704,8 +5704,8 @@ void GameScript_latentMem_ObjectReference_Disable(void* apVM, uint32_t auiStackI
 
 // @f4 0x141404d70  game/script/bindings/BGSTESObjectREFRBindings.cpp:4551
 namespace ns_GameScript_mem_ObjectReference_DisableLinkChain {
-// src: PC_PDB_2019 0x1414055e0
-// GameScript::`anonymous namespace'::mem_ObjectReference_EnableLinkChain
+// src: PC_PDB_2019 0x141404d70
+// GameScript::`anonymous namespace'::mem_ObjectReference_DisableLinkChain
 // (Game/Script/Bindings/BGSTESObjectREFRBindings.cpp)
 
 class BGSKeyword;
@@ -5795,7 +5795,7 @@ namespace GameScript
 {
 	namespace
 	{
-		void mem_ObjectReference_EnableLinkChain(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf, BGSKeyword* arg1, bool arg2)
+		void mem_ObjectReference_DisableLinkChain(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf, BGSKeyword* arg1, bool arg2)
 		{
 			TESObjectREFR* pnext = apSelf->GetLinkedRef(arg1);
 			BSTBTreePolicy<TESObjectREFR*, TESObjectREFR*, BSTScrapSet<TESObjectREFR*>::Entry, BSTObjectArenaScrapAlloc, 128, 0> alreadyFoundSet;
@@ -16995,8 +16995,8 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_ec1a0ce4(void* arFunctor)
 
 // @f4 0x14141cdd0  shared/ai/ActorValue.h:330
 namespace ns_ActorValue_ForEachActorValue_lambda_a27eebe4 {
-// addr: 0x140bb2c10
-// src: public symbol name, PC_PDB_2019 0x140bb2c10
+// addr: 0x14141cdd0
+// src: public symbol name, PC_PDB_2019 0x14141cdd0
 // ActorValue::ForEachActorValue<lambda>(arFunctor, aeType)
 
 struct ActorValueInfo
@@ -18866,11 +18866,11 @@ struct BGSInventoryItem_Stack { uint64_t unk00; uint64_t unk08; BGSInventoryItem
     uint32_t ForEachStack(Target* target);
 };
 void ExtraDataList_GetUniqueID(void* object, uint16_t* found, uint32_t* extra);
-void* ResolveType41FormFromExtraData(const void* object);
+void* ExtraDataList_GetOwnerAsRef(const void* object);
 static inline void StoreResult(void* object, void**** result)
 {
     void*** cell = *result;
-    **cell = ResolveType41FormFromExtraData(object);
+    **cell = ExtraDataList_GetOwnerAsRef(object);
 }
 uint32_t BGSInventoryItem::ForEachStack(Target* arFunctor)
 {
@@ -19751,9 +19751,9 @@ void GameScript_ReadExtraData_lambda_527243cd(layout::GameScript_RefrOrInventory
         return;
     }
     uint64_t outputValue1 = reinterpret_cast<uint64_t>(aFunctor);
-    const uint16_t value3 = aObj->usUniqueID;
+    const uint16_t uniqueID = aObj->usUniqueID;
     const uint64_t container = reinterpret_cast<uint64_t>(reinterpret_cast<layout::TESObjectREFR*>(aObj->pContainer));
-    const uint64_t callResult1 = GameScript_ReadInventoryObj_lambda_3586aa96(container, static_cast<uint32_t>(value3), reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = GameScript_ReadInventoryObj_lambda_3586aa96(container, static_cast<uint32_t>(uniqueID), reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_GameScript_ReadExtraData_lambda_527243cd
 

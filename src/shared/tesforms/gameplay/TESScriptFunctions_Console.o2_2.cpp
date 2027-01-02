@@ -5086,7 +5086,7 @@ template BSTDefaultScatterTable<BSFixedString, TESForm*>::TableEntry* BSTDefault
 
 // @f4 0x14054f150  bscore/BSTScatterTable.h:171
 namespace ns_BSTScatterTableKernel_GetOccupied_BSFaceGenModelMap {
-// addr: 0x140cd2190
+// addr: 0x14054f150
 // src: reasoned name
 
 struct BSTScatterTableEntry {
@@ -6450,8 +6450,8 @@ struct BSStringT_char_512_FixedLengthMemoryManagementPol { char pad00[0x200]; ch
 
 uint64_t BSStringT_char_512_FixedLengthMemoryManagementPol_QString(BSStringT_char_512_FixedLengthMemoryManagementPol* self)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pString);
-    return (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>("");
+    const uint64_t string = reinterpret_cast<uint64_t>(self->pString);
+    return (string != 0) ? string : reinterpret_cast<uintptr_t>("");
 }
 }   // namespace ns_BSStringT_char_512_FixedLengthMemoryManagementPol_QString
 
@@ -6461,8 +6461,8 @@ struct BSStringT_char_1024_FixedLengthMemoryManagementPol { char pad00[0x400]; c
 
 uint64_t BSStringT_char_1024_FixedLengthMemoryManagementPol_QString(BSStringT_char_1024_FixedLengthMemoryManagementPol* self)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pString);
-    return (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>("");
+    const uint64_t string = reinterpret_cast<uint64_t>(self->pString);
+    return (string != 0) ? string : reinterpret_cast<uintptr_t>("");
 }
 }   // namespace ns_BSStringT_char_1024_FixedLengthMemoryManagementPol_QString
 

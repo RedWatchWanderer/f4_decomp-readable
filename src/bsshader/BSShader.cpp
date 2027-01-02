@@ -3907,13 +3907,13 @@ char *BSTScatterTableKernel_QTerminatorAddr_ComputeShader() { return &BSTScatter
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_DomainShader {
 extern char BSTScatterTableKernel_deadbeef_DomainShader;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_DomainShader() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_DomainShader() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_DomainShader() const
 {
     return &BSTScatterTableKernel_deadbeef_DomainShader;
 }
@@ -3923,13 +3923,13 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Do
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_HullShader {
 extern char BSTScatterTableKernel_deadbeef_HullShader;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_HullShader() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_HullShader() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_HullShader() const
 {
     return &BSTScatterTableKernel_deadbeef_HullShader;
 }
@@ -3939,13 +3939,13 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Hu
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_PixelShader {
 extern char BSTScatterTableKernel_deadbeef_PixelShader;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_PixelShader() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_PixelShader() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_PixelShader() const
 {
     return &BSTScatterTableKernel_deadbeef_PixelShader;
 }
@@ -3955,13 +3955,13 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Pi
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_VertexShader {
 extern char BSTScatterTableKernel_deadbeef_VertexShader;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_VertexShader() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_VertexShader() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_VertexShader() const
 {
     return &BSTScatterTableKernel_deadbeef_VertexShader;
 }

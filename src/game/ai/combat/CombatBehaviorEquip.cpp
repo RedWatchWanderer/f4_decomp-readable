@@ -922,7 +922,7 @@ Item* Array::CombatStaticBlackboardMemberArray_FindMember_CombatBehaviorEquipCon
 
 // @f4 0x141107290  game/ai/combat/CombatBlackboard.inl:644
 namespace ns_CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext {
-// addr: 0x140886780
+// addr: 0x141107290
 // src: reasoned name
 
 extern "C" {

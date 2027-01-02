@@ -3615,8 +3615,8 @@ void hkArrayUtil_destruct_DynamicStorage32_SAHBin(Item_14167c180b* t, uint32_t n
 
 // @f4 0x14167c200  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_DynamicStorage32_SAHTask {
-// addr: 0x14005d530
-// src: public symbol name, PC_PDB_2019 0x14005d530
+// addr: 0x14167c200
+// src: public symbol name, PC_PDB_2019 0x14167c200
 
 class hkMemoryAllocator {
 public:

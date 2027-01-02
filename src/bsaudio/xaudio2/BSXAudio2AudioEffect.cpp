@@ -646,7 +646,7 @@ namespace ns_BSOverdrive_XAPO_scalar_deleting_dtor {
 // The base class destructor, called on this object.
 void CXAPOBase_dtor(void* object);
 
-// src: RTTI (BSCXAPOWrapper, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (BSOverdrive_XAPO, vtable slot 14 is its scalar deleting destructor)
 class BSCXAPOWrapper
 {
 public:
@@ -670,7 +670,7 @@ namespace ns_BSStateVariableFilter_XAPO_scalar_deleting_dtor {
 // The base class destructor, called on this object.
 void CXAPOBase_dtor(void* object);
 
-// src: RTTI (BSCXAPOWrapper, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (BSStateVariableFilter_XAPO, vtable slot 14 is its scalar deleting destructor)
 class BSCXAPOWrapper
 {
 public:
@@ -1662,11 +1662,11 @@ void atexit_BSCXAPOFactory() { BSTScatterTableBase_dtor_BSCXAPOWrapper(&BSCXAPOF
 namespace ns_atexit_BSDelayEffect_XAPOCache {
 extern "C" void* BSCXAPOWrapper_vftable;
 extern "C" void CXAPOBase_dtor(void* self);
-extern "C" uint8_t BSCompanionAutodiscover_IS_BUSY_KEY;
+extern "C" uint8_t BSDelayEffect_XAPOCache[0x4b280];
 
 extern "C" void atexit_BSDelayEffect_XAPOCache()
 {
-    uint8_t* p = &BSCompanionAutodiscover_IS_BUSY_KEY;
+    uint8_t* p = BSDelayEffect_XAPOCache + sizeof(BSDelayEffect_XAPOCache);
     int count = 7;
     do {
         p -= 0x9650;
@@ -1694,14 +1694,14 @@ struct Object
 };
 
 extern "C" {
-    extern Object BSOverdrive_XAPOCreator;
+    extern Object BSOverdrive_XAPOCache[16];
     extern void* BSCXAPOWrapper_vftable;
 }
 void CXAPOBase_dtor(void*);
 
 void atexit_BSOverdrive_XAPOCache()
 {
-    Object* object = &BSOverdrive_XAPOCreator;
+    Object* object = BSOverdrive_XAPOCache + 16;
     int count = 0xf;
     void* vtable = &BSCXAPOWrapper_vftable;
     do {
@@ -1716,7 +1716,7 @@ void atexit_BSOverdrive_XAPOCache()
 // @f4 0x142bfd0e0
 namespace ns_atexit_BSStateVariableFilter_XAPOCache {
 extern "C" {
-extern uint8_t BSDelayEffect_XAPOCache;
+extern uint8_t BSStateVariableFilter_XAPOCache[0x880];
 extern void* BSCXAPOWrapper_vftable;
 }
 
@@ -1729,7 +1729,7 @@ struct WrapperObject
 
 void atexit_BSStateVariableFilter_XAPOCache()
 {
-    char* cursor = (char*)&BSDelayEffect_XAPOCache;
+    char* cursor = (char*)(BSStateVariableFilter_XAPOCache + sizeof(BSStateVariableFilter_XAPOCache));
     int i = 15;
     void* vtable = &BSCXAPOWrapper_vftable;
     do {

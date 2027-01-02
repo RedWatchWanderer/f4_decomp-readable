@@ -835,7 +835,7 @@ unsigned __int64 hkMemoryMeshMaterial::getUserData() const
 }   // namespace ns_hkMemoryMeshMaterial_getUserData
 
 // @f4 0x141f5b090  Havok/common/geometryutilities/mesh/hkMeshShape.h:83
-// BGSActionData virtual slot 2: returns zero.
+// Always returns zero.
 class BGSActionData {
 public:
     virtual int hkMeshMaterial_getUserData();

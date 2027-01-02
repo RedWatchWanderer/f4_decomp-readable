@@ -1339,7 +1339,7 @@ template void hkArrayBase<char>::_append(hkMemoryAllocator&, const char*, int);
 
 // @f4 0x14175d5d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_char_clearAndDeallocate_hkStringBuf {
-// addr: 0x141505ed0
+// addr: 0x14175d5d0
 // src: reasoned name
 
 class hkMemoryAllocator {

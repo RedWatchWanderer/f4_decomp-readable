@@ -1193,9 +1193,9 @@ void* BSTempEffectParticle_ctor(BSTempEffectParticle* apThis, TESObjectCELL* apC
     apThis->m0 = BSTempEffectParticle_vftable;
     (&apThis->spParticleObject_m_pObject)[0] = 0;
     apThis->spCloneTask_m_pObject = 0;
-    void* value2 = arModelHandle->pEntry;
+    void* entry = arModelHandle->pEntry;
     arModelHandle->pEntry = 0;
-    apThis->ModelHandle_pEntry = value2;
+    apThis->ModelHandle_pEntry = entry;
     NiNode* result2 = TESObjectCELL_Get3D(apCell);
     Object5* value5;
     if (result2 != 0 && 4 < result2->m_kChildren_m_usSize)

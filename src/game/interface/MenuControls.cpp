@@ -1900,7 +1900,7 @@ void* CameraZoomHandler_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1412a9fc0
 namespace ns_ClickHandler_scalar_deleting_dtor {
-// src: RTTI (BSInputEventUser, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (ClickHandler, vtable slot 0 is its scalar deleting destructor)
 class BSInputEventUser
 {
 public:
@@ -1921,7 +1921,7 @@ void* BSInputEventUser::ClickHandler_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x1412aa010
 namespace ns_DisconnectHandler_scalar_deleting_dtor {
-// src: RTTI (BSInputEventUser, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (DisconnectHandler, vtable slot 0 is its scalar deleting destructor)
 class BSInputEventUser
 {
 public:
@@ -1942,7 +1942,7 @@ void* BSInputEventUser::DisconnectHandler_scalar_deleting_dtor(unsigned int flag
 
 // @f4 0x1412aa060
 namespace ns_GFxConvertHandler_scalar_deleting_dtor {
-// src: RTTI (BSInputEventUser, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (GFxConvertHandler, vtable slot 0 is its scalar deleting destructor)
 class BSInputEventUser
 {
 public:
@@ -1963,7 +1963,7 @@ void* BSInputEventUser::GFxConvertHandler_scalar_deleting_dtor(unsigned int flag
 
 // @f4 0x1412aa0b0
 namespace ns_MenuOpenHandler_scalar_deleting_dtor {
-// src: RTTI (BSInputEventUser, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (MenuOpenHandler, vtable slot 0 is its scalar deleting destructor)
 class BSInputEventUser
 {
 public:
@@ -2031,7 +2031,7 @@ void* PipboyHandler_scalar_deleting_dtor(PipboyHandler* apArg1, int apArg2)
 
 // @f4 0x1412aa1a0
 namespace ns_QuickSaveLoadHandler_scalar_deleting_dtor {
-// src: RTTI (BSInputEventUser, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (QuickSaveLoadHandler, vtable slot 0 is its scalar deleting destructor)
 class BSInputEventUser
 {
 public:
@@ -2052,7 +2052,7 @@ void* BSInputEventUser::QuickSaveLoadHandler_scalar_deleting_dtor(unsigned int f
 
 // @f4 0x1412aa1f0
 namespace ns_ScreenshotHandler_scalar_deleting_dtor {
-// src: RTTI (BSInputEventUser, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (ScreenshotHandler, vtable slot 0 is its scalar deleting destructor)
 class BSInputEventUser
 {
 public:
@@ -3726,12 +3726,12 @@ void init_bhkConvert_vHk2BSScaleSC_MenuControls()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MenuControls
 
 // @f4 0x142bf4f20
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

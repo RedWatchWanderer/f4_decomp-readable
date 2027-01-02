@@ -2641,7 +2641,7 @@ public:
     };
 
     Traits& GetValueTraits(const Value& value) const throw();
-    void ThrowUninitializedError(const Error& err) throw();
+    void ThrowTypeError(const Error& err) throw();
 };
 
 struct VMHolder
@@ -2689,7 +2689,7 @@ void InteractiveObject::contextMenuSet(const Value& result, const Value& value)
         }
     }
     VM& vm = GetVM();
-    vm.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, vm));
+    vm.ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, vm));
 }
 
 }
@@ -6003,7 +6003,7 @@ public:
         ASStringNode* pNode;
     };
 
-    void ThrowUninitializedError(const Error& e) throw();
+    void ThrowTypeError(const Error& e) throw();
 };
 
 struct Traits {
@@ -6040,7 +6040,7 @@ void Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer::getChil
     long& result, DisplayObject* child) {
     if (!child) {
         VM* vm = pTraits->pVM;
-        vm->ThrowUninitializedError(VM::Error(VM::eNullPointerError, *vm));
+        vm->ThrowTypeError(VM::Error(VM::eNullPointerError, *vm));
         return;
     }
 
@@ -12705,8 +12705,8 @@ public:
         ASStringNode* Message;   // 0x08
     };
 
-    void ThrowSecurityError(const Error& err) throw();
-    void ThrowUninitializedError(const Error& err) throw();
+    void ThrowRangeError(const Error& err) throw();
+    void ThrowTypeError(const Error& err) throw();
 };
 
 class AvmDisplayObjBase
@@ -12767,7 +12767,7 @@ void DisplayObjectContainer::setChildIndex(const Value& result, DisplayObject* c
     if (!child)
     {
         VM& vm = *pTraits->pVM;
-        vm.ThrowUninitializedError(VM::Error(VM::eNullError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eNullError, vm));
     }
     else
     {
@@ -12775,7 +12775,7 @@ void DisplayObjectContainer::setChildIndex(const Value& result, DisplayObject* c
         if (index < 0 || index >= container->NumChildren)
         {
             VM& vm = *pTraits->pVM;
-            vm.ThrowSecurityError(VM::Error(VM::eRangeError, vm));
+            vm.ThrowRangeError(VM::Error(VM::eRangeError, vm));
         }
         else if (child->pDispObj)
         {
@@ -14809,7 +14809,7 @@ public:
         }
     };
 
-    void ThrowSecurityError(const Error& err) throw();
+    void ThrowRangeError(const Error& err) throw();
 };
 
 class Traits {
@@ -14867,7 +14867,7 @@ void DisplayObjectContainer::swapChildrenAt(const Value& result, long index1, lo
     DisplayObjectContainerImpl* pObj = pDispObj;
     if (index1 < 0 || index1 >= pObj->NumChildren || index2 < 0 || index2 >= pObj->NumChildren) {
         VM* vm = pTraits->pVM;
-        vm->ThrowSecurityError(VM::Error(VM::eParamRangeError, *vm));
+        vm->ThrowRangeError(VM::Error(VM::eParamRangeError, *vm));
         return;
     }
 

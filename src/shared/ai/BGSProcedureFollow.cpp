@@ -173,8 +173,8 @@ uint32_t BGSProcedureFollow::GetNumParamsExpected()
 
 // @f4 0x1406da4e0  shared/ai/BGSProcedureFollow.cpp:173
 namespace ns_BGSProcedureFollow_CreateExecState {
-// addr: 0x1406e8500
-// src: public symbol name, PC_PDB_2019 0x1406e8500
+// addr: 0x1406da4e0
+// src: public symbol name, PC_PDB_2019 0x1406da4e0
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;
@@ -599,8 +599,8 @@ uint32_t BGSProcedureFollowTo::GetNumParamsExpected()
 
 // @f4 0x1406dab40  shared/ai/BGSProcedureFollow.cpp:373
 namespace ns_BGSProcedureFollowTo_CreateExecState {
-// addr: 0x1406e8500
-// src: public symbol name, PC_PDB_2019 0x1406e8500
+// addr: 0x1406dab40
+// src: public symbol name, PC_PDB_2019 0x1406dab40
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;
@@ -743,8 +743,8 @@ extern "C" void BGSProcedureFollowTo_InitActorLocation(void* self, layout::BGSPr
 
 // @f4 0x1406daf80  shared/ai/BGSProcedureFollow.cpp:527
 namespace ns_BGSProcedureFollowTo_GetFollowTarget {
-// addr: 0x1406da970
-// src: reasoned name, follow target getter from PC_PDB_2019 0x1406da970
+// addr: 0x1406daf80
+// src: reasoned name, follow target getter from PC_PDB_2019 0x1406daf80
 
 struct HandleObject {
     void* vtbl;
@@ -4397,12 +4397,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureFollow()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureFollow
 
 // @f4 0x142bba120
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

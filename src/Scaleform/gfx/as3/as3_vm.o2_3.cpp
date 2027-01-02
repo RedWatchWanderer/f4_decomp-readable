@@ -647,14 +647,14 @@ void Scaleform_Render_ImageDelegate_CreateSubImage(ImageDelegate* apArg1)
 }   // namespace ns_Scaleform_Render_ImageDelegate_CreateSubImage
 
 // @f4 0x14208b500  Scaleform/render/Render_Image.h:1388
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_Image_Decode()
 {
     return false;
 }
 
 // @f4 0x14208b510  Scaleform/render/Render_Image.h:1262
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_ImageBase_Decode()
 {
     return false;
@@ -3033,7 +3033,7 @@ bool AvmButton::DetachChild(DisplayObjectBase* child)
 }   // namespace ns_Scaleform_GFx_AS3_AvmButton_DetachChild
 
 // @f4 0x14208fb10  Scaleform/gfx/as3/as3_avmdisplayobj.h:216
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_AvmDisplayObj_DetachChild()
 {
     return false;
@@ -8413,13 +8413,13 @@ unsigned long const* Scaleform::GFx::AS3::Slots::FindSlotValues(Scaleform::GFx::
 
 // @f4 0x14209c750  Scaleform/gfx/as3/as3_movieroot.h:787
 namespace ns_Scaleform_GFx_AS3_MovieRoot_FindTarget {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// MovieRoot virtual slot 2: returns zero.
+class MovieRoot {
 public:
     virtual int Scaleform_GFx_AS3_MovieRoot_FindTarget();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_MovieRoot_FindTarget() {
+int MovieRoot::Scaleform_GFx_AS3_MovieRoot_FindTarget() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_FindTarget
@@ -20340,7 +20340,7 @@ namespace GFx
 {
 namespace NumberUtil
 {
-double POSITIVE_INFINITY(); // src: PC_PDB_2019 0x1421ae900
+double NaN(); // src: PC_PDB_2019 0x1421ae900
 }
 
 // src: reasoned partial layout of the string node
@@ -20650,7 +20650,7 @@ Value VM::GetDefaultValue(const ClassTraits::Traits& ctr) const
         result.SetDefaultUInt();
         return result;
     case Traits::Number:
-        result.SetNumberUnsafe(NumberUtil::POSITIVE_INFINITY());
+        result.SetNumberUnsafe(NumberUtil::NaN());
         return result;
     default:
         if (&ctr == TraitsClassClass)
@@ -20881,13 +20881,13 @@ bool Value::ObjectInterface::GetDisplayMatrix(void* pdata, Render::Matrix2x4<flo
 
 // @f4 0x1420a5840  Scaleform/gfx/gfx_asmovierootbase.h:149
 namespace ns_Scaleform_GFx_ASMovieRootBase_GetDisplayObjectsTree {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// ASMovieRootBase virtual slot 2: returns zero.
+class ASMovieRootBase {
 public:
     virtual int Scaleform_GFx_ASMovieRootBase_GetDisplayObjectsTree();
 };
 
-int BGSActionData::Scaleform_GFx_ASMovieRootBase_GetDisplayObjectsTree() {
+int ASMovieRootBase::Scaleform_GFx_ASMovieRootBase_GetDisplayObjectsTree() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_ASMovieRootBase_GetDisplayObjectsTree
@@ -21812,13 +21812,13 @@ VMAppDomain& VM::GetFrameAppDomain() const
 
 // @f4 0x1420a63b0  Scaleform/gfx/GFx_InteractiveObject.h:389
 namespace ns_Scaleform_GFx_InteractiveObject_GetFrameLabel {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// InteractiveObject virtual slot 2: returns zero.
+class InteractiveObject {
 public:
     virtual int Scaleform_GFx_InteractiveObject_GetFrameLabel();
 };
 
-int BGSActionData::Scaleform_GFx_InteractiveObject_GetFrameLabel() {
+int InteractiveObject::Scaleform_GFx_InteractiveObject_GetFrameLabel() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_GetFrameLabel

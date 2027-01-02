@@ -414,7 +414,7 @@ class MenuModeCounterChangedEvent;
 template void BSTArray<BSTEventSink<MenuModeCounterChangedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140c9e770  bscore/BSTArray.inl:1121
-// addr: 0x140fdee10
+// addr: 0x140c9e770
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
 struct Item
@@ -2282,12 +2282,12 @@ void init_bhkConvert_vHk2BSScaleSC_TESAudio()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESAudio
 
 // @f4 0x142bd6520
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2400,7 +2400,7 @@ namespace ns_atexit_AudioVolumeSettings {
 extern unsigned char INIPrefSettingCollection_vftable[];
 extern unsigned char SettingT_INIPrefSettingCollection_vftable[];
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
-extern unsigned char AllAudioPauseLock[];
+extern unsigned char AudioVolumeSettings[];
 
 extern "C" void Setting_dtor(void*);
 
@@ -2437,7 +2437,7 @@ static inline void InitCollection(void* collectionVtbl)
 
 void atexit_AudioVolumeSettings()
 {
-    SettingObj* setting = (SettingObj*)AllAudioPauseLock;
+    SettingObj* setting = (SettingObj*)(AudioVolumeSettings + 8 * 0x50);
     int i = 7;
     void* settingVtbl = SettingT_INIPrefSettingCollection_vftable;
     void* collectionVtbl = INIPrefSettingCollection_vftable;

@@ -169,7 +169,7 @@ template struct hkArray<Elem, hkContainerTempAllocator>;
 
 // @f4 0x1417fa930  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkClass_clearAndDeallocate_hkStructureLayout {
-// addr: 0x141505ed0
+// addr: 0x1417fa930
 // src: reasoned name
 
 class hkMemoryAllocator {

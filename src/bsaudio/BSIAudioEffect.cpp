@@ -120,13 +120,13 @@ unsigned int LocalBSOverdrive::GetTypeCRC() const
 namespace ns_BSAudioEffects_BSOverdriveParams_GetNameS {
 extern char BSAudioEffects_sBSOverdriveParamsNameC;
 
-class BGSProcedureRangeExecState
+class BSOverdriveParams
 {
 public:
     const void* BSAudioEffects_BSOverdriveParams_GetNameS() const;
 };
 
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSOverdriveParams_GetNameS() const
+const void* BSOverdriveParams::BSAudioEffects_BSOverdriveParams_GetNameS() const
 {
     return &BSAudioEffects_sBSOverdriveParamsNameC;
 }
@@ -514,13 +514,13 @@ unsigned int LocalBSStateVariableFilter::GetTypeCRC() const
 namespace ns_BSAudioEffects_BSStateVariableFilterParams_GetNameS {
 extern char BSAudioEffects_sBSStateVariableFilterParamsNameC;
 
-class BGSProcedureRangeExecState
+class BSStateVariableFilterParams
 {
 public:
     const void* BSAudioEffects_BSStateVariableFilterParams_GetNameS() const;
 };
 
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSStateVariableFilterParams_GetNameS() const
+const void* BSStateVariableFilterParams::BSAudioEffects_BSStateVariableFilterParams_GetNameS() const
 {
     return &BSAudioEffects_sBSStateVariableFilterParamsNameC;
 }
@@ -942,13 +942,13 @@ unsigned int LocalBSDelayEffect::GetTypeCRC() const
 namespace ns_BSAudioEffects_BSDelayEffectParams_GetNameS {
 extern char BSAudioEffects_sBSDelayEffectParamsNameC;
 
-class BGSProcedureRangeExecState
+class BSDelayEffectParams
 {
 public:
     const void* BSAudioEffects_BSDelayEffectParams_GetNameS() const;
 };
 
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSDelayEffectParams_GetNameS() const
+const void* BSDelayEffectParams::BSAudioEffects_BSDelayEffectParams_GetNameS() const
 {
     return &BSAudioEffects_sBSDelayEffectParamsNameC;
 }
@@ -1479,7 +1479,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_BSDelayEffectParams(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BSDelayEffectParams(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BSDelayEffectParams;
@@ -1513,7 +1513,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_BSOverdriveParams(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BSOverdriveParams(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BSOverdriveParams;
@@ -1547,7 +1547,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_BSStateVariableFilterParams(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BSStateVariableFilterParams(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BSStateVariableFilterParams;

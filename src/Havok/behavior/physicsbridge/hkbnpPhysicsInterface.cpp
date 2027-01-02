@@ -4316,8 +4316,8 @@ LocalFrame* hkSerializeUtil_loadObject_hkLocalFrame(hkStreamReader* reader, Erro
 
 // @f4 0x1418d8b20  Havok/physics/physics/dynamics/world/hknpWorld.inl:431
 namespace ns_hknpWorld_setBodyProperty_hkSimplePropertyValue {
-// addr: 0x14063fbd0
-// src: public symbol names, PC_PDB_2019 0x14063fbd0
+// addr: 0x1418d8b20
+// src: public symbol names, PC_PDB_2019 0x1418d8b20
 
 
 struct hknpThreadSafetyCheck {
@@ -4354,8 +4354,8 @@ void hknpWorld::hknpWorld_setBodyProperty_hkSimplePropertyValue(hknpBodyId bodyI
 
 // @f4 0x1418d8b90  Havok/physics/physics/dynamics/world/hknpWorld.inl:431
 namespace ns_hknpWorld_setBodyProperty_hkbnpStoredMotionInfo {
-// addr: 0x14063fbd0
-// src: public symbol names, PC_PDB_2019 0x14063fbd0
+// addr: 0x1418d8b90
+// src: public symbol names, PC_PDB_2019 0x1418d8b90
 
 
 struct hknpThreadSafetyCheck {

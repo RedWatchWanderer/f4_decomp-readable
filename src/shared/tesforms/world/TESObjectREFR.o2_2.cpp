@@ -9700,13 +9700,13 @@ struct BSTArray_CALCED_OBJECT_BSScrapArrayAllocator { char pad00[0x8]; void* pBu
 
 uint64_t BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_end(BSTArray_CALCED_OBJECT_BSScrapArrayAllocator* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = arg1->iSize;
-    if (value1 == 0) {
+    const uint32_t size = arg1->iSize;
+    if (size == 0) {
         *reinterpret_cast<uint64_t*>(arg2) = 0;
         return arg2;
     }
     const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(value1) * 0x58) + buffer);
+    *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(size) * 0x58) + buffer);
     return arg2;
 }
 }   // namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_end
@@ -9747,13 +9747,13 @@ struct BSTArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int 
 
 uint64_t BSTArray_end_BipedAnim(BSTArray* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = arg1->iSize;
-    if (value1 == 0) {
+    const uint32_t size = arg1->iSize;
+    if (size == 0) {
         *reinterpret_cast<uint64_t*>(arg2) = 0;
         return arg2;
     }
     const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    *reinterpret_cast<uint64_t*>(arg2) = buffer + (static_cast<uint64_t>(value1) * 8);
+    *reinterpret_cast<uint64_t*>(arg2) = buffer + (static_cast<uint64_t>(size) * 8);
     return arg2;
 }
 }   // namespace ns_BSTArray_end_BipedAnim

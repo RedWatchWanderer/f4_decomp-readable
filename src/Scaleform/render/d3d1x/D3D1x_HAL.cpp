@@ -4856,7 +4856,7 @@ void Scaleform_Render_ProfileModifier_BeginScene() {
 }
 
 // @f4 0x14214a010  Scaleform/render/Render_Sync.h:208
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_RenderSync_CheckWraparound()
 {
     return false;
@@ -6140,7 +6140,7 @@ const Cxform& MatrixPoolImpl::HMatrix::GetCxform() const {
 // @f4 0x14214c7b0  Scaleform/render/render_profiler.h:86
 namespace ns_Scaleform_Render_ProfileModifier_GetCxform {
 // src: PC_PDB_2019 0x14214c7b0
-// Scaleform::Render::ProfileViews::GetCxform
+// Scaleform::Render::ProfileModifier::GetCxform
 // Returns a color transform unchanged. The compiled form consumes two argument
 // slots and hands the second transform back to the caller.
 
@@ -6153,7 +6153,7 @@ namespace Render
         float m_quad[8];   // 0x00, sixteen floats
     };
 
-    class ProfileViews
+    class ProfileModifier
     {
     public:
         virtual Cxform GetCxform(Cxform const& cx, Cxform const& cxValue) const;
@@ -6161,7 +6161,7 @@ namespace Render
 }
 }
 
-Scaleform::Render::Cxform Scaleform::Render::ProfileViews::GetCxform(Scaleform::Render::Cxform const& cx, Scaleform::Render::Cxform const& cxValue) const
+Scaleform::Render::Cxform Scaleform::Render::ProfileModifier::GetCxform(Scaleform::Render::Cxform const& cx, Scaleform::Render::Cxform const& cxValue) const
 {
     return cxValue;
 }
@@ -6295,13 +6295,13 @@ int Scaleform_Render_ProfileViews_GetDrawMode()
 
 // @f4 0x14214c8b0  Scaleform/render/d3d1x/D3D1x_Shader.h:137
 namespace ns_Scaleform_Render_D3D1x_ShaderManager_GetDrawableImageFlags {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// ShaderManager virtual slot 2: returns zero.
+class ShaderManager {
 public:
     virtual int Scaleform_Render_D3D1x_ShaderManager_GetDrawableImageFlags();
 };
 
-int BGSActionData::Scaleform_Render_D3D1x_ShaderManager_GetDrawableImageFlags() {
+int ShaderManager::Scaleform_Render_D3D1x_ShaderManager_GetDrawableImageFlags() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_ShaderManager_GetDrawableImageFlags
@@ -8772,7 +8772,7 @@ bool Scaleform_Render_ProfileModifier_IsCxformChanged()
 }
 
 // @f4 0x14214d9a0  Scaleform/render/render_profiler.h:257
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_ProfileViews_IsCxformChanged()
 {
     return false;
@@ -9056,7 +9056,7 @@ bool Scaleform_Render_D3D1x_RenderSync_IsPending(RenderSync* object, FenceType w
 }   // namespace ns_Scaleform_Render_D3D1x_RenderSync_IsPending
 
 // @f4 0x14214dae0  Scaleform/render/Render_HAL.h:399
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_HAL_IsPrepassRequired()
 {
     return false;
@@ -12102,28 +12102,28 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_ShaderInterfaceBase_SetUserUniforms
 
 // @f4 0x1421522e0  Scaleform/render/render_profiler.h:91
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_ProfileModifier_ShouldDrawCachedPrimArea()
 {
     return false;
 }
 
 // @f4 0x1421522f0  Scaleform/render/render_profiler.h:263
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_ProfileViews_ShouldDrawCachedPrimArea()
 {
     return false;
 }
 
 // @f4 0x142152300  Scaleform/render/render_profiler.h:90
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_ProfileModifier_ShouldDrawMaskVisible()
 {
     return false;
 }
 
 // @f4 0x142152310  Scaleform/render/render_profiler.h:262
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_ProfileViews_ShouldDrawMaskVisible()
 {
     return false;

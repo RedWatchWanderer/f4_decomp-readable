@@ -75,7 +75,7 @@ hkArray<UpdateWorkStruct, hkContainerTempAllocator>::~hkArray() {
 
 // @f4 0x1417991c0  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_char_1024_hkContainerTempAllocator_dtor {
-// addr: 0x1416dd8e0
+// addr: 0x1417991c0
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {

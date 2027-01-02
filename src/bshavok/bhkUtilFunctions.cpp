@@ -6930,13 +6930,13 @@ void MaterialArray::hkArrayBase_hknpBSMaterial_setSize(hkMemoryAllocator& alloc,
 
 // @f4 0x141d957b0  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeCinfo.h:61
 namespace ns_hknpCompressedMeshShapeCinfo_getConvexShapeTag {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hknpCompressedMeshShapeCinfo virtual slot 2: returns zero.
+class hknpCompressedMeshShapeCinfo {
 public:
     virtual int hknpCompressedMeshShapeCinfo_getConvexShapeTag();
 };
 
-int BGSActionData::hknpCompressedMeshShapeCinfo_getConvexShapeTag() {
+int hknpCompressedMeshShapeCinfo::hknpCompressedMeshShapeCinfo_getConvexShapeTag() {
     return 0;
 }
 }   // namespace ns_hknpCompressedMeshShapeCinfo_getConvexShapeTag
@@ -6951,13 +6951,13 @@ template int hkArrayBase<ns_hkArrayBase_hknpBSMaterial_getSize::hknpBSMaterial>:
 
 // @f4 0x141d957d0  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeCinfo.h:47
 namespace ns_hknpCompressedMeshShapeCinfo_getTriangleShapeTag {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hknpCompressedMeshShapeCinfo virtual slot 2: returns zero.
+class hknpCompressedMeshShapeCinfo {
 public:
     virtual int hknpCompressedMeshShapeCinfo_getTriangleShapeTag();
 };
 
-int BGSActionData::hknpCompressedMeshShapeCinfo_getTriangleShapeTag() {
+int hknpCompressedMeshShapeCinfo::hknpCompressedMeshShapeCinfo_getTriangleShapeTag() {
     return 0;
 }
 }   // namespace ns_hknpCompressedMeshShapeCinfo_getTriangleShapeTag

@@ -2647,8 +2647,8 @@ uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b
 
 // @f4 0x140f47210  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_d7ee3447 {
-// addr: 0x140d23300
-// src: public symbol name, PC_PDB_2019 0x140d23300
+// addr: 0x140f47210
+// src: public symbol name, PC_PDB_2019 0x140f47210
 // AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
 // items under the equip lock and calls the functor for every item of the given form type.
 
@@ -3620,7 +3620,7 @@ void* GrabRotationHandler::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140f481f0
 namespace ns_HeldStateHandler_scalar_deleting_dtor {
-// src: RTTI (BSInputEventUser, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (HeldStateHandler, vtable slot 0 is its scalar deleting destructor)
 class BSInputEventUser
 {
 public:
@@ -6748,12 +6748,10 @@ void init_bhkConvert_vHk2BSScaleSC_PlayerControls()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PlayerControls
 
 // @f4 0x142be57f0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
-
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = reinterpret_cast<NiPtrElem*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

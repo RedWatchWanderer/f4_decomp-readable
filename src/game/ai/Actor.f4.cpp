@@ -9781,7 +9781,7 @@ public:
     bool CheckforNewPackage(Actor* apActor, bool abForce);
     void SetCommandPackage(TESPackage* apPackage);
     void SetCommandState(bool abCommanded, bool abDoingFavor, Actor* apCommander);
-    void SetPCapLineFired(bool abFired);
+    void SetDoingCommand(bool abFired);
     bool StopCurrentIdle(Actor& arActor, bool abInstant, bool abKillFlavor);
     void SetCurrentActionComplete(bool abComplete);
     void SetProcedureEvalTimer(float afTime);
@@ -9856,7 +9856,7 @@ void Actor::InitiateFavorPackage(TESObjectREFR* apRef, COMMAND_TYPE aeType)
             pCurrentProcess->SetCommandPackage(0);
             pCurrentProcess->SetCommandType(COMMAND_NONE);
             pCurrentProcess->SetCommandState(false, false, 0);
-            pCurrentProcess->SetPCapLineFired(false);
+            pCurrentProcess->SetDoingCommand(false);
             pCurrentProcess->StopCurrentIdle(*this, false, true);
             pCurrentProcess->ClearCurrentDataforProcess(this);
             pCurrentProcess->SetCurrentActionComplete(true);
@@ -9882,7 +9882,7 @@ done:
         GetCurrentActorMover()->ClearPath();
     }
     if (pCurrentProcess) {
-        pCurrentProcess->SetPCapLineFired(true);
+        pCurrentProcess->SetDoingCommand(true);
         pCurrentProcess->CalculateIgnoreCombatState(this, 0);
     }
 }
@@ -9975,7 +9975,7 @@ public:
   void SetCommandPackage(TESPackage *apPack) throw();
   bool StopCurrentIdle(Actor &arActor, bool abInstant, bool abKillFlavor) throw();
   void SetCommandType(COMMAND_TYPE aeType) throw();
-  void SetPCapLineFired(bool abLineFired) throw();
+  void SetDoingCommand(bool abLineFired) throw();
 };
 
 class ActorValue {
@@ -10043,7 +10043,7 @@ void Actor::InitiateCommandModeActivatePackage(TESObjectREFR *apRef, COMMAND_TYP
     pCurrentProcess->SetCommandPackage(ppack);
     pCurrentProcess->StopCurrentIdle(*this, false, true);
     pCurrentProcess->SetCommandType(aeType);
-    pCurrentProcess->SetPCapLineFired(true);
+    pCurrentProcess->SetDoingCommand(true);
     const ActorValueInfo &rInfo = *BSTSingletonImplicit_ActorValue_QInstance().pAV278;
     kActorValueOwner.SetActorValue(rInfo, 0.0f);
     if (cFlags134 & 0xe)

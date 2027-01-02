@@ -180,11 +180,11 @@ public:
 
 layout::Render_SortKey* Scaleform_Render_SortKey_ctor_Render_TreeCacheNode(layout::Render_SortKey* self, layout::Render_SortKey* src)
 {
-    layout::Render_SortKeyInterface* value1 = src->pImpl;
-    self->pImpl = value1;
+    layout::Render_SortKeyInterface* impl = src->pImpl;
+    self->pImpl = impl;
     const uint64_t value3 = reinterpret_cast<uint64_t>(src->Data);
     self->Data = reinterpret_cast<void*>(value3);
-    reinterpret_cast<DispatchInterface_1a*>(value1)->AddRef(value3);
+    reinterpret_cast<DispatchInterface_1a*>(impl)->AddRef(value3);
     return self;
 }
 

@@ -3003,7 +3003,7 @@ uint64_t MovementControllerAI_KillAgentFunctor_DetachAgentFromArbiter_operator_c
 
 // @f4 0x1424f19a0
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_176 {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -3013,7 +3013,7 @@ struct EventSink {
     EventSink* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_176(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_176(uint32_t flags)
 {
     vftable = BSTArrayBase_IAllocatorFunctor_vftable;
@@ -3141,7 +3141,7 @@ ActiveArbiterSmartPtr* MovementControllerAI_ActiveArbiterSmartPtr_scalar_deletin
 
 // @f4 0x1424f1c10
 namespace ns_BSPathingStreamSimpleBufferRead_scalar_deleting_dtor {
-// src: RTTI (BSPathingStreamRead, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (BSPathingStreamSimpleBufferRead, vtable slot 16 is its scalar deleting destructor)
 class BSPathingStreamRead
 {
 public:
@@ -3252,7 +3252,7 @@ MovementControllerAI* MovementControllerAI_scalar_deleting_dtor(MovementControll
 
 // @f4 0x1424f1d90
 namespace ns_MovementControllerNullDataTracker_scalar_deleting_dtor {
-// src: RTTI (IMovementControllerDataTracker, vtable slot 0 is its scalar deleting destructor)
+// src: RTTI (MovementControllerNullDataTracker, vtable slot 0 is its scalar deleting destructor)
 class IMovementControllerDataTracker
 {
 public:

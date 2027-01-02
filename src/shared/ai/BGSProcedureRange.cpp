@@ -3836,7 +3836,7 @@ bool BSTBTreePolicy_RemoveEntry_Setting(NameTree* tree, BSTBTreePolicy_Node* apN
 
 // @f4 0x14001e1d0  game/savegame/buffers/BGSSaveGameBuffer.h:139
 namespace ns_BGSSaveGameBuffer_SaveFormID_Actor_BSUntypedPointerHandle_21_5 {
-// addr: 0x140c5e2b0
+// addr: 0x14001e1d0
 // src: reasoned (BGSSaveGameBuffer::SaveFormID for a Hazard handle; BSHandleRefObject refcount)
 
 struct NiRefObject {

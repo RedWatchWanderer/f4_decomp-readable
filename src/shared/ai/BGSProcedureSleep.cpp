@@ -175,8 +175,8 @@ bool BGSProcedureSit_GetCanSucceed(const BGSProcedureSit*)
 
 // @f4 0x1406fed20  shared/ai/BGSProcedureSleep.cpp:95
 namespace ns_BGSProcedureSit_CreateExecState {
-// addr: 0x1406e8500
-// src: public symbol name, PC_PDB_2019 0x1406e8500
+// addr: 0x1406fed20
+// src: public symbol name, PC_PDB_2019 0x1406fed20
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;
@@ -619,8 +619,8 @@ bool BGSProcedureSleep_GetCanSucceed(const BGSProcedureSleep*)
 
 // @f4 0x1406ff640  shared/ai/BGSProcedureSleep.cpp:429
 namespace ns_BGSProcedureSleep_CreateExecState {
-// addr: 0x1406e8500
-// src: public symbol name, PC_PDB_2019 0x1406e8500
+// addr: 0x1406ff640
+// src: public symbol name, PC_PDB_2019 0x1406ff640
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;

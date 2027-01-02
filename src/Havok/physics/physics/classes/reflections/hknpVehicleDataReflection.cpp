@@ -137,7 +137,7 @@ hknpVehicleData* hknpVehicleData_ctor(hknpVehicleData* apArg1)
 
 // @f4 0x141e078c0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_signed_char_hkContainerHeapAllocator_dtor {
-// addr: 0x1416dd8e0
+// addr: 0x141e078c0
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {
@@ -318,7 +318,7 @@ void hkArrayBase_hknpVehicleData_WheelComponentParams_clearAndDeallocate(Buffer*
 
 // @f4 0x141e07bf0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_signed_char_hkContainerHeapAllocator_clearAndDeallocate {
-// addr: 0x1416dd8e0
+// addr: 0x141e07bf0
 // src: reasoned from disassembly
 
 class hkMemoryAllocator {

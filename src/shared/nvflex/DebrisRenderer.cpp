@@ -798,7 +798,7 @@ Object* SettingT_INIPrefSettingCollection_ctor_bool(Object* apID, void* abValue,
 
 // @f4 0x140267230  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_DebrisNode {
-// addr: 0x140364e60
+// addr: 0x140267230
 // src: reasoned from PC_PDB_2019 0x140364e60 (BSTScatterTableBase destructor, BSGeometry to NiPointer of BSFadeNode)
 
 // src: reasoned from PC_PDB_2019 0x140364e60

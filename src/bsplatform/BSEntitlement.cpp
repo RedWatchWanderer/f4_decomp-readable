@@ -1596,7 +1596,7 @@ void std_Uninit_def_fill_n_wchar_t_Scalar_ptr_iterator_tag(void* a_first, size_t
 
 // @f4 0x142609d10
 namespace ns_std_Uninit_move_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_wchar_t_Nonscalar_ptr_iterator_tag {
-// addr: 0x1425e85f0
+// addr: 0x142609d10
 // src: Fallout copy helper
 
 void* std_Uninit_move_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_wchar_t(const uint64_t* begin, const uint64_t* end, uint64_t* output)
@@ -5458,7 +5458,7 @@ void std_vector_Umove_Count(void* apThis, void* apA, void* apB, void* apC)
 
 // @f4 0x1426254b0
 namespace ns_std_Uninit_move_ElementNode_Nonscalar_ptr_iterator_tag {
-// addr: 0x1425e85f0
+// addr: 0x1426254b0
 // src: Fallout copy helper
 
 void* std_Uninit_move_ElementNode(const uint64_t* begin, const uint64_t* end, uint64_t* output)

@@ -1839,7 +1839,7 @@ void* hknpNarrowPhaseTask::hknpNarrowPhaseTask_scalar_deleting_dtor(unsigned int
 
 // @f4 0x14177d7d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkBlockStreamBase_Range_clearAndDeallocate_hknpMultithreadedSimulation {
-// addr: 0x141505ed0
+// addr: 0x14177d7d0
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -1867,7 +1867,7 @@ void hkArrayBase_hkBlockStreamBase_Range_clearAndDeallocate(ValueBuffer* buffer,
 
 // @f4 0x14177d830  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpCsContactJacRange_clearAndDeallocate_hknpMultithreadedSimulation {
-// addr: 0x141505ed0
+// addr: 0x14177d830
 // src: reasoned name
 
 class hkMemoryAllocator {
@@ -1903,7 +1903,7 @@ template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_ConstraintGroup::Con
 
 // @f4 0x14177d8e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_ConstraintState {
-// addr: 0x141505ed0
+// addr: 0x14177d8e0
 // src: reasoned name
 
 class hkMemoryAllocator {

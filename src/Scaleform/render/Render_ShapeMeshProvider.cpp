@@ -3031,7 +3031,7 @@ Object* Scaleform_Render_MeshProvider_GetCorrectBounds(void* apArg1, Object* apA
 }   // namespace ns_Scaleform_Render_MeshProvider_GetCorrectBounds
 
 // @f4 0x1421d73d0  Scaleform/render/Render_Primitive.h:216
-// BGSActionData virtual slot 2: returns zero.
+// Always returns zero.
 class BGSActionData {
 public:
     virtual int Scaleform_Render_MeshProvider_GetFillCount();
@@ -4598,7 +4598,7 @@ float Scaleform_Render_TransformerWrapper_GetYScale_Matrix2x4(Scaleform_Render_T
 }   // namespace ns_Scaleform_Render_TransformerWrapper_GetYScale_Matrix2x4
 
 // @f4 0x1421d8230  Scaleform/render/Render_Primitive.h:203
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_MeshProvider_HitTestShape()
 {
     return false;

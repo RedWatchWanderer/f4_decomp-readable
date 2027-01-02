@@ -204,7 +204,7 @@ void* BSScript_ITypeLinkedCallback_scalar_deleting_dtor(void** self, uint32_t fl
 
 // @f4 0x1426fd200
 namespace ns_BSScript_IVMDebugInterface_scalar_deleting_dtor {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const BSScript_IVMDebugInterface_vftable[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -214,7 +214,7 @@ struct IVMDebugInterface {
     IVMDebugInterface* BSScript_IVMDebugInterface_scalar_deleting_dtor(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 IVMDebugInterface* IVMDebugInterface::BSScript_IVMDebugInterface_scalar_deleting_dtor(uint32_t flags)
 {
     vftable = BSScript_IVMDebugInterface_vftable;

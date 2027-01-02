@@ -5968,8 +5968,8 @@ CombatBehaviorExpression<CombatBehaviorMemberFunc1<CombatBehaviorContextCharging
 
 // @f4 0x140853f20  game/ai/combat/CombatBehaviorExpression.h:63
 namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorChargingMovement {
-// addr: 0x1408765c0
-// src: reasoned; PC_PDB_2019 0x1408765c0 (CombatBehaviorTreeValueNodeT::GetValue)
+// addr: 0x140853f20
+// src: reasoned; PC_PDB_2019 0x140853f20 (CombatBehaviorTreeValueNodeT::GetValue)
 
 struct ValueEntry
 {
@@ -6118,8 +6118,8 @@ CombatBehaviorMemberFunc1<CombatBehaviorContextChargingMovement, bool (CombatBeh
 
 // @f4 0x140854050  game/ai/combat/CombatBehaviorExpression.h:144
 namespace ns_CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatBehaviorContextChargingMovement_bool_Co {
-// addr: 0x1408765c0
-// src: reasoned; PC_PDB_2019 0x1408765c0 (CombatBehaviorTreeValueNodeT::GetValue)
+// addr: 0x140854050
+// src: reasoned; PC_PDB_2019 0x140854050 (CombatBehaviorTreeValueNodeT::GetValue)
 
 struct ValueEntry
 {
@@ -6290,8 +6290,8 @@ void CombatBehaviorExpression_operator_cast_bool_bool_CombatBehaviorFunc(CombatB
 
 // @f4 0x140854440  game/ai/combat/CombatBehaviorExpression.h:63
 namespace ns_CombatBehaviorExpression_operator_cast_bool_bool_CombatBehaviorChargingMovement {
-// addr: 0x1408893d0
-// src: reasoned; PC_PDB_2019 0x1408893d0 (CombatBehaviorExpression conversion to bool)
+// addr: 0x140854440
+// src: reasoned; PC_PDB_2019 0x140854440 (CombatBehaviorExpression conversion to bool)
 
 struct ValueEntry
 {
@@ -6368,8 +6368,8 @@ bool CombatBehaviorExpression_operator_cast_bool_bool_CombatBehaviorChargingMove
 
 // @f4 0x1408544b0  game/ai/combat/CombatBehaviorExpression.h:63
 namespace ns_CombatBehaviorExpression_operator_cast_bool_bool_CombatBehaviorChargingMovement_2 {
-// addr: 0x1408893d0
-// src: reasoned; PC_PDB_2019 0x1408893d0 (CombatBehaviorExpression conversion to bool)
+// addr: 0x1408544b0
+// src: reasoned; PC_PDB_2019 0x1408544b0 (CombatBehaviorExpression conversion to bool)
 
 struct ValueEntry
 {
@@ -6509,8 +6509,8 @@ CombatBehaviorFunc1<bool (*)(float), CombatBehaviorExpression<CombatBehaviorMemb
 
 // @f4 0x1408545b0  game/ai/combat/CombatBehaviorExpression.h:99
 namespace ns_CombatBehaviorFunc1_operator_cast_bool_bool_CombatBehaviorChargingMovement {
-// addr: 0x1408893d0
-// src: reasoned; PC_PDB_2019 0x1408893d0 (CombatBehaviorExpression conversion to bool)
+// addr: 0x1408545b0
+// src: reasoned; PC_PDB_2019 0x1408545b0 (CombatBehaviorExpression conversion to bool)
 
 struct ValueEntry
 {
@@ -6587,8 +6587,8 @@ bool CombatBehaviorFunc1_operator_cast_bool_bool_CombatBehaviorChargingMovement(
 
 // @f4 0x140854620  game/ai/combat/CombatBehaviorExpression.h:99
 namespace ns_CombatBehaviorFunc1_operator_cast_bool_bool_CombatBehaviorChargingMovement_2 {
-// addr: 0x1408893d0
-// src: reasoned; PC_PDB_2019 0x1408893d0 (CombatBehaviorExpression conversion to bool)
+// addr: 0x140854620
+// src: reasoned; PC_PDB_2019 0x140854620 (CombatBehaviorExpression conversion to bool)
 
 struct ValueEntry
 {
@@ -7677,23 +7677,23 @@ uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorSideswipe(uint64_t);
 
 uint64_t CombatBehaviorStack_Allocate_CombatBehaviorSideswipe(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (value1 + 0x38));
+    const uint32_t size = arg1->uiSize;
+    CombatBehaviorStack_CheckBuffer(arg1, (size + 0x38));
     const uint32_t oldSize = arg1->uiSize;
-    arg1->uiSize = (value1 + 0x38);
+    arg1->uiSize = (size + 0x38);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
-    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(oldSize) + value7) == 0) {
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    if ((static_cast<uint64_t>(oldSize) + buffer) == 0) {
         return arg2;
     }
-    CombatBehaviorEventSink_ctor_CombatBehaviorSideswipe((static_cast<uint64_t>(oldSize) + value7) + 0x1);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x20) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x30) = 0;
+    CombatBehaviorEventSink_ctor_CombatBehaviorSideswipe((static_cast<uint64_t>(oldSize) + buffer) + 0x1);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x10) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x18) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x20) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x28) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x30) = 0;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorSideswipe
@@ -7705,19 +7705,19 @@ uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorSprintAway(uint64_t);
 
 uint64_t CombatBehaviorStack_Allocate_CombatBehaviorSprintAway(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (value1 + 0x18));
+    const uint32_t size = arg1->uiSize;
+    CombatBehaviorStack_CheckBuffer(arg1, (size + 0x18));
     const uint32_t oldSize = arg1->uiSize;
-    arg1->uiSize = (value1 + 0x18);
+    arg1->uiSize = (size + 0x18);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
     *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
-    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(oldSize) + value7) == 0) {
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    if ((static_cast<uint64_t>(oldSize) + buffer) == 0) {
         return arg2;
     }
-    CombatBehaviorEventSink_ctor_CombatBehaviorSprintAway((static_cast<uint64_t>(oldSize) + value7) + 0x1);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + value7) + 0x10) = static_cast<uint64_t>(0);
+    CombatBehaviorEventSink_ctor_CombatBehaviorSprintAway((static_cast<uint64_t>(oldSize) + buffer) + 0x1);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x10) = static_cast<uint64_t>(0);
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorSprintAway
@@ -14365,7 +14365,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatPathingGoalPolicyWithdraw(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatPathingGoalPolicyWithdraw(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathingRequestGeneric_CombatPathingGoalPolicyWithdraw;

@@ -1612,13 +1612,13 @@ void* MemoryFileBuffer::QSize() {
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_MemoryFileBuffer {
 extern char BSTScatterTableKernel_deadbeef_MemoryFileBuffer;
 
-class BGSProcedureRangeExecState
+class BSTScatterTableKernel
 {
 public:
     const void* BSTScatterTableKernel_QTerminatorAddr_MemoryFileBuffer() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_MemoryFileBuffer() const
+const void* BSTScatterTableKernel::BSTScatterTableKernel_QTerminatorAddr_MemoryFileBuffer() const
 {
     return &BSTScatterTableKernel_deadbeef_MemoryFileBuffer;
 }

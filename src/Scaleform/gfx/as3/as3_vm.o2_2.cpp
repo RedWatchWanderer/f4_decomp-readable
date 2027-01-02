@@ -5444,7 +5444,7 @@ bool Scaleform_GFx_AS3_AvmButton_ActsAsButton()
 }
 
 // @f4 0x142079530  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:74
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_AvmDisplayObjContainer_ActsAsButton()
 {
     return false;
@@ -5541,7 +5541,7 @@ bool AvmSprite::ActsAsButton() const
 }   // namespace ns_Scaleform_GFx_AS3_AvmSprite_ActsAsButton
 
 // @f4 0x1420795d0  Scaleform/gfx/as3/as3_avmtextfield.h:109
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_AvmTextField_ActsAsButton()
 {
     return false;
@@ -6874,7 +6874,7 @@ void Scaleform_Render_TreeContainer_Add(void* block, void* node)
 }
 
 // @f4 0x14207ac00  Scaleform/gfx/as3/as3_vm.cpp:1171
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AS3_XMLSupport_Add()
 {
     return false;
@@ -7243,13 +7243,13 @@ void VMFile::AddClassTrait(void* name, void* ns, void* val)
 
 // @f4 0x14207c110  Scaleform/gfx/GFx_DisplayObjContainer.h:80
 namespace ns_Scaleform_GFx_DisplayObjContainer_AddDisplayObject {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// DisplayObjContainer virtual slot 2: returns zero.
+class DisplayObjContainer {
 public:
     virtual int Scaleform_GFx_DisplayObjContainer_AddDisplayObject();
 };
 
-int BGSActionData::Scaleform_GFx_DisplayObjContainer_AddDisplayObject() {
+int DisplayObjContainer::Scaleform_GFx_DisplayObjContainer_AddDisplayObject() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_AddDisplayObject
@@ -12423,13 +12423,13 @@ int Scaleform_GFx_AS3_FrameCounter_CheckAdvanceStatus()
 
 // @f4 0x142082ee0  Scaleform/gfx/GFx_InteractiveObject.h:324
 namespace ns_Scaleform_GFx_InteractiveObject_CheckAdvanceStatus {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// InteractiveObject virtual slot 2: returns zero.
+class InteractiveObject {
 public:
     virtual int Scaleform_GFx_InteractiveObject_CheckAdvanceStatus();
 };
 
-int BGSActionData::Scaleform_GFx_InteractiveObject_CheckAdvanceStatus() {
+int InteractiveObject::Scaleform_GFx_InteractiveObject_CheckAdvanceStatus() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_CheckAdvanceStatus
@@ -12604,7 +12604,7 @@ bool Scaleform::GFx::AS3::MovieRoot::CheckAvm()
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_CheckAvm
 
 // @f4 0x142082fe0  Scaleform/gfx/GFx_Sprite.h:65
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_AvmSpriteBase_CheckCandidateListLevel()
 {
     return false;
@@ -18653,7 +18653,7 @@ void* Scaleform_GFx_AS3_Value_Convert2Number(void* apArg1, void* apArg2)
 namespace ns_Scaleform_GFx_AS3_Value_Convert2NumberInline {
 namespace Scaleform { namespace GFx {
 namespace NumberUtil {
-double POSITIVE_INFINITY();
+double NaN();
 double POSITIVE_ZERO();
 }
 
@@ -18695,7 +18695,7 @@ CheckResult Value::Convert2NumberInline(double& result) const
     KindType kind = static_cast<KindType>(Flags & 0x1f);
     switch (kind) {
     case kUndefined:
-        result = NumberUtil::POSITIVE_INFINITY();
+        result = NumberUtil::NaN();
         break;
     case kBoolean:
         result = value.VBool ? 1.0 : NumberUtil::POSITIVE_ZERO();

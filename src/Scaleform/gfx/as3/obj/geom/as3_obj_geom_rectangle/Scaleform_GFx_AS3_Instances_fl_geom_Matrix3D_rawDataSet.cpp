@@ -325,7 +325,7 @@ namespace Scaleform
                 VU value;
             };
 
-            // src: PDB 1.10.155 (class, ThrowUninitializedError (the map's name for the call the PDB names ThrowTypeError)); the members are gaps
+            // src: PDB 1.10.155 (class, ThrowTypeError (the map's name for the call the PDB names ThrowTypeError)); the members are gaps
             class VM
             {
             public:
@@ -345,7 +345,7 @@ namespace Scaleform
                     ASString Message;
                 };
 
-                void ThrowUninitializedError(const Error& e);
+                void ThrowTypeError(const Error& e);
 
             private:
                 unsigned char unknown000[0x2d0];
@@ -434,7 +434,7 @@ namespace Scaleform
                     void Matrix3D::rawDataSet(const Value& result, fl_vec::Vector_double* value)
                     {
                         if (!value)
-                            return GetVM().ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
+                            return GetVM().ThrowTypeError(VM::Error(VM::eConvertNullToObjectError, GetVM()));
 
                         int i;
                         for (i = 0; i < 16; i++)

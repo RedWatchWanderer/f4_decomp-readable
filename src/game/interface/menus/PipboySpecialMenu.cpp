@@ -462,7 +462,7 @@ void init_bhkConvert_vHk2BSScaleSC_PipboySpecialMenu()
 
 // @f4 0x142bcf7a0
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboySpecialMenu {
-extern unsigned char BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 
 typedef void (*CleanupFn)(int*);
 typedef int* EntryPair[2];
@@ -471,7 +471,7 @@ typedef int* EntryPair[2];
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboySpecialMenu()
 {
     int count = 0x1FFFFF;
-    EntryPair* entry = (EntryPair*)BSTSingletonSDMBase_pinstanceS_Pathing;
+    EntryPair* entry = (EntryPair*)BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     do
     {
         int* object = (*--entry)[0];

@@ -584,7 +584,7 @@ void* hkxMaterial::hkxMaterial_scalar_deleting_dtor(unsigned int flags) {
 
 // @f4 0x141a983a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkxMaterial_Property_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141a983a0
 // src: reasoned name
 
 class hkMemoryAllocator {

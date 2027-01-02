@@ -2158,7 +2158,7 @@ void BSResource_EntryBucketQueue_Process_lambda_6a6bb7de(BSResource_EntryBucketQ
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_43311f41 {
 struct lambda_43311f41 { int aeNewPriority; };   // the members used here
 
-// addr: 0x141c9e280
+// addr: 0x14067c4a0
 // src: reasoned name
 
 extern "C" {

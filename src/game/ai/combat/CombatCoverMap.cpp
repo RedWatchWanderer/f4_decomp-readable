@@ -1903,13 +1903,13 @@ bool CombatCoverSegment::QFree()
 namespace ns_BSTSingletonSDMBase_QInstancePtr_CombatCoverMap {
 extern char BSTSingletonSDMBase_pinstanceS_CombatCoverMap;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_CombatCoverMap() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_CombatCoverMap() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_CombatCoverMap() const
 {
     return &BSTSingletonSDMBase_pinstanceS_CombatCoverMap;
 }

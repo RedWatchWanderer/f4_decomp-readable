@@ -76,13 +76,13 @@ BSAnimationDBData::~BSAnimationDBData()
 namespace ns_BShkbHkxDBUtils_QHKXExtension {
 extern char HkxExtensionSC;
 
-class BGSProcedureRangeExecState
+class BShkbHkxDBUtils
 {
 public:
     const void* BShkbHkxDBUtils_QHKXExtension() const;
 };
 
-const void* BGSProcedureRangeExecState::BShkbHkxDBUtils_QHKXExtension() const
+const void* BShkbHkxDBUtils::BShkbHkxDBUtils_QHKXExtension() const
 {
     return &HkxExtensionSC;
 }
@@ -92,13 +92,13 @@ const void* BGSProcedureRangeExecState::BShkbHkxDBUtils_QHKXExtension() const
 namespace ns_BShkbHkxDBUtils_QHKTExtension {
 extern char HktExtensionSC;
 
-class BGSProcedureRangeExecState
+class BShkbHkxDBUtils
 {
 public:
     const void* BShkbHkxDBUtils_QHKTExtension() const;
 };
 
-const void* BGSProcedureRangeExecState::BShkbHkxDBUtils_QHKTExtension() const
+const void* BShkbHkxDBUtils::BShkbHkxDBUtils_QHKTExtension() const
 {
     return &HktExtensionSC;
 }
@@ -108,13 +108,13 @@ const void* BGSProcedureRangeExecState::BShkbHkxDBUtils_QHKTExtension() const
 namespace ns_BShkbHkxDBUtils_QTXTExtension {
 extern char TxtExtensionSC;
 
-class BGSProcedureRangeExecState
+class BShkbHkxDBUtils
 {
 public:
     const void* BShkbHkxDBUtils_QTXTExtension() const;
 };
 
-const void* BGSProcedureRangeExecState::BShkbHkxDBUtils_QTXTExtension() const
+const void* BShkbHkxDBUtils::BShkbHkxDBUtils_QTXTExtension() const
 {
     return &TxtExtensionSC;
 }
@@ -124,13 +124,13 @@ const void* BGSProcedureRangeExecState::BShkbHkxDBUtils_QTXTExtension() const
 namespace ns_BShkbHkxDBUtils_QhkxDBDataName {
 extern char hkxDBDataName;
 
-class BGSProcedureRangeExecState
+class BShkbHkxDBUtils
 {
 public:
     const void* BShkbHkxDBUtils_QhkxDBDataName() const;
 };
 
-const void* BGSProcedureRangeExecState::BShkbHkxDBUtils_QhkxDBDataName() const
+const void* BShkbHkxDBUtils::BShkbHkxDBUtils_QhkxDBDataName() const
 {
     return &hkxDBDataName;
 }
@@ -140,13 +140,13 @@ const void* BGSProcedureRangeExecState::BShkbHkxDBUtils_QhkxDBDataName() const
 namespace ns_BShkbHkxDBUtils_QProjecthkxDBDataName {
 extern char ProjecthkxDBDataName;
 
-class BGSProcedureRangeExecState
+class BShkbHkxDBUtils
 {
 public:
     const void* BShkbHkxDBUtils_QProjecthkxDBDataName() const;
 };
 
-const void* BGSProcedureRangeExecState::BShkbHkxDBUtils_QProjecthkxDBDataName() const
+const void* BShkbHkxDBUtils::BShkbHkxDBUtils_QProjecthkxDBDataName() const
 {
     return &ProjecthkxDBDataName;
 }
@@ -2161,7 +2161,7 @@ void BSResource_EntryBucketQueue_Process_lambda_f56b1bd9(BSResource_EntryBucketQ
 
 // @f4 0x1414a8a40  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_b8fc041b {
-// addr: 0x141c9e280
+// addr: 0x1414a8a40
 // src: reasoned name
 
 extern "C" {
@@ -2366,7 +2366,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_ProjectDBData(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_ProjectDBData(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_ProjectDBData;
@@ -2400,7 +2400,7 @@ struct LocalAutoRegisterCreator {
     LocalAutoRegisterCreator* AutoRegisterCreator_ctor_hkxDBData(const FixedString& name);
 };
 
-// src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
+// Register this creator under `name`.
 LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_hkxDBData(const FixedString& arIdentifier)
 {
     vftable = AutoRegisterFactory_vftable_hkxDBData;
@@ -4679,12 +4679,12 @@ void BSTScatterTableEntry::BSTScatterTableKernel_DestructEntry_int()
 namespace ns_BSTScatterTableKernel_DestructEntry_BSAnimationDBData {
 void BSFixedString_dtor(void*);
 
-class TESObjectREFR {
+class BSTScatterTableKernel {
 public:
     void BSTScatterTableKernel_DestructEntry_BSAnimationDBData();
 };
 
-void TESObjectREFR::BSTScatterTableKernel_DestructEntry_BSAnimationDBData()
+void BSTScatterTableKernel::BSTScatterTableKernel_DestructEntry_BSAnimationDBData()
 {
     *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x10) = nullptr;
     BSFixedString_dtor(this);

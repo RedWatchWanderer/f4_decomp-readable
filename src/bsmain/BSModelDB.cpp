@@ -1973,7 +1973,7 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles()
 
 // @f4 0x141c8fa40  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_632a5948 {
-// addr: 0x141c9e280
+// addr: 0x141c8fa40
 // src: reasoned name
 
 extern "C" {

@@ -888,14 +888,14 @@ bool BSScript_NativeFunction0_BGSBaseAlias_void_HasStub(BSScript_NativeFunction0
 }   // namespace ns_BSScript_NativeFunction0_BGSBaseAlias_void_HasStub
 
 // @f4 0x1413a6330  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_BGSBaseAlias_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_BGSBaseAlias_IsValid()
+bool SelfTraits::BSScript_SelfTraits_BGSBaseAlias_IsValid()
 {
     return vtable != 0;
 }

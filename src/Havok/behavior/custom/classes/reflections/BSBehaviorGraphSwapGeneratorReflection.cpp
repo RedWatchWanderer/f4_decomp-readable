@@ -7,13 +7,13 @@
 namespace ns_BSBehaviorGraphSwapGenerator_staticClass {
 extern char BSBehaviorGraphSwapGeneratorClass;
 
-class BGSProcedureRangeExecState
+class BSBehaviorGraphSwapGenerator
 {
 public:
     const void* BSBehaviorGraphSwapGenerator_staticClass() const;
 };
 
-const void* BGSProcedureRangeExecState::BSBehaviorGraphSwapGenerator_staticClass() const
+const void* BSBehaviorGraphSwapGenerator::BSBehaviorGraphSwapGenerator_staticClass() const
 {
     return &BSBehaviorGraphSwapGeneratorClass;
 }

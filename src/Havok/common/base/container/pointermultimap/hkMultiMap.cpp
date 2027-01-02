@@ -170,7 +170,7 @@ int64_t * hkMultiMap_ctor_hkMultiMapIntegralOperations(layout::hkMultiMap_unsign
 
 // @f4 0x1419ea400  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:174
 namespace ns_hkMultiMap_dtor_hkMultiMapOperations {
-// addr: 0x1419ea430
+// addr: 0x1419ea400
 // src: reasoned from allocator vtable layout and array record fields
 
 struct hkMemoryAllocator {

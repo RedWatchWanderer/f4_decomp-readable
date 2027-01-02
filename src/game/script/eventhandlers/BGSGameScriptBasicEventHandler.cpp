@@ -7344,7 +7344,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_20bd48cc(void** self, uint32_t f
 
 // @f4 0x141469090
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_2111e863 {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_BSScrapArray[];
 
 // The global heap and its singleton state (2 = initialised).
@@ -7362,7 +7362,7 @@ struct EventSink {
     EventSink* std_Func_impl_scalar_deleting_dtor_lambda_2111e863(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_2111e863(uint32_t flags)
 {
     vftable = std_Func_base_vftable_BSScrapArray;

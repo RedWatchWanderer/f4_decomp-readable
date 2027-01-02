@@ -3421,7 +3421,7 @@
 },
 {
 "address":"0x14143beb0",
-"symbol":"?Count8ByteEntriesFrom8To0@ns_BSTArray_TESForm_BSScrapArrayAllocator_GetIndex@@YA_JPEBQEAY07$$CBE0@Z",
+"symbol":"?GetIndex@ns_BSTArray_TESForm_BSScrapArrayAllocator_GetIndex@@YA_JPEBQEAY07$$CBE0@Z",
 "size":12
 },
 {
@@ -7810,12 +7810,12 @@
 "?vHk2BSScaleSC_m128_f32_2_BGSTESObjectREFRBindings@ns_init_bhkConvert_vHk2BSScaleSC_BGSTESObjectREFRBindings@@3MA":"0x145adee08",
 "?vHk2BSScaleSC_m128_f32_2_BGSTESObjectWEAPBindings@ns_init_bhkConvert_vHk2BSScaleSC_BGSTESObjectWEAPBindings@@3MA":"0x145adeee8",
 "?vHk2BSScaleSC_m128_f32_2_BGSTESQuestBindings@ns_init_bhkConvert_vHk2BSScaleSC_BGSTESQuestBindings@@3MA":"0x145adef98",
+"BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject":"0x1438cd038",
 "BSScript_Object_GetHandle":"0x1426ec110",
 "BSScript_Object_pHandlePolicy":"0x14671e578",
 "BSScript_TypeInfo_GetRawType":"0x1404de1a0",
 "BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo":"0x1426fcb40",
 "BSScript_Variable_AsObjectReference":"0x1426ef0f0",
-"BSTSingletonSDMBase_pinstanceS_Pathing":"0x1458cd038",
 "__imp_?_Xbad_function_call@std@ns_GameScript_WriteStackWrapper_WriteDataImpl@@YAXXZ":"0x142c178d0",
 "__real@3f800000":"0x142c48d60",
 "__real@41700000":"0x142c494e8",
@@ -11237,7 +11237,7 @@
 },
 {
 "address":"0x141447890",
-"symbol":"?BSScript_SelfTraits_TESObjectWEAP_IsValid@NiObject@@QEAA_NXZ",
+"symbol":"?BSScript_SelfTraits_TESObjectWEAP_IsValid@SelfTraits@@QEAA_NXZ",
 "size":9
 },
 {
@@ -12148,6 +12148,7 @@
 "?vHk2BSScaleSC_m128_f32_2_BGSTESObjectREFRBindings@ns_init_bhkConvert_vHk2BSScaleSC_BGSTESObjectREFRBindings@@3MA":"0x145adee08",
 "?vHk2BSScaleSC_m128_f32_2_BGSTESObjectWEAPBindings@ns_init_bhkConvert_vHk2BSScaleSC_BGSTESObjectWEAPBindings@@3MA":"0x145adeee8",
 "?vHk2BSScaleSC_m128_f32_2_BGSTESQuestBindings@ns_init_bhkConvert_vHk2BSScaleSC_BGSTESQuestBindings@@3MA":"0x145adef98",
+"BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject":"0x1438cd038",
 "BSScript_NativeFunction2_StubHandler_CallStub_TESObjectWEAP":"0x141447590",
 "BSScript_Object_GetHandle":"0x1426ec110",
 "BSScript_Object_pHandlePolicy":"0x14671e578",
@@ -12158,7 +12159,6 @@
 "BSScript_TypeTraits_TESAmmo_ExtractFromVariable":"0x1414476b0",
 "BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable":"0x14139fdd0",
 "BSScript_Variable_AsObjectReference":"0x1426ef0f0",
-"BSTSingletonSDMBase_pinstanceS_Pathing":"0x1458cd038",
 "__real@3f800000":"0x142c48d60",
 "__real@41700000":"0x142c494e8",
 "_tls_index":"0x1467347b4"
@@ -12380,7 +12380,7 @@
 },
 {
 "address":"0x141448b00",
-"symbol":"?BSScript_SelfTraits_TESPackage_IsValid@NiObject@@QEAA_NXZ",
+"symbol":"?BSScript_SelfTraits_TESPackage_IsValid@SelfTraits@@QEAA_NXZ",
 "size":9
 },
 {
@@ -15090,6 +15090,7 @@
 "BGSQuestObjective_SetState":"0x140577840",
 "BSFixedString_ctor":"0x141b41ca0",
 "BSFixedString_dtor":"0x141b41e60",
+"BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject":"0x1438cd038",
 "BSScript_ICachedErrorMessage_ctor":"0x14270a120",
 "BSScript_ICachedErrorMessage_dtor":"0x14270a140",
 "BSScript_NativeFunction1_StubHandler_CallStub_BGSBaseAlias":"0x14144bf30",
@@ -15104,7 +15105,6 @@
 "BSScript_Variable_Assign":"0x1426f0fb0",
 "BSScript_Variable_Cleanup":"0x1426f0960",
 "BSSoundHandle_SetVolume":"0x141ac8450",
-"BSTSingletonSDMBase_pinstanceS_Pathing":"0x1458cd038",
 "BSsprintf_char_uint64":"0x1400431d0",
 "GameScript_GetQuestFormIDToTrack":"0x14135bd00",
 "GameScript_LogFormError_TESForm":"0x141359110",
@@ -18962,7 +18962,7 @@
 },
 {
 "address":"0x14144f790",
-"symbol":"?BSScript_SelfTraits_TESTopicInfo_IsValid@NiObject@@QEAA_NXZ",
+"symbol":"?BSScript_SelfTraits_TESTopicInfo_IsValid@SelfTraits@@QEAA_NXZ",
 "size":9
 },
 {
@@ -20235,7 +20235,7 @@
 },
 {
 "address":"0x141451270",
-"symbol":"?BSScript_SelfTraits_TESWeather_IsValid@NiObject@@QEAA_NXZ",
+"symbol":"?BSScript_SelfTraits_TESWeather_IsValid@SelfTraits@@QEAA_NXZ",
 "size":9
 },
 {
@@ -21277,6 +21277,7 @@
 "?stutility_at_e8@ns_atexit_BSSystemUtility_QInstance_stutility@@3PEAXEA":"0x145adf898",
 "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA":"0x1438cce00",
 "BSFixedString_ctor_char":"0x141b41d40",
+"BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject":"0x1438cd038",
 "BSScript_NativeFunction2_StubHandler_CallStub_TESWeather":"0x141451030",
 "BSScript_Stack_GetPageForFrame":"0x142704000",
 "BSScript_Stack_GetStackFrameVariable":"0x142704060",
@@ -21287,7 +21288,6 @@
 "BSScript_Variable_Cleanup":"0x1426f0960",
 "BSScript_Variable_QNoneValue_local_static_guard":"0x145a69260",
 "BSScript_Variable_QNoneValue_noneVar":"0x145a69250",
-"BSTSingletonSDMBase_pinstanceS_Pathing":"0x1458cd038",
 "Sky_GetInstance":"0x140128cb0",
 "__imp_SteamAPI_UnregisterCallResult":"0x142c18650",
 "__imp_SteamAPI_UnregisterCallback":"0x142c18658",
@@ -26579,7 +26579,7 @@
 },
 {
 "address":"0x1412d2d90",
-"symbol":"?BSTSingletonSDMBase_QInstancePtr_AnimCallbackMgr@BGSProcedureRangeExecState@ns_BSTSingletonSDMBase_QInstancePtr_AnimCallbackMgr@@QEBAPEBXXZ",
+"symbol":"?BSTSingletonSDMBase_QInstancePtr_AnimCallbackMgr@BSTSingletonSDMBase@ns_BSTSingletonSDMBase_QInstancePtr_AnimCallbackMgr@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -40491,7 +40491,7 @@
 },
 {
 "address":"0x141303470",
-"symbol":"?BSTSingletonSDMBase_QInstancePtr_CombatEventHandler@BGSProcedureRangeExecState@ns_BSTSingletonSDMBase_QInstancePtr_CombatEventHandler@@QEBAPEBXXZ",
+"symbol":"?BSTSingletonSDMBase_QInstancePtr_CombatEventHandler@BSTSingletonSDMBase@ns_BSTSingletonSDMBase_QInstancePtr_CombatEventHandler@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -41856,17 +41856,17 @@
 },
 {
 "address":"0x141303600",
-"symbol":"?BSTScatterTableKernel_QTerminatorAddr_Object_BSTSetKeyValuePolicy@BGSProcedureRangeExecState@ns_BSTScatterTableKernel_QTerminatorAddr_Object_BSTSetKeyValuePolicy@@QEBAPEBXXZ",
+"symbol":"?BSTScatterTableKernel_QTerminatorAddr_Object_BSTSetKeyValuePolicy@BSTScatterTableKernel@ns_BSTScatterTableKernel_QTerminatorAddr_Object_BSTSetKeyValuePolicy@@QEBAPEBXXZ",
 "size":8
 },
 {
 "address":"0x141303610",
-"symbol":"?BSTScatterTableKernel_QTerminatorAddr_HitFilterSet@BGSProcedureRangeExecState@ns_BSTScatterTableKernel_QTerminatorAddr_HitFilterSet@@QEBAPEBXXZ",
+"symbol":"?BSTScatterTableKernel_QTerminatorAddr_HitFilterSet@BSTScatterTableKernel@ns_BSTScatterTableKernel_QTerminatorAddr_HitFilterSet@@QEBAPEBXXZ",
 "size":8
 },
 {
 "address":"0x141303620",
-"symbol":"?BSTScatterTableKernel_QTerminatorAddr_MagicEffectApplyFilterSet@BGSProcedureRangeExecState@ns_BSTScatterTableKernel_QTerminatorAddr_MagicEffectApplyFilterSet@@QEBAPEBXXZ",
+"symbol":"?BSTScatterTableKernel_QTerminatorAddr_MagicEffectApplyFilterSet@BSTScatterTableKernel@ns_BSTScatterTableKernel_QTerminatorAddr_MagicEffectApplyFilterSet@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -43567,12 +43567,12 @@
 "?vHk2BSScaleSC_m128_f32_2_BGSGameScriptCombatEventHandler@ns_init_bhkConvert_vHk2BSScaleSC_BGSGameScriptCombatEventHandler@@3MA":"0x145adcb98",
 "?vHk2BSScaleSC_m128_f32_2_BGSGameScriptHandlePolicy@ns_init_bhkConvert_vHk2BSScaleSC_BGSGameScriptHandlePolicy@@3MA":"0x145adcad8",
 "BSCRC32_GenerateCRC_uint64":"0x141b10830",
+"BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject":"0x1438cd038",
 "BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo":"0x1426fcb40",
 "BSTScatterTableDefaultKVStorage_dtor_HitFilterSet":"0x1412feeb0",
 "BSTScatterTableDefaultKVStorage_dtor_MagicEffectApplyFilterSet":"0x1412fef30",
 "BSTScatterTableEntry_operator_assign_HitFilterSet":"0x1412ffca0",
 "BSTScatterTableEntry_operator_assign_MagicEffectApplyFilterSet":"0x1412ffd00",
-"BSTSingletonSDMBase_pinstanceS_Pathing":"0x1458cd038",
 "BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr":"0x1412d07d0",
 "GameScript_HitFilterSet_scalar_deleting_dtor":"0x1413013b0",
 "GameScript_MagicEffectApplyFilterSet_scalar_deleting_dtor":"0x1413014b0",
@@ -45263,7 +45263,7 @@
 },
 {
 "address":"0x14131a7f0",
-"symbol":"?BSTSingletonSDMBase_QInstancePtr_CustomEventHandler@BGSProcedureRangeExecState@ns_BSTSingletonSDMBase_QInstancePtr_CustomEventHandler@@QEBAPEBXXZ",
+"symbol":"?BSTSingletonSDMBase_QInstancePtr_CustomEventHandler@BSTSingletonSDMBase@ns_BSTSingletonSDMBase_QInstancePtr_CustomEventHandler@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -45308,12 +45308,12 @@
 },
 {
 "address":"0x14131a880",
-"symbol":"?BSTScatterTableKernel_QTerminatorAddr_CustomEventRelay@BGSProcedureRangeExecState@ns_BSTScatterTableKernel_QTerminatorAddr_CustomEventRelay@@QEBAPEBXXZ",
+"symbol":"?BSTScatterTableKernel_QTerminatorAddr_CustomEventRelay@BSTScatterTableKernel@ns_BSTScatterTableKernel_QTerminatorAddr_CustomEventRelay@@QEBAPEBXXZ",
 "size":8
 },
 {
 "address":"0x14131a890",
-"symbol":"?BSTScatterTableKernel_QTerminatorAddr_CustomEventTargets@BGSProcedureRangeExecState@ns_BSTScatterTableKernel_QTerminatorAddr_CustomEventTargets@@QEBAPEBXXZ",
+"symbol":"?BSTScatterTableKernel_QTerminatorAddr_CustomEventTargets@BSTScatterTableKernel@ns_BSTScatterTableKernel_QTerminatorAddr_CustomEventTargets@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -53260,13 +53260,13 @@
 "?vHk2BSScaleSC_m128_f32_2_BGSGameScriptLOSEventHandler@ns_init_bhkConvert_vHk2BSScaleSC_BGSGameScriptLOSEventHandler@@3MA":"0x145adce68",
 "?vHk2BSScaleSC_m128_f32_2_BGSGameScriptMenuEventHandler@ns_init_bhkConvert_vHk2BSScaleSC_BGSGameScriptMenuEventHandler@@3MA":"0x145adcee8",
 "?vHk2BSScaleSC_m128_f32_2_BGSGameScriptObjectBindPolicy@ns_init_bhkConvert_vHk2BSScaleSC_BGSGameScriptObjectBindPolicy@@3MA":"0x145adcd18",
+"BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject":"0x1438cd038",
 "BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptFragmentEventHandler":"0x141309c90",
 "BSScript_TypeInfo_GetRawType":"0x1404de1a0",
 "BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo":"0x1426fcb40",
 "BSScript_Variable_Cleanup":"0x1426f0960",
 "BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize":"0x140551440",
 "BSTScatterTableKernel_deadbeef_CustomEventRelay":"0x14380db20",
-"BSTSingletonSDMBase_pinstanceS_Pathing":"0x1458cd038",
 "BuildFragmentEventArgs_lambda_17fdcae3_lambda_44d85ecd":"0x14130c590",
 "BuildFragmentEventArgs_lambda_2389b5b4_lambda_53c4cd4f":"0x14130c760",
 "GameScript_CustomEventHandler_vftable":"0x142d8f520",
@@ -55036,7 +55036,7 @@
 },
 {
 "address":"0x14132ea10",
-"symbol":"?BSTSingletonSDMBase_QInstancePtr_InventoryEventHandler@BGSProcedureRangeExecState@ns_BSTSingletonSDMBase_QInstancePtr_InventoryEventHandler@@QEBAPEBXXZ",
+"symbol":"?BSTSingletonSDMBase_QInstancePtr_InventoryEventHandler@BSTSingletonSDMBase@ns_BSTSingletonSDMBase_QInstancePtr_InventoryEventHandler@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -62968,7 +62968,7 @@
 },
 {
 "address":"0x141341a20",
-"symbol":"?BSTSingletonSDMBase_QInstancePtr_PathingCallbackMgr@BGSProcedureRangeExecState@ns_BSTSingletonSDMBase_QInstancePtr_PathingCallbackMgr@@QEBAPEBXXZ",
+"symbol":"?BSTSingletonSDMBase_QInstancePtr_PathingCallbackMgr@BSTSingletonSDMBase@ns_BSTSingletonSDMBase_QInstancePtr_PathingCallbackMgr@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -62998,7 +62998,7 @@
 },
 {
 "address":"0x141341a80",
-"symbol":"?BSTScatterTableKernel_QTerminatorAddr_LatentPathingCallback@BGSProcedureRangeExecState@ns_BSTScatterTableKernel_QTerminatorAddr_LatentPathingCallback@@QEBAPEBXXZ",
+"symbol":"?BSTScatterTableKernel_QTerminatorAddr_LatentPathingCallback@BSTScatterTableKernel@ns_BSTScatterTableKernel_QTerminatorAddr_LatentPathingCallback@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -64653,7 +64653,7 @@
 },
 {
 "address":"0x1413525c0",
-"symbol":"?BSTSingletonSDMBase_QInstancePtr_QuestCallbackMgr@BGSProcedureRangeExecState@ns_BSTSingletonSDMBase_QInstancePtr_QuestCallbackMgr@@QEBAPEBXXZ",
+"symbol":"?BSTSingletonSDMBase_QInstancePtr_QuestCallbackMgr@BSTSingletonSDMBase@ns_BSTSingletonSDMBase_QInstancePtr_QuestCallbackMgr@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -64783,7 +64783,7 @@
 },
 {
 "address":"0x141352760",
-"symbol":"?BSTScatterTableKernel_QTerminatorAddr_WaitingOnQuestStageItemScripts@BGSProcedureRangeExecState@ns_BSTScatterTableKernel_QTerminatorAddr_WaitingOnQuestStageItemScripts@@QEBAPEBXXZ",
+"symbol":"?BSTScatterTableKernel_QTerminatorAddr_WaitingOnQuestStageItemScripts@BSTScatterTableKernel@ns_BSTScatterTableKernel_QTerminatorAddr_WaitingOnQuestStageItemScripts@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -68340,7 +68340,7 @@
 },
 {
 "address":"0x141357850",
-"symbol":"?BSTSingletonSDMBase_QInstancePtr_SoundCallbackMgr@BGSProcedureRangeExecState@ns_BSTSingletonSDMBase_QInstancePtr_SoundCallbackMgr@@QEBAPEBXXZ",
+"symbol":"?BSTSingletonSDMBase_QInstancePtr_SoundCallbackMgr@BSTSingletonSDMBase@ns_BSTSingletonSDMBase_QInstancePtr_SoundCallbackMgr@@QEBAPEBXXZ",
 "size":8
 },
 {

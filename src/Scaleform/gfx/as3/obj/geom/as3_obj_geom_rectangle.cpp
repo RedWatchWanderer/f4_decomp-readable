@@ -4504,19 +4504,19 @@ ConstructedObject* Scaleform_GFx_AS3_ClassTraits_fl_geom_ColorTransform_ctor(Con
 
 // @f4 0x1423c6970  Scaleform/gfx/as3/obj/geom/as3_obj_geom_colortransform.cpp:236
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_vftable[];
 
-struct CombatInventoryItem {
+struct ColorTransform {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_ctor();
+    ColorTransform* Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(ColorTransform* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_ctor()
+// Constructor.
+ColorTransform* ColorTransform::Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_vftable;
@@ -4560,19 +4560,19 @@ ColorTransform* Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_ctor(ColorTra
 
 // @f4 0x1423c69f0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:688
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_vftable[];
 
-struct CombatInventoryItem {
+struct Matrix3D {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_ctor();
+    Matrix3D* Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(Matrix3D* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_ctor()
+// Constructor.
+Matrix3D* Matrix3D::Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_vftable;
@@ -4582,19 +4582,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_geom_
 
 // @f4 0x1423c6a20  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:666
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_vftable[];
 
-struct CombatInventoryItem {
+struct Matrix3D {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_ctor();
+    Matrix3D* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(Matrix3D* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_ctor()
+// Constructor.
+Matrix3D* Matrix3D::Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_vftable;
@@ -4647,19 +4647,19 @@ Matrix3D* Matrix3D::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_ctor()
 
 // @f4 0x1423c6ac0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:452
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_vftable[];
 
-struct CombatInventoryItem {
+struct Matrix {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_ctor();
+    Matrix* Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(Matrix* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_ctor()
+// Constructor.
+Matrix* Matrix::Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_vftable;
@@ -4669,19 +4669,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_geom_
 
 // @f4 0x1423c6af0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:430
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_vftable[];
 
-struct CombatInventoryItem {
+struct Matrix {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_ctor();
+    Matrix* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(Matrix* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_ctor()
+// Constructor.
+Matrix* Matrix::Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_vftable;
@@ -4721,19 +4721,19 @@ Matrix* Scaleform_GFx_AS3_Instances_fl_geom_Matrix_ctor(Matrix* apThis)
 
 // @f4 0x1423c6b60  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:282
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_PerspectiveProjection_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_geom_PerspectiveProjection_vftable[];
 
-struct CombatInventoryItem {
+struct PerspectiveProjection {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_geom_PerspectiveProjection_ctor();
+    PerspectiveProjection* Scaleform_GFx_AS3_ClassTraits_fl_geom_PerspectiveProjection_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(PerspectiveProjection* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_geom_PerspectiveProjection_ctor()
+// Constructor.
+PerspectiveProjection* PerspectiveProjection::Scaleform_GFx_AS3_ClassTraits_fl_geom_PerspectiveProjection_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_geom_PerspectiveProjection_vftable;
@@ -4743,19 +4743,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_geom_
 
 // @f4 0x1423c6b90  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:260
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_vftable[];
 
-struct CombatInventoryItem {
+struct PerspectiveProjection {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_ctor();
+    PerspectiveProjection* Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(PerspectiveProjection* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_ctor()
+// Constructor.
+PerspectiveProjection* PerspectiveProjection::Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_vftable;
@@ -4784,19 +4784,19 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_ctor(uint64_t
 
 // @f4 0x1423c6c30  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:281
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Point_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_geom_Point_vftable[];
 
-struct CombatInventoryItem {
+struct Point {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_geom_Point_ctor();
+    Point* Scaleform_GFx_AS3_ClassTraits_fl_geom_Point_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(Point* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_geom_Point_ctor()
+// Constructor.
+Point* Point::Scaleform_GFx_AS3_ClassTraits_fl_geom_Point_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_geom_Point_vftable;
@@ -4806,7 +4806,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_geom_
 
 // @f4 0x1423c6c60  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:225
 namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_Classes_fl_geom_Point_vftable[];
 
 struct Point {
@@ -4817,7 +4817,7 @@ struct Point {
 // Base class constructor.
 void Scaleform_GFx_AS3_Class_ctor(Point* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+// Constructor.
 Point* Point::Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
@@ -4828,19 +4828,19 @@ Point* Point::Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor(Scaleform::GFx::AS3::
 
 // @f4 0x1423c6c90  Scaleform/gfx/as3/obj/geom/as3_obj_geom_point.cpp:205
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Point_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_geom_Point_vftable[];
 
-struct CombatInventoryItem {
+struct Point {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Point_ctor();
+    Point* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Point_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(Point* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_geom_Point_ctor()
+// Constructor.
+Point* Point::Scaleform_GFx_AS3_InstanceTraits_fl_geom_Point_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_geom_Point_vftable;
@@ -4872,19 +4872,19 @@ Point* Scaleform_GFx_AS3_Instances_fl_geom_Point_ctor(Point* apThis)
 
 // @f4 0x1423c6cf0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:637
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_vftable[];
 
-struct CombatInventoryItem {
+struct Rectangle {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_ctor();
+    Rectangle* Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(Rectangle* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_ctor()
+// Constructor.
+Rectangle* Rectangle::Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_vftable;
@@ -4894,19 +4894,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_geom_
 
 // @f4 0x1423c6d20  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:615
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_vftable[];
 
-struct CombatInventoryItem {
+struct Rectangle {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_ctor();
+    Rectangle* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(Rectangle* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_ctor()
+// Constructor.
+Rectangle* Rectangle::Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_vftable;
@@ -4942,19 +4942,19 @@ Rectangle* Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_ctor(Rectangle* apThis)
 
 // @f4 0x1423c6d90  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:537
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Transform_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_geom_Transform_vftable[];
 
-struct CombatInventoryItem {
+struct Transform {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_geom_Transform_ctor();
+    Transform* Scaleform_GFx_AS3_ClassTraits_fl_geom_Transform_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(Transform* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_geom_Transform_ctor()
+// Constructor.
+Transform* Transform::Scaleform_GFx_AS3_ClassTraits_fl_geom_Transform_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_geom_Transform_vftable;
@@ -4964,19 +4964,19 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_geom_
 
 // @f4 0x1423c6dc0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:515
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_vftable[];
 
-struct CombatInventoryItem {
+struct Transform {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_ctor();
+    Transform* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(Transform* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_ctor()
+// Constructor.
+Transform* Transform::Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_vftable;
@@ -5006,19 +5006,19 @@ Transform* Scaleform_GFx_AS3_Instances_fl_geom_Transform_ctor(Transform* apThis)
 
 // @f4 0x1423c6e20  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:546
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_vftable[];
 
-struct CombatInventoryItem {
+struct Vector3D {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_ctor();
+    Vector3D* Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(Vector3D* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_ctor()
+// Constructor.
+Vector3D* Vector3D::Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_ctor()
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_vftable;
@@ -5152,19 +5152,19 @@ void* Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_ctor(void* __restrict apArg1)
 
 // @f4 0x1423c7020  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:461
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// The table of virtual functions.
 extern const void* const Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_vftable[];
 
-struct CombatInventoryItem {
+struct Vector3D {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_ctor();
+    Vector3D* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(Vector3D* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_ctor()
+// Constructor.
+Vector3D* Vector3D::Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_ctor()
 {
     Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(this);
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_vftable;
@@ -10716,7 +10716,7 @@ public:
         ASString Message;
         Error(ErrorID id, VM& vm) throw();
     };
-    void ThrowUninitializedError(const Error& e) throw();
+    void ThrowTypeError(const Error& e) throw();
 };
 
 template <unsigned int N>
@@ -10792,7 +10792,7 @@ void Vector3D::add(SPtr<Vector3D>& result, Vector3D* v) throw()
 {
     if (!v) {
         VM& vm = *pTraits->pVM;
-        vm.ThrowUninitializedError(VM::Error(VM::eUninitializedVarError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eUninitializedVarError, vm));
         return;
     }
 
@@ -11294,7 +11294,7 @@ public:
         int ID;
         ASString Message;
     };
-    void ThrowUninitializedError(const Error& e) throw();
+    void ThrowTypeError(const Error& e) throw();
 };
 
 class Traits
@@ -11343,7 +11343,7 @@ void Rectangle::containsPoint(bool& result, Point* point)
     if (!point)
     {
         VM& vm = GetVM();
-        vm.ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eConvertNullToObjectError, vm));
         return;
     }
     const double px = point->x;
@@ -11609,7 +11609,7 @@ public:
         int ID;
         ASString Message;
     };
-    void ThrowUninitializedError(const Error& e) throw();
+    void ThrowTypeError(const Error& e) throw();
 };
 
 namespace Instances { namespace fl {
@@ -11675,7 +11675,7 @@ extern const void* const Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable[];
 void Vector3D::crossProduct(SPtr<Vector3D>& result, Vector3D* v) throw()
 {
     if (!v)
-        return (GetVM().ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, GetVM())));
+        return (GetVM().ThrowTypeError(VM::Error(VM::eConvertNullToObjectError, GetVM())));
 
     InstanceTraits::Traits& tr = *pTraits;
     Pickable<Vector3D> r = (Vector3D*)tr.Alloc();
@@ -11905,7 +11905,7 @@ public:
         ASString Message;
     };
 
-    void ThrowUninitializedError(const Error& error) throw();
+    void ThrowTypeError(const Error& error) throw();
 };
 
 // src: PC_PDB_2019 0x142080150
@@ -12046,7 +12046,7 @@ void Matrix3D::deltaTransformVector(SPtr<Vector3D>& result, Vector3D* v)
     if (!v)
     {
         VM& vm = *pTraits->pVM;
-        vm.ThrowUninitializedError(VM::Error(VM::NullPointerError, vm));
+        vm.ThrowTypeError(VM::Error(VM::NullPointerError, vm));
         return;
     }
 
@@ -12294,7 +12294,7 @@ public:
         int ID;
         ASString Message;
     };
-    void ThrowUninitializedError(const Error& e) throw();
+    void ThrowTypeError(const Error& e) throw();
 };
 
 class Traits
@@ -12338,7 +12338,7 @@ void Rectangle::equals(bool& result, Rectangle* toCompare)
     if (!toCompare)
     {
         VM& vm = GetVM();
-        vm.ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eConvertNullToObjectError, vm));
         return;
     }
     result = x == toCompare->x && y == toCompare->y && width == toCompare->width && height == toCompare->height;
@@ -12901,7 +12901,7 @@ public:
         Error(ErrorID id, VM& vm) throw();
     };
 
-    void ThrowUninitializedError(const Error& e) throw();
+    void ThrowTypeError(const Error& e) throw();
 };
 
 static inline double Abs(double v) {
@@ -12927,7 +12927,7 @@ public:
 void Vector3D::nearEquals(bool& result, Vector3D* toCompare, double tolerance, bool allFour) {
     if (!toCompare) {
         VM* vm = *reinterpret_cast<VM**>(pTraits + 0x80);
-        vm->ThrowUninitializedError(VM::Error(VM::eConvertNullToObjectError, *vm));
+        vm->ThrowTypeError(VM::Error(VM::eConvertNullToObjectError, *vm));
         return;
     }
     result = (Abs(x - toCompare->x) < tolerance) &&
@@ -13817,7 +13817,7 @@ public:
         GFx::ASStringNode* Message;  // 0x08
     };
 
-    void ThrowUninitializedError(Error const& arError) throw();
+    void ThrowTypeError(Error const& arError) throw();
 };
 
 namespace Instances {
@@ -13869,7 +13869,7 @@ void Scaleform::GFx::AS3::Instances::fl_geom::Rectangle::sizeSet(
     if (value == NULL)
     {
         Scaleform::GFx::AS3::VM& vm = GetVM();
-        vm.ThrowUninitializedError(
+        vm.ThrowTypeError(
             Scaleform::GFx::AS3::VM::Error(
                 Scaleform::GFx::AS3::VM::kUninitializedProperty, vm));
         return;
@@ -13918,7 +13918,7 @@ public:
         ASString Message;
         Error(ErrorID id, VM& vm) throw();
     };
-    void ThrowUninitializedError(const Error& e) throw();
+    void ThrowTypeError(const Error& e) throw();
 };
 
 template <unsigned int N>
@@ -13994,7 +13994,7 @@ void Vector3D::subtract(SPtr<Vector3D>& result, Vector3D* v) throw()
 {
     if (!v) {
         VM& vm = *pTraits->pVM;
-        vm.ThrowUninitializedError(VM::Error(VM::eUninitializedVarError, vm));
+        vm.ThrowTypeError(VM::Error(VM::eUninitializedVarError, vm));
         return;
     }
 

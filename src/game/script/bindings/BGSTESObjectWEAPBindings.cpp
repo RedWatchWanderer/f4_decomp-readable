@@ -829,14 +829,14 @@ bool BSScript_NativeFunction2_HasStub_TESObjectWEAP(BSScript_NativeFunction2* se
 }   // namespace ns_BSScript_NativeFunction2_HasStub_TESObjectWEAP
 
 // @f4 0x141447890  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_TESObjectWEAP_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_TESObjectWEAP_IsValid()
+bool SelfTraits::BSScript_SelfTraits_TESObjectWEAP_IsValid()
 {
     return vtable != 0;
 }
@@ -1274,12 +1274,12 @@ void init_bhkConvert_vHk2BSScaleSC_BGSTESObjectWEAPBindings()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSTESObjectWEAPBindings
 
 // @f4 0x142bfad50
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

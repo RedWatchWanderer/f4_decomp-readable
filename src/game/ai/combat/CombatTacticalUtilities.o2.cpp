@@ -4061,8 +4061,8 @@ void init_bhkConvert_vHk2BSScaleSC_CombatTacticalUtilities()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTacticalUtilities {
 // dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'  // src: PDB 1.10.155
 
-// One past the end of the 2^21-entry handle table cleared here.  // src: PDB 1.10.155
-extern unsigned char BSTSingletonSDMBase_pinstanceS_Pathing[];
+// The table of 2^21 handle entries, cleared here.  // src: PDB 1.10.155
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 
 // Handle table object with the reference count and the release slot.  // src: PDB 1.10.155
 struct BSHandleRefObject  // src: PDB 1.10.155
@@ -4082,7 +4082,7 @@ struct HandleEntry  // src: PDB 1.10.155
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTacticalUtilities()
 {
     int index = 0x1FFFFF;
-    HandleEntry* pEntry = reinterpret_cast<HandleEntry*>(BSTSingletonSDMBase_pinstanceS_Pathing);
+    HandleEntry* pEntry = reinterpret_cast<HandleEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject) + (1 << 21);
     do
     {
         --pEntry;

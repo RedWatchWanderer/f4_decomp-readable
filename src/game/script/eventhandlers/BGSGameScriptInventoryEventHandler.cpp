@@ -4595,7 +4595,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
 
 // @f4 0x14132e100
 namespace ns_std_Func_base_scalar_deleting_dtor_BSTSmartPointer_Object {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_BSTSmartPointer_Object[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -4605,7 +4605,7 @@ struct EventSink {
     EventSink* std_Func_base_scalar_deleting_dtor_BSTSmartPointer_Object(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_base_scalar_deleting_dtor_BSTSmartPointer_Object(uint32_t flags)
 {
     vftable = std_Func_base_vftable_BSTSmartPointer_Object;
@@ -4619,7 +4619,7 @@ EventSink* EventSink::std_Func_base_scalar_deleting_dtor_BSTSmartPointer_Object(
 
 // @f4 0x14132e150
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_0bc23d5b {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_BSScrapArray[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -4629,7 +4629,7 @@ struct EventSink {
     EventSink* std_Func_impl_scalar_deleting_dtor_lambda_0bc23d5b(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_0bc23d5b(uint32_t flags)
 {
     vftable = std_Func_base_vftable_BSScrapArray;
@@ -4674,7 +4674,7 @@ Callback* Callback::std_Func_impl_scalar_deleting_dtor_lambda_3786e970(uint32_t 
 
 // @f4 0x14132e1f0
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_ce7b2ef8 {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_BSScrapArray[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -4684,7 +4684,7 @@ struct EventSink {
     EventSink* std_Func_impl_scalar_deleting_dtor_lambda_ce7b2ef8(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_ce7b2ef8(uint32_t flags)
 {
     vftable = std_Func_base_vftable_BSScrapArray;
@@ -4698,7 +4698,7 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_ce7b2ef8(uint32_
 
 // @f4 0x14132e240
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_fde5815b {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_BSTSmartPointer_Object[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -4708,7 +4708,7 @@ struct EventSink {
     EventSink* std_Func_impl_scalar_deleting_dtor_lambda_fde5815b(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_fde5815b(uint32_t flags)
 {
     vftable = std_Func_base_vftable_BSTSmartPointer_Object;
@@ -5062,13 +5062,13 @@ bool RecordValuesDiffer(const GameScript_Internal_InventoryFilter* record)
 namespace ns_BSTSingletonSDMBase_QInstancePtr_InventoryEventHandler {
 extern char BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;
 
-class BGSProcedureRangeExecState
+class BSTSingletonSDMBase
 {
 public:
     const void* BSTSingletonSDMBase_QInstancePtr_InventoryEventHandler() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTSingletonSDMBase_QInstancePtr_InventoryEventHandler() const
+const void* BSTSingletonSDMBase::BSTSingletonSDMBase_QInstancePtr_InventoryEventHandler() const
 {
     return &BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;
 }

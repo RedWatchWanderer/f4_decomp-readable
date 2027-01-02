@@ -1346,14 +1346,14 @@ bool BSScript_NativeFunction1_BGSScene_bool_unsigned_int_HasStub(BSScript_Native
 }   // namespace ns_BSScript_NativeFunction1_BGSScene_bool_unsigned_int_HasStub
 
 // @f4 0x1413b6fc0  bsscript/bsscripttypetraits.h:94
-class NiObject {
+class SelfTraits {
 public:
     bool BSScript_SelfTraits_BGSScene_IsValid();
 
     void* vtable;
 };
 
-bool NiObject::BSScript_SelfTraits_BGSScene_IsValid()
+bool SelfTraits::BSScript_SelfTraits_BGSScene_IsValid()
 {
     return vtable != 0;
 }

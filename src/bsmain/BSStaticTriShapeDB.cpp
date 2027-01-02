@@ -3338,7 +3338,7 @@ uint32_t QueuedResourceList::DrainPending() {
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_4336fd2a {
 struct lambda_4336fd2a { int aeNewPriority; };   // the members used here
 
-// addr: 0x141c9e280
+// addr: 0x141c85dc0
 // src: reasoned name
 
 extern "C" {

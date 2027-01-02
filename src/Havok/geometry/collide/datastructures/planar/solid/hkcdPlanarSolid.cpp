@@ -1765,7 +1765,7 @@ template void hkArrayBase<ns_hkArrayBase_hkcdBspImpl_Job_clearAndDeallocate::Job
 
 // @f4 0x141f32ad0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdBspImpl_MatPoly_clearAndDeallocate {
-// addr: 0x141505ed0
+// addr: 0x141f32ad0
 // src: reasoned name
 
 class hkMemoryAllocator {

@@ -6332,7 +6332,7 @@ void* Stream::GetUnderlyingFile()
 }   // namespace ns_Scaleform_GFx_Stream_GetUnderlyingFile
 
 // @f4 0x142136270  Scaleform/gfx/GFx_MovieDef.h:1715
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_ExecuteTag_IsActionTag()
 {
     return false;
@@ -6392,7 +6392,7 @@ bool Scaleform::GFx::ResourceHandle::IsIndex() const
 }   // namespace ns_Scaleform_GFx_ResourceHandle_IsIndex
 
 // @f4 0x1421362a0  Scaleform/gfx/GFx_MovieDef.h:1716
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_ExecuteTag_IsInitImportActionsTag()
 {
     return false;
@@ -6413,7 +6413,7 @@ bool Scaleform_GFx_LoadProcess_IsLoadingImageData()
 }
 
 // @f4 0x1421362d0  Scaleform/gfx/GFx_Log.h:190
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_IsLogNotNull()
 {
     return false;
@@ -6448,7 +6448,7 @@ bool Scaleform_ConstructorMov_Scaleform_Render_TextureGlyph_IsMovable()
 }
 
 // @f4 0x142136320  Scaleform/gfx/GFx_MovieDef.h:1714
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_GFx_ExecuteTag_IsRemoveTag()
 {
     return false;
@@ -6462,7 +6462,7 @@ bool Scaleform_GFx_RemoveObject2Tag_IsRemoveTag()
 }
 
 // @f4 0x142136340  Scaleform/render/imagefiles/jpeg_imagefile.h:111
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_JPEG_ExtraData_IsTableHeader()
 {
     return false;

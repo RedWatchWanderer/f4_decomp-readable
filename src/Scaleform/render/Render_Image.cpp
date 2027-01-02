@@ -3542,13 +3542,13 @@ public:
     virtual ImageBase::ImageType GetImageType() const = 0;
 };
 
-class TextureImage : public Image {
+class RawImage : public Image {
 public:
     virtual ImageBase::ImageType GetImageType() const;
 };
 
 // src: PC_PDB_2019 0x14213a590
-Scaleform::Render::ImageBase::ImageType Scaleform::Render::TextureImage::GetImageType() const {
+Scaleform::Render::ImageBase::ImageType Scaleform::Render::RawImage::GetImageType() const {
     return Type_RawImage;
 }
 
@@ -5761,7 +5761,7 @@ namespace Scaleform { namespace Render
 }   // namespace ns_Scaleform_Render_RawImage_Map
 
 // @f4 0x14213b8c0  Scaleform/render/Render_Image.h:1779
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_SubImage_Map()
 {
     return false;
@@ -5951,7 +5951,7 @@ uint8_t Scaleform_Render_ImagePlane_MatchSizes(layout::Render_ImagePlane* self,l
 }
 
 // @f4 0x14213b9f0  Scaleform/kernel/sf_array.h:66
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_ArrayConstPolicy_4_4_0_NeverShrinking()
 {
     return false;
@@ -7608,7 +7608,7 @@ bool Scaleform_Render_RawImage_Unmap(ScaleformRawImage* apImage)
 }
 
 // @f4 0x14213c9d0  Scaleform/render/Render_Image.h:1780
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
+// Always false.
 bool Scaleform_Render_SubImage_Unmap()
 {
     return false;

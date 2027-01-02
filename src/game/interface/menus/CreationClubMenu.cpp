@@ -3867,8 +3867,8 @@ void RefreshDownloadedCreationsInfo()
 #pragma push_macro("LocalObjectInterface")
 #pragma push_macro("LocalValue")
 namespace ns_CreationClub_EnterEulaScreen {
-// addr: 0x140b6be60
-// src: RTTI, PC_PDB_2019 0x140b6be60
+// addr: 0x140b4f020
+// src: RTTI, PC_PDB_2019 0x140b4f020
 
 #define LocalValue Value
 #define LocalObjectInterface ObjectInterface
@@ -8439,7 +8439,7 @@ void* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_B
 
 // @f4 0x140b5bed0
 namespace ns_std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_CreationClubMenu {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_BSPlatform_BNetResult_uint64_6[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -8449,7 +8449,7 @@ struct EventSink {
     EventSink* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_CreationClubMenu(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_CreationClubMenu(uint32_t flags)
 {
     vftable = std_Func_base_vftable_BSPlatform_BNetResult_uint64_6;
@@ -8539,7 +8539,7 @@ void* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_CreationCl
 
 // @f4 0x140b5c060
 namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_fun_BSPlatform {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
+// The table of virtual functions.
 extern const void* const std_Func_base_vftable_BSPlatform_BNetResult_uint64_3[];
 
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
@@ -8549,7 +8549,7 @@ struct EventSink {
     EventSink* std_Func_impl_scalar_deleting_dtor_Callable_fun_BSPlatform(uint32_t flags);
 };
 
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
+// Scalar deleting destructor.
 EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_Callable_fun_BSPlatform(uint32_t flags)
 {
     vftable = std_Func_base_vftable_BSPlatform_BNetResult_uint64_3;
@@ -11833,12 +11833,12 @@ void init_CreationClub_strLastUsername()
 }   // namespace ns_init_CreationClub_strLastUsername
 
 // @f4 0x142bcd0d0
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
+extern "C" extern NiPtrElem BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[1 << 21];
 
 // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
-    int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
+    int i = (1 << 21) - 1;
+    NiPtrElem* p = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (1 << 21);
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

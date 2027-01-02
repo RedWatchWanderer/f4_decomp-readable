@@ -373,7 +373,7 @@ void* hkbPoseStoringGeneratorOutputListener_scalar_deleting_dtor(hkbPoseStoringG
 
 // @f4 0x141deef90  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkbPoseStoringGeneratorOutputListener {
-// addr: 0x141505ed0
+// addr: 0x141deef90
 // src: reasoned name
 
 class hkMemoryAllocator {

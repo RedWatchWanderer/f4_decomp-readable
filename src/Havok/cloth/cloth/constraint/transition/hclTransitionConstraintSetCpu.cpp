@@ -1077,7 +1077,7 @@ void hclTransitionConstraintSet::applyConstraintSetGeneric<hclFloatVectorAccesso
 
 // @f4 0x141f90af0
 namespace ns_hclTransitionConstraintInstanceData_dtor {
-// addr: 0x1415d86a0
+// addr: 0x141f90af0
 // src: reasoned from RTTI (hkBaseObject-derived array holder destructor)
 
 class hkMemoryAllocator {
