@@ -15,19 +15,19 @@ public:
         PREFERRED = 4,
     };
 
-    static CombatNavmeshSearchNode CreateNode(const BSFastNavmeshTriLocation &, float, unsigned short, unsigned char, CombatFlagsT<char>);
-    bool QFlag(char) const;
-    unsigned char QFlags() const;
+    static CombatNavmeshSearchNode CreateNode(const BSFastNavmeshTriLocation &arLocation, float afDistance, unsigned short ausUserData, unsigned char aucGoalIndex, CombatFlagsT<char> aFlags) { return CombatNavmeshSearchNode(arLocation, afDistance, ausUserData, aucGoalIndex, aFlags); }
+    bool QFlag(char acFlag) const { return Flags.Check(acFlag); }
+    unsigned char QFlags() const { return Flags.Flags; }
     bool QFlags(char) const;
-    void SetFlag(char, bool);
-    float QDistance() const;
-    void SetDistance(float);
-    unsigned short QUserData() const;
+    void SetFlag(char acFlag, bool abSet) { Flags.Set(acFlag, abSet); }
+    float QDistance() const { return fDistance; }
+    void SetDistance(float afDistance) { fDistance = afDistance; }
+    unsigned short QUserData() const { return usUserData; }
     void SetUserData(unsigned short);
-    unsigned char QGoalIndex() const;
-    void IncrementGoalIndex();
-    CombatNavmeshSearchNode(const BSFastNavmeshTriLocation &, float, unsigned short, unsigned char, CombatFlagsT<char>);
-    CombatNavmeshSearchNode();
+    unsigned char QGoalIndex() const { return ucGoalIndex; }
+    void IncrementGoalIndex() { ++ucGoalIndex; }
+    CombatNavmeshSearchNode(const BSFastNavmeshTriLocation &arLocation, float afDistance, unsigned short ausUserData, unsigned char aucGoalIndex, CombatFlagsT<char> aFlags) : BSFastNavmeshTriLocation(arLocation), fDistance(afDistance), usUserData(ausUserData), ucGoalIndex(aucGoalIndex), Flags(aFlags) {}
+    CombatNavmeshSearchNode() : fDistance(0.0f), usUserData(0), ucGoalIndex(0) {}
 
     float fDistance;   // 0x20
     unsigned short usUserData;   // 0x24

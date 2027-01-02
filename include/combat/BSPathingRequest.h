@@ -69,7 +69,7 @@ public:
     bool ResolveDestinationToClosestNavmeshAndTriangle();
     bool ResolveDestinationToClosestNavmeshAndTriangle(FindTriangleForLocationFilter &);
     void SetActorRadius(float);
-    float GetActorRadius() const;
+    float GetActorRadius() const { return ActorAttributes.fRadius; }
     void SetActorHeight(float);
     float GetActorHeight() const;
     void SetActorFloatHeight(float);
@@ -100,7 +100,7 @@ public:
     void RemoveAvoidNodes(BSPathingAvoidNode::AVOID_NODE_TYPE);
     unsigned char QTraversalFlags() const;
     void SetTraversalFlags(const unsigned char);
-    bool GetAllowIncompletePath() const;
+    bool GetAllowIncompletePath() const { return SearchParameters.QFlag(BSPathingSearchParameters::ALLOW_INCOMPLETE_PATH); }
     void SetAllowIncompletePath(bool);
     bool QUsePreferredPath() const;
     void SetUsePreferredPath(bool);
@@ -157,7 +157,7 @@ public:
     virtual void PrintDebugText(IDebugText *) const;
     static float GetDefaultRadius();
     static float GetDefaultHeight();
-    const BSPathingStart &QStart() const;
+    const BSPathingStart &QStart() const { return Start; }
     const BSPathingGoal &QGoal() const;
     void GetSmoothingParameters(BSPathSmootherRayCastParams &) const;
     void SetTangentSmoothingFactor(float);

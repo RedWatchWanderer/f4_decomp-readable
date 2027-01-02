@@ -15,6 +15,7 @@ class BSFixedString;
 class MovementPathManagerAgentStaticAvoider : public MovementPathManagerAgent, public IMovementQueryStaticAvoider, public IMovementSetStaticAvoider
 {
 public:
+    MovementPathManagerAgentStaticAvoider();
     // src: PC_PDB_2019
     enum STATE
     {

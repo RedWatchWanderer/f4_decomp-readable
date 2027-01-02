@@ -11,6 +11,7 @@ class NiPoint3;
 class MovementParameters : public IMovementParameters
 {
 public:
+    MovementParameters();
     virtual ~MovementParameters();
     virtual float GetMaxSpeed() const;
     virtual float GetAcceleration() const;

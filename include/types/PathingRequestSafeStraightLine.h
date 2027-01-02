@@ -9,6 +9,7 @@ class TESObjectREFR;
 class PathingRequestSafeStraightLine : public PathingRequestClosePoint
 {
 public:
+    PathingRequestSafeStraightLine();
     virtual ~PathingRequestSafeStraightLine();
 
     TESObjectREFR *pTarget;   // 0x188

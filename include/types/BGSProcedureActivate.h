@@ -18,6 +18,7 @@ class TESForm;
 class BGSProcedureActivate
 {
 public:
+    BGSProcedureActivate();
     virtual ~BGSProcedureActivate();
     virtual void Copy(IProcedure *);
     virtual bool Compare(IProcedure *);

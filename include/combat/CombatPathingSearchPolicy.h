@@ -21,15 +21,15 @@ public:
     bool CanCrossEdge(const BSFastNavmeshEdgeHandle &, const BSFastNavmeshEdgeHandle &) const;
     float CalculateCost(const CombatNavmeshSearchNode &, const CombatNavmeshSearchNode &, const BSFastNavmeshEdgeHandle &, float) const;
     unsigned int GetNodeKey(const CombatNavmeshSearchNode &) const;
-    bool GetNodeConnections(const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> *, BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>> &) const;
-    CombatNavmeshSearch &QSearch() const;
+    bool GetNodeConnections(const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> *, BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> > &) const { return false; }
+    CombatNavmeshSearch &QSearch() const { return *pSearch; }
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> &QCurrentNode() const;
     CombatPathBuilder &QBuilder() const;
     CombatPathingRequest *QRequest() const;
     void Update(CombatPathingRequest *);
-    void Setup(CombatNavmeshSearch *);
-    void StartSearch(CombatNavmeshSearch *);
-    void FinishSearch(CombatNavmeshSearch *);
+    void Setup(CombatNavmeshSearch *apSearch) { pSearch = apSearch; }
+    void StartSearch(CombatNavmeshSearch *) {}
+    void FinishSearch(CombatNavmeshSearch *) {}
     void FinishPath(CombatPathBuilder *) {}
 protected:
     static unsigned int GenerateClassType(const char *apName)

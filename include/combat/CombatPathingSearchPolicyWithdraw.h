@@ -15,7 +15,11 @@ public:
     CombatPathingSearchPolicyWithdraw(float);
     CombatPathingSearchPolicyWithdraw() : fGoalDirection(0.0f) {}
     float CalculateCost(const CombatNavmeshSearchNode &, const CombatNavmeshSearchNode &, const BSFastNavmeshEdgeHandle &, float);
-    void operator=(const CombatPathingSearchPolicyWithdraw &);
+    void operator=(const CombatPathingSearchPolicyWithdraw &arOther)
+    {
+        CombatPathingSearchPolicyStandard::operator=(arOther);
+        fGoalDirection = arOther.fGoalDirection;
+    }
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const
     {
         CombatPathingSearchPolicyStandard::SaveGame(apSaveGameBuffer);

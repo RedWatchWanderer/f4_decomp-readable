@@ -9,6 +9,7 @@ class BSPathingStreamRead;
 class MovementMessageNewPath : public MovementMessagePathEvent
 {
 public:
+    MovementMessageNewPath();
     virtual ~MovementMessageNewPath();
     virtual void Read(BSPathingStreamRead &);
     static unsigned int GetClassType();

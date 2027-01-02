@@ -10,6 +10,7 @@ struct MovementHandlerAgentUpdateDataSmallDelta;
 class MovementHandlerAgentDirectionPassThrough : public MovementHandlerAgent
 {
 public:
+    MovementHandlerAgentDirectionPassThrough();
     virtual ~MovementHandlerAgentDirectionPassThrough();
     static const BSFixedString &QClassAgentType();
     virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta &);

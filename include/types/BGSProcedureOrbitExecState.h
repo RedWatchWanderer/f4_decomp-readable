@@ -13,6 +13,7 @@ class IAIWorldLocation;
 class BGSProcedureOrbitExecState : public BGSTypedItem<BGSProcedureOrbitExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedureOrbitExecState();
     virtual ~BGSProcedureOrbitExecState();
     virtual void LoadGame(BGSLoadFormBuffer *, CustomActorPackageData *);
     virtual void InitLoadGame(BGSLoadFormBuffer *);

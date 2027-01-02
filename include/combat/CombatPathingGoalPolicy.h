@@ -2,6 +2,7 @@
 // src: PC_PDB_2019 (the complete type record: bases, members, methods, enumerations)
 #pragma once
 #include "f4_common.h"
+#include "NiMathConstants.h"
 #include "BSCRC32.h"
 #include "enums/BSCRC32.h"
 
@@ -31,13 +32,13 @@ public:
 
     CombatPathingGoalPolicy() : pSearch(nullptr) {}
     bool IsGoal(const CombatNavmeshSearchNode &) const;
-    float GetGoalHeuristic(const CombatNavmeshSearchNode &) const;
-    float GetHeuristic(const CombatNavmeshSearchNode &) const;
-    bool GetGoalLocation(NiPoint3 &) const;
+    float GetGoalHeuristic(const CombatNavmeshSearchNode &) const { return NI_INFINITY; }
+    float GetHeuristic(const CombatNavmeshSearchNode &) const { return 0.0f; }
+    bool GetGoalLocation(NiPoint3 &) const { return false; }
     void Update(CombatPathingRequest *);
-    void Setup(CombatNavmeshSearch *);
-    void StartSearch(CombatNavmeshSearch *);
-    void FinishSearch(CombatNavmeshSearch *);
+    void Setup(CombatNavmeshSearch *apSearch) { pSearch = apSearch; }
+    void StartSearch(CombatNavmeshSearch *) {}
+    void FinishSearch(CombatNavmeshSearch *) {}
     void FinishPath(CombatPathBuilder *) {}
     CombatNavmeshSearch &QSearch() const;
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> &QCurrentNode() const;

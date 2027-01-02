@@ -12,6 +12,7 @@ class BSFixedString;
 class MovementPathManagerAgentLoadedAreaMonitor : public MovementPathManagerAgent
 {
 public:
+    MovementPathManagerAgentLoadedAreaMonitor();
     virtual ~MovementPathManagerAgentLoadedAreaMonitor();
     virtual void PathManagerUpdate(const MovementPathManagerUpdateData &, MovementPathManagerAgentReturnData &);
     virtual void SaveGame(BSPathingStreamWrite &) const;

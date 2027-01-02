@@ -19,6 +19,7 @@ class WeaponFiredEvent;
 class BGSProcedureUseWeaponExecState : public BGSTypedItem<BGSProcedureUseWeaponExecState,IProcedureTreeExecState>, public BSTEventSink<WeaponFiredEvent>
 {
 public:
+    BGSProcedureUseWeaponExecState();
     virtual ~BGSProcedureUseWeaponExecState();
     virtual int ProcessEvent(const WeaponFiredEvent &, BSTEventSource<WeaponFiredEvent> *);
     virtual void CleanUp(BGSProcedureCleanUpContext &);

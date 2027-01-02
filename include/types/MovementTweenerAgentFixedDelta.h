@@ -16,6 +16,7 @@ struct MovementTweenerAgentOutputData;
 class MovementTweenerAgentFixedDelta : public MovementTweenerAgent, public IMovementSetCorrectionData, public IMovementQueryTweenerState
 {
 public:
+    MovementTweenerAgentFixedDelta();
     virtual ~MovementTweenerAgentFixedDelta();
     static const BSFixedString &QClassAgentType();
     virtual void Update(const MovementHandlerOutputDataSmallDelta &, MovementTweenerAgentOutputData &);

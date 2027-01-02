@@ -14,6 +14,7 @@ public:
 #if defined(BSFASTNAVMESH_SPECIAL_MEMBERS)
     // opt-in: members of the original type record
     BSFastNavmeshTriLocation() {}
+    BSFastNavmeshTriLocation(const BSFastNavmeshTriHandle &arTriangle, const NiPoint3 &arLocation) : BSFastNavmeshTriHandle(arTriangle), Location(arLocation) {}
     BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation &arOther) : BSFastNavmeshTriHandle(arOther), Location(arOther.Location) {}
     BSFastNavmeshTriLocation &operator=(const BSFastNavmeshTriLocation &arOther)
     {

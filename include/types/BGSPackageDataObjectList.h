@@ -29,6 +29,7 @@ class TESObjectREFR;
 class BGSPackageDataObjectList : public BGSNamedPackageData<IAITarget>
 {
 public:
+    BGSPackageDataObjectList();
     virtual ~BGSPackageDataObjectList();
     virtual void Copy(const IPackageData *);
     virtual bool Compare(const IPackageData *) const;

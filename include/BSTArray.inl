@@ -144,6 +144,23 @@ template<class T0, class T1> unsigned int BSTArray<T0, T1>::Add()
     return uiIndex;
 }
 
+#if defined(BSTARRAYTEMPLATES_SPECIAL_MEMBERS)
+template<class T0, class T1> template<class P0, class P1> void BSTArray<T0, T1>::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, P0 aP0, P1 aP1)
+{
+    T0* ploc = static_cast<T0*>(this->QBuffer()) + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i, ++ploc)
+        new (ploc) T0(aP0, aP1);
+}
+
+template<class T0, class T1> template<class P0, class P1> unsigned int BSTArray<T0, T1>::Add(P0 aP0, P1 aP1)
+{
+    unsigned int uiindex = AddUninitialized();
+    if (uiindex != static_cast<unsigned int>(-1))
+        ConstructItems<P0, P1>(uiindex, 1, aP0, aP1);
+    return uiindex;
+}
+#endif
+
 template<class T0, class T1> unsigned int BSTArray<T0, T1>::Add(const T0& arItem)
 {
     unsigned int uiIndex = AddUninitialized();

@@ -7,6 +7,7 @@
 class MovementMessageFreezeDirection : public MovementMessage
 {
 public:
+    MovementMessageFreezeDirection();
     // src: PC_PDB_2019
     enum FreezeMessageType
     {

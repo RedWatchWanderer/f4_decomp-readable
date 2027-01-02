@@ -15,9 +15,15 @@ public:
     bool Check(T aFlags) const { return (Flags & aFlags) != 0; }
     bool CheckAll(T aFlags) const;
     T GetMasked(T aMask) const;
-    T GetValue(unsigned int auiOffset, T aMask) const;
+    T GetValue(unsigned int auiOffset, T aMask) const { return Flags >> auiOffset & aMask; }
     T QFlags() const;
-    void Set(T aFlags, bool abSet);
+    void Set(T aFlags, bool abValue)
+    {
+        if (abValue)
+            Flags |= aFlags;
+        else
+            Flags &= ~aFlags;
+    }
     void SetValue(unsigned int auiOffset, T aMask, T aValue);
     void Clear();
     void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;

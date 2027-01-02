@@ -4,6 +4,9 @@
 #pragma once
 #include "f4_common.h"
 #include "BSTArray.h"
+#if defined(BSTARRAYTEMPLATES_SPECIAL_MEMBERS)
+#include "enums/BSContainer.h"
+#endif
 #include "BSTAlignedHeapArrayAllocator_16.h"
 #include "BSTEventSink.h"
 #include "BSTSmallArrayHeapAllocator_112.h"
@@ -44,6 +47,23 @@ public:
     BSTArrayConstIterator<T0> begin() const;
     BSTArrayIterator<T0> end();
     BSTArrayConstIterator<T0> end() const;
+#endif
+#if defined(BSTARRAYTEMPLATES_SPECIAL_MEMBERS)
+    // opt-in, together with BSTARRAYITERATORS_SPECIAL_MEMBERS: calls the functor with every element until one answer is not Continue
+    template<class FunctorType> BSContainer::ForEachResult ForEach(const FunctorType& arFunctor) const
+    {
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        for (BSTArrayConstIterator<T0> it = begin(), last = end(); it != last; ++it)
+        {
+            eresult = arFunctor(*it);
+            if (eresult != BSContainer::Continue)
+                break;
+        }
+        return eresult;
+    }
+    // adds an element that is made from the two arguments
+    template<class P0, class P1> unsigned int Add(P0 aP0, P1 aP1);
+    template<class P0, class P1> void ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, P0 aP0, P1 aP1);
 #endif
     bool SetSize(unsigned int auiNewSize);
     bool SetAllocSize(unsigned int auiCount);

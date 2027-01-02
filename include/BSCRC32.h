@@ -13,6 +13,13 @@ namespace BSCRC32
     unsigned int GenerateCRC(unsigned int& auiCRC, const char* __restrict apString, ForceCaseMode aeMode, unsigned int auiSeed);  // 0x141b10470, a string without its end
     inline unsigned int GenerateCRC(unsigned int& auiCRC, const char* __restrict apString, ForceCaseMode aeMode) { return GenerateCRC(auiCRC, apString, aeMode, 0); }
 
+    inline unsigned int CRC(const char* apString, unsigned int auiSeed)                                                 // 0x14086bf20
+    {
+        unsigned int uiCRC;
+        GenerateCRC(uiCRC, apString, FORCE_CASE_NONE, auiSeed);
+        return uiCRC;
+    }
+    inline unsigned int CRC(const char* apString) { return CRC(apString, 0); }                                          // 0x14086bf00
     template<class T, class Size> unsigned int CRC(const T& aData, unsigned int auiSeed, Size)
     {
         unsigned int uiCRC;

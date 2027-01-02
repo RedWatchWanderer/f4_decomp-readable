@@ -53,7 +53,7 @@ public:
         SEARCH_TYPE_COUNT,
     };
 
-    bool QFlag(int) const;
+    bool QFlag(int aiFlag) const { return Flags.Check(aiFlag); }
     bool QFlags(int) const;
     void SetFlag(int, bool);
     CombatPathingRequest();
@@ -65,16 +65,16 @@ public:
     virtual void FinishedPath(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &);
     virtual void FinishedSearch(CombatNavmeshSearch *);
     virtual void FinishedBuilding(CombatPathBuilder *);
-    bool QUpdating() const;
-    bool QRepathing() const;
-    bool QRebuilding() const;
+    bool QUpdating() const { return QFlag(BUILT); }
+    bool QRepathing() const { return QFlag(BUILT) && QFlag(FINISHED); }
+    bool QRebuilding() const { return QFlag(BUILT) && !QFlag(FINISHED); }
     float GetTargetHeight() const;
     void SetTargetHeight(float);
-    SEARCH_TYPE QSearchType() const;
+    SEARCH_TYPE QSearchType() const { return static_cast<SEARCH_TYPE>(Flags.GetValue(SEARCH_TYPE_OFFSET, SEARCH_TYPE_MASK)); }
     void SetSearchType(SEARCH_TYPE);
-    float QSearchRadius() const;
+    float QSearchRadius() const { return fSearchRadius; }
     void SetSearchRadius(float);
-    float QSearchDistance() const;
+    float QSearchDistance() const { return fSearchDistance; }
     void SetSearchDistance(float);
     void SetActor(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>);
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> QActor() const;

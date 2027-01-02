@@ -43,6 +43,10 @@
 #include <math.h>
 #endif
 
+#if defined(NISQRT_SPECIAL_MEMBERS)
+inline float NiSqrt(float afValue) { return sqrt(afValue); }
+#endif
+
 class NiStream;
 class NiTransform;
 class NiPoint3A;
@@ -62,7 +66,11 @@ public:
 #if defined(NIPOINT3MATH_SPECIAL_MEMBERS)
     // opt-in (7 Dec 2026, RedWatchWanderer's 0x141253a80): the engine's inline Length, Unitize and UnitizeGetLength, the bodies of
     // their kept copies (exact under /fp:fast, which gives sqrtps; the proven PDB unit set has it)
+#if defined(NISQRT_SPECIAL_MEMBERS)
+    float Length() const { return NiSqrt(x * x + y * y + z * z); }                      // opt-in: the square root through its own inline function, as the original has it
+#else
     float Length() const { return sqrtf(x * x + y * y + z * z); }                       // kept copy 0x14000af60
+#endif
     void Unitize() {                                                                    // kept copy 0x1400269b0
         float fLength = Length();
         if (fLength > 1e-06f) { float fRecip = 1.0f / fLength; x *= fRecip; y *= fRecip; z *= fRecip; }

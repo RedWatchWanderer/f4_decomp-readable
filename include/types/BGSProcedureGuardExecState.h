@@ -16,6 +16,7 @@ class BGSListForm;
 class BGSProcedureGuardExecState : public BGSTypedItem<BGSProcedureGuardExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedureGuardExecState();
     virtual ~BGSProcedureGuardExecState();
     void ProcessHigh(BGSProcessContext &) const;
     virtual void SaveGame(BGSSaveFormBuffer *, CustomActorPackageData *);

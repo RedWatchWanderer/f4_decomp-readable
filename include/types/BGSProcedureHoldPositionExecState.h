@@ -13,6 +13,7 @@ class IAIWorldLocation;
 class BGSProcedureHoldPositionExecState : public BGSTypedItem<BGSProcedureHoldPositionExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedureHoldPositionExecState();
     virtual ~BGSProcedureHoldPositionExecState();
     virtual void SaveGame(BGSSaveFormBuffer *, CustomActorPackageData *);
     virtual void LoadGame(BGSLoadFormBuffer *, CustomActorPackageData *);

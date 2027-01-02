@@ -178,6 +178,7 @@ protected:
 public:
     static const float DEFAULT_RADIUS;
     static const float SMALL_RADIUS;
+    friend class CombatPathUtilities;   // calls BuildRequest, which is protected
 
 public:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> hActor;   // 0x10
