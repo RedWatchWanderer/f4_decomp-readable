@@ -210,7 +210,6 @@ public:
 class CombatMovementRequest : public NiRefObject
 {
 public:
-    // CombatAimController::PRIORITY
     enum PRIORITY
     {
         MEDIUM = 0x1

@@ -350,8 +350,8 @@ class CombatPathBuilder : public IPathBuilder
 public:
     enum STATE
     {
-        NONE = 0,
-        FINISHED,
+        NORMAL = 0,
+        RESUMING,
         RETRYING,
         WAITING,
         SUCCESS,
@@ -721,7 +721,7 @@ void CombatPathBuilderCovered::BuildPathStep()
 
     for (unsigned int i = 1; i < pathLocationArray.size; fLengthSoFar += pathSegmentArray[i - 1].second, ++i)
     {
-        if (eState != NONE)
+        if (eState != NORMAL)
             break;
 
         if (pathSegmentArray[i - 1].first.x == 0.0f && pathSegmentArray[i - 1].first.y == 0.0f)

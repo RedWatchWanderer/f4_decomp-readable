@@ -2394,8 +2394,8 @@ struct Unknown_Functor {
 
 // The result of one visit.  src: PC_PDB_2019 BSContainer::ForEachResult
 enum Unknown_Result {
-    Stop = 0,
-    Continue = 1,
+    kStop = 0,
+    kContinue = 1,
 };
 
 // Collects the unique ids of the effects.  src: PC_PDB_2019 (anonymous namespace)::CollectUsedUniqueIDsFunctor
@@ -2416,7 +2416,7 @@ struct CollectUsedUniqueIDsFunctor {
                 }
             }
         }
-        return Continue;
+        return kContinue;
     }
 
     Unknown_Allocator allocator;
@@ -2467,10 +2467,10 @@ public:
 
 Unknown_Result Unknown_Array::BSTArray_ForEach_CollectUsedUniqueIDsFunctor(CollectUsedUniqueIDsFunctor& functor)
 {
-    Unknown_Result result = Continue;
+    Unknown_Result result = kContinue;
     for (auto& item : *this) {
         result = functor(item);
-        if (result != Continue) {
+        if (result != kContinue) {
             break;
         }
     }

@@ -199,8 +199,8 @@ public:
 
 // The result of one visit.  src: PC_PDB_2019 BSContainer::ForEachResult
 enum Unknown_Result {
-    Stop = 0,
-    Continue = 1,
+    kStop = 0,
+    kContinue = 1,
 };
 
 // The lambda that sorts the stacks of an item into entries.  src: PC_PDB_2019 0x140b0e270
@@ -230,7 +230,7 @@ Unknown_Result Unknown::ContainerMenuBase_lambda_626af7a8_operator_call(const BG
         processedStacksA.Add(newEntryInfo);
     }
     ++uistackID;
-    return Continue;
+    return kContinue;
 }
 }   // namespace ns_ContainerMenuBase_lambda_626af7a8_operator_call
 

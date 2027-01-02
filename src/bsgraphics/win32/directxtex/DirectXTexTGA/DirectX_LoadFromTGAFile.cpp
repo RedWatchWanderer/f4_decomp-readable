@@ -5,7 +5,6 @@
 #include <windows.h>
 #include <memory>
 #include <dxgiformat.h>
-#include "enums/DirectX_CONVERSION_FLAGS.h"
 
 namespace DirectX {
 
@@ -45,6 +44,13 @@ private:
   uint8_t* _memory;
 };
 
+enum CONVERSION_FLAGS {
+  CONV_FLAGS_NONE = 0x0,
+  CONV_FLAGS_EXPAND = 0x1,
+  CONV_FLAGS_INVERTX = 0x2,
+  CONV_FLAGS_INVERTY = 0x4,
+  CONV_FLAGS_RLE = 0x8
+};
 
 enum TEXP_SCANLINE_FLAGS { TEXP_SCANLINE_NONE = 0, TEXP_SCANLINE_SETALPHA = 0x1 };
 
@@ -140,7 +146,7 @@ HRESULT LoadFromTGAFile( LPCWSTR szFile, TexMetadata* metadata, ScratchImage& im
         return hr;
 
 
-    if ( !(convFlags & (CONV_FLAGS_PAL8 | CONV_FLAGS_EXPAND | CONV_FLAGS_NOALPHA)) && (convFlags & CONV_FLAGS_SWIZZLE) )
+    if ( !(convFlags & (CONV_FLAGS_RLE | CONV_FLAGS_EXPAND | CONV_FLAGS_INVERTX)) && (convFlags & CONV_FLAGS_INVERTY) )
     {
         // This case we can read directly into the image buffer in place
         if ( !ReadFile( hFile.get(), image.GetPixels(), static_cast<DWORD>( image.GetPixelsSize() ), &bytesRead, 0 ) )
@@ -278,7 +284,7 @@ HRESULT LoadFromTGAFile( LPCWSTR szFile, TexMetadata* metadata, ScratchImage& im
             return E_FAIL;
         }
 
-        if ( convFlags & CONV_FLAGS_PAL8 )
+        if ( convFlags & CONV_FLAGS_RLE )
         {
             hr = _UncompressPixels( temp.get(), remaining, image.GetImage(0,0,0), convFlags );
         }
