@@ -4026,6 +4026,7 @@ struct CombatPathDestinationLocation;
 
 ProcessBlock* Pathing_MakePathingLocation_BGSWorldLocation(void* a_manager, ProcessBlock* a_out, CombatPathDestinationLocation* a_template) throw();
 
+class BGSWorldLocation;
 struct CombatPathDestinationLocation
 {
     void CombatPathDestinationLocation_SetupRequest(CombatPath* a_owner);
@@ -4346,7 +4347,7 @@ class CombatPathDestinationRef : public CombatPathDestinationLocation
 {
 public:
     CombatPathDestinationRef(TESObjectREFR* apRef, float afRadius) throw();
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     RefHandle hRef;
     AITimer UpdateRefTimer;
 };
@@ -4423,7 +4424,7 @@ inline void GetRef(uint32_t handle, TESObjectREFR*& outRef) {
 
 class CombatPathDestinationRef {
 public:
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     BGSWorldLocation location;
     float fRadius;
     uint32_t pad24;
@@ -4828,7 +4829,7 @@ public:
 // A destination at a reference.  src: PC_PDB_2019 CombatPathDestinationRef
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
 
     void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     {

@@ -598,14 +598,14 @@ public:
       m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 
@@ -3056,18 +3056,17 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arspObject)
     {
-        typedef BSUntypedPointerHandle<21, 5> Handle;
-        unsigned int uiHandle = ahHandle.uiHandle;
-        if (uiHandle)
+        const unsigned int bits = ahHandle.uiHandle;
+        if (bits)
         {
-            unsigned int uiIndex = uiHandle & Handle::INDEX_MASK;
-            unsigned int uiAge = uiHandle & Handle::AGE_MASK;
-            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
             arspObject = static_cast<T*>(rEntry.pObject);
-            // The handle index is kept in the upper bits of the object's reference count.
-            if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (arspObject->uiRefCount >> 11) != uiIndex)
+            if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3e00000) != age || (static_cast<unsigned int>(arspObject->uiRefCount) >> 11) != index)
+            {
                 arspObject = 0;
+            }
         }
         else
         {
@@ -4128,14 +4127,14 @@ public:
       ptr->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(reinterpret_cast<long *>(&value->m_uiRefCount));
-      ptr = value;
-      if (old)
-        old->Release();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              _InterlockedIncrement(reinterpret_cast<long *>(&value->m_uiRefCount));
+          ptr = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -8942,7 +8941,7 @@ template <class Expr>
 class CombatBehaviorTreeConditionalNode {
 public:
     CombatBehaviorTreeConditionalNode() {}
-    virtual void Unknown() {}
+    virtual void Unknown();
     uint8_t baseData[0x20];
     void* condition;
     void* expression;
@@ -9072,7 +9071,7 @@ public:
     CombatBehaviorTreeConditionalNode(const CombatBehaviorSource* source, bool flag)
         : field28(source->first), field30(source->second), field38(source->third), flag40(flag) { }
 
-    virtual void Evaluate() { }
+    virtual void Evaluate();
 
 private:
     uint8_t unk_08[0x20];
@@ -18057,7 +18056,7 @@ public:
 // src: RTTI (CombatPathDestinationRefs): copied by its copy constructor (which sets the vtable itself)
 class __declspec(novtable) CombatPathDestinationRefs {
 public:
-    virtual ~CombatPathDestinationRefs();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     void* data[9];
     CombatPathDestinationRefs(const CombatPathDestinationRefs& other) { CombatPathDestinationRefs_ctor_CombatPathUtilities(this, &other); }
 };
@@ -18065,7 +18064,7 @@ public:
 // src: RTTI (CombatPathDestinationFollowActor): copied by its copy constructor (which sets the vtable itself)
 class __declspec(novtable) CombatPathDestinationFollowActor {
 public:
-    virtual ~CombatPathDestinationFollowActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     void* data[8];
     CombatPathDestinationFollowActor(const CombatPathDestinationFollowActor& other) { CombatPathDestinationFollowActor_ctor_CombatPathUtilities(this, &other); }
 };
@@ -18286,7 +18285,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };
@@ -18294,7 +18293,7 @@ public:
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
     CombatPathDestinationActor() : fHeight(0) {}
-    virtual ~CombatPathDestinationActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fHeight;
 };
 
@@ -18485,7 +18484,7 @@ public:
 // src: RTTI (CombatPathDestinationRefs): copied by its copy constructor (which sets the vtable itself)
 class __declspec(novtable) CombatPathDestinationRefs {
 public:
-    virtual ~CombatPathDestinationRefs();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     void* data[9];
     CombatPathDestinationRefs(const CombatPathDestinationRefs& other) { CombatPathDestinationRefs_ctor_CombatPathUtilities(this, &other); }
 };
@@ -18493,7 +18492,7 @@ public:
 // src: RTTI (CombatPathDestinationFollowActor): copied by its copy constructor (which sets the vtable itself)
 class __declspec(novtable) CombatPathDestinationFollowActor {
 public:
-    virtual ~CombatPathDestinationFollowActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     void* data[8];
     CombatPathDestinationFollowActor(const CombatPathDestinationFollowActor& other) { CombatPathDestinationFollowActor_ctor_CombatPathUtilities(this, &other); }
 };
@@ -18778,7 +18777,7 @@ public:
 // src: RTTI (CombatPathDestinationRefs): copied by its copy constructor (which sets the vtable itself)
 class __declspec(novtable) CombatPathDestinationRefs {
 public:
-    virtual ~CombatPathDestinationRefs();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     void* data[9];
     CombatPathDestinationRefs(const CombatPathDestinationRefs& other) { CombatPathDestinationRefs_ctor_CombatPathUtilities(this, &other); }
 };
@@ -18786,7 +18785,7 @@ public:
 // src: RTTI (CombatPathDestinationFollowActor): copied by its copy constructor (which sets the vtable itself)
 class __declspec(novtable) CombatPathDestinationFollowActor {
 public:
-    virtual ~CombatPathDestinationFollowActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     void* data[8];
     CombatPathDestinationFollowActor(const CombatPathDestinationFollowActor& other) { CombatPathDestinationFollowActor_ctor_CombatPathUtilities(this, &other); }
 };
@@ -19070,7 +19069,7 @@ public:
 // src: RTTI (CombatPathDestinationRefs): copied by its copy constructor (which sets the vtable itself)
 class __declspec(novtable) CombatPathDestinationRefs {
 public:
-    virtual ~CombatPathDestinationRefs();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     void* data[9];
     CombatPathDestinationRefs(const CombatPathDestinationRefs& other) { CombatPathDestinationRefs_ctor_CombatPathUtilities(this, &other); }
 };
@@ -19078,7 +19077,7 @@ public:
 // src: RTTI (CombatPathDestinationFollowActor): copied by its copy constructor (which sets the vtable itself)
 class __declspec(novtable) CombatPathDestinationFollowActor {
 public:
-    virtual ~CombatPathDestinationFollowActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     void* data[8];
     CombatPathDestinationFollowActor(const CombatPathDestinationFollowActor& other) { CombatPathDestinationFollowActor_ctor_CombatPathUtilities(this, &other); }
 };
@@ -19550,7 +19549,7 @@ public:
 // src: RTTI (CombatPathDestinationRefs): copied by its copy constructor (which sets the vtable itself)
 class __declspec(novtable) CombatPathDestinationRefs {
 public:
-    virtual ~CombatPathDestinationRefs();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     void* data[9];
     CombatPathDestinationRefs(const CombatPathDestinationRefs& other) { CombatPathDestinationRefs_ctor_CombatPathUtilities(this, &other); }
 };
@@ -19558,7 +19557,7 @@ public:
 // src: RTTI (CombatPathDestinationFollowActor): copied by its copy constructor (which sets the vtable itself)
 class __declspec(novtable) CombatPathDestinationFollowActor {
 public:
-    virtual ~CombatPathDestinationFollowActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     void* data[8];
     CombatPathDestinationFollowActor(const CombatPathDestinationFollowActor& other) { CombatPathDestinationFollowActor_ctor_CombatPathUtilities(this, &other); }
 };

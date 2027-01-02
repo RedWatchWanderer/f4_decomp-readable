@@ -747,7 +747,7 @@ public:
             unsigned int uiAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
-            if (!rEntry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
+            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
             {
                 aHandle.SetBitwiseNull();
                 spSmartPointerOut = 0;
@@ -1195,7 +1195,7 @@ public:
             unsigned int uiAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
-            if (!rEntry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
+            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
             {
                 aHandle.SetBitwiseNull();
                 spSmartPointerOut = 0;
@@ -2016,6 +2016,9 @@ public:
 
 
 struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
+class Actor;
+class TESObjectREFR;
+class BGSWorldLocation;
 class CombatPathDestinationLocation {
 public:
     CombatPathDestinationLocation() : location(NiPoint3_ZERO), radius(CombatPath_DEFAULT_RADIUS) {}
@@ -2027,7 +2030,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };
@@ -2035,7 +2038,7 @@ public:
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
     CombatPathDestinationActor() : fHeight(0) {}
-    virtual ~CombatPathDestinationActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fHeight;
 };
 
@@ -2053,7 +2056,7 @@ public:
 class CombatPathDestinationFollowActor : public CombatPathDestinationActor {
 public:
     CombatPathDestinationFollowActor() : fAimHeading(0) {}
-    virtual ~CombatPathDestinationFollowActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fAimHeading;
 };
 
@@ -2103,6 +2106,9 @@ public:
 
 
 struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
+class Actor;
+class TESObjectREFR;
+class BGSWorldLocation;
 class CombatPathDestinationLocation {
 public:
     CombatPathDestinationLocation() : location(NiPoint3_ZERO), radius(CombatPath_DEFAULT_RADIUS) {}
@@ -2114,7 +2120,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };
@@ -2122,7 +2128,7 @@ public:
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
     CombatPathDestinationActor() : fHeight(0) {}
-    virtual ~CombatPathDestinationActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fHeight;
 };
 
@@ -2172,6 +2178,9 @@ public:
 
 
 struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
+class Actor;
+class TESObjectREFR;
+class BGSWorldLocation;
 class CombatPathDestinationLocation {
 public:
     CombatPathDestinationLocation() : location(NiPoint3_ZERO), radius(CombatPath_DEFAULT_RADIUS) {}
@@ -2183,7 +2192,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };
@@ -2229,6 +2238,9 @@ public:
 
 
 struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
+class Actor;
+class TESObjectREFR;
+class BGSWorldLocation;
 class CombatPathDestinationLocation {
 public:
     CombatPathDestinationLocation() : location(NiPoint3_ZERO), radius(CombatPath_DEFAULT_RADIUS) {}
@@ -2240,7 +2252,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };
@@ -2248,7 +2260,7 @@ public:
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
     CombatPathDestinationActor() : fHeight(0) {}
-    virtual ~CombatPathDestinationActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fHeight;
 };
 
@@ -2266,7 +2278,7 @@ public:
 class CombatPathDestinationFollowActor : public CombatPathDestinationActor {
 public:
     CombatPathDestinationFollowActor() : fAimHeading(0) {}
-    virtual ~CombatPathDestinationFollowActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fAimHeading;
 };
 
@@ -2310,6 +2322,9 @@ public:
 
 
 struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
+class Actor;
+class TESObjectREFR;
+class BGSWorldLocation;
 class CombatPathDestinationLocation {
 public:
     CombatPathDestinationLocation() : location(NiPoint3_ZERO), radius(CombatPath_DEFAULT_RADIUS) {}
@@ -2321,7 +2336,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };
@@ -2329,7 +2344,7 @@ public:
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
     CombatPathDestinationActor() : fHeight(0) {}
-    virtual ~CombatPathDestinationActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fHeight;
 };
 
@@ -2373,6 +2388,9 @@ public:
 
 
 struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
+class Actor;
+class TESObjectREFR;
+class BGSWorldLocation;
 class CombatPathDestinationLocation {
 public:
     CombatPathDestinationLocation() : location(NiPoint3_ZERO), radius(CombatPath_DEFAULT_RADIUS) {}
@@ -2384,7 +2402,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };
@@ -2428,6 +2446,9 @@ public:
 
 
 struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
+class Actor;
+class TESObjectREFR;
+class BGSWorldLocation;
 class CombatPathDestinationLocation {
 public:
     CombatPathDestinationLocation() : location(NiPoint3_ZERO), radius(CombatPath_DEFAULT_RADIUS) {}
@@ -2439,7 +2460,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };
@@ -2447,7 +2468,7 @@ public:
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
     CombatPathDestinationActor() : fHeight(0) {}
-    virtual ~CombatPathDestinationActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fHeight;
 };
 
@@ -2465,7 +2486,7 @@ public:
 class CombatPathDestinationFollowActor : public CombatPathDestinationActor {
 public:
     CombatPathDestinationFollowActor() : fAimHeading(0) {}
-    virtual ~CombatPathDestinationFollowActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fAimHeading;
 };
 
@@ -2507,6 +2528,9 @@ public:
 
 
 struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
+class Actor;
+class TESObjectREFR;
+class BGSWorldLocation;
 class CombatPathDestinationLocation {
 public:
     CombatPathDestinationLocation() : location(NiPoint3_ZERO), radius(CombatPath_DEFAULT_RADIUS) {}
@@ -2518,7 +2542,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };
@@ -2526,7 +2550,7 @@ public:
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
     CombatPathDestinationActor() : fHeight(0) {}
-    virtual ~CombatPathDestinationActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fHeight;
 };
 
@@ -2568,6 +2592,9 @@ public:
 
 
 struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
+class Actor;
+class TESObjectREFR;
+class BGSWorldLocation;
 class CombatPathDestinationLocation {
 public:
     CombatPathDestinationLocation() : location(NiPoint3_ZERO), radius(CombatPath_DEFAULT_RADIUS) {}
@@ -2579,7 +2606,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };
@@ -2623,6 +2650,9 @@ public:
 
 
 struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
+class Actor;
+class TESObjectREFR;
+class BGSWorldLocation;
 class CombatPathDestinationLocation {
 public:
     CombatPathDestinationLocation() : location(NiPoint3_ZERO), radius(CombatPath_DEFAULT_RADIUS) {}
@@ -2634,7 +2664,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };
@@ -2642,7 +2672,7 @@ public:
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
     CombatPathDestinationActor() : fHeight(0) {}
-    virtual ~CombatPathDestinationActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fHeight;
 };
 
@@ -2660,7 +2690,7 @@ public:
 class CombatPathDestinationFollowActor : public CombatPathDestinationActor {
 public:
     CombatPathDestinationFollowActor() : fAimHeading(0) {}
-    virtual ~CombatPathDestinationFollowActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fAimHeading;
 };
 
@@ -2700,6 +2730,9 @@ public:
 };
 
 struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
+class Actor;
+class TESObjectREFR;
+class BGSWorldLocation;
 class CombatPathDestinationLocation {
 public:
     CombatPathDestinationLocation() : location(NiPoint3_ZERO), radius(CombatPath_DEFAULT_RADIUS) {}
@@ -2711,7 +2744,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };
@@ -2719,7 +2752,7 @@ public:
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
     CombatPathDestinationActor() : fHeight(0) {}
-    virtual ~CombatPathDestinationActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fHeight;
 };
 
@@ -2803,6 +2836,9 @@ public:
 };
 
 struct Radius_ { float r; Radius_() : r(CombatPath_DEFAULT_RADIUS) {} };
+class Actor;
+class TESObjectREFR;
+class BGSWorldLocation;
 class CombatPathDestinationLocation {
 public:
     CombatPathDestinationLocation() : location(NiPoint3_ZERO), radius(CombatPath_DEFAULT_RADIUS) {}
@@ -2814,7 +2850,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };

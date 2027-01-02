@@ -3889,6 +3889,7 @@ public:
     AutoRegisterFactory(uint32_t& key);
 };
 
+class BGSWorldLocation;
 template <>
 class AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationActor >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation, CombatPathingSearchPolicyStandard >, CombatPathDestinationActor >, CombatObjectBase > {
 public:
@@ -5125,7 +5126,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };
@@ -5133,7 +5134,7 @@ public:
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
     CombatPathDestinationActor() : fHeight(0) {}
-    virtual ~CombatPathDestinationActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fHeight;
 };
 
@@ -5208,7 +5209,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };
@@ -5216,7 +5217,7 @@ public:
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
     CombatPathDestinationActor() : fHeight(0) {}
-    virtual ~CombatPathDestinationActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fHeight;
 };
 
@@ -5289,7 +5290,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };
@@ -5297,7 +5298,7 @@ public:
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
     CombatPathDestinationActor() : fHeight(0) {}
-    virtual ~CombatPathDestinationActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fHeight;
 };
 
@@ -5365,7 +5366,7 @@ public:
 class CombatPathDestinationRef : public CombatPathDestinationLocation {
 public:
     CombatPathDestinationRef() : hRef_iBits(0) {}
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int hRef_iBits;
     Range2_b range6c;
 };
@@ -5373,7 +5374,7 @@ public:
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
     CombatPathDestinationActor() : fHeight(0) {}
-    virtual ~CombatPathDestinationActor();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     int fHeight;
 };
 
@@ -5469,7 +5470,7 @@ struct CombatPathingRequestBase {
 
 template <class GoalPolicy, class SearchPolicy>
 struct CombatPathingRequestGeneric : CombatPathingRequestBase {
-    virtual void policyHook() {}
+    virtual void policyHook();
 
     void* GoalData_pSearch;
     unsigned char reserved170[0x20];
