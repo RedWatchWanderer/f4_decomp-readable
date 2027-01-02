@@ -1,5 +1,5 @@
 #include <functional>
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 
 class Actor;
 class ActorValueInfo;

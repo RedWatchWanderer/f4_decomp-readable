@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 #include "MemoryManager.h"
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 
 
 enum FutErrorCodeE

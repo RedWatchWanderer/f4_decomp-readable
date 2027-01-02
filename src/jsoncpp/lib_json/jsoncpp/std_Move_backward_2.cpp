@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <string>
 #include <deque>
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 
 namespace Json {
 class OurReader {

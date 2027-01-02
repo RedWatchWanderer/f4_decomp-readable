@@ -28,7 +28,7 @@
 #include "enums/ModManager.h"
 #include "Scaleform_GFx_Value.h"
 #include "BSFixedString.h"
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 
 // @f4 0x140b64670  game/interface/menus/MainMenu_ModManager.cpp:113
 namespace ns_ModManagerPluginUtility_GetPluginFilesFromManifest {

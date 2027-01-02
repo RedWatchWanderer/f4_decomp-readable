@@ -7,7 +7,6 @@ void __cdecl operator delete(void* p) throw();
 
 #include <functional>
 #include "BSTArray.h"
-#include "GameOperatorNew.h"
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

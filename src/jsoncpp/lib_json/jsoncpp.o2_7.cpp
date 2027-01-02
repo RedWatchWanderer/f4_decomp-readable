@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include <string>
 #include <vector>
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 
 // @f4 0x1414a2410  jsoncpp/src/lib_json/jsoncpp.cpp:4034
 void Json_valueToString_int64(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);

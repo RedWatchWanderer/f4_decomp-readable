@@ -37,7 +37,6 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
-#include "GameOperatorNew.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 

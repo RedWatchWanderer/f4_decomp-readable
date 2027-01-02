@@ -818,7 +818,7 @@ JSON_API std::ostream& operator<<(std::ostream&, const Value& root);
 #include <sstream>
 #include <memory>
 #include <set>
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 namespace Json {
 class OurFeatures {
 public:

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 #include <functional>
 #include "NewOverloads.h"
-#include "GameOperatorNew.h"
 
 // src: PC_PDB_2019 0x1425b31a0
 // BSPlatform::BSBNetAccountManager::LoginPS4 (BSPlatform/BSBNetAccountManager.cpp): drops the current user, starts

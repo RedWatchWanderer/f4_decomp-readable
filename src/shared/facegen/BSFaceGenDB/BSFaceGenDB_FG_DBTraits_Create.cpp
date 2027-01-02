@@ -2,7 +2,6 @@
 #include "Setting.h"
 #include <string>
 #include "NewOverloads.h"
-#include "GameOperatorNew.h"
 
 namespace BSResource { class Stream; }
 namespace BSFaceGenDB { namespace FG { class CoordData; } }

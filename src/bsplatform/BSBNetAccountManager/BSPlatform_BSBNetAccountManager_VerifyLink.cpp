@@ -3,7 +3,6 @@
 #define _VARIADIC_MAX 10
 #include <functional>
 #include "NewOverloads.h"
-#include "GameOperatorNew.h"
 
 namespace BSPlatform {
 

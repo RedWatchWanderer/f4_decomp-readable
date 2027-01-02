@@ -3,7 +3,7 @@
 
 #include <stdio.h>
 #include <sstream>
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 
 namespace std
 {

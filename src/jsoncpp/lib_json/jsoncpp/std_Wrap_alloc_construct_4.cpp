@@ -3,7 +3,7 @@
 #include <memory>
 #include <new>
 #include <string>
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x1414868b0
 // std::_Wrap_alloc<std::allocator<Json::PathArgument> >::construct<Json::PathArgument,Json::PathArgument&>

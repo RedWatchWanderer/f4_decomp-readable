@@ -3,7 +3,6 @@
 #include <string>
 #include "types/TESFullName.h"
 #include "NewOverloads.h"
-#include "GameOperatorNew.h"
 
 // src: PC_PDB_2019 0x14128ef00
 // Inventory3DManager lambda (Game/Interface/Inventory3DManager.cpp): folds the name of each attached mod into a

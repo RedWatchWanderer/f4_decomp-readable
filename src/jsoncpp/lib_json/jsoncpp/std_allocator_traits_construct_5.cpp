@@ -3,7 +3,7 @@
 #include <memory>
 #include <new>
 #include <string>
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 
 namespace Json
 {

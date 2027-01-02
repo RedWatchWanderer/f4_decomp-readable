@@ -8,7 +8,6 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "types/ScrapHeap.h"
 #include "enums/BSPlatform.h"
-#include "GameOperatorNew.h"
 
 // @f4 0x140b4f1e0  game/interface/menus/CreationClubMenu.cpp:1684
 #pragma push_macro("SF_INLINE")

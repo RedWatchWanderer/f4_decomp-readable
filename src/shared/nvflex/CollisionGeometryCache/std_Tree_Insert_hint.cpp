@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #define _HAS_EXCEPTIONS 0
 #include <map>
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 
 typedef std::map<const char*, double> Map;
 typedef Map::_Mybase Tree;

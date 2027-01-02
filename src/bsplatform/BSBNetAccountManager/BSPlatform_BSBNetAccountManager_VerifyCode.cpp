@@ -7,7 +7,6 @@ void __cdecl operator delete(void* p) throw();
 
 #include <functional>
 #include "f4_common.h"
-#include "GameOperatorNew.h"
 
 namespace BSPlatform {
 

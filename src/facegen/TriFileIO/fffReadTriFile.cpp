@@ -6,7 +6,7 @@
 #include "BSFixedString.h"
 
 #include <string.h>
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 
 // The engine's name for memset.
 inline void* ourMemset(void* apDest, int aiValue, size_t aCount)

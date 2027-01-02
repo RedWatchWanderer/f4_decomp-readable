@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <functional>
 #include "MemoryManager.h"
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x1425b4490
 

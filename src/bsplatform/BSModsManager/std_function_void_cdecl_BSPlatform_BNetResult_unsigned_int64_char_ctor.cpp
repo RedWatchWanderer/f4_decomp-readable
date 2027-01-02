@@ -2,7 +2,7 @@
 #define _VARIADIC_MAX 10
 #include <functional>
 #include "MemoryManager.h"
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x142585c20
 // std::function<void (BSPlatform::BNetResult, unsigned __int64, char const*)>'s constructor from the

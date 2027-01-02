@@ -3,7 +3,6 @@
 #include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <string>
-#include "GameOperatorNew.h"
 
 // src: PC_PDB_2019 0x14066dc80
 // Shared/FaceGen/BSFaceGenDB.cpp: BSFaceGenDB::`anonymous namespace'::CreateData<BSFaceGenDB::FG::CoordData>

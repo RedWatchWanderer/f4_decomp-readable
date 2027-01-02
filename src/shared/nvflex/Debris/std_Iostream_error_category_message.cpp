@@ -1,7 +1,7 @@
 #define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include <string>
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x140262e00
 namespace std { __declspec(dllimport) const char* _Syserror_map(int code); }

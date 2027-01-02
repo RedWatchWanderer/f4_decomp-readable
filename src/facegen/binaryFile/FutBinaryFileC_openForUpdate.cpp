@@ -4,7 +4,6 @@
 #include <stdio.h>
 #include <string>
 #include <vector>
-#include "GameOperatorNew.h"
 
 // Q14: the game inlines these std::vector members in the form VS2012 gives without its try/catch blocks.
 namespace std

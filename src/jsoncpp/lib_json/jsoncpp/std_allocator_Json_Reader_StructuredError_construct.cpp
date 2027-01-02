@@ -1820,7 +1820,7 @@ JSON_API std::ostream& operator<<(std::ostream&, const Value& root);
 #include <algorithm> // min()
 #include <iomanip>
 #include <float.h>
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x141491cd0
 template void std::allocator<Json::Reader::StructuredError>::construct(Json::Reader::StructuredError*, const Json::Reader::StructuredError&);

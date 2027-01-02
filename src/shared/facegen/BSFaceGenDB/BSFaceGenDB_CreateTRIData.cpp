@@ -4,7 +4,6 @@
 #include <stdio.h>
 #include "types/FutBinaryFileC.h"
 #include "NewOverloads.h"
-#include "GameOperatorNew.h"
 
 enum MEM_CONTEXT
 {

@@ -1821,7 +1821,7 @@ JSON_API std::ostream& operator<<(std::ostream&, const Value& root);
 #include <iomanip>
 #include <float.h>
 #include <cmath>
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 
 namespace Json {
 

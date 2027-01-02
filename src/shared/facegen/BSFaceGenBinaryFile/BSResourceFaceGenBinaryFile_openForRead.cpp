@@ -5,7 +5,6 @@
 #include <string>
 #include <vector>
 #include "BSFixedString.h"
-#include "GameOperatorNew.h"
 
 namespace BSResource {
 class Stream {

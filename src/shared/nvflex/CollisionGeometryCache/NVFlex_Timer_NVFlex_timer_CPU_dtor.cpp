@@ -4,7 +4,6 @@
 #include <list>
 #include <utility>
 #include "NewOverloads.h"
-#include "GameOperatorNew.h"
 
 extern "C" __declspec(dllimport) int __stdcall nvtxRangePop();
 

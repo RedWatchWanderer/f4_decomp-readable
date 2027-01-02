@@ -2,7 +2,7 @@
 #include <vector>
 #include "MemoryManager.h"
 #include "types/FutBinaryFileC.h"
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 struct CoordMatrix {
   std::vector<float> data;
   unsigned nrows, ncols;

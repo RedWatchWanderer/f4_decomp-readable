@@ -3,7 +3,6 @@
 #include "BSTArray.h"
 
 #include <functional>
-#include "GameOperatorNew.h"
 
 // The functions of the mods manager that wait for their answer (CreateUGC, GetCategoriesList, GetAuthoredContentList, ...)
 // bind a callback that stores the result and the data in two local variables of theirs. Here are the constructors

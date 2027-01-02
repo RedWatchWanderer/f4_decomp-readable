@@ -2,7 +2,6 @@
 #include <string>
 #include <new>
 #include "NewOverloads.h"
-#include "GameOperatorNew.h"
 
 template<class T> class FR2MatrixVTC { unsigned char matrixStorage[32]; };
 class FutBinaryFileC {

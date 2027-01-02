@@ -4,7 +4,6 @@
 
 
 #include <string>
-#include "GameOperatorNew.h"
 
 // FaceGen binary file reader (only what this function needs).
 class FutBinaryFileC {

@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include <stdio.h>
 #include <sstream>
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 
 // @f4 0x14292e470  facegen/binaryFile.cpp:155
 // src: PC_PDB_2019 0x14292e470

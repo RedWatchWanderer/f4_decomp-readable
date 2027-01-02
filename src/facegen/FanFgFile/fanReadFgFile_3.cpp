@@ -5,7 +5,6 @@
 
 
 #include <string>
-#include "GameOperatorNew.h"
 
 // src: PC_PDB_2019 (class and member names)
 class FutBinaryFileC {

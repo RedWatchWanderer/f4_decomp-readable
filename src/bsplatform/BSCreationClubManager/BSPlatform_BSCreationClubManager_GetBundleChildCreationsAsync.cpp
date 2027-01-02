@@ -5,7 +5,6 @@
 #include "NewOverloads.h"
 
 #include <functional>
-#include "GameOperatorNew.h"
 
 // BSPlatform/BSCreationClubManager.cpp
 // src: PC_PDB_2019

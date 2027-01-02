@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <memory>
 #include <string>
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 
 namespace Json {
 

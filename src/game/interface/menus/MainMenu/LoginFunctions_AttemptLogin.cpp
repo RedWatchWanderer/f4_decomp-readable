@@ -2,7 +2,6 @@
 #include "NewOverloads.h"
 #include <functional>
 #include <memory>
-#include "GameOperatorNew.h"
 
 // @f4-second-body 0x140021bd0
 

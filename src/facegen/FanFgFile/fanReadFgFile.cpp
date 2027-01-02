@@ -1,7 +1,6 @@
 #include "f4_common.h"
 #include <string>
 #include "NewOverloads.h"
-#include "GameOperatorNew.h"
 
 typedef std::basic_string<char, std::char_traits<char>, std::allocator<char> > Str;
 

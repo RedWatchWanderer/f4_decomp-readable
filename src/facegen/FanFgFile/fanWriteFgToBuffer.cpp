@@ -3,7 +3,6 @@
 #include <vector>
 #include <string>
 #include "NewOverloads.h"
-#include "GameOperatorNew.h"
 
 template <class T>
 class FR2MatrixVTC

@@ -3,7 +3,7 @@
 #include <vector>
 
 #include <cstdio>
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 class FutBinaryFileC {
   public:
     explicit FutBinaryFileC(const std::string &fileId);

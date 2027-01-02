@@ -334,7 +334,7 @@ std::istream& operator>>(std::istream&, Value&);
 #include <vector>
 #include <string>
 #include <ostream>
-#include "GameOperatorNew.h"
+#include "NewOverloads.h"
 #if defined(JSONCPP_DISABLE_DLL_INTERFACE_WARNING)
 #endif
 namespace Json {

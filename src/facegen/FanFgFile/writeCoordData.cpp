@@ -3,7 +3,6 @@
 #include <vector>
 #include "NewOverloads.h"
 #include "types/FutBinaryFileC.h"
-#include "GameOperatorNew.h"
 
 
 // src: PDB 1.10.155

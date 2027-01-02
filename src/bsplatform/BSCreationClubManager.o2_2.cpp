@@ -14,7 +14,6 @@
 #include "BSTArray_inst.h"
 #include "enums/BSPlatform.h"
 #include "BSFixedString.h"
-#include "GameOperatorNew.h"
 
 // @f4 0x1425c4010  bsplatform/BSCreationClubManager.cpp:111
 namespace ns_BSPlatform_BSCreationClubManager_IsLoggedIn {
