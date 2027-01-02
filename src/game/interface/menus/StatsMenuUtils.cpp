@@ -439,7 +439,7 @@ int BSTArray_ForEach_lambda_c70783ff(ElementList* list, void* functor)
 namespace ns_ActiveEffectList_ForEach_lambda_c70783ff {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_c70783ff(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_c70783ff(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:

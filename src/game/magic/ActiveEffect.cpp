@@ -2346,7 +2346,7 @@ ForEachResult ActiveEffectList::BSTArray_ForEach_FindAppropriateDisplaceEffect(F
 namespace ns_ActiveEffectList_ForEach_FindAppropriateDisplaceEffect {
 class ActiveEffectList;
 
-void BSTArray_ForEach_FindAppropriateDisplaceEffect(ActiveEffectList* refr);
+void BSTArray_ForEach_FindAppropriateDisplaceEffect(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -2482,7 +2482,7 @@ Unknown_Result Unknown_Array::BSTArray_ForEach_CollectUsedUniqueIDsFunctor(Colle
 namespace ns_ActiveEffectList_ForEach_CollectUsedUniqueIDsFunctor {
 class ActiveEffectList;
 
-void BSTArray_ForEach_CollectUsedUniqueIDsFunctor(ActiveEffectList* refr);
+void BSTArray_ForEach_CollectUsedUniqueIDsFunctor(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:

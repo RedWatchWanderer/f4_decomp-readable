@@ -4007,7 +4007,7 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSm
 namespace ns_ActiveEffectList_ForEach_HoldWardSpellsActiveEffectVisitor {
 class ActiveEffectList;
 
-void BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(ActiveEffectList* refr);
+void BSTArray_ForEach_HoldWardSpellsActiveEffectVisitor(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:

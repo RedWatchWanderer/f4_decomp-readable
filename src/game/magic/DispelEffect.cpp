@@ -360,7 +360,7 @@ int BSTArray_ForEach_DispelAppropriateEffectsVisitor(ElementList* list, void* fu
 namespace ns_ActiveEffectList_ForEach_DispelAppropriateEffectsVisitor {
 class ActiveEffectList;
 
-void BSTArray_ForEach_DispelAppropriateEffectsVisitor(ActiveEffectList* refr);
+void BSTArray_ForEach_DispelAppropriateEffectsVisitor(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:

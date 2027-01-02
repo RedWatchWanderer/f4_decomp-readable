@@ -8413,7 +8413,7 @@ ForEachResult BSTArray_ForEach_CanCastWornEnchantmentVisitor(BSTArray* this_, Ca
 namespace ns_ActiveEffectList_ForEach_CanCastWornEnchantmentVisitor {
 class ActiveEffectList;
 
-void BSTArray_ForEach_CanCastWornEnchantmentVisitor(ActiveEffectList* refr);
+void BSTArray_ForEach_CanCastWornEnchantmentVisitor(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -8460,7 +8460,7 @@ int BSTArray_ForEach_CheckSummonedActorEffect(ElementList* list, void* functor)
 namespace ns_ActiveEffectList_ForEach_CheckSummonedActorEffect {
 class ActiveEffectList;
 
-void BSTArray_ForEach_CheckSummonedActorEffect(ActiveEffectList* refr);
+void BSTArray_ForEach_CheckSummonedActorEffect(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:

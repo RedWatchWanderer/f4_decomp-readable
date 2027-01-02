@@ -5031,7 +5031,7 @@ class AIProcess {
 public:
     bool ProcessGreet(Actor* actor, DIALOGUE_TYPE type, DIALOGUE_SUBTYPE subtype, TESObjectREFR* target,
                       BGSDialogueBranch* branch, bool force, bool allowCombat, bool command, bool forceSubtitle);
-    void SetDoingCommand(bool fired);
+    void SetDoingCommand(bool bDoingCommand);
 };
 
 class Actor : public TESObjectREFR {

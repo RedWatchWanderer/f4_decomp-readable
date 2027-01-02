@@ -9781,7 +9781,7 @@ public:
     bool CheckforNewPackage(Actor* apActor, bool abForce);
     void SetCommandPackage(TESPackage* apPackage);
     void SetCommandState(bool abCommanded, bool abDoingFavor, Actor* apCommander);
-    void SetDoingCommand(bool abFired);
+    void SetDoingCommand(bool bDoingCommand);
     bool StopCurrentIdle(Actor& arActor, bool abInstant, bool abKillFlavor);
     void SetCurrentActionComplete(bool abComplete);
     void SetProcedureEvalTimer(float afTime);
@@ -14433,7 +14433,7 @@ public:
     void SetEvalTimer(float afTime);
     void ClearScriptHeadTrackTarget(Actor* apActor);
     COMMAND_TYPE QCommandType();
-    void SetDoingCommand(bool abFired);
+    void SetDoingCommand(bool bDoingCommand);
     bool FindSpecialIdletoPlay(Actor& arActor, DEFAULT_OBJECT aeIdle, TESBoundObject* apObject, TESObjectREFR* apTarget);
     TESPackage* GetCommandPackage() const;
     void SetCommandPackage(TESPackage* apPackage);

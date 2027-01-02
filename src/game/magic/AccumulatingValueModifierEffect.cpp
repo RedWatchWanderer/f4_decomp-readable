@@ -827,7 +827,7 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSm
 namespace ns_ActiveEffectList_ForEach_FindMaxMagnitudeVisitor {
 class ActiveEffectList;
 
-void BSTArray_ForEach_FindMaxMagnitudeVisitor(ActiveEffectList* refr);
+void BSTArray_ForEach_FindMaxMagnitudeVisitor(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -899,7 +899,7 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 namespace ns_ActiveEffectList_ForEach_FinishActiveEffectVisitor {
 class ActiveEffectList;
 
-void BSTArray_ForEach_FinishActiveEffectVisitor(ActiveEffectList* refr);
+void BSTArray_ForEach_FinishActiveEffectVisitor(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:

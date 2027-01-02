@@ -6783,7 +6783,7 @@ int BSTArray_ForEach_MagicTarget(ElementList* list, void* functor)
 namespace ns_ActiveEffectList_ForEach_MagicTarget_DispelFromBoundObject {
 class ActiveEffectList;
 
-void BSTArray_ForEach_MagicTarget(ActiveEffectList* refr);
+void BSTArray_ForEach_MagicTarget(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -6918,7 +6918,7 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>, BSTA
 namespace ns_ActiveEffectList_ForEach_HasSameUsageEffect {
 class ActiveEffectList;
 
-void BSTArray_ForEach_HasSameUsageEffect(ActiveEffectList* refr);
+void BSTArray_ForEach_HasSameUsageEffect(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -6965,7 +6965,7 @@ int BSTArray_ForEach_ResetElapsedTimeMatchingEffects(ElementList* list, void* fu
 namespace ns_ActiveEffectList_ForEach_ResetElapsedTimeMatchingEffects {
 class ActiveEffectList;
 
-void BSTArray_ForEach_ResetElapsedTimeMatchingEffects(ActiveEffectList* refr);
+void BSTArray_ForEach_ResetElapsedTimeMatchingEffects(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -7078,7 +7078,7 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect> >::Fo
 namespace ns_ActiveEffectList_ForEach_lambda_0269be6f {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_0269be6f(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_0269be6f(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -7146,7 +7146,7 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 namespace ns_ActiveEffectList_ForEach_lambda_02bc31ec {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_02bc31ec(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_02bc31ec(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -7193,7 +7193,7 @@ int BSTArray_ForEach_lambda_05ee6a9e(ElementList* list, void* functor)
 namespace ns_ActiveEffectList_ForEach_lambda_05ee6a9e {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_05ee6a9e(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_05ee6a9e(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -7301,7 +7301,7 @@ int BSTArray_ForEach_lambda_1b8a4bc1(BSTArray* apArg1, Object3* functor)
 namespace ns_ActiveEffectList_ForEach_lambda_1b8a4bc1 {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_1b8a4bc1(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_1b8a4bc1(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -7396,7 +7396,7 @@ ForEachResult ActiveEffectList::BSTArray_ForEach_lambda_31314e80(const FindEffec
 namespace ns_ActiveEffectList_ForEach_lambda_31314e80 {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_31314e80(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_31314e80(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -7472,7 +7472,7 @@ VisitResult BSTArray_ForEach_lambda_3cfa351a(const ActiveEffects* effects, const
 namespace ns_ActiveEffectList_ForEach_lambda_3cfa351a {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_3cfa351a(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_3cfa351a(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -7575,7 +7575,7 @@ static_assert(offsetof(ActiveEffect,pTarget)==88,"Target layout");
 namespace ns_ActiveEffectList_ForEach_lambda_4204faf8 {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_4204faf8(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_4204faf8(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -7646,7 +7646,7 @@ int ItemList::BSTArray_ForEach_lambda_46f3ff28(Query* functor)
 namespace ns_ActiveEffectList_ForEach_lambda_46f3ff28 {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_46f3ff28(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_46f3ff28(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -7693,7 +7693,7 @@ int BSTArray_ForEach_lambda_52cab948(ElementList* list, void* functor)
 namespace ns_ActiveEffectList_ForEach_lambda_52cab948 {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_52cab948(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_52cab948(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -7761,7 +7761,7 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 namespace ns_ActiveEffectList_ForEach_lambda_592734d0 {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_592734d0(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_592734d0(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -7808,7 +7808,7 @@ int BSTArray_ForEach_lambda_603a3462(ElementList* list, void* functor)
 namespace ns_ActiveEffectList_ForEach_lambda_603a3462 {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_603a3462(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_603a3462(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -7877,7 +7877,7 @@ template BSContainer::ForEachResult Array<BSTSmartPointer<ActiveEffect> >::ForEa
 namespace ns_ActiveEffectList_ForEach_lambda_777eb10d {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_777eb10d(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_777eb10d(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -8021,7 +8021,7 @@ int BSTArray_ForEach_lambda_871b7014(ElementList* list, void* functor)
 namespace ns_ActiveEffectList_ForEach_lambda_871b7014 {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_871b7014(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_871b7014(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -8121,7 +8121,7 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 namespace ns_ActiveEffectList_ForEach_lambda_aeb720c5 {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_aeb720c5(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_aeb720c5(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -8218,7 +8218,7 @@ ForEachResult ActiveEffectList::BSTArray_ForEach_lambda_b6c43b3c(const FindEncha
 namespace ns_ActiveEffectList_ForEach_lambda_b6c43b3c {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_b6c43b3c(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_b6c43b3c(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -8285,7 +8285,7 @@ int BSTArray_ForEach_lambda_b810f9f5(BSTArray* arr, const Lambda* functor)
 namespace ns_ActiveEffectList_ForEach_lambda_b810f9f5 {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_b810f9f5(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_b810f9f5(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -8355,7 +8355,7 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 namespace ns_ActiveEffectList_ForEach_lambda_cadb6cdd {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_cadb6cdd(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_cadb6cdd(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -8478,7 +8478,7 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointe
 namespace ns_ActiveEffectList_ForEach_lambda_d76a7a8e {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_d76a7a8e(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_d76a7a8e(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -8541,7 +8541,7 @@ int BSTArray_ForEach_lambda_eaaee81e(BSTArray* list, const lambda_eaaee81e* func
 namespace ns_ActiveEffectList_ForEach_lambda_eaaee81e {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_eaaee81e(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_eaaee81e(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -8616,7 +8616,7 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 namespace ns_ActiveEffectList_ForEach_lambda_f184e560 {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_f184e560(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_f184e560(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -8689,7 +8689,7 @@ int BSTArray_ForEach_lambda_f674adc1(EffectArray* self, const EffectFunctor& fun
 namespace ns_ActiveEffectList_ForEach_lambda_f674adc1 {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_f674adc1(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_f674adc1(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -8818,7 +8818,7 @@ int BSTArray_ForEach_lambda_fcde67ea(BSTArray* arr, Object3* functor)
 namespace ns_ActiveEffectList_ForEach_lambda_fcde67ea {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_fcde67ea(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_fcde67ea(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -8885,7 +8885,7 @@ int BSTArray_ForEach_DispelEffectFunctor(EffectArray* array, DispelEffectFunctor
 namespace ns_ActiveEffectList_ForEach_DispelEffectFunctor {
 class ActiveEffectList;
 
-void BSTArray_ForEach_DispelEffectFunctor(ActiveEffectList* refr);
+void BSTArray_ForEach_DispelEffectFunctor(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -9050,7 +9050,7 @@ Unknown_Result Unknown_Array::BSTArray_ForEach_DoneEffectGatherFunctor(DoneEffec
 namespace ns_ActiveEffectList_ForEach_StartSpellHelpers_DoneEffectGatherFunctor {
 class ActiveEffectList;
 
-void BSTArray_ForEach_DoneEffectGatherFunctor(ActiveEffectList* refr);
+void BSTArray_ForEach_DoneEffectGatherFunctor(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -9184,7 +9184,7 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>, BSTA
 namespace ns_ActiveEffectList_ForEach_FindActiveEffectByIDFunctor {
 class ActiveEffectList;
 
-void BSTArray_ForEach_FindActiveEffectByIDFunctor(ActiveEffectList* refr);
+void BSTArray_ForEach_FindActiveEffectByIDFunctor(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -9312,7 +9312,7 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSm
 namespace ns_ActiveEffectList_ForEach_FindEffectKeywordOnTargetFunctor {
 class ActiveEffectList;
 
-void BSTArray_ForEach_FindEffectKeywordOnTargetFunctor(ActiveEffectList* refr);
+void BSTArray_ForEach_FindEffectKeywordOnTargetFunctor(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -9415,7 +9415,7 @@ BSContainer::ForEachResult ActiveEffectArray::ForEach<IsSpellTargetFunctor>(IsSp
 namespace ns_ActiveEffectList_ForEach_IsSpellTargetFunctor {
 class ActiveEffectList;
 
-void BSTArray_ForEach_IsSpellTargetFunctor(ActiveEffectList* refr);
+void BSTArray_ForEach_IsSpellTargetFunctor(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -9630,7 +9630,7 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSm
 namespace ns_ActiveEffectList_ForEach_IsSpellTypeTargetFunctor {
 class ActiveEffectList;
 
-void BSTArray_ForEach_IsSpellTypeTargetFunctor(ActiveEffectList* refr);
+void BSTArray_ForEach_IsSpellTypeTargetFunctor(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -9750,7 +9750,7 @@ template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSm
 namespace ns_ActiveEffectList_ForEach_KeywordDispelFunctor {
 class ActiveEffectList;
 
-void BSTArray_ForEach_KeywordDispelFunctor(ActiveEffectList* refr);
+void BSTArray_ForEach_KeywordDispelFunctor(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:

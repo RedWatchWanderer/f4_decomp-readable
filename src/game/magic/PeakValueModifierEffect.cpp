@@ -1120,7 +1120,7 @@ BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArr
 namespace ns_ActiveEffectList_ForEach_lambda_0ee65758 {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_0ee65758(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_0ee65758(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -1167,7 +1167,7 @@ int BSTArray_ForEach_lambda_3101fc7c(ElementList* list, void* functor)
 namespace ns_ActiveEffectList_ForEach_lambda_3101fc7c {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_3101fc7c(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_3101fc7c(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
@@ -1214,7 +1214,7 @@ int BSTArray_ForEach_lambda_6dce7675(ElementList* list, void* functor)
 namespace ns_ActiveEffectList_ForEach_lambda_6dce7675 {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_6dce7675(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_6dce7675(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:

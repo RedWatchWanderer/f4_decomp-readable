@@ -8088,7 +8088,7 @@ public:
     DialogueItem* GetGreetingInfo();
     void StopSoundHandle(ACTOR_SOUND_HANDLE aeHandle);
     void PlayVoiceFile(DialogueResponse* apResponse, Actor* apSpeaker, BGSSoundOutput* apOutputModel, bool abFlag);
-    void SetPCapLineFired(bool abPlaying);
+    void SetPCapLineFired(bool abLineFired);
     void SetPCapLineFailed(bool abFailed); // AIProcess::SetPCapLineFailed (not in the map)
 };
 

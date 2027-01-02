@@ -1813,7 +1813,7 @@ int BSTArray_ForEach_lambda_5cc831d3(ElementList* list, void* functor)
 namespace ns_ActiveEffectList_ForEach_lambda_5cc831d3 {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_5cc831d3(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_5cc831d3(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:

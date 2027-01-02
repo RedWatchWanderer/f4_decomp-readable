@@ -2373,7 +2373,7 @@ BSTArray<BSTSmartPointer<ActiveEffect>, BSTArrayHeapAllocator>::ForEach(PipboySt
 namespace ns_ActiveEffectList_ForEach_PipboyStatsData_PopulateActiveEffectsFunctor {
 class ActiveEffectList;
 
-void BSTArray_ForEach_PipboyStatsData(ActiveEffectList* refr);
+void BSTArray_ForEach_PipboyStatsData(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:

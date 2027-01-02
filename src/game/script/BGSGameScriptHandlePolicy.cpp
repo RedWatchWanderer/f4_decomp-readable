@@ -2244,7 +2244,7 @@ extern "C" uint32_t Find_BSInputEnableLayer(BSTArray* arArray, uint32_t* arValue
 namespace ns_ActiveEffectList_ForEach_GameScript_FindActiveEffectFunctor {
 class ActiveEffectList;
 
-void BSTArray_ForEach_FindActiveEffectFunctor(ActiveEffectList* refr);
+void BSTArray_ForEach_FindActiveEffectFunctor(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:

@@ -10060,7 +10060,7 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAl
 namespace ns_ActiveEffectList_ForEach_lambda_247a5d98 {
 class ActiveEffectList;
 
-void BSTArray_ForEach_lambda_247a5d98(ActiveEffectList* refr);
+void BSTArray_ForEach_lambda_247a5d98(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:

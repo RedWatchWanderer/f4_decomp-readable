@@ -1120,7 +1120,7 @@ int BSTArray_ForEach_LightEffect(ElementList* list, void* functor)
 namespace ns_ActiveEffectList_ForEach_LightEffect_AttachBestLightVisitor {
 class ActiveEffectList;
 
-void BSTArray_ForEach_LightEffect(ActiveEffectList* refr);
+void BSTArray_ForEach_LightEffect(ActiveEffectList* list);
 
 class ActiveEffectList {
 public:
