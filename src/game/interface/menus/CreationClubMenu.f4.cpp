@@ -30,7 +30,6 @@
 #include "types/BSSystemFileStorage.h"
 #include "types/FileFinder.h"
 #include "enums/BSContainer.h"
-#include "NewOverloads.h"
 
 // @f4 0x140b46840  game/interface/menus/CreationClubMenu.cpp:3669
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
