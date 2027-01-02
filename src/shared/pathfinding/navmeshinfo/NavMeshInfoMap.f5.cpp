@@ -3,7 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <math.h>
 #include <string.h>
@@ -36,9 +36,6 @@ class NavMeshInfo : public BSNavmeshInfo {
 public:
   bool RemoveDuplicateConnections();
   ~NavMeshInfo();
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
 };
 struct NavEntry {
   unsigned Key;

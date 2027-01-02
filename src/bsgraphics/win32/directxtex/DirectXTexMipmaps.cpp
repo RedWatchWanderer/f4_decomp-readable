@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <xmmintrin.h>
 #include <memory>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <vector>
 #include <stdexcept>
 
@@ -1488,8 +1488,7 @@ extern bool _StoreScanline(void *, size_t, int, const __m128 *, size_t);
 struct ScanlineDeleter {
   void operator()(__m128 *ptr) const {
     if (ptr) {
-      MemoryManager::Instance().Deallocate(ptr,
-                    true);
+      ourMemalignFree(ptr);
     }
   }
 };
@@ -1500,7 +1499,7 @@ long _Generate3DMipsPointFilter(size_t depth, size_t levels,
     return 0x80070057L;
   size_t width = mipChain.width, height = mipChain.height;
   std::unique_ptr<__m128, ScanlineDeleter> scanline(static_cast<__m128 *>(
-      MemoryManager::Instance().Allocate(width * 2 * sizeof(__m128), 16, true)));
+      ourMemalign(16, width * 2 * sizeof(__m128))));
   if (!scanline)
     return 0x8007000eL;
   __m128 *target = scanline.get();
@@ -1621,8 +1620,7 @@ public:
     explicit ScopedAlignedArrayXMVECTOR(XMVECTOR* p) : _Myptr(p) {}
     ~ScopedAlignedArrayXMVECTOR()
     {
-        if (_Myptr)
-            MemoryManager::Instance().Deallocate(_Myptr, true);
+        ourMemalignFree(_Myptr);
     }
 
     bool operator!() const { return (_Myptr == 0); }
@@ -1640,7 +1638,7 @@ long _Generate3DMipsBoxFilter(size_t depth, size_t levels, const ScratchImage& m
     size_t width = mipChain.GetMetadata().width;
     size_t height = mipChain.GetMetadata().height;
 
-    ScopedAlignedArrayXMVECTOR scanline(reinterpret_cast<XMVECTOR*>(MemoryManager::Instance().Allocate((sizeof(XMVECTOR) * width * 5), 16, true)));
+    ScopedAlignedArrayXMVECTOR scanline(reinterpret_cast<XMVECTOR*>(ourMemalign(16, (sizeof(XMVECTOR) * width * 5))));
     if (!scanline)
         return 0x8007000e;
 
@@ -1823,7 +1821,7 @@ struct Image {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Image* std_Allocate_DirectX_Image(size_t _Count)
@@ -1893,7 +1891,7 @@ extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_dtor(std_ve
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
     void* ptr = self->_Myfirst;
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
     self->_Myfirst = nullptr;
     self->_Mylast = nullptr;
     self->_Myend = nullptr;
@@ -1970,7 +1968,7 @@ void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate(std_vector_
     if (_Count != 0) {
         void* raw = 0;
         if (_Count <= 0x555555555555555ULL) {
-            raw = MemoryManager::Instance().Allocate(_Count * sizeof(Image), 0, false);
+            raw = operator new(_Count * sizeof(Image));
             buffer = static_cast<Image*>(raw);
         }
         if (!raw)
@@ -1991,7 +1989,7 @@ void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate(std_vector_
     ptrdiff_t _Size = vector->_Mylast - oldBegin;
 
     if (oldBegin) {
-        MemoryManager::Instance().Deallocate(oldBegin, false);
+        operator delete(oldBegin);
     }
 
     vector->_Orphan_all();
@@ -2055,7 +2053,7 @@ extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_Tidy(std_ve
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
     void* ptr = self->_Myfirst;
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
     self->_Myfirst = nullptr;
     self->_Mylast = nullptr;
     self->_Myend = nullptr;
@@ -2089,7 +2087,7 @@ struct Image {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -2127,7 +2125,7 @@ struct Image {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -2151,14 +2149,14 @@ Image* Allocator::std_allocator_DirectX_Image_allocate(size_t _Count)
 
 void std_Wrap_alloc_std_allocator_DirectX_Image_deallocate(void*, void* block, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 
 // @f4 0x141d542d0  VC/xmemory0:585
 
 void std_allocator_DirectX_Image_deallocate(void*, void* block, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 
 // @f4 0x141d54350  VC/vector:1184

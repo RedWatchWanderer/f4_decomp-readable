@@ -16,7 +16,7 @@
 #include "types/TESModel.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "layout/Explosion.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402eca60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSExplosion_lambda_3917b636_operator_call {
@@ -176,7 +176,7 @@ void BGSExplosion_InitializeData(uint8_t* self)
     *(uint64_t *)&((fields::BGSExplosion *)self)->Data_pSpawnProjectile = (uint64_t)0;
     ((fields::BGSExplosion *)self)->Data_ProjectileVector_x = NiPoint3_ZERO;
     ((fields::BGSExplosion *)self)->Data_ProjectileVector_y = NiPoint3_ZERO_y;
-    ((float*)(self + 0x110))[0] = NiPoint3_ZERO_z;
+    (&reinterpret_cast<fields::BGSExplosion*>(self)->Data_ProjectileVector_z)[0] = NiPoint3_ZERO_z;
     *(uint64_t*)(self + 0x114) = (uint64_t)0;
     *(uint64_t*)(self + 0x13c) = (uint64_t)0;
 }
@@ -649,12 +649,11 @@ uint64_t BGSImpactDataSet_GetImpactData_uint(uint64_t, unsigned int);
 
 uint64_t BGSExplosion_GetDecalTextureSet(uint64_t self, unsigned int aehkMatType)
 {
-    const uint64_t impactDataSet = *reinterpret_cast<const uint64_t*>(self + 0xf0);
+    const uint64_t impactDataSet =reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::BGSExplosion*>(self)->Data_pImpactDataSet);
     if (impactDataSet != 0) {
         const uint64_t callResult1 = BGSImpactDataSet_GetImpactData_uint(impactDataSet, aehkMatType);
         if (callResult1 != 0) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x68);
-            return value3;
+            return *reinterpret_cast<const uint64_t*>(callResult1 + 0x68);
         }
         return static_cast<uint64_t>(0);
     }
@@ -1072,7 +1071,7 @@ ConcreteFormFactory<BGSExplosion, 90>* ConcreteFormFactory_BGSExplosion_90_scala
 {
     object->ConcreteFormFactory<BGSExplosion, 90>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1103,7 +1102,7 @@ ConcreteFormFactory<BGSExplosion, 90>* ConcreteObjectFormFactory_BGSExplosion_90
 {
     object->ConcreteFormFactory<BGSExplosion, 90>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1120,7 +1119,7 @@ void* BGSExplosion_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSExplosion_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1148,7 +1147,7 @@ BGSExplosion* ConcreteFormFactory<BGSExplosion, static_cast<ENUM_FORM_ID>(90)>::
     const int initialized = 2;
 
     const size_t formSize = 0x148;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSExplosion_ctor(storage);
     }

@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <stdint.h>
 #include "shared/AllocatorStub.h"
@@ -35,6 +36,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "fields/PlayerCharacter.h"
+#include "types/BSUIMessageData.h"
 
 // @f4 0x140b7e5c0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -139,7 +142,7 @@ struct PauseMenu
     uint8_t pad8[0x8];
     void* m10;
     uint8_t pad18[0x1e8];
-    unsigned char m200;
+    unsigned char SaveLoadPanelObj;
     uint8_t pad201[0x27];
     Object12* pHelpTopicList__Myptr;
     Object11* pHelpPanelBrackets__Myptr;
@@ -158,7 +161,7 @@ struct PauseMenu
 struct Object2
 {
     uint8_t pad0[0x18];
-    Object3* m18;
+    Object3* pEffectList_m_pBase;
     uint8_t pad20[0x190];
     int m1b0;
 };
@@ -251,7 +254,7 @@ void PauseMenu_dtor(PauseMenu* apThis)
     }
     if (apThis->ModMenuShaderWasEnabled != 0)
     {
-        ImageSpaceManager_pInstance->m18->m220->m8 = 1;
+        ImageSpaceManager_pInstance->pEffectList_m_pBase->m220->m8 = 1;
     }
     --ImageSpaceManager_pInstance->m1b0;
     --BSGraphics_gState_TaaDisableCounter;
@@ -261,7 +264,7 @@ void PauseMenu_dtor(PauseMenu* apThis)
         UISaveLoadManager_Shutdown(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
     }
     SendHUDMessage_PopHudMode(HUDMode_QPauseMode());
-    Scaleform_GFx_Value* sub = (Scaleform_GFx_Value*)&apThis->m200;
+    Scaleform_GFx_Value* sub = (Scaleform_GFx_Value*)&apThis->SaveLoadPanelObj;
     uint8_t flags = (uint8_t)(sub->Type >> 6);
     if ((flags & 1) != 0)
     {
@@ -1436,7 +1439,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_25(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_25
@@ -1471,7 +1474,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_33(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_33
@@ -1506,7 +1509,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_43(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_43
@@ -1541,7 +1544,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_45(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_45
@@ -1576,7 +1579,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_48(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_48
@@ -1611,7 +1614,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_55(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_55
@@ -1650,7 +1653,7 @@ extern char BSUIMessageData_vftable[];
 char* BSUIMessageData_ctor(char* self)
 {
     UIMessage_ctor(self);
-    *reinterpret_cast<char**>((self + 0x18)) = 0;
+    reinterpret_cast<char*&>(reinterpret_cast<BSUIMessageData*>(self)->pString) = 0;
     *reinterpret_cast<char**>(self) = BSUIMessageData_vftable;
     BSFixedString_ctor((self + 0x20));
     *reinterpret_cast<uint32_t*>((self + 0x28)) = 0x0;
@@ -2238,21 +2241,16 @@ void nsPauseMenu_UserDisengagedCallback_operator_call()
 {
 	BSSystemUtility* instance = BSSystemUtility_QInstance();
 	instance->UserEngaged = 0;
-	BSSystemUtility* v0 = instance;
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 pauseMenu = InterfaceStrings_QPauseMenu();
-	unsigned __int64 v2 = pauseMenu;
-	unsigned __int64 v3 = v2;
-	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v1, v3);
-	if (!bSFixedString)
+	unsigned char menuOpen = UI_GetMenuOpen_BSFixedString(v1, pauseMenu);
+	if (!menuOpen)
 	{
 	PauseMenu_TogglePauseMenu();
 	}
 	unsigned __int64 mainMenu = InterfaceStrings_QMainMenu();
-	unsigned __int64 v4 = mainMenu;
-	unsigned __int64 v5 = v4;
 	unsigned __int64 pauseMenu2 = InterfaceStrings_QPauseMenu();
-	BSUIMessageData_SendUIStringMessage(pauseMenu2, UIMT_USER_EVENT, v4);
+	BSUIMessageData_SendUIStringMessage(pauseMenu2, UIMT_USER_EVENT, mainMenu);
 }
 }   // namespace ns_nsPauseMenu_UserDisengagedCallback_operator_call
 
@@ -2268,7 +2266,7 @@ void* ScalarDeletingDestructor(BSUIMessageData* object, unsigned int flags)
 {
     BSUIMessageData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2294,7 +2292,7 @@ void* ScalarDeletingDestructor(ExitSurvivalModeCallback* object, unsigned int fl
 {
     object->ExitSurvivalModeCallback::~ExitSurvivalModeCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2320,7 +2318,7 @@ void* ScalarDeletingDestructor(NoExitSaveQuitConfirmCallBack* object, unsigned i
 {
     object->NoExitSaveQuitConfirmCallBack::~NoExitSaveQuitConfirmCallBack();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2346,7 +2344,7 @@ void* ScalarDeletingDestructor(NoExitSaveQuitToDesktopConfirmCallBack* object, u
 {
     object->NoExitSaveQuitToDesktopConfirmCallBack::~NoExitSaveQuitToDesktopConfirmCallBack();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2397,7 +2395,7 @@ void* ScalarDeletingDestructor(nsPauseMenu::UserDisengagedCallback* object, unsi
 {
     object->nsPauseMenu::UserDisengagedCallback::~UserDisengagedCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2427,23 +2425,24 @@ void* QQuitToDesktop()
 // @f4 0x140b81bc0  game/ai/PlayerCharacter.h:966
 void PlayerCharacter_TogglePlayingTimeFreezing(uint64_t self, uint8_t freeze)
 {
+    fields::PlayerCharacter* pThis = reinterpret_cast<fields::PlayerCharacter*>(self);
     const uint8_t value101 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
     if ((value101 & 0x20) == 0) {
         const uint64_t callResult251 = GetTickCount64();
-        const uint64_t lastPlayingTimeUpdate = *reinterpret_cast<const uint64_t*>(self + 0xc08);
-        *reinterpret_cast<uint64_t*>(self + 0xc10) = (*reinterpret_cast<const uint64_t*>(self + 0xc10) + (callResult251 - lastPlayingTimeUpdate));
+        const uint64_t lastPlayingTimeUpdate = pThis->iLastPlayingTimeUpdate;
+        pThis->iTotalPlayingTime = (pThis->iTotalPlayingTime + (callResult251 - lastPlayingTimeUpdate));
     }
     const uint8_t value451 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
     if ((value451 & 0x20) == 0) {
         const uint64_t callResult541 = GetTickCount64();
-        *reinterpret_cast<uint64_t*>(self + 0xc08) = callResult541;
+        pThis->iLastPlayingTimeUpdate = callResult541;
     }
     *reinterpret_cast<uint8_t*>(self + 0xe02) = (*reinterpret_cast<const uint8_t*>(self + 0xe02) & 0xdf);
     *reinterpret_cast<uint8_t*>(self + 0xe02) = (*reinterpret_cast<const uint8_t*>(self + 0xe02) | static_cast<uint8_t>(((((static_cast<uint64_t>(static_cast<uint32_t>(freeze)) & 0xffffffffffffff00ULL) | (static_cast<uint8_t>(static_cast<uint32_t>(freeze)) & 1)) & 0xffffffffffffff00ULL) | (static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(freeze)) & 0xffffffffffffff00ULL) | (static_cast<uint8_t>(static_cast<uint32_t>(freeze)) & 1))) << 5))));
     const uint8_t value891 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
     if ((value891 & 0x20) == 0) {
         const uint64_t callResult981 = GetTickCount64();
-        *reinterpret_cast<uint64_t*>(self + 0xc08) = callResult981;
+        pThis->iLastPlayingTimeUpdate = callResult981;
     }
 }
 

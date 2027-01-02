@@ -399,7 +399,7 @@ public:
 class Settings {
 public:
     uint8_t unk000[0x1a5];
-    bool unk1a5;  // 1A5
+    bool bBowZoomedIn;  // 1A5
 };
 
 class Actor;
@@ -424,7 +424,7 @@ void Actor::RestoreStamina(float afSecondsElapsed)
     bool bdelay = UpdateRegenDelay(*BSTSingletonImplicit<ActorValue>::QInstance().stamina, afSecondsElapsed);
     if (pCurrentProcess && pCurrentProcess->GetRegenStamina() && !bdelay) {
         if (!actorState.DoGetSprinting() || IsOnMount()) {
-            if (this != TESObjectREFR_pPlayerRefr || !BSTSingletonSDMBase_pinstanceS_PlayerCamera->unk1a5) {
+            if (this != TESObjectREFR_pPlayerRefr || !BSTSingletonSDMBase_pinstanceS_PlayerCamera->bBowZoomedIn) {
                 HandleRestoreActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().stamina, afSecondsElapsed);
             }
         }
@@ -1465,9 +1465,9 @@ void Actor_WardPowerModifiedCallback(uint8_t *apActor,uint8_t *arInfo,float afOr
         int64_t index = 4;
         do {
             uint8_t *self = *v9;
-            MagicItem *activeEffectList;
+            MagicItem *v4;
             uint64_t v2;
-            if (((self != nullptr) && (activeEffectList = *(MagicItem **)(self + 0x28), activeEffectList != nullptr)) && (v2 = (*(uint64_t (**)(MagicItem *))(*(int64_t *)activeEffectList + 0x348))(activeEffectList), (int)v2 == 2)) {
+            if (((self != nullptr) && (v4 = *(MagicItem **)(self + 0x28), v4 != nullptr)) && (v2 = (*(uint64_t (**)(MagicItem *))(*(int64_t *)v4 + 0x348))(v4), (int)v2 == 2)) {
                 uint8_t *instance = BSTSingletonImplicit_ActorValue_QInstance();
                 if (MagicItem_HasActorValueEffect(*(uint8_t **)(self + 0x28), *(uint8_t **)(instance + 0x270))) {
                     MagicCaster_InterruptCast(self, false);
@@ -1483,11 +1483,11 @@ void Actor_WardPowerModifiedCallback(uint8_t *apActor,uint8_t *arInfo,float afOr
     }
     else {
         if (!(afDelta >= 0.0f)) {
-            MagicItem *activeEffectList = (MagicItem *)reinterpret_cast<MagicTarget*>(apActor + 0x110)->GetActiveEffectList();
-            if (activeEffectList != nullptr) {
-                ++activeEffectList->busy;
-                uint8_t **it = activeEffectList->begin();
-                uint8_t **end = activeEffectList->end();
+            MagicItem *v4 = (MagicItem *)reinterpret_cast<MagicTarget*>(apActor + 0x110)->GetActiveEffectList();
+            if (v4 != nullptr) {
+                ++v4->busy;
+                uint8_t **it = v4->begin();
+                uint8_t **end = v4->end();
                 if (it != end) {
                     do {
                         if (*it != nullptr) {
@@ -1503,7 +1503,7 @@ void Actor_WardPowerModifiedCallback(uint8_t *apActor,uint8_t *arInfo,float afOr
                         ++it;
                     } while (it != end);
                 }
-                --activeEffectList->busy;
+                --v4->busy;
             }
         }
     }
@@ -2106,19 +2106,14 @@ uint64_t CachedValues_SetActorValueDirty(uint64_t);
 
 void Actor_SetCachedActorValueDirty(Actor* self, layout::ActorValueInfo* arInfo)
 {
-    AIProcess* value131 = self->pCurrentProcess;
-    if (value131 != 0) {
-        CachedValues* cachedValues = value131->pCachedValues;
+    if (self->pCurrentProcess != 0) {
+        CachedValues* cachedValues = self->pCurrentProcess->pCachedValues;
         if (cachedValues != 0) {
-            const uint32_t value371 = arInfo->uFlags;
-            if ((static_cast<uint8_t>((value371 >> 4)) & 1) != 0) {
+            if ((static_cast<uint8_t>((arInfo->uFlags >> 4)) & 1) != 0) {
                 CachedValues_SetActorValueDirty(reinterpret_cast<uint64_t>(cachedValues));
             }
-            const uint32_t value551 = arInfo->uFlags;
-            if ((static_cast<uint8_t>((value551 >> 5)) & 1) != 0) {
-                AIProcess* value681 = self->pCurrentProcess;
-                CachedValues* value781 = value681->pCachedValues;
-                CachedValues_SetPermanentActorValueDirty(value781, arInfo);
+            if ((static_cast<uint8_t>((arInfo->uFlags >> 5)) & 1) != 0) {
+                CachedValues_SetPermanentActorValueDirty(self->pCurrentProcess->pCachedValues, arInfo);
             }
         }
     }
@@ -2443,61 +2438,80 @@ void DragonSoulGained_NotifyOfDragonSoulGained()
 
 // @f4 0x140df9770  game/ai/Actor_ActorValueOwner.cpp:348
 namespace ns_SetCachedValueFlag {
+struct AIProcess
+{
+    char pad0[0x58];
+    int64_t pCachedValues; // +0x58
+};
+
+struct ActorValue
+{
+    char pad0[0x8];
+    int64_t pACTION_POINTS; // +0x8
+    char pad10[0xC8];
+    int64_t pHEALTH; // +0xD8
+    char padE0[0xF0];
+    int64_t pRADS; // +0x1D0
+    char pad1D8[0x68];
+    int64_t pSTAMINA; // +0x240
+};
+
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
 void SetCachedValueFlag(Actor* arActor,int64_t arInfo,char abSet)
 {
   int64_t instance;
   int64_t value1 = reinterpret_cast<int64_t>(arActor->pCurrentProcess);
+  AIProcess* pAIProcess = reinterpret_cast<AIProcess*>(value1);
 
   if (value1 != 0) {
     instance = BSTSingletonImplicit_ActorValue_QInstance();
-    if (arInfo == *(int64_t *)(instance + 0xd8)) {
-      value1 = *(int64_t *)(value1 + 0x58);
+    if (arInfo == reinterpret_cast<ActorValue*>(instance)->pHEALTH) {
+      value1 = pAIProcess->pCachedValues;
       if (value1 != 0) {
         if (abSet != '\0') {
-          *(uint32_t *)(value1 + 0x2c) |= 0x200000;
+          reinterpret_cast<CachedValues*>(value1)->iFlags |= 0x200000;
           return;
         }
-        *(uint32_t *)(value1 + 0x2c) &= 0xffdfffff;
+        reinterpret_cast<CachedValues*>(value1)->iFlags &= 0xffdfffff;
         return;
       }
     }
     else {
       instance = BSTSingletonImplicit_ActorValue_QInstance();
-      if (arInfo == *(int64_t *)(instance + 8)) {
-        value1 = *(int64_t *)(value1 + 0x58);
+      if (arInfo == reinterpret_cast<ActorValue*>(instance)->pACTION_POINTS) {
+        value1 = pAIProcess->pCachedValues;
         if (value1 != 0) {
           if (abSet != '\0') {
-            *(uint32_t *)(value1 + 0x2c) |= 0x400000;
+            reinterpret_cast<CachedValues*>(value1)->iFlags |= 0x400000;
             return;
           }
-          *(uint32_t *)(value1 + 0x2c) &= 0xffbfffff;
+          reinterpret_cast<CachedValues*>(value1)->iFlags &= 0xffbfffff;
           return;
         }
       }
       else {
         instance = BSTSingletonImplicit_ActorValue_QInstance();
-        if (arInfo == *(int64_t *)(instance + 0x240)) {
-          value1 = *(int64_t *)(value1 + 0x58);
+        if (arInfo == reinterpret_cast<ActorValue*>(instance)->pSTAMINA) {
+          value1 = pAIProcess->pCachedValues;
           if (value1 != 0) {
             if (abSet != '\0') {
-              *(uint32_t *)(value1 + 0x2c) |= 0x800000;
+              reinterpret_cast<CachedValues*>(value1)->iFlags |= 0x800000;
               return;
             }
-            *(uint32_t *)(value1 + 0x2c) &= 0xff7fffff;
+            reinterpret_cast<CachedValues*>(value1)->iFlags &= 0xff7fffff;
             return;
           }
         }
         else {
           instance = BSTSingletonImplicit_ActorValue_QInstance();
-          if ((arInfo == *(int64_t *)(instance + 0x1d0)) &&
-             (value1 = *(int64_t *)(value1 + 0x58), value1 != 0)) {
+          if ((arInfo == reinterpret_cast<ActorValue*>(instance)->pRADS) &&
+             (value1 = pAIProcess->pCachedValues, value1 != 0)) {
             if (abSet != '\0') {
-              *(uint32_t *)(value1 + 0x2c) |= 0x1000000;
+              reinterpret_cast<CachedValues*>(value1)->iFlags |= 0x1000000;
               return;
             }
-            *(uint32_t *)(value1 + 0x2c) &= 0xfeffffff;
+            reinterpret_cast<CachedValues*>(value1)->iFlags &= 0xfeffffff;
           }
         }
       }
@@ -3361,18 +3375,11 @@ uint64_t CachedValues_SetPermanentActorValueDirty(CachedValues*, ActorValueInfo*
 
 uint32_t Actor_ActorValueOwner_lambda_14b1c3db_operator_call(lambda_14b1c3db* self, ActorValueInfo* arInfo)
 {
-    const uint32_t value101 = arInfo->uFlags;
-    if ((static_cast<uint8_t>((value101 >> 15)) & 1) != 0) {
-        Actor* value291 = self->__this;
-        AIProcess* value321 = value291->pCurrentProcess;
-        if (value321 != 0) {
-            CachedValues* value441 = value321->pCachedValues;
-            if (value441 != 0) {
-                CachedValues_SetActorValueDirty(value441, arInfo);
-                Actor* value611 = self->__this;
-                AIProcess* value671 = value611->pCurrentProcess;
-                CachedValues* value741 = value671->pCachedValues;
-                CachedValues_SetPermanentActorValueDirty(value741, arInfo);
+    if ((static_cast<uint8_t>((arInfo->uFlags >> 15)) & 1) != 0) {
+        if (self->__this->pCurrentProcess != 0) {
+            if (self->__this->pCurrentProcess->pCachedValues != 0) {
+                CachedValues_SetActorValueDirty(self->__this->pCurrentProcess->pCachedValues, arInfo);
+                CachedValues_SetPermanentActorValueDirty(self->__this->pCurrentProcess->pCachedValues, arInfo);
             }
         }
         Actor* value831 = self->__this;
@@ -3393,22 +3400,16 @@ uint64_t CachedValues_SetActorValueDirty(CachedValues*, ActorValueInfo*);
 
 uint32_t Actor_ActorValueOwner_lambda_2af2606a_operator_call(lambda_2af2606a* self, ActorValueInfo* arInfo)
 {
-    Actor* value131 = self->__this;
-    ActorValueStorage_RemoveBaseActorValue((reinterpret_cast<uint64_t>(value131) + 0x338));
+    ActorValueStorage_RemoveBaseActorValue((reinterpret_cast<uint64_t>(self->__this) + 0x338));
     Actor* value311 = self->__this;
-    AIProcess* value341 = value311->pCurrentProcess;
-    if (value341 != 0) {
-        CachedValues* cachedValues = value341->pCachedValues;
+    if (value311->pCurrentProcess != 0) {
+        CachedValues* cachedValues = value311->pCurrentProcess->pCachedValues;
         if (cachedValues != 0) {
-            const uint32_t value551 = arInfo->uFlags;
-            if ((static_cast<uint8_t>((value551 >> 4)) & 1) != 0) {
+            if ((static_cast<uint8_t>((arInfo->uFlags >> 4)) & 1) != 0) {
                 CachedValues_SetActorValueDirty(cachedValues, arInfo);
             }
-            const uint32_t value761 = arInfo->uFlags;
-            if ((static_cast<uint8_t>((value761 >> 5)) & 1) != 0) {
-                AIProcess* value891 = value311->pCurrentProcess;
-                CachedValues* value991 = value891->pCachedValues;
-                CachedValues_SetPermanentActorValueDirty(value991, arInfo);
+            if ((static_cast<uint8_t>((arInfo->uFlags >> 5)) & 1) != 0) {
+                CachedValues_SetPermanentActorValueDirty(value311->pCurrentProcess->pCachedValues, arInfo);
             }
         }
     }
@@ -5178,7 +5179,7 @@ struct GameObjVTable {
     uint64_t unk330;
     uint64_t unk338;
     uint64_t unk340;
-    int (*slot348)(MagicItem* self);
+    int (*GetCastingType)(MagicItem* self);
 };
 
 // The object carries its dispatch table at offset 0.
@@ -5293,7 +5294,7 @@ bool InterruptWardSpellsMagicCasterVisitor_operator_call(void* owner, ActorMagic
         return true;
 
     GameObjVTable* vt = obj->vtable;
-    if (vt->slot348(obj) != 2)
+    if (vt->GetCastingType(obj) != 2)
         return true;
 
     ActorValue* table = BSTSingletonImplicit_ActorValue_QInstance();
@@ -5371,14 +5372,14 @@ struct Actor
 {
     uint8_t pad0[0x338];
     unsigned char m8; // +0x8
-    void GetBaseActorValueDirect(const ActorValueInfo& arInfo, float& arResult);
+    bool GetBaseActorValueDirect(const ActorValueInfo& arInfo, float& arResult);
 };
 
-void ActorValueStorage_GetBaseValueAt(void*, const ActorValueInfo&, float&);
+bool ActorValueStorage_GetBaseValueAt(void*, const ActorValueInfo&, float&);
 
-void Actor::GetBaseActorValueDirect(const ActorValueInfo& arInfo, float& arResult)
+bool Actor::GetBaseActorValueDirect(const ActorValueInfo& arInfo, float& arResult)
 {
-    ActorValueStorage_GetBaseValueAt(&m8, arInfo, arResult);
+    return ActorValueStorage_GetBaseValueAt(&m8, arInfo, arResult);
 }
 }   // namespace ns_Actor_GetBaseActorValueDirect
 

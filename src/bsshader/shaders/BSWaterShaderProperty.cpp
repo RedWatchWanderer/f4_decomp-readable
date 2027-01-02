@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -70,7 +71,7 @@ extern void BSShaderProperty_CopyMembers(BSWaterShaderProperty* source,
 // src: PDB 1.10.155 (name), allocates and copies a water shader property.
 BSWaterShaderProperty* BSWaterShaderProperty::CreateClone(void* arCloneData)
 {
-    void* storage = MemoryManager::Instance().Allocate(0xc0, 0, false);
+    void* storage = operator new(0xc0);
     BSWaterShaderProperty* pprop = storage ? BSWaterShaderProperty_ctor(storage) : 0;
     BSShaderProperty_CopyMembers(this, pprop, arCloneData);
     pprop->waterFlags = waterFlags;
@@ -109,7 +110,7 @@ struct BSWaterShaderProperty {
     uint8_t unk00[0x58];
     void* pMaterial;
     uint8_t unk60[0x10];
-    uint8_t unk70[0x10];
+    uint8_t uiWaterFlags[0x10];
 };
 
 
@@ -128,7 +129,7 @@ extern "C" void BSWaterShaderProperty_LoadBinary(BSWaterShaderProperty* self, Ni
     BSShaderProperty_LoadBinary_BSShaderMaterial(self, &kStream, pmat);
     void* rbx = kStream.m_pkIstr;
     void** vtbl = *reinterpret_cast<void***>(rbx);
-    uint64_t r = reinterpret_cast<uint64_t(*)(void*, void*, uint32_t)>(vtbl[5])(rbx, &self->unk70, 4);
+    uint64_t r = reinterpret_cast<uint64_t(*)(void*, void*, uint32_t)>(vtbl[5])(rbx, &self->uiWaterFlags, 4);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(rbx) + 8) += r;
 }
 }   // namespace ns_BSWaterShaderProperty_LoadBinary
@@ -904,19 +905,18 @@ public:
 void BSWaterShaderProperty_ClearUnusedMaterialValues(uint64_t self)
 {
     const uint8_t value101 = *reinterpret_cast<const uint8_t*>(self + 0x70);
-    const uint64_t pwaterMat = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t pwaterMat = reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::BSWaterShaderProperty*>(self)->pMaterial);
     if (!((value101 & 0x40) > 0)) {
         const uint64_t value231 = *reinterpret_cast<const uint64_t*>(pwaterMat + 0x38);
         if (value231 != 0) {
             *reinterpret_cast<uint64_t*>(pwaterMat + 0x38) = 0;
             const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
             if (atomicValue401 == 0) {
-                const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
                 reinterpret_cast<DispatchInterface_31*>(value231)->Invoke();
             }
         }
     }
-    const uint32_t waterFlags = *reinterpret_cast<const uint32_t*>(self + 0x70);
+    const uint32_t waterFlags =reinterpret_cast<fields::BSWaterShaderProperty*>(self)->uiWaterFlags;
     if (!((waterFlags & 0x1000) > 0)) {
         *reinterpret_cast<uint8_t*>(pwaterMat + 0x160) = 0;
     }
@@ -970,7 +970,7 @@ void* BSWaterShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSWaterShaderProperty_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

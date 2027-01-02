@@ -1198,7 +1198,7 @@ public:
     virtual void apply();
     virtual void getSpuDispatchId();
     virtual void isActive();
-    virtual void Update(float frameDelta);
+    virtual void step(float frameDelta);
 };
 extern hkArray<hclFullClothJob> BSClothJobs_ClothJobA;
 extern hclBSClothParameterizedWindAction **bhkWorld_WindActionPoolA;
@@ -1240,7 +1240,7 @@ void bhkWorld::InitializeClothJobs(unsigned auiThreadCount) {
             for (unsigned i = 0; i < bhkWorld_uiactionPoolSize; ++i) {
                 hclBSClothParameterizedWindAction *listener = bhkWorld_WindActionPoolA[i];
                 if (listener)
-                    listener->Update(delta);
+                    listener->step(delta);
             }
         }
         float previous = bhkWorld_fClothUpdateRemainderS;

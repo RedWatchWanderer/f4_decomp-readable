@@ -5,6 +5,7 @@
 #include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include "BSTArray.h"
 #include <intrin.h>
@@ -161,7 +162,7 @@ bool MovementPathManagerArbiter::SetGoal(const RequestPtr& aspRequest) {
 namespace ns_MovementPathManagerArbiter_ClearGoal {
 static inline void* AllocateMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 
@@ -609,7 +610,6 @@ class BSActorPathingMessageQueue
 public:
     BSActorPathingMessageQueue() : uiRefCount(0) {}
     void* BSActorPathingMessageQueue_scalar_deleting_dtor(unsigned int auiFlags);     // scalar deleting destructor
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     volatile long uiRefCount;                       // 0x00
     MessageArray MessagesA;                // 0x08 (BSTSmallArray of an unknown element type)
@@ -864,7 +864,6 @@ public:
 class BSPathingSolution {
 public:
     ~BSPathingSolution();
-    static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     long uiRefCount;
 };
 
@@ -887,8 +886,6 @@ public:
     MovementMessageNewPath(const BSTSmartPointer<BSPathingRequest>& aspRequest, const BSTSmartPointer<BSPathingSolution>& aspPath)
         : MovementMessagePathEvent(aspRequest), spPath(aspPath) {}
     virtual ~MovementMessageNewPath() {}
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-    static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     BSTSmartPointer<BSPathingSolution> spPath;
 };
 
@@ -1055,7 +1052,6 @@ class MovementMessagePathComplete : public MovementMessagePathEvent {
 public:
     MovementMessagePathComplete(const BSTSmartPointer<BSPathingRequest>& request,
                                 const BSTSmartPointer<BSPathingSolution>& solution);
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
 private:
     BSTSmartPointer<BSPathingSolution> solution;
@@ -1152,9 +1148,6 @@ extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 
 class BSActorPathingMessageQueue {
 public:
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   void IncRef() { _InterlockedIncrement(&uiRefCount); }
   void DecRef() {
     if (_InterlockedDecrement(&uiRefCount) == 0)
@@ -1188,7 +1181,7 @@ public:
   void DecRef() {
     if (_InterlockedDecrement(&uiRefCount) == 0) {
       BSPathingSolution_dtor(this);
-      MemoryManager::Instance().Deallocate(this, false);
+      operator delete(this);
     }
   }
 };
@@ -1210,7 +1203,6 @@ public:
     if (!_InterlockedDecrement(&uiRefCount))
       delete this;
   }
-  static void *operator new(size_t n) { return MemoryManager::Instance().Allocate(n, 0, false); }
 };
 class MovementMessagePathFailed : public MovementMessage {
 public:

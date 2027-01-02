@@ -15,6 +15,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/BGSTypedItem.h"
@@ -877,8 +878,6 @@ struct BSReadWriteLock {
 
 // An actor's queue of pathing messages, with its lock.  src: PC_PDB_2019 (class name); layout src: reasoned
 struct BSActorPathingMessageQueue : public BSIntrusiveRefCounted {
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     SmallArray messages;     // +08
     BSReadWriteLock lock;    // +30
@@ -1881,7 +1880,7 @@ public:
     virtual void GetRefDistanceSqFrom() const;
     virtual bool IsRefAt(const TESObjectREFR* apRef) const;     // 05
     virtual void GetOrientation() const;
-    virtual const NiPoint3& GetLocation() const;                        // 07
+    virtual const NiPoint3& GetLocationCoord() const;                        // 07
     virtual void GetParentCell() const; virtual void GetWorldSpace() const; virtual void Virtual0A() const;
     virtual void Virtual0B() const; virtual void Virtual0C() const; virtual void Virtual0D() const;
     virtual void Virtual0E() const; virtual void Virtual0F() const; virtual void GetWorldLocation() const;
@@ -1921,7 +1920,7 @@ bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor& arActor)
     bool bAtLocation = bActorAtLocation || bfurnitureWithinSandbox;
     if (bAtLocation && pLocation->IsSpherical() && !arActor.IsFlying() && !(arActor.GetFloatHeight() > 0.0f))
     {
-        const NiPoint3& rLocation = pLocation->GetLocation();
+        const NiPoint3& rLocation = pLocation->GetLocationCoord();
         float fDelta = arActor.kLocation.z - rLocation.z;
         if (fDelta > HeightUp || !(fDelta >= HeightDown))
         {
@@ -2119,7 +2118,7 @@ void BSTArrayBase_ctor(BSTArrayBase* array);
 
 inline void* AllocateMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // The reference-counted part of a reference.
@@ -2852,10 +2851,6 @@ class BSActorPathingMessageQueue {
 public:
   long uiRefCount;
 
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size,
-                         0, false);
-  }
   struct Messages {
     unsigned capacity;
     __declspec(align(8)) char localMessages[24];
@@ -2893,7 +2888,7 @@ public:
   virtual void Method4();
   virtual void Method5();
   virtual void Method6();
-  virtual const NiPoint3 &GetLocation() const;
+  virtual const NiPoint3 &GetLocationCoord() const;
   virtual TESObjectCELL *GetParentCell() const;
   virtual TESWorldSpace *GetWorldSpace() const;
   virtual float GetOuterBoundRadius() const;
@@ -3062,7 +3057,7 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor &arActor, TESQuest *apQuest,
     eState = BGSSandbox::STATE_GETTING_UP;
   TESObjectCELL *pcell = pLocation->GetParentCell();
   TESWorldSpace *world = pLocation->GetWorldSpace();
-  NiPoint3 packageLoc = pLocation->GetLocation();
+  NiPoint3 packageLoc = pLocation->GetLocationCoord();
   float fsearchDist = pLocation->GetOuterBoundRadius();
   if (!(fsearchDist > 0))
     fsearchDist = fSandBoxSearchRadius_uValue_str;
@@ -3132,10 +3127,6 @@ struct ParameterArray
 class BGSProcedureBase
 {
 public:
-    void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     void operator delete(void* memory);
 
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}

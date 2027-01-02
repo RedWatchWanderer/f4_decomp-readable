@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <string.h>
 #include "shared/BSStaticStringT.h"
@@ -483,9 +484,6 @@ public:
     unsigned long long StartOffset;
     PacketAlignedBuffer* pCurrentBuffer;
     BSFixedString NameText;
-    static void* operator new(size_t bytes) throw() {
-        return MemoryManager::Instance().Allocate(bytes, 0, false);
-    }
     AsyncReaderStream(const AsyncPtr& root, unsigned long long offset, unsigned size, const BSFixedString& name)
         : AsyncStream(size, root.pPtr->uiMinPacketSize), spSource(root), StartOffset(offset), pCurrentBuffer(0) {
         BSFixedString_ctor_2(&NameText, name);

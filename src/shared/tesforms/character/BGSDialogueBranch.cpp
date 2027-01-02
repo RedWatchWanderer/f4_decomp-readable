@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdarg.h>
 #include "shared/ScrapBuffer.h"
@@ -65,10 +65,9 @@ extern unsigned char BGSDialogueBranch_vftable[];
 uint64_t BGSDialogueBranch_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSDialogueBranch_vftable);
-    const uint64_t quest = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t quest =reinterpret_cast<const uint64_t&>(reinterpret_cast<::BGSDialogueBranch*>(self)->pQuest);
     if (quest != 0) {
-        const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x38);
-        TESQuest_RemoveBranch(quest, value281, self);
+        TESQuest_RemoveBranch(quest, *reinterpret_cast<const uint32_t*>(self + 0x38), self);
     }
     reinterpret_cast<BGSDialogueBranch*>(self)->InitializeData();
     return TESForm_dtor(self);
@@ -899,10 +898,6 @@ class TESQuest;
 class BGSDialogueBranch : public Base_TESForm_dtor
 {
 public:
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     virtual ~BGSDialogueBranch() throw()
     {
@@ -950,7 +945,7 @@ void TESForm_ctor(Result1*);
 
 Result1* ConcreteFormFactory_BGSDialogueBranch_119_Create()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x40, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x40));
 	if (r1)
 	{
 	TESForm_ctor(r1);

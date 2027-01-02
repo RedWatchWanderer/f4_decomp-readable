@@ -7,6 +7,7 @@
 #include "types/TESRegionSound.h"
 #include "types/TESRegionData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14028f7d0  shared/regions/TESRegionDataSound.cpp:49
 namespace ns_TESRegionDataSound_ctor {
@@ -228,7 +229,7 @@ public:
 
 inline void* MemoryManager::GlobalAllocate(size_t auiSize)
 {
-    return ::MemoryManager::Instance().Allocate(auiSize, 0, false);
+    return operator new(auiSize);
 }
 
 class BGSSoundDescriptorForm;

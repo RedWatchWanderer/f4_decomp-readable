@@ -4,6 +4,7 @@
 #include "NiTransform.h"
 #include <windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include "BSSpinLock.h"
 #include <type_traits>
@@ -961,7 +962,7 @@ extern "C" void BSShaderProperty_SetFlag(void* self, uint32_t flag, uint8_t valu
 
 extern "C" void* BSShaderResourceManager_CreateDefaultEffectShaderProperty(BSShaderResourceManager* self, bool abVertexColors, bool abSkinned)
 {
-    void* mem = MemoryManager::Instance().Allocate(0x88, false, false);
+    void* mem = operator new(0x88);
     void* pshprop;
     if (mem != nullptr) {
         pshprop = BSEffectShaderProperty_ctor(mem);
@@ -1518,7 +1519,7 @@ void* BSShaderResourceManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     IRendererResourceManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

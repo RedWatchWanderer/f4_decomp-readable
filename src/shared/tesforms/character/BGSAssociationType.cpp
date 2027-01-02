@@ -4,7 +4,7 @@
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
 #include "shared/TESModel.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSFixedStringCS.h"
 
 // @f4 0x14055b010  shared/tesforms/character/BGSAssociationType.cpp:25
@@ -493,7 +493,7 @@ AssociationTypeFactory* AssociationTypeFactory::ConcreteFormFactory_BGSAssociati
     this->ConcreteFormFactory<BGSAssociationType, 0x7f>::~ConcreteFormFactory();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 
     return this;
@@ -518,7 +518,7 @@ BGSAssociationTypeFormFactory* ConcreteObjectFormFactory_BGSAssociationType_Scal
     IFormFactory_UnregisterFormFactory(0x7f);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -558,7 +558,7 @@ BGSAssociationType* BGSAssociationType_scalar_deleting_dtor(BGSAssociationType* 
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -587,7 +587,7 @@ BGSAssociationType* ConcreteFormFactory<BGSAssociationType, static_cast<ENUM_FOR
     const int initialized = 2;
 
     const size_t objectSize = 0x48;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSAssociationType_ctor(storage);
     }

@@ -7,7 +7,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <type_traits>
 #include <stdint.h>
 #include <float.h>
@@ -741,7 +741,7 @@ void CombatBehaviorParallel_dtor(CombatBehaviorParallel* array)
         if (item)
         {
             CombatBehaviorThread_dtor(item);
-            MemoryManager::Instance().Deallocate(item, false);
+            operator delete(item);
         }
     }
 
@@ -758,6 +758,11 @@ void CombatBehaviorParallel_dtor(CombatBehaviorParallel* array)
 
 // @f4 0x1410c4200  game/ai/combat/CombatBehaviorFlowControl.cpp:429
 namespace ns_CombatBehaviorParallel_Enter {
+struct CombatBehaviorParallel
+{
+    int64_t ChildThreadArray_pBuffer; // +0x0
+};
+
 class CombatBehavior;
 class CombatBehaviorThread;
 void CombatBehaviorParallel_Enter(uint8_t *self);
@@ -775,7 +780,7 @@ void CombatBehaviorController_AddThreads(uint8_t *, uint8_t *);
 uint32_t BSTArrayBase_AddUninitialized(uint8_t *, uint8_t *, uint32_t, uint32_t);
 bool BSTArrayBase_SetAllocSize(uint8_t *, uint8_t *, uint32_t, uint32_t, uint32_t);
 
-inline uint32_t acc_8_1(uint8_t *r) { return *(uint32_t *)(r + 8); }
+inline uint32_t acc_8_1(uint8_t *r) { return reinterpret_cast<fields::CombatBehaviorParallel*>(r)->ChildThreadArray_iAllocSize; }
 
 void CombatBehaviorParallel_Enter(uint8_t *self)
 {
@@ -797,7 +802,7 @@ void CombatBehaviorParallel_Enter(uint8_t *self)
         m_s38.f1 = self;
         addUninitialized = BSTArrayBase_AddUninitialized(self + 0x10,(uint8_t *)&m_s38.f0, acc_8_1(self),8);
         m_s38.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
-        if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v2 != nullptr)) {
+        if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)(reinterpret_cast<CombatBehaviorParallel*>(self)->ChildThreadArray_pBuffer + (uint64_t)addUninitialized * 8), v2 != nullptr)) {
             *v2 = (uint64_t)(childThread);
         }
     }
@@ -817,9 +822,6 @@ public:
   void SetFailed(bool abFailed);
   void Ascend();
   void Abort();
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
   char pad000[0x138];
   CombatBehaviorTreeNode* pCurrentNode;
   char pad140[0x8];
@@ -901,9 +903,6 @@ public:
   ~CombatBehaviorThread();
   void Ascend();
   void Abort();
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
   char pad000[0x138];
   CombatBehaviorTreeNode* pCurrentNode;
   char pad140[0x8];
@@ -1038,10 +1037,6 @@ class CombatBehaviorThread
 public:
     CombatBehaviorThread(CombatBehaviorController* controller, CombatBehaviorThread* parent) throw();  // Q14: The constructor runs without an exception cleanup.
 
-    void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     void Descend(const CombatBehaviorTreeNode* node);
     static void Load(BGSLoadFormBuffer* buffer, CombatBehaviorThread* thread);
 
@@ -1230,7 +1225,7 @@ void CombatBehaviorDynamicConditionalNode_dtor(CombatBehaviorDynamicConditionalN
     if (arg1 != 0)
     {
         CombatBehaviorThread_dtor(arg1);
-        MemoryManager::Instance().Deallocate(arg1, false);
+        operator delete(arg1);
     }
 }
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_dtor
@@ -1454,7 +1449,7 @@ void CombatBehaviorDynamicConditionalNode::LoadGame(unsigned __int64 apLoadGameB
 {
 	AITimer_LoadGame(&UpdateTimer);
 	Type* pcurrentThread = CombatBehaviorController_pCurrentThread;
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x198, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)operator new(0x198);
 	unsigned __int64 v1 = r2;
 	if (r2)
 	{

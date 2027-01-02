@@ -32,7 +32,7 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/SlotBlock.h"
 #include "shared/TableEntry.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "shared/VolInt.h"
 #include "shared/Extra.h"
@@ -60,6 +60,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "fields/BSMultiStreamInstanceTriShape.h"
 
 namespace BSResource { struct ID; }
 
@@ -162,7 +163,6 @@ inline uint32_t decref_19(int64_t * v1, int64_t * grassNode)
 
 void BGSGrassManager_dtor(uint8_t *self)
 {
-    int64_t *v1;
     struct { uint32_t v; } w_v2;
 
     w_v2.v = etMemContextS;
@@ -170,13 +170,12 @@ void BGSGrassManager_dtor(uint8_t *self)
     ((BGSGrassManager *)(self))->Clear();
     uint8_t *oldInstanceData = *(uint8_t * *)&((fields::BGSGrassManager *)self)->pInstanceData;
     if (oldInstanceData != nullptr) {
-        MemoryManager::Instance().Deallocate((void *)(oldInstanceData), false);
+        operator delete[]((void *)(oldInstanceData));
     }
     etMemContextS = w_v2.v;
     int64_t *grassNode = *(int64_t * *)&((fields::BGSGrassManager *)self)->spGrassNode_m_pObject;
     if (grassNode != nullptr) {
-        v1 = grassNode + 1;
-        decref_19(v1, grassNode);
+        decref_19(grassNode + 1, grassNode);
     }
     BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_dtor (self + 0x40);
     BSTScatterTableBase_dtor_GrassType (self + 0x10);
@@ -351,7 +350,7 @@ bool BGSGrassManager::AddCellGrassFromFile(TESObjectCELL &arCell) throw() {
         CellGrassData *pcelldata = TESObjectCELL_GetGrassData(&arCell, shape);
         if (!pcelldata) {
           pcelldata = new (
-              MemoryManager::Instance().Allocate(sizeof(CellGrassData), 0, false)) CellGrassData;
+              operator new(sizeof(CellGrassData))) CellGrassData;
           pcelldata->pTriShape = shape;
           pcelldata->uiGrassTypeKey = uitypekey;
           pcelldata->GrassModelKey = grassName;
@@ -824,9 +823,6 @@ template <class Storage, class Args> struct Entry : EntryBase {
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -1020,9 +1016,6 @@ public:
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -1272,7 +1265,7 @@ struct HashTable
     int unk00;
     uint32_t count;      // 0x04
     uint32_t limit;      // 0x08
-    uint32_t unk0C;      // 0x0C
+    uint32_t uiLastFree;      // 0x0C
     void* end;           // 0x10
     int m_version;
     BSTScatterTableEntry_unsigned___int64_GrassType_ptr* buckets;   // 0x20
@@ -1301,7 +1294,7 @@ void BSTScatterTableBase_KillTable_uint64_GrassType_BSContainer(HashTable* table
         if (abFreeMemory)
         {
             BSTScatterTableEntry_unsigned___int64_GrassType_ptr* block = table->buckets;
-            MemoryManager::Instance().Deallocate((OwnedObject*)block, false);
+            ourFree((OwnedObject*)block);
             table->count = 0;
             table->buckets = 0;
         }
@@ -1311,7 +1304,7 @@ void BSTScatterTableBase_KillTable_uint64_GrassType_BSContainer(HashTable* table
         table->count = 0;
     }
     table->limit = table->count;
-    table->unk0C = table->count;
+    table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_uint64_GrassType_BSContainer
 
@@ -1343,11 +1336,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -1358,9 +1351,9 @@ void* BSTObjectArena_ctor_NiNode(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -2374,7 +2367,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_4
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2398,7 +2391,7 @@ BSTScatterTableEntry_NiObject_ptr_NiObject_ptr* BSTScatterTableEntry_NiObject_pt
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2421,7 +2414,7 @@ BSTScatterTableEntry_NiObject_ptr_bool* BSTScatterTableEntry_NiObject_ptr_bool::
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2444,7 +2437,7 @@ BSTScatterTableEntry_unsigned___int64_GrassType_ptr* BSTScatterTableEntry_unsign
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2474,7 +2467,7 @@ NiPointer_BSInstanceTriShape* NiPointer_BSInstanceTriShape_scalar_deleting_dtor(
 
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(pointer, false);
+        operator delete(pointer);
     }
 
     return pointer;
@@ -2541,15 +2534,11 @@ struct BGSQueuedGrassModelHandles : QueuedFile, PostFlushNotify {
     uint32_t BusyList;
 };
 
-static inline void HeapFree(void* block) {
-    MemoryManager::Instance().Deallocate(block, false);
-}
-
 // Destroys the queued collection and, when asked, returns its memory to the heap.
 BGSQueuedGrassModelHandles* BGSQueuedGrassModelHandles_scalar_deleting_dtor(BGSQueuedGrassModelHandles* self, unsigned int flags) {
     self->~BGSQueuedGrassModelHandles();
     if (flags & 1)
-        HeapFree(self);
+        operator delete(self);
     return self;
 }
 }   // namespace ns_BGSQueuedGrassModelHandles_scalar_deleting_dtor
@@ -2564,7 +2553,7 @@ void* CellGrassData_scalar_deleting_dtor(void* object, uint32_t flags)
     CellGrassData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2625,7 +2614,7 @@ void* GrassType_scalar_deleting_dtor(GrassType* self, unsigned int flags)
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2660,7 +2649,7 @@ BSResource::Location* BSResource_Location_scalar_deleting_dtor(BSResource::Locat
     location->BSResource::Location::~Location();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(location, false);
+        operator delete(location);
     }
     return location;
 }
@@ -3210,7 +3199,7 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(BSResource_Entry* object, void*
 // Allocates a heap object, initialises its base and clears its trailing fields.
 BSResource_Entry* BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB(void* owner, void* arID)
 {
-    BSResource_Entry* object = static_cast<BSResource_Entry*>(MemoryManager::Instance().Allocate(sizeof(BSResource_Entry), 0, false));
+    BSResource_Entry* object = static_cast<BSResource_Entry*>(operator new(sizeof(BSResource_Entry)));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->pNext = 0;
@@ -4648,7 +4637,7 @@ void BSGrassShaderProperty_SetWavePeriod(BSGrassShaderProperty* self, float afWa
 // @f4 0x140198aa0  bsmain/BSMultiStreamInstanceTriShape.h:145
 void BSMultiStreamInstanceTriShape_ShowGroup(uint64_t self, uint64_t auiIndex, uint64_t abShow)
 {
-    const uint64_t groupsBuffer = *reinterpret_cast<const uint64_t*>(self + 0x170);
+    const uint64_t groupsBuffer =reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::BSMultiStreamInstanceTriShape*>(self)->GroupsA_pBuffer);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(groupsBuffer + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
     if (value2 != 0) {
         *reinterpret_cast<uint8_t*>(value2 + 0x51) = static_cast<uint8_t>(static_cast<uint8_t>(abShow) == 0);

@@ -4,10 +4,16 @@
 #include <intrin.h>
 #include "shared/IFormFactory.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14031b1a0  shared/tesforms/objects/TESKey.cpp:22
 namespace ns_TESKey_ctor {
+struct TESKey
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+};
+
 uint64_t TESObjectMISC_ctor();
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 
@@ -30,7 +36,7 @@ uint64_t TESKey_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESBoundObject);
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESFullName);
     *reinterpret_cast<uint64_t*>(self + 0x78) = reinterpret_cast<uintptr_t>(TESKey_vftable_BGSModelMaterialSwap);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x2f;
+    reinterpret_cast<TESKey*>(self)->cFormType = 0x2f;
     *reinterpret_cast<uint64_t*>(self + 0xb8) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESIcon);
     *reinterpret_cast<uint64_t*>(self + 0xc8) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESValueForm);
     *reinterpret_cast<uint64_t*>(self + 0xd8) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESWeightForm);
@@ -448,7 +454,7 @@ ConcreteFormFactory<TESKey, 47>* ConcreteFormFactory_TESKey_47_scalar_deleting_d
 {
     object->ConcreteFormFactory<TESKey, 47>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -479,7 +485,7 @@ ConcreteFormFactory<TESKey, 47>* ConcreteObjectFormFactory_TESKey_47_19_1_scalar
 {
     object->ConcreteFormFactory<TESKey, 47>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -496,7 +502,7 @@ void* TESKey_scalar_deleting_dtor(void* object, uint32_t flags)
     TESKey_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -524,7 +530,7 @@ TESKey* ConcreteFormFactory<TESKey, static_cast<ENUM_FORM_ID>(47)>::DoCreate()
     const int initialized = 2;
 
     const size_t formSize = 0x168;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESKey_ctor(storage);
     }

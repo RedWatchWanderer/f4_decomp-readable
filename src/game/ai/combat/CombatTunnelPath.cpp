@@ -13,7 +13,7 @@
 #include "TESForm.h"
 #include <type_traits>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/CombatBlackboardMemberBase.h"
@@ -184,16 +184,17 @@ void Actor_GetActorHandle(uint64_t, uint64_t);
 uint64_t * CombatTunnelPathController_ctor(uint64_t *self,uint64_t apActor)
 
 {
+  fields::CombatTunnelPathController* pThis = reinterpret_cast<fields::CombatTunnelPathController*>(self);
   *self = (uint64_t)NiRefObject_vftable;
-  *(uint32_t *)(self + 1) = 0;
+  pThis->m_uiRefCount = 0;
   _InterlockedIncrement((long *)(&NiRefObject_ms_uiObjects));
   self[2] = 0;
   *self = (uint64_t)CombatTunnelPathController_vftable;
   Actor_GetActorHandle(apActor,(uint64_t)(self + 3));
-  *(uint32_t *)(self + 6) = 0xff7fffff;
+  reinterpret_cast<uint32_t&>(pThis->TunnelTimer_fStartTime) = 0xff7fffff;
   *(uint32_t *)&((fields::CombatTunnelPathController *)self)->TunnelTimer_fTargetTime = 0xff7fffff;
   self[4] = 0;
-  *(uint32_t *)(self + 7) = 0xff7fffff;
+  reinterpret_cast<uint32_t&>(pThis->UpdateTimer_fStartTime) = 0xff7fffff;
   *(uint32_t *)&((fields::CombatTunnelPathController *)self)->UpdateTimer_fTargetTime = 0xff7fffff;
   self[5] = 0;
   *(uint32_t *)(self + 8) = 0;
@@ -1581,7 +1582,7 @@ void* AutoRegisterCombatObject_CombatTunnelPathController_scalar_deleting_dtor(P
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1599,7 +1600,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_CombatTunnelPathController(Polymo
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1616,7 +1617,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_CombatTunnelPathController(Polymo
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1640,7 +1641,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatTunnelPathController_Scal
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1655,7 +1656,7 @@ void* CombatBlackboardKey_AITimer_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatBlackboardMemberBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1670,7 +1671,7 @@ void* CombatBlackboardMember_scalar_deleting_dtor_AITimer(void* apArg1, int apAr
     CombatBlackboardMemberBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1696,7 +1697,7 @@ CombatPathController* CombatPathController_scalar_deleting_dtor(CombatPathContro
     }
     CombatObjectBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1711,7 +1712,7 @@ void* CombatTunnelPathController_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatTunnelPathController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1818,8 +1819,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatTunnelPathController, CombatObjectBase>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x48, 0, false);  // sizeof(CombatTunnelPathController)
-    return memory ? new (memory) CombatTunnelPathController : 0;
+    return new CombatTunnelPathController;
 }
 }   // namespace ns_BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Create
 
@@ -2054,9 +2054,15 @@ uint32_t CombatEventT_CombatPathTeleportEvent_QEventID()
 }   // namespace ns_CombatEventT_CombatPathTeleportEvent_QEventID
 
 // @f4 0x1409bbc20  game/ai/combat/CombatTunnelPath.h:64
+struct CombatTunnelPathController
+{
+    char pad0[0x40];
+    unsigned Flags; // +0x40
+};
+
 bool CombatTunnelPathController_QFlag(unsigned* flags, uint32_t aFlags)
 {
-    return (flags[16] & aFlags) != 0;
+    return (reinterpret_cast<CombatTunnelPathController*>(flags)->Flags & aFlags) != 0;
 }
 
 // @f4 0x1409bbc30  game/ai/combat/CombatEvents.h:114

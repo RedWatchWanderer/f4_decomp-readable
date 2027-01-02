@@ -11,7 +11,7 @@
 #include <stdint.h>
 #include "Setting.h"
 #include <memory>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/AllocatorStub.h"
 #include "shared/BSTArrayIterator.h"
@@ -71,28 +71,21 @@ uint64_t FaderMenu_dtor(const FaderMenu* typed1)
     *reinterpret_cast<uint64_t*>((reinterpret_cast<uintptr_t>(typed1) + 0xf8) - 0xf8) = reinterpret_cast<uintptr_t>(FaderMenu_vftable_SWFToCodeFunctionHandler);
     *reinterpret_cast<uint64_t*>((reinterpret_cast<uintptr_t>(typed1) + 0xf8) - 0xe8) = reinterpret_cast<uintptr_t>(FaderMenu_vftable_BSInputEventUser);
     BSTValueEventSource_FaderMenuDisplayState_dtor((reinterpret_cast<uintptr_t>(typed1) + 0xf8));
-    const uint64_t value491 = typed1->m_FadeCallback;
-    if (value491 != 0) {
-        const uint64_t value611 = *reinterpret_cast<const uint64_t*>(value491);
-        reinterpret_cast<IFadeDoneCallback*>(value491)->OnFadeComplete();
+    if (typed1->m_FadeCallback != 0) {
+        reinterpret_cast<IFadeDoneCallback*>(typed1->m_FadeCallback)->OnFadeComplete();
     }
     const uint64_t oldFadeCallback = typed1->m_FadeCallback;
     if (oldFadeCallback != 0) {
         const uint32_t atomicValue791 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldFadeCallback)->value));
         if (atomicValue791 == 0) {
-            const uint64_t value851 = *reinterpret_cast<const uint64_t*>(oldFadeCallback);
             delete reinterpret_cast<DispatchInterface_5d*>(oldFadeCallback);
         }
     }
-    const uint64_t value951 = typed1->LoadingIcon;
-    if (value951 != 0) {
-        const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value951);
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value951);
+    if (typed1->LoadingIcon != 0) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(typed1->LoadingIcon);
     }
-    const uint64_t value1171 = typed1->FadeRect_mc;
-    if (value1171 != 0) {
-        const uint64_t value1291 = *reinterpret_cast<const uint64_t*>(value1171);
-        delete reinterpret_cast<DispatchInterface_89*>(value1171);
+    if (typed1->FadeRect_mc != 0) {
+        delete reinterpret_cast<DispatchInterface_89*>(typed1->FadeRect_mc);
     }
     return GameMenuBase_dtor(reinterpret_cast<uintptr_t>(typed1));
 }
@@ -783,7 +776,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<FaderMenuDispla
 {
     object->BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -797,7 +790,7 @@ void* BSTValueEventSource_FaderMenuDisplayState_scalar_deleting_dtor(void* apArg
     BSTValueEventSource_FaderMenuDisplayState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

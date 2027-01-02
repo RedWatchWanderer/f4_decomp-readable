@@ -18,6 +18,7 @@
 #include <functional>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include "TESObjectREFR.h"
 #include "BSTArray_inst.h"
@@ -443,11 +444,17 @@ ICallback* ExamineConfirmMenu_ICallback_ctor(ICallback* self, ExamineMenu* apThi
 
 // @f4 0x140235ff0  game/interface/UIMessageData.h:140
 namespace ns_IMessageBoxCallback_ctor {
+struct IMessageBoxCallback
+{
+    char pad0[0x8];
+    unsigned int uiRefCount; // +0x8
+};
+
 extern void* IMessageBoxCallback_vftable[];
 
 void** IMessageBoxCallback_ctor(void** apThis)
 {
-	*reinterpret_cast<unsigned int*>(apThis + 1) = 0;
+	reinterpret_cast<IMessageBoxCallback*>(apThis)->uiRefCount = 0;
 	*apThis = IMessageBoxCallback_vftable;
 	return apThis;
 }
@@ -460,20 +467,20 @@ struct S
 {
     int field00;        // 0x00
     int field04;        // 0x04
-    float field08;      // 0x08
-    int field0C;        // 0x0C
-    unsigned char field10;  // 0x10
+    float kLocation_z;      // 0x08
+    int uiPrimitiveCount;        // 0x0C
+    unsigned char bValid;  // 0x10
 };
 
 S* Workshop_IsLocationValidPrimitiveVisitor_ctor(S* self, S* arLocation)
 {
-    int* counter = &self->field0C;
+    int* counter = &self->uiPrimitiveCount;
     self->field00 = arLocation->field00;
     self->field04 = arLocation->field04;
-    self->field08 = arLocation->field08;
+    self->kLocation_z = arLocation->kLocation_z;
     *counter = 0;
-    self->field10 = 0;
-    self->field08 += 3.0f;
+    self->bValid = 0;
+    self->kLocation_z += 3.0f;
     return self;
 }
 }   // namespace ns_Workshop_IsLocationValidPrimitiveVisitor_ctor
@@ -1833,11 +1840,10 @@ struct hknpShapeInstance {
 
 hknpShapeInstance* hknpShapeInstance_ctor_Workshop(hknpShapeInstance* self)
 {
-    __m128 v0 = g_vectorfConstants_29_m128_f32_0;
     __m128 v1 = g_vectorfConstants_30_m128_f32_0;
     __m128 v2 = g_vectorfConstants_31_m128_f32_0;
     __m128 v3 = g_vectorfConstants_32_m128_f32_0;
-    self->m_transform.m_quad = v0;
+    self->m_transform.m_quad = g_vectorfConstants_29_m128_f32_0;
     self->m_transform_m_rotation_m_col1.m_quad = v1;
     self->m_transform_m_rotation_m_col2.m_quad = v2;
     self->m_transform_m_translation.m_quad = v3;
@@ -3924,11 +3930,6 @@ struct CallableSlot
     }
 };
 
-inline void FreeSlots(CallableSlot* slots)
-{
-    MemoryManager::Instance().Deallocate(slots, false);
-}
-
 struct BSTScatterTableBase
 {
     uint32_t unknown00;
@@ -3950,7 +3951,7 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_PowerUtils_GridConnection()
             --remaining;
             slot->Clear();
         }
-        FreeSlots(pTable);
+        ourFree(pTable);
         usage.uiSize = 0;
         usage.uiFree = 0;
         pTable = 0;
@@ -5190,27 +5191,27 @@ struct hknpClosestConnectPointCollector
     ~hknpClosestConnectPointCollector();
     void* m0; // +0x0
     uint8_t pad8[0x418];
-    unsigned char m420; // +0x420
+    unsigned char CandidatesA; // +0x420
     uint8_t pad421[0x1f];
-    unsigned char m440; // +0x440
+    unsigned char ClosestConnectPoint; // +0x440
     uint8_t pad441[0x6f];
-    unsigned char m4b0; // +0x4b0
+    unsigned char SmallestZRotationConnectPoint; // +0x4b0
     uint8_t pad4b1[0xaf];
-    BSConnectPoint_Parent* m560; // +0x560
+    BSConnectPoint_Parent* spParentConnectPoint; // +0x560
 };
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* pBuffer; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct BSConnectPoint_Parent
 {
     int uiRefCount; // +0x0
     uint8_t pad4[0x4];
-    unsigned char m8; // +0x8
+    unsigned char ParentName; // +0x8
     uint8_t pad9[0x7];
     void* Name; // +0x10
 };
@@ -5228,32 +5229,32 @@ void hknpUniqueBodyIdHitCollector_dtor(hknpClosestConnectPointCollector*);
 hknpClosestConnectPointCollector::~hknpClosestConnectPointCollector()
 {
     this->m0 = Workshop_hknpClosestConnectPointCollector_vftable;
-    Object2* sub = (Object2*)&this->m420;
-    if (sub->m0 != 0)
+    Object2* sub = (Object2*)&this->CandidatesA;
+    if (sub->pBuffer != 0)
     {
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
     }
-    void* value8 = this->m560;
-    if (this->m560 != 0)
+    void* value8 = this->spParentConnectPoint;
+    if (this->spParentConnectPoint != 0)
     {
-        BSConnectPoint_Parent* value3 = this->m560;
-        if (_InterlockedDecrement((long*)&this->m560->uiRefCount) == 0)
+        BSConnectPoint_Parent* value3 = this->spParentConnectPoint;
+        if (_InterlockedDecrement((long*)&this->spParentConnectPoint->uiRefCount) == 0)
         {
             BSFixedString_dtor(&value3->Name);
-            BSFixedString_dtor(&value3->m8);
+            BSFixedString_dtor(&value3->ParentName);
             MemoryManager::Instance().Deallocate(value3, false);
         }
         value8 = value3;
     }
-    Workshop_MatchingConnectPoint_dtor(&this->m4b0);
-    Workshop_MatchingConnectPoint_dtor(&this->m440);
-    if (sub->m0 != 0)
+    Workshop_MatchingConnectPoint_dtor(&this->SmallestZRotationConnectPoint);
+    Workshop_MatchingConnectPoint_dtor(&this->ClosestConnectPoint);
+    if (sub->pBuffer != 0)
     {
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
     }
-    BSTArrayBase_dtor(&sub->m10);
+    BSTArrayBase_dtor(&sub->iSize);
     BSTArrayHeapAllocator_dtor(sub);
     hknpUniqueBodyIdHitCollector_dtor(this);
 }
@@ -5981,7 +5982,7 @@ BSFile* BSFile_operator_shl_float(BSFile* object, void* arVal)
 namespace ns_BSContainer_ArrayElementDeleter_Workshop_DeletedItemInfo_operator_call {
 int BSContainer_ArrayElementDeleter_Workshop_DeletedItemInfo_operator_call(void* apArg1, void* apThing)
 {
-    MemoryManager::Instance().Deallocate(apThing, false);
+    operator delete(apThing);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_Workshop_DeletedItemInfo_operator_call
@@ -5995,7 +5996,7 @@ int BSContainer_ArrayElementDeleter_PowerUtils_PowerGrid_operator_call(void* apA
     if (apThing != 0)
     {
         PowerUtils_PowerGrid_dtor(apThing, apThing);
-        MemoryManager::Instance().Deallocate(apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -6010,7 +6011,7 @@ int BSContainer_ArrayElementDeleter_Workshop_WorkshopMenuNode_operator_call(void
     if (apThing != 0)
     {
         Workshop_WorkshopMenuNode_dtor(apThing, apThing);
-        MemoryManager::Instance().Deallocate(apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -6031,7 +6032,7 @@ int BSContainer_HashMapDeleter_operator_call_BSTSet(void* owner, void* unused, N
     if (apItem)
     {
         BSTScatterTableBase_dtor_PowerUtils_GridConnection(apItem->value);
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
     return BSContainer::Continue;
 }
@@ -6048,9 +6049,8 @@ uint32_t BSTScrapSet_SetForEachConstShimFunctor_lambda_06d9d0e3_operator_call(ui
     if (value1 == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
-    Workshop_ExtraData_RemoveConnection(value4, value3, value1, 0, 1);
+    Workshop_ExtraData_RemoveConnection(value4, *reinterpret_cast<const uint64_t*>(value2 + 0x8), value1, 0, 1);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_06d9d0e3_operator_call
@@ -6066,8 +6066,7 @@ public:
 
 uint64_t BSTSetBase_SetForEachConstShimFunctor_lambda_0befc65d_operator_call(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x18);
     if (value3 == 0) {
         std::_Xbad_function_call();
@@ -6129,12 +6128,9 @@ uint64_t TESForm_GetFormByNumericID(uint32_t);
 bool BSTSetBase_SetForEachConstShimFunctor_lambda_6c7925db_operator_call(uint64_t self, uint64_t akKey)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(akKey);
-    const uint64_t callResult1 = TESForm_GetFormByNumericID(value2);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1);
-    *reinterpret_cast<uint64_t*>(value4) = callResult1;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6);
+    const uint64_t callResult1 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(akKey));
+    *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(value1)) = callResult1;
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(value1));
     return value7 == static_cast<uint64_t>(0);
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_6c7925db_operator_call
@@ -6417,8 +6413,7 @@ void Workshop_FindWorkshopEditItem_operator_call(void* apThis, BSPointerHandle_T
             tmp5.HasChanged = 0x0; tmp5.ActivateDistChange = 0x0;
             tmp5.ConnectionTypeChange = 1;
             tmp5.Handle = BSUntypedPointerHandle_21_5_hNull;
-            void* result4 = Workshop_QSource_PickRefUpdateEvent(value5);
-            BSTEventSource_PickRefUpdateEvent_Notify(result4, &tmp5);
+            BSTEventSource_PickRefUpdateEvent_Notify(Workshop_QSource_PickRefUpdateEvent(value5), &tmp5);
         }
     }
     if (value3 != 0)
@@ -6927,7 +6922,7 @@ extern "C" BSPointerHandleSmartPointer* BSPointerHandleSmartPointer_scalar_delet
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6955,7 +6950,7 @@ void* BSTArray_scalar_deleting_dtor_BSTTuple3(BSTArray_BSTTuple3_TESObjectREFR_f
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6983,7 +6978,7 @@ void* BSTArray_scalar_deleting_dtor_TESBoundObject(BSTArray_BSTTuple_TESBoundObj
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7000,7 +6995,7 @@ void* BSTEventSink_Bleedout_Event_scalar_deleting_dtor(PolymorphicObject* object
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -7018,7 +7013,7 @@ void* BSTEventSink_LocationLinked_Event_scalar_deleting_dtor(PolymorphicObject* 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -7036,7 +7031,7 @@ void* BSTEventSink_TESHarvestEvent_ItemHarvested_scalar_deleting_dtor(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -7062,7 +7057,7 @@ BSTEventSink<TESDestructionStageChangedEvent>::BSTEventSink_TESDestructionStageC
     this->BSTEventSink::~BSTEventSink();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7073,7 +7068,7 @@ namespace ns_BSTEventSink_TESOpenCloseEvent_scalar_deleting_dtor {
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Receiver interface for an event type.
@@ -7113,7 +7108,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7136,7 +7131,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7155,7 +7150,7 @@ Object* BSTScatterTableEntry_scalar_deleting_dtor_PowerUtils_GridConnection(Obje
     object->pNext = 0;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7170,7 +7165,7 @@ void* BSTSet_scalar_deleting_dtor_PowerUtils(void* apArg1, int apArg2)
     BSTScatterTableBase_dtor_PowerUtils_GridConnection((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7190,7 +7185,7 @@ struct Parent
 {
     int uiRefCount; // +0x0
     uint8_t pad4[0x4];
-    unsigned char m8; // +0x8
+    unsigned char ParentName; // +0x8
     uint8_t pad9[0x7];
     void* Name; // +0x10
 };
@@ -7207,7 +7202,7 @@ BSTSmartPointer_BSConnectPoint_Parent* BSTSmartPointer_scalar_deleting_dtor_BSCo
         if (_InterlockedDecrement((long*)&apArg1->pPtr->uiRefCount) == 0)
         {
             BSFixedString_dtor(&value->Name);
-            BSFixedString_dtor(&value->m8);
+            BSFixedString_dtor(&value->ParentName);
             MemoryManager::Instance().Deallocate(value, false);
         }
         value6 = value;
@@ -7231,7 +7226,7 @@ void* std_Func_base_scalar_deleting_dtor_GridAdjacencyMapNode(PolymorphicObject*
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -7257,7 +7252,7 @@ GridConnectionFuncBase* GridConnectionFuncBase::std_Func_base_scalar_deleting_dt
 {
     vtable = std_Func_base_vftable_GridConnection;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7274,7 +7269,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_054c0f92(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -7292,7 +7287,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_0fbe6c20(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -7328,7 +7323,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_8ecb0e8b(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -7346,7 +7341,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_929d9fe2(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -7364,7 +7359,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_9656ec23(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -7385,7 +7380,7 @@ GridConnectionCallable* std_Func_impl_scalar_deleting_dtor_lambda_99b9e662(GridC
     callable->dispatch = std_Func_base_vftable_GridConnection;
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(callable, false);
+        operator delete(callable);
     }
     return callable;
 }
@@ -7402,7 +7397,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_a3113fde(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -7414,7 +7409,7 @@ namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_ad2bacf6 {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 namespace BSContainer
@@ -7460,7 +7455,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_c29ad068(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -7478,7 +7473,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_e0e04721(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -7621,7 +7616,7 @@ void* ExamineConfirmMenu_ICallback_scalar_deleting_dtor(PolymorphicObject* objec
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -7639,7 +7634,7 @@ void* IMessageBoxCallback_scalar_deleting_dtor(PolymorphicObject* object, uint32
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -7668,7 +7663,7 @@ Workshop_MainStatusHandler_scalar_deleting_dtor::Workshop_MainStatusHandler_scal
     MainStatus_UnregisterForStageEvents(this);
     vptr = BSTEventSink_MainStatus_StageEvent_vftable;
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 }   // namespace ns_Workshop_MainStatusHandler_scalar_deleting_dtor
@@ -7683,7 +7678,7 @@ void* PowerUtils_PowerGrid_scalar_deleting_dtor(void* object, uint32_t flags)
     PowerUtils_PowerGrid_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7700,7 +7695,7 @@ void* Workshop_RequestRepairCallback_scalar_deleting_dtor(PolymorphicObject* obj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -7718,7 +7713,7 @@ void* Workshop_RequestScrapCallback_scalar_deleting_dtor(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -7768,7 +7763,7 @@ void* Workshop_RequestStoreCallback_scalar_deleting_dtor(RequestStoreCallback* a
     apArg1->m0 = IMessageBoxCallback_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7784,7 +7779,7 @@ void* Workshop_WorkshopMenuNode_scalar_deleting_dtor(void* object, uint32_t flag
     Workshop_WorkshopMenuNode_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7832,7 +7827,7 @@ WorkshopReferenceEventSink* WorkshopReferenceEventSink::Workshop_WorkshopReferen
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8415,17 +8410,12 @@ uint32_t BSTObjectArena_Add_PowerUtils(BSTObjectArena* self, GridSaveLoadData* a
 {
     const uint64_t callResult1 = BSTObjectArena_Reserve_PowerUtils();
     if (callResult1 != 0) {
-        const uint32_t value2 = arElem->uiNode;
-        *reinterpret_cast<uint32_t*>(callResult1) = value2;
-        const uint32_t value4 = arElem->kConnection.uiConnection;
-        *reinterpret_cast<uint32_t*>(callResult1 + 0x4) = value4;
-        const uint32_t value6 = arElem->kConnection.uiConnector;
-        *reinterpret_cast<uint32_t*>(callResult1 + 0x8) = value6;
-        const uint32_t value8 = self->Size;
-        return (value8 - 1);
+        *reinterpret_cast<uint32_t*>(callResult1) = arElem->uiNode;
+        *reinterpret_cast<uint32_t*>(callResult1 + 0x4) = arElem->kConnection.uiConnection;
+        *reinterpret_cast<uint32_t*>(callResult1 + 0x8) = arElem->kConnection.uiConnector;
+        return (self->Size - 1);
     }
-    const uint32_t value2 = self->Size;
-    return (value2 - 1);
+    return (self->Size - 1);
 }
 }   // namespace ns_BSTObjectArena_Add_PowerUtils
 
@@ -8669,7 +8659,7 @@ template BSTScatterTableEntry<TESObjectREFR*, BSTArray<BSTTuple3<TESObjectREFR*,
 namespace ns_BSTScatterTableHeapAllocator_Allocate_PowerUtils_GridConnection {
 void* BSTScatterTableHeapAllocator_Allocate_PowerUtils_GridConnection(void*, uint32_t auiCount)
 {
-    return MemoryManager::Instance().Allocate(static_cast<uint64_t>(auiCount) * 16, 0, false);
+    return ourMalloc(static_cast<uint64_t>(auiCount) * 16);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PowerUtils_GridConnection
 
@@ -10072,7 +10062,7 @@ void* PowerUtils_PowerGrid_FindRadiatorToPowerItem(void* self, void* arRefr)
     capture.self = self;
     capture.presult = &presult;
 
-    FuncImpl* impl = (FuncImpl*)MemoryManager::Instance().Allocate(0x28, 0, false);
+    FuncImpl* impl = (FuncImpl*)operator new(0x28);
     if ((&impl)[0] == nullptr)
     {
         std::_Xbad_alloc();
@@ -10386,7 +10376,7 @@ float PowerUtils_PowerGrid_GetConditionalCapacity(void* self, const void* arGene
     capture.arGenerator = arGenerator;
     capture.capacity = &capacity;
 
-    FuncImpl* impl = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    FuncImpl* impl = (FuncImpl*)operator new(0x20);
     if ((&impl)[0] == nullptr)
     {
         std::_Xbad_alloc();
@@ -11644,7 +11634,6 @@ void* BSTScatterTableKernel_NoOpFunctor_BSTSet(void*, void*);
 void PowerUtils_PowerGrid_Merge(void* apArg1, PowerGrid* arGrid)
 {
     StackObj20 tmp;
-    void* result2;
     int count;
 
     tmp.m8 = apArg1;
@@ -11655,7 +11644,7 @@ void PowerUtils_PowerGrid_Merge(void* apArg1, PowerGrid* arGrid)
 
     if (tmp.m18 != 0)
     {
-        result2 = tmp.m18->_Delete_this((tmp.m18 != (void*)&tmp));
+        tmp.m18->_Delete_this((tmp.m18 != (void*)&tmp));
     }
 
     Object3* sub = (Object3*)&arGrid->m8;
@@ -11671,7 +11660,7 @@ void PowerUtils_PowerGrid_Merge(void* apArg1, PowerGrid* arGrid)
                 --count;
                 if (cur->pNext != 0)
                 {
-                    void* result3 = BSTScatterTableKernel_NoOpFunctor_BSTSet(cur, (uint8_t*)cur + 8);
+                    BSTScatterTableKernel_NoOpFunctor_BSTSet(cur, (uint8_t*)cur + 8);
                     cur->pNext = 0;
                 }
                 cur = (Object4*)((uint8_t*)cur + 0x18);

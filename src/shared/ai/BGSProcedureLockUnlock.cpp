@@ -34,7 +34,10 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "types/BGSProcessContext.h"
+#include "types/BGSProcessParams.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406e8250  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -207,12 +210,18 @@ void BGSProcedureLock_InitActorLocation(BGSProcedureLock *self, BGSProcessContex
 
 // @f4 0x1406e8400  shared/ai/BGSProcedureLockUnlock.cpp:139
 namespace ns_BGSProcedureLock_InitExecState {
+struct BGSProcessContext
+{
+    char pad0[0x8];
+    uint64_t rExecState; // +0x8
+};
+
 uint64_t BGSProcedureBase_AllocateLocation(uint64_t, uint64_t, uint32_t, uint64_t);
 uint64_t BGSProcedureBase_ParameterArray_GetParam_2(uint64_t, uint32_t, uint64_t);
 
 void BGSProcedureLock_InitExecState(uint64_t self, uint64_t arContext)
 {
-    const uint64_t execState = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
+    const uint64_t execState = reinterpret_cast<BGSProcessContext*>(arContext)->rExecState;
     BGSProcedureBase_AllocateLocation(self, arContext, 0, execState + 0x8);
     *reinterpret_cast<uint8_t*>(execState + 0x10) = 1;
     const uint64_t params = *reinterpret_cast<const uint64_t*>(arContext);
@@ -486,7 +495,7 @@ uint64_t BGSProcedureBase_AllocateLocation(uint64_t, uint64_t, uint32_t, uint64_
 
 void BGSProcedureUnlock_InitExecState(uint64_t self, uint64_t arContext)
 {
-    const uint64_t rexecState = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
+    const uint64_t rexecState = reinterpret_cast<const uint64_t&>(reinterpret_cast<BGSProcessContext*>(arContext)->rExecState);
     BGSProcedureBase_AllocateLocation(self, arContext, 0, rexecState + 0x8);
     *reinterpret_cast<uint8_t*>(rexecState + 0x10) = 0;
     *reinterpret_cast<uint8_t*>(rexecState + 0x12) = 0;
@@ -1863,7 +1872,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureLock(PolymorphicObjec
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1888,7 +1897,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureUnlock_ScalarDeletingDe
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1905,7 +1914,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureLock(PolymorphicObjec
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1923,7 +1932,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUnlock(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1939,7 +1948,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureLockParamTypes(void* apAr
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1953,7 +1962,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureUnlockParamTypes(void* p1
 {
     BGSProcedureBase_dtor(p1, flags);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p1, false);
+        operator delete(p1);
     }
     return p1;
 }
@@ -1970,7 +1979,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureLockUnlockExecState(Polymorp
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1995,7 +2004,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureLock_ScalarDeletingDestru
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2019,7 +2028,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureUnlock_ScalarDeletingDest
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2043,7 +2052,7 @@ void* BGSProcedureLock::BGSProcedureLock_scalar_deleting_dtor(unsigned int flags
 {
 	this->BGSProcedureLock::~BGSProcedureLock();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2070,7 +2079,7 @@ BGSProcedureLockUnlockExecState_scalar_deleting_dtor::BGSProcedureLockUnlockExec
     BGSProcedureLockUnlockExecState_RecycleChildren(this);
     vptr = IProcedureTreeExecState_vftable;
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 
@@ -2092,7 +2101,7 @@ void* BGSProcedureUnlock::BGSProcedureUnlock_scalar_deleting_dtor(unsigned int f
 {
 	this->BGSProcedureUnlock::~BGSProcedureUnlock();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2388,9 +2397,9 @@ const char* BGSProcedureTyped_BGSProcedureBase_kProcedureUnlockParamTypes_QTypeS
 // @f4 0x1406ea0f0  shared/ai/BGSProcessContext.h:105
 // Stores a byte into the object at offset 0x1c.
 // src: reasoned name from the stored field offset
-void BGSVisitProceduresInitActorLocation_SetRandomizeLocation(unsigned char* object, unsigned char abRandomize)
+void BGSVisitProceduresInitActorLocation_SetRandomizeLocation(BGSVisitProceduresInitActorLocation* object, unsigned char abRandomize)
 {
-    object[0x1c] = abRandomize;
+    reinterpret_cast<unsigned char&>(object->bRandomizeLocationInInterior) = abRandomize;
 }
 
 // @f4 0x142a5d420  bsmain/bspointerhandlemanager.h:615

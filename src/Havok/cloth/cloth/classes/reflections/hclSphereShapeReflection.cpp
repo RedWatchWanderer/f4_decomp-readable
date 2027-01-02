@@ -595,7 +595,7 @@ struct hkSphere { hkVector4f pos; };
 class hclSphereShape
 {
 public:
-    virtual void getClosestPointVirtual(
+    virtual void getClosestPoint(
         hkVector4f const& localPos, hkSimdFloat32 const& particleRadius,
         unsigned short particleIndex,
         hkVector4f& pointOnSurface, hkVector4f& normal,
@@ -607,7 +607,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141e01fb0
-void hclSphereShape::getClosestPointVirtual(
+void hclSphereShape::getClosestPoint(
     hkVector4f const& localPos, hkSimdFloat32 const& particleRadius,
     unsigned short particleIndex,
     hkVector4f& pointOnSurface, hkVector4f& normal,

@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "hkPlanarPrelude.h"
 #include <string.h>
 #include <new>
@@ -1092,7 +1093,7 @@ namespace ns_BSTScatterTableBase_KillTable_hkbAnimationBindingWithTriggers {
 extern void BSFixedString_dtor(void* str);
 
 __forceinline void BSFree(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    ourFree(p);
 }
 
 struct BSFixedString {
@@ -1814,14 +1815,12 @@ public:
 };
 void CleanupQueue_CleanupNow_BSSubBehaviorGraphSingletonDataQueuePolicy(uint64_t self,int64_t *aItem)
 {
-    int *v1;
 
     MemoryContextScope ctx0(0x73);
     uint64_t *v3 = (uint64_t *)*aItem;
     if (v3 != nullptr) {
         _InterlockedIncrement((long *)&*(int *)(v3 + 6));
-        v1 = (int *)(v3 + 6);
-        if (_InterlockedDecrement((long *)&*v1) == 0) {
+        if (_InterlockedDecrement((long *)&*(int *)(v3 + 6)) == 0) {
             (**(vfunc_t **)*v3)(v3,1);
         }
     }
@@ -2558,7 +2557,7 @@ public:
 template <class T>
 inline const BSTSmartPointer<T>& BSAutoQueuedResourceCollection<T>::operator->() {
     if (!spCollection) {
-        void* pMemory = MemoryManager::Instance().Allocate(sizeof(T), 0, false);
+        void* pMemory = operator new(sizeof(T));
         spCollection = pMemory ? new (pMemory) T(ePriority, pParent) : 0;
     }
     return spCollection;

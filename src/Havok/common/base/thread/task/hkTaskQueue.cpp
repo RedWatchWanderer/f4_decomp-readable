@@ -1388,7 +1388,7 @@ struct hkTaskQueue
     void* m_queueSpu_m_contents_m_data;
     int m_queueSpu_m_contents_m_size;
     int m_queueSpu_m_contents_m_capacityAndFlags;
-    bool m88;
+    bool m_queueLock;
     uint8_t pad89[0x27];
     void* mb0;
     uint8_t padb8[0x10];
@@ -1408,7 +1408,7 @@ struct hkMemoryAllocator
 struct Object4
 {
     uint8_t pad0[0x4c];
-    unsigned char m4c;
+    unsigned char m_pod_m_isEmpty;
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -1447,7 +1447,7 @@ void hkTaskQueue::hkTaskQueue_dtor()
     hkSemaphore_dtor(&apArg1->m_taskAvailableSignal);
     void* vtbl = hkBaseObject_vftable;
     (&apArg1->mb0)[0] = vtbl;
-    DeleteCriticalSection(&apArg1->m88);
+    DeleteCriticalSection(&apArg1->m_queueLock);
     clearAndDeallocate((Object3*)&apArg1->m_queueSpu_m_contents_m_data, 8);
     Object3* rdi = (Object3*)((char*)apArg1 + 0x68);
     clearAndDeallocate(rdi, 8);
@@ -1461,7 +1461,7 @@ void hkTaskQueue::hkTaskQueue_dtor()
     for (int i = 0; i < apArg1->m_graphInfos_m_elements_m_size; ++i)
     {
         Object4* sub2 = (Object4*)((uint8_t*)apArg1->m_graphInfos_m_elements_m_data + (__int64)i * 0x58);
-        if (!sub2->m4c)
+        if (!sub2->m_pod_m_isEmpty)
         {
             hkTaskScheduler_dtor(sub2);
         }

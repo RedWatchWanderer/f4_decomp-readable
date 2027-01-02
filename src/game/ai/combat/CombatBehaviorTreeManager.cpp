@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSFixedString.h"
 #include "BSTSingletonImplicit.h"
@@ -1188,7 +1189,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorParall
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1208,7 +1209,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorPa
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1223,7 +1224,7 @@ void* CombatBehaviorParallel_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatBehaviorParallel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1462,12 +1463,12 @@ class CombatBehaviorParallel;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorNode_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is above 0
+bool CombatBehaviorNode_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is above 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorParallel>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is above 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorParallel>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorParallel>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is above 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorParallel_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorParallel>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorNode_Validate(apNode);
 }

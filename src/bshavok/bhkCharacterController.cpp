@@ -19,6 +19,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include <new>
 #include <utility>
@@ -505,6 +506,12 @@ DamageImpactData::DamageImpactData(const DamageImpactData& arSource)
 
 // @f4 0x141d95ff0  bshavok/bhkCharacterController.cpp:497
 namespace ns_DamageImpactData_operator_assign {
+struct DamageImpactData
+{
+    char pad0[0x30];
+    uint64_t spColObj; // +0x30
+};
+
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -518,27 +525,23 @@ public:
 uint64_t DamageImpactData_operator_assign(uint64_t arg1, uint64_t arSource)
 {
     if (arg1 != arSource) {
-        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-        const uint64_t value251 = *reinterpret_cast<const uint64_t*>(arSource + 0x30);
+        const uint64_t value211 = reinterpret_cast<DamageImpactData*>(arg1)->spColObj;
+        const uint64_t value251 = reinterpret_cast<DamageImpactData*>(arSource)->spColObj;
         if (value211 != value251) {
             if (value251 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value251)->value);
             }
-            *reinterpret_cast<uint64_t*>(arg1 + 0x30) = value251;
+            reinterpret_cast<DamageImpactData*>(arg1)->spColObj = value251;
             if (value211 != 0) {
                 const uint32_t atomicValue521 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value211)->value));
                 if (atomicValue521 == 0) {
-                    const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value211);
                     reinterpret_cast<NiRefObject*>(value211)->DeleteThis();
                 }
             }
         }
-        const __m128 value641 = _mm_load_ps(reinterpret_cast<const float*>(arSource));
-        _mm_store_ps(reinterpret_cast<float*>(arg1), value641);
-        const __m128 value701 = _mm_load_ps(reinterpret_cast<const float*>(arSource + 0x10));
-        _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x10), value701);
-        const __m128 value781 = _mm_load_ps(reinterpret_cast<const float*>(arSource + 0x20));
-        _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x20), value781);
+        _mm_store_ps(reinterpret_cast<float*>(arg1), _mm_load_ps(reinterpret_cast<const float*>(arSource)));
+        _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x10), _mm_load_ps(reinterpret_cast<const float*>(arSource + 0x10)));
+        _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x20), _mm_load_ps(reinterpret_cast<const float*>(arSource + 0x20)));
     }
     return arg1;
 }
@@ -2719,6 +2722,16 @@ void bhkCharacterController::EnableStepHeightMod()
 
 // @f4 0x141d9a610  bshavok/bhkCharacterController.cpp:3079
 namespace ns_bhkCharacterController_Reset {
+struct bhkCharacterController
+{
+    char pad0[0x1E0];
+    __m128 hkSupportNorm; // +0x1E0
+    char pad1F0[0x78];
+    bhkICharOrientationController* pOrientationCtrl; // +0x268
+    char pad270[0x90];
+    unsigned int iFlags; // +0x300
+};
+
 struct bhkICharOrientationController {
     virtual void Unused0();
     virtual void Unused1();
@@ -2735,9 +2748,10 @@ struct bhkICharOrientationController {
 // Clears bit 2 of the flags at +0x300 and the vector at +0x1E0, then resets the listener at +0x268.
 void bhkCharacterController_Reset(char* object)
 {
-    *reinterpret_cast<uint32_t*>(object + 0x300) &= ~4u;
-    *reinterpret_cast<__m128*>(object + 0x1E0) = _mm_setzero_ps();
-    (*reinterpret_cast<bhkICharOrientationController**>(object + 0x268))->ResetSupportImpl();
+    bhkCharacterController* pBhkCharacterController = reinterpret_cast<bhkCharacterController*>(object);
+    pBhkCharacterController->iFlags &= ~4u;
+    pBhkCharacterController->hkSupportNorm = _mm_setzero_ps();
+    (pBhkCharacterController->pOrientationCtrl)->ResetSupportImpl();
 }
 }   // namespace ns_bhkCharacterController_Reset
 
@@ -4529,7 +4543,7 @@ public:
 struct hknpShapeCastQuery : public hknpCollisionQuery {
     const hknpConvexShape* m_shape;           // 0x20
     hkUint8 m_pad28[0x18];                    // 0x28
-    hkVector4f m_ray;                         // 0x40
+    hkVector4f m_ray_m_direction;                         // 0x40
     hkUint8 m_pad50[0x10];                    // 0x50
     hkFloat32 m_maxExtraPenetration;          // 0x60
     hkFloat32 m_startFraction;                // 0x64
@@ -4972,7 +4986,7 @@ void hknpCastShapeFuncs_castShapeConvex_bhkCharacterController(
             hitFound = true;
             break;
         }
-        curBToA.getTranslation() = query.m_ray;
+        curBToA.getTranslation() = query.m_ray_m_direction;
         hkSimdFloat32 proj = curBToA.getTranslation().dot3(hitNormal);
         if (proj >= zero) {
             break;
@@ -7115,7 +7129,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_DamageImpactData(OwnedObject* ob
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7192,7 +7206,7 @@ void* bhkCharacterControllerShapeManager_scalar_deleting_dtor(void* apArg1, int 
     bhkCharacterControllerShapeManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7295,7 +7309,7 @@ bhkICharOrientationController* bhkICharOrientationController::bhkICharOrientatio
     this->bhkICharOrientationController::~bhkICharOrientationController();
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8131,9 +8145,9 @@ template <class Entry>
 struct BSTScatterTableHeapAllocator {
     Entry* Allocate(uint32_t count)
     {
-        return static_cast<Entry*>(MemoryManager::Instance().Allocate(count * sizeof(Entry), 0, false));
+        return static_cast<Entry*>(ourMalloc(count * sizeof(Entry)));
     }
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
     Entry* entries;
@@ -8243,8 +8257,8 @@ struct hknpBSMaterialEntry {
     void* vtable;
     uint32_t flags;
     uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint32_t m_uiFilterInfo;
+    uint32_t m_uiMaterialCRC;
     uint32_t unk18;
 };
 
@@ -8275,8 +8289,8 @@ void hkArrayBase_hknpBSMaterial_pushBack(hkArrayBase_hknpBSMaterial* table, void
     if (entry != 0) {
         entry->flags = 0xffff0001;
         entry->vtable = &hknpBSMaterial_vftable;
-        entry->unk10 = t->m_uiFilterInfo;
-        entry->unk14 = t->m_uiMaterialCRC;
+        entry->m_uiFilterInfo = t->m_uiFilterInfo;
+        entry->m_uiMaterialCRC = t->m_uiMaterialCRC;
     }
     table->m_size++;
 }
@@ -8326,8 +8340,8 @@ struct hknpBSMaterialEntry {
     void* vtable;
     uint32_t flags;
     uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint32_t m_uiFilterInfo;
+    uint32_t m_uiMaterialCRC;
     uint32_t unk18;
 };
 
@@ -8358,8 +8372,8 @@ void hkArray_hknpBSMaterial_hkContainerHeapAllocator_pushBack(hkArray_hknpBSMate
     if (entry != 0) {
         entry->flags = 0xffff0001;
         entry->vtable = &hknpBSMaterial_vftable;
-        entry->unk10 = e->m_uiFilterInfo;
-        entry->unk14 = e->m_uiMaterialCRC;
+        entry->m_uiFilterInfo = e->m_uiFilterInfo;
+        entry->m_uiMaterialCRC = e->m_uiMaterialCRC;
     }
     table->m_size++;
 }

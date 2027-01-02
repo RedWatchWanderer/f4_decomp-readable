@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include "shared/NiAnimationKey.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c4c5f0  gamebryo/corelibs/nianimation/NiBezRotKey.cpp:20
 extern uint8_t bRegistered_NiBezRotKey;
@@ -31,8 +32,7 @@ extern uint64_t NiAnimationKey_ms_inserts_14;
 
 uint32_t NiBezRotKey_RegisterLoader()
 {
-    const uint8_t value1 = bRegistered_NiBezRotKey;
-    if (value1 != 0) {
+    if (bRegistered_NiBezRotKey != 0) {
         return 0;
     }
     bRegistered_NiBezRotKey = 1;
@@ -98,7 +98,7 @@ void NiBezRotKey_DeleteArray(void* apArg1)
     if (apArg1 != 0)
     {
         void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
     }
 }
 

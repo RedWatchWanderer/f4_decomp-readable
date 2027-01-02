@@ -2,7 +2,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTArrayIterator.h"
 
 // @f4 0x140831260  bscore/BSTArray.h:700
@@ -38,9 +38,6 @@ namespace {
 struct KeywordStringSearchNode {
     BSTArray<KeywordStringSearchNode*, BSTArrayHeapAllocator> ChildrenA;
 
-    static void operator delete(void* memory) {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 }
 

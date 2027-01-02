@@ -1384,6 +1384,17 @@ void hkbBehaviorClient::handleCharacterSteppedInfo(const hkbCharacterSteppedInfo
 
 // @f4 0x141f46090  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:763
 namespace ns_hkbBehaviorClient_handleCharacterSkinInfo {
+struct hkbCharacterSkinInfo
+{
+    char pad0[0x10];
+    unsigned __int64 m_characterId; // +0x10
+    int64_t m_deformableSkins_m_data; // +0x18
+    int m_deformableSkins_m_size; // +0x20
+    char pad24[0x4];
+    int64_t m_rigidSkins_m_data; // +0x28
+    int m_rigidSkins_m_size; // +0x30
+};
+
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkContainerHeapAllocator_s_alloc;
 extern void hkError_messageWarning(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -1394,12 +1405,13 @@ extern uint64_t hkbBehaviorClient_getCharacterStateById(uint64_t, uint64_t);
 
 void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
 {
+  hkbCharacterSkinInfo* pHkbCharacterSkinInfo = reinterpret_cast<hkbCharacterSkinInfo*>(info);
   uint32_t value1;
   int value2;
   uint64_t *value3;
   int64_t *listeners_m_data;
   uint64_t value6;
-  int64_t value7;
+  int64_t i;
   int64_t value8;
   uint64_t *value9;
   int index;
@@ -1407,49 +1419,49 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
   uint8_t ostr [32];
   uint8_t assertBuf [512];
 
-  int64_t value5 = hkbBehaviorClient_getCharacterStateById((uint64_t)(self), *(uint64_t *)(info + 0x10));
+  int64_t value5 = hkbBehaviorClient_getCharacterStateById((uint64_t)(self), pHkbCharacterSkinInfo->m_characterId);
   if (value5 != 0) {
     index = 0;
     *(uint32_t *)(value5 + 0x18) = 0;
     *(uint32_t *)(value5 + 0x28) = 0;
     value1 = *(uint32_t *)(value5 + 0x1c);
-    if ((int)(value1 & 0x3fffffff) < *(int *)(info + 0x20)) {
+    if ((int)(value1 & 0x3fffffff) < pHkbCharacterSkinInfo->m_deformableSkins_m_size) {
       if ((value1 & 0x80000000) == 0) {
         ((hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc)->bufFree(*(void **)(value5 + 0x10), (int)((value1 & 0x3fffffff) * 8));
       }
-      reqBytes = *(int *)(info + 0x20) << 3;
+      reqBytes = pHkbCharacterSkinInfo->m_deformableSkins_m_size << 3;
       value6 = (uint64_t)((hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc)->bufAlloc(reqBytes);
       *(uint64_t *)(value5 + 0x10) = value6;
       *(int *)(value5 + 0x1c) = reqBytes / 8;
     }
-    value2 = *(int *)(info + 0x20);
-    value7 = (int64_t)value2;
+    value2 = pHkbCharacterSkinInfo->m_deformableSkins_m_size;
+    i = (int64_t)value2;
     value3 = *(uint64_t **)(value5 + 0x10);
     *(int *)(value5 + 0x18) = value2;
-    value8 = *(int64_t *)(info + 0x18);
+    value8 = pHkbCharacterSkinInfo->m_deformableSkins_m_data;
     if (0 < value2) {
       value9 = value3;
       do {
         *value9 = *(uint64_t *)((value8 - (int64_t)value3) + (int64_t)value9);
-        --value7;
+        --i;
         ++value9;
-      } while (value7 != 0);
+      } while (i != 0);
     }
     value1 = *(uint32_t *)(value5 + 0x2c);
-    if ((int)(value1 & 0x3fffffff) < *(int *)(info + 0x30)) {
+    if ((int)(value1 & 0x3fffffff) < pHkbCharacterSkinInfo->m_rigidSkins_m_size) {
       if ((value1 & 0x80000000) == 0) {
         ((hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc)->bufFree(*(void **)(value5 + 0x20), (int)((value1 & 0x3fffffff) * 8));
       }
-      reqBytes = *(int *)(info + 0x30) << 3;
+      reqBytes = pHkbCharacterSkinInfo->m_rigidSkins_m_size << 3;
       value6 = (uint64_t)((hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc)->bufAlloc(reqBytes);
       *(uint64_t *)(value5 + 0x20) = value6;
       *(int *)(value5 + 0x2c) = reqBytes / 8;
     }
-    value2 = *(int *)(info + 0x30);
+    value2 = pHkbCharacterSkinInfo->m_rigidSkins_m_size;
     value8 = (int64_t)value2;
     value3 = *(uint64_t **)(value5 + 0x20);
     *(int *)(value5 + 0x28) = value2;
-    value5 = *(int64_t *)(info + 0x28);
+    value5 = pHkbCharacterSkinInfo->m_rigidSkins_m_data;
     if (0 < value2) {
       value9 = value3;
       do {
@@ -1462,7 +1474,7 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
       value5 = 0;
       do {
         listeners_m_data = *(int64_t **)(value5 + *(int64_t *)&((fields::hkbBehaviorClient *)self)->m_listeners_m_data);
-        ((Callback3V)(*(uint64_t *)(*listeners_m_data + 0x38)))((uint64_t)(listeners_m_data), (uint64_t)(self), *(uint64_t *)(info + 0x10));
+        ((Callback3V)(*(uint64_t *)(*listeners_m_data + 0x38)))((uint64_t)(listeners_m_data), (uint64_t)(self), pHkbCharacterSkinInfo->m_characterId);
         ++index;
         value5 += 8;
       } while (index < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size);
@@ -1556,20 +1568,28 @@ void hkbBehaviorClient::handleLinkedSymbolInfo(const hkbLinkedSymbolInfo& info)
 
 // @f4 0x141f47290  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:1100
 namespace ns_hkbBehaviorClient_handleCharacterSelectedInfo {
+struct hkbCharacterSelectedInfo
+{
+    char pad0[0x10];
+    unsigned __int64 m_characterId; // +0x10
+    int m_scriptDebuggingPort; // +0x18
+};
+
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkbBehaviorClient_handleCharacterSelectedInfo(int64_t self,int64_t info)
 {
+  hkbCharacterSelectedInfo* pHkbCharacterSelectedInfo = reinterpret_cast<hkbCharacterSelectedInfo*>(info);
   int64_t *listeners_m_data;
   int64_t index2;
 
   int index = 0;
-  *&((fields::hkbBehaviorClient *)self)->m_selectedCharacterId = *(uint64_t *)(info + 0x10);
+  *&((fields::hkbBehaviorClient *)self)->m_selectedCharacterId = reinterpret_cast<uint64_t&>(pHkbCharacterSelectedInfo->m_characterId);
   if (0 < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size) {
     index2 = 0;
     do {
       listeners_m_data = *(int64_t **)(index2 + *(int64_t *)&((fields::hkbBehaviorClient *)self)->m_listeners_m_data);
-      ((Callback4V)(*(uint64_t *)(*listeners_m_data + 0x50)))((uint64_t)(listeners_m_data), (uint64_t)(self), *(uint64_t *)(info + 0x10), (uint64_t)(*(uint32_t *)(info + 0x18)));
+      ((Callback4V)(*(uint64_t *)(*listeners_m_data + 0x50)))((uint64_t)(listeners_m_data), (uint64_t)(self), reinterpret_cast<uint64_t&>(pHkbCharacterSelectedInfo->m_characterId), (uint64_t)(reinterpret_cast<uint32_t&>(pHkbCharacterSelectedInfo->m_scriptDebuggingPort)));
       ++index;
       index2 += 8;
     } while (index < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size);

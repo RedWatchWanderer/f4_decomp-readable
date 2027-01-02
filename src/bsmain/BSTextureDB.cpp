@@ -14,7 +14,7 @@
 #include <atomic>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTAtomicValue.h"
 #include "shared/Bucket.h"
 #include "shared/Ctrl.h"
@@ -1170,19 +1170,19 @@ int BSTextureDB_CreateNullTexture(void* apNameText, NiPointer_NiTexture* apArg2)
     NiTexture* result2 = NiTexture_Create(result, 0, 1);
     if (apArg2->m_pObject != (void*)result2)
     {
-        NiRefObject* value4 = apArg2->m_pObject;
+        NiRefObject* ptmp = apArg2->m_pObject;
         if (result2 != 0)
         {
             void* value3 = apArg2->m_pObject;
             _InterlockedIncrement((long*)&result2->m_uiRefCount);
-            value4 = (NiRefObject*)value3;
+            ptmp = (NiRefObject*)value3;
         }
         apArg2->m_pObject = (NiRefObject*)result2;
-        if (value4 != 0)
+        if (ptmp != 0)
         {
-            if (_InterlockedDecrement((long*)&value4->m_uiRefCount) == 0)
+            if (_InterlockedDecrement((long*)&ptmp->m_uiRefCount) == 0)
             {
-                value4->DeleteThis();
+                ptmp->DeleteThis();
             }
         }
     }
@@ -1838,11 +1838,10 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 uint8_t BSTextureDB_lambda_0084b712_operator_call(lambda_0084b712* self, layout::BSResource_RHandleType_Entry_NiTexture* aHandle)
 {
-    layout::BSResource_Entry_NiTexture* value1 = aHandle->pEntry;
-    const uint64_t callResult1 = BSTextureStreamer_ExistsIn(reinterpret_cast<uint64_t>(value1));
+    const uint64_t callResult1 = BSTextureStreamer_ExistsIn(reinterpret_cast<uint64_t>(aHandle->pEntry));
     if (static_cast<uint8_t>(callResult1) != 0) {
-        const uint32_t handleEntry = self->aeNewPriority;
-        if (handleEntry == 0) {
+        const uint32_t value3 = self->aeNewPriority;
+        if (value3 == 0) {
             const uint64_t callResult2 = BSTextureStreamer_WaitForStreamedHandle(aHandle);
             return 1;
         }
@@ -1978,9 +1977,6 @@ public:
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -2718,18 +2714,18 @@ void BSResource_EntryBase_ctor_uint(void*, const BSResource::ID&, unsigned int);
 struct Object
 {
     uint8_t pad0[0x18];
-    void* field1;
-    void* field2;
-    int32_t field3;
+    void* pNext;
+    void* Data;
+    int32_t UserFlags;
 };
 
 void* BSResource_Entry_ctor_NiTexture_BSTextureDB_uint(void* apArg1, const BSResource::ID& arNameID, unsigned int aInitialCtrl)
 {
     BSResource_EntryBase_ctor_uint(apArg1, arNameID, aInitialCtrl);
     Object* obj = static_cast<Object*>(apArg1);
-    obj->field1 = nullptr;
-    obj->field2 = nullptr;
-    obj->field3 = 0;
+    obj->pNext = nullptr;
+    obj->Data = nullptr;
+    obj->UserFlags = 0;
     return apArg1;
 }
 }   // namespace ns_BSResource_Entry_ctor_NiTexture_BSTextureDB_uint
@@ -3336,15 +3332,11 @@ struct QueuedCollection : QueuedFile, PostFlushNotify {
     uint32_t BusyList;
 };
 
-static inline void HeapFree(void* block) {
-    MemoryManager::Instance().Deallocate(block, false);
-}
-
 // Destroys the queued collection and, when asked, returns its memory to the heap.
 QueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BSTextureDB_2(QueuedCollection* self, unsigned int flags) {
     self->~QueuedCollection();
     if (flags & 1)
-        HeapFree(self);
+        operator delete(self);
     return self;
 }
 }   // namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSTextureDB_2
@@ -3358,7 +3350,7 @@ void* BSResource_EntryDB_BSTextureDB_DBTraits_scalar_deleting_dtor(void* apArg1,
     BSResource_EntryDB_BSTextureDB_DBTraits_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3379,7 +3371,7 @@ void* ITextureDB::ITextureDB_scalar_deleting_dtor(unsigned int flags)
 {
 	this->ITextureDB::~ITextureDB();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3400,7 +3392,7 @@ void* ITextureDB::BSTextureDB_NiTextureDBForwarded_scalar_deleting_dtor(unsigned
 {
 	this->ITextureDB::~ITextureDB();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3444,7 +3436,7 @@ QueuedHandles* BSTextureDB_QueuedHandles_scalar_deleting_dtor(QueuedHandles* pQu
     QueuedFile_dtor(pQueuedHandles);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(pQueuedHandles, false);
+        operator delete(pQueuedHandles);
     }
     return pQueuedHandles;
 }
@@ -4041,7 +4033,7 @@ void BSResource_EntryBase_ctor_uint(Result1*, unsigned __int64, unsigned int);
 
 Result1* BSResource_REntryCache_Create_NiTexture_BSTextureDB_uint(void*, unsigned __int64 arID, unsigned int aInitialCtrl)
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x30, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x30));
 	if (r1)
 	{
 	BSResource_EntryBase_ctor_uint(r1, arID, aInitialCtrl);
@@ -5017,7 +5009,7 @@ struct Object2
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    Object4* m_pObject; // +0x0
 };
 
 struct Object4
@@ -5042,15 +5034,15 @@ int BSResource_EntryDBBase_RegisterAt_BSTextureDB(Object* arNameID, void* arData
 {
     Object2* pentry = BSResource_REntryCache_AcquireFresh_NiTexture(&arNameID->m80, arData, arResult, apArg1);
     BSResource_RHandleType_operator_assign_TESDataHandler(apArg1, pentry);
-    if ((void*)pentry->Data != arResult->m0)
+    if ((void*)pentry->Data != arResult->m_pObject)
     {
-        void* value5 = arResult->m0;
+        void* value5 = arResult->m_pObject;
         Object5* value6 = pentry->Data;
-        if (arResult->m0 != 0)
+        if (arResult->m_pObject != 0)
         {
             void* value3 = pentry->Data;
-            void* value4 = arResult->m0;
-            _InterlockedIncrement((long*)&arResult->m0->m8);
+            void* value4 = arResult->m_pObject;
+            _InterlockedIncrement((long*)&arResult->m_pObject->m8);
             value5 = value4;
             value6 = (Object5*)value3;
         }

@@ -9,6 +9,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include "BSScrapArray.h"
@@ -379,8 +380,6 @@ class BGSConstructFormsMap : public BSTHashMap<unsigned int, TESForm*> {
 public:
     BGSConstructFormsMap() : BSTHashMap<unsigned int, TESForm*>(BSTScatterTableKernel_deadbeef_ConstructFormData), iFlags(0) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddForm(TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 
@@ -501,7 +500,7 @@ BGSConstructFormsInFileMap::~BGSConstructFormsInFileMap()
             BGSConstructCellBlocksMap* value2 = this->pInteriorCells;
             BSTScatterTableBase_KillTable_BGSConstructCellSubBlocksMap_BSContainer(&this->pInteriorCells->m8, &tmp, 1);
             BSTScatterTableBase_dtor_BGSConstructCellSubBlocksMap(&value2->m8);
-            MemoryManager::Instance().Deallocate(value2, false);
+            operator delete(value2);
             value7 = value2;
         }
         void* value13 = this->pWorldSpaces;
@@ -510,7 +509,7 @@ BGSConstructFormsInFileMap::~BGSConstructFormsInFileMap()
             BGSConstructWorldSpacesMap* value8 = this->pWorldSpaces;
             BSTScatterTableBase_KillTable_BGSConstructCellBlocksMap_BSContainer(&this->pWorldSpaces->m8, &tmp, 1);
             BSTScatterTableBase_dtor_BGSConstructCellBlocksMap(&value8->m8);
-            MemoryManager::Instance().Deallocate(value8, false);
+            operator delete(value8);
             value13 = value8;
         }
     }
@@ -536,11 +535,6 @@ struct TESObjectCELL {
 };
 
 struct BGSConstructWorldSpacesMap {
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     BGSConstructWorldSpacesMap() : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_BGSConstructCellBlocksMap), pTable(0) {}
     explicit BGSConstructWorldSpacesMap(uint32_t* table) : uiSize(0), uiFree(0), uiLastFree(0), pTable(0) { pTerminator = table; }
 
@@ -646,18 +640,12 @@ struct BGSConstructFormsInFileMap
 void BGSConstructWorldSpacesMap_AddCellForm_TESWorldSpace(BGSConstructWorldSpacesMap* index, TESWorldSpace* source, uint32_t first, uint32_t last,
     EntryContext* context, uint32_t flags, uint32_t mode);
 
-inline void* AllocateIndex(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
 void BGSConstructFormsInFileMap::AddCellForm(TESWorldSpace* apWorldSpace, int aiCellX, int aiCellY,
     EntryContext* apForm, uint32_t aiFormID, uint32_t aiFlags)
 {
     if (!pWorldSpaces)
     {
-        void* memory = AllocateIndex(sizeof(BGSConstructWorldSpacesMap));
-        pWorldSpaces = new (memory) BGSConstructWorldSpacesMap;
+        pWorldSpaces = new BGSConstructWorldSpacesMap;
     }
     BGSConstructWorldSpacesMap_AddCellForm_TESWorldSpace(pWorldSpaces, apWorldSpace, aiCellX, aiCellY, apForm, aiFormID, aiFlags);
     ++iCount;
@@ -696,7 +684,7 @@ extern "C" void BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(void* self,
 
 struct BGSConstructedForms {
     uint8_t unk00[0x18];
-    uint8_t unk18[0x18];
+    uint8_t FormsArray_1[0x18];
     uint8_t unk30[0x8];
 };
 
@@ -711,7 +699,7 @@ extern "C" void BGSConstructedForms_AddFormData(BGSConstructedForms* self, Const
     TESForm* inner = arFormData->pForm;
     uint8_t type = inner->cFormType;
     if (type == 0x3f || type == 0x4a) {
-        BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(self->unk18, arFormData);
+        BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(self->FormsArray_1, arFormData);
     } else {
         BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add(self, arFormData);
     }
@@ -846,7 +834,6 @@ class BGSConstructFormsInFileMap
 public:
     ~BGSConstructFormsInFileMap();
 
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 // src: PC_PDB_2019 (BSTHashMap<const TESFile*, BGSConstructFormsInFileMap*>: the capacity at 0x0c, the free count at 0x10,
@@ -1112,8 +1099,6 @@ class BGSConstructFormsInFileMap : public BSTHashMap<unsigned int, BGSConstructF
 public:
     BGSConstructFormsInFileMap() : pInteriorCells(0), pWorldSpaces(0), iCount(0) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddCellForm(TESWorldSpace* apWorldSpace, int aiCellX, int aiCellY, TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 
@@ -2644,7 +2629,7 @@ void BSTScatterTableBase_KillTable_BGSConstructFormsMap_BSContainer(BSTScatterTa
                     void* data = entry->Value;
                     if (data) {
                         BGSConstructFormsMap_dtor(data);
-                        MemoryManager::Instance().Deallocate(data, false);
+                        operator delete(data);
                     }
                     entry->pNext = 0;
                 }
@@ -2653,7 +2638,7 @@ void BSTScatterTableBase_KillTable_BGSConstructFormsMap_BSContainer(BSTScatterTa
         }
         if (abFreeMemory) {
             void* storage = container->pTable;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -2699,7 +2684,7 @@ void BSTScatterTableBase_KillTable_TESFile_BGSConstructFormsInFileMap_BSContaine
                     void* data = entry->Value;
                     if (data) {
                         BGSConstructFormsInFileMap_dtor(data);
-                        MemoryManager::Instance().Deallocate(data, false);
+                        operator delete(data);
                     }
                     entry->pNext = 0;
                 }
@@ -2708,7 +2693,7 @@ void BSTScatterTableBase_KillTable_TESFile_BGSConstructFormsInFileMap_BSContaine
         }
         if (abFreeMemory) {
             void* storage = container->pTable;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -2874,6 +2859,12 @@ BGSConstructedForms* BGSConstructedForms::BGSConstructedForms_ctor()
 
 // @f4 0x14017c4f0  shared/misc/BGSConstructFormsInAllFilesMap.cpp:568
 namespace ns_BGSOffsetDataArray_ctor {
+struct BGSOffsetDataArray
+{
+    char pad0[0x18];
+    unsigned int iSize; // +0x18
+};
+
 uint64_t BSTArrayBase_ctor(uint64_t);
 uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
 
@@ -2891,7 +2882,7 @@ uint64_t BGSOffsetDataArray_ctor(uint64_t self)
     *reinterpret_cast<uint32_t*>((self + 0x18) - 0x8) = 0;
     BSTArrayBase_ctor((self + 0x18));
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = 0;
+    reinterpret_cast<BGSOffsetDataArray*>(self)->iSize = 0;
     localState1.value2 = self;
     BSTArrayBase_InitialReserve(self + 0x18, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x20), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10));
     return self;
@@ -3014,7 +3005,7 @@ unsigned int BSContainer_HashMapDeleter_operator_call_BGSConstructCellBlocksMap(
 	{
 	BSTScatterTableBase_KillTable_BGSConstructCellSubBlocksMap_BSContainer(&apArg2->k8, &kLocal18, 1);
 	BSTScatterTableBase_dtor_BGSConstructCellSubBlocksMap(&apArg2->k8);
-	MemoryManager::Instance().Deallocate(apArg2, false);
+	operator delete(apArg2);
 	}
 	return BSContainer::Continue;
 }
@@ -3038,7 +3029,7 @@ __int64 HashMapDeleter_BGSConstructCellSubBlocksMap_operator(void* deleter, cons
     if (apItem != nullptr) {
         BSTScatterTableBase_KillTable_BGSConstructCellsMap_BSContainer(&apItem->scatterTable, &apItema, true);
         BSTScatterTableBase_dtor_BGSConstructCellsMap(&apItem->scatterTable);
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
     return ::BSContainer::Continue;
 }
@@ -3059,7 +3050,7 @@ int BSContainer_HashMapDeleter_operator_call_BGSConstructCellsMap(void* self, vo
     unsigned char scratch;
     BSTScatterTableBase_KillTable_BGSConstructFormsMap_BSContainer(apItem + 8, &scratch, true);
     BSTScatterTableBase_dtor_BGSConstructFormsMap(apItem + 8);
-    MemoryManager::Instance().Deallocate(apItem, false);
+    operator delete(apItem);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BGSConstructCellsMap
@@ -3078,7 +3069,7 @@ unsigned int BSContainer_HashMapDeleter_operator_call_BGSConstructFormsMap(void*
 {
     if (apItem) {
         apItem->BGSConstructFormsMap_dtor();
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
     return BSContainer::Continue;
 }
@@ -3093,7 +3084,7 @@ int BSContainer_HashMapDeleter_operator_call_TESFile(void* apArg1, void* apArg2,
     if (apItem != 0)
     {
         BGSConstructFormsInFileMap_dtor(apItem, apArg2, apItem);
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
     return BSContainer::Continue;
 }
@@ -3151,7 +3142,7 @@ BSTScatterTableEntry_unsigned_int_BGSConstructCellBlocksMap_ptr* BSTScatterTable
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3174,7 +3165,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3197,7 +3188,7 @@ BSTScatterTableEntry_unsigned_int_BGSConstructCellsMap_ptr* BSTScatterTableEntry
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3220,7 +3211,7 @@ BSTScatterTableEntry_unsigned_int_BGSConstructFormsMap_ptr* BSTScatterTableEntry
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3239,7 +3230,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ConstructFormData(BSTScatterTabl
     apObject->pNext = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apObject, false);
+        operator delete(apObject);
     }
     return apObject;
 }
@@ -3262,7 +3253,7 @@ BSTScatterTableEntry_TESFile_ptr_BGSConstructFormsInFileMap_ptr* BSTScatterTable
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3278,7 +3269,7 @@ void* AIProcess_scalar_deleting_dtor(void* object, uint32_t flags)
     AIProcess_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3303,7 +3294,7 @@ void* BGSConstructCellBlocksMap_scalar_deleting_dtor(BGSConstructCellBlocksMap* 
     BSTScatterTableBase_dtor_BGSConstructCellSubBlocksMap(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3329,7 +3320,7 @@ void* BGSConstructCellSubBlocksMap_scalar_deleting_dtor(BGSConstructCellSubBlock
     BSTScatterTableBase_dtor_BGSConstructCellsMap(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3355,7 +3346,7 @@ void* BGSConstructCellsMap_scalar_deleting_dtor(BGSConstructCellsMap* apArg1, in
     BSTScatterTableBase_dtor_BGSConstructFormsMap(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3371,7 +3362,7 @@ void* BGSConstructFormsInFileMap_scalar_deleting_dtor(void* object, uint32_t fla
     BGSConstructFormsInFileMap_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3387,7 +3378,7 @@ void* BGSConstructFormsMap_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSConstructFormsMap_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3413,7 +3404,7 @@ void* BGSConstructWorldSpacesMap_scalar_deleting_dtor(BGSConstructWorldSpacesMap
     BSTScatterTableBase_dtor_BGSConstructCellBlocksMap(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

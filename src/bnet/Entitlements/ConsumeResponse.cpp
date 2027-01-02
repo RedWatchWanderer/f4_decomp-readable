@@ -14,30 +14,30 @@ extern "C" void* bnet_impl_detail_ToValue_ctor_helper_address;
 
 struct Cls_142672ed0 {
     uint8_t unk00[0x730];
-    void* unk730;
-    void* unk738;
-    void* unk740;
+    void* m_consumptionDate_m_dynamicBuffer__Myfirst;
+    void* m_consumptionDate_m_dynamicBuffer__Mylast;
+    void* m_consumptionDate_m_dynamicBuffer__Myend;
     uint8_t unk748[0x30];
-    void* unk778;
-    void* unk780;
-    void* unk788;
+    void* m_consumptionSource_m_dynamicBuffer__Myfirst;
+    void* m_consumptionSource_m_dynamicBuffer__Mylast;
+    void* m_consumptionSource_m_dynamicBuffer__Myend;
 };
 
 extern "C" void bnet_Entitlements_ConsumeResponse_dtor(Cls_142672ed0* self)
 {
-    void* p = self->unk778;
+    void* p = self->m_consumptionSource_m_dynamicBuffer__Myfirst;
     if (p != nullptr) {
         reinterpret_cast<void(*)(void*)>(bnet_impl_detail_ToValue_ctor_helper_address)(p);
-        self->unk778 = nullptr;
-        self->unk780 = nullptr;
-        self->unk788 = nullptr;
+        self->m_consumptionSource_m_dynamicBuffer__Myfirst = nullptr;
+        self->m_consumptionSource_m_dynamicBuffer__Mylast = nullptr;
+        self->m_consumptionSource_m_dynamicBuffer__Myend = nullptr;
     }
-    void* q = self->unk730;
+    void* q = self->m_consumptionDate_m_dynamicBuffer__Myfirst;
     if (q != nullptr) {
         reinterpret_cast<void(*)(void*)>(bnet_impl_detail_ToValue_ctor_helper_address)(q);
-        self->unk730 = nullptr;
-        self->unk738 = nullptr;
-        self->unk740 = nullptr;
+        self->m_consumptionDate_m_dynamicBuffer__Myfirst = nullptr;
+        self->m_consumptionDate_m_dynamicBuffer__Mylast = nullptr;
+        self->m_consumptionDate_m_dynamicBuffer__Myend = nullptr;
     }
     bnet_EntitlementsType_BaseMapping_dtor(self);
 }
@@ -51,8 +51,8 @@ struct Cls {
     uint8_t unk00[0x728];
     uint8_t unk728;
     uint8_t unk729[7];
-    uint8_t unk730[0x48];
-    uint8_t unk778[0x48];
+    uint8_t m_consumptionDate[0x48];
+    uint8_t m_consumptionSource[0x48];
 };
 
 struct Src {
@@ -60,12 +60,12 @@ struct Src {
     uint8_t unk728;
     uint8_t unk729[7];
     uint8_t unk730[0x10];
-    void* unk740;
-    void* unk748;
+    void* m_consumptionDate_m_dynamicBuffer__Myend;
+    void* m_consumptionDate_m_length;
     uint8_t unk750[0x28];
     uint8_t unk778[0x10];
-    void* unk788;
-    void* unk790;
+    void* m_consumptionSource_m_dynamicBuffer__Myend;
+    void* m_consumptionSource_m_length;
     uint8_t unk798[0x28];
 };
 
@@ -74,25 +74,25 @@ extern "C" Cls* bnet_Entitlements_ConsumeResponse_operator_assign(Cls* self, Src
     bnet_EntitlementsType_BaseMapping_operator_assign(self, other);
     self->unk728 = other->unk728;
 
-    uint8_t* dst1 = self->unk730;
+    uint8_t* dst1 = self->m_consumptionDate;
     *reinterpret_cast<void**>(dst1 + 0x18) = nullptr;
     dst1[0x20] = 0;
     *reinterpret_cast<void**>(dst1 + 8) = *reinterpret_cast<void**>(dst1);
 
     void* rdx1 = *reinterpret_cast<void**>(other->unk730);
-    if (other->unk740 == rdx1) {
+    if (other->m_consumptionDate_m_dynamicBuffer__Myend == rdx1) {
         rdx1 = other->unk750;
     }
-    bnet_impl_detail_FixedString_Append_33_uint64(dst1, rdx1, other->unk748);
+    bnet_impl_detail_FixedString_Append_33_uint64(dst1, rdx1, other->m_consumptionDate_m_length);
 
-    uint8_t* dst2 = self->unk778;
+    uint8_t* dst2 = self->m_consumptionSource;
     *reinterpret_cast<void**>(dst2 + 0x18) = nullptr;
     dst2[0x20] = 0;
     *reinterpret_cast<void**>(dst2 + 8) = *reinterpret_cast<void**>(dst2);
 
     void* rdx2 = *reinterpret_cast<void**>(other->unk778);
-    void* r8b = other->unk790;
-    if (other->unk788 != rdx2) {
+    void* r8b = other->m_consumptionSource_m_length;
+    if (other->m_consumptionSource_m_dynamicBuffer__Myend != rdx2) {
         bnet_impl_detail_FixedString_Append_40_uint64(dst2, rdx2, r8b);
     } else {
         bnet_impl_detail_FixedString_Append_40_uint64(dst2, other->unk798, r8b);

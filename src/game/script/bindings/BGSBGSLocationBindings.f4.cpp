@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include <utility>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "BaseFormComponent.h"
 #include "IKeywordFormBase.h"
@@ -1718,11 +1719,6 @@ private:
 class Array : public BSIntrusiveRefCounted {
 public:
     ~Array();
-
-    static void operator delete(void* apPtr)
-    {
-        MemoryManager::Instance().Deallocate(apPtr, false);
-    }
 
     TypeInfo ElementType;
     BSSpinLock ElementsLock;

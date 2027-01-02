@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include <stddef.h>
 #include <new>
@@ -128,6 +129,13 @@ NiObject* NiMeshPSysData::CreateClone(NiCloningProcess& kCloning)
 
 // @f4 0x141c66250  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:187
 namespace ns_NiMeshPSysData_CopyMembers {
+struct NiMeshPSysData
+{
+    char pad0[0xB0];
+    uint64_t m_spParticleMeshes; // +0xB0
+    uint8_t m_bFillPoolsOnLoad; // +0xB8
+};
+
 uint64_t NiPSysData_CopyMembers();
 class NiNode {
 public:
@@ -171,25 +179,25 @@ public:
 
 void NiMeshPSysData_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
 {
+    NiMeshPSysData* pNiMeshPSysData = reinterpret_cast<NiMeshPSysData*>(pkDest);
     NiPSysData_CopyMembers();
-    const uint64_t particleMeshes = *reinterpret_cast<const uint64_t*>(self + 0xb0);
+    const uint64_t particleMeshes =reinterpret_cast<NiMeshPSysData*>(self)->m_spParticleMeshes;
     const uint64_t callResult421 = reinterpret_cast<NiNode*>(particleMeshes)->CreateClone(kCloning);
-    const uint64_t oldParticleMeshes = *reinterpret_cast<const uint64_t*>(pkDest + 0xb0);
+    const uint64_t oldParticleMeshes = pNiMeshPSysData->m_spParticleMeshes;
     if (oldParticleMeshes != callResult421) {
         if (callResult421 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult421)->value);
         }
-        *reinterpret_cast<uint64_t*>(pkDest + 0xb0) = callResult421;
+        pNiMeshPSysData->m_spParticleMeshes = callResult421;
         if (oldParticleMeshes != 0) {
             const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldParticleMeshes)->value));
             if (atomicValue811 == 0) {
-                const uint64_t value871 = *reinterpret_cast<const uint64_t*>(oldParticleMeshes);
                 reinterpret_cast<NiRefObject*>(oldParticleMeshes)->DeleteThis();
             }
         }
     }
-    const uint8_t fillPoolsOnLoad = *reinterpret_cast<const uint8_t*>(self + 0xb8);
-    *reinterpret_cast<uint8_t*>(pkDest + 0xb8) = static_cast<uint8_t>(static_cast<uint32_t>(fillPoolsOnLoad));
+    const uint8_t fillPoolsOnLoad =reinterpret_cast<NiMeshPSysData*>(self)->m_bFillPoolsOnLoad;
+    pNiMeshPSysData->m_bFillPoolsOnLoad = static_cast<uint8_t>(static_cast<uint32_t>(fillPoolsOnLoad));
 }
 }   // namespace ns_NiMeshPSysData_CopyMembers
 
@@ -201,9 +209,6 @@ class NiStream;
 
 class NiMemObject {
 public:
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 template <class T>
@@ -876,7 +881,7 @@ void* NiTArray_scalar_deleting_dtor_NiTObjectArray(NiTArray* self, uint32_t flag
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -908,7 +913,7 @@ void* NiTPrimitiveArray_scalar_deleting_dtor_NiTObjectArray(NiTPrimitiveArray_Ni
     pThis->__vftable = NiTArray_vftable_NiTObjectArray;
     NiFree_NiMemoryDefines(pThis->m_pBase);
     if ((a2 & 1) != 0) {
-        MemoryManager::Instance().Deallocate(pThis, false);
+        operator delete(pThis);
     }
     return pThis;
 }
@@ -924,7 +929,7 @@ void* NiMeshPSysData_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiMeshPSysData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

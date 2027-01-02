@@ -7,6 +7,7 @@
 #include "NiMatrix3.h"
 #include "BSExtraData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <emmintrin.h>
 #include "NiRefObject.h"
@@ -689,16 +690,13 @@ void Actor_AddFollower(uint64_t self, Actor* apFollower, float afIntendedDistanc
 {
     uint32_t outputValue1;
     if (reinterpret_cast<uint64_t>(apFollower) != 0) {
-        const uint32_t value101 = apFollower->m_uiRefCount;
-        if ((value101 & 0x3ff) == 0) {
-            const uint32_t value301 = BSUntypedPointerHandle_21_5_hNull;
-            outputValue1 = value301;
+        if ((apFollower->m_uiRefCount & 0x3ff) == 0) {
+            outputValue1 = BSUntypedPointerHandle_21_5_hNull;
         } else {
             BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(reinterpret_cast<uintptr_t>(&outputValue1));
         }
-        const uint64_t extraList = *reinterpret_cast<const uint64_t*>(self + 0x100);
+        const uint64_t extraList =reinterpret_cast<const uint64_t&>(reinterpret_cast<Actor*>(self)->spExtraList);
         ExtraDataList_AddFollower(extraList, reinterpret_cast<uintptr_t>(&outputValue1), afIntendedDistance);
-        const uint64_t value721 = *reinterpret_cast<const uint64_t*>(self);
         reinterpret_cast<TESForm*>(self)->AddChange(0x800);
     }
 }
@@ -977,9 +975,9 @@ void Actor::SetPlayerTeammate(bool abValue, bool abCanDoFavor, bool abGivePlayer
 // src: PDB 1.10.155 name Actor::SetAttackOnSight; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetAttackOnSight(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[271] |= 0x8000;
+        reinterpret_cast<Actor*>(fields)->uiFlags |= 0x8000;
     } else {
-        fields[271] &= ~0x8000;
+        reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x8000;
     }
 }
 
@@ -988,9 +986,9 @@ namespace ns_Actor_SetEssential {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt43CMask40000(uint32_t* fields, bool abEssential) {
     if (abEssential) {
-        fields[271] |= 0x40000;
+        reinterpret_cast<Actor*>(fields)->uiFlags |= 0x40000;
     } else {
-        fields[271] &= ~0x40000;
+        reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x40000;
     }
 }
 }   // namespace ns_Actor_SetEssential
@@ -999,9 +997,9 @@ void SetDwordBitAt43CMask40000(uint32_t* fields, bool abEssential) {
 // src: PDB 1.10.155 name Actor::SetProtected; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetProtected(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[271] |= 0x80000;
+        reinterpret_cast<Actor*>(fields)->uiFlags |= 0x80000;
     } else {
-        fields[271] &= ~0x80000;
+        reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x80000;
     }
 }
 
@@ -1009,9 +1007,9 @@ void Actor_SetProtected(uint32_t* fields, bool enabled) {
 // src: PDB 1.10.155 name Actor::SetSceneRotationHeadTrack; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetSceneRotationHeadTrack(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[271] |= 0x400000;
+        reinterpret_cast<Actor*>(fields)->uiFlags |= 0x400000;
     } else {
-        fields[271] &= ~0x400000;
+        reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x400000;
     }
 }
 
@@ -1019,9 +1017,9 @@ void Actor_SetSceneRotationHeadTrack(uint32_t* fields, bool enabled) {
 // src: PDB 1.10.155 name Actor::SetCrimeSearch; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetCrimeSearch(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[271] |= 0x1000000;
+        reinterpret_cast<Actor*>(fields)->uiFlags |= 0x1000000;
     } else {
-        fields[271] &= ~0x1000000;
+        reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x1000000;
     }
 }
 
@@ -1030,9 +1028,9 @@ namespace ns_Actor_SetMovingIntoLoadedArea {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt43CMask2000000(uint32_t* fields, bool abMoving) {
     if (abMoving) {
-        fields[271] |= 0x2000000;
+        reinterpret_cast<Actor*>(fields)->uiFlags |= 0x2000000;
     } else {
-        fields[271] &= ~0x2000000;
+        reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x2000000;
     }
 }
 }   // namespace ns_Actor_SetMovingIntoLoadedArea
@@ -1041,9 +1039,9 @@ void SetDwordBitAt43CMask2000000(uint32_t* fields, bool abMoving) {
 // src: PDB 1.10.155 name Actor::SetNotShowOnStealthMeter; description (ours): sets or clears one field bit according to the requested state.
 void Actor_SetNotShowOnStealthMeter(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[271] |= 0x4000000;
+        reinterpret_cast<Actor*>(fields)->uiFlags |= 0x4000000;
     } else {
-        fields[271] &= ~0x4000000;
+        reinterpret_cast<Actor*>(fields)->uiFlags &= ~0x4000000;
     }
 }
 
@@ -1113,7 +1111,7 @@ class TESRace;
 
 struct Actor_IsImmobile_Data {
     uint8_t unk00[0x1a0];
-    uint32_t unk1a0;
+    uint32_t Data_iFlags;
 };
 
 extern "C" uint32_t Actor_IsImmobile(const Actor* self)
@@ -1123,7 +1121,7 @@ extern "C" uint32_t Actor_IsImmobile(const Actor* self)
     if (prace != nullptr)
     {
         Actor_IsImmobile_Data* data = (Actor_IsImmobile_Data*)prace;
-        return (data->unk1a0 >> 9) & 1;
+        return (data->Data_iFlags >> 9) & 1;
     }
 
     return 0;
@@ -2218,8 +2216,8 @@ void Actor::UpdatePackageStartLocation()
     void* result = ExtraDataList_GetPackageStartLocation(spExtraList);
     if (result != 0 && pCurrentProcess != 0)
     {
-        void* result2 = AIProcess_GetPackageThatIsRunning_2(pCurrentProcess);
-        if (0 != result2)
+        void* ppack = AIProcess_GetPackageThatIsRunning_2(pCurrentProcess);
+        if (0 != ppack)
         {
             void* parentCell = pParentCell;
             TESObjectREFR_SetPackageStartLocation(this, (TESObjectREFR_GetWorldSpace(this)), parentCell, &md0, data_Angle_z);
@@ -2285,12 +2283,18 @@ extern "C" void Actor_CreateActorKnowledge(Actor* rcx, Actor* apTarget)
 
 // @f4 0x140daa310  game/ai/Actor.cpp:29140
 namespace ns_Actor_GetDetectionState {
+struct Actor
+{
+    char pad0[0x300];
+    char* pCurrentProcess; // +0x300
+};
+
 char* AIProcess_GetActorKnowledge(char*);
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* Actor_GetDetectionState(char* self)
 {
-    char* currentProcess = *reinterpret_cast<char**>((self + 0x300));
+    char* currentProcess = reinterpret_cast<Actor*>(self)->pCurrentProcess;
     if (currentProcess != 0) {
         char* actorKnowledge = AIProcess_GetActorKnowledge(currentProcess);
         if (actorKnowledge != 0) {
@@ -2683,9 +2687,6 @@ struct AITimeStamp {
 
 class DetectionState {
 public:
-  static void *operator new(size_t aSize) throw() {
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-  }
   DetectionState() throw();
   void SetDetectionData(DetectionLevels aDetectionLevel,
                         DETECTION_TYPE aeDetectionType, bool abLOS,
@@ -3972,11 +3973,11 @@ void Actor_RequestStopHover(void)
 }
 
 // @f4 0x140dad130  game/ai/Actor.cpp:30533
-void Actor_HasRequestedFlight();
+bool Actor_HasRequestedFlight();
 
-void Actor_HasRequestedStopHover(void)
+bool Actor_HasRequestedStopHover(void)
 {
-    Actor_HasRequestedFlight();
+    return Actor_HasRequestedFlight();
 }
 
 // @f4 0x140dad2a0  game/ai/Actor.cpp:30569
@@ -4218,9 +4219,8 @@ namespace ns_Actor_DestroyMovementController {
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_DestroyMovementController(char* self)
 {
-    char* oldMovementController = *reinterpret_cast<char**>((self + 0x318));
-    if (oldMovementController != 0) {
-        *reinterpret_cast<char**>((self + 0x318)) = 0;
+    char* oldMovementController =reinterpret_cast<char*&>(reinterpret_cast<Actor*>(self)->spMovementController);
+    if (oldMovementController != 0) {reinterpret_cast<char*&>(reinterpret_cast<Actor*>(self)->spMovementController) = 0;
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldMovementController + 0x8)));
         if (interlockedDecrement == 0) {
             delete reinterpret_cast<MovementControllerNPC*>(oldMovementController);
@@ -5690,7 +5690,7 @@ void Actor::MakeMovementParametersRun(BSTSmartPointer<IMovementParameters, BSTSm
 {
     const MemoryContext memoryContext(74);
     MovementParameters* movement = static_cast<MovementParameters*>(
-        MemoryManager::Instance().Allocate(sizeof(MovementParameters), 0, false));
+        operator new(sizeof(MovementParameters)));
     if (movement) {
         const TESRace* movementRace = pRace;
         const __m128 one = _mm_set_ss(1.0f);
@@ -5740,12 +5740,12 @@ namespace ns_Actor_IsPathValid {
 struct Arg;
 struct Result;
 Result* Actor_GetCurrentActorMover(Arg* arg);
-void ActorMover_IsPathValid(Result* result);
+bool ActorMover_IsPathValid(Result* result);
 
 // Passes what the first helper finds for the argument to the second.
-void Actor_IsPathValid(Arg* arg)
+bool Actor_IsPathValid(Arg* arg)
 {
-    ActorMover_IsPathValid(Actor_GetCurrentActorMover(arg));
+    return ActorMover_IsPathValid(Actor_GetCurrentActorMover(arg));
 }
 }   // namespace ns_Actor_IsPathValid
 
@@ -5754,12 +5754,12 @@ namespace ns_Actor_IsPathingComplete {
 struct Arg;
 struct Result;
 Result* Actor_GetCurrentActorMover(Arg* arg);
-void ActorMover_IsPathingComplete(Result* result);
+bool ActorMover_IsPathingComplete(Result* result);
 
 // Passes what the first helper finds for the argument to the second.
-void Actor_IsPathingComplete(Arg* arg)
+bool Actor_IsPathingComplete(Arg* arg)
 {
-    ActorMover_IsPathingComplete(Actor_GetCurrentActorMover(arg));
+    return ActorMover_IsPathingComplete(Actor_GetCurrentActorMover(arg));
 }
 }   // namespace ns_Actor_IsPathingComplete
 
@@ -5768,12 +5768,12 @@ namespace ns_Actor_IsWaitingOnPath {
 struct Arg;
 struct Result;
 Result* Actor_GetCurrentActorMover(Arg* arg);
-void ActorMover_IsWaitingOnPath(Result* result);
+bool ActorMover_IsWaitingOnPath(Result* result);
 
 // Passes what the first helper finds for the argument to the second.
-void Actor_IsWaitingOnPath(Arg* arg)
+bool Actor_IsWaitingOnPath(Arg* arg)
 {
-    ActorMover_IsWaitingOnPath(Actor_GetCurrentActorMover(arg));
+    return ActorMover_IsWaitingOnPath(Actor_GetCurrentActorMover(arg));
 }
 }   // namespace ns_Actor_IsWaitingOnPath
 
@@ -5782,12 +5782,12 @@ namespace ns_Actor_IsPathing {
 struct Arg;
 struct Result;
 Result* Actor_GetCurrentActorMover(Arg* arg);
-void ActorMover_IsPathing(Result* result);
+bool ActorMover_IsPathing(Result* result);
 
 // Passes what the first helper finds for the argument to the second.
-void Actor_IsPathing(Arg* arg)
+bool Actor_IsPathing(Arg* arg)
 {
-    ActorMover_IsPathing(Actor_GetCurrentActorMover(arg));
+    return ActorMover_IsPathing(Actor_GetCurrentActorMover(arg));
 }
 }   // namespace ns_Actor_IsPathing
 
@@ -5796,12 +5796,12 @@ namespace ns_Actor_IsStopping {
 struct Arg;
 struct Result;
 Result* Actor_GetCurrentActorMover(Arg* arg);
-void ActorMover_IsStopping(Result* result);
+bool ActorMover_IsStopping(Result* result);
 
 // Passes what the first helper finds for the argument to the second.
-void Actor_IsStopping(Arg* arg)
+bool Actor_IsStopping(Arg* arg)
 {
-    ActorMover_IsStopping(Actor_GetCurrentActorMover(arg));
+    return ActorMover_IsStopping(Actor_GetCurrentActorMover(arg));
 }
 }   // namespace ns_Actor_IsStopping
 
@@ -5896,12 +5896,12 @@ namespace ns_Actor_HasLookAtTarget {
 struct Arg;
 struct Result;
 Result* Actor_GetCurrentActorMover(Arg* arg);
-void ActorMover_HasLookAtTarget(Result* result);
+bool ActorMover_HasLookAtTarget(Result* result);
 
 // Passes what the first helper finds for the argument to the second.
-void Actor_HasLookAtTarget(Arg* arg)
+bool Actor_HasLookAtTarget(Arg* arg)
 {
-    ActorMover_HasLookAtTarget(Actor_GetCurrentActorMover(arg));
+    return ActorMover_HasLookAtTarget(Actor_GetCurrentActorMover(arg));
 }
 }   // namespace ns_Actor_HasLookAtTarget
 
@@ -9841,7 +9841,7 @@ public:
 struct Type
 {
 	char pad00[0x360];
-	unsigned int u360;
+	unsigned int iGlobalFlags;
 };
 
 extern Type* pSaveLoadGame;
@@ -9854,7 +9854,7 @@ void Actor::NotifyActorLoaded(unsigned __int64 apActor)
 	unsigned __int64 r0 = V140();
 	if (r0)
 	{
-	if (!((unsigned char)(pSaveLoadGame->u360 >> 1) & 1))
+	if (!((unsigned char)(pSaveLoadGame->iGlobalFlags >> 1) & 1))
 	{
 	AIProcess_UpdateDetection_AIProcess_High_2(pCurrentProcess, this, apActor);
 	}
@@ -10785,7 +10785,7 @@ struct SubObject_140db7530;
 struct ResultObject_140db7530
 {
     uint8_t unk00[0x70];
-    uint8_t unk70[8];
+    uint8_t m_kWorld[8];
 };
 
 struct Actor
@@ -10855,7 +10855,7 @@ float Actor::GetActualAimHeading()
         void* context = unk510();
         ResultObject_140db7530* pweaponBone = AIProcess_GetWeaponBone(sub, this, context, rangedEquipIndex);
         if (pweaponBone) {
-            NiMatrix3_ToEulerAnglesZXY(&pweaponBone->unk70, &fresult, &fignore, &fignore);
+            NiMatrix3_ToEulerAnglesZXY(&pweaponBone->m_kWorld, &fresult, &fignore, &fignore);
             return fresult;
         }
     }
@@ -13484,7 +13484,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void Actor_DeletePerks(Actor* self) {
@@ -14602,13 +14602,13 @@ bool Actor::GetAnimationCanBeInterpolated() const {
 namespace ns_Actor_GetResponseString {
 extern char FixedStrings_strActorResponse;
 
-class BGSProcedureRangeExecState
+class Actor
 {
 public:
     const void* Actor_GetResponseString() const;
 };
 
-const void* BGSProcedureRangeExecState::Actor_GetResponseString() const
+const void* Actor::Actor_GetResponseString() const
 {
     return &FixedStrings_strActorResponse;
 }
@@ -16107,7 +16107,7 @@ void Actor_CreateActorMover(Actor* apThis)
 	{
 	delete p3082;
 	}
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x10, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)operator new(0x10);
 	if (r2)
 	{
 	unsigned __int64 r3 = ActorMover_ctor(r2, apThis);
@@ -16556,9 +16556,10 @@ void Actor_DoGetPathingLocation(int64_t self,uint64_t arRetLocation)
 namespace ns_Actor_DoGetLocation {
 // src: REASONED copies the observed fields in order.
 void CopyDwordMinus58To0AndMinus54To4AndMinus50To8(const uint32_t* src, uint32_t* arRetLocation) {
-    arRetLocation[0] = src[-22];
-    arRetLocation[1] = src[-21];
-    arRetLocation[2] = src[-20];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arRetLocation);
+    reinterpret_cast<uint32_t&>(pNiPoint3->x) = src[-22];
+    reinterpret_cast<uint32_t&>(pNiPoint3->y) = src[-21];
+    reinterpret_cast<uint32_t&>(pNiPoint3->z) = src[-20];
 }
 }   // namespace ns_Actor_DoGetLocation
 
@@ -16894,7 +16895,7 @@ bool Actor::DoMakeDefaultMovementParameters(BSTSmartPointer_IMovementParameters&
     float f6 = DefaultMovementParametersS_MaxRotationSpeedMult_x;
     float f7 = DefaultMovementParametersS_MaxRotationSpeedMult_y;
     float f8 = DefaultMovementParametersS_MaxRotationSpeedMult_z;
-    void* mem = MemoryManager::Instance().Allocate(0x30, 0, false);
+    void* mem = operator new(0x30);
     MovementParameters* p = (MovementParameters*)mem;
     if (p != 0)
     {
@@ -16937,13 +16938,13 @@ bool Actor::DoMakeDefaultMovementParameters(BSTSmartPointer_IMovementParameters&
 namespace ns_Actor_DoGetDefaultMovementParameters {
 extern char DefaultMovementParametersS;
 
-class BGSProcedureRangeExecState
+class Actor
 {
 public:
     const void* Actor_DoGetDefaultMovementParameters() const;
 };
 
-const void* BGSProcedureRangeExecState::Actor_DoGetDefaultMovementParameters() const
+const void* Actor::Actor_DoGetDefaultMovementParameters() const
 {
     return &DefaultMovementParametersS;
 }
@@ -17462,20 +17463,21 @@ uint8_t Actor_IsBeingRiddenBy(Actor*, Actor*);
 
 void Actor_DoGetMaxAngles(const Actor* a, float* arMaxAngles)
 {
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arMaxAngles);
     float* __restrict rbx = arMaxAngles;
     float xmm0 = DEG_90_Actor;
     void* praceC = *(void* *)&((fields::Actor *)a)->pEditorLocForm;
-    arMaxAngles[0] = xmm0;
-    arMaxAngles[1] = xmm0;
+    pNiPoint3->x = xmm0;
+    pNiPoint3->y = xmm0;
     xmm0 = DEG_360_Actor;
-    arMaxAngles[2] = xmm0;
+    pNiPoint3->z = xmm0;
     if (praceC) {
         float xmm1 = DEG_TO_RAD_Actor;
         xmm0 = xmm1;
         xmm0 *= *(float*)((uint8_t*)praceC + 0x270);
-        arMaxAngles[0] = xmm0;
+        pNiPoint3->x = xmm0;
         xmm1 *= *(float*)((uint8_t*)praceC + 0x274);
-        arMaxAngles[1] = xmm1;
+        pNiPoint3->y = xmm1;
     }
     uint32_t eax = *(uint32_t*)((uint8_t*)a + 8);
     eax = (eax >> 14) & 7;
@@ -19622,12 +19624,10 @@ float CalcVelocityMult(TESRace* apRace)
     if (apRace != 0) {
         const uint32_t raceSize = apRace->Data.eRaceSize;
         const float callResult221 = AiFormulas_GetWaterKnockdownMult(raceSize);
-        const float value271 = fWaterKnockdownVelocity_uValue_str;
-        return (value271 * callResult221);
+        return (fWaterKnockdownVelocity_uValue_str * callResult221);
     } else {
         const float callResult221 = AiFormulas_GetWaterKnockdownMult(RACE_SIZE_MEDIUM);
-        const float value271 = fWaterKnockdownVelocity_uValue_str;
-        return (value271 * callResult221);
+        return (fWaterKnockdownVelocity_uValue_str * callResult221);
     }
 }
 
@@ -19660,11 +19660,11 @@ int32_t Actor_lambda_777d0212_helper_func_cdecl(void* arEquippedWeapon)
 {
     struct ParamRCX {
         uint8_t unk00[0x20];
-        void* field_0x20;
+        void* spData;
     };
 
     ParamRCX* self = (ParamRCX*)arEquippedWeapon;
-    void* param_rcx_deref = self->field_0x20;
+    void* param_rcx_deref = self->spData;
 
     EquippedWeaponData_ReleaseSounds(param_rcx_deref, 1);
 
@@ -19679,11 +19679,7 @@ namespace ns_AddLevItemToActor {
 // the actor's level and adds every resulting bound object to the actor's inventory, with its extra data.
 
 inline void* MemoryManagerAllocate(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
-inline void MemoryManagerFree(void* memory) {
-    MemoryManager::Instance().Deallocate(memory, false);
+    return operator new(size);
 }
 
 class ExtraDataList {
@@ -19708,7 +19704,7 @@ public:
     void Release() {
         if (pPtr && _InterlockedExchangeAdd(&pPtr->uiRefCount, -1) - 1 == 0) {
             ExtraDataList_dtor(pPtr);
-            MemoryManagerFree(pPtr);
+            operator delete(pPtr);
         }
     }
 

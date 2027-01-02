@@ -19,6 +19,12 @@
 
 // @f4 0x141e14310  Havok/physics/physics/collide/shape/decorator/masked/hknpMaskedShape.cpp:18
 namespace ns_hknpMaskedShape_ctor_hknpShape {
+struct hknpMaskedShape
+{
+    char pad0[0x30];
+    uint64_t m_coreShape; // +0x30
+};
+
 typedef uint64_t code_t(...);
 
 
@@ -52,7 +58,7 @@ uint64_t * hknpMaskedShape_ctor_hknpShape(uint64_t * __restrict self)
   int64_t l2 = self[6];
   HkAddReference((void *)l2);
   *(uint8_t *)(0x12 + (int64_t)self) = 0;
-  auto t1 = *(self + 6);
+  auto t1 = reinterpret_cast<hknpMaskedShape*>(self)->m_coreShape;
   uint64_t u3 = (**(code_t **)(*(int64_t *)self[6] + 0x98))(t1);
   *(self + 10) = (uint64_t)(self);
   *(uint32_t *)(self + 7) = 0;
@@ -745,13 +751,13 @@ class hknpMaskedShape : public hknpDecoratorShape
 public:
     virtual void castRayImpl(hknpCollisionQueryContext* queryContext, const hknpRayCastQuery& query, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, hknpCollisionQueryCollector* collector) const;
     char pad38[8];
-    const hknpShapeKeyMask* m_maskWrapper; // +0x40
+    const hknpShapeKeyMask* m_mask; // +0x40
 };
 
 void hknpMaskedShape::castRayImpl(hknpCollisionQueryContext* queryContext, const hknpRayCastQuery& query, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, hknpCollisionQueryCollector* collector) const
 {
     hknpShapeQueryInfo maskedTargetShapeInfo(targetShapeInfo);
-    maskedTargetShapeInfo.m_shapeKeyMask = m_maskWrapper;
+    maskedTargetShapeInfo.m_shapeKeyMask = m_mask;
     m_coreShape->castRayImpl(queryContext, query, targetShapeFilterData, maskedTargetShapeInfo, collector);
 }
 }   // namespace ns_hknpMaskedShape_castRayImpl

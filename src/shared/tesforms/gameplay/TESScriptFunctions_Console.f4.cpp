@@ -14,6 +14,7 @@
 #include "NiRefObject.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "TESForm.h"
 #include "TESObjectREFR.h"
@@ -570,7 +571,6 @@ struct BSStreamObjectRefMap {
     void* traits;
     char table[0x30];
     ~BSStreamObjectRefMap() { BSTScatterTableBase_dtor_NiObjectNET(table); }
-    static void operator delete(void* object) { MemoryManager::Instance().Deallocate(object, false); }
 };
 class BSStream : public NiStream {
 public:

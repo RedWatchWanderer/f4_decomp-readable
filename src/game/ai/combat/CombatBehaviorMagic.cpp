@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "AITimer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "NiRefObject.h"
@@ -231,13 +232,14 @@ void MagicCaster_InterruptCast(uint64_t, uint64_t);
 void CombatBehaviorContextMagic_StopCast(uint64_t *self)
 
 {
+  CombatBehaviorContextMagic* pThis = reinterpret_cast<CombatBehaviorContextMagic*>(self);
   uint32_t *destination1;
   MagicCaster_InterruptCast(*self,(uint64_t)(0));
-  (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)self[2] + 0x60)))(self[2], *(uint64_t *)
+  (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)reinterpret_cast<uint64_t&>(pThis->spCaster) + 0x60)))(reinterpret_cast<uint64_t&>(pThis->spCaster), *(uint64_t *)
               (*(int64_t *)
                 (CombatBehaviorController_pCurrentThread + 0x158) + 0x68));
-  if (self[3] != 0) {
-    destination1 = (uint32_t *)(self[3] + 0x34);
+  if (reinterpret_cast<uint64_t&>(pThis->spAimController) != 0) {
+    destination1 = (uint32_t *)(reinterpret_cast<uint64_t&>(pThis->spAimController) + 0x34);
     *destination1 &= 0xfffffebf;
   }
 }
@@ -2140,7 +2142,7 @@ void CombatBehaviorTree_AddNode(void* result, const char* text, Node* node);
 // Builds a node, registers the name on the owner and hands the node to the result.
 void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextMagic(void* result, const char* apName, void** arValue, CombatBehaviorTreeNode* apNode)
 {
-    Node* memory = static_cast<Node*>(MemoryManager::Instance().Allocate(0x38, 0, false));
+    Node* memory = static_cast<Node*>(operator new(0x38));
     Node* node;
     if (memory) {
         CombatBehaviorTreeNode_ctor(memory);
@@ -2190,7 +2192,7 @@ TreeBuilder* CombatBehaviorTree_AddValueNodeT_unsigned_int_MagicSystem_CastingTy
 {
     char pname[272];
 
-    void* pAlloc = MemoryManager::Instance().Allocate(0x38, 0, false);
+    void* pAlloc = operator new(0x38);
     CombatBehaviorTreeNode* node = (CombatBehaviorTreeNode*)pAlloc;
 
     if (pAlloc != nullptr) {
@@ -2651,7 +2653,7 @@ struct ConditionalNode : NodeBase {
 // Creates a conditional node for the expression.
 ConditionalNode* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextMagic(const NodeExpression* arCondition, bool abFail)
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(ConditionalNode), 0, false);
+    void* memory = operator new(sizeof(ConditionalNode));
     return memory ? new (memory) ConditionalNode(*arCondition, abFail) : nullptr;
 }
 }   // namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextMagic
@@ -2671,7 +2673,7 @@ extern void CombatBehaviorTreeNode_ctor(Node* node);
 // Allocates and constructs a node holding a copy of the source value.
 Node* CombatBehaviorTree_CreateContext_CombatBehaviorContextMagic(uint64_t* arData1)
 {
-    Node* node = static_cast<Node*>(MemoryManager::Instance().Allocate(0x30, 0, false));
+    Node* node = static_cast<Node*>(operator new(0x30));
     if (node != 0) {
         CombatBehaviorTreeNode_ctor(node);
         node->vtable = &CombatBehaviorTreeCreateContextNode1_vftable_CombatBehaviorContextMagic;
@@ -3087,19 +3089,19 @@ void** CombatBehaviorTreeCreateContextNode1_ctor_CombatBehaviorContextMagic(void
 
 // @f4 0x1411627a0
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>.  src: RTTI
 extern const void* const CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeCreateContextNode {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_ctor();
+    CombatBehaviorTreeCreateContextNode* CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeCreateContextNode* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_ctor()
+// src: RTTI - CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic> constructor.
+CombatBehaviorTreeCreateContextNode* CombatBehaviorTreeCreateContextNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_vftable;
@@ -3116,7 +3118,7 @@ struct CombatBehaviorTreeNodeObject1
 {
 	void** pVtable;
 	char pad08[0x20];
-	unsigned char u28;
+	unsigned char Data1;
 };
 
 struct Arg1
@@ -3131,7 +3133,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1_ctor_CombatBehavior
 {
 	CombatBehaviorTreeNode_ctor();
 	apThis->pVtable = CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorCastConcentrationSpell;
-	apThis->u28 = arData1->u0;
+	apThis->Data1 = arData1->u0;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorCastConcentrationSpell
@@ -3145,7 +3147,7 @@ struct CombatBehaviorTreeNodeObject1
 {
 	void** pVtable;
 	char pad08[0x20];
-	unsigned char u28;
+	unsigned char Data1;
 };
 
 struct Arg1
@@ -3160,7 +3162,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1_CombatBehaviorCastI
 {
 	CombatBehaviorTreeNode_ctor();
 	apThis->pVtable = CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorCastImmediateSpell;
-	apThis->u28 = arData1->u0;
+	apThis->Data1 = arData1->u0;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorCastImmediateSpell_bool_ctor
@@ -3180,19 +3182,19 @@ DispatchObject* CombatBehaviorTreeNodeObject_CombatBehaviorCastConcentrationSpel
 
 // @f4 0x141162880
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCastImmediateSpell_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorCastImmediateSpell>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorCastImmediateSpell_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorCastImmediateSpell_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorCastImmediateSpell_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorCastImmediateSpell_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorCastImmediateSpell> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorCastImmediateSpell_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorCastImmediateSpell_vftable;
@@ -3215,19 +3217,19 @@ DispatchObject* CombatBehaviorTreeNodeObject_CombatBehaviorPrepareDualCast_ctor(
 
 // @f4 0x1411628e0
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorCastConcentrationSpell {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorCastConcentrationSpell[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorCastConcentrationSpell();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorCastConcentrationSpell();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorCastConcentrationSpell()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorCastConcentrationSpell()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorCastConcentrationSpell;
@@ -3273,19 +3275,19 @@ template class CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastImmediateSpell
 
 // @f4 0x141162940
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorPrepareDualCast>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorPrepareDualCast> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_vftable;
@@ -3591,7 +3593,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeConditionalNode<CombatBehaviorE
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3621,7 +3623,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeCreateContextNode1<CombatBehavi
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3641,7 +3643,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeCreateContextNode<CombatBehavio
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3661,7 +3663,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject1<CombatBehaviorCastC
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3681,7 +3683,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject1<CombatBehaviorCastI
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3701,7 +3703,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorCastCo
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3721,7 +3723,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorCastIm
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3741,7 +3743,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorPrepar
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3758,7 +3760,7 @@ BehaviorObject* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBeha
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3778,7 +3780,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCa
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3798,7 +3800,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorPr
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3813,7 +3815,7 @@ void* CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorContextMag
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3828,7 +3830,7 @@ void* CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_MagicSystem_CastingType(
     CombatBehaviorTreeNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3843,7 +3845,7 @@ void* CombatBehaviorContextMagic_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatBehaviorContextMagic_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4259,7 +4261,7 @@ extern "C" void CombatBehaviorCastImmediateSpell_Enter(void* self);
 
 struct CombatBehaviorTreeNodeObject1 {
     uint8_t unk00[0x28];
-    uint8_t unk28;
+    uint8_t Data1;
 };
 
 struct CombatBehaviorThread {
@@ -4278,7 +4280,7 @@ extern "C" void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorCastImmediateS
     apThread->Stack_uiSize = ebx;
     uint8_t* rdx = static_cast<uint8_t*>(apThread->Stack_pBuffer) + edx;
     if (rdx != nullptr) {
-        uint8_t al = self->unk28;
+        uint8_t al = self->Data1;
         *reinterpret_cast<uint32_t*>(rdx) = 0xff7fffff;
         *reinterpret_cast<uint32_t*>(rdx + 4) = 0xff7fffff;
         rdx[8] = al;
@@ -5146,20 +5148,20 @@ void CombatBehaviorContext_CombatBehaviorContextMagic_LoadGame(void)
 
 // @f4 0x141164100  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorCastConcentrationSpell {
-struct CombatController;
+struct BGSLoadFormBuffer;
 
 // The state of the concentration-spell behavior on a thread's stack.  src: RTTI (name of the owning node's object)
 struct CombatBehaviorCastConcentrationSpell {
     CombatBehaviorCastConcentrationSpell() : CheckCastTimer_fStartTime(-FLT_MAX), CheckCastTimer_fTargetTime(-FLT_MAX), bDualCast(false) {}
 
-    void AITimer_LoadGame(CombatController* controller);
+    void AITimer_LoadGame(BGSLoadFormBuffer* controller);
 
     float CheckCastTimer_fStartTime;
     float CheckCastTimer_fTargetTime;
     bool bDualCast;
 };
 
-void BGSLoadGameBuffer_LoadDataEndian(CombatController* controller, bool* flag, uint32_t unknown1, uint32_t unknown2);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* self, bool* flag, uint32_t unknown1, uint32_t unknown2);
 
 // A behavior thread: a byte stack of behavior objects and the offset of the current one.
 struct CombatBehaviorThread {
@@ -5217,12 +5219,12 @@ struct CombatBehaviorThread {
 };
 
 struct CombatBehaviorTreeNodeObject {
-    void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorCastConcentrationSpell(CombatBehaviorThread* thread, CombatController* controller);
+    void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorCastConcentrationSpell(CombatBehaviorThread* thread, BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 // Enters the node: builds the behavior object on the thread's stack, then starts the current object and reports
 // its flag to the controller.
-void CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorCastConcentrationSpell(CombatBehaviorThread* apThread, CombatController* apLoadGameBuffer)
+void CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorCastConcentrationSpell(CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     new (apThread->Push<CombatBehaviorCastConcentrationSpell>()) CombatBehaviorCastConcentrationSpell;
 
@@ -5702,12 +5704,12 @@ class CombatBehaviorCastConcentrationSpell;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorCastConcentrationSpell(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorCastConcentrationSpell(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -5719,12 +5721,12 @@ class CombatBehaviorCastImmediateSpell;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastImmediateSpell>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorCastImmediateSpell(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastImmediateSpell>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastImmediateSpell>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorCastImmediateSpell(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastImmediateSpell>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -5736,12 +5738,12 @@ class CombatBehaviorPrepareDualCast;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorBranch_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 1
+bool CombatBehaviorBranch_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 1
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorPrepareDualCast>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 1.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorPrepareDualCast>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorPrepareDualCast>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 1.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorPrepareDualCast_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorPrepareDualCast>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorBranch_Validate(apNode);
 }

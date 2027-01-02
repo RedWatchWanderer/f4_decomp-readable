@@ -3006,8 +3006,7 @@ void hknpWorld_unregisterBodyAtActiveList(layout::hknpWorld* self, layout::hknpB
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(body) + 0x40);
     const int32_t id = body->m_id.m_value;
     if ((value3 & 8) != 0) {
-        const uint32_t value5 = body->m_nextAttachedBodyId.m_value;
-        if (value5 == static_cast<uint32_t>(static_cast<int64_t>(id))) {
+        if (body->m_nextAttachedBodyId.m_value == static_cast<uint32_t>(static_cast<int64_t>(id))) {
             hknpBodyManager_removeActiveBodyGroup(reinterpret_cast<uint64_t>(&self->m_bodyManager), static_cast<uint32_t>(static_cast<int64_t>(id)));
             return;
         }
@@ -3493,7 +3492,7 @@ public:
 struct hknpShapeCastQuery : public hknpCollisionQuery {
     const hknpConvexShape* m_shape;           // 0x20
     hkUint8 m_pad28[0x18];                    // 0x28
-    hkVector4f m_ray;                         // 0x40
+    hkVector4f m_ray_m_direction;                         // 0x40
     hkUint8 m_pad50[0x10];                    // 0x50
     hkFloat32 m_maxExtraPenetration;          // 0x60
     hkFloat32 m_startFraction;                // 0x64
@@ -3932,7 +3931,7 @@ void hknpCastShapeFuncs_castShapeConvex_hknpStaticCompoundShape(
             hitFound = true;
             break;
         }
-        curBToA.getTranslation() = query.m_ray;
+        curBToA.getTranslation() = query.m_ray_m_direction;
         hkSimdFloat32 proj = curBToA.getTranslation().dot<3>(hitNormal);
         if (proj >= zero) {
             break;
@@ -5765,6 +5764,12 @@ void hknpWorldEx_freezeBodiesWhichLeftTheBroadPhase(void* owner, void* reserved,
 }
 
 // @f4 0x1414c5390  Havok/physics/physics/dynamics/world/hknpWorld.cpp:3293
+struct hknpMaterialLibrary
+{
+    char pad0[0x30];
+    int m_entries_m_elements_m_size; // +0x30
+};
+
 uint64_t hknpThreadSafetyCheck_acquireReadAccess(uint64_t);
 uint64_t hknpThreadSafetyCheck_releaseReadAccess(uint64_t);
 uint64_t hkBitFieldBase_setSizeAndFill(uint64_t, uint32_t, uint32_t, uint32_t);
@@ -5774,7 +5779,7 @@ void hknpWorldEx_onMaterialAddedSignal(uint64_t self)
     hknpThreadSafetyCheck_acquireReadAccess((self + 0x690));
     hknpThreadSafetyCheck_releaseReadAccess(self + 0x690);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x5c8);
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0x30);
+    const uint32_t value4 = reinterpret_cast<hknpMaterialLibrary*>(value3)->m_entries_m_elements_m_size;
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x5f0);
     if (value5 == value4) {
         return;
@@ -5833,6 +5838,18 @@ void hknpWorldEx::hknpWorldEx_onQualityModifiedSignal(hknpBodyQualityId qualityI
 
 // @f4 0x1414c54b0  Havok/physics/physics/dynamics/world/hknpWorld.cpp:221
 namespace ns_setupModifierManager {
+struct hknpWorldCinfo
+{
+    char pad0[0xA8];
+    int64_t m_collisionFilter; // +0xA8
+};
+
+struct hknpDefaultModifierSet
+{
+    char pad0[0x8];
+    unsigned int m_memSizeAndRefCount; // +0x8
+};
+
 typedef uint64_t code_t(...);
 
 void hknpModifierManager_addModifier(uint32_t *a1, uint32_t a2, int64_t *a3, int a4);
@@ -5847,7 +5864,7 @@ void setupModifierManager(int64_t cinfo, int64_t *defaultModifierSet, uint64_t c
 
   if (*(short *)((int64_t)defaultModifierSet + 10) != 0) {
     do {
-      u1 = *(uint32_t *)(defaultModifierSet + 1);
+      u1 = reinterpret_cast<hknpDefaultModifierSet*>(defaultModifierSet)->m_memSizeAndRefCount;
       u2 = (u1 - 1 ^ u1) & 0xffff ^ u1;
     } while (_InterlockedCompareExchange((long *)(defaultModifierSet + 1), (long)(u2), (long)(u1)) != (long)(u1));
     if ((short)u2 == 0) {
@@ -5867,7 +5884,7 @@ void setupModifierManager(int64_t cinfo, int64_t *defaultModifierSet, uint64_t c
   *(int64_t * *)&((fields::hknpModifierManager *)modifierManager)->m_neighborWeldingModifier = defaultModifierSet + 7;
   *(int64_t * *)&((fields::hknpModifierManager *)modifierManager)->m_motionWeldingModifier = defaultModifierSet + 8;
   *(int64_t * *)&((fields::hknpModifierManager *)modifierManager)->m_triangleWeldingModifier = defaultModifierSet + 9;
-  int64_t ref = *(int64_t *)(cinfo + 0xa8);
+  int64_t ref = reinterpret_cast<hknpWorldCinfo*>(cinfo)->m_collisionFilter;
   if (ref != 0) {
     hknpModifierManager_setCollisionFilter(modifierManager, ref);
   }
@@ -18040,8 +18057,8 @@ void dispatchShapeCastQuery_hknpWorld(int64_t a1,int64_t *a2,int64_t *a3,uint64_
         m_s60.f6 = *(uint32_t *)(a4 + 3);
         m_s60.f7 = a3[4];
         m_s98.f0[0] = *a6;
-        m_s98.f1 = *(uint32_t *)(a6 + 2);
-        m_s98.f2 = *(uint64_t *)(a6 + 4);
+        m_s98.f1 = reinterpret_cast<uint32_t&>(reinterpret_cast<hknpQueryFilterData*>(a6)->m_collisionFilterInfo);
+        m_s98.f2 = reinterpret_cast<uint64_t&>(reinterpret_cast<hknpQueryFilterData*>(a6)->m_userData);
         m_s98.f3 = *a7;
         m_s98.f4 = a7[1];
         m_s98.f5 = a7[2];
@@ -20011,7 +20028,7 @@ void hknpConstraintManager_destroyConstraint(hknpConstraintManager* manager, Con
 namespace ns_hknpSetShapeKeyACdDetector_destructAndKillJacobian {
 class hknpCollisionCacheStream;
 
-class hknpShapeKeyArrayCacheCdDetector {
+class hknpSetShapeKeyACdDetector {
 public:
     virtual void hknpSetShapeKeyACdDetector_destructAndKillJacobian(
         hknpSimulationThreadContext const& tl,
@@ -20025,7 +20042,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1414d3290
-void hknpShapeKeyArrayCacheCdDetector::hknpSetShapeKeyACdDetector_destructAndKillJacobian(
+void hknpSetShapeKeyACdDetector::hknpSetShapeKeyACdDetector_destructAndKillJacobian(
     hknpSimulationThreadContext const&,
     hknpModifierSharedData const&,
     hknpCollisionCache*,
@@ -20686,7 +20703,7 @@ namespace ns_hkSignal3_hknpWorld_hknpMotionCinfo_hknpMotionId_fire_2 {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
 class hknpWorld;
-struct hknpBodyCinfo;
+struct hknpMotionCinfo;
 
 struct hknpBodyId {
     unsigned int m_serialAndIndex;
@@ -20725,8 +20742,8 @@ public:
 
 // src: PC_PDB_2019 0x1414d3bf0
 template <>
-void hkSignal3<hknpWorld*, const hknpBodyCinfo*, hknpBodyId>::fire(
-    hknpWorld* p0, const hknpBodyCinfo* p1, hknpBodyId p2) {
+void hkSignal3<hknpWorld*, const hknpMotionCinfo*, hknpBodyId>::fire(
+    hknpWorld* p0, const hknpMotionCinfo* p1, hknpBodyId p2) {
     m_slots.m_ptr &= ~2ULL;
     m_slots.m_ptr |= 1ULL;
 
@@ -20758,7 +20775,7 @@ namespace ns_hkSignal3_fire_hknpWorld_2 {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
 class hknpWorld;
-struct hknpBodyCinfo;
+struct hknpConstraintCinfo;
 
 struct hknpBodyId {
     unsigned int m_serialAndIndex;
@@ -20797,8 +20814,8 @@ public:
 
 // src: PC_PDB_2019 0x1414d3cd0
 template <>
-void hkSignal3<hknpWorld*, const hknpBodyCinfo*, hknpBodyId>::fire(
-    hknpWorld* p0, const hknpBodyCinfo* p1, hknpBodyId p2) {
+void hkSignal3<hknpWorld*, const hknpConstraintCinfo*, hknpBodyId>::fire(
+    hknpWorld* p0, const hknpConstraintCinfo* p1, hknpBodyId p2) {
     m_slots.m_ptr &= ~2ULL;
     m_slots.m_ptr |= 1ULL;
 

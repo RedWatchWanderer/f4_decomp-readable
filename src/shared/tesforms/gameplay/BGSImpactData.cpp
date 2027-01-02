@@ -9,7 +9,7 @@
 #include "NiPoint3.h"
 #include "BaseFormComponent.h"
 #include <DirectXMath.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/IFormFactory.h"
 #include "shared/TESModel.h"
@@ -87,6 +87,7 @@ void DecalData_ctor(uint64_t);
 uint64_t * BGSImpactData_ctor(uint64_t *self)
 
 {
+  fields::BGSImpactData* pThis = reinterpret_cast<fields::BGSImpactData*>(self);
   TESForm_ctor();
   TESModel_ctor((uint64_t)(self + 4));
   *self = (uint64_t)BGSImpactData_vftable_TESForm;
@@ -96,16 +97,16 @@ uint64_t * BGSImpactData_ctor(uint64_t *self)
   self[10] = 0;
   self[0xb] = 0;
   self[0xc] = 0;
-  self[0xd] = 0;
-  self[0xe] = 0;
-  self[0xf] = 0;
-  self[0x10] = 0;
-  self[0x11] = 0;
-  self[0x12] = 0;
+  reinterpret_cast<uint64_t&>(pThis->pDecalTextureSet) = 0;
+  reinterpret_cast<uint64_t&>(pThis->pDecalTextureSet2) = 0;
+  reinterpret_cast<uint64_t&>(pThis->pSound1) = 0;
+  reinterpret_cast<uint64_t&>(pThis->pSound2) = 0;
+  reinterpret_cast<uint64_t&>(pThis->pExplosion) = 0;
+  reinterpret_cast<uint64_t&>(pThis->pHazard) = 0;
   *(uint32_t *)&((fields::BGSImpactData *)self)->MaxFootstepParticleDist = 0;
-  *(uint32_t *)(self + 10) = 0x3e800000;
+  reinterpret_cast<uint32_t&>(pThis->Data_fEffectDuration) = 0x3e800000;
   *(uint32_t *)&((fields::BGSImpactData *)self)->Data_eOrient = 2;
-  *(uint32_t *)(self + 0xb) = 0x41700000;
+  reinterpret_cast<uint32_t&>(pThis->Data_fAngleThreshold) = 0x41700000;
   *(uint32_t *)&((fields::BGSImpactData *)self)->Data_fPlacementRadius = 0x41800000;
   *(uint32_t *)(self + 0xc) = 1;
   return self;
@@ -935,7 +936,7 @@ ConcreteFormFactory<BGSImpactData, 103>* ConcreteFormFactory_BGSImpactData_103_s
 {
     object->ConcreteFormFactory<BGSImpactData, 103>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -966,7 +967,7 @@ ConcreteFormFactory<BGSImpactData, 103>* ConcreteObjectFormFactory_BGSImpactData
 {
     object->ConcreteFormFactory<BGSImpactData, 103>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1011,7 +1012,7 @@ public:
 BGSImpactData* BGSImpactData_scalar_deleting_dtor(BGSImpactData* data, uint32_t flags) {
     data->~BGSImpactData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(data, false);
+        operator delete(data);
     }
     return data;
 }
@@ -1025,7 +1026,7 @@ void BGSImpactData_ctor(void* entry);
 // Allocates a 0xC0-byte cache entry and hands it to the initializer.
 void ConcreteFormFactory_BGSImpactData_103_Create()
 {
-    void* entry = MemoryManager::Instance().Allocate(0xc0, 0, false);
+    void* entry = operator new(0xc0);
     if (entry)
         BGSImpactData_ctor(entry);
 }

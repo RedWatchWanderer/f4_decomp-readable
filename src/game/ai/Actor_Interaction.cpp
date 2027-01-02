@@ -338,7 +338,7 @@ struct RefrInteraction
     virtual ~RefrInteraction();
     virtual void QueuedSync() throw();
     virtual void GetTargetActorHandle() throw();
-    virtual int GetType() const throw();
+    virtual int QInteractMethod() const throw();
     volatile long uiRefCount;
 
 };
@@ -393,7 +393,7 @@ Actor* Actor::Actor_GetControllingActor_Actor_Interaction() throw()
 {
     NiPointer spmount;
     BSTSmartPointer spinteraction;
-    if (TESObjectREFR_GetInteraction(this, spinteraction) && spinteraction && spinteraction->GetType() != 1)
+    if (TESObjectREFR_GetInteraction(this, spinteraction) && spinteraction && spinteraction->QInteractMethod() != 1)
         RefrInteraction_GetTargetAsActor(spinteraction.pPtr, spmount);
     return spmount ? spmount : this;
 }
@@ -504,7 +504,7 @@ extern BSSpinLock ExtraInteraction_Lock;
 
 struct TESObjectREFR {
     virtual void Dummy0();
-    virtual bool Query(void* key, uint32_t flags);      // slot 1
+    virtual bool HasKeyword(void* key, uint32_t flags);      // slot 1
 };
 
 struct Node {
@@ -532,7 +532,7 @@ bool Actor::Actor_IsSeatOccupied(void* apSeatKeyword) {
     bool boccupied = false;
     if (apSeatKeyword) {
         void* key = InteractionUtils_GetPassengerMountKeyword(this);
-        if (provider.Query(key, 0)) {
+        if (provider.HasKeyword(key, 0)) {
             Capture capture = { &apSeatKeyword, &boccupied };
             Node* node = PassengerInteraction_GetInteractionExtra(this);
             if (node) {

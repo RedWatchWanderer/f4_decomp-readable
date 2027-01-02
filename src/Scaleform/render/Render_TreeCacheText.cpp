@@ -15,7 +15,7 @@ struct TreeCacheText {
     void* pRenderer2D;
     uint8_t unk30[0x88];
     uint64_t pNextNoBatch;
-    uint8_t unk_c0[0x10];
+    uint8_t TMProvider[0x10];
 };
 
 struct Owner {
@@ -51,7 +51,7 @@ TreeCacheText* Scaleform_Render_TreeCacheText_ctor(TreeCacheText* object, void* 
     object->vtable = &Scaleform_Render_TreeCacheText_vftable;
     object->pNextNoBatch = 0;
     void* src = owner->field_dd8;
-    Scaleform_Render_TextMeshProvider_ctor(&object->unk_c0, src);
+    Scaleform_Render_TextMeshProvider_ctor(&object->TMProvider, src);
 
     return object;
 }
@@ -173,6 +173,22 @@ void* TextLayout::GetParam() {
 }
 
 // @f4 0x1424578b0  Scaleform/render/Render_TreeCacheText.cpp:220
+namespace Scaleform
+{
+namespace Render
+{
+struct TreeCacheText
+{
+    char pad0[0x20];
+    __int64 pNode; // +0x20
+    char pad28[0x8];
+    __int64 pParent; // +0x30
+    char pad38[0x60];
+    __int64 SorterShapeNode_pBundle; // +0x98
+};
+}
+}
+
 struct VObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -185,6 +201,7 @@ void Scaleform_Render_TextMeshProvider_Clear(__int64);
 
 void Scaleform_Render_TreeCacheText_HandleChanges(__int64 obj, int value)
 {
+    Scaleform::Render::TreeCacheText* pThis = reinterpret_cast<Scaleform::Render::TreeCacheText*>(obj);
     __int64 ptr;
     __int64 node;
     __int64 parent;
@@ -194,15 +211,15 @@ void Scaleform_Render_TreeCacheText_HandleChanges(__int64 obj, int value)
     unsigned int value5;
     unsigned int value6;
     if ((value & (unsigned int)1024) != 0) {
-        ptr = *(__int64*)(obj + 0x98);
+        ptr = pThis->SorterShapeNode_pBundle;
         if (ptr != 0) {
             ((VObject*)ptr)->UpdateMesh(obj + 112);
         }
         Scaleform_Render_TextMeshProvider_Clear(obj + 192);
     }
     if (((unsigned char)(unsigned int)value & 32) != 0) {
-        node = *(__int64*)(obj + 0x20);
-        parent = *(__int64*)(obj + 0x30);
+        node = pThis->pNode;
+        parent = pThis->pParent;
         ptr3 = node & -4096;
         value3 = (node - ptr3 - 56) / 56;
         if (parent != 0) {

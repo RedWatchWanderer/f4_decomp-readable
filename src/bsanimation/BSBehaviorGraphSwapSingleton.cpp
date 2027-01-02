@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <emmintrin.h>
@@ -102,12 +103,10 @@ void BSBehaviorGraphSwapSingleton::KillSDM()
         if (value4 == 0) {
             return;
         }
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_41*>(value4)->Invoke(0);
         BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy = static_cast<uint64_t>(0);
         return;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_27*>(value1)->Invoke(0);
     BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton = static_cast<uint64_t>(0);
     const uint64_t value7 = BSTSingletonSDMBase_pinstanceS_GlobalTransitionDataQueuePolicy;
@@ -189,7 +188,7 @@ void BSBehaviorGraphSwapSingleton::BSBehaviorGraphSwapSingleton_ReleaseAllSubGra
     if (array)
     {
         DestroyManagedArray(array);
-        MemoryManager::Instance().Deallocate(array, false);
+        operator delete(array);
     }
     arAnimationGraph.pSwapData = 0;
 }
@@ -1202,10 +1201,9 @@ struct Type1_8
 
 unsigned char CompareBehaviorGraphSwapDataToSubBehaviorRoot(Object* arGraphSwapData, unsigned __int64 apSubBehaviorRoot)
 {
-	Type1_8* v0 = arGraphSwapData->pSharedData;
-	if (v0)
+	if (arGraphSwapData->pSharedData)
 	{
-	if (v0->pRootSubGraph == apSubBehaviorRoot)
+	if (arGraphSwapData->pSharedData->pRootSubGraph == apSubBehaviorRoot)
 	{
 	return 1;
 	}
@@ -1260,7 +1258,7 @@ struct hkbStateMachine
 struct Object2
 {
     uint8_t pad0[0x68];
-    int32_t m68;
+    int32_t m_stateId;
 };
 
 struct Object3
@@ -1270,7 +1268,7 @@ struct Object3
 
 struct Object4
 {
-    void* m0;
+    void* pBuffer;
     uint8_t pad8[0x8];
     unsigned int iSize;
 };
@@ -1294,7 +1292,7 @@ void CalculateStateIndexLookup(Object4* arSubA, hkbStateMachine* __restrict apSt
             do
             {
                 Object2* sub = (Object2*)(*(void**)((uint8_t*)apStateMachineCloneC->m_states_m_data + cur2));
-                value6 = sub->m68;
+                value6 = sub->m_stateId;
                 if (value6 > 0)
                 {
                     int value4 = value6;
@@ -1317,8 +1315,8 @@ void CalculateStateIndexLookup(Object4* arSubA, hkbStateMachine* __restrict apSt
         {
             do
             {
-                Object5* sub2 = (Object5*)(((void**)arSubA->m0)[((unsigned __int64)cur3) * 9 + 1]);
-                if ((((void**)arSubA->m0)[((unsigned __int64)cur3) * 9 + 1]) != 0 && sub2->mc0)
+                Object5* sub2 = (Object5*)(((void**)arSubA->pBuffer)[((unsigned __int64)cur3) * 9 + 1]);
+                if ((((void**)arSubA->pBuffer)[((unsigned __int64)cur3) * 9 + 1]) != 0 && sub2->mc0)
                 {
                     Object3* result2 = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(arIndexLookupA);
                     if (result2 != 0)
@@ -3991,7 +3989,7 @@ void* BSTTuple_hkbBehaviorGraph_SymbolMapCollection_scalar_deleting_dtor(void* a
     SymbolMapCollection_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4006,7 +4004,7 @@ void* CleanupQueue_scalar_deleting_dtor_GlobalTransitionDataQueuePolicy(void* ap
     CleanupQueue_dtor_GlobalTransitionDataQueuePolicy(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4057,7 +4055,7 @@ BSBehaviorGraphSwapSingleton* BSBehaviorGraphSwapSingleton_ScalarDeletingDestruc
     IBehaviorGraphSymbolSwapSingleton_dtor(&object->vtableIBehaviorGraphSymbolSwapSingleton);
     IBehaviorGraphSwapSingleton_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4072,7 +4070,7 @@ void* BShkbAnimationGraphSwapData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BShkbAnimationGraphSwapData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4085,7 +4083,7 @@ struct BehaviorGraphSwapData;
 struct BehaviorGraphSwapData
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char SymbolMapA; // +0x10
     uint8_t pad11[0x2f];
     unsigned char ucUseCount; // +0x40
     unsigned char bWaitingForRemove; // +0x41
@@ -4101,7 +4099,7 @@ BehaviorGraphSwapData* BehaviorGraphSwapData_scalar_deleting_dtor(BehaviorGraphS
     {
         BSSubBehaviorGraphSingleton_RemoveSubGraph(BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton, apArg1);
     }
-    BSTArray_dtor_hkbBehaviorGraph(&apArg1->m10);
+    BSTArray_dtor_hkbBehaviorGraph(&apArg1->SymbolMapA);
     if ((apArg2 & 1) != 0)
     {
         MemoryManager::Instance().Deallocate(apArg1, false);
@@ -4146,7 +4144,7 @@ void* IBehaviorGraphSwapSingleton_scalar_deleting_dtor(void* apArg1, int apArg2)
     IBehaviorGraphSwapSingleton_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4160,7 +4158,7 @@ void* IBehaviorGraphSymbolSwapSingleton_scalar_deleting_dtor(void* apArg1, int a
     IBehaviorGraphSymbolSwapSingleton_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5424,13 +5422,13 @@ bool BSTScatterTableBase_GetAtImpl_BSBehaviorGraphSwapSingleton(BSTScatterTableB
 // @f4 0x1416faf30  bssystem/IDeferredDeleter.h:579
 namespace ns_CleanupQueue_GetName_GlobalTransitionDataQueuePolicy {
 
-class BGSProcedureRangeExecState
+class CleanupQueue
 {
 public:
     const void* CleanupQueue_GetName_GlobalTransitionDataQueuePolicy() const;
 };
 
-const void* BGSProcedureRangeExecState::CleanupQueue_GetName_GlobalTransitionDataQueuePolicy() const
+const void* CleanupQueue::CleanupQueue_GetName_GlobalTransitionDataQueuePolicy() const
 {
     return "DeferredDeleter:hkbBehaviorGraph::GlobalTransitionData";
 }
@@ -5440,11 +5438,10 @@ const void* BGSProcedureRangeExecState::CleanupQueue_GetName_GlobalTransitionDat
 uint32_t BSTLocklessQueue_PtrMultiProdCons_GetNumElements_hkRefPtr(layout::BSTLocklessQueue_PtrMultiProdCons_GlobalTransitionData* self)
 {
     const uint32_t queueEnd = self->uiQueueEnd;
-    const uint32_t value2 = self->uiQueueStart;
-    if (!(static_cast<int32_t>((queueEnd & 0x7f)) < static_cast<int32_t>((value2 & 0x7f)))) {
-        return ((queueEnd & 0x7f) - (value2 & 0x7f));
+    if (!(static_cast<int32_t>((queueEnd & 0x7f)) < static_cast<int32_t>((self->uiQueueStart & 0x7f)))) {
+        return ((queueEnd & 0x7f) - (self->uiQueueStart & 0x7f));
     }
-    return (((queueEnd & 0x7f) - (value2 & 0x7f)) - 0xffffff80u);
+    return (((queueEnd & 0x7f) - (self->uiQueueStart & 0x7f)) - 0xffffff80u);
 }
 
 // @f4 0x1416faf60  bscore/bstlocklessqueue.h:373

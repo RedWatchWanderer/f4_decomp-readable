@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new.h>
 #include <stdlib.h>
 #include <stddef.h>
@@ -689,7 +690,7 @@ private:
 // src: PC_PDB_2019 0x140c35950
 PipboyObject* PipboyQuestData::GenerateMiscQuest()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>), 0, false);
+    void* storage = operator new(sizeof(BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>));
     BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>* questObjectives = storage ? new (storage) BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>() : nullptr;
 
     unsigned int hash = HashKey(PipboyQuestData_MiscQuestKeySC);
@@ -704,32 +705,32 @@ PipboyObject* PipboyQuestData::GenerateMiscQuest()
     rnewQuestData->CreateMember<BSFixedString>(PipboyQuestData_SWFFileKeySC, BSShaderDataEmptyPath());
     // Each primitive is placement-constructed in its allocation only when one succeeded.
     {
-        PipboyPrimitiveValue<unsigned int>* value = (PipboyPrimitiveValue<unsigned int>*)MemoryManager::Instance().Allocate(sizeof(PipboyPrimitiveValue<unsigned int>), 0, false);
+        PipboyPrimitiveValue<unsigned int>* value = (PipboyPrimitiveValue<unsigned int>*)operator new(sizeof(PipboyPrimitiveValue<unsigned int>));
         value = value ? new (value) PipboyPrimitiveValue<unsigned int>(0, rnewQuestData) : nullptr;
         rnewQuestData->AddMember(PipboyQuestData_FormIDKeySC, value);
     }
     {
-        PipboyPrimitiveValue<unsigned int>* value = (PipboyPrimitiveValue<unsigned int>*)MemoryManager::Instance().Allocate(sizeof(PipboyPrimitiveValue<unsigned int>), 0, false);
+        PipboyPrimitiveValue<unsigned int>* value = (PipboyPrimitiveValue<unsigned int>*)operator new(sizeof(PipboyPrimitiveValue<unsigned int>));
         value = value ? new (value) PipboyPrimitiveValue<unsigned int>(0, rnewQuestData) : nullptr;
         rnewQuestData->AddMember(PipboyQuestData_InstanceKeySC, value);
     }
     {
-        PipboyPrimitiveValue<bool>* value = (PipboyPrimitiveValue<bool>*)MemoryManager::Instance().Allocate(sizeof(PipboyPrimitiveValue<bool>), 0, false);
+        PipboyPrimitiveValue<bool>* value = (PipboyPrimitiveValue<bool>*)operator new(sizeof(PipboyPrimitiveValue<bool>));
         value = value ? new (value) PipboyPrimitiveValue<bool>(false, rnewQuestData) : nullptr;
         rnewQuestData->AddMember(PipboyQuestData_ActiveKeySC, value);
     }
     {
-        PipboyPrimitiveValue<bool>* value = (PipboyPrimitiveValue<bool>*)MemoryManager::Instance().Allocate(sizeof(PipboyPrimitiveValue<bool>), 0, false);
+        PipboyPrimitiveValue<bool>* value = (PipboyPrimitiveValue<bool>*)operator new(sizeof(PipboyPrimitiveValue<bool>));
         value = value ? new (value) PipboyPrimitiveValue<bool>(true, rnewQuestData) : nullptr;
         rnewQuestData->AddMember(PipboyQuestData_EnableKeySC, value);
     }
     {
-        PipboyPrimitiveValue<unsigned int>* value = (PipboyPrimitiveValue<unsigned int>*)MemoryManager::Instance().Allocate(sizeof(PipboyPrimitiveValue<unsigned int>), 0, false);
+        PipboyPrimitiveValue<unsigned int>* value = (PipboyPrimitiveValue<unsigned int>*)operator new(sizeof(PipboyPrimitiveValue<unsigned int>));
         value = value ? new (value) PipboyPrimitiveValue<unsigned int>(6, rnewQuestData) : nullptr;
         rnewQuestData->AddMember(PipboyQuestData_TypeKeySC, value);
     }
     {
-        PipboyPrimitiveValue<unsigned int>* value = (PipboyPrimitiveValue<unsigned int>*)MemoryManager::Instance().Allocate(sizeof(PipboyPrimitiveValue<unsigned int>), 0, false);
+        PipboyPrimitiveValue<unsigned int>* value = (PipboyPrimitiveValue<unsigned int>*)operator new(sizeof(PipboyPrimitiveValue<unsigned int>));
         value = value ? new (value) PipboyPrimitiveValue<unsigned int>(0xffffffff, rnewQuestData) : nullptr;
         rnewQuestData->AddMember(PipboyQuestData_SortValKeySC, value);
     }
@@ -959,7 +960,6 @@ public:
         }
     }
 
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 };
 
 
@@ -1328,9 +1328,7 @@ void PipboyQuestData::AddObjectiveToQuest(
       uiinsertionIndex = i + 1;
     }
   }
-  void *storage = MemoryManager::Instance().Allocate(sizeof(PipboyObject), 0, false);
-  PipboyObject *objectiveData =
-      storage ? new (storage) PipboyObject(apObjectiveDataArray) : 0;
+  PipboyObject *objectiveData = new PipboyObject(apObjectiveDataArray);
   apObjectiveDataArray->InsertElement(objectiveData, uiinsertionIndex);
   objectives->Insert(uiinsertionIndex, arQuestObjective);
   bool isOrObjective = false;
@@ -1370,7 +1368,7 @@ class DynamicMemoryManagementPol {
 public:
     void Deallocate(CharT* apBuffer) {
         if (apBuffer) {
-            MemoryManager::Instance().Deallocate(apBuffer, false);
+            operator delete[](apBuffer);
         }
     }
 };
@@ -1465,9 +1463,6 @@ public:
     explicit PipboyValue(uint64_t auiParent);
     virtual ~PipboyValue();
 
-    static void* operator new(size_t auiSize) {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
 };
 
 template <typename T>
@@ -1717,7 +1712,7 @@ struct BSStringT_char_1 {
     BSStringT_char_1() : pString(0), sLen(0), sMaxLen(0) {}
     ~BSStringT_char_1() {
         if (char *s = pString)
-            MemoryManager::Instance().Deallocate(s, false);
+            operator delete[](s);
     }
 };
 // GetDisplayText fills the dynamic string buffer by reference.
@@ -1742,7 +1737,7 @@ extern void PipboyObject_RemoveMember(PipboyObject *, const BSFixedString &);
 static __forceinline void SetTarget(PipboyObject &object, const int &value) {
     PipboyPrimitiveValue<int> *existing = PipboyObject_GetMember_PipboyPrimitiveValue_int(&object, PipboyQuestData_TargetIDKeySC);
     if (!existing) {
-        void *mem = MemoryManager::Instance().Allocate(sizeof(PipboyPrimitiveValue<int>), 0, false);
+        void *mem = operator new(sizeof(PipboyPrimitiveValue<int>));
         PipboyPrimitiveValue<int> *n = mem ? new (mem) PipboyPrimitiveValue<int>(&object, value) : 0;
         PipboyObject_AddMember(&object, PipboyQuestData_TargetIDKeySC, n);
     } else {

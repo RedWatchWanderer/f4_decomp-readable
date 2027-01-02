@@ -10,14 +10,14 @@ namespace ns_ImageSpaceBaseData_ctor {
 struct ImageSpaceBaseData
 {
 	unsigned int fHDRDataA[9]; // +0x0
-	unsigned int u24;
-	unsigned int u28;
+	unsigned int fCinematicDataA_0;
+	unsigned int fCinematicDataA_1;
 	unsigned __int64 u2c;
 	unsigned __int64 u34;
 	unsigned __int64 u3c;
 	unsigned __int64 u44;
 	unsigned __int64 u4c;
-	unsigned int u54;
+	unsigned int fDOFDataA_5;
 };
 #pragma pack(pop)
 
@@ -28,7 +28,7 @@ ImageSpaceBaseData* ImageSpaceBaseData_ctor(ImageSpaceBaseData* apThis)
 	apThis->u34 = 0;
 	apThis->u3c = 0;
 	apThis->u44 = 0;
-	apThis->u54 = 0;
+	apThis->fDOFDataA_5 = 0;
 	apThis->fHDRDataA[2] = 0x3f19999a;
 	apThis->fHDRDataA[3] = 0x3f000000;
 	apThis->fHDRDataA[4] = 0x3e19999a;
@@ -36,8 +36,8 @@ ImageSpaceBaseData* ImageSpaceBaseData_ctor(ImageSpaceBaseData* apThis)
 	apThis->fHDRDataA[7] = 0x3fc00000;
 	apThis->fHDRDataA[6] = 0x3fe66666;
 	apThis->fHDRDataA[8] = 0x40600000;
-	apThis->u24 = 0x3f666666;
-	apThis->u28 = 0x3fc00000;
+	apThis->fCinematicDataA_0 = 0x3f666666;
+	apThis->fCinematicDataA_1 = 0x3fc00000;
 	apThis->u2c = 0x3f8ccccd;
 	apThis->u4c = 0x40000000;
 	return apThis;
@@ -151,14 +151,27 @@ void ImageSpaceBaseData_Blend(ImageSpaceBaseData &aDest, const ImageSpaceBaseDat
 
 // @f4 0x14284cb20  bsshader/ImageSpaceData.cpp:185
 // src: PDB 1.10.155 name ImageSpaceData::ClearModData; description (ours): initializes the selected object fields to their observed default values.
+struct ImageSpaceData
+{
+    char pad0[0x70];
+    uint32_t kModData_fDataA_6; // +0x70
+    char pad74[0x18];
+    uint32_t kModData_fDataA_13; // +0x8C
+    char pad90[0x14];
+    uint32_t kModData_fDataA_19; // +0xA4
+    char padA8[0x4];
+    uint32_t fHighestFadeAmount; // +0xAC
+};
+
 void ImageSpaceData_ClearModData(uint8_t* fields) {
-    *reinterpret_cast<uint32_t*>(fields + 172) = 0;
+    ImageSpaceData* pThis = reinterpret_cast<ImageSpaceData*>(fields);
+    pThis->fHighestFadeAmount = 0;
     *reinterpret_cast<uint64_t*>(fields + 88) = 0;
     *reinterpret_cast<uint64_t*>(fields + 96) = 0;
     *reinterpret_cast<uint64_t*>(fields + 104) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 112) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 140) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 164) = 0;
+    pThis->kModData_fDataA_6 = 0;
+    pThis->kModData_fDataA_13 = 0;
+    pThis->kModData_fDataA_19 = 0;
     *reinterpret_cast<uint64_t*>(fields + 152) = 0;
 }
 
@@ -243,109 +256,109 @@ void ImageSpaceData_ApplyBaseModifier(BlendState& state, const BlendParameters& 
 
 // @f4 0x14284cf90  bsshader/ImageSpaceData.cpp:292
 struct Src {
-    float f00;
-    float f04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    uint32_t u1c;
-    uint32_t u20;
-    uint32_t u24;
-    uint32_t u28;
-    uint32_t u2c;
-    uint32_t u30;
-    float f34;
-    uint32_t u38;
-    uint32_t u3c;
-    float f40;
-    float f44;
-    uint32_t u48;
-    float f4c;
+    float fDataA_0;
+    float fDataA_1;
+    float fDataA_2;
+    float fDataA_3;
+    float fDataA_4;
+    float fDataA_5;
+    float fDataA_6;
+    uint32_t fDataA_7;
+    uint32_t fDataA_8;
+    uint32_t fDataA_9;
+    uint32_t fDataA_10;
+    uint32_t fDataA_11;
+    uint32_t fDataA_12;
+    float fDataA_13;
+    uint32_t fDataA_14;
+    uint32_t fDataA_15;
+    float fDataA_16;
+    float fDataA_17;
+    uint32_t fDataA_18;
+    float fDataA_19;
 };
 
 struct Dst {
     uint8_t unk00[0x58];
     float f58;
     float f5c;
-    float f60;
-    float f64;
-    float f68;
-    float f6c;
-    float f70;
-    uint32_t u74;
-    uint32_t u78;
-    uint32_t u7c;
-    uint32_t u80;
-    uint32_t u84;
-    uint32_t u88;
-    float f8c;
-    uint32_t u90;
-    uint32_t u94;
-    float f98;
-    float f9c;
-    uint32_t ua0;
-    float fa4;
+    float kModData_fDataA_2;
+    float kModData_fDataA_3;
+    float kModData_fDataA_4;
+    float kModData_fDataA_5;
+    float kModData_fDataA_6;
+    uint32_t kModData_fDataA_7;
+    uint32_t kModData_fDataA_8;
+    uint32_t kModData_fDataA_9;
+    uint32_t kModData_fDataA_10;
+    uint32_t kModData_fDataA_11;
+    uint32_t kModData_fDataA_12;
+    float kModData_fDataA_13;
+    uint32_t kModData_fDataA_14;
+    uint32_t kModData_fDataA_15;
+    float kModData_fDataA_16;
+    float kModData_fDataA_17;
+    uint32_t kModData_fDataA_18;
+    float kModData_fDataA_19;
     float fHighestTintAmount;
     float fHighestFadeAmount;
 };
 
 extern "C" void ImageSpaceData_ApplyModifierData(Dst* self, Src* aData)
 {
-    float v = aData->f00;
+    float v = aData->fDataA_0;
     if (v > self->fHighestFadeAmount) {
         self->fHighestFadeAmount = v;
     }
 
-    float falpha = aData->f00;
+    float falpha = aData->fDataA_0;
     self->f58 = falpha + self->f58;
-    self->f5c = falpha * aData->f04 + self->f5c;
-    self->f60 = falpha * aData->f08 + self->f60;
-    self->f64 = falpha * aData->f0c + self->f64;
+    self->f5c = falpha * aData->fDataA_1 + self->f5c;
+    self->kModData_fDataA_2 = falpha * aData->fDataA_2 + self->kModData_fDataA_2;
+    self->kModData_fDataA_3 = falpha * aData->fDataA_3 + self->kModData_fDataA_3;
 
-    float f102 = aData->f10;
-    if (f102 > self->f68) {
-        self->f68 = f102;
+    float f102 = aData->fDataA_4;
+    if (f102 > self->kModData_fDataA_4) {
+        self->kModData_fDataA_4 = f102;
     }
 
-    float f142 = aData->f14;
-    if (f142 > self->f6c) {
-        self->f6c = f142;
+    float f142 = aData->fDataA_5;
+    if (f142 > self->kModData_fDataA_5) {
+        self->kModData_fDataA_5 = f142;
     }
 
-    float f182 = aData->f18;
-    if (f182 > self->f70) {
-        self->f70 = f182;
-        self->u74 = aData->u1c;
-        self->u78 = aData->u20;
-        self->u7c = aData->u24;
-        self->u80 = aData->u28;
-        self->u84 = aData->u2c;
-        self->u88 = aData->u30;
+    float f182 = aData->fDataA_6;
+    if (f182 > self->kModData_fDataA_6) {
+        self->kModData_fDataA_6 = f182;
+        self->kModData_fDataA_7 = aData->fDataA_7;
+        self->kModData_fDataA_8 = aData->fDataA_8;
+        self->kModData_fDataA_9 = aData->fDataA_9;
+        self->kModData_fDataA_10 = aData->fDataA_10;
+        self->kModData_fDataA_11 = aData->fDataA_11;
+        self->kModData_fDataA_12 = aData->fDataA_12;
     }
 
-    float f342 = aData->f34;
-    if (f342 > self->f8c) {
-        self->f8c = f342;
-        self->u90 = aData->u38;
-        self->u94 = aData->u3c;
-        self->ua0 = aData->u48;
+    float f342 = aData->fDataA_13;
+    if (f342 > self->kModData_fDataA_13) {
+        self->kModData_fDataA_13 = f342;
+        self->kModData_fDataA_14 = aData->fDataA_14;
+        self->kModData_fDataA_15 = aData->fDataA_15;
+        self->kModData_fDataA_18 = aData->fDataA_18;
     }
 
-    float f982 = self->f98;
-    float v40 = aData->f40;
+    float f982 = self->kModData_fDataA_16;
+    float v40 = aData->fDataA_16;
     if (!(v40 > f982)) {
         v40 = f982;
     }
-    self->f98 = v40;
+    self->kModData_fDataA_16 = v40;
 
-    float v9c = self->f9c;
-    float v44 = aData->f44;
+    float v9c = self->kModData_fDataA_17;
+    float v44 = aData->fDataA_17;
     if (!(v44 > v9c)) {
         v44 = v9c;
     }
-    self->f9c = v44;
+    self->kModData_fDataA_17 = v44;
 
-    self->fa4 = aData->f4c * self->fa4;
+    self->kModData_fDataA_19 = aData->fDataA_19 * self->kModData_fDataA_19;
 }

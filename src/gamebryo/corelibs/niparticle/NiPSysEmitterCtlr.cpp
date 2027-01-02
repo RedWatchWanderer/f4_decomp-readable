@@ -7,6 +7,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include <new>
@@ -36,6 +37,7 @@
 #include "types/NiBoolKey.h"
 #include "types/NiFloatKey.h"
 #include "layout/NiBlendInterpolator.h"
+#include "types/NiPSysEmitterCtlr.h"
 
 // @f4 0x141c5d0f0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:914
 // NiPSysEmitterCtlr::LoadBinary (vtable slot 27): loads the base modifier-controller data, then reads
@@ -447,12 +449,10 @@ uint16_t NiPSysEmitterCtlr_GetInterpolatorIndex(NiPSysEmitterCtlr* resolver, con
 uint64_t NiPSysEmitterCtlr_GetInterpolator(uint64_t self, uint64_t usIndex)
 {
     if (static_cast<uint16_t>(usIndex) == 0) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x48);
-        return value1;
+        return *reinterpret_cast<const uint64_t*>(self + 0x48);
     }
     if (static_cast<uint16_t>(usIndex) == 1) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-        return value1;
+        return *reinterpret_cast<const uint64_t*>(self + 0x60);
     }
     return static_cast<uint64_t>(0);
 }
@@ -508,7 +508,7 @@ unsigned int NiPSysEmitterCtlr_CreatePoseInterpolator(void*, unsigned short auiA
 {
 	if (!auiArg1)
 	{
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x30, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x30);
 	if (!r1)
 	{
 	return 0;
@@ -517,7 +517,7 @@ unsigned int NiPSysEmitterCtlr_CreatePoseInterpolator(void*, unsigned short auiA
 	}
 	if (auiArg1 == 1)
 	{
-	unsigned __int64 r4 = (unsigned __int64)MemoryManager::Instance().Allocate(0x30, 0, false);
+	unsigned __int64 r4 = (unsigned __int64)operator new(0x30);
 	if (r4)
 	{
 	return NiBoolInterpolator_ctor_bool(r4, 0);
@@ -544,7 +544,7 @@ unsigned int NiPSysEmitterCtlr_CreateBlendInterpolator(void*, unsigned short aui
 {
 	if (!auiArg1)
 	{
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x50, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x50);
 	if (!r1)
 	{
 	return 0;
@@ -553,7 +553,7 @@ unsigned int NiPSysEmitterCtlr_CreateBlendInterpolator(void*, unsigned short aui
 	}
 	if (auiArg1 == 1)
 	{
-	unsigned __int64 r4 = (unsigned __int64)MemoryManager::Instance().Allocate(0x50, 0, false);
+	unsigned __int64 r4 = (unsigned __int64)operator new(0x50);
 	if (r4)
 	{
 	return NiBlendBoolInterpolator_ctor_bool(r4, auiArg2, afArg4, auiArg5);
@@ -601,10 +601,10 @@ public:
     virtual uint64_t ProcessClone(uint64_t) = 0;
 };
 
-void NiPSysEmitterCtlr_ProcessClone(uint64_t self, uint64_t kCloning)
+void NiPSysEmitterCtlr_ProcessClone(NiPSysEmitterCtlr* self, uint64_t kCloning)
 {
     NiPSysModifierCtlr_ProcessClone();
-    const uint64_t emitterActiveInterpolator = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t emitterActiveInterpolator =reinterpret_cast<const uint64_t&>(self->m_spEmitterActiveInterpolator);
     if (emitterActiveInterpolator == 0) {
         return;
     }
@@ -1008,7 +1008,7 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::NiPSysEmitterCtlr_scalar_deleting_dtor(uns
     }
     NiPSysModifierCtlr_dtor(this);
     if ((a2 & 1u) != 0) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1286,12 +1286,9 @@ const NiRTTI* NiPSysEmitterCtlr::GetRTTI() const
 // @f4 0x141c5eb30  gamebryo/corelibs/nianimation/NiBlendInterpolator.inl:163
 float NiBlendInterpolator_GetTime(layout::NiBlendInterpolator* self, uint64_t ucIndex)
 {
-    const uint8_t value1 = self->m_ucInterpCount;
-    if (value1 == 1) {
-        const uint8_t value2 = self->m_ucSingleIdx;
-        if (static_cast<uint8_t>(ucIndex) == value2) {
-            const float value3 = self->m_fSingleTime;
-            return value3;
+    if (self->m_ucInterpCount == 1) {
+        if (static_cast<uint8_t>(ucIndex) == self->m_ucSingleIdx) {
+            return self->m_fSingleTime;
         }
         const uint64_t value3 = reinterpret_cast<uint64_t>(self->m_pkInterpArray);
         const float value4 = *reinterpret_cast<const float*>((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(ucIndex))) << 5) + value3 + 0x18);

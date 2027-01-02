@@ -12,7 +12,7 @@
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
@@ -339,7 +339,7 @@ void* BSScript_NativeFunction5_scalar_deleting_dtor_BGSKeyword_BGSLocation_TESOb
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -357,7 +357,7 @@ ManagedObject* BSScript_NativeFunction5_scalar_deleting_dtor_BGSKeyword_bool_BGS
     object->BSScript_NF_util_NativeFunctionBase_dtor();
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -371,7 +371,7 @@ void* BSScript_NativeLatentFunction5_scalar_deleting_dtor_BGSKeyword(void* apArg
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
@@ -196,9 +197,6 @@ class NavmeshBoundsBuildObstacleOperation : public BSIntrusiveRefCounted {
     BSPathingLocation Location;
     float fDistance, fOffset;
 public:
-    static void operator delete(void* object) {
-        MemoryManager::Instance().Deallocate(object, false);
-    }
 };
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy> class BSTSmartPointer {

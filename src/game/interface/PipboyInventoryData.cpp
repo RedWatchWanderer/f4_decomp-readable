@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <type_traits>
 #include <string.h>
@@ -466,9 +467,7 @@ void PipboyInventoryUtils_IsVaultSuit()
 {
     char* pkeyForm = BGSKeywordForm_GetFormAsKeywordFormConst();
     if (pkeyForm != 0) {
-        char* value2 = VaultSuit_DO_pForm;
-        char* value3 = *reinterpret_cast<char**>((pkeyForm + 0x8));
-        (*reinterpret_cast<void (***)(char*, char*, uint32_t)>((pkeyForm + 0x8)))[1]((pkeyForm + 0x8), value2, 0);
+        (*reinterpret_cast<void (***)(char*, char*, uint32_t)>((pkeyForm + 0x8)))[1]((pkeyForm + 0x8), VaultSuit_DO_pForm, 0);
     }
 }
 }   // namespace ns_PipboyInventoryUtils_IsVaultSuit
@@ -860,8 +859,7 @@ void PipboyObject_Clear(char*);
 void PipboyInventoryData_DoClearData(char* self)
 {
     PipboyInventoryData_ClearAllItems(self);
-    char* value2 = *reinterpret_cast<char**>((self + 0xE8));
-    PipboyObject_Clear(value2);
+    PipboyObject_Clear(*reinterpret_cast<char**>((self + 0xE8)));
 }
 }   // namespace ns_PipboyInventoryData_DoClearData
 
@@ -1163,6 +1161,20 @@ void PipboyInventoryData::PipboyInventoryData_RepopulateItemCards(bool aForceUpd
 
 // @f4 0x140c0ce10  game/interface/PipboyInventoryData.cpp:1528
 namespace ns_PipboyInventoryData_GetAbbrev {
+struct ActorValue
+{
+    char pad0[0x8];
+    void* pACTION_POINTS; // +0x8
+    char pad10[0xC8];
+    void* pHEALTH; // +0xD8
+};
+
+struct EffectSetting
+{
+    char pad0[0xD8];
+    void* data_pPrimaryAV; // +0xD8
+};
+
 struct ActorValueInfo;
 
 
@@ -1195,7 +1207,7 @@ void PipboyInventoryData::GetAbbrev(EffectItem const* apEffect, BSStringT& arOut
 {
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&arOutAbbrev, "", 0);
     void* effectData = *(void* *)&(apEffect)->pEffectSetting;
-    void* pinfo = *(void**)((uint8_t*)effectData + 0xd8);
+    void* pinfo = reinterpret_cast<EffectSetting*>(effectData)->data_pPrimaryAV;
     if (pinfo == 0)
         return;
     if (ActorValueInfo_QAbbreviation(pinfo) != 0)
@@ -1203,9 +1215,9 @@ void PipboyInventoryData::GetAbbrev(EffectItem const* apEffect, BSStringT& arOut
         void* effect = *(void* *)&(apEffect)->pEffectSetting;
         if (*(uint32_t*)((uint8_t*)effect + 0xd0) == 0x22)
         {
-            void* value = *(void**)((uint8_t*)effect + 0xd8);
+            void* value = reinterpret_cast<EffectSetting*>(effect)->data_pPrimaryAV;
             void* instance = BSTSingletonImplicit_ActorValue_QInstance();
-            if (*(void**)((uint8_t*)instance + 0xd8) == value)
+            if (reinterpret_cast<ActorValue*>(instance)->pHEALTH == value)
             {
                 const char* format = sItemCardMax_uValue_str;
                 const char* abbrev = ActorValueInfo_QAbbreviation(pinfo);
@@ -1213,9 +1225,9 @@ void PipboyInventoryData::GetAbbrev(EffectItem const* apEffect, BSStringT& arOut
                 return;
             }
             effect = *(void* *)&(apEffect)->pEffectSetting;
-            value = *(void**)((uint8_t*)effect + 0xd8);
+            value = reinterpret_cast<EffectSetting*>(effect)->data_pPrimaryAV;
             instance = BSTSingletonImplicit_ActorValue_QInstance();
-            if (*(void**)((uint8_t*)instance + 8) == value)
+            if (reinterpret_cast<ActorValue*>(instance)->pACTION_POINTS == value)
             {
                 const char* format = sItemCardMax_uValue_str;
                 const char* abbrev = ActorValueInfo_QAbbreviation(pinfo);
@@ -1388,12 +1400,11 @@ extern uint32_t hPlayer;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyInventoryData_ProcessEvent_PerkEntryUpdatedEvent(char* self, char* arEvent)
 {
-    uint32_t value1 = hPlayer;
     uint32_t value2 = *reinterpret_cast<uint32_t*>(arEvent);
-    if (value2 == value1) {
-        char* value3 = *reinterpret_cast<char**>((arEvent + 0x8));
-        if (value3 != 0) {
-            uint32_t type = reinterpret_cast<BGSPerkEntry*>(value3)->GetType();
+    if (value2 == hPlayer) {
+        char* perkEntry = *reinterpret_cast<char**>((arEvent + 0x8));
+        if (perkEntry != 0) {
+            uint32_t type = reinterpret_cast<BGSPerkEntry*>(perkEntry)->GetType();
             if (type != 1) {
                 PipboyInventoryData_QueueItemCardRepopulate((self - 0xB0), WEAP_ID);
                 PipboyInventoryData_QueueItemCardRepopulate((self - 0xB0), ARMO_ID);
@@ -1413,9 +1424,8 @@ extern uint32_t hPlayer;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t PipboyInventoryData_ProcessEvent_PerkValueChangedEvent(char* self, char* arEvent)
 {
-    uint32_t value1 = hPlayer;
     uint32_t value2 = *reinterpret_cast<uint32_t*>((arEvent + 0x4));
-    if (value2 == value1) {
+    if (value2 == hPlayer) {
         PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), WEAP_ID);
         PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), ARMO_ID);
         PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), ALCH_ID);
@@ -1434,8 +1444,7 @@ void PipboyInventoryData_RepopulateItem(char*, char*);
 uint32_t PipboyInventoryData_ProcessEvent_InventoryInterface(char* self, char* rEvent)
 {
     PipboyDataGroup_LockDataGroup((self - 0xC0));
-    char* value2 = *reinterpret_cast<char**>(rEvent);
-    PipboyInventoryData_RepopulateItem((self - 0xC0), value2);
+    PipboyInventoryData_RepopulateItem((self - 0xC0), *reinterpret_cast<char**>(rEvent));
     PipboyDataGroup_UnlockDataGroup((self - 0xC0));
     return Continue;
 }
@@ -2337,10 +2346,10 @@ void ForEachComponent(BSTArray<ComponentEntry>* apComponents, const F& arFunctor
 class PipboyInventoryData
 {
 public:
-    void AddComponents(const BGSInventoryItem* apInventoryItem);
+    void RemoveComponents(const BGSInventoryItem* apInventoryItem);
 };
 
-void PipboyInventoryData::AddComponents(const BGSInventoryItem* apInventoryItem)
+void PipboyInventoryData::RemoveComponents(const BGSInventoryItem* apInventoryItem)
 {
     if (apInventoryItem->pObject->formType == 0x23)
     {
@@ -2547,12 +2556,10 @@ void PipboyInventoryData_PopulatePaperDollSection(uint64_t self, BGSInventoryIte
     if (apInventoryItem == 0) {
         return;
     } else {
-        TESBoundObject* value101 = apInventoryItem->pObject;
-        if (value101 == 0) {
+        if (apInventoryItem->pObject == 0) {
             return;
         } else {
-            const uint8_t value211 = value101->cFormType;
-            if (value211 != 0x1d) {
+            if (apInventoryItem->pObject->cFormType != 0x1d) {
                 return;
             } else {
                 const uint64_t callResult471 = PipboyObject_CreateMember_PipboyArray(apItemEntry, reinterpret_cast<uintptr_t>(PipboyInventoryData_PaperdollKeySC));
@@ -2733,6 +2740,12 @@ PipboyInventoryData::StackEntry *PipboyInventoryData::GetMergeableStackEntry(
 
 // @f4 0x140c10500  game/interface/PipboyInventoryData.cpp:2379
 namespace ns_PipboyInventoryData_IsUIMergeableStack {
+struct ExtraDataList
+{
+    char pad0[0x8];
+    void* ExtraData_pHead; // +0x8
+};
+
 extern "C" int ExtraDataList_ItemsInList(void* self);
 extern "C" bool ExtraDataList_CompareListForUI(void* a, void* b);
 
@@ -2748,14 +2761,14 @@ extern "C" bool PipboyInventoryData_IsUIMergeableStack(Cls* self, Cls* apStack1,
     }
     void* pa = apStack1->spExtra;
     int ebp;
-    if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pa) + 8) == nullptr) {
+    if (reinterpret_cast<ExtraDataList*>(pa)->ExtraData_pHead == nullptr) {
         ebp = 0;
     } else {
         ebp = ExtraDataList_ItemsInList(pa);
     }
     void* pb = apStack2->spExtra;
     int ebx;
-    if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pb) + 8) == nullptr) {
+    if (reinterpret_cast<ExtraDataList*>(pb)->ExtraData_pHead == nullptr) {
         ebx = 0;
     } else {
         ebx = ExtraDataList_ItemsInList(pb);
@@ -4808,13 +4821,13 @@ ForEachResult PipboyInventoryData_lambda_5333a19a_operator_call(ItemCardContext*
 	char* pDescriptionText = effectDescription.pString;
 	if (pDescriptionText != nullptr)
 	{
-		MemoryManager::Instance().Deallocate(pDescriptionText, false);
+		operator delete[](pDescriptionText);
 		effectDescription.pString = nullptr;
 	}
 
 	if (pAbbrevText != nullptr)
 	{
-		MemoryManager::Instance().Deallocate(pAbbrevText, false);
+		operator delete[](pAbbrevText);
 	}
 
 	BSFixedStringCS_dtor(&entryText);
@@ -5044,8 +5057,7 @@ void PipboyArray_CreateElement_unsigned_int(char*, uint32_t);
 uint32_t PipboyInventoryData_lambda_88d973a9_operator_call(char* self, char* apItementry)
 {
     uint32_t id = PipboyValue_GetId(apItementry);
-    char* value2 = *reinterpret_cast<char**>(self);
-    char* value3 = *reinterpret_cast<char**>(value2);
+    char* value3 = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
     PipboyArray_CreateElement_unsigned_int(value3, id);
     return BSContainer::Continue;
 }
@@ -5485,7 +5497,7 @@ void PipboyArray_AddElement(unsigned __int64, Result1*);
 
 Result1* PipboyArray_CreateElement_unsigned_int(unsigned __int64 auiArg0, unsigned int aValue)
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x20));
 	Result1* result;
 	if (r1)
 	{
@@ -5513,7 +5525,7 @@ extern void PipboyArray_AddElement(PipboyArray*, MenuView*);
 
 static inline void* AllocateView()
 {
-    return MemoryManager::Instance().Allocate(0x98, 0, false);
+    return operator new(0x98);
 }
 
 MenuView* PipboyArray_CreateElement_PipboyObject(PipboyArray* menu)
@@ -5542,7 +5554,7 @@ void PipboyArray_AddElement(unsigned __int64, Result1*);
 
 Result1* PipboyArray_CreateElement_bool(unsigned __int64 auiArg0, unsigned char aValue)
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x20));
 	Result1* result;
 	if (r1)
 	{
@@ -5579,7 +5591,7 @@ void PipboyArray_InsertElement(PipboyArray* array, PipboyPrimitiveValue_unsigned
 
 inline void* AllocateValue(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 PipboyPrimitiveValue_unsigned_int* PipboyArray_CreateElementAt_unsigned_int(PipboyArray* array, uint32_t aiIndex, uint32_t aValue, bool abReplace)
@@ -5622,7 +5634,7 @@ struct PipboyPrimitiveValue {
 
 extern "C" void* PipboyObject_CreateMember_int(void* self, void* arName, int32_t* aValue)
 {
-    void* mem = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* mem = operator new(0x20);
     PipboyPrimitiveValue* obj;
     if (mem != nullptr) {
         int32_t v = *aValue;
@@ -5661,7 +5673,7 @@ void PipboyObject_AddMember(unsigned __int64, unsigned __int64, Result1*);
 
 Result1* PipboyObject_CreateMember_unsigned_int(unsigned __int64 auiArg0, unsigned __int64 arName, Arg2* aValue)
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x20));
 	Result1* result;
 	if (r1)
 	{
@@ -5716,7 +5728,7 @@ void PipboyObject_AddMember(PipboyDataGroup* group, const BSFixedString* name, P
 
 PipboyValue* PipboyObject_CreateMember_float_PipboyInventoryData(PipboyDataGroup* group, const BSFixedString* arName, const float* aValue)
 {
-    void* block = MemoryManager::Instance().Allocate(sizeof(PipboyValue), 0, false);
+    void* block = operator new(sizeof(PipboyValue));
     PipboyValue* value;
     if (block != 0)
     {
@@ -5783,7 +5795,7 @@ void PipboyObject_AddMember(uint64_t id, Registry* registry, PipboyValue* value)
 
 PipboyValue* PipboyObject_CreateMember_BSFixedStringCS(uint64_t id, Registry* arName, const StrArg_BSFixedStringCS_ctor_2* aValue)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* memory = operator new(0x20);
     PipboyValue* value = memory ? new (memory) PipboyPrimitiveValue<BSFixedStringCS>(id, *aValue) : 0;
     PipboyObject_AddMember(id, arName, value);
     return value;
@@ -5805,7 +5817,7 @@ struct PipboyPrimitiveValue_bool {
 
 extern "C" void* PipboyObject_CreateMember_bool_PipboyInventoryData(void* self, void* arName, uint8_t* aValue)
 {
-    void* mem = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* mem = operator new(0x20);
     PipboyPrimitiveValue_bool* obj = static_cast<PipboyPrimitiveValue_bool*>(mem);
     if (obj != nullptr) {
         uint8_t val = *aValue;
@@ -8459,8 +8471,7 @@ void InventoryInterface_Handle_ctor_TESBoundObject(char*, uint32_t*, TESBoundObj
 char* PipboyInventoryData_StackEntry_ctor(char* self, char* ahItemOwner, TESBoundObject* apObject)
 {
     *reinterpret_cast<char**>(self) = 0;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(ahItemOwner);
-    uint32_t    out1 = value1;
+    uint32_t    out1 = *reinterpret_cast<uint32_t*>(ahItemOwner);
     InventoryInterface_Handle_ctor_TESBoundObject((self + 0x8), &out1, apObject);
     return self;
 }
@@ -8483,7 +8494,7 @@ void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_dtor(layout::BS
     void* obj = apArg1->pList;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        ourFree(obj);
         apArg1->pList = nullptr;
     }
 }
@@ -8551,7 +8562,7 @@ void PipboyInventoryData_ItemEntry_dtor(ItemEntry* apArg1)
     void* obj = apArg1->StackEntries.pList;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        ourFree(obj);
         apArg1->StackEntries.pList = nullptr;
     }
 }
@@ -8563,7 +8574,6 @@ char* PipboyPrimitiveValue_int_operator_assign(char* self, uint32_t aValue)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x18));
     if (value1 != aValue) {
-        char* value2 = *reinterpret_cast<char**>(self);
         *reinterpret_cast<uint32_t*>((self + 0x18)) = aValue;
         (*reinterpret_cast<void (***)(char*)>(self))[5](self);
     }
@@ -8576,7 +8586,6 @@ char* PipboyPrimitiveValue_unsigned_int_operator_assign(char* self, uint32_t aVa
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x18));
     if (value1 != aValue) {
-        char* value2 = *reinterpret_cast<char**>(self);
         *reinterpret_cast<uint32_t*>((self + 0x18)) = aValue;
         (*reinterpret_cast<void (***)(char*)>(self))[5](self);
     }
@@ -8595,7 +8604,6 @@ char* PipboyPrimitiveValue_BSFixedStringCS_operator_assign(char* self, char* aVa
     char* value2 = *reinterpret_cast<char**>((self + 0x18));
     if (value2 != value1) {
         BSFixedStringCS_operator_assign((self + 0x18));
-        char* value4 = *reinterpret_cast<char**>(self);
         (*reinterpret_cast<void (***)(char*)>(self))[5](self);
     }
     BSFixedStringCS_dtor(aValue);
@@ -8654,7 +8662,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSInventoryItem(void** self, uint32_t flags) {
@@ -8675,7 +8683,7 @@ void* DeletePipboyPrimitiveValueInt(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = PipboyPrimitiveValue_int_vftable;
     PipboyValue_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8691,7 +8699,7 @@ void* DeletePipboyPrimitiveValueUnsignedInt(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = PipboyPrimitiveValue_unsigned_int_vftable;
     PipboyValue_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8726,7 +8734,7 @@ PipboyPrimitiveValue<float>* PipboyPrimitiveValue<float>::PipboyPrimitiveValue_f
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8756,7 +8764,7 @@ PipboyPrimitiveValue<T>::PipboyPrimitiveValue(int arg) {
     BSFixedStringCS_dtor(&Value);
     PipboyValue_dtor(this);
     if (arg & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 
@@ -8773,7 +8781,7 @@ void* DeletePipboyPrimitiveValueBool(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = PipboyPrimitiveValue_bool_vftable;
     PipboyValue_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8831,7 +8839,7 @@ void* ScalarDeletingDestructor(PipboyInventoryData* object, unsigned int flags)
 {
     PipboyInventoryData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8846,7 +8854,7 @@ void* PipboyInventoryData_StackEntry_scalar_deleting_dtor(void* apArg1, int apAr
     InventoryInterface_Handle_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8880,7 +8888,7 @@ namespace RenderTargetManager {
 
 struct BSTListHeapAllocator {
     static void* Allocate(uint64_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
+        return ourMalloc(size);
     }
 };
 
@@ -8942,7 +8950,7 @@ template unsigned int BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEve
 namespace ns_BSTListHeapAllocator_PipboyInventoryData_StackEntry_Allocate {
 void* BSTListHeapAllocator_PipboyInventoryData_StackEntry_Allocate()
 {
-    return MemoryManager::Instance().Allocate(24, 0, false);
+    return ourMalloc(24);
 }
 }   // namespace ns_BSTListHeapAllocator_PipboyInventoryData_StackEntry_Allocate
 
@@ -8987,7 +8995,7 @@ void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_Clear(BSTList_P
         while (pcurrent != owner->pList)
         {
             BSTListNode_PipboyInventoryData_StackEntry_ptr* pnext = pcurrent->pNext;
-            MemoryManager::Instance().Deallocate(pcurrent, false);
+            ourFree(pcurrent);
             pcurrent = pnext;
         }
         owner->pList->pPrev = owner->pList;
@@ -9049,7 +9057,7 @@ struct NodeList
 
 BSTListNode_PipboyInventoryData_StackEntry_ptr* NodeList::BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_CreateNode(const NodeValue& aP0)
 {
-    BSTListNode_PipboyInventoryData_StackEntry_ptr* node = static_cast<BSTListNode_PipboyInventoryData_StackEntry_ptr*>(MemoryManager::Instance().Allocate(sizeof(BSTListNode_PipboyInventoryData_StackEntry_ptr), 0, false));
+    BSTListNode_PipboyInventoryData_StackEntry_ptr* node = static_cast<BSTListNode_PipboyInventoryData_StackEntry_ptr*>(ourMalloc(sizeof(BSTListNode_PipboyInventoryData_StackEntry_ptr)));
     if (node)
         new (&node->Data) NodeValue(aP0);
     return node;
@@ -9060,7 +9068,7 @@ BSTListNode_PipboyInventoryData_StackEntry_ptr* NodeList::BSTList_PipboyInventor
 namespace ns_BSTListHeapAllocator_PipboyInventoryData_StackEntry_Deallocate {
 void BSTListHeapAllocator_PipboyInventoryData_StackEntry_Deallocate(void*, void* apNode)
 {
-    MemoryManager::Instance().Deallocate(apNode, false);
+    ourFree(apNode);
 }
 }   // namespace ns_BSTListHeapAllocator_PipboyInventoryData_StackEntry_Deallocate
 
@@ -9073,7 +9081,7 @@ namespace ns_BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_Destroy
 void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_DestroyList(layout::BSTList_StackEntry* apArg1)
 {
     void* lValue = apArg1->pList;
-    MemoryManager::Instance().Deallocate(lValue, false);
+    ourFree(lValue);
     apArg1->pList = nullptr;
 }
 }   // namespace ns_BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_DestroyList
@@ -9770,8 +9778,7 @@ void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 void PipboyPrimitiveValue_bool_SerializeChanges(char* self, char* arSerializer)
 {
     PipboyValue_SerializeChanges(self);
-    char* value2 = *reinterpret_cast<char**>(arSerializer);
-    BSByteBuffer_Write(value2, (self + 0x18), 1);
+    BSByteBuffer_Write(*reinterpret_cast<char**>(arSerializer), (self + 0x18), 1);
 }
 }   // namespace ns_PipboyPrimitiveValue_bool_SerializeChanges
 

@@ -172,7 +172,7 @@ void hclConvexPlanesShape_getClosestPoint(
     hkSimdFloat32* signedDistance);
 
 // hclConvexPlanesShape::getClosestPoint4Virtual  // src: PDB 1.10.155
-void hclConvexPlanesShape_getClosestPoint4Virtual(
+void hclConvexPlanesShape_getClosestPoint4(
     void* hclConvexPlanesShape,
     const hkVector4f* worldPos,
     const hkVector4f* particleRadii,

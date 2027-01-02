@@ -5,13 +5,8 @@
 #include "shared/TESChildCell.h"
 #include "shared/TESDataHandler.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
-inline void *operator new[](size_t size) {
-  return MemoryManager::Instance().Allocate(size, 0, false);
-}
-inline void operator delete[](void *p) {
-  MemoryManager::Instance().Deallocate(p, false);
-}
 
 extern const void *BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[]; // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable
 extern const void *BSTArrayBase_IAllocatorFunctor_vftable[]; // BSTArrayBase::IAllocatorFunctor vtable
@@ -95,9 +90,6 @@ class BSCompressedNavmeshBounds {
 public:
   void BSCompressedNavmeshBounds_dtor();
   ~BSCompressedNavmeshBounds() { BSCompressedNavmeshBounds_dtor(); }
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
 };
 
 template <class T>

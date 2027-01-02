@@ -11,6 +11,7 @@
 #include "shared/ValueChainNode.h"
 #include "BaseFormComponent.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "types/TESFaction.h"
 #include "types/GROUP_REACTION.h"
@@ -137,7 +138,7 @@ extern __declspec(thread) int32_t etMemContextS;
 
 inline void* AllocateReactionMemory(size_t bytes)
 {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
+    return operator new(bytes);
 }
 
 struct BSSimpleList_GROUP_REACTION_ptr
@@ -848,7 +849,7 @@ void BSSimpleList_GROUP_REACTION_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_GROUP_REACTION_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -871,7 +872,7 @@ Cls* Cls::BSSimpleList_GROUP_REACTION_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_GROUP_REACTION_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -923,7 +924,7 @@ TESReactionForm* TESReactionForm::TESReactionForm_scalar_deleting_dtor(unsigned 
 {
     this->TESReactionForm::~TESReactionForm();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -947,7 +948,7 @@ void BSSimpleList_GROUP_REACTION_AddHead(ValueChainNode* head, void** item, Valu
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -962,7 +963,7 @@ namespace ns_BSSimpleList_GROUP_REACTION_AddTail {
 // Allocates from the game heap, setting the heap up first if needed.
 inline void* GameHeapAlloc(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Singly linked list whose head node is stored inline (BSSimpleList).
@@ -1082,7 +1083,7 @@ namespace ns_BSSimpleList_GROUP_REACTION_RemoveAll {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Singly linked list node; the list head is a node too.
@@ -1157,7 +1158,7 @@ void BSSimpleList_GROUP_REACTION_RemoveHead(ItemList* list, NodeCallback apDeall
         else
         {
             BSSimpleList_GROUP_REACTION_RemoveAll(pkNext, 0, 0);
-            MemoryManager::Instance().Deallocate(pkNext, false);
+            operator delete(pkNext);
         }
     }
     else

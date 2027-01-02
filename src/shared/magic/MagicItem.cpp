@@ -9,6 +9,7 @@
 #include <atomic>
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <new>
 #include "shared/EffectItemData.h"
@@ -89,6 +90,7 @@ extern unsigned char MagicItem_vftable_IKeywordFormBase[];
 
 uint64_t MagicItem_ctor(uint64_t self)
 {
+    fields::MagicItem* pThis = reinterpret_cast<fields::MagicItem*>(self);
     TESBoundObject_ctor();
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
     BGSLocalizedString_ctor(self + 0x70);
@@ -99,9 +101,9 @@ uint64_t MagicItem_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x80) = reinterpret_cast<uintptr_t>(MagicItem_vftable_IKeywordFormBase);
     BSTArrayHeapAllocator_ctor(self + 0x98);
     BSTArrayBase_ctor(self + 0xa8);
-    *reinterpret_cast<uint32_t*>(self + 0xb0) = 0;
-    *reinterpret_cast<uint64_t*>(self + 0xb8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0xc0) = 0;
+    pThis->iHostileCount = 0;
+    reinterpret_cast<uint64_t&>(pThis->pAVEffectSetting) = static_cast<uint64_t>(0);
+    pThis->uiPreloadCount = 0;
     *reinterpret_cast<uint64_t*>(self + 0xc8) = static_cast<uint64_t>(0);
     return self;
 }
@@ -876,7 +878,7 @@ void MagicItem_Copy(MagicItem* owner, Source* apCopy)
     MagicItem_RemoveAllEffects(owner);
 
     for (uint32_t i = 0; i < apCopy->count; ++i) {
-        void* item = MemoryManager::Instance().Allocate(0x28, 0, false);
+        void* item = operator new(0x28);
         if (item) {
             void* element = apCopy->elements[i];
             item = EffectItem_ctor(item, element);
@@ -1273,7 +1275,7 @@ void MagicItem::Preload()
 
             void* pavEffectSetting = MagicItem_GetAVEffect(this);
 
-            void* memory = MemoryManager::Instance().Allocate(0xf0, 0, false);
+            void* memory = operator new(0xf0);
             QueuedFile* queuedFile;
             if (memory != nullptr)
                 queuedFile = (QueuedFile*)QueuedMagicItem_ctor(memory, this, pavEffectSetting);
@@ -1363,22 +1365,18 @@ struct ObservedLayout1 {
 
 void MagicItem_Unload(ObservedLayout1* typed1)
 {
-    const uint32_t value61 = typed1->fieldc0;
-    if (!(value61 <= 0)) {
+    if (!(typed1->fieldc0 <= 0)) {
         const uint32_t atomicValue181 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4Atc0*>(reinterpret_cast<uintptr_t>(typed1))->value));
         if (atomicValue181 == 0) {
-            const uint64_t value321 = typed1->fieldc8;
-            if (value321 != 0) {
-                const uint64_t value441 = pIOManager;
-                if (value441 != 0) {
-                    IOManager_CancelTask(value441, value321, 0);
+            if (typed1->fieldc8 != 0) {
+                if (pIOManager != 0) {
+                    IOManager_CancelTask(pIOManager, typed1->fieldc8, 0);
                 }
                 const uint64_t value641 = typed1->fieldc8;
                 if (value641 != 0) {
                     typed1->fieldc8 = 0;
                     const uint32_t atomicValue871 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value641)->value));
                     if (atomicValue871 == 0) {
-                        const uint64_t value931 = *reinterpret_cast<const uint64_t*>(value641);
                         delete reinterpret_cast<DispatchInterface_65*>(value641);
                     }
                 }
@@ -1989,7 +1987,7 @@ void MagicItem::RemoveAllEffects()
         if (effect)
         {
             EffectItem_dtor(effect);
-            MemoryManager::Instance().Deallocate(effect, false);
+            operator delete(effect);
         }
     }
     listOfEffects.Clear();
@@ -3482,7 +3480,7 @@ struct LazyObjectOwnereb500
 NiPointer<IOTask>& LazyObjectOwnereb500::BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils()
 {
 	if (!m_object.m_object) {
-		void* memory = MemoryManager::Instance().Allocate(0xe0, 0, false);
+		void* memory = operator new(0xe0);
 		IOTask* object = memory ? AnimationSystemUtils_TESModelAndAnimationHandles_ctor(memory, m_value, m_pointer) : 0;
 		IOTask* old = m_object.m_object;
 		if (object != old) {
@@ -3556,15 +3554,15 @@ uint32_t LongestDurationFunctor::operator()(const EffectItem* apItem)
 }   // namespace ns_LongestDurationFunctor_operator_call
 
 // @f4 0x14007a770  shared/magic/MagicItemFindFunctor.h:53
-struct S { char pad[8]; uint32_t f8; uint32_t pad2; uint32_t f10; };
+struct S { char pad[8]; uint32_t f8; uint32_t pad2; uint32_t uiIndexCount; };
 int MagicItemFindFunctor_operator_call(S* self)
 {
     bool (**vt)(S*) = (bool (**)(S*))*(void***)self;
     if (vt[2](self)) {
-        self->f8 = self->f10;
+        self->f8 = self->uiIndexCount;
         return false;
     }
-    ++self->f10;
+    ++self->uiIndexCount;
     return true;
 }
 
@@ -3585,7 +3583,7 @@ void* BSAutoQueuedResourceCollection_scalar_deleting_dtor_AnimationSystemUtils(T
         delete reinterpret_cast<IOTask*>(p);
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3672,7 +3670,7 @@ void* EffectItem_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     EffectItem_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3689,7 +3687,7 @@ MagicItemTraversalFunctor* FindEqualsFunctor_scalar_deleting_dtor(MagicItemTrave
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3707,7 +3705,7 @@ MagicItemTraversalFunctor* FindNonExcludedDeliveryFunctor_scalar_deleting_dtor(M
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3725,7 +3723,7 @@ MagicItemTraversalFunctor* GetCostliestEffectFunctor_scalar_deleting_dtor(MagicI
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3740,7 +3738,7 @@ void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSModelDB_2(vo
 {
     BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_2(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3757,7 +3755,7 @@ MagicItemTraversalFunctor* LargestAreaFunctor_scalar_deleting_dtor(MagicItemTrav
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3775,7 +3773,7 @@ MagicItemTraversalFunctor* LongestDurationFunctor_scalar_deleting_dtor(MagicItem
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3795,7 +3793,7 @@ void* MagicItem::MagicItem_scalar_deleting_dtor(unsigned int flags)
 {
     MagicItem_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3812,7 +3810,7 @@ MagicItemTraversalFunctor* MagicItemFindFunctor_scalar_deleting_dtor(MagicItemTr
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3830,7 +3828,7 @@ MagicItemTraversalFunctor* MagicItemFindKeywordFunctor_scalar_deleting_dtor(Magi
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3844,7 +3842,7 @@ MagicItemTraversalFunctor* MagicItemTraversalFunctor_scalar_deleting_dtor(MagicI
     functor->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(functor, false);
+        operator delete(functor);
     }
     return functor;
 }
@@ -3858,7 +3856,7 @@ void* BSModelDB_QueuedHandles_scalar_deleting_dtor(void* object, unsigned int fl
 {
     BSModelDB_QueuedHandles_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3873,7 +3871,7 @@ void BSModelDB_QueuedHandles_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* QueuedMagicItem_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -3905,7 +3903,7 @@ extern "C" TESModelAndAnimationHandles* AnimationSystemUtils_TESModelAndAnimatio
     self->vtable60 = &TESModelDB_TESQueuedHandles_vftable_BSResource;
     BSModelDB_QueuedHandles_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3933,7 +3931,7 @@ TESModelDB_TESQueuedHandles* TESModelDB_TESQueuedHandles_ScalarDeletingDestructo
     object->vtablePostFlushNotify = TESModelDB_TESQueuedHandles_vftable_BSResource;
     BSModelDB_QueuedHandles_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

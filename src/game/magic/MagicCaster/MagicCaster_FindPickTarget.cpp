@@ -23,7 +23,7 @@
 #include "BSTArray.h"
 #include "OBJ_REFR.h"
 #include "hkcdRay.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <new>
 #include <xmmintrin.h>
@@ -38,12 +38,6 @@
 #include "types/EffectItem.h"
 #include "types/TESObject.h"
 #include "types/hknpCollisionQuery.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140c67d60 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots

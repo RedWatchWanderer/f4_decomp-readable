@@ -13,6 +13,7 @@
 #include "BSScrapArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "shared/ArrayCount.h"
 #include "shared/DispatchView.h"
@@ -53,6 +54,14 @@ template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x14074da80  shared/pathfinding/navmeshinfo/NavMeshInfoMap.cpp:98
 namespace ns_NavMeshInfoMap_dtor {
+struct NavMeshInfoMap
+{
+    char pad0[0x80];
+    uint64_t StaleNavmeshInfos_pBuffer; // +0x80
+    char pad88[0x8];
+    unsigned int StaleNavmeshInfos_iSize; // +0x90
+};
+
 extern uint8_t NavMeshInfoMap_vftable_TESForm[];
 extern uint8_t NavMeshInfoMap_vftable_BSNavmeshInfoMap[];
 extern void TESForm_dtor(uint64_t);
@@ -72,9 +81,9 @@ void NavMeshInfoMap_dtor(uint64_t *self)
   NavMeshInfoMap_Clear();
   BSTScatterTableBase_dtor_uint64_BSNavmeshInfo((uint64_t)(self + 0x1a));
   BSTScatterTableBase_dtor_NavMeshInfo((uint64_t)(self + 0x14));
-  if (self[0x10] != 0) {
+  if (reinterpret_cast<NavMeshInfoMap*>(self)->StaleNavmeshInfos_pBuffer != 0) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0x10));
-    *(uint32_t *)(self + 0x12) = 0;
+    reinterpret_cast<NavMeshInfoMap*>(self)->StaleNavmeshInfos_iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(self + 0x12));
   BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x10));
@@ -599,7 +608,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t ForEach(uint64_t) = 0;
 };
 
 extern unsigned char ClearPrecomputedPathFlag_vftable[];
@@ -608,7 +617,7 @@ void NavMeshInfoMap_ClearAllPrecomputedPathFlags(uint64_t self)
 {
     uint64_t
     outputValue1 = reinterpret_cast<uintptr_t>(ClearPrecomputedPathFlag_vftable);
-    reinterpret_cast<NavMeshInfoMap*>((self + 0x20))->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<NavMeshInfoMap*>((self + 0x20))->ForEach(reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_NavMeshInfoMap_ClearAllPrecomputedPathFlags
 
@@ -1166,7 +1175,7 @@ uint32_t BSTArray_ForEach_NavMeshInfoMap(ItemArray* items)
         if (item)
         {
             BSNavmeshInfo_dtor(item);
-            MemoryManager::Instance().Deallocate(item, false);
+            operator delete(item);
         }
     }
     return BSContainer::Continue;
@@ -1266,7 +1275,7 @@ int BSContainer_ArrayElementDeleter_BSNavmeshInfo_operator_call(void* apArg1, vo
     if (apThing != 0)
     {
         BSNavmeshInfo_dtor(apThing, apThing);
-        MemoryManager::Instance().Deallocate(apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -1294,7 +1303,7 @@ void* BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_scalar_deleting_dtor_NavMeshI
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1303,7 +1312,7 @@ void* BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_scalar_deleting_dtor_NavMeshI
 // @f4 0x140752e70
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NavMeshInfo {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_NavMeshInfo(void** self, uint32_t flags) {
@@ -1323,7 +1332,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSNavmeshInfo(OwnedObje
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1340,7 +1349,7 @@ BSNavmeshInfo* BSNavmeshInfo_scalar_deleting_dtor(BSNavmeshInfo* object, uint32_
     BSNavmeshInfo_dtor(object);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1357,7 +1366,7 @@ void* ClearPrecomputedPathFlag_scalar_deleting_dtor(PolymorphicObject* object, u
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1375,7 +1384,7 @@ void* BSNavmeshInfoMap_IVisitor_scalar_deleting_dtor(PolymorphicObject* object, 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1391,7 +1400,7 @@ void* NavMeshInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
     NavMeshInfo_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1405,7 +1414,7 @@ void* NavMeshInfoMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     NavMeshInfoMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1484,15 +1493,13 @@ TESObjectCELL* PathingCell_GetInteriorCell(uint64_t);
 
 uint32_t GetKeyForNavMeshInfo(BSNavmeshInfo* apNavMeshInfo)
 {
-    BSPathingCell* value1 = apNavMeshInfo->spCell.pPtr;
-    TESObjectCELL* pcell = PathingCell_GetInteriorCell(reinterpret_cast<uint64_t>(value1));
+    TESObjectCELL* pcell = PathingCell_GetInteriorCell(reinterpret_cast<uint64_t>(apNavMeshInfo->spCell.pPtr));
     if (pcell != 0) {
-        const uint32_t cell = pcell->iFormID;
-        return cell;
+        const uint32_t formID = pcell->iFormID;
+        return formID;
     }
     const uint64_t cell = reinterpret_cast<uint64_t>(apNavMeshInfo->spCell.pPtr);
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(cell + 0x14);
-    return value4;
+    return *reinterpret_cast<const uint32_t*>(cell + 0x14);
 }
 }   // namespace ns_GetKeyForNavMeshInfo
 

@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "TESObjectREFR.h"
@@ -76,7 +76,7 @@ public:
     ~BSStringT()
     {
         if (pString)
-            MemoryManager::Instance().Deallocate(pString, false);
+            operator delete[](pString);
     }
     BSStringT& operator=(const T* apString)
     {

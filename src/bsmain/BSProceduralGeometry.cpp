@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <math.h>
 #include <new>
 #include "BSScrapArray.h"
@@ -175,9 +176,9 @@ public:
 
 void BSProceduralGeometry_Lightning_GenerationParams_SaveBinary(uint64_t self, NiStream* arStream)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
-    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(self, 2);
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
+    const uint64_t ostr = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
+    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(self, 2);
+    *reinterpret_cast<uint64_t*>(ostr + 0x8) = (*reinterpret_cast<const uint64_t*>(ostr + 0x8) + callResult1);
     const uint64_t value5 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->DoWrite(self + 0x2, 2);
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
@@ -219,9 +220,9 @@ public:
 
 void BSProceduralGeometry_Lightning_GenerationParams_LoadBinary(uint64_t self, NiStream* arStream)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(self, 2);
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
+    const uint64_t istr = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
+    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(self, 2);
+    *reinterpret_cast<uint64_t*>(istr + 0x8) = (*reinterpret_cast<const uint64_t*>(istr + 0x8) + callResult1);
     const uint64_t value5 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->DoRead(self + 0x2, 2);
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
@@ -263,8 +264,7 @@ unsigned char BSProceduralGeometry_Lightning_operator_eq_GenerationParams(Object
 	{
 	if (apThis->usNumBranches == arParam2->usNumBranches)
 	{
-	unsigned short v0 = arParam2->usNumBranchesVar;
-	if (apThis->usNumBranchesVar == v0)
+	if (apThis->usNumBranchesVar == arParam2->usNumBranchesVar)
 	{
 	return 1;
 	}
@@ -358,9 +358,9 @@ public:
 
 void BSProceduralGeometry_Lightning_ProcessParams_SaveBinary(uint64_t self, NiStream* arStream)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
-    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(self, 4);
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
+    const uint64_t ostr = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
+    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(self, 4);
+    *reinterpret_cast<uint64_t*>(ostr + 0x8) = (*reinterpret_cast<const uint64_t*>(ostr + 0x8) + callResult1);
     const uint64_t value5 = reinterpret_cast<uint64_t>(arStream->m_pkOstr);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->DoWrite(self + 0x4, 4);
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
@@ -462,9 +462,9 @@ public:
 
 void BSProceduralGeometry_Lightning_ProcessParams_LoadBinary(uint64_t self, NiStream* arStream)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(self, 4);
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
+    const uint64_t istr = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
+    const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(self, 4);
+    *reinterpret_cast<uint64_t*>(istr + 0x8) = (*reinterpret_cast<const uint64_t*>(istr + 0x8) + callResult1);
     const uint64_t value5 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->DoRead(self + 0x4, 4);
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
@@ -505,9 +505,6 @@ extern void NiGeometryData_DeallocateColors(TPtrAllocation<NiColorA> &);
 extern void MemoryManager_CompactCompactingStore(MemoryManager *);
 struct TriangleIndex {
   unsigned short value;
-  static __forceinline void *operator new[](size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 extern void BSProceduralGeometry_Lightning_CreateBranches(void *, int, unsigned short, unsigned short,
                           unsigned short, unsigned short);

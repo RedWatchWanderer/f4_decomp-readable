@@ -6,7 +6,7 @@
 #include <cfloat>
 #include "NiPoint3.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiBSplineData.h"
@@ -60,11 +60,6 @@ public:
             m_afCompScalars[i] = FLT_MAX;
     }
 
-    static void* operator new(size_t aSize)
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
-
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
 
     void CopyMembers(NiBSplineCompFloatInterpolator* pkDest, NiCloningProcess& kCloning)
@@ -115,7 +110,6 @@ public:
 // src: PC_PDB_2019 0x141c37330
 NiObject* NiBSplineCompFloatInterpolator::CreateObject() {
     ScopedMemoryContext context(0x74);
-    void* storage=MemoryManager::Instance().Allocate(sizeof(NiBSplineCompFloatInterpolator),0,false);
-    return storage ? new(storage) NiBSplineCompFloatInterpolator : 0;
+    return new NiBSplineCompFloatInterpolator;
 }
 }   // namespace ns_NiBSplineCompFloatInterpolator_CreateObject

@@ -4,7 +4,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSTEventSink.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <intrin.h>
 #include <memory>
@@ -23,16 +23,8 @@
 
 // The engine's global allocation, through its memory manager
 // src: PC_PDB_2019 0x1400030d0 (the parameter aSize)
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 // src: PC_PDB_2019 0x140003110 (the parameter apPtr)
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 namespace Scaleform
 {

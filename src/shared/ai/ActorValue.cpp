@@ -6,7 +6,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <type_traits>
 #include <stdint.h>
 #include <string.h>
@@ -1841,14 +1841,14 @@ struct ActorValueInfo
 {
     uint8_t pad0[0x160];
     void* strAbbreviation; // +0x8
-    void QAbbreviation();
+    const char* QAbbreviation();
 };
 
-void BGSLocalizedString_QString(void*);
+const char* BGSLocalizedString_QString(void*);
 
-void ActorValueInfo::QAbbreviation()
+const char* ActorValueInfo::QAbbreviation()
 {
-    BGSLocalizedString_QString(&strAbbreviation);
+    return BGSLocalizedString_QString(&strAbbreviation);
 }
 }   // namespace ns_ActorValueInfo_QAbbreviation
 
@@ -2871,7 +2871,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_ActorValueOwner(size_t _Count)
@@ -2901,7 +2901,7 @@ void* std_Allocate_Actor(size_t _Count)
     {
         if (_Count > 0xAAAAAAAAAAAAAAALL)
             goto bad_alloc;
-        result = MemoryManager::Instance().Allocate(_Count * 24, 0, false);
+        result = operator new(_Count * 24);
         if (result == nullptr)
         {
 bad_alloc:
@@ -3285,7 +3285,7 @@ void* DeleteConcreteFormFactoryOfActorValueInfo(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(98);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3303,7 +3303,7 @@ void* DeleteConcreteObjectFormFactoryOfActorValueInfo(void* object, uint32_t fla
     IFormFactory_UnregisterFormFactory(98);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3320,7 +3320,7 @@ void* std_Func_base_scalar_deleting_dtor_ActorValueOwner(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3338,7 +3338,7 @@ void* std_Func_base_scalar_deleting_dtor_Actor(PolymorphicObject* object, uint32
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3356,7 +3356,7 @@ void* std_Func_impl_scalar_deleting_dtor_ActorValueOwner(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3374,7 +3374,7 @@ void* std_Func_impl_scalar_deleting_dtor_Actor(PolymorphicObject* object, uint32
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3391,7 +3391,7 @@ void* ActorValueInfo_scalar_deleting_dtor(void* object, uint32_t flags)
     ActorValueInfo_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3414,7 +3414,7 @@ ActorValueInfo* ActorValueInfo_ctor(void* storage);
 
 ActorValueInfo* ConcreteFormFactory_ActorValueInfo_98_Create()
 {
-    void* storage = MemoryManager::Instance().Allocate(0x190, 0, false);
+    void* storage = operator new(0x190);
     return storage ? ActorValueInfo_ctor(storage) : 0;
 }
 }   // namespace ns_ConcreteFormFactory_ActorValueInfo_98_Create
@@ -3717,7 +3717,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Copy_ActorValueOwner(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -3739,7 +3739,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Copy_Actor(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -3761,7 +3761,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -3805,7 +3805,7 @@ void ActorValueCallbackImpl::_Delete_this(bool _Deallocate)
 {
     this->~ActorValueCallbackImpl();
     if (_Deallocate) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 }   // namespace ns_std_Func_impl_Delete_this_Actor
@@ -3908,7 +3908,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Move_ActorValueOwner(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -3930,7 +3930,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Move_Actor(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -4086,7 +4086,7 @@ struct ListAllocator;
 inline ListNode* AllocateNodes(size_t count)
 {
     return static_cast<ListNode*>(
-        MemoryManager::Instance().Allocate(count * sizeof(ListNode), 0, false));
+        operator new(count * sizeof(ListNode)));
 }
 
 ListNode* std_allocator_allocate_Callable_fun(ListAllocator*, size_t _Count)
@@ -4114,7 +4114,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t _Count)
     void* memory = nullptr;
     if (_Count != 0) {
         if (_Count <= SIZE_MAX / elementSize) {
-            memory = MemoryManager::Instance().Allocate(_Count * elementSize, 0, false);
+            memory = operator new(_Count * elementSize);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -4128,7 +4128,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t _Count)
 namespace ns_std_allocator_deallocate_ActorValueOwner {
 void std_allocator_deallocate_ActorValueOwner(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_ActorValueOwner
 
@@ -4136,7 +4136,7 @@ void std_allocator_deallocate_ActorValueOwner(void*, void* _Ptr, unsigned __int6
 namespace ns_std_allocator_deallocate_Actor {
 void std_allocator_deallocate_Actor(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_Actor
 

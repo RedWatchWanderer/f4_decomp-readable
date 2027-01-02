@@ -10,7 +10,7 @@
 #include "BSTArray.h"
 #include <windows.h>
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
 #include "shared/ManagedObject.h"
@@ -408,7 +408,7 @@ extern "C" void ActorCause_DecRefCount(ActorCause* self)
 {
     if (_InterlockedDecrement(&self->iRefCount) == 0 && self != nullptr) {
         ActorCause_dtor(self);
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 }
 }   // namespace ns_ActorCause_DecRefCount
@@ -809,7 +809,7 @@ void ActorCause::LoadActorCausesList(BGSLoadGameBuffer* apLoadGameBuffer)
         unsigned __int64 cur = (unsigned int)result2;
         do
         {
-            void* memory = MemoryManager::Instance().Allocate(0 + 0x18, 0, false);
+            void* memory = operator new(0 + 0x18);
             Object* value8;
             if (memory != 0)
             {
@@ -837,9 +837,6 @@ class BGSLoadGameBuffer;
 class ActorCause {
 public:
   ~ActorCause() throw();
-  static void operator delete(void *apMem) {
-    MemoryManager::Instance().Deallocate(apMem, false);
-  }
   static void InitLoadActorCausesList(BGSLoadGameBuffer *);
 
   unsigned int hActor;
@@ -963,7 +960,7 @@ unsigned int ActorCause_lambda_f3fb1d81_operator_call(void*, ActorCause* apCause
 	{
 	apCause->iActorCauseID = 0xffffffff;
 	ActorCause_dtor(apCause);
-	MemoryManager::Instance().Deallocate(apCause, false);
+	operator delete(apCause);
 	arbShouldDelete->u0 = 1;
 	return BSContainer::Continue;
 	}
@@ -1140,7 +1137,7 @@ void Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
         if (p->iRefCount <= 0) {
             p->iActorCauseID = -1;
             ActorCause_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            operator delete(p);
             uint32_t idx = static_cast<uint32_t>(it - Data());
             if (abRemoveFast) {
                 it = RemoveFastAt(idx);
@@ -1207,7 +1204,7 @@ void* ActorCause_scalar_deleting_dtor(void* self, unsigned int flags)
     ActorCause_dtor(self);
 
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;

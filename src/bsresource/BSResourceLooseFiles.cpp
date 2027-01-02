@@ -635,8 +635,7 @@ void BSResource_PrefetchFromSystemFile(uint64_t arFile, uint64_t arPathID, uint6
 {
     const uint64_t callResult211 = BSSystemFileStreamer_RequestAt(arFile, arPathID, auiBytes, auiOffset, static_cast<uint32_t>(auiPriority), 0);
     if (static_cast<uint8_t>(callResult211) != 0) {
-        const uint8_t value541 = BSResource_bEnableSignalOnPrefetch;
-        if (value541 != 0) {
+        if (BSResource_bEnableSignalOnPrefetch != 0) {
             BSSystemFileStreamer_Signal();
         } else {
             BSResource_PrefetchedWhileDisabled = (BSResource_PrefetchedWhileDisabled + 1);
@@ -1104,72 +1103,40 @@ extern "C" __declspec(dllimport) int __cdecl strcat_s(char*, size_t, const char*
 void BSResource_TraversePath(__int64 apPathWithDevice, __int64 apBarePath, __int64 apEndPath, __int64 arTraverser, __int64 arLocation)
 {
     struct { __int64 q[78]; } bcompleted;
-    __int64 v1005;
-    __int64 v1006;
     __int64 v1007;
     __int64 v1008;
-    __int64 v1009;
     unsigned int v1023;
-    unsigned int v1024;
     unsigned char pathSeparator;
-    __int64 v1038;
-    __int64 v1039;
     unsigned int errorcode;
     __int64 v1053;
     unsigned int v1054;
-    unsigned int v1055;
-    unsigned int v1056;
     unsigned char v1057;
     unsigned char v1058;
     size_t uiappend;
-    __int64 v1062;
-    __int64 v1064;
     __int64 v1065;
-    __int64 v1067;
-    __int64 v1097;
-    __int64 v1098;
-    __int64 v1099;
-    __int64 v1100;
-    __int64 v1101;
-    __int64 v1115;
     __int64 v1116;
-    __int64 v1117;
-    __int64 v1118;
-    __int64 v1119;
-    __int64 v1135;
-    __int64 v1150;
-    __int64 v1151;
-    __int64 v1165;
     unsigned int t3;
     unsigned int t9;
     unsigned int t28;
-    v1005 = apPathWithDevice;
-    v1006 = apPathWithDevice;
     v1007 = (__int64)&bcompleted + 16;
     v1008 = arTraverser;
-    v1009 = apEndPath;
     *(unsigned char*)((char*)&bcompleted) = 0;
-    BSSystemDir_ctor(v1007, v1006);
+    BSSystemDir_ctor(v1007, apPathWithDevice);
     v1023 = *(unsigned int*)S1_BSResourceLooseFiles;
     t3 = (unsigned char)(v1023 & 1u);
     if (t3 == 0) {
-        v1024 = v1023 | 1u;
-        *(unsigned int*)S1_BSResourceLooseFiles = v1024;
+        *(unsigned int*)S1_BSResourceLooseFiles = v1023 | 1u;
         pathSeparator = (unsigned char)BSResource_QPathSeparator();
         *cSep_1 = 0;
         *cSep = pathSeparator;
     }
-    v1038 = (__int64)&bcompleted;
-    v1039 = (__int64)&bcompleted + 16;
-    errorcode = (unsigned int)BSSystemDir_NextEntry(v1039, v1038);
+    errorcode = (unsigned int)BSSystemDir_NextEntry((__int64)&bcompleted + 16, (__int64)&bcompleted);
     if (*(unsigned char*)((char*)&bcompleted) == 0) {
         v1053 = arLocation;
         LocalL:;
         if (errorcode == 0) {
             v1054 = *(unsigned int*)((char*)&bcompleted + 288);
-            v1055 = v1054;
-            v1056 = v1055 >> 4;
-            t9 = (unsigned char)(v1056 & 1u);
+            t9 = (unsigned char)((v1054 >> 4) & 1u);
             if (t9 != 0) {
                 v1057 = *(unsigned char*)((char*)&bcompleted + 332);
                 v1058 = *(unsigned char*)((char*)&bcompleted + 333);
@@ -1179,42 +1146,26 @@ void BSResource_TraversePath(__int64 apPathWithDevice, __int64 apBarePath, __int
                 }
                 uiappend = strlen((const char*)((char*)&bcompleted + 332));
                 ++uiappend;
-                v1062 = v1005;
-                v1064 = v1009;
-                v1065 = v1062 - v1009;
-                v1067 = v1065 + 260;
-                strcpy_s((char*)v1064, (size_t)v1067, (const char*)((char*)&bcompleted + 332));
-                strcat_s((char*)v1009, uiappend + 1, (const char*)cSep);
-                v1097 = arLocation;
-                v1098 = apBarePath;
-                v1099 = (__int64)uiappend + v1009;
-                v1100 = v1008;
-                v1101 = v1005;
-                BSResource_TraversePath(v1101, v1098, v1099, v1100, v1097);
+                v1065 = apPathWithDevice - apEndPath;
+                strcpy_s((char*)apEndPath, (size_t)(v1065 + 260), (const char*)((char*)&bcompleted + 332));
+                strcat_s((char*)apEndPath, uiappend + 1, (const char*)cSep);
+                BSResource_TraversePath(apPathWithDevice, apBarePath, (__int64)uiappend + apEndPath, v1008, arLocation);
                 v1053 = arLocation;
                 goto LType;
             }
             LCopy:;
             t28 = v1054 & 672u;
             if (t28 != 0) {
-                v1115 = v1005;
                 v1116 = (__int64)&bcompleted + 332;
-                v1117 = v1009;
-                v1118 = v1115 - v1009;
-                v1119 = v1118 + 260;
-                strcpy_s((char*)v1117, (size_t)v1119, (const char*)v1116);
-                v1135 = v1053;
-                ((BSResource::LocationTraverser *)v1008)->ProcessName((const char *)apBarePath, *(BSResource::Location *)v1135);
+                strcpy_s((char*)apEndPath, (size_t)((apPathWithDevice - apEndPath) + 260), (const char*)v1116);
+                ((BSResource::LocationTraverser *)v1008)->ProcessName((const char *)apBarePath, *(BSResource::Location *)v1053);
             }
             LType:;
-            v1150 = (__int64)&bcompleted;
-            v1151 = (__int64)&bcompleted + 16;
-            errorcode = (unsigned int)BSSystemDir_NextEntry(v1151, v1150);
+            errorcode = (unsigned int)BSSystemDir_NextEntry((__int64)&bcompleted + 16, (__int64)&bcompleted);
             if (*(unsigned char*)((char*)&bcompleted) == 0) goto LocalL;
         }
     }
-    v1165 = (__int64)&bcompleted + 16;
-    BSSystemDir_dtor(v1165);
+    BSSystemDir_dtor((__int64)&bcompleted + 16);
     return;
 }
 }   // namespace ns_BSResource_TraversePath
@@ -1696,7 +1647,7 @@ struct LooseFileStreamBase {
     uint64_t Prefix;
     uint64_t DirName;
     uint64_t FileName;
-    uint64_t unk18;
+    uint64_t File;
     uint64_t File_hFile;
     uint32_t PathID;
 };
@@ -1706,7 +1657,7 @@ extern "C" LooseFileStreamBase* BSResource_LooseFileStreamBase_ctor_BSFixedStrin
     BSFixedString_ctor_2(self, aPrefix);
     BSFixedString_ctor_2(&self->DirName, aDirName);
     BSFixedString_ctor_2(&self->FileName, aFileName);
-    BSSystemFile_ctor_BSSystemFile_Win32(&self->unk18);
+    BSSystemFile_ctor_BSSystemFile_Win32(&self->File);
     self->PathID = 0xFFFFFFFFU;
     return self;
 }
@@ -2437,10 +2388,9 @@ __int64 BSResource_LooseFileStream_DoCreateAsync(__int64 obj, __int64 value)
     unsigned int flags = *(int*)(obj + 0xc);
     __int64 string = BSFixedString_QString(obj + 32);
     __int64 string2 = BSFixedString_QString(obj + 24);
-    __int64 value5 = (__int64)&value6;
     unsigned char flag = (unsigned char)((unsigned char)flags & 1);
     __int64 location = *(__int64*)(obj + 0x48);
-    return BSResource_LooseFileLocation_CreateAsyncStreamFromNames(location, string2, string, value, value5, flag);
+    return BSResource_LooseFileLocation_CreateAsyncStreamFromNames(location, string2, string, value, (__int64)&value6, flag);
 }
 
 // @f4 0x141b85ff0  bsresource/BSResourceLooseFiles.cpp:660
@@ -2673,8 +2623,7 @@ uint32_t BSResource_LooseFileStream_DoPrefetchAt(uint64_t self, uint64_t auiByte
 {
     const uint64_t callResult351 = BSSystemFileStreamer_RequestAt((self + 0x28), self + 0x38, auiBytes, auiOffset, static_cast<uint32_t>(auiPriority), 0);
     if (static_cast<uint8_t>(callResult351) != 0) {
-        const uint8_t value681 = BSResource_bEnableSignalOnPrefetch;
-        if (value681 != 0) {
+        if (BSResource_bEnableSignalOnPrefetch != 0) {
             BSSystemFileStreamer_Signal();
         } else {
             BSResource_PrefetchedWhileDisabled = (BSResource_PrefetchedWhileDisabled + 1);
@@ -4408,10 +4357,10 @@ void BSSystemFile_Truncate(int32_t* out_val, unsigned __int64 auiBytes) {
     int32_t result = BSSystemFile_DoTruncate(out_val, auiBytes);
 
 
-    out_val[0] &= 0x80000000;
+    reinterpret_cast<BSSystemFile*>(out_val)->uiFlags &= 0x80000000;
 
 
-    out_val[0] |= result;
+    reinterpret_cast<BSSystemFile*>(out_val)->uiFlags |= result;
 }
 
 // @f4 0x141b87b90  bsresource/BSResourceLooseFiles.cpp:451
@@ -4498,8 +4447,7 @@ uint64_t BSResource_LooseFileAsyncBase_FunctorType_Wait(uint64_t self, uint64_t 
 {
     const uint64_t bresult = BSSystemFileAsyncFunctor_Wait(self, static_cast<uint32_t>(static_cast<uint8_t>(abBlock)));
     if (static_cast<uint8_t>(bresult) != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-        *reinterpret_cast<uint64_t*>(auiTransferred) = value2;
+        *reinterpret_cast<uint64_t*>(auiTransferred) = *reinterpret_cast<const uint64_t*>(self + 0x30);
         return bresult;
     }
     *reinterpret_cast<uint64_t*>(auiTransferred) = 0;

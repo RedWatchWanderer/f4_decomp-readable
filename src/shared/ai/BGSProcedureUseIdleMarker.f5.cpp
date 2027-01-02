@@ -9,7 +9,7 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include "types/BGSAIOperationsMeter.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14070a300  shared/ai/BGSProcedureUseIdleMarker.cpp:283
 namespace ns_BGSProcedureUseIdleMarkerExecState_StartMoving {
@@ -309,9 +309,7 @@ void BGSProcedureUseIdleMarkerExecState::StartMoving(
                                     HandleManager>::GetSmartPointer(hTarget,
                                                                     sptarget);
     if (sptarget.m_pObject) {
-      void *storage =
-          MemoryManager::Instance().Allocate(sizeof(PathingRequest), 0, false);
-      spPathRequest = new (storage) PathingRequest;
+      spPathRequest = new PathingRequest;
       typedef BSTSmartPointer<BSPathingRequest,
                               BSTSmartPointerIntrusiveRefCount>
           RequestPtr;

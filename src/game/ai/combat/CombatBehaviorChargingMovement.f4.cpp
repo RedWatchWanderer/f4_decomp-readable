@@ -16,6 +16,7 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <new>
 #include <float.h>
@@ -2349,9 +2350,6 @@ public:
   char controllerState[0x30];
   // The controller address is passed unchanged to the constructor.
   CombatDisableAimController(void *, unsigned, CommandOptions);
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct BSPathingGoal {
   char targetState[0x3b];
@@ -3293,7 +3291,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc(const char* a
 	condition.m_function = RandomBoolChance;
 	condition.m_argument = *arChance;
 
-	RandomConditionalNode* node = static_cast<RandomConditionalNode*>(MemoryManager::Instance().Allocate(sizeof(RandomConditionalNode), 0, false));
+	RandomConditionalNode* node = static_cast<RandomConditionalNode*>(operator new(sizeof(RandomConditionalNode)));
 	if (node)
 	{
 		CombatBehaviorTreeNode_ctor(node);
@@ -3409,7 +3407,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorMemberFunc1(const 
 	condition.m_argument = *arChance;
 
 	ChargingMovementBoolConstRandomConditionalNode* node =
-		static_cast<ChargingMovementBoolConstRandomConditionalNode*>(MemoryManager::Instance().Allocate(sizeof(ChargingMovementBoolConstRandomConditionalNode), 0, false));
+		static_cast<ChargingMovementBoolConstRandomConditionalNode*>(operator new(sizeof(ChargingMovementBoolConstRandomConditionalNode)));
 	if (node)
 	{
 		CombatBehaviorTreeNode_ctor(node);
@@ -3523,7 +3521,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorChargingMovement(c
 	condition.m_argument = *arChance;
 
 	ChargingMovementRandomConditionalNode* node =
-		static_cast<ChargingMovementRandomConditionalNode*>(MemoryManager::Instance().Allocate(sizeof(ChargingMovementRandomConditionalNode), 0, false));
+		static_cast<ChargingMovementRandomConditionalNode*>(operator new(sizeof(ChargingMovementRandomConditionalNode)));
 	if (node)
 	{
 		CombatBehaviorTreeNode_ctor(node);
@@ -3637,7 +3635,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorChargingMovement_2
 	condition.m_argument = *arChance;
 
 	ChargingMovementConstRandomConditionalNode* node =
-		static_cast<ChargingMovementConstRandomConditionalNode*>(MemoryManager::Instance().Allocate(sizeof(ChargingMovementConstRandomConditionalNode), 0, false));
+		static_cast<ChargingMovementConstRandomConditionalNode*>(operator new(sizeof(ChargingMovementConstRandomConditionalNode)));
 	if (node)
 	{
 		CombatBehaviorTreeNode_ctor(node);
@@ -3751,7 +3749,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomSequenceNode_CombatBehaviorMemberFunc
 	condition.m_argument = *arChance;
 
 	ChargingMovementConstRandomConditionalNode* node =
-		static_cast<ChargingMovementConstRandomConditionalNode*>(MemoryManager::Instance().Allocate(sizeof(ChargingMovementConstRandomConditionalNode), 0, false));
+		static_cast<ChargingMovementConstRandomConditionalNode*>(operator new(sizeof(ChargingMovementConstRandomConditionalNode)));
 	if (node)
 	{
 		CombatBehaviorTreeNode_ctor(node);
@@ -3842,7 +3840,7 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, CombatBehaviorTree
 // and the result for the value node is returned.
 TreeNodeResult CombatBehaviorTree_AddValueNodeT_unsigned_int_int(const char* apName, const ConstantIntExpression* arValue, CombatBehaviorTreeNode* apNode)
 {
-	ConstantIntValueNode* node = new (MemoryManager::Instance().Allocate(sizeof(ConstantIntValueNode), 0, false)) ConstantIntValueNode(apNode, *arValue);
+	ConstantIntValueNode* node = new (operator new(sizeof(ConstantIntValueNode))) ConstantIntValueNode(apNode, *arValue);
 
 	apNode->Name.BSFixedString_operator_assign_2(BSFixedString(apName));
 	char pname[260];
@@ -3938,7 +3936,7 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, CombatBehaviorTree
 // and the result for the value node is returned.
 TreeNodeResult CombatBehaviorTree_AddValueNodeT_CombatBehaviorMemberFunc1_CombatBehaviorContextChargingMovement(const char* apName, const ChargingMovementBoolFunctionExpression* arValue, CombatBehaviorTreeNode* apNode)
 {
-	ChargingMovementBoolFunctionValueNode* node = new (MemoryManager::Instance().Allocate(sizeof(ChargingMovementBoolFunctionValueNode), 0, false)) ChargingMovementBoolFunctionValueNode(apNode, *arValue);
+	ChargingMovementBoolFunctionValueNode* node = new (operator new(sizeof(ChargingMovementBoolFunctionValueNode))) ChargingMovementBoolFunctionValueNode(apNode, *arValue);
 
 	apNode->Name.BSFixedString_operator_assign_2(BSFixedString(apName));
 	char pname[260];
@@ -3980,7 +3978,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
 void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextChargingMovement_bool(void* result, const char* apName, const NodeData* arValue, Owner* apNode)
 {
-    NodeBase* memory = static_cast<NodeBase*>(MemoryManager::Instance().Allocate(0x40, 0, false));
+    NodeBase* memory = static_cast<NodeBase*>(operator new(0x40));
     NodeBase* node;
     if (memory)
     {
@@ -4618,7 +4616,7 @@ CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyWithdraw, Comba
 namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorChargingMovement_2 {
 inline void* Allocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // src: RTTI; its default constructor is CombatBehaviorTreeNode_ctor.
@@ -5657,7 +5655,7 @@ bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef
 // both accept it.
 bool CombatPathRequest_Build_CombatPathingGoalPolicyCharge(CombatPathRequest* source, void* apPath)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
@@ -5717,7 +5715,7 @@ bool CombatPathManager_SetPath(void* map, void* k, const RefPtr& a, BSTSmartPoin
 // Allocates a tracking node and registers it in both global tables.
 // src: reasoned name
 bool RegisterTrackingNode(BSPathingRequest** self, void* apPath) {
-    void* mem = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* mem = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution node(mem ? (BSPathingSolution*)BSPathingSolution_ctor(mem) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, *self, &node);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, *self, &node) : false;

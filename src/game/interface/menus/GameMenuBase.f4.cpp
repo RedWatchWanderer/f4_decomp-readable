@@ -12,7 +12,7 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "types/ApplyColorUpdateEvent.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140b324e0  game/interface/menus/GameMenuBase.cpp:23
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -289,9 +289,6 @@ GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* name);
 // size src: reasoned (BSTSmallArrayHeapAllocator<0x118> holds five)
 class BSGFxObject : public GFxValue {
 public:
-    // The game's heap for its movie objects.  src: reasoned (the allocation in make_unique_ptr)
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     // Makes a T from the argument and gives it to the pointer.  src: PC_PDB_2019 (bound name)
     template <class T, class A>

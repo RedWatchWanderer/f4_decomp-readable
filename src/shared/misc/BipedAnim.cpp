@@ -21,6 +21,7 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/Form.h"
 #include "shared/FormEntry.h"
 #include "shared/FormTypeCollector.h"
@@ -308,36 +309,52 @@ extern "C" void BIPOBJECT_SetModExtra(BIPOBJECT* self, void* apExtra)
 // @f4 0x1401bd900  shared/misc/BipedAnim.cpp:237
 namespace ns_BIPOBJECT_operator_assign {
 // src: PC_PDB_2019 0x1401bd900 (declaration types; members are read and written at byte offsets)
+struct BIPOBJECT
+{
+    char pad0[0x10];
+    uint64_t pModExtra; // +0x10
+    uint64_t pArmorAddon; // +0x18
+    uint64_t pPart; // +0x20
+    uint64_t pSkinTexture; // +0x28
+    uint64_t spPartClone; // +0x30
+    char pad38[0x8];
+    uint64_t spObjectGraphManager; // +0x40
+    uint64_t spHitEffect; // +0x48
+    uint8_t bSkinned; // +0x50
+};
+
 
 uint8_t* BGSObjectInstanceExtra_MakeCopy(uint8_t*);
 uint8_t* BGSObjectInstance_operator_assign(uint8_t*, uint8_t*);
 
 uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
 {
+    BIPOBJECT* pBIPOBJECT = reinterpret_cast<BIPOBJECT*>(arAssignFrom);
+    BIPOBJECT* pBIPOBJECT2 = reinterpret_cast<BIPOBJECT*>(self);
     uint64_t v0;
     uint64_t v1;
     uint64_t v2;
     uint64_t v3;
     uint8_t* makeCopy;
     int32_t interlockedDecrement2;
-    uint64_t t0 = *(uint64_t*)(arAssignFrom + 0x10);
-    if (*(uint64_t*)(self + 0x10) != (uint64_t)0) {
+    uint64_t t0 = pBIPOBJECT->pModExtra;
+    if (pBIPOBJECT2->pModExtra != (uint64_t)0) {
         delete (BGSObjectInstanceExtra *)(*(uint64_t*)(self + 0x10));
-        *(uint64_t*)(self + 0x10) = (uint64_t)0;
+        pBIPOBJECT2->pModExtra = (uint64_t)0;
     }
     if (t0 != (uint64_t)0) {
         makeCopy = BGSObjectInstanceExtra_MakeCopy((uint8_t*)t0);
-        *(uint64_t*)(self + 0x10) = (uint64_t)makeCopy;
+        pBIPOBJECT2->pModExtra = (uint64_t)makeCopy;
         v0 = t0;
     } else {
         v0 = (uint64_t)0;
     }
     BGSObjectInstance_operator_assign(self, arAssignFrom);
-    *(uint64_t*)(self + 0x18) = *(uint64_t*)(arAssignFrom + 0x18);
-    *(uint64_t*)(self + 0x20) = *(uint64_t*)(arAssignFrom + 0x20);
-    *(uint64_t*)(self + 0x28) = *(uint64_t*)(arAssignFrom + 0x28);
+    pBIPOBJECT2->pArmorAddon = pBIPOBJECT->pArmorAddon;
+    pBIPOBJECT2->pPart = pBIPOBJECT->pPart;
+    pBIPOBJECT2->pSkinTexture = pBIPOBJECT->pSkinTexture;
     uint64_t t2 = ((uint64_t*)(self + 0x30))[0];
-    uint64_t t3 = *(uint64_t*)(arAssignFrom + 0x30);
+    uint64_t t3 = pBIPOBJECT->spPartClone;
     if (t2 != t3) {
         if (t3 != (uint64_t)0) {
             _InterlockedIncrement((long*)((uint8_t*)t3 + 0x8));
@@ -345,13 +362,13 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
         } else {
             v1 = (uint64_t)0;
         }
-        *(uint64_t*)(self + 0x30) = v1;
+        pBIPOBJECT2->spPartClone = v1;
         if (t2 != (uint64_t)0) {
             ((NiRefObject *)t2)->DecRefCount();
         }
     }
-    uint64_t t5 = *(uint64_t*)(arAssignFrom + 0x40);
-    uint64_t t6 = *(uint64_t*)(self + 0x40);
+    uint64_t t5 = pBIPOBJECT->spObjectGraphManager;
+    uint64_t t6 = pBIPOBJECT2->spObjectGraphManager;
     if (t5 != t6) {
         if (t5 != (uint64_t)0) {
             _InterlockedIncrement((long*)((uint8_t*)t5 + 0x10));
@@ -359,7 +376,7 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
         } else {
             v2 = (uint64_t)0;
         }
-        *(uint64_t*)(self + 0x40) = v2;
+        pBIPOBJECT2->spObjectGraphManager = v2;
         if (t6 != (uint64_t)0) {
             interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)t6 + 0x10));
             if (interlockedDecrement2 == 0) {
@@ -367,8 +384,8 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
             }
         }
     }
-    uint64_t t8 = *(uint64_t*)(self + 0x48);
-    uint64_t t9 = *(uint64_t*)(arAssignFrom + 0x48);
+    uint64_t t8 = pBIPOBJECT2->spHitEffect;
+    uint64_t t9 = pBIPOBJECT->spHitEffect;
     if (t8 != t9) {
         if (t9 != (uint64_t)0) {
             _InterlockedIncrement((long*)((uint8_t*)t9 + 0x8));
@@ -376,12 +393,12 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
         } else {
             v3 = (uint64_t)0;
         }
-        *(uint64_t*)(self + 0x48) = v3;
+        pBIPOBJECT2->spHitEffect = v3;
         if (t8 != (uint64_t)0) {
             ((NiRefObject *)t8)->DecRefCount();
         }
     }
-    *(self + 0x50) = *(arAssignFrom + 0x50);
+    *(self + 0x50) = pBIPOBJECT->bSkinned;
     uint64_t t11 = *(uint64_t*)(arAssignFrom + 0x38);
     *(uint64_t*)(arAssignFrom + 0x38) = *(uint64_t*)(self + 0x38);
     *(uint64_t*)(self + 0x38) = t11;
@@ -2657,27 +2674,19 @@ uint32_t BipedAnim_lambda_bb9b499b_operator_call(lambda_bb9b499b* self, uint64_t
 {
     uint64_t outputValue1;
     if (apObj != 0) {
-        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(apObj);
         const uint64_t callResult251 = reinterpret_cast<NiObject*>(apObj)->IsLight();
         if (callResult251 != 0) {
-            const uint64_t value391 = reinterpret_cast<uint64_t>(self->pssn);
-            const uint64_t value451 = *reinterpret_cast<const uint64_t*>(value391);
-            ShadowSceneNode_RemoveLight_NiLight(value451, callResult251);
-            const uint64_t value531 = reinterpret_cast<uint64_t>(self->pactor);
-            const uint64_t value571 = TESObjectREFR_pPlayerRefr;
-            const uint64_t value641 = *reinterpret_cast<const uint64_t*>(value531);
-            if (value641 == value571) {
+            ShadowSceneNode_RemoveLight_NiLight(*reinterpret_cast<const uint64_t*>(self->pssn), callResult251);
+            const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self->pactor);
+            if (value641 == TESObjectREFR_pPlayerRefr) {
                 outputValue1 = callResult251;
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult251)->value);
-                const uint64_t value781 = reinterpret_cast<uint64_t>(self->bfirstPerson);
-                const uint64_t value821 = pPlayer;
-                const uint8_t value941 = *reinterpret_cast<const uint8_t*>(value781);
-                PlayerCharacter_RemovePlayerLight(value821, reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(value941));
+                const uint8_t value941 = *reinterpret_cast<const uint8_t*>(self->bfirstPerson);
+                PlayerCharacter_RemovePlayerLight(pPlayer, reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(value941));
                 const uint64_t value1031 = outputValue1;
                 if (value1031 != 0) {
                     const uint32_t atomicValue1131 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1031)->value));
                     if (atomicValue1131 == 0) {
-                        const uint64_t value1191 = *reinterpret_cast<const uint64_t*>(value1031);
                         reinterpret_cast<NiRefObject*>(value1031)->DeleteThis();
                     }
                 }
@@ -2755,10 +2764,9 @@ unsigned int BipedAnim_lambda_8a2b0c07_operator_call(Object* apThis, NiObject* a
 	if (apObject)
 	{
 	unsigned __int64 r0 = apObject->IsNode();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	if (r0)
 	{
-	unsigned __int64 r1 = BipedAnim_AttachSkinnedObject(apThis->__this, v0, 0, apThis->aeBipedObject->u0, apThis->abFirstPerson->u0);
+	unsigned __int64 r1 = BipedAnim_AttachSkinnedObject(apThis->__this, r0, 0, apThis->aeBipedObject->u0, apThis->abFirstPerson->u0);
 	apThis->pskinObj->u0 = r1;
 	}
 	}
@@ -4222,7 +4230,7 @@ int NiAVObject::BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(void*** visi
         } else {
             void* pnode = this->IsNode();
             if (pnode) {
-                uint32_t icount = *(uint16_t*)((uint8_t*)pnode + 0x132);
+                uint32_t icount = reinterpret_cast<NiNode*>(pnode)->m_kChildren.m_usSize;
                 if (icount != 0) {
                     do {
                         if (econtrol == 1) {
@@ -4255,7 +4263,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(TraversalNode* node, Tra
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = node->GetChildren();
+            TraversalChildren* pnode = node->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -4340,7 +4348,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b(TraversalNode* apAVObjec
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -4913,7 +4921,7 @@ OwnedController::OwnedController(TESObjectREFR* apTarget, BGSArtObject* apArt, T
     }
     hTarget.value = 0;
     uint32_t handleValue;
-    if (apFacingTarget && (*(uint32_t*)((uint8_t*)apFacingTarget + 0x28) & 0x3ff) == 0) {
+    if (apFacingTarget && (apFacingTarget->m_uiRefCount & 0x3ff) == 0) {
         handleValue = BSUntypedPointerHandle_21_5_hNull;
     }
     else {
@@ -5414,7 +5422,7 @@ void* BSModelDB_HandleListHead_HandleList_scalar_deleting_dtor(HandleList* objec
     }
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5429,7 +5437,7 @@ void ReferenceEffectController_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* OwnedController_scalar_deleting_dtor(OwnedController* self, uint32_t flags) {
@@ -5458,7 +5466,7 @@ void* ReferenceEffectController_scalar_deleting_dtor(void* object, uint32_t flag
     ReferenceEffectController_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5668,7 +5676,7 @@ void BSConnectPoint::Parents::Add(const Parents& arAddParents)
 namespace ns_BSModelDB_HandleListHead_HandleList_AddTo {
 inline void* Allocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct Item;
@@ -5815,8 +5823,6 @@ namespace BSModelDB
         // One link of the list: a model handle and the next link.
         struct HandleList
         {
-            void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
-
             ModelHandle hHandle;   // 0x00
             HandleList* pNext;    // 0x08
         };
@@ -5985,7 +5991,7 @@ void NiTNewInterface_NiPointer_NiAVObject_Deallocate(NiRefObject** items)
                     object->DeleteThis();
             }
         }
-        MemoryManager::Instance().Deallocate(header, false);
+        operator delete[](header);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiAVObject_Deallocate
@@ -6262,7 +6268,7 @@ public:
     virtual void ClearDataComponent();
     virtual void InitComponent();
     virtual void Unk05();
-    virtual void Unk06();    virtual void Run();
+    virtual void Unk06();    virtual void FillsBipedSlot();
 };
 
 // Reasoned: forwards to the interface member at 0x68.
@@ -6276,7 +6282,7 @@ struct TESRace
 
 void TESRace::TESRace_UseBipedObjectFor1stPerson()
 {
-    part.Run();
+    part.FillsBipedSlot();
 }
 }   // namespace ns_TESRace_UseBipedObjectFor1stPerson
 

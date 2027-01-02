@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScript_ErrorLogger.h"
 #include "BSScript_ICachedErrorMessage.h"
 #include <new>
@@ -550,10 +551,6 @@ namespace BSScript
         struct ObjStruct
         {
             ObjStruct();
-            static __forceinline void* operator new(size_t auiSize)
-            {
-                return MemoryManager::Instance().Allocate(auiSize, 0, false);
-            }
 
             VariableMap Variables;              // 0x00
             InitialValueMap InitialValues;      // 0x30

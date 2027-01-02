@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstdint>
 #include <string.h>
 #include <xmmintrin.h>
@@ -69,6 +70,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
+#include "types/BGSBaseAlias.h"
 
 // @f4 0x1405edcf0  bscore/bstscrapset.h:48
 namespace ns_BSTScrapSet_TESQuest_ctor {
@@ -1318,7 +1320,7 @@ int BSContainer_ArrayElementDeleter_SharedConditionCache_operator_call(void* apA
     if (apThing != 0)
     {
         SharedConditionCache_dtor(apThing, apThing);
-        MemoryManager::Instance().Deallocate(apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -1333,7 +1335,7 @@ int BSContainer_ArrayElementDeleter_BGSQuestInstanceText_operator_call(void* apA
     if (apThing != 0)
     {
         BGSQuestInstanceText_dtor(apThing, apThing);
-        MemoryManager::Instance().Deallocate(apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -1348,7 +1350,7 @@ int BSContainer_ArrayElementDeleter_BGSQuestObjective_operator_call(void* apArg1
     if (apThing != 0)
     {
         BGSQuestObjective_dtor(apThing, apThing);
-        MemoryManager::Instance().Deallocate(apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -1365,7 +1367,7 @@ uint32_t BSContainer_ArrayElementDeleter_TESQuestStage_operator_call(void* owner
 {
     if (apThing) {
         TESQuestStage_dtor(apThing);
-        MemoryManager::Instance().Deallocate(apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -1408,8 +1410,7 @@ uint32_t TESQuest_ForEachTopicFunctor_operator_call_ContainsDialogueOfSubtypeFun
     if (apArray == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    BSTArray_ForEach_ContainsDialogueOfSubtypeFunctor(apArray, value1);
+    BSTArray_ForEach_ContainsDialogueOfSubtypeFunctor(apArray, *reinterpret_cast<const uint64_t*>(self));
     return BSContainer::Continue;
 }
 
@@ -2009,13 +2010,11 @@ bool FindForceIntoFunc_operator_call(FindForceIntoFunc* arg1, uint64_t arg2)
 {
     if (arg2 != 0) {
         const uint64_t callResult171 = BGSBaseAlias_QForceToAlias(arg2);
-        const uint32_t value221 = arg1->uiSearchID;
-        if (static_cast<uint32_t>(callResult171) == value221) {
+        if (static_cast<uint32_t>(callResult171) == arg1->uiSearchID) {
             arg1->bFound = true;
         }
     }
-    const uint8_t value321 = arg1->bFound;
-    return value321 == static_cast<uint8_t>(0);
+    return arg1->bFound == static_cast<uint8_t>(0);
 }
 }   // namespace ns_FindForceIntoFunc_operator_call
 
@@ -2031,16 +2030,15 @@ uint32_t FindUnloadedSpecialRefsForRefTypeVisitor_operator_call(uint64_t arg1, u
     if (value2 != value1) {
         return BSContainer::Continue;
     }
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1b);
+    const uint8_t allowDestroyed = *reinterpret_cast<const uint8_t*>(arg1 + 0x1b);
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1a);
     const uint8_t value5 = *reinterpret_cast<const uint8_t*>(arg1 + 0x19);
     const uint8_t value6 = *reinterpret_cast<const uint8_t*>(arg1 + 0x18);
-    const uint64_t callResult1 = TESQuest_CanRefBeAlias_SpecialRefData(aData, static_cast<uint32_t>(value6), static_cast<uint32_t>(value5), static_cast<uint32_t>(value4), static_cast<uint8_t>(static_cast<uint32_t>(value3)));
+    const uint64_t callResult1 = TESQuest_CanRefBeAlias_SpecialRefData(aData, static_cast<uint32_t>(value6), static_cast<uint32_t>(value5), static_cast<uint32_t>(value4), static_cast<uint8_t>(static_cast<uint32_t>(allowDestroyed)));
     if (static_cast<uint8_t>(callResult1) == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1);
-    BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(value8, aData);
+    BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(*reinterpret_cast<const uint64_t*>(arg1), aData);
     return BSContainer::Continue;
 }
 }   // namespace ns_FindUnloadedSpecialRefsForRefTypeVisitor_operator_call
@@ -2631,7 +2629,7 @@ void* BSTArray_TESGlobal_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_TES
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2659,7 +2657,7 @@ void* BSTArray_TESTopic_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_TEST
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2676,7 +2674,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_4
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2691,7 +2689,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSDialogueBranch(OwnedObject* o
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2712,7 +2710,7 @@ BSTScatterTableEntry_TESQuest_ptr_TESFile_ptr* BSTScatterTableEntry_scalar_delet
     object->pNext = 0;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2767,7 +2765,7 @@ extern "C" void* BSTSmallArray_scalar_deleting_dtor(BSTSmallArray* pArray, unsig
     BSTArrayBase_dtor(&pArray->iSize);
 
     if (uiFlags & 1) {
-        MemoryManager::Instance().Deallocate(pArray, false);
+        operator delete(pArray);
     }
     return pArray;
 }
@@ -2785,7 +2783,7 @@ void* DeleteConcreteFormFactoryOfTESQuest(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(80);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2803,7 +2801,7 @@ void* DeleteConcreteObjectFormFactoryOfTESQuest(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(80);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2842,11 +2840,6 @@ class Holder
 public:
     void* BGSLocationReferenceIDArray_scalar_deleting_dtor(uint32_t flags);
 
-    static void operator delete(void* memory) throw()
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
-
     void* pLocation;                    // 0x00
     LocalBSTArray<void*> ReferenceIDArray;    // 0x08
 };
@@ -2870,7 +2863,7 @@ void* BGSQuestInstanceText_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSQuestInstanceText_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2886,7 +2879,7 @@ void* BGSQuestObjective_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSQuestObjective_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2903,7 +2896,7 @@ void* CheckRefAgainstConditionsFunc_scalar_deleting_dtor(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2916,7 +2909,7 @@ namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_TESQuest {
 void* PooledObject_DeletingDestructor(void* object, unsigned int flags)
 {
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2932,7 +2925,7 @@ void* DeleteQueuedPromoteQuestTask(void* object, uint32_t flags) {
     BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_dtor(static_cast<unsigned char*>(object) + 0x80);
     QueuedPromoteReferencesTask_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2948,7 +2941,7 @@ void* SharedConditionCache_scalar_deleting_dtor(void* object, uint32_t flags)
     SharedConditionCache_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2970,7 +2963,7 @@ void* TESQuest::TESQuest_scalar_deleting_dtor(uint32_t flags)
 {
     TESQuest_dtor(this);
     if (flags & 1)
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     return this;
 }
 }   // namespace ns_TESQuest_scalar_deleting_dtor
@@ -2985,7 +2978,7 @@ void* TESQuestStage_scalar_deleting_dtor(void* object, uint32_t flags)
     TESQuestStage_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3185,7 +3178,7 @@ void BSSimpleList_TESQuestStageItem_AddHead(ValueChainNode* head, void** item, V
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -3228,7 +3221,7 @@ void BSSimpleList_TESQuestStageItem_AddTail(BSSimpleList_TESQuestStageItem_ptr* 
             }
             else
             {
-                void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_TESQuestStageItem_ptr), 0, false);
+                void* memory = operator new(sizeof(BSSimpleList_TESQuestStageItem_ptr));
                 node->m_pkNext = memory ? new (memory) BSSimpleList_TESQuestStageItem_ptr(value) : 0;
             }
         }
@@ -4248,9 +4241,7 @@ void FindRefConditionalStateData::Clear()
 	u90 = 0;
 	ConditionChecker_pTimeOutRef = 0;
 	ConditionChecker_bContinued = 0;
-	unsigned __int64 v0 = r0;
 	unsigned __int64 reset = FindRefConditionalStateData_Reset(this);
-	unsigned __int64 v1 = reset;
 	pTimeOutLoc = 0;
 }
 }   // namespace ns_FindRefConditionalStateData_Clear
@@ -4549,7 +4540,7 @@ public:
 // Allocates and constructs a new TESQuest.
 TESForm* TESQuestFormFactory::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x2F0, 0, false);  // sizeof(TESQuest)
+    void* memory = operator new(0x2F0);  // sizeof(TESQuest)
     if (memory) {
         return static_cast<TESQuest*>(memory)->TESQuest_ctor();
     }
@@ -7372,9 +7363,9 @@ namespace ns_BGSBaseAlias_SetIsForcedFromAlias {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetDwordBitAt1CMask800(uint32_t* fields, bool abVal) {
     if (abVal) {
-        fields[7] |= 0x800;
+        reinterpret_cast<BGSBaseAlias*>(fields)->uiFlags |= 0x800;
     } else {
-        fields[7] &= ~0x800;
+        reinterpret_cast<BGSBaseAlias*>(fields)->uiFlags &= ~0x800;
     }
 }
 }   // namespace ns_BGSBaseAlias_SetIsForcedFromAlias
@@ -7406,19 +7397,20 @@ void Unk_Array::BSTBTreePolicy_Node_SetLeftEntryNode_TESQuest(uint32_t index, ui
 // @f4 0x1405f7ce0  shared/tesforms/world/TESObjectREFR.h:1867
 // src: PDB 1.10.155 name TESObjectREFR::SetLocationOnReferenceSimple; description (ours): copies the observed fields in order.
 void TESObjectREFR_SetLocationOnReferenceSimple(uint32_t* dest, const uint32_t* src) {
-    dest[52] = src[0];
-    dest[53] = src[1];
-    dest[54] = src[2];
+    TESObjectREFR* pThis = reinterpret_cast<TESObjectREFR*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->data.Location.x) = src[0];
+    reinterpret_cast<uint32_t&>(pThis->data.Location.y) = src[1];
+    reinterpret_cast<uint32_t&>(pThis->data.Location.z) = src[2];
 }
 
 // @f4 0x1405f7d00  shared/tesforms/world/TESObjectREFR.h:1866
-class bhkCharRigidBodyControllerCinfo;
+class TESObjectREFR;
 
-// src: RTTI (slot 1 of bhkCharRigidBodyControllerCinfo's vtable). Stores the 16-byte
+// src: PDB 1.10.155 (the name). Stores the 16-byte
 // vector it is given at +0xD0.
-void TESObjectREFR_SetLocationOnReferenceSimple(bhkCharRigidBodyControllerCinfo* object, const __m128* value)
+void TESObjectREFR_SetLocationOnReferenceSimple(TESObjectREFR* object, const __m128* value)
 {
-    *reinterpret_cast<__m128*>(reinterpret_cast<char*>(object) + 0xD0) = *value;
+    reinterpret_cast<__m128&>(reinterpret_cast<TESObjectREFR*>(object)->data.Location) = *value;
 }
 
 // @f4 0x1405f7d10  shared/tesforms/character/BGSBaseAlias.h:80

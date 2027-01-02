@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTArray_inst.h"
 #include <stdint.h>
@@ -1156,7 +1157,7 @@ namespace ns_BSBatchRenderer_BeginPass {
 struct BSShader {
     virtual void v0();
     virtual void DeleteThis();
-    virtual bool Accept(uint32_t id);
+    virtual bool SetupTechnique(uint32_t id);
     virtual void RestoreTechnique(uint32_t id);
 };
 
@@ -1176,7 +1177,7 @@ void BSBatchRenderer_BeginPass(uint32_t auiPass, BSShader* apShader) {
     BSBatchRenderer_pLastShader = 0;
     BSBatchRenderer_uiLastPass = 0;
     BSBatchRenderer_pLastMaterial = 0;
-    if (apShader->Accept(auiPass)) {
+    if (apShader->SetupTechnique(auiPass)) {
         BSBatchRenderer_pLastShader = apShader;
         BSBatchRenderer_uiLastPass = auiPass;
     } else {
@@ -1205,14 +1206,10 @@ extern unsigned char BSGraphics_gRenderer[];
 
 void BSBatchRenderer_EndPass()
 {
-    const uint64_t value41 = BSBatchRenderer_pLastShader;
-    if (value41 != 0) {
-        const uint64_t value161 = *reinterpret_cast<const uint64_t*>(value41);
-        const uint32_t value191 = BSBatchRenderer_uiLastPass;
-        reinterpret_cast<BSShader*>(value41)->RestoreTechnique(value191);
+    if (BSBatchRenderer_pLastShader != 0) {
+        reinterpret_cast<BSShader*>(BSBatchRenderer_pLastShader)->RestoreTechnique(BSBatchRenderer_uiLastPass);
     }
-    const uint8_t value281 = BSBatchRenderer_bPIXEventStarted;
-    if (value281 != 0) {
+    if (BSBatchRenderer_bPIXEventStarted != 0) {
         BSGraphics_Renderer_PopDebugMarker(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer));
     }
     BSBatchRenderer_pLastShader = static_cast<uint64_t>(0);
@@ -1323,6 +1320,12 @@ void BSRenderPass::BSBatchRenderer_RenderPassImmediately_Skinned(bool abAlphaPas
 
 // @f4 0x14287fdc0  bsshader/BSBatchRenderer.cpp:884
 namespace ns_BSBatchRenderer_RenderPassImmediately_Custom {
+struct BSRenderPass
+{
+    char pad0[0x8];
+    uint64_t pShader; // +0x8
+};
+
 class BSShader {
 public:
     virtual void ReservedSlot0() = 0;
@@ -1352,7 +1355,7 @@ public:
 
 void BSBatchRenderer_RenderPassImmediately_Custom(uint64_t apRenderPass)
 {
-    const uint64_t pshader = *reinterpret_cast<const uint64_t*>(apRenderPass + 0x8);
+    const uint64_t pshader = reinterpret_cast<BSRenderPass*>(apRenderPass)->pShader;
     reinterpret_cast<BSShader*>(pshader)->SetupGeometry(apRenderPass);
     const uint64_t callResult2 = BSRenderPass_GetAlphaProperty(apRenderPass);
     BSShader_SetupGeometryAlphaBlending(pshader, callResult2, *reinterpret_cast<const uint64_t*>(apRenderPass + 0x10));
@@ -1770,7 +1773,7 @@ extern "C" void BSBatchRenderer_KillSDM()
             BSSimpleList_unsigned_int* cur = list->head;
             if (cur != nullptr) {
                 BSSimpleList_unsigned_int_RemoveAll(cur, 0, 0);
-                MemoryManager::Instance().Deallocate(cur, false);
+                operator delete(cur);
             }
             list->head = next;
             if (next == nullptr) {
@@ -2954,8 +2957,7 @@ BSBatchRenderer::CommandBufferPassesData* BSBatchRenderer::AllocateCommandBuffer
         data->uiFrame = BSGraphics_gState_uiFrameCount;
         CommandBufferPassesA_pBuffer[data->OwnerIndex].pData = 0;
     } else {
-        void* storage = MemoryManager::Instance().Allocate(sizeof(CommandBufferPassesData), 0, false);
-        data = storage ? new (storage) CommandBufferPassesData() : 0;
+        data = new CommandBufferPassesData();
         *ppBufferPassesTail = data;
         ppBufferPassesTail = &data->pNext;
     }
@@ -3376,7 +3378,7 @@ void* BSSimpleList_unsigned_int_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSSimpleList_unsigned_int_RemoveAll(apArg1, 0, 0);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3390,7 +3392,7 @@ void* BSBatchRenderer_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSBatchRenderer_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3404,7 +3406,7 @@ HeapObject* BSBatchRenderer_CommandBufferPassesData_scalar_deleting_dtor(HeapObj
 {
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3416,7 +3418,7 @@ void* BSBatchRenderer_CommandBufferPassesDataEntry_scalar_deleting_dtor(void* ap
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3446,7 +3448,7 @@ void* BSBatchRenderer_GeometryGroup_scalar_deleting_dtor(GeometryGroup* apArg1, 
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3461,7 +3463,7 @@ void* BSBatchRenderer_PassGroup_scalar_deleting_dtor(void* apArg1, unsigned char
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3947,7 +3949,7 @@ void BSSimpleList_unsigned_int::BSSimpleList_unsigned_int_RemoveAll(NodeCallback
         {
             BSSimpleList_unsigned_int* node = m_pkNext;
             node->BSSimpleList_unsigned_int_RemoveAll(0, 0);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         m_pkNext = pkSave;
     }

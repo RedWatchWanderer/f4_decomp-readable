@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTArray.h"
 #include <atomic>
@@ -122,6 +123,15 @@ CustomEventHandler::CustomEventHandler() {
 
 // @f4 0x141312a60  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:485
 namespace ns_GameScript_CustomEventHandler_dtor {
+namespace GameScript
+{
+struct CustomEventHandler
+{
+    char pad0[0x10];
+    char* pVM; // +0x10
+};
+}
+
 void BSTScatterTableBase_dtor_CustomEventRelay(char*);
 extern char GameScript_CustomEventHandler_vftable[];
 extern char* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
@@ -131,7 +141,7 @@ void GameScript_CustomEventHandler_dtor(char* self)
 {
     *reinterpret_cast<char**>(((self + 0x28) - 0x28)) = GameScript_CustomEventHandler_vftable;
     BSTScatterTableBase_dtor_CustomEventRelay((self + 0x28));
-    char* oldVm = *reinterpret_cast<char**>((self + 0x10));
+    char* oldVm =reinterpret_cast<GameScript::CustomEventHandler*>(self)->pVM;
     if (oldVm != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldVm + 0x8)));
         if (interlockedDecrement == 0) {
@@ -1774,49 +1784,36 @@ int BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call(__int64 self, 
 {
     __int64 v1004;
     __int64 v1005;
-    __int64 v1006;
     __int64 v1007;
     __int64 v1008;
-    __int64 v1009;
     __int64 saveHandle;
     __int64 v1023;
     __int64 v_lh0;
-    unsigned int v1024;
-    __int64 v1025;
     unsigned int prepareStreamBuffer;
     __int64 v1039;
-    __int64 v1040;
     __int64 v1041;
     unsigned int v1042;
     __int64 v1043;
     __int64 v1044;
-    unsigned int v1045;
-    __int64 v1046;
     unsigned int v1051;
     __int64 v1060;
     __int64 v1062;
     unsigned int v1063;
-    unsigned int v1064;
     v1004 = *(__int64*)((char*)(self));
     v1005 = (unsigned int)0;
-    v1006 = self;
     if (*(unsigned char*)((char*)(v1004)) != (unsigned char)(v1005)) {
         v1007 = *(__int64*)((char*)(self) + 16);
         v1008 = *(__int64*)((char*)(apObj));
-        v1009 = *(__int64*)((char*)(v1007));
         saveHandle = ((IVMSaveLoadInterface*)(v1007))->GetSaveHandleForObject(v1008);
-        v1023 = *(__int64*)((char*)(v1006) + 8);
+        v1023 = *(__int64*)((char*)(self) + 8);
         v_lh0 = saveHandle;
         if (*(unsigned char*)((char*)(v1023) + 24) != (unsigned char)(v1005)) {
             if (*(__int64*)((char*)(v1023) + 16) != v1005) {
-                v1024 = (unsigned int)(v1005) + (unsigned int)8;
-                v1025 = v1023;
-                prepareStreamBuffer = BSStorage_PrepareStreamBuffer(v1025, (int)(v1024));
+                prepareStreamBuffer = BSStorage_PrepareStreamBuffer(v1023, (int)((unsigned int)(v1005) + (unsigned int)8));
                 if (prepareStreamBuffer != (unsigned int)0) goto LocalL;
                 v1039 = *(__int64*)((char*)(v1023) + 16);
-                v1040 = v_lh0;
                 v1041 = *(__int64*)((char*)(v1039) + 16);
-                *(__int64*)((char*)(v1041)) = v1040;
+                *(__int64*)((char*)(v1041)) = v_lh0;
                 *(__int64*)((char*)(v1039) + 16) += (__int64)8;
                 v1042 = (unsigned int)(v1005) + (unsigned int)1;
                 goto LCopy;
@@ -1824,9 +1821,7 @@ int BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call(__int64 self, 
         }
         v1043 = *(__int64*)((char*)(v1023));
         v1044 = (__int64)&v_lh0;
-        v1045 = (unsigned int)(8);
-        v1046 = v1023;
-        v1051 = ((int (*)(__int64, int, __int64))(*(__int64*)((char*)(v1043) + 40)))(v1046, (int)(v1045), v1044);
+        v1051 = ((int (*)(__int64, int, __int64))(*(__int64*)((char*)(v1043) + 40)))(v1023, (int)(8), v1044);
         if (v1051 == (unsigned int)0) {
             std::atomic_signal_fence(std::memory_order_seq_cst); v1042 = (unsigned int)(1);
             goto LCopy;
@@ -1835,12 +1830,11 @@ int BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call(__int64 self, 
     LocalL:;
     v1042 = (unsigned int)(v1005);
     LCopy:;
-    v1060 = *(__int64*)((char*)(v1006));
+    v1060 = *(__int64*)((char*)(self));
     *(unsigned char*)((char*)(v1060)) = (unsigned char)(v1042);
-    v1062 = *(__int64*)((char*)(v1006));
+    v1062 = *(__int64*)((char*)(self));
     v1063 = (unsigned int)(*(unsigned char*)((char*)(v1062)) != (unsigned char)(v1005));
-    v1064 = v1063;
-    return (int)(v1064);
+    return (int)(v1063);
 }
 }   // namespace ns_BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call
 
@@ -1887,8 +1881,7 @@ uint32_t BGSGameScriptCustomEventHandler_lambda_d3568c71_operator_call(uint64_t 
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     localState1.value3 = aEventName;
     localState1.value1 = value2;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    localState1.value2 = value5;
+    localState1.value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     uint64_t localState2 = reinterpret_cast<uintptr_t>(&localState1);
     BSTScatterTableBase_ForEachImpl_lambda_6a5e608e((value1 + 16), reinterpret_cast<uintptr_t>(&localState2), aspTargets, self);
     return BSContainer::Continue;
@@ -3733,8 +3726,8 @@ bool RegistryTable::BSTScatterTableKernel_GetAt_BGSGameScriptCustomEventHandler(
 namespace ns_BSTScatterTableBase_KillTable_CustomEventRelay {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -3755,16 +3748,16 @@ void BSTScatterTableBase_KillTable_CustomEventRelay(BSTScatterTableBase* contain
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSTScatterTableDefaultKVStorage_dtor_CustomEventRelay(pentry);
             }
             ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -3800,8 +3793,8 @@ struct TableEntry {
 struct EntryTable {
     uint32_t field_00;
     uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint64_t EntryPages_Root_pVoidPrev;
     uint64_t EntryPages_Root_pVoidNext;
     TableEntry* entries;
@@ -3844,8 +3837,8 @@ void BSTScatterTableBase_KillTable_CustomEventTargets(EntryTable* table, EntryCa
     } else {
         table->count = 0;
     }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
+    table->uiFree = table->count;
+    table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_CustomEventTargets
 
@@ -4584,7 +4577,7 @@ BSTScatterTableBase* BSTScatterTableBase_ctor_Object(BSTScatterTableBase* self, 
 
     void* storage;
     if (auiSize != 0) {
-        storage = MemoryManager::Instance().Allocate(static_cast<size_t>(cap) * 16, 0, false);
+        storage = ourMalloc(static_cast<size_t>(cap) * 16);
     } else {
         storage = nullptr;
     }
@@ -4640,7 +4633,7 @@ Table* BSTScatterTableBase_ctor_CustomEventTargets(Table* table, uint32_t auiSiz
     table->pTerminator = &BSTScatterTableKernel_deadbeef_CustomEventTargets;
     Entry* entries;
     if (auiSize != 0) {
-        entries = static_cast<Entry*>(MemoryManager::Instance().Allocate(capacity * sizeof(Entry), 0, false));
+        entries = static_cast<Entry*>(ourMalloc(capacity * sizeof(Entry)));
     } else {
         entries = 0;
     }
@@ -4972,7 +4965,7 @@ void BSTScatterTableDefaultKVStorage_dtor_CustomEventRelay(TableEntry* entry);
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    ourFree(memory);
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
@@ -5431,7 +5424,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CustomEventRelay(BSTScatterTable
     BSTScatterTableDefaultKVStorage_dtor_CustomEventRelay(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5447,7 +5440,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CustomEventTargets(void* apArg1,
     BSTScatterTableDefaultKVStorage_dtor_CustomEventTargets(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5473,7 +5466,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5501,7 +5494,7 @@ CachedErrorMessage* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5527,7 +5520,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5553,7 +5546,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5579,7 +5572,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5605,7 +5598,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5619,7 +5612,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_b71d28fc(void** self, uint32_t flags) {
@@ -5646,7 +5639,7 @@ Array* Array::BSScript_Array_scalar_deleting_dtor(uint32_t deleteFlags)
     BSScript_Array_dtor(this);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 
     return this;
@@ -5693,7 +5686,7 @@ void* GameScript_CustomEventHandler_scalar_deleting_dtor(CustomEventHandler* apA
     BSTSingletonSDMBase_pinstanceS_CustomEventHandler = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5713,7 +5706,7 @@ void* GameScript_Internal_CustomEventRelay_scalar_deleting_dtor(CustomEventRelay
 {
     BSTScatterTableBase_KillTable_CustomEventTargets(object->members, BSTScatterTableKernel_NoOpFunctor_CustomEventTargets, true);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5733,7 +5726,7 @@ void* CustomEventTargets_scalar_deleting_dtor(CustomEventTargets* object, uint32
 {
     BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(object->members, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5746,7 +5739,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_CustomEventRelay(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CustomEventRelay
 
@@ -5757,7 +5750,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_CustomEventTargets(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CustomEventTargets
 
@@ -5840,7 +5833,7 @@ uint64_t BSScript_TypeTraits_CreateVarFromValue_Variable(uint64_t akValue, uint6
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CustomEventRelay {
 void BSTScatterTableHeapAllocator_Deallocate_CustomEventRelay(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CustomEventRelay
 
@@ -5848,7 +5841,7 @@ void BSTScatterTableHeapAllocator_Deallocate_CustomEventRelay(void*, void* apBlo
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CustomEventTargets {
 void BSTScatterTableHeapAllocator_Deallocate_CustomEventTargets(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CustomEventTargets
 
@@ -6634,7 +6627,7 @@ void BSTScatterTableBase_Rehash_CustomEventRelay(BSTScatterTableBase* table)
 	BSTScatterTableEntry* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
-		MemoryManager::Instance().Allocate(uinewsize * sizeof(BSTScatterTableEntry), 0, false));
+		ourMalloc(uinewsize * sizeof(BSTScatterTableEntry)));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -6663,7 +6656,7 @@ void BSTScatterTableBase_Rehash_CustomEventRelay(BSTScatterTableBase* table)
 		}
 		++pentry;
 	}
-	MemoryManager::Instance().Deallocate(poldTable, false);
+	ourFree(poldTable);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CustomEventRelay
 
@@ -6698,7 +6691,7 @@ void BSTScatterTableBase_Rehash_CustomEventTargets(ScatterTable* table)
 	ScatterEntry* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager::Instance().Allocate(uinewsize * sizeof(ScatterEntry), 0, false));
+		ourMalloc(uinewsize * sizeof(ScatterEntry)));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -6727,7 +6720,7 @@ void BSTScatterTableBase_Rehash_CustomEventTargets(ScatterTable* table)
 		}
 		++pentry;
 	}
-	MemoryManager::Instance().Deallocate(poldTable, false);
+	ourFree(poldTable);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CustomEventTargets
 
@@ -6744,7 +6737,7 @@ void ReleaseReferencedResourceStorage(Array* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSScript_Array_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_Array_Release

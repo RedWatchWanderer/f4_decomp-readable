@@ -574,7 +574,7 @@ public:
   virtual void vf14();
   virtual void SetAccelerationDecelerationMult();
   virtual void GetPathRequest();
-  virtual CombatPathingRequest *GetPathingRequest();
+  virtual CombatPathingRequest *GetRequest();
 };
 // The assignment takes the path returned by CreateGenericPath and its return value is unused.
 extern NiPointer<CombatPath> &NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(NiPointer<CombatPath> *self, CombatPath *apObject);
@@ -704,7 +704,7 @@ void CombatBehaviorCoverFlank::Enter() {
               plane.fDistance = targetLocation.Dot(plane.normal);
               plane.point = targetLocation;
               CombatMathUtilities::GenericShape searchArea(plane);
-              spPath->GetPathingRequest()->AddSearchArea(searchArea, 0, false);
+              spPath->GetRequest()->AddSearchArea(searchArea, 0, false);
             }
             QueuePath();
           }

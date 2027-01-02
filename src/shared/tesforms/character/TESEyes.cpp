@@ -6,7 +6,7 @@
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "TESObjectREFR.h"
 #include <stddef.h>
@@ -33,9 +33,9 @@ uint64_t TESEyes_ctor(uint64_t self)
     BGSLocalizedString_ctor(self + 0x28);
     TESTexture_ctor(self + 0x30);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESEyes_vftable_TESForm);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 16;
+    reinterpret_cast<TESEyes*>(self)->cFormType = 16;
     *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(TESEyes_vftable_TESFullName);
-    *reinterpret_cast<uint8_t*>(self + 0x40) = 0;
+    reinterpret_cast<TESEyes*>(self)->cFlags = 0;
     *reinterpret_cast<uint64_t*>(self + 0x30) = reinterpret_cast<uintptr_t>(TESEyes_vftable_TESTexture);
     return self;
 }
@@ -364,7 +364,7 @@ void* DeleteConcreteFormFactoryOfTESEyes(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(16);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -382,7 +382,7 @@ void* DeleteConcreteObjectFormFactoryOfTESEyes(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(16);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -422,7 +422,7 @@ TESEyes* TESEyes_ScalarDeletingDestructor(TESEyes* object, uint32_t flags)
     object->vtableTESFullName = BaseFormComponent_vftable;
     TESForm_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -434,7 +434,7 @@ void TESEyes_ctor(void*);
 
 void ConcreteFormFactory_TESEyes_16_Create()
 {
-    void* result = MemoryManager::Instance().Allocate(72, 0, false);
+    void* result = operator new(72);
     if (result != 0) {
         TESEyes_ctor(result);
     }

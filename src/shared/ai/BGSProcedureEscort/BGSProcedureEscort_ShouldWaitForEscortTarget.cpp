@@ -3,6 +3,7 @@
 #include "ActorPackage.h"
 #include "BSPathingLocation.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <stdlib.h>
 #include <float.h>
@@ -42,9 +43,6 @@ public:
 class PathingLockData : public BSPathingLockData {
     char lockData[0x38];
 public:
-    static void *operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     // The constructor receives the address of the handle returned by the actor.
     PathingLockData(const unsigned *, bool);
 };
@@ -112,9 +110,6 @@ public:
 };
 class PathingRequest : public BSPathingRequest {
 public:
-    static void *operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     PathingRequest();
 };
 extern void BSPathingRequest_SetActorLockData(BSPathingRequest *, const PathingPtr<BSPathingLockData> &);
@@ -146,9 +141,6 @@ extern void BSTArrayBase_ctor(BSTArrayBase*);
 
 class BSActorPathingMessageQueue {
 public:
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     bool TryPop(BSActorPathingMessage &);
     bool Push(const BSActorPathingMessage &);
     void IncRef() { _InterlockedIncrement(&uiRefCount); }

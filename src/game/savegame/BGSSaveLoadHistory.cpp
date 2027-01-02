@@ -9,7 +9,7 @@
 #include <new>
 #include <stdint.h>
 #include <utility>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BaseFormComponent.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
@@ -22,6 +22,12 @@
 #include "BSTArray.inl"
 
 // @f4 0x140ce9b70  game/savegame/BGSSaveLoadHistory.cpp:20
+struct BGSSaveLoadHistory
+{
+    char pad0[0x8];
+    unsigned int Notes_iAllocSize; // +0x8
+};
+
 void BSTArrayHeapAllocator_ctor();
 void BSTArrayBase_ctor(char*);
 void BSTArrayBase_SetAllocSize(char*, void*, uint32_t, uint32_t, uint32_t);
@@ -39,7 +45,7 @@ char* BGSSaveLoadHistory_ctor(char* self)
     BSTArrayHeapAllocator_ctor();
     BSTArrayBase_ctor((self + 0x10));
     if (bUseSaveGameHistory_uValue_str != 0) {
-        uint32_t allocSize = *reinterpret_cast<uint32_t*>((self + 0x8));
+        uint32_t allocSize =reinterpret_cast<BGSSaveLoadHistory*>(self)->Notes_iAllocSize;
         out1.f0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         out1.f8 = self;
         BSTArrayBase_SetAllocSize((self + 0x10), &out1, allocSize, 0x40, 0x8);
@@ -116,7 +122,7 @@ void BGSSaveLoadHistory::AddNoteVarArgs(const char* apNote, char* aVarList)
     char ptempString[1024];
     int isize = vsprintf(ptempString, apNote, aVarList);
     if (isize > 0) {
-        char* note = static_cast<char*>(MemoryManager::Instance().Allocate(isize + 1, 0, false));
+        char* note = static_cast<char*>(operator new[](isize + 1));
         strcpy_s(note, isize + 1, ptempString);
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
         uint32_t index = notes.AddUninitialized(functor, allocator.capacity, sizeof(char*));
@@ -216,7 +222,7 @@ void BGSSaveLoadHistory::Rewind(unsigned int aiCount)
         uint32_t uiSize = Notes.size;
         for (uint32_t i = aiCount; i < uiSize; ++i) {
             char* pNote = Notes[i];
-            MemoryManager::Instance().Deallocate(pNote, false);
+            operator delete[](pNote);
         }
         Notes.RemoveFast(aiCount, uiSize - aiCount);
     }
@@ -286,7 +292,7 @@ void AllocateSufficient_char_BSTArrayHeapAllocator(PointerArray* arArray, uint32
 namespace ns_ClearArrayOfArrays_char_BSTArrayHeapAllocator {
 inline void ReleaseStorage(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete[](memory);
 }
 
 struct OwnedBuffer;
@@ -349,7 +355,7 @@ struct BlockArray
 uint32_t BlockArray::BSTArray_ForEach_char()
 {
     for (void* block : *this)
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete[](block);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSTArray_ForEach_char
@@ -396,7 +402,7 @@ void CharPtrArray::BSTArray_char_BSTArrayHeapAllocator_dtor_BGSSaveLoadHistory()
 
 int BSContainer_ArrayDeleteArrayElements_char_operator_call(void* apArg1, void* apThing)
 {
-    MemoryManager::Instance().Deallocate(apThing, false);
+    operator delete[](apThing);
     return BSContainer::Continue;
 }
 

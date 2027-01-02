@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSSimpleList.h"
 #include "BSHandleRefObject.h"
@@ -2542,9 +2543,6 @@ class BSFaceGenPendingHeadData : public QueuedFile {
 public:
   BSFaceGenPendingHeadData(TESNPC *, ObjectRefHandle, bool, bool, bool,
                            IO_TASK_PRIORITY, QueuedFile *);
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 
   TESNPC *pNPC;
   ObjectRefHandle hRef;
@@ -3188,9 +3186,6 @@ struct FilenameNode : FilenameList {
         m_pkNext = 0;
     }
 
-    static void *operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 class ModelLoader {
@@ -3205,7 +3200,7 @@ FilenameList *ModelLoader::CopyFilenameList(FilenameList *apList, FilenameList *
     for (; apList; apList = apList->m_pkNext) {
         const char *pName = apList->m_item;
         size_t uiLen = strlen(pName) + 1;
-        char *pCopy = static_cast<char *>(MemoryManager::Instance().Allocate(uiLen, 0, false));
+        char *pCopy = static_cast<char *>(operator new[](uiLen));
         strcpy_s(pCopy, uiLen, pName);
         if (pCopy) {
             if (dest->m_item) {

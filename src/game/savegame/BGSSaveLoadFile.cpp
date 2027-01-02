@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "fields/BGSSaveLoadFileEntry.h"
 #include "shared/BSSystemFile.h"
 #include "types/BGSSaveLoadFile.h"
@@ -39,7 +40,7 @@ BGSSaveLoadFile* BGSSaveLoadFile_ctor(BGSSaveLoadFile* holder, Source* apFileNam
     holder->unk110 = 0;
     holder->flag = 0;
     if (!pSaveLoadManager->disabled) {
-        void* memory = MemoryManager::Instance().Allocate(0x1b0, 0, false);
+        void* memory = operator new(0x1b0);
         holder->pFile = memory ? BSFile_ctor_char(memory, apFileName, abWrite != 0, aiBufferSize, false) : 0;
     }
     return holder;
@@ -50,7 +51,7 @@ BGSSaveLoadFile* BGSSaveLoadFile_ctor(BGSSaveLoadFile* holder, Source* apFileNam
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSSaveLoadFile_dtor(char* self)
 {
-    char* file = *reinterpret_cast<char**>((self + 0x108));
+    char* file =reinterpret_cast<char*&>(reinterpret_cast<BGSSaveLoadFile*>(self)->pFile);
     if (file != 0) {
         delete reinterpret_cast<NiFile*>(file);
     }
@@ -124,7 +125,7 @@ bool BGSSaveLoadFile_Open(char* self)
     if (value2 != 0) {
         return true;
     }
-    char* file = *reinterpret_cast<char**>((self + 0x108));
+    char* file =reinterpret_cast<char*&>(reinterpret_cast<BGSSaveLoadFile*>(self)->pFile);
     return (*reinterpret_cast<bool (***)(char*, uint32_t, uint32_t)>(file))[9](file, 0, 0);
 }
 }   // namespace ns_BGSSaveLoadFile_Open
@@ -137,19 +138,16 @@ extern BGSSaveLoadManager* pSaveLoadManager;
 
 uint64_t BGSSaveLoadFile_GetFilePosition(BGSSaveLoadFile* self)
 {
-    BGSSaveLoadManager* value1 = pSaveLoadManager;
-    const uint8_t value2 = value1->bSimulatedMode;
-    if (value2 != 0) {
-        const uint32_t file = self->iSimulatedFilePosition;
-        return static_cast<uint64_t>(file);
+    if (pSaveLoadManager->bSimulatedMode != 0) {
+        const uint32_t value3 = self->iSimulatedFilePosition;
+        return static_cast<uint64_t>(value3);
     }
     const uint64_t file = reinterpret_cast<uint64_t>(self->pFile);
     const int32_t auxTrueFilePos = *reinterpret_cast<const int32_t*>(file + 0x60);
     if (static_cast<uint32_t>(static_cast<int64_t>(auxTrueFilePos)) != 0xffffffffu) {
         return static_cast<uint64_t>(static_cast<int64_t>(auxTrueFilePos));
     }
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(file + 0x180);
-    return value5;
+    return *reinterpret_cast<const uint64_t*>(file + 0x180);
 }
 }   // namespace ns_BGSSaveLoadFile_GetFilePosition
 
@@ -177,7 +175,7 @@ class BSFile;
 struct Type
 {
 	char pad00[0x3c];
-	unsigned char u3c;
+	unsigned char bSimulatedMode;
 };
 
 struct BGSSaveLoadFile
@@ -208,7 +206,7 @@ extern unsigned int NiFile_ms_iSeekSet;
 
 void BGSSaveLoadFile::SeekSet(int aiPosition)
 {
-	if (pSaveLoadManager->u3c)
+	if (pSaveLoadManager->bSimulatedMode)
 	{
 	iSimulatedFilePosition = (unsigned int)aiPosition;
 	return;
@@ -226,7 +224,7 @@ class BSFile;
 struct Type
 {
 	char pad00[0x3c];
-	unsigned char u3c;
+	unsigned char bSimulatedMode;
 };
 
 struct BGSSaveLoadFile
@@ -256,7 +254,7 @@ extern unsigned int NiFile_ms_iSeekCur;
 
 void BGSSaveLoadFile::SeekCurrent(int aiPosition)
 {
-	if (pSaveLoadManager->u3c)
+	if (pSaveLoadManager->bSimulatedMode)
 	{
 	iSimulatedFilePosition += (unsigned int)aiPosition;
 	return;
@@ -269,7 +267,7 @@ void BGSSaveLoadFile::SeekCurrent(int aiPosition)
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* BGSSaveLoadFile_GetFileName(char* self)
 {
-    char* file = *reinterpret_cast<char**>((self + 0x108));
+    char* file =reinterpret_cast<char*&>(reinterpret_cast<BGSSaveLoadFile*>(self)->pFile);
     if (file != 0) {
         return (file + 0x6C);
     }
@@ -345,6 +343,7 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 uint64_t BGSSaveLoadFileEntry_ctor(uint8_t* self, uint8_t* apFileName, uint32_t aiDeviceID)
 {
+    fields::BGSSaveLoadFileEntry* pThis = reinterpret_cast<fields::BGSSaveLoadFileEntry*>(self);
     *(uint32_t*)((self + 0x34) + 4) = 0xffffffff; ((fields::BGSSaveLoadFileEntry *)self)->uiSaveGameNumber = 0xffffffff;
     *(uint32_t *)&((fields::BGSSaveLoadFileEntry *)self)->iDeviceID = aiDeviceID;
     *(uint64_t *)&((fields::BGSSaveLoadFileEntry *)self)->pPlayerName = (uint64_t)0;
@@ -365,7 +364,7 @@ uint64_t BGSSaveLoadFileEntry_ctor(uint8_t* self, uint8_t* apFileName, uint32_t 
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
     uint8_t* allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (ilength + (uint64_t)1), 0, false);
-    *(uint64_t*)(self) = (uint64_t)allocate;
+    reinterpret_cast<uint64_t&>(pThis->pFileName) = (uint64_t)allocate;
     strcpy_s((char*)allocate, (ilength + (uint64_t)1), (const char*)apFileName);
     return (uint64_t)self;
 }
@@ -775,7 +774,7 @@ extern "C" void BGSSaveLoadFileEntry_LoadData(void* self);
 extern "C" uint32_t BGSSaveLoadFileEntry_GetScreenShotsSize(void* self)
 {
     BGSSaveLoadFileEntry_LoadData(self);
-    uint32_t a = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x44);
+    uint32_t a = reinterpret_cast<fields::BGSSaveLoadFileEntry*>(self)->iScreenshotWidth;
     BGSSaveLoadFileEntry_LoadData(self);
     uint32_t b = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x48);
     return (a * b) << 2;
@@ -784,42 +783,42 @@ extern "C" uint32_t BGSSaveLoadFileEntry_GetScreenShotsSize(void* self)
 // @f4 0x140cdad10  game/savegame/BGSSaveLoadFile.cpp:298
 namespace ns_BGSSaveLoadFileEntry_IsExitsave {
 class BGSSaveLoadFileEntry;
-void BGSSaveLoadManager_IsSaveFileNameExitsave(void*);
+bool BGSSaveLoadManager_IsSaveFileNameExitsave(void*);
 
-void BGSSaveLoadFileEntry_IsExitsave(BGSSaveLoadFileEntry* apArg1)
+bool BGSSaveLoadFileEntry_IsExitsave(BGSSaveLoadFileEntry* apArg1)
 {
-    BGSSaveLoadManager_IsSaveFileNameExitsave(*(void**)apArg1);
+    return BGSSaveLoadManager_IsSaveFileNameExitsave(*(void**)apArg1);
 }
 }   // namespace ns_BGSSaveLoadFileEntry_IsExitsave
 
 // @f4 0x140cdad20  game/savegame/BGSSaveLoadFile.cpp:303
 namespace ns_BGSSaveLoadFileEntry_IsQuicksave {
 class BGSSaveLoadFileEntry;
-void BGSSaveLoadManager_IsSaveFileNameQuicksave(void*);
+bool BGSSaveLoadManager_IsSaveFileNameQuicksave(void*);
 
-void BGSSaveLoadFileEntry_IsQuicksave(BGSSaveLoadFileEntry* apArg1)
+bool BGSSaveLoadFileEntry_IsQuicksave(BGSSaveLoadFileEntry* apArg1)
 {
-    BGSSaveLoadManager_IsSaveFileNameQuicksave(*(void**)apArg1);
+    return BGSSaveLoadManager_IsSaveFileNameQuicksave(*(void**)apArg1);
 }
 }   // namespace ns_BGSSaveLoadFileEntry_IsQuicksave
 
 // @f4 0x140cdad30  game/savegame/BGSSaveLoadFile.cpp:308
 namespace ns_BGSSaveLoadFileEntry_IsAutosave {
 class BGSSaveLoadFileEntry;
-void BGSSaveLoadManager_IsSaveFileNameAutosave(void*);
+bool BGSSaveLoadManager_IsSaveFileNameAutosave(void*);
 
-void BGSSaveLoadFileEntry_IsAutosave(BGSSaveLoadFileEntry* apArg1)
+bool BGSSaveLoadFileEntry_IsAutosave(BGSSaveLoadFileEntry* apArg1)
 {
-    BGSSaveLoadManager_IsSaveFileNameAutosave(*(void**)apArg1);
+    return BGSSaveLoadManager_IsSaveFileNameAutosave(*(void**)apArg1);
 }
 }   // namespace ns_BGSSaveLoadFileEntry_IsAutosave
 
 // @f4 0x140cdad40  game/savegame/BGSSaveLoadFile.cpp:313
-void BGSSaveLoadManager_IsSaveFileNameModded(void*);
+bool BGSSaveLoadManager_IsSaveFileNameModded(void*);
 
-void BGSSaveLoadFileEntry_IsModded(void* apArg1)
+bool BGSSaveLoadFileEntry_IsModded(void* apArg1)
 {
-    BGSSaveLoadManager_IsSaveFileNameModded(*(void**)apArg1);
+    return BGSSaveLoadManager_IsSaveFileNameModded(*(void**)apArg1);
 }
 
 // @f4 0x140cdad50  game/savegame/BGSSaveLoadFile.cpp:318
@@ -925,13 +924,13 @@ extern "C" void BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(BGSSaveLoadFileEnt
     char* ptr = static_cast<char*>(self->pFileName);
     if (BGSSaveLoadManager_IsSaveFileNameCustom(pSaveLoadManager, ptr)) {
         void* rbx = self->pLocation;
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         int64_t len = -1;
         char* rax = static_cast<char*>(self->pFileName);
         do {
             ++len;
         } while (rax[len] != 0);
-        void* mem = MemoryManager::Instance().Allocate((uint64_t)(len + 1), 0, false);
+        void* mem = operator new[]((uint64_t)(len + 1));
         self->pLocation = mem;
         strcpy_s(static_cast<char*>(mem), (size_t)(len + 1), static_cast<const char*>(self->pFileName));
     }

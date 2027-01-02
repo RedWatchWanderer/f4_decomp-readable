@@ -388,22 +388,22 @@ template void BSTArray<BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>, 
 
 // @f4 0x140d4b5d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTPoint2 {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_BSTPoint2(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_BSTPoint2(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_BSTPoint2(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -7381,7 +7381,7 @@ struct PositionPlayerEvent {
 struct Unknown_Handler {
     uint64_t unk00;
     uint16_t unk08;
-    bool unk0a;
+    bool bSendMessages;
 };
 
 extern Unknown_Handler* BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler;
@@ -7397,9 +7397,9 @@ BSEventNotifyControl CharacterCollisionMessagePlayerAdapter::ProcessEvent(const 
 {
     Unknown_ContextScope scope(0x47);
     if (arEvent.eType == ::PositionPlayerEvent::PRE_POSITION_PLAYER) {
-        BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler->unk0a = false;
+        BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler->bSendMessages = false;
     } else if (arEvent.eType == ::PositionPlayerEvent::POST_POSITION_PLAYER) {
-        BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler->unk0a = true;
+        BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler->bSendMessages = true;
     }
     return Continue;
 }

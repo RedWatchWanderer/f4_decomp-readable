@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "TESForm.h"
@@ -1134,7 +1134,7 @@ struct BSTSmartPointer_RefrInteraction
 struct Object3
 {
     uint8_t pad0[0x100];
-    void* m100; // +0x100
+    void* spExtraList; // +0x100
 };
 
 struct Object4
@@ -1181,14 +1181,14 @@ void PassengerInteraction_AssignInteractionImpl(PassengerInteraction* apArg1, BS
         if (arspInteraction->pPtr != 0)
         {
             void* value2 = sptarget;
-            ExtraDataList_AddInteraction(sptarget->m100, arspInteraction);
+            ExtraDataList_AddInteraction(sptarget->spExtraList, arspInteraction);
             value7 = (Object4*)value2;
         }
         else
         {
             tmp2 = apArg1->hActor;
             void* value4 = sptarget;
-            ExtraDataList_RemoveInteractionByRider(sptarget->m100, &tmp2);
+            ExtraDataList_RemoveInteractionByRider(sptarget->spExtraList, &tmp2);
             value7 = (Object4*)value4;
         }
         value7->AddChange(0x80000000);
@@ -3097,7 +3097,7 @@ class RefrInteraction;
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Destroys the creator and releases its storage when requested.
@@ -3140,7 +3140,7 @@ void* IBSTCreator<RefrInteraction>::AutoRegisterFactory_scalar_deleting_dtor_Pas
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3165,7 +3165,7 @@ IBSTCreator<RefrInteraction>* BSTDerivedCreator_PassengerInteraction_ScalarDelet
 {
     creator->IBSTCreator<RefrInteraction>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3179,7 +3179,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_RefrInteraction(OwnedObject* obj
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3202,7 +3202,7 @@ IBSTCreator<RefrInteraction>* IBSTCreator_RefrInteraction_ScalarDeletingDestruct
 {
     creator->IBSTCreator<RefrInteraction>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3217,7 +3217,7 @@ void* PassengerInteraction_scalar_deleting_dtor(void* apArg1, int apArg2)
     RefrInteraction_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3239,7 +3239,7 @@ void RefrInteraction_ctor(Result1*);
 
 Result1* BSTDerivedCreator_PassengerInteraction_RefrInteraction_Create()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x28, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x28));
 	if (r1)
 	{
 	RefrInteraction_ctor(r1);

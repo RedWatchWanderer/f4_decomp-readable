@@ -6,7 +6,7 @@
 #include "shared/RefObject.h"
 #include "BSPathingLocation.h"
 #include "shared/MovementMessage.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSNavmeshInfo.h"
 #include "NiPoint3.h"
 #include "types/BSVirtualPathingNode.h"
@@ -158,7 +158,7 @@ public:
 BSVirtualPathingNode::BSVirtualPathingNode(const BSPathingLocation& arLocation, const BSTSmartPointer<BSPathingDoor, int>& aspDoor)
 {
     BSPathingLocation_ctor_2(this, &arLocation, &aspDoor);
-    void* block = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* block = operator new(0x20);
     if (block)
         block = MovementMessageActivateDoor_ctor(block, &aspDoor);
     *(void**)((uint8_t*)this + 0x30) = block;
@@ -218,7 +218,7 @@ void BSPathingLocation_SetNavMeshInfo(BSVirtualPathingNode* request, BSNavmeshIn
 
 inline void* AllocateDoorMessage()
 {
-    return MemoryManager::Instance().Allocate(sizeof(DoorMessage), 0, false);
+    return operator new(sizeof(DoorMessage));
 }
 
 BSVirtualPathingNode* BSVirtualPathingNode_ctor_BSTSmartPointer(BSVirtualPathingNode* request, BSNavmeshInfo* apNavMeshInfo,
@@ -472,9 +472,9 @@ struct MovementMessage {
 
 // Hands out the reference-counted object held at +0x30: assigns it to *out (a reference taken, the old one released)
 // and answers true; answers false when there is none.
-bool BSVirtualPathingNode_GetActionAtNode_BSTSmartPointer(char* object, MovementMessage** aspRetAction)
+bool BSVirtualPathingNode_GetActionAtNode_BSTSmartPointer(BSVirtualPathingNode* object, MovementMessage** aspRetAction)
 {
-    MovementMessage* held = *reinterpret_cast<MovementMessage**>(object + 0x30);
+    MovementMessage* held = reinterpret_cast<MovementMessage*&>(object->spActionAtNode);
     if (held) {
         MovementMessage* old = *aspRetAction;
         if (held != old) {

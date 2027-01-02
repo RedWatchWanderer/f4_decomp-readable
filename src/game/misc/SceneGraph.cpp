@@ -69,32 +69,16 @@ extern float BSSceneGraph_fNoLODFarDistanceMax_uValue_str;
 extern float BSSceneGraph_fNoLODFarDistanceMin_uValue_str;
 extern float BSSceneGraph_fNoLODFarDistancePct_uValue_str;
 
-class BSSceneGraph
-{
-public:
-    virtual float GetFarDistance();
-    char cPad[0x150];
-    bool bMenuMode;
-    char cPad159[7];
-};
-
-class SceneGraph : public BSSceneGraph
-{
-public:
-    virtual float GetFarDistance();
-    float fCustomNearDistance;
-    float fCustomFarDistance;
-    bool bCustomNearDistanceActive;
-    bool bCustomFarDistanceActive;
-};
+}   // namespace ns_SceneGraph_GetFarDistance
 
 // src: PC_PDB_2019 0x140d55e60
 float SceneGraph::GetFarDistance()
 {
+    using namespace ns_SceneGraph_GetFarDistance;
     float ffar; // Q14: one return (if/else chain) keeps the original register choice
     if (bCustomFarDistanceActive)
         ffar = fCustomFarDistance;
-    else if (bMenuMode)
+    else if (bMenuSceneGraph)
         ffar = 20480.0f;
     else
     {
@@ -120,7 +104,7 @@ float SceneGraph::GetFarDistance()
     }
     return ffar;
 }
-}   // namespace ns_SceneGraph_GetFarDistance
+
 
 // @f4 0x140d55f70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SceneGraph_lambda_5c167222_operator_call {

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <stdlib.h>
 #include "BSSimpleList.h"
@@ -877,7 +878,7 @@ IBSTCreator<BSPathingRequest>* AutoRegisterCreator_QuestPathingRequest_ScalarDel
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -901,7 +902,7 @@ IBSTCreator<BSPathingRequest>* AutoRegisterFactory_BSTDerivedCreator_QuestPathin
 {
     object->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -918,7 +919,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_QuestPathingRequest(Po
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -936,7 +937,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_QuestPathingRe
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -960,7 +961,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_QuestPathingRequest_ScalarDelet
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -983,7 +984,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1006,7 +1007,7 @@ BSTScatterTableEntry_unsigned_int_IPathBuilderFactoryBase_ptr* BSTScatterTableEn
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1028,7 +1029,7 @@ IBSTCreator<BSPathingRequest>* IBSTCreator_BSPathingRequest_ScalarDeletingDestru
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1045,7 +1046,7 @@ void* IPathBuilderFactoryBase_scalar_deleting_dtor(PolymorphicObject* object, ui
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1060,7 +1061,7 @@ void BSPathingRequest_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* QuestPathingRequest_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1145,7 +1146,6 @@ void BSPathingSolution_dtor(uint8_t *);
 
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t *self,int64_t *aspRequest, uint8_t *aspRetSolution)
 {
-    int *v1;
     uint64_t *v3;
     int v4;
     bool bret;
@@ -1167,8 +1167,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
             }
             bret = QuestPathingRequestBuilder_BuildPath(self + 8, (uint8_t *)&spreq,aspRetSolution);
             if (v3 != nullptr) {
-                v1 = (int *)(v3 + 1);
-                if (_InterlockedDecrement((long *)&*v1) == 0) {
+                if (_InterlockedDecrement((long *)&*(int *)(v3 + 1)) == 0) {
                     (**(vfunc_t **)*v3)(v3,1);
                 }
             }
@@ -1211,7 +1210,7 @@ void TeleportPath_Clear(void*);
 
 Result1* BSTDerivedCreator_QuestPathingRequest_BSPathingRequest_Create()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x190, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x190));
 	if (r1)
 	{
 	BSPathingRequest_ctor(r1);

@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
@@ -3033,7 +3034,7 @@ public:
     virtual void GetSize();
     virtual void GetPosition();
     virtual void Seek();
-    virtual int Query(uint32_t id, void** out);     // 0x20
+    virtual int Read(uint32_t id, void** out);     // 0x20
 };
 
 class IHandleReaderWriter
@@ -3053,7 +3054,7 @@ bool BSScript_ObjectBindPolicy_ReadObjectHandle(BSStorage* akStorage, IHandleRea
     {
         void* value;
         void* object = 0;
-        int hr = akStorage->Query(8, &value);
+        int hr = akStorage->Read(8, &value);
         if (hr == 0)
             object = value;
         *arhHandle = object;
@@ -4433,6 +4434,18 @@ template void BoundScriptTable::ForEachImpl<BSScript::ObjBindPolicyInternal::Cop
 
 // @f4 0x1426e7a30  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_ClearBoundInfoFunctor {
+namespace BSScript
+{
+namespace ObjBindPolicyInternal
+{
+struct ClearBoundInfoFunctor
+{
+    char pad0[0x8];
+    unsigned __int64 kEmptyHandle; // +0x8
+};
+}
+}
+
 namespace BSScript {
 class BoundScript;
 }
@@ -4470,7 +4483,7 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
                 --uisize;
                 if (v6[3] != 0) {
                     v3 = *v6;
-                    if (v3 != *(int64_t *)(aFunctor + 8)) {
+                    if (v3 != reinterpret_cast<BSScript::ObjBindPolicyInternal::ClearBoundInfoFunctor*>(aFunctor)->kEmptyHandle) {
                         MemoryContextScope ctx0(0x16);
                         (*(::BSScript::IVMObjectBindInterface **)aFunctor)->RemoveAllBoundObjects(v3);
                     }
@@ -4493,7 +4506,7 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
         }
         if (abFreeMemory) {
             oldTable = *(uint8_t **)(self + 0x20);
-            MemoryManager::Instance().Deallocate((void *)(oldTable), false);
+            ourFree((void *)(oldTable));
             *(uint32_t *)(self + 4) = 0;
             *(uint64_t *)(self + 0x20) = 0;
         }

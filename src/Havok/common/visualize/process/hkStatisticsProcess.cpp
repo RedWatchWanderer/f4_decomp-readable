@@ -15,6 +15,12 @@
 
 // @f4 0x141a8f8a0  Havok/common/visualize/process/hkStatisticsProcess.cpp:25
 namespace ns_hkStatisticsProcess_create {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern uint64_t hkStatisticsProcess_ctor(uint64_t, uint64_t);
@@ -22,7 +28,7 @@ extern uint64_t hkStatisticsProcess_ctor(uint64_t, uint64_t);
 int64_t hkStatisticsProcess_create(uint64_t contexts)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x70);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x70);
   if (value1 != 0) {
     value1 = hkStatisticsProcess_ctor((uint64_t)(value1), contexts);
     if (value1 != 0) {

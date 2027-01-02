@@ -245,6 +245,12 @@ bool hkbJigglerModifier::isValid(const hkbCharacter* character, hkStringPtr& err
 
 // @f4 0x141ee6240  Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier.cpp:475
 namespace ns_hkbJigglerModifier_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbJigglerModifier_ctor(uint64_t, uint64_t);
@@ -252,7 +258,7 @@ extern void hkbJigglerModifier_ctor(uint64_t, uint64_t);
 void hkbJigglerModifier_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x98);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x98);
   if (value1 == 0) {
     return;
   }

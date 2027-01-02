@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "BSSpinLock.h"
@@ -2143,8 +2144,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -2252,8 +2251,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -2363,7 +2360,7 @@ struct BSTSmartPointer_GameScript_DelayFunctor
 
 void GameScript_ConcreteDelayFunctorFactory_Create_ClearDestructionFunctor(const void* factory, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(ClearDestructionFunctor), 0, false);
+    void* storage = operator new(sizeof(ClearDestructionFunctor));
     BSTSmartPointer_GameScript_DelayFunctor temporary(new (storage) ClearDestructionFunctor);
     temporary.TransferTo(*apNewObj);
 }
@@ -2547,7 +2544,7 @@ struct BSTSmartPointer_GameScript_DelayFunctor
 
 void GameScript_ConcreteDelayFunctorFactory_GameScript_DeleteFunctor_5_Create(const void* factory, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(ClearDestructionFunctor), 0, false);
+    void* storage = operator new(sizeof(ClearDestructionFunctor));
     BSTSmartPointer_GameScript_DelayFunctor temporary(new (storage) ClearDestructionFunctor);
     temporary.TransferTo(*apNewObj);
 }
@@ -2627,8 +2624,7 @@ public:
 // Creates a new disable functor and stores it in the given smart pointer.
 void DisableFunctorFactory::GameScript_ConcreteDelayFunctorFactory_Create_DisableFunctor(BSTSmartPointer_GameScript_DelayFunctor& apNewObj) const
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(DisableFunctor), 0, false);
-    apNewObj = memory ? new (memory) DisableFunctor() : 0;
+    apNewObj = new DisableFunctor();
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_DisableFunctor
 
@@ -2688,8 +2684,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -2788,8 +2782,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -2960,10 +2952,6 @@ public:
     {
     }
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 }
@@ -3049,8 +3037,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -3136,7 +3122,7 @@ struct FunctorObj {
 void GameScript_ConcreteDelayFunctorFactory_Create_MoveToNearestNavmeshLocFunctor(void* self, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
     (void)self;
-    FunctorObj* obj = static_cast<FunctorObj*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    FunctorObj* obj = static_cast<FunctorObj*>(operator new(0x20));
     if (obj) {
         obj->f_8 = 0;
         obj->f_10 = 0;
@@ -3220,7 +3206,7 @@ struct FunctorFactory;
 
 void GameScript_ConcreteDelayFunctorFactory_Create_MoveToOwnEditorLocFunctor(FunctorFactory*, BSTSmartPointer_GameScript_DelayFunctor& apNewObj)
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(MoveToEditorLocation), 0, false);
+    void* memory = operator new(sizeof(MoveToEditorLocation));
     BSTSmartPointer_GameScript_DelayFunctor temporary(memory ? new (memory) MoveToEditorLocation : 0);
     apNewObj.Swap(temporary);
 }
@@ -3267,7 +3253,7 @@ struct FunctorObj {
 void CreateFunctor(void* self, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
     (void)self;
-    FunctorObj* obj = static_cast<FunctorObj*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    FunctorObj* obj = static_cast<FunctorObj*>(operator new(0x20));
     if (obj) {
         obj->f_8 = 0;
         obj->f_10 = 0;
@@ -3341,8 +3327,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -3399,7 +3383,7 @@ extern const void* const GameScript_RemoveItemFunctor_vftable[];
 
 inline void* AllocateMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct BSTSmartPointerIntrusiveRefCount
@@ -3717,8 +3701,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -3818,8 +3800,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -3905,9 +3885,6 @@ struct WaitFor3DFunctorLayout : public DelayFunctorLayout {
     bool bFlag;
     char cPad21[7];
 
-    static void* operator new(size_t auiSize) {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     WaitFor3DFunctorLayout()
@@ -4013,9 +3990,6 @@ struct WaitForResourceRecalcFunctorLayout : public DelayFunctorLayout {
     bool bFlag;
     char cPad21[7];
 
-    static void* operator new(size_t auiSize) {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     WaitForResourceRecalcFunctorLayout()
@@ -4179,7 +4153,7 @@ void* BSScript_TypeTraits_CreateVarFromValue_BGSLocationRefType(void* apArg1, vo
 {
     *(void**)apArg1 = nullptr;
     *(int*)apArg1 = 0;
-    *(void**)((uint8_t*)apArg1 + 8) = nullptr;
+    ((BSScript::Variable*)apArg1)->uiValue = nullptr;
     BSScript_Variable_Assign(apArg1);
     BSScript_Variable_Cleanup(akValue);
     return apArg1;
@@ -4195,7 +4169,7 @@ void* BSScript_TypeTraits_CreateVarFromValue_TESObjectREFR(void* apArg1, void* a
 {
     *(void**)apArg1 = nullptr;
     *(int*)apArg1 = 0;
-    *(void**)((uint8_t*)apArg1 + 8) = nullptr;
+    ((BSScript::Variable*)apArg1)->uiValue = nullptr;
     BSScript_Variable_Assign(apArg1);
     BSScript_Variable_Cleanup(akValue);
     return apArg1;
@@ -5827,7 +5801,7 @@ uint32_t GetFunctorTypeID(const WaitForResourceRecalcFunctor*)
 // @f4 0x14143c040  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_Actor_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_Actor_HasStub();
 
@@ -5837,7 +5811,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_Actor_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_Actor_HasStub()
 {
     return pStub != 0;
 }
@@ -5846,7 +5820,7 @@ bool TESFile::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_Actor_HasSt
 // @f4 0x14143c050  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_HasStub_TESFaction {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_HasStub_TESFaction();
 
@@ -5856,7 +5830,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_HasStub_TESFaction()
+bool NativeFunction0::BSScript_NativeFunction0_HasStub_TESFaction()
 {
     return pStub != 0;
 }
@@ -5865,7 +5839,7 @@ bool TESFile::BSScript_NativeFunction0_HasStub_TESFaction()
 // @f4 0x14143c060  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESForm_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESForm_HasStub();
 
@@ -5875,7 +5849,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESForm_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESForm_HasStub()
 {
     return pStub != 0;
 }
@@ -5884,7 +5858,7 @@ bool TESFile::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESForm_Has
 // @f4 0x14143c070  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESNPC_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESNPC_HasStub();
 
@@ -5894,7 +5868,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESNPC_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESNPC_HasStub()
 {
     return pStub != 0;
 }
@@ -5918,7 +5892,7 @@ bool BSScript_NativeFunction0_HasStub_GameScript_RefrOrInventoryObj(BSScript_Nat
 // @f4 0x14143c090  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_void_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_void_HasStub();
 
@@ -5928,7 +5902,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_void_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_void_HasStub()
 {
     return pStub != 0;
 }
@@ -5952,7 +5926,7 @@ bool BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_bool_HasStub(BSScrip
 // @f4 0x14143c0b0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESObjectREFR_int_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESObjectREFR_int_HasStub();
 
@@ -5962,7 +5936,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESObjectREFR_int_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESObjectREFR_int_HasStub()
 {
     return pStub != 0;
 }
@@ -5971,7 +5945,7 @@ bool TESFile::BSScript_NativeFunction0_TESObjectREFR_int_HasStub()
 // @f4 0x14143c0c0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESObjectREFR_unsigned_int_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESObjectREFR_unsigned_int_HasStub();
 
@@ -5981,7 +5955,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESObjectREFR_unsigned_int_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESObjectREFR_unsigned_int_HasStub()
 {
     return pStub != 0;
 }
@@ -5990,7 +5964,7 @@ bool TESFile::BSScript_NativeFunction0_TESObjectREFR_unsigned_int_HasStub()
 // @f4 0x14143c0d0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESObjectREFR_float_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESObjectREFR_float_HasStub();
 
@@ -6000,7 +5974,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESObjectREFR_float_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESObjectREFR_float_HasStub()
 {
     return pStub != 0;
 }
@@ -6722,7 +6696,7 @@ bool BSScript_NativeFunction2_HasStub_TESNPC(BSScript_NativeFunction2* self)
 // @f4 0x14143c3e0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_GameScript_BGSMod_Attachment_Mod {
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_HasStub_GameScript_BGSMod_Attachment_Mod();
 
@@ -6732,7 +6706,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_HasStub_GameScript_BGSMod_Attachment_Mod()
+bool NativeFunction2::BSScript_NativeFunction2_HasStub_GameScript_BGSMod_Attachment_Mod()
 {
     return pStub != 0;
 }
@@ -6816,7 +6790,7 @@ bool BSScript_NativeFunction2_HasStub_Actor_BGSKeyword(BSScript_NativeFunction2*
 // @f4 0x14143c440  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_ArrayWrapper_BGSKeyword_uint {
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_HasStub_ArrayWrapper_BGSKeyword_uint();
 
@@ -6826,7 +6800,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_HasStub_ArrayWrapper_BGSKeyword_uint()
+bool NativeFunction2::BSScript_NativeFunction2_HasStub_ArrayWrapper_BGSKeyword_uint()
 {
     return pStub != 0;
 }
@@ -7060,7 +7034,7 @@ bool BSScript_NativeFunction2_TESObjectREFR_void_ActorValueInfo_float_HasStub(BS
 // @f4 0x14143c540  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_TESObjectREFR_void_TESForm_unsigned_int_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_TESObjectREFR_void_TESForm_unsigned_int_HasStub();
 
@@ -7070,7 +7044,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_TESObjectREFR_void_TESForm_unsigned_int_HasStub()
+bool NativeFunction2::BSScript_NativeFunction2_TESObjectREFR_void_TESForm_unsigned_int_HasStub()
 {
     return pStub != 0;
 }
@@ -7124,7 +7098,7 @@ bool BSScript_NativeFunction2_TESObjectREFR_bool_unsigned_int_bool_HasStub(BSScr
 // @f4 0x14143c580  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_TESObjectREFR_bool_TESObjectREFR_bool_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_TESObjectREFR_bool_TESObjectREFR_bool_HasStub();
 
@@ -7134,7 +7108,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_TESObjectREFR_bool_TESObjectREFR_bool_HasStub()
+bool NativeFunction2::BSScript_NativeFunction2_TESObjectREFR_bool_TESObjectREFR_bool_HasStub()
 {
     return pStub != 0;
 }
@@ -7158,7 +7132,7 @@ bool BSScript_NativeFunction2_TESObjectREFR_bool_TESForm_unsigned_int_HasStub(BS
 // @f4 0x14143c5a0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_TESObjectREFR_bool {
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_HasStub_TESObjectREFR_bool();
 
@@ -7168,7 +7142,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_HasStub_TESObjectREFR_bool()
+bool NativeFunction2::BSScript_NativeFunction2_HasStub_TESObjectREFR_bool()
 {
     return pStub != 0;
 }
@@ -7207,7 +7181,7 @@ bool BSScript_NativeFunction3_HasStub_GameScript_RefrOrInventoryObj_float(BSScri
 // @f4 0x14143c5d0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction3_HasStub_GameScript_RefrOrInventoryObj_BSFixedString {
 class BSFile;
-class TESFile {
+class NativeFunction3 {
 public:
     bool BSScript_NativeFunction3_HasStub_GameScript_RefrOrInventoryObj_BSFixedString();
 
@@ -7217,7 +7191,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction3_HasStub_GameScript_RefrOrInventoryObj_BSFixedString()
+bool NativeFunction3::BSScript_NativeFunction3_HasStub_GameScript_RefrOrInventoryObj_BSFixedString()
 {
     return pStub != 0;
 }
@@ -7271,7 +7245,7 @@ bool BSScript_NativeFunction3_HasStub_BSFixedString_float(BSScript_NativeFunctio
 // @f4 0x14143c610  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction3_HasStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2 {
 class BSFile;
-class TESFile {
+class NativeFunction3 {
 public:
     bool BSScript_NativeFunction3_HasStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2();
 
@@ -7281,7 +7255,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction3_HasStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2()
+bool NativeFunction3::BSScript_NativeFunction3_HasStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2()
 {
     return pStub != 0;
 }
@@ -7350,7 +7324,7 @@ bool BSScript_NativeFunction4_HasStub_TESObjectREFR_float_bool(BSScript_NativeFu
 // @f4 0x14143c660  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction4_HasStub_BGSKeyword {
 class BSFile;
-class TESFile {
+class NativeFunction4 {
 public:
     bool IsValid();
 
@@ -7360,7 +7334,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::IsValid()
+bool NativeFunction4::IsValid()
 {
     return pStub != 0;
 }
@@ -7369,7 +7343,7 @@ bool TESFile::IsValid()
 // @f4 0x14143c670  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction4_HasStub_TESTopic {
 class BSFile;
-class TESFile {
+class NativeFunction4 {
 public:
     bool BSScript_NativeFunction4_HasStub_TESTopic();
 
@@ -7379,7 +7353,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction4_HasStub_TESTopic()
+bool NativeFunction4::BSScript_NativeFunction4_HasStub_TESTopic()
 {
     return pStub != 0;
 }
@@ -13241,7 +13215,7 @@ namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BSFixedString_bool {
 
 struct Item {
     void* unk00;
-    void* unk08;
+    void* uiValue;
 };
 
 struct StackFrame {
@@ -13292,7 +13266,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_BSFixedString_bo
     {
         Item* item = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 1, uipageHint);
         if (BSScript_TypeInfo_GetRawType(item) == BSScript::TypeInfo_RawType::BOOL)
-            p2 = item->unk08 != 0;
+            p2 = item->uiValue != 0;
         else
             p2 = false;
     }
@@ -14270,12 +14244,13 @@ void BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_bool_BSFixedStri
 
 // @f4 0x141440c40  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_bool_BGSTESObjectREFRBindings_3 {
+struct TypeInfo;
 struct Stack;
 struct VirtualMachine;
 struct BoundObject;
 
-struct ScriptVariable {
-    uint64_t type;
+struct Variable {
+    uint64_t VarType;
     union {
         uint64_t payload;
         int32_t integer;
@@ -14294,21 +14269,21 @@ struct BSScript_NativeFunction2_TESObjectREFR_bool_unsigned_int_bool {
     uint64_t metadata[10];
     NativeCallback pStub;
 
-    bool BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_bool_BGSTESObjectREFRBindings_2(ScriptVariable* self, VirtualMachine* vm, uint32_t stackId,
-                       ScriptVariable* result, StackFrame* frame);
+    bool BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_bool_BGSTESObjectREFRBindings_2(Variable* self, VirtualMachine* vm, uint32_t stackId,
+                       Variable* result, StackFrame* frame);
 };
 
 uint32_t BSScript_Stack_GetPageForFrame(Stack*, StackFrame*);
-ScriptVariable* BSScript_Stack_GetStackFrameVariable(Stack*, StackFrame*, uint32_t argument, uint32_t page);
-uint32_t BSScript_TypeInfo_GetRawType(ScriptVariable*);
-bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_3(ScriptVariable* self, NativeCallback callback, int32_t count, bool enabled,
-                   VirtualMachine* vm, uint32_t stackId, ScriptVariable* result);
+Variable* BSScript_Stack_GetStackFrameVariable(Stack*, StackFrame*, uint32_t argument, uint32_t page);
+uint32_t BSScript_TypeInfo_GetRawType(TypeInfo*);
+bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_3(Variable* self, NativeCallback callback, int32_t count, bool enabled,
+                   VirtualMachine* vm, uint32_t stackId, Variable* result);
 
 inline int32_t ReadCountArgument(StackFrame* frame, uint32_t page)
 {
     if (frame->uiSize > 0) {
-        ScriptVariable* value = BSScript_Stack_GetStackFrameVariable(frame->rkParent, frame, 0, page);
-        if (BSScript_TypeInfo_GetRawType(value) == 3)
+        Variable* value = BSScript_Stack_GetStackFrameVariable(frame->rkParent, frame, 0, page);
+        if (BSScript_TypeInfo_GetRawType(reinterpret_cast<TypeInfo*>(value)) == 3)
             return value->integer < 0 ? 0 : value->integer;
     }
     return 0;
@@ -14317,21 +14292,21 @@ inline int32_t ReadCountArgument(StackFrame* frame, uint32_t page)
 inline bool ReadEnabledArgument(StackFrame* frame, uint32_t page)
 {
     if (frame->uiSize > 1) {
-        ScriptVariable* value = BSScript_Stack_GetStackFrameVariable(frame->rkParent, frame, 1, page);
-        if (BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::BOOL)
+        Variable* value = BSScript_Stack_GetStackFrameVariable(frame->rkParent, frame, 1, page);
+        if (BSScript_TypeInfo_GetRawType(reinterpret_cast<TypeInfo*>(value)) == BSScript::TypeInfo_RawType::BOOL)
             return value->payload != 0;
     }
     return false;
 }
 
-bool BSScript_NativeFunction2_TESObjectREFR_bool_unsigned_int_bool::BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_bool_BGSTESObjectREFRBindings_2(ScriptVariable* arSelf, VirtualMachine* arVM, uint32_t auiStackID,
-                                   ScriptVariable* arRetVal, StackFrame* arStackFrame)
+bool BSScript_NativeFunction2_TESObjectREFR_bool_unsigned_int_bool::BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_bool_BGSTESObjectREFRBindings_2(Variable* arSelf, VirtualMachine* arVM, uint32_t auiStackID,
+                                   Variable* arRetVal, StackFrame* arStackFrame)
 {
     const uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     unsigned int p1;
     if (arStackFrame->uiSize > 0) {
-        ScriptVariable* value = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint);
-        if (BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::INT) {
+        Variable* value = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint);
+        if (BSScript_TypeInfo_GetRawType(reinterpret_cast<TypeInfo*>(value)) == BSScript::TypeInfo_RawType::INT) {
             p1 = value->integer < 0 ? 0 : value->integer;
         } else {
             p1 = 0;
@@ -15005,7 +14980,7 @@ struct Element {
     union {
         void* pointer;
         float number;
-    } unk08;
+    } uiValue;
 };
 
 struct StackFrame {
@@ -15062,7 +15037,7 @@ void BSScript_NativeFunction3_MarshallAndDispatch_BSFixedString(BSScript_NativeF
     if (arStackFrame->uiSize > 1) {
         Element* second = reinterpret_cast<Element*>(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, reinterpret_cast<Container*>(arStackFrame), 1, uipageHint));
         if (BSScript_TypeInfo_GetRawType(reinterpret_cast<Item*>(second)) == BSScript::TypeInfo_RawType::BOOL) {
-            p2 = second->unk08.pointer != 0;
+            p2 = second->uiValue.pointer != 0;
         } else {
             p2 = false;
         }
@@ -15073,7 +15048,7 @@ void BSScript_NativeFunction3_MarshallAndDispatch_BSFixedString(BSScript_NativeF
     float p3;
     if (arStackFrame->uiSize > 2) {
         Element* third = reinterpret_cast<Element*>(BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, reinterpret_cast<Container*>(arStackFrame), 2, uipageHint));
-        p3 = BSScript_TypeInfo_GetRawType(reinterpret_cast<Item*>(third)) == BSScript::TypeInfo_RawType::FLOAT ? third->unk08.number : 0.0f;
+        p3 = BSScript_TypeInfo_GetRawType(reinterpret_cast<Item*>(third)) == BSScript::TypeInfo_RawType::FLOAT ? third->uiValue.number : 0.0f;
     } else {
         p3 = 0.0f;
     }

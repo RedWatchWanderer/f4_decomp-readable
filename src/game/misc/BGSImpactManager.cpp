@@ -42,7 +42,9 @@
 #include "layout/BSTList_CollisionSoundHistoryItem.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "fields/BGSImpactData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class BGSFootstepSet;
@@ -878,7 +880,7 @@ struct BGSImpactManager_lambda_63bfefe3_operator_call_Struct {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pArmorAddon;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
@@ -940,14 +942,14 @@ struct BGSImpactManager_lambda_63bfefe3_operator_call_Struct {
     uint64_t unk1F0;
     uint64_t unk1F8;
     uint64_t unk200;
-    uint64_t unk208;
+    uint64_t pFootstepSet;
 };
 
 extern "C" bool BGSImpactManager_lambda_63bfefe3_operator_call(void** self, void* param_rdx, BGSImpactManager_lambda_63bfefe3_operator_call_Struct* arBipedObj)
 {
-    BGSImpactManager_lambda_63bfefe3_operator_call_Struct* ptr = reinterpret_cast<BGSImpactManager_lambda_63bfefe3_operator_call_Struct*>(arBipedObj->unk18);
+    BGSImpactManager_lambda_63bfefe3_operator_call_Struct* ptr = reinterpret_cast<BGSImpactManager_lambda_63bfefe3_operator_call_Struct*>(arBipedObj->pArmorAddon);
     if (ptr != nullptr) {
-        BGSImpactManager_lambda_63bfefe3_operator_call_Struct* inner = reinterpret_cast<BGSImpactManager_lambda_63bfefe3_operator_call_Struct*>(ptr->unk208);
+        BGSImpactManager_lambda_63bfefe3_operator_call_Struct* inner = reinterpret_cast<BGSImpactManager_lambda_63bfefe3_operator_call_Struct*>(ptr->pFootstepSet);
         if (inner != nullptr) {
             void* arg = inner;
             AddUnique_BGSFootstepSet_BSScrapArrayAllocator(*self, &arg);
@@ -1570,7 +1572,7 @@ class BSTListHeapAllocator
 public:
     BSTListNode<T>* AllocateNode()
     {
-        return (BSTListNode<T>*)MemoryManager::Instance().Allocate(sizeof(BSTListNode<T>), 0, false);
+        return (BSTListNode<T>*)ourMalloc(sizeof(BSTListNode<T>));
     }
 };
 
@@ -1653,7 +1655,7 @@ template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BGSImpactManager::Ha
 namespace ns_BSTListHeapAllocator_BGSImpactManager_CollisionSoundHistoryItem_Allocate {
 void* BSTListHeapAllocator_BGSImpactManager_CollisionSoundHistoryItem_Allocate()
 {
-    return MemoryManager::Instance().Allocate(32, 0, false);
+    return ourMalloc(32);
 }
 }   // namespace ns_BSTListHeapAllocator_BGSImpactManager_CollisionSoundHistoryItem_Allocate
 
@@ -1735,7 +1737,7 @@ struct BSTList {
 
 extern "C" bool BSTList_CreateList_BGSImpactManager(BSTList* self)
 {
-    void* p = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* p = ourMalloc(0x20);
     self->pList = (void**)p;
     if (p != nullptr) {
         *(void**)p = p;
@@ -1768,7 +1770,7 @@ struct HistoryList
 
 BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* HistoryList::BSTList_CreateNode_BGSImpactManager(const CollisionSoundHistoryItem& aP0)
 {
-    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pNode = (BSTListNode_BGSImpactManager_CollisionSoundHistoryItem*)MemoryManager::Instance().Allocate(sizeof(BSTListNode_BGSImpactManager_CollisionSoundHistoryItem), 0, false);
+    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pNode = (BSTListNode_BGSImpactManager_CollisionSoundHistoryItem*)ourMalloc(sizeof(BSTListNode_BGSImpactManager_CollisionSoundHistoryItem));
     if (pNode)
         new (&pNode->Data) CollisionSoundHistoryItem(aP0);
     return pNode;
@@ -1779,7 +1781,7 @@ BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* HistoryList::BSTList_Cre
 namespace ns_BSTListHeapAllocator_Deallocate_BGSImpactManager {
 void BSTListHeapAllocator_Deallocate_BGSImpactManager(void*, void* apNode)
 {
-    MemoryManager::Instance().Deallocate(apNode, false);
+    ourFree(apNode);
 }
 }   // namespace ns_BSTListHeapAllocator_Deallocate_BGSImpactManager
 
@@ -1821,7 +1823,7 @@ float BGSImpactData_GetDecalMinHeight(const BGSImpactData* self)
 // Returns the float at offset 0x50 of the object, its twenty-first float slot.
 float BGSImpactData_GetEffectDuration(float* fields)
 {
-    return fields[20];
+    return reinterpret_cast<fields::BGSImpactData*>(fields)->Data_fEffectDuration;
 }
 
 // @f4 0x140d1cfa0  shared/tesforms/gameplay/BGSImpactData.h:202

@@ -369,51 +369,31 @@ void hclLandscapeUtil_computeContactPlanesEnd(layout::hclSimClothInstance* simCl
     __int64 v1012;
     __m128 v1013;
     __m128 v1014;
-    __m128 v1015;
+    __m128 quad;
     __m128 v1016;
-    __m128 v1017;
     __m128 v1018;
     __m128 v1019;
-    __m128 v1020;
     __m128 v1021;
     __m128 v1022;
     __m128 v1023;
-    __m128 v1024;
     __m128 v1025;
     __m128 v1026;
     __m128 v1027;
     __m128 v1028;
-    __m128 v1029;
     __m128 v1030;
     __m128 v1031;
-    __m128 v1032;
-    __m128 v1033;
     __m128 v1034;
     __m128 v1035;
-    __m128 v1036;
     __m128 v1037;
     __m128 v1038;
     __m128 v1039;
-    __m128 v1040;
-    __m128 v1041;
-    __m128 v1042;
     __m128 v1043;
     __m128 v1044;
     __m128 v1045;
-    __m128 v1046;
-    __m128 v1047;
     __m128 v1048;
-    __m128 v1049;
-    __m128 v1050;
     __m128 v1051;
-    __m128 v1052;
-    __m128 v1053;
-    __m128 v1054;
     __m128 v1055;
     __m128 v1056;
-    __m128 v1057;
-    __m128 v1058;
-    __m128 v1059;
     __m128 v1060;
     v1006 = (__int64)(simClothInstance->m_simClothData);
     v1007 = (__int64)(simClothInstance->m_particlePositions.m_size);
@@ -432,54 +412,34 @@ void hclLandscapeUtil_computeContactPlanesEnd(layout::hclSimClothInstance* simCl
         v1013 = hkMath_hkSse_floatHalf;
         v1014 = hkMath_hkSse_floatThree;
         do {
-            v1015 = (__m128)(*(__m128*)((char*)(contactPlanes)));
+            quad = (__m128)(*(__m128*)((char*)(contactPlanes)));
             v1016 = (__m128)(v1011);
-            v1017 = (__m128)(v1015);
-            v1018 = _mm_mul_ps(v1015, v1017);
+            v1018 = _mm_mul_ps(quad, (__m128)(quad));
             v1019 = (__m128)(v1018);
-            v1020 = (__m128)(v1018);
-            v1021 = _mm_shuffle_ps(v1020, v1018, (int)0);
+            v1021 = _mm_shuffle_ps((__m128)(v1018), v1018, (int)0);
             v1022 = _mm_shuffle_ps(v1019, v1018, (int)85);
             v1023 = _mm_shuffle_ps(v1018, v1018, (int)170);
-            v1024 = _mm_add_ps(v1022, v1021);
-            v1025 = _mm_add_ps(v1024, v1023);
+            v1025 = _mm_add_ps(_mm_add_ps(v1022, v1021), v1023);
             v1026 = (__m128)(v1014);
             v1027 = _mm_sub_ps(v1016, v1025);
             v1028 = _mm_rsqrt_ps(v1025);
-            v1029 = (__m128)(v1025);
-            v1030 = _mm_cmple_ps(v1029, v1011);
+            v1030 = _mm_cmple_ps((__m128)(v1025), v1011);
             v1031 = _mm_cmplt_ps(v1027, v1011);
-            v1032 = (__m128)(v1028);
-            v1033 = _mm_mul_ps(v1032, v1025);
-            v1034 = _mm_mul_ps(v1033, v1028);
+            v1034 = _mm_mul_ps(_mm_mul_ps((__m128)(v1028), v1025), v1028);
             v1035 = _mm_mul_ps(v1028, v1013);
             v1006 = _mm_movemask_ps(v1031);
-            v1036 = _mm_sub_ps(v1026, v1034);
             v1037 = (__m128)(v1031);
-            v1038 = _mm_mul_ps(v1036, v1035);
-            v1039 = _mm_andnot_ps(v1037, v1015);
-            v1040 = _mm_andnot_ps(v1030, v1038);
-            v1041 = _mm_mul_ps(v1040, v1015);
-            v1042 = _mm_and_ps(v1041, v1031);
-            v1043 = _mm_or_ps(v1042, v1039);
+            v1038 = _mm_mul_ps(_mm_sub_ps(v1026, v1034), v1035);
+            v1039 = _mm_andnot_ps(v1037, quad);
+            v1043 = _mm_or_ps(_mm_and_ps(_mm_mul_ps(_mm_andnot_ps(v1030, v1038), quad), v1031), v1039);
             if ((unsigned int)(v1006) != (unsigned int)0) {
                 v1044 = (__m128)(*(__m128*)((char*)(v1012) + contactPlanes));
                 v1045 = _mm_mul_ps(v1044, v1043);
-                v1046 = (__m128)(v1045);
-                v1047 = _mm_unpackhi_ps(v1046, v1043);
-                v1048 = _mm_shuffle_ps(v1045, v1047, (int)196);
-                v1049 = (__m128)(v1048);
-                v1050 = _mm_shuffle_ps(v1049, v1048, (int)78);
-                v1051 = _mm_add_ps(v1050, v1048);
-                v1052 = (__m128)(v1051);
-                v1053 = _mm_shuffle_ps(v1052, v1051, (int)177);
-                v1054 = _mm_add_ps(v1053, v1051);
+                v1048 = _mm_shuffle_ps(v1045, _mm_unpackhi_ps((__m128)(v1045), v1043), (int)196);
+                v1051 = _mm_add_ps(_mm_shuffle_ps((__m128)(v1048), v1048, (int)78), v1048);
                 v1055 = (__m128)(v1011);
-                v1056 = _mm_add_ps(v1054, v1010);
-                v1057 = _mm_sub_ps(v1055, v1056);
-                v1058 = (__m128)(v1043);
-                v1059 = _mm_unpackhi_ps(v1058, v1057);
-                v1060 = _mm_shuffle_ps(v1043, v1059, (int)196);
+                v1056 = _mm_add_ps(_mm_add_ps(_mm_shuffle_ps((__m128)(v1051), v1051, (int)177), v1051), v1010);
+                v1060 = _mm_shuffle_ps(v1043, _mm_unpackhi_ps((__m128)(v1043), _mm_sub_ps(v1055, v1056)), (int)196);
                 *(__m128*)((char*)(contactPlanes)) = (__m128)(v1060);
             }
             contactPlanes = contactPlanes + (__int64)16;
@@ -719,7 +679,7 @@ namespace ns_collideParticlesAndTriangles {
 class hclCollisionTriangles {
 public:
     struct Triangle {
-        hkVector4f m_a, m_b, m_c;
+        hkVector4f m_a, m_vertices_1, m_c;
     };
 };
 
@@ -829,9 +789,9 @@ struct TriangleCache {
     __forceinline void update(const hclCollisionTriangles::Triangle &triangle, unsigned triangleIndex,
                   const hkSimdFloat32 &areaLimit, const hkSimdFloat32 &invAreaLimit) {
         if (lastTriangle != triangleIndex) {
-            ab.setSub(triangle.m_b, triangle.m_a);
+            ab.setSub(triangle.m_vertices_1, triangle.m_a);
             ac.setSub(triangle.m_c, triangle.m_a);
-            bc.setSub(triangle.m_c, triangle.m_b);
+            bc.setSub(triangle.m_c, triangle.m_vertices_1);
             normal.setCross(ab, bc);
             hkVector4f squared, inverse;
             hkVector4Util::dot3_4vs4(ab, ab, ac, ac, bc, bc, normal, normal, squared);
@@ -872,7 +832,7 @@ void collideParticlesAndTriangles(const hkVector4f *__restrict particlePositions
         const hkVector4f &position = particlePositions[particleIndex];
         hkVector4f fromA, fromB, projection, sides;
         fromA.setSub(position, triangle.m_a);
-        fromB.setSub(position, triangle.m_b);
+        fromB.setSub(position, triangle.m_vertices_1);
         hkVector4Util::dot3_4vs4(cache.ab, fromA, cache.ac, fromA, cache.bc, fromB, cache.normal, fromA, projection);
         hkVector4Util::dot3_3vs3(cache.sideAB, fromA, cache.sideAC, fromA, cache.sideBC, fromB, sides);
         sides.setXYZ_0(sides);
@@ -883,7 +843,7 @@ void collideParticlesAndTriangles(const hkVector4f *__restrict particlePositions
         hkVector4f onAB, onAC, onBC, onFace;
         onAB.setAddMul(triangle.m_a, cache.ab, clamped.getComponent<0>());
         onAC.setAddMul(triangle.m_a, cache.ac, clamped.getComponent<1>());
-        onBC.setAddMul(triangle.m_b, cache.bc, clamped.getComponent<2>());
+        onBC.setAddMul(triangle.m_vertices_1, cache.bc, clamped.getComponent<2>());
         onFace.setSubMul(position, cache.normal, clamped.getComponent<3>());
 
         hkVector4f dAB, dAC, dBC, dFace, distances;
@@ -1393,69 +1353,60 @@ void hkLocalBuffer_unsigned_short::hkLocalBuffer_unsigned_short_dtor()
 // @f4 0x141fbd6c0  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:223
 void IteratorAB_next(__int64 self)
 {
+    IteratorAB* pThis = reinterpret_cast<IteratorAB*>(self);
     unsigned int v1004;
     __int64 v1003;
 
-    __int64 v1006;
     unsigned int v1007;
     unsigned int v1008;
     unsigned int v1009;
     unsigned int v1010;
     unsigned int v1011;
-    unsigned int v1012;
     unsigned int v1013;
-    unsigned int v1014;
-    unsigned int v1015;
     unsigned int v1016;
     __int64 v1017;
     __int64 v1018;
     __int64 pb;
     unsigned int v1020;
-    unsigned int v1021;
     unsigned int t2;
-    *(__int64*)((char*)(self) + 16) += (__int64)16;
-    v1003 = *(__int64*)((char*)(self) + 8);
-    v1004 = (unsigned int)(*(int*)((char*)(self)));
+    reinterpret_cast<__int64&>(pThis->m_potentialPtr) += (__int64)16;
+    v1003 = reinterpret_cast<__int64&>(pThis->m_currentPtr);
+    v1004 = (unsigned int)(pThis->m_aIsBigger);
     __int64 v1005;
-    v1005 = *(__int64*)((char*)(self) + 16);
-    v1006 = self;
+    v1005 = reinterpret_cast<__int64&>(pThis->m_potentialPtr);
     do {
-        v1007 = (unsigned int)(*(unsigned short*)((char*)(v1003) + 8));
+        v1007 = (unsigned int)(reinterpret_cast<hkAabb16*>(v1003)->m_max[0]);
         v1008 = (unsigned int)(*(unsigned short*)((char*)(v1005)));
         if ((int)(v1008) < (int)(v1007)) {
             v1009 = (unsigned int)(*(int*)((char*)(v1003) + 2));
             v1010 = (unsigned int)(*(int*)((char*)(v1003) + 10));
             do {
                 v1011 = (unsigned int)(*(int*)((char*)(v1005) + 10));
-                v1012 = v1010;
-                v1013 = v1012 - (unsigned int)*(int*)((char*)(v1005) + 2);
-                v1014 = v1011 - v1009;
-                v1015 = v1013 | v1014;
-                t2 = v1015 & (unsigned int)(-2147450880);
+                v1013 = v1010 - (unsigned int)*(int*)((char*)(v1005) + 2);
+                t2 = (v1013 | (v1011 - v1009)) & (unsigned int)(-2147450880);
                 if (t2 == (unsigned int)0) {
-                    *(__int64*)((char*)(v1006) + 16) = v1005;
-                    *(__int64*)((char*)(v1006) + 8) = v1003;
-                    *(int*)((char*)(v1006)) = (int)(v1004);
+                    *(__int64*)((char*)(self) + 16) = v1005;
+                    *(__int64*)((char*)(self) + 8) = v1003;
+                    *(int*)((char*)(self)) = (int)(v1004);
                     return;
                 }
                 v1005 = v1005 + (__int64)16;
                 v1016 = (unsigned int)(*(unsigned short*)((char*)(v1005) + 0));
             } while ((int)(v1016) < (int)(v1007));
         }
-        v1017 = v1006 + (__int64)32;
+        v1017 = self + (__int64)32;
         if (v1004 == (unsigned int)0) {
-            v1017 = v1006 + (__int64)24;
+            v1017 = self + (__int64)24;
         }
         *(__int64*)((char*)(v1017)) += (__int64)16;
-        v1018 = v1006 + (__int64)44;
+        v1018 = self + (__int64)44;
         if (v1004 == (unsigned int)0) {
-            v1018 = v1006 + (__int64)40;
+            v1018 = self + (__int64)40;
         }
         *(int*)((char*)(v1018)) -= 1;
-        pb = *(__int64*)((char*)(v1006) + 32);
-        v1005 = *(__int64*)((char*)(v1006) + 24);
+        pb = *(__int64*)((char*)(self) + 32);
+        v1005 = *(__int64*)((char*)(self) + 24);
         v1020 = (unsigned int)(*(unsigned short*)((char*)(pb)));
-        v1021 = (unsigned int)0;
         v1004 = (unsigned char)(*(unsigned short*)((char*)(v1005)) > (unsigned short)(v1020));
         if (v1004 != (unsigned int)0) {
             v1003 = pb;
@@ -1463,8 +1414,8 @@ void IteratorAB_next(__int64 self)
             v1003 = v1005;
             v1005 = pb;
         }
-        if (*(int*)((char*)(v1006) + 40) <= 0) break;
-    } while (*(int*)((char*)(v1006) + 44) > 0);
+        if (*(int*)((char*)(self) + 40) <= 0) break;
+    } while (*(int*)((char*)(self) + 44) > 0);
 }
 
 // @f4 0x141fbd8b0  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:316

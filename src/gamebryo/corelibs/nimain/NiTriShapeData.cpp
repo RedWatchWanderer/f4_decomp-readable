@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "shared/NiBinaryStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141bd5be0  gamebryo/corelibs/nimain/NiTriShapeData.cpp:200
 namespace ns_NiTriShapeData_LoadBinary {
@@ -824,7 +824,7 @@ void* NiTriShapeData_scalar_deleting_dtor(NiTriShapeData* apArg1, int apArg2)
     NiTriBasedGeomData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "BSTEventSource.h"
 #include <windows.h>
@@ -1333,11 +1334,9 @@ extern uint64_t pPlayer;
 
 uint32_t PipboyPlayerInfoData_ProcessEvent_ActorEquipManagerEvent(uint64_t self, uint64_t arEvent)
 {
-    const uint64_t value41 = pPlayer;
-    const uint64_t value111 = *reinterpret_cast<const uint64_t*>(arEvent + 0x10);
-    if (value111 == value41) {
-        const uint64_t value171 = *reinterpret_cast<const uint64_t*>(arEvent + 0x8);
-        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(value171);
+    const uint64_t actorAffected = *reinterpret_cast<const uint64_t*>(arEvent + 0x10);
+    if (actorAffected == pPlayer) {
+        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(arEvent + 0x8));
         const uint8_t value241 = *reinterpret_cast<const uint8_t*>(value211 + 0x1a);
         if (static_cast<uint8_t>(static_cast<uint32_t>(value241)) == 0x2b) {
             PipboyPlayerInfoData_FillWeaponData((self + 0xffffffffffffff58ULL), value211);
@@ -1365,9 +1364,8 @@ extern uint32_t hPlayer;
 
 uint32_t PipboyPlayerInfoData_ProcessEvent_PerkValueEvents(uint64_t self, uint64_t arEvent)
 {
-    const uint32_t value41 = hPlayer;
     const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arEvent);
-    if (value101 == value41) {
+    if (value101 == hPlayer) {
         PipboyDataGroup_LockDataGroup(self - 0xc0);
         PipboyPlayerInfoData_UpdateCarryWeightData(self - 0xc0);
         PipboyPlayerInfoData_FillArmorData(self - 0xc0);
@@ -1959,7 +1957,7 @@ void PipboyArray_AddElement(unsigned __int64, unsigned __int64);
 
 unsigned __int64 PipboyArray_CreateElement_PipboyArray(unsigned __int64 auiArg0)
 {
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x80, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x80);
 	unsigned __int64 result;
 	if (r1)
 	{
@@ -1998,7 +1996,7 @@ void PipboyObject_AddMember(unsigned __int64, unsigned __int64, Result1*);
 
 Result1* PipboyObject_CreateMember_char(unsigned __int64 auiArg0, unsigned __int64 arName, Arg2* aValue)
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x20));
 	Result1* result;
 	if (r1)
 	{
@@ -3223,7 +3221,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_PerkPointIncrease
     BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3239,7 +3237,7 @@ void* DeletePipboyPrimitiveValueChar(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = PipboyPrimitiveValue_char_vftable;
     PipboyValue_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3257,7 +3255,7 @@ void* ScalarDeletingDestructor(PipboyPlayerInfoData* object, unsigned int flags)
 {
     PipboyPlayerInfoData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

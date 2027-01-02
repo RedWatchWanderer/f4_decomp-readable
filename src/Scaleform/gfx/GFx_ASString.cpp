@@ -601,7 +601,7 @@ __int64 strncmp_2(__int64, __int64, __int64, __int64);
 __int64 Scaleform_HashSetBase_findIndexCore_ASStringKey(Scaleform_HashSetBase* obj, ASStringKey* obj2, __int64 value)
 {
     __int64 ptr3;
-    __int64 ptr4;
+    __int64 tableTy;
     __int64 length;
     __int64 result;
     TableType* ptr = obj->pTable;
@@ -611,13 +611,13 @@ __int64 Scaleform_HashSetBase_findIndexCore_ASStringKey(Scaleform_HashSetBase* o
         ptr3 = *(__int64*)(ptr2 + 8);
         if (((unsigned int)*(int*)(ptr3 + 0x1c) & static_cast<__int64>(ptr->SizeMask)) == value2) {
             for (;;) {
-                ptr4 = *(__int64*)(ptr2 + 8);
-                ptr3 = (unsigned int)*(int*)(ptr4 + 0x1c) & ptr->SizeMask;
+                tableTy = *(__int64*)(ptr2 + 8);
+                ptr3 = (unsigned int)*(int*)(tableTy + 0x1c) & ptr->SizeMask;
                 if (ptr3 == value) {
                     length = obj2->Length;
-                    ptr3 = (unsigned int)*(int*)(ptr4 + 0x20);
+                    ptr3 = (unsigned int)*(int*)(tableTy + 0x20);
                     if (ptr3 == length) {
-                        ptr3 = strncmp_2(*(__int64*)ptr4, reinterpret_cast<__int64>(obj2->pStr), length, reinterpret_cast<__int64>(ptr));
+                        ptr3 = strncmp_2(*(__int64*)tableTy, reinterpret_cast<__int64>(obj2->pStr), length, reinterpret_cast<__int64>(ptr));
                         if ((unsigned int)ptr3 == 0) {
                             result = value2;
                             return result;
@@ -1277,7 +1277,7 @@ struct MemoryHeap
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* DestroyArena(unsigned __int64, int);
+    virtual void* Alloc(unsigned __int64, int);
 };
 
 void Scaleform_GFx_ASStringManager_AllocateTextBuffers(ASStringManager*, unsigned __int64);
@@ -1301,7 +1301,7 @@ void* ASStringManager::AllocTextBuffer(unsigned __int64 length)
     }
     else
     {
-        return pHeap->DestroyArena(length + 1, 0);
+        return pHeap->Alloc(length + 1, 0);
     }
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_AllocTextBuffer
@@ -2967,7 +2967,7 @@ struct ASStringNode
     void* unk10;
     uint32_t unk18;
     uint32_t flags;
-    uint32_t unk20;
+    uint32_t Size;
     uint32_t unk24;
 };
 
@@ -3009,7 +3009,7 @@ void ASStringManager::FreeStringNode(ASStringNode* pnode)
     {
         if ((pnode->flags & 0x40000000) == 0)
         {
-            if (pnode->unk20 < 0x10)
+            if (pnode->Size < 0x10)
             {
                 old->pData = pFreeTextBuffers;
                 pFreeTextBuffers = old;
@@ -3128,12 +3128,11 @@ extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_ASConstString_GetLength(ASConstString* self)
 {
-  layout::ASStringNode* value2 = self->pNode;
-  uint32_t nodeSize = value2->Size;
-  if ((static_cast<uint32_t>(value2->HashFlags) & 0x8000000) != 0) {
+  uint32_t nodeSize = self->pNode->Size;
+  if ((static_cast<uint32_t>(self->pNode->HashFlags) & 0x8000000) != 0) {
     return (uint64_t)nodeSize;
   }
-  uint64_t length = Scaleform_UTF8Util_GetLength((uint64_t)(value2->pData), (uint64_t)nodeSize);
+  uint64_t length = Scaleform_UTF8Util_GetLength((uint64_t)(self->pNode->pData), (uint64_t)nodeSize);
   if ((uint32_t)length == nodeSize) {
     self->pNode->HashFlags |= 0x8000000;
   }

@@ -1,11 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
-
-// Array allocations of the game go through its memory manager.
-void* operator new[](size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
+#include "NewOverloads.h"
 
 // Description with a small table of values copied by value.
 struct ActorLockData

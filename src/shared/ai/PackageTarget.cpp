@@ -132,9 +132,9 @@ int PackageTarget_lambda_dd39800d_operator_call(void *object) {
 // @f4 0x140729200  shared/ai/PackageTarget.cpp:116
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10(uint8_t* fields) {
-    fields[0] = 0x2;
+    reinterpret_cast<fields::PackageTarget*>(fields)->eTargType = 0x2;
     *reinterpret_cast<uint32_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 16) = 0;
+    reinterpret_cast<fields::PackageTarget*>(fields)->iValue = 0;
     return fields;
 }
 

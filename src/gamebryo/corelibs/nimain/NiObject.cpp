@@ -5,6 +5,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
@@ -991,7 +992,7 @@ void* ScalarDeletingDestructor(DeepCopyStream* object, unsigned int flags)
 {
     NiStream_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1015,7 +1016,7 @@ NiObject* NiObject::NiObject_scalar_deleting_dtor(int flags)
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1055,7 +1056,7 @@ void NiTNewInterface_NiPointer_NiObject_Deallocate(NiRefObject** items)
                     object->DeleteThis();
             }
         }
-        MemoryManager::Instance().Deallocate(header, false);
+        operator delete[](header);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiObject_Deallocate
@@ -1231,9 +1232,9 @@ template <class Entry>
 struct BSTScatterTableHeapAllocator {
     Entry* Allocate(uint32_t count)
     {
-        return static_cast<Entry*>(MemoryManager::Instance().Allocate(count * sizeof(Entry), 0, false));
+        return static_cast<Entry*>(ourMalloc(count * sizeof(Entry)));
     }
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
     Entry* entries;
@@ -1326,10 +1327,8 @@ template void BSTScatterTable<NiObject*, bool, BSTScatterTableDefaultKVStorage, 
 
 void DeepCopyStream_SaveHeader(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x32c);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x3a0);
-    uint32_t outputValue1 = value1;
-    reinterpret_cast<NiBinaryStream*>(value2)->Write(&outputValue1, 4);
+    uint32_t outputValue1 = *reinterpret_cast<const uint32_t*>(self + 0x32c);
+    reinterpret_cast<NiBinaryStream*>(*reinterpret_cast<const uint64_t*>(self + 0x3a0))->Write(&outputValue1, 4);
 }
 
 // @f4 0x141b95e70  bscore/BSTScatterTable.h:370

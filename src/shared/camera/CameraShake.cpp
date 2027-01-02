@@ -9,7 +9,7 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "enums/BSContainer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14082dae0  bsmain/Setting.h:704
 namespace ns_CameraShake_lambda_b4f61d57_operator_call {
@@ -111,7 +111,7 @@ namespace ns_GetCameraShakeMult {
 extern float fCameraShakeMult;  // a float setting or constant
 
 // src: reasoned name (one instance of a value getter). Returns the float.
-float GetCameraShakeCurrentTime()
+float GetCameraShakeMult()
 {
     return fCameraShakeMult;
 }
@@ -270,7 +270,7 @@ void* ShakeData_scalar_deleting_dtor(void* apArg1, int apArg2)
     ShakeData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

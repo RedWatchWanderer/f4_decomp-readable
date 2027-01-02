@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiBound.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdlib.h>
 #include "BSTArray.h"
@@ -360,7 +361,7 @@ struct MultiCellVisibilityData
 
 unsigned char BSDynamicObjectQueryManager_QEnabled();
 void BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(void*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
-void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer_2(MultiCellVisibilityData*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
+void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_Umbra_OcclusionBuffer(MultiCellVisibilityData*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 
 void MultiCellVisibilityData::DoDynamicObjectQuery_OcclusionBuffer(unsigned __int64 apCamera, unsigned __int64 apUmbraObject, bool abUpdateFadeNodes, unsigned __int64 apOUTVisibleObjects, unsigned __int64 apOUTDynamicObjectBoundsA)
 {
@@ -371,7 +372,7 @@ void MultiCellVisibilityData::DoDynamicObjectQuery_OcclusionBuffer(unsigned __in
 	}
 	else
 	{
-	BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer_2(this, apCamera, apUmbraObject, (unsigned char)abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
+	BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_Umbra_OcclusionBuffer(this, apCamera, apUmbraObject, (unsigned char)abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
 	}
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer
@@ -394,7 +395,7 @@ struct MultiCellVisibilityData
 
 unsigned char BSDynamicObjectQueryManager_QEnabled();
 void BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt(void*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
-void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt_2(MultiCellVisibilityData*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
+void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_Umbra_ShadowCullerExt(MultiCellVisibilityData*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 
 void MultiCellVisibilityData::DoDynamicObjectQuery_ShadowCullerExt(unsigned __int64 apCamera, unsigned __int64 apUmbraObject, bool abUpdateFadeNodes, unsigned __int64 apOUTVisibleObjects, unsigned __int64 apOUTDynamicObjectBoundsA)
 {
@@ -405,7 +406,7 @@ void MultiCellVisibilityData::DoDynamicObjectQuery_ShadowCullerExt(unsigned __in
 	}
 	else
 	{
-	BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt_2(this, apCamera, apUmbraObject, (unsigned char)abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
+	BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_Umbra_ShadowCullerExt(this, apCamera, apUmbraObject, (unsigned char)abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
 	}
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt
@@ -512,7 +513,6 @@ class MultiCellVisibilityData {
 public:
     class TomeCollectionBuildTask : public IOTask {
     public:
-        static void* operator new(size_t aSize) throw() { return MemoryManager::Instance().Allocate(aSize, 0, false); }
         static void operator delete(void*) throw() {}
         TomeCollectionBuildTask() throw() : IOTask(IO_TASK_PRIORITY_3, false) {}
         virtual ~TomeCollectionBuildTask();
@@ -595,13 +595,13 @@ protected:
     const bool bPausable;
 };
 
-class CellLoaderTask : public IOTask {
+class TomeCollectionBuildTask : public IOTask {
 public:
     void GenerateKey() override;
 };
 
 // src: PC_PDB_2019 0x1427b02a0
-void CellLoaderTask::GenerateKey()
+void TomeCollectionBuildTask::GenerateKey()
 {
     const unsigned int sequence = _InterlockedIncrement(&IOTask_iStaticCounter);
     const unsigned char priority = keyFields.priority;
@@ -961,7 +961,7 @@ void BSPrecomputedVisibility_DoorStateData_ClearData(void)
 
         void* storage = BSPrecomputedVisibility_DoorStateData_pDoors;
 
-        MemoryManager::Instance().Deallocate(storage, false);
+        operator delete(storage);
 
         BSPrecomputedVisibility_DoorStateData_pDoors = NULL;
         BSPrecomputedVisibility_DoorStateData_uiDoorCount = 0;
@@ -1558,7 +1558,7 @@ struct MultiCellVisibilityData {
     }
 };
 
-int BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer_2(MultiCellVisibilityData* table, uint64_t apCamera, uint64_t apUmbraObject, uint8_t abUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
+int BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_Umbra_OcclusionBuffer(MultiCellVisibilityData* table, uint64_t apCamera, uint64_t apUmbraObject, uint8_t abUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
 {
     Params p;
     p.apCamera = &apCamera;
@@ -1640,7 +1640,7 @@ struct MultiCellVisibilityData {
     }
 };
 
-int BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt_2(MultiCellVisibilityData* table, uint64_t apCamera, uint64_t apUmbraObject, uint8_t abUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
+int BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_Umbra_ShadowCullerExt(MultiCellVisibilityData* table, uint64_t apCamera, uint64_t apUmbraObject, uint8_t abUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
 {
     Params p;
     p.apCamera = &apCamera;
@@ -2250,6 +2250,18 @@ void BackgroundQuery::BSPrecomputedVisibility_BackgroundQuery_PrepareForQuery_Um
 // @f4 0x1427b2e20  bsshader/visibility/BSPrecomputedVisibility.cpp:932
 namespace ns_BSPrecomputedVisibility_BackgroundShadowQuery_PrepareForQuery_Umbra_Tome {
 // src: PC_PDB_2019 0x1427b2e20 (declaration types; members are read and written at byte offsets)
+namespace BSPrecomputedVisibility
+{
+struct BackgroundShadowQuery
+{
+    char pad0[0x19000];
+    uint64_t pShadowCuller; // +0x19000
+    char pad19008[0x20];
+    uint64_t pStaticCasterBuffer; // +0x19028
+    int ObjectCount; // +0x19030
+};
+}
+
 
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MemoryManager_Instance_uiinitFence[];
@@ -2262,24 +2274,25 @@ void Umbra_Query_init_Tome();
 
 void BSPrecomputedVisibility_BackgroundShadowQuery_PrepareForQuery_Umbra_Tome(uint8_t* self, uint8_t* apTome, uint8_t* apShadowCuller)
 {
+    BSPrecomputedVisibility::BackgroundShadowQuery* pThis = reinterpret_cast<BSPrecomputedVisibility::BackgroundShadowQuery*>(self);
     uint64_t l28[4];
     uint8_t* allocate;
     uint64_t r2;
     Umbra_Query_init_Tome();
     int32_t newObjectCount = Umbra_Tome_getObjectCount(apTome);
-    if (newObjectCount > (int32_t)*(uint32_t*)(self + 0x19030)) {
-        if (*(uint64_t*)(self + 0x19028) != (uint64_t)0) {
-            MemoryManager::Instance().Deallocate((uint8_t*)*(uint64_t*)(self + 0x19028), true);
+    if (newObjectCount > (int32_t)pThis->ObjectCount) {
+        if (pThis->pStaticCasterBuffer != (uint64_t)0) {
+            MemoryManager::Instance().Deallocate((uint8_t*)pThis->pStaticCasterBuffer, true);
         }
         if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
         allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, ((uint64_t)(int64_t)newObjectCount << (uint8_t)0x2), 0x10, true);
-        *(uint64_t*)(self + 0x19028) = (uint64_t)allocate;
+        pThis->pStaticCasterBuffer = (uint64_t)allocate;
         r2 = Umbra_IndexList_ctor_int(((uint8_t*)l28), allocate, (uint32_t)newObjectCount, 0);
         Umbra_IndexList_operator_assign((self + 0x19008), r2);
     }
-    *(uint64_t*)(self + 0x19000) = (uint64_t)apShadowCuller;
+    pThis->pShadowCuller = (uint64_t)apShadowCuller;
     ((uint32_t*)(self + 0x19030))[0] = (uint32_t)newObjectCount;
 }
 }   // namespace ns_BSPrecomputedVisibility_BackgroundShadowQuery_PrepareForQuery_Umbra_Tome
@@ -2638,7 +2651,7 @@ BackgroundQuery* BSPrecomputedVisibility_BackgroundQuery_ctor(BackgroundQuery* a
 	Umbra_CameraTransform_ctor_2(&apThis->k19000);
 	apThis->pBitMask = 0;
 	apThis->ObjectCount = 0;
-	unsigned __int64 r3 = (unsigned __int64)MemoryManager::Instance().Allocate(0x10800, 0, false);
+	unsigned __int64 r3 = (unsigned __int64)operator new(0x10800);
 	if (r3)
 	{
 	unsigned __int64 r4 = Umbra_OcclusionBuffer_ctor_2(r3);
@@ -2936,7 +2949,7 @@ void Umbra_Query_dtor(BackgroundQuery*);
 void BSPrecomputedVisibility_BackgroundQuery_dtor(BackgroundQuery* apThis)
 {
 	unsigned __int64 u192082 = apThis->pOcclusionBuffer;
-	MemoryManager::Instance().Deallocate((void*)u192082, false);
+	operator delete((void*)u192082);
 	MemoryManager::Instance().Deallocate((void*)(apThis->pBitMask), true);
 	Umbra_Query_dtor(apThis);
 }
@@ -3205,7 +3218,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_BSTSetKeyValuePolicy(void** self, uint32_t flags) {
@@ -3234,7 +3247,7 @@ extern "C" CellVisibilityDataRecord* BSPrecomputedVisibility_CellVisibilityDataR
         }
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3251,7 +3264,7 @@ void* BSPrecomputedVisibility_MultiCellVisibilityData_scalar_deleting_dtor(void*
 {
     BSPrecomputedVisibility_MultiCellVisibilityData_dtor(self, flags);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3262,7 +3275,7 @@ namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_PendingDynamicObjec
 struct PendingDynamicObjectUpdate { layout::NiPointer_NiAVObject spObj; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSPrecomputedVisibility_MultiCellVisibilityData_PendingDynamicObjectUpdate_scalar_deleting_dtor(PendingDynamicObjectUpdate* self, uint32_t flags) {
@@ -3286,7 +3299,7 @@ void* Umbra_QueryExt_scalar_deleting_dtor(void* apArg1, int apArg2)
     Umbra_Query_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3301,7 +3314,7 @@ void* BSPrecomputedVisibility_TomeCollection_scalar_deleting_dtor(void* apArg1, 
     BSPrecomputedVisibility_TomeCollection_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3316,7 +3329,7 @@ void* Umbra_TomeCollection_scalar_deleting_dtor(void* apArg1, int apArg2)
     Umbra_TomeCollection_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3331,7 +3344,7 @@ void* BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_sc
     BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3377,22 +3390,21 @@ unsigned int BSTArray_Add_CellVisibilityDataRecord(Object* apThis, CellVisibilit
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->p0 = aValue->spVisData;
-	CellVisibilityData* v3 = aValue->spVisData;
-	if (v3)
+	ploc->p0 = aValue->spVisData;
+	CellVisibilityData* visData = aValue->spVisData;
+	if (visData)
 	{
-	_InterlockedIncrement(&v3->uiRefCount);
+	_InterlockedIncrement(&visData->uiRefCount);
 	}
-	v2->u8 = aValue->CellID;
+	ploc->u8 = aValue->CellID;
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_Add_BSPrecomputedVisibility_CellVisibilityDataRecord_BSPrecomputedVisibility
 
@@ -3469,23 +3481,22 @@ unsigned int BSTArray_Add_MultiCellVisibilityData(Object* apThis, PendingDynamic
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->p0 = aValue->spObj;
-	NiAVObject* v3 = aValue->spObj;
-	if (v3)
+	ploc->p0 = aValue->spObj;
+	NiAVObject* obj = aValue->spObj;
+	if (obj)
 	{
-	_InterlockedIncrement(&v3->m_uiRefCount);
+	_InterlockedIncrement(&obj->m_uiRefCount);
 	}
-	v2->p0 = v3;
-	v2->u8 = aValue->bIsRemoval;
+	ploc->p0 = obj;
+	ploc->u8 = aValue->bIsRemoval;
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_Add_MultiCellVisibilityData
 
@@ -3848,9 +3859,18 @@ template BSTSet<NiAVObject*>::TableEntry* BSTSet<NiAVObject*>::TableKernel::GetO
 // @f4 0x1427b5770  bsshader/visibility/BSPrecomputedVisibility.h:169
 namespace ns_BSPrecomputedVisibility_CellVisibilityData_GetUmbraTome {
 // Answers the block's secondary link.
+namespace BSPrecomputedVisibility
+{
+struct CellVisibilityData
+{
+    char pad0[0x8];
+    void* pUmbraTome; // +0x8
+};
+}
+
 void* BSPrecomputedVisibility_CellVisibilityData_GetUmbraTome(void** block)
 {
-    return block[1];
+    return reinterpret_cast<BSPrecomputedVisibility::CellVisibilityData*>(block)->pUmbraTome;
 }
 }   // namespace ns_BSPrecomputedVisibility_CellVisibilityData_GetUmbraTome
 
@@ -3979,6 +3999,18 @@ extern "C" void BSPrecomputedVisibility_BackgroundQuery_PopulateObjects(Backgrou
 
 // @f4 0x1427b5a90  bsshader/visibility/BSPrecomputedVisibility.cpp:1013
 namespace ns_BSPrecomputedVisibility_BackgroundQuery_Query {
+namespace BSPrecomputedVisibility
+{
+struct BackgroundQuery
+{
+    char pad0[0x19200];
+    void* pBitMask; // +0x19200
+    void* pOcclusionBuffer; // +0x19208
+    char pad19210[0x4];
+    int JobIndex; // +0x19214
+};
+}
+
 namespace Umbra { class GateStateVector; }
 extern Umbra::GateStateVector* BSPrecomputedVisibility_DoorStateData_pDoors;
 extern uint8_t BSPrecomputedVisibility_bUseCameraBufferZone;
@@ -3995,16 +4027,17 @@ int Umbra_Query_queryPortalVisibility(void* self, int mode, void* state, void* b
 
 void BSPrecomputedVisibility_BackgroundQuery_Query(uint8_t* self)
 {
+    BSPrecomputedVisibility::BackgroundQuery* pThis = reinterpret_cast<BSPrecomputedVisibility::BackgroundQuery*>(self);
     uint8_t visibility[0x80];
     if (BSPrecomputedVisibility_DoorStateData_pDoors) {
         Umbra_Query_setGateStates(self, BSPrecomputedVisibility_DoorStateData_pDoors);
     }
     Umbra_Visibility_ctor(visibility);
-    Umbra_Visibility_setOutputBuffer(visibility, *(void**)(self + 0x19208));
-    Umbra_Visibility_setOutputObjectMask(visibility, *(void**)(self + 0x19200));
+    Umbra_Visibility_setOutputBuffer(visibility, pThis->pOcclusionBuffer);
+    Umbra_Visibility_setOutputObjectMask(visibility, pThis->pBitMask);
     int mode = BSPrecomputedVisibility_bUseCameraBufferZone ? 2 : 0;
     float a = BSPrecomputedVisibility_bUseCameraZShift ? BSPrecomputedVisibility_fPreVisCameraZShift_uValue_str : BSPrecomputedVisibility_fUncertaintyDistance;
-    int result = Umbra_Query_queryPortalVisibility(self, mode, visibility, self + 0x19000, a, BSPrecomputedVisibility_fAccurateOcclusionThreshold, 0, *(uint32_t*)(self + 0x19214), 4, 0);
+    int result = Umbra_Query_queryPortalVisibility(self, mode, visibility, self + 0x19000, a, BSPrecomputedVisibility_fAccurateOcclusionThreshold, 0, pThis->JobIndex, 4, 0);
     *(int*)(self + 0x19210) = result;
 }
 }   // namespace ns_BSPrecomputedVisibility_BackgroundQuery_Query
@@ -4038,7 +4071,7 @@ void ReleaseReferencedResourceStorage(TomeCollection* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSPrecomputedVisibility_TomeCollection_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_TomeCollection

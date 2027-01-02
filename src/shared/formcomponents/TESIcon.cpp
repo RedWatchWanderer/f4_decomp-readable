@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "shared/VtableObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14015aed0  shared/formcomponents/TESIcon.cpp:20
 extern char TESIcon_vftable;
@@ -38,7 +38,7 @@ void* TESIcon_scalar_deleting_dtor(void* object, uint32_t flags)
     TESTexture_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

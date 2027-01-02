@@ -383,26 +383,33 @@ template void hkArrayBase<hkbBindable*>::_optimizeCapacity(hkMemoryAllocator&, i
 template void hkArrayBase<hkbBindable*>::_pushBack(hkMemoryAllocator&, hkbBindable* const&);
 
 // @f4 0x1418bb260  Havok/behavior/behavior/node/hkbBindable.inl:74
+struct hkbVariableBindingSet
+{
+    char pad0[0x25];
+    char m_initializedOffsets; // +0x25
+};
+
 extern void hkbVariableBindingSet_copyVariableToEnable(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hkbVariableBindingSet_initMemberOffsetsInternal(uint64_t, uint64_t, uint64_t);
 
 void hkbBindable_copyVariableToEnableInternal(uint64_t bindable,uint64_t syncVariableSetup,int64_t variableBindingSet,uint64_t rootBehavior)
 {
+  fields::hkbVariableBindingSet* pHkbVariableBindingSet = reinterpret_cast<fields::hkbVariableBindingSet*>(variableBindingSet);
   uint64_t value1;
   int64_t index;
 
-  if (*(int *)(variableBindingSet + 0x20) != -1) {
-    if (*(char *)(variableBindingSet + 0x25) == '\0') {
-      if (0 < (int)*(uint32_t *)(variableBindingSet + 0x18)) {
+  if (pHkbVariableBindingSet->m_indexOfBindingToEnable != -1) {
+    if (reinterpret_cast<hkbVariableBindingSet*>(variableBindingSet)->m_initializedOffsets == '\0') {
+      if (0 < (int)reinterpret_cast<uint32_t&>(pHkbVariableBindingSet->m_bindings_m_size)) {
         index = 0;
-        value1 = (uint64_t)*(uint32_t *)(variableBindingSet + 0x18);
+        value1 = (uint64_t)reinterpret_cast<uint32_t&>(pHkbVariableBindingSet->m_bindings_m_size);
         do {
-          hkbVariableBindingSet_initMemberOffsetsInternal((uint64_t)(variableBindingSet), (uint64_t)(*(int64_t *)(variableBindingSet + 0x10) + index), bindable);
+          hkbVariableBindingSet_initMemberOffsetsInternal((uint64_t)(variableBindingSet), (uint64_t)(reinterpret_cast<int64_t&>(pHkbVariableBindingSet->m_bindings_m_data) + index), bindable);
           index += 0x28;
           --value1;
         } while (value1 != 0);
       }
-      *(uint8_t *)(variableBindingSet + 0x25) = 1;
+      reinterpret_cast<hkbVariableBindingSet*>(variableBindingSet)->m_initializedOffsets = 1;
     }
     hkbVariableBindingSet_copyVariableToEnable((uint64_t)(variableBindingSet), syncVariableSetup, bindable, rootBehavior);
   }

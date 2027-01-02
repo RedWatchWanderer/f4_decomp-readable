@@ -19,7 +19,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14056e290  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSNote_lambda_3917b636_operator_call {
@@ -359,7 +359,6 @@ void BGSNote_SetHasBeenRead(uint64_t self, uint64_t abRead)
 {
     const uint8_t oldHasBeenRead = *reinterpret_cast<const uint8_t*>(self + 0x101);
     if (oldHasBeenRead != static_cast<uint8_t>(abRead)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         *reinterpret_cast<uint8_t*>(self + 0x101) = static_cast<uint8_t>(abRead);
         if (static_cast<uint8_t>(abRead) != 0) {
             reinterpret_cast<DispatchInterface_1a*>(self)->AddChange(0x80000000u);
@@ -687,7 +686,7 @@ BGSNoteFormFactory* ConcreteObjectFormFactory_BGSNote_ScalarDeletingDestructor(B
     IFormFactory_UnregisterFormFactory(0x32);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -703,7 +702,7 @@ void* BGSNote_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSNote_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -727,7 +726,7 @@ public:
 // Allocates and constructs a new BGSNote.
 TESForm* BGSNoteFormFactory::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x108, 0, false);  // sizeof(BGSNote)
+    void* memory = operator new(0x108);  // sizeof(BGSNote)
     if (memory) {
         return static_cast<BGSNote*>(memory)->BGSNote_ctor();
     }

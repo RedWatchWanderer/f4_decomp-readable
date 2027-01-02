@@ -60,11 +60,11 @@ void BSMultiBoundRoom_SaveBinary(BSMultiBoundRoom*)
 }
 
 // @f4 0x141caaa70  bsmain/BSMultiBoundRoom.cpp:349
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSMultiBoundRoom_IsEqual(void)
+bool BSMultiBoundRoom_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 
 // @f4 0x141caaa80  bsmain/BSMultiBoundRoom.cpp:34
@@ -321,8 +321,7 @@ void BSMultiBoundRoom_AddOccluder(uint64_t self, uint64_t apOccluder)
         const uint64_t callResult331 = BSPointerAllocator_Allocate((self + 0x178));
         *reinterpret_cast<uint64_t*>(callResult331 + 0x10) = apOccluder;
         *reinterpret_cast<uint64_t*>(callResult331) = 0;
-        const uint64_t value491 = *reinterpret_cast<const uint64_t*>(self + 0x170);
-        *reinterpret_cast<uint64_t*>(callResult331 + 0x8) = value491;
+        *reinterpret_cast<uint64_t*>(callResult331 + 0x8) = *reinterpret_cast<const uint64_t*>(self + 0x170);
         const uint64_t oldOccluderListTail = *reinterpret_cast<const uint64_t*>(self + 0x170);
         if (oldOccluderListTail != 0) {
             *reinterpret_cast<uint64_t*>(oldOccluderListTail) = callResult331;

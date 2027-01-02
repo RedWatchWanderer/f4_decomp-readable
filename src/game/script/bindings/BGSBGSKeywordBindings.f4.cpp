@@ -23,7 +23,7 @@
 #include "types/BGSInstanceNamingRules.h"
 #include "types/BGSBaseAlias.h"
 #include "types/BGSMessage.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413a83f0  game/script/bindings/BGSBGSKeywordBindings.cpp:58
 namespace ns_GameScript_latentMem_Keyword_SendStoryEventAndWait {
@@ -310,14 +310,14 @@ struct VMHolder {
 // src: reasoned name
 void BindBGSKeywordToScript(VMHolder* holder) {
     AutoTag guard(0x17);
-    NativeFn* obj0 = reinterpret_cast<NativeFn*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    NativeFn* obj0 = reinterpret_cast<NativeFn*>(operator new(0x58));
     if (obj0) {
         obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction5_ctor_BGSKeyword_BGSLocation_TESObjectREFR(obj0, "SendStoryEvent", "Keyword", &GameScript_mem_Keyword_SendStoryEvent, holder));
     } else {
         obj0 = 0;
     }
     holder->pPtr->BindNativeMethod(obj0);
-    NativeLatentFn* obj1 = reinterpret_cast<NativeLatentFn*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    NativeLatentFn* obj1 = reinterpret_cast<NativeLatentFn*>(operator new(0x58));
     if (obj1) {
         new (obj1) NativeLatentFn("SendStoryEventAndWait", "Keyword", &GameScript_latentMem_Keyword_SendStoryEventAndWait, holder, 5);
     } else {

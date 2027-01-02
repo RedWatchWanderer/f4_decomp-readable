@@ -1,6 +1,6 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -27,12 +27,6 @@ namespace BSStringPool
 
 // src: PC_PDB_2019 (class BSFixedString: its constructor from a string 0x141b41d40 and destructor 0x141b41e60); src: PDB
 // 1.10.155 (the member)
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 class TESObjectREFR;
 class HandleManager;

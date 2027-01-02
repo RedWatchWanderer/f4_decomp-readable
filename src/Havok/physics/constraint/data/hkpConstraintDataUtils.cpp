@@ -1926,7 +1926,7 @@ public:
 };
 class hkpRagdollConstraintData : public hkpConstraintData {
 public:
-    hkpConstraintMotor* getPlaneMotor() const;
+    hkpConstraintMotor* getTwistMotor() const;
 };
 class hkpParametricCurve : public hkReferencedObject {
 public:
@@ -2002,7 +2002,7 @@ hkpConstraintData* hkpConstraintDataUtils::deepClone(const hkpConstraintData* da
     }
     case 7: {
         hkpRagdollConstraintData* result=hkpConstraintDataUtils_copyAtoms_hkpRagdollConstraintData(static_cast<const hkpRagdollConstraintData*>(data));
-        if (result->getPlaneMotor()) result->getPlaneMotor()->addReference();
+        if (result->getTwistMotor()) result->getTwistMotor()->addReference();
         if (hkpRagdollConstraintData_getConeMotor(result)) hkpRagdollConstraintData_getConeMotor(result)->addReference();
         if (hkpRagdollConstraintData_getPlaneMotor(result)) hkpRagdollConstraintData_getPlaneMotor(result)->addReference();
         return result;
@@ -2446,7 +2446,7 @@ struct hkpPointToPathConstraintData;
 struct Object
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -2475,7 +2475,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 hkpPointToPathConstraintData* hkpConstraintDataUtils_copyAtoms_hkpPointToPathConstraintData(Object3* constraintIn)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* memory = result->m58->blockAlloc(0xd0);
+    void* memory = result->m_heap->blockAlloc(0xd0);
     hkpPointToPathConstraintData* value5;
     if (memory != 0)
     {

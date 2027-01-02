@@ -1,6 +1,6 @@
 // Functions of bspathfinding/MovementMessageSetStaticPath in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -12,11 +12,17 @@
 
 // @f4 0x142538500  bspathfinding/MovementMessageSetStaticPath.cpp:31
 namespace ns_MovementMessageSetStaticPath_ctor {
+struct MovementMessageSetStaticPath
+{
+    char pad0[0x8];
+    unsigned int uiRefCount; // +0x8
+};
+
 extern void* MovementMessageSetStaticPath_vftable[];
 
 void** MovementMessageSetStaticPath_ctor(void** apThis)
 {
-	*reinterpret_cast<unsigned int*>(apThis + 1) = 0;
+	reinterpret_cast<MovementMessageSetStaticPath*>(apThis)->uiRefCount = 0;
 	*apThis = MovementMessageSetStaticPath_vftable;
 	return apThis;
 }
@@ -321,7 +327,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -344,7 +350,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -356,7 +362,7 @@ namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageSetStaticPa
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -402,7 +408,7 @@ IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessageSetStaticPath_Sca
 {
     creator->IBSTCreator<MovementMessage>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -425,7 +431,7 @@ void* MovementMessageSetStaticPath::MovementMessageSetStaticPath_scalar_deleting
 {
 	this->MovementMessageSetStaticPath::~MovementMessageSetStaticPath();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -444,7 +450,7 @@ extern char MovementMessageSetStaticPath_vftable;
 MovementMessageSetStaticPath* BSTDerivedCreator_MovementMessageSetStaticPath_MovementMessage_Create()
 {
     MovementMessageSetStaticPath* message =
-        (MovementMessageSetStaticPath*)MemoryManager::Instance().Allocate(0x18, 0, false);
+        (MovementMessageSetStaticPath*)operator new(0x18);
     if (message != nullptr) {
         message->uiRefCount = 0;
         message->vtable = &MovementMessageSetStaticPath_vftable;

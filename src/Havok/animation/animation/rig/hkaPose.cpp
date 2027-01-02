@@ -1302,16 +1302,16 @@ extern void hkaPose_calculateBoneModelSpace(uint64_t, uint32_t);
 
 void hkaPose_makeFirstChildrenModelSpace(int64_t *self,int boneIdx)
 {
-  int64_t value2;
+  int64_t i;
 
   int value3 = boneIdx + 1;
   int value1 = *(int *)(*self + 0x30);
-  for (value2 = (int64_t)value3; value2 < value1; ++value2) {
-    if (*(short *)(*(int64_t *)(*self + 0x18) + value2 * 2) == boneIdx) {
-      if ((*(uint8_t *)(self[5] + value2 * 4) & 2) != 0) {
+  for (i = (int64_t)value3; i < value1; ++i) {
+    if (*(short *)(*(int64_t *)(*self + 0x18) + i * 2) == boneIdx) {
+      if ((*(uint8_t *)(reinterpret_cast<int64_t&>(reinterpret_cast<fields::hkaPose*>(self)->m_boneFlags_m_data) + i * 4) & 2) != 0) {
         hkaPose_calculateBoneModelSpace((uint64_t)(self), (uint32_t)(value3));
       }
-      *(uint32_t *)(self[5] + value2 * 4) = 1;
+      *(uint32_t *)(reinterpret_cast<int64_t&>(reinterpret_cast<fields::hkaPose*>(self)->m_boneFlags_m_data) + i * 4) = 1;
       *(uint8_t *)&((fields::hkaPose *)self)->m_localInSync_m_bool = 0;
     }
     ++value3;

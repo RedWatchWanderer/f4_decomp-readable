@@ -1439,13 +1439,13 @@ struct BoneSet {
 template ns_hkArray_hkSkinnedMeshShape_BoneSet_hkContainerHeapAllocator_expandOne::BoneSet& hkArray<ns_hkArray_hkSkinnedMeshShape_BoneSet_hkContainerHeapAllocator_expandOne::BoneSet, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x141f59800  Havok/common/geometryutilities/mesh/skin/hkSkinnedMeshShape.h:121
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkSkinnedMeshShape virtual slot 11: returns zero.
+class hkSkinnedMeshShape {
 public:
     virtual int hkSkinnedMeshShape_getName();
 };
 
-int BGSActionData::hkSkinnedMeshShape_getName() {
+int hkSkinnedMeshShape::hkSkinnedMeshShape_getName() {
     return 0;
 }
 

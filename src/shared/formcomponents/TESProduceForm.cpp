@@ -31,7 +31,7 @@
 #include "types/TESBoundObject.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace TESHarvestEvent { struct ItemHarvested; }
@@ -225,15 +225,12 @@ void TESProduceForm_CopyComponent(TESProduceForm* self, uint64_t apCopyFC)
     if (pCopy == 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pCopy + 0x10);
-    self->pProduceItem = reinterpret_cast<TESBoundObject*>(value2);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(pCopy + 0x8);
-    self->pHarvestSound = reinterpret_cast<BGSSoundDescriptorForm*>(value4);
+    self->pProduceItem = reinterpret_cast<TESBoundObject*>(*reinterpret_cast<const uint64_t*>(pCopy + 0x10));
+    self->pHarvestSound = reinterpret_cast<BGSSoundDescriptorForm*>(*reinterpret_cast<const uint64_t*>(pCopy + 0x8));
     if ((pCopy + 0x18) == 0) {
         return;
     }
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>((pCopy + 0x18));
-    *reinterpret_cast<uint32_t*>(&self->iProduceChance) = value6;
+    *reinterpret_cast<uint32_t*>(&self->iProduceChance) = *reinterpret_cast<const uint32_t*>((pCopy + 0x18));
 }
 
 // @f4 0x140162040  shared/formcomponents/TESProduceForm.cpp:173
@@ -1587,7 +1584,7 @@ void* DeleteEventSourceOfPickRefStateChangedEvent(void* object, uint32_t flags) 
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1604,7 +1601,7 @@ void* TESProduceForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

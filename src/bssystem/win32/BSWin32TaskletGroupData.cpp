@@ -3,7 +3,7 @@
 #include "BSSpinLock.h"
 #include <windows.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <emmintrin.h>
@@ -66,6 +66,12 @@ BSWin32TaskletGroupData::BSWin32TaskletGroupData() : bComplete(true), Completion
 }   // namespace ns_BSWin32TaskletGroupData_ctor
 
 // @f4 0x141b6cd20  bssystem/win32/BSWin32TaskletGroupData.cpp:37
+struct BSWin32TaskletGroupData
+{
+    char pad0[0x10];
+    void* CompletionSemaphore; // +0x10
+};
+
 extern "C" void* BSWin32TaskletGroupData_vftable;
 extern "C" void* BSWin32TaskletGroupData_dtor_data;
 extern "C" void* imp_DeleteCriticalSection;
@@ -81,7 +87,7 @@ extern "C" void BSWin32TaskletGroupData_dtor(void* self)
         reinterpret_cast<void(*)(void*, void*)>(BSWin32TaskletGroupData_dtor_data)(p, nullptr);
     }
     reinterpret_cast<void(*)(void*)>(imp_DeleteCriticalSection)(p + 0x18);
-    reinterpret_cast<void(*)(void*)>(imp_CloseHandle)(*reinterpret_cast<void**>(p + 0x10));
+    reinterpret_cast<void(*)(void*)>(imp_CloseHandle)(reinterpret_cast<BSWin32TaskletGroupData*>(p)->CompletionSemaphore);
     BSTaskletGroupData_dtor(self);
 }
 
@@ -197,7 +203,7 @@ BSWin32TaskletGroupData* BSWin32TaskletGroupData_scalar_deleting_dtor(BSWin32Tas
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

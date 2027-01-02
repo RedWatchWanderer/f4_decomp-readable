@@ -1,7 +1,7 @@
 // Functions of game/ai/movement/MovementHandlerAgentPlayerControlsActionTrigger in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -619,7 +619,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementHandlerAgentPlayerCon
 {
     object->AutoRegisterCreator<MovementHandlerAgentPlayerControlsActionTrigger, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -668,7 +668,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementHan
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControlsActionTrigger, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -735,7 +735,7 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementHandlerA
 {
     object->AutoRegisterMovementAgentCreator<MovementHandlerAgentPlayerControlsActionTrigger>::~AutoRegisterMovementAgentCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -771,7 +771,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementHandlerAgentPlayerContr
 {
     object->BSTDerivedCreator<MovementHandlerAgentPlayerControlsActionTrigger, MovementAgent>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -799,7 +799,7 @@ MovementHandlerAgentPlayerControlsActionTrigger* MovementHandlerAgentPlayerContr
     object->vtableIMovementHandlerAgent = MovementHandlerAgentPlayerControlsActionTrigger_vftable_IMovementHandlerAgent;
     MovementHandlerAgent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -839,11 +839,6 @@ struct Field {
 };
 
 struct Agent : public AgentBase {
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     Field unk20;   // 20
 };
 

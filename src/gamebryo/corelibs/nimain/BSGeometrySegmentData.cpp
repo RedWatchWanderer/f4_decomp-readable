@@ -7,6 +7,7 @@
 #include <cstdint>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include <float.h>
@@ -44,29 +45,19 @@ static __forceinline void Help_1(__int64& v1019, __int64& v1003, __int64& v1020,
 
 void BSGeometrySegmentFlagData_EnableAll(__int64 self)
 {
-    __int64 v1002;
-    __int64 v1003;
     __int64 v1004;
-    __int64 v1005;
     __int64 v1019;
 
-    __int64 v1022;
-    __int64 v1023;
     __int64 v_lh0;
-    v1002 = *(__int64*)BSGeometrySegmentFlagData_SegmentBoneDisabledC;
-    v1003 = self;
     v1004 = self + (__int64)48;
     __int64 v1020;
-    if (*(__int64*)((char*)(v1004)) == v1002) {
-        v1005 = (__int64)BSGeometrySegmentFlagData_SegmentBoneDefaultC;
-        BSFixedString_operator_assign(v1004, v1005);
-        Help_1(v1019, v1003, v1020, v_lh0);
+    if ((__int64)((BSFixedString*)v1004)->pData == *(__int64*)BSGeometrySegmentFlagData_SegmentBoneDisabledC) {
+        BSFixedString_operator_assign(v1004, (__int64)BSGeometrySegmentFlagData_SegmentBoneDefaultC);
+        Help_1(v1019, self, v1020, v_lh0);
         BSTScatterTableBase_ConditionalRemoveImpl_lambda_41e01226(v1019, v1020);
         return;
     } else {
-      v1022 = v1003 + (__int64)8;
-      v1023 = (__int64)&v_lh0;
-      BSTScatterTableBase_ConditionalRemoveImpl_lambda_9b87c4e2(v1022, v1023);
+      BSTScatterTableBase_ConditionalRemoveImpl_lambda_9b87c4e2(self + (__int64)8, (__int64)&v_lh0);
       return;
     }
 }
@@ -579,11 +570,11 @@ void BSGeometrySegmentData::SaveBinary(NiStream& kStream) {
 }   // namespace ns_BSGeometrySegmentData_SaveBinary
 
 // @f4 0x141b9c3d0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:686
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSGeometrySegmentData_IsEqual(void)
+bool BSGeometrySegmentData_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 
 // @f4 0x141b9c4b0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:55
@@ -760,8 +751,6 @@ BSGeometrySegmentData::~BSGeometrySegmentData() throw()
 // @f4 0x141b9c710  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:114
 namespace ns_BSGeometrySegmentData_CopyFrom {
 struct SegmentAllocation {
-  static void *operator new[](size_t size) { return MemoryManager::Instance().Allocate(size,0,false); }
-  static void operator delete[](void *ptr) { MemoryManager::Instance().Deallocate(ptr,false); }
 };
 struct BSGeometrySegmentSharedData;
 extern void *BSTSmartPointer_operator_assign_BSGeometrySegmentData(void *self, const void *aRhs);
@@ -2883,12 +2872,6 @@ void BSGeometrySegmentData::StoreSegmentState(void* arFlagData)
 namespace ns_BSGeometrySegmentData_Init {
 struct HeapManager;
 struct SegmentStorage {
-  static void *operator new[](size_t bytes) {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
-  static void operator delete[](void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
 };
 struct Segment : SegmentStorage {
   unsigned uiStartIndex, uiNumPrimitives, uiParentArrayIndex, uiChildCount;
@@ -4445,25 +4428,25 @@ extern "C" void BSTScatterTableBase_dtor_uint_BSFixedString(void* self);
 
 struct BSGeometrySegmentSharedData {
     uint8_t unk00[8];
-    uint8_t unk08[0x10];
+    uint8_t SSFFileName[0x10];
     void* pSegmentStarts;
     void* pPerSegmentSharedData;
     uint8_t unk28[8];
     uint8_t unk30[0x28];
-    uint8_t unk58[0x10];
+    uint8_t SegmentsEnabledData_BaseBoneName[0x10];
 };
 
 extern "C" void BSGeometrySegmentSharedData_dtor(BSGeometrySegmentSharedData* self)
 {
     void* p18 = self->pSegmentStarts;
-    MemoryManager::Instance().Deallocate(p18, false);
+    operator delete[](p18);
 
     void* p20 = self->pPerSegmentSharedData;
-    MemoryManager::Instance().Deallocate(p20, false);
+    operator delete[](p20);
 
-    BSFixedString_dtor(&self->unk58);
+    BSFixedString_dtor(&self->SegmentsEnabledData_BaseBoneName);
     BSTScatterTableBase_dtor_uint_BSFixedString(&self->unk30);
-    BSFixedString_dtor(&self->unk08);
+    BSFixedString_dtor(&self->SSFFileName);
 }
 }   // namespace ns_BSGeometrySegmentSharedData_dtor
 
@@ -4553,7 +4536,7 @@ void* ScalarDeletingDestructor(BSGeometrySegmentData* object, unsigned int flags
 {
     BSGeometrySegmentData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4568,7 +4551,7 @@ void* BSGeometrySegmentSharedData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSGeometrySegmentSharedData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4642,7 +4625,7 @@ void ReleaseReferencedResourceStorage(BSGeometrySegmentSharedData* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSGeometrySegmentSharedData_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSGeometrySegmentSharedData_Release

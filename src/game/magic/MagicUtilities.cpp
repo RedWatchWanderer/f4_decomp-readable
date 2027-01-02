@@ -247,6 +247,14 @@ void* MagicUtilities_GetAssociatedResource(MagicItem* apSpell, int aeSource)
 
 // @f4 0x140c736e0  game/magic/MagicUtilities.cpp:96
 namespace ns_MagicUtilities_GetAssociatedResourceReason {
+struct ActorValue
+{
+    char pad0[0x120];
+    int64_t pLEFT_ITEM_CHARGE; // +0x120
+    char pad128[0xD8];
+    int64_t pRIGHT_ITEM_CHARGE; // +0x200
+};
+
 uint64_t MagicUtilities_GetAssociatedResource();
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -255,9 +263,9 @@ uint64_t MagicUtilities_GetAssociatedResourceReason(void)
   int64_t associatedResource = MagicUtilities_GetAssociatedResource();
   int64_t instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-  if (associatedResource != *(int64_t *)(instance + 0x200)) {
+  if (associatedResource != reinterpret_cast<ActorValue*>(instance)->pRIGHT_ITEM_CHARGE) {
     instance = BSTSingletonImplicit_ActorValue_QInstance();
-    if (associatedResource != *(int64_t *)(instance + 0x120)) {
+    if (associatedResource != reinterpret_cast<ActorValue*>(instance)->pLEFT_ITEM_CHARGE) {
       return MagicSystem::NOCAST_OK;
     }
   }
@@ -824,16 +832,24 @@ float MagicUtilities_GetImmunityThreshold()
 
 // @f4 0x140c73c50  game/magic/MagicUtilities.cpp:344
 namespace ns_MagicUtilities_GetSpellResistance {
+struct ActorValue
+{
+    char pad0[0x188];
+    void* pPOISON_RESISTANCE; // +0x188
+    char pad190[0x168];
+    void* pMAGIC_RESISTANCE; // +0x2F8
+};
+
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 
 extern "C" void* MagicUtilities_GetSpellResistance(void* arSpell)
 {
     if (reinterpret_cast<MagicItem*>(arSpell)->IsPoison()) {
         uint8_t* p = static_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-        return *reinterpret_cast<void**>(p + 0x188);
+        return reinterpret_cast<ActorValue*>(p)->pPOISON_RESISTANCE;
     }
     uint8_t* p = static_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-    return *reinterpret_cast<void**>(p + 0x2f8);
+    return reinterpret_cast<ActorValue*>(p)->pMAGIC_RESISTANCE;
 }
 }   // namespace ns_MagicUtilities_GetSpellResistance
 
@@ -1746,34 +1762,24 @@ layout::EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect*);
 
 bool CountActorValueEffects_operator_call(CountActorValueEffects* arg1, layout::BSTSmartPointer_ActiveEffect* arg2)
 {
-    ActiveEffect* value131 = arg2->pPtr;
-    if (value131 != 0) {
-        const uint64_t callResult241 = reinterpret_cast<uint64_t>(ActiveEffect_QEffectSetting(value131));
+    if (arg2->pPtr != 0) {
+        const uint64_t callResult241 = reinterpret_cast<uint64_t>(ActiveEffect_QEffectSetting(arg2->pPtr));
         if (callResult241 != 0) {
-            ActiveEffect* value341 = arg2->pPtr;
-            layout::EffectSetting* callResult371 = ActiveEffect_QEffectSetting(value341);
-            const uint32_t value421 = callResult371->data.iFlags;
-            if ((static_cast<uint8_t>((value421 >> 1)) & 1) != 0) {
-                ActiveEffect* value521 = arg2->pPtr;
-                layout::EffectSetting* callResult551 = ActiveEffect_QEffectSetting(value521);
-                const layout::ActorValueInfo* value601 = arg1->pActorValue;
-                layout::ActorValueInfo* value631 = callResult551->data.pPrimaryAV;
-                if (value631 == value601) {
+            layout::EffectSetting* callResult371 = ActiveEffect_QEffectSetting(arg2->pPtr);
+            if ((static_cast<uint8_t>((callResult371->data.iFlags >> 1)) & 1) != 0) {
+                layout::EffectSetting* callResult551 = ActiveEffect_QEffectSetting(arg2->pPtr);
+                if (callResult551->data.pPrimaryAV == arg1->pActorValue) {
                     arg1->bFound = true;
                 } else {
-                    ActiveEffect* value721 = arg2->pPtr;
-                    layout::EffectSetting* callResult751 = ActiveEffect_QEffectSetting(value721);
-                    const layout::ActorValueInfo* value801 = arg1->pActorValue;
-                    layout::ActorValueInfo* value831 = callResult751->data.pSecondaryAV;
-                    if (value831 == value801) {
+                    layout::EffectSetting* callResult751 = ActiveEffect_QEffectSetting(arg2->pPtr);
+                    if (callResult751->data.pSecondaryAV == arg1->pActorValue) {
                         arg1->bFound = true;
                     }
                 }
             }
         }
     }
-    const uint8_t value981 = arg1->bFound;
-    return value981 == static_cast<uint8_t>(0);
+    return arg1->bFound == static_cast<uint8_t>(0);
 }
 }   // namespace ns_CountActorValueEffects_operator_call
 

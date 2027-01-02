@@ -8,7 +8,7 @@
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HashEntry.h"
 #include "shared/HashMap.h"
 #include "shared/HashTable.h"
@@ -692,12 +692,10 @@ extern float fPrecipWindMult_uValue_str;
 
 void BSTempEffectSPG_CreateGeometry(BSTempEffectSPG* self)
 {
-    BGSShaderParticleGeometryData* value1 = self->pSPGData;
-    if (value1 == 0) {
+    if (self->pSPGData == 0) {
         return;
     }
-    BSGeometry* value2 = self->spGeometry.m_pObject;
-    if (value2 != 0) {
+    if (self->spGeometry.m_pObject != 0) {
         return;
     }
     Sky* callResult1 = Sky_GetInstance();
@@ -1104,7 +1102,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSShaderParticleGeometryData(Ow
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1130,7 +1128,7 @@ void* ConcreteTempEffectFactory_BSTempEffectSPG_6_scalar_deleting_dtor(Object* a
     apArg1->m0 = ITempEffectFactory_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1145,7 +1143,7 @@ void* BSTempEffectSPG_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTempEffectSPG_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1173,7 +1171,7 @@ void BSTempEffect_ctor_TESObjectCELL(Result1*, unsigned int, float);
 
 Result1* ConcreteTempEffectFactory_BSTempEffectSPG_6_Create()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x50, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x50));
 	if (r1)
 	{
 	BSTempEffect_ctor_TESObjectCELL(r1, 0, 0.0f);

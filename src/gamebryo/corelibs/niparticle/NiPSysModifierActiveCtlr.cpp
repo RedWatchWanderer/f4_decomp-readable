@@ -15,7 +15,7 @@
 #include "NiObjectNET.h"
 #include "types/NiInterpolator.h"
 #include "types/NiRTTI.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c74e00  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:67
 namespace ns_NiPSysModifierActiveCtlr_CreateClone {
@@ -47,7 +47,7 @@ struct NiPSysModifierActiveCtlr
 NiObject* NiPSysModifierActiveCtlr_CreateClone(NiPSysModifierActiveCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysModifierActiveCtlr_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysModifierActiveCtlr), 0, false);
+	void* memory = operator new(sizeof(NiPSysModifierActiveCtlr));
 	NiPSysModifierActiveCtlr* clone;
 	if (memory) {
 		NiPSysModifierBoolCtlr_ctor(memory);
@@ -109,11 +109,11 @@ void NiPSysModifierActiveCtlr::SaveBinary(NiStream& kStream)
 }   // namespace ns_NiPSysModifierActiveCtlr_SaveBinary
 
 // @f4 0x141c74f20  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:102
-void NiPSysModifierBoolCtlr_IsEqual();
+bool NiPSysModifierBoolCtlr_IsEqual();
 
-void NiPSysModifierActiveCtlr_IsEqual(void)
+bool NiPSysModifierActiveCtlr_IsEqual(void)
 {
-    NiPSysModifierBoolCtlr_IsEqual();
+    return NiPSysModifierBoolCtlr_IsEqual();
 }
 
 // @f4 0x141c74fe0  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:24
@@ -142,19 +142,19 @@ NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::NiPSysModifierActiveCtlr_cto
 
 // @f4 0x141c75010  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:28
 namespace ns_NiPSysModifierActiveCtlr_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysModifierActiveCtlr.  src: RTTI
 extern const void* const NiPSysModifierActiveCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysModifierActiveCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysModifierActiveCtlr_ctor();
+    NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr_ctor();
 };
 // Base class constructor.
-void NiPSysModifierBoolCtlr_ctor(CombatInventoryItem* item);
+void NiPSysModifierBoolCtlr_ctor(NiPSysModifierActiveCtlr* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysModifierActiveCtlr_ctor()
+// src: RTTI - NiPSysModifierActiveCtlr constructor.
+NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::NiPSysModifierActiveCtlr_ctor()
 {
     NiPSysModifierBoolCtlr_ctor(this);
     vftable = NiPSysModifierActiveCtlr_vftable;
@@ -414,7 +414,7 @@ void* NiPSysModifierActiveCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include <wchar.h>
 #include <math.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <intrin.h>
 #include <new>
@@ -156,7 +156,7 @@ void* ScalarDeletingDestructor(BSSystemFileAsyncFunctor* object, unsigned int fl
 {
     object->BSSystemFileAsyncFunctor::~BSSystemFileAsyncFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -207,9 +207,8 @@ unsigned __int64 BSSystemFile_DoWriteAsync(BSSystemFile*, unsigned __int64, unsi
 void BSSystemFile::WriteAsync(unsigned __int64 apvBuffer, unsigned __int64 auiBytes, unsigned __int64 auiPos, unsigned __int64 arFunctor)
 {
 	unsigned __int64 doWriteAsync = BSSystemFile_DoWriteAsync(this, apvBuffer, auiBytes, auiPos, arFunctor);
-	unsigned __int64 v0 = doWriteAsync;
 	uiFlags &= 0x80000000;
-	uiFlags |= (unsigned int)v0;
+	uiFlags |= (unsigned int)doWriteAsync;
 }
 
 // @f4 0x142aee050  bssystem/BSSystemFile.cpp:15

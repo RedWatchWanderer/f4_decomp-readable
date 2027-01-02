@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "NiAVObject.h"
@@ -72,7 +72,7 @@ struct ContextSave_NiPSysGravityModifier_CreateClone
 NiObject* NiPSysGravityModifier_CreateClone(NiPSysGravityModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysGravityModifier_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysGravityModifier), 0, false);
+	void* memory = operator new(sizeof(NiPSysGravityModifier));
 	NiPSysGravityModifier* pkObject;
 	if (memory)
 		pkObject = NiPSysGravityModifier_ctor(memory);
@@ -272,25 +272,26 @@ void NiPoint3_SaveBinary(uint64_t, uint64_t);
 
 void NiPSysGravityModifier_SaveBinary(int64_t self,int64_t *kStream)
 {
+  NiStream* pNiStream = reinterpret_cast<NiStream*>(kStream);
   NiPSysModifier_SaveBinary();
   reinterpret_cast<NiStream*>(kStream)->SaveLinkID(reinterpret_cast<const NiObject*>(*(uint64_t *)&((fields::NiPSysGravityModifier *)self)->m_pkGravityObj));
   NiPoint3_SaveBinary((uint64_t)(self + 0x38),(uint64_t)(kStream));
-  int64_t *value1 = (int64_t *)kStream[0x74];
+  int64_t *value1 = (int64_t *)reinterpret_cast<int64_t&>(pNiStream->m_pkOstr);
   int64_t value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x44), (uint64_t)(4));
   value1[1] += value2;
-  value1 = (int64_t *)kStream[0x74];
+  value1 = (int64_t *)reinterpret_cast<int64_t&>(pNiStream->m_pkOstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x48), (uint64_t)(4));
   value1[1] += value2;
-  value1 = (int64_t *)kStream[0x74];
+  value1 = (int64_t *)reinterpret_cast<int64_t&>(pNiStream->m_pkOstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x4c), (uint64_t)(4));
   value1[1] += value2;
-  value1 = (int64_t *)kStream[0x74];
+  value1 = (int64_t *)reinterpret_cast<int64_t&>(pNiStream->m_pkOstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x50), (uint64_t)(4));
   value1[1] += value2;
-  value1 = (int64_t *)kStream[0x74];
+  value1 = (int64_t *)reinterpret_cast<int64_t&>(pNiStream->m_pkOstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x54), (uint64_t)(4));
   value1[1] += value2;
-  value1 = (int64_t *)kStream[0x74];
+  value1 = (int64_t *)reinterpret_cast<int64_t&>(pNiStream->m_pkOstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x58), (uint64_t)(1));
   value1[1] += value2;
 }
@@ -579,7 +580,7 @@ void* NiPSysGravityModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

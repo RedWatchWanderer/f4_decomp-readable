@@ -10,6 +10,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiPSysFieldModifier.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c67a40  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:62
 namespace ns_NiPSysAirFieldAirFrictionCtlr_CreateClone {
@@ -40,7 +41,7 @@ struct NiPSysAirFieldAirFrictionCtlr
 NiObject* NiPSysAirFieldAirFrictionCtlr_CreateClone(NiPSysAirFieldAirFrictionCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysAirFieldAirFrictionCtlr_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysAirFieldAirFrictionCtlr), 0, false);
+	void* memory = operator new(sizeof(NiPSysAirFieldAirFrictionCtlr));
 	NiPSysAirFieldAirFrictionCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -87,11 +88,11 @@ void NiPSysAirFieldAirFrictionCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c67b60  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:97
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysAirFieldAirFrictionCtlr_IsEqual(void)
+bool NiPSysAirFieldAirFrictionCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c67b70  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:74
@@ -157,19 +158,19 @@ NiPSysAirFieldAirFrictionCtlr* NiPSysAirFieldAirFrictionCtlr_CreateObject()
 
 // @f4 0x141c67c20  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:26
 namespace ns_NiPSysAirFieldAirFrictionCtlr_ctor_char {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysAirFieldAirFrictionCtlr.  src: RTTI
 extern const void* const NiPSysAirFieldAirFrictionCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysAirFieldAirFrictionCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysAirFieldAirFrictionCtlr_ctor_char(const char* pcModifierName);
+    NiPSysAirFieldAirFrictionCtlr* NiPSysAirFieldAirFrictionCtlr_ctor_char(const char* pcModifierName);
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item, const char*);
+void NiPSysModifierFloatCtlr_ctor_char(NiPSysAirFieldAirFrictionCtlr* self, const char*);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldAirFrictionCtlr_ctor_char(const char* pcModifierName)
+// src: RTTI - NiPSysAirFieldAirFrictionCtlr constructor.
+NiPSysAirFieldAirFrictionCtlr* NiPSysAirFieldAirFrictionCtlr::NiPSysAirFieldAirFrictionCtlr_ctor_char(const char* pcModifierName)
 {
     NiPSysModifierFloatCtlr_ctor_char(this, pcModifierName);
     vftable = NiPSysAirFieldAirFrictionCtlr_vftable;
@@ -179,19 +180,19 @@ CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldAirFrictionCtlr_ctor_cha
 
 // @f4 0x141c67c50  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:30
 namespace ns_NiPSysAirFieldAirFrictionCtlr_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysAirFieldAirFrictionCtlr.  src: RTTI
 extern const void* const NiPSysAirFieldAirFrictionCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysAirFieldAirFrictionCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysAirFieldAirFrictionCtlr_ctor();
+    NiPSysAirFieldAirFrictionCtlr* NiPSysAirFieldAirFrictionCtlr_ctor();
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor(CombatInventoryItem* item);
+void NiPSysModifierFloatCtlr_ctor(NiPSysAirFieldAirFrictionCtlr* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldAirFrictionCtlr_ctor()
+// src: RTTI - NiPSysAirFieldAirFrictionCtlr constructor.
+NiPSysAirFieldAirFrictionCtlr* NiPSysAirFieldAirFrictionCtlr::NiPSysAirFieldAirFrictionCtlr_ctor()
 {
     NiPSysModifierFloatCtlr_ctor(this);
     vftable = NiPSysAirFieldAirFrictionCtlr_vftable;
@@ -420,7 +421,7 @@ void* NiPSysAirFieldAirFrictionCtlr_scalar_deleting_dtor(void* apArg1, int apArg
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

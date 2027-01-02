@@ -2215,9 +2215,21 @@ int Scaleform_Render_StrokeSorter_GetVertices() { return 0; }
 int Scaleform_Render_Stroker_GetVertices() { return 0; }
 
 // @f4 0x142387b70  Scaleform/render/Render_Stroker.h:390
+namespace Scaleform
+{
+namespace Render
+{
+struct StrokeSorter
+{
+    char pad0[0xC0];
+    uint64_t OutPaths_Pages; // +0xC0
+};
+}
+}
+
 uint32_t Scaleform_Render_StrokeSorter_IsClosed(uint64_t self, uint64_t pathIdx)
 {
-    const uint64_t pages = *reinterpret_cast<const uint64_t*>(self + 0xc0);
+    const uint64_t pages =reinterpret_cast<Scaleform::Render::StrokeSorter*>(self)->OutPaths_Pages;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pages + ((static_cast<uint64_t>(static_cast<uint32_t>(pathIdx)) >> 4) * 8));
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + (static_cast<uint64_t>((static_cast<uint32_t>(pathIdx) & 15)) * 8) + 0x4);
     return ((value3 >> 0x1d) & 1);
@@ -2681,9 +2693,9 @@ struct Arg1
 {
 	unsigned __int64 u0;
 	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned int M_1_0;
 	unsigned __int64 u14;
-	unsigned int u1c;
+	unsigned int M_1_3;
 };
 #pragma pack(pop)
 
@@ -2692,8 +2704,8 @@ Arg1* Scaleform_Render_StrokeSorter_StretchTo(void*, Arg1* apArg1)
 	apArg1->u0 = 0x3f800000;
 	apArg1->u14 = 0x3f800000;
 	apArg1->u8 = 0;
-	apArg1->u10 = 0;
-	apArg1->u1c = 0;
+	apArg1->M_1_0 = 0;
+	apArg1->M_1_3 = 0;
 	return apArg1;
 }
 }   // namespace ns_Scaleform_Render_StrokeSorter_StretchTo
@@ -2707,9 +2719,9 @@ struct Arg1
 {
 	unsigned __int64 u0;
 	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned int M_1_0;
 	unsigned __int64 u14;
-	unsigned int u1c;
+	unsigned int M_1_3;
 };
 #pragma pack(pop)
 
@@ -2718,8 +2730,8 @@ Arg1* Scaleform_Render_Stroker_StretchTo(void*, Arg1* apArg1)
 	apArg1->u0 = 0x3f800000;
 	apArg1->u14 = 0x3f800000;
 	apArg1->u8 = 0;
-	apArg1->u10 = 0;
-	apArg1->u1c = 0;
+	apArg1->M_1_0 = 0;
+	apArg1->M_1_3 = 0;
 	return apArg1;
 }
 }   // namespace ns_Scaleform_Render_Stroker_StretchTo

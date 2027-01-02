@@ -1,17 +1,12 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
-
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 
 #include "BSFixedString.h"

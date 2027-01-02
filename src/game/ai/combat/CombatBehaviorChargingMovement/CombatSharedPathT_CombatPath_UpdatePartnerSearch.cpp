@@ -11,6 +11,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <float.h>
 #include "shared/HandleManager.h"
 #include "types/BSPathingAvoidNode.h"
@@ -139,9 +140,6 @@ public:
 
     BSPathingSolution(const BSPathingSolution&);
     ~BSPathingSolution();
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory) {
         MemoryManager::Instance().Deallocate(memory, false);
     }

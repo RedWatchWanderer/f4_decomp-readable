@@ -1,7 +1,7 @@
 // Functions of bsmain/BSPSysArrayEmitter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -163,11 +163,6 @@ public:
 
     void CopyMembers(BSPSysArrayEmitter* kDest, NiCloningProcess& kCloning) throw();
 
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     int eType;                                          // 0x78
     NiTPrimitiveArray<NiPointer<NiAVObject> > aObjects;  // 0x80
 };
@@ -249,11 +244,11 @@ void BSPSysArrayEmitter_SaveBinary(void)
 }
 
 // @f4 0x141cc1870  bsmain/BSPSysArrayEmitter.cpp:297
-void NiPSysVolumeEmitter_IsEqual();
+bool NiPSysVolumeEmitter_IsEqual();
 
-void BSPSysArrayEmitter_IsEqual(void)
+bool BSPSysArrayEmitter_IsEqual(void)
 {
-    NiPSysVolumeEmitter_IsEqual();
+    return NiPSysVolumeEmitter_IsEqual();
 }
 
 // @f4 0x141cc1880  bsmain/BSPSysArrayEmitter.cpp:230
@@ -281,7 +276,7 @@ struct BSPSysArrayEmitter {
 // src: PC_PDB_2019 0x141cc1880
 NiObject* BSPSysArrayEmitter::CreateObject()
 {
-    BSPSysArrayEmitter* result = static_cast<BSPSysArrayEmitter*>(MemoryManager::Instance().Allocate(0x98, 0, false));
+    BSPSysArrayEmitter* result = static_cast<BSPSysArrayEmitter*>(operator new(0x98));
     if (result) {
         result->NiPSysVolumeEmitter_ctor();
         result->eType = ::BSPSysArrayEmitter::PAT_NODES;
@@ -817,7 +812,7 @@ void NiFree_NiMemoryDefines(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiTArray_scalar_deleting_dtor_NiPointer_NiAVObject(void** self, uint32_t flags) {
@@ -838,7 +833,7 @@ void NiFree_NiMemoryDefines(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiTPrimitiveArray_NiPointer_NiAVObject_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -886,7 +881,7 @@ BSPSysArrayEmitter* BSPSysArrayEmitter::BSPSysArrayEmitter_scalar_deleting_dtor(
     NiPSysModifier_dtor(this);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -901,7 +896,7 @@ void* PArrayPoint_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiExtraData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

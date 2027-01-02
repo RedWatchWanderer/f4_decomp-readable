@@ -17,6 +17,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstdint>
 #include <new>
 #include "TESForm.h"
@@ -47,6 +48,7 @@
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
 #include "BSTSet.h"
+#include "fields/PipboyMapData.h"
 
 // @f4 0x140c05ae0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyDataManager_lambda_3917b636_operator_call {
@@ -479,14 +481,14 @@ struct PipboyDataManager
 {
     uint8_t pad0[0xbe0];
     unsigned char mbe0; // +0xbe0
-    void IsDataAvailable();
+    bool IsDataAvailable();
 };
 
-void PipboyStatusData_IsDataAvailable(void*);
+bool PipboyStatusData_IsDataAvailable(void*);
 
-void PipboyDataManager::IsDataAvailable()
+bool PipboyDataManager::IsDataAvailable()
 {
-    PipboyStatusData_IsDataAvailable(&mbe0);
+    return PipboyStatusData_IsDataAvailable(&mbe0);
 }
 }   // namespace ns_PipboyDataManager_IsDataAvailable
 
@@ -498,14 +500,14 @@ struct PipboyDataManager
 {
     uint8_t pad0[0xbe0];
     unsigned char mbe0; // +0xbe0
-    void IsReadOnly();
+    bool IsReadOnly();
 };
 
-void PipboyStatusData_IsReadOnly(void*);
+bool PipboyStatusData_IsReadOnly(void*);
 
-void PipboyDataManager::IsReadOnly()
+bool PipboyDataManager::IsReadOnly()
 {
-    PipboyStatusData_IsReadOnly(&mbe0);
+    return PipboyStatusData_IsReadOnly(&mbe0);
 }
 }   // namespace ns_PipboyDataManager_IsReadOnly
 
@@ -1145,7 +1147,7 @@ extern "C" void PipboyObject_AddMember(void* self, void* a2, void* a3);
 
 extern "C" void* PipboyObject_CreateMember_PipboyArray(void* self, void* arName)
 {
-    void* mem = MemoryManager::Instance().Allocate(0x80, 0, false);
+    void* mem = operator new(0x80);
     void* pmember;
     if (mem != nullptr) {
         pmember = PipboyArray_ctor(mem, self);
@@ -1164,7 +1166,7 @@ void PipboyObject_AddMember(unsigned __int64, unsigned __int64, unsigned __int64
 
 unsigned __int64 PipboyObject_CreateMember_PipboyObject(unsigned __int64 auiArg0, unsigned __int64 arName)
 {
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x98, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x98);
 	unsigned __int64 result;
 	if (r1)
 	{
@@ -1336,7 +1338,7 @@ struct BSTScatterTableEntry
 
 inline void PoolFree(void* block)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    ourFree(block);
 }
 
 struct BSTScatterTableBase
@@ -1517,6 +1519,14 @@ template BSTSet<ENUM_FORM_ID>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140c086f0
 namespace ns_PipboyInventoryData_dtor {
+struct PipboyInventoryData
+{
+    char pad0[0x150];
+    char* SortedItems_pBuffer; // +0x150
+    char pad158[0x8];
+    unsigned int SortedItems_iSize; // +0x160
+};
+
 void BSTScatterTableBase_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy(char*);
 void BSTArrayHeapAllocator_Deallocate(char*);
 void BSTArrayBase_dtor(char*);
@@ -1541,10 +1551,10 @@ extern void* imp_DeleteCriticalSection;
 void PipboyInventoryData_dtor(char* self)
 {
     BSTScatterTableBase_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy((self + 0x170));
-    char* sortedItemsBuffer = *reinterpret_cast<char**>((self + 0x150));
+    char* sortedItemsBuffer =reinterpret_cast<PipboyInventoryData*>(self)->SortedItems_pBuffer;
     if (sortedItemsBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate((self + 0x150));
-        *reinterpret_cast<uint32_t*>((self + 0x160)) = 0;
+        reinterpret_cast<PipboyInventoryData*>(self)->SortedItems_iSize = 0;
     }
     BSTArrayBase_dtor((self + 0x160));
     BSTArrayHeapAllocator_dtor((self + 0x150));
@@ -1610,19 +1620,20 @@ extern void* imp_DeleteCriticalSection;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void PipboyMapData_dtor(char* self)
 {
+    fields::PipboyMapData* pThis = reinterpret_cast<fields::PipboyMapData*>(self);
     BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject((self + 0x1B8));
     BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject((self + 0x188));
-    char* doorRefrHandlesBuffer = *reinterpret_cast<char**>((self + 0x168));
+    char* doorRefrHandlesBuffer =reinterpret_cast<char*&>(pThis->DoorRefrHandles_pBuffer);
     if (doorRefrHandlesBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate((self + 0x168));
-        *reinterpret_cast<uint32_t*>((self + 0x178)) = 0;
+        pThis->DoorRefrHandles_iSize = 0;
     }
     BSTArrayBase_dtor((self + 0x178));
     BSTArrayHeapAllocator_dtor((self + 0x168));
-    char* doorMarkersBuffer = *reinterpret_cast<char**>((self + 0x150));
+    char* doorMarkersBuffer =reinterpret_cast<char*&>(pThis->DoorMarkers_pBuffer);
     if (doorMarkersBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate((self + 0x150));
-        *reinterpret_cast<uint32_t*>((self + 0x160)) = 0;
+        pThis->DoorMarkers_iSize = 0;
     }
     BSTArrayBase_dtor((self + 0x160));
     BSTArrayHeapAllocator_dtor((self + 0x150));
@@ -1897,7 +1908,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ActorValueEvents::ActorValueChangedE
 {
     object->BSTEventSink<ActorValueEvents::ActorValueChangedEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1922,7 +1933,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BGSActorCellEvent>* object, unsigned
 {
     object->BSTEventSink<BGSActorCellEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1949,7 +1960,7 @@ void* ScalarDeletingDestructor(BSTEventSink<FavoriteMgr_Events::ComponentFavorit
 {
     object->BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1976,7 +1987,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ActorEquipManagerEvent::Event>* obje
 {
     object->BSTEventSink<ActorEquipManagerEvent::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2003,7 +2014,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ActorItemEquipped::Event>* object, u
 {
     object->BSTEventSink<ActorItemEquipped::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2030,7 +2041,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BGSInventoryItemEvent::Event>* objec
 {
     object->BSTEventSink<BGSInventoryItemEvent::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2057,7 +2068,7 @@ void* ScalarDeletingDestructor(BSTEventSink<CustomMarkerUpdate::Event>* object, 
 {
     object->BSTEventSink<CustomMarkerUpdate::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2084,7 +2095,7 @@ void* ScalarDeletingDestructor(BSTEventSink<HolotapeStateChanged::Event>* object
 {
     object->BSTEventSink<HolotapeStateChanged::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2111,7 +2122,7 @@ void* ScalarDeletingDestructor(BSTEventSink<HourPassed::Event>* object, unsigned
 {
     object->BSTEventSink<HourPassed::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2138,7 +2149,7 @@ void* ScalarDeletingDestructor(BSTEventSink<LevelIncrease::Event>* object, unsig
 {
     object->BSTEventSink<LevelIncrease::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2165,7 +2176,7 @@ void* ScalarDeletingDestructor(BSTEventSink<LoadingStatusChanged::Event>* object
 {
     object->BSTEventSink<LoadingStatusChanged::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2192,7 +2203,7 @@ void* ScalarDeletingDestructor(BSTEventSink<LocalMapCameraUpdate::Event>* object
 {
     object->BSTEventSink<LocalMapCameraUpdate::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2219,7 +2230,7 @@ void* ScalarDeletingDestructor(BSTEventSink<LocationMarkerArrayUpdate::Event>* o
 {
     object->BSTEventSink<LocationMarkerArrayUpdate::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2246,7 +2257,7 @@ void* ScalarDeletingDestructor(BSTEventSink<PlayerCharacterQuestEvent::Event>* o
 {
     object->BSTEventSink<PlayerCharacterQuestEvent::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2273,7 +2284,7 @@ void* ScalarDeletingDestructor(BSTEventSink<PlayerDifficultySettingChanged::Even
 {
     object->BSTEventSink<PlayerDifficultySettingChanged::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2300,7 +2311,7 @@ void* ScalarDeletingDestructor(BSTEventSink<PlayerInDialogueChanged::Event>* obj
 {
     object->BSTEventSink<PlayerInDialogueChanged::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2327,7 +2338,7 @@ void* ScalarDeletingDestructor(BSTEventSink<PlayerLifeStateChanged::Event>* obje
 {
     object->BSTEventSink<PlayerLifeStateChanged::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2354,7 +2365,7 @@ void* ScalarDeletingDestructor(BSTEventSink<TESQuestEvent::Event>* object, unsig
 {
     object->BSTEventSink<TESQuestEvent::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2381,7 +2392,7 @@ void* ScalarDeletingDestructor(BSTEventSink<TravelMarkerStateChange::Event>* obj
 {
     object->BSTEventSink<TravelMarkerStateChange::Event>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2408,7 +2419,7 @@ void* ScalarDeletingDestructor(BSTEventSink<InventoryInterface::FavoriteChangedE
 {
     object->BSTEventSink<InventoryInterface::FavoriteChangedEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2435,7 +2446,7 @@ void* ScalarDeletingDestructor(BSTEventSink<SPECIALMenuEvent::NameChangedEvent>*
 {
     object->BSTEventSink<SPECIALMenuEvent::NameChangedEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2462,7 +2473,7 @@ void* ScalarDeletingDestructor(BSTEventSink<PerkValueEvents::PerkEntryUpdatedEve
 {
     object->BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2487,7 +2498,7 @@ void* ScalarDeletingDestructor(BSTEventSink<PerkPointIncreaseEvent>* object, uns
 {
     object->BSTEventSink<PerkPointIncreaseEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2514,7 +2525,7 @@ void* ScalarDeletingDestructor(BSTEventSink<PerkValueEvents::PerkValueChangedEve
 {
     object->BSTEventSink<PerkValueEvents::PerkValueChangedEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2541,7 +2552,7 @@ void* ScalarDeletingDestructor(BSTEventSink<RadioManager::PipboyFrequencyDetecti
 {
     object->BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2568,7 +2579,7 @@ void* ScalarDeletingDestructor(BSTEventSink<RadioManager::PipboyRadioTuningEvent
 {
     object->BSTEventSink<RadioManager::PipboyRadioTuningEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2593,7 +2604,7 @@ void* ScalarDeletingDestructor(BSTEventSink<PlayerUpdateEvent>* object, unsigned
 {
     object->BSTEventSink<PlayerUpdateEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2618,7 +2629,7 @@ void* ScalarDeletingDestructor(BSTEventSink<TESLocationClearedEvent>* object, un
 {
     object->BSTEventSink<TESLocationClearedEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2647,7 +2658,7 @@ TrackedStatsEventSink* BSTEventSink_TESTrackedStatsEvent_scalar_deleting_dtor(Tr
     sink->vtable = &BSTEventSink_TESTrackedStatsEvent_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -2674,7 +2685,7 @@ void* ScalarDeletingDestructor(BSTEventSink<Workshop::WorkshopModeEvent>* object
 {
     object->BSTEventSink<Workshop::WorkshopModeEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2685,7 +2696,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyInventoryData {
 struct BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr { char pad00[0x10]; BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyInventoryData(BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* self, uint32_t flags) {
@@ -2705,7 +2716,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyObject_BSTScatterTableDefa
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2716,7 +2727,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MagicItem_PipboyObject {
 struct BSTScatterTableEntry_MagicItem_ptr_PipboyObject_ptr { char pad00[0x10]; BSTScatterTableEntry_MagicItem_ptr_PipboyObject_ptr* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_MagicItem_PipboyObject(BSTScatterTableEntry_MagicItem_ptr_PipboyObject_ptr* self, uint32_t flags) {
@@ -2731,7 +2742,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_MagicItem_PipboyObject(BSTScatte
 // @f4 0x140c09820
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSComponent {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSComponent(void** self, uint32_t flags) {
@@ -2746,7 +2757,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSComponent(void** self, uint32
 // @f4 0x140c09870
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MapMarkerData {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_MapMarkerData(void** self, uint32_t flags) {
@@ -2771,7 +2782,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSInstancedQuestObjective(BSTSc
     apObject->pNext = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apObject, false);
+        operator delete(apObject);
     }
     return apObject;
 }
@@ -2782,7 +2793,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_PipboyObj
 struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_PipboyObject(BSTScatterTableEntry* self, uint32_t flags) {
@@ -2826,7 +2837,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ActiveEffect(BSTScatterTableEntr
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2842,7 +2853,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_PipboyObject(void*
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2860,7 +2871,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_int(BSTScatterTa
     BSFixedStringCS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2878,7 +2889,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_TESObjectREFR(BS
     BSFixedStringCS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2887,7 +2898,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_TESObjectREFR(BS
 // @f4 0x140c09b00
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy(void** self, uint32_t flags) {

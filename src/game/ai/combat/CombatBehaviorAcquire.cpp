@@ -16,6 +16,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <type_traits>
 #include "TESForm.h"
 #include <windows.h>
@@ -225,14 +226,14 @@ void CombatBehaviorContextAcquireObject_LoadGame(uint64_t self, uint64_t apLoadG
     CombatAcquireObject_LoadGame(self, apLoadGameBuffer);
     CombatAcquireObject_LoadGame(self + 0x30, apLoadGameBuffer);
     const uint64_t callResult471 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    const uint64_t oldPath = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t oldPath =reinterpret_cast<const uint64_t&>(reinterpret_cast<CombatBehaviorContextAcquireObject*>(self)->spPath);
     if (oldPath == callResult471) {
         return;
     } else {
         if (callResult471 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult471)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0x60) = callResult471;
+reinterpret_cast<uint64_t&>(reinterpret_cast<CombatBehaviorContextAcquireObject*>(self)->spPath) = callResult471;
         if (oldPath == 0) {
             return;
         } else {
@@ -1485,7 +1486,7 @@ int CombatBehaviorAcquire_lambda_3305ca87_operator_call(Object* apArg1, Containe
             node->uiCount = count;
         }
         BGSInventoryItem* value = apArg1->ritem;
-        Object5* value4 = apArg1->arFunctor;
+        Object5* functor = apArg1->arFunctor;
         void* chosen;
         if (PowerArmor_IsPowerArmorBattery((__int64)value->pObject) != 0)
         {
@@ -1495,8 +1496,8 @@ int CombatBehaviorAcquire_lambda_3305ca87_operator_call(Object* apArg1, Containe
         {
             chosen = 0;
         }
-        value4->pbattery->m0 = chosen;
-        result = (value4->pbattery->m0 == 0);
+        functor->pbattery->m0 = chosen;
+        result = (functor->pbattery->m0 == 0);
     }
     return result;
 }
@@ -2552,7 +2553,7 @@ void CombatBehaviorTreeNode_ctor(ConditionalNode* node);
 ConditionalNode* CombatBehaviorTree_CreateConditionalNode_AIProcess(const ProcessPredicate& arCondition, bool abFail)
 {
     ConditionalNode* node = static_cast<ConditionalNode*>(
-        MemoryManager::Instance().Allocate(sizeof(ConditionalNode), 0, false));
+        operator new(sizeof(ConditionalNode)));
     if (node)
     {
         CombatBehaviorTreeNode_ctor(node);
@@ -2585,7 +2586,7 @@ struct TreeNode {
 
 static inline void* AllocateFromHeap(uint32_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Allocates a node, constructs its base, and stores the flag and a copy of the source value.
@@ -2664,7 +2665,7 @@ extern void CombatBehaviorTreeNode_ctor(Node* node);
 // Allocates and constructs a node holding a copy of the source value.
 Node* CombatBehaviorTree_CreateObject_CombatBehaviorAcquireFurniture(uint64_t* arData1)
 {
-    Node* node = static_cast<Node*>(MemoryManager::Instance().Allocate(0x30, 0, false));
+    Node* node = static_cast<Node*>(operator new(0x30));
     if (node != 0) {
         CombatBehaviorTreeNode_ctor(node);
         node->vtable = &CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorAcquireFurniture;
@@ -2690,7 +2691,7 @@ extern void CombatBehaviorTreeNode_ctor(Node* node);
 // Allocates and constructs a node holding a copy of the source value.
 Node* CombatBehaviorTree_CreateObject_CombatBehaviorAcquireItem(uint64_t* arData1)
 {
-    Node* node = static_cast<Node*>(MemoryManager::Instance().Allocate(0x30, 0, false));
+    Node* node = static_cast<Node*>(operator new(0x30));
     if (node != 0) {
         CombatBehaviorTreeNode_ctor(node);
         node->vtable = &CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorAcquireItem;
@@ -2723,7 +2724,7 @@ void CombatBehaviorTreeNode_ctor(AcquireResourceNode* node);
 
 AcquireResourceNode* CombatBehaviorTree_CreateObject_CombatBehaviorAcquireResource_BSFixedString_CombatBehaviorResource_PRIORITY_FLAGS(const BSFixedString* arData1, const int32_t* arData2, const int32_t* arData3)
 {
-    AcquireResourceNode* node = (AcquireResourceNode*)MemoryManager::Instance().Allocate(sizeof(AcquireResourceNode), 0, false);
+    AcquireResourceNode* node = (AcquireResourceNode*)operator new(sizeof(AcquireResourceNode));
     if (node)
     {
         CombatBehaviorTreeNode_ctor(node);
@@ -2799,7 +2800,7 @@ extern void CombatBehaviorTreeNode_ctor(Node* node);
 // Allocates and constructs a node holding a copy of the source value.
 Node* CombatBehaviorTree_CreateObject_CombatBehaviorFollowPath(uint64_t* arData1)
 {
-    Node* node = static_cast<Node*>(MemoryManager::Instance().Allocate(0x30, 0, false));
+    Node* node = static_cast<Node*>(operator new(0x30));
     if (node != 0) {
         CombatBehaviorTreeNode_ctor(node);
         node->vtable = &CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorFollowPath;
@@ -2840,7 +2841,7 @@ struct BehaviorNodeArgs
 
 BehaviorNode* BehaviorNodeArgs::CombatBehaviorTree_CreateObject_CombatBehaviorRepeat_float()
 {
-    BehaviorNode* node = static_cast<BehaviorNode*>(MemoryManager::Instance().Allocate(0x30, 0, false));
+    BehaviorNode* node = static_cast<BehaviorNode*>(operator new(0x30));
     if (node) {
         node->CombatBehaviorTreeNode_ctor();
         node->BehaviorNode::~CombatBehaviorTreeNodeObject1();
@@ -3117,7 +3118,7 @@ extern "C" {
 }
 
 void CombatBehaviorStack_Deallocate_CombatBehaviorFollowPath(CombatBehaviorStack* self) {
-    uint32_t* field_ptr = (uint32_t*)((uint8_t*)self + 0xC);
+    uint32_t* field_ptr = &((CombatBehaviorStack*)self)->uiSize;
     uint32_t val = *field_ptr;
     void* base_ptr = self->pBuffer;
     void* target_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)(val - 8));
@@ -4054,19 +4055,19 @@ CombatBehaviorTreeNodeObject3* CombatBehaviorTreeNodeObject3_ctor_CombatBehavior
 
 // @f4 0x1410d54e0
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorFindObject_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorFindObject>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorFindObject_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorFindObject_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorFindObject_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorFindObject_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorFindObject> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorFindObject_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorFindObject_vftable;
@@ -4076,19 +4077,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1410d5510
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorUseTurret_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorUseTurret>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorUseTurret_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorUseTurret_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorUseTurret_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorUseTurret_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorUseTurret> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorUseTurret_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorUseTurret_vftable;
@@ -4111,19 +4112,19 @@ DispatchObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_
 
 // @f4 0x1410d5570
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireItem>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireItem> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_vftable;
@@ -4133,19 +4134,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_Comba
 
 // @f4 0x1410d55a0
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindObject>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindObject> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_vftable;
@@ -4168,19 +4169,19 @@ DispatchObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_ctor(D
 
 // @f4 0x1410d5600
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_vftable;
@@ -4321,13 +4322,15 @@ uint64_t BGSObjectInstance_ctor(uint64_t, uint64_t);
 
 uint64_t CombatAcquireObject_ctor_BSPointerHandle(uint64_t self, uint64_t ahRef, uint64_t arObject, float afRadius, uint64_t arLocation, float afAngle)
 {
-    *reinterpret_cast<uint32_t*>((self + 8) - 0x8) = *reinterpret_cast<const uint32_t*>(ahRef);
+    CombatAcquireObject* pThis = reinterpret_cast<CombatAcquireObject*>(self);
+    NiPoint3* pPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<fields::CombatAcquireObject*>(self)->hRef_iBits = *reinterpret_cast<const uint32_t*>(ahRef);
     BGSObjectInstance_ctor((self + 8), arObject);
-    *reinterpret_cast<float*>(self + 0x18) = afRadius;
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(arLocation);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(arLocation + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = *reinterpret_cast<const uint32_t*>(arLocation + 0x8);
-    *reinterpret_cast<float*>(self + 0x28) = afAngle;
+    pThis->fRadius = afRadius;
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = reinterpret_cast<uint32_t&>(pPoint3->x);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = reinterpret_cast<uint32_t&>(pPoint3->y);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = reinterpret_cast<uint32_t&>(pPoint3->z);
+    pThis->fAngle = afAngle;
     return self;
 }
 }   // namespace ns_CombatAcquireObject_ctor_BSPointerHandle
@@ -4785,7 +4788,7 @@ struct ObjectData
     uint8_t pad2c[0x4];
     int SecondaryObject_hRef; // +0x30
     uint8_t pad34[0x4];
-    unsigned char m38; // +0x38
+    unsigned char SecondaryObject_Object; // +0x38
     uint8_t pad39[0xf];
     float SecondaryObject_fRadius; // +0x48
     float SecondaryObject_Location_x; // +0x4c
@@ -4800,7 +4803,7 @@ struct Object3
 {
     int hRef; // +0x0
     uint8_t pad4[0x4];
-    unsigned char m8; // +0x8
+    unsigned char Object; // +0x8
     uint8_t pad9[0xf];
     float fRadius; // +0x18
     float Location_x; // +0x1c
@@ -4821,7 +4824,7 @@ void* CombatBehaviorFindObject_ObjectData_ctor(ObjectData* apArg1, CombatAcquire
     apArg1->Object_Location_z = arObject->Location_z;
     apArg1->Object_fAngle = arObject->fAngle;
     apArg1->SecondaryObject_hRef = arSecondaryObject->hRef;
-    BGSObjectInstance_ctor(&apArg1->m38, &arSecondaryObject->m8);
+    BGSObjectInstance_ctor(&apArg1->SecondaryObject_Object, &arSecondaryObject->Object);
     apArg1->SecondaryObject_fRadius = arSecondaryObject->fRadius;
     apArg1->SecondaryObject_Location_x = arSecondaryObject->Location_x;
     apArg1->SecondaryObject_Location_y = arSecondaryObject->Location_y;
@@ -5186,7 +5189,6 @@ void CombatBehaviorAcquireFurniture_dtor(const CombatBehaviorAcquireFurniture* t
     if (oldInstanceData != 0) {
         const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldInstanceData)->value));
         if (atomicValue221 == 0) {
-            const uint64_t value281 = *reinterpret_cast<const uint64_t*>(oldInstanceData);
             delete reinterpret_cast<TBO_InstanceData*>(oldInstanceData);
         }
     }
@@ -5194,7 +5196,6 @@ void CombatBehaviorAcquireFurniture_dtor(const CombatBehaviorAcquireFurniture* t
     if (oldAimController != 0) {
         const uint32_t atomicValue471 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldAimController)->value));
         if (atomicValue471 == 0) {
-            const uint64_t value531 = *reinterpret_cast<const uint64_t*>(oldAimController);
             reinterpret_cast<NiRefObject*>(oldAimController)->DeleteThis();
         }
     }
@@ -5202,7 +5203,6 @@ void CombatBehaviorAcquireFurniture_dtor(const CombatBehaviorAcquireFurniture* t
     if (oldPath != 0) {
         const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPath)->value));
         if (atomicValue671 == 0) {
-            const uint64_t value731 = *reinterpret_cast<const uint64_t*>(oldPath);
             reinterpret_cast<DispatchInterface_4c*>(oldPath)->DeleteThis();
         }
     }
@@ -5556,7 +5556,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatAcquireSearchDebug
 {
     object->AutoRegisterCombatObject<CombatAcquireSearchDebugData>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5612,7 +5612,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAcquireSearchDebugData,
 {
     object->AutoRegisterCreator<CombatAcquireSearchDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5659,7 +5659,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAcqui
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatAcquireSearchDebugData, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5695,7 +5695,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAcquireSearchDebugData, C
 {
     object->BSTDerivedCreator<CombatAcquireSearchDebugData, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5719,7 +5719,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeConditionalNode<CombatBehaviorE
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5743,7 +5743,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeConditionalNode<CombatBehaviorE
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5763,7 +5763,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeCreateContextNode<CombatBehavio
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5791,7 +5791,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject1<CombatBehaviorAcqui
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5819,7 +5819,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject1<CombatBehaviorAcqui
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5849,7 +5849,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject1<CombatBehaviorFollo
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5869,7 +5869,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject1<CombatBehaviorRepea
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5883,7 +5883,7 @@ void CombatBehaviorTreeNode_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* CombatBehaviorTreeNodeObject3_scalar_deleting_dtor_CombatBehaviorAcquireResource(uint8_t* self, uint32_t flags) {
@@ -5910,7 +5910,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorFindOb
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5930,7 +5930,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorUseTur
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5950,7 +5950,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAc
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5970,7 +5970,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAc
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5990,7 +5990,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFi
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6010,7 +6010,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFo
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6030,7 +6030,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorUs
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6058,7 +6058,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeValueNodeT<unsigned int, Combat
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6086,7 +6086,7 @@ CombatAcquireSearchDebugData* CombatAcquireSearchDebugData_ScalarDeletingDestruc
     BSTArray_dtor_CombatAcquireSearchDebugData(debugData->searchData);
     CombatObjectBase_dtor(debugData);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(debugData, false);
+        operator delete(debugData);
     }
     return debugData;
 }
@@ -6157,7 +6157,7 @@ void* CombatBehaviorAcquireFurniture_scalar_deleting_dtor(CombatBehaviorAcquireF
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6211,7 +6211,7 @@ void* CombatBehaviorAcquireItem_scalar_deleting_dtor(CombatBehaviorAcquireItem* 
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6226,7 +6226,7 @@ void* CombatBehaviorContextAcquireObject_scalar_deleting_dtor(void* apArg1, int 
     CombatBehaviorContextAcquireObject_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6241,7 +6241,7 @@ void BSTArray_CombatBehaviorFindObject_ObjectData_BSTArrayHeapAllocator_dtor(voi
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* CombatBehaviorFindObject_scalar_deleting_dtor(CombatBehaviorFindObject* self, uint32_t flags) {
@@ -6266,7 +6266,7 @@ void* CombatBehaviorFollowPath_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatBehaviorFollowPath_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6303,7 +6303,7 @@ ObjectData* CombatAcquireSearchDebugData_ObjectData_scalar_deleting_dtor(ObjectD
 
 	if ((uiFlags & 1) != 0)
 	{
-		MemoryManager::Instance().Deallocate(pObjectData, false);
+		operator delete(pObjectData);
 	}
 	return pObjectData;
 }
@@ -6343,7 +6343,7 @@ extern "C" ObjectData* CombatBehaviorFindObject_ObjectData_scalar_deleting_dtor(
         }
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6660,7 +6660,7 @@ void CombatAcquireObject_Clear(uint8_t* self)
 {
     uint64_t l18[2];
     int32_t interlockedDecrement;
-    *(uint32_t*)(self) = BSUntypedPointerHandle_21_5_hNull;
+    reinterpret_cast<uint32_t&>(reinterpret_cast<CombatAcquireObject*>(self)->hRef) = BSUntypedPointerHandle_21_5_hNull;
     BGSObjectInstance_ctor_TESForm(((uint8_t*)l18), 0, 0);
     BGSObjectInstance_operator_assign((self + 0x8), ((uint8_t*)l18));
     uint64_t t0 = *(uint64_t*)((uint8_t*)l18 + 0x8);
@@ -6674,7 +6674,7 @@ void CombatAcquireObject_Clear(uint8_t* self)
     ((fields::CombatAcquireObject *)self)->Location_x = NiPoint3_ZERO;
     ((fields::CombatAcquireObject *)self)->Location_y = NiPoint3_ZERO_y;
     ((fields::CombatAcquireObject *)self)->Location_z = NiPoint3_ZERO_z;
-    ((uint32_t*)(self + 0x28))[0] = 0xff7fffffu;
+    ((uint32_t*)&((CombatAcquireObject*)self)->fAngle)[0] = 0xff7fffffu;
 }
 }   // namespace ns_CombatAcquireObject_Clear
 
@@ -7494,8 +7494,8 @@ public:
 template<typename T>
 void CombatBehaviorTreeNodeObjectBase<T>::ShrinkChildCount(void* apThread)
 {
-    int* counter = static_cast<int*>(apThread);
-    counter[3] += -8;
+    CombatBehaviorThread* counter = (CombatBehaviorThread*)apThread;
+    counter->Stack.uiSize += -8;
 }
 
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret>::ShrinkChildCount(void* node);
@@ -8817,12 +8817,12 @@ class CombatBehaviorAcquireFurniture;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireFurniture>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireFurniture>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireFurniture>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireFurniture>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -8833,12 +8833,12 @@ class CombatBehaviorAcquireItem;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireItem>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireItem>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireItem>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireItem_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireItem>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -8849,12 +8849,12 @@ class CombatBehaviorFindObject;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindObject>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindObject>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindObject>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindObject>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -8866,12 +8866,12 @@ class CombatBehaviorFollowPath;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFollowPath>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFollowPath>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFollowPath>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFollowPath>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -8883,12 +8883,12 @@ class CombatBehaviorUseTurret;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }

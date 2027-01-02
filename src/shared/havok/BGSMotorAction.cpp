@@ -28,7 +28,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "enums/BGSMotorAction.h"
 #include "enums/EXTRA_DATA_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1400599c0  shared/havok/BGSMotorAction.cpp:418
 namespace ns_BGSMotorAction_Add {
@@ -97,7 +97,7 @@ int BGSMotorAction_Add(TESObjectREFR& arReference, const BSFixedString& arTarget
 
     if (!found)
     {
-        action = (FanMotor*)MemoryManager::Instance().Allocate(0x40, 0, false);
+        action = (FanMotor*)operator new(0x40);
         if (action)
         {
             action->m8 = 0;
@@ -953,7 +953,7 @@ IBSTCreator<InitActionI>* AutoRegisterCreator_scalar_deleting_dtor_BGSMotorActio
 {
     object->IBSTCreator<InitActionI>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -976,7 +976,7 @@ IBSTCreator<InitActionI>* AutoRegisterFactory_scalar_deleting_dtor_BGSMotorActio
 {
     object->IBSTCreator<InitActionI>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -999,7 +999,7 @@ IBSTCreator<InitActionI>* BSTDerivedCreator_scalar_deleting_dtor_BGSMotorAction(
 {
     object->IBSTCreator<InitActionI>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1039,7 +1039,7 @@ void* BGSMotorAction_FanMotor_scalar_deleting_dtor(void* object, unsigned int fl
 {
     BGSMotorAction_FanMotor_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1253,7 +1253,6 @@ int BGSMotorAction_Action_Attach(__int64 obj, __int64 apWorld)
     __int64 value2;
     unsigned int value3;
     __int64 value4;
-    __int64 value5;
     bool bres = ((BGSMotorAction::Action*)obj)->bAttached == 0;
     if (bres) {
         value2 = apWorld;
@@ -1269,11 +1268,10 @@ int BGSMotorAction_Action_Attach(__int64 obj, __int64 apWorld)
         hknpActionManager_addAction(hknpBSWorld_getActionManager(apWorld), (__int64)&value4, obj);
         ((BGSMotorAction::Action*)obj)->bAttached = 1;
         if (value2 != 0) {
-            value5 = value2;
             if (value3 == 0) {
-                hknpBSWorld_unmarkForRead(value5);
+                hknpBSWorld_unmarkForRead(value2);
             } else {
-                hknpBSWorld_unmarkForWrite(value5);
+                hknpBSWorld_unmarkForWrite(value2);
             }
         }
     }

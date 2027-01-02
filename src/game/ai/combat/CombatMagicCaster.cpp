@@ -1163,6 +1163,12 @@ void CombatMagicCaster_SaveGame(const CombatMagicCaster* apThis, unsigned __int6
 
 // @f4 0x141054670  game/ai/combat/CombatMagicCaster.cpp:778
 namespace ns_CombatMagicCaster_LoadGame {
+struct CombatMagicCaster
+{
+    char pad0[0x10];
+    uint64_t spMagicItem; // +0x10
+};
+
 uint64_t CombatObjectT_LoadGame_CombatFormObject();
 uint64_t CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(uint64_t);
 class CombatInventoryItemMagic {
@@ -1210,11 +1216,10 @@ void CombatMagicCaster_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
         if (callResult241 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0x10) = callResult241;
+        reinterpret_cast<CombatMagicCaster*>(self)->spMagicItem = callResult241;
         if (oldMagicItem != 0) {
             const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldMagicItem)->value));
             if (atomicValue561 == 0) {
-                const uint64_t value621 = *reinterpret_cast<const uint64_t*>(oldMagicItem);
                 reinterpret_cast<NiRefObject*>(oldMagicItem)->DeleteThis();
             }
         }
@@ -1570,8 +1575,8 @@ struct CombatMagicCaster
 
 struct Object2
 {
-    void* m0; // +0x0
-    unsigned char m8; // +0x8
+    void* pObject; // +0x0
+    unsigned char hObject; // +0x8
 };
 
 struct BSPointerHandle_Actor
@@ -1608,7 +1613,7 @@ int CombatMagicCaster::CheckTargetValid(void* apCombatController)
     CombatHandlePtr_Actor sptarget;
     Object2* result = GetMagicTarget(tmp, apCombatController);
     sptarget.spObject = 0;
-    BSPointerHandle_Actor* sub = (BSPointerHandle_Actor*)&result->m8;
+    BSPointerHandle_Actor* sub = (BSPointerHandle_Actor*)&result->hObject;
     Object4* value5;
     void* value6;
     if (sub->iBits != 0)
@@ -1620,7 +1625,7 @@ int CombatMagicCaster::CheckTargetValid(void* apCombatController)
     else
     {
         value5 = 0;
-        value6 = result->m0;
+        value6 = result->pObject;
     }
     void* value7 = spMagicItem;
     sptarget.pObject = value6;
@@ -2975,7 +2980,7 @@ struct CombatMagicCasterRestore {
     uint8_t unk00[0x10];
     NiPointer_CombatInventoryItemMagic spMagicItem;   // 10
     void* pMagic;                  // 18
-    uint8_t unk20[4];             // 20
+    uint8_t fCastStartTimeStamp[4];             // 20
     uint32_t fTotalMagnitude;               // 24
     ActorValueInfo* pActorValue;        // 28
 };
@@ -2991,7 +2996,7 @@ void CombatMagicCasterRestore_LoadGame(CombatMagicCasterRestore* restore, BGSLoa
     CombatObjectT_LoadGame_CombatFormObject(restore, apLoadGameBuffer);
     restore->spMagicItem = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);
     restore->pMagic = restore->spMagicItem.m_pObject->GetMagic();
-    AITimeStamp_LoadGame(restore->unk20, apLoadGameBuffer);
+    AITimeStamp_LoadGame(restore->fCastStartTimeStamp, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &restore->fTotalMagnitude, 4, 4);
     uint32_t formID = 0;
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);
@@ -3289,13 +3294,13 @@ struct CasterVTable
 };
 
 // A magic caster whose first word is its virtual table.  src: reasoned name
-struct MagicCaster
+struct CombatMagicCasterStagger
 {
     CasterVTable* vtable;
 };
 
 // CombatMagicCasterStagger, virtual function slot 7.  src: RTTI + owner
-bool CombatMagicCasterStagger_IsStaggered(MagicCaster* self, void* apCombatController)
+bool CombatMagicCasterStagger_IsStaggered(CombatMagicCasterStagger* self, void* apCombatController)
 {
     CombatHandlePtr_Actor sptarget;
     bool result = false;
@@ -5047,14 +5052,14 @@ void CombatMagicCasterReanimate_dtor(CombatMagicCasterReanimate* apArg1)
             value->DeleteThis();
         }
     }
-    CombatInventoryItemMagic* value3 = apArg1->spMagicItem;
+    CombatInventoryItemMagic* magicItem = apArg1->spMagicItem;
     apArg1->m0 = CombatMagicCaster_vftable;
-    if (value3 != 0)
+    if (magicItem != 0)
     {
-        long count1 = _InterlockedDecrement((long*)&value3->m_uiRefCount);
+        long count1 = _InterlockedDecrement((long*)&magicItem->m_uiRefCount);
         if (count1 == 0)
         {
-            value3->DeleteThis();
+            magicItem->DeleteThis();
         }
     }
     CombatObjectBase_dtor(apArg1);

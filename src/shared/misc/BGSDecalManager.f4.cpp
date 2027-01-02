@@ -15,6 +15,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "NiAVObject.h"
@@ -555,7 +556,6 @@ struct BSDecalGeometry
 class BSTempEffect : public NiRefObject
 {
 public:
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     BSTempEffect();
     virtual void TempEffect10();
     virtual void TempEffect18();
@@ -2415,7 +2415,6 @@ class BGSDecalEmitter {
 public:
     int iDecalsToEmit;bool bFinished;BGSImpactData* pDecalImpactData;NiPointer<BSTempEffectParticle> spParticleData;
     ~BGSDecalEmitter(){spParticleData=0;}
-    static void operator delete(void* memory){MemoryManager::Instance().Deallocate(memory,false);}
 };
 namespace BSContainer {
     enum ForEachResult { Stop,Continue };

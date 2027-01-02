@@ -763,12 +763,9 @@ __int64 Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash(__int64);
 __int64 Scaleform_HashSetBase_findIndex_ParagraphFormat(__int64 self, __int64 key)
 {
     __int64 table;
-    __int64 v1005;
     __int64 v1007;
     __int64 v1023;
     __int64 v1024;
-    __int64 v1025;
-    __int64 v1026;
     __int64 v1027;
     __int64 v1028;
     __int64 v1029;
@@ -778,16 +775,13 @@ __int64 Scaleform_HashSetBase_findIndex_ParagraphFormat(__int64 self, __int64 ke
     __int64 t11;
     table = *(__int64*)((char*)(self));
     if (table == (__int64)0) {
-        v1005 = (__int64)(-1);
-        return v1005;
+        return (__int64)(-1);
     }
     v1007 = *(__int64*)((char*)(key));
     v1023 = Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash(v1007) & *(__int64*)((char*)(table) + 8);
     v1024 = v1023;
-    v1025 = v1023 + (__int64)1;
-    t3 = v1025 << 1;
-    v1026 = v1023 + t3;
-    t4 = v1026 << 3;
+    t3 = (v1023 + (__int64)1) << 1;
+    t4 = (v1023 + t3) << 3;
     v1027 = table + t4;
     if (*(__int64*)((char*)(v1027)) != (__int64)(-2) && *(__int64*)((char*)(v1027) + 8) == v1023) {
         for (;;) {
@@ -978,7 +972,7 @@ struct TextFormat
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0xf];
-    unsigned char m20; // +0x20
+    unsigned char Url; // +0x20
     uint8_t pad21[0xf];
     void* pImageDesc; // +0x30
     void* pFontHandle; // +0x38
@@ -1022,7 +1016,7 @@ TextFormat* Scaleform_Render_Text_TextFormat_ctor_Allocator_Text_Core(TextFormat
     apArg1->pAllocator = allocator;
     apArg1->RefCount = 1;
     Scaleform_StringDH_CopyConstructHelper(&apArg1->m10, &srcfmt->m10, srcfmt->FontList_pHeap);
-    Scaleform_StringDH_CopyConstructHelper(&apArg1->m20, &srcfmt->m20, srcfmt->FontList_pHeap);
+    Scaleform_StringDH_CopyConstructHelper(&apArg1->Url, &srcfmt->m20, srcfmt->FontList_pHeap);
     if (srcfmt->pImageDesc != 0)
     {
         ++srcfmt->pImageDesc->RefCount;
@@ -1131,7 +1125,7 @@ struct TextFormat
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0xf];
-    unsigned char m20; // +0x20
+    unsigned char Url; // +0x20
     uint8_t pad21[0xf];
     void* pImageDesc; // +0x30
     void* pFontHandle; // +0x38
@@ -1151,7 +1145,7 @@ TextFormat* Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(TextFormat* apArg1,
     apArg1->RefCount = 1;
     apArg1->pAllocator = 0;
     Scaleform_StringDH_ctor_MemoryHeap_SF_String(&apArg1->m10, (pheap != 0 ? pheap : Scaleform_Memory_pGlobalHeap));
-    Scaleform_StringDH_ctor_MemoryHeap_SF_String(&apArg1->m20, (pheap != 0 ? pheap : Scaleform_Memory_pGlobalHeap));
+    Scaleform_StringDH_ctor_MemoryHeap_SF_String(&apArg1->Url, (pheap != 0 ? pheap : Scaleform_Memory_pGlobalHeap));
     apArg1->pImageDesc = 0;
     apArg1->pFontHandle = 0;
     apArg1->m44 = 0;
@@ -2956,7 +2950,7 @@ struct ParagraphFormat
     uint64_t pTabStops;
     uint16_t BlockIndent;
     uint16_t Indent;
-    uint16_t RightMargin;
+    uint16_t Leading;
     uint16_t LeftMargin;
     uint16_t unk20;
     uint16_t PresentMask;
@@ -2966,7 +2960,7 @@ struct ParagraphFormat
 void ParagraphFormat::SetLeading(uint16_t value)
 {
     PresentMask |= 8;
-    RightMargin = value;
+    Leading = value;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetLeading
 

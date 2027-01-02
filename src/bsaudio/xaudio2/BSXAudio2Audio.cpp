@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include <stdint.h>
@@ -39,13 +40,13 @@
 namespace ns_BSXAudio2Audio_GetSystemName {
 extern char XAudio2Name;
 
-class BGSProcedureRangeExecState
+class BSXAudio2Audio
 {
 public:
     const void* BSXAudio2Audio_GetSystemName() const;
 };
 
-const void* BGSProcedureRangeExecState::BSXAudio2Audio_GetSystemName() const
+const void* BSXAudio2Audio::BSXAudio2Audio_GetSystemName() const
 {
     return &XAudio2Name;
 }
@@ -1453,7 +1454,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BSXAudio2Audio, BSTCreateFact
 {
     object->AutoRegisterCreator<BSXAudio2Audio, BSTCreateFactoryManager<BSFixedString, BSAudio, 4>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1502,7 +1503,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BSXAudio2Au
 {
     object->AutoRegisterFactory<BSTDerivedCreator<BSXAudio2Audio, BSAudio>, BSTCreateFactoryManager<BSFixedString, BSAudio, 4>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1538,7 +1539,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BSXAudio2Audio, BSAudio>* objec
 {
     object->BSTDerivedCreator<BSXAudio2Audio, BSAudio>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1563,7 +1564,7 @@ void* ScalarDeletingDestructor(IBSTCreator<BSAudio>* object, unsigned int flags)
 {
     object->IBSTCreator<BSAudio>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1607,7 +1608,7 @@ BSXAudio2Audio* __fastcall BSXAudio2Audio_scalar_deleting_dtor(BSXAudio2Audio* t
     BSAudio_dtor(thisptr);
     if (deallocate & 1)
     {
-        MemoryManager::Instance().Deallocate(thisptr, false);
+        operator delete(thisptr);
     }
     return thisptr;
 }
@@ -1684,7 +1685,7 @@ void* BSXAudio2Graph_scalar_deleting_dtor(BSXAudio2Graph* apArg1, int apArg2)
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1699,7 +1700,7 @@ void* MonitorAPO_scalar_deleting_dtor(void* apArg1, int apArg2)
     CXAPOBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1913,7 +1914,7 @@ void BSAudio_ctor(Result1*);
 
 Result1* BSTDerivedCreator_BSXAudio2Audio_BSAudio_Create()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x30, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x30));
 	if (r1)
 	{
 	BSAudio_ctor(r1);

@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <atomic>
 #include "BSSpinLock.h"
@@ -40,7 +41,7 @@ void BSShaderData_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void BSMaterialDB_DBTraits_Destroy(void** arpMaterialData) {
@@ -143,8 +144,8 @@ enum ErrorCode { RC_OK = 0, RC_NOT_FOUND = 6 };
 struct ID
 {
     uint32_t uiFile;
-    uint32_t uiDir;
     uint32_t uiExt;
+    uint32_t uiDir;
 };
 }
 
@@ -172,7 +173,7 @@ extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 BSResource::ErrorCode BSMaterialDB::Request(const BSResource::ID& arNameID, RHandle& arResult, bool aAllowSearch, uint32_t aPriority)
 {
     DBTraits::ArgsType args;
-    args.IsEffectMaterial = arNameID.uiDir == BSMaterialDB_MaterialIDBGEM_uiExt;
+    args.IsEffectMaterial = arNameID.uiExt == BSMaterialDB_MaterialIDBGEM_uiExt;
     BSResource::ErrorCode eResult = BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData((MaterialEntryDB*)(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x100), 0, arNameID, arResult, aAllowSearch, aPriority, args);
     if (eResult == BSResource::RC_NOT_FOUND)
         BSResource_IEntryDB_QRequestQueuedCB_instance();
@@ -783,11 +784,20 @@ bool BSMaterialDB_QueuedHandles_TryCompleteTask(BSMaterialDB_QueuedHandles* self
 }   // namespace ns_BSMaterialDB_QueuedHandles_TryCompleteTask
 
 // @f4 0x141c9d800  bsmain/BSMaterialDB.cpp:37
+namespace BSMaterialDB
+{
+struct NameContext
+{
+    char pad0[0x108];
+    void* pName; // +0x108
+};
+}
+
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
 void* BSMaterialDB_NameContext_ctor(char* apThis, const char* apNameText)
 {
-	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apNameText, "materials\\");
+	reinterpret_cast<BSMaterialDB::NameContext*>(apThis)->pName = BSResource_PrepareName(apThis, 0x104, apNameText, "materials\\");
 	return apThis;
 }
 
@@ -940,11 +950,6 @@ struct BSTAtomicValue {
     void Decrement() { _InterlockedDecrement(&value); }
 };
 
-inline void* MemoryAllocate(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
 struct SpinWait {
     uint32_t uiCount;
 
@@ -1064,7 +1069,7 @@ ShaderEntry* BSResource_REntryCache::BSResource_REntryCache_Acquire_BSShaderData
                 if (pOld && pOld != &BSResource_REntryCache_deadbeef_BSShaderData)
                     InsertEntry(ppNewTable, uiNewSize, pOld);
             }
-            void* pMemory = MemoryAllocate(sizeof(ShaderEntry));
+            void* pMemory = operator new(sizeof(ShaderEntry));
             pEntry = pMemory ? static_cast<ShaderEntry*>(pMemory)->Construct(arID) : 0;
             arFunctor(*pEntry);
             InsertEntry(ppNewTable, uiNewSize, pEntry);
@@ -1133,9 +1138,6 @@ public:
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -1540,7 +1542,7 @@ struct Object
     void* field2;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -1553,7 +1555,7 @@ void* BSTObjectArena_ctor_BSShaderData(void* apArg1)
     obj->field4 = nullptr;
     obj->field1 = nullptr;
     obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -1583,8 +1585,8 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 struct Object
 {
     uint8_t pad0[0x18];
-    void* field1;
-    void* field2;
+    void* pNext;
+    void* Data;
     int32_t field3;
 };
 
@@ -1592,8 +1594,8 @@ void* BSResource_Entry_ctor_BSShaderData(void* apArg1, const BSResource::ID& arN
 {
     BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
-    obj->field1 = nullptr;
-    obj->field2 = nullptr;
+    obj->pNext = nullptr;
+    obj->Data = nullptr;
     obj->field3 = 0;
     return apArg1;
 }
@@ -2560,7 +2562,7 @@ void* BSResource_EntryDB_BSMaterialDB_DBTraits_scalar_deleting_dtor(void* apArg1
     BSResource_EntryDB_BSMaterialDB_DBTraits_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2574,7 +2576,7 @@ void* BSShaderData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShaderData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2627,7 +2629,7 @@ BSQueuedResourceCollection_HandleEntry* BSQueuedResourceCollection_HandleEntry::
     }
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2696,7 +2698,7 @@ QueuedHandles* BSMaterialDB_QueuedHandles_scalar_deleting_dtor(QueuedHandles* se
 {
     self->~QueuedHandles();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3581,7 +3583,7 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(HeapObject* object, void* argum
 // Allocates a heap object, initialises its base and clears its trailing fields.
 HeapObject* BSResource_REntryCache_Create_BSShaderData(void* owner, void* arID)
 {
-    HeapObject* object = static_cast<HeapObject*>(MemoryManager::Instance().Allocate(sizeof(HeapObject), 0, false));
+    HeapObject* object = static_cast<HeapObject*>(operator new(sizeof(HeapObject)));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->field_18 = 0;

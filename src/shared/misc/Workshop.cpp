@@ -12,6 +12,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "BSFixedString.h"
 #include "BaseFormComponent.h"
@@ -930,16 +931,13 @@ uint64_t Workshop_lambda_b620b0be_operator_call(lambda_b620b0be*, BGSConstructib
 
 uint32_t Workshop_lambda_1e44b046_operator_call(lambda_1e44b046* self, layout::Attachment_Mod* arMod, layout::BGSMod_ObjectIndexData* arData)
 {
-    const uint8_t value41 = arData->bDisabled;
-    if (value41 == 0) {
-        const uint64_t value111 = reinterpret_cast<uint64_t>(self->abIgnoreCollections);
-        const uint8_t value141 = *reinterpret_cast<const uint8_t*>(value111);
+    if (arData->bDisabled == 0) {
+        const uint8_t value141 = *reinterpret_cast<const uint8_t*>(self->abIgnoreCollections);
         if ((value141 == 0) || (static_cast<uint8_t>(((arMod->iFormFlags) >> 7)) & 1) == 0) {
-            const lambda_aabeb3da* value341 = self->arFunctor;
+            const lambda_aabeb3da* functor = self->arFunctor;
             BGSConstructibleObject* callResult411 = BGSConstructibleObject_FindRecipe(reinterpret_cast<uint64_t>(arMod));
             if (!((callResult411 == 0) || ((static_cast<uint8_t>(((callResult411->iFormFlags) >> 5)) & 1) != 0))) {
-                lambda_b620b0be* value621 = value341->_processConstructibleObject;
-                Workshop_lambda_b620b0be_operator_call(value621, callResult411);
+                Workshop_lambda_b620b0be_operator_call(functor->_processConstructibleObject, callResult411);
             }
         }
     }
@@ -956,11 +954,11 @@ uint32_t Workshop_lambda_4f1c626a_operator_call(uint64_t self, uint64_t apForm, 
     if (value1 != 8) {
         return 1;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value3);
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value3);
+    const uint64_t functor = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t useCount = *reinterpret_cast<const uint64_t*>(functor + 0x8);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(functor);
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(useCount);
+    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(useCount);
     Workshop_AggregateItemAndCount_TESForm(value4, apForm, (value5 > static_cast<uint32_t>(aCount)) ? value6 : static_cast<uint32_t>(aCount));
     return 1;
 }
@@ -1068,7 +1066,7 @@ struct std_function {
 
 // src: PC_PDB_2019 0x14021e1f0
 std_function::std_function(const Lambda& _Func) {
-    Impl* p = (Impl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    Impl* p = (Impl*)operator new(0x20);
     if (!p) {
         imp_Xbad_alloc_std_YAXXZ_address();
     }
@@ -1109,7 +1107,7 @@ struct std_function_BSContainer_ForEachResult_PowerUtils_GridConnection
 
 std_function_BSContainer_ForEachResult_PowerUtils_GridConnection* std_function_ctor_lambda_0fbe6c20(std_function_BSContainer_ForEachResult_PowerUtils_GridConnection* holder, const SourcePair* _Func)
 {
-    FuncImpl* impl = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    FuncImpl* impl = (FuncImpl*)operator new(0x20);
     if (!impl)
         imp_Xbad_alloc_std_YAXXZ();
 
@@ -1152,7 +1150,7 @@ struct std_function_BSContainer_ForEachResult_PowerUtils_GridConnection {
 
 std_function_BSContainer_ForEachResult_PowerUtils_GridConnection* std_function_ctor_lambda_99b9e662(std_function_BSContainer_ForEachResult_PowerUtils_GridConnection* target, const Source* _Func)
 {
-    FuncImpl* impl = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    FuncImpl* impl = (FuncImpl*)operator new(0x20);
     if (impl == 0) {
         imp_Xbad_alloc_std_YAXXZ_address();
         __assume(0);
@@ -1198,7 +1196,7 @@ struct std_function {
 
 std_function* std_function_ctor_lambda_ad2bacf6(std_function* holder, const Source* _Func)
 {
-    Impl* impl = (Impl*)MemoryManager::Instance().Allocate(0x30, 0, false);
+    Impl* impl = (Impl*)operator new(0x30);
     if (!impl)
         std::_Xbad_alloc();
 
@@ -1235,7 +1233,7 @@ struct std_function {
 
 std_function* std_function_ctor_lambda_c29ad068(std_function* self, Lambda* _Func)
 {
-    void* raw = MemoryManager::Instance().Allocate(32, 0, false);
+    void* raw = operator new(32);
     void* block = raw;
     if (!raw)
         std::_Xbad_alloc();
@@ -1613,21 +1611,29 @@ uint32_t AddUnique_TESObjectREFR_BSTArrayHeapAllocator(ElementArray* arArray, El
 }   // namespace ns_AddUnique_TESObjectREFR_BSTArrayHeapAllocator
 
 // @f4 0x14021efe0  bscore/bstarrayalg.h:395
+namespace PowerUtils
+{
+struct GridSaveLoadData
+{
+    unsigned int uiNode; // +0x0
+    unsigned int kConnection_uiConnection; // +0x4
+    unsigned int kConnection_uiConnector; // +0x8
+};
+}
+
 uint64_t Find_GridSaveLoadData(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSTObjectArena_Reserve_PowerUtils(uint64_t);
 
 uint64_t AddUnique_PowerUtils(uint64_t arObjectArena, uint64_t arValue, uint64_t arFunctor, uint64_t arg4)
 {
+    PowerUtils::GridSaveLoadData* pGridSaveLoadData = reinterpret_cast<PowerUtils::GridSaveLoadData*>(arValue);
     const uint64_t callResult1 = Find_GridSaveLoadData(arObjectArena, arValue, arFunctor, arg4);
     if (static_cast<uint32_t>(callResult1) == 0xffffffffu) {
         const uint64_t callResult2 = BSTObjectArena_Reserve_PowerUtils(arObjectArena);
         if (callResult2 != 0) {
-            const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arValue);
-            *reinterpret_cast<uint32_t*>(callResult2) = value3;
-            const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arValue + 0x4);
-            *reinterpret_cast<uint32_t*>(callResult2 + 0x4) = value5;
-            const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arValue + 0x8);
-            *reinterpret_cast<uint32_t*>(callResult2 + 0x8) = value7;
+            *reinterpret_cast<uint32_t*>(callResult2) = pGridSaveLoadData->uiNode;
+            *reinterpret_cast<uint32_t*>(callResult2 + 0x4) = pGridSaveLoadData->kConnection_uiConnection;
+            *reinterpret_cast<uint32_t*>(callResult2 + 0x8) = pGridSaveLoadData->kConnection_uiConnector;
             const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arObjectArena + 0x38);
             return static_cast<uint64_t>((value9 - 1));
         }
@@ -1866,7 +1872,7 @@ struct BlockArray
 void BlockArray::ClearArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator(bool abFreeMemory)
 {
     for (void* block : *this)
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     clear(abFreeMemory);
 }
 }   // namespace ns_ClearArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator
@@ -3695,7 +3701,7 @@ uint32_t BSTArray_ForEach_Workshop(const AllocationArray* allocations)
          entry != end; ++entry)
     {
         void* memory = *entry;
-        MemoryManager::Instance().Deallocate(memory, false);
+        operator delete(memory);
     }
     return BSContainer::Continue;
 }
@@ -3750,7 +3756,7 @@ __int64 BSTArray_ForEach_PowerUtils(BSTArray<PowerGrid*, BSTArrayHeapAllocator>*
         PowerGrid* element = *it;
         if (element != nullptr) {
             PowerUtils_PowerGrid_dtor(element);
-            MemoryManager::Instance().Deallocate(element, false);
+            operator delete(element);
         }
     }
     return ::BSContainer::Continue;
@@ -6569,6 +6575,12 @@ void BGSObjectInstanceExtra_ForEachAttachmentIndexAndRank_lambda_aabeb3da(void* 
 
 // @f4 0x140223f10  shared/tesforms/objects/TESObjectMISC.h:118
 namespace ns_TESObjectMISC_ForEachComponentAndCount_lambda_df16a1f2 {
+struct TESForm
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+};
+
 class TESForm;
 
 // The value half of a component pair.  src: reasoned
@@ -6648,7 +6660,7 @@ void TESObjectMISC::ForEachComponentAndCount(const F& aFunctor) const
     {
         TESForm* pForm = pCur->First;
         uint32_t uiCount = pCur->m_kValue.m_uCount;
-        if (*(const uint8_t*)((const char*)pForm + 0x1a) != 8)
+        if (pForm->cFormType != 8)
             continue;
 
         uint32_t uiMax = *aFunctor.m_puiCount;
@@ -10439,7 +10451,7 @@ struct TESObjectCELL
 struct TESObjectREFR
 {
     virtual void slot0();
-    virtual bool GetFormComponentType(void* owner, bool flag) throw();
+    virtual bool HasKeyword(void* owner, bool flag) throw();
 };
 
 // One element of the list.  src: reasoned name
@@ -10501,7 +10513,7 @@ int32_t TESObjectCELL_ForEachReference_lambda_1ffa9604(TESObjectCELL* self, Argu
 
         if (Workshop_WorkshopKeyword_pForm != NULL)
         {
-            if (element->filter.GetFormComponentType(Workshop_WorkshopKeyword_pForm, false))
+            if (element->filter.HasKeyword(Workshop_WorkshopKeyword_pForm, false))
             {
                 void** slot = (void**)BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(aFunc->arOUTWorkshopsA);
                 if (slot != NULL)
@@ -14372,7 +14384,7 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_df449300(Ni
     BSVisit::BSVisitControl result = BSVisit::kContinue;
     if (apAVObject != nullptr) {
         bhkNPCollisionObject* collision =
-            *reinterpret_cast<bhkNPCollisionObject**>(reinterpret_cast<char*>(apAVObject) + 0x100);
+            reinterpret_cast<bhkNPCollisionObject*&>(apAVObject->m_spCollisionObject);
         if (collision != nullptr && CallVirtualSlot<25>(collision) != nullptr) {
             hkAabb aabb;
             collision->GetAabb(aabb);
@@ -14582,7 +14594,7 @@ void* AllocateRecordBlock(size_t _Count)
     void* _Ptr = nullptr;
     if (_Count != 0) {
         if (_Count <= 0x7ffffffffffffffull) {
-            _Ptr = MemoryManager::Instance().Allocate(_Count * 32, 0, false);
+            _Ptr = operator new(_Count * 32);
         }
         if (_Ptr == nullptr) {
             std::_Xbad_alloc();
@@ -14608,7 +14620,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_0fbe6c20(size_t _Count)
@@ -14672,7 +14684,7 @@ struct GridAdjacencyFunctionImpl {  // std::_Func_impl<...>  // src: PDB 1.10.15
 // Allocates room for count stored callables from the game heap; throws bad_alloc on overflow or failure.
 static void* GameAllocate(unsigned __int64 size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 GridAdjacencyFunctionImpl* std_Allocate_lambda_8ecb0e8b(unsigned __int64 _Count, GridAdjacencyFunctionImpl*)
@@ -14704,7 +14716,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_929d9fe2(size_t _Count)
@@ -14730,7 +14742,7 @@ struct ArrayElement
 
 inline void* AllocateMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Allocates raw storage for count elements; throws bad_alloc when the size overflows or allocation fails.
@@ -14755,7 +14767,7 @@ const size_t entrySize = 32;
 
 inline void* AllocateEntries(size_t count)
 {
-    return MemoryManager::Instance().Allocate(count * entrySize, 0, false);
+    return operator new(count * entrySize);
 }
 
 void* std_Allocate_lambda_99b9e662(size_t _Count)
@@ -14788,7 +14800,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_ad2bacf6(size_t _Count)
@@ -14819,7 +14831,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_c29ad068(size_t _Count)
@@ -14853,7 +14865,7 @@ Element* std_Allocate_lambda_e0e04721(size_t _Count)
     {
         if (_Count <= 0xfffffffffffffffULL)
         {
-            _Ptr = (Element*)MemoryManager::Instance().Allocate(_Count * sizeof(Element), 0, false);
+            _Ptr = (Element*)operator new(_Count * sizeof(Element));
         }
         if (!_Ptr)
             std::_Xbad_alloc();
@@ -14966,7 +14978,7 @@ extern char std_Func_impl_vftable_lambda_054c0f92;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_054c0f92(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_054c0f92;
@@ -14983,7 +14995,7 @@ extern char std_Func_impl_vftable_lambda_0fbe6c20;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_0fbe6c20(CallbackOwner* owner, const CallbackCapture* capture)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_0fbe6c20;
@@ -15000,7 +15012,7 @@ extern char std_Func_impl_vftable_lambda_99b9e662;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_99b9e662(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_99b9e662;
@@ -15018,7 +15030,7 @@ extern char std_Func_impl_vftable_lambda_c29ad068;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_c29ad068(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_c29ad068;
@@ -15036,7 +15048,7 @@ extern char std_Func_impl_vftable_lambda_054c0f92;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_054c0f92(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_054c0f92;
@@ -15053,7 +15065,7 @@ extern char std_Func_impl_vftable_lambda_0fbe6c20;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_0fbe6c20(CallbackOwner* owner, const CallbackCapture* capture)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_0fbe6c20;
@@ -15070,7 +15082,7 @@ extern char std_Func_impl_vftable_lambda_99b9e662;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_99b9e662(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_99b9e662;
@@ -15088,7 +15100,7 @@ extern char std_Func_impl_vftable_lambda_c29ad068;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_c29ad068(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_c29ad068;
@@ -15106,7 +15118,7 @@ extern char std_Func_impl_vftable_lambda_054c0f92;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_054c0f92(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_054c0f92;
@@ -15124,7 +15136,7 @@ extern char std_Func_impl_vftable_lambda_0fbe6c20;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_0fbe6c20(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_0fbe6c20;
@@ -15142,7 +15154,7 @@ extern char std_Func_impl_vftable_lambda_99b9e662;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_99b9e662(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_99b9e662;
@@ -15160,7 +15172,7 @@ extern char std_Func_impl_vftable_lambda_c29ad068;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_c29ad068(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_c29ad068;
@@ -21588,11 +21600,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -21603,9 +21615,9 @@ void* BSTObjectArena_ctor_PowerUtils(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;

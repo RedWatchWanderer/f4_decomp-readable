@@ -4879,9 +4879,7 @@ uint64_t Scaleform_GFx_CompactedFont_dtor_ArrayUnsafeLH_POD(uint64_t self)
 {
     const uint64_t oldName = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (oldName != 0) {
-        const uint64_t value181 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value251 = *reinterpret_cast<const uint64_t*>(value181);
-        reinterpret_cast<MemoryHeap*>(value181)->Free(oldName);
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(oldName);
     }
     return Scaleform_RefCountNTSImplCore_dtor(self);
 }
@@ -5472,7 +5470,7 @@ struct FontData
 {
     void* m0;
     uint8_t pad8[0x20];
-    unsigned char m28;
+    unsigned char hRef;
     uint8_t pad29[0xf];
     void* Name;
     void* pTGData;
@@ -5516,7 +5514,7 @@ struct Object4
 
 struct Object5
 {
-    void* m0;
+    void* pObject;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -5574,9 +5572,9 @@ void Scaleform_GFx_FontData_dtor(FontData* apArg1)
     Object5* cur5 = (Object5*)value14;
     while ((cur6) != 0)
     {
-        if (cur5->m0 != 0)
+        if (cur5->pObject != 0)
         {
-            Scaleform_RefCountImpl_Release(cur5->m0);
+            Scaleform_RefCountImpl_Release(cur5->pObject);
         }
         cur5 = (Object5*)((uint8_t*)cur5 - 0x8);
         --cur6;
@@ -5587,7 +5585,7 @@ void Scaleform_GFx_FontData_dtor(FontData* apArg1)
         Scaleform_RefCountNTSImpl_Release(apArg1->pTGData);
     }
     apArg1->m0 = Scaleform_Render_Font_vftable;
-    Scaleform_Render_FontCacheHandleRef_releaseFont(&apArg1->m28);
+    Scaleform_Render_FontCacheHandleRef_releaseFont(&apArg1->hRef);
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
 }   // namespace ns_Scaleform_GFx_FontData_dtor
@@ -5643,7 +5641,7 @@ struct FontDataCompactedGfx
 {
     void* m0; // +0x0
     uint8_t pad8[0x20];
-    unsigned char m28; // +0x28
+    unsigned char hRef; // +0x28
     uint8_t pad29[0xf];
     void* __restrict Container_Data; // +0x38
     uint8_t pad40[0x10];
@@ -5687,7 +5685,7 @@ void Scaleform_GFx_FontDataCompactedGfx_dtor(FontDataCompactedGfx* apArg1)
     Scaleform_RefCountNTSImplCore_dtor(compacted);
     Scaleform_Memory_pGlobalHeap->Free((apArg1->Container_Data));
     apArg1->m0 = Scaleform_Render_Font_vftable;
-    Scaleform_Render_FontCacheHandleRef_releaseFont(&apArg1->m28);
+    Scaleform_Render_FontCacheHandleRef_releaseFont(&apArg1->hRef);
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedGfx_dtor
@@ -5701,9 +5699,9 @@ struct FontDataCompactedSwf
 {
     void* m0; // +0x0
     uint8_t pad8[0x20];
-    unsigned char m28; // +0x28
+    unsigned char hRef; // +0x28
     uint8_t pad29[0xf];
-    unsigned char m38; // +0x38
+    unsigned char Container; // +0x38
     uint8_t pad39[0x27];
     unsigned char m60; // +0x60
     uint8_t pad61[0x27];
@@ -5744,15 +5742,30 @@ void Scaleform_GFx_FontDataCompactedSwf_dtor(FontDataCompactedSwf* apArg1)
         Scaleform_Memory_pGlobalHeap->Free(apArg1->CompactedFontValue_Name_Data);
     }
     Scaleform_RefCountNTSImplCore_dtor(compacted);
-    Scaleform_ArrayPagedBase_ClearAndRelease_uchar(&apArg1->m38);
+    Scaleform_ArrayPagedBase_ClearAndRelease_uchar(&apArg1->Container);
     apArg1->m0 = Scaleform_Render_Font_vftable;
-    Scaleform_Render_FontCacheHandleRef_releaseFont(&apArg1->m28);
+    Scaleform_Render_FontCacheHandleRef_releaseFont(&apArg1->hRef);
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
 }   // namespace ns_Scaleform_GFx_FontDataCompactedSwf_dtor
 
 // @f4 0x142307a90  Scaleform/gfx/GFx_FontResource.cpp:1701
 namespace ns_Scaleform_GFx_FontResource_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+struct FontResource
+{
+    char pad0[0x18];
+    uint64_t pFont; // +0x18
+    char pad20[0x8];
+    uint64_t FontKey_pKeyInterface; // +0x28
+    uint64_t FontKey_hKeyData; // +0x30
+};
+}
+}
+
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 class KeyInterface {
 public:
@@ -5766,10 +5779,11 @@ extern unsigned char Scaleform_GFx_Resource_vftable[];
 
 uint64_t Scaleform_GFx_FontResource_dtor(uint64_t self)
 {
+    Scaleform::GFx::FontResource* pThis = reinterpret_cast<Scaleform::GFx::FontResource*>(self);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_FontResource_vftable);
-    const uint64_t keyInterface = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t keyInterface = pThis->FontKey_pKeyInterface;
     if (keyInterface == 0) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+        const uint64_t value3 = pThis->pFont;
         if (value3 == 0) {
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
             return reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
@@ -5778,14 +5792,14 @@ uint64_t Scaleform_GFx_FontResource_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
         return reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
     }
-    const uint64_t oldKeyDataHandle = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    const uint64_t oldKeyDataHandle = pThis->FontKey_hKeyData;
     const uint64_t callResult1 = reinterpret_cast<KeyInterface*>(keyInterface)->Release(oldKeyDataHandle);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    if (value6 == 0) {
+    const uint64_t font = pThis->pFont;
+    if (font == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
         return reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
     }
-    Scaleform_RefCountImpl_Release(value6);
+    Scaleform_RefCountImpl_Release(font);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
     return reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
 }
@@ -6318,9 +6332,8 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
 void* Scaleform_Ptr_Scaleform_GFx_ShapeDataBase_scalar_deleting_dtor(layout::Ptr_ShapeDataBase* arg1, uint32_t arg2)
 {
-    layout::ShapeDataBase* value131 = arg1->pObject;
-    if (value131 != 0) {
-        Scaleform_RefCountImpl_Release(reinterpret_cast<uint64_t>(value131));
+    if (arg1->pObject != 0) {
+        Scaleform_RefCountImpl_Release(reinterpret_cast<uint64_t>(arg1->pObject));
     }
     if ((static_cast<uint8_t>(arg2) & 1) != 0) {
         operator_delete_BGSAIWorldLocation(arg1);
@@ -6991,13 +7004,10 @@ void Scaleform_GFx_TextureGlyphData_AddTexture_ResourceHandle(uint64_t self, uin
     LocalHelperState2 localState2;
     pres.value1 = 0;
     pres.value2 = static_cast<uint64_t>(0);
-    const uint32_t value351 = rh->HType;
-    if (value351 == 0) {
-        const uint64_t value401 = rh->pResource;
-        if (value401 != 0) {
-            Scaleform_GFx_Resource_AddRef(value401);
-            const uint32_t value12 = pres.value1;
-            if (value12 == 0) {
+    if (rh->HType == 0) {
+        if (rh->pResource != 0) {
+            Scaleform_GFx_Resource_AddRef(rh->pResource);
+            if (pres.value1 == 0) {
                 const uint64_t value22 = pres.value2;
                 if (value22 != 0) {
                     Scaleform_GFx_Resource_Release(value22);
@@ -7005,15 +7015,12 @@ void Scaleform_GFx_TextureGlyphData_AddTexture_ResourceHandle(uint64_t self, uin
             }
         }
     }
-    const uint32_t value761 = rh->HType;
-    pres.value1 = value761;
-    const uint64_t value911 = rh->pResource;
-    pres.value2 = value911;
+    pres.value1 = rh->HType;
+    pres.value2 = rh->pResource;
     localState2.value1 = textureId;
     localState2.value2 = reinterpret_cast<uintptr_t>(&pres);
     Scaleform_HashSetBase_Set_ResourcePtr(self + 0x38, self + 0x38, reinterpret_cast<uintptr_t>(&localState2));
-    const uint32_t value13 = pres.value1;
-    if (value13 != 0) {
+    if (pres.value1 != 0) {
         return;
     } else {
         const uint64_t value23 = pres.value2;
@@ -8753,14 +8760,14 @@ struct Font {
     virtual void a14();
     virtual void a15();
     virtual void a16();
-    virtual void target();
+    virtual void GetCharValue();
 };
 struct FontDataBound {
     char m_pad[0x38];
     Font* pFont;
 };
 
-void Scaleform_GFx_FontDataBound_GetCharValue(FontDataBound* self) { self->pFont->target(); }
+void Scaleform_GFx_FontDataBound_GetCharValue(FontDataBound* self) { self->pFont->GetCharValue(); }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetCharValue
 
 // @f4 0x14230a840  Scaleform/gfx/GFx_FontResource.cpp:1500
@@ -9635,14 +9642,14 @@ struct Font {
     virtual void a13();
     virtual void a14();
     virtual void a15();
-    virtual void target();
+    virtual void GetGlyphRaster();
 };
 struct FontDataBound {
     char m_pad[0x38];
     Font* pFont;
 };
 
-void Scaleform_GFx_FontDataBound_GetGlyphRaster(FontDataBound* self) { self->pFont->target(); }
+void Scaleform_GFx_FontDataBound_GetGlyphRaster(FontDataBound* self) { self->pFont->GetGlyphRaster(); }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetGlyphRaster
 
 // @f4 0x14230b3f0  Scaleform/render/Render_Font.h:283

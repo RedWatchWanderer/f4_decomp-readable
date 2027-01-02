@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIteratorBase.h"
@@ -52,11 +53,6 @@ class BSShaderAccumulator : public NiRefObject
 {
 public:
     explicit BSShaderAccumulator(BATCHRENDERER_CREATION_MODE aeMode);
-
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     // Layout not known: neutral scalars up to the real size (0x590, from the allocation).
     uint64_t uiUnknown10, uiUnknown18, uiUnknown20, uiUnknown28;

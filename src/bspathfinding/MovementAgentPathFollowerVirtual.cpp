@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "shared/CreatorObject.h"
 #include "shared/FactoryBase.h"
@@ -945,6 +946,12 @@ void MovementAgentPathFollowerVirtual_SaveGame(MovementAgentPathFollowerVirtual*
 
 // @f4 0x142543090  bspathfinding/MovementAgentPathFollowerVirtual.cpp:683
 namespace ns_MovementAgentPathFollowerVirtual_LoadGame {
+struct MovementAgentPathFollowerVirtual
+{
+    char pad0[0x50];
+    uint64_t spPath; // +0x50
+};
+
 class BSPathingStreamRead {
 public:
     virtual void ReservedSlot0() = 0;
@@ -998,7 +1005,7 @@ uint64_t MovementAgentPathFollowerVirtual_LoadGame(uint64_t self, uint64_t arStr
     *reinterpret_cast<uint32_t*>(self + 0x40) = outputValue1;
     reinterpret_cast<DispatchInterface_34*>(arStream)->DoReadPathingRequest(self + 0x48);
     const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(arStream)->DoReadPathingSolution(self + 0x50);
-    const uint64_t path = *reinterpret_cast<const uint64_t*>(self + 0x50);
+    const uint64_t path =reinterpret_cast<MovementAgentPathFollowerVirtual*>(self)->spPath;
     if (path == 0) {
         return callResult651;
     } else {
@@ -1157,7 +1164,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementAgentPathFollowerVirtual
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1180,7 +1187,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1203,7 +1210,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1226,7 +1233,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementAgentPathFollowerVirtual_M
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1239,7 +1246,7 @@ void* MovementAgentPathFollowerVirtual_scalar_deleting_dtor(void* apArg1, int ap
     MovementAgentPathFollowerVirtual_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1258,7 +1265,7 @@ MovementAgent* MovementAgentPathFollowerVirtual_ctor(void* memory);  // Movement
 // engine heap for this creator.
 MovementAgent* Create(BSTDerivedCreator<MovementAgentPathFollowerVirtual, MovementAgent>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x60, 0, false);
+    void* memory = operator new(0x60);
     if (memory) {
         return MovementAgentPathFollowerVirtual_ctor(memory);
     }

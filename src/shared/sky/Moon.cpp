@@ -12,7 +12,9 @@
 #include "shared/FixedString.h"
 #include "types/NiRTTI.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "NiAVObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140646eb0  shared/sky/Moon.cpp:453
 extern "C" uint32_t Calendar_GetDaysPassed(void* self);
@@ -681,7 +683,7 @@ void* Moon_scalar_deleting_dtor(void* object, uint32_t flags)
     Moon_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -939,9 +941,9 @@ void Object::NiPointer_NiBillboardNode_Release(NiBillboardNode* apObject)
 // src: PDB 1.10.155 name NiAVObject::SetDisplayObject; description (ours): sets or clears one field bit according to the requested state.
 void NiAVObject_SetDisplayObject(uint64_t* fields, bool bDisplay) {
     if (bDisplay) {
-        fields[33] |= 0x20;
+        reinterpret_cast<uint64_t&>(reinterpret_cast<NiAVObject*>(fields)->m_uFlags) |= 0x20;
     } else {
-        fields[33] &= ~0x20;
+        reinterpret_cast<uint64_t&>(reinterpret_cast<NiAVObject*>(fields)->m_uFlags) &= ~0x20;
     }
 }
 

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include <memory>
@@ -301,7 +302,7 @@ public:
 template <class Container, class Init>
 BSGFxShaderFXTarget& BSGFxDisplayObject::AddChild(Container& arArray, const Init& arInit)
 {
-    arArray.Emplace(new (MemoryManager::Instance().Allocate(sizeof(BSGFxShaderFXTarget), 0, false)) BSGFxShaderFXTarget(*this, arInit));
+    arArray.Emplace(new BSGFxShaderFXTarget(*this, arInit));
     return *arArray.back();
 }
 

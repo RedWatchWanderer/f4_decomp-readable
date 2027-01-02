@@ -50,7 +50,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406febf0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1067,7 +1067,7 @@ public:
     virtual void RecycleChildren();
     virtual void GetDialogueTopicSelection();
     virtual void GetHoldPositionLocation();
-    virtual const uint64_t& GetKey();  // slot 5
+    virtual const uint64_t& QType();  // slot 5
 };
 
 class KeyedHandler
@@ -1113,7 +1113,7 @@ void BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_InitSleep(IAIT
     BGSProcedureActivateExecState* current = pActivateExecState;
     if (current)
     {
-        const uint64_t& key = current->GetKey();
+        const uint64_t& key = current->QType();
         KeyedHandler* handler = static_cast<KeyedHandler*>(ScatterTableFindValue(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), key));
         if (handler)
             handler->Destroy(current);
@@ -2459,7 +2459,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureSit_BSTCreateFactoryMan
 {
     object->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2476,7 +2476,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureSleep(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2494,7 +2494,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureSit(PolymorphicObject
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2512,7 +2512,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureSleep(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2528,7 +2528,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureSitParamTypes(void* apArg
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2543,7 +2543,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureSleepParamTypes(void* apA
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2560,7 +2560,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureSitSleepExecState(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2585,7 +2585,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureSit_ScalarDeletingDestruc
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2609,7 +2609,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureSleep_ScalarDeletingDestr
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2633,7 +2633,7 @@ void* BGSProcedureSit::BGSProcedureSit_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BGSProcedureSit::~BGSProcedureSit();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2669,7 +2669,7 @@ extern "C" BGSProcedureSitSleepExecState* BGSProcedureSitSleepExecState_scalar_d
     }
     self->vtable = &IProcedureTreeExecState_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2693,7 +2693,7 @@ void* BGSProcedureSleep::BGSProcedureSleep_scalar_deleting_dtor(unsigned int fla
 {
 	this->BGSProcedureSleep::~BGSProcedureSleep();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

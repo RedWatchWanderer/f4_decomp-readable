@@ -15,6 +15,7 @@
 #include "shared/ManagedObject.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BGSLocalizedString.h"
 #include "types/BGSKeywordForm.h"
 #include "types/TBO_InstanceData.h"
@@ -2862,7 +2863,7 @@ ConcreteFormFactory<BGSInstanceNamingRules, 147>* ConcreteFormFactory_BGSInstanc
 {
     object->ConcreteFormFactory<BGSInstanceNamingRules, 147>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2898,7 +2899,7 @@ InstanceNamingRulesFactory* InstanceNamingRulesFactory::ConcreteObjectFormFactor
     ConcreteFormFactory<BGSInstanceNamingRules, 0x93>::~ConcreteFormFactory();
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2917,7 +2918,7 @@ BGSInstanceNamingRules* BGSInstanceNamingRules::BGSInstanceNamingRules_scalar_de
     BGSInstanceNamingRules_dtor();
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2934,7 +2935,7 @@ void* BGSInstanceNamingRules_RuleData_scalar_deleting_dtor(void* apArg1, int apA
     BSFixedStringCS_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3070,7 +3071,7 @@ BGSInstanceNamingRules* ConcreteFormFactory<BGSInstanceNamingRules, static_cast<
     const int initialized = 2;
 
     const size_t formSize = 0x130;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSInstanceNamingRules_ctor(storage);
     }

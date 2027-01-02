@@ -6,6 +6,7 @@
 #include <new>
 #include <windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
@@ -187,7 +188,6 @@ struct Entry {
       : pLeft(0), pRight(0), uiPageNo(0), uiTotalBytes(0), ppTableSlot(0), pBuffer(0), pWaiting(0), uiFileVersion(~0ULL), pReloadRight(0), uiID(-1), uiBusy(0),
         l(0), IsHot(0) {}
   ~Entry() {}
-  static void *operator new[](size_t n) { return MemoryManager::Instance().Allocate(n, 0, false); }
   static void operator delete[](void *p) { Free(p); }
 };
 extern void BSTLocklessQueue_ObjQueueBase_ctor_ControlRequest(struct ControlQueue *);
@@ -307,7 +307,7 @@ void Streamer::Enable(bool abEnable) {
     HotEntryCount = 0;
     pAllocEnd = entries + 0x2000;
     pTombstone = pAllocEnd;
-    CacheTable = (Entry **)MemoryManager::Instance().Allocate(0x20000, 0, false);
+    CacheTable = (Entry **)ourMalloc(0x20000);
     memset(CacheTable, 0, 0x20000);
     pControlRequestQueue = new ControlQueue;
     pPhysicalRequestQueue = new PhysicalQueue;

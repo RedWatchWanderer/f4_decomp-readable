@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiBinaryStream.h"
 #include "NiObject.h"
 #include "shared/FixedString.h"
@@ -342,7 +343,7 @@ void NiMultiTargetTransformController_dtor(NiMultiTargetTransformController* sel
         }
         else
         {
-            MemoryManager::Instance().Deallocate(hdr, false);
+            operator delete[](hdr);
         }
     }
     NiFree_NiMemoryDefines(self->m_ppkTargets);
@@ -570,7 +571,7 @@ void* NiMultiTargetTransformController_CreatePoseInterpolator(NiMultiTargetTrans
     float rz = kRotate.m_fZ;
     float scale = pkTarget->m_kLocal.m_fScale;
 
-    void* result = MemoryManager::Instance().Allocate(0x48, 0, false);
+    void* result = operator new(0x48);
     if (result != nullptr)
     {
         NiQuatTransform pose;

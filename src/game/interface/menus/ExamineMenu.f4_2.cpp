@@ -5,6 +5,7 @@
 #include <new>
 #include <memory>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -169,7 +170,6 @@ class ExtraDataList {
 public:
     // src: PC_PDB_2019 (bound name)
     ExtraDataList();
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     long uiRefCount;           // +00  src: reasoned (the count the smart pointer raises)
     uint8_t pad04[0x24];
 };

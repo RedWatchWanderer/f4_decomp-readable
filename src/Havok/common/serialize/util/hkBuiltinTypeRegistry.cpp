@@ -970,11 +970,11 @@ template Dummy*hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<uns
 template Dummy*hkPointerMap<void const *, hkClass const *, hkContainerHeapAllocator>::getNext(Dummy*) const;
 
 // @f4 0x1415063c0  Havok/common/base/container/stringmap/hkstringmap.h:155
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
+Dummy* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
 
-void hkStringMap_hkClass_hkContainerHeapAllocator_getNext(void)
+Dummy* hkStringMap_hkClass_hkContainerHeapAllocator_getNext(void)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
+    return hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext();
 }
 
 // @f4 0x1415063d0  Havok/common/base/container/array/hkarray.inl:41

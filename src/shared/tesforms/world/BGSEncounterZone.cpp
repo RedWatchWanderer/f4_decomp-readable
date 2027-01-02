@@ -10,7 +10,7 @@
 #include "shared/Dispatcher.h"
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESFileContainer.h"
 #include "fields/BGSLocation.h"
 #include "Actor.h"
@@ -510,13 +510,11 @@ uint64_t TESObjectCELL_GetDetachTime(uint64_t);
 
 bool BGSEncounterZone_ShouldCellRecalc(BGSEncounterZone* self, uint64_t apCell)
 {
-    const uint32_t value1 = self->GameData.iResetTime;
-    if (value1 == 0) {
+    if (self->GameData.iResetTime == 0) {
         return static_cast<bool>(0);
     }
     const uint64_t callResult1 = TESObjectCELL_GetDetachTime(apCell);
-    const uint32_t value3 = self->GameData.iResetTime;
-    return static_cast<uint32_t>(callResult1) < value3;
+    return static_cast<uint32_t>(callResult1) < self->GameData.iResetTime;
 }
 
 // @f4 0x140372d50  shared/tesforms/world/BGSEncounterZone.cpp:196
@@ -1082,7 +1080,7 @@ ConcreteFormFactory<BGSEncounterZone, 106>* ConcreteFormFactory_BGSEncounterZone
 {
     object->ConcreteFormFactory<BGSEncounterZone, 106>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1113,7 +1111,7 @@ ConcreteFormFactory<BGSEncounterZone, 106>* ConcreteObjectFormFactory_BGSEncount
 {
     object->ConcreteFormFactory<BGSEncounterZone, 106>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1138,7 +1136,7 @@ void* BGSEncounterZone::BGSEncounterZone_scalar_deleting_dtor(unsigned int flags
 {
 	this->BGSEncounterZone::~BGSEncounterZone();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1191,8 +1189,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x140373800
 TESForm* ConcreteFormFactory<BGSEncounterZone, 106>::Create() {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSEncounterZone), 0, false);
-    return new (storage) BGSEncounterZone;
+    return new BGSEncounterZone;
 }
 }   // namespace ns_ConcreteFormFactory_BGSEncounterZone_106_Create
 

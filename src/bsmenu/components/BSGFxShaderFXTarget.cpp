@@ -17,6 +17,7 @@
 #include "shared/NiRect.h"
 #include "shared/UIShaderColors.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "enums/BSEventNotifyControl.h"
@@ -226,12 +227,19 @@ void BSGFxShaderFXTarget_EnableVerticalGradient_Object::BSGFxShaderFXTarget_Enab
 
 // @f4 0x1420f1d10  bsmenu/components/BSGFxShaderFXTarget.cpp:231
 namespace ns_BSGFxShaderFXTarget_SetBackgroundEnabled {
+struct BSGFxShaderFXTarget
+{
+    char pad0[0x8C];
+    int ShaderFX_EnabledStates; // +0x8C
+};
+
 uint64_t BSGFxShaderFXTarget_ApplyBackgroundColorFromType();
 
 void BSGFxShaderFXTarget_SetBackgroundEnabled(uint64_t self, uint64_t aEnabled)
 {
+    BSGFxShaderFXTarget* pThis = reinterpret_cast<BSGFxShaderFXTarget*>(self);
     if (static_cast<uint8_t>(aEnabled) != 0) {
-        *reinterpret_cast<uint32_t*>(self + 0x8c) = (*reinterpret_cast<const uint32_t*>(self + 0x8c) | 1);
+        pThis->ShaderFX_EnabledStates = (pThis->ShaderFX_EnabledStates | 1);
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0xac);
         if (value2 != 4) {
             BSGFxShaderFXTarget_ApplyBackgroundColorFromType();
@@ -239,7 +247,7 @@ void BSGFxShaderFXTarget_SetBackgroundEnabled(uint64_t self, uint64_t aEnabled)
         }
         return;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x8c) = (*reinterpret_cast<const uint32_t*>(self + 0x8c) & 0xfffffffeu);
+    pThis->ShaderFX_EnabledStates = (pThis->ShaderFX_EnabledStates & 0xfffffffeu);
 }
 }   // namespace ns_BSGFxShaderFXTarget_SetBackgroundEnabled
 
@@ -1005,11 +1013,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -1020,9 +1028,9 @@ void* BSTObjectArena_ctor_BSGFxShaderFXTarget(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -1205,7 +1213,7 @@ void* BSTEventSink<ApplyColorUpdateEvent>::BSTEventSink_ApplyColorUpdateEvent_sc
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1284,7 +1292,7 @@ void* BSGFxShaderFXTarget_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSGFxShaderFXTarget_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

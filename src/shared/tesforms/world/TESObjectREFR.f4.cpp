@@ -34,6 +34,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "BSReadWriteLock.h"
 #include "ENUM_FORM_ID.h"
@@ -3239,7 +3240,6 @@ class ExtraDataList {
 public:
     ExtraDataList();
     ~ExtraDataList() { ExtraDataList_dtor(this); }
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
     static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
     void GetUniqueID(unsigned short& ausOutUniqueID, unsigned int& auiOutBaseID) const;
     void SetUniqueID(unsigned short ausUniqueID, unsigned int auiBaseID);
@@ -10516,8 +10516,6 @@ class AIProcess {
     AIProcess();
     ~AIProcess();
     void FadeIn(Actor *, bool abTeleport);
-    static void *operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-    static void operator delete(void *apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 
     MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
@@ -10671,7 +10669,7 @@ void TESObjectREFR::Enable(bool aResetInventory) {
                     plist->m_item.iBits = pRemoved->m_item.iBits;
                     pRemoved->m_pkNext = 0;
                     BSSimpleList_RemoveAll(pRemoved, 0, 0);
-                    MemoryManager::Instance().Deallocate(pRemoved, false);
+                    operator delete(pRemoved);
                 } else {
                     plist->m_item.iBits = 0;
                 }
@@ -11896,12 +11894,6 @@ public:
   void SetOverrideName(const char *) throw();
   long uiRefCount;
   char extraListData[0x24];
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
-  static void operator delete(void *memory) throw() {
-    MemoryManager::Instance().Deallocate(memory, false);
-  }
 };
 template <class T> struct BSTSmartPointerIntrusiveRefCount {};
 template <class T,

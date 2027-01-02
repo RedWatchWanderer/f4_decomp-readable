@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 namespace std {
     template<class T> struct char_traits;
@@ -38,7 +38,7 @@ void std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_Tidy(Strea
         char* old = stream->eback();
         char* block = stream->eback();
 
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 
     stream->setg(0, 0, 0);

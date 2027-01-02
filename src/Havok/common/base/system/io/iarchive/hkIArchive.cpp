@@ -76,7 +76,7 @@ struct hkIArchive
 struct Object2
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -116,7 +116,7 @@ hkIArchive* hkIArchive_ctor_int(hkIArchive* apArg1, void* mem, int memSize, unsi
     (&apArg1->m_streamReader)[0] = 0;
     apArg1->m_byteSwap = byteswap;
     Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* memory = result->m58->blockAlloc(0 + 0x28);
+    void* memory = result->m_heap->blockAlloc(0 + 0x28);
     void* value4 = 0;
     if (memory != 0)
     {

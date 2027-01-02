@@ -1,7 +1,7 @@
 // Functions of shared/ai/BGSProcedureGuard in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "shared/HandleManager.h"
@@ -249,7 +249,7 @@ public:
     virtual void UnmappedLocationFunction15();
     virtual void UnmappedLocationFunction16();
     virtual void UnmappedLocationFunction17();
-    virtual BSPointerHandle<TESObjectREFR> GetReference() const;
+    virtual BSPointerHandle<TESObjectREFR> GetAsRef() const;
 };
 
 // src: PC_PDB_2019 0x1406a2310 and 0x1406a2610.
@@ -323,7 +323,7 @@ void BGSProcedureGuardExecState::ProcessHigh(BGSProcessContext& arContext) const
         }
     }
 
-    BSPointerHandle<TESObjectREFR> hguardedRef = pWarnAndAttackArea->GetReference();
+    BSPointerHandle<TESObjectREFR> hguardedRef = pWarnAndAttackArea->GetAsRef();
     NiPointer<TESObjectREFR> spguardedRef;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hguardedRef, spguardedRef);
     if (spguardedRef) {
@@ -381,10 +381,6 @@ struct ParameterArray
 class BGSProcedureBase
 {
 public:
-    void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     void operator delete(void* memory);
 
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
@@ -435,10 +431,6 @@ struct ParameterArray
 class BGSProcedureBase
 {
 public:
-    void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     void operator delete(void* memory);
 
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}

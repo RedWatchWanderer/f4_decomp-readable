@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "NiObject.h"
 #include "NiAVObject.h"
@@ -68,7 +69,6 @@ void NiPSysColliderManager_CopyMembers(layout::NiPSysColliderManager* self, layo
     NiPSysModifier_CopyMembers();
     NiPSysCollider* colliders = self->m_spColliders.m_pObject;
     if (colliders != 0) {
-        const uint64_t value381 = *reinterpret_cast<const uint64_t*>(colliders);
         const uint64_t callResult441 = reinterpret_cast<DispatchInterface141c6d1d0_2c*>(colliders)->CreateClone(kCloning);
         NiPSysCollider* oldColliders = pkDest->m_spColliders.m_pObject;
         if (reinterpret_cast<uint64_t>(oldColliders) != callResult441) {
@@ -79,7 +79,6 @@ void NiPSysColliderManager_CopyMembers(layout::NiPSysColliderManager* self, layo
             if (oldColliders != 0) {
                 const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldColliders)->value));
                 if (atomicValue771 == 0) {
-                    const uint64_t value831 = *reinterpret_cast<const uint64_t*>(oldColliders);
                     reinterpret_cast<DispatchInterface141c6d1d0_56*>(oldColliders)->DeleteThis();
                     return;
                 } else {
@@ -599,7 +598,7 @@ NiPSysColliderManager* NiPSysColliderManager::ScalarDeletingDestructor(unsigned 
     }
     NiPSysModifier_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

@@ -1709,14 +1709,14 @@ struct MovieDataDef
 {
     uint8_t pad0[0x40];
     void* pData; // +0x40
-    void GetInitActionListSize();
+    unsigned int GetInitActionListSize();
 };
 
-void Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(void*);
+unsigned int Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(void*);
 
-void MovieDataDef::GetInitActionListSize()
+unsigned int MovieDataDef::GetInitActionListSize()
 {
-    Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(pData);
+    return Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(pData);
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_GetInitActionListSize
 
@@ -4654,9 +4654,9 @@ class InteractiveObject;
 class Sprite {
 public:
     uint8_t unk00[0x18];
-    void* pDef;
+    void* pASRoot;
     uint8_t unk28[0x45];
-    uint8_t FocusFlag;
+    uint8_t AvmObjOffset;
     virtual bool OnLosingKeyboardFocus(InteractiveObject* __formal, unsigned int controllerIdx, FocusMovedType fmt);
 };
 }
@@ -4687,15 +4687,15 @@ bool Scaleform::GFx::Sprite::OnLosingKeyboardFocus(Scaleform::GFx::InteractiveOb
 {
     if (fmt != Scaleform::GFx::GFx_FocusMovedByKeyboard)
         return true;
-    if (!FocusFlag)
+    if (!AvmObjOffset)
         return true;
 
-    void* focusObj = (uint8_t*)this + (unsigned __int64)FocusFlag * 4;
+    void* focusObj = (uint8_t*)this + (unsigned __int64)AvmObjOffset * 4;
     void* focusNode = ((void* (*)(void*))((void**)*(void**)focusObj)[1])(focusObj);
     if (!((bool (*)(void*))((void**)*(void**)focusNode)[12])(focusNode))
         return true;
 
-    Scaleform_GFx_MovieImpl* controller = *(Scaleform_GFx_MovieImpl**)((uint8_t*)pDef + 0x10);
+    Scaleform_GFx_MovieImpl* controller = *(Scaleform_GFx_MovieImpl**)((uint8_t*)pASRoot + 0x10);
     uint64_t index = (uint64_t)controller->table[controllerIdx] + 0x6f;
     uint64_t tableIndex = (index + index * 2) * 32;
     if (!*((uint8_t*)controller + tableIndex))

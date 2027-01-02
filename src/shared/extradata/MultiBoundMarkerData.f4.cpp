@@ -4,6 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -164,9 +165,6 @@ public:
   unsigned int uiBoundFrameCount;
   NiPointer<BSMultiBoundShape> spShape;
   BSMultiBound();
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct OBJ_REFR {
   NiPoint3A Angle, Location;

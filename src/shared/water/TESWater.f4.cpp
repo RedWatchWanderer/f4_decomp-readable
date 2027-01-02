@@ -15,6 +15,7 @@
 #include <stdlib.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <new>
 #include "Setting.h"
@@ -1297,10 +1298,6 @@ class BSFixedString {
 public:
     explicit BSFixedString(const char* apString);
 
-    static void* operator new(size_t aSize) {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
-
     BSStringPool::Entry* pData;
 };
 
@@ -1369,7 +1366,7 @@ public:
     virtual void NiObjSlot04();
     virtual void NiObjSlot05();
     virtual void NiObjSlot06();
-    virtual NiNode* IsNode();
+    virtual NiNode* IsMultiBoundNode();
 };
 
 class NiObjectNET : public NiObject {
@@ -1735,7 +1732,7 @@ TESWaterSystem::TESWaterSystem()
 
     if (spmodel && spmodel->m_kChildren.m_usESize != 0) {
         NiAVObject* pmbobj = spmodel->m_kChildren.m_pBase[0];
-        if (pmbobj && pmbobj->IsNode()) {
+        if (pmbobj && pmbobj->IsMultiBoundNode()) {
             NiNode* pChildNode = static_cast<NiNode*>(pmbobj);
             if (pChildNode->m_kChildren.m_usESize != 0) {
                 spDefaultDisplacementWaterObject = pChildNode->m_kChildren.m_pBase[0].m_pObject;

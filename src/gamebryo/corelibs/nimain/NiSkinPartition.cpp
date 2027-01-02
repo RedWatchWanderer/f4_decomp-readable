@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiSkinPartition in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -616,7 +617,7 @@ NiSkinPartition* NiSkinPartition_ctor(NiSkinPartition* apThis)
 
 // @f4 0x141bcba70  gamebryo/corelibs/nimain/NiSkinPartition.cpp:1129
 namespace ns_NiSkinPartition_dtor {
-extern void* NiSkinPartition_vftable[];extern void* NiRefObject_vftable[];extern long NiRefObject_ms_uiObjects;struct Header{int count;int unknown;};struct Element{void* pRendererData;void* uiVertexDesc;void* spSegmentData;void* m_pusBones;void* m_pfWeights;void* m_pusVertexMap;void* m_pucBonePalette;void* m_pusTriList;void* m_pusStripLengths;void* field48;void* field50;void NiSkinPartition_Partition_dtor();};struct NiSkinPartition{void* vtable;void* field08;void* field10;Element* m_pkPartitions;void NiSkinPartition_dtor();};void NiSkinPartition::NiSkinPartition_dtor(){vtable=NiSkinPartition_vftable;Element* data=m_pkPartitions;if(data){Header* header=reinterpret_cast<Header*>(data)-1;int count=header->count;Element* end=data+count;for(--count;count>=0;--count)(--end)->NiSkinPartition_Partition_dtor();MemoryManager::Instance().Deallocate(header,false);}vtable=NiRefObject_vftable;_InterlockedDecrement(&NiRefObject_ms_uiObjects);}
+extern void* NiSkinPartition_vftable[];extern void* NiRefObject_vftable[];extern long NiRefObject_ms_uiObjects;struct Header{int count;int unknown;};struct Element{void* pRendererData;void* uiVertexDesc;void* spSegmentData;void* m_pusBones;void* m_pfWeights;void* m_pusVertexMap;void* m_pucBonePalette;void* m_pusTriList;void* m_pusStripLengths;void* field48;void* field50;void NiSkinPartition_Partition_dtor();};struct NiSkinPartition{void* vtable;void* field08;void* field10;Element* m_pkPartitions;void NiSkinPartition_dtor();};void NiSkinPartition::NiSkinPartition_dtor(){vtable=NiSkinPartition_vftable;Element* data=m_pkPartitions;if(data){Header* header=reinterpret_cast<Header*>(data)-1;int count=header->count;Element* end=data+count;for(--count;count>=0;--count)(--end)->NiSkinPartition_Partition_dtor();operator delete[](header);}vtable=NiRefObject_vftable;_InterlockedDecrement(&NiRefObject_ms_uiObjects);}
 }   // namespace ns_NiSkinPartition_dtor
 
 // @f4 0x141bcbb20  gamebryo/corelibs/nimain/NiSkinPartition.cpp:2067
@@ -653,7 +654,7 @@ void NiSkinPartition::ReplacePartitions(Partition* pkPartitions, unsigned int ui
         while (--n >= 0) {
             NiSkinPartition_Partition_dtor(--end);
         }
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete[](block);
     }
     m_uiPartitions = uiPartitions;
     m_pkPartitions = pkPartitions;
@@ -1203,7 +1204,7 @@ Object* NiSkinPartition_scalar_deleting_dtor(Object* object, uint32_t flags)
     NiSkinPartition_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

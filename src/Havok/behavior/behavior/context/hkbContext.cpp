@@ -9,6 +9,7 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "havok_base.h"
 #include "types/hkbAttachmentManager.h"
+#include "fields/hkbCharacter.h"
 
 // @f4 0x141720420  Havok/behavior/behavior/context/hkbContext.cpp:41
 namespace ns_hkbContext_ctor {
@@ -259,8 +260,7 @@ uint64_t hkbContext_getPhysicsInterface(uint64_t self)
         const uint64_t character = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t world = *reinterpret_cast<const uint64_t*>(character + 0xa0);
         if (world != 0) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(world + 0xf8);
-            return value4;
+            return *reinterpret_cast<const uint64_t*>(world + 0xf8);
         }
         return world;
     }
@@ -309,8 +309,7 @@ uint64_t hkbContext_getAttachmentManager(uint64_t self)
         const uint64_t character = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t world = *reinterpret_cast<const uint64_t*>(character + 0xa0);
         if (world != 0) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(world + 0xf0);
-            return value4;
+            return *reinterpret_cast<const uint64_t*>(world + 0xf0);
         }
         return world;
     }
@@ -396,7 +395,7 @@ void hkbContext::setPhysicsInterface(hkbPhysicsInterface* physicsInterface)
 
 // @f4 0x141720750  Havok/behavior/behavior/context/hkbContext.cpp:157
 namespace ns_hkbContext_isActive {
-class hkbEventQueue;
+class hkbBehaviorGraph;
 
 class hkbBindable : public hkReferencedObject
 {
@@ -451,8 +450,8 @@ public:
 
 private:
     hkbCharacter* m_character;
+    hkbBehaviorGraph* m_rootBehavior;
     hkbBehaviorGraph* m_behavior;
-    hkbEventQueue* m_eventQueue;
     hkPointerMap<hkbNode*, hkbNode*>* m_nodeToCloneMap;
 };
 
@@ -462,7 +461,7 @@ bool hkbContext::isActive(hkbNode* node) const
     if (m_nodeToCloneMap)
         return m_nodeToCloneMap->hasKey(node);
 
-    const hkbBehaviorGraph* behavior = m_behavior ? m_behavior : m_character->m_behaviorGraph;
+    const hkbBehaviorGraph* behavior = m_rootBehavior ? m_rootBehavior : m_character->m_behaviorGraph;
     return behavior->isActive(node);
 }
 }   // namespace ns_hkbContext_isActive
@@ -880,7 +879,7 @@ struct Entry {
     void* unk08;
     void* unk10;
     void* unk18;
-    uint32_t unk20;
+    uint32_t m_characterId;
 };
 
 extern "C" void hkbSharedEventQueue_enqueue(hkbSharedEventQueue* self, const uint64_t* event, hkbCharacter* character)
@@ -901,7 +900,7 @@ extern "C" void hkbSharedEventQueue_enqueue(hkbSharedEventQueue* self, const uin
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(entry) + 8) = r14;
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(entry) + 0x10) = r15;
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(entry) + 0x18) = character;
-        entry->unk20 = 0xffffffffU;
+        entry->m_characterId = 0xffffffffU;
     }
     ++self->m_queue_m_size;
     LeaveCriticalSection(self->m_criticalSection);

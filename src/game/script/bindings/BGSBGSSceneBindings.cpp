@@ -11,7 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/QueuedPromoteQuestTask.h"
 #include "BSScript_IVirtualMachine.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
@@ -181,7 +181,6 @@ unsigned __int64 BGSScene_EndAllSceneDialogue(BGSScene*);
 void GameScript_mem_Scene_Stop(void*, void*, BGSScene* apSelf)
 {
 	unsigned __int64 endAllSceneDialogue = BGSScene_EndAllSceneDialogue(apSelf);
-	unsigned __int64 v0 = endAllSceneDialogue;
 	apSelf->m_uFlags |= 0x100000;
 }
 }   // namespace ns_GameScript_mem_Scene_Stop
@@ -204,7 +203,7 @@ extern __declspec(thread) int32_t etMemContextS; // allocation context of the cu
 
 inline void* AllocateScriptMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Saves the thread's allocation context on entry and puts it back on exit.
@@ -443,11 +442,11 @@ unsigned __int64 GameScript_BindBGSSceneToScript_mem_Scene_GetOwningQuest_Scene_
 }   // namespace ns_GameScript_BindBGSSceneToScript_mem_Scene_GetOwningQuest_Scene_GetOwningQuest
 
 // @f4 0x1413b5fe0  game/script/bindings/BGSBGSSceneBindings.cpp:73
-void BGSScene_GetSceneActionComplete(void*, unsigned);
+bool BGSScene_GetSceneActionComplete(void*, unsigned);
 
-void GameScript_BindBGSSceneToScript_mem_Scene_IsActionComplete_Scene_IsActionComplete(void*, void*, void* apSelf, unsigned value)
+bool GameScript_BindBGSSceneToScript_mem_Scene_IsActionComplete_Scene_IsActionComplete(void*, void*, void* apSelf, unsigned value)
 {
-    BGSScene_GetSceneActionComplete(apSelf, value);
+    return BGSScene_GetSceneActionComplete(apSelf, value);
 }
 
 // @f4 0x1413b6000  game/script/bindings/BGSBGSSceneBindings.cpp:74
@@ -595,7 +594,7 @@ struct ObjectTypeInfo
 	virtual ~ObjectTypeInfo();
 	int uiRefCount;
 	int unk0C;
-	int unk10;
+	int sName;
 };
 
 struct Object
@@ -690,7 +689,7 @@ void BSTSmartPointer_BSScript_Object::BSScript_Internal_BindCObject_TESQuest_BGS
 		obj = pPtr->pType;
 		_InterlockedIncrement((long*)&obj->uiRefCount);
 	}
-	if (arVM->GetTypeIDForScriptObject(&obj->unk10, &id)) {
+	if (arVM->GetTypeIDForScriptObject(&obj->sName, &id)) {
 		void* value = akHandlePolicy->GetHandleForObject(0x50, akCObj);
 		if (akHandlePolicy->HandleIsType(id, value) || value == akHandlePolicy->EmptyHandle()) {
 			BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), this, value);
@@ -855,7 +854,7 @@ struct ScopeObject {
     TypeInfo kRetType;
     BSTTuple_BSFixedString_BSScript_TypeInfo* kDescTable_pEntries;
     uint8_t field_38[0x18];
-    void* field_50;
+    void* pStub;
 };
 
 struct AllocationTagScope {
@@ -875,7 +874,7 @@ ScopeObject* BSScript_NativeFunction1_BGSScene_void_bool_ctor(ScopeObject* objec
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 1);
     object->vtable = &BSScript_NativeFunction1_BGSScene_void_bool_vftable;
-    object->field_50 = apStub;
+    object->pStub = apStub;
     AllocationTagScope scope(0x12);
     object->kRetType = TypeInfo(0);
     BSTTuple_BSFixedString_BSScript_TypeInfo* owner = object->kDescTable_pEntries;
@@ -945,7 +944,7 @@ void* BSScript_NativeFunction0_BGSScene_TESQuest_scalar_deleting_dtor(void* apAr
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -960,7 +959,7 @@ void* BSScript_NativeFunction0_BGSScene_void_scalar_deleting_dtor(void* apArg1, 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -975,7 +974,7 @@ void* BSScript_NativeFunction0_BGSScene_bool_scalar_deleting_dtor(void* apArg1, 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -990,7 +989,7 @@ void* BSScript_NativeFunction1_BGSScene_void_bool_scalar_deleting_dtor(void* apA
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1004,7 +1003,7 @@ void* BSScript_NativeFunction1_BGSScene_bool_unsigned_int_scalar_deleting_dtor(v
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

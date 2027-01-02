@@ -80,7 +80,7 @@ void GenericMenu_dtor(char* self)
     if (GenericMenu_bSkipPipboyDefaultClose_S == 0) {
         SendHUDMessage_PopHudMode(HUDMode_QPipboy());
     }
-    char* oldCompiler = *reinterpret_cast<char**>((self + 0xE0));
+    char* oldCompiler =reinterpret_cast<char*&>(reinterpret_cast<GenericMenu*>(self)->pCompiler);
     if (oldCompiler != 0) {
         ScriptCompiler_dtor(oldCompiler);
         if (MemoryManager_Instance_uiinitFence != 2) {

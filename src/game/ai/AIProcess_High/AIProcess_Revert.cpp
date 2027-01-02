@@ -3,7 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
@@ -15,12 +15,6 @@
 #include <float.h>
 #include <intrin.h>
 #include "NiPointer.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (enumeration, the memory contexts this function sets, with their values)
 enum MEM_CONTEXT
@@ -1021,7 +1015,7 @@ void AIProcess::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
                 if (pNode)
                 {
                     BSSimpleList_TESObjectREFR_RemoveAll(pNode, 0, 0);
-                    MemoryManager::Instance().Deallocate(pNode, false);
+                    operator delete(pNode);
                 }
                 pMiddleHighData->RefListChairBed.m_pkNext = pNextNode;
             }
@@ -1163,7 +1157,7 @@ void AIProcess::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
                 pHigh->fDetectionModifier = 0.0f;
                 pHigh->fDetectionModifierTimer = 0.0f;
                 DetectionEvent* pDetectionEvent = pHigh->pActorsGeneratedDetectionEvent; // Q14: the generated detection event being released, kept for the bytes (the PDB lists no such local)
-                MemoryManager::Instance().Deallocate(pDetectionEvent, false);
+                operator delete(pDetectionEvent);
                 pHigh->pActorsGeneratedDetectionEvent = 0;
                 if (pHigh)
                     pHigh->LastSpokenToArray.Clear(true);

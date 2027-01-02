@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -23,11 +23,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 class TESObjectREFR;
 class HandleManager;
 class TESBoundObject;

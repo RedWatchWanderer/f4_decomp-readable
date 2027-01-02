@@ -2,14 +2,9 @@
 #include "NiExtraData.h"
 #include "shared/NiBinaryStream.h"
 #include "types/NiStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x141baaa40
-
-inline void* operator new[](size_t uiSize)
-{
-    return MemoryManager::Instance().Allocate(uiSize, 0, false);
-}
 
 
 

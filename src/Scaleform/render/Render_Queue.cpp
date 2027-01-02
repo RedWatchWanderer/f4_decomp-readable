@@ -305,7 +305,7 @@ struct Source {
 
 struct Self {
     Owner* pHAL;     // 0x00
-    char pad08[0x20 - 0x8];
+    char Caches[0x20 - 0x8];
     Source* Queue;   // 0x20
     uint32_t QueueMode;             // 0x28
     char pad2c[0x38 - 0x2c];
@@ -319,7 +319,7 @@ void Scaleform_Render_RenderQueueProcessor_BeginFrame(Self* self)
 {
     Inner* inner = self->pHAL->GetMeshCache();
     self->QueueMode = inner->GetQueueMode();
-    Scaleform_Render_MeshCache_SetRQCacheInterface(inner, &self->pad08);
+    Scaleform_Render_MeshCache_SetRQCacheInterface(inner, &self->Caches);
     Source* s = self->Queue;
     uint32_t v = s->QueueTail;
     self->CurrentItem_pQueue = s;
@@ -358,8 +358,8 @@ namespace Scaleform {
 namespace Render {
 
 struct RenderQueueItem {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pImpl;
+    uint64_t Data;
 };
 
 class RenderQueue {
@@ -398,8 +398,8 @@ bool Scaleform::Render::RenderQueue::Initialize(uint64_t itemCount)
     while (index < QueueSize) {
         RenderQueueItem* item = pQueue + index;
         ++index;
-        item->unk00 = 0;
-        item->unk08 = 0;
+        item->pImpl = 0;
+        item->Data = 0;
     }
 
     return true;

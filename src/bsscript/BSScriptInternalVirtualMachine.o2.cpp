@@ -14,6 +14,7 @@
 #include <stdint.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/HashMap.h"
@@ -1547,7 +1548,7 @@ void BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveRefCount(
     BSTScatterTableEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -1576,7 +1577,7 @@ void BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveRefCount(
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveRefCount
@@ -1681,7 +1682,7 @@ void BSTScatterTableBase_Rehash_ScriptNode(ScatterTable* table)
 	ScatterEntry* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager::Instance().Allocate(uinewsize * sizeof(ScatterEntry), 0, false));
+		ourMalloc(uinewsize * sizeof(ScatterEntry)));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -1710,7 +1711,7 @@ void BSTScatterTableBase_Rehash_ScriptNode(ScatterTable* table)
 		}
 		++pentry;
 	}
-	MemoryManager::Instance().Deallocate(poldTable, false);
+	ourFree(poldTable);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_ScriptNode
 
@@ -1749,7 +1750,7 @@ void BSTScatterTableBase_Rehash_VirtualMachine(Table_BSTScatterTableBase_Rehash_
     BSTScatterTableEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -1778,7 +1779,7 @@ void BSTScatterTableBase_Rehash_VirtualMachine(Table_BSTScatterTableBase_Rehash_
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_VirtualMachine
@@ -1818,7 +1819,7 @@ void BSTScatterTableBase_Rehash_AttachedScript(Table_BSTScatterTableBase_Rehash_
     BSTScatterTableEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -1847,7 +1848,7 @@ void BSTScatterTableBase_Rehash_AttachedScript(Table_BSTScatterTableBase_Rehash_
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_AttachedScript
@@ -1887,7 +1888,7 @@ void BSTScatterTableBase_Rehash_uint64_Object(BSTScatterTableBase* table)
 	BSTScatterTableEntry* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
-		MemoryManager::Instance().Allocate(uinewsize * sizeof(BSTScatterTableEntry), 0, false));
+		ourMalloc(uinewsize * sizeof(BSTScatterTableEntry)));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -1916,7 +1917,7 @@ void BSTScatterTableBase_Rehash_uint64_Object(BSTScatterTableBase* table)
 		}
 		++pentry;
 	}
-	MemoryManager::Instance().Deallocate(poldTable, false);
+	ourFree(poldTable);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_uint64_Object
 
@@ -2887,7 +2888,7 @@ void BSTSmallSharedArray_BSScript_Internal_AttachedScript_RemoveFast(BSTSmallSha
         long long shift = 8LL * auiIndex;
         BSScript_Internal_AttachedScript_scalar_deleting_dtor(&pExternal[auiIndex], 0);
         memmove_s(&this_->pExternalStorage, 8, (char*)pExternal - shift + 8, 8);
-        MemoryManager::Instance().Deallocate(pExternal, false);
+        ourFree(pExternal);
         this_->uiSize = 1;
         return;
     }
@@ -2898,9 +2899,9 @@ void BSTSmallSharedArray_BSScript_Internal_AttachedScript_RemoveFast(BSTSmallSha
     BSScript_Internal_AttachedScript_scalar_deleting_dtor(pRemoved, 0);
     memmove_s(pRemoved, 8, &pExternal[this_->uiSize], 8);
     long long byteCount = 8LL * this_->uiSize;
-    void** pNew = (void**)MemoryManager::Instance().Allocate(byteCount, 0, false);
+    void** pNew = (void**)ourMalloc(byteCount);
     memcpy_s(pNew, (size_t)this_->uiSize * 8, pExternal, (size_t)this_->uiSize * 8);
-    MemoryManager::Instance().Deallocate(pExternal, false);
+    ourFree(pExternal);
     this_->pExternalStorage = pNew;
 }
 }   // namespace ns_BSTSmallSharedArray_BSScript_Internal_AttachedScript_RemoveFast
@@ -3070,7 +3071,7 @@ extern "C" void BSTArray_RemoveLast_unique_ptr(BSTArray* self)
     void* ptr = self->pBuffer[idx];
     if (ptr != nullptr) {
         BSScript_Variable_Cleanup(static_cast<uint8_t*>(ptr) + 8);
-        MemoryManager::Instance().Deallocate(ptr, false);
+        operator delete(ptr);
     }
     --self->iSize;
 }
@@ -3883,7 +3884,7 @@ struct IVirtualMachine {
     virtual void TypeIsValid();
     virtual void ReloadType();
     virtual void TasksToJobs();
-    virtual bool CalculateFullReloadList(uint32_t auiStackID, StackPtr& arOut);
+    virtual bool GetStackByID(uint32_t auiStackID, StackPtr& arOut);
 };
 
 namespace Internal {
@@ -3901,7 +3902,7 @@ bool VirtualMachine::StackExists(uint32_t auiStackID)
 {
     StackPtr ktemp;
     ktemp.pPtr = 0;
-    bool bResult = kVM.CalculateFullReloadList(auiStackID, ktemp);
+    bool bResult = kVM.GetStackByID(auiStackID, ktemp);
     ktemp.Release();
     return bResult;
 }
@@ -4162,7 +4163,7 @@ void Slot_Release(std_unique_ptr* self)
     if (!object)
         return;
     BSScript_Variable_Cleanup((char*)object + 8);
-    MemoryManager::Instance().Deallocate(object, false);
+    operator delete(object);
 }
 }   // namespace ns_std_unique_ptr_Delete_VirtualMachine
 
@@ -4228,16 +4229,16 @@ void std_Func_impl_Do_call_lambda_b16391e4(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_lambda_b16391e4
 
 // @f4 0x14276cd10  VC/functional:515
-class NiRefObject {
+class std___Func_class {
 public:
     bool std_Func_class_Empty_BSTSmartPointer();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
 
-bool NiRefObject::std_Func_class_Empty_BSTSmartPointer()
+bool std___Func_class::std_Func_class_Empty_BSTSmartPointer()
 {
     return _Impl == 0;
 }

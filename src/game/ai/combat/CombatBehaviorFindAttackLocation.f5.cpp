@@ -6,7 +6,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "Setting.h"
@@ -116,7 +116,6 @@ public:
   virtual void ClearCombatController();
   virtual CombatAimController *Clone() const;
   void ClearAim();
-  void *operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
   unsigned char IsFlagClear(unsigned int auiBit) const { return ~(unsigned char)(Flags >> auiBit) & 1; }
   void CheckUpdate() {
     if (AITimer_fTimer - UpdateTimer.fStartTime >= UpdateTimer.fTargetTime && IsFlagClear(1))
@@ -211,7 +210,7 @@ public:
   virtual void vf14();
   virtual void SetAccelerationDecelerationMult();
   virtual void GetPathRequest();
-  virtual CombatPathingRequest *GetPathingRequest();
+  virtual CombatPathingRequest *GetRequest();
   void AddAvoidNode(const BSPathingAvoidNode &arAvoidNode);
 };
 extern void CombatPath_SetSearchRadius(CombatPath *, float);
@@ -342,7 +341,7 @@ void CombatBehaviorFindAttackLocation::Enter() {
     spPath = pPath;
     CombatPath *pCurrentPath = spPath;
     CombatPath_SetSearchRadius(pCurrentPath, CombatAIFormulas::CalcFindAttackLocationSearchDistance(spattacker.pObject));
-    spPath->GetPathingRequest()->Flags |= 0x10;
+    spPath->GetRequest()->Flags |= 0x10;
     float fAvoidCost = fCombatFindAttackLocationAvoidTargetCost.uValue.f;
     float fAvoidRadius = fCombatFindAttackLocationAvoidTargetRadius.uValue.f;
     spPath->AddAvoidNode(BSPathingAvoidNode(targetLocation, sptarget.pObject->GetRadius() + fAvoidRadius, fAvoidCost));

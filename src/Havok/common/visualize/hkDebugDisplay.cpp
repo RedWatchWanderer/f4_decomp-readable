@@ -150,11 +150,11 @@ void* hkDebugDisplay_dtor(hkDebugDisplay* apArg1)
         Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         memoryRouter->m58->blockFree(value, 0x28);
     }
-    int value5 = apArg1->m_debugDisplayHandlers_m_capacityAndFlags;
+    int capacityAndFlags = apArg1->m_debugDisplayHandlers_m_capacityAndFlags;
     apArg1->m_debugDisplayHandlers_m_size = 0;
-    if (value5 >= 0)
+    if (capacityAndFlags >= 0)
     {
-        ((Object4*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_debugDisplayHandlers_m_data, (value5 & 0x3fffffff) * 8);
+        ((Object4*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_debugDisplayHandlers_m_data, (capacityAndFlags & 0x3fffffff) * 8);
     }
     apArg1->m_debugDisplayHandlers_m_data = 0;
     (&apArg1->m_debugDisplayHandlers_m_capacityAndFlags)[0] = 0x80000000;
@@ -1218,7 +1218,7 @@ struct hkQsTransformf;
 struct hkQsTransformf
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char m_rotation; // +0x10
 };
 
 void hkVector4f_setRotatedDir_hkQuaternionf(void*, void*, void*);
@@ -1230,7 +1230,7 @@ void hkDebugDisplay_displayRayModelSpace(hkDebugDisplay* apArg1, hkQsTransformf*
     unsigned char startWorld[16];
     unsigned char directionWorld[16];
     hkVector4f_setTransformedPos_hkQsTransformf(startWorld, worldFromModel, start, direction);
-    hkVector4f_setRotatedDir_hkQuaternionf(directionWorld, &worldFromModel->m10, direction);
+    hkVector4f_setRotatedDir_hkQuaternionf(directionWorld, &worldFromModel->m_rotation, direction);
     hkDebugDisplay_displayRay(apArg1, startWorld, directionWorld, color, id, tag);
 }
 }   // namespace ns_hkDebugDisplay_displayRayModelSpace_hkQsTransformf

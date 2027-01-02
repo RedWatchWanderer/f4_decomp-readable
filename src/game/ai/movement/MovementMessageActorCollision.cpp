@@ -1,7 +1,7 @@
 // Functions of game/ai/movement/MovementMessageActorCollision in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -438,7 +438,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementMessageActorCollision
 {
     object->AutoRegisterCreator<MovementMessageActorCollision, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -485,7 +485,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementMes
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementMessageActorCollision, MovementMessage>, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -550,7 +550,7 @@ void* ScalarDeletingDestructor(AutoRegisterPathing<MovementMessageActorCollision
 {
     object->AutoRegisterPathing<MovementMessageActorCollision, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::~AutoRegisterPathing();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -586,7 +586,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementMessageActorCollision, 
 {
     object->BSTDerivedCreator<MovementMessageActorCollision, MovementMessage>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -611,7 +611,7 @@ void* ScalarDeletingDestructor(IBSTCreator<MovementMessage>* object, unsigned in
 {
     object->IBSTCreator<MovementMessage>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -629,7 +629,7 @@ void* ScalarDeletingDestructor(MovementMessage* object, unsigned int flags)
 {
     MovementMessage_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -653,7 +653,7 @@ void* MovementMessageActorCollision::MovementMessageActorCollision_scalar_deleti
 {
 	this->MovementMessageActorCollision::~MovementMessageActorCollision();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -678,7 +678,6 @@ public:
     MovementMessageActorCollision() {}
     virtual ~MovementMessageActorCollision();
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory);
 
     uint32_t unk0c;

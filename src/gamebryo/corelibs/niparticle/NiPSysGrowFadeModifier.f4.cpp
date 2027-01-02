@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include <new>
 
@@ -28,8 +28,7 @@ struct NiPSysGrowFadeModifier: UnknownBase_NiPSysModifier_ctor {virtual void slo
 };
 UnknownBase_NiPSysModifier_ctor* NiPSysGrowFadeModifier::CreateClone(NiCloningProcess* kCloning){
  TagScope scope(0x3e);
- void* memory=MemoryManager::Instance().Allocate(sizeof(NiPSysGrowFadeModifier),0,false);
- NiPSysGrowFadeModifier* p=memory?new(memory)NiPSysGrowFadeModifier:0;
+ NiPSysGrowFadeModifier* p= new NiPSysGrowFadeModifier;
  NiPSysModifier_CopyMembers(p,kCloning);
  p->m_fGrowTime=m_fGrowTime;p->m_usGrowGeneration=m_usGrowGeneration;p->m_fFadeTime=m_fFadeTime;p->m_usFadeGeneration=m_usFadeGeneration;p->m_fBaseScale=m_fBaseScale;
  return p;
@@ -81,11 +80,7 @@ public:
 NiObject* NiPSysGrowFadeModifier::CreateObject()
 {
     MemoryContextScope context(0x3E);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysGrowFadeModifier), 0, false);
-    if (memory) {
-        return new (memory) NiPSysGrowFadeModifier;
-    }
-    return 0;
+    return new NiPSysGrowFadeModifier;
 }
 }   // namespace ns_NiPSysGrowFadeModifier_CreateObject
 

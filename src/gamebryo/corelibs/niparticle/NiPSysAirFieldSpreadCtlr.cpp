@@ -10,7 +10,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiPSysAirFieldSpreadCtlr.h"
 #include "types/NiPSysFieldModifier.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c69b00  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:62
 namespace ns_NiPSysAirFieldSpreadCtlr_CreateClone {
@@ -41,7 +41,7 @@ struct NiPSysAirFieldSpreadCtlr
 NiObject* NiPSysAirFieldSpreadCtlr_CreateClone(NiPSysAirFieldSpreadCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysAirFieldSpreadCtlr_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysAirFieldSpreadCtlr), 0, false);
+	void* memory = operator new(sizeof(NiPSysAirFieldSpreadCtlr));
 	NiPSysAirFieldSpreadCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -88,28 +88,28 @@ void NiPSysAirFieldSpreadCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c69c20  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:97
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysAirFieldSpreadCtlr_IsEqual(void)
+bool NiPSysAirFieldSpreadCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c69ce0  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:26
 namespace ns_NiPSysAirFieldSpreadCtlr_ctor_char {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysAirFieldSpreadCtlr.  src: RTTI
 extern const void* const NiPSysAirFieldSpreadCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysAirFieldSpreadCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysAirFieldSpreadCtlr_ctor_char(const char* pcModifierName);
+    NiPSysAirFieldSpreadCtlr* NiPSysAirFieldSpreadCtlr_ctor_char(const char* pcModifierName);
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item, const char*);
+void NiPSysModifierFloatCtlr_ctor_char(NiPSysAirFieldSpreadCtlr* self, const char*);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldSpreadCtlr_ctor_char(const char* pcModifierName)
+// src: RTTI - NiPSysAirFieldSpreadCtlr constructor.
+NiPSysAirFieldSpreadCtlr* NiPSysAirFieldSpreadCtlr::NiPSysAirFieldSpreadCtlr_ctor_char(const char* pcModifierName)
 {
     NiPSysModifierFloatCtlr_ctor_char(this, pcModifierName);
     vftable = NiPSysAirFieldSpreadCtlr_vftable;
@@ -348,7 +348,7 @@ void* NiPSysAirFieldSpreadCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

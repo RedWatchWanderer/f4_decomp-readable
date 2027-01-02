@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiStringPalette in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSFixedString.h"
@@ -160,7 +160,7 @@ bool NiStringPalette::IsEqual(NiObject* pkObject)
 // @f4 0x141c465e0  gamebryo/corelibs/nianimation/NiStringPalette.cpp:27
 namespace ns_NiStringPalette_CreateObject {
 static inline void* HeapAllocate(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -274,7 +274,7 @@ void* NiStringPalette_scalar_deleting_dtor(NiStringPalette* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -262,18 +262,34 @@ BSDirectAtModifier::BSDirectAtModifier(hkFinishLoadedObjectFlag flag):hkbModifie
 }   // namespace ns_BSDirectAtModifier_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f65ad0  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifier.cpp:154
+struct BSDirectAtModifier
+{
+    char pad0[0x98];
+    int m_useCurrentSourceBonePoseEventId; // +0x98
+    char pad9C[0x4];
+    int m_snapToTargetEventId; // +0xA0
+    char padA4[0xD];
+    uint8_t m_active; // +0xB1
+    char padB2[0x6];
+    float m_currentPitchOffset; // +0xB8
+    uint32_t m_currentGain; // +0xBC
+    char padC0[0x10];
+    uint32_t m_sourceBonePoseGain; // +0xD0
+};
+
 float BSDirectAtModifier_activate(uint64_t self)
 {
+    BSDirectAtModifier* pBSDirectAtModifier = reinterpret_cast<BSDirectAtModifier*>(self);
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x50);
     const float value2 = *reinterpret_cast<const float*>(self + 0x84);
     const float value3 = *reinterpret_cast<const float*>(self + 0x88);
-    *reinterpret_cast<uint8_t*>(self + 0xb1) = static_cast<uint8_t>(static_cast<uint32_t>(value1));
+    pBSDirectAtModifier->m_active = static_cast<uint8_t>(static_cast<uint32_t>(value1));
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x8c);
     *reinterpret_cast<float*>(self + 0xc4) = value2;
     *reinterpret_cast<float*>(self + 0xc8) = value3;
     *reinterpret_cast<float*>(self + 0xb4) = value2;
-    *reinterpret_cast<uint32_t*>(self + 0xbc) = value5;
-    *reinterpret_cast<float*>(self + 0xb8) = value3;
+    pBSDirectAtModifier->m_currentGain = value5;
+    pBSDirectAtModifier->m_currentPitchOffset = value3;
     return value3;
 }
 
@@ -361,14 +377,15 @@ extern "C" uint8_t hkbContextConstants_cEventChangedNodeStateFlagC;
 
 extern "C" void BSDirectAtModifier_handleEvent(uint8_t* self, uint8_t* obj, uint32_t* id)
 {
-    uint32_t a = *reinterpret_cast<uint32_t*>(self + 0x98);
+    BSDirectAtModifier* pBSDirectAtModifier = reinterpret_cast<BSDirectAtModifier*>(self);
+    uint32_t a = pBSDirectAtModifier->m_useCurrentSourceBonePoseEventId;
     if (a != 0xFFFFFFFF && a == *id) {
         self[0xCC] = 0;
-        *reinterpret_cast<uint32_t*>(self + 0xD0) = 0;
+        pBSDirectAtModifier->m_sourceBonePoseGain = 0;
         obj[0x40] |= hkbContextConstants_cEventChangedNodeStateFlagC;
         return;
     }
-    uint32_t b = *reinterpret_cast<uint32_t*>(self + 0xA0);
+    uint32_t b = pBSDirectAtModifier->m_snapToTargetEventId;
     if (b != 0xFFFFFFFF && b == *id) {
         self[0x150] = 1;
     }

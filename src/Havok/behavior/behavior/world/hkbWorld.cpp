@@ -2986,7 +2986,7 @@ struct TlsData {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    hkMemoryAllocator* unk58;
+    hkMemoryAllocator* m_heap;
 };
 
 void* hkbContext_scalar_deleting_dtor(void* arg, uint32_t flags)
@@ -2994,7 +2994,7 @@ void* hkbContext_scalar_deleting_dtor(void* arg, uint32_t flags)
     hkbContext_dtor(arg, flags);
     if ((flags & 1) != 0 && arg != 0) {
         TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->unk58->blockFree(arg, 0x60);
+        tls->m_heap->blockFree(arg, 0x60);
     }
     return arg;
 }

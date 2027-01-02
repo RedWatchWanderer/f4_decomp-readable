@@ -3,7 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 
 // @f4 0x141bfe440  gamebryo/corelibs/nicollision/NiCapsuleCapsuleIntersector.cpp:29
@@ -128,7 +128,7 @@ void* ScalarDeletingDestructor(NiCapsuleCapsuleIntersector* object, unsigned int
 {
     NiIntersector_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -16,6 +16,7 @@
 #include <emmintrin.h>
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/Container.h"
 #include "shared/Cursor.h"
 #include "shared/FACTION_RANK.h"
@@ -422,7 +423,7 @@ Cls* Cls::BSSimpleList_ExtraFollowerSwimBreadcrumb_scalar_deleting_dtor(int flag
 {
     BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -436,7 +437,7 @@ void* BSSimpleList_REF_ACTIVATE_DATA_scalar_deleting_dtor(void* object, unsigned
 {
     BSSimpleList_REF_ACTIVATE_DATA_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -450,7 +451,7 @@ void* BSSimpleList_RunOncePackage_scalar_deleting_dtor(void* object, unsigned in
 {
     BSSimpleList_RunOncePackage_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -464,7 +465,7 @@ void* BSSimpleList_Crime_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     BSSimpleList_Crime_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -486,7 +487,7 @@ Cls* Cls::BSSimpleList_TESObjectREFR_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_TESObjectREFR_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -505,7 +506,7 @@ ListNode* BSSimpleList_scalar_deleting_dtor_TESObjectREFR(ListNode* head, uint32
     BSSimpleList_RemoveAll(head, 0, 0);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(head, false);
+        operator delete(head);
     }
     return head;
 }
@@ -522,7 +523,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -538,7 +539,7 @@ void* BSTHashMap_scalar_deleting_dtor_BSFixedString(void* apArg1, int apArg2)
     BSTScatterTableBase_dtor_BSFixedString_NiPoint3((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -560,7 +561,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -582,7 +583,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -605,7 +606,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -619,7 +620,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ExtraAnimSounds(void* object, un
 {
     BSTScatterTableEntry_dtor_ExtraAnimSounds(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -645,7 +646,7 @@ BSTScatterTableEntry_BSFixedString_NiPoint3* BSTScatterTableEntry_BSFixedString_
     pNext = 0;
     BSFixedString_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -654,7 +655,7 @@ BSTScatterTableEntry_BSFixedString_NiPoint3* BSTScatterTableEntry_BSFixedString_
 // @f4 0x1400addb0
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_RefrInteraction {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_RefrInteraction(void** self, uint32_t flags) {
@@ -685,7 +686,7 @@ BSTTuple_BSFixedString_BSFixedString* BSTTuple_BSFixedString_BSFixedString_scala
     BSFixedString_dtor(&pair->Second);
     BSFixedString_dtor(&pair->First);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(pair, false);
+        operator delete(pair);
     }
     return pair;
 }
@@ -699,7 +700,7 @@ void* BSCurrent_ActionArray_scalar_deleting_dtor(void* object, unsigned int flag
 {
     BSCurrent_ActionArray_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -713,7 +714,7 @@ void* BGSDecalGroup_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     BGSDecalGroup_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -741,7 +742,7 @@ BGSObjectInstance* BGSObjectInstance::BGSObjectInstance_scalar_deleting_dtor(uin
         delete retained;
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -755,7 +756,7 @@ void* BipedAnim_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     BipedAnim_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -781,7 +782,7 @@ NiRefObject** ExtraAttachedArrows3D_DataItem_scalar_deleting_dtor(NiRefObject** 
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -796,7 +797,7 @@ void* DoorTeleportData_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     DoorTeleportData_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -810,7 +811,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_BSPointerHandle(void* object, int f
 {
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -831,7 +832,7 @@ BSExtraData* ExtraActivateText_scalar_deleting_dtor(BSExtraData* object, unsigne
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -869,7 +870,7 @@ void* ExtraActorCause_scalar_deleting_dtor(ExtraActorCause* apArg1, int apArg2)
     apArg1->m0 = BSExtraData_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -884,7 +885,7 @@ void* ExtraActorValueStorage_scalar_deleting_dtor(void* self, uint32_t flag)
     ActorValueStorage_dtor((char*)self + 0x18);
     *(void**)self = &BSExtraData_vftable;
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -905,7 +906,7 @@ BSExtraData* ExtraAlphaCutoff_scalar_deleting_dtor(BSExtraData* object, unsigned
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -927,7 +928,7 @@ BSExtraData* ExtraAmmo_scalar_deleting_dtor(BSExtraData* object, unsigned int fl
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -950,7 +951,7 @@ void* DestroyExtraData(uint8_t* object, uint32_t flags)
     *reinterpret_cast<const uintptr_t**>(object) = BSExtraData_vftable;
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -972,7 +973,7 @@ BSExtraData* ExtraAttachRef_scalar_deleting_dtor(BSExtraData* object, unsigned i
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -987,7 +988,7 @@ BSExtraData* ExtraAttachRefChildren_scalar_deleting_dtor(BSExtraData* self, uint
     BSSimpleList_dtor((char*)self + 0x60);
     self->BSExtraData::BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1006,7 +1007,7 @@ void* ExtraAttachedArrows3D::ExtraAttachedArrows3D_scalar_deleting_dtor(unsigned
 {
     ExtraAttachedArrows3D_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1027,7 +1028,7 @@ BSExtraData* ExtraBadPosition_scalar_deleting_dtor(BSExtraData* object, unsigned
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1047,7 +1048,7 @@ void* ExtraBoneScaleMap::ExtraBoneScaleMap_scalar_deleting_dtor(unsigned int fla
 {
     ExtraBoneScaleMap_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1068,7 +1069,7 @@ BSExtraData* ExtraCachedScale_scalar_deleting_dtor(BSExtraData* object, unsigned
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1083,7 +1084,7 @@ BSExtraData* ExtraCellWaterEnvMap_scalar_deleting_dtor(BSExtraData* self, uint32
     TESTexture_dtor((char*)self + 0x18);
     self->BSExtraData::BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1104,7 +1105,7 @@ BSExtraData* ExtraCharge_scalar_deleting_dtor(BSExtraData* object, unsigned int 
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1118,10 +1119,10 @@ char* ExtraCollisionData_scalar_deleting_dtor(char* self, uint32_t flags)
 {
     void* p = *(void**)(self + 0x18);
     ((ExtraCollisionData*)self)->ExtraCollisionData::ExtraCollisionData();
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete(p);
     ((BSExtraData*)self)->BSExtraData::BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1142,7 +1143,7 @@ BSExtraData* ExtraCombatStyle_scalar_deleting_dtor(BSExtraData* object, unsigned
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1168,7 +1169,7 @@ char* ExtraCombinedRefs_scalar_deleting_dtor(char* self, uint32_t flags)
     BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(self + 0x20);
     ((BSExtraData*)self)->BSExtraData::BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1189,7 +1190,7 @@ BSExtraData* ExtraCount_scalar_deleting_dtor(BSExtraData* object, unsigned int f
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1211,7 +1212,7 @@ BSExtraData* ExtraCreatureAwakeSound_scalar_deleting_dtor(BSExtraData* object, u
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1231,7 +1232,7 @@ void* ExtraCulledBone::ExtraCulledBone_scalar_deleting_dtor(unsigned int flags)
 {
     ExtraCulledBone_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1245,7 +1246,7 @@ void* Workshop_ExtraData_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     Workshop_ExtraData_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1259,7 +1260,7 @@ BSExtraData* ExtraEditorID_scalar_deleting_dtor(BSExtraData* self, uint32_t flag
     BSFixedString_dtor((char*)self + 0x18);
     self->BSExtraData::BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1280,7 +1281,7 @@ BSExtraData* ExtraEnchantment_scalar_deleting_dtor(BSExtraData* object, unsigned
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1302,7 +1303,7 @@ BSExtraData* ExtraEssentialProtected_scalar_deleting_dtor(BSExtraData* object, u
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1322,7 +1323,7 @@ void* ExtraFXPickNodes::ExtraFXPickNodes_scalar_deleting_dtor(unsigned int flags
 {
     ExtraFXPickNodes_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1343,7 +1344,7 @@ BSExtraData* ExtraFavorCost_scalar_deleting_dtor(BSExtraData* object, unsigned i
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1365,7 +1366,7 @@ BSExtraData* ExtraFavorite_scalar_deleting_dtor(BSExtraData* object, unsigned in
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1387,7 +1388,7 @@ BSExtraData* ExtraFlags_scalar_deleting_dtor(BSExtraData* object, unsigned int f
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1426,7 +1427,7 @@ void* ExtraFollower_scalar_deleting_dtor(ExtraFollower* self, uint32_t flags)
     BSTArrayHeapAllocator_dtor(&self->ActorFollowerArray);
     self->BSExtraData::BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1447,7 +1448,7 @@ BSExtraData* ExtraForcedLandingMarker_scalar_deleting_dtor(BSExtraData* object, 
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1469,7 +1470,7 @@ BSExtraData* ExtraForcedTarget_scalar_deleting_dtor(BSExtraData* object, unsigne
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1491,7 +1492,7 @@ BSExtraData* ExtraFromAlias_scalar_deleting_dtor(BSExtraData* object, unsigned i
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1535,7 +1536,7 @@ BSExtraData* ExtraGlobal_scalar_deleting_dtor(BSExtraData* object, unsigned int 
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1557,7 +1558,7 @@ BSExtraData* ExtraHasNoRumors_scalar_deleting_dtor(BSExtraData* object, unsigned
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1579,7 +1580,7 @@ BSExtraData* ExtraHeadTrackingWeight_scalar_deleting_dtor(BSExtraData* object, u
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1601,7 +1602,7 @@ BSExtraData* ExtraHeadingTarget_scalar_deleting_dtor(BSExtraData* object, unsign
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1619,7 +1620,7 @@ void *ExtraHealth_scalar_deleting_dtor(void *thisPtr, int shouldDeallocate)
 
     if (shouldDeallocate & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -1636,7 +1637,7 @@ void* ExtraHorse_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1675,7 +1676,7 @@ void* ExtraIgnoredAttractKeywords_scalar_deleting_dtor(ExtraIgnoredAttractKeywor
     BSTArrayHeapAllocator_dtor(&self->IgnoredKeywordsA);
     self->BSExtraData::BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1700,7 +1701,7 @@ BSExtraData* ExtraInteriorLODWorldspace_scalar_deleting_dtor(BSExtraData* extra,
     extra->BSExtraData::~BSExtraData();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(extra, false);
+        operator delete(extra);
     }
     return extra;
 }
@@ -1721,7 +1722,7 @@ BSExtraData* ExtraInvestedGold_scalar_deleting_dtor(BSExtraData* object, unsigne
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1760,7 +1761,7 @@ void* ExtraKeywords_scalar_deleting_dtor(ExtraKeywords* self, uint32_t flags)
     BSTArrayHeapAllocator_dtor(&self->Overrides);
     self->BSExtraData::BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1793,7 +1794,7 @@ void* ExtraLargeRefOwnerCells_scalar_deleting_dtor(ExtraLargeRefOwnerCells* extr
     extra->vtable = &BSExtraData_vftable;
 
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(extra, false);
+        operator delete(extra);
     }
     return extra;
 }
@@ -1814,7 +1815,7 @@ BSExtraData* ExtraLeveledItem_scalar_deleting_dtor(BSExtraData* record, uint32_t
     record->dispatch = &BSExtraData_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(record, false);
+        operator delete(record);
     }
     return record;
 }
@@ -1834,7 +1835,7 @@ ExtraLightData* ExtraLightData_scalar_deleting_dtor(ExtraLightData* extra, unsig
     extra->vtable = BSExtraData_vftable;
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(extra, false);
+        operator delete(extra);
     }
     return extra;
 }
@@ -1853,7 +1854,7 @@ void* ExtraLitWaterRefs::ExtraLitWaterRefs_scalar_deleting_dtor(unsigned int fla
 {
     ExtraLitWaterRefs_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1874,7 +1875,7 @@ BSExtraData* ExtraLocation_scalar_deleting_dtor(BSExtraData* object, unsigned in
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1894,7 +1895,7 @@ void* ExtraLock::ExtraLock_scalar_deleting_dtor(unsigned int flags)
 {
     ExtraLock_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1911,7 +1912,7 @@ void* ExtraMaterialSwap_scalar_deleting_dtor(PolymorphicObject* object, uint32_t
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1956,7 +1957,7 @@ void* ExtraMissingRefIDs::ScalarDtor(uint32_t flags) {
     ActivateParentA.~Arr();
     vftable = BSExtraData_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1973,7 +1974,7 @@ void* ExtraModRank_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flag
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1991,7 +1992,7 @@ void* ExtraModelSwap_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2012,7 +2013,7 @@ struct BSExtraData
 BSExtraData::BSExtraData(unsigned char mode)
 {
     if (mode & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 }   // namespace ns_ExtraNavMeshPortal_scalar_deleting_dtor
@@ -2062,7 +2063,7 @@ ExtraObjectBreakable* ExtraObjectBreakable::ExtraObjectBreakable_scalar_deleting
     vtable = BSExtraData_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2079,7 +2080,7 @@ void* ExtraObjectHealth_scalar_deleting_dtor(PolymorphicObject* object, uint32_t
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2099,7 +2100,7 @@ void* ExtraObjectSavedDynamicIdles::ExtraObjectSavedDynamicIdles_scalar_deleting
 {
     ExtraObjectSavedDynamicIdles_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2118,7 +2119,7 @@ void* ExtraObjectSavedUnrecoverableSubgraphs::ExtraObjectSavedUnrecoverableSubgr
 {
     ExtraObjectSavedUnrecoverableSubgraphs_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2146,7 +2147,7 @@ LocalExtraOcclusionPlaneRefData::LocalExtraOcclusionPlaneRefData(int flag)
     ExtraOcclusionPlaneRefData_Clear(this);
     vptr = BSExtraData_vftable;
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 }   // namespace ns_ExtraOcclusionPlaneRefData_scalar_deleting_dtor
@@ -2166,7 +2167,7 @@ BSExtraData* ExtraOpenCloseActivateRef_scalar_deleting_dtor(BSExtraData* object,
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2188,7 +2189,7 @@ BSExtraData* ExtraOriginalReference_scalar_deleting_dtor(BSExtraData* object, un
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2206,7 +2207,7 @@ void* ExtraOutfitItem_scalar_deleting_dtor(PolymorphicObject* object, uint32_t f
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2227,7 +2228,7 @@ BSExtraData* BSExtraData::ExtraOwnership_scalar_deleting_dtor(uint32_t flags)
     this->BSExtraData::~BSExtraData();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2246,7 +2247,7 @@ void* ExtraPackageData::ExtraPackageData_scalar_deleting_dtor(unsigned int flags
 {
     ExtraPackageData_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2265,7 +2266,7 @@ void* ExtraPatrolRefData::ExtraPatrolRefData_scalar_deleting_dtor(unsigned int f
 {
     ExtraPatrolRefData_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2282,7 +2283,7 @@ ExtraPoison* ExtraPoison_scalar_deleting_dtor(ExtraPoison* extra, uint32_t delet
     ExtraPoison_dtor(extra);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(extra, false);
+        operator delete(extra);
     }
     return extra;
 }
@@ -2301,7 +2302,7 @@ void* DestroyExtraPortalRefData(void* object, unsigned int flags)
     ExtraPortalRefData_Clear(object);
     *static_cast<const void**>(object) = BSExtraData_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2317,7 +2318,7 @@ public:
     virtual void anchor() {}
     BSExtraData(uint8_t b) {
         if (b & 1) {
-            MemoryManager::Instance().Deallocate(this, false);
+            operator delete(this);
         }
     }
 };
@@ -2350,7 +2351,7 @@ public:
     virtual void anchor() {}
     BSExtraData(uint32_t b) {
         if (b & 1) {
-            MemoryManager::Instance().Deallocate(this, false);
+            operator delete(this);
         }
     }
 };
@@ -2382,7 +2383,7 @@ public:
     virtual void anchor() {}
     BSExtraData(uint32_t b) {
         if (b & 1) {
-            MemoryManager::Instance().Deallocate(this, false);
+            operator delete(this);
         }
     }
 };
@@ -2410,7 +2411,7 @@ BSExtraData* ExtraProjectedDecalData_scalar_deleting_dtor(BSExtraData* object, u
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2432,7 +2433,7 @@ BSExtraData* ExtraRadioData_scalar_deleting_dtor(BSExtraData* object, unsigned i
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2450,7 +2451,7 @@ extern const void* const BSExtraData_vftable[];
 
 inline void FreeExtraData(ExtraRadioReceiver* extra)
 {
-    MemoryManager::Instance().Deallocate(extra, false);
+    operator delete(extra);
 }
 
 ExtraRadioReceiver* ExtraRadioReceiver_scalar_deleting_dtor(ExtraRadioReceiver* extra, uint32_t deletionFlags)
@@ -2477,7 +2478,7 @@ BSExtraData* ExtraRadioRepeater_scalar_deleting_dtor(BSExtraData* object, unsign
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2506,7 +2507,7 @@ ExtraRadius* ExtraRadius::ExtraRadius_scalar_deleting_dtor(uint32_t flags)
     this->BSExtraData::~BSExtraData();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2527,7 +2528,7 @@ BSExtraData* ExtraRangedDistOverride_scalar_deleting_dtor(BSExtraData* object, u
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2545,7 +2546,7 @@ void *ExtraRank_scalar_deleting_dtor(void *thisPtr, int shouldDeallocate)
 
     if (shouldDeallocate & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -2566,7 +2567,7 @@ BSExtraData* ExtraReferenceHandles_scalar_deleting_dtor(BSExtraData* object, uns
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2600,7 +2601,7 @@ ExtraReflectedRefs* ExtraReflectedRefs::ExtraReflectedRefs_scalar_deleting_dtor(
     BSTArrayHeapAllocator_dtor(&f18);
     vtbl = &BSExtraData_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2616,7 +2617,7 @@ public:
     virtual void anchor() {}
     BSExtraData(uint8_t b) {
         if (b & 1) {
-            MemoryManager::Instance().Deallocate(this, false);
+            operator delete(this);
         }
     }
 };
@@ -2649,7 +2650,7 @@ public:
 
     static void FreeData( void* ptr )
     {
-        MemoryManager::Instance().Deallocate(ptr, false );
+        operator delete(ptr);
     }
 };
 
@@ -2677,7 +2678,7 @@ public:
     virtual ~BSExtraData() {}
 
     static void FreeData(void* ptr) {
-        MemoryManager::Instance().Deallocate(ptr, false);
+        operator delete(ptr);
     }
 };
 
@@ -2710,7 +2711,7 @@ BSExtraData* ExtraSoundOutputOverride_scalar_deleting_dtor(BSExtraData* object, 
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2732,7 +2733,7 @@ BSExtraData* ExtraStartingPosition_scalar_deleting_dtor(BSExtraData* object, uns
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2752,7 +2753,7 @@ void* ExtraTeleport::ExtraTeleport_scalar_deleting_dtor(unsigned int flags)
 {
     ExtraTeleport_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2773,7 +2774,7 @@ BSExtraData* ExtraTeleportName_scalar_deleting_dtor(BSExtraData* object, unsigne
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2792,7 +2793,7 @@ ExtraTextDisplayData* ExtraTextDisplayData_scalar_deleting_dtor(ExtraTextDisplay
     BSFixedStringCS_dtor((char*)self + 0x18);
     self->vtbl = &BSExtraData_vftable;
     if (b & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2815,7 +2816,7 @@ ExtraTimeLeft* ExtraTimeLeft::ExtraTimeLeft_scalar_deleting_dtor(uint32_t deleti
     BSExtraData::~BSExtraData();
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2836,7 +2837,7 @@ BSExtraData* ExtraTransitionCellCount_scalar_deleting_dtor(BSExtraData* object, 
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2856,7 +2857,7 @@ void* ExtraTresPassPackage::ExtraTresPassPackage_scalar_deleting_dtor(unsigned i
 {
     ExtraTresPassPackage_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2877,7 +2878,7 @@ BSExtraData* ExtraUniqueID_scalar_deleting_dtor(BSExtraData* object, unsigned in
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2899,7 +2900,7 @@ BSExtraData* ExtraVoiceType_scalar_deleting_dtor(BSExtraData* object, unsigned i
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2918,7 +2919,7 @@ ExtraWaterCurrentZoneData* ExtraWaterCurrentZoneData_scalar_deleting_dtor(ExtraW
     BSTScatterTableBase_dtor_BSCurrent((char*)self + 0x20);
     self->vtbl = &BSExtraData_vftable;
     if (b & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2937,7 +2938,7 @@ void* ExtraWaterLightRefs::ExtraWaterLightRefs_scalar_deleting_dtor(unsigned int
 {
     ExtraWaterLightRefs_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2954,7 +2955,7 @@ void* TESObjectREFRDef_IAliasFunctor_scalar_deleting_dtor(PolymorphicObject* obj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2972,7 +2973,7 @@ void* TESObjectREFRDef_ILinkedReferenceFunctor_scalar_deleting_dtor(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2996,7 +2997,7 @@ LinkedRefFinder* LinkedRefFinder_scalar_deleting_dtor(LinkedRefFinder* functor, 
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        MemoryManager::Instance().Deallocate(functor, false);
+        operator delete(functor);
     }
     return functor;
 }
@@ -3010,7 +3011,7 @@ void* MapMarkerData_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     MapMarkerData_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3029,7 +3030,7 @@ void* NonActorMagicCaster::NonActorMagicCaster_scalar_deleting_dtor(unsigned int
 {
     NonActorMagicCaster_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3049,10 +3050,6 @@ public:
 class Pair
 {
 public:
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     void* RoomRefData_scalar_deleting_dtor(uint32_t flags);
 
@@ -3088,7 +3085,7 @@ SearchLinkedRefChildrenFunctor* SearchLinkedRefChildrenFunctor::SearchLinkedRefC
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3112,7 +3109,7 @@ SoundData* ExtraAnimSounds_SoundData_scalar_deleting_dtor(SoundData* object, uin
     object->NodeName.BSFixedString_dtor();
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3129,7 +3126,7 @@ void* VoiceTypeFinder_scalar_deleting_dtor(PolymorphicObject* object, uint32_t f
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3327,7 +3324,7 @@ void BSSimpleList_ExtraFollowerSwimBreadcrumb_AddHead(ValueChainNode* head, void
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -3354,7 +3351,7 @@ void BSSimpleList_REF_ACTIVATE_DATA_AddHead(ValueChainNode* head, void** item, V
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -3381,7 +3378,7 @@ void BSSimpleList_RunOncePackage_AddHead(ValueChainNode* head, void** item, Valu
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -3407,7 +3404,7 @@ typedef BSSimpleList_Crime_ptr* (*CreateNode)(ListValue* value, NodeAllocatorCon
 
 __forceinline BSSimpleList_Crime_ptr* AllocateNode(ListValue* const& value)
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_Crime_ptr), 0, false);
+    void* storage = operator new(sizeof(BSSimpleList_Crime_ptr));
     return storage ? new (storage) BSSimpleList_Crime_ptr(value) : 0;
 }
 
@@ -3446,7 +3443,7 @@ void BSSimpleList_SayOnceTopicInfos_AddHead(ValueChainNode* head, void** item, V
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -3473,7 +3470,7 @@ void BSSimpleList_TESObjectREFR_AddHead(ValueChainNode* head, void** item, Value
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -3520,7 +3517,7 @@ void BSSimpleList_AddHead(BSSimpleList* object, BSPointerHandle_TESObjectREFR* i
     }
     else
     {
-        pkTmp = (BSSimpleList*)MemoryManager::Instance().Allocate(0x10, 0, false);
+        pkTmp = (BSSimpleList*)operator new(0x10);
         if (pkTmp != 0)
         {
             pkTmp->m_item = object->m_item;
@@ -3679,7 +3676,7 @@ void BSSimpleList_ExtraFollowerSwimBreadcrumb_ptr::BSSimpleList_ExtraFollowerSwi
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_ExtraFollowerSwimBreadcrumb_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_ExtraFollowerSwimBreadcrumb_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_ExtraFollowerSwimBreadcrumb_ptr(item) : NULL;
         return;
     }
@@ -4430,7 +4427,6 @@ void ExtraAttachedArrows3D_DataItem_Clear(layout::ExtraAttachedArrows3D_DataItem
         self->spArrow3D.m_pObject = nullptr;
         const uint32_t atomicValue261 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldArrow3D)->value));
         if (atomicValue261 == 0) {
-            const uint64_t value321 = *reinterpret_cast<const uint64_t*>(oldArrow3D);
             reinterpret_cast<NiRefObject*>(oldArrow3D)->DeleteThis();
         }
     }
@@ -4513,7 +4509,7 @@ void ExtraOcclusionPlaneRefData::Clear()
 {
     void* p = pData;
     if (p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     pData = nullptr;
 }
@@ -4529,7 +4525,7 @@ void ExtraPortalRefData::Clear()
 {
     void* p = pData;
     if (p) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     pData = nullptr;
 }
@@ -4596,7 +4592,7 @@ void ExtraRoomRefData::Clear()
     if (p) {
         BSSimpleList_dtor((char*)p + 0x10);
         BSSimpleList_dtor(p);
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     pData = nullptr;
 }
@@ -5594,14 +5590,14 @@ struct TESTexture
 {
     uint8_t pad0[0x8];
     void* TextureName; // +0x8
-    void GetTextureName();
+    const char* GetTextureName();
 };
 
-void* BSFixedString_QString(void*);
+const char* BSFixedString_QString(void*);
 
-void TESTexture::GetTextureName()
+const char* TESTexture::GetTextureName()
 {
-    BSFixedString_QString(&TextureName);
+    return BSFixedString_QString(&TextureName);
 }
 }   // namespace ns_TESTexture_GetTextureName_ExtraDataList
 
@@ -6432,7 +6428,7 @@ void BSTSmartPointerIntrusiveRefCount_BSInputEnableLayer_Release(void* apPtr)
 {
     if (apPtr != 0) {
         if (BSInputEnableLayer_DecRef(apPtr) == 0) {
-            MemoryManager::Instance().Deallocate(apPtr, false);
+            operator delete(apPtr);
         }
     }
 }
@@ -6451,7 +6447,7 @@ void ReleaseReferencedResourceStorage(BipedAnim* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BipedAnim_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BipedAnim_Release
@@ -6736,7 +6732,7 @@ void BSSimpleList_Remove(RefHandleList* apList, const BSPointerHandle_TESObjectR
             apDeallocateFn(pNode, apArg);
         } else {
             BSSimpleList_RemoveAll(pNode, nullptr, nullptr);
-            MemoryManager::Instance().Deallocate(pNode, false);
+            operator delete(pNode);
         }
     }
 }
@@ -6873,7 +6869,7 @@ void BSSimpleList_ExtraFollowerSwimBreadcrumb_ptr::BSSimpleList_ExtraFollowerSwi
             apDeallocateFn(m_pkNext, apArg);
         } else if (BSSimpleList_ExtraFollowerSwimBreadcrumb_ptr* doomed = m_pkNext) {
             doomed->BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveAll(0, 0);
-            MemoryManager::Instance().Deallocate(doomed, false);
+            operator delete(doomed);
         }
         m_pkNext = pkSave;
     }
@@ -6991,7 +6987,7 @@ void BSSimpleList_TESObjectREFR_ptr::BSSimpleList_TESObjectREFR_RemoveAll(void (
             apDeallocateFn(m_pkNext, apArg);
         } else if (BSSimpleList_TESObjectREFR_ptr* doomed = m_pkNext) {
             doomed->BSSimpleList_TESObjectREFR_RemoveAll(0, 0);
-            MemoryManager::Instance().Deallocate(doomed, false);
+            operator delete(doomed);
         }
         m_pkNext = pkSave;
     }
@@ -7524,7 +7520,7 @@ void BSSimpleList_REF_ACTIVATE_DATA_dtor(BSSimpleList_REF_ACTIVATE_DATA_ptr* nod
 inline void FreeListNode(BSSimpleList_REF_ACTIVATE_DATA_ptr* node)
 {
     BSSimpleList_REF_ACTIVATE_DATA_dtor(node);
-    MemoryManager::Instance().Deallocate(node, false);
+    operator delete(node);
 }
 
 void BSSimpleList_REF_ACTIVATE_DATA_RemoveHead(BSSimpleList_REF_ACTIVATE_DATA_ptr* head, DestroyListNode apDeallocateFn, void* apArg)
@@ -7569,7 +7565,7 @@ void BSSimpleList_RemoveHead(BSSimpleList* head, ReleaseNode apDeallocateFn, voi
             return apDeallocateFn(pkNext, apArg);
 
         BSSimpleList_RemoveAll(pkNext, 0, 0);
-        return MemoryManager::Instance().Deallocate(pkNext, false);
+        return operator delete(pkNext);
     }
 
     head->m_item = 0;
@@ -7640,7 +7636,7 @@ void BGSSaveGameBuffer_SaveData_char(BGSSaveGameBuffer* buffer, const uint8_t* a
         }
 
         const uint32_t index = size;
-        uint8_t* const data = *reinterpret_cast<uint8_t**>(reinterpret_cast<char*>(buffer) + 0x08);
+        uint8_t* const data = reinterpret_cast<uint8_t*&>(buffer->Buffer);
         data[index] = value;
         size = newSize;
     } else {

@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "BSFixedString.h"
@@ -160,7 +161,6 @@ class DecalData
 {
 public:
 	~DecalData();
-	void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 class BGSTextureSet
@@ -355,7 +355,6 @@ public:
 // src: PC_PDB_2019 (class name)
 class NiMemObject {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 
 // src: PC_PDB_2019 (class name)
@@ -616,10 +615,6 @@ class QueuedHandles : public QueuedFile {
 
 public:
   QueuedHandles(IO_TASK_PRIORITY, QueuedFile *);
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size,
-                         0, false);
-  }
 };
 } // namespace BSTextureDB
 template <class T> class BSAutoQueuedResourceCollection {
@@ -726,7 +721,7 @@ void BGSTextureSet::CreateNullTextureSet()
     MemoryContext memoryContext(0x62);
     if (!BGSTextureSet_pNullTextureSet) {
         const size_t textureSetSize = 0x350;
-        if (void* storage = MemoryManager::Instance().Allocate(textureSetSize, 0, false))
+        if (void* storage = operator new(textureSetSize))
             BGSTextureSet_pNullTextureSet = ::new (storage) BGSTextureSet;
         else
             BGSTextureSet_pNullTextureSet = nullptr;

@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BaseFormComponent.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
@@ -771,7 +772,7 @@ void* TESBipedModelForm_scalar_deleting_dtor(void* object, uint32_t flags)
     TESBipedModelForm_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -786,7 +787,7 @@ void* TESModelRDT_scalar_deleting_dtor(void* object, uint32_t flags)
     TESModel_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

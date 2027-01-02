@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <new>
 #include <atomic>
@@ -49,6 +50,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
+#include "fields/TESObjectCELL.h"
 
 // @f4 0x140391250  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExteriorCellLoader_lambda_3917b636_operator_call {
@@ -500,7 +502,7 @@ void CellLoaderTask_PostProcess(CellLoaderTask* self)
 {
     void* object = self->CellData_pCell;
     if (object) {
-        uint32_t bits = *(uint32_t*)((char*)object + 0x10);
+        uint32_t bits = ((fields::TESObjectCELL*)object)->iFormFlags;
         bool flagged = ((bits >> 4) & 1) != 0;
         if (flagged) {
             if (ModelLoader_IsFileQueuedForCell(BSTSingletonSDMBase_pinstanceS_ModelLoader, object, 1)) {
@@ -847,7 +849,7 @@ void* ExteriorCellLoader_ctor(void*);
 void ExteriorCellLoader_Initialize()
 {
     if (pExteriorCellLoader == 0) {
-        void* result = MemoryManager::Instance().Allocate(56, 0, false);
+        void* result = operator new(56);
         if (result != 0) {
             pExteriorCellLoader = ExteriorCellLoader_ctor(result);
             return;
@@ -862,7 +864,7 @@ namespace ns_ExteriorCellLoader_Release {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Singleton manager with a container at 0x10.
@@ -2387,7 +2389,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_CellLoaderTask
         }
         if (abFreeMemory) {
             BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* p = pTable;
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
             uiSize = 0;
             pTable = 0;
         }
@@ -2760,7 +2762,7 @@ void BSTScatterTableBase_dtor_CellLoaderTask(HashMap* map)
             ++entry;
         }
         void* block = map->buckets;
-        MemoryManager::Instance().Deallocate((OwnedObject*)block, false);
+        ourFree((OwnedObject*)block);
         map->count = 0;
         map->unk08 = 0;
         map->buckets = 0;
@@ -2971,7 +2973,7 @@ BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* BSTScatterTableEntry
 {
     this->~BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2985,7 +2987,7 @@ void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_CellLoaderTask_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -3029,7 +3031,7 @@ extern "C" CellLoaderTask* CellLoaderTask_scalar_deleting_dtor(CellLoaderTask* s
     }
     IOTask_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3056,7 +3058,7 @@ ExteriorCellLoader* ExteriorCellLoader_scalar_deleting_dtor(ExteriorCellLoader* 
 	BSTScatterTableBase_dtor_CellLoaderTask(&apThis->k10);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -3217,12 +3219,10 @@ public:
 
 void BSTObjectArena_ClearFront_CellLoaderTask(BSTObjectArena* self, uint8_t abFreeMemory)
 {
-    const uint64_t value101 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
-    const uint64_t value201 = *reinterpret_cast<const uint64_t*>(value101);
+    const uint64_t value201 = *reinterpret_cast<const uint64_t*>(self->pCurrHeadPos);
     if (value201 != 0) {
         const uint32_t atomicValue281 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value201)->value));
         if (atomicValue281 == 0) {
-            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value201);
             reinterpret_cast<IOTask*>(value201)->Invoke(1);
         }
     }

@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <atomic>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
@@ -539,8 +539,7 @@ void BehaviorGraphSwapSetupFunctor_operator_call(uint64_t arg1, uint64_t arg2, u
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg3 + 0x43);
     if (value1 == 0x16) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-        *reinterpret_cast<uint64_t*>(arg3 + 0x90) = value2;
+        *reinterpret_cast<uint64_t*>(arg3 + 0x90) = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
         *reinterpret_cast<uint8_t*>(arg1 + 0x10) = 1;
     }
 }
@@ -560,7 +559,7 @@ struct GraphInspectionFunctor {
 
 GraphInspectionFunctor::GraphInspectionFunctor(uint32_t flags) {
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 
@@ -580,7 +579,7 @@ struct BehaviorGraphSwapSetupFunctor {
 BehaviorGraphSwapSetupFunctor* BehaviorGraphSwapSetupFunctor_scalar_deleting_dtor(BehaviorGraphSwapSetupFunctor* thisObj, char deleteFlag) {
   thisObj->vftable = BShkbUtils_GraphInspectionFunctor_vftable;
   if ((deleteFlag & 1) != 0) {
-    MemoryManager::Instance().Deallocate(thisObj, false);
+    operator delete(thisObj);
   }
   return thisObj;
 }
@@ -610,7 +609,7 @@ void* ScalarDeletingDestructor(BShkbUtils::SearchAllStateMachineChildrenFunctor*
 {
     object->BShkbUtils::SearchAllStateMachineChildrenFunctor::~SearchAllStateMachineChildrenFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -623,7 +622,7 @@ struct StateMachineDefaultConstruction;
 struct StateMachineDefaultConstruction
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char SwapStateMachineTemplate; // +0x8
     uint8_t pad9[0x147];
     unsigned char m150; // +0x150
 };
@@ -635,11 +634,11 @@ void* hkbGenerator_dtor(void*, int);
 void* StateMachineDefaultConstruction_scalar_deleting_dtor(StateMachineDefaultConstruction* apArg1, int apArg2)
 {
     hkbGenerator_dtor(&apArg1->m150, apArg2);
-    hkbStateMachine_dtor(&apArg1->m8);
+    hkbStateMachine_dtor(&apArg1->SwapStateMachineTemplate);
     BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

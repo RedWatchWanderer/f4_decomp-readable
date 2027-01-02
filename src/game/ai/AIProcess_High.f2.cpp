@@ -173,8 +173,8 @@ struct AIProcess {
 struct Sub {
     uint8_t unk00[0x220];
     int32_t field220;
-    float field224;
-    uint64_t field228;
+    float fFadeAlpha;
+    uint64_t pTeleportFadeRef;
 };
 
 extern "C" void AIProcess_FadeAndDisable(AIProcess* self, Actor* apActor)
@@ -186,10 +186,10 @@ extern "C" void AIProcess_FadeAndDisable(AIProcess* self, Actor* apActor)
     Sub* sub = reinterpret_cast<Sub*>(p);
     sub->field220 = 5;
     sub = reinterpret_cast<Sub*>(self->pHigh);
-    sub->field228 = 0;
+    sub->pTeleportFadeRef = 0;
     sub = reinterpret_cast<Sub*>(self->pHigh);
-    if (!(0.0f < sub->field224)) {
-        sub->field224 = 1.0f;
+    if (!(0.0f < sub->fFadeAlpha)) {
+        sub->fFadeAlpha = 1.0f;
     }
     Actor_StopMoving(apActor, 1.0f);
 }
@@ -207,8 +207,8 @@ struct AIProcess {
 struct Obj {
     uint8_t unk00[0x220];
     int32_t unk220;
-    float unk224;
-    uint64_t unk228;
+    float fFadeAlpha;
+    uint64_t pTeleportFadeRef;
 };
 
 extern "C" void AIProcess_FadeAndDelete(AIProcess* self, Actor* apActor)
@@ -217,10 +217,10 @@ extern "C" void AIProcess_FadeAndDelete(AIProcess* self, Actor* apActor)
     if (p != nullptr) {
         p->unk220 = 6;
         p = static_cast<Obj*>(self->pHigh);
-        p->unk228 = 0;
+        p->pTeleportFadeRef = 0;
         p = static_cast<Obj*>(self->pHigh);
-        if (!(0.0f < p->unk224)) {
-            p->unk224 = 1.0f;
+        if (!(0.0f < p->fFadeAlpha)) {
+            p->fFadeAlpha = 1.0f;
         }
         apActor->StopCombat();
         Actor_StopMoving(apActor, 1.0f);

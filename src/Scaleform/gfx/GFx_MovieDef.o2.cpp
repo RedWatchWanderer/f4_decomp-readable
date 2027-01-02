@@ -272,7 +272,7 @@ struct LoadTaskData
 struct LoadUpdateSync
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char mMutex; // +0x10
     uint8_t pad11[0x27];
     void* WC; // +0x38
 };
@@ -287,9 +287,9 @@ void LoadTaskData::NotifyFrameUpdated()
     if (pFrameUpdate != 0)
     {
         LoadUpdateSync* value = pFrameUpdate;
-        Scaleform_Mutex_DoLock(&pFrameUpdate->m10);
+        Scaleform_Mutex_DoLock(&pFrameUpdate->mMutex);
         Scaleform_WaitCondition_NotifyAll(&pFrameUpdate->WC);
-        Scaleform_Mutex_Unlock(&value->m10);
+        Scaleform_Mutex_Unlock(&value->mMutex);
         value2 = value;
     }
 }

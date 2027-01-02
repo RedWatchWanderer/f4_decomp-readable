@@ -14,6 +14,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0, class T1> class BSPointerHandle;
@@ -631,14 +632,13 @@ void TESQuest::ForEachRefInCollection(unsigned __int64 arFunc, unsigned int auiA
 	unsigned int uint = TESQuest_GetAliasIndex_uint(this, auiAliasID);
 	if (uint != 0xffffffff)
 	{
-	unsigned int v0 = uint;
-	BGSBaseAlias* v1 = pAliasesA_pBuffer->a0[(unsigned __int64)(v0)];
+	BGSBaseAlias* v1 = pAliasesA_pBuffer->a0[(unsigned __int64)(uint)];
 	if (v1)
 	{
 	Result1* r1 = v1->QType();
 	if (r1->u0 == BGSRefAlias_CollType)
 	{
-	BSTArray_ForEach_lambda_1a7bc838(hAliasedHandlesA_pBuffer + (((unsigned __int64)v0 * 3) * 8), arFunc);
+	BSTArray_ForEach_lambda_1a7bc838(hAliasedHandlesA_pBuffer + (((unsigned __int64)uint * 3) * 8), arFunc);
 	}
 	}
 	}
@@ -689,14 +689,13 @@ void TESQuest::ForEachRefInCollection(unsigned __int64 arFunc, unsigned int auiA
 	unsigned int uint = TESQuest_GetAliasIndex_uint(this, auiAliasID);
 	if (uint != 0xffffffff)
 	{
-	unsigned int v0 = uint;
-	BGSBaseAlias* v1 = pAliasesA_pBuffer->a0[(unsigned __int64)(v0)];
+	BGSBaseAlias* v1 = pAliasesA_pBuffer->a0[(unsigned __int64)(uint)];
 	if (v1)
 	{
 	Result1* r1 = v1->QType();
 	if (r1->u0 == BGSRefAlias_CollType)
 	{
-	BSTArray_ForEach_lambda_d437f942(hAliasedHandlesA_pBuffer + (((unsigned __int64)v0 * 3) * 8), arFunc);
+	BSTArray_ForEach_lambda_d437f942(hAliasedHandlesA_pBuffer + (((unsigned __int64)uint * 3) * 8), arFunc);
 	}
 	}
 	}
@@ -799,7 +798,7 @@ void* BGSRefCollectionAlias::BGSRefCollectionAlias_scalar_deleting_dtor(unsigned
 {
 	this->BGSRefCollectionAlias::~BGSRefCollectionAlias();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

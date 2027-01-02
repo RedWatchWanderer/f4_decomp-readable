@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -115,6 +116,12 @@ bool PowerArmorModMenu_lambda_4b841932_operator_call(void* context, Entry** aHan
 
 // @f4 0x140ba2e10  game/interface/menus/PowerArmorModMenu.cpp:60
 namespace ns_PowerArmorModMenu_ctor {
+struct PowerArmorModMenu
+{
+    char pad0[0x848];
+    char bQueuedPreviewedPieceAttach; // +0x848
+};
+
 void ExamineMenu_ctor_WorkbenchMenuBase(char*, uint32_t);
 void WorkbenchMenuBase_ModChoiceData_ctor_TESBoundObject(char*, uint32_t, uint32_t, uint32_t);
 extern char PowerArmorModMenu_vftable_SWFToCodeFunctionHandler[];
@@ -127,7 +134,7 @@ char* PowerArmorModMenu_ctor(char* self, const UIMessage&)
     *reinterpret_cast<char**>(self) = PowerArmorModMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>((self + 0x10)) = PowerArmorModMenu_vftable_BSInputEventUser;
     WorkbenchMenuBase_ModChoiceData_ctor_TESBoundObject((self + 0x810), 0, 0, 0);
-    *((self + 0x848)) = 0x0;
+    reinterpret_cast<PowerArmorModMenu*>(self)->bQueuedPreviewedPieceAttach = 0x0;
     return self;
 }
 }   // namespace ns_PowerArmorModMenu_ctor
@@ -553,10 +560,8 @@ extern char* pRepairConfirmButtonLabelC;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* PowerArmorModMenu_GetBuildConfirmButtonLabel(layout::PowerArmorModMenu* self)
 {
-    uint8_t value1 = self->bRepairing;
-    if (value1 != 0) {
-        char* value2 = pRepairConfirmButtonLabelC;
-        return value2;
+    if (self->bRepairing != 0) {
+        return pRepairConfirmButtonLabelC;
     }
     return ExamineMenu_GetBuildConfirmButtonLabel();
 }
@@ -1505,8 +1510,7 @@ char* WorkbenchMenuBase_QCurrentModChoiceData();
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* PowerArmorModMenu_QCurrentModChoiceData(layout::PowerArmorModMenu* self)
 {
-    uint8_t value1 = self->bRepairing;
-    if (value1 != 0) {
+    if (self->bRepairing != 0) {
         return (reinterpret_cast<char*>(&self->RepairData));
     }
     return WorkbenchMenuBase_QCurrentModChoiceData();
@@ -1590,7 +1594,7 @@ void PowerArmorModMenu::onModSelected()
 namespace ns_PowerArmorModMenu_ShowBuildFailureMessage {
 __forceinline void* HeapAllocate(unsigned __int64 aSize) throw()
 {
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
+    return operator new(aSize);
 }
 
 class ExamineMenu;
@@ -1747,7 +1751,7 @@ public:
     ~BSStringT() throw() {
         CharT* str = pString;
         if (str) {
-            MemoryManager::Instance().Deallocate(str, false);
+            operator delete[](str);
         }
     }
     CharT* pString;
@@ -2233,16 +2237,12 @@ uint8_t ExtraDataList_IsBroken(ExtraDataList*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t PowerArmorModMenu_lambda_636a6957_operator_call(lambda_636a6957* self, layout::BGSInventoryItem_Stack* arStack, uint32_t aStackIndex)
 {
-    ExtraDataList* value1 = arStack->spExtra.pPtr;
-    uint8_t result2 = ExtraDataList_IsBroken(value1);
+    uint8_t result2 = ExtraDataList_IsBroken(arStack->spExtra.pPtr);
     if (result2 == 0) {
-        char* value3 = reinterpret_cast<char*>(self->equippableStack);
-        *reinterpret_cast<uint32_t*>(value3) = aStackIndex;
+        *reinterpret_cast<uint32_t*>(self->equippableStack) = aStackIndex;
     }
-    char* value5 = reinterpret_cast<char*>(self->equippableStack);
-    uint32_t value6 = *reinterpret_cast<uint32_t*>(value5);
-    bool value7 = value6 == 0xFFFFFFFF;
-    return value7;
+    uint32_t value6 = *reinterpret_cast<uint32_t*>(self->equippableStack);
+    return value6 == 0xFFFFFFFF;
 }
 }   // namespace ns_PowerArmorModMenu_lambda_636a6957_operator_call
 
@@ -4275,11 +4275,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
     struct { __int64 q[10]; } lframe;
     __int64 v1007;
     __int64 v1008;
-    __int64 v1009;
     layout::Template_Item* v1010;
-    __int64 v1011;
-    __int64 v1012;
-    __int64 v1026;
     __int64 threadScrapHeap;
     __declspec(align(16)) int eresult;
     unsigned int uiindex;
@@ -4293,35 +4289,25 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
     unsigned int v1047;
     unsigned int v1048;
     unsigned int v1049;
-    unsigned int v1050;
     __int64 v1051;
     unsigned int v1052;
     unsigned int v1053;
     __int64 v1054;
-    __int64 v1055;
-    __int64 v1056;
-    __int64 v1057;
     unsigned int v1062;
     layout::Template_Item* v1071;
     layout::Template_Item* parentItem;
-    __int64 v1088;
     unsigned int v1105;
     __int64 v1106;
-    unsigned int v1107;
     v1007 = (unsigned int)0;
     v1008 = (__int64)BSTScatterTableKernel_deadbeef_BGSKeyword_BSTScatterTableScrapAllocator;
-    v1009 = arFunc;
     v1010 = self;
     *(__int64*)((char*)((__int64)&lframe) + 44) = v1007;
     *(__int64*)((char*)((__int64)&lframe) + 56) = v1008;
     *(int*)((char*)((__int64)&lframe) + 52) = (int)((unsigned int)(v1007));
     if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
-        v1011 = (__int64)MemoryManager_Instance_uiinitFence;
-        v1012 = (__int64)MemoryManager_Instance_cbuffer;
-        MemoryManager_UpdateInitState(v1012, v1011);
+        MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
     }
-    v1026 = (__int64)MemoryManager_Instance_cbuffer;
-    threadScrapHeap = MemoryManager_GetThreadScrapHeap(v1026);
+    threadScrapHeap = MemoryManager_GetThreadScrapHeap((__int64)MemoryManager_Instance_cbuffer);
     *(__int64*)((char*)((__int64)&lframe) + 72) = v1007;
     eresult = 1;
     uiindex = ((unsigned int)(v1007));
@@ -4330,7 +4316,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
     LocalL:;
     buffer = (__int64)(v1010->pBuffer);
     v1041 = (__int64)&lframe + (__int64)32;
-    *(__int64*)((char*)((__int64)&lframe) + 24) = v1009;
+    *(__int64*)((char*)((__int64)&lframe) + 24) = arFunc;
     *(__int64*)((char*)((__int64)&lframe)) = v1041;
     v1042 = ((__int64)&uiindex);
     v1043 = (__int64)&eresult;
@@ -4348,17 +4334,15 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
             if ((unsigned char)(v1048) == (unsigned char)0) {
                 v1105 = (unsigned int)(*(int*)((char*)(v1045)));
                 v1106 = v1046;
-                v1107 = v1105 >> (unsigned char)4;
                 v1051 = v1106 + buffer;
-                v1052 = v1107 & (unsigned int)1048575;
+                v1052 = (v1105 >> (unsigned char)4) & (unsigned int)1048575;
                 goto LType;
             }
             if ((unsigned char)(v1048) != (unsigned char)255) {
                 v1049 = (unsigned int)(*(int*)((char*)(v1045)));
                 v1047 = v1047 + (unsigned int)1;
                 v1045 = v1045 + (__int64)4;
-                v1050 = v1049 & (unsigned int)16777215;
-                v1046 = v1046 + v1050;
+                v1046 = v1046 + (v1049 & (unsigned int)16777215);
                 if (v1047 < (unsigned int)2) goto LCopy;
             }
         }
@@ -4370,10 +4354,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
     L140ba71d0:;
     if (v1053 < v1052) {
         v1054 = v1053;
-        v1055 = (__int64)&lframe;
-        v1056 = v1054 << (unsigned char)4;
-        v1057 = v1056 + v1051;
-        v1062 = PowerArmorModMenu_lambda_9189089c_operator_call(v1055, v1057);
+        v1062 = PowerArmorModMenu_lambda_9189089c_operator_call((__int64)&lframe, (v1054 << (unsigned char)4) + v1051);
         v1053 = v1053 + (unsigned int)1;
         if (v1062 == (unsigned int)1) goto L140ba71d0;
     }
@@ -4385,8 +4366,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
         if (parentItem != (__int64)0) goto LocalL;
     }
     L140ba7225:;
-    v1088 = (__int64)&lframe + (__int64)40;
-    BSTScatterTableBase_dtor_BGSKeyword_BSTScatterTableScrapAllocator(v1088);
+    BSTScatterTableBase_dtor_BGSKeyword_BSTScatterTableScrapAllocator((__int64)&lframe + (__int64)40);
     return;
 }
 }   // namespace ns_BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac
@@ -4560,7 +4540,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PowerArmorModMenu {
 struct BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_PowerArmorModMenu(BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* self, uint32_t flags) {
@@ -4618,7 +4598,7 @@ void* ScalarDeletingDestructor(RepairFailureCallback* object, unsigned int flags
 {
     object->RepairFailureCallback::~RepairFailureCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4642,8 +4622,7 @@ template bool BSTDefaultScrapScatterTable<BGSKeyword*, unsigned int>::TableBase:
 bool PowerArmorModMenu_GetCurrent3DLoaded(char* self)
 {
     char* result2 = reinterpret_cast<char*>(reinterpret_cast<PowerArmorModMenu*>(self)->GetCurrent3D());
-    bool value3 = result2 != 0;
-    return value3;
+    return result2 != 0;
 }
 
 // @f4 0x140ba8130  bscore/BSTScatterTable.h:236

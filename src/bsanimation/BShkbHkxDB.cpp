@@ -33,7 +33,7 @@
 #include "shared/QueuedFile.h"
 #include "shared/SlotBlock.h"
 #include "shared/ThreadData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "BSTSingletonImplicit.h"
 #include "BSTArray_inst.h"
@@ -587,13 +587,13 @@ uint32_t BShkbHkxDB_ProjectDBData_EndInit(layout::BShkbHkxDB_ProjectDBData* self
 namespace ns_BShkbHkxDB_ProjectDBData_GetDBDataTypeImpl {
 extern char ProjecthkxDBDataName;
 
-class BGSProcedureRangeExecState
+class ProjectDBData
 {
 public:
     const void* BShkbHkxDB_ProjectDBData_GetDBDataTypeImpl() const;
 };
 
-const void* BGSProcedureRangeExecState::BShkbHkxDB_ProjectDBData_GetDBDataTypeImpl() const
+const void* ProjectDBData::BShkbHkxDB_ProjectDBData_GetDBDataTypeImpl() const
 {
     return &ProjecthkxDBDataName;
 }
@@ -1045,7 +1045,7 @@ void BShkbHkxDB_PurgeCache(bool abMemoryPass)
 // @f4 0x1414a6f20  bsanimation/BShkbHkxDB.cpp:672
 namespace ns_BShkbHkxDB_QueuedHandles_ctor {
 enum IO_TASK_PRIORITY {
-    IO_TASK_PRIORITY_LOW = 0
+    IO_TASK_PRIORITY_LOW = 4
 };
 
 struct QueuedFile;
@@ -1615,9 +1615,6 @@ template <class Storage, class Args> struct Entry : EntryBase {
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -1815,9 +1812,6 @@ public:
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -2007,8 +2001,8 @@ template void BSTDefaultScatterTable<unsigned short, hkbStateMachine*>::TableBas
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_int {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -2029,16 +2023,16 @@ void BSTScatterTableBase_KillTable_BSFixedString_int(BSTScatterTableBase* contai
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSFixedString_dtor(pentry);
             }
             ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -2578,7 +2572,7 @@ struct Object
     void* field2;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -2591,7 +2585,7 @@ void* BSTObjectArena_ctor_BSAnimationDBData(void* apArg1)
     obj->field4 = nullptr;
     obj->field1 = nullptr;
     obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -2671,8 +2665,8 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 struct Object
 {
     uint8_t pad0[0x18];
-    void* field1;
-    void* field2;
+    void* pNext;
+    void* Data;
     int32_t field3;
 };
 
@@ -2680,8 +2674,8 @@ void* BSResource_Entry_ctor_BSAnimationDBData(void* apArg1, const BSResource::ID
 {
     BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
-    obj->field1 = nullptr;
-    obj->field2 = nullptr;
+    obj->pNext = nullptr;
+    obj->Data = nullptr;
     obj->field3 = 0;
     return apArg1;
 }
@@ -3388,7 +3382,7 @@ void BSFixedString_dtor(TableEntry* entry);
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    ourFree(memory);
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
@@ -3981,7 +3975,7 @@ IBSTCreator<BSAnimationDBData>* AutoRegisterCreator_BShkbHkxDBProjectDBData_Scal
 {
     creator->IBSTCreator<BSAnimationDBData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -4006,7 +4000,7 @@ void* IBSTCreator<BSAnimationDBData>::AutoRegisterCreator_scalar_deleting_dtor_B
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4031,7 +4025,7 @@ void* IBSTCreator<BSAnimationDBData>::AutoRegisterFactory_scalar_deleting_dtor_P
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4056,7 +4050,7 @@ void* IBSTCreator<BSAnimationDBData>::AutoRegisterFactory_scalar_deleting_dtor_h
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4122,15 +4116,11 @@ struct BehaviorQueuedCollection : QueuedFile, PostFlushNotify {
     uint32_t BusyList;
 };
 
-static inline void HeapFree(void* block) {
-    MemoryManager::Instance().Deallocate(block, false);
-}
-
 // Destroys the queued behavior collection and, when asked, returns its memory to the heap.
 BehaviorQueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BShkbHkxDB(BehaviorQueuedCollection* self, unsigned int flags) {
     self->~BehaviorQueuedCollection();
     if (flags & 1)
-        HeapFree(self);
+        operator delete(self);
     return self;
 }
 }   // namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BShkbHkxDB
@@ -4150,7 +4140,7 @@ public:
         this->IBSTCreator::~IBSTCreator();
         if (flags & 1)
         {
-            MemoryManager::Instance().Deallocate(this, false);
+            operator delete(this);
         }
         return this;
     }
@@ -4177,7 +4167,7 @@ IBSTCreator<BSAnimationDBData>* BSTDerivedCreator_BShkbHkxDBhkxDBData_ScalarDele
 {
     creator->IBSTCreator<BSAnimationDBData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -4200,7 +4190,7 @@ BSTScatterTableEntry_unsigned_short_hkbStateMachine_ptr* BSTScatterTableEntry_un
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4216,7 +4206,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_int(void* apArg1, 
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4232,7 +4222,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSAnimationDBData(void* apArg1, 
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4247,7 +4237,7 @@ void* BSResource_EntryDB_BShkbHkxDB_DBTraits_scalar_deleting_dtor(void* apArg1, 
     BSResource_EntryDB_BShkbHkxDB_DBTraits_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4270,7 +4260,7 @@ IBSTCreator<BSAnimationDBData>* BSAnimationDBDataCreator_ScalarDeletingDestructo
 {
     creator->IBSTCreator<BSAnimationDBData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -4311,7 +4301,7 @@ void* BSResource_RHandleType_scalar_deleting_dtor(BSResource_RHandleType* apArg1
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4332,7 +4322,7 @@ void* BSAnimationDBData::BSAnimationDBData_scalar_deleting_dtor(unsigned int fla
 {
 	this->BSAnimationDBData::~BSAnimationDBData();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4673,12 +4663,12 @@ template void BSTDefaultScatterTable<unsigned short, hkbStateMachine*>::TableKer
 namespace ns_BSTScatterTableKernel_DestructEntry_int {
 void BSFixedString_dtor(void*);
 
-class TESObjectREFR {
+class BSTScatterTableEntry {
 public:
     void BSTScatterTableKernel_DestructEntry_int();
 };
 
-void TESObjectREFR::BSTScatterTableKernel_DestructEntry_int()
+void BSTScatterTableEntry::BSTScatterTableKernel_DestructEntry_int()
 {
     *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x10) = nullptr;
     BSFixedString_dtor(this);

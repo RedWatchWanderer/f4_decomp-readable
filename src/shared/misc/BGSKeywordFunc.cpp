@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiExtraData.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -405,7 +406,7 @@ void BSTScatterTableBase_KillTable_BGSKeywordFunc(BSTScatterTableBase* container
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -1068,7 +1069,7 @@ void BSTScatterTableBase_dtor_BGSKeywordFunc(EntryTable* table)
             ++entry;
         }
         TableEntry* storage = table->entries;
-        MemoryManager::Instance().Deallocate(storage, false);
+        ourFree(storage);
         table->count = 0;
         table->capacity = 0;
         table->entries = 0;
@@ -1112,6 +1113,17 @@ extern "C" void BSTSmartPointer_dtor_BSConnectPoint(BSTSmartPointer_dtor_BSConne
 
 // @f4 0x1401b2290  bshavok/BSConnectPoint.h:303
 namespace ns_BSConnectPoint_ChildOrigin_dtor {
+namespace BSConnectPoint
+{
+struct ChildOrigin
+{
+    char pad0[0x18];
+    uint8_t WeakOrigin; // +0x18
+    char pad19[0x7];
+    uint64_t pOrigin; // +0x20
+};
+}
+
 uint64_t NiExtraData_dtor(uint64_t);
 class NiRefObject {
 public:
@@ -1123,9 +1135,9 @@ extern unsigned char BSConnectPoint_ChildOrigin_vftable[];
 
 uint64_t BSConnectPoint_ChildOrigin_dtor(uint64_t self)
 {
-    const uint8_t weakOrigin = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    const uint8_t weakOrigin =reinterpret_cast<BSConnectPoint::ChildOrigin*>(self)->WeakOrigin;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSConnectPoint_ChildOrigin_vftable);
-    const uint64_t oldOrigin = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t oldOrigin =reinterpret_cast<BSConnectPoint::ChildOrigin*>(self)->pOrigin;
     if (weakOrigin != 0) {
         return NiExtraData_dtor(self);
     }
@@ -1203,7 +1215,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSKeywordFunc(BSTScatterTableEn
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1218,7 +1230,7 @@ void* BSConnectPoint_Parent_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor((char*)apArg1 + 8);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1241,7 +1253,7 @@ struct BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntryAllocator 
 // Allocates the entry block for count entries.
 void* BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSKeywordFunc(uint32_t auiCount)
 {
-    return MemoryManager::Instance().Allocate(auiCount * sizeof(BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntry), 0, false);
+    return ourMalloc(auiCount * sizeof(BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntry));
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSKeywordFunc
 
@@ -1279,7 +1291,7 @@ void BSTScatterTableKernel_ConstructEntry_BGSKeywordFunc(BSTScatterTableEntry* a
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSKeywordFunc {
 void BSTScatterTableHeapAllocator_Deallocate_BGSKeywordFunc(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSKeywordFunc
 
@@ -1573,7 +1585,7 @@ void BSTScatterTableBase_Rehash_BGSKeywordFunc(BSTScatterTableBase* table)
 	BSTScatterTableEntry* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
-		MemoryManager::Instance().Allocate(uinewsize * sizeof(BSTScatterTableEntry), 0, false));
+		ourMalloc(uinewsize * sizeof(BSTScatterTableEntry)));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -1602,7 +1614,7 @@ void BSTScatterTableBase_Rehash_BGSKeywordFunc(BSTScatterTableBase* table)
 		}
 		++pentry;
 	}
-	MemoryManager::Instance().Deallocate(poldTable, false);
+	ourFree(poldTable);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSKeywordFunc
 
@@ -1684,6 +1696,17 @@ void BSTScatterTableBase_SetAtImpl_BGSKeywordFunc_2(HashMap* map, void** aKey, v
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeywordFunc_2
 
 // @f4 0x1401b2c50  bshavok/BSConnectPoint.h:316
+namespace BSConnectPoint
+{
+struct ChildOrigin
+{
+    char pad0[0x18];
+    uint8_t WeakOrigin; // +0x18
+    char pad19[0x7];
+    uint64_t pOrigin; // +0x20
+};
+}
+
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -1696,24 +1719,24 @@ public:
 
 void BSConnectPoint_ChildOrigin_SetOrigin(uint64_t self, uint64_t apOrigin, uint8_t aWeak)
 {
+    BSConnectPoint::ChildOrigin* pThis = reinterpret_cast<BSConnectPoint::ChildOrigin*>(self);
     if (aWeak == 0) {
         if (apOrigin != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apOrigin)->value);
         }
     }
-    const uint8_t oldWeakOrigin = *reinterpret_cast<const uint8_t*>(self + 0x18);
-    const uint64_t oldOrigin = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint8_t oldWeakOrigin = pThis->WeakOrigin;
+    const uint64_t oldOrigin = pThis->pOrigin;
     if (oldWeakOrigin == 0) {
         if (oldOrigin != 0) {
             const uint32_t atomicValue541 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldOrigin)->value));
             if (atomicValue541 == 0) {
-                const uint64_t value601 = *reinterpret_cast<const uint64_t*>(oldOrigin);
                 reinterpret_cast<DispatchInterface_3f*>(oldOrigin)->DeleteThis();
             }
         }
     }
-    *reinterpret_cast<uint64_t*>(self + 0x20) = apOrigin;
-    *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(aWeak));
+    pThis->pOrigin = apOrigin;
+    pThis->WeakOrigin = static_cast<uint8_t>(static_cast<uint32_t>(aWeak));
 }
 
 // @f4 0x1429af290  shared/misc/BGSKeywordFunc.cpp:130

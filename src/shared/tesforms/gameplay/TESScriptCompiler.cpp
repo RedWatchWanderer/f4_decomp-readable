@@ -6,6 +6,7 @@
 #include <string.h>
 #include <ctype.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <stdlib.h>
 #include <stdio.h>
@@ -311,7 +312,7 @@ inline void RemoveHead(BSSimpleList<SCRIPT_LINE*>* apList)
         apList->m_item = pNext->m_item;
         pNext->m_pkNext = 0;
         BSSimpleList_SCRIPT_LINE_RemoveAll(pNext, 0, 0);
-        MemoryManager::Instance().Deallocate(pNext, false);
+        operator delete(pNext);
     } else {
         apList->m_item = 0;
     }
@@ -333,7 +334,7 @@ void ScriptCompileData::ClearAllScriptLines()
     {
         while (pList && !BSSimpleList_SCRIPT_LINE_IsEmpty(pList)) {
             SCRIPT_LINE* pLine = pList->m_item;
-            MemoryManager::Instance().Deallocate(pLine, false);
+            operator delete(pLine);
             RemoveHead(pList);
         }
     }
@@ -2161,7 +2162,7 @@ void ScriptCompiler::ScriptError(ScriptCompileData* apCompileData, const char* t
 
     char* data = cErrorMessage.pString;
     if (data) {
-        MemoryManager::Instance().Deallocate(data, false);
+        operator delete[](data);
     }
 }
 }   // namespace ns_ScriptCompiler_ScriptError
@@ -2411,7 +2412,7 @@ namespace
             node = node->m_pkNext;
         if (node->m_item != 0)
         {
-            BSSimpleList<SCRIPT_LINE*>* newNode = ::new (MemoryManager::Instance().Allocate(sizeof(BSSimpleList<SCRIPT_LINE*>), 0, false)) BSSimpleList<SCRIPT_LINE*>(line);
+            BSSimpleList<SCRIPT_LINE*>* newNode = ::new (operator new(sizeof(BSSimpleList<SCRIPT_LINE*>))) BSSimpleList<SCRIPT_LINE*>(line);
             node->m_pkNext = newNode;
         }
         else
@@ -2426,14 +2427,14 @@ SCRIPT_OUTPUT ScriptCompiler::GetNextExpression(ScriptCompileData* apCompileData
     if (apCompileData->uiInputOffset >= strlen(apCompileData->input))
         return (SCRIPT_OUTPUT)0xffff;
 
-    SCRIPT_LINE* line = ::new (MemoryManager::Instance().Allocate(sizeof(SCRIPT_LINE), 0, false)) SCRIPT_LINE;
+    SCRIPT_LINE* line = ::new SCRIPT_LINE;
     line->uiLineNumber = apCompileData->uiLastLineNumber + 1;
 
     int lineResult = GetNextLine(apCompileData, line);
     if (lineResult == 0)
     {
         apCompileData->eLastError = line->eScriptError;
-        MemoryManager::Instance().Deallocate(line, false);
+        operator delete(line);
         return (SCRIPT_OUTPUT)0xffff;
     }
     apCompileData->uiInputOffset += lineResult;
@@ -3697,7 +3698,7 @@ uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 uint64_t SCRIPT_WORD_ctor(SCRIPT_WORD* self)
 {
     self->uiRefObjectIndex = 0;
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(self) + 0x208) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(&self->pText[0] + 0x208) = static_cast<uint64_t>(0);
     self->cVariableType = static_cast<uint8_t>(0);
     self->pForm = 0;
     memset_2(reinterpret_cast<uint64_t>(self), 0, 0x200);
@@ -3716,7 +3717,7 @@ void BSSimpleList_SCRIPT_LINE_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_SCRIPT_LINE_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -3833,7 +3834,7 @@ Cls* Cls::BSSimpleList_SCRIPT_LINE_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_SCRIPT_LINE_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3844,7 +3845,7 @@ namespace ns_FindMovementIdleEnumHelper_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Enumeration helper that looks for a movement idle.
@@ -3875,7 +3876,7 @@ void* FindObjectTypeHelper_scalar_deleting_dtor(void* object, uint32_t flags)
     IFormFactory_IFactoryVisitor_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3890,7 +3891,7 @@ void* MovementLargeDelta_IEnumVisitor_scalar_deleting_dtor(void* object, uint32_
     MovementLargeDelta_IEnumVisitor_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3932,7 +3933,7 @@ void BSSimpleList_SCRIPT_LINE_ptr::BSSimpleList_SCRIPT_LINE_AddTail(void* const&
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_SCRIPT_LINE_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_SCRIPT_LINE_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_SCRIPT_LINE_ptr(item) : NULL;
         return;
     }
@@ -3975,7 +3976,7 @@ void BSSimpleList_SCRIPT_LINE_ptr::BSSimpleList_SCRIPT_LINE_RemoveAll(void (*apD
             apDeallocateFn(m_pkNext, apArg);
         } else if (BSSimpleList_SCRIPT_LINE_ptr* doomed = m_pkNext) {
             doomed->BSSimpleList_SCRIPT_LINE_RemoveAll(0, 0);
-            MemoryManager::Instance().Deallocate(doomed, false);
+            operator delete(doomed);
         }
         m_pkNext = pkSave;
     }
@@ -4020,7 +4021,7 @@ void BSSimpleList_SCRIPT_LINE_RemoveHead(ItemList* list, NodeCallback apDealloca
         else
         {
             BSSimpleList_SCRIPT_LINE_RemoveAll(pkNext, 0, 0);
-            MemoryManager::Instance().Deallocate(pkNext, false);
+            operator delete(pkNext);
         }
     }
     else
@@ -4055,7 +4056,6 @@ uint32_t FindObjectTypeHelper_VisitFactory(uint64_t self, uint64_t arFactory)
     const uint64_t textToMatch = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint32_t callResult2 = static_cast<uint32_t>(_stricmp(reinterpret_cast<const char*>(textToMatch), reinterpret_cast<const char*>(callResult1)));
     if (callResult2 == 0) {
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arFactory);
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_30*>(arFactory)->GetObjectType();
         *reinterpret_cast<uint32_t*>(self + 0x10) = static_cast<uint32_t>(callResult3);
         return BSContainer::Stop;

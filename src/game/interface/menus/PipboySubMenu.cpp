@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "shared/EntryManager.h"
 #include "shared/HandleOwner.h"
@@ -13,6 +13,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x140b9fef0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboySubMenu_lambda_3917b636_operator_call {
@@ -247,7 +248,7 @@ void* ScalarDeletingDestructor(PipboySubMenu* object, unsigned int flags)
 {
     object->PipboySubMenu::~PipboySubMenu();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

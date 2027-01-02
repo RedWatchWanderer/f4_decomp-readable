@@ -13,6 +13,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/BSDataBufferHeapAllocator.h"
 #include "shared/BSTDataBuffer.h"
@@ -3029,11 +3030,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -3044,9 +3045,9 @@ void* BSTObjectArena_ctor_Instance(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -3246,12 +3247,23 @@ struct Instance {
 template unsigned int BSTArray<ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Add::Instance, BSScrapArrayAllocator>::Add(const ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Add::Instance&);
 
 // @f4 0x14004e1b0  bscore/BSTObjectArena.h:176
+namespace BGSMod
+{
+namespace Attachment
+{
+struct Instance
+{
+    uint64_t pMod; // +0x0
+};
+}
+}
+
 extern "C" void* BSTObjectArena_Reserve_Instance(void*);
 struct S { char pad[0x38]; uint32_t Size; };
 uint32_t BSTObjectArena_Add_Instance(S* self, uint64_t* arElem)
 {
     uint64_t* p = (uint64_t*)BSTObjectArena_Reserve_Instance(self);
-    if (p) { p[0] = arElem[0]; p[1] = arElem[1]; }
+    if (p) { p[0] = reinterpret_cast<BGSMod::Attachment::Instance*>(arElem)->pMod; p[1] = arElem[1]; }
     return self->Size - 1;
 }
 
@@ -3489,7 +3501,7 @@ void BSTDataBuffer_2_BSDataBufferHeapAllocator_FreeBuffer(BSTDataBuffer_2_BSData
     void* allocation = object->pBuffer;
     if (allocation != NULL)
     {
-        MemoryManager::Instance().Deallocate(allocation, false);
+        ourFree(allocation);
     }
     object->pBuffer = NULL;
     object->uiSize = 0;
@@ -3814,7 +3826,7 @@ void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(BSTDataBuffer_2_BS
 
     uint32_t size = auiSize + 8;
 
-    uint32_t* data = (uint32_t*)MemoryManager::Instance().Allocate(size, 0, false);
+    uint32_t* data = (uint32_t*)ourMalloc(size);
     buffer->pBuffer = data;
 
     uint32_t* end;

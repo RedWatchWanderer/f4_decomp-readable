@@ -1624,13 +1624,13 @@ int64_t Scaleform_FixedSizeHash_unsigned_short_operator_call(uint64_t self,int64
 {
   int64_t value1;
   int64_t result = 0x1505;
-  int64_t value3 = 2;
+  int64_t i = 2;
 
   do {
-    value1 = value3 - 1;
-    --value3;
+    value1 = i - 1;
+    --i;
     result = result * 0x1003f + (uint64_t)*(uint8_t *)(value1 + data);
-  } while (value3 != 0);
+  } while (i != 0);
   return result;
 }
 
@@ -1975,11 +1975,25 @@ uint64_t Scaleform_AllocatorBaseGH_261_Alloc(uint64_t arg1, uint64_t size, uint6
 }   // namespace ns_Scaleform_AllocatorBaseGH_261_Alloc
 
 // @f4 0x1424255a0  Scaleform/gfx/GFx_FontCompactor.cpp:552
+namespace Scaleform
+{
+namespace GFx
+{
+struct FontCompactor
+{
+    char pad0[0xB8];
+    unsigned __int64 GlyphInfoTable_Size; // +0xB8
+    char padC0[0x10];
+    uint64_t GlyphInfoTable_Pages; // +0xD0
+};
+}
+}
+
 void Scaleform_GFx_FontCompactor_AssignGlyphAdvance(uint64_t self, uint64_t glyphIndex, uint64_t advanceX)
 {
-    const uint64_t glyphInfoTableSize = *reinterpret_cast<const uint64_t*>(self + 0xb8);
+    const uint64_t glyphInfoTableSize =reinterpret_cast<Scaleform::GFx::FontCompactor*>(self)->GlyphInfoTable_Size;
     if (!(static_cast<uint64_t>(static_cast<uint32_t>(glyphIndex)) >= glyphInfoTableSize)) {
-        const uint64_t pages = *reinterpret_cast<const uint64_t*>(self + 0xd0);
+        const uint64_t pages =reinterpret_cast<Scaleform::GFx::FontCompactor*>(self)->GlyphInfoTable_Pages;
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(pages + ((static_cast<uint64_t>(static_cast<uint32_t>(glyphIndex)) >> 6) * 8));
         *reinterpret_cast<uint16_t*>(value3 + (static_cast<uint64_t>((static_cast<uint32_t>(glyphIndex) & 0x3f)) * 8) + 0x2) = static_cast<uint16_t>(advanceX);
     }
@@ -4014,25 +4028,25 @@ namespace ns_Scaleform_GFx_PathDataEncoder_WriteChar {
 extern "C" void Scaleform_ArrayPagedBase_allocatePage_uchar(void* self, uint64_t index);
 
 struct Cls {
-    void* unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    void* Data;
+    uint64_t Size;
+    uint64_t NumPages;
     uint64_t unk18;
     void* unk20;
 };
 
 extern "C" void Scaleform_GFx_PathDataEncoder_WriteChar(Cls* self, uint8_t v)
 {
-    Cls* obj = static_cast<Cls*>(self->unk00);
-    uint64_t index = obj->unk08 >> 12;
-    if (index >= obj->unk10) {
+    Cls* obj = static_cast<Cls*>(self->Data);
+    uint64_t index = obj->Size >> 12;
+    if (index >= obj->NumPages) {
         Scaleform_ArrayPagedBase_allocatePage_uchar(obj, index);
     }
-    uint32_t offset = static_cast<uint32_t>(obj->unk08) & 0xFFF;
+    uint32_t offset = static_cast<uint32_t>(obj->Size) & 0xFFF;
     uint8_t* block = static_cast<uint8_t*>(obj->unk20);
     uint8_t* slot = *reinterpret_cast<uint8_t**>(block + index * 8);
     slot[offset] = v;
-    ++obj->unk08;
+    ++obj->Size;
 }
 }   // namespace ns_Scaleform_GFx_PathDataEncoder_WriteChar
 

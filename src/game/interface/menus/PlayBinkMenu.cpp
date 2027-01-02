@@ -6,7 +6,7 @@
 #define BSTEVENTSOURCE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
@@ -509,13 +509,22 @@ Registration* TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_ctor(Registration* 
 }   // namespace ns_TMenuFactory_PlayBinkMenu_g_pPlayBinkMenuNameA_ctor
 
 // @f4 0x140ba2200
+namespace nsPlayBinkMenu
+{
+struct InitData
+{
+    char pad0[0x8];
+    unsigned int DataFlags; // +0x8
+};
+}
+
 void BSFixedString_ctor_2(void*, void*);
 
 void* nsPlayBinkMenu_InitData_ctor(void* apArg1, void* apArg2)
 {
     BSFixedString_ctor_2(apArg1, apArg2);
-    int32_t value = *(int32_t*)((uint8_t*)apArg2 + 8);
-    *(int32_t*)((uint8_t*)apArg1 + 8) = value;
+    int32_t value = reinterpret_cast<nsPlayBinkMenu::InitData*>(apArg2)->DataFlags;
+    reinterpret_cast<nsPlayBinkMenu::InitData*>(apArg1)->DataFlags = value;
     return apArg1;
 }
 
@@ -631,7 +640,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BinkMovieStoppedPlayingEvent>* objec
 {
     object->BSTEventSink<BinkMovieStoppedPlayingEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -648,7 +657,7 @@ void* DeleteEventSourceOfBinkMovieStoppedPlayingEvent(void* object, uint32_t fla
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BinkMovieStoppedPlayingEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -666,7 +675,7 @@ extern "C" void* nsPlayBinkMenu_InitDataMessage_scalar_deleting_dtor(void* self,
     *reinterpret_cast<void**>(p) = &IUIMessageData_vftable;
     UIMessage_dtor(p);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }

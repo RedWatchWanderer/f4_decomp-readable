@@ -15,6 +15,7 @@
 #include "Setting.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <functional>
 #include "shared/BSStringT.h"
 #include "shared/ChainNode.h"
@@ -175,6 +176,15 @@ namespace GameScript
 
 // @f4 0x141326a50  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:306
 namespace ns_GameScript_InventoryEventHandler_dtor {
+namespace GameScript
+{
+struct InventoryEventHandler
+{
+    char pad0[0x38];
+    uint64_t pVM; // +0x38
+};
+}
+
 uint64_t BSTScatterTableBase_dtor_InventoryFilter(uint64_t);
 class IVirtualMachine {
 public:
@@ -199,7 +209,7 @@ uint64_t GameScript_InventoryEventHandler_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>((self + 0x50) - 0x40) = reinterpret_cast<uintptr_t>(GameScript_InventoryEventHandler_vftable_TESContainerChangedEvent);
     *reinterpret_cast<uint64_t*>((self + 0x50) - 0x38) = reinterpret_cast<uintptr_t>(GameScript_InventoryEventHandler_vftable_TESEquipEvent);
     BSTScatterTableBase_dtor_InventoryFilter((self + 0x50));
-    const uint64_t vm = *reinterpret_cast<const uint64_t*>(self + 0x38);
+    const uint64_t vm =reinterpret_cast<GameScript::InventoryEventHandler*>(self)->pVM;
     if (vm == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(BSTEventSink_TESEquipEvent_vftable);
         *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_TESContainerChangedEvent_vftable);
@@ -2128,7 +2138,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 
@@ -3200,8 +3210,8 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
 namespace ns_BSTScatterTableBase_KillTable_InventoryFilter {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -3222,16 +3232,16 @@ void BSTScatterTableBase_KillTable_InventoryFilter(BSTScatterTableBase* containe
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(pentry);
             }
             ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -3962,9 +3972,9 @@ char* BSTScatterTableEntry_ctor_InventoryFilter(char* self, char* apNext, char* 
         BSScript_Object_IncRef(key);
     }
     *reinterpret_cast<char**>((self + 0x8)) = *reinterpret_cast<char**>(aValue);
-    char* value6 = *reinterpret_cast<char**>(aValue);
-    if (value6 != 0) {
-        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value6));
+    char* inventoryFilter = *reinterpret_cast<char**>(aValue);
+    if (inventoryFilter != 0) {
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(inventoryFilter));
     }
     *reinterpret_cast<char**>((self + 0x10)) = apNext;
     return self;
@@ -4089,7 +4099,7 @@ void BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(TableEntry* entry);
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    ourFree(memory);
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
@@ -4406,7 +4416,7 @@ void* BSTEventSink<HolotapeChatterEvent>::BSTEventSink_HolotapeChatterEvent_scal
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4431,7 +4441,7 @@ void* BSTEventSink<HolotapePlayEvent>::BSTEventSink_HolotapePlayEvent_scalar_del
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4453,7 +4463,7 @@ EquipEventSink* BSTEventSink_TESEquipEvent_scalar_deleting_dtor(EquipEventSink* 
 {
     sink->EquipEventSink::~EquipEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -4471,7 +4481,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_InventoryFilter(BSTScatterTableE
     BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4497,7 +4507,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4525,7 +4535,7 @@ CachedErrorMessage* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl
     BSScript_ICachedErrorMessage_dtor(this);
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4551,7 +4561,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4577,7 +4587,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4601,7 +4611,7 @@ EventSink* EventSink::std_Func_base_scalar_deleting_dtor_BSTSmartPointer_Object(
     vftable = std_Func_base_vftable_BSTSmartPointer_Object;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4704,7 +4714,7 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_fde5815b(uint32_
     vftable = std_Func_base_vftable_BSTSmartPointer_Object;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4741,7 +4751,7 @@ void* GameScript_InventoryEventHandler_scalar_deleting_dtor(void* apArg1, int ap
     GameScript_InventoryEventHandler_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4756,7 +4766,7 @@ void* GameScript_Internal_InventoryFilter_scalar_deleting_dtor(void* apArg1, int
     BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy((char*)apArg1 + 0x10);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

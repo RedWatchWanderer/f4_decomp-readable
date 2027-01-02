@@ -10,7 +10,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include <stdint.h>
 #include <cstdint>
@@ -724,7 +724,7 @@ inline void ReleaseObject(Object* object)
     if (object != 0) {
         if (BSScript_Object_DecRef(object) == 0) {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 }
@@ -1214,7 +1214,7 @@ void nsWS_Caravan_MessageData_Clear(nsWS_Caravan_MessageData*);
 
 std_unique_ptr_nsWS_Caravan_MessageData* UIMessageDataFactory_CreateT_nsWS_Caravan_MessageData(std_unique_ptr_nsWS_Caravan_MessageData* apThis)
 {
-	nsWS_Caravan_MessageData* r1 = static_cast<nsWS_Caravan_MessageData*>(MemoryManager::Instance().Allocate(0x68, 0, false));
+	nsWS_Caravan_MessageData* r1 = static_cast<nsWS_Caravan_MessageData*>(operator new(0x68));
 	if (r1)
 	{
 	UIMessage_ctor(r1);
@@ -1295,7 +1295,7 @@ class TESObjectREFR
 {
 public:
     virtual void unknown000();
-    virtual bool GetFormComponentType(Item* item, uint8_t flags);
+    virtual bool HasKeyword(Item* item, uint8_t flags);
 };
 
 struct Container
@@ -1327,7 +1327,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_2a8c18b8(Output* arFunc)
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*arFunc->spownedWorkshop)->worker.GetFormComponentType(*element, 0))
+        if ((*arFunc->spownedWorkshop)->worker.HasKeyword(*element, 0))
             *arFunc->hasKeyword = true;
         if (*arFunc->hasKeyword)
             break;
@@ -1343,7 +1343,7 @@ class TESObjectREFR
 {
 public:
     virtual void unknown000();
-    virtual bool GetFormComponentType(Item* item, uint8_t flags);
+    virtual bool HasKeyword(Item* item, uint8_t flags);
 };
 
 struct Container
@@ -1375,7 +1375,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_b032e544(Output* arFunc)
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*arFunc->spownedWorkshop)->worker.GetFormComponentType(*element, 0))
+        if ((*arFunc->spownedWorkshop)->worker.HasKeyword(*element, 0))
             *arFunc->hasKeyword = true;
         if (*arFunc->hasKeyword)
             break;
@@ -1391,7 +1391,7 @@ class TESObjectREFR
 {
 public:
     virtual void unknown000();
-    virtual bool GetFormComponentType(Item* item, uint8_t flags);
+    virtual bool HasKeyword(Item* item, uint8_t flags);
 };
 
 struct Container
@@ -1423,7 +1423,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_e7c2bb6b(Output* arFunc)
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*arFunc->spownedWorkshop)->worker.GetFormComponentType(*element, 0))
+        if ((*arFunc->spownedWorkshop)->worker.HasKeyword(*element, 0))
             *arFunc->hasKeyword = true;
         if (*arFunc->hasKeyword)
             break;
@@ -1439,7 +1439,7 @@ class TESObjectREFR
 {
 public:
     virtual void unknown000();
-    virtual bool GetFormComponentType(Item* item, uint8_t flags);
+    virtual bool HasKeyword(Item* item, uint8_t flags);
 };
 
 struct Container
@@ -1471,7 +1471,7 @@ void BGSListForm::BGSListForm_ForEachInList_lambda_e850dae1(Output* arFunc)
     Item** end = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer + ArrayOfForms_iSize;
     for (Item** element = begin; element != end; ++element)
     {
-        if ((*arFunc->spownedWorkshop)->worker.GetFormComponentType(*element, 0))
+        if ((*arFunc->spownedWorkshop)->worker.HasKeyword(*element, 0))
             *arFunc->hasKeyword = true;
         if (*arFunc->hasKeyword)
             break;
@@ -1633,6 +1633,19 @@ Registration* TMenuFactory_Workshop_CaravanMenu_g_pWorkshop_CaravanMenuNameA_cto
 
 // @f4 0x140c03aa0  game/interface/menus/Workshop_CaravanMenu.h:35
 namespace ns_nsWS_Caravan_MessageData_ctor {
+namespace nsWS_Caravan
+{
+struct MessageData
+{
+    char pad0[0x18];
+    uint32_t hScriptRef; // +0x18
+    char pad1C[0x24];
+    char* spVM; // +0x40
+    char pad48[0x8];
+    char* strConfirmMessage_pString; // +0x50
+};
+}
+
 void nsWS_Caravan_MessageData_Clear(char*);
 void UIMessage_ctor(char*);
 extern char nsWS_Caravan_MessageData_vftable[];
@@ -1640,11 +1653,12 @@ extern char nsWS_Caravan_MessageData_vftable[];
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* nsWS_Caravan_MessageData_ctor(char* self)
 {
+    nsWS_Caravan::MessageData* pThis = reinterpret_cast<nsWS_Caravan::MessageData*>(self);
     UIMessage_ctor(self);
     *reinterpret_cast<char**>(self) = nsWS_Caravan_MessageData_vftable;
-    *reinterpret_cast<uint32_t*>((self + 0x18)) = 0;
-    *reinterpret_cast<char**>((self + 0x40)) = 0;
-    *reinterpret_cast<char**>((self + 0x50)) = 0;
+    pThis->hScriptRef = 0;
+    pThis->spVM = 0;
+    pThis->strConfirmMessage_pString = 0;
     *reinterpret_cast<uint32_t*>((self + 0x58)) = 0;
     nsWS_Caravan_MessageData_Clear(self);
     return self;
@@ -1688,7 +1702,7 @@ extern "C" void nsWS_Caravan_MessageData_dtor(MessageData* self)
 {
     void* ptr = self->strConfirmMessage_pString;
     if (ptr != nullptr) {
-        MemoryManager::Instance().Deallocate(ptr, false);
+        operator delete[](ptr);
         self->strConfirmMessage_pString = nullptr;
     }
     RefCounted* rc = static_cast<RefCounted*>(self->spVM);
@@ -1765,7 +1779,7 @@ FXWorkshopCaravanMenu* Workshop_CaravanMenu_FXWorkshopCaravanMenu_scalar_deletin
 	BSGFxShaderFXTarget_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1785,7 +1799,7 @@ void* ScalarDeletingDestructor(nsWS_Caravan::MessageData* object, unsigned int f
 {
     nsWS_Caravan_MessageData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1850,6 +1864,20 @@ Workshop_CaravanMenu* Workshop_CaravanMenu_scalar_deleting_dtor(Workshop_Caravan
 
 // @f4 0x140c03e30  game/interface/menus/Workshop_CaravanMenu.h:41
 namespace ns_nsWS_Caravan_MessageData_Clear {
+namespace nsWS_Caravan
+{
+struct MessageData
+{
+    char pad0[0x20];
+    uint64_t pResultKW; // +0x20
+    uint64_t apIncludeList; // +0x28
+    uint64_t apExcludeList; // +0x30
+    uint64_t pHighlightLoc; // +0x38
+    uint64_t spVM; // +0x40
+    unsigned int uiStackID; // +0x48
+};
+}
+
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 class IVirtualMachine {
 public:
@@ -1861,20 +1889,20 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 void nsWS_Caravan_MessageData_Clear(uint64_t self)
 {
-    const uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value1;
-    *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);
+    nsWS_Caravan::MessageData* pMessageData = reinterpret_cast<nsWS_Caravan::MessageData*>(self);
+    *reinterpret_cast<uint32_t*>(self + 0x18) = BSUntypedPointerHandle_21_5_hNull;
+    pMessageData->pResultKW = static_cast<uint64_t>(0);
+    pMessageData->apIncludeList = static_cast<uint64_t>(0);
+    pMessageData->apExcludeList = static_cast<uint64_t>(0);
     BSStringT_char_1_DynamicMemoryManagementPol_Set((self + 0x50), reinterpret_cast<uintptr_t>(""), 0);
     const uint64_t oldVm = *reinterpret_cast<const uint64_t*>(self + 0x40);
     if (oldVm == 0) {
-        *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
-        *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);
+        pMessageData->uiStackID = 0;
+        pMessageData->pHighlightLoc = static_cast<uint64_t>(0);
         *reinterpret_cast<uint32_t*>(self + 0x60) = 0x100;
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x40) = static_cast<uint64_t>(0);
+    pMessageData->spVM = static_cast<uint64_t>(0);
     const uint32_t atomicValue9 = reinterpret_cast<std::atomic<uint32_t>*>(oldVm + 0x8)->fetch_sub(1) - 1;
     if (atomicValue9 != 0) {
         *reinterpret_cast<uint32_t*>(self + 0x48) = 0;

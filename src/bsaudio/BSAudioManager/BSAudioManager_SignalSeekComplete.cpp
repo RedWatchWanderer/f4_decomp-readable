@@ -1,7 +1,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/BSTIteratorBase.h"
 #include "shared/BSTArrayIterator.h"
@@ -258,7 +258,6 @@ public:
 namespace {
 class SyncedSeekInfo : public BSIntrusiveRefCounted {
 public:
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     BSTArray<unsigned int, BSTArrayHeapAllocator> kSoundIDs;
 };

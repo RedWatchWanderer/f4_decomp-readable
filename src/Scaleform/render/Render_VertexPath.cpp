@@ -10,44 +10,66 @@ extern "C" void Scaleform_Render_ArrayPaged_VertexBasic_allocPage(void* self, ui
 
 struct VertexPath {
     uint8_t unk00[8];
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Size;
+    uint64_t Vertices_Size;
     uint64_t unk18;
     void** unk20;
 };
 
 extern "C" void Scaleform_Render_VertexPath_AddVertex(VertexPath* self, float x, float y)
 {
-    uint64_t rdi = self->unk10 >> 4;
+    uint64_t rdi = self->Vertices_Size >> 4;
     VertexPath* rbx = reinterpret_cast<VertexPath*>(reinterpret_cast<uint8_t*>(self) + 8);
     float pair[2];
     pair[0] = x;
     pair[1] = y;
-    if (rdi >= rbx->unk10) {
+    if (rdi >= rbx->Vertices_Size) {
         Scaleform_Render_ArrayPaged_VertexBasic_allocPage(rbx, rdi);
     }
-    uint32_t edx = static_cast<uint32_t>(rbx->unk08);
+    uint32_t edx = static_cast<uint32_t>(rbx->Size);
     void** rcx = rbx->unk20;
     uint64_t rax = *reinterpret_cast<uint64_t*>(pair);
     rcx = reinterpret_cast<void**>(rcx[rdi]);
     edx &= 0xf;
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(rcx) + static_cast<uint64_t>(edx) * 8) = rax;
-    ++rbx->unk08;
+    ++rbx->Size;
 }
 }   // namespace ns_Scaleform_Render_VertexPath_AddVertex
 
 // @f4 0x14242f9e0  Scaleform/render/Render_VertexPath.cpp:21
 // src: PDB 1.10.155 name Scaleform::Render::VertexPath::Clear; description (ours): initializes the selected object fields to their observed default values.
+namespace Scaleform
+{
+namespace Render
+{
+struct VertexPath
+{
+    char pad0[0x10];
+    unsigned __int64 Vertices_Size; // +0x10
+    unsigned __int64 Vertices_NumPages; // +0x18
+    unsigned __int64 Vertices_MaxPages; // +0x20
+    uint64_t Vertices_Pages; // +0x28
+    char pad30[0x8];
+    unsigned __int64 Paths_Size; // +0x38
+    unsigned __int64 Paths_NumPages; // +0x40
+    unsigned __int64 Paths_MaxPages; // +0x48
+    uint64_t Paths_Pages; // +0x50
+    unsigned int LastVertex; // +0x58
+};
+}
+}
+
 void Scaleform_Render_VertexPath_Clear(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 32) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 40) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 72) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 64) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 56) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 80) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 88) = 0;
+    Scaleform::Render::VertexPath* pThis = reinterpret_cast<Scaleform::Render::VertexPath*>(fields);
+    pThis->Vertices_MaxPages = 0;
+    pThis->Vertices_NumPages = 0;
+    pThis->Vertices_Size = 0;
+    pThis->Vertices_Pages = 0;
+    pThis->Paths_MaxPages = 0;
+    pThis->Paths_NumPages = 0;
+    pThis->Paths_Size = 0;
+    pThis->Paths_Pages = 0;
+    pThis->LastVertex = 0;
 }
 
 // @f4 0x14242fa10  Scaleform/render/render_containers.h:199

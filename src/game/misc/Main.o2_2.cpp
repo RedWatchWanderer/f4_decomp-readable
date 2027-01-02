@@ -75,6 +75,7 @@
 #include "BSTScatterTable.h"
 #include "shared/BSTTuple.h"
 #include "BSTObjectArena.h"
+#include "types/BSAudioInit.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct BGSFootstepEvent;
@@ -595,6 +596,14 @@ void Main::OnIdle_TreeUpdate()
 }   // namespace ns_Main_OnIdle_TreeUpdate
 
 // @f4 0x140d39910  game/misc/Main.cpp:4630
+struct Main
+{
+    char pad0[0x2A];
+    char bFreezeTime; // +0x2A
+    char pad2B[0x1A5];
+    char bInMenuMode; // +0x1D0
+};
+
 char* TES_GetSkyCell(char*);
 void TESObjectCELL_CheckSkyCellActorsProcessLevel(char*);
 void ProcessLists_ChangeProcessLevelTempList(char*);
@@ -610,9 +619,9 @@ extern char* tes;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Main_OnIdle_AI(char* self)
 {
-    uint8_t value1 = *((self + 0x1D0));
+    uint8_t value1 = reinterpret_cast<Main*>(self)->bInMenuMode;
     if (value1 == 0) {
-        uint8_t value2 = *((self + 0x2A));
+        uint8_t value2 = reinterpret_cast<Main*>(self)->bFreezeTime;
         if (value2 == 0) {
             char* result4 = TES_GetSkyCell(tes);
             if (result4 != 0) {
@@ -699,7 +708,7 @@ extern "C" float BSFadeNode_fLODFadeOutActorMult;
 
 struct Cls {
     uint8_t unk00[0xb8];
-    void* unk_b8;
+    void* pParentCell;
 };
 
 struct Cls2 {
@@ -729,7 +738,7 @@ extern "C" void Main_OnIdle_ScaleLOD()
     void* g = pPlayer;
     if (g != nullptr) {
         Cls* obj = static_cast<Cls*>(g);
-        void* c = obj->unk_b8;
+        void* c = obj->pParentCell;
         if (c != nullptr) {
             Cls2* c2 = static_cast<Cls2*>(c);
             if ((c2->flags & 1) != 0) {
@@ -778,9 +787,10 @@ void GameVM_UpdateTime(void*);
 void Main_OnIdle_UpdateTimer(TimerState* timerState)
 {
     uint8_t* state = (uint8_t*)timerState;
+    Main* pMain = reinterpret_cast<Main*>(state);
     appTimer_bUseGlobalTimeMultiplierTarget = bChangeTimeMultSlowly_uValue_str;
 
-    if (state[0x1D0] == 0) {
+    if (pMain->bInMenuMode == 0) {
         BSTimer_UpdateGlobalTimeMultiplier();
     }
 
@@ -790,7 +800,7 @@ void Main_OnIdle_UpdateTimer(TimerState* timerState)
 
     bhkWorld_fTauRatio = fHavokTauRatio_uValue_str;
 
-    if (state[0x1D0] == 0) {
+    if (pMain->bInMenuMode == 0) {
         uint8_t* timerObject = BSTSingletonSDMBase_pinstanceS_VATS;
         float delta = appTimer_fDelta;
         uint8_t isMode1 = (*(uint32_t*)(timerObject + 0x40) == 1);
@@ -799,7 +809,7 @@ void Main_OnIdle_UpdateTimer(TimerState* timerState)
     }
 
     float outDelta;
-    if (state[0x1D0] != 0) {
+    if (pMain->bInMenuMode != 0) {
         outDelta = 0.0f;
     } else {
         outDelta = appTimer_fDelta;
@@ -1212,6 +1222,12 @@ void Main_OnIdle_PostThreadsProcess()
 
 // @f4 0x140d3b4e0  game/misc/Main.cpp:4832
 namespace ns_Main_UpdateNonRenderSafeAITasks {
+struct ShadowSceneNode
+{
+    char pad0[0x238];
+    void* pBSPortalGraph; // +0x238
+};
+
 extern "C" void TaskQueueInterface_ProcessQueues(void* self, float value, uint32_t count);
 extern "C" void* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 extern "C" void BGSStoryEventManager_ProcessEvents(void* self);
@@ -1250,7 +1266,7 @@ extern "C" void Main_UpdateNonRenderSafeAITasks(Main* self)
     TESObjectCELL_PerformQueuedLoadedRefArrayOperations();
     BGSGrassManager_ProcessAttachQueue(BSTSingletonSDMBase_pinstanceS_BGSGrassManager);
     void* p = BSShaderManager_St;
-    void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x238);
+    void* q = reinterpret_cast<ShadowSceneNode*>(p)->pBSPortalGraph;
     if (q != nullptr) {
         BSPortalGraph_ProcessQueue(q);
     }
@@ -1390,6 +1406,14 @@ void Main::Main_HandlePlayerWaitSleep(double afDelta) {
 
 // @f4 0x140d3bf50  game/misc/Main.cpp:4452
 namespace ns_Main_StartOfFrameUpdate {
+struct PlayerCharacter
+{
+    char pad0[0xB8];
+    uint8_t* pParentCell; // +0xB8
+    char padC0[0x10];
+    float data_Location_x; // +0xD0
+};
+
 class BSSystemUtility;
 class IMessageBoxCallback;
 class Main;
@@ -1444,8 +1468,8 @@ void Main::StartOfFrameUpdate()
 
     if (Main_bGameDataLoaded != '\0') {
         struct { float f0; float f1; float f2; } point;
-        this_00 = *(uint8_t **)(pPlayer + 0xb8);
-        point.f0 = *(float *)(pPlayer + 0xd0);
+        this_00 = reinterpret_cast<PlayerCharacter*>(pPlayer)->pParentCell;
+        point.f0 = reinterpret_cast<PlayerCharacter*>(pPlayer)->data_Location_x;
         point.f1 = *(float *)(pPlayer + 0xd4);
         point.f2 = *(float *)(pPlayer + 0xd8);
         if ((this_00 != nullptr) && ((this_00[0x40] & 1) == 0)) {
@@ -3204,72 +3228,56 @@ static __forceinline void Help_1(__int64& a0, float& v1009, float& v1010, float&
 
 void AdjustWorldTrans(__int64 apObject, __int64 arDelta)
 {
-    float v1004;
+    NiAVObject* pNiAVObject = reinterpret_cast<NiAVObject*>(apObject);
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arDelta);
+    float translateX;
     float v1005;
     float v1006;
-    __int64 v1007;
-    __int64 v1008;
     float v1009;
     float v1010;
     float v1011;
     __int64 v1012;
     __int64 v1017;
-    __int64 v1026;
-    __int64 v1028;
     __int64 v1033;
-    __int64 v1042;
-    __int64 v1043;
-    __int64 v1044;
     __int64 v1057;
     __int64 v1058;
-    __int64 v1059;
     __int64 v1060;
     unsigned int v1074;
-    __int64 v1079;
     __int64 v1084;
     if (apObject != (__int64)0) {
-        v1004 = *(float*)((char*)(apObject) + 160);
-        v1005 = *(float*)((char*)(arDelta) + 4);
-        v1006 = *(float*)((char*)(arDelta) + 8);
+        translateX = pNiAVObject->m_kWorld.m_Translate.x;
+        v1005 = pNiPoint3->y;
+        v1006 = pNiPoint3->z;
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        v1007 = arDelta;
-        v1008 = apObject;
-        v1009 = v1004 + *(float*)((char*)(arDelta));
-        v1010 = v1005 + *(float*)((char*)(apObject) + 164);
-        v1011 = v1006 + *(float*)((char*)(apObject) + 168);
+        v1009 = translateX + pNiPoint3->x;
+        v1010 = v1005 + pNiAVObject->m_kWorld.m_Translate.y;
+        v1011 = v1006 + pNiAVObject->m_kWorld.m_Translate.z;
         Help_1(apObject, v1009, v1010, v1011, v1012);
         v1017 = ((__int64 (*)(float, float, float))(*(__int64*)((char*)(v1012) + 32)))(v1011, v1010, v1009);
-        v1026 = v1017;
         if (v1017 != (__int64)0) {
-            *(__int64*)((char*)(v1008) + 264) |= (__int64)2048;
-            *(int*)((char*)(v1008) + 188) = 1065353216;
+            *(__int64*)((char*)(apObject) + 264) |= (__int64)2048;
+            *(int*)((char*)(apObject) + 188) = 1065353216;
             (*(__int64*)((char*)(v1017)));
-            v1028 = v1017;
-            v1033 = ((vc0*)(v1028))->GetRTTI();
-            v1042 = (__int64)BSFlattenedBoneTree_ms_RTTI;
-            if (v1033 == v1042) {
-                v1043 = v1007;
-                v1044 = v1026;
-                v1033 = BSFlattenedBoneTree_AdjustBonesWorldTranslate(v1044, v1043);
+            v1033 = ((vc0*)(v1017))->GetRTTI();
+            if (v1033 == (__int64)BSFlattenedBoneTree_ms_RTTI) {
+                v1033 = BSFlattenedBoneTree_AdjustBonesWorldTranslate(v1017, arDelta);
             }
             v1057 = (unsigned int)0;
-            if ((unsigned short)(v1057) < *(unsigned short*)((char*)(v1026) + 306)) {
+            if ((unsigned short)(v1057) < *(unsigned short*)((char*)(v1017) + 306)) {
                 do {
-                    v1058 = *(__int64*)((char*)(v1026) + 296);
-                    v1059 = v1007;
+                    v1058 = *(__int64*)((char*)(v1017) + 296);
                     v1060 = *(__int64*)((char*)(v1058) + (v1057)*8);
-                    AdjustWorldTrans(v1060, v1059);
-                    v1074 = (unsigned int)(*(unsigned short*)((char*)(v1026) + 306));
+                    AdjustWorldTrans(v1060, arDelta);
+                    v1074 = (unsigned int)(*(unsigned short*)((char*)(v1017) + 306));
                     v1057 = (unsigned int)(v1057) + (unsigned int)1;
                 } while ((unsigned int)(v1057) < v1074);
             }
         } else {
-            (*(__int64*)((char*)(v1008)));
-            v1079 = v1008;
-            v1084 = ((vc1*)(v1079))->IsGeometry();
+            (*(__int64*)((char*)(apObject)));
+            v1084 = ((vc1*)(apObject))->IsGeometry();
             if (v1084 != (__int64)0) {
-                *(__int64*)((char*)(v1008) + 264) |= (__int64)2048;
-                *(int*)((char*)(v1008) + 188) = 1065353216;
+                *(__int64*)((char*)(apObject) + 264) |= (__int64)2048;
+                *(int*)((char*)(apObject) + 188) = 1065353216;
             }
         }
     }
@@ -5830,18 +5838,19 @@ extern char BSAudioCallbacks_DoNothingPostProcessFunc[];
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* BSAudioInit_ctor(char* self)
 {
-    *reinterpret_cast<char**>((self + 0x10)) = BSAudioCallbacks_DoNothingPostProcessFunc;
-    *reinterpret_cast<char**>(self) = 0;
-    *reinterpret_cast<char**>((self + 0x8)) = 0;
+    BSAudioInit* pThis = reinterpret_cast<BSAudioInit*>(self);
+    reinterpret_cast<char*&>(pThis->AudioCallbacks.pPostProcessCallback) = BSAudioCallbacks_DoNothingPostProcessFunc;
+    reinterpret_cast<char*&>(pThis->AudioCallbacks.pfnIDCallback) = 0;
+    reinterpret_cast<char*&>(pThis->AudioCallbacks.pfnNameCallback) = 0;
     BSFixedString_ctor((self + 0x18));
     BSFixedString_ctor((self + 0x20));
-    *reinterpret_cast<char**>((self + 0x28)) = 0;
+    reinterpret_cast<char*&>(pThis->pExtIOInterface) = 0;
     *reinterpret_cast<char**>((self + 0x30)) = 0;
     *reinterpret_cast<char**>((self + 0x38)) = 0;
-    *reinterpret_cast<uint32_t*>((self + 0x40)) = 0xFFFFFFFF;
-    *reinterpret_cast<uint32_t*>((self + 0x44)) = 0x3F800000;
+    pThis->uiStreamingThreshold = 0xFFFFFFFF;
+    reinterpret_cast<uint32_t&>(pThis->fDefaultMasterVolume) = 0x3F800000;
     *reinterpret_cast<uint16_t*>((self + 0x48)) = static_cast<uint16_t>(0);
-    *((self + 0x4A)) = static_cast<uint8_t>(0);
+    pThis->bEnableAsyncLoads = static_cast<uint8_t>(0);
     return self;
 }
 }   // namespace ns_BSAudioInit_ctor
@@ -9323,12 +9332,28 @@ uint32_t PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerF
 // @f4 0x140d48ef0
 namespace ns_Scaleform_GFx_CharEvent_default_ctor_closure {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+namespace Scaleform
+{
+namespace GFx
+{
+struct CharEvent
+{
+    char pad0[0x4];
+    char Modifiers; // +0x4
+    char pad5[0x3];
+    unsigned long WcharCode; // +0x8
+    unsigned char KeyboardIndex; // +0xC
+};
+}
+}
+
 void Scaleform_GFx_CharEvent_default_ctor_closure(char* arg0)
 {
-    *((arg0 + 0x4)) = 0x0;
+    Scaleform::GFx::CharEvent* pThis = reinterpret_cast<Scaleform::GFx::CharEvent*>(arg0);
+    pThis->Modifiers = 0x0;
     *reinterpret_cast<uint32_t*>(arg0) = 0x1D;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = 0x0;
-    *((arg0 + 0xC)) = 0x0;
+    pThis->WcharCode = 0x0;
+    pThis->KeyboardIndex = 0x0;
 }
 }   // namespace ns_Scaleform_GFx_CharEvent_default_ctor_closure
 
@@ -9355,13 +9380,31 @@ void Scaleform_GFx_GamePadAnalogEvent_default_ctor_closure(InitObject* self)
 
 // @f4 0x140d48f30
 // src: REASONED initializes the selected object fields to their observed default values.
+namespace Scaleform
+{
+namespace GFx
+{
+struct KeyEvent
+{
+    char pad0[0x4];
+    uint8_t Modifiers; // +0x4
+    char pad5[0x7];
+    unsigned char AsciiCode; // +0xC
+    char padD[0x3];
+    unsigned int WcharCode; // +0x10
+    unsigned char KeyboardIndex; // +0x14
+};
+}
+}
+
 void InitializeFields4And0And8AndCAnd10And14(uint8_t* fields) {
-    fields[4] = 0x0;
+    Scaleform::GFx::KeyEvent* pThis = reinterpret_cast<Scaleform::GFx::KeyEvent*>(fields);
+    pThis->Modifiers = 0x0;
     *reinterpret_cast<uint32_t*>(fields + 0) = 0;
     *reinterpret_cast<uint32_t*>(fields + 8) = 0;
-    fields[12] = 0;
-    *reinterpret_cast<uint32_t*>(fields + 16) = 0;
-    fields[20] = 0;
+    pThis->AsciiCode = 0;
+    pThis->WcharCode = 0;
+    pThis->KeyboardIndex = 0;
 }
 
 // @f4 0x140d48f50
@@ -10152,9 +10195,9 @@ struct Data;
 struct Data
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char strEvent; // +0x8
     uint8_t pad9[0x7];
-    unsigned char m10; // +0x10
+    unsigned char strMsg; // +0x10
     uint8_t pad11[0x7];
     void* strContext; // +0x18
 };
@@ -10164,8 +10207,8 @@ void* BSFixedString_dtor(void*);
 void* HelpMessageManager_Data_scalar_deleting_dtor(Data* apArg1, int apArg2)
 {
     BSFixedString_dtor(&apArg1->strContext);
-    BSFixedString_dtor(&apArg1->m10);
-    BSFixedString_dtor(&apArg1->m8);
+    BSFixedString_dtor(&apArg1->strMsg);
+    BSFixedString_dtor(&apArg1->strEvent);
     if ((apArg2 & 1) != 0)
     {
         MemoryManager::Instance().Deallocate(apArg1, false);
@@ -10816,7 +10859,7 @@ struct SubtitleManager;
 struct SubtitleManager
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char SubtitlePriorityArray; // +0x8
     uint8_t pad9[0x1f];
     unsigned char SubtitleDisplayData[0x28]; // +0x28
 };
@@ -10828,7 +10871,7 @@ void* BSTValueEventSource_HUDSubtitleDisplayEvent_dtor(void*, int);
 void* SubtitleManager_scalar_deleting_dtor(SubtitleManager* apArg1, int apArg2)
 {
     BSTValueEventSource_HUDSubtitleDisplayEvent_dtor(apArg1->SubtitleDisplayData, apArg2);
-    BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor(&apArg1->m8);
+    BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor(&apArg1->SubtitlePriorityArray);
     BSTSingletonSDMBase_pinstanceS_SubtitleManager = 0;
     if ((apArg2 & 1) != 0)
     {

@@ -12,7 +12,7 @@
 #include "shared/Sink.h"
 #include "shared/TESLeveledList.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413f2d10  game/script/bindings/BGSTESLevItemBindings.cpp:44
 struct Holder {
@@ -96,7 +96,7 @@ void* BSScript_NativeFunction0_TESLevItem_void_scalar_deleting_dtor(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -111,7 +111,7 @@ void* BSScript_NativeFunction3_scalar_deleting_dtor_TESLevItem(void* apArg1, int
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -305,7 +305,7 @@ void* UnpackScriptForm(const void* akVar) {
 
 // @f4 0x1413f33f0  bsscript/bsscriptnativefunctionimpl.inl:160
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESLevItem_void_HasStub();
 
@@ -315,7 +315,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESLevItem_void_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESLevItem_void_HasStub()
 {
     return pStub != 0;
 }

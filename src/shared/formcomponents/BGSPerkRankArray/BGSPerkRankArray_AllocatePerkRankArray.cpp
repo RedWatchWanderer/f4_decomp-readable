@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "types/BGSPerk.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x140146a10
 // Shared/FormComponents/BGSPerkRankArray.cpp
@@ -28,11 +28,6 @@ public:
     PerkRankData* pPerksA;     // 0x08
     unsigned int uiPerkCount;  // 0x10
 };
-
-inline void* operator new[](size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
 void BGSPerkRankArray::AllocatePerkRankArray(unsigned int auiCount)
 {

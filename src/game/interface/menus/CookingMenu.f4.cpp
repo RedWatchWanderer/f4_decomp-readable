@@ -33,6 +33,7 @@
 #include "shared/TESCondition.h"
 #include "enums/BSContainer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140b10ce0  game/interface/menus/CookingMenu.cpp:43
 namespace ns_CookingMenu_dtor {
@@ -1490,7 +1491,7 @@ public:
         char* block = pString;
         if (block)
         {
-            MemoryManager::Instance().Deallocate(reinterpret_cast<OwnedObject*>(block), false);
+            operator delete[](reinterpret_cast<OwnedObject*>(block));
             pString = 0;
         }
     }

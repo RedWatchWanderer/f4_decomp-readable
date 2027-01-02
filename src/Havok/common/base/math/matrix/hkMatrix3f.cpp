@@ -294,7 +294,7 @@ extern "C" void hkMatrix3f_setMul(void* out, void* a, void* b);
 struct hkMatrix3f {
     __m128 unk00;
     __m128 unk10;
-    __m128 unk20;
+    __m128 m_col2;
 };
 
 extern "C" void hkMatrix3f_mul(hkMatrix3f* self, void* a, void* b)
@@ -303,7 +303,7 @@ extern "C" void hkMatrix3f_mul(hkMatrix3f* self, void* a, void* b)
     hkMatrix3f_setMul(&temp, self, a);
     self->unk00 = temp.unk00;
     self->unk10 = temp.unk10;
-    self->unk20 = temp.unk20;
+    self->m_col2 = temp.m_col2;
 }
 }   // namespace ns_hkMatrix3f_mul
 
@@ -542,6 +542,13 @@ float _findLargestOffDiagEntry(const hkMatrix3f& M, int& p, int& q)
 
 // @f4 0x14169df60  Havok/common/base/math/matrix/hkMatrix3f.cpp:333
 namespace ns_constructJacobiRotation_0 {
+struct hkMatrix3f
+{
+    __m128 m_col0; // +0x0
+    __m128 m_col1; // +0x10
+    __m128 m_col2; // +0x20
+};
+
 struct RotationParams
 {
     float cosine;
@@ -557,9 +564,10 @@ extern __m128 xmm_80000000800000008000000080000000;
 
 void constructJacobiRotation_0(__m128* J, const RotationParams* S)
 {
-    J[0] = g_vectorfConstants_29_m128_f32_0;
-    J[1] = g_vectorfConstants_30_m128_f32_0;
-    J[2] = g_vectorfConstants_31_m128_f32_0;
+    hkMatrix3f* pHkMatrix3f = reinterpret_cast<hkMatrix3f*>(J);
+    pHkMatrix3f->m_col0 = g_vectorfConstants_29_m128_f32_0;
+    pHkMatrix3f->m_col1 = g_vectorfConstants_30_m128_f32_0;
+    pHkMatrix3f->m_col2 = g_vectorfConstants_31_m128_f32_0;
 
     J[S->indexA].m128_f32[S->indexA] = S->cosine;
     J[S->indexB].m128_f32[S->indexA] = S->sine;

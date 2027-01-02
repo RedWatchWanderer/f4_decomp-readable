@@ -66,7 +66,7 @@ struct Object3;
 struct Object
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -100,7 +100,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 Object3* hclVolumeConstraint_createInstanceData()
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object3* memory = result->m58->blockAlloc(0x80);
+    Object3* memory = result->m_heap->blockAlloc(0x80);
     if (memory != 0)
     {
         memory->m8 = 0xffff0001;

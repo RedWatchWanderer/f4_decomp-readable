@@ -13,7 +13,7 @@
 #include "Actor.h"
 #include <stdint.h>
 #include <xmmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "shared/Collector.h"
@@ -834,8 +834,7 @@ uint64_t ActorCCSuportChannel_Actor_bool_operator_call(uint64_t self, uint64_t a
 {
     bhkCharacterController* pcon = Actor_GetCharController(arActorC);
     if (pcon != 0) {
-        const uint32_t value2 = pcon->iFlags;
-        *reinterpret_cast<uint8_t*>(arbSupported) = (static_cast<uint8_t>((value2 >> 8)) & 1);
+        *reinterpret_cast<uint8_t*>(arbSupported) = (static_cast<uint8_t>((pcon->iFlags >> 8)) & 1);
         return arbSupported;
     }
     *reinterpret_cast<uint8_t*>(arbSupported) = 0;
@@ -1477,7 +1476,7 @@ struct Arg4;
 struct Type
 {
 	char pad00[0x54];
-	float f54;
+	float Data_LookInputVecNormalized_x;
 };
 
 struct Arg4
@@ -1489,7 +1488,7 @@ extern Type* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 Arg4* PlayerControllerXRawChannel_Actor_float_operator_call(void*, void*, void*, void*, Arg4* arfVariableToSet)
 {
-	arfVariableToSet->f0 = BSTSingletonSDMBase_pinstanceS_PlayerControls->f54 * 100.0f;
+	arfVariableToSet->f0 = BSTSingletonSDMBase_pinstanceS_PlayerControls->Data_LookInputVecNormalized_x * 100.0f;
 	return arfVariableToSet;
 }
 }   // namespace ns_PlayerControllerXRawChannel_Actor_float_operator_call
@@ -1704,11 +1703,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -1719,9 +1718,9 @@ void* BSTObjectArena_ctor_AnimationSpeedInformationTypes(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -1747,7 +1746,7 @@ void* ScalarDeletingDestructor(ActorMovementDeltaSmoothedChannel<Actor, float>* 
 {
     object->ActorMovementDeltaSmoothedChannel<Actor, float>::~ActorMovementDeltaSmoothedChannel();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1781,7 +1780,7 @@ void* ScalarDeletingDestructor(ActorSpeedSmoothedChannel<Actor, float>* object, 
 {
     object->ActorSpeedSmoothedChannel<Actor, float>::~ActorSpeedSmoothedChannel();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1815,7 +1814,7 @@ void* ScalarDeletingDestructor(ActorTurnDeltaSmoothedChannel<Actor, float>* obje
 {
     object->ActorTurnDeltaSmoothedChannel<Actor, float>::~ActorTurnDeltaSmoothedChannel();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1849,7 +1848,7 @@ void* ScalarDeletingDestructor(PlayerControllerXSmoothedChannel<Actor, float>* o
 {
     object->PlayerControllerXSmoothedChannel<Actor, float>::~PlayerControllerXSmoothedChannel();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1883,7 +1882,7 @@ void* ScalarDeletingDestructor(PlayerControllerYSmoothedChannel<Actor, float>* o
 {
     object->PlayerControllerYSmoothedChannel<Actor, float>::~PlayerControllerYSmoothedChannel();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1917,7 +1916,7 @@ void* ScalarDeletingDestructor(PlayerFirstSpeedSmoothedChannel<Actor, float>* ob
 {
     object->PlayerFirstSpeedSmoothedChannel<Actor, float>::~PlayerFirstSpeedSmoothedChannel();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1951,7 +1950,7 @@ void* ScalarDeletingDestructor(PlayerPitchDeltaSmoothedChannel<Actor, float>* ob
 {
     object->PlayerPitchDeltaSmoothedChannel<Actor, float>::~PlayerPitchDeltaSmoothedChannel();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include "BSSpinLock.h"
 #include <new>
@@ -92,7 +93,6 @@ public:
 class NiObject
 {
 public:
-    static void* operator new(size_t auiSize) throw() { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory);
 
     virtual ~NiObject();
@@ -586,7 +586,7 @@ void* ScalarDeletingDestructor(NiTexture* object, unsigned int flags)
 {
     NiTexture_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -600,13 +600,10 @@ extern uint64_t NiTexture_ms_pkTail;
 void NiTexture_AddTextureToList(layout::NiTexture* self)
 {
     EnterCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(reinterpret_cast<uintptr_t>(NiTexture_ms_kTextureListCriticalSection)));
-    const uint64_t value221 = NiTexture_ms_pkHead;
-    NiTexture_ms_pkHead = (value221 == 0) ? reinterpret_cast<uint64_t>(self) : value221;
-    const uint64_t value451 = NiTexture_ms_pkTail;
-    if (value451 != 0) {
-        *reinterpret_cast<uint64_t*>(value451 + 0x28) = reinterpret_cast<uint64_t>(self);
-        const uint64_t value611 = NiTexture_ms_pkTail;
-        self->m_pkPrev = reinterpret_cast<NiTexture*>(reinterpret_cast<layout::NiTexture*>(value611));
+    NiTexture_ms_pkHead = (NiTexture_ms_pkHead == 0) ? reinterpret_cast<uint64_t>(self) : NiTexture_ms_pkHead;
+    if (NiTexture_ms_pkTail != 0) {
+        *reinterpret_cast<uint64_t*>(NiTexture_ms_pkTail + 0x28) = reinterpret_cast<uint64_t>(self);
+        self->m_pkPrev = reinterpret_cast<NiTexture*>(reinterpret_cast<layout::NiTexture*>(NiTexture_ms_pkTail));
     } else {
         self->m_pkPrev = nullptr;
     }
@@ -620,13 +617,13 @@ namespace ns_NiTexture_GetRTTI {
 class NiRTTI;
 extern char NiTexture_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class NiTexture
 {
 public:
     const void* NiTexture_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::NiTexture_GetRTTI() const
+const void* NiTexture::NiTexture_GetRTTI() const
 {
     return &NiTexture_ms_RTTI;
 }
@@ -648,25 +645,17 @@ struct NiTexture {
 void NiTexture::RemoveTextureFromList()
 {
     EnterCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(reinterpret_cast<uintptr_t>(NiTexture_ms_kTextureListCriticalSection)));
-    const uint64_t value221 = NiTexture_ms_pkHead;
-    if (value221 == reinterpret_cast<uintptr_t>(this)) {
-        const uint64_t value311 = m_pkNext;
-        NiTexture_ms_pkHead = value311;
+    if (NiTexture_ms_pkHead == reinterpret_cast<uintptr_t>(this)) {
+        NiTexture_ms_pkHead = m_pkNext;
     }
-    const uint64_t value421 = NiTexture_ms_pkTail;
-    if (value421 == reinterpret_cast<uintptr_t>(this)) {
-        const uint64_t value511 = m_pkPrev;
-        NiTexture_ms_pkTail = value511;
+    if (NiTexture_ms_pkTail == reinterpret_cast<uintptr_t>(this)) {
+        NiTexture_ms_pkTail = m_pkPrev;
     }
-    const uint64_t value621 = m_pkPrev;
-    if (value621 != 0) {
-        const uint64_t value711 = m_pkNext;
-        *reinterpret_cast<uint64_t*>(value621 + 0x28) = value711;
+    if (m_pkPrev != 0) {
+        *reinterpret_cast<uint64_t*>(m_pkPrev + 0x28) = m_pkNext;
     }
-    const uint64_t value791 = m_pkNext;
-    if (value791 != 0) {
-        const uint64_t value881 = m_pkPrev;
-        *reinterpret_cast<uint64_t*>(value791 + 0x20) = value881;
+    if (m_pkNext != 0) {
+        *reinterpret_cast<uint64_t*>(m_pkNext + 0x20) = m_pkPrev;
     }
     LeaveCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(reinterpret_cast<uintptr_t>(NiTexture_ms_kTextureListCriticalSection)));
 }

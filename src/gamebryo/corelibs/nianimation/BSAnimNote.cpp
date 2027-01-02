@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiBinaryStream.h"
 #include "shared/VirtualObject.h"
 #include "types/NiStream.h"
@@ -216,10 +216,6 @@ void NiStream_ReadLinkID(NiStream* stream);
 struct ArrayItem
 {
     void* value;
-    static void* operator new[](size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
@@ -412,11 +408,11 @@ void SaveBinary(BSAnimNotes* notes, NiStream& arStream)
 }   // namespace ns_BSAnimNotes_SaveBinary
 
 // @f4 0x141c480c0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:292
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSAnimNotes_IsEqual(void)
+bool BSAnimNotes_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 
 // @f4 0x141c480d0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:165
@@ -573,7 +569,7 @@ BSAnimNotes::~BSAnimNotes() throw()
             delete note;
     }
     BSAnimNote** data = NoteA;
-    MemoryManager::Instance().Deallocate(data, false);
+    operator delete[](data);
 }
 }   // namespace ns_BSAnimNotes_dtor
 
@@ -662,9 +658,9 @@ void NiBinaryStreamSave_BSAnimNote_AnimNoteType(NiBinaryStream& os, uint32_t* pV
 
 // @f4 0x141c48320  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_BSAnimNote_AnimNoteType {
-void NiStreamLoadBinary_BSAnimNote_AnimNoteType(char* kStream, void* value)
+void NiStreamLoadBinary_BSAnimNote_AnimNoteType(NiStream* kStream, void* value)
 {
-	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
+	NiBinaryStream* pStream = kStream->m_pkIstr;
 	pStream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_BSAnimNote_AnimNoteType
@@ -696,7 +692,7 @@ void* BSAnimNotes_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSAnimNotes_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

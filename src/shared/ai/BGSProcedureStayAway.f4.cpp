@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "shared/BGSTypedItem.h"
 #include "shared/IProcedureTreeExecState.h"
@@ -181,10 +181,6 @@ struct ParameterArray
 class BGSProcedureBase
 {
 public:
-    void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     void operator delete(void* memory);
 
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}

@@ -4,7 +4,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSEventFlag.h"
 #include "types/hkThreadPool.h"
 
@@ -52,9 +52,6 @@ struct ScopedMemoryContext {
 namespace BSJobs {
 class JobList {
 public:
-  static void operator delete(void *apMem) {
-    MemoryManager::Instance().Deallocate(apMem, false);
-  }
   ~JobList();
   void *pJob;
 };

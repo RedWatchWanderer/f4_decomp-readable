@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "Setting.h"
 #include "shared/AllocatorStub.h"
@@ -81,6 +81,14 @@ bool ScopeMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 
 // @f4 0x140bb7160  game/interface/menus/ScopeMenu.cpp:257
 namespace ns_ScopeMenu_dtor {
+struct ScopeMenu
+{
+    char pad0[0xE0];
+    char* spFadeCallback; // +0xE0
+    char* spInputLayer; // +0xE8
+    char* spImageSpaceMod; // +0xF0
+};
+
 char* Interface3D_Renderer_GetByName(char*);
 void Interface3D_Renderer_Disable(char*);
 void Interface3D_Renderer_Release(char*);
@@ -94,6 +102,7 @@ extern char* pPlayer;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ScopeMenu_dtor(char* self)
 {
+    ScopeMenu* pScopeMenu = reinterpret_cast<ScopeMenu*>(self);
     *reinterpret_cast<char**>(((self + 0x48) - 0x48)) = ScopeMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>(((self + 0x48) - 0x38)) = ScopeMenu_vftable_BSInputEventUser;
     *((pPlayer + 0xE01)) &= 0xF7;
@@ -102,27 +111,27 @@ void ScopeMenu_dtor(char* self)
         Interface3D_Renderer_Disable(prenderer);
         Interface3D_Renderer_Release(prenderer);
     }
-    char* value6 = *reinterpret_cast<char**>((self + 0xF0));
-    if (value6 != 0) {
-        ImageSpaceModifierInstance_Stop(value6);
-        char* value8 = *reinterpret_cast<char**>((self + 0xF0));
-        if (value8 != 0) {
-            *reinterpret_cast<char**>((self + 0xF0)) = 0;
-            reinterpret_cast<NiRefObject*>(value8)->DecRefCount();
+    char* imageSpaceMod = pScopeMenu->spImageSpaceMod;
+    if (imageSpaceMod != 0) {
+        ImageSpaceModifierInstance_Stop(imageSpaceMod);
+        char* imageSpaceMod2 = pScopeMenu->spImageSpaceMod;
+        if (imageSpaceMod2 != 0) {
+            pScopeMenu->spImageSpaceMod = 0;
+            reinterpret_cast<NiRefObject*>(imageSpaceMod2)->DecRefCount();
         }
     }
-    char* value15 = *reinterpret_cast<char**>((self + 0xF0));
-    if (value15 != 0) {
-        reinterpret_cast<NiRefObject*>(value15)->DecRefCount();
+    char* imageSpaceMod3 = pScopeMenu->spImageSpaceMod;
+    if (imageSpaceMod3 != 0) {
+        reinterpret_cast<NiRefObject*>(imageSpaceMod3)->DecRefCount();
     }
-    char* oldInputLayer = *reinterpret_cast<char**>((self + 0xE8));
+    char* oldInputLayer = pScopeMenu->spInputLayer;
     if (oldInputLayer != 0) {
         uint32_t result22 = BSInputEnableLayer_DecRef(oldInputLayer);
         if (result22 == 0) {
-            MemoryManager::Instance().Deallocate(oldInputLayer, false);
+            operator delete(oldInputLayer);
         }
     }
-    char* oldFadeCallback = *reinterpret_cast<char**>((self + 0xE0));
+    char* oldFadeCallback = pScopeMenu->spFadeCallback;
     if (oldFadeCallback != 0) {
         long interlockedDecrement3 = _InterlockedDecrement(reinterpret_cast<long*>((oldFadeCallback + 0x8)));
         if (interlockedDecrement3 == 0) {
@@ -544,17 +553,14 @@ void ScopeMenu::OnEnteringFade()
     Object4* value6;
     ImageSpaceModifierInstance* value10;
     void* value5;
-    void* result2;
-    void* result5;
     void* result6;
-    void* result7;
     void* result = IMenu_SetMenuCanBeVisible(this, true);
     if (0 != bWasIn3rdPerson)
     {
-        result2 = PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
+        PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
     }
-    void* result3 = TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
-    void* result4 = Actor_GetCurrentWeapon(pPlayer, &weapon, BGSEquipIndex_DEFAULT);
+    TaskQueueInterface_QueueCullPlayerGeometry(TaskQueueInterface_pInstance, true, true);
+    Actor_GetCurrentWeapon(pPlayer, &weapon, BGSEquipIndex_DEFAULT);
     if (weapon.pObject != 0)
     {
         if (weapon.spInstanceData != 0)
@@ -572,7 +578,7 @@ void ScopeMenu::OnEnteringFade()
 L_82:
     if ((spImageSpaceMod_m_pObject == 0 && value6 != 0) && value6->m38 != 0)
     {
-        result5 = ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(value6->m38);
+        ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(value6->m38);
         result6 = ImageSpaceModifierInstanceForm_Trigger(value6->m38, 1.0f, 0);
         if (spImageSpaceMod_m_pObject != result6)
         {
@@ -589,7 +595,7 @@ L_82:
                 long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
                 if (count0 == 0)
                 {
-                    result7 = value10->DeleteThis();
+                    value10->DeleteThis();
                 }
             }
         }
@@ -626,7 +632,7 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
 {
     uint64_t t2;
     uint8_t* vATSMenu;
-    bool bSFixedString;
+    bool menuOpen;
     uint64_t t5;
     uint64_t r7;
     uint64_t t8;
@@ -636,8 +642,8 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
     if ((uint8_t)cameraEquals == (uint8_t)0x0) {
         t2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         vATSMenu = InterfaceStrings_QVATSMenu();
-        bSFixedString = UI_GetMenuOpen_BSFixedString((uint8_t*)t2, vATSMenu);
-        if ((uint8_t)bSFixedString == (uint8_t)0x0) {
+        menuOpen = UI_GetMenuOpen_BSFixedString((uint8_t*)t2, vATSMenu);
+        if ((uint8_t)menuOpen == (uint8_t)0x0) {
             t5 = pPlayer;
             r7 = ((PlayerCharacter *)t5)->IsDead(false);
             if ((uint8_t)r7 == (uint8_t)0x0) {
@@ -906,13 +912,22 @@ ScopeMenuUtil::FadeCallback::FadeCallback(void* arMenu)
 
 // @f4 0x140bb7ee0
 namespace ns_ScopeMenuUtil_FadeCallback_dtor {
+namespace ScopeMenuUtil
+{
+struct FadeCallback
+{
+    char pad0[0x18];
+    char* spMenu; // +0x18
+};
+}
+
 void Scaleform_RefCountImpl_Release(char*);
 extern char IFadeDoneCallback_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ScopeMenuUtil_FadeCallback_dtor(char* self)
 {
-    char* oldMenu = *reinterpret_cast<char**>((self + 0x18));
+    char* oldMenu =reinterpret_cast<ScopeMenuUtil::FadeCallback*>(self)->spMenu;
     if (oldMenu != 0) {
         Scaleform_RefCountImpl_Release(oldMenu);
     }
@@ -1006,7 +1021,7 @@ FadeCallback* ScopeMenuUtil_FadeCallback_scalar_deleting_dtor(FadeCallback* self
         Scaleform_RefCountImpl_Release(owned);
     self->vtable = IFadeDoneCallback_vftable;
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

@@ -2449,10 +2449,10 @@ namespace InstanceTraits { namespace fl {
 class String
 {
 public:
-    static void valueOfProto(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result, unsigned int argc, const Value* argv);
+    static void toStringProto(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result, unsigned int argc, const Value* argv);
 };
 
-void String::valueOfProto(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result, unsigned int argc, const Value* argv)
+void String::toStringProto(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result, unsigned int argc, const Value* argv)
 {
     if (_this.IsObject() && _this.GetObject() == &vm.GetClassString().GetPrototype())
     {
@@ -13052,14 +13052,9 @@ enum BuiltinTraitsType
     Traits_String,
     Traits_Namespace,
     Traits_Array,
-    Traits_ByteArray,
     Traits_Date,
     Traits_Function,
     Traits_Dictionary,
-    Traits_Vector_int,
-    Traits_Vector_uint,
-    Traits_Vector_double,
-    Traits_Vector_String,
     Traits_Vector_object,
     Traits_QName,
     Traits_XML,
@@ -21056,7 +21051,7 @@ class Namespace : public Object {};
 class XML : public Object
 {
 public:
-    enum Kind { kElement };   // enumerator names not needed here
+    enum Kind { kElement = 1 };   // enumerator names not needed here
 
     virtual const ArrayLH<SPtr<Namespace>, 2, ArrayDefaultPolicy>* GetInScopeNamespaces() const;
     virtual void AddInScopeNamespace(const Namespace& ns);
@@ -22147,7 +22142,7 @@ namespace Scaleform
                         virtual void vf198();
                         virtual void vf1a0();
                         virtual void vf1a8();
-                        virtual CheckResult GetChildren(const Multiname& prop_name, XMLList* list);
+                        virtual CheckResult GetProperty(const Multiname& prop_name, XMLList* list);
 
                         VM& GetVM() const { return pTraits->GetVM(); }
 
@@ -22232,7 +22227,7 @@ namespace Scaleform
                         {
                             const UPInt size = List.GetSize();
                             for (UPInt i = 0; i < size; ++i)
-                                List[i]->GetChildren(prop_name, list);
+                                List[i]->GetProperty(prop_name, list);
                         }
                         else
                         {
@@ -67206,7 +67201,7 @@ public:
 
 class __declspec(novtable) XML : public Object {
 public:
-    enum Kind { kNone, kElement, kAttr, kText, kComment, kInstruction };
+    enum Kind { kNone, kElement, kText, kComment, kInstruction, kAttr };
 
     XML(InstanceTraits::Traits& t, const ASString& text, XML* parent, const void* const* vftable)
         : Object(t, Scaleform_GFx_AS3_Instances_fl_XML_vftable), Text(text), Parent(parent)
@@ -67250,7 +67245,7 @@ inline Pickable<Instances::fl::XML> XML::MakeInstanceProcInstr(InstanceTraits::T
 
 class XMLParser {
 public:
-    enum Kind { kNone, kElement, kText, kComment, kInstruction, kCData, kAttr, kProcInstr };
+    enum Kind { kNone, kElement, kText, kComment, kDecl, kCData, kDocType, kProcInstr };
 
 private:
     void SetNodeKind(Kind kind);

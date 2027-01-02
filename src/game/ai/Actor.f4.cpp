@@ -11,6 +11,7 @@
 #include <BSSpinLock.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSSimpleList.h"
 #include "BSScrapArray.h"
@@ -2652,10 +2653,6 @@ public:
 class AIProcess
 {
 public:
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     AIProcess();
@@ -2915,7 +2912,7 @@ void Actor::HideDroppedItems() {
             pdroplist->m_item.iBits = pNext->m_item.iBits;
             pNext->m_pkNext = 0;
             BSSimpleList_RemoveAll(pNext, 0, 0);
-            MemoryManager::Instance().Deallocate(pNext, false);
+            operator delete(pNext);
         } else {
             pdroplist->m_item.iBits = 0;
         }
@@ -4266,8 +4263,7 @@ void Actor::StartFurnitureScaleAnim(float afNewScale)
     BSSimpleScaleController* pCtrl =
         static_cast<BSSimpleScaleController*>(p3D->GetController(&BSSimpleScaleController_ms_RTTI));
     if (!pCtrl) {
-        void* pMem = MemoryManager::Instance().Allocate(sizeof(BSSimpleScaleController), 0, false);
-        pCtrl = pMem ? new (pMem) BSSimpleScaleController() : 0;
+        pCtrl = new BSSimpleScaleController();
         pCtrl->SetTarget(p3D);
     }
     pCtrl->fStartScale = Get3D()->m_kLocal_m_fScale;
@@ -14413,7 +14409,7 @@ public:
     void SetEvalTimer(float afTime);
     void ClearScriptHeadTrackTarget(Actor* apActor);
     COMMAND_TYPE QCommandType();
-    void SetPCapLineFired(bool abFired);
+    void SetDoingCommand(bool abFired);
     bool FindSpecialIdletoPlay(Actor& arActor, DEFAULT_OBJECT aeIdle, TESBoundObject* apObject, TESObjectREFR* apTarget);
     TESPackage* GetCommandPackage() const;
     void SetCommandPackage(TESPackage* apPackage);
@@ -14902,7 +14898,7 @@ void Actor::DoCommand(TESObjectREFR* apRef)
     REFR_LOCK* pLock = apRef->GetLock();
     TESBoundObject* pnewDogMouthItem = 0;
     DropDogItems();
-    pCurrentProcess->SetPCapLineFired(false);
+    pCurrentProcess->SetDoingCommand(false);
     TESBoundObject* pBase = apRef->pObjectReference;
     switch (pBase->cFormType) {
     case NPC__ID:
@@ -15020,7 +15016,7 @@ void Actor::DoCommand(TESObjectREFR* apRef)
                 SetAlerted(false);
                 pCurrentProcess->ProcessGreet(this, (DIALOGUE_TYPE)DT_FAVORS, (DIALOGUE_SUBTYPE)0x14, pPlayer, 0, false, false, true, false);
                 pCurrentProcess->SetCommandPackage(0);
-                pCurrentProcess->SetPCapLineFired(false);
+                pCurrentProcess->SetDoingCommand(false);
                 ClearPath();
             }
         }
@@ -17130,7 +17126,7 @@ public:
     bool GetPickNewIdle() const;
     unsigned short GetTryTalkAmount();
     void SetTryTalkTimer(float afTimer);
-    void SetPlayingPCap(bool abPlaying);
+    void SetPCapLineFired(bool abPlaying);
     void AIProcess_SetPlayingPCap(bool abValue);
     void SetPCapLineFailed(bool abValue);
 };
@@ -17244,7 +17240,7 @@ bool Actor::PlayTalkIdle(TESIdleForm* apResponseSpeakerIdle, const char* arSound
         } else {
             pCurrentProcess->SetupSpecialIdle(*this, DO_ACTION_IDLE_TALKING, apResponseSpeakerIdle, true, ptarget);
             if (!IsTalkingToPlayer())
-                pCurrentProcess->SetPlayingPCap(false);
+                pCurrentProcess->SetPCapLineFired(false);
         }
     }
     pCurrentProcess->AIProcess_SetPlayingPCap(bResult);
@@ -18738,7 +18734,7 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)apActor;
-    int64_t v2;
+    int64_t package;
     bool isInterruptPackage;
     uint64_t v5;
     uint8_t *v6;
@@ -18751,7 +18747,7 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearRunOncePackage(*(Actor *)(self));
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearActionHeadTrackTarget((Actor *)(self), true);
         v5 = *(int64_t *)(self + 0x300);
-        v2 = *(int64_t *)(v5 + 0x20);
+        package = *(int64_t *)(v5 + 0x20);
         if (v5 > 0) {
             v5 = AIProcess_GetPackageThatIsRunning_2(v5);
             if (v5 != 0) {
@@ -18777,8 +18773,8 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
         ((PackageTarget *)(*(uint8_t **)(v6 + 0x40)))->SetTargType((PACK_TARG_TYPE)(0));
         ((PackageTarget *)(*(uint8_t **)(v6 + 0x40)))->SetTargReference((TESObjectREFR *)(a1));
         ((PackageTarget *)(*(uint8_t **)(v6 + 0x40)))->SetTargValue(0);
-        if (v2 != 0) {
-            if (bit_21(*(uint32_t *)(v2 + 0x20))) {
+        if (package != 0) {
+            if (bit_21(*(uint32_t *)(package + 0x20))) {
                 *(uint32_t *)(v6 + 0x20) |= 0x200000;
             }
             else {
@@ -23002,9 +22998,6 @@ public:
 class Container {
 public:
   ~Container();
-  void operator delete(void *mem) {
-    MemoryManager::Instance().Deallocate(mem, false);
-  }
   volatile long refCount;
 };
 class IMovementPlayIdleResult {
@@ -23470,7 +23463,6 @@ struct Unknown_Lambda
 class AIProcess
 {
 public:
-    static void* operator new(unsigned __int64 auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMem);
 
     AIProcess();
@@ -25069,7 +25061,7 @@ extern void BSTEventSource_PerkValueEvents_PerkValueChangedEvent_Notify(void* su
 void LocalFn(Actor* self, void* apPerk) {
     ScopedWriteLock guard(&self->PerkArrayLock);
     if (!self->pPerks) {
-        Perks* mem = (Perks*)MemoryManager::Instance().Allocate(0x18, 0, false);
+        Perks* mem = (Perks*)operator new(0x18);
         if (mem) {
             mem->q0 = 0;
             mem->q8 = 0;
@@ -25770,7 +25762,7 @@ extern "C" PathingRequestFlyTakeOff* PathingRequestFlyTakeOff_ctor(void* storage
 
 inline PathingRequestFlyTakeOff* PathingRequestFlyTakeOff::Create()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(PathingRequestFlyTakeOff), 0, false);
+    void* storage = operator new(sizeof(PathingRequestFlyTakeOff));
     return storage ? PathingRequestFlyTakeOff_ctor(storage) : nullptr;
 }
 
@@ -26580,9 +26572,6 @@ public:
 
 class MovementControllerNPC : public ProcedureExecState {
 public:
-    static void* operator new(size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     MovementControllerNPC(Actor* actor) throw();
 
@@ -30010,7 +29999,7 @@ unsigned int* CopyExtraData7BValue(void* list, unsigned int* handle);
 
 namespace InteractionUtils {
 BGSKeyword* GetVehicleLinkedRefKeyword();
-const BGSKeyword* GetPassengerSeatKeyword();
+const BGSKeyword* GetPassengerMountKeyword();
 }
 
 extern "C" Actor* TESObjectREFR_pPlayerRefr;
@@ -30069,11 +30058,11 @@ bool Actor::InitiateMountPackage(Actor* requestedMount)
                         BSTSmartPointer<RefrInteraction> spinteraction;
                         CreateAndAssignInteraction(*pmount, spinteraction);
                         Mount(pmount, true);
-                        if (pmount->keywordForm.HasKeyword(InteractionUtils::GetPassengerSeatKeyword(), nullptr))
+                        if (pmount->keywordForm.HasKeyword(InteractionUtils::GetPassengerMountKeyword(), nullptr))
                             initiated = true;
                     } else if (pCurrentProcess->CalculateMountPosition(*this, *pmount, 0.0f, 0.0f, 0.0f)) {
                         if (this == TESObjectREFR_pPlayerRefr) {
-                            if (pmount->keywordForm.HasKeyword(InteractionUtils::GetPassengerSeatKeyword(), nullptr))
+                            if (pmount->keywordForm.HasKeyword(InteractionUtils::GetPassengerMountKeyword(), nullptr))
                                 BSTSingletonSDMBase_pinstanceS_PlayerCamera->StartFurnitureMode(pmount);
                             pPlayer->GetCurrentActorMover()->IsPathingComplete();
                             pPlayer->SetAIControlledToPosition(true);
@@ -30872,9 +30861,6 @@ class ExtraRaceData : public BSExtraData {
 public:
   BSTSmartPointer<QueuedFile, BSTSmartPointerGamebryoRefCount> spParent;
   ExtraRaceData();
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct BSAutoWriteLock {
   BSReadWriteLock *lock;
@@ -32323,7 +32309,7 @@ public:
 };
 
 static inline void* HeapAllocate(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Channel names kept as globals.
@@ -32748,9 +32734,6 @@ extern ExtraRefractionProperty *ExtraDataList_GetRefractionPropertyExtra(ExtraDa
 class ExtraDataList {
 public:
   ~ExtraDataList() { ExtraDataList_dtor(this); }
-  static void operator delete(void *apMem) {
-    MemoryManager::Instance().Deallocate(apMem, false);
-  }
   long refCount;
 };
 
@@ -34889,10 +34872,6 @@ public:
         }
     }
 
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     void IncRef() { _InterlockedIncrement(&uiRefCount); }
@@ -41675,13 +41654,13 @@ struct PathingStreamScrapMaps
     BSTArray<BSTTuple<IMovementPlayIdleResult*, BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount> >, BSScrapArrayAllocator> idleResults;   // 0x40
 };
 
-struct PathingStreamLoadGameScrapMaps : PathingStreamScrapMaps
+struct PathingStreamSaveGameScrapMaps : PathingStreamScrapMaps
 {
-    ~PathingStreamLoadGameScrapMaps();
+    ~PathingStreamSaveGameScrapMaps();
 };
 
 // src: PC_PDB_2019 0x140de4ce0
-PathingStreamLoadGameScrapMaps::~PathingStreamLoadGameScrapMaps()
+PathingStreamSaveGameScrapMaps::~PathingStreamSaveGameScrapMaps()
 {
     PathingStreamScrapMaps_pInstance = 0;
 }

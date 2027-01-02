@@ -35,6 +35,7 @@
 #include "havok_base.h"
 #include "BSTAlignedHeapArrayAllocator_16.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "Setting.h"
 #include <stdlib.h>
@@ -1186,7 +1187,7 @@ public:
   virtual void v3();
   virtual void v4();
   virtual void VAPrintX();
-  virtual void Print(int aiColumn, int aiType, const char *apFormat, ...);
+  virtual void PrintLine(int aiColumn, int aiType, const char *apFormat, ...);
 };
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -1255,9 +1256,9 @@ void BGSSynchronizedAnimationInstance::PrintDebugText(IDebugText &arText) const 
     char pdebugTxtA[260];
     BSsprintf(pdebugTxtA, 260, "Current Number of Actors %u ( %u Needed to Update )", uiCurrentNumCharactersInScene,
               uiNumCharactersInScene);
-    arText.Print(0, 1, pdebugTxtA);
-    arText.Print(0, 1, "Sync Actor Info:");
-    arText.Print(0, 1, "---------------------------------------");
+    arText.PrintLine(0, 1, pdebugTxtA);
+    arText.PrintLine(0, 1, "Sync Actor Info:");
+    arText.PrintLine(0, 1, "---------------------------------------");
     for (CharacterData *it = CurSceneCharactersA.begin(),
                        *end = CurSceneCharactersA.end();
          it != end; ++it) {
@@ -1273,7 +1274,7 @@ void BGSSynchronizedAnimationInstance::PrintDebugText(IDebugText &arText) const 
                   spref->GetBaseFullName() ? spref->GetBaseFullName()
                                                : "No Reference Name",
                   markDiffStr);
-        arText.Print(0, 1, pdebugTxtA);
+        arText.PrintLine(0, 1, pdebugTxtA);
       }
     }
   }
@@ -4275,9 +4276,6 @@ public:
     void* EventToSceneDataLookup[6];
     unsigned EventToSceneCRC;
     explicit SyncData(const SceneEvents& events);
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 struct EventWords {
@@ -4560,9 +4558,6 @@ public:
     offset.z = 0.0f;
     EventToSceneDataLookup_pTerminator = BSTScatterTableKernel_deadbeef_BGSSynchronizedAnimationManager;
     EventToSceneDataLookup_pTable = 0;
-  }
-  static void *operator new(size_t n) {
-    return MemoryManager::Instance().Allocate(n, 0, false);
   }
 };
 

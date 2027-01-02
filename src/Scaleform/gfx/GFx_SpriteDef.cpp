@@ -780,10 +780,10 @@ struct Settings_142314750
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint32_t unk30;
+    uint32_t Pos_Matrix_1_M_1_0;
     uint32_t unk34;
     uint32_t unk38;
-    uint32_t unk3c;
+    uint32_t Pos_Matrix_1_M_1_3;
     uint64_t Pos_pFilters;
     uint64_t unk48;
     uint32_t Pos_CharacterId;
@@ -799,8 +799,8 @@ Settings_142314750* Scaleform_GFx_GFxPlaceObjectBase_UnpackedData_ctor(Settings_
     Scaleform_Render_Cxform_ctor(self);
 
     self->unk28 = 0;
-    self->unk30 = 0;
-    self->unk3c = 0;
+    self->Pos_Matrix_1_M_1_0 = 0;
+    self->Pos_Matrix_1_M_1_3 = 0;
     self->Pos_pFilters = 0;
     self->unk20 = 0x3f800000;
     *(uint64_t*)&self->unk34 = 0x3f800000;
@@ -2979,11 +2979,23 @@ void Scaleform_GFx_GFxPlaceObjectUnpacked_Execute(GFxPlaceObjectUnpacked* self, 
 }   // namespace ns_Scaleform_GFx_GFxPlaceObjectUnpacked_Execute
 
 // @f4 0x142315d00  Scaleform/gfx/GFx_SpriteDef.cpp:1458
+namespace Scaleform
+{
+namespace GFx
+{
+struct RemoveObject2Tag
+{
+    char pad0[0x8];
+    unsigned short Depth; // +0x8
+};
+}
+}
+
 uint64_t Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(uint64_t, uint32_t, uint64_t);
 
 void Scaleform_GFx_RemoveObject2Tag_Execute(uint64_t self, uint64_t m)
 {
-    const uint16_t depth = *reinterpret_cast<const uint16_t*>(self + 0x8);
+    const uint16_t depth =reinterpret_cast<Scaleform::GFx::RemoveObject2Tag*>(self)->Depth;
     uint32_t outputValue1 = 0x40000;
     Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(m, static_cast<uint32_t>(depth), reinterpret_cast<uintptr_t>(&outputValue1));
 }
@@ -3277,10 +3289,21 @@ uint32_t* RecordOwner::Scaleform_GFx_SpriteDef_GetFileURL()
 }
 
 // @f4 0x142316530  Scaleform/gfx/GFx_SpriteDef.cpp:747
+namespace Scaleform
+{
+namespace GFx
+{
+struct CharPosInfoFlags
+{
+    unsigned short Flags; // +0x0
+};
+}
+}
+
 uint64_t Scaleform_GFx_PlaceObject2Tag_GetFlags(uint64_t arg1, uint64_t arg2)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint16_t*>(arg2) = static_cast<uint16_t>(static_cast<uint32_t>((static_cast<uint8_t>(static_cast<uint32_t>(value1)) & 0x5f)));
+    reinterpret_cast<Scaleform::GFx::CharPosInfoFlags*>(arg2)->Flags = static_cast<uint16_t>(static_cast<uint32_t>((static_cast<uint8_t>(static_cast<uint32_t>(value1)) & 0x5f)));
     return arg2;
 }
 
@@ -3575,7 +3598,7 @@ public:
     char m_base[8];
 };
 
-class PlaceObject3Tag : public GFxPlaceObjectBase
+class PlaceObject2Tag : public GFxPlaceObjectBase
 {
 public:
     PlaceActionType GetPlaceType() const;
@@ -3589,7 +3612,7 @@ public:
 using namespace Scaleform::GFx;
 
 Scaleform::GFx::GFxPlaceObjectBase::PlaceActionType
-Scaleform::GFx::PlaceObject3Tag::GetPlaceType() const
+Scaleform::GFx::PlaceObject2Tag::GetPlaceType() const
 {
     const unsigned char po2Flags = pData[0];
     const bool hasChar = (po2Flags & 2) != 0;
@@ -4669,8 +4692,7 @@ public:
 
 void Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(layout::MovieImpl* self, uint64_t color)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(color);
-    uint32_t outputValue1 = value1;
+    uint32_t outputValue1 = *reinterpret_cast<const uint32_t*>(color);
     reinterpret_cast<DispatchInterface_17*>(self)->SetBackgroundColor(reinterpret_cast<uintptr_t>(&outputValue1));
     self->Flags = (self->Flags | 0x20000);
 }

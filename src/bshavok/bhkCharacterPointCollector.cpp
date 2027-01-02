@@ -11,7 +11,7 @@
 #include "BSTArray.h"
 #include <atomic>
 #include <type_traits>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "hknpCollisionTypes.h"
 #include "BSTArray_inst.h"
@@ -353,7 +353,7 @@ struct Object2
 {
     Object3* m0; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct Object3
@@ -364,7 +364,7 @@ struct Object3
 
 struct Object4
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -384,16 +384,16 @@ void bhkCharacterPointCollector::ClearCollisionData()
     if (sub->m0 != 0)
     {
         Object4* value7 = (Object4*)sub->m0;
-        if (sub->m10 != 0)
+        if (sub->iSize != 0)
         {
             Object4* cur = (Object4*)&sub->m0->m70;
-            unsigned __int64 cur2 = (unsigned int)sub->m10;
+            unsigned __int64 cur2 = (unsigned int)sub->iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    NiRefObject* value6 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value6 = cur->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value6->DeleteThis();
@@ -405,7 +405,7 @@ void bhkCharacterPointCollector::ClearCollisionData()
             value7 = cur;
         }
         BSTAlignedHeapArrayAllocatorBase_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
         value8 = value7;
     }
 }
@@ -985,7 +985,7 @@ CollisionData* bhkCharacterPointCollector_CollisionData_scalar_deleting_dtor(Col
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1419,17 +1419,17 @@ struct Object2
     int m20;
     uint8_t pad24[0x4];
     int m28;
-    unsigned short m2c;
+    unsigned short m_queryBodyInfo_m_shapeMaterialId;
     uint8_t pad2e[0x2];
     unsigned int m30;
-    int m34;
-    void* m38;
-    int m40;
-    unsigned short m44;
+    int m_queryBodyInfo_m_shapeCollisionFilterInfo;
+    void* m_queryBodyInfo_m_shapeUserData;
+    int m_hitBodyInfo_m_bodyId;
+    unsigned short m_hitBodyInfo_m_shapeMaterialId;
     uint8_t pad46[0x2];
-    unsigned int m48;
-    int m4c;
-    void* m50;
+    unsigned int m_hitBodyInfo_m_shapeKey;
+    int m_hitBodyInfo_m_shapeCollisionFilterInfo;
+    void* m_hitBodyInfo_m_shapeUserData;
     void* m58;
 };
 
@@ -1451,14 +1451,14 @@ void* hkArray_hknpCollisionResult_hkContainerHeapAllocator_expandOne(hkArray_hkn
         sub->m10 = _mm_setzero_ps();
         (&sub->m28)[0] = 0x7fffffff;
         sub->m30 = 0xffffffff;
-        sub->m2c = 0xffff;
-        sub->m34 = 0;
-        sub->m38 = 0;
-        sub->m40 = 0x7fffffff;
-        sub->m48 = 0xffffffff;
-        sub->m44 = 0xffff;
-        sub->m4c = 0;
-        sub->m50 = 0;
+        sub->m_queryBodyInfo_m_shapeMaterialId = 0xffff;
+        sub->m_queryBodyInfo_m_shapeCollisionFilterInfo = 0;
+        sub->m_queryBodyInfo_m_shapeUserData = 0;
+        sub->m_hitBodyInfo_m_bodyId = 0x7fffffff;
+        sub->m_hitBodyInfo_m_shapeKey = 0xffffffff;
+        sub->m_hitBodyInfo_m_shapeMaterialId = 0xffff;
+        sub->m_hitBodyInfo_m_shapeCollisionFilterInfo = 0;
+        sub->m_hitBodyInfo_m_shapeUserData = 0;
     }
     void* value4 = (uint8_t*)apArg1->m_data + ((__int64)apArg1->m_size * 96);
     ++apArg1->m_size;

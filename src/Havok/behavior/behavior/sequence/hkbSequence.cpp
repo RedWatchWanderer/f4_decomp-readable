@@ -296,7 +296,7 @@ void hkbSequence_update(int64_t self,int64_t *context,float timestep)
   int64_t index3;
 
   if (((fields::hkbSequence *)self)->m_isEnabled_m_bool != '\0') {
-    value3 = context[4];
+    value3 = reinterpret_cast<int64_t&>(reinterpret_cast<hkbContext*>(context)->m_eventQueue);
     if (value3 == 0) {
       value3 = *(int64_t *)(*context + 0xb8);
     }
@@ -346,6 +346,12 @@ void hkbSequence_update(int64_t self,int64_t *context,float timestep)
 
 // @f4 0x1419cdf70  Havok/behavior/behavior/sequence/hkbSequence.cpp:195
 namespace ns_hkbSequence_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbSequence_ctor(uint64_t, uint64_t);
@@ -353,7 +359,7 @@ extern void hkbSequence_ctor(uint64_t, uint64_t);
 void hkbSequence_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x100);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x100);
   if (value1 == 0) {
     return;
   }
@@ -941,12 +947,12 @@ class hkbGeneratorOutput;
 // src: PC_PDB_2019 (hkbModifier), 88 bytes
 class hkbModifier {
 public:
-    virtual void predictiveModify(const hkbContext& context, hkbGeneratorOutput& inOut, float timeOffset);
+    virtual void modifyPartitionInfo(const hkbContext& context, hkbGeneratorOutput& inOut, float timeOffset);
 };
 
 // The base modifier does nothing predictively.
 // src: PC_PDB_2019 0x1419cedc0
-void hkbModifier::predictiveModify(const hkbContext& context, hkbGeneratorOutput& partitionInfo, float timeOffset)
+void hkbModifier::modifyPartitionInfo(const hkbContext& context, hkbGeneratorOutput& partitionInfo, float timeOffset)
 {
 }
 }   // namespace ns_hkbModifier_modifyPartitionInfo

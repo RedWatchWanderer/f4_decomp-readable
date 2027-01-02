@@ -538,6 +538,12 @@ uint32_t* bhkNPCollisionObject_GetBodyId(bhkNPCollisionObject* self, uint32_t* r
 
 // @f4 0x141d7f810  bshavok/bhkNPCollisionObject.cpp:978
 namespace ns_bhkNPCollisionObject_GetShape {
+struct hknpBody
+{
+    char pad0[0x48];
+    void* m_shape; // +0x48
+};
+
 extern "C" void* bhkPhysicsSystem_getWorld(void* self);
 extern "C" void* bhkNPCollisionObject_GetBody(void* self);
 extern "C" void* bhkPhysicsSystem_GetBodyCinfo(void* self, uint32_t index);
@@ -554,7 +560,7 @@ extern "C" void* bhkNPCollisionObject_GetShape(bhkNPCollisionObject* self)
     void* result = bhkPhysicsSystem_getWorld(self->spSystem);
     if (result != nullptr) {
         void* p = bhkNPCollisionObject_GetBody(self);
-        return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x48);
+        return reinterpret_cast<hknpBody*>(p)->m_shape;
     }
     void* p = bhkPhysicsSystem_GetBodyCinfo(self->spSystem, self->uiSystemBodyIdx);
     return *reinterpret_cast<void**>(p);
@@ -682,8 +688,7 @@ bool bhkNPCollisionObject::GetLinearVelocity(hkVector4f& arLinVel)
         hknpBodyId* value4;
         if (spSystem != 0)
         {
-            hknpBodyId* result2 = bhkPhysicsSystem_GetBodyId(spSystem, &tmp, uiSystemBodyIdx);
-            value4 = result2;
+            value4 = bhkPhysicsSystem_GetBodyId(spSystem, &tmp, uiSystemBodyIdx);
         }
         else
         {
@@ -691,8 +696,7 @@ bool bhkNPCollisionObject::GetLinearVelocity(hkVector4f& arLinVel)
             value4 = (hknpBodyId*)&tmp;
         }
         int value5 = value4->m_value;
-        void* result3 = bhkPhysicsSystem_getWorld(spSystem);
-        Object3* bodyLinearVelocity = hknpWorld_getBodyLinearVelocity(result3, value5);
+        Object3* bodyLinearVelocity = hknpWorld_getBodyLinearVelocity(bhkPhysicsSystem_getWorld(spSystem), value5);
         arLinVel.m_quad = bodyLinearVelocity->m_quad;
         return true;
     }

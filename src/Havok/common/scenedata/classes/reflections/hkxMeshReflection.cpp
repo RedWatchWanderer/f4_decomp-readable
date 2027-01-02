@@ -227,7 +227,7 @@ struct UserChannelInfo;
 struct UserChannelInfo
 {
     uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+    unsigned char m_name; // +0x20
     uint8_t pad21[0x7];
     void* m_className; // +0x28
 };
@@ -238,7 +238,7 @@ void hkxAttributeHolder_dtor(void*);
 void hkxMesh_UserChannelInfo_dtor(UserChannelInfo* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m_className);
-    hkStringPtr_dtor(&apArg1->m20);
+    hkStringPtr_dtor(&apArg1->m_name);
     hkxAttributeHolder_dtor(apArg1);
 }
 }   // namespace ns_hkxMesh_UserChannelInfo_dtor

@@ -4,7 +4,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "shared/BSTDerivedCreator.h"
 #include "shared/EntryManager.h"
@@ -2125,7 +2125,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureTravel(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2143,7 +2143,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureTravel(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2159,7 +2159,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureTravelParamTypes(void* ap
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2175,7 +2175,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureTravelExecState(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2199,7 +2199,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureTravel_ScalarDeletingDest
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2223,7 +2223,7 @@ void* BGSProcedureTravel::BGSProcedureTravel_scalar_deleting_dtor(unsigned int f
 {
 	this->BGSProcedureTravel::~BGSProcedureTravel();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2267,7 +2267,7 @@ void* BGSProcedureTravelExecState_scalar_deleting_dtor(BGSProcedureTravelExecSta
     apArg1->m0 = IProcedureTreeExecState_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

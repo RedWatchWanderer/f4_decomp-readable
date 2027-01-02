@@ -349,7 +349,7 @@ struct hkTransformf
     __m128 m_translation;
 };
 
-class hkpLinConstraintAtom
+class NpJacobianBuilder
 {
 public:
     static void buildJacobianFromLinAtom(const hkpConstraintQueryIn* atom, const void* in,
@@ -359,7 +359,7 @@ public:
 extern "C" void hk1dLinearBilateralConstraintBuildJacobian(void* bp, const void* in, void* out);
 
 // src: PC_PDB_2019 0x1419d80a0
-void hkpLinConstraintAtom::buildJacobianFromLinAtom(const hkpConstraintQueryIn* atom, const void* in,
+void NpJacobianBuilder::buildJacobianFromLinAtom(const hkpConstraintQueryIn* atom, const void* in,
     const hkTransformf* baseA, const hkTransformf* baseB, void* out)
 {
     __m128 bp[3];

@@ -27,6 +27,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141384750  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActiveEffectBindings_lambda_3917b636_operator_call {
@@ -664,7 +665,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 
@@ -1076,7 +1077,7 @@ Obj* BSScript_NativeFunction0_ActiveEffect_Actor_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1093,7 +1094,7 @@ Obj* BSScript_NativeFunction0_ActiveEffect_EffectSetting_scalar_deleting_dtor(Ob
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1110,7 +1111,7 @@ Obj* BSScript_NativeFunction0_ActiveEffect_void_scalar_deleting_dtor(Obj* self, 
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1650,7 +1651,8 @@ Variable* BSScript_TypeTraits_Actor_QTypeInfo(Variable* out, void* source)
 
 // @f4 0x141386100  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_ActiveEffect_TypeMatches {
-struct ScriptVariable;
+struct TypeInfo;
+struct Variable;
 struct BSScript_Object;
 
 struct IObjectHandlePolicy
@@ -1661,16 +1663,16 @@ struct IObjectHandlePolicy
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
-uint32_t BSScript_TypeInfo_GetRawType(const ScriptVariable* value);
-BSScript_Object* const* BSScript_Variable_AsObjectReference(const ScriptVariable* value);
+uint32_t BSScript_TypeInfo_GetRawType(const TypeInfo* value);
+BSScript_Object* const* BSScript_Variable_AsObjectReference(const Variable* value);
 uint64_t BSScript_Object_GetHandle(const BSScript_Object* object);
 
-inline bool IsObject(const ScriptVariable* value)
+inline bool IsObject(const Variable* value)
 {
-    return BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
+    return BSScript_TypeInfo_GetRawType(reinterpret_cast<const TypeInfo*>(value)) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
-bool BSScript_TypeTraits_ActiveEffect_TypeMatches(const ScriptVariable* akVar, BSScript::IVirtualMachine&)
+bool BSScript_TypeTraits_ActiveEffect_TypeMatches(const Variable* akVar, BSScript::IVirtualMachine&)
 {
     const bool bisObj = IsObject(akVar);
     if (bisObj)

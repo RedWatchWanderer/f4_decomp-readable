@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -151,8 +152,6 @@ public:
     {
         arCell.GetDataXandY(x, y);
     }
-    void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-    void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 
     // src: PC_PDB_2019 0x1400f4420
     static void CreateGrassLoadTaskForCell(TESObjectCELL& arCell);
@@ -2093,8 +2092,7 @@ void TES::PreloadAddonNodes()
 {
     if (!spPreloadedAddonNodes) {
         MemoryContextScope scope(0x5c);
-        void* pMemory = MemoryManager::Instance().Allocate(sizeof(QueuedFile), 0, false);
-        spPreloadedAddonNodes = pMemory ? new (pMemory) QueuedFile(IO_TASK_PRIORITY_VERY_LOW, 0, true) : 0;
+        spPreloadedAddonNodes = new QueuedFile(IO_TASK_PRIORITY_VERY_LOW, 0, true);
         uint32_t uiloadlevel = ModelLoader_uiTextureLoadLevel;
         BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles> queued(IO_TASK_PRIORITY_LOW, spPreloadedAddonNodes);
         const uint32_t iaddonNodeCount = BSTSingletonSDMBase_pinstanceS_TESDataHandler->arrayAddonNodes_m_usSize;
@@ -2140,8 +2138,6 @@ class IOTask
 public:
     virtual ~IOTask();
 
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
     void IncRefCount() { _InterlockedIncrement(&iRefCount); }
     void DecRefCount()
@@ -2440,9 +2436,6 @@ class QueuedFile {
 public:
   QueuedFile(IO_TASK_PRIORITY, QueuedFile *, bool);
   virtual ~QueuedFile();
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   void QueueMe();
 
   char queueState[0x28];
@@ -4146,10 +4139,6 @@ public:
     INIPrefSettingCollection() {}
     virtual ~INIPrefSettingCollection();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 };
 

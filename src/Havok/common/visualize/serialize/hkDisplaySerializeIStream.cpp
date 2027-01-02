@@ -226,7 +226,7 @@ struct hkAabb;
 struct hkAabb
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char m_max; // +0x10
 };
 
 void hkDisplaySerializeIStream_readQuadVector4(void*, void*);
@@ -234,7 +234,7 @@ void hkDisplaySerializeIStream_readQuadVector4(void*, void*);
 void hkDisplaySerializeIStream_readAabb(hkDisplaySerializeIStream* apArg1, hkAabb& aabb)
 {
     hkDisplaySerializeIStream_readQuadVector4(apArg1, &aabb);
-    hkDisplaySerializeIStream_readQuadVector4(apArg1, &aabb.m10);
+    hkDisplaySerializeIStream_readQuadVector4(apArg1, &aabb.m_max);
 }
 }   // namespace ns_hkDisplaySerializeIStream_readAabb
 

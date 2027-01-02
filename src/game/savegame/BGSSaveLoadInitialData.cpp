@@ -103,21 +103,34 @@ void CellInitialData::Initialize(ExteriorCellInitialDataChar* apExteriorCellInit
 
 // @f4 0x140cea770  game/savegame/BGSSaveLoadInitialData.cpp:82
 namespace ns_CellInitialData_Initialize_ExteriorCellInitialDataShort {
+struct ExteriorCellInitialDataShort
+{
+    char pad0[0x2];
+    short sCellX; // +0x2
+    short sCellY; // +0x4
+};
+
+struct CellInitialData
+{
+    unsigned int iWorldSpaceID; // +0x0
+};
+
 uint32_t BGSSaveLoadFormIDMap_GetFormID(char*, uint16_t);
 extern char* pSaveLoadGame;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void CellInitialData_Initialize_ExteriorCellInitialDataShort(char* self, char* apExteriorCellInitialDataShort)
 {
-    int16_t cellX = *reinterpret_cast<int16_t*>((apExteriorCellInitialDataShort + 0x2));
+    ExteriorCellInitialDataShort* pExteriorCellInitialDataShort = reinterpret_cast<ExteriorCellInitialDataShort*>(apExteriorCellInitialDataShort);
+    int16_t cellX = pExteriorCellInitialDataShort->sCellX;
     *reinterpret_cast<uint32_t*>((self + 0x4)) = cellX;
-    int16_t cellY = *reinterpret_cast<int16_t*>((apExteriorCellInitialDataShort + 0x4));
+    int16_t cellY = pExteriorCellInitialDataShort->sCellY;
     *reinterpret_cast<uint32_t*>((self + 0x8)) = cellY;
     uint32_t detachTime = *reinterpret_cast<uint32_t*>((apExteriorCellInitialDataShort + 0x6));
     *reinterpret_cast<uint32_t*>((self + 0xC)) = detachTime;
     uint16_t worldSpaceIDIndex = *reinterpret_cast<uint16_t*>(apExteriorCellInitialDataShort);
     uint32_t result6 = BGSSaveLoadFormIDMap_GetFormID((pSaveLoadGame + 0x30), worldSpaceIDIndex);
-    *reinterpret_cast<uint32_t*>(self) = result6;
+    reinterpret_cast<CellInitialData*>(self)->iWorldSpaceID = result6;
 }
 }   // namespace ns_CellInitialData_Initialize_ExteriorCellInitialDataShort
 
@@ -146,54 +159,71 @@ void ReferenceInitialData_Initialize_ReferenceLocationInitialData(ReferenceIniti
 
 // @f4 0x140cea830  game/savegame/BGSSaveLoadInitialData.cpp:111
 namespace ns_ReferenceInitialData_Initialize_CreatedReferenceInitialData {
+struct CreatedReferenceInitialData
+{
+    char pad0[0x1B];
+    unsigned char cCreatedReferenceFlags; // +0x1B
+};
+
 uint32_t BGSNumericIDIndex_GetNumericID(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ReferenceInitialData_Initialize_CreatedReferenceInitialData(char* self, char* apCreatedReferenceInitialData)
 {
+    ReferenceInitialData* pThis = reinterpret_cast<ReferenceInitialData*>(self);
+    CreatedReferenceInitialData* pCreatedReferenceInitialData = reinterpret_cast<CreatedReferenceInitialData*>(apCreatedReferenceInitialData);
     uint32_t result1 = BGSNumericIDIndex_GetNumericID(apCreatedReferenceInitialData);
-    *reinterpret_cast<uint32_t*>(self) = result1;
+    pThis->iLocationID = result1;
     uint32_t result2 = BGSNumericIDIndex_GetNumericID((apCreatedReferenceInitialData + 0x1C));
-    *reinterpret_cast<uint32_t*>((self + 0x4)) = result2;
+    pThis->iBoundID = result2;
     *reinterpret_cast<char**>((self + 0x8)) = 0;
-    *reinterpret_cast<uint32_t*>((self + 0x10)) = 0;
+    pThis->iOriginalCellY = 0;
     char* value3 = *reinterpret_cast<char**>((apCreatedReferenceInitialData + 0x3));
     *reinterpret_cast<char**>((self + 0x14)) = value3;
     uint32_t value4 = *reinterpret_cast<uint32_t*>((apCreatedReferenceInitialData + 0xB));
-    *reinterpret_cast<uint32_t*>((self + 0x1C)) = value4;
+    reinterpret_cast<uint32_t&>(pThis->Location.z) = value4;
     char* value5 = *reinterpret_cast<char**>((apCreatedReferenceInitialData + 0xF));
     *reinterpret_cast<char**>((self + 0x20)) = value5;
     uint32_t value6 = *reinterpret_cast<uint32_t*>((apCreatedReferenceInitialData + 0x17));
-    *reinterpret_cast<uint32_t*>((self + 0x28)) = value6;
-    uint8_t value7 = *((apCreatedReferenceInitialData + 0x1B));
-    *((self + 0x2C)) = value7;
+    reinterpret_cast<uint32_t&>(pThis->Angle.z) = value6;
+    uint8_t createdReferenceFlags = pCreatedReferenceInitialData->cCreatedReferenceFlags;
+    pThis->cCreatedReferenceFlags = createdReferenceFlags;
 }
 }   // namespace ns_ReferenceInitialData_Initialize_CreatedReferenceInitialData
 
 // @f4 0x140cea8a0  game/savegame/BGSSaveLoadInitialData.cpp:124
+struct MovedReferenceInitialData
+{
+    char pad0[0x1E];
+    short sOriginalCellX; // +0x1E
+    short sOriginalCellY; // +0x20
+};
+
 uint32_t BGSNumericIDIndex_GetNumericID(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ReferenceInitialData_Initialize_MovedReferenceInitialData(char* self, char* apMovedReferenceInitialData)
 {
+    ReferenceInitialData* pThis = reinterpret_cast<ReferenceInitialData*>(self);
+    MovedReferenceInitialData* pMovedReferenceInitialData = reinterpret_cast<MovedReferenceInitialData*>(apMovedReferenceInitialData);
     uint32_t result1 = BGSNumericIDIndex_GetNumericID(apMovedReferenceInitialData);
-    *reinterpret_cast<uint32_t*>((self + 0x4)) = 0;
-    *reinterpret_cast<uint32_t*>(self) = result1;
+    pThis->iBoundID = 0;
+    pThis->iLocationID = result1;
     uint32_t result2 = BGSNumericIDIndex_GetNumericID((apMovedReferenceInitialData + 0x1B));
-    *reinterpret_cast<uint32_t*>((self + 0x8)) = result2;
-    int16_t originalCellX = *reinterpret_cast<int16_t*>((apMovedReferenceInitialData + 0x1E));
-    *reinterpret_cast<uint32_t*>((self + 0xC)) = originalCellX;
-    int16_t originalCellY = *reinterpret_cast<int16_t*>((apMovedReferenceInitialData + 0x20));
-    *reinterpret_cast<uint32_t*>((self + 0x10)) = originalCellY;
+    pThis->iOriginalLocationID = result2;
+    int16_t originalCellX = pMovedReferenceInitialData->sOriginalCellX;
+    pThis->iOriginalCellX = originalCellX;
+    int16_t originalCellY = pMovedReferenceInitialData->sOriginalCellY;
+    pThis->iOriginalCellY = originalCellY;
     char* value5 = *reinterpret_cast<char**>((apMovedReferenceInitialData + 0x3));
     *reinterpret_cast<char**>((self + 0x14)) = value5;
     uint32_t value6 = *reinterpret_cast<uint32_t*>((apMovedReferenceInitialData + 0xB));
-    *reinterpret_cast<uint32_t*>((self + 0x1C)) = value6;
+    reinterpret_cast<uint32_t&>(pThis->Location.z) = value6;
     char* value7 = *reinterpret_cast<char**>((apMovedReferenceInitialData + 0xF));
     *reinterpret_cast<char**>((self + 0x20)) = value7;
     uint32_t value8 = *reinterpret_cast<uint32_t*>((apMovedReferenceInitialData + 0x17));
-    *reinterpret_cast<uint32_t*>((self + 0x28)) = value8;
-    *((self + 0x2C)) = 0;
+    reinterpret_cast<uint32_t&>(pThis->Angle.z) = value8;
+    pThis->cCreatedReferenceFlags = 0;
 }
 
 // @f4 0x140cea910  game/savegame/BGSSaveLoadInitialData.cpp:136

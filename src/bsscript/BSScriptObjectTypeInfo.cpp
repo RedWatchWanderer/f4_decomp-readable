@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <utility>
 #include <stddef.h>
@@ -313,56 +314,40 @@ bool BSScript_ObjectTypeInfo_HasVariableRecurse(layout::BSScript_ObjectTypeInfo*
 {
     unsigned int v1004;
     unsigned int v1007;
-    layout::BSScript_ObjectTypeInfo* v1008;
-    __int64 v1009;
     __int64 string;
     unsigned int v1023;
     __int64 v1024;
-    __int64 v1025;
-    __int64 v1026;
     __int64 v1027;
-    unsigned int v1028;
     __int64 v1029;
     unsigned int v1030;
     __int64 v1031;
-    layout::BSScript_ObjectTypeInfo* v1032;
     __int64 variableInfo;
     layout::BSScript_ObjectTypeInfo* parentTypeInfo;
     __int64 v1048;
     unsigned char v1053;
-    unsigned char v1062;
-    unsigned char v1068;
     __int64 t5; bool vret = true;
     v1004 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 64));
     v1007 = v1004 & (unsigned int)3;
-    v1008 = self;
     if (v1007 == (unsigned int)3 || ((unsigned char)(abCheckValid) == (unsigned char)0 && v1007 == (unsigned int)2)) {
-        v1009 = asName;
-        string = BSFixedString_QString(v1009);
-        v1023 = (unsigned int)(*(int*)((char*)(v1008) + 64));
+        string = BSFixedString_QString(asName);
+        v1023 = (unsigned int)(*(int*)((char*)(self) + 64));
         v1024 = v1023;
-        v1025 = string;
-        v1026 = (__int64)(v1008->pData);
         v1027 = (__int64)((unsigned __int64)(v1024) >> (unsigned char)3);
-        v1028 = v1023 >> (unsigned char)8;
         v1029 = (unsigned int)(v1027) & (unsigned int)31;
-        v1030 = v1028 & (unsigned int)1023;
+        v1030 = (v1023 >> (unsigned char)8) & (unsigned int)1023;
         t5 = v1029 << 3;
-        v1031 = v1026 + t5;
-        v1032 = v1008;
-        variableInfo = BSScript_ObjectTypeInfo_BinarySearch_VariableInfo((__int64)(v1032), v1031, (int)(v1030), v1025);
+        v1031 = (__int64)(self->pData) + t5;
+        variableInfo = BSScript_ObjectTypeInfo_BinarySearch_VariableInfo((__int64)(self), v1031, (int)(v1030), string);
         if (variableInfo != (__int64)0) goto LCopy;
     }
-    parentTypeInfo = v1008->pParentTypeInfo.pPtr;
+    parentTypeInfo = self->pParentTypeInfo.pPtr;
     if (parentTypeInfo != (__int64)0) {
         v1048 = (asName);
         v1053 = ((((unsigned char)BSScript_ObjectTypeInfo_HasVariableRecurse(parentTypeInfo, v1048, (int)(((unsigned char)(abCheckValid))))) != 0) != 0) != 0;
         if (v1053 != (unsigned char)0) goto LCopy;
     }
-    v1062 = (unsigned char)0;
     vret = false; goto L_ret;
     LCopy:;
-    v1068 = (unsigned char)1;
     L_ret:; return vret;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_HasVariableRecurse
@@ -3701,7 +3686,7 @@ struct PropertyGroupInfo {
     uint64_t sDocString;
     uint32_t uiUserFlags;
     uint32_t unk1c;
-    uint32_t unk20;
+    uint32_t kPropertyNames;
     uint32_t unk24;
     uint32_t kPropertyNames_iAllocSize;
     uint32_t unk2c;
@@ -3715,7 +3700,7 @@ extern "C" PropertyGroupInfo* BSScript_PropertyGroupInfo_ctor(PropertyGroupInfo*
     BSFixedString_ctor_2(&self->sGroupName, asGroupName);
     BSFixedString_ctor_2(&self->sDocString, asDocString);
     self->uiUserFlags = auiUserFlags;
-    BSTArrayHeapAllocator_ctor(&self->unk20);
+    BSTArrayHeapAllocator_ctor(&self->kPropertyNames);
     BSTArrayBase_ctor(&self->unk30);
     return self;
 }
@@ -4108,7 +4093,7 @@ unsigned int IdAssigner::BSScript_MemberHashBuilderFunctor_operator_call(void** 
 // @f4 0x1426fa780
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_IFunction {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_IFunction(void** self, uint32_t flags) {
@@ -4132,7 +4117,7 @@ void* BSScript_ObjectTypeInfo_InitialValueInfo_scalar_deleting_dtor(void* apArg1
     BSScript_Variable_Cleanup((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4147,7 +4132,7 @@ void* BSScript_ObjectTypeInfo_NamedStateInfo_scalar_deleting_dtor(void* apArg1, 
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4162,7 +4147,7 @@ void* BSScript_ObjectTypeInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSScript_ObjectTypeInfo_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4177,7 +4162,7 @@ void* BSScript_ObjectTypeInfo_PropertyInfo_scalar_deleting_dtor(void* apArg1, in
     BSScript_ObjectTypeInfo_PropertyInfo_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4205,7 +4190,7 @@ UnlinkedNativeFunction* BSScript_ObjectTypeInfo_UnlinkedNativeFunction_scalar_de
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         delete object;
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(a_this, false);
+        operator delete(a_this);
     }
     return a_this;
 }
@@ -4232,7 +4217,7 @@ void* BSScript_ObjectTypeInfo_UserFlagInfo_scalar_deleting_dtor(UserFlagInfo* ob
     object->name.data &= ~(uintptr_t)1;
     object->name.~BSFixedString();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4247,7 +4232,7 @@ void* BSScript_ObjectTypeInfo_VariableInfo_scalar_deleting_dtor(void* apArg1, in
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4623,8 +4608,7 @@ uint64_t BSFixedString_QString(uint64_t);
 
 uint64_t BSScript_ObjectTypeInfo_GetItemName_UserFlagInfo(uint64_t self, UserFlagInfo* arItem)
 {
-    const uint64_t value1 = arItem->uiData;
-    uint64_t outputValue1 = (value1 & 0xfffffffffffffffeULL);
+    uint64_t outputValue1 = (arItem->uiData & 0xfffffffffffffffeULL);
     const uint64_t callResult1 = BSFixedString_QString(reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
@@ -4641,8 +4625,7 @@ uint64_t BSFixedString_QString(uint64_t);
 
 uint64_t BSScript_ObjectTypeInfo_UserFlagInfo_QName(UserFlagInfo* self)
 {
-    const uint64_t value1 = self->uiData;
-    uint64_t uimasked = (value1 & 0xfffffffffffffffeULL);
+    uint64_t uimasked = (self->uiData & 0xfffffffffffffffeULL);
     const uint64_t callResult1 = BSFixedString_QString(reinterpret_cast<uintptr_t>(&uimasked));
     return callResult1;
 }

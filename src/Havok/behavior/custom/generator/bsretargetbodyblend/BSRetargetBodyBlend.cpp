@@ -207,13 +207,13 @@ uint64_t hkStringPtr_getLength(uint64_t);
 uint64_t hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
 
-bool BSRetargetBodyBlend_isValid(uint64_t self, uint64_t arg2, uint64_t aspErrorString)
+bool BSRetargetBodyBlend_isValid(BSRetargetBodyBlend* self, uint64_t arg2, uint64_t aspErrorString)
 {
-    const uint64_t defaultGenerator = *reinterpret_cast<const uint64_t*>(self + 0x90);
+    const uint64_t defaultGenerator =reinterpret_cast<const uint64_t&>(self->m_pDefaultGenerator);
     if (defaultGenerator == 0) {
         hkStringPtr_operator_assign_char(aspErrorString, reinterpret_cast<uintptr_t>("A BSRetargetBodyBlend must have a default generator."));
     }
-    const uint64_t targetGenerator = *reinterpret_cast<const uint64_t*>(self + 0xa0);
+    const uint64_t targetGenerator =reinterpret_cast<const uint64_t&>(self->m_pTargetGenerator);
     if (targetGenerator == 0) {
         hkStringPtr_operator_assign_char(aspErrorString, reinterpret_cast<uintptr_t>("A BSRetargetBodyBlend must have a target generator."));
     }

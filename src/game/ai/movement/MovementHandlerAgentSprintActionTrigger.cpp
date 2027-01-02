@@ -1,7 +1,7 @@
 // Functions of game/ai/movement/MovementHandlerAgentSprintActionTrigger in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -369,9 +369,8 @@ void MovementHandlerAgentSprintActionTrigger_Activate(MovementHandlerAgentSprint
 {
 	Local8 kLocal8;
 	unsigned int r0 = apThis->pMovementState->DoGetNumericID();
-	unsigned int v0 = r0;
 	apThis->MyID = r0;
-	TESForm* pform = TESForm_GetFormByNumericID(v0);
+	TESForm* pform = TESForm_GetFormByNumericID(r0);
 	if (pform)
 	{
 	if (pform->cFormType == 0x41)
@@ -547,7 +546,7 @@ public:
     virtual void DoRead(bool* value);
     virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18();
-    virtual uint32_t GetVersion();
+    virtual uint32_t GetDynamicDataVersionNumber();
 };
 
 // src: RTTI (.?AVMovementHandlerAgentSprintActionTrigger@@); fields from this function
@@ -567,7 +566,7 @@ void MovementHandlerAgentSprintActionTrigger_LoadGame(SprintActionTriggerLoadVie
         arStream->ReadUInt32(&value);
         agent->eState = value;
         arStream->DoRead(&agent->bWantSprinting);
-        if (arStream->GetVersion() < 0x24) {
+        if (arStream->GetDynamicDataVersionNumber() < 0x24) {
             arStream->DoRead(reinterpret_cast<bool*>(&value));   // the old flag, read into the spent value and dropped
         }
     }
@@ -922,7 +921,7 @@ MovementAgentCreator* AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAg
     creator->vtable = IBSTCreator_MovementAgent_vftable;
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -971,7 +970,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementHan
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1038,7 +1037,7 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementHandlerA
 {
     object->AutoRegisterMovementAgentCreator<MovementHandlerAgentSprintActionTrigger>::~AutoRegisterMovementAgentCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1074,7 +1073,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementHandlerAgentSprintActio
 {
     object->BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1098,7 +1097,7 @@ void* IMovementSetSprinting::IMovementSetSprinting_scalar_deleting_dtor(unsigned
 {
 	this->IMovementSetSprinting::~IMovementSetSprinting();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1132,7 +1131,7 @@ MovementHandlerAgentSprintActionTrigger* MovementHandlerAgentSprintActionTrigger
     IMovementInterface_dtor(&object->vtable20);
     MovementHandlerAgent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1166,7 +1165,7 @@ void MovementHandlerAgent_ctor(MovementHandlerAgentSprintActionTrigger* object);
 // src: RTTI (allocates and constructs a MovementHandlerAgentSprintActionTrigger)
 MovementHandlerAgentSprintActionTrigger* CreateMovementHandlerAgentSprintActionTrigger()
 {
-    MovementHandlerAgentSprintActionTrigger* object = static_cast<MovementHandlerAgentSprintActionTrigger*>(MemoryManager::Instance().Allocate(sizeof(MovementHandlerAgentSprintActionTrigger), 0, false));
+    MovementHandlerAgentSprintActionTrigger* object = static_cast<MovementHandlerAgentSprintActionTrigger*>(operator new(sizeof(MovementHandlerAgentSprintActionTrigger)));
     if (object) {
         MovementHandlerAgent_ctor(object);
         object->vtable = MovementHandlerAgentSprintActionTrigger_vftable_MovementAgent;

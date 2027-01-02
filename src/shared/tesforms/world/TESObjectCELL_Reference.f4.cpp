@@ -13,7 +13,7 @@
 #include "BSSimpleList.h"
 #include <new>
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "NiExtraData.h"
 #include "NiObject.h"
@@ -460,7 +460,7 @@ public:
     void AddFlickeringLight(BSPointerHandle_TESObjectREFR ahRef);
 
     uint8_t unk000[0xd0];
-    LOADED_CELL_DATA* pCellData;
+    LOADED_CELL_DATA* pLoadedData;
 };
 
 // src: PC_PDB_2019 0x1403e19d0
@@ -470,8 +470,8 @@ void TESObjectCELL::AddFlickeringLight(BSPointerHandle_TESObjectREFR ahRef)
     TESObjectREFR* spref = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, spref);
     NiPointer<TESObjectREFR> spRef(spref, NiPointer<TESObjectREFR>::Adopt());
-    if (pCellData && spRef && spRef->Get3D() && spRef->Get3D()->IsNode()) {
-        BSTArray_Add_BGSProcedureStayAway(reinterpret_cast<ObjectRefHandleArray*>(pCellData->FlickeringLightA), ahRef);
+    if (pLoadedData && spRef && spRef->Get3D() && spRef->Get3D()->IsNode()) {
+        BSTArray_Add_BGSProcedureStayAway(reinterpret_cast<ObjectRefHandleArray*>(pLoadedData->FlickeringLightA), ahRef);
     }
 }
 }   // namespace ns_TESObjectCELL_AddFlickeringLight
@@ -820,9 +820,6 @@ public:
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 typedef BSSimpleList<RefHandle> RefList;
 struct RefNode : RefList {
-    static void *operator new(size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static RefList MakeNode(const RefHandle &handle) {
         RefList value = { handle, 0 };
         return value;
@@ -1140,8 +1137,6 @@ class BSSimpleListT {
 public:
     BSSimpleListT() : m_item(), m_pkNext(0) {}
     BSSimpleListT(const T& aItem) : m_item(aItem), m_pkNext(0) {}
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 
     bool IsEmpty() const { return !m_item; }
     __forceinline void AddHeadIfValid(const T& aItem)
@@ -1514,7 +1509,6 @@ static __forceinline void DecRefCount(uint8_t *obj)
 void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
 {
     int64_t v6;
-    bool v7;
     char refPersists;
     uint32_t href;
     int64_t spref;
@@ -1527,8 +1521,7 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((uint8_t *)&href,apRef);
     }
     if ((apRef != nullptr) && (*(int64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference != 0)) {
-        v7 = ((TESObjectCELL *)(self))->GetPersistentCell();
-        if (v7) {
+        if (((TESObjectCELL *)(self))->GetPersistentCell()) {
             ((TESObjectCELL *)(self))->CellRefLockEnter();
             BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR (self + 0x70,apRef);
             ((TESObjectCELL *)(self))->CellRefLockLeave();
@@ -2470,8 +2463,6 @@ class NiObject
 {
 public:
     virtual ~NiObject();
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     long m_uiRefCount;
 };
 

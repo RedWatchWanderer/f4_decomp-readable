@@ -7,6 +7,7 @@
 #include <atomic>
 #include <utility>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Actor.h"
@@ -132,12 +133,12 @@ extern "C" bool PipboyManager_QPipboyActive(void* self);
 
 struct BSTCachedCalculation_lambda_93f6bb60_operator_call_Struct {
     uint8_t unk00;
-    uint8_t unk01;
+    uint8_t hasValue;
 };
 
 extern "C" BSTCachedCalculation_lambda_93f6bb60_operator_call_Struct* BSTCachedCalculation_lambda_93f6bb60_operator_call(BSTCachedCalculation_lambda_93f6bb60_operator_call_Struct* self)
 {
-    if (self->unk01 == 0) {
+    if (self->hasValue == 0) {
         uint8_t result;
         void* obj = BSTSingletonSDMBase_pinstanceS_PipboyManager;
         if (obj != nullptr && PipboyManager_QPipboyActive(obj)) {
@@ -146,8 +147,8 @@ extern "C" BSTCachedCalculation_lambda_93f6bb60_operator_call_Struct* BSTCachedC
             result = 0;
         }
         self->unk00 = result;
-        if (self->unk01 == 0) {
-            self->unk01 = 1;
+        if (self->hasValue == 0) {
+            self->hasValue = 1;
         }
     }
     return self;
@@ -210,9 +211,8 @@ Object* BSTCachedCalculation_lambda_983ee647_operator_call(Object* apThis)
 	p102->u8 = 1;
 	}
 	}
-	Type4_0* v1 = p102->p0;
-	Type4_0* v2 = v1;
-	if (!v1 || v1->u1a != 0x29)
+	Type4_0* v2 = p102->p0;
+	if (!p102->p0 || p102->p0->u1a != 0x29)
 	{
 	v2 = 0;
 	}
@@ -236,9 +236,9 @@ struct Object
     unsigned short m8;
     unsigned short ma;
     uint8_t padc[0x4];
-    unsigned char m10;
+    unsigned char hasValue;
     uint8_t pad11[0x7];
-    void* m18;
+    void* Functor;
 };
 
 struct MultiActivateManager_ButtonInfo
@@ -258,9 +258,9 @@ extern "C" MultiActivateManager_ButtonInfo* BSTCachedCalculation_lambda_2b8d0fee
 
 Object* BSTCachedCalculation_lambda_98a736ae_operator_call(Object* apArg1)
 {
-    if (apArg1->m10 == 0)
+    if (apArg1->hasValue == 0)
     {
-        MultiActivateManager_ButtonInfo* __restrict result = BSTCachedCalculation_lambda_2b8d0fee_operator_call(apArg1->m18);
+        MultiActivateManager_ButtonInfo* __restrict result = BSTCachedCalculation_lambda_2b8d0fee_operator_call(apArg1->Functor);
         BSStringT_char_1 tmp;
         (&tmp.pString)[0] = 0;
         tmp.sLen = 0;
@@ -272,7 +272,7 @@ Object* BSTCachedCalculation_lambda_98a736ae_operator_call(Object* apArg1)
             name = value;
         }
         BSStringT_char_1_DynamicMemoryManagementPol_Set(&tmp, name, 0);
-        if (apArg1->m10 != 0)
+        if (apArg1->hasValue != 0)
         {
             void* old = apArg1->m0;
             (&apArg1->m0)[0] = tmp.pString;
@@ -292,7 +292,7 @@ Object* BSTCachedCalculation_lambda_98a736ae_operator_call(Object* apArg1)
             (&apArg1->m8)[0] = a;
             (&apArg1->ma)[0] = b;
             (&apArg1->m0)[0] = tmp.pString;
-            apArg1->m10 = 1;
+            apArg1->hasValue = 1;
         }
     }
     return apArg1;
@@ -610,19 +610,19 @@ extern "C" PlayerCharacter* pPlayer;
 
 struct BSTCachedCalculation_lambda_5b6056a2_operator_call_Struct {
     uint8_t unk00;
-    uint8_t unk01;
+    uint8_t hasValue;
     uint32_t unk_field_1;
-    void* unk08;
+    void* Functor;
 };
 
 extern "C" BSTCachedCalculation_lambda_5b6056a2_operator_call_Struct* BSTCachedCalculation_lambda_b156a8d1_operator_call(BSTCachedCalculation_lambda_5b6056a2_operator_call_Struct* self)
 {
-    if (self->unk01 == 0) {
-        void* obj = BSTCachedCalculation_lambda_074410dc_operator_call(self->unk08);
+    if (self->hasValue == 0) {
+        void* obj = BSTCachedCalculation_lambda_074410dc_operator_call(self->Functor);
         bool result = PlayerCharacter_CanActivateAtADistance(pPlayer, *reinterpret_cast<void**>(obj));
         self->unk00 = static_cast<uint8_t>(result);
-        if (self->unk01 == 0) {
-            self->unk01 = 1;
+        if (self->hasValue == 0) {
+            self->hasValue = 1;
         }
     }
     return self;
@@ -792,9 +792,9 @@ struct Local8;
 struct Object
 {
 	float f0;
-	unsigned char u4;
+	unsigned char hasValue;
 	char pad05[0x3];
-	unsigned __int64 u8;
+	unsigned __int64 Functor;
 };
 
 struct Local8
@@ -810,18 +810,18 @@ void BGSEntryPoint_HandleEntryPoint(unsigned int, unsigned __int64, unsigned __i
 Object* BSTCachedCalculation_lambda_bcb0777f_operator_call(Object* apThis)
 {
 	Local8 kLocal8;
-	if (!apThis->u4)
+	if (!apThis->hasValue)
 	{
-	unsigned __int64 r0 = BSTCachedCalculation_lambda_d824e8ea_operator_call(apThis->u8);
+	unsigned __int64 r0 = BSTCachedCalculation_lambda_d824e8ea_operator_call(apThis->Functor);
 	unsigned __int64 player = pPlayer;
 	kLocal8.f0 = 0.0f;
 	BGSEntryPoint_HandleEntryPoint(0x4a, player, r0, &kLocal8);
 	apThis->f0 = kLocal8.f0;
-	if (apThis->u4)
+	if (apThis->hasValue)
 	{
 	return apThis;
 	}
-	apThis->u4 = 1;
+	apThis->hasValue = 1;
 	return apThis;
 	}
 	return apThis;
@@ -1262,19 +1262,19 @@ uint64_t BSTCachedCalculation_lambda_cde4dfa0_operator_call(uint64_t self)
 {
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x1);
     if (value61 == 0) {
-        const uint64_t value201 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint8_t value241 = *reinterpret_cast<const uint8_t*>(value201 + 0x1);
+        const uint64_t functor = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint8_t value241 = *reinterpret_cast<const uint8_t*>(functor + 0x1);
         if (value241 == 0) {
             const uint64_t inputEnableManager = BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
             const uint64_t callResult421 = BSInputEnableManager_UserEventEnabled(inputEnableManager, 12);
-            const uint8_t value471 = *reinterpret_cast<const uint8_t*>(value201 + 0x1);
-            *reinterpret_cast<uint8_t*>(value201) = static_cast<uint8_t>(callResult421);
+            const uint8_t value471 = *reinterpret_cast<const uint8_t*>(functor + 0x1);
+            *reinterpret_cast<uint8_t*>(functor) = static_cast<uint8_t>(callResult421);
             if (value471 == 0) {
-                *reinterpret_cast<uint8_t*>(value201 + 0x1) = 1;
+                *reinterpret_cast<uint8_t*>(functor + 0x1) = 1;
             }
         }
         const uint8_t value591 = *reinterpret_cast<const uint8_t*>(self + 0x1);
-        const uint8_t value631 = *reinterpret_cast<const uint8_t*>(value201);
+        const uint8_t value631 = *reinterpret_cast<const uint8_t*>(functor);
         *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(static_cast<uint32_t>(value631));
         if (value591 == 0) {
             *reinterpret_cast<uint8_t*>(self + 0x1) = 1;
@@ -1296,15 +1296,15 @@ struct Object7;
 
 struct Object
 {
-    Object5* m0;
-    unsigned char m8;
+    Object5* AlignedBuffer;
+    unsigned char hasValue;
     uint8_t pad9[0x7];
-    Object2* m10;
+    Object2* Functor;
 };
 
 struct Object2
 {
-    int m0;
+    int AlignedBuffer;
     unsigned char m4;
     uint8_t pad5[0x3];
     void* m8;
@@ -1360,38 +1360,38 @@ Object* BSTCachedCalculation_lambda_ce70b206_operator_call(Object* apArg1)
     int value14;
     Object7* sub2;
     long result5;
-    if (apArg1->m8 == 0)
+    if (apArg1->hasValue == 0)
     {
-        value4 = apArg1->m10;
-        if (apArg1->m10->m4 == 0)
+        value4 = apArg1->Functor;
+        if (apArg1->Functor->m4 == 0)
         {
-            value = apArg1->m10;
-            result = BSTCachedCalculation_lambda_e27444fe_operator_call(apArg1->m10->m8);
+            value = apArg1->Functor;
+            result = BSTCachedCalculation_lambda_e27444fe_operator_call(apArg1->Functor->m8);
             if (value->m4 != 0)
             {
-                value->m0 = result->hDialoguePickRef;
+                value->AlignedBuffer = result->hDialoguePickRef;
             }
             else
             {
-                value->m0 = result->hDialoguePickRef;
+                value->AlignedBuffer = result->hDialoguePickRef;
                 value->m4 = 1;
             }
             value4 = value;
         }
         tmp = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(value4, &tmp);
-        if (apArg1->m8 != 0)
+        if (apArg1->hasValue != 0)
         {
-            if (apArg1->m0 != (void*)tmp)
+            if (apArg1->AlignedBuffer != (void*)tmp)
             {
-                value7 = apArg1->m0;
+                value7 = apArg1->AlignedBuffer;
                 if (tmp != 0)
                 {
-                    value6 = apArg1->m0;
+                    value6 = apArg1->AlignedBuffer;
                     _InterlockedIncrement((long*)&tmp->m28);
                     value7 = (Object5*)value6;
                 }
-                apArg1->m0 = (Object5*)tmp;
+                apArg1->AlignedBuffer = (Object5*)tmp;
                 if (value7 != 0)
                 {
                     sub = (NiRefObject*)&value7->m20;
@@ -1405,13 +1405,13 @@ Object* BSTCachedCalculation_lambda_ce70b206_operator_call(Object* apArg1)
         }
         else
         {
-            apArg1->m0 = (Object5*)tmp;
+            apArg1->AlignedBuffer = (Object5*)tmp;
             if (tmp != 0)
             {
                 _InterlockedIncrement((long*)&tmp->m28);
             }
-            apArg1->m0 = (Object5*)tmp;
-            apArg1->m8 = 1;
+            apArg1->AlignedBuffer = (Object5*)tmp;
+            apArg1->hasValue = 1;
         }
         value14 = -1;
         if (tmp != 0)
@@ -1435,23 +1435,23 @@ extern "C" uint32_t HUDRolloverModel_lambda_f68d4242_operator_call(void* self, u
 
 struct Cls {
     uint32_t unk00;
-    uint8_t unk04;
+    uint8_t hasValue;
     uint8_t unk05;
     uint16_t unk06;
-    void* unk08;
+    void* Functor;
 };
 
 extern "C" Cls* BSTCachedCalculation_lambda_d0d58322_operator_call(Cls* self)
 {
-    if (self->unk04 == 0) {
+    if (self->hasValue == 0) {
         uint32_t val;
-        HUDRolloverModel_lambda_f68d4242_operator_call(self->unk08, &val);
+        HUDRolloverModel_lambda_f68d4242_operator_call(self->Functor, &val);
         uint32_t v = val;
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        bool flag = (self->unk04 == 0);
+        bool flag = (self->hasValue == 0);
         self->unk00 = v;
         if (flag) {
-            self->unk04 = 1;
+            self->hasValue = 1;
         }
     }
     return self;
@@ -1568,7 +1568,6 @@ uint64_t BSTCachedCalculation_lambda_d824e8ea_operator_call(uint64_t self)
         if (value82 != 0) {
             const uint32_t atomicValue801 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value82)->value));
             if (atomicValue801 == 0) {
-                const uint64_t value861 = *reinterpret_cast<const uint64_t*>(value82);
                 reinterpret_cast<TBO_InstanceData*>(value82)->Invoke(1);
             }
         }
@@ -1623,10 +1622,10 @@ struct BSPointerHandleSmartPointer;
 struct Object
 {
     unsigned char m0;
-    unsigned char m1;
+    unsigned char hasValue;
     uint8_t pad2[0x6];
-    void* m8;
-    Object3* m10;
+    void* Functor_pickRefIsActor;
+    Object3* Functor_pickRefActor;
 };
 
 struct Object2
@@ -1636,7 +1635,7 @@ struct Object2
 
 struct Object3
 {
-    void* m0;
+    void* AlignedBuffer;
     unsigned char m8;
     uint8_t pad9[0x7];
     void* m10;
@@ -1659,25 +1658,25 @@ Object* BSTCachedCalculation_lambda_de2e7829_operator_call(Object* apArg1)
     Object3* value2;
     BSPointerHandleSmartPointer* result2;
     unsigned char result4;
-    if (apArg1->m1 == 0)
+    if (apArg1->hasValue == 0)
     {
-        result = BSTCachedCalculation_lambda_f1836b7b_operator_call(apArg1->m8);
+        result = BSTCachedCalculation_lambda_f1836b7b_operator_call(apArg1->Functor_pickRefIsActor);
         unsigned char value7;
         if (result->m0 != 0)
         {
-            value5 = apArg1->m10;
-            if (apArg1->m10->m8 == 0)
+            value5 = apArg1->Functor_pickRefActor;
+            if (apArg1->Functor_pickRefActor->m8 == 0)
             {
-                value2 = apArg1->m10;
-                result2 = BSTCachedCalculation_lambda_074410dc_operator_call(apArg1->m10->m10);
-                value2->m0 = GetAsActor_TESForm(result2->m_pObject);
+                value2 = apArg1->Functor_pickRefActor;
+                result2 = BSTCachedCalculation_lambda_074410dc_operator_call(apArg1->Functor_pickRefActor->m10);
+                value2->AlignedBuffer = GetAsActor_TESForm(result2->m_pObject);
                 if (value2->m8 == 0)
                 {
                     value2->m8 = 1;
                 }
                 value5 = value2;
             }
-            result4 = ActorUtils_PlayerCanCommandHealTarget(value5->m0);
+            result4 = ActorUtils_PlayerCanCommandHealTarget(value5->AlignedBuffer);
             if (result4 == 0)
             {
                 goto L_5f;
@@ -1690,9 +1689,9 @@ Object* BSTCachedCalculation_lambda_de2e7829_operator_call(Object* apArg1)
             value7 = 0;
         }
         apArg1->m0 = value7;
-        if (apArg1->m1 == 0)
+        if (apArg1->hasValue == 0)
         {
-            apArg1->m1 = 1;
+            apArg1->hasValue = 1;
         }
     }
     return apArg1;
@@ -1996,7 +1995,7 @@ extern bool BGSEntryPoint_HandleEntryPoint(uint32_t entryPoint, void* actor, ...
 
 inline void FreeStringBuffer(void* ptr) {
     if (ptr) {
-        MemoryManager::Instance().Deallocate(ptr, false);
+        operator delete[](ptr);
     }
 }
 
@@ -2579,7 +2578,7 @@ void* BSTEventSink<AutoLoadDoorRolloverEvent>::BSTEventSink_AutoLoadDoorRollover
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2604,7 +2603,7 @@ void* BSTEventSink<HUDReinitializedEvent>::BSTEventSink_HUDReinitializedEvent_sc
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2629,7 +2628,7 @@ void* BSTEventSink<PickRefStateChangedEvent>::BSTEventSink_PickRefStateChangedEv
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2654,7 +2653,7 @@ void* BSTEventSink<TESCommandModeEnterEvent>::BSTEventSink_TESCommandModeEnterEv
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2679,7 +2678,7 @@ void* BSTEventSink<TESCommandModeExitEvent>::BSTEventSink_TESCommandModeExitEven
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2692,7 +2691,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_HUDCommmandModeEvent_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_HUDCommmandModeEvent(void** self, uint32_t flags) {
@@ -2711,7 +2710,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_HUDRolloverIsCrime_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_HUDRolloverIsCrime(void** self, uint32_t flags) {
@@ -2741,7 +2740,7 @@ EventSink* EventSink::BSTEventSink_scalar_deleting_dtor_HUDRolloverStateEvent(ui
     vftable = BSTEventSink_BSTValueRequestEvent_HUDRolloverStateEvent_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2754,7 +2753,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_PlayerActivatePickRefEvent_vfta
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_PlayerActivatePickRefEvent(void** self, uint32_t flags) {
@@ -2782,7 +2781,7 @@ BSTEventSinkPlayerCrosshairMode* BSTEventSink_scalar_deleting_dtor_PlayerCrossha
     self->vftable = BSTEventSink_BSTValueRequestEvent_PlayerCrosshairModeEvent_vftable;
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2794,7 +2793,7 @@ namespace ns_BSTEventSink_CompanionMenuEnabled_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -2842,7 +2841,7 @@ void* BSTEventSink<InventoryUpdateEvent>::BSTEventSink_InventoryUpdateEvent_scal
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2867,7 +2866,7 @@ void* BSTEventSink<PlayerCommandTypeEvent>::BSTEventSink_PlayerCommandTypeEvent_
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2892,7 +2891,7 @@ void* BSTEventSink<QuickContainerStateRequiresUpdate>::BSTEventSink_QuickContain
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2915,7 +2914,7 @@ void* BSTEventSink<RolloverSuppressedEvent>::BSTEventSink_RolloverSuppressedEven
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2942,7 +2941,7 @@ BSTOptional_BGSLocalizedString* BSTOptional_BGSLocalizedString_scalar_deleting_d
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2989,7 +2988,7 @@ void* BSTValueEventSink_AutoLoadDoorRolloverEvent_scalar_deleting_dtor(BSTValueE
     apArg1->m0 = BSTEventSink_AutoLoadDoorRolloverEvent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3044,7 +3043,7 @@ BSTValueEventSink<HUDReinitializedEvent>* BSTValueEventSink_HUDReinitializedEven
 {
     sink->BSTValueEventSink<HUDReinitializedEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -3099,7 +3098,7 @@ BSTValueEventSink<PickRefStateChangedEvent>* BSTValueEventSink_PickRefStateChang
 {
     sink->BSTValueEventSink<PickRefStateChangedEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -3155,7 +3154,7 @@ BSTValueEventSink<CompanionMenuEnabled>* BSTValueEventSink_CompanionMenuEnabled_
 {
     sink->BSTValueEventSink<CompanionMenuEnabled>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -3211,7 +3210,7 @@ BSTValueEventSink<InventoryUpdateEvent>* BSTValueEventSink_InventoryUpdateEvent_
 {
     sink->BSTValueEventSink<InventoryUpdateEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -3267,7 +3266,7 @@ BSTValueEventSink<PlayerCommandTypeEvent>* BSTValueEventSink_PlayerCommandTypeEv
 {
     sink->BSTValueEventSink<PlayerCommandTypeEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -3323,7 +3322,7 @@ BSTValueEventSink<QuickContainerStateRequiresUpdate>* BSTValueEventSink_QuickCon
 {
     sink->BSTValueEventSink<QuickContainerStateRequiresUpdate>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -3373,7 +3372,7 @@ BSTValueEventSink<RolloverSuppressedEvent>* BSTValueEventSink_RolloverSuppressed
 {
     sink->BSTValueEventSink<RolloverSuppressedEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -3388,7 +3387,7 @@ void* BSTValueEventSource_HUDCommmandModeEvent_scalar_deleting_dtor(void* apArg1
     BSTValueEventSource_HUDCommmandModeEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3403,7 +3402,7 @@ void* BSTValueEventSource_HUDRolloverIsCrime_scalar_deleting_dtor(void* apArg1, 
     BSTValueEventSource_HUDRolloverIsCrime_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3418,7 +3417,7 @@ void* BSTValueEventSource_HUDRolloverStateEvent_scalar_deleting_dtor(void* apArg
     BSTValueEventSource_HUDRolloverStateEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3433,7 +3432,7 @@ void* BSTValueEventSource_PlayerActivatePickRefEvent_scalar_deleting_dtor(void* 
     BSTValueEventSource_PlayerActivatePickRefEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3448,7 +3447,7 @@ void* BSTValueEventSource_PlayerCrosshairModeEvent_scalar_deleting_dtor(void* ap
     BSTValueEventSource_PlayerCrosshairModeEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3466,7 +3465,7 @@ void* DeleteEventSourceOfHUDCommmandModeEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_HUDCommmandModeEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3499,7 +3498,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_HUDReinitializedE
     BSTSingletonSDMBase_pinstanceS_EventSource_HUDReinitializedEvent = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3517,7 +3516,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventAutoLoadDoorRolloverEve
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_AutoLoadDoorRolloverEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3535,7 +3534,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventHUDCommmandModeEvent(vo
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDCommmandModeEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3553,7 +3552,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventHUDReinitializedEvent(v
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDReinitializedEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3571,7 +3570,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPickRefStateChangedEven
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PickRefStateChangedEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3604,7 +3603,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CompanionMenuEnabled = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3622,7 +3621,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventInventoryUpdateEvent(vo
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_InventoryUpdateEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3640,7 +3639,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPlayerCommandTypeEvent(
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3669,7 +3668,7 @@ void* __fastcall BSTGlobalEvent_EventSource_scalar_deleting_dtor_QuickContainerS
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -3687,7 +3686,7 @@ void* DeleteEventSourceOfInventoryUpdateEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_InventoryUpdateEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3705,7 +3704,7 @@ void* DeleteEventSourceOfPipboyLightEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3738,7 +3737,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_PlayerCommandType
     BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3761,7 +3760,7 @@ BSTValueEventSink_CompanionMenuEnabled_BSTEventValueData* BSTValueEventSink_Comp
 
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3785,7 +3784,7 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_MultiActivateUseR
 {
     if (self->OptionalValue_hasValue) self->OptionalValue_hasValue = 0;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3806,7 +3805,7 @@ BSTValueEventSink_RolloverSuppressedEvent_BSTEventValueData* BSTValueEventSink_B
         holder->OptionalValue_hasValue = false;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -3830,7 +3829,7 @@ extern "C" BSTValueEventSink_ViewCasterUpdateEvent_BSTEventValueData* BSTValueEv
         self->OptionalValue_hasValue = 0;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3845,7 +3844,7 @@ void* HUDRolloverModel_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDRolloverModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4309,18 +4308,18 @@ void BSTOptional_BSTOptional_BGSLocalizedString_ClearValue(TargetObject* self) {
 
 // @f4 0x140acb590  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_BGSLocalizedString_ClearValue {
-class NiAVObject {
+class BSTOptional {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedStringCS_dtor(NiAVObject* object);
+void BSFixedStringCS_dtor(BSFixedStringCS* self);
 
-void BSTOptional_BGSLocalizedString_ClearValue(NiAVObject* apArg1)
+void BSTOptional_BGSLocalizedString_ClearValue(BSTOptional* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedStringCS_dtor(apArg1);
+        BSFixedStringCS_dtor(reinterpret_cast<BSFixedStringCS*>(apArg1));
         apArg1->unk08 = 0;
     }
 }
@@ -4909,8 +4908,7 @@ uint32_t * BSTValueEventSink_ViewCasterUpdateEvent_CopyEventData(int64_t argumen
   EventOut *out = (EventOut *)argument2;
   uint8_t *flagOut = &out->j;
 
-  uint32_t *value1 = (uint32_t *)(argument1 + 0x50);
-  SpinLockGuard guard((BSSpinLock *)(value1));
+  SpinLockGuard guard((BSSpinLock *)(argument1 + 0x50));
   out->l = 0;
   if (*(char *)(argument1 + 0x40) != '\0') {
     out->a = *(uint32_t *)(argument1 + 8);
@@ -5022,7 +5020,7 @@ void BSTOptional_BSStringT_char_1_DynamicMemoryManagementPol_DestructValue(BSTOp
 {
     void* block = owner->block;
     if (block) {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete[](block);
         owner->block = 0;
     }
     owner->hasValue = false;
@@ -10055,7 +10053,7 @@ extern "C" void BSFixedStringCS_operator_assign(void* self, void* src);
 extern "C" void BSFixedStringCS_ctor_2(void* self, void* src);
 
 struct BSTOptional_AutoLoadDoorRolloverData {
-    uint32_t unk00;
+    uint32_t hAutoLoadDoor;
     uint32_t unk04;
     uint64_t unk08;
     uint8_t hasValue;
@@ -10065,7 +10063,7 @@ extern "C" void BSTOptional_AutoLoadDoorRolloverData_SetValue(BSTOptional_AutoLo
 {
     uint32_t value = arValue->hAutoLoadDoor.iBits;
     uint8_t* p = reinterpret_cast<uint8_t*>(&arValue->DoorRolloverText);
-    self->unk00 = value;
+    self->hAutoLoadDoor = value;
     if (self->hasValue != 0) {
         BSFixedStringCS_operator_assign(reinterpret_cast<uint8_t*>(self) + 8, p);
     } else {
@@ -10090,21 +10088,18 @@ struct BSTOptional_BSTOptional_BGSLocalizedString {
 
 void BSTOptional_BSTOptional_BGSLocalizedString_SetValue(BSTOptional_BSTOptional_BGSLocalizedString* typed1, uint64_t arValue)
 {
-    const uint8_t value61 = typed1->hasValue;
-    if (value61 != 0) {
+    if (typed1->hasValue != 0) {
         if (arValue != reinterpret_cast<uintptr_t>(typed1)) {
             const uint8_t value201 = *reinterpret_cast<const uint8_t*>(arValue + 0x8);
             if (value201 != 0) {
-                const uint8_t value261 = typed1->field8;
-                if (value261 != 0) {
+                if (typed1->field8 != 0) {
                     BSFixedStringCS_operator_assign();
                 } else {
                     BSFixedStringCS_ctor_2();
                     typed1->field8 = 1;
                 }
             } else {
-                const uint8_t value571 = typed1->field8;
-                if (value571 != 0) {
+                if (typed1->field8 != 0) {
                     BSFixedStringCS_dtor();
                     typed1->field8 = 0;
                 }

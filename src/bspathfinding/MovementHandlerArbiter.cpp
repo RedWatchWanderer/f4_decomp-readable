@@ -20,6 +20,7 @@
 #include "BSTArray_inst.h"
 #include "shared/BSTDerivedCreator.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/MovementHandlerUpdateDataSmallDelta.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "types/ScrapHeap.h"
@@ -141,13 +142,13 @@ void MovementHandlerArbiter_dtor(MovementHandlerArbiter* apArg1)
 namespace ns_MovementHandlerArbiter_GetPipelineStage {
 extern char IMovementHandlerAgent_StageString;
 
-class BGSProcedureRangeExecState
+class MovementHandlerArbiter
 {
 public:
     const void* MovementHandlerArbiter_GetPipelineStage() const;
 };
 
-const void* BGSProcedureRangeExecState::MovementHandlerArbiter_GetPipelineStage() const
+const void* MovementHandlerArbiter::MovementHandlerArbiter_GetPipelineStage() const
 {
     return &IMovementHandlerAgent_StageString;
 }
@@ -290,7 +291,7 @@ public:
     virtual void Unk1() = 0;
     virtual void Unk2() = 0;
     virtual void Unk3() = 0;
-    virtual void GetCount(uint32_t* count) = 0;
+    virtual void DoRead(uint32_t* count) = 0;
 };
 
 template <class T>
@@ -324,7 +325,7 @@ void MovementHandlerArbiter::Init(BSPathingStreamRead& source)
     BSTArrayBase_ctor(&agentOrder.base);
 
     uint32_t count;
-    source.GetCount(&count);
+    source.DoRead(&count);
     BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&agentOrder, count);
     for (uint32_t i = 0; i < count; ++i)
         source.Read(&agentOrder.data[i]);
@@ -1346,7 +1347,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1369,7 +1370,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1392,7 +1393,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1416,7 +1417,7 @@ IBSTCreator<MovementArbiter>* BSTDerivedCreator_MovementHandlerArbiter_ScalarDel
 {
     creator->IBSTCreator<MovementArbiter>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1437,7 +1438,7 @@ IBSTCreator<MovementArbiter>* IBSTCreator_MovementArbiter_ScalarDeletingDestruct
 {
     creator->IBSTCreator<MovementArbiter>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1449,7 +1450,7 @@ extern uint8_t IMovementAgentDataTracker_vftable_MovementHandlerOutputDataSmallD
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* IMovementAgentDataTracker_scalar_deleting_dtor_MovementHandlerOutputDataSmallDelta(void** self, uint32_t flags) {
@@ -1468,7 +1469,7 @@ extern uint8_t IMovementAgentDataTracker_vftable_MovementHandlerUpdateDataSmallD
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* IMovementAgentDataTracker_scalar_deleting_dtor_MovementHandlerUpdateDataSmallDelta(void** self, uint32_t flags) {
@@ -1487,7 +1488,7 @@ extern uint8_t IMovementAgentDataTracker_vftable_MovementHandlerOutputDataSmallD
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* MovementAgentNullTracker_scalar_deleting_dtor_MovementHandlerOutputDataSmallDelta(void** self, uint32_t flags) {
@@ -1506,7 +1507,7 @@ extern uint8_t IMovementAgentDataTracker_vftable_MovementHandlerUpdateDataSmallD
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* MovementAgentNullTracker_scalar_deleting_dtor_MovementHandlerUpdateDataSmallDelta(void** self, uint32_t flags) {
@@ -1526,7 +1527,7 @@ void* IMovementHandlerAgent_scalar_deleting_dtor(void* apArg1, int apArg2)
     IPipelineStageInterface_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1555,7 +1556,7 @@ MovementHandlerAgent* MovementHandlerAgent_ScalarDeletingDestructor(MovementHand
     IPipelineStageInterface_dtor(&object->vtableIMovementHandlerAgent);
     MovementAgent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1570,7 +1571,7 @@ void* MovementHandlerArbiter_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementHandlerArbiter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1612,7 +1613,7 @@ MovementArbiter* MovementHandlerArbiter_ctor(void* memory);  // MovementHandlerA
 // engine heap for this creator.
 MovementArbiter* Create(BSTDerivedCreator<MovementHandlerArbiter, MovementArbiter>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x80, 0, false);
+    void* memory = operator new(0x80);
     if (memory) {
         return MovementHandlerArbiter_ctor(memory);
     }

@@ -9,7 +9,7 @@
 #include <limits.h>
 #include "TESForm.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <new>
@@ -39,7 +39,7 @@ void ReleasePrimaryInstanceResource(InstanceResourceOwner* object)
 {
     void* resource = ResourceField<void*>(object, 0x18);
     ResourceField<uint8_t>(object, 0x28) = 0;
-    MemoryManager::Instance().Deallocate(resource, false);
+    operator delete(resource);
     ResourceField<void*>(object, 0x18) = 0;
 }
 }   // namespace ns_BGSMod_Template_Item_Data_ClearName
@@ -216,7 +216,7 @@ void Item::SetName(Data* arData)
 {
 	unsigned __int64 u282 = pNameKeywordA;
 	cKeywords = 0;
-	MemoryManager::Instance().Deallocate((void*)u282, false);
+	operator delete((void*)u282);
 	pNameKeywordA = 0;
 	unsigned char u283 = arData->cKeywords;
 	if (u283)
@@ -244,7 +244,7 @@ void ReleaseSecondaryInstanceResource(InstanceResourceOwner* object)
 {
     void* resource = ResourceField<void*>(object, 0x28);
     ResourceField<uint8_t>(object, 0x34) = 0;
-    MemoryManager::Instance().Deallocate(resource, false);
+    operator delete(resource);
     ResourceField<void*>(object, 0x28) = 0;
 }
 }   // namespace ns_BGSMod_Template_Item_ClearName
@@ -802,7 +802,7 @@ void BGSMod::Template::Item::Load(TESFile* apFile)
 
     BGSKeyword** pOldKeywords = pNameKeywordA;
     cKeywords = 0;
-    MemoryManager::Instance().Deallocate(pOldKeywords, false);
+    operator delete(pOldKeywords);
     pNameKeywordA = 0;
 
     if (data.cKeywords)
@@ -1075,10 +1075,6 @@ class Item : public TESFullName, public ItemData {
 public:
     Item(void* arg) throw();
 
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void*) throw() {}
     virtual void v1();
 
@@ -1836,7 +1832,7 @@ void Item::BGSMod_Template_Item_dtor()
     vtable = BGSMod_Template_Item_vftable;
     void* memory = pNameKeywordA;
     cKeywords = false;
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
     pNameKeywordA = 0;
     BSTDataBuffer_2_BSDataBufferHeapAllocator_FreeBuffer(&entries);
     BSFixedStringCS_dtor(&strFullName);
@@ -1878,7 +1874,7 @@ void* BGSMod_Template_Item_scalar_deleting_dtor(void* object, unsigned int flags
 {
     BGSMod_Template_Item_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1928,7 +1924,7 @@ Items* BGSMod_Template_Items_scalar_deleting_dtor(Items* self, int flags)
     BSTArrayHeapAllocator_dtor(&self->ItemA);
     self->vftable = BaseFormComponent_vftable;
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1947,7 +1943,7 @@ Obj* TESFullName_scalar_deleting_dtor(Obj* self, uint32_t b)
     BSFixedStringCS_dtor((char*)self + 8);
     self->vtbl = &BaseFormComponent_vftable;
     if (b & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

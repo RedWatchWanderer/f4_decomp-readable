@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <utility>
 #include <cstdint>
 #include "BSSpinLock.h"
@@ -354,7 +355,7 @@ extern "C" int NavMesh_LoadSave_lambda_fef6a1d2_operator_call(Alloc* self, void*
         }
         BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(apTrisA) + 0x10);
         BSTArrayHeapAllocator_dtor(apTrisA);
-        MemoryManager::Instance().Deallocate(apTrisA, false);
+        operator delete(apTrisA);
     }
     return BSContainer::Continue;
 }
@@ -384,8 +385,6 @@ struct HeapArray
         BSTArrayBase_dtor(&base);
         BSTArrayHeapAllocator_dtor(&allocator);
     }
-
-    static void operator delete(void* pointer) { MemoryManager::Instance().Deallocate(pointer, false); }
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -662,7 +661,7 @@ struct OwnedArray
         }
         BSTArrayBase_dtor(&base);
         BSTArrayHeapAllocator_dtor(&allocator);
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 };
 
@@ -864,7 +863,7 @@ void* BSTArray_unsigned_short_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArra
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -878,7 +877,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_ushort(OwnedObject* obj
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -890,7 +889,7 @@ void* NavMeshWarningData_scalar_deleting_dtor(void* apArg1, unsigned char apArg2
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1002,8 +1001,7 @@ struct Object
 void BSTArrayInternal_SwapItems_unsigned_short_2_Swap(Object* apItem1, Arg1* apItem2)
 {
 	unsigned short ctemp = apItem1->u0;
-	unsigned short v1 = apItem2->u0;
-	apItem1->u0 = v1;
+	apItem1->u0 = apItem2->u0;
 	apItem2->u0 = ctemp;
 }
 

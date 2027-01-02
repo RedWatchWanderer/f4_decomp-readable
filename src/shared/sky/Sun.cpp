@@ -8,7 +8,7 @@
 #include "shared/FixedString.h"
 #include "Setting.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140659840  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -694,7 +694,7 @@ void* Sun_scalar_deleting_dtor(void* object, uint32_t flags)
     Sun_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

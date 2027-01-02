@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "Actor.h"
 #include "ActorValue.h"
@@ -68,19 +69,19 @@ bool InvisibilityEffect_lambda_4b841932_operator_call(void* context, Entry** aHa
 
 // @f4 0x140c5fed0  game/magic/InvisibilityEffect.cpp:40
 namespace ns_InvisibilityEffect_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of InvisibilityEffect.  src: RTTI
 extern const void* const InvisibilityEffect_vftable[];
 
-struct CombatInventoryItem {
+struct InvisibilityEffect {
     const void* const* vftable;
 
-    CombatInventoryItem* InvisibilityEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+    InvisibilityEffect* InvisibilityEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 // Base class constructor.
-void ValueModifierEffect_ctor(CombatInventoryItem* item, Actor*, MagicItem*, EffectItem*);
+void ValueModifierEffect_ctor(InvisibilityEffect* self, Actor*, MagicItem*, EffectItem*);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::InvisibilityEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+// src: RTTI - InvisibilityEffect constructor.
+InvisibilityEffect* InvisibilityEffect::InvisibilityEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ValueModifierEffect_ctor(this, apCaster, apSpell, apEffect);
     vftable = InvisibilityEffect_vftable;
@@ -449,7 +450,7 @@ void* ScalarDeletingDestructor(InvisibilityEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -590,7 +590,7 @@ void hkVectorNf_alias(uint64_t *self,uint64_t vecs,int size)
     hkMemoryRouter_alignedFree(*(uint64_t *)(memoryRouter + 0x58), oldElements);
   }
   *self = vecs;
-  *(uint32_t *)(self + 1) = size;
+  reinterpret_cast<fields::hkVectorNf*>(self)->m_size = size;
   *(uint32_t *)&((fields::hkVectorNf *)self)->m_flags = 0;
 }
 }   // namespace ns_hkVectorNf_alias
@@ -766,14 +766,14 @@ extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
 void hkVectorNf_setSize(uint64_t *self,int size)
 {
-  int64_t memoryRouter;
+  fields::hkVectorNf* pThis = reinterpret_cast<fields::hkVectorNf*>(self);  int64_t memoryRouter;
   uint64_t value3;
 
   int value4 = (size + 3) >> 2;
-  int value1 = (*(int *)(self + 1) + 3) >> 2;
+  int value1 = (pThis->m_size + 3) >> 2;
   if (value1 == value4) {
 finish:
-    *(int *)(self + 1) = size;
+    pThis->m_size = size;
     return;
   }
   if ((*(uint32_t *)&((fields::hkVectorNf *)self)->m_flags & 0x80000000) == 0) {
@@ -793,7 +793,7 @@ finish:
   *(uint32_t *)&((fields::hkVectorNf *)self)->m_flags = 0x80000000;
   *self = value3;
 done:
-  *(int *)(self + 1) = size;
+  pThis->m_size = size;
 }
 }   // namespace ns_hkVectorNf_setSize
 

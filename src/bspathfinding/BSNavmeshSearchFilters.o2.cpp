@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "shared/INavmeshSearchFilterSet.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/BSNavmeshTriangle.h"
 #include "types/BSNavmesh.h"
@@ -240,7 +240,7 @@ void* BSNavmeshSearchFilters_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSNavmeshSearchFilters_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -260,7 +260,7 @@ void* INavmeshSearchFilterSet::INavmeshSearchFilterSet_scalar_deleting_dtor(unsi
 {
 	this->INavmeshSearchFilterSet::~INavmeshSearchFilterSet();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

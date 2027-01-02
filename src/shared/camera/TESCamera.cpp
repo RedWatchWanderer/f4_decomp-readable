@@ -5,7 +5,7 @@
 #include "shared/RefCounted.h"
 #include "shared/InputEvent.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14082e640  shared/camera/TESCamera.cpp:17
 namespace ns_TESCamera_ctor {
@@ -47,6 +47,13 @@ TESCamera::TESCamera() : RotationInput_x(BSTPoint2_float_BSTPointDefaultOps_floa
 
 // @f4 0x14082e6b0  shared/camera/TESCamera.cpp:20
 namespace ns_TESCamera_dtor {
+struct TESCamera
+{
+    char pad0[0x20];
+    uint64_t spCameraRoot; // +0x20
+    uint64_t spCurrentState; // +0x28
+};
+
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -71,19 +78,17 @@ extern unsigned char TESCamera_vftable[];
 void TESCamera_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESCamera_vftable);
-    const uint64_t oldCurrentState = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t oldCurrentState =reinterpret_cast<TESCamera*>(self)->spCurrentState;
     if (oldCurrentState != 0) {
         const uint32_t atomicValue321 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At10*>(oldCurrentState)->value));
         if (atomicValue321 == 0) {
-            const uint64_t value381 = *reinterpret_cast<const uint64_t*>(oldCurrentState);
             delete reinterpret_cast<TESCameraState*>(oldCurrentState);
         }
     }
-    const uint64_t oldCameraRoot = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t oldCameraRoot =reinterpret_cast<TESCamera*>(self)->spCameraRoot;
     if (oldCameraRoot != 0) {
         const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldCameraRoot)->value));
         if (atomicValue571 == 0) {
-            const uint64_t value631 = *reinterpret_cast<const uint64_t*>(oldCameraRoot);
             reinterpret_cast<NiRefObject*>(oldCameraRoot)->DeleteThis();
         }
     }
@@ -98,7 +103,7 @@ struct RefObject
     uint32_t unk0c;
     void* unk10;
     void* unk18;
-    RefObject* unk20;
+    RefObject* spCameraRoot;
 };
 
 
@@ -107,7 +112,7 @@ extern "C" void TESCamera_SetCameraRoot(RefObject* rcx, RefObject* apCameraRoot)
     RefObject* self = rcx;
     RefObject* other = apCameraRoot;
 
-    RefObject* current_ptr = self->unk20;
+    RefObject* current_ptr = self->spCameraRoot;
 
     if (current_ptr == other)
     {
@@ -119,7 +124,7 @@ extern "C" void TESCamera_SetCameraRoot(RefObject* rcx, RefObject* apCameraRoot)
         _InterlockedIncrement(&other->refCount);
     }
 
-    self->unk20 = other;
+    self->spCameraRoot = other;
 
     if (current_ptr != nullptr)
     {
@@ -318,7 +323,7 @@ void* TESCamera_scalar_deleting_dtor(TESCamera* apArg1, int apArg2)
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

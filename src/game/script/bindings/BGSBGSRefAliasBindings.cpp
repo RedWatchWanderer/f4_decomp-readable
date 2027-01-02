@@ -20,6 +20,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413b18d0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -236,6 +237,12 @@ Refr* GameScript_mem_ReferenceAlias_GetReference(void* apVM, void* auiStackID, B
 
 // @f4 0x1413b1b60  game/script/bindings/BGSBGSRefAliasBindings.cpp:84
 namespace ns_GameScript_mem_ReferenceAlias_ForceRefTo {
+struct BGSRefAlias
+{
+    char pad0[0x10];
+    uint64_t pOwningQuest; // +0x10
+};
+
 uint64_t GameScript_LogAliasError(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t TESQuest_ForceRefIntoAlias(uint64_t, uint32_t, uint64_t);
 
@@ -243,12 +250,11 @@ uint64_t TESQuest_ForceRefIntoAlias(uint64_t, uint32_t, uint64_t);
 uint64_t GameScript_mem_ReferenceAlias_ForceRefTo(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
 {
     if (arg1 != 0) {
-        const uint64_t owningQuest = *reinterpret_cast<const uint64_t*>(apSelf + 0x10);
+        const uint64_t owningQuest = reinterpret_cast<BGSRefAlias*>(apSelf)->pOwningQuest;
         if (owningQuest != 0) {
             const uint8_t value2 = *reinterpret_cast<const uint8_t*>(owningQuest + 0xf4);
             if ((value2 & 1) != 0) {
-                const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apSelf + 0x18);
-                return TESQuest_ForceRefIntoAlias(owningQuest, value3, arg1);
+                return TESQuest_ForceRefIntoAlias(owningQuest, *reinterpret_cast<const uint32_t*>(apSelf + 0x18), arg1);
             }
             const uint64_t callResult1 = GameScript_LogAliasError(apSelf, reinterpret_cast<uintptr_t>("Cannot force into an alias on a non-enabled quest"), apVM, static_cast<uint32_t>(auiStackID), BSScript::ErrorLogger::ERR_ERROR);
             return callResult1;
@@ -593,7 +599,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 
@@ -924,7 +930,7 @@ void* BSScript_NativeFunction0_BGSRefAlias_TESObjectREFR_scalar_deleting_dtor(vo
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -939,7 +945,7 @@ void* BSScript_NativeFunction0_BGSRefAlias_void_scalar_deleting_dtor(void* apArg
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -954,7 +960,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSRefAlias(void* apArg1, in
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -14,6 +14,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <float.h>
 #include "TESForm.h"
@@ -125,7 +126,7 @@ ExtraTeleport::~ExtraTeleport()
     DoorTeleportData* data = pTeleportData;
     if (data) {
         DoorTeleportData_dtor(data);
-        MemoryManager::Instance().Deallocate(data, false);
+        operator delete(data);
     }
 }
 }   // namespace ns_ExtraTeleport_dtor
@@ -156,7 +157,7 @@ ExtraMapMarker::~ExtraMapMarker()
     DoorTeleportData* data = teleportData;
     if (data) {
         MapMarkerData_dtor(data);
-        MemoryManager::Instance().Deallocate(data, false);
+        operator delete(data);
     }
 }
 }   // namespace ns_ExtraMapMarker_dtor
@@ -187,7 +188,7 @@ ExtraRagDollData::~ExtraRagDollData()
     DoorTeleportData* data = teleportData;
     if (data) {
         RagDollData_dtor(data);
-        MemoryManager::Instance().Deallocate(data, false);
+        operator delete(data);
     }
 }
 }   // namespace ns_ExtraRagDollData_dtor
@@ -1197,7 +1198,7 @@ void ExtraReflectorRefs::AddReference(TESObjectREFR* apRef)
 
 // @f4 0x1400bcae0  shared/extradata/ExtraDataObjects.cpp:2911
 namespace ns_ExtraSavedAnimation_dtor {
-inline void Free(void* p) { MemoryManager::Instance().Deallocate(p, false); }
+inline void Free(void* p) { operator delete[](p); }
 struct BGSLoadGameSubBuffer { void* p; ~BGSLoadGameSubBuffer() { Free(p); p = 0; } };
 // src: RTTI
 struct BSExtraData { virtual ~BSExtraData() {} BSExtraData* next; unsigned short flags; unsigned char type; };
@@ -1209,7 +1210,7 @@ ExtraSavedAnimation::~ExtraSavedAnimation() {}
 
 // @f4 0x1400bcbe0  shared/extradata/ExtraDataObjects.cpp:2926
 namespace ns_ExtraSavedHavokData_dtor {
-inline void Free(void* p) { MemoryManager::Instance().Deallocate(p, false); }
+inline void Free(void* p) { operator delete[](p); }
 struct BGSLoadGameSubBuffer { void* p; ~BGSLoadGameSubBuffer() { Free(p); p = 0; } };
 // src: RTTI
 struct BSExtraData { virtual ~BSExtraData() {} BSExtraData* next; unsigned short flags; unsigned char type; };
@@ -1646,7 +1647,7 @@ inline void DeleteNode(BSSimpleList<SayOnceTopicInfos*>* pNode)
     if (pNode)
     {
         BSSimpleList_SayOnceTopicInfos_dtor(pNode);
-        MemoryManager::Instance().Deallocate(pNode, false);
+        operator delete(pNode);
     }
 }
 
@@ -1692,7 +1693,7 @@ ExtraSayTopicInfoOnceADay::~ExtraSayTopicInfoOnceADay()
     {
         SayOnceTopicInfos* pinfo = pList->m_item;
         RemoveHead(pList);
-        MemoryManager::Instance().Deallocate(pinfo, false);
+        operator delete(pinfo);
     }
 
     DeleteNode(pListofSaidOnceTopicInfos);
@@ -2303,7 +2304,7 @@ public:
     virtual void VirtualSlot03();
     virtual void VirtualSlot04();
     virtual void VirtualSlot05();
-    virtual void Print(uint32_t auiColumn, uint32_t auiLines, const char* apFormat, ...) throw();
+    virtual void PrintLine(uint32_t auiColumn, uint32_t auiLines, const char* apFormat, ...) throw();
 };
 
 // src: PC_PDB_2019 (ExtraAliasInstanceArray; only the parts used here)
@@ -2327,14 +2328,14 @@ void ExtraAliasInstanceArray::PrinttoDebugtxtPackageList(IDebugText* apDebugText
     for (BGSRefAliasInstanceData* pData = pAliasArrayA.begin(), *pEnd = pAliasArrayA.end(); pData != pEnd; ++pData)
     {
         const char* pAliasName = pData->pAlias->AliasName.QString();
-        apDebugText->Print(0, 1, "Quest: %s(Alias: %s) Package List ", pData->pQuest->GetFormEditorID(), pAliasName);
+        apDebugText->PrintLine(0, 1, "Quest: %s(Alias: %s) Package List ", pData->pQuest->GetFormEditorID(), pAliasName);
         if (pData->pInstancedPackagesA)
         {
             for (uint32_t i = 0; i < pData->pInstancedPackagesA->size; ++i)
             {
                 TESPackage* pcompare = (*pData->pInstancedPackagesA)[i];
                 if (pcompare)
-                    apDebugText->Print(0, 1, "Pack %s", pcompare->GetFormEditorID());
+                    apDebugText->PrintLine(0, 1, "Pack %s", pcompare->GetFormEditorID());
             }
         }
     }
@@ -2904,7 +2905,7 @@ ExtraAnimationSequencer::~ExtraAnimationSequencer()
     DoorTeleportData* data = teleportData;
     if (data) {
         BGSAnimationSequencer_dtor(data);
-        MemoryManager::Instance().Deallocate(data, false);
+        operator delete(data);
     }
 }
 }   // namespace ns_ExtraAnimationSequencer_dtor
@@ -2925,7 +2926,7 @@ public:
 
 inline void* MemoryManager::GlobalAllocate(size_t auiSize)
 {
-    return ::MemoryManager::Instance().Allocate(auiSize, 0, false);
+    return operator new(auiSize);
 }
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -3083,7 +3084,7 @@ ExtraDecalGroup::~ExtraDecalGroup()
     DoorTeleportData* data = teleportData;
     if (data) {
         BGSDecalGroup_dtor(data);
-        MemoryManager::Instance().Deallocate(data, false);
+        operator delete(data);
     }
 }
 }   // namespace ns_ExtraDecalGroup_dtor
@@ -4449,7 +4450,6 @@ public:
     ExtraObjectBreakable();
     virtual ~ExtraObjectBreakable();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* apMemory);
 
     static void InitializeBreakableData(TESObjectREFR& arRef);
@@ -5025,7 +5025,7 @@ ExtraFurnitureEntryData::ExtraFurnitureEntryData(IO_TASK_PRIORITY aePriority, co
     FurnitureQuery query = {targetA, identifierA};
     TESDataHandler_ForEachFormOfType_lambda_a9e2bb6b(BSTSingletonSDMBase_pinstanceS_TESDataHandler, RACE_ID, query);
     if (identifierA.size) {
-        void* memory = MemoryManager::Instance().Allocate(0xe0, 0, false);
+        void* memory = operator new(0xe0);
         BShkbHkxDB::QueuedHandles* handles = new (memory) BShkbHkxDB::QueuedHandles(aePriority, apParent);
         spFurnitureTextData = handles;
         for (auto& id : identifierA)
@@ -5965,8 +5965,6 @@ public:
             size = 0;
         }
     }
-
-    static void operator delete(void* pv) { MemoryManager::Instance().Deallocate(pv, false); }
 
     // BSTArray<BSMagicShaderParticles*,BSTSmallArrayHeapAllocator<40>>::ForEach<lambda> (lambda names cannot be bound)
     void BSTArray_ForEach_BSMagicShaderParticles(ReleaseParticlesFunctor& arFunctor);

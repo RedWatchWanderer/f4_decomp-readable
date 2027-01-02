@@ -131,9 +131,10 @@ void FreeCameraState::GetRotation(void* arRotation)
 // @f4 0x1412455a0  game/ai/camera/FreeCameraState.cpp:207
 // src: PDB 1.10.155 name FreeCameraState::GetTranslation; description (ours): copies the observed fields in order.
 void FreeCameraState_GetTranslation(const uint32_t* src, uint32_t* arTranslation) {
-    arTranslation[0] = src[10];
-    arTranslation[1] = src[11];
-    arTranslation[2] = src[12];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arTranslation);
+    reinterpret_cast<uint32_t&>(pNiPoint3->x) = src[10];
+    reinterpret_cast<uint32_t&>(pNiPoint3->y) = src[11];
+    reinterpret_cast<uint32_t&>(pNiPoint3->z) = src[12];
 }
 
 // @f4 0x1412455c0  game/ai/camera/FreeCameraState.cpp:195
@@ -321,8 +322,8 @@ struct FreeCameraState {
     float Translation_x;
     float Translation_y;
     float Translation_z;
-    uint8_t unk34[8];
-    uint8_t unk3c[0x18];
+    uint8_t Rotation[8];
+    uint8_t UpDown[0x18];
     uint16_t iWorldZDirection;
     uint8_t bRunInput;
     uint8_t bLockToZPlane;
@@ -350,8 +351,8 @@ extern "C" void FreeCameraState_SaveGame(FreeCameraState* src, BGSSaveFormBuffer
     *reinterpret_cast<float*>(p + 8) = f30;
     apSaveGameBuffer->iBufferPosition = idx;
 
-    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &src->unk34, 8, 4, 0);
-    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &src->unk3c, 8, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &src->Rotation, 8, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &src->UpDown, 8, 4, 0);
 
     uint32_t idx2 = apSaveGameBuffer->iBufferPosition + 2;
     uint16_t u542 = src->iWorldZDirection;

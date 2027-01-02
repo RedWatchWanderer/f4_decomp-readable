@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <cstdint>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "Setting.h"
@@ -91,7 +92,7 @@ struct LockGuard {
 struct Node {
     volatile long uiRefCount;
     uint32_t unk0;
-    uint8_t m_08[0x2b0];
+    uint8_t Polygons[0x2b0];
     uint32_t eResult;
     uint32_t unk1;
     uint8_t m_2c0[0x20];
@@ -132,7 +133,7 @@ void Obj::target() {
                 Node* p = *cur;
                 if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
                     BSPathingLocation_dtor(p->m_2c0);
-                    BSTArray_dtor_VelocityObstacle(p->m_08);
+                    BSTArray_dtor_VelocityObstacle(p->Polygons);
                     if (MemoryManager_Instance_uiinitFence != 2) {
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     }
@@ -348,7 +349,7 @@ NavmeshBoundsBuildObstacleOperation* NavmeshBoundsBuildObstacleOperation_scalar_
 	BSTArray_dtor_VelocityObstacle(&apThis->Polygons);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -429,7 +430,7 @@ struct BSTArray
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    Object3* pPtr; // +0x0
 };
 
 struct Object3
@@ -460,15 +461,15 @@ void BSTArray_Clear_NavmeshBoundsBuildObstacleOperation(BSTArray* apArg1, unsign
             void* value10;
             do
             {
-                value10 = cur->m0;
-                if (cur->m0 != 0)
+                value10 = cur->pPtr;
+                if (cur->pPtr != 0)
                 {
-                    Object3* value5 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->m0) == 0)
+                    Object3* value5 = cur->pPtr;
+                    if (_InterlockedDecrement((long*)&cur->pPtr->m0) == 0)
                     {
                         BSPathingLocation_dtor(&value5->m2c0);
                         BSTArray_dtor_VelocityObstacle(&value5->m8);
-                        MemoryManager::Instance().Deallocate(value5, false);
+                        operator delete(value5);
                     }
                     value10 = value5;
                 }
@@ -603,7 +604,7 @@ void BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperatio
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSPathingLocation_dtor(reinterpret_cast<ShapeCache*>(apPtr->cache));
         BSTArray_dtor_VelocityObstacle(reinterpret_cast<ShapeList*>(apPtr->list));
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation

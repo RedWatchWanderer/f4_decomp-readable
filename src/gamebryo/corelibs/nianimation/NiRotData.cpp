@@ -9,7 +9,7 @@
 #include "shared/NiAnimationKey.h"
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c44600  gamebryo/corelibs/nianimation/NiRotData.cpp:111
 namespace ns_NiRotData_LoadBinary {
@@ -392,20 +392,20 @@ void NiRotData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiRo
     }
     if (apArg4->m_pObject != (void*)value8)
     {
-        Object5* value10 = apArg4->m_pObject;
+        Object5* ptmp = apArg4->m_pObject;
         if (value8 != 0)
         {
             void* value9 = apArg4->m_pObject;
             _InterlockedIncrement((long*)&value8->m_uiRefCount);
-            value10 = (Object5*)value9;
+            ptmp = (Object5*)value9;
         }
         (&apArg4->m_pObject)[0] = (Object5*)value8;
-        if (value10 != 0)
+        if (ptmp != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
+            long count0 = _InterlockedDecrement((long*)&ptmp->m_uiRefCount);
             if (count0 == 0)
             {
-                value10->DeleteThis();
+                ptmp->DeleteThis();
             }
         }
     }
@@ -469,7 +469,7 @@ void* NiRotData_scalar_deleting_dtor(NiRotData* object, uint32_t flags)
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

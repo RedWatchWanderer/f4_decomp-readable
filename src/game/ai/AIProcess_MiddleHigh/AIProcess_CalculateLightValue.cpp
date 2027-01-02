@@ -4,7 +4,7 @@
 #include "AITimeStamp.h"
 #include "NiRefObject.h"
 #include "Actor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "types/BSLight.h"
@@ -62,7 +62,7 @@ public:
   ~BSBitField() {
     if (uiArraySize > 1) {
       void *p = this->data;
-      MemoryManager::Instance().Deallocate(p, false);
+      operator delete[](p);
     }
   }
   void Set(unsigned bit) {

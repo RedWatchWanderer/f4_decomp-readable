@@ -102,7 +102,7 @@ class IFunction
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual const BSFixedString& GetName();     // 0x10
+    virtual const BSFixedString& GetObjectTypeName();     // 0x10
     virtual void GetStateName(); virtual void GetReturnType(); virtual void GetParamCount(); virtual void GetParam(); virtual void GetStackFrameSize();
     virtual void GetIsNative();
     virtual bool GetIsStatic();                   // 0x48
@@ -146,7 +146,7 @@ bool Binder::BSScript_BuildUnlinkedFunction(ObjectTypeInfo** apObjType, IVirtual
     else
     {
         NodePtr node(*apObjType);
-        BSFixedString sowningType(pPtr->GetName());
+        BSFixedString sowningType(pPtr->GetObjectTypeName());
         for (;;)
         {
             if (!node.object)

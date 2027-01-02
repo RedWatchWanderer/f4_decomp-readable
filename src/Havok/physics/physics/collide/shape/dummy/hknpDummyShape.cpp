@@ -165,9 +165,9 @@ float hknpDummyShape_calcAabb(__int64 obj, __int64 value, __int64 obj2)
     __m128 value3 = *(__m128*)obj2;
     __m128 value4 = _mm_shuffle_ps(value2, value2, 0);
     __m128 value6 = _mm_sub_ps(value3, value4);
-    __m128 value7 = _mm_add_ps(value4, *(__m128*)(obj2 + 0x10));
+    __m128 value7 = _mm_add_ps(value4, reinterpret_cast<__m128&>(reinterpret_cast<hkAabb *>(obj2)->m_max));
     *(__m128*)obj2 = value6;
-    *(__m128*)(obj2 + 0x10) = value7;
+    reinterpret_cast<__m128&>(reinterpret_cast<hkAabb*>(obj2)->m_max) = value7;
     return _mm_cvtss_f32(value7);
 }
 
@@ -279,12 +279,12 @@ struct hknpDummyShape
     uint64_t unk38; // 038
     uint64_t unk40; // 040
     uint64_t unk48; // 048
-    uint64_t unk50; // 050
+    uint64_t m_signals; // 050
 };
 
 uint64_t* hknpDummyShape_getMutationSignals(hknpDummyShape* object)
 {
-    return &object->unk50;
+    return &object->m_signals;
 }
 
 // @f4 0x141e25380  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.h:48

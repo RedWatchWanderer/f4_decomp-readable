@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <functional>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1412c8320  game/script/bindings/BGSBGSSoundCategorySnapshotBindings.cpp:54
 
@@ -112,10 +112,6 @@ namespace BSScript
         class NativeFunctionBase : public IFunction
         {
         public:
-            static void* operator new(size_t aSize)
-            {
-                return MemoryManager::Instance().Allocate(aSize, 0, false);
-            }
             static void operator delete(void* apMemory);
 
             virtual ~NativeFunctionBase();

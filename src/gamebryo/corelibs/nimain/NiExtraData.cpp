@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <atomic>
 #include <windows.h>
@@ -592,7 +592,7 @@ struct LockedItem;
 class NiExtraDataContainer
 {
 public:
-    bool Remove(LockedItem* item);
+    bool RemoveExtra(LockedItem* item);
     int NiExtraDataContainer_FindIndex(LockedItem* item) throw();                 // find, -1 when missing
     void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast(int index, uint32_t count) throw();       // remove count items at index
 
@@ -600,7 +600,7 @@ public:
     BSReadWriteLock Lock;   // 18
 };
 
-bool NiExtraDataContainer::Remove(LockedItem* arKey)
+bool NiExtraDataContainer::RemoveExtra(LockedItem* arKey)
 {
     BSAutoWriteLock guard(&Lock);
     int iindex = NiExtraDataContainer_FindIndex(arKey);
@@ -644,7 +644,7 @@ public:
     virtual void CreateClone();
     virtual void LoadBinary();
     virtual void LinkObject();
-    virtual void Apply(void* message);
+    virtual void RegisterStreamables(void* message);
     virtual void SaveBinary();
     virtual void IsEqual();
     virtual void ProcessClone();
@@ -657,7 +657,7 @@ public:
     virtual void IsNiControllerManager();
     virtual void KeepForExport();
     virtual void KeepForExporterOnly();
-    virtual bool IsActive();
+    virtual bool IsStreamable();
 };
 
 struct BSReadWriteLock {
@@ -714,8 +714,8 @@ void NiExtraDataContainer::NiExtraDataContainer_RegisterStreamables(void* arStre
     WriteLockScope scope = {&Lock};
     scope.lock->BSReadWriteLock_LockForRead();
     for (NiExtraData*& listener : ExtraA) {
-        if (listener && listener->IsActive())
-            listener->Apply(arStream);
+        if (listener && listener->IsStreamable())
+            listener->RegisterStreamables(arStream);
     }
     scope.Unlock();
 
@@ -756,7 +756,7 @@ extern "C" NiExtraData* NiExtraData_scalar_deleting_dtor(NiExtraData* self, uint
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

@@ -17,7 +17,7 @@
 #include "types/BGSCraftingUseSound.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402cd340  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSComponent_lambda_3917b636_operator_call {
@@ -57,6 +57,15 @@ bool BGSComponent_lambda_4b841932_operator_call(void* context, ManagedObject* co
 
 // @f4 0x1402cd3e0  shared/tesforms/gameplay/BGSComponent.cpp:47
 namespace ns_BGSComponent_ctor {
+struct BGSComponent
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+    char pad1B[0x7D];
+    uint64_t pScrapItem; // +0x98
+    uint64_t pModScrapScalar; // +0xA0
+};
+
 uint64_t TESBoundObject_ctor();
 uint64_t BGSLocalizedString_ctor(uint64_t);
 uint64_t TESValueForm_ctor(uint64_t);
@@ -70,18 +79,19 @@ extern unsigned char BGSComponent_vftable_BGSCraftingUseSound[];
 
 uint64_t BGSComponent_ctor(uint64_t self)
 {
+    BGSComponent* pThis = reinterpret_cast<BGSComponent*>(self);
     TESBoundObject_ctor();
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
     BGSLocalizedString_ctor(self + 0x70);
     TESValueForm_ctor(self + 0x78);
     BGSCraftingUseSound_ctor(self + 0x88);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSComponent_vftable_TESBoundObject);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 8;
+    pThis->cFormType = 8;
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(BGSComponent_vftable_TESFullName);
     *reinterpret_cast<uint64_t*>(self + 0x78) = reinterpret_cast<uintptr_t>(BGSComponent_vftable_TESValueForm);
     *reinterpret_cast<uint64_t*>(self + 0x88) = reinterpret_cast<uintptr_t>(BGSComponent_vftable_BGSCraftingUseSound);
-    *reinterpret_cast<uint64_t*>(self + 0x98) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0xa0) = static_cast<uint64_t>(0);
+    pThis->pScrapItem = static_cast<uint64_t>(0);
+    pThis->pModScrapScalar = static_cast<uint64_t>(0);
     return self;
 }
 }   // namespace ns_BGSComponent_ctor
@@ -755,7 +765,7 @@ void IFormFactory_dtor(ComponentFactory* factory);
 
 inline void FreeFactory(ComponentFactory* factory)
 {
-    MemoryManager::Instance().Deallocate(factory, false);
+    operator delete(factory);
 }
 
 ComponentFactory* ConcreteFormFactory_BGSComponent_8_scalar_deleting_dtor(ComponentFactory* factory, uint32_t deletionFlags)
@@ -794,7 +804,7 @@ ConcreteFormFactory<BGSComponent, 8>* ConcreteObjectFormFactory_BGSComponent_8_1
 {
     object->ConcreteFormFactory<BGSComponent, 8>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -816,7 +826,7 @@ void* BGSComponent_scalar_deleting_dtor(void* p, int flags) {
     ((BaseFormComponent*)((char*)p + 0x68))->BaseFormComponent::BaseFormComponent();
     TESBoundObject_dtor(p);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -844,7 +854,7 @@ BGSComponent* ConcreteFormFactory<BGSComponent, static_cast<ENUM_FORM_ID>(8)>::C
     const int initialized = 2;
 
     const size_t formSize = 0xa8;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSComponent_ctor(storage);
     }

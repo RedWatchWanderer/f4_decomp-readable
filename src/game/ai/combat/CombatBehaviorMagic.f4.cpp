@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "AITimer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
@@ -520,7 +521,6 @@ public:
 class CombatProjectileAimController : public NiRefObject
 {
 public:
-    static void* operator new(unsigned __int64 auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void*) {}
 
     CombatProjectileAimController(CombatController* apController, BGSProjectile* apProjectile,
@@ -3528,7 +3528,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorContextMagic(const
 	condition.m_function = RandomBoolChance;
 	condition.m_argument = *arChance;
 
-	RandomConditionalNode* node = static_cast<RandomConditionalNode*>(MemoryManager::Instance().Allocate(sizeof(RandomConditionalNode), 0, false));
+	RandomConditionalNode* node = static_cast<RandomConditionalNode*>(operator new(sizeof(RandomConditionalNode)));
 	if (node)
 	{
 		CombatBehaviorTreeNode_ctor(node);
@@ -3571,7 +3571,7 @@ struct CombatBehaviorTreeNodeObject1 : CombatBehaviorTreeNode {
 CombatBehaviorTreeNode* CombatBehaviorTree_CreateObject_CombatBehaviorCastConcentrationSpell(const bool* arData1)
 {
     typedef CombatBehaviorTreeNodeObject1<CombatBehaviorCastConcentrationSpell, bool> Node;
-    void* mem = MemoryManager::Instance().Allocate(0x30, 0, false);
+    void* mem = operator new(0x30);
     return mem ? new (mem) Node(*arData1) : 0;
 }
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorCastConcentrationSpell_bool

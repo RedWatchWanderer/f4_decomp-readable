@@ -176,11 +176,11 @@ struct Elem24
 struct Writer
 {
     uint8_t pad0[0x20];
-    unsigned char m20;
+    unsigned char m_writtenStrings;
     uint8_t pad21[0x17];
-    unsigned char m38;
+    unsigned char m_doneClasses;
     uint8_t pad39[0x1f];
-    unsigned char m58;
+    unsigned char m_detailIndexFromObject;
     uint8_t pad59[0xf];
     hkArray<uint8_t, hkContainerTempAllocator> m_bitfieldBuf;
     hkArray<Elem24, hkContainerTempAllocator> m_details;
@@ -192,9 +192,9 @@ void Writer_dtor(Writer* apArg1)
     Writer_ListenerCache_dtor(apArg1->m_listenerCache);
     apArg1->m_details.~hkArray();
     apArg1->m_bitfieldBuf.~hkArray();
-    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clearAndDeallocate(&apArg1->m58, &hkContainerHeapAllocator_s_alloc);
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m38);
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m20);
+    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clearAndDeallocate(&apArg1->m_detailIndexFromObject, &hkContainerHeapAllocator_s_alloc);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m_doneClasses);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m_writtenStrings);
     hkOArchive_dtor(apArg1);
 }
 }   // namespace ns_Writer_dtor
@@ -696,7 +696,7 @@ int64_t * hkDataArray_Value_asObject(hkDataArray_Value* argument1,int64_t *argum
   *argument2 = value1;
   if (value1 != 0) {
     ++*(short *)(value1 + 8);
-    ++*(int *)(value1 + 0xc);
+    ++reinterpret_cast<hkDataObjectImpl*>(value1)->m_count;
   }
   return argument2;
 }
@@ -710,7 +710,7 @@ int64_t * hkDataObject_Value_asObject(hkDataObject_Value* argument1,int64_t *arg
   *argument2 = value1;
   if (value1 != 0) {
     ++*(short *)(value1 + 8);
-    ++*(int *)(value1 + 0xc);
+    ++reinterpret_cast<hkDataObjectImpl*>(value1)->m_count;
   }
   return argument2;
 }
@@ -726,14 +726,14 @@ void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_clear(hkMapBase_hkDataOb
   int64_t index;
 
   int value1 = self->m_hashMod + 1;
-  int64_t value3 = (int64_t)value1;
+  int64_t i = (int64_t)value1;
   if (0 < value1) {
     index = 0;
     do {
       *(uint64_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffffffffffffffff;
-      --value3;
+      --i;
       index += 0x18;
-    } while (value3 != 0);
+    } while (i != 0);
   }
   self->m_numElems &= 0x80000000;
 }

@@ -22,7 +22,7 @@
 #include "types/BSCriticalSection.h"
 #include "types/BSFixedStringCS.h"
 #include "BSHandleRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140c48880  game/interface/PipboyWorkshopData.cpp:59
 namespace ns_PipboyWorkshopData_DoClearSink {
@@ -657,7 +657,6 @@ public:
     PipboyPrimitiveValue(const T& value, PipboyValue* parent) : PipboyValue(reinterpret_cast<uint64_t>(parent)), value(value) {}
     virtual ~PipboyPrimitiveValue();
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory);
 
 private:

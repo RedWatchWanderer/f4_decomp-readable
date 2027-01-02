@@ -12,6 +12,7 @@
 #include "BSReadWriteLock.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
@@ -160,19 +161,18 @@ void AIProcess::MoveToMiddleHigh()
     ucProcessLevel = kMiddleHigh;
     if (!pMiddleHigh) {
         if (!pMiddleLow) {
-            void* storage = MemoryManager::Instance().Allocate(sizeof(MiddleLowProcessData), 0, false);
+            void* storage = operator new(sizeof(MiddleLowProcessData));
             pMiddleLow = storage ? ::new (storage) MiddleLowProcessData() : nullptr;
         }
-        void* storage = MemoryManager::Instance().Allocate(sizeof(MiddleHighProcessData), 0, false);
+        void* storage = operator new(sizeof(MiddleHighProcessData));
         pMiddleHigh = storage ? ::new (storage) MiddleHighProcessData : nullptr;
         if (!pCachedValues) {
-            void* cacheStorage = MemoryManager::Instance().Allocate(sizeof(CachedValues), 0, false);
+            void* cacheStorage = operator new(sizeof(CachedValues));
             pCachedValues = cacheStorage ? ::new (cacheStorage) CachedValues : nullptr;
         }
     } else if (pHigh) {
         HighProcessData* oldHigh = pHigh;
-        oldHigh->~HighProcessData();
-        MemoryManager::Instance().Deallocate(oldHigh, false);
+        delete oldHigh;
         pHigh = nullptr;
     }
 }
@@ -2638,9 +2638,6 @@ struct QueuedDialogue {
     TESTopicInfo *pInfo;
     TESObjectREFR *pTarget;
     QueuedDialogue() throw() : eType(DIALOGUE_TYPE(0)), eSubtype(DIALOGUE_SUBTYPE(0)), pTopic(0), pInfo(0), pTarget(0) {}
-    static void *operator new(size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 struct HighProcessData {
@@ -6249,7 +6246,7 @@ void AIProcess::EvaluateOrderAcquireList_High(EvaluateForAcquire_Results &arResu
       }
       if (badd) {
         TESObjectREFR_SetTargeted(spref, true);
-        void *pMem = MemoryManager::Instance().Allocate(sizeof(ObjectstoAcquire), 0, false);
+        void *pMem = operator new(sizeof(ObjectstoAcquire));
         if (pMem) {
           ObjectstoAcquire *pNew = new (pMem) ObjectstoAcquire(robject);
           BSSimpleList<ObjectstoAcquire *> *pNode = &ObjectList;
@@ -6257,7 +6254,7 @@ void AIProcess::EvaluateOrderAcquireList_High(EvaluateForAcquire_Results &arResu
             pNode = pNode->m_pkNext;
           if (pNode->m_item) {
             typedef BSSimpleList<ObjectstoAcquire *> Node;
-            void *pNodeMem = MemoryManager::Instance().Allocate(sizeof(Node), 0, false);
+            void *pNodeMem = operator new(sizeof(Node));
             Node value = {pNew, 0};
             pNode->m_pkNext = pNodeMem ? new (pNodeMem) Node(value) : 0;
           } else {
@@ -6988,11 +6985,6 @@ public:
     BSPointerHandleSmartPointer(const ObjectRefHandle& aHandle) { Interface::GetSmartPointer(aHandle, *this); }
 };
 
-static inline void* MemoryManagerAllocate(unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
 // src: PC_PDB_2019 (AIProcess)
 class AIProcess {
 public:
@@ -7046,7 +7038,7 @@ void AIProcess::ProcessLand_High(Actor* apActor)
             BGSAIWorldLocationFactory_DestroySafe(pLoc);
         }
         if (!bLanding || pPackage->TestFlag(11)) {
-            void* pMemory = MemoryManagerAllocate(sizeof(PathingRequestFlyLand));
+            void* pMemory = operator new(sizeof(PathingRequestFlyLand));
             BSTSmartPointer<PathingRequestFlyLand> spRequest(pMemory ? new (pMemory) PathingRequestFlyLand() : 0);
             spRequest->hActor = apActor->GetHandle();
             if (pPackage->TestFlag(11)) {
@@ -8213,7 +8205,7 @@ void AIProcess::ProcessSleep_High(Actor* apActor)
                                 pPrev->m_pkNext = pNode->m_pkNext;
                                 pNode->m_pkNext = 0;
                                 pNode->m_item = 0;
-                                MemoryManager::Instance().Deallocate(pNode, false);
+                                operator delete(pNode);
                             }
                         }
                     }
@@ -8240,7 +8232,7 @@ void AIProcess::ProcessSleep_High(Actor* apActor)
             BSSimpleList<TESObjectREFR*>* pNode = rList.m_pkNext;
             if (pNode) {
                 BSSimpleList_TESObjectREFR_RemoveAll(pNode, 0, 0);
-                MemoryManager::Instance().Deallocate(pNode, false);
+                operator delete(pNode);
             }
             rList.m_pkNext = pNext;
         }
@@ -8600,13 +8592,13 @@ public:
 
 struct MiddleHighProcessData {
   char pad000[0x3a4];
-  ObjectRefHandle hOccupiedFurniture;
   ObjectRefHandle hCurrentFurniture;
+  ObjectRefHandle hOccupiedFurniture;
   char pad3ac[0x46c - 0x3ac];
-  int iIdleMarker;
+  int iReservationSlot;
   char pad470[0x478 - 0x470];
-  unsigned int uiOccupiedFurnitureMarker;
-  unsigned int uiCurrentFurnitureMarker;
+  unsigned int iCurrentFurnitureMarkerId;
+  unsigned int iOccupiedFurnitureMarkerId;
 };
 
 template <class T> class BSPointerHandleSmartPointer : public NiPointer<T> {
@@ -8624,18 +8616,18 @@ void ClearReservation(AIProcess &arProcess, MiddleHighProcessData &arData);
 void MiddleHighUtil::ClearReservation(AIProcess &arProcess, MiddleHighProcessData &arData) {
   if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData) {
     BSPointerHandleSmartPointer<TESObjectREFR> sptarget(arProcess.GetTarget());
-    if (sptarget && arData.iIdleMarker >= 0) {
-      sptarget->SetMarkerReserved(arData.iIdleMarker, 0, false, true);
-      arData.iIdleMarker = -1;
+    if (sptarget && arData.iReservationSlot >= 0) {
+      sptarget->SetMarkerReserved(arData.iReservationSlot, 0, false, true);
+      arData.iReservationSlot = -1;
     }
     NiPointer<TESObjectREFR> spcurrentFurniture;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arData.hOccupiedFurniture, spcurrentFurniture);
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arData.hCurrentFurniture, spcurrentFurniture);
     if (spcurrentFurniture && !pSaveLoadGame->TestFlag(1))
-      spcurrentFurniture->SetMarkerReserved(arData.uiOccupiedFurnitureMarker, 0, false, false);
+      spcurrentFurniture->SetMarkerReserved(arData.iCurrentFurnitureMarkerId, 0, false, false);
     NiPointer<TESObjectREFR> spoccupiedFurniture;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arData.hCurrentFurniture, spoccupiedFurniture);
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arData.hOccupiedFurniture, spoccupiedFurniture);
     if (spoccupiedFurniture && !pSaveLoadGame->TestFlag(1))
-      spoccupiedFurniture->SetMarkerReserved(arData.uiCurrentFurnitureMarker, 0, false, true);
+      spoccupiedFurniture->SetMarkerReserved(arData.iOccupiedFurnitureMarkerId, 0, false, true);
   }
 }
 }   // namespace ns_MiddleHighUtil_ClearReservation

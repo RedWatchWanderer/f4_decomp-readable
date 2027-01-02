@@ -1,7 +1,7 @@
 // Functions of shared/los/BGSLOSUtilities in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include <atomic>
@@ -152,7 +152,7 @@ unsigned char* BGSLOSUtilities::GetFullLOSData(unsigned short ausQuadIndex, BGSL
 {
     const unsigned int uifullLOSDataSize = (apLOSData->usIndexCount + 7) >> 3;
     unsigned char* pfullLOSData =
-        static_cast<unsigned char*>(MemoryManager::Instance().Allocate(uifullLOSDataSize, 0, false));
+        static_cast<unsigned char*>(operator new[](uifullLOSDataSize));
     memset(pfullLOSData, 0, uifullLOSDataSize);
 
     for (unsigned short i = 0; i < ausQuadIndex; ++i)

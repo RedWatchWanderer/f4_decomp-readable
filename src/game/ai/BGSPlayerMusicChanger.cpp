@@ -130,6 +130,12 @@ int BGSPlayerMusicChanger::BGSPlayerMusicChanger_ProcessEvent(void* aEvt)
 
 // @f4 0x140e900d0  game/ai/BGSPlayerMusicChanger.cpp:35
 namespace ns_BGSPlayerMusicChanger_SetPlayer {
+struct BGSPlayerMusicChanger
+{
+    char pad0[0x10];
+    void* pPlayer; // +0x10
+};
+
 class BGSPlayerMusicChanger;
 class PlayerCharacter;
 extern "C" void BSTEventSource_BGSActorCellEvent_RegisterSink(void* self, void* arg);
@@ -141,7 +147,7 @@ extern "C" void BGSPlayerMusicChanger_SetPlayer(BGSPlayerMusicChanger* self, Pla
         return;
     }
     uint8_t* p = reinterpret_cast<uint8_t*>(apPlayer);
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10) = apPlayer;
+    self->pPlayer = apPlayer;
     BSTEventSource_BGSActorCellEvent_RegisterSink(p + 0x4C8, self);
     BSTEventSource_BGSActorDeathEvent_RegisterSink(p + 0x520, reinterpret_cast<uint8_t*>(self) + 8);
 }

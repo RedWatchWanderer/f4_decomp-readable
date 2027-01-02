@@ -26,7 +26,7 @@
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "layout/BSUntypedPointerHandle.h"
 #include "layout/NiPointer_TESObjectREFR.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1400089f0  shared/ai/BGSAIWorldLocationPrimitive.cpp:48
 namespace ns_BGSAIWorldLocationPrimitive_ctor {
@@ -195,6 +195,12 @@ float* BGSAIWorldLocationPrimitive_GetLocationCoord(BGSAIWorldLocationPrimitive*
 
 // @f4 0x140008f10  shared/ai/BGSAIWorldLocationPrimitive.cpp:228
 namespace ns_BGSAIWorldLocationPrimitive_GetParentCell {
+struct TESObjectREFR
+{
+    char pad0[0xB8];
+    void* pParentCell; // +0xB8
+};
+
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* self, void** out);
 
 struct Cls {
@@ -209,7 +215,7 @@ extern "C" void* BGSAIWorldLocationPrimitive_GetParentCell(Cls* self)
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(self->unk08, &result);
     void* ptr = result;
     if (ptr != nullptr) {
-        void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptr) + 0xb8);
+        void* rbx = reinterpret_cast<TESObjectREFR*>(ptr)->pParentCell;
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
         reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
         return rbx;
@@ -1044,7 +1050,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSAIWorldLocationPrimitive(void* object
     BGSAIWorldLocation_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1060,7 +1066,7 @@ void* BGSAIWorldLocationPrimitive_scalar_deleting_dtor(void* object, uint32_t fl
     BGSAIWorldLocation_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1077,7 +1083,7 @@ void* FindTriangleForLocationFilter_scalar_deleting_dtor(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1095,7 +1101,7 @@ void* FindTriangleForLocationFilterCheckDeltaZ_scalar_deleting_dtor(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

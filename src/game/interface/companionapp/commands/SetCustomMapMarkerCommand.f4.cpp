@@ -4,7 +4,7 @@
 #include <new>
 #include "TESForm.h"
 #include "types/TESObjectCELL.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1409fa080  game/interface/companionapp/commands/SetCustomMapMarkerCommand.cpp:56
 namespace ns_SetCustomMapMarkerCommand_DoExecute {
@@ -87,7 +87,7 @@ const PipboyCommandResult* SetCustomMapMarkerCommand::DoExecute()
             static_cast<TESWorldSpace*>(pmarkerSpace)->AdjustMapMarkerCoord(markerMapCoord, true);
         pPlayer->SetPlayerMapMarker(markerMapCoord, pmarkerSpace);
     }
-    void* storage = MemoryManager::Instance().Allocate(sizeof(PipboyCommandResult), 0, false);
+    void* storage = operator new(sizeof(PipboyCommandResult));
     return storage ? new (storage) PipboyCommandResult(commandID, true, false) : nullptr;
 }
 }   // namespace ns_SetCustomMapMarkerCommand_DoExecute

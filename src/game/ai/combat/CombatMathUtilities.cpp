@@ -34,7 +34,7 @@
 #include "Actor.h"
 #include "shared/Shape.h"
 #include "types/BGSLoadGameBuffer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1408c4480  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatMathUtilities_lambda_3917b636_operator_call {
@@ -1627,16 +1627,16 @@ void CombatMathUtilities_Shutdown()
     for (uint32_t i = 0; i < uiShapeTypeCounter; ++i)
     {
         void* value = ((void**)CombatMathUtilities_pCheckIntersectionFunctionArray)[i];
-        MemoryManager::Instance().Deallocate(value, false);
+        operator delete[](value);
         void* value2 = ((void**)CombatMathUtilities_pCalculateDistanceFunctionArray)[i];
-        MemoryManager::Instance().Deallocate(value2, false);
+        operator delete[](value2);
     }
     void* oldCheckIntersectionFunctionArray = CombatMathUtilities_pCheckIntersectionFunctionArray;
-    MemoryManager::Instance().Deallocate(oldCheckIntersectionFunctionArray, false);
+    operator delete[](oldCheckIntersectionFunctionArray);
     void* oldCalculateDistanceFunctionArray = CombatMathUtilities_pCalculateDistanceFunctionArray;
-    MemoryManager::Instance().Deallocate(oldCalculateDistanceFunctionArray, false);
+    operator delete[](oldCalculateDistanceFunctionArray);
     void* oldShapeDataArray = CombatMathUtilities_pShapeDataArray;
-    MemoryManager::Instance().Deallocate(oldShapeDataArray, false);
+    operator delete[](oldShapeDataArray);
 }
 }   // namespace ns_CombatMathUtilities_Shutdown
 
@@ -9771,9 +9771,9 @@ uint64_t CombatMathUtilities_CalculateSupport_SweptShape_AABB_4(uint64_t arg1, S
     const float value8 = *reinterpret_cast<const float*>(arg1 + 0x4);
     const float value9 = *reinterpret_cast<const float*>(arg1);
     *reinterpret_cast<float*>(arg1) = (translationX + value9);
-    *reinterpret_cast<float*>(arg1 + 0x4) = (value8 + arSweptShape->Translation.y);
+    reinterpret_cast<NiPoint3*>(arg1)->y = (value8 + arSweptShape->Translation.y);
     const float value14 = *reinterpret_cast<const float*>(arg1 + 0x8);
-    *reinterpret_cast<float*>(arg1 + 0x8) = (arSweptShape->Translation.z + value14);
+    reinterpret_cast<NiPoint3*>(arg1)->z = (arSweptShape->Translation.z + value14);
     return arg1;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_4
@@ -10080,7 +10080,7 @@ namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_5 {
 struct CombatMathUtilities_SweptShape_CombatMathUtilities_Box {
     uint64_t u00;
     uint64_t u08;
-    uint64_t u10;
+    uint64_t mShape;
     uint64_t u18;
     uint64_t u20;
     uint64_t u28;
@@ -10108,7 +10108,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_5(NiPoint3* o
     float ny = -arDirection->y;
     float nz = -arDirection->z;
     NiPoint3 negDir(nx, ny, nz);
-    CombatMathUtilities_CalculateSupport_Box(&support2, &arShape2->u10, &negDir);
+    CombatMathUtilities_CalculateSupport_Box(&support2, &arShape2->mShape, &negDir);
     if (arShape2->Translation.x * nx + arShape2->Translation.y * ny + arShape2->Translation.z * nz > 0.0f) {
         support2.x += arShape2->Translation.x;
         support2.y += arShape2->Translation.y;
@@ -10427,9 +10427,9 @@ uint64_t CombatMathUtilities_CalculateSupport_SweptShape_Box_4(uint64_t arg1, Sw
     const float value8 = *reinterpret_cast<const float*>(arg1 + 0x4);
     const float value9 = *reinterpret_cast<const float*>(arg1);
     *reinterpret_cast<float*>(arg1) = (translationX + value9);
-    *reinterpret_cast<float*>(arg1 + 0x4) = (value8 + arSweptShape->Translation.y);
+    reinterpret_cast<NiPoint3*>(arg1)->y = (value8 + arSweptShape->Translation.y);
     const float value14 = *reinterpret_cast<const float*>(arg1 + 0x8);
-    *reinterpret_cast<float*>(arg1 + 0x8) = (arSweptShape->Translation.z + value14);
+    reinterpret_cast<NiPoint3*>(arg1)->z = (arSweptShape->Translation.z + value14);
     return arg1;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_4

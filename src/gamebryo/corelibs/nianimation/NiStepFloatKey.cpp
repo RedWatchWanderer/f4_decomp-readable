@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c50c80  gamebryo/corelibs/nianimation/NiStepFloatKey.cpp:23
 namespace ns_NiStepFloatKey_RegisterLoader {
@@ -95,9 +96,14 @@ void NiStepFloatKey_SaveToStream(void* stream, void** pkKeys, uint32_t uiNumKeys
 
 // @f4 0x141c50f20  gamebryo/corelibs/nianimation/NiStepFloatKey.cpp:63
 namespace ns_NiStepFloatKey_Copy {
+struct NiAnimationKey
+{
+    unsigned m_fTime; // +0x0
+};
+
 void NiStepFloatKey_Copy(unsigned* pkNewKey, const unsigned* pkOrigKey)
 {
-    pkNewKey[0] = pkOrigKey[0];
+    reinterpret_cast<NiAnimationKey*>(pkNewKey)->m_fTime = pkOrigKey[0];
     pkNewKey[1] = pkOrigKey[1];
 }
 }   // namespace ns_NiStepFloatKey_Copy
@@ -109,7 +115,7 @@ void NiStepFloatKey_DeleteArray(void* apArg1)
     if (apArg1 != 0)
     {
         void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
     }
 }
 

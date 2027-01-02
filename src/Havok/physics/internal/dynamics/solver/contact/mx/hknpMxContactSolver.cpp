@@ -283,7 +283,7 @@ void hknpMxContactSolver_bindInjectors(uint64_t self,int64_t injectors,uint64_t 
   int64_t value1;
   uint64_t value2;
 
-  int64_t value3 = (int64_t)numInjectors;
+  int64_t i = (int64_t)numInjectors;
   if (0 < numInjectors) {
     injectors -= (int64_t)writers;
     do {
@@ -292,8 +292,8 @@ void hknpMxContactSolver_bindInjectors(uint64_t self,int64_t injectors,uint64_t 
       ++writers;
       *(uint64_t *)(value1 + 0x810) = value2;
       *(uint64_t *)(value1 + 0x800) = 0;
-      --value3;
-    } while (value3 != 0);
+      --i;
+    } while (i != 0);
   }
 }
 

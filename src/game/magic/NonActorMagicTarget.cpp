@@ -1,7 +1,7 @@
 // Functions of game/magic/NonActorMagicTarget in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
@@ -192,7 +192,7 @@ char* ActiveEffectList_ctor(char* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor((self + 0x10));
-    *((self + 0x18)) = 0x0;
+    reinterpret_cast<ActiveEffectList*>(self)->ucIterating = 0x0;
     return self;
 }
 
@@ -270,11 +270,6 @@ class BSExtraData
 {
 public:
     virtual ~BSExtraData() throw() {}
-
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     char pad08[0x10];
 };

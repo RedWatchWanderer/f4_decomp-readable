@@ -38,7 +38,7 @@
 #include "TESObjectREFR.h"
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14031f9d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLight_lambda_3917b636_operator_call {
@@ -620,7 +620,7 @@ struct Context;
 
 void BGSOpenCloseForm_HandleActivate(Actor* actor, Target* target);
 
-struct CombatController {
+struct TESObjectLIGH {
     bool TESObjectLIGH_Activate(Actor* actor, Target* target, Context* context, uint32_t flags);
     bool TESBoundObject_Activate(Actor* actor, Target* target, Context* context, uint32_t flags);
 
@@ -631,7 +631,7 @@ struct CombatController {
 };
 
 // Prepares the target and evaluates it when enabled.
-bool CombatController::TESObjectLIGH_Activate(Actor* actor, Target* target, Context* context, uint32_t flags) {
+bool TESObjectLIGH::TESObjectLIGH_Activate(Actor* actor, Target* target, Context* context, uint32_t flags) {
     BGSOpenCloseForm_HandleActivate(actor, target);
     if (!IsEnabled()) {
         return false;
@@ -1343,7 +1343,7 @@ ConcreteFormFactory<TESObjectLIGH, 34>* ConcreteFormFactory_TESObjectLIGH_34_sca
 {
     object->ConcreteFormFactory<TESObjectLIGH, 34>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1374,7 +1374,7 @@ ConcreteFormFactory<TESObjectLIGH, 34>* ConcreteObjectFormFactory_TESObjectLIGH_
 {
     object->ConcreteFormFactory<TESObjectLIGH, 34>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1392,7 +1392,7 @@ void* BGSOpenCloseForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1411,7 +1411,7 @@ TESObjectLIGH* TESObjectLIGH_scalar_deleting_dtor(TESObjectLIGH* self, int flags
     TESObjectLIGH_dtor(self);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1439,7 +1439,7 @@ TESObjectLIGH* ConcreteFormFactory<TESObjectLIGH, static_cast<ENUM_FORM_ID>(34)>
     const int initialized = 2;
 
     const size_t formSize = 0x1c0;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESObjectLIGH_ctor(storage);
     }

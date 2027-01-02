@@ -43,10 +43,10 @@ namespace ns_hkcdWingedEdge_codeBegin {
 // src: PC_PDB_2019 0x1419465d0
 class hkcdWingedEdge {
 public:
-    static void codeEnd();
+    static void codeBegin();
 };
 
-void hkcdWingedEdge::codeEnd()
+void hkcdWingedEdge::codeBegin()
 {
 }
 }   // namespace ns_hkcdWingedEdge_codeBegin

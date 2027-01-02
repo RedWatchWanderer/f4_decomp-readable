@@ -1,6 +1,6 @@
 #include "TESForm.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "types/BGSKeyword.h"
@@ -158,9 +158,6 @@ class BSInputEnableLayer {
 public:
   ~BSInputEnableLayer() throw() {}
   unsigned DecRef() throw();
-  static void operator delete(void *p) throw() {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
 };
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>

@@ -8,7 +8,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "havok_base.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSAnimationDBData.h"
 #include "shared/Bucket.h"
 #include "shared/Container.h"
@@ -61,7 +61,7 @@ LoadedBehavior* LoadedBehavior_scalar_deleting_dtor(LoadedBehavior* apArg1, int 
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -162,7 +162,7 @@ QueuedHandles* BShkbHkxDB_QueuedHandles_scalar_deleting_dtor(QueuedHandles* self
 {
     self->~QueuedHandles();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1211,7 +1211,7 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(BSResource_Entry* object, void*
 // Allocates a heap object, initialises its base and clears its trailing fields.
 BSResource_Entry* BSResource_REntryCache_Create_BSAnimationDBData(void* owner, void* arID)
 {
-    BSResource_Entry* object = static_cast<BSResource_Entry*>(MemoryManager::Instance().Allocate(sizeof(BSResource_Entry), 0, false));
+    BSResource_Entry* object = static_cast<BSResource_Entry*>(operator new(sizeof(BSResource_Entry)));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->pNext = 0;

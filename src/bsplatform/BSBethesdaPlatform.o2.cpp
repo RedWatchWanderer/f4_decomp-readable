@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include <stdlib.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <functional>
 #include <utility>
 #include "BSTArray.h"
@@ -382,25 +382,25 @@ void BSBethesdaPlatform::Shutdown()
     void* coreServices = this->pCoreServicesManager;
     if (coreServices) {
         BSPlatform_BSCoreServicesManager_dtor(coreServices);
-        MemoryManager::Instance().Deallocate(coreServices, false);
+        operator delete(coreServices);
     }
     void* contentManager = this->pCreationClubManager;
     this->pCoreServicesManager = 0;
     if (contentManager) {
         BSPlatform_BSCreationClubManager_dtor(contentManager);
-        MemoryManager::Instance().Deallocate(contentManager, false);
+        operator delete(contentManager);
     }
     void* modsManager = this->pModsManager;
     this->pCreationClubManager = 0;
     if (modsManager) {
         BSPlatform_BSModsManager_dtor(modsManager);
-        MemoryManager::Instance().Deallocate(modsManager, false);
+        operator delete(modsManager);
     }
     void* accountManager = this->pAccountManager;
     this->pModsManager = 0;
     if (accountManager) {
         BSPlatform_BSBNetAccountManager_dtor(accountManager);
-        MemoryManager::Instance().Deallocate(accountManager, false);
+        operator delete(accountManager);
     }
     this->pAccountManager = 0;
 }
@@ -3527,19 +3527,19 @@ void BSPlatform::BSBethesdaPlatform::LogClientErrorToBNet(Logger::ClientModule a
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_LogClientErrorToBNet
 
 // @f4 0x142576d70  bsplatform/BSBethesdaPlatform.cpp:3498
-void BSPlatform_GetBNetResultString();
+const char* BSPlatform_GetBNetResultString();
 
-void BSPlatform_BSBethesdaPlatform_GetBNetResultString(void)
+const char* BSPlatform_BSBethesdaPlatform_GetBNetResultString(void)
 {
-    BSPlatform_GetBNetResultString();
+    return BSPlatform_GetBNetResultString();
 }
 
 // @f4 0x142576d80  bsplatform/BSBethesdaPlatform.cpp:3508
-void BSPlatform_GetBNetResultUserMessage();
+const char* BSPlatform_GetBNetResultUserMessage();
 
-void BSPlatform_BSBethesdaPlatform_GetBNetResultUserMessage(void)
+const char* BSPlatform_BSBethesdaPlatform_GetBNetResultUserMessage(void)
 {
-    BSPlatform_GetBNetResultUserMessage();
+    return BSPlatform_GetBNetResultUserMessage();
 }
 
 // @f4 0x142576d90  bsplatform/BSBethesdaPlatform.cpp:3539

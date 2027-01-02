@@ -61,7 +61,7 @@ struct Stream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
+    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -86,5 +86,5 @@ void NiCapsule::NiCapsule_SaveBinary(File* kStream)
 {
     NiSegment_SaveBinary(this, kStream);
     Stream* s = kStream->m_pkOstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(&m_fRadius, 4);
+    s->m_uiAbsoluteCurrentPos += s->DoWrite(&m_fRadius, 4);
 }

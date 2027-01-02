@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -88,9 +89,18 @@ void BSScript_SimpleAllocMemoryPagePolicy_dtor(void* self)
 
 // @f4 0x14271d330  bsscript/BSScriptMemoryPagePolicy.cpp:58
 // Returns the signed integer in the fourth slot of the block.
+namespace BSScript
+{
+struct SimpleAllocMemoryPagePolicy
+{
+    char pad0[0xC];
+    unsigned int uiMaxPageSizeC; // +0xC
+};
+}
+
 int BSScript_SimpleAllocMemoryPagePolicy_MaximumPageSize(int* block)
 {
-    return block[3];
+    return reinterpret_cast<BSScript::SimpleAllocMemoryPagePolicy*>(block)->uiMaxPageSizeC;
 }
 
 // @f4 0x14271d340  bsscript/BSScriptMemoryPagePolicy.cpp:65
@@ -207,11 +217,19 @@ void SimpleAllocMemoryPagePolicy::BSScript_SimpleAllocMemoryPagePolicy_DisposePa
 }   // namespace ns_BSScript_SimpleAllocMemoryPagePolicy_DisposePage
 
 // @f4 0x14271d6a0  bsscript/BSScriptMemoryPagePolicy.h:33
+namespace BSScript
+{
+struct MemoryPage
+{
+    unsigned int uiPageSize; // +0x0
+};
+}
+
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
 uint64_t BSScript_MemoryPage_ctor(uint64_t self, uint64_t auiSizeInBytes)
 {
-    *reinterpret_cast<uint32_t*>(self) = static_cast<uint32_t>(auiSizeInBytes);
+    reinterpret_cast<BSScript::MemoryPage*>(self)->uiPageSize = static_cast<uint32_t>(auiSizeInBytes);
     memset_2((self + 4), 0, static_cast<uint32_t>(auiSizeInBytes));
     return self;
 }
@@ -222,7 +240,7 @@ namespace ns_BSScript_MemoryPage_operator_new {
 // Allocates base + extra bytes on the engine heap.
 void* BSScript_MemoryPage_operator_new(size_t auiObjectSize, uint32_t auiPageSizeInBytes)
 {
-    return MemoryManager::Instance().Allocate(auiObjectSize + auiPageSizeInBytes, 0, false);
+    return ourMalloc(auiObjectSize + auiPageSizeInBytes);
 }
 }   // namespace ns_BSScript_MemoryPage_operator_new
 
@@ -259,7 +277,7 @@ BSScript::IMemoryPagePolicy* BSScript_IMemoryPagePolicy_scalar_deleting_dtor(BSS
     policy->BSScript::IMemoryPagePolicy::~IMemoryPagePolicy();
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(policy, false);
+        operator delete(policy);
     }
     return policy;
 }
@@ -274,7 +292,7 @@ void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSScript_SimpleAllocMemoryPagePolicy_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -306,7 +324,7 @@ struct SizedBuffer
 bool BSScript_IMemoryPagePolicy_CreatePage(uint32_t uiSizeInBytes, SizedBuffer** apNewPage) throw()
 {
     ScopedMemoryContext scope(0x12);
-    SizedBuffer* mem = (SizedBuffer*)MemoryManager::Instance().Allocate((size_t)uiSizeInBytes + 4, 0, false);
+    SizedBuffer* mem = (SizedBuffer*)ourMalloc((size_t)uiSizeInBytes + 4);
     SizedBuffer* buf;
     if (mem)
     {

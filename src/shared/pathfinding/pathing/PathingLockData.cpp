@@ -1,6 +1,6 @@
 // Functions of shared/pathfinding/pathing/PathingLockData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <new>
@@ -215,7 +215,7 @@ struct PathingLockData {
 
 void* PathingLockData_Copy(const PathingLockData* src)
 {
-    uint8_t* mem = (uint8_t*)MemoryManager::Instance().Allocate(0x48, 0, false);
+    uint8_t* mem = (uint8_t*)operator new(0x48);
     uint8_t* obj;
     if (mem)
     {
@@ -746,7 +746,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingLockData(PolymorphicObject
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -764,7 +764,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingLockData(PolymorphicObject
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -789,7 +789,7 @@ IBSTCreator<BSPathingLockData>* BSTDerivedCreator_PathingLockData_BSPathingLockD
 {
     object->IBSTCreator<BSPathingLockData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -798,7 +798,7 @@ IBSTCreator<BSPathingLockData>* BSTDerivedCreator_PathingLockData_BSPathingLockD
 // @f4 0x14077aca0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPathingLockData {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSPathingLockData(void** self, uint32_t flags) {
@@ -826,7 +826,7 @@ IBSTCreator<BSPathingLockData>* IBSTCreator_BSPathingLockData_ScalarDeletingDest
 {
     creator->IBSTCreator<BSPathingLockData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -842,7 +842,7 @@ void* BSPathingLockData_scalar_deleting_dtor(PolymorphicObject* object, uint32_t
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -853,7 +853,7 @@ namespace ns_PathingLockData_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 struct ActorLockData;
@@ -937,8 +937,7 @@ struct PathingLockData : RefCountedPathingData
 
 PathingLockData* BSTDerivedCreator_PathingLockData_BSPathingLockData_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(PathingLockData), 0, false);
-    return new (memory) PathingLockData;
+    return new PathingLockData;
 }
 }   // namespace ns_BSTDerivedCreator_PathingLockData_BSPathingLockData_Create
 

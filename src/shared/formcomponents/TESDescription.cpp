@@ -17,6 +17,7 @@
 #include "types/ScrapHeap.h"
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14014fa00  shared/formcomponents/TESDescription.cpp:67
 extern void BGSLocalizedStringDL_ctor(BGSLocalizedStringDL *string);
@@ -87,6 +88,12 @@ void TESDescription::Get(BSString* arOutString, TESForm* apForm)
 
 // @f4 0x14014fb50  shared/formcomponents/TESDescription.cpp:186
 namespace ns_TESDescription_GetDescriptionFormatted {
+struct TESDataHandler
+{
+    char pad0[0x1010];
+    unsigned char bLoadingFiles; // +0x1010
+};
+
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 extern unsigned char TESDescription_RTTI_Type_Descriptor[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -102,62 +109,32 @@ void TESDescription_GetDescriptionFormatted(__int64 self, __int64 arBuffer, __in
 {
     struct { __int64 q[4]; } func;
     __int64 v1003;
-    __int64 v1004;
     __int64 v1005;
-    __int64 v1006;
     __int64 v1007;
-    __int64 v1008;
     __int64 v1009;
-    unsigned int v1010;
-    __int64 v1011;
-    __int64 v1024;
-    __int64 v1025;
-    __int64 v1026;
-    __int64 v1040;
-    __int64 v1041;
     __int64 v1055;
-    __int64 v1056;
-    __int64 v1057;
-    __int64 v1071;
-    unsigned int v1072;
-    __int64 v1073;
     v1003 = *(__int64*)BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-    v1004 = self;
     v1005 = (unsigned int)0;
-    v1006 = arBuffer;
     *(__int64*)((char*)((__int64)&func) + 16) = apBeginAngleBracketTag;
     *(__int64*)((char*)((__int64)&func) + 24) = apEndAngleBracketTag;
     *(__int64*)((char*)((__int64)&func)) = v1005;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     *(int*)((char*)((__int64)&func) + 8) = (int)((unsigned int)(v1005));
-    if (*(unsigned char*)((char*)(v1003) + 4112) == (unsigned char)(v1005)) {
+    if (reinterpret_cast<TESDataHandler*>(v1003)->bLoadingFiles == (unsigned char)(v1005)) {
         v1007 = apForm;
         if (v1007 == (__int64)0) {
-            v1008 = (__int64)TESForm_RTTI_Type_Descriptor;
             v1009 = (__int64)TESDescription_RTTI_Type_Descriptor;
-            v1010 = (unsigned int)0;
-            v1011 = v1004;
-            v1007 = RTDynamicCast(v1011, (int)(v1010), v1009, v1008, (int)(v1005));
+            v1007 = RTDynamicCast(self, (int)(0), v1009, (__int64)TESForm_RTTI_Type_Descriptor, (int)(v1005));
         }
-        v1024 = v1007;
-        v1025 = v1006;
-        v1026 = v1004;
-        TESDescription_LoadDescriptionFromFile(v1026, v1025, v1024);
+        TESDescription_LoadDescriptionFromFile(self, arBuffer, v1007);
     }
-    v1040 = (__int64)&func;
-    v1041 = v1006;
-    ReplaceTagsWithText_DescriptionReplaceTagsFunc(v1041, v1040);
+    ReplaceTagsWithText_DescriptionReplaceTagsFunc(arBuffer, (__int64)&func);
     v1055 = *(__int64*)((char*)((__int64)&func));
     if (v1055 != (__int64)0) {
         if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
-            v1056 = (__int64)MemoryManager_Instance_uiinitFence;
-            v1057 = (__int64)MemoryManager_Instance_cbuffer;
-            MemoryManager_UpdateInitState(v1057, v1056);
+            MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
         }
-        v1071 = (__int64)MemoryManager_Instance_cbuffer;
-        v1072 = (unsigned int)0;
-        v1073 = v1055;
-        MemoryManager_Deallocate(v1071, v1073, (int)(v1072));
+        MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, v1055, (int)(0));
     }
     return;
 }
@@ -313,7 +290,7 @@ void DescriptionReplaceTagsFunc_dtor(DescriptionReplaceTagsFunc* apArg1)
     void* obj = apArg1->cBuffer.pString;
     if (obj != nullptr)
     {
-        MemoryManager::Instance().Deallocate(obj, false);
+        operator delete[](obj);
         apArg1->cBuffer.pString = nullptr;
     }
 }
@@ -360,7 +337,7 @@ BaseFormComponent* TESDescription_scalar_deleting_dtor(BaseFormComponent* object
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -1437,7 +1437,7 @@ public:
 
 protected:
   char m_pad0[0x100];
-  StepWorkingData *m_characters;
+  StepWorkingData *m_workingData;
   char m_pad1[8];
   hkbSharedEventQueue *m_sharedEventQueue;
 };
@@ -1445,10 +1445,10 @@ protected:
 // src: PC_PDB_2019 0x1418c3cb0
 void hkbWorld::transferSharedEvents() {
   if (m_sharedEventQueue->m_queue_m_size > 0) {
-    hkLocalPointerMap<const hkbCharacter *, hkbEventQueue *> characterToEventQueue(m_characters->m_numCharacters);
-    hkLocalPointerMap<const hkbCharacter *, int> characterToId(m_characters->m_numCharacters);
-    for (int i = 0; i < m_characters->m_numCharacters; i++) {
-      const hkbCharacter *character = m_characters->m_contexts[i].m_character;
+    hkLocalPointerMap<const hkbCharacter *, hkbEventQueue *> characterToEventQueue(m_workingData->m_numCharacters);
+    hkLocalPointerMap<const hkbCharacter *, int> characterToId(m_workingData->m_numCharacters);
+    for (int i = 0; i < m_workingData->m_numCharacters; i++) {
+      const hkbCharacter *character = m_workingData->m_contexts[i].m_character;
       characterToEventQueue.insert(character, character->m_eventQueue);
       characterToId.insert(character, i);
     }

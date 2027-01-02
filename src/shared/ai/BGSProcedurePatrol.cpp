@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <type_traits>
 #include <stdint.h>
 #include "BSSpinLock.h"
@@ -50,6 +51,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
 #include "shared/IBSTCreator.h"
+#include "types/BGSProcedureCleanUpContext.h"
 class IProcedureTreeExecState;
 
 // @f4 0x1406ebe90  bsmain/BSModelDB.h:365
@@ -859,7 +861,7 @@ void BGSProcedurePatrol_BuildAppropriatePathingRequest(const BGSProcedurePatrol*
     unsigned flyState = (ractor->nFlyState >> 14) & 7;
     if (flyState != 0 && flyState != 5)
     {
-        void* mem = MemoryManager::Instance().Allocate(0x160, 0, false);
+        void* mem = operator new(0x160);
         PathingRequestFly* fly;
         if (mem != nullptr)
         {
@@ -887,7 +889,7 @@ void BGSProcedurePatrol_BuildAppropriatePathingRequest(const BGSProcedurePatrol*
     }
     else
     {
-        void* mem = MemoryManager::Instance().Allocate(0x140, 0, false);
+        void* mem = operator new(0x140);
         PathingRequest* request;
         if (mem != nullptr)
             request = (PathingRequest*)PathingRequest_ctor(mem);
@@ -1526,6 +1528,12 @@ void BGSProcedurePatrolExecState_RecycleChildren(int64_t self)
 
 // @f4 0x1406f0450  shared/ai/BGSProcedurePatrol.cpp:2235
 namespace ns_BGSProcedurePatrolExecState_CleanUp {
+struct BGSProcedurePatrolExecState
+{
+    char pad0[0x48];
+    uint64_t spPathRequest; // +0x48
+};
+
 uint64_t Actor_DoesFly(uint64_t);
 uint64_t Actor_StartFlight(uint64_t, uint32_t);
 struct InterlockedWord4At8 {
@@ -1538,9 +1546,9 @@ public:
     virtual ~PathingRequest();
 };
 
-void BGSProcedurePatrolExecState_CleanUp(uint64_t self, uint64_t arCleanUpContext)
+void BGSProcedurePatrolExecState_CleanUp(uint64_t self, BGSProcedureCleanUpContext* arCleanUpContext)
 {
-    const uint64_t actor = *reinterpret_cast<const uint64_t*>(arCleanUpContext);
+    const uint64_t actor =reinterpret_cast<const uint64_t&>(arCleanUpContext->rActor);
     const uint64_t callResult191 = Actor_DoesFly(actor);
     if (static_cast<uint8_t>(callResult191) != 0) {
         const uint8_t oldInitInFlight = *reinterpret_cast<const uint8_t*>(self + 0x7a);
@@ -1551,10 +1559,9 @@ void BGSProcedurePatrolExecState_CleanUp(uint64_t self, uint64_t arCleanUpContex
                 Actor_StartFlight(actor, FLY_STATE_CRUISING);
                 const uint64_t oldPathRequest = *reinterpret_cast<const uint64_t*>(self + 0x48);
                 if (oldPathRequest != 0) {
-                    *reinterpret_cast<uint64_t*>(self + 0x48) = 0;
+                    reinterpret_cast<BGSProcedurePatrolExecState*>(self)->spPathRequest = 0;
                     const uint32_t atomicValue851 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPathRequest)->value));
                     if (atomicValue851 == 0) {
-                        const uint64_t value911 = *reinterpret_cast<const uint64_t*>(oldPathRequest);
                         delete reinterpret_cast<PathingRequest*>(oldPathRequest);
                     }
                 }
@@ -1745,7 +1752,7 @@ struct BGSProcedurePatrolExecState {
     PatrolActorPackageData* pPatrolData;
     uint64_t pUseIdleMarkerExecState;
     BGSProcedureSitSleepExecState* pSitSleepExecState;
-    uint64_t unk28;
+    uint64_t FurnTarget;
     uint64_t unk30;
     uint64_t FurnTarget_NameAndFlags;
     PackageTarget* FurnTarget_Pointer;
@@ -1783,7 +1790,7 @@ void BGSProcedurePatrolExecState_InitLoadGame(BGSProcedurePatrolExecState* task,
             PackageTarget_SetTargType(ppackTarget, PTT_REFERENCE);
             Handle second;
             PackageTarget_SetTargReference_BSPointerHandle(ppackTarget, *task->pPatrolData->PatrolActorPackageData_GetCurrentReference(&second));
-            BGSProcedureSitSleepExecState_SetExternalTarget(task->pSitSleepExecState, &task->unk28);
+            BGSProcedureSitSleepExecState_SetExternalTarget(task->pSitSleepExecState, &task->FurnTarget);
         }
         else
         {
@@ -2462,7 +2469,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedurePatrol_BSTCreateFactory
 {
     object->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2479,7 +2486,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedurePatrol(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2495,7 +2502,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedurePatrolParamTypes(void* ap
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2511,7 +2518,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedurePatrolExecState(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2535,7 +2542,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedurePatrol_ScalarDeletingDest
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2559,7 +2566,7 @@ void* BGSProcedurePatrol::BGSProcedurePatrol_scalar_deleting_dtor(unsigned int f
 {
 	this->BGSProcedurePatrol::~BGSProcedurePatrol();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2574,7 +2581,7 @@ void* BGSProcedurePatrolExecState_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSProcedurePatrolExecState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2589,7 +2596,7 @@ void* BSPathingLocation_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingLocation_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

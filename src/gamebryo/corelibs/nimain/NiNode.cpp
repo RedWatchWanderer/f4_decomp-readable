@@ -49,6 +49,7 @@
 #include "types/NiCamera.h"
 #include "types/NiCullingProcess.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141b984c0  gamebryo/corelibs/nimain/NiNode.cpp:845
 namespace ns_NiNode_CopyMembers {
@@ -664,12 +665,10 @@ void NiNode_InsertChildAt(uint64_t self, uint32_t i, uint64_t pkChild)
         NiTArray_InsertAt(self + 0x120, i, reinterpret_cast<uintptr_t>(&outputValue1));
         const uint32_t atomicValue721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(pkChild)->value));
         if (atomicValue721 == 0) {
-            const uint64_t value781 = *reinterpret_cast<const uint64_t*>(pkChild);
             reinterpret_cast<NiRefObject*>(pkChild)->DeleteThis();
         }
         const uint32_t atomicValue871 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(pkChild)->value));
         if (atomicValue871 == 0) {
-            const uint64_t value931 = *reinterpret_cast<const uint64_t*>(pkChild);
             reinterpret_cast<DispatchInterface141b98ae0_63*>(pkChild)->DeleteThis();
         }
     }
@@ -754,7 +753,7 @@ struct NiNode {
     uint64_t m_uFlags;
     uint64_t uiUserData;
     uint64_t unk118;
-    uint64_t unk120;
+    uint64_t m_kChildren;
     NiAVObject** m_kChildren_m_pBase;
     uint16_t m_kChildren_m_usMaxSize;
     uint16_t m_kChildren_m_usSize;
@@ -786,7 +785,7 @@ void DetachChild_141b98ba0(NiNode* self, NiAVObject* pkChild, NiAVObject** aspAV
             NiAVObject_DetachParent(child);
 
             NiPointerConv_141b98ba0 removed;
-            NiTArray_RemoveAt_NiAVObject_NiTNewInterface(&self->unk120, &removed.m_pObject, index);
+            NiTArray_RemoveAt_NiAVObject_NiTNewInterface(&self->m_kChildren, &removed.m_pObject, index);
             if (removed && _InterlockedDecrement(&removed->m_uiRefCount) == 0)
                 removed->DeleteThis();
 
@@ -2699,7 +2698,7 @@ void NiTNewInterface_NiPointer_NiAVObject_Deallocate(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiTArray_scalar_deleting_dtor_NiAVObject_NiTNewInterface(void** self, uint32_t flags) {
@@ -2719,7 +2718,7 @@ void NiTNewInterface_NiPointer_NiAVObject_Deallocate(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiTObjectArray_NiPointer_NiAVObject_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -2866,13 +2865,13 @@ namespace ns_NiNode_GetRTTI {
 class NiRTTI;
 extern char NiNode_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class NiNode
 {
 public:
     const void* NiNode_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::NiNode_GetRTTI() const
+const void* NiNode::NiNode_GetRTTI() const
 {
     return &NiNode_ms_RTTI;
 }

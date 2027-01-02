@@ -2,7 +2,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -12,18 +12,6 @@
 #include "shared/BSStorage.h"
 #include "BSTEventSink.h"
 #include "BSScrapArray.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 // src: PC_PDB_2019 0x142742f40 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, method and layout of the stand-in types)
@@ -231,6 +219,8 @@ namespace BSScript
     {
     public:
         ~Object();
+        // The class has an operator delete of its own, over ourFree.
+        static void operator delete(void* memory) { ourFree(memory); }
         unsigned int DecRef();
 
         unsigned int bConstructed : 1;

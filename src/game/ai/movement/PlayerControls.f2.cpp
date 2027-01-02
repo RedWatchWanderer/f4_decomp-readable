@@ -56,6 +56,7 @@
 #include "types/bhkCharacterController.h"
 #include "layout/ButtonEvent.h"
 #include "NiPointer.h"
+#include "fields/PlayerControls.h"
 
 // @f4 0x140f42340  game/ai/movement/PlayerControls.cpp:876
 // Source record inspected by the predicate; the two floats sit at +0x38/+0x3c.
@@ -305,7 +306,7 @@ void PlayerControls::HandleMovementInput()
         else
             uiNewMoveMode |= 0x20;
 
-        if (BSInputDeviceManager_IsGamepadConnected((void*)BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || *(bool*)((char*)this + 0x89))
+        if (BSInputDeviceManager_IsGamepadConnected((void*)BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || reinterpret_cast<fields::PlayerControls*>(this)->Data_bRunning)
             uiNewMoveMode |= 0x80;
         else
             uiNewMoveMode |= 0x40;
@@ -2621,9 +2622,7 @@ void ToggleRunHandler_HandleEvent(ToggleRunHandler* self, layout::ButtonEvent* a
     if (_mm_cvtss_f32(_mm_setzero_ps()) == value31) {
         const float heldDownSecs = apEvent->fHeldDownSecs;
         if (!(_mm_cvtss_f32(_mm_setzero_ps()) > heldDownSecs)) {
-            PlayerControlsData* value151 = self->rData;
-            const uint8_t value191 = value151->bRunning;
-            value151->bRunning = static_cast<uint8_t>(value191 == 0);
+            self->rData->bRunning = static_cast<uint8_t>(self->rData->bRunning == 0);
         }
     }
     apEvent->eHandled = 2;

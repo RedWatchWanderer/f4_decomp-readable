@@ -10,6 +10,7 @@
 #include <string.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/FixedStr.h"
 #include "shared/HashEntry.h"
 #include "shared/HashMap.h"
@@ -51,7 +52,7 @@ void BSScript_Internal_EventRelay_RemoveAllRelays(void* a, layout::BSTSmartPoint
         if (r == 0)
         {
             BSScript_Object_dtor(q);
-            MemoryManager::Instance().Deallocate(q, false);
+            ourFree(q);
         }
     }
 }
@@ -817,47 +818,31 @@ uint8_t BSScriptInternalEventRelay_lambda_52f4adbe_operator_call(__int64 self, _
     struct { __int64 q[6]; } sourceObj;
     __int64 v1006;
     unsigned char v1007;
-    __int64 v1008;
-    __int64 v1009;
     __int64 v1010;
     __int64 v1011;
-    __int64 v1012;
     __int64 string;
     __int64 v1026;
     __int64 v1027;
-    __int64 v1028;
     __int64 object2;
-    int v1032;
-    __int64 v1030;
-    __int64 v1031;
     unsigned char v1037;
     __int64 v1046;
     __int64 v1047;
     __int64 v1048;
     __int64 v1049;
     __int64 v1050;
-    __int64 v1051;
-    __int64 v1052;
     unsigned char v1057;
     __int64 v1066;
     __int64 v1067;
     __int64 v1068;
-    __int64 v1069;
     __int64 v1074;
     __int64 v1083;
-    __int64 v1084;
-    __int64 v1085;
     __int64 v1099;
     __int64 v1100;
     __int64 v1101;
     __int64 v1115;
     __int64 v1116;
-    __int64 v1129;
-    __int64 v1130;
     unsigned char v1135;
     unsigned int v1144;
-    __int64 v1145;
-    unsigned int v1146;
     __int64 v1160;
     __int64 v1161;
     __int64 v1162;
@@ -888,48 +873,36 @@ uint8_t BSScriptInternalEventRelay_lambda_52f4adbe_operator_call(__int64 self, _
     __int64 v_w_rsp;
     v1006 = *(__int64*)((char*)(self));
     v1007 = (unsigned char)0;
-    v1008 = arArgs;
-    v1009 = self;
     if (*(__int64*)((char*)(v1006)) == 0) {
         v1010 = *(__int64*)((char*)(self) + 24);
         v1011 = *(__int64*)((char*)(v1010));
-        v1012 = v1011 + (__int64)16;
-        string = BSFixedString_QString(v1012);
-        v1026 = *(__int64*)((char*)(v1009) + 8);
-        v1027 = *(__int64*)((char*)(v1009) + 16);
-        v1028 = *(__int64*)((char*)(v1026));
-        object2 = (__int64)((SmartPtr*)(*(void**)((char*)(v1009) + 16)))->object;
-        v1030 = string;
-        v1031 = *(__int64*)((char*)(v1009));
-        v1032 = 0;
-        v1037 = DoPolicyCall((IVirtualMachine*)(v1026), (SmartPtr*)(v1027), (void*)(v1030), v1032, (SmartPtr*)(v1009), v1007);
+        string = BSFixedString_QString(v1011 + (__int64)16);
+        v1026 = *(__int64*)((char*)(self) + 8);
+        v1027 = *(__int64*)((char*)(self) + 16);
+        object2 = (__int64)((SmartPtr*)(*(void**)((char*)(self) + 16)))->object;
+        v1037 = DoPolicyCall((IVirtualMachine*)(v1026), (SmartPtr*)(v1027), (void*)(string), 0, (SmartPtr*)(self), v1007);
         if (v1037 != (unsigned char)0) {
-            v1046 = *(__int64*)((char*)(v1009));
+            v1046 = *(__int64*)((char*)(self));
             if (*(__int64*)((char*)(v1046)) != 0) goto LocalL;
         }
-        v1047 = *(__int64*)((char*)(v1009) + 24);
-        v1048 = *(__int64*)((char*)(v1009) + 8);
-        v1049 = *(__int64*)((char*)(v1009));
+        v1047 = *(__int64*)((char*)(self) + 24);
+        v1048 = *(__int64*)((char*)(self) + 8);
+        v1049 = *(__int64*)((char*)(self));
         v1050 = *(__int64*)((char*)(v1047));
-        v1051 = *(__int64*)((char*)(v1048));
-        v1052 = v1050 + (__int64)16;
-        v1057 = ((vc1*)(v1048))->s23(v1052, v1049);
+        v1057 = ((vc1*)(v1048))->s23(v1050 + (__int64)16, v1049);
         if (v1057 != (unsigned char)0) {
-            v1066 = *(__int64*)((char*)(v1009));
+            v1066 = *(__int64*)((char*)(self));
             if (*(__int64*)((char*)(v1066)) != 0) {
-                v1067 = *(__int64*)((char*)(v1009) + 8);
-                v1068 = *(__int64*)((char*)(v1009) + 16);
-                v1069 = *(__int64*)((char*)(v1067));
+                v1067 = *(__int64*)((char*)(self) + 8);
+                v1068 = *(__int64*)((char*)(self) + 16);
                 v1074 = ((vc2*)(v1067))->s53();
                 v1083 = *(__int64*)((char*)(v1068));
-                v1084 = v1066;
-                v1085 = v1074;
-                BSScript_ObjectBindPolicy_BindObject(v1085, v1084, v1083);
+                BSScript_ObjectBindPolicy_BindObject(v1074, v1066, v1083);
             }
         }
     }
 LocalL:;
-    v1099 = *(__int64*)((char*)(v1009));
+    v1099 = *(__int64*)((char*)(self));
     if (*(__int64*)((char*)(v1099)) != 0) {
         v1100 = (__int64)0;
         v1101 = (__int64)&sourceObj + (__int64)40;
@@ -937,28 +910,24 @@ LocalL:;
         *(__int64*)((char*)((__int64)&sourceObj) + 24) = v1100;
         *(int*)((char*)((__int64)&sourceObj) + 32) = (int)((unsigned int)(v1100));
         BSTArrayBase_ctor(v1101);
-        v1115 = *(__int64*)((char*)(v1009) + 32);
+        v1115 = *(__int64*)((char*)(self) + 32);
         v1116 = *(__int64*)((char*)(v1115) + 24);
         if (v1116 == (__int64)0) {
             BadFunctionCall();
         }
-        v1129 = *(__int64*)((char*)(v1116));
-        v1130 = (__int64)&sourceObj + (__int64)16;
-        v1135 = ((vc3*)(v1116))->s2(v1130);
+        v1135 = ((vc3*)(v1116))->s2((__int64)&sourceObj + (__int64)16);
         v1007 = v1135;
         if (v1135 != (unsigned char)0) {
             v1144 = (unsigned int)(*(int*)((char*)((__int64)&sourceObj) + 40));
-            v1145 = v1008;
-            v1146 = v1144 + (unsigned int)1;
-            BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(v1145, (int)(v1146));
-            v1160 = *(__int64*)((char*)(v1009) + 24);
-            v1161 = *(__int64*)((char*)(v1009));
+            BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, (int)(v1144 + (unsigned int)1));
+            v1160 = *(__int64*)((char*)(self) + 24);
+            v1161 = *(__int64*)((char*)(self));
             *(__int64*)((char*)((__int64)&sourceObj)) = v1100;
             v1162 = (__int64)&sourceObj;
             *(__int64*)((char*)((__int64)&sourceObj) + 8) = v1100;
             *(int*)((char*)((__int64)&sourceObj)) = (int)((unsigned int)(v1100));
             BSScript_Variable_FromObject_ObjectTypeInfo(v1162, v1161, v1160);
-            v1176 = *(__int64*)((char*)(v1008) + 8);
+            v1176 = *(__int64*)((char*)(arArgs) + 8);
             v1177 = (__int64)&sourceObj;
             BSScript_Variable_Assign(v1176, v1177);
             v1191 = (unsigned int)(v1100);
@@ -970,7 +939,7 @@ LocalL:;
                     v1195 = v1192;
                     v1196 = v1194 + *(__int64*)((char*)((__int64)&sourceObj) + 24);
                     v1197 = v1195 << (unsigned char)4;
-                    v1198 = v1197 + *(__int64*)((char*)(v1008) + 8);
+                    v1198 = v1197 + *(__int64*)((char*)(arArgs) + 8);
                     BSScript_Variable_Assign(v1198, v1196);
                     v1191 = v1192;
                 } while (v1192 < (unsigned int)*(int*)((char*)((__int64)&sourceObj) + 40));
@@ -2071,7 +2040,7 @@ BSTScatterTableBase* BSTScatterTableBase_ctor_EventRelay(BSTScatterTableBase* ta
     table->pTerminator = &BSTScatterTableKernel_deadbeef_TargetList;
     BSTScatterTableEntry* entries;
     if (auiSize != 0) {
-        entries = static_cast<BSTScatterTableEntry*>(MemoryManager::Instance().Allocate(capacity * sizeof(BSTScatterTableEntry), 0, false));
+        entries = static_cast<BSTScatterTableEntry*>(ourMalloc(capacity * sizeof(BSTScatterTableEntry)));
     } else {
         entries = 0;
     }
@@ -2122,9 +2091,9 @@ char* BSTScatterTableEntry_ctor_EventRelay(char* self, char* apNext, char* aKey,
 {
     BSFixedString_ctor_2(self, aKey);
     *reinterpret_cast<char**>((self + 0x8)) = *reinterpret_cast<char**>(aValue);
-    char* value3 = *reinterpret_cast<char**>(aValue);
-    if (value3 != 0) {
-        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value3));
+    char* targetList = *reinterpret_cast<char**>(aValue);
+    if (targetList != 0) {
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(targetList));
     }
     *reinterpret_cast<char**>((self + 0x10)) = apNext;
     return self;
@@ -2200,7 +2169,7 @@ void BSScript_Internal_EventRelay_RemoveObjectFunctor_dtor(RemoveObjectFunctor* 
     void* object = holder->pTargetObj.pPtr;
     if (object && !BSScript_Object_DecRef(object)) {
         BSScript_Object_dtor(object);
-        MemoryManager::Instance().Deallocate(object, false);
+        ourFree(object);
     }
 }
 }   // namespace ns_BSScript_Internal_EventRelay_RemoveObjectFunctor_dtor
@@ -2444,11 +2413,6 @@ class CachedErrorMessageImpl_3a5d9d4f : public CachedErrorMessage
 public:
     CachedErrorMessageImpl_3a5d9d4f* ScalarDeletingDestructor(unsigned int flags);
 
-    static void operator delete(void* block)
-    {
-        MemoryManager::Instance().Deallocate(block, false);
-    }
-
     BSFixedString sCachedValue;  // 10
 };
 
@@ -2468,7 +2432,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_52f4adbe(void** self, uint32_t flags) {

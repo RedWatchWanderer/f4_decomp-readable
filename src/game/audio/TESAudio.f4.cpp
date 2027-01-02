@@ -12,6 +12,7 @@
 #include "BSSimpleList.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstdint>
 #include "BSTEventSink.h"
 #include "Setting.h"
@@ -156,7 +157,7 @@ void KillSDM()
                     void* sound = cursor[-1];
                     if (sound != nullptr)
                     {
-                        MemoryManager::Instance().Deallocate(sound, false);
+                        operator delete(sound);
                     }
                     *cursor = nullptr;
                 }
@@ -644,7 +645,7 @@ struct SoundHandleMap {
             BSSoundHandle *handle = entry->value;
             if (handle) {
               BSSoundHandle_FadeOutAndRelease(handle, 300);
-              MemoryManager::Instance().Deallocate(handle, false);
+              operator delete(handle);
             }
             entry->pNext = 0;
           }
@@ -1283,10 +1284,6 @@ namespace ns_MenuModeHandler_InitSDM {
 
 // The engine's global deallocation, through its memory manager
 // src: PC_PDB_2019 0x140003110 (the parameter apPtr)
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140c8f7f0 (function name and the local menusToCheck)
 // src: PDB 1.10.155 (class, struct, enumeration, enumerator, member, method and template argument names, the layouts of
@@ -2106,7 +2103,6 @@ namespace {
 
 class ChildMarkerSet : public BSIntrusiveRefCounted {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     BSTSet<BSPointerHandle<TESObjectREFR> > markers;
@@ -2842,7 +2838,7 @@ BGSSoundCategory* BGSAudio_QMasterSoundCategory();
 
 namespace BGSAudio
 {
-    float QPipboyRadioMinFrequency();
+    float QDefaultSpeedOfSound();
     BGSReverbParameters* QPlayerVoiceHelmetReverb();
     void RegisterAllKeywordMappings();
 }
@@ -2941,7 +2937,7 @@ namespace
         if (akEvent.eStage == MainStatus::StageEvent::STAGE_DATA_LOADED)
         {
             ESMLoaded = true;
-            BSAudioManager_QInstance()->SetSpeedOfSound(BGSAudio::QPipboyRadioMinFrequency());
+            BSAudioManager_QInstance()->SetSpeedOfSound(BGSAudio::QDefaultSpeedOfSound());
             BGSSoundCategory* pNonDialog = BGSAudio_QNonDialogVoiceSoundCategory();
             NonDialogSubCategory_pNonDialogVoiceCategory = pNonDialog ? &pNonDialog->kSoundCategory : 0;
             BGSReverbParameters* pReverb = BGSAudio::QPlayerVoiceHelmetReverb();

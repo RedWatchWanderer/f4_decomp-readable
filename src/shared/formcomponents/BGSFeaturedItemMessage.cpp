@@ -6,7 +6,7 @@
 #include <typeinfo>
 #include "types/BGSMessage.h"
 #include "types/BGSFeaturedItemMessage.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140049b10  shared/formcomponents/BGSFeaturedItemMessage.cpp:25
 namespace ns_BGSFeaturedItemMessage_ctor {
@@ -89,7 +89,7 @@ void BGSFeaturedItemMessage_InitComponent(uint64_t self, uint64_t apOwner)
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult341);
             const uint64_t callResult561 = TESForm_GetFormByNumericID(outputValue1);
             const uint64_t callResult881 = RTDynamicCast(callResult561, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSMessage_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(self + 0x8) = callResult881;
+            reinterpret_cast<uint64_t&>(reinterpret_cast<BGSFeaturedItemMessage*>(self)->pFeaturedItemMessage) = callResult881;
         }
     }
 }
@@ -176,7 +176,7 @@ void* BGSFeaturedItemMessage_scalar_deleting_dtor(Object* apArg1, unsigned char 
     apArg1->m0 = BaseFormComponent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

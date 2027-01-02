@@ -2296,7 +2296,7 @@ struct Processor {
     virtual void v5();
     virtual void v6();
     virtual void v7();
-    virtual void Process(ListNode* node, void* arg, int flags);
+    virtual void Evict(ListNode* node, void* arg, int flags);
 };
 
 struct MeshCacheListSet {
@@ -2321,7 +2321,7 @@ bool Scaleform_Render_MeshCacheListSet_EvictPendingFree(MeshCacheListSet* self, 
             if (node->fence->valid && node->fence->impl)
                 node->fence->impl->WaitFence(Fence_Vertex);
         }
-        self->pCache->Process(node, a, 0);
+        self->pCache->Evict(node, a, 0);
         node = next;
     }
     return false;
@@ -3447,11 +3447,22 @@ uint8_t Scaleform_Render_MeshCache_SetLargeMeshIndices(uint64_t self, uint64_t p
 }   // namespace ns_Scaleform_Render_MeshCache_SetLargeMeshIndices
 
 // @f4 0x14243dec0  Scaleform/render/Render_MeshCache.cpp:1001
+namespace Scaleform
+{
+namespace Render
+{
+struct VertexFormat
+{
+    unsigned int Size; // +0x0
+};
+}
+}
+
 uint64_t Scaleform_Render_ConvertVertices_Buffered_Render_Vertex(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t, uint64_t);
 
 uint8_t Scaleform_Render_MeshCache_SetLargeMeshVertices(uint64_t self, uint64_t pcacheItem, uint64_t pSourceFormat, uint64_t vertexOffset, uint64_t pvertices, uint64_t vertexCount, uint64_t pDestFormat, uint64_t pdestStart)
 {
-    const uint32_t size = *reinterpret_cast<const uint32_t*>(pDestFormat);
+    const uint32_t size =reinterpret_cast<Scaleform::Render::VertexFormat*>(pDestFormat)->Size;
     Scaleform_Render_ConvertVertices_Buffered_Render_Vertex(pSourceFormat, pvertices, pDestFormat, ((vertexOffset * static_cast<uint64_t>(size)) + pdestStart), static_cast<uint32_t>(vertexCount), 0);
     return 1;
 }
@@ -3519,18 +3530,15 @@ void Scaleform_Render_MeshCache_SetRQCacheInterface(MeshCache* self, layout::Ren
             return;
         }
         rqCaches->pCaches[0] = reinterpret_cast<layout::Render_CacheBase*>(self);
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_35*>(self)->AreBuffersLocked();
         if (static_cast<uint8_t>(callResult1) == 0) {
             return;
         }
-        layout::Render_RQCacheInterface* value6 = self->pRQCaches;
-        value6->LockFlags = (value6->LockFlags | 1);
+        self->pRQCaches->LockFlags = (self->pRQCaches->LockFlags | 1);
         return;
     }
     oldRqCaches->LockFlags = (oldRqCaches->LockFlags & 0xfffffffeu);
-    layout::Render_RQCacheInterface* value3 = self->pRQCaches;
-    value3->pCaches[0] = nullptr;
+    self->pRQCaches->pCaches[0] = nullptr;
     self->pRQCaches = rqCaches;
     if (rqCaches == 0) {
         return;
@@ -3540,8 +3548,7 @@ void Scaleform_Render_MeshCache_SetRQCacheInterface(MeshCache* self, layout::Ren
     if (static_cast<uint8_t>(callResult1) == 0) {
         return;
     }
-    layout::Render_RQCacheInterface* value9 = self->pRQCaches;
-    value9->LockFlags = (value9->LockFlags | 1);
+    self->pRQCaches->LockFlags = (self->pRQCaches->LockFlags | 1);
 }
 }   // namespace ns_Scaleform_Render_MeshCache_SetRQCacheInterface
 
@@ -3619,12 +3626,10 @@ uint64_t memcpy_2(uint64_t, uint64_t, uint32_t, uint32_t);
 void Scaleform_Render_MeshVertexOutput_SetVertices(uint64_t self, uint32_t fillIndex, uint32_t vertexOffset, uint64_t vertices, uint32_t vertexCount)
 {
     if (fillIndex == 0) {
-        const uint32_t value131 = *reinterpret_cast<const uint32_t*>(self + 0x38);
-        if (!(static_cast<int32_t>(value131) > 1)) {
+        if (!(static_cast<int32_t>(*reinterpret_cast<const uint32_t*>(self + 0x38)) > 1)) {
             const uint8_t value281 = *reinterpret_cast<const uint8_t*>(self + 0x38);
             if ((value281 & 1) == 0) {
-                const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-                const uint32_t value381 = *reinterpret_cast<const uint32_t*>(value341);
+                const uint32_t value381 = *reinterpret_cast<const uint32_t*>(*reinterpret_cast<const uint64_t*>(self + 0x20));
                 const uint64_t value401 = *reinterpret_cast<const uint64_t*>(self + 0x8);
                 const uint64_t buffer = *reinterpret_cast<const uint64_t*>(value401 + 0x68);
                 const uint64_t mesh = *reinterpret_cast<const uint64_t*>(self + 0x18);
@@ -3634,7 +3639,6 @@ void Scaleform_Render_MeshVertexOutput_SetVertices(uint64_t self, uint32_t fillI
                 const uint64_t vertexDataStart = *reinterpret_cast<const uint64_t*>(self + 0x40);
                 const uint64_t value881 = *reinterpret_cast<const uint64_t*>(self + 0x8);
                 const uint64_t sourceFormat = *reinterpret_cast<const uint64_t*>(self + 0x20);
-                const uint64_t value961 = *reinterpret_cast<const uint64_t*>(value881);
                 const uint64_t batchData = *reinterpret_cast<const uint64_t*>(self + 0x50);
                 const uint64_t singleFormat = *reinterpret_cast<const uint64_t*>(self + 0x28);
                 reinterpret_cast<MeshCache*>(value881)->SetLargeMeshVertices(batchData, sourceFormat, vertexOffset, vertices, vertexCount, singleFormat, vertexDataStart);
@@ -3651,18 +3655,29 @@ void Scaleform_Render_MeshCache_UnlockBuffers()
 }
 
 // @f4 0x14243e0b0  Scaleform/render/Render_MeshCache.h:384
-void Scaleform_Render_MeshStagingBuffer_UnpinMesh(uint64_t self, uint64_t pmesh)
+namespace Scaleform
 {
-    const uint32_t oldPinCount = *reinterpret_cast<const uint32_t*>(pmesh + 0x40);
+namespace Render
+{
+struct MeshStagingBuffer
+{
+    char pad0[0x10];
+    unsigned __int64 TotalPinnedSize; // +0x10
+};
+}
+}
+
+void Scaleform_Render_MeshStagingBuffer_UnpinMesh(uint64_t self, Scaleform::Render::MeshBase* pmesh)
+{
+    const uint32_t oldPinCount =pmesh->PinCount;
     if (oldPinCount == 0) {
         return;
     }
-    *reinterpret_cast<uint32_t*>(pmesh + 0x40) = (oldPinCount - 1);
+pmesh->PinCount = (oldPinCount - 1);
     if ((oldPinCount - 1) != 0) {
         return;
     }
-    const uint64_t stagingBufferSize = *reinterpret_cast<const uint64_t*>(pmesh + 0x28);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = (*reinterpret_cast<const uint64_t*>(self + 0x10) - stagingBufferSize);
+    const uint64_t stagingBufferSize = pmesh->StagingBufferSize;reinterpret_cast<Scaleform::Render::MeshStagingBuffer*>(self)->TotalPinnedSize = (reinterpret_cast<Scaleform::Render::MeshStagingBuffer*>(self)->TotalPinnedSize - stagingBufferSize);
 }
 
 // @f4 0x14243e0d0  Scaleform/render/render_containers.h:1147

@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "Actor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/TESObjectWEAP.h"
 #include "shared/HandleManager.h"
@@ -205,7 +205,6 @@ class CombatInventoryItemOneHandedBlock : public CombatInventoryItem
 {
 public:
     CombatInventoryItemOneHandedBlock(TESForm* apObject, float afA, float afB);
-    void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 };
 
 extern BGSEquipSlot* OneHandBlockEquipSlot_pForm;   // the default one-handed equip slot

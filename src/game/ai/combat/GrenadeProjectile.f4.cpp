@@ -19,7 +19,7 @@
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "TESObjectREFR.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "hknpCollisionTypes.h"
 #include "NiAVObject.h"
 #include "shared/HandleManager.h"
@@ -67,9 +67,6 @@ struct BGSDecalGroup {
     BSTArray<DECAL_CREATION_DATA*> PendingDecalsA;
 
     BGSDecalGroup() : bPermanentGroup(true), bManualSaveLoad(true) {}
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 class GrenadeProjectile : public Projectile {

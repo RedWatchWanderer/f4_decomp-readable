@@ -13,6 +13,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -1485,7 +1486,6 @@ class CombatController
 {
 public:
     ~CombatController();
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 class CombatManager
@@ -3760,7 +3760,7 @@ public:
     virtual void VFunc0B3();
     virtual void VFunc0B4();
     virtual void VFunc0B5();
-    virtual TESObjectREFR* GetActorCause();
+    virtual TESObjectREFR* IsProjectile();
 };
 
 class TESObjectREFR : public TESObjectREFRVirtuals {
@@ -3886,7 +3886,7 @@ void Actor::DoWeaponKillForce(const HitData& arData, bool abRanged)
         NiPointer<TESObjectREFR> spsourceRef;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hSource, spsourceRef);
         sptarget->DoWeaponKillForce(this, arData.fHealthDamage, 1.0f, arData.ImpactData.kNormal, arData.ImpactData.kLocation,
-                                    (spsourceRef && spsourceRef->GetActorCause()) || abRanged, &arData);
+                                    (spsourceRef && spsourceRef->IsProjectile()) || abRanged, &arData);
     }
 }
 }   // namespace ns_Actor_DoWeaponKillForce_Actor_Combat

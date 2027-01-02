@@ -68,6 +68,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "types/TESQuest.h"
 
 // @f4 0x14061ef80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTopicInfo_lambda_3917b636_operator_call {
@@ -1233,31 +1234,27 @@ void TESTopicInfo_CreateGroupData(TESTopicInfo* self, FORM* apOutGroupFORM, FORM
         if (reinterpret_cast<uintptr_t>(apParentGroup) != 0) {
             const uint64_t pparenttopic = reinterpret_cast<uint64_t>(self->pParentTopic);
             if (pparenttopic != 0) {
-                const uint32_t value491 = apParentGroup->GroupData_iFormID;
-                if (value491 != 0) {
-                    if (value491 == 10) {
-                        const uint32_t value621 = apParentGroup->GroupData_flags;
-                        const uint64_t callResult661 = TESForm_GetFormByNumericID(value621);
+                if (apParentGroup->GroupData_iFormID != 0) {
+                    if (apParentGroup->GroupData_iFormID == 10) {
+                        const uint64_t callResult661 = TESForm_GetFormByNumericID(apParentGroup->GroupData_flags);
                         const uint64_t value711 = *reinterpret_cast<const uint64_t*>(pparenttopic + 0x40);
                         if (callResult661 == value711) {
                             const uint32_t value771 = formEnumString_2_iFormString;
                             apOutGroupFORM->iFormID = 7;
                             apOutGroupFORM->form = value771;
-                            const uint32_t value921 = *reinterpret_cast<const uint32_t*>(pparenttopic + 0x14);
+                            const uint32_t formID = *reinterpret_cast<const uint32_t*>(pparenttopic + 0x14);
                             apOutGroupFORM->length = 0;
                             apOutGroupFORM->iVersionControl = 0;
-                            apOutGroupFORM->flags = value921;
+                            apOutGroupFORM->flags = formID;
                         }
                     }
                 } else {
-                    const uint32_t value1201 = formEnumString_80_iFormString;
-                    const uint32_t value1261 = apParentGroup->GroupData_flags;
-                    if (value1261 == value1201) {
+                    if (apParentGroup->GroupData_flags == formEnumString_80_iFormString) {
                         const uint32_t value1321 = formEnumString_2_iFormString;
                         apOutGroupFORM->iFormID = 10;
                         apOutGroupFORM->form = value1321;
                         const uint64_t value1471 = *reinterpret_cast<const uint64_t*>(pparenttopic + 0x40);
-                        const uint32_t value1511 = *reinterpret_cast<const uint32_t*>(value1471 + 0x14);
+                        const uint32_t value1511 = reinterpret_cast<TESQuest*>(value1471)->iFormID;
                         apOutGroupFORM->length = 0;
                         apOutGroupFORM->iVersionControl = 0;
                         apOutGroupFORM->flags = value1511;
@@ -4760,12 +4757,18 @@ void TESTopicInfo_SetQuestStages(uint64_t key, uint16_t first, uint16_t ausEndSt
 
 // @f4 0x140623100  shared/tesforms/character/TESTopicInfo.cpp:1758
 namespace ns_TESTopicInfo_CloneResponseList {
+struct TESTopicInfo
+{
+    char pad0[0x30];
+    uint64_t pDataInfo; // +0x30
+};
+
 uint64_t ResponseListWrapper_CopyResponseList(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t TESTopicInfo_GetResponseList(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t TESTopicInfo_CloneResponseList(uint64_t self, uint64_t aResponseListWrapper, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t dataInfo = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    const uint64_t dataInfo = reinterpret_cast<TESTopicInfo*>(self)->pDataInfo;
     if (dataInfo != 0) {
         return TESTopicInfo_GetResponseList(dataInfo, aResponseListWrapper, arg3, arg4);
     }
@@ -5434,19 +5437,16 @@ uint8_t TESTopicInfo_GetPlayerAddressDataForName(uint64_t arPlayerName, uint64_t
 {
     const uint64_t callResult1 = FindPlayerAddressData();
     if (static_cast<uint8_t>(callResult1) == 0) {
-        const uint64_t value2 = pPlayer;
-        const uint64_t callResult2 = Actor_GetSex(value2);
+        const uint64_t callResult2 = Actor_GetSex(pPlayer);
         if (static_cast<uint32_t>(callResult2) == 0) {
             const uint64_t defaultPlayerAddressDisplayMale = sDefaultPlayerAddressDisplayMale_uValue_str;
             const uint64_t callResult3 = BSFixedStringCS_operator_shl(arOutDisplayName, defaultPlayerAddressDisplayMale);
-            const uint64_t value6 = sDefaultPlayerAddressFileMale_uValue_str;
-            const uint64_t callResult4 = BSFixedString_operator_shl(arOutFileName, value6);
+            const uint64_t callResult4 = BSFixedString_operator_shl(arOutFileName, sDefaultPlayerAddressFileMale_uValue_str);
             return 0;
         }
-        const uint64_t defaultPlayerAddressDisplayMale = sDefaultPlayerAddressDisplayFemale_uValue_str;
-        const uint64_t callResult3 = BSFixedStringCS_operator_shl(arOutDisplayName, defaultPlayerAddressDisplayMale);
-        const uint64_t value6 = sDefaultPlayerAddressFileFemale_uValue_str;
-        const uint64_t callResult4 = BSFixedString_operator_shl(arOutFileName, value6);
+        const uint64_t value4 = sDefaultPlayerAddressDisplayFemale_uValue_str;
+        const uint64_t callResult3 = BSFixedStringCS_operator_shl(arOutDisplayName, value4);
+        const uint64_t callResult4 = BSFixedString_operator_shl(arOutFileName, sDefaultPlayerAddressFileFemale_uValue_str);
         return 0;
     }
     return 1;
@@ -7356,7 +7356,7 @@ struct Object2;
 struct PAFinder
 {
     void* m0; // +0x0
-    unsigned char m8; // +0x8
+    unsigned char SearchNamesA; // +0x8
     uint8_t pad9[0x17];
     unsigned int SearchNamesA_iSize; // +0x20
     uint8_t pad24[0x4];
@@ -7394,7 +7394,7 @@ PAFinder* PAFinder_ctor(PAFinder* apArg1, void* arSearchName, void* arOutDisplay
 {
     StackObj20 tmp;
     apArg1->m0 = PAFinder_vftable;
-    Object2* sub = (Object2*)&apArg1->m8;
+    Object2* sub = (Object2*)&apArg1->SearchNamesA;
     sub->pScrapHeap = 0;
     sub->pBuffer = 0;
     sub->uiAllocSize = 0;
@@ -7406,8 +7406,7 @@ PAFinder* PAFinder_ctor(PAFinder* apArg1, void* arSearchName, void* arOutDisplay
     apArg1->rOutFileName = arOutFileName;
     apArg1->BestMatch = 0xffffffff;
     apArg1->bFound = 0;
-    void* result3 = BSFixedString_QString(arSearchName);
-    BSStringUtilities_Split_BSFixedString_BSScrapArrayAllocator(result3, " ", sub, 0);
+    BSStringUtilities_Split_BSFixedString_BSScrapArrayAllocator(BSFixedString_QString(arSearchName), " ", sub, 0);
     if (apArg1->SearchNamesA_iSize > 1)
     {
         BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton(sub, arSearchName);

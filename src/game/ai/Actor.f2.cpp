@@ -178,9 +178,8 @@ uint64_t Actor_GetLocationOnActor(uint64_t self)
     const uint64_t callResult211 = ActorState_DoGetMoveModeBits((self + 0x128), 0x400);
     if (static_cast<uint8_t>(callResult211) != 0) {
         const float callResult331 = TESObjectREFR_GetRelevantWaterHeight(self);
-        const float value381 = -FLT_MAX;
-        if (callResult331 != value381) {
-            const uint64_t currentProcess = *reinterpret_cast<const uint64_t*>(self + 0x300);
+        if (callResult331 != -FLT_MAX) {
+            const uint64_t currentProcess =reinterpret_cast<const uint64_t&>(reinterpret_cast<Actor*>(self)->pCurrentProcess);
             if (currentProcess != 0) {
                 return AIProcess_GetLocationOffsetByWaterLevel(currentProcess, self);
             } else {
@@ -790,7 +789,7 @@ void Actor::SetParentCell(TESObjectCELL * apCell)
                 }
             }
             else {
-                if (((!(*(int64_t *)(self + 0xf0) != 0 ? (bool)(*(uint8_t *)(*(int64_t *)(self + 0xf0) + 0x20) & 1) : false)) && (v4 = (int64_t)((::Actor *)self)->Get3D(), v4 != 0)) && (((this_00 == nullptr || (1 < (uint8_t)((char)this_00[0x44] - 7U))) && ((uint8_t)((char)a1[0x44] - 7U) <= 1)) && (v1 = Workshop::IsMovingItem(*(TESObjectREFR *)(self)), !v1))) {
+                if (((!(*(int64_t *)(self + 0xf0) != 0 ? (bool)(*(uint8_t *)(*(int64_t *)(self + 0xf0) + 0x20) & 1) : false)) && (v4 = (int64_t)((::Actor *)self)->Get3D(), v4 != 0)) && (((this_00 == nullptr || (1 < (uint8_t)((char)this_00[0x44] - 7U))) && ((uint8_t)((char)reinterpret_cast<::TESObjectCELL*>(a1)->cCellState - 7U) <= 1)) && (v1 = Workshop::IsMovingItem(*(TESObjectREFR *)(self)), !v1))) {
                     ((::Actor *)self)->InitHavok();
                 }
             }
@@ -1830,7 +1829,7 @@ public:
     void SetPCapVoiceFailsafeTimer(float afTime);
     DialogueItem* GetGreetingInfo();
     void PlayVoiceFile(DialogueResponse* apResponse, Actor* apActor, BGSSoundOutput* apOutputModel, bool abPCapcall);
-    void SetPlayingPCap(bool abPlaying);
+    void SetPCapLineFired(bool abPlaying);
 };
 struct UpdateReplayDelay {};
 extern void BSTArray_ConditionalRemove_IDLE_REPLAY_DELAY(ReplayDelayArray* self, UpdateReplayDelay* apFunctor, void* apArg);
@@ -1897,7 +1896,7 @@ void Actor::UpdateAnimation(float afDelta)
                     pCurrentProcess->PlayVoiceFile(presponse, this, poutput, true);
                 }
             }
-            pCurrentProcess->SetPlayingPCap(true);
+            pCurrentProcess->SetPCapLineFired(true);
             pCurrentProcess->SetPCapVoiceFailsafeTimer(FLT_MAX);
         }
     }
@@ -2568,32 +2567,19 @@ float AIProcess_GetStanceHeight(__int64, __int64);
 float Actor_GetStanceEyeLevel(Actor* self, __int64 arStance)
 {
     __int64 v1005;
-    __int64 v1006;
-    Actor* v1007;
     unsigned int v1008;
-    unsigned int v1009;
     unsigned char v1010;
     float v1011;
     float calculateCachedEyeLevel;
-    Actor* v1025;
     float height;
-    AIProcess* v1039;
-    float v1040;
     float v1041;
-    __int64 v1042;
     float v1050;
-    float v1056;
-    Actor* v1057;
-    float v1072;
     unsigned char t3;
     v1005 = (__int64)(self->pCurrentProcess);
-    v1006 = arStance;
-    v1007 = self;
     v1005 = (__int64)(v1005 != (__int64)0 ? ((Process*)v1005)->QInner() : NULL);
     if (v1005 != (__int64)0) {
         v1008 = (unsigned int)(*(int*)((char*)(v1005) + 44));
-        v1009 = v1008 >> (unsigned char)9;
-        v1010 = (unsigned char)(~(unsigned char)(v1009));
+        v1010 = (unsigned char)(~(unsigned char)(v1008 >> (unsigned char)9));
         t3 = (unsigned char)(v1010 & (unsigned char)1);
         if (t3 == (unsigned char)0) {
             v1011 = *(float*)((char*)(v1005) + 20);
@@ -2603,22 +2589,15 @@ float Actor_GetStanceEyeLevel(Actor* self, __int64 arStance)
     calculateCachedEyeLevel = Actor_CalculateCachedEyeLevel((__int64)(self), arStance, v1005);
     v1011 = calculateCachedEyeLevel;
     LocalL:;
-    v1025 = v1007;
-    height = Actor_GetHeight((__int64)(v1025));
-    v1039 = v1007->pCurrentProcess;
-    v1040 = height;
-    v1041 = v1040 - v1011;
-    if (v1039 != (__int64)0) {
-        v1042 = v1006;
-        v1050 = AIProcess_GetStanceHeight((__int64)(v1039), v1042);
-        v1056 = (float)0;
-        if (v1050 != v1056) goto LCopy;
+    height = Actor_GetHeight((__int64)(self));
+    v1041 = height - v1011;
+    if (self->pCurrentProcess != (__int64)0) {
+        v1050 = AIProcess_GetStanceHeight((__int64)(self->pCurrentProcess), arStance);
+        if (v1050 != (float)0) goto LCopy;
     }
-    v1057 = v1007;
-    v1050 = Actor_GetHeight((__int64)(v1057));
+    v1050 = Actor_GetHeight((__int64)(self));
     LCopy:;
-    v1072 = v1050 - v1041;
-    return v1072;
+    return v1050 - v1041;
 }
 }   // namespace ns_Actor_GetStanceEyeLevel
 
@@ -5451,7 +5430,7 @@ struct Object3
 struct Object4
 {
     uint8_t pad0[0x1e0];
-    unsigned int m1e0; // +0x1e0
+    unsigned int uiMenuMode; // +0x1e0
 };
 
 extern Object3* BSTSingletonSDMBase_pinstanceS_VATS;
@@ -5493,7 +5472,7 @@ void Actor::DoTriggerPain(bool abVoice, bool abBlur)
                     {
                         ImageSpaceModifierInstanceForm_Trigger(TESImageSpaceModifier_GetGetHit(), fGetHitPainMult_uValue_str, 0);
                     }
-                    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->m1e0 <= 0)
+                    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode <= 0)
                     {
                         Rumble_AddDiscreteRumble(Rumble::SMALL_MOTOR, fRumblePainStrength_uValue_str, fRumblePainTime_uValue_str);
                     }
@@ -6986,14 +6965,11 @@ void Actor::UpdateSprinting() {
 
 void Actor_DoGetEulerAngles(uint64_t self, NiPoint3* arRetAngles)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self - 0x68);
     const float value31 = FLT_MAX;
-    *reinterpret_cast<uint32_t*>(&arRetAngles->x) = value1;
-    const uint32_t value131 = *reinterpret_cast<const uint32_t*>(self - 0x64);
+    *reinterpret_cast<uint32_t*>(&arRetAngles->x) = *reinterpret_cast<const uint32_t*>(self - 0x68);
     const float retAnglesX = arRetAngles->x;
-    *reinterpret_cast<uint32_t*>(&arRetAngles->y) = value131;
-    const uint32_t value221 = *reinterpret_cast<const uint32_t*>(self - 0x60);
-    *reinterpret_cast<uint32_t*>(&arRetAngles->z) = value221;
+    *reinterpret_cast<uint32_t*>(&arRetAngles->y) = *reinterpret_cast<const uint32_t*>(self - 0x64);
+    *reinterpret_cast<uint32_t*>(&arRetAngles->z) = *reinterpret_cast<const uint32_t*>(self - 0x60);
     if (value31 == retAnglesX) {
         arRetAngles->x = 0.0f;
     }
@@ -8043,41 +8019,27 @@ float powf_2(float, float);
 
 float CalcFallingDamage(Actor* arActor, float afFallDistance, float afMinFallHeightMult)
 {
-    float v1005;
-    float v1006;
-    Actor* v1007;
-    float v1008;
+    float result;
     float fresult;
     TESObjectCELL* parentCell;
     __int64 v1010;
-    unsigned int v1011;
     float v1012;
     float pointDeepUnderWater;
     float v1027;
     float ffallHeightMult;
     float fexponent;
     float v1030;
-    float v1031;
-    float v1032;
-    float v1033;
-    float v1034;
     float powf;
     __int64 v1048;
-    Actor* v1049;
-    unsigned int v1050;
-    v1005 = (float)0;
-    v1006 = afFallDistance;
-    v1007 = arActor;
-    v1008 = afMinFallHeightMult;
-    fresult = v1005;
-    if (!(v1006 <= v1005)) {
+    result = (float)0;
+    fresult = result;
+    if (!(afFallDistance <= result)) {
         parentCell = arActor->pParentCell;
         v1010 = (__int64)(arActor) + (__int64)208;
-        v1011 = (unsigned int)0;
         v1012 = *(float*)fShouldersUnderwaterThreshold_uValue_str;
-        pointDeepUnderWater = Actor_IsPointDeepUnderWater(v1005, v1010, (__int64)(parentCell), (int)(v1011));
+        pointDeepUnderWater = Actor_IsPointDeepUnderWater(result, v1010, (__int64)(parentCell), (int)(0));
         if (!(pointDeepUnderWater >= v1012)) {
-            if (reinterpret_cast<__int64>(v1007) == *(__int64*)TESObjectREFR_pPlayerRefr) {
+            if (reinterpret_cast<__int64>(arActor) == *(__int64*)TESObjectREFR_pPlayerRefr) {
                 v1027 = *(float*)fJumpFallHeightMin_uValue_str;
                 ffallHeightMult = *(float*)fJumpFallHeightMult_uValue_str;
                 fexponent = *(float*)fJumpFallHeightExponent_uValue_str;
@@ -8086,23 +8048,17 @@ float CalcFallingDamage(Actor* arActor, float afFallDistance, float afMinFallHei
                 ffallHeightMult = *(float*)fJumpFallHeightMultNPC_uValue_str;
                 fexponent = *(float*)fJumpFallHeightExponentNPC_uValue_str;
             }
-            v1030 = v1027 * v1008;
-            if (!(v1006 <= v1030)) {
-                v1031 = v1006 - v1030;
-                v1032 = v1031 * ffallHeightMult;
-                v1033 = fexponent;
-                v1034 = v1032;
-                powf = powf_2(v1034, v1033);
+            v1030 = v1027 * afMinFallHeightMult;
+            if (!(afFallDistance <= v1030)) {
+                powf = powf_2((afFallDistance - v1030) * ffallHeightMult, fexponent);
                 v1048 = (__int64)&fresult;
-                v1049 = v1007;
-                v1050 = (unsigned int)(58);
                 fresult = powf;
-                BGSEntryPoint_HandleEntryPoint((int)(v1050), (__int64)(v1049), v1048);
+                BGSEntryPoint_HandleEntryPoint((int)(58), (__int64)(arActor), v1048);
             }
         }
     }
-    v1005 = fresult;
-    return v1005;
+    result = fresult;
+    return result;
 }
 
 // @f4 0x140dcd290  game/ai/Actor.cpp:34251

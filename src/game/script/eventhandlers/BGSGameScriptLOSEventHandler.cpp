@@ -8,6 +8,7 @@
 #include <functional>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSStringT.h"
 #include "shared/EntryManager.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
@@ -158,6 +159,15 @@ LOSEventHandler::LOSEventHandler() throw()
 
 // @f4 0x14132fe50  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:611
 namespace ns_GameScript_LOSEventHandler_dtor {
+namespace GameScript
+{
+struct LOSEventHandler
+{
+    char pad0[0x10];
+    char* pVM; // +0x10
+};
+}
+
 void BSTArray_dtor_LOSEventData(char*);
 extern char GameScript_LOSEventHandler_vftable[];
 extern char* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
@@ -167,7 +177,7 @@ void GameScript_LOSEventHandler_dtor(char* self)
 {
     *reinterpret_cast<char**>(((self + 0x20) - 0x20)) = GameScript_LOSEventHandler_vftable;
     BSTArray_dtor_LOSEventData((self + 0x20));
-    char* oldVm = *reinterpret_cast<char**>((self + 0x10));
+    char* oldVm =reinterpret_cast<GameScript::LOSEventHandler*>(self)->pVM;
     if (oldVm != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldVm + 0x8)));
         if (interlockedDecrement == 0) {
@@ -372,7 +382,7 @@ void LOSEventHandler::RegisterForDirectLOSEventsImpl(const ObjectSmartPointer* a
 
         BSTArray_ConditionalRemove_lambda_2dc86873(pArray, &predicate, true);
         if (!bfound) {
-            LOSDirectEventData* pNew = (LOSDirectEventData*)MemoryManager::Instance().Allocate(0x40, 0, false);
+            LOSDirectEventData* pNew = (LOSDirectEventData*)operator new(0x40);
             LOSEventData* pEvent =
                 pNew != nullptr
                     ? GameScript_Internal_LOSDirectEventData_ctor_BSTSmartPointer(pNew, apObject, aViewer, aTarget, aeType, asSourceNode, asTargetNode)
@@ -1521,32 +1531,25 @@ uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 uint32_t BGSGameScriptLOSEventHandler_lambda_2dc86873_operator_call(uint64_t self, uint64_t apCurEvent, uint64_t arbRemove)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apCurEvent);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x10);
     if (value4 == value3) {
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
+        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
         if (value7 == value6) {
-            const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-            const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8);
+            const uint64_t value9 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x10));
             const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value1 + 0x20);
             if (value10 == value9) {
-                const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value1);
                 const uint64_t callResult1 = reinterpret_cast<LOSEventData*>(value1)->LOSType(value9, arbRemove, value6);
                 if (static_cast<uint32_t>(callResult1) == 1) {
-                    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-                    const uint8_t value14 = *reinterpret_cast<const uint8_t*>(value13);
+                    const uint8_t value14 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(self + 0x18));
                     const uint64_t value15 = *reinterpret_cast<const uint64_t*>(apCurEvent);
                     *reinterpret_cast<uint32_t*>(value15 + 0x28) = static_cast<uint32_t>(value14);
                     const uint64_t value17 = *reinterpret_cast<const uint64_t*>(apCurEvent);
-                    const uint64_t value18 = *reinterpret_cast<const uint64_t*>(self + 0x20);
                     const uint64_t value19 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-                    BSFixedString_operator_assign(value17 + 0x30, value18);
+                    BSFixedString_operator_assign(value17 + 0x30, *reinterpret_cast<const uint64_t*>(self + 0x20));
                     BSFixedString_operator_assign(value17 + 0x38, value19);
-                    const uint64_t value22 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-                    *reinterpret_cast<uint8_t*>(value22) = 1;
+                    *reinterpret_cast<uint8_t*>(*reinterpret_cast<const uint64_t*>(self + 0x30)) = 1;
                     return BSContainer::Stop;
                 }
                 *reinterpret_cast<uint8_t*>(arbRemove) = 1;
@@ -3231,7 +3234,7 @@ Holder* BSTSmartPointer_scalar_deleting_dtor_LOSEventData(Holder* holder, int fl
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
 
     return holder;
@@ -3258,7 +3261,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3284,7 +3287,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3310,7 +3313,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3334,7 +3337,7 @@ NamedValue* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda
     BSScript_ICachedErrorMessage_dtor(object);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3360,7 +3363,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3386,7 +3389,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3410,7 +3413,7 @@ EventSink* EventSink::std_Func_base_scalar_deleting_dtor_Object_TESObjectREFR(ui
     vftable = std_Func_base_vftable_Object_TESObjectREFR;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3473,7 +3476,7 @@ void* GameScript_Internal_LOSDetectionEventData_scalar_deleting_dtor(void* objec
 {
     GameScript_Internal_LOSEventData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3501,7 +3504,7 @@ void* GameScript_Internal_LOSDirectEventData_scalar_deleting_dtor(LOSDirectEvent
     GameScript_Internal_LOSEventData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3519,7 +3522,7 @@ void* GameScript_Internal_LOSEventData_scalar_deleting_dtor(void* apArg1, int ap
     GameScript_Internal_LOSEventData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3564,7 +3567,7 @@ void* GameScript_LOSEventHandler_scalar_deleting_dtor(LOSEventHandler* apArg1, i
     BSTSingletonSDMBase_pinstanceS_LOSEventHandler = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

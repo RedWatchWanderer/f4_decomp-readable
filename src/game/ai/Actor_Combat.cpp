@@ -109,6 +109,7 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace Bleedout { struct Event; }
@@ -769,7 +770,7 @@ protected:
   void Deallocate(void *, bool) throw();
 public:
   static __forceinline void Free(void *apMem) {
-    ::MemoryManager::Instance().Deallocate(apMem, false);
+    operator delete[](apMem);
   }
 };
 
@@ -905,7 +906,7 @@ protected:
   void Deallocate(void *, bool) throw();
 public:
   static __forceinline void Free(void *apMem) {
-    ::MemoryManager::Instance().Deallocate(apMem, false);
+    operator delete[](apMem);
   }
 };
 
@@ -1067,7 +1068,7 @@ void Actor_AdjustArrowsInQuiver(ModelOwner* owner, BSTSmartPointer_BipedAnim* as
         if (part)
             part->SetHidden(n >= icount);
         if (buffer) {
-            MemoryManager::Instance().Deallocate(buffer, false);
+            operator delete[](buffer);
             arrowName.pString = 0;
         }
     }
@@ -2317,8 +2318,7 @@ extern uint32_t BGSEquipIndex_INVALID;
 
 uint64_t Actor_GetCurrentMeleeAttackEquipIndex(Actor* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = BGSEquipIndex_INVALID;
-    *reinterpret_cast<uint32_t*>(arg2) = value1;
+    reinterpret_cast<BGSEquipIndex*>(arg2)->uiIndex = BGSEquipIndex_INVALID;
     AIProcess* currentProcess = arg1->pCurrentProcess;
     if (currentProcess == 0) {
         return arg2;
@@ -2809,13 +2809,13 @@ void AIProcess_SetLastHitData(Part* part, void* argument) throw();
 
 struct Actor
 {
-    void Update(void* argument);
+    void SetLastHitData(void* argument);
 
     char unk000[0x300];
     Part* pCurrentProcess;   // 300
 };
 
-void Actor::Update(void* arData)
+void Actor::SetLastHitData(void* arData)
 {
     MemoryContextScope scope(0x71);
     if (pCurrentProcess)
@@ -2845,13 +2845,13 @@ void AIProcess_ClearLastHitData(Part* part) throw();
 
 struct Actor
 {
-    void Update();
+    void ClearLastHitData();
 
     char unk000[0x300];
     Part* pCurrentProcess;   // 300
 };
 
-void Actor::Update()
+void Actor::ClearLastHitData()
 {
     MemoryContextScope scope(0x71);
     if (pCurrentProcess)
@@ -6248,13 +6248,11 @@ uint64_t AIProcess_SetBleedoutAttacker(AIProcess*, uint64_t);
 
 void Actor_SetBleedoutAttacker(Actor* self, layout::BSPointerHandle_Actor* ahAttacker)
 {
-    AIProcess* value1 = self->pCurrentProcess;
-    if (value1 == 0) {
+    if (self->pCurrentProcess == 0) {
         return;
     }
-    const uint32_t value2 = ahAttacker->iBits;
-    uint32_t outputValue1 = value2;
-    AIProcess_SetBleedoutAttacker(value1, reinterpret_cast<uintptr_t>(&outputValue1));
+    uint32_t outputValue1 = ahAttacker->iBits;
+    AIProcess_SetBleedoutAttacker(self->pCurrentProcess, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 
 // @f4 0x140e07980  game/ai/Actor_Combat.cpp:529
@@ -7392,11 +7390,9 @@ uint32_t Actor_Combat_lambda_e687dbce_operator_call(lambda_e687dbce* self, BGSIn
 {
     const uint64_t callResult1 = BGSInventoryItem_IsEquipped(arItem, 0);
     if (static_cast<uint8_t>(callResult1) != 0) {
-        TESBoundObject* value2 = arItem->pObject;
         GetCurrentWeaponHealthPctFunctor* value3 = self->arFunctor;
-        if (value2 != 0) {
-            const uint8_t value4 = value2->cFormType;
-            if (value4 == 0x2b) {
+        if (arItem->pObject != 0) {
+            if (arItem->pObject->cFormType == 0x2b) {
                 BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor(arItem, value3);
                 const uint32_t value6 = value3->eResult;
                 return value6;
@@ -7958,8 +7954,8 @@ int Actor_Combat_lambda_b467c6d8_operator_call(Object* apArg1, EquippedItem* arE
 {
     if (arEquippedItem->Item_pObject->cFormType == apArg1->aeFormType->m0)
     {
-        Object6* value3 = apArg1->arFunctor->arFunctor;
-        Object8* value4 = value3->bfoundMeleeAttackState;
+        Object6* functor = apArg1->arFunctor->arFunctor;
+        Object8* value4 = functor->bfoundMeleeAttackState;
         int value2 = arEquippedItem->spData->m38;
         int value;
         if (value4->m0 == 0 && ((unsigned int)(value2 - 1)) > 5)
@@ -7973,7 +7969,7 @@ int Actor_Combat_lambda_b467c6d8_operator_call(Object* apArg1, EquippedItem* arE
         (&value4->m0)[0] = value;
         if (value2 != 0)
         {
-            StopActorAttack_Actor_Combat(value3->arFunctor->__this, arEquippedItem->EquipIndex, value2, value3);
+            StopActorAttack_Actor_Combat(functor->arFunctor->__this, arEquippedItem->EquipIndex, value2, functor);
         }
     }
     return BSContainer::Continue;

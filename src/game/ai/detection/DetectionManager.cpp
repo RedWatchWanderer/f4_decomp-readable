@@ -11,6 +11,7 @@
 #include "Setting.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
@@ -1017,7 +1018,7 @@ NiPointer_DetectionState* NiPointer_DetectionState_scalar_deleting_dtor(NiPointe
     }
 
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
 
     return holder;
@@ -1052,7 +1053,7 @@ DetectionManager* DetectionManager_scalar_deleting_dtor(DetectionManager* apThis
 	BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1555,12 +1556,12 @@ struct Object
 
 struct Object2
 {
-    ActorKnowledge* m0;
+    ActorKnowledge* m_pObject;
 };
 
 struct Object3
 {
-    Object4* m0;
+    Object4* m_pObject;
 };
 
 struct Object4
@@ -1582,20 +1583,20 @@ bool BSTPriorityQueue_Peek_NiPointer(Object* arElement, Object2* apArg1)
     {
         return false;
     }
-    Object3* value3 = arElement->HeapArray_pBuffer;
-    if (apArg1->m0 != (void*)value3->m0)
+    Object3* heapArrayBuffer = arElement->HeapArray_pBuffer;
+    if (apArg1->m_pObject != (void*)heapArrayBuffer->m_pObject)
     {
-        void* value4 = value3->m0;
-        ActorKnowledge* value5 = apArg1->m0;
-        if (value3->m0 != 0)
+        void* value4 = heapArrayBuffer->m_pObject;
+        ActorKnowledge* value5 = apArg1->m_pObject;
+        if (heapArrayBuffer->m_pObject != 0)
         {
-            void* value2 = apArg1->m0;
-            void* value6 = value3->m0;
-            _InterlockedIncrement((long*)&value3->m0->m8);
+            void* value2 = apArg1->m_pObject;
+            void* value6 = heapArrayBuffer->m_pObject;
+            _InterlockedIncrement((long*)&heapArrayBuffer->m_pObject->m8);
             value4 = value6;
             value5 = (ActorKnowledge*)value2;
         }
-        apArg1->m0 = (ActorKnowledge*)value4;
+        apArg1->m_pObject = (ActorKnowledge*)value4;
         if (value5 != 0)
         {
             long result = _InterlockedExchangeAdd((long*)&value5->m_uiRefCount, -1);
@@ -1627,12 +1628,12 @@ struct Object
 
 struct Object2
 {
-    ActorKnowledge* m0;
+    ActorKnowledge* m_pObject;
 };
 
 struct Object3
 {
-    Object4* m0;
+    Object4* m_pObject;
 };
 
 struct Object4
@@ -1655,20 +1656,20 @@ bool BSTBinaryHeap_PeekImpl_NiPointer(Object* arElement, Object2* apArg1)
     {
         return false;
     }
-    Object3* value3 = arElement->HeapArray_pBuffer;
-    if (apArg1->m0 != (void*)value3->m0)
+    Object3* heapArrayBuffer = arElement->HeapArray_pBuffer;
+    if (apArg1->m_pObject != (void*)heapArrayBuffer->m_pObject)
     {
-        void* value4 = value3->m0;
-        ActorKnowledge* value5 = apArg1->m0;
-        if (value3->m0 != 0)
+        void* value4 = heapArrayBuffer->m_pObject;
+        ActorKnowledge* value5 = apArg1->m_pObject;
+        if (heapArrayBuffer->m_pObject != 0)
         {
-            void* value2 = apArg1->m0;
-            void* value6 = value3->m0;
-            _InterlockedIncrement((long*)&value3->m0->m8);
+            void* value2 = apArg1->m_pObject;
+            void* value6 = heapArrayBuffer->m_pObject;
+            _InterlockedIncrement((long*)&heapArrayBuffer->m_pObject->m8);
             value4 = value6;
             value5 = (ActorKnowledge*)value2;
         }
-        apArg1->m0 = (ActorKnowledge*)value4;
+        apArg1->m_pObject = (ActorKnowledge*)value4;
         if (value5 != 0)
         {
             long result = _InterlockedExchangeAdd((long*)&value5->m_uiRefCount, -1);

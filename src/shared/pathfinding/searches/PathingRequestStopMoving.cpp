@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <emmintrin.h>
 #include "BSTArray.h"
 #include <type_traits>
@@ -17,6 +17,12 @@
 // @f4 0x140798bc0  shared/pathfinding/searches/PathingRequestStopMoving.cpp:24
 namespace ns_PathingRequestStopMoving_ctor {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
+struct PathingRequestStopMoving
+{
+    char pad0[0x8C];
+    uint32_t Goal_fGoalRadius; // +0x8C
+};
+
 
 extern uint8_t DAT_13f798bed[];
 extern void PathingRequest_ctor(void);
@@ -28,7 +34,7 @@ uint64_t * PathingRequestStopMoving_ctor(uint64_t * __restrict self)
   uint8_t *bytes = (uint8_t *)self;
   bytes[0x83] &= 0xfe;
   bytes[131] = bytes[0x83] | 2;
-  *(uint32_t *)(bytes + 0x8c) = 0x7f7fffff;
+  reinterpret_cast<PathingRequestStopMoving*>(bytes)->Goal_fGoalRadius = 0x7f7fffff;
   ((uint32_t *)bytes)[0x36] |= 0x200u;
   return self;
 }
@@ -244,7 +250,7 @@ IBSTCreator<BSPathingRequest>* AutoRegisterCreator_PathingRequestStopMoving_Scal
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -261,7 +267,7 @@ void *AutoRegisterFactory_scalar_deleting_dtor_PathingRequestStopMoving(void *th
 
     if (shouldDeallocate & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -278,7 +284,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -302,7 +308,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestStopMoving_Scalar
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -316,7 +322,7 @@ void* PathingRequestStopMoving_scalar_deleting_dtor(void* apArg1, int apArg2)
     PathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -348,12 +354,10 @@ void BSPathingGoal_SetGoalRadius_GOAL_RADIUS_TYPE(BSPathingGoal* self, float afR
             self->fGoalRadius = afRadius;
             return;
         }
-        const float value3 = real_7f7fffff;
-        self->fGoalRadius = value3;
+        self->fGoalRadius = real_7f7fffff;
         return;
     }
-    const float value3 = real_7f7fffff;
-    self->fGoalRadius = value3;
+    self->fGoalRadius = real_7f7fffff;
 }
 
 // @f4 0x142a665f0  shared/pathfinding/searches/PathingRequestStopMoving.cpp:18

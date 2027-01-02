@@ -38,6 +38,7 @@
 #include "AITimeStamp.h"
 #include "shared/BGSProcedureParamInfo.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TESPackage.h"
 #include "AIProcess.h"
 #include "types/CustomActorPackageData.h"
@@ -538,6 +539,12 @@ void BGSProcedureUseIdleMarkerExecState::Init(const ObjectHandle& ahTarget, bool
 
 // @f4 0x140709910  shared/ai/BGSProcedureUseIdleMarker.cpp:639
 namespace ns_BGSProcedureUseIdleMarkerExecState_dtor {
+struct BGSProcedureUseIdleMarkerExecState
+{
+    char pad0[0x30];
+    uint64_t spPathRequest; // +0x30
+};
+
 uint64_t TESObjectREFR_Events_UnregisterForPickNewIdleEvent(uint64_t);
 class PathingRequest {
 public:
@@ -555,7 +562,7 @@ uint64_t BGSProcedureUseIdleMarkerExecState_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = reinterpret_cast<uintptr_t>(BGSProcedureUseIdleMarkerExecState_vftable_BGSTypedItem);
     *reinterpret_cast<uint64_t*>((self + 8)) = reinterpret_cast<uintptr_t>(BGSProcedureUseIdleMarkerExecState_vftable_BSTEventSink);
     TESObjectREFR_Events_UnregisterForPickNewIdleEvent((self + 8));
-    const uint64_t pathRequest = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    const uint64_t pathRequest =reinterpret_cast<BGSProcedureUseIdleMarkerExecState*>(self)->spPathRequest;
     if (pathRequest == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESPickNewIdleEvent_vftable);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
@@ -2002,7 +2009,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureUseIdleMarker_BSTCreate
 {
     object->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2013,7 +2020,7 @@ namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseIdleMarker 
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Creator base for IProcedure factories: the virtual destructor releases the object when the delete flag is set.
@@ -2046,7 +2053,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseIdleMarkerParamTypes(v
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2063,7 +2070,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseIdleMarkerExecState(Polym
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2080,7 +2087,7 @@ void* BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureUseIdleMarker(Polymorph
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2104,7 +2111,7 @@ void* BGSProcedureUseIdleMarker::BGSProcedureUseIdleMarker_scalar_deleting_dtor(
 {
 	this->BGSProcedureUseIdleMarker::~BGSProcedureUseIdleMarker();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2160,7 +2167,7 @@ void* BGSProcedureUseIdleMarkerExecState_scalar_deleting_dtor(BGSProcedureUseIdl
     apArg1->m0 = IProcedureTreeExecState_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

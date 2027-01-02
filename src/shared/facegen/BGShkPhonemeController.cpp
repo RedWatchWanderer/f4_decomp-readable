@@ -10,7 +10,7 @@
 #include <string.h>
 #include <atomic>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include "shared/BShkNonTransformController.h"
 #include "shared/DispatchSink.h"
@@ -573,6 +573,12 @@ void BSTScatterTableBase_dtor_BShkNonTransformController(BSTScatterTableBase* se
 
 // @f4 0x140667200
 namespace ns_BGShkPhonemeController_dtor {
+struct BGShkPhonemeController
+{
+    char pad0[0x10];
+    uint64_t spTarget; // +0x10
+};
+
 uint64_t BSFixedString_dtor(uint64_t);
 class NiRefObject {
 public:
@@ -585,7 +591,7 @@ extern unsigned char BShkNonTransformController_vftable[];
 void BGShkPhonemeController_dtor(uint64_t self)
 {
     BSFixedString_dtor((self + 0x18));
-    const uint64_t oldTarget = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t oldTarget =reinterpret_cast<BGShkPhonemeController*>(self)->spTarget;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BShkNonTransformController_vftable);
     if (oldTarget == 0) {
         return;
@@ -651,7 +657,7 @@ IBSTCreator<BShkNonTransformController>* AutoRegisterCreator_BGShkPhonemeControl
 {
     creator->IBSTCreator<BShkNonTransformController>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -675,7 +681,7 @@ IBSTCreator<BShkNonTransformController>* AutoRegisterFactory_BSTDerivedCreator_B
 {
     object->IBSTCreator<BShkNonTransformController>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -698,7 +704,7 @@ IBSTCreator<BShkNonTransformController>* BSTDerivedCreator_BGShkPhonemeControlle
 {
     creator->IBSTCreator<BShkNonTransformController>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -714,7 +720,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BShkNonTransformController(void*
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -736,7 +742,7 @@ IBSTCreator<BShkNonTransformController>* IBSTCreator_BShkNonTransformController_
 {
     creator->IBSTCreator<BShkNonTransformController>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -779,7 +785,7 @@ void* DestroyPhonemeController(BGShkPhonemeController* self, unsigned int flags)
         ref->DeleteThis();
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -814,7 +820,7 @@ BShkFloatController* BShkFloatController_scalar_deleting_dtor(BShkFloatControlle
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -848,7 +854,7 @@ BShkNonTransformController* BShkNonTransformController_scalar_deleting_dtor(BShk
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -905,11 +911,6 @@ public:
         flags = 6;
     }
     virtual ~BGShkPhonemeController();
-
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     uint8_t sub[0x8];       // 0x18
     uint8_t pad20[2];

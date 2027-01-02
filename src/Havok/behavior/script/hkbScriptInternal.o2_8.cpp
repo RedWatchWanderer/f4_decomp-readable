@@ -1114,12 +1114,24 @@ void hkbInternal::hks::BytecodeWriter::dumpMethod(hkbInternal::hks::Method const
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpMethod
 
 // @f4 0x141a1df30  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:185
+namespace hkbInternal
+{
+namespace hks
+{
+struct BytecodeWriter
+{
+    char pad0[0x40];
+    unsigned __int64 m_offset; // +0x40
+};
+}
+}
+
 extern void hkbInternal_hks_BytecodeWriter_dumpBlock(uint64_t, uint64_t, uint64_t);
 
 void hkbInternal_hks_BytecodeWriter_writeAlignmentBytes(int64_t self)
 {
-  hkbInternal_hks_BytecodeWriter_dumpBlock((uint64_t)(self), (uint64_t)("_______"), (*(int64_t *)(self + 0x40) + 3U & 0xfffffffffffffffc) -
-                *(int64_t *)(self + 0x40));
+  hkbInternal_hks_BytecodeWriter_dumpBlock((uint64_t)(self), (uint64_t)("_______"), (reinterpret_cast<hkbInternal::hks::BytecodeWriter*>(self)->m_offset + 3U & 0xfffffffffffffffc) -
+                reinterpret_cast<hkbInternal::hks::BytecodeWriter*>(self)->m_offset);
 }
 
 // @f4 0x141a1df60  Havok/script/vm/virtualmachine/compiler/BytecodeWriter.cpp:80

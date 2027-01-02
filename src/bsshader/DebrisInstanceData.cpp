@@ -11,6 +11,7 @@
 #include <emmintrin.h>
 #include "shared/RefBase.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiNode.h"
 #include "types/NiCollisionObject.h"
@@ -29,7 +30,7 @@ struct DebrisInstanceData
     void* m0; // +0x0
     int m_uiRefCount; // +0x8
     uint8_t padc[0x4];
-    unsigned char m10; // +0x10
+    unsigned char m_array; // +0x10
     uint8_t pad11[0x17];
     void* m_owner; // +0x28
 };
@@ -62,8 +63,8 @@ void* NVFlex_DebrisInstanceData_ctor(DebrisInstanceData* apArg1)
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
     apArg1->m0 = NVFlex_DebrisInstanceData_vftable;
-    BSTAlignedHeapArrayAllocatorBase_ctor(&apArg1->m10);
-    Object2* sub = (Object2*)&apArg1->m10;
+    BSTAlignedHeapArrayAllocatorBase_ctor(&apArg1->m_array);
+    Object2* sub = (Object2*)&apArg1->m_array;
     BSTArrayBase_ctor(&sub->m10);
     tmp.m0 = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
     tmp.m8 = sub;
@@ -176,17 +177,14 @@ void NVFlex_DebrisInstanceData_Read(uint64_t self, function* reader)
     if (value121 == 0) {
         std::_Xbad_function_call();
     } else {
-        const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value121);
         reinterpret_cast<DispatchInterface_23*>(value121)->_Do_call((self + 16));
         _Func_base_void* value381 = reader->_Impl;
         if (value381 != 0) {
-            const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
             reinterpret_cast<DispatchInterface_38*>(value381)->_Delete_this(reinterpret_cast<uint64_t>(value381) != reinterpret_cast<uint64_t>(reader));
             reader->_Impl = 0;
         }
         _Func_base_void* value671 = reader->_Impl;
         if (value671 != 0) {
-            const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value671);
             reinterpret_cast<DispatchInterface_55*>(value671)->_Delete_this(reinterpret_cast<uint64_t>(value671) != reinterpret_cast<uint64_t>(reader));
             reader->_Impl = 0;
         }
@@ -197,6 +195,15 @@ void NVFlex_DebrisInstanceData_Read(uint64_t self, function* reader)
 
 // @f4 0x1428dc3c0  bsshader/DebrisInstanceData.cpp:66
 namespace ns_NVFlex_DebrisInstanceData_DeleteThis {
+namespace NVFlex
+{
+struct DebrisInstanceData
+{
+    char pad0[0x20];
+    unsigned int m_array_iSize; // +0x20
+};
+}
+
 class DebrisInstanceData {
 public:
 
@@ -220,19 +227,17 @@ void NVFlex_DebrisInstanceData_DeleteThis(uint64_t self)
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(oldOwner)->value);
         const uint64_t buffer = *reinterpret_cast<const uint64_t*>(self + 0x10);
         if (buffer != 0) {
-            *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
+            reinterpret_cast<NVFlex::DebrisInstanceData*>(self)->m_array_iSize = 0;
         }
         NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(oldOwner, self);
         const uint32_t atomicValue441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldOwner)->value));
         if (atomicValue441 == 0) {
-            const uint64_t value501 = *reinterpret_cast<const uint64_t*>(oldOwner);
             reinterpret_cast<NiRefObject*>(oldOwner)->DeleteThis();
             return;
         } else {
             return;
         }
     } else {
-        const uint64_t value651 = *reinterpret_cast<const uint64_t*>(self);
         reinterpret_cast<DebrisInstanceData*>(self)->Invoke(1);
         return;
     }
@@ -388,7 +393,7 @@ NiPointer<NVFlex::DebrisInstanceData> NVFlex::DebrisInstanceDataOwner::CreateIns
         instance = m_instanceDataPool.Back();
         m_instanceDataPool.PopBack();
     } else {
-        void* storage = MemoryManager::Instance().Allocate(sizeof(DebrisInstanceData), 0, false);
+        void* storage = operator new(sizeof(DebrisInstanceData));
         instance = storage ? NVFlex_DebrisInstanceData_ctor(storage) : 0;
     }
 
@@ -727,7 +732,7 @@ NiPointer_NVFlex_DebrisInstanceData* NiPointer_NVFlex_DebrisInstanceData_scalar_
     }
 
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
 
     return holder;
@@ -742,7 +747,7 @@ void* NVFlex_DebrisInstanceData_scalar_deleting_dtor(void* apArg1, int apArg2)
     NVFlex_DebrisInstanceData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -874,13 +879,13 @@ namespace ns_NVFlex_DebrisInstanceDataOwner_GetRTTI {
 class NiRTTI;
 extern char NVFlex_DebrisInstanceDataOwner_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class DebrisInstanceDataOwner
 {
 public:
     const void* NVFlex_DebrisInstanceDataOwner_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::NVFlex_DebrisInstanceDataOwner_GetRTTI() const
+const void* DebrisInstanceDataOwner::NVFlex_DebrisInstanceDataOwner_GetRTTI() const
 {
     return &NVFlex_DebrisInstanceDataOwner_ms_RTTI;
 }

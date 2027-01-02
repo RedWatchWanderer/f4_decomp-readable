@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -541,7 +541,7 @@ void NiBSScrapAdapter_DeallocateFromScrap(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiTArray_scalar_deleting_dtor_NiPick(void** self, uint32_t flags) {
@@ -561,7 +561,7 @@ void NiBSScrapAdapter_DeallocateFromScrap(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiTScrapArray_NiPick_Record_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -622,7 +622,7 @@ void* NiPick_Record_scalar_deleting_dtor(Record* apArg1, int apArg2)
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -642,7 +642,7 @@ void* ScalarDeletingDestructor(NiPick::Results* object, unsigned int flags)
 {
     NiPick_Results_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -758,7 +758,6 @@ void NiPick_Record_Initialize(NiPick_Record* typed1, uint64_t pObject)
         if (value131 != 0) {
             const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
             if (atomicValue381 == 0) {
-                const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value131);
                 reinterpret_cast<DispatchInterface_2f*>(value131)->DeleteThis();
             }
         }
@@ -768,7 +767,6 @@ void NiPick_Record_Initialize(NiPick_Record* typed1, uint64_t pObject)
         typed1->m_spProxyParent = 0;
         const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldProxyParent)->value));
         if (atomicValue671 == 0) {
-            const uint64_t value731 = *reinterpret_cast<const uint64_t*>(oldProxyParent);
             reinterpret_cast<DispatchInterface_4c*>(oldProxyParent)->DeleteThis();
         }
     }

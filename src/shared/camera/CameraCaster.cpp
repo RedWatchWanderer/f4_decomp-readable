@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
@@ -130,7 +130,7 @@ unsigned __int64 CameraCollisionRigImpl_ctor(unsigned __int64);
 
 void CameraCollisionRig::Init()
 {
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x220, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x220);
 	if (r1)
 	{
 	unsigned __int64 r2 = CameraCollisionRigImpl_ctor(r1);
@@ -1180,7 +1180,7 @@ public:
 struct hknpShapeCastQuery : public hknpCollisionQuery {
     const hknpConvexShape* m_shape;           // 0x20
     hkUint8 m_pad28[0x18];                    // 0x28
-    hkVector4f m_ray;                         // 0x40
+    hkVector4f m_ray_m_direction;                         // 0x40
     hkUint8 m_pad50[0x10];                    // 0x50
     hkFloat32 m_maxExtraPenetration;          // 0x60
     hkFloat32 m_startFraction;                // 0x64
@@ -1623,7 +1623,7 @@ void hknpCastShapeFuncs_castShapeConvex_CameraCaster(
             hitFound = true;
             break;
         }
-        curBToA.getTranslation() = query.m_ray;
+        curBToA.getTranslation() = query.m_ray_m_direction;
         hkSimdFloat32 proj = curBToA.getTranslation().dot3(hitNormal);
         if (proj >= zero) {
             break;
@@ -5758,7 +5758,7 @@ struct CameraCollisionRigImpl {
 CameraCollisionRigImpl* CameraCollisionRigImpl_scalar_deleting_dtor(CameraCollisionRigImpl* set, uint32_t flags) {
     set->Clear();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(set, false);
+        operator delete(set);
     }
     return set;
 }

@@ -13,6 +13,7 @@
 #include "types/NiStream.h"
 #include "shared/NiBinaryStream.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c53fc0  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:20
 namespace ns_NiTCBRotKey_RegisterLoader {
@@ -42,8 +43,7 @@ extern uint64_t NiAnimationKey_ms_inserts_15;
 
 uint32_t NiTCBRotKey_RegisterLoader()
 {
-    const uint8_t value1 = bRegistered_NiTCBRotKey;
-    if (value1 != 0) {
+    if (bRegistered_NiTCBRotKey != 0) {
         return 0;
     }
     bRegistered_NiTCBRotKey = 1;
@@ -205,9 +205,9 @@ public:
 void NiTCBRotKey_SaveBinary(NiStream* stream, uint64_t pkKey)
 {
     NiRotKey_SaveBinary();
-    const uint64_t value2 = reinterpret_cast<uint64_t>(stream->m_pkOstr);
-    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoWrite(pkKey + 0x14, 4);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
+    const uint64_t ostr = reinterpret_cast<uint64_t>(stream->m_pkOstr);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(pkKey + 0x14, 4);
+    *reinterpret_cast<uint64_t*>(ostr + 0x8) = (*reinterpret_cast<const uint64_t*>(ostr + 0x8) + callResult2);
     const uint64_t value6 = reinterpret_cast<uint64_t>(stream->m_pkOstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->DoWrite(pkKey + 0x18, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
@@ -277,7 +277,7 @@ void NiTCBRotKey_DeleteArray(void* pkKeyArray)
 {
     if (pkKeyArray) {
         char* block = static_cast<char*>(pkKeyArray) - 4;
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete[](block);
     }
 }
 }   // namespace ns_NiTCBRotKey_DeleteArray

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -28,7 +29,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_EjectShell
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -53,7 +54,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_EnableChar
 {
     object->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -93,7 +94,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<EnableCharacterPitchHandler, IH
 {
     object->BSTDerivedCreator<EnableCharacterPitchHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -118,7 +119,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_EnableColl
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -143,7 +144,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_EndSummonA
 {
     object->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -168,7 +169,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FaceEmotio
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -193,7 +194,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightActi
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -218,7 +219,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightActi
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -243,7 +244,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightActi
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -268,7 +269,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightActi
 {
     object->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -293,7 +294,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightActi
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -318,7 +319,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightCras
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -343,7 +344,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightCrui
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -382,7 +383,7 @@ FlightHoveringHandlerCreator* FlightHoveringHandlerCreator::BSTDerivedCreator_sc
 {
 	this->IBSTCreator<IHandlerFunctor<Actor, BSFixedString> >::~IBSTCreator();
 	if (a_flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -407,7 +408,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightLand
 {
     object->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -432,7 +433,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightLand
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -457,7 +458,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightLand
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -482,7 +483,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_FlightPerc
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -522,7 +523,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<FlightTakeOffHandler, IHandlerF
 {
     object->BSTDerivedCreator<FlightTakeOffHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -547,7 +548,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_GetUpEndHa
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -572,7 +573,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_GetUpStart
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -592,7 +593,7 @@ Creator* BSTDerivedCreator_scalar_deleting_dtor_GunDownStateChangeHandler(Creato
     creator->vtable = IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -617,7 +618,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_HeadTracki
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -642,7 +643,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_HeadTracki
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -667,7 +668,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_HeadTracki
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -692,7 +693,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_HeadTracki
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -717,7 +718,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_HitFrameHa
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -742,7 +743,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_HolotapeLo
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -767,7 +768,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_IdleDialog
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -790,7 +791,7 @@ FactoryCreator* FactoryCreator::BSTDerivedCreator_scalar_deleting_dtor_IdleDialo
     dispatch = IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -815,7 +816,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_IdleFlavor
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -840,7 +841,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_InterruptC
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -865,7 +866,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_JumpAnimEv
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -890,7 +891,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_KillActorH
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -902,7 +903,7 @@ namespace ns_BSTDerivedCreator_scalar_deleting_dtor_KillMoveEndHandler {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -957,7 +958,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_KillMoveSt
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -982,7 +983,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_KnockdownH
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1007,7 +1008,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_KnockdownT
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1032,7 +1033,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_LeftHandSp
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1057,7 +1058,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_LeftHandSp
 {
     object->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1082,7 +1083,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_LoopingAct
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1107,7 +1108,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_MotionDriv
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1132,7 +1133,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_MountDismo
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1157,7 +1158,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_NPCAttachH
 {
     object->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1182,7 +1183,7 @@ IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>* BSTDerivedCreator_NPCDetachH
 {
     creator->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1222,7 +1223,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PairedAttackDialogueHandler, IH
 {
     object->BSTDerivedCreator<PairedAttackDialogueHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1262,7 +1263,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PairedStopHandler, IHandlerFunc
 {
     object->BSTDerivedCreator<PairedStopHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1302,7 +1303,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PerformActivationHandler, IHand
 {
     object->BSTDerivedCreator<PerformActivationHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1342,7 +1343,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PickNewIdleHandler, IHandlerFun
 {
     object->BSTDerivedCreator<PickNewIdleHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1382,7 +1383,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PipboyBootSequenceHandler, IHan
 {
     object->BSTDerivedCreator<PipboyBootSequenceHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1422,7 +1423,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PitchOverrideEndHandler, IHandl
 {
     object->BSTDerivedCreator<PitchOverrideEndHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1462,7 +1463,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PitchOverrideStartHandler, IHan
 {
     object->BSTDerivedCreator<PitchOverrideStartHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1502,7 +1503,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerBedEnterHandler, IHandler
 {
     object->BSTDerivedCreator<PlayerBedEnterHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1542,7 +1543,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerChairEnterHandler, IHandl
 {
     object->BSTDerivedCreator<PlayerChairEnterHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1582,7 +1583,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerFastEquipSoundHandler, IH
 {
     object->BSTDerivedCreator<PlayerFastEquipSoundHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1622,7 +1623,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerFurnitureExitHandler, IHa
 {
     object->BSTDerivedCreator<PlayerFurnitureExitHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1662,7 +1663,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerSightedStateChangeHandler
 {
     object->BSTDerivedCreator<PlayerSightedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1702,7 +1703,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerSneakStateChangeHandler, 
 {
     object->BSTDerivedCreator<PlayerSneakStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1742,7 +1743,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<PlayerTerminalEnterHandler, IHa
 {
     object->BSTDerivedCreator<PlayerTerminalEnterHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1782,7 +1783,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RagdollAndGetUpHandler, IHandle
 {
     object->BSTDerivedCreator<RagdollAndGetUpHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1822,7 +1823,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RagdollStartHandler, IHandlerFu
 {
     object->BSTDerivedCreator<RagdollStartHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1862,7 +1863,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<ReadyStateChangeHandler, IHandl
 {
     object->BSTDerivedCreator<ReadyStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1902,7 +1903,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RecoilStopHandler, IHandlerFunc
 {
     object->BSTDerivedCreator<RecoilStopHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1942,7 +1943,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<ReevaluateGraphStateHandler, IH
 {
     object->BSTDerivedCreator<ReevaluateGraphStateHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1982,7 +1983,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RelaxedStateChangeHandler, IHan
 {
     object->BSTDerivedCreator<RelaxedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2022,7 +2023,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<ReloadCompleteHandler, IHandler
 {
     object->BSTDerivedCreator<ReloadCompleteHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2062,7 +2063,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<ReloadStateChangeHandler, IHand
 {
     object->BSTDerivedCreator<ReloadStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2102,7 +2103,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RemoveRagdollHandler, IHandlerF
 {
     object->BSTDerivedCreator<RemoveRagdollHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2142,7 +2143,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RightHandSpellCastHandler, IHan
 {
     object->BSTDerivedCreator<RightHandSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2182,7 +2183,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<RightHandSpellFireHandler, IHan
 {
     object->BSTDerivedCreator<RightHandSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2222,7 +2223,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<SandManKillHandler, IHandlerFun
 {
     object->BSTDerivedCreator<SandManKillHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2262,7 +2263,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<SightedStateChangeHandler, IHan
 {
     object->BSTDerivedCreator<SightedStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2302,7 +2303,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<SneakStateChangeHandler, IHandl
 {
     object->BSTDerivedCreator<SneakStateChangeHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2342,7 +2343,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<StaggeredStopHandler, IHandlerF
 {
     object->BSTDerivedCreator<StaggeredStopHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2382,7 +2383,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<StartFloatingHandler, IHandlerF
 {
     object->BSTDerivedCreator<StartFloatingHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2422,7 +2423,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<StartPCapVoiceHandler, IHandler
 {
     object->BSTDerivedCreator<StartPCapVoiceHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2462,7 +2463,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<StopFloatingHandler, IHandlerFu
 {
     object->BSTDerivedCreator<StopFloatingHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2502,7 +2503,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<StopMountCameraHandler, IHandle
 {
     object->BSTDerivedCreator<StopMountCameraHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2542,7 +2543,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<SyncDeferDeathHandler, IHandler
 {
     object->BSTDerivedCreator<SyncDeferDeathHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2582,7 +2583,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<SyncEarlyExitHandler, IHandlerF
 {
     object->BSTDerivedCreator<SyncEarlyExitHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2622,7 +2623,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<UncullBoneHandler, IHandlerFunc
 {
     object->BSTDerivedCreator<UncullBoneHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2662,7 +2663,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<UncullFurnitureBoneHandler, IHa
 {
     object->BSTDerivedCreator<UncullFurnitureBoneHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2702,7 +2703,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<UncullWeaponsHandler, IHandlerF
 {
     object->BSTDerivedCreator<UncullWeaponsHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2742,7 +2743,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<UpdateSightedHandler, IHandlerF
 {
     object->BSTDerivedCreator<UpdateSightedHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2782,7 +2783,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<UseStealthBoyHandler, IHandlerF
 {
     object->BSTDerivedCreator<UseStealthBoyHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2822,7 +2823,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<UseStimpakHandler, IHandlerFunc
 {
     object->BSTDerivedCreator<UseStimpakHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2862,7 +2863,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<VoiceSpellCastHandler, IHandler
 {
     object->BSTDerivedCreator<VoiceSpellCastHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2902,7 +2903,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<VoiceSpellFireHandler, IHandler
 {
     object->BSTDerivedCreator<VoiceSpellFireHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2942,7 +2943,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponAttachHandler, IHandlerFu
 {
     object->BSTDerivedCreator<WeaponAttachHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2982,7 +2983,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponBeginDrawHandler, IHandle
 {
     object->BSTDerivedCreator<WeaponBeginDrawHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3022,7 +3023,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponBeginSheatheHandler, IHan
 {
     object->BSTDerivedCreator<WeaponBeginSheatheHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3062,7 +3063,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponDetachHandler, IHandlerFu
 {
     object->BSTDerivedCreator<WeaponDetachHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3102,7 +3103,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponDrawHandler, IHandlerFunc
 {
     object->BSTDerivedCreator<WeaponDrawHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3142,7 +3143,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponFireHandler, IHandlerFunc
 {
     object->BSTDerivedCreator<WeaponFireHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3182,7 +3183,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponSheatheHandler, IHandlerF
 {
     object->BSTDerivedCreator<WeaponSheatheHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3222,7 +3223,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<WeaponSwingHandler, IHandlerFun
 {
     object->BSTDerivedCreator<WeaponSwingHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3262,7 +3263,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<ZeroPitchHandler, IHandlerFunct
 {
     object->BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3291,7 +3292,7 @@ void* ScalarDeletingDestructor(IBSTCreator<IHandlerFunctor<Actor, BSFixedString>
 {
     object->IBSTCreator<IHandlerFunctor<Actor, BSFixedString>>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3319,7 +3320,7 @@ void* ScalarDeletingDestructor(IHandlerFunctor<Actor, BSFixedString>* object, un
 {
     object->IHandlerFunctor<Actor, BSFixedString>::~IHandlerFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3353,7 +3354,7 @@ void* ScalarDeletingDestructor(ActionActivateDoneHandler* object, unsigned int f
 {
     object->ActionActivateDoneHandler::~ActionActivateDoneHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3387,7 +3388,7 @@ void* ScalarDeletingDestructor(AddRagdollHandler* object, unsigned int flags)
 {
     object->AddRagdollHandler::~AddRagdollHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3421,7 +3422,7 @@ void* ScalarDeletingDestructor(AlertStateChangeHandler* object, unsigned int fla
 {
     object->AlertStateChangeHandler::~AlertStateChangeHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3455,7 +3456,7 @@ void* ScalarDeletingDestructor(AllowRotationHandler* object, unsigned int flags)
 {
     object->AllowRotationHandler::~AllowRotationHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3489,7 +3490,7 @@ void* ScalarDeletingDestructor(AnimatedCameraDeltaStartHandler* object, unsigned
 {
     object->AnimatedCameraDeltaStartHandler::~AnimatedCameraDeltaStartHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3523,7 +3524,7 @@ void* ScalarDeletingDestructor(AnimatedCameraEndHandler* object, unsigned int fl
 {
     object->AnimatedCameraEndHandler::~AnimatedCameraEndHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3557,7 +3558,7 @@ void* ScalarDeletingDestructor(AnimatedCameraStartHandler* object, unsigned int 
 {
     object->AnimatedCameraStartHandler::~AnimatedCameraStartHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3591,7 +3592,7 @@ void* ScalarDeletingDestructor(AnimationDrivenHandler* object, unsigned int flag
 {
     object->AnimationDrivenHandler::~AnimationDrivenHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3625,7 +3626,7 @@ void* ScalarDeletingDestructor(AnimationObjectDrawHandler* object, unsigned int 
 {
     object->AnimationObjectDrawHandler::~AnimationObjectDrawHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3659,7 +3660,7 @@ void* ScalarDeletingDestructor(AnimationObjectLoadHandler* object, unsigned int 
 {
     object->AnimationObjectLoadHandler::~AnimationObjectLoadHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3693,7 +3694,7 @@ void* ScalarDeletingDestructor(AnticipateAttackHandler* object, unsigned int fla
 {
     object->AnticipateAttackHandler::~AnticipateAttackHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3727,7 +3728,7 @@ void* ScalarDeletingDestructor(ArrowAttachHandler* object, unsigned int flags)
 {
     object->ArrowAttachHandler::~ArrowAttachHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3761,7 +3762,7 @@ void* ScalarDeletingDestructor(ArrowDetachHandler* object, unsigned int flags)
 {
     object->ArrowDetachHandler::~ArrowDetachHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3795,7 +3796,7 @@ void* ScalarDeletingDestructor(AttachReferenceHandler* object, unsigned int flag
 {
     object->AttachReferenceHandler::~AttachReferenceHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3835,7 +3836,7 @@ void* ScalarDeletingDestructor(AttackStateChangeHandler0* object, unsigned int f
 {
     object->AttackStateChangeHandler0::~AttackStateChangeHandler0();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3875,7 +3876,7 @@ void* ScalarDeletingDestructor(AttackStateChangeHandler1* object, unsigned int f
 {
     object->AttackStateChangeHandler1::~AttackStateChangeHandler1();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3915,7 +3916,7 @@ void* ScalarDeletingDestructor(AttackStateChangeHandler2* object, unsigned int f
 {
     object->AttackStateChangeHandler2::~AttackStateChangeHandler2();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3955,7 +3956,7 @@ void* ScalarDeletingDestructor(AttackStateChangeHandler3* object, unsigned int f
 {
     object->AttackStateChangeHandler3::~AttackStateChangeHandler3();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3995,7 +3996,7 @@ void* ScalarDeletingDestructor(AttackStateChangeHandler4* object, unsigned int f
 {
     object->AttackStateChangeHandler4::~AttackStateChangeHandler4();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4029,7 +4030,7 @@ void* ScalarDeletingDestructor(AttackStateChangeHandler* object, unsigned int fl
 {
     object->AttackStateChangeHandler::~AttackStateChangeHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4063,7 +4064,7 @@ void* ScalarDeletingDestructor(AttackStopHandler* object, unsigned int flags)
 {
     object->AttackStopHandler::~AttackStopHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4097,7 +4098,7 @@ void* ScalarDeletingDestructor(AttackWinEndHandler* object, unsigned int flags)
 {
     object->AttackWinEndHandler::~AttackWinEndHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4131,7 +4132,7 @@ void* ScalarDeletingDestructor(AttackWinStartHandler* object, unsigned int flags
 {
     object->AttackWinStartHandler::~AttackWinStartHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4165,7 +4166,7 @@ void* ScalarDeletingDestructor(AwakeSoundFadeHandler* object, unsigned int flags
 {
     object->AwakeSoundFadeHandler::~AwakeSoundFadeHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4199,7 +4200,7 @@ void* ScalarDeletingDestructor(AwakeSoundPauseHandler* object, unsigned int flag
 {
     object->AwakeSoundPauseHandler::~AwakeSoundPauseHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4233,7 +4234,7 @@ void* ScalarDeletingDestructor(AwakeSoundResumeHandler* object, unsigned int fla
 {
     object->AwakeSoundResumeHandler::~AwakeSoundResumeHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4267,7 +4268,7 @@ void* ScalarDeletingDestructor(AwakeSoundStopHandler* object, unsigned int flags
 {
     object->AwakeSoundStopHandler::~AwakeSoundStopHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4301,7 +4302,7 @@ void* ScalarDeletingDestructor(BedEnterHandler* object, unsigned int flags)
 {
     object->BedEnterHandler::~BedEnterHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4335,7 +4336,7 @@ void* ScalarDeletingDestructor(BedFurnitureExitHandler* object, unsigned int fla
 {
     object->BedFurnitureExitHandler::~BedFurnitureExitHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4369,7 +4370,7 @@ void* ScalarDeletingDestructor(BowDrawnHandler* object, unsigned int flags)
 {
     object->BowDrawnHandler::~BowDrawnHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4403,7 +4404,7 @@ void* ScalarDeletingDestructor(BowReleaseHandler* object, unsigned int flags)
 {
     object->BowReleaseHandler::~BowReleaseHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4437,7 +4438,7 @@ void* ScalarDeletingDestructor(BowZoomStartHandler* object, unsigned int flags)
 {
     object->BowZoomStartHandler::~BowZoomStartHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4471,7 +4472,7 @@ void* ScalarDeletingDestructor(BowZoomStopHandler* object, unsigned int flags)
 {
     object->BowZoomStopHandler::~BowZoomStopHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4505,7 +4506,7 @@ void* ScalarDeletingDestructor(CameraOverrideStartHandler* object, unsigned int 
 {
     object->CameraOverrideStartHandler::~CameraOverrideStartHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4539,7 +4540,7 @@ void* ScalarDeletingDestructor(CameraOverrideStopHandler* object, unsigned int f
 {
     object->CameraOverrideStopHandler::~CameraOverrideStopHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4573,7 +4574,7 @@ void* ScalarDeletingDestructor(CameraShakeHandler* object, unsigned int flags)
 {
     object->CameraShakeHandler::~CameraShakeHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4607,7 +4608,7 @@ void* ScalarDeletingDestructor(ChairEnterHandler* object, unsigned int flags)
 {
     object->ChairEnterHandler::~ChairEnterHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4641,7 +4642,7 @@ void* ScalarDeletingDestructor(ChairFurnitureExitHandler* object, unsigned int f
 {
     object->ChairFurnitureExitHandler::~ChairFurnitureExitHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4675,7 +4676,7 @@ void* ScalarDeletingDestructor(CullFurnitureBoneHandler* object, unsigned int fl
 {
     object->CullFurnitureBoneHandler::~CullFurnitureBoneHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4709,7 +4710,7 @@ void* ScalarDeletingDestructor(CullWeaponsHandler* object, unsigned int flags)
 {
     object->CullWeaponsHandler::~CullWeaponsHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4743,7 +4744,7 @@ void* ScalarDeletingDestructor(DeathEmoteHandler* object, unsigned int flags)
 {
     object->DeathEmoteHandler::~DeathEmoteHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4769,7 +4770,7 @@ IHandlerFunctor<Actor, BSFixedString>::DeathStopHandler_scalar_deleting_dtor(uin
     this->IHandlerFunctor::~IHandlerFunctor();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4803,7 +4804,7 @@ void* ScalarDeletingDestructor(DesyncInteractionHandler* object, unsigned int fl
 {
     object->DesyncInteractionHandler::~DesyncInteractionHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4837,7 +4838,7 @@ void* ScalarDeletingDestructor(DisableCharacterBumperHandler* object, unsigned i
 {
     object->DisableCharacterBumperHandler::~DisableCharacterBumperHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4871,7 +4872,7 @@ void* ScalarDeletingDestructor(DisableCharacterPitchHandler* object, unsigned in
 {
     object->DisableCharacterPitchHandler::~DisableCharacterPitchHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4905,7 +4906,7 @@ void* ScalarDeletingDestructor(DisableCollisionHandler* object, unsigned int fla
 {
     object->DisableCollisionHandler::~DisableCollisionHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4939,7 +4940,7 @@ void* ScalarDeletingDestructor(DoNotInterruptAnimationHandler* object, unsigned 
 {
     object->DoNotInterruptAnimationHandler::~DoNotInterruptAnimationHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4973,7 +4974,7 @@ void* ScalarDeletingDestructor(EjectShellCasingHandler* object, unsigned int fla
 {
     object->EjectShellCasingHandler::~EjectShellCasingHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5007,7 +5008,7 @@ void* ScalarDeletingDestructor(EnableCharacterBumperHandler* object, unsigned in
 {
     object->EnableCharacterBumperHandler::~EnableCharacterBumperHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5041,7 +5042,7 @@ void* ScalarDeletingDestructor(EnableCharacterPitchHandler* object, unsigned int
 {
     object->EnableCharacterPitchHandler::~EnableCharacterPitchHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5075,7 +5076,7 @@ void* ScalarDeletingDestructor(EnableCollisionHandler* object, unsigned int flag
 {
     object->EnableCollisionHandler::~EnableCollisionHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5109,7 +5110,7 @@ void* ScalarDeletingDestructor(EndSummonAnimationHandler* object, unsigned int f
 {
     object->EndSummonAnimationHandler::~EndSummonAnimationHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5143,7 +5144,7 @@ void* ScalarDeletingDestructor(FaceEmotionalIdleHandler* object, unsigned int fl
 {
     object->FaceEmotionalIdleHandler::~FaceEmotionalIdleHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5177,7 +5178,7 @@ void* ScalarDeletingDestructor(FlightActionEndHandler* object, unsigned int flag
 {
     object->FlightActionEndHandler::~FlightActionEndHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5211,7 +5212,7 @@ void* ScalarDeletingDestructor(FlightActionEntryEndHandler* object, unsigned int
 {
     object->FlightActionEntryEndHandler::~FlightActionEntryEndHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5245,7 +5246,7 @@ void* ScalarDeletingDestructor(FlightActionGrabHandler* object, unsigned int fla
 {
     object->FlightActionGrabHandler::~FlightActionGrabHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5279,7 +5280,7 @@ void* ScalarDeletingDestructor(FlightActionHandler* object, unsigned int flags)
 {
     object->FlightActionHandler::~FlightActionHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5313,7 +5314,7 @@ void* ScalarDeletingDestructor(FlightActionReleaseHandler* object, unsigned int 
 {
     object->FlightActionReleaseHandler::~FlightActionReleaseHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5347,7 +5348,7 @@ void* ScalarDeletingDestructor(FlightCrashLandStartHandler* object, unsigned int
 {
     object->FlightCrashLandStartHandler::~FlightCrashLandStartHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5381,7 +5382,7 @@ void* ScalarDeletingDestructor(FlightCruisingHandler* object, unsigned int flags
 {
     object->FlightCruisingHandler::~FlightCruisingHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5415,7 +5416,7 @@ void* ScalarDeletingDestructor(FlightHoveringHandler* object, unsigned int flags
 {
     object->FlightHoveringHandler::~FlightHoveringHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5449,7 +5450,7 @@ void* ScalarDeletingDestructor(FlightLandEndHandler* object, unsigned int flags)
 {
     object->FlightLandEndHandler::~FlightLandEndHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5483,7 +5484,7 @@ void* ScalarDeletingDestructor(FlightLandHandler* object, unsigned int flags)
 {
     object->FlightLandHandler::~FlightLandHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5517,7 +5518,7 @@ void* ScalarDeletingDestructor(FlightLandingHandler* object, unsigned int flags)
 {
     object->FlightLandingHandler::~FlightLandingHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5551,7 +5552,7 @@ void* ScalarDeletingDestructor(FlightPerchingHandler* object, unsigned int flags
 {
     object->FlightPerchingHandler::~FlightPerchingHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5585,7 +5586,7 @@ void* ScalarDeletingDestructor(FlightTakeOffHandler* object, unsigned int flags)
 {
     object->FlightTakeOffHandler::~FlightTakeOffHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5619,7 +5620,7 @@ void* ScalarDeletingDestructor(GetUpEndHandler* object, unsigned int flags)
 {
     object->GetUpEndHandler::~GetUpEndHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5653,7 +5654,7 @@ void* ScalarDeletingDestructor(GetUpStartHandler* object, unsigned int flags)
 {
     object->GetUpStartHandler::~GetUpStartHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5687,7 +5688,7 @@ void* ScalarDeletingDestructor(GunDownStateChangeHandler* object, unsigned int f
 {
     object->GunDownStateChangeHandler::~GunDownStateChangeHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5721,7 +5722,7 @@ void* ScalarDeletingDestructor(HeadTrackingOffHandler* object, unsigned int flag
 {
     object->HeadTrackingOffHandler::~HeadTrackingOffHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5755,7 +5756,7 @@ void* ScalarDeletingDestructor(HeadTrackingOnHandler* object, unsigned int flags
 {
     object->HeadTrackingOnHandler::~HeadTrackingOnHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5789,7 +5790,7 @@ void* ScalarDeletingDestructor(HeadTrackingRotationOffHandler* object, unsigned 
 {
     object->HeadTrackingRotationOffHandler::~HeadTrackingRotationOffHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5823,7 +5824,7 @@ void* ScalarDeletingDestructor(HeadTrackingRotationOnHandler* object, unsigned i
 {
     object->HeadTrackingRotationOnHandler::~HeadTrackingRotationOnHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5857,7 +5858,7 @@ void* ScalarDeletingDestructor(HitFrameHandler* object, unsigned int flags)
 {
     object->HitFrameHandler::~HitFrameHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5891,7 +5892,7 @@ void* ScalarDeletingDestructor(HolotapeLoadedHandler* object, unsigned int flags
 {
     object->HolotapeLoadedHandler::~HolotapeLoadedHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5925,7 +5926,7 @@ void* ScalarDeletingDestructor(IdleDialogueEnterHandler* object, unsigned int fl
 {
     object->IdleDialogueEnterHandler::~IdleDialogueEnterHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5959,7 +5960,7 @@ void* ScalarDeletingDestructor(IdleDialogueExitHandler* object, unsigned int fla
 {
     object->IdleDialogueExitHandler::~IdleDialogueExitHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5993,7 +5994,7 @@ void* ScalarDeletingDestructor(IdleFlavorHandler* object, unsigned int flags)
 {
     object->IdleFlavorHandler::~IdleFlavorHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6018,7 +6019,7 @@ IHandlerFunctor<Actor, BSFixedString>::InterruptCastHandler_scalar_deleting_dtor
     this->IHandlerFunctor::~IHandlerFunctor();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6052,7 +6053,7 @@ void* ScalarDeletingDestructor(JumpAnimEventHandler* object, unsigned int flags)
 {
     object->JumpAnimEventHandler::~JumpAnimEventHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6086,7 +6087,7 @@ void* ScalarDeletingDestructor(KillActorHandler* object, unsigned int flags)
 {
     object->KillActorHandler::~KillActorHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6120,7 +6121,7 @@ void* ScalarDeletingDestructor(KillMoveEndHandler* object, unsigned int flags)
 {
     object->KillMoveEndHandler::~KillMoveEndHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6154,7 +6155,7 @@ void* ScalarDeletingDestructor(KillMoveStartHandler* object, unsigned int flags)
 {
     object->KillMoveStartHandler::~KillMoveStartHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6188,7 +6189,7 @@ void* ScalarDeletingDestructor(KnockdownHandler* object, unsigned int flags)
 {
     object->KnockdownHandler::~KnockdownHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6222,7 +6223,7 @@ void* ScalarDeletingDestructor(KnockdownTargetHandler* object, unsigned int flag
 {
     object->KnockdownTargetHandler::~KnockdownTargetHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6256,7 +6257,7 @@ void* ScalarDeletingDestructor(LeftHandSpellCastHandler* object, unsigned int fl
 {
     object->LeftHandSpellCastHandler::~LeftHandSpellCastHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6290,7 +6291,7 @@ void* ScalarDeletingDestructor(LeftHandSpellFireHandler* object, unsigned int fl
 {
     object->LeftHandSpellFireHandler::~LeftHandSpellFireHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6324,7 +6325,7 @@ void* ScalarDeletingDestructor(LoopingActivateHandler* object, unsigned int flag
 {
     object->LoopingActivateHandler::~LoopingActivateHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6358,7 +6359,7 @@ void* ScalarDeletingDestructor(MotionDrivenHandler* object, unsigned int flags)
 {
     object->MotionDrivenHandler::~MotionDrivenHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6392,7 +6393,7 @@ void* ScalarDeletingDestructor(MountDismountEndHandler* object, unsigned int fla
 {
     object->MountDismountEndHandler::~MountDismountEndHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6426,7 +6427,7 @@ void* ScalarDeletingDestructor(NPCAttachHandler* object, unsigned int flags)
 {
     object->NPCAttachHandler::~NPCAttachHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6460,7 +6461,7 @@ void* ScalarDeletingDestructor(NPCDetachHandler* object, unsigned int flags)
 {
     object->NPCDetachHandler::~NPCDetachHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6494,7 +6495,7 @@ void* ScalarDeletingDestructor(PairedAttackDialogueHandler* object, unsigned int
 {
     object->PairedAttackDialogueHandler::~PairedAttackDialogueHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6528,7 +6529,7 @@ void* ScalarDeletingDestructor(PairedStopHandler* object, unsigned int flags)
 {
     object->PairedStopHandler::~PairedStopHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6562,7 +6563,7 @@ void* ScalarDeletingDestructor(PerformActivationHandler* object, unsigned int fl
 {
     object->PerformActivationHandler::~PerformActivationHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6596,7 +6597,7 @@ void* ScalarDeletingDestructor(PickNewIdleHandler* object, unsigned int flags)
 {
     object->PickNewIdleHandler::~PickNewIdleHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6630,7 +6631,7 @@ void* ScalarDeletingDestructor(PipboyBootSequenceHandler* object, unsigned int f
 {
     object->PipboyBootSequenceHandler::~PipboyBootSequenceHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6664,7 +6665,7 @@ void* ScalarDeletingDestructor(PitchOverrideEndHandler* object, unsigned int fla
 {
     object->PitchOverrideEndHandler::~PitchOverrideEndHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6698,7 +6699,7 @@ void* ScalarDeletingDestructor(PitchOverrideStartHandler* object, unsigned int f
 {
     object->PitchOverrideStartHandler::~PitchOverrideStartHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6738,7 +6739,7 @@ void* ScalarDeletingDestructor(PlayerBedEnterHandler* object, unsigned int flags
 {
     object->PlayerBedEnterHandler::~PlayerBedEnterHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6778,7 +6779,7 @@ void* ScalarDeletingDestructor(PlayerChairEnterHandler* object, unsigned int fla
 {
     object->PlayerChairEnterHandler::~PlayerChairEnterHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6812,7 +6813,7 @@ void* ScalarDeletingDestructor(PlayerFastEquipSoundHandler* object, unsigned int
 {
     object->PlayerFastEquipSoundHandler::~PlayerFastEquipSoundHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6846,7 +6847,7 @@ void* ScalarDeletingDestructor(PlayerFurnitureExitHandler* object, unsigned int 
 {
     object->PlayerFurnitureExitHandler::~PlayerFurnitureExitHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6880,7 +6881,7 @@ void* ScalarDeletingDestructor(PlayerSightedStateChangeHandler* object, unsigned
 {
     object->PlayerSightedStateChangeHandler::~PlayerSightedStateChangeHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6914,7 +6915,7 @@ void* ScalarDeletingDestructor(PlayerSneakStateChangeHandler* object, unsigned i
 {
     object->PlayerSneakStateChangeHandler::~PlayerSneakStateChangeHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6948,7 +6949,7 @@ void* ScalarDeletingDestructor(PlayerTerminalEnterHandler* object, unsigned int 
 {
     object->PlayerTerminalEnterHandler::~PlayerTerminalEnterHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6982,7 +6983,7 @@ void* ScalarDeletingDestructor(RagdollAndGetUpHandler* object, unsigned int flag
 {
     object->RagdollAndGetUpHandler::~RagdollAndGetUpHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7016,7 +7017,7 @@ void* ScalarDeletingDestructor(RagdollStartHandler* object, unsigned int flags)
 {
     object->RagdollStartHandler::~RagdollStartHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7050,7 +7051,7 @@ void* ScalarDeletingDestructor(ReadyStateChangeHandler* object, unsigned int fla
 {
     object->ReadyStateChangeHandler::~ReadyStateChangeHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7084,7 +7085,7 @@ void* ScalarDeletingDestructor(RecoilStopHandler* object, unsigned int flags)
 {
     object->RecoilStopHandler::~RecoilStopHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7118,7 +7119,7 @@ void* ScalarDeletingDestructor(ReevaluateGraphStateHandler* object, unsigned int
 {
     object->ReevaluateGraphStateHandler::~ReevaluateGraphStateHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7152,7 +7153,7 @@ void* ScalarDeletingDestructor(RelaxedStateChangeHandler* object, unsigned int f
 {
     object->RelaxedStateChangeHandler::~RelaxedStateChangeHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7186,7 +7187,7 @@ void* ScalarDeletingDestructor(ReloadCompleteHandler* object, unsigned int flags
 {
     object->ReloadCompleteHandler::~ReloadCompleteHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7220,7 +7221,7 @@ void* ScalarDeletingDestructor(ReloadStateChangeHandler* object, unsigned int fl
 {
     object->ReloadStateChangeHandler::~ReloadStateChangeHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7254,7 +7255,7 @@ void* ScalarDeletingDestructor(RemoveRagdollHandler* object, unsigned int flags)
 {
     object->RemoveRagdollHandler::~RemoveRagdollHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7288,7 +7289,7 @@ void* ScalarDeletingDestructor(RightHandSpellCastHandler* object, unsigned int f
 {
     object->RightHandSpellCastHandler::~RightHandSpellCastHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7322,7 +7323,7 @@ void* ScalarDeletingDestructor(RightHandSpellFireHandler* object, unsigned int f
 {
     object->RightHandSpellFireHandler::~RightHandSpellFireHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7356,7 +7357,7 @@ void* ScalarDeletingDestructor(SandManKillHandler* object, unsigned int flags)
 {
     object->SandManKillHandler::~SandManKillHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7390,7 +7391,7 @@ void* ScalarDeletingDestructor(SightedStateChangeHandler* object, unsigned int f
 {
     object->SightedStateChangeHandler::~SightedStateChangeHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7424,7 +7425,7 @@ void* ScalarDeletingDestructor(SneakStateChangeHandler* object, unsigned int fla
 {
     object->SneakStateChangeHandler::~SneakStateChangeHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7458,7 +7459,7 @@ void* ScalarDeletingDestructor(StaggeredStopHandler* object, unsigned int flags)
 {
     object->StaggeredStopHandler::~StaggeredStopHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7492,7 +7493,7 @@ void* ScalarDeletingDestructor(StartFloatingHandler* object, unsigned int flags)
 {
     object->StartFloatingHandler::~StartFloatingHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7526,7 +7527,7 @@ void* ScalarDeletingDestructor(StartPCapVoiceHandler* object, unsigned int flags
 {
     object->StartPCapVoiceHandler::~StartPCapVoiceHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7539,7 +7540,7 @@ class BSFixedString;
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 template<class Receiver, class Event>
@@ -7591,7 +7592,7 @@ void* ScalarDeletingDestructor(StopMountCameraHandler* object, unsigned int flag
 {
     object->StopMountCameraHandler::~StopMountCameraHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7625,7 +7626,7 @@ void* ScalarDeletingDestructor(SyncDeferDeathHandler* object, unsigned int flags
 {
     object->SyncDeferDeathHandler::~SyncDeferDeathHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7659,7 +7660,7 @@ void* ScalarDeletingDestructor(SyncEarlyExitHandler* object, unsigned int flags)
 {
     object->SyncEarlyExitHandler::~SyncEarlyExitHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7693,7 +7694,7 @@ void* ScalarDeletingDestructor(UncullBoneHandler* object, unsigned int flags)
 {
     object->UncullBoneHandler::~UncullBoneHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7727,7 +7728,7 @@ void* ScalarDeletingDestructor(UncullFurnitureBoneHandler* object, unsigned int 
 {
     object->UncullFurnitureBoneHandler::~UncullFurnitureBoneHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7761,7 +7762,7 @@ void* ScalarDeletingDestructor(UncullWeaponsHandler* object, unsigned int flags)
 {
     object->UncullWeaponsHandler::~UncullWeaponsHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7795,7 +7796,7 @@ void* ScalarDeletingDestructor(UpdateSightedHandler* object, unsigned int flags)
 {
     object->UpdateSightedHandler::~UpdateSightedHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7829,7 +7830,7 @@ void* ScalarDeletingDestructor(UseStealthBoyHandler* object, unsigned int flags)
 {
     object->UseStealthBoyHandler::~UseStealthBoyHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7863,7 +7864,7 @@ void* ScalarDeletingDestructor(UseStimpakHandler* object, unsigned int flags)
 {
     object->UseStimpakHandler::~UseStimpakHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7897,7 +7898,7 @@ void* ScalarDeletingDestructor(VoiceSpellCastHandler* object, unsigned int flags
 {
     object->VoiceSpellCastHandler::~VoiceSpellCastHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7931,7 +7932,7 @@ void* ScalarDeletingDestructor(VoiceSpellFireHandler* object, unsigned int flags
 {
     object->VoiceSpellFireHandler::~VoiceSpellFireHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7965,7 +7966,7 @@ void* ScalarDeletingDestructor(WeaponAttachHandler* object, unsigned int flags)
 {
     object->WeaponAttachHandler::~WeaponAttachHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7999,7 +8000,7 @@ void* ScalarDeletingDestructor(WeaponBeginDrawHandler* object, unsigned int flag
 {
     object->WeaponBeginDrawHandler::~WeaponBeginDrawHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8033,7 +8034,7 @@ void* ScalarDeletingDestructor(WeaponBeginSheatheHandler* object, unsigned int f
 {
     object->WeaponBeginSheatheHandler::~WeaponBeginSheatheHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8067,7 +8068,7 @@ void* ScalarDeletingDestructor(WeaponDetachHandler* object, unsigned int flags)
 {
     object->WeaponDetachHandler::~WeaponDetachHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8101,7 +8102,7 @@ void* ScalarDeletingDestructor(WeaponDrawHandler* object, unsigned int flags)
 {
     object->WeaponDrawHandler::~WeaponDrawHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8135,7 +8136,7 @@ void* ScalarDeletingDestructor(WeaponFireHandler* object, unsigned int flags)
 {
     object->WeaponFireHandler::~WeaponFireHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8169,7 +8170,7 @@ void* ScalarDeletingDestructor(WeaponSheatheHandler* object, unsigned int flags)
 {
     object->WeaponSheatheHandler::~WeaponSheatheHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8203,7 +8204,7 @@ void* ScalarDeletingDestructor(WeaponSwingHandler* object, unsigned int flags)
 {
     object->WeaponSwingHandler::~WeaponSwingHandler();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8223,7 +8224,7 @@ ZeroPitchHandler* ZeroPitchHandler_scalar_deleting_dtor(ZeroPitchHandler* handle
     handler->vtable = IHandlerFunctor_Actor_BSFixedString_vftable;
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(handler, false);
+        operator delete(handler);
     }
     return handler;
 }
@@ -8266,7 +8267,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_ActionActivateDoneHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &ActionActivateDoneHandler_vftable;
@@ -8288,7 +8289,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AddRagdollHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AddRagdollHandler_vftable;
@@ -8302,7 +8303,7 @@ Handler* BSTDerivedCreator_Create_AddRagdollHandler()
 namespace ns_BSTDerivedCreator_Create_AlertStateChangeHandler {
 inline void* Allocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 class AlertStateChangeHandler
@@ -8334,7 +8335,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AllowRotationHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AllowRotationHandler_vftable;
@@ -8356,7 +8357,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AnimatedCameraDeltaStartHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AnimatedCameraDeltaStartHandler_vftable;
@@ -8378,7 +8379,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AnimatedCameraEndHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AnimatedCameraEndHandler_vftable;
@@ -8400,7 +8401,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AnimatedCameraStartHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AnimatedCameraStartHandler_vftable;
@@ -8422,7 +8423,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AnimationDrivenHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AnimationDrivenHandler_vftable;
@@ -8444,7 +8445,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AnimationObjectDrawHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AnimationObjectDrawHandler_vftable;
@@ -8466,7 +8467,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AnimationObjectLoadHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AnimationObjectLoadHandler_vftable;
@@ -8488,7 +8489,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AnticipateAttackHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AnticipateAttackHandler_vftable;
@@ -8510,7 +8511,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_ArrowAttachHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &ArrowAttachHandler_vftable;
@@ -8532,7 +8533,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_ArrowDetachHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &ArrowDetachHandler_vftable;
@@ -8554,7 +8555,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AttachReferenceHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AttachReferenceHandler_vftable;
@@ -8576,7 +8577,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AttackStateChangeHandler0()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AttackStateChangeHandler0_vftable;
@@ -8598,7 +8599,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AttackStateChangeHandler1()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AttackStateChangeHandler1_vftable;
@@ -8619,7 +8620,7 @@ struct AttackStateChangeHandler2
 
 AttackStateChangeHandler2* BSTDerivedCreator_Create_AttackStateChangeHandler2()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(AttackStateChangeHandler2), 0, false);
+    void* memory = operator new(sizeof(AttackStateChangeHandler2));
     return memory ? new (memory) AttackStateChangeHandler2 : 0;
 }
 }   // namespace ns_BSTDerivedCreator_Create_AttackStateChangeHandler2
@@ -8636,7 +8637,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AttackStateChangeHandler3()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AttackStateChangeHandler3_vftable;
@@ -8658,7 +8659,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AttackStateChangeHandler4()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AttackStateChangeHandler4_vftable;
@@ -8680,7 +8681,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AttackStateChangeHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AttackStateChangeHandler_vftable;
@@ -8702,7 +8703,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AttackStopHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AttackStopHandler_vftable;
@@ -8724,7 +8725,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AttackWinEndHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AttackWinEndHandler_vftable;
@@ -8746,7 +8747,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AttackWinStartHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AttackWinStartHandler_vftable;
@@ -8768,7 +8769,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AwakeSoundFadeHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AwakeSoundFadeHandler_vftable;
@@ -8790,7 +8791,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AwakeSoundPauseHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AwakeSoundPauseHandler_vftable;
@@ -8812,7 +8813,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_AwakeSoundResumeHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &AwakeSoundResumeHandler_vftable;
@@ -8827,7 +8828,7 @@ namespace ns_BSTDerivedCreator_Create_AwakeSoundStopHandler {
 // Allocates from the game heap, setting the heap up first if needed.
 inline void* GameHeapAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 class Actor;
@@ -8880,7 +8881,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_BedEnterHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &BedEnterHandler_vftable;
@@ -8902,7 +8903,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_BedFurnitureExitHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &BedFurnitureExitHandler_vftable;
@@ -8924,7 +8925,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_BowDrawnHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &BowDrawnHandler_vftable;
@@ -8946,7 +8947,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_BowReleaseHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &BowReleaseHandler_vftable;
@@ -8960,7 +8961,7 @@ Handler* BSTDerivedCreator_Create_BowReleaseHandler()
 namespace ns_BSTDerivedCreator_Create_BowZoomStartHandler {
 inline void* Allocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct __declspec(novtable) CameraInputHandler
@@ -8996,7 +8997,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_BowZoomStopHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &BowZoomStopHandler_vftable;
@@ -9018,7 +9019,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_CameraOverrideStartHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &CameraOverrideStartHandler_vftable;
@@ -9040,7 +9041,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_CameraOverrideStopHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &CameraOverrideStopHandler_vftable;
@@ -9062,7 +9063,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_CameraShakeHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &CameraShakeHandler_vftable;
@@ -9087,7 +9088,7 @@ public:
 
 ChairEnterHandler* BSTDerivedCreator_Create_ChairEnterHandler()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(ChairEnterHandler), 0, false);
+    void* memory = operator new(sizeof(ChairEnterHandler));
     if (memory != NULL)
         return new (memory) ChairEnterHandler();
     return NULL;
@@ -9101,7 +9102,7 @@ extern uint8_t ChairFurnitureExitHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_ChairFurnitureExitHandler(void) {
@@ -9122,7 +9123,7 @@ extern uint8_t CullFurnitureBoneHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_CullFurnitureBoneHandler(void) {
@@ -9143,7 +9144,7 @@ extern uint8_t CullWeaponsHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_CullWeaponsHandler(void) {
@@ -9164,7 +9165,7 @@ extern uint8_t DeathEmoteHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_DeathEmoteHandler(void) {
@@ -9185,7 +9186,7 @@ extern uint8_t DeathStopHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_DeathStopHandler(void) {
@@ -9206,7 +9207,7 @@ extern uint8_t DesyncInteractionHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_DesyncInteractionHandler(void) {
@@ -9227,7 +9228,7 @@ extern uint8_t DisableCharacterBumperHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_DisableCharacterBumperHandler(void) {
@@ -9248,7 +9249,7 @@ extern uint8_t DisableCharacterPitchHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_DisableCharacterPitchHandler(void) {
@@ -9269,7 +9270,7 @@ extern uint8_t DisableCollisionHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_DisableCollisionHandler(void) {
@@ -9290,7 +9291,7 @@ extern uint8_t DoNotInterruptAnimationHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_DoNotInterruptAnimationHandler(void) {
@@ -9311,7 +9312,7 @@ extern uint8_t EjectShellCasingHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_EjectShellCasingHandler(void) {
@@ -9332,7 +9333,7 @@ extern uint8_t EnableCharacterBumperHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_EnableCharacterBumperHandler(void) {
@@ -9353,7 +9354,7 @@ extern uint8_t EnableCharacterPitchHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_EnableCharacterPitchHandler(void) {
@@ -9399,7 +9400,7 @@ struct BSTDerivedCreator {
 template <>
 EnableCollisionHandler* BSTDerivedCreator<EnableCollisionHandler, IHandlerFunctor<Actor, BSFixedString> >::Create()  // src: RTTI
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(EnableCollisionHandler), 0, false);
+    void* memory = operator new(sizeof(EnableCollisionHandler));
     return memory ? new (memory) EnableCollisionHandler() : 0;
 }
 }   // namespace ns_BSTDerivedCreator_Create_EnableCollisionHandler
@@ -9411,7 +9412,7 @@ extern uint8_t EndSummonAnimationHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_EndSummonAnimationHandler(void) {
@@ -9474,7 +9475,7 @@ extern uint8_t FlightActionEndHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_FlightActionEndHandler(void) {
@@ -9495,7 +9496,7 @@ extern uint8_t FlightActionEntryEndHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_FlightActionEntryEndHandler(void) {
@@ -9516,7 +9517,7 @@ extern uint8_t FlightActionGrabHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_FlightActionGrabHandler(void) {
@@ -9537,7 +9538,7 @@ extern uint8_t FlightActionHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_FlightActionHandler(void) {
@@ -9563,7 +9564,7 @@ struct Handler {
 
 Handler* BSTDerivedCreator_Create_FlightActionReleaseHandler()
 {
-    Handler* p = (Handler*)MemoryManager::Instance().Allocate(0x10, 0, false);
+    Handler* p = (Handler*)operator new(0x10);
     if (p) {
         p->refcount = 0;
         p->vtbl = &FlightActionReleaseHandler_vftable;
@@ -9580,7 +9581,7 @@ extern uint8_t FlightCrashLandStartHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_FlightCrashLandStartHandler(void) {
@@ -9601,7 +9602,7 @@ extern uint8_t FlightCruisingHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_FlightCruisingHandler(void) {
@@ -9622,7 +9623,7 @@ extern uint8_t FlightHoveringHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_FlightHoveringHandler(void) {
@@ -9683,7 +9684,7 @@ private:
 
 FlightLandHandler* BSTDerivedCreator_Create_FlightLandHandler()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(FlightLandHandler), 0, false);
+    void* storage = operator new(sizeof(FlightLandHandler));
     if (storage)
         return new (storage) FlightLandHandler;
     return nullptr;
@@ -9697,7 +9698,7 @@ extern uint8_t FlightLandingHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_FlightLandingHandler(void) {
@@ -9718,7 +9719,7 @@ extern uint8_t FlightPerchingHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_FlightPerchingHandler(void) {
@@ -9739,7 +9740,7 @@ extern uint8_t FlightTakeOffHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_FlightTakeOffHandler(void) {
@@ -9760,7 +9761,7 @@ extern uint8_t GetUpEndHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_GetUpEndHandler(void) {
@@ -9781,7 +9782,7 @@ extern uint8_t GetUpStartHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_GetUpStartHandler(void) {
@@ -9802,7 +9803,7 @@ extern uint8_t GunDownStateChangeHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_GunDownStateChangeHandler(void) {
@@ -9823,7 +9824,7 @@ extern uint8_t HeadTrackingOffHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_HeadTrackingOffHandler(void) {
@@ -9852,7 +9853,7 @@ struct HeadTrackingOnHandler {
 
 void* BSTDerivedCreator_Create_HeadTrackingOnHandler()
 {
-    void* object = MemoryManager::Instance().Allocate(0x10, 0, false);
+    void* object = operator new(0x10);
     if (object) {
         HeadTrackingOnHandler* p = (HeadTrackingOnHandler*)object;
         p->vtable = &HeadTrackingOnHandler_vftable;
@@ -9870,7 +9871,7 @@ extern uint8_t HeadTrackingRotationOffHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_HeadTrackingRotationOffHandler(void) {
@@ -9891,7 +9892,7 @@ extern uint8_t HeadTrackingRotationOnHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_HeadTrackingRotationOnHandler(void) {
@@ -9912,7 +9913,7 @@ extern uint8_t HitFrameHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_HitFrameHandler(void) {
@@ -9933,7 +9934,7 @@ extern uint8_t HolotapeLoadedHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_HolotapeLoadedHandler(void) {
@@ -9954,7 +9955,7 @@ extern uint8_t IdleDialogueEnterHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_IdleDialogueEnterHandler(void) {
@@ -9975,7 +9976,7 @@ extern uint8_t IdleDialogueExitHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_IdleDialogueExitHandler(void) {
@@ -9996,7 +9997,7 @@ extern uint8_t IdleFlavorHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_IdleFlavorHandler(void) {
@@ -10017,7 +10018,7 @@ extern uint8_t InterruptCastHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_InterruptCastHandler(void) {
@@ -10038,7 +10039,7 @@ extern uint8_t JumpAnimEventHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_JumpAnimEventHandler(void) {
@@ -10059,7 +10060,7 @@ extern uint8_t KillActorHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_KillActorHandler(void) {
@@ -10080,7 +10081,7 @@ extern uint8_t KillMoveEndHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_KillMoveEndHandler(void) {
@@ -10101,7 +10102,7 @@ extern uint8_t KillMoveStartHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_KillMoveStartHandler(void) {
@@ -10130,7 +10131,7 @@ struct KnockdownHandler {
 KnockdownHandler* CreateKnockdownHandler()
 {
     KnockdownHandler* handler =
-        static_cast<KnockdownHandler*>(MemoryManager::Instance().Allocate(sizeof(KnockdownHandler), 0, false));
+        static_cast<KnockdownHandler*>(operator new(sizeof(KnockdownHandler)));
     if (handler) {
         handler->refCount = 0;
         handler->vtable = KnockdownHandler_vftable;
@@ -10147,7 +10148,7 @@ extern uint8_t KnockdownTargetHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_KnockdownTargetHandler(void) {
@@ -10168,7 +10169,7 @@ extern uint8_t LeftHandSpellCastHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_LeftHandSpellCastHandler(void) {
@@ -10189,7 +10190,7 @@ extern uint8_t LeftHandSpellFireHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_LeftHandSpellFireHandler(void) {
@@ -10210,7 +10211,7 @@ extern uint8_t LoopingActivateHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_LoopingActivateHandler(void) {
@@ -10231,7 +10232,7 @@ extern uint8_t MotionDrivenHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_MotionDrivenHandler(void) {
@@ -10252,7 +10253,7 @@ extern uint8_t MountDismountEndHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_MountDismountEndHandler(void) {
@@ -10273,7 +10274,7 @@ extern uint8_t NPCAttachHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_NPCAttachHandler(void) {
@@ -10294,7 +10295,7 @@ extern uint8_t NPCDetachHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_NPCDetachHandler(void) {
@@ -10315,7 +10316,7 @@ extern uint8_t PairedAttackDialogueHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_PairedAttackDialogueHandler(void) {
@@ -10336,7 +10337,7 @@ extern uint8_t PairedStopHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_PairedStopHandler(void) {
@@ -10357,7 +10358,7 @@ extern uint8_t PerformActivationHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_PerformActivationHandler(void) {
@@ -10378,7 +10379,7 @@ extern uint8_t PickNewIdleHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_PickNewIdleHandler(void) {
@@ -10399,7 +10400,7 @@ extern uint8_t PipboyBootSequenceHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_PipboyBootSequenceHandler(void) {
@@ -10420,7 +10421,7 @@ extern uint8_t PitchOverrideEndHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_PitchOverrideEndHandler(void) {
@@ -10441,7 +10442,7 @@ extern uint8_t PitchOverrideStartHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_PitchOverrideStartHandler(void) {
@@ -10462,7 +10463,7 @@ extern uint8_t PlayerBedEnterHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_PlayerBedEnterHandler(void) {
@@ -10483,7 +10484,7 @@ extern uint8_t PlayerChairEnterHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_PlayerChairEnterHandler(void) {
@@ -10504,7 +10505,7 @@ extern uint8_t PlayerFastEquipSoundHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_PlayerFastEquipSoundHandler(void) {
@@ -10525,7 +10526,7 @@ extern uint8_t PlayerFurnitureExitHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_PlayerFurnitureExitHandler(void) {
@@ -10546,7 +10547,7 @@ extern uint8_t PlayerSightedStateChangeHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_PlayerSightedStateChangeHandler(void) {
@@ -10567,7 +10568,7 @@ extern uint8_t PlayerSneakStateChangeHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_PlayerSneakStateChangeHandler(void) {
@@ -10591,7 +10592,7 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_PlayerTerminalEnterHandler(void) {
@@ -10611,7 +10612,7 @@ extern uint8_t RagdollAndGetUpHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_RagdollAndGetUpHandler(void) {
@@ -10632,7 +10633,7 @@ extern uint8_t RagdollStartHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_RagdollStartHandler(void) {
@@ -10653,7 +10654,7 @@ extern uint8_t ReadyStateChangeHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_ReadyStateChangeHandler(void) {
@@ -10674,7 +10675,7 @@ extern uint8_t RecoilStopHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_RecoilStopHandler(void) {
@@ -10695,7 +10696,7 @@ extern uint8_t ReevaluateGraphStateHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_ReevaluateGraphStateHandler(void) {
@@ -10716,7 +10717,7 @@ extern uint8_t RelaxedStateChangeHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_RelaxedStateChangeHandler(void) {
@@ -10737,7 +10738,7 @@ extern uint8_t ReloadCompleteHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_ReloadCompleteHandler(void) {
@@ -10758,7 +10759,7 @@ extern uint8_t ReloadStateChangeHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_ReloadStateChangeHandler(void) {
@@ -10779,7 +10780,7 @@ extern uint8_t RemoveRagdollHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_RemoveRagdollHandler(void) {
@@ -10800,7 +10801,7 @@ extern uint8_t RightHandSpellCastHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_RightHandSpellCastHandler(void) {
@@ -10821,7 +10822,7 @@ extern uint8_t RightHandSpellFireHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_RightHandSpellFireHandler(void) {
@@ -10842,7 +10843,7 @@ extern uint8_t SandManKillHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_SandManKillHandler(void) {
@@ -10863,7 +10864,7 @@ extern uint8_t SightedStateChangeHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_SightedStateChangeHandler(void) {
@@ -10884,7 +10885,7 @@ extern uint8_t SneakStateChangeHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_SneakStateChangeHandler(void) {
@@ -10905,7 +10906,7 @@ extern uint8_t StaggeredStopHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_StaggeredStopHandler(void) {
@@ -10926,7 +10927,7 @@ extern uint8_t StartFloatingHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_StartFloatingHandler(void) {
@@ -10947,7 +10948,7 @@ extern uint8_t StartPCapVoiceHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_StartPCapVoiceHandler(void) {
@@ -10968,7 +10969,7 @@ extern uint8_t StopFloatingHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_StopFloatingHandler(void) {
@@ -10989,7 +10990,7 @@ extern uint8_t StopMountCameraHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_StopMountCameraHandler(void) {
@@ -11010,7 +11011,7 @@ extern uint8_t SyncDeferDeathHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_SyncDeferDeathHandler(void) {
@@ -11065,7 +11066,7 @@ extern uint8_t UncullBoneHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_UncullBoneHandler(void) {
@@ -11092,7 +11093,7 @@ private:
 
 UncullFurnitureBoneHandler* BSTDerivedCreator_Create_UncullFurnitureBoneHandler()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(UncullFurnitureBoneHandler), 0, false);
+    void* storage = operator new(sizeof(UncullFurnitureBoneHandler));
     if (storage)
         return new (storage) UncullFurnitureBoneHandler;
     return 0;
@@ -11106,7 +11107,7 @@ extern uint8_t UncullWeaponsHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_UncullWeaponsHandler(void) {
@@ -11127,7 +11128,7 @@ extern uint8_t UpdateSightedHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_UpdateSightedHandler(void) {
@@ -11148,7 +11149,7 @@ extern uint8_t UseStealthBoyHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_UseStealthBoyHandler(void) {
@@ -11180,7 +11181,7 @@ struct UseStimpakHandler
 
 UseStimpakHandler* BSTDerivedCreator_Create_UseStimpakHandler()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(UseStimpakHandler), 0, false);
+    void* storage = operator new(sizeof(UseStimpakHandler));
     return new (storage) UseStimpakHandler;
 }
 }   // namespace ns_BSTDerivedCreator_Create_UseStimpakHandler
@@ -11192,7 +11193,7 @@ extern uint8_t VoiceSpellCastHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_VoiceSpellCastHandler(void) {
@@ -11219,16 +11220,10 @@ public:
 
 inline VoiceSpellFireHandler::VoiceSpellFireHandler() : flags(0) {}
 
-// Allocates a block from the engine heap (the debug check reports an unexpected heap state first).  src: reasoned name
-inline void* AllocBlock(uint32_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
 // Factory entry for the voice-spell fire handler.  src: RTTI (??_7VoiceSpellFireHandler@@6B@)
 VoiceSpellFireHandler* createFireHandler()
 {
-    VoiceSpellFireHandler* handler = (VoiceSpellFireHandler*)AllocBlock(sizeof(VoiceSpellFireHandler));
+    VoiceSpellFireHandler* handler = (VoiceSpellFireHandler*)operator new(sizeof(VoiceSpellFireHandler));
     if (handler) {
         ::new (handler) VoiceSpellFireHandler();
         return handler;
@@ -11244,7 +11239,7 @@ extern uint8_t WeaponAttachHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_WeaponAttachHandler(void) {
@@ -11265,7 +11260,7 @@ extern uint8_t WeaponBeginDrawHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_WeaponBeginDrawHandler(void) {
@@ -11286,7 +11281,7 @@ extern uint8_t WeaponBeginSheatheHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_WeaponBeginSheatheHandler(void) {
@@ -11307,7 +11302,7 @@ extern uint8_t WeaponDetachHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_WeaponDetachHandler(void) {
@@ -11328,7 +11323,7 @@ extern uint8_t WeaponDrawHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_WeaponDrawHandler(void) {
@@ -11349,7 +11344,7 @@ extern uint8_t WeaponFireHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_WeaponFireHandler(void) {
@@ -11370,7 +11365,7 @@ extern uint8_t WeaponSheatheHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_WeaponSheatheHandler(void) {
@@ -11391,7 +11386,7 @@ extern uint8_t WeaponSwingHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_WeaponSwingHandler(void) {
@@ -11412,7 +11407,7 @@ extern uint8_t ZeroPitchHandler_vftable[];
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_Create_ZeroPitchHandler(void) {

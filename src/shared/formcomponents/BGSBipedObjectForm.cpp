@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
@@ -119,8 +119,7 @@ void BGSBipedObjectForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
     if (pCopy == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pCopy + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value2;
+    *reinterpret_cast<uint32_t*>(self + 0x8) = *reinterpret_cast<const uint32_t*>(pCopy + 0x8);
 }
 
 // @f4 0x140138a90  shared/formcomponents/BGSBipedObjectForm.cpp:123
@@ -342,7 +341,7 @@ BaseFormComponent* BGSBipedObjectForm_scalar_deleting_dtor(BaseFormComponent* ob
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

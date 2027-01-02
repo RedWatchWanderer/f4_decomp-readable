@@ -13,7 +13,7 @@
 #include "shared/FixedString.h"
 #include "BaseFormComponent.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140169080  shared/formcomponents/TESTexture.cpp:29
 namespace ns_TESTexture_ctor {
@@ -164,12 +164,12 @@ bool Component::TESTexture_CompareComponent(Component* apCompareFC){
 // @f4 0x140169300  shared/formcomponents/TESTexture.cpp:147
 namespace ns_TESTexture_GetAsNormalFile_BSStringT_1_DynamicMemoryManagementPol {
 unsigned __int64 BSFixedString_QString(unsigned __int64);
-void TESTexture_GetAsNormalFile_2(unsigned __int64, unsigned __int64);
+const char* TESTexture_GetAsNormalFile_2(unsigned __int64, unsigned __int64);
 
-void TESTexture_GetAsNormalFile(unsigned __int64 auiArg0, unsigned __int64 aOutFilename)
+const char* TESTexture_GetAsNormalFile(unsigned __int64 auiArg0, unsigned __int64 aOutFilename)
 {
 	unsigned __int64 string = BSFixedString_QString(auiArg0 + 8);
-	TESTexture_GetAsNormalFile_2(aOutFilename, string);
+	return TESTexture_GetAsNormalFile_2(aOutFilename, string);
 }
 }   // namespace ns_TESTexture_GetAsNormalFile_BSStringT_1_DynamicMemoryManagementPol
 
@@ -521,7 +521,7 @@ void* DeleteTESTexture(void* object, uint32_t flags) {
     BSFixedString_dtor(static_cast<unsigned char*>(object) + 8);
     *static_cast<const void* const**>(object) = BaseFormComponent_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

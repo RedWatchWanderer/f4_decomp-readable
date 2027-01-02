@@ -5,7 +5,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTEVENTSOURCE_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -308,9 +308,9 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x40];
-    void* m40; // +0x40
+    void* pUIMovie; // +0x40
     uint8_t pad48[0x1b8];
-    unsigned char m200; // +0x200
+    unsigned char SaveLoadPanelObj; // +0x200
 };
 
 extern Object* StartMenuBase_pMenu_S;
@@ -319,7 +319,7 @@ void UISaveLoadManager_StartSaveLoadListLoading(void*, void*, void*, int);
 
 void StartMenuBase_PopulateSaveLoadList()
 {
-    UISaveLoadManager_StartSaveLoadListLoading(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, StartMenuBase_pMenu_S->m40, &StartMenuBase_pMenu_S->m200, 0);
+    UISaveLoadManager_StartSaveLoadListLoading(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, StartMenuBase_pMenu_S->pUIMovie, &StartMenuBase_pMenu_S->SaveLoadPanelObj, 0);
 }
 }   // namespace ns_StartMenuBase_PopulateSaveLoadList
 
@@ -332,9 +332,9 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x40];
-    void* m40; // +0x40
+    void* pUIMovie; // +0x40
     uint8_t pad48[0x1b8];
-    unsigned char m200; // +0x200
+    unsigned char SaveLoadPanelObj; // +0x200
 };
 
 extern Object* StartMenuBase_pMenu_S;
@@ -343,12 +343,20 @@ void UISaveLoadManager_StartSaveLoadListLoading(void*, void*, void*, unsigned ch
 
 void StartMenuBase_PopulateSaveLoadListForContinueCharacter()
 {
-    UISaveLoadManager_StartSaveLoadListLoading(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, StartMenuBase_pMenu_S->m40, &StartMenuBase_pMenu_S->m200, 1);
+    UISaveLoadManager_StartSaveLoadListLoading(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, StartMenuBase_pMenu_S->pUIMovie, &StartMenuBase_pMenu_S->SaveLoadPanelObj, 1);
 }
 }   // namespace ns_StartMenuBase_PopulateSaveLoadListForContinueCharacter
 
 // @f4 0x140bbce00  game/interface/menus/StartMenuBase.cpp:644
 namespace ns_StartMenuBase_PrepSaveGameScreenshot {
+struct StartMenuBase
+{
+    char pad0[0x200];
+    char* SaveLoadPanelObj_pObjectInterface; // +0x200
+    char pad208[0x8];
+    char* SaveLoadPanelObj_mValue; // +0x210
+};
+
 uint8_t UISaveLoadManager_PrepSaveGameScreenshot(char*, char*, char*, uint32_t);
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, uint32_t, const char*, char*, char*, uint8_t);
 extern char* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
@@ -360,8 +368,8 @@ void StartMenuBase_PrepSaveGameScreenshot(char* self, char* aiSaveIndex, char* a
     uint8_t result2 = UISaveLoadManager_PrepSaveGameScreenshot(uiSaveLoadManager, aiSaveIndex, arSaveEntry, UIST_SCENE);
     if (result2 != 0) {
         uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x208));
-        char* value4 = *reinterpret_cast<char**>((self + 0x210));
-        char* objectInterface = *reinterpret_cast<char**>((self + 0x200));
+        char* value4 =reinterpret_cast<StartMenuBase*>(self)->SaveLoadPanelObj_mValue;
+        char* objectInterface =reinterpret_cast<StartMenuBase*>(self)->SaveLoadPanelObj_pObjectInterface;
         Scaleform_GFx_Value_ObjectInterface_Invoke(objectInterface, value4, 0, "ShowScreenshot", 0, 0, (value3 & 0x8f) == 0xA);
     }
 }
@@ -924,7 +932,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_17(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_17
@@ -959,7 +967,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_18(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_18
@@ -994,7 +1002,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_19(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_19
@@ -1029,7 +1037,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_20(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_20
@@ -1064,7 +1072,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_23(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_23
@@ -1099,7 +1107,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_27(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_27
@@ -1134,7 +1142,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_28(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_28
@@ -1169,7 +1177,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_29(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_29
@@ -1204,7 +1212,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_35(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_35
@@ -1239,7 +1247,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_39(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_39
@@ -1274,7 +1282,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_40(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_40
@@ -1309,7 +1317,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_41(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_41
@@ -1344,7 +1352,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_47(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_47
@@ -1379,7 +1387,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_57(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_57
@@ -1414,7 +1422,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_12(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_12
@@ -1449,7 +1457,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_14(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_14
@@ -1484,7 +1492,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_15(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_15

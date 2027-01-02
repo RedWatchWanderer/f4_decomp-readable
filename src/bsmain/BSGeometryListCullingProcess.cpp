@@ -376,7 +376,7 @@ struct Culler
 {
     CullerVtbl* vptr;
     char pad[0x10];
-    void* field18;
+    void* m_pkCamera;
 };
 
 struct BSTArray_NiAVObject_ptr
@@ -402,7 +402,7 @@ void BSGeometryListCullingProcess::CullCollectedGeometry(BSCullingProcess* apCul
     {
         Culler* c = (Culler*)apCuller;
         NiAVObject* first = pObjectA.pBuffer[0];
-        void* p = c->field18;
+        void* p = c->m_pkCamera;
         c->vptr->Process(apCuller, p, first, 0);
         for (unsigned int i = 1; i < uigeomAsize; ++i)
         {

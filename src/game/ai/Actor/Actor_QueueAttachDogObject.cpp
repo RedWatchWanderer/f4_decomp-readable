@@ -9,7 +9,7 @@
 #include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "NiRefObject.h"
 #include "CHUNK_ID.h"
@@ -31,12 +31,6 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "BSFixedString.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140d70ba0 (function name, the parameters abFlag, abForceGreet and apTopicInfo, the locals spfurniture and spmount)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots

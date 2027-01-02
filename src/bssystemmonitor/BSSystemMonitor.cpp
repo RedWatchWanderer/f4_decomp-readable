@@ -31,7 +31,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142924b50
 struct Bounds {
@@ -117,12 +117,18 @@ void SetBitRange(uint32_t* bits, int32_t start, int32_t end) {
 
 // @f4 0x1429268d0  bssystemmonitor/BSSystemMonitor.cpp:179
 namespace ns_BSSystemMonitor_Destroy {
+struct BSSystemMonitor
+{
+    char pad0[0x8];
+    uint64_t ClientMemOpMessageEvent; // +0x8
+};
+
 uint64_t BSThread_Close(uint64_t);
 uint64_t BSSocket_Disconnect(uint64_t);
 
 void BSSystemMonitor_Destroy(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value1 = reinterpret_cast<BSSystemMonitor*>(self)->ClientMemOpMessageEvent;
     static_cast<uint32_t>(SetEvent(reinterpret_cast<void*>(value1)));
     BSThread_Close(self + 0x98);
     BSThread_Close(self + 0x18);
@@ -260,9 +266,9 @@ void BSSystemMonitor::SendClientMemOpMessage(BSSystemMonitorMessageMemOps::MemOp
 namespace ns_BSSystemMonitor_StartTimer {
 struct TimerSlot {
     void* unk00;
-    int64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
+    int64_t PrecisionTimer_iTargetTime;
+    uint32_t fDuration;
+    uint32_t fDurationPrev;
 };
 
 extern TimerSlot TimerAS[];
@@ -273,21 +279,21 @@ void* BSPrecisionTimer_GetTimer();
 void BSSystemMonitor_StartTimer(int aeTimerC)
 {
     TimerSlot* slot = &TimerAS[aeTimerC];
-    uint32_t previous = slot->unk10;
-    slot->unk10 = 0;
-    slot->unk14 = previous;
+    uint32_t previous = slot->fDuration;
+    slot->fDuration = 0;
+    slot->fDurationPrev = previous;
     slot->unk00 = BSPrecisionTimer_GetTimer();
     float scaled = BSPrecisionTimer_fFrequencyMS * 0.0f;
-    slot->unk08 = (int64_t)scaled;
+    slot->PrecisionTimer_iTargetTime = (int64_t)scaled;
 }
 }   // namespace ns_BSSystemMonitor_StartTimer
 
 // @f4 0x142926de0  bssystemmonitor/BSSystemMonitor.cpp:352
 namespace ns_BSSystemMonitor_StopTimer {
 struct TimerSlot {
-    void* unk00;
+    void* PrecisionTimer_iStartTime;
     int64_t unk08;
-    float unk10;
+    float fDuration;
     uint32_t unk14;
 };
 
@@ -301,10 +307,10 @@ void BSTEventSource_BSSysMonFrameCaptured_Notify(void* target, float* value);
 void BSSystemMonitor_StopTimer(int aeTimerC)
 {
     TimerSlot* slot = &TimerAS[aeTimerC];
-    int64_t elapsed = (int64_t)BSPrecisionTimer_GetTimer() - (int64_t)slot->unk00;
+    int64_t elapsed = (int64_t)BSPrecisionTimer_GetTimer() - (int64_t)slot->PrecisionTimer_iStartTime;
     float delta = (float)elapsed * BSPrecisionTimer_fFrequencyMSRecip;
-    float accumulated = delta + slot->unk10;
-    slot->unk10 = accumulated;
+    float accumulated = delta + slot->fDuration;
+    slot->fDuration = accumulated;
     if (aeTimerC == BSSystemMonitor_TIMER::TIMER_FRAME_DURATION) {
         float local = accumulated;
         BSTEventSource_BSSysMonFrameCaptured_Notify(&FrameCapturedEventSource, &local);
@@ -1566,19 +1572,19 @@ ModelInfo* BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_ctor(ModelInfo* o
 
 // @f4 0x142928b70
 namespace ns_BSSystemMonitor_SocketThread_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of BSSystemMonitor::SocketThread.  src: RTTI
 extern const void* const BSSystemMonitor_SocketThread_vftable[];
 
-struct CombatInventoryItem {
+struct SocketThread {
     const void* const* vftable;
 
-    CombatInventoryItem* BSSystemMonitor_SocketThread_ctor();
+    SocketThread* BSSystemMonitor_SocketThread_ctor();
 };
 // Base class constructor.
-void BSThread_ctor(CombatInventoryItem* item);
+void BSThread_ctor(SocketThread* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSSystemMonitor_SocketThread_ctor()
+// src: RTTI - BSSystemMonitor::SocketThread constructor.
+SocketThread* SocketThread::BSSystemMonitor_SocketThread_ctor()
 {
     BSThread_ctor(this);
     vftable = BSSystemMonitor_SocketThread_vftable;
@@ -1880,7 +1886,7 @@ void* BSSystemMonitor_MemOpsThread_scalar_deleting_dtor(void* apArg1, int apArg2
     BSThread_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1895,7 +1901,7 @@ void* BSSystemMonitor_SocketThread_scalar_deleting_dtor(void* apArg1, int apArg2
     BSThread_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -1,6 +1,6 @@
 // Functions of bsshader/shaders/BSLightingShader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <math.h>
 #include <string.h>
@@ -2247,7 +2247,7 @@ BSLightingShader* BSLightingShader_ScalarDeletingDestructor(BSLightingShader* ob
     BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(object->member128);
     BSShader_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

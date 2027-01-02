@@ -189,6 +189,12 @@ void hkbComputeRotationToTargetModifier_activate(hkbComputeRotationToTargetModif
 
 // @f4 0x141ece850  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifier.cpp:53
 namespace ns_hkbComputeRotationToTargetModifier_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbComputeRotationToTargetModifier_ctor(uint64_t, uint64_t);
@@ -196,7 +202,7 @@ extern void hkbComputeRotationToTargetModifier_ctor(uint64_t, uint64_t);
 void hkbComputeRotationToTargetModifier_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xd0);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0xd0);
   if (value1 == 0) {
     return;
   }

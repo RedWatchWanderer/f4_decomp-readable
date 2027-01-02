@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiColorExtraData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141bd0fa0  gamebryo/corelibs/nimain/NiColorExtraData.cpp:64
 extern __declspec(thread) unsigned int etMemContextS;
@@ -20,8 +20,6 @@ private:
 class NiMemObject
 {
 public:
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 class NiColorA

@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
@@ -579,10 +580,6 @@ class IndexBuffer;
 
 class TriShape {
 public:
-    static void* operator new(size_t size)
-    {
-        return ::MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     uint64_t vertexDesc;
     VertexBuffer* vertexBuffer;
@@ -844,7 +841,7 @@ bool BSFaceGenUtils_GenerateFaceCustomizationForNPC(void* arNPC, void* arData, F
     JobPointer job(apFaceGenData);
     if (!apFaceGenData)
     {
-        FaceGenData* created = static_cast<FaceGenData*>(MemoryManager::Instance().Allocate(sizeof(FaceGenData), 0, false));
+        FaceGenData* created = static_cast<FaceGenData*>(operator new(sizeof(FaceGenData)));
         if (created)
         {
             created->uiRefCount = 0;
@@ -1047,7 +1044,6 @@ class StaticTextureIndexed : public StaticTexture {
 public:
     BSTArray<BSResource::ID, BSTArrayHeapAllocator> ContainedIDs;
     StaticTextureIndexed(unsigned, unsigned, bool);
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 }
 template<> class NiPointer<BSTextureArray::StaticTextureIndexed> {
@@ -1723,7 +1719,7 @@ bool BSFaceGenUtils::CreateHeadForNPC(TESNPC* apNPC, NiPointer<BSFaceGenNiNode>&
     bool bResult = false;
     if (apNPC->pFormRace->HasFaceGenHead())
     {
-        BSFaceGenAnimationData* panimData = new (MemoryManager::Instance().Allocate(sizeof(BSFaceGenAnimationData), 0, false)) BSFaceGenAnimationData;
+        BSFaceGenAnimationData* panimData = new BSFaceGenAnimationData;
         arspOutNodeSkinned = new (MemoryManager::Instance().Allocate(0x190, 0x10, true)) BSFaceGenNiNode;
         arspOutNodeSkinned->SetName(HeadNodeNameC);
         arspOutNodeSkinned->SetAnimationData(panimData);
@@ -3624,7 +3620,6 @@ class NiExtraData : public NiRefObject {
 public:
     BSFixedString m_kName;
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     void operator delete(void* p);
 };
 
@@ -4293,7 +4288,7 @@ struct _Container_base0 {
 
 inline void FreeMemory(void* apMem)
 {
-    MemoryManager::Instance().Deallocate(apMem, false);
+    operator delete(apMem);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context

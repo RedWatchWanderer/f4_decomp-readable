@@ -251,9 +251,7 @@ uint64_t BGSInventoryInterface_GetFirstExtra()
 {
     layout::BGSInventoryItem* callResult1 = BGSInventoryInterface_RequestInventoryItem();
     if (callResult1 != 0) {
-        layout::BGSInventoryItem_Stack* value2 = callResult1->spStackData.pPtr;
-        ExtraDataList* value3 = value2->spExtra.pPtr;
-        return reinterpret_cast<uint64_t>(value3);
+        return reinterpret_cast<uint64_t>(callResult1->spStackData.pPtr->spExtra.pPtr);
     }
     return reinterpret_cast<uint64_t>(callResult1);
 }
@@ -343,10 +341,9 @@ unsigned char BGSInventoryItem_GetQuickkeyIndex(unsigned __int64, unsigned int);
 unsigned char BGSInventoryInterface_GetQuickkeyIndex(void*, void*, unsigned int auiStackID)
 {
 	unsigned __int64 pitem = BGSInventoryInterface_RequestInventoryItem();
-	unsigned __int64 v0 = pitem;
-	if (v0)
+	if (pitem)
 	{
-	return BGSInventoryItem_GetQuickkeyIndex(v0, auiStackID);
+	return BGSInventoryItem_GetQuickkeyIndex(pitem, auiStackID);
 	}
 	return 0xfe;
 }
@@ -471,13 +468,13 @@ public:
 
 class TESBoundObject;
 
-struct BGSInventoryList
+struct BGSInventoryInterface
 {
     BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(TESBoundObject* object);
     void SetPlayerHasTakenStack(TESBoundObject* object, uint32_t stackID);
 };
 
-void BGSInventoryList::SetPlayerHasTakenStack(TESBoundObject* arHandleID, uint32_t aStackID)
+void BGSInventoryInterface::SetPlayerHasTakenStack(TESBoundObject* arHandleID, uint32_t aStackID)
 {
     BGSInventoryItem* pitem = BGSInventoryInterface_RequestInventoryItem(arHandleID);
     if (pitem) {

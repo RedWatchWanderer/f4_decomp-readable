@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiBound.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -29,12 +30,6 @@
 #include "NiMatrix3.h"
 #include "NiTransform.h"
 #include "shared/NiRect.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x141cc4870, 0x141cc34a0 (function names and parameters)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots

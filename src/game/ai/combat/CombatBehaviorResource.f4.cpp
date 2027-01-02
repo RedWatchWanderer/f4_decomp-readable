@@ -16,7 +16,7 @@
 #include "types/CombatBehaviorResource.h"
 #include "types/CombatBehaviorBranch.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1410c5810  game/ai/combat/CombatBehaviorResource.cpp:23
 namespace ns_CombatBehaviorResource_ctor {
@@ -154,7 +154,7 @@ void CombatBehaviorAcquireResource::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
     pthread->pController->GetResource(resourceID, spResource);
 
     if (Flags.value & 0x80000000) {
-        void* memory = MemoryManager::Instance().Allocate(0x198, 0, false);
+        void* memory = operator new(0x198);
         pChildThread = memory ? new (memory) CombatBehaviorThread(pthread->pController, pthread) : 0;
         pChildThread->Descend(pthread->pCurrentNode);
         CombatBehaviorThread::Load(apLoadGameBuffer, pChildThread);

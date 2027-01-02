@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
@@ -387,11 +388,11 @@ void BGSQuestObjective_ClearTargetList(BGSQuestObjective* apThis)
             if (target != 0)
             {
                 TESQuestTarget_dtor(target);
-                MemoryManager::Instance().Deallocate(target, false);
+                operator delete(target);
             }
         }
         void* targets = apThis->pTargetsA;
-        MemoryManager::Instance().Deallocate(targets, false);
+        operator delete[](targets);
         apThis->pTargetsA = 0;
         apThis->uiNumTargets = 0;
     }
@@ -1627,7 +1628,7 @@ void* TESQuestTarget_scalar_deleting_dtor(void* object, uint32_t flags)
     TESQuestTarget_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include "BSTArray.h"
@@ -98,11 +99,11 @@ void NiShadeProperty_SaveBinary(void)
 }
 
 // @f4 0x141bcf460  gamebryo/corelibs/nimain/NiShadeProperty.cpp:69
-void NiProperty_IsEqual();
+bool NiProperty_IsEqual();
 
-void NiShadeProperty_IsEqual(void)
+bool NiShadeProperty_IsEqual(void)
 {
-    NiProperty_IsEqual();
+    return NiProperty_IsEqual();
 }
 
 // @f4 0x141bcf470  gamebryo/corelibs/nimain/NiShadeProperty.cpp:39
@@ -144,7 +145,7 @@ ShadeProperty* NiShadeProperty_CreateObject()
     context.Enter(0x3b);
 
     ShadeProperty* property = static_cast<ShadeProperty*>(
-        MemoryManager::Instance().Allocate(sizeof(ShadeProperty), 0, false));
+        operator new(sizeof(ShadeProperty)));
     if (property)
     {
         NiObjectNET_ctor(property);
@@ -178,7 +179,7 @@ struct NiObjectNET {
 
 extern "C" void NiShadeProperty_SDMInit()
 {
-    NiObjectNET* obj = static_cast<NiObjectNET*>(MemoryManager::Instance().Allocate(0x28, false, false));
+    NiObjectNET* obj = static_cast<NiObjectNET*>(operator new(0x28));
     if (obj != nullptr) {
         NiObjectNET_ctor(obj);
         obj->vtbl = &NiShadeProperty_vftable;
@@ -298,7 +299,7 @@ void* ScalarDeletingDestructor(NiShadeProperty* object, unsigned int flags)
 {
     NiObjectNET_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

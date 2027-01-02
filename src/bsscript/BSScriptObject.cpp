@@ -11,6 +11,7 @@
 #include "BSFixedString.h"
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/RefCounted.h"
 #include "shared/RefCountedBlock.h"
 #include "shared/RefStub.h"
@@ -856,6 +857,15 @@ void BSScript::Object::Construct()
 
 // @f4 0x1426ed5a0  bsscript/BSScriptObject.cpp:679
 namespace ns_BSScript_Object_Reset {
+namespace BSScript
+{
+struct Object
+{
+    char pad0[0x8];
+    uint64_t pType; // +0x8
+};
+}
+
 uint64_t BSScript_ObjectTypeInfo_GetVariableCount(uint64_t);
 void BSScript_Variable_Cleanup(uint64_t);
 void BSScript_Object_Construct(uint64_t);
@@ -868,7 +878,7 @@ void BSScript_Object_Reset(uint32_t *self,unsigned int auiRemainingPropsToInit)
   uint64_t value3;
 
   if ((*self & 1) != 0) {
-    variableCount = (uint32_t)(BSScript_ObjectTypeInfo_GetVariableCount(*(uint64_t *)(self + 2)));
+    variableCount = (uint32_t)(BSScript_ObjectTypeInfo_GetVariableCount(reinterpret_cast<BSScript::Object*>(self)->pType));
     if (variableCount != 0) {
       value3 = (uint64_t)variableCount;
       value2 = self + 0xc;
@@ -1550,7 +1560,7 @@ extern uint8_t std_Func_base_vftable_bool_Object[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_bool_Object(void** self, uint32_t flags) {
@@ -1580,7 +1590,7 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_aa508c04(uint32_
     vftable = std_Func_base_vftable_bool_Object;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1593,7 +1603,7 @@ extern uint8_t std_Func_base_vftable_BSFixedString[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_c4dfd8b8(void** self, uint32_t flags) {
@@ -1614,7 +1624,7 @@ void* BSScript_Stack_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSScript_Stack_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1686,7 +1696,7 @@ void ReleaseReferencedResourceStorage(Stack* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSScript_Stack_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_Stack_Release
@@ -1960,16 +1970,16 @@ void* std_Func_impl_Get_lambda_c4dfd8b8(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_c4dfd8b8
 
 // @f4 0x1426eeb60  VC/functional:515
-class NiPointer {
+class std___Func_class {
 public:
     bool std_Func_class_Local_bool_Object();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_bool_Object()
+bool std___Func_class::std_Func_class_Local_bool_Object()
 {
     return _Impl == this;
 }

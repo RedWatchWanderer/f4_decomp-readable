@@ -10,6 +10,7 @@
 #include "types/NiStream.h"
 #include "types/NiTransformInterpolator.h"
 #include "types/NiRTTI.h"
+#include "types/NiTransformData.h"
 
 // @f4 0x141c49290  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:61
 void NiTransformInterpolator_LoadBinary();
@@ -28,7 +29,7 @@ __int64 BSRotAccumTransfInterpolator_LinkObject(__int64 obj)
     __int64 result = NiTransformInterpolator_LinkObject();
     __int64 ptr = *(__int64 *)&((fields::BSRotAccumTransfInterpolator *)obj)->m_spData_m_pObject;
     if (ptr != 0) {
-        result = (unsigned int)*(unsigned short*)(ptr + 0x10);
+        result = (unsigned int)reinterpret_cast<NiTransformData*>(ptr)->m_usNumRotKeys;
         rotKeys = *(__int64*)(ptr + 0x28);
         if ((unsigned int)result != 0) {
             *(int *)&((fields::BSRotAccumTransfInterpolator *)obj)->PrevKeyRot_m_fW = (unsigned int)*(int*)(rotKeys + 4);
@@ -67,11 +68,11 @@ void BSRotAccumTransfInterpolator::SaveBinary(NiStream& arStream)
 }   // namespace ns_BSRotAccumTransfInterpolator_SaveBinary
 
 // @f4 0x141c49310  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:109
-void NiTransformInterpolator_IsEqual();
+bool NiTransformInterpolator_IsEqual();
 
-void BSRotAccumTransfInterpolator_IsEqual(void)
+bool BSRotAccumTransfInterpolator_IsEqual(void)
 {
-    NiTransformInterpolator_IsEqual();
+    return NiTransformInterpolator_IsEqual();
 }
 
 // @f4 0x141c49320  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:54

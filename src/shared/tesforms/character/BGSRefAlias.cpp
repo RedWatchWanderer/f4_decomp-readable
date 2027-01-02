@@ -53,7 +53,7 @@
 #include "shared/BSTTuple.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140579de0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSRefAlias_lambda_3917b636_operator_call {
@@ -377,7 +377,7 @@ __forceinline void Clear(HashTable* table)
             ++entry;
         }
         entry = table->entries;
-        MemoryManager::Instance().Deallocate(entry, false);
+        ourFree(entry);
         table->capacity = 0;
         table->entries = 0;
     }
@@ -1888,7 +1888,7 @@ void BSTScatterTableBase_KillTable_BGSBaseAlias_BSTArray(BSTScatterTableBase* ta
                         }
                         BSTArrayBase_dtor(&holder->base);
                         BSTArrayHeapAllocator_dtor(&holder->allocator);
-                        MemoryManager::Instance().Deallocate(holder, false);
+                        operator delete(holder);
                     }
                     entry->pNext = 0;
                 }
@@ -1897,7 +1897,7 @@ void BSTScatterTableBase_KillTable_BGSBaseAlias_BSTArray(BSTScatterTableBase* ta
         }
         if (abFreeMemory) {
             void* memory = table->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             table->uiSize = 0;
             table->pTable = 0;
         }
@@ -2080,7 +2080,7 @@ extern "C" int BSContainer_HashMapDeleter_operator_call_BGSBaseAlias(Alloc* self
         }
         BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(apItem) + 0x10);
         BSTArrayHeapAllocator_dtor(apItem);
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
     return BSContainer::Continue;
 }
@@ -2108,7 +2108,7 @@ void* BSTArray_SpellItem_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_Spe
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2136,7 +2136,7 @@ void* BSTArray_TESFaction_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_TE
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2156,7 +2156,7 @@ void BSTArrayHeapAllocator_dtor(BSTArray_TESPackage_ptr* owner);
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 class BSTArray_TESPackage_ptr
@@ -2192,7 +2192,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_SpellItem {
 struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_SpellItem(BSTScatterTableEntry* self, uint32_t flags) {
@@ -2209,7 +2209,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_TESFaction {
 struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_TESFaction(BSTScatterTableEntry* self, uint32_t flags) {
@@ -2229,7 +2229,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESPackage(OwnedObject* object, 
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2240,7 +2240,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_BGSKeyword {
 struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_BGSKeyword(BSTScatterTableEntry* self, uint32_t flags) {
@@ -2257,7 +2257,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_BGSKeywordFor
 struct BSTScatterTableEntry_BGSRefAlias_ptr_BGSKeywordForm_ptr { char pad00[0x10]; BSTScatterTableEntry_BGSRefAlias_ptr_BGSKeywordForm_ptr* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_BGSKeywordForm(BSTScatterTableEntry_BGSRefAlias_ptr_BGSKeywordForm_ptr* self, uint32_t flags) {
@@ -2274,7 +2274,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSMessage {
 struct BSTScatterTableEntry_BGSRefAlias_ptr_BGSMessage_ptr { char pad00[0x10]; BSTScatterTableEntry_BGSRefAlias_ptr_BGSMessage_ptr* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSMessage(BSTScatterTableEntry_BGSRefAlias_ptr_BGSMessage_ptr* self, uint32_t flags) {
@@ -2302,7 +2302,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
     pNext = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2313,7 +2313,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSVoiceType {
 struct BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr { char pad00[0x10]; BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSVoiceType(BSTScatterTableEntry_BGSRefAlias_ptr_BGSVoiceType_ptr* self, uint32_t flags) {
@@ -2330,7 +2330,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_TESContainer 
 struct BSTScatterTableEntry_BGSRefAlias_ptr_TESContainer_ptr { char pad00[0x10]; BSTScatterTableEntry_BGSRefAlias_ptr_TESContainer_ptr* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_TESContainer(BSTScatterTableEntry_BGSRefAlias_ptr_TESContainer_ptr* self, uint32_t flags) {
@@ -2347,7 +2347,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_TESLevItem {
 struct BSTScatterTableEntry_BGSRefAlias_ptr_TESLevItem_ptr { char pad00[0x10]; BSTScatterTableEntry_BGSRefAlias_ptr_TESLevItem_ptr* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSRefAlias_TESLevItem(BSTScatterTableEntry_BGSRefAlias_ptr_TESLevItem_ptr* self, uint32_t flags) {
@@ -2369,7 +2369,7 @@ void* BGSRefAlias_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSRefAlias_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2983,7 +2983,7 @@ uint16_t* GetOffset28IfWordAt20Equals6(layout::BGSRefAlias* fields) {
 // @f4 0x140585960  shared/tesforms/character/BGSRefAlias.h:452
 // src: PDB 1.10.155 name BGSRefAlias::QUniqueActorFillData; description (ours): returns the field address only when the tag has the expected value.
 uint16_t* BGSRefAlias_QUniqueActorFillData(uint16_t* fields) {
-    if (fields[16] == 0x6) {
+    if (reinterpret_cast<BGSRefAlias*>(fields)->eFillType == 0x6) {
         return fields + 20;
     }
     return nullptr;

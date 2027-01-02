@@ -962,7 +962,7 @@ struct NiBinaryStream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
+    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -978,7 +978,7 @@ struct NiStream {
 void NiStream::NiStreamSaveBinary_NiTFlags_unsigned_char_BSValueNode(void* value)
 {
     NiBinaryStream* s = m_pkOstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(value, 1);
+    s->m_uiAbsoluteCurrentPos += s->DoWrite(value, 1);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_char_BSValueNode
 
@@ -1083,11 +1083,11 @@ const NiRTTI* BSValueNode::GetRTTI() const
 
 // @f4 0x141caeb00  bsmain/BSValueNode.h:61
 // src: PDB 1.10.155 name BSValueNode::SetBillboardWorldZ; description (ours): sets or clears one field bit according to the requested state.
-void BSValueNode_SetBillboardWorldZ(uint8_t* fields, bool abBillboard) {
+void BSValueNode_SetBillboardWorldZ(BSValueNode* fields, bool abBillboard) {
     if (abBillboard) {
-        fields[320] |= 0x1;
+        reinterpret_cast<uint8_t&>(fields->m_uFlags) |= 0x1;
     } else {
-        fields[320] &= ~0x1;
+        reinterpret_cast<uint8_t&>(fields->m_uFlags) &= ~0x1;
     }
 }
 

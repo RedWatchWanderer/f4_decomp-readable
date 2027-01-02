@@ -4,6 +4,7 @@
 #include <cstdint>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
@@ -43,24 +44,24 @@ struct Array {
     BSTArrayBase base;            // 0x10
 };
 
-// The outfit whose array is released.  src: pack owner (BGSOutfit, vtable slot 8)
-struct BGSOutfit {
+// The equip slot whose array is released.  src: pack owner (BGSOutfit, vtable slot 8)
+struct BGSEquipSlot {
     uint8_t pad000[0x20];  // 0x00
-    Array array;           // 0x20
+    Array ParentSlotA;           // 0x20
 };
 
 // Swaps the thread marker and releases the outfit's array block.
-// src: reasoned name (BGSOutfit vtable slot 8)
-// BGSEquipSlot::ClearData in the 2019 PC symbols; placeholder name kept (this parameter type BGSOutfit* is not a stand-in)
-void BGSEquipSlot_ClearData(BGSOutfit* self)
+// src: PDB 1.10.155 (the name)
+// src: PDB 1.10.155 (the name)
+void BGSEquipSlot_ClearData(BGSEquipSlot* self)
 {
     ScopedThreadValue guard(0x62);
 
-    Array* array = &self->array;
-    if (array->alloc.data)
+    Array* ParentSlotA = &self->ParentSlotA;
+    if (ParentSlotA->alloc.data)
     {
-        array->alloc.Deallocate();
-        array->base.size = 0;
+        ParentSlotA->alloc.Deallocate();
+        ParentSlotA->base.size = 0;
     }
 }
 }   // namespace ns_BGSEquipSlot_ClearData
@@ -613,7 +614,7 @@ void* ConcreteFormFactory<T, FORM_TYPE>::DeletingDestructor(uint32_t a_flags)
 {
     this->ConcreteFormFactory<T, FORM_TYPE>::~ConcreteFormFactory();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -674,7 +675,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x140565db0
 TESForm* ConcreteFormFactory<BGSEquipSlot, 124>::Create() {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSEquipSlot), 0, false);
+    void* storage = operator new(sizeof(BGSEquipSlot));
     return new (storage) BGSEquipSlot;
 }
 }   // namespace ns_ConcreteFormFactory_BGSEquipSlot_124_Create

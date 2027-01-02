@@ -9,7 +9,7 @@
 #include "types/TESRegionObject.h"
 #include "layout/TESRegionObject.h"
 #include "layout/TESRegionObject_REGION_OBJECT_DATA.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402944a0  shared/regions/TESRegionObject.cpp:778
 namespace ns_TESRegionObject_ConvertOldToNew {
@@ -123,10 +123,8 @@ uint64_t TESRegionObject_ConstrainData();
 
 uint8_t TESRegionObject_SetMinimumZ(layout::TESRegionObject* self, float afMinimumZ)
 {
-    const float value41 = self->Data.fMinimumZ;
-    if (afMinimumZ != value41) {
-        const float value101 = self->Data.fMaximumZ;
-        if (!(afMinimumZ > value101)) {
+    if (afMinimumZ != self->Data.fMinimumZ) {
+        if (!(afMinimumZ > self->Data.fMaximumZ)) {
             self->Data.fMinimumZ = afMinimumZ;
             TESRegionObject_ConstrainData();
             return 1;
@@ -143,10 +141,8 @@ uint64_t TESRegionObject_ConstrainData();
 
 uint8_t TESRegionObject_SetMaximumZ(layout::TESRegionObject* self, float afMaximumZ)
 {
-    const float value41 = self->Data.fMaximumZ;
-    if (afMaximumZ != value41) {
-        const float value101 = self->Data.fMinimumZ;
-        if (!(afMaximumZ < value101)) {
+    if (afMaximumZ != self->Data.fMaximumZ) {
+        if (!(afMaximumZ < self->Data.fMinimumZ)) {
             self->Data.fMaximumZ = afMaximumZ;
             TESRegionObject_ConstrainData();
             return 1;
@@ -267,7 +263,7 @@ TESRegionObject *TESRegionObject::Copy(
                                TESRegionObject *apCopyInto) {
   if (!apCopyInto) {
     void *storage =
-        MemoryManager::Instance().Allocate(sizeof(TESRegionObject), 0, false);
+        operator new(sizeof(TESRegionObject));
     apCopyInto = storage ? TESRegionObject_ctor_TESForm(storage, pParent, pForm,
                                    Data_sGenerateNearRadius)
                    : 0;

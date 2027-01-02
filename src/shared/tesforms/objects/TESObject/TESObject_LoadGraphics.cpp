@@ -1,4 +1,4 @@
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
@@ -227,11 +227,6 @@ struct HandleListHead
     {
         ModelHandle hHandle;
         HandleList* pNext;
-        // A failed allocation skips construction.
-        static void* operator new(size_t size) throw()
-        {
-            return MemoryManager::Instance().Allocate(size, 0, false);
-        }
         HandleList(ModelHandle& arHandle) : hHandle(static_cast<ModelHandle&&>(arHandle)), pNext(0) {}
     };
     HandleList* pHead;

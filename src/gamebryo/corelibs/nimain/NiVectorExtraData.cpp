@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiVectorExtraData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include "types/NiRTTI.h"
@@ -208,10 +208,10 @@ struct NiVectorExtraData
 {
 	void** pVtable;
 	char pad08[0x10];
-	float f18;
-	float f1c;
-	float f20;
-	unsigned int u24;
+	float m_afVector_0;
+	float m_afVector_1;
+	float m_afVector_2;
+	unsigned int m_afVector_3;
 };
 
 extern void* NiVectorExtraData_vftable[];
@@ -224,10 +224,10 @@ NiVectorExtraData* NiVectorExtraData_ctor_NiPoint3(NiVectorExtraData* apThis, Ni
 	float v0 = kVector->x;
 	float v1 = kVector->y;
 	float v2 = kVector->z;
-	apThis->u24 = 0;
-	apThis->f18 = v0;
-	apThis->f1c = v1;
-	apThis->f20 = v2;
+	apThis->m_afVector_3 = 0;
+	apThis->m_afVector_0 = v0;
+	apThis->m_afVector_1 = v1;
+	apThis->m_afVector_2 = v2;
 	return apThis;
 }
 }   // namespace ns_NiVectorExtraData_ctor_NiPoint3
@@ -272,7 +272,7 @@ void* NiVectorExtraData::NiVectorExtraData_scalar_deleting_dtor(unsigned int fla
 {
 	this->NiVectorExtraData::~NiVectorExtraData();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

@@ -10,14 +10,9 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // Private stand-ins until include/ has the types.
-
-// src: PDB 1.10.155 (the game's global delete over the memory manager, its parameter)
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (the memory context this function uses, with its literal value)
 enum MEM_CONTEXT

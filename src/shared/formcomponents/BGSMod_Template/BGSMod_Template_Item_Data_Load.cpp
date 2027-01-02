@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x140050580
 // Shared/FormComponents/BGSMod_Template.cpp
@@ -67,11 +67,6 @@ public:
 };
 } // namespace Template
 } // namespace BGSMod
-
-inline void* operator new[](size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
 void BGSMod::Template::Item::Data::Load(BSStreamer::ScrapStreamer& arStream)
 {

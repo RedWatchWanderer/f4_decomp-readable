@@ -17,6 +17,7 @@
 #include <xmmintrin.h>
 #include <math.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "BSSpinLock.h"
@@ -75,26 +76,26 @@ struct Object5;
 struct Object
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct Object2
 {
     virtual void vf0();
     virtual void* DeleteThis();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    Object4* m_pObject; // +0x0
 };
 
 struct Object4
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     unsigned int m8; // +0x8
 };
 
@@ -102,7 +103,7 @@ struct Object5
 {
     virtual void vf0();
     virtual void DeleteThis();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -143,17 +144,17 @@ void BSShaderManager::Free(bool apArg1)
         {
             Object* value2 = BSShaderManager_St_spPipboyFXTexture_m_pObject;
             BSShaderManager_St_spPipboyFXTexture_m_pObject = 0;
-            long count0 = _InterlockedDecrement((long*)&value2->m8);
+            long count0 = _InterlockedDecrement((long*)&value2->m_uiRefCount);
             if (!count0)
             {
-                value2->vf1();
+                value2->DeleteThis();
             }
         }
         if (BSShaderManager_St_spClipVolumeGeom_m_pObject != 0)
         {
             Object2* value4 = BSShaderManager_St_spClipVolumeGeom_m_pObject;
             BSShaderManager_St_spClipVolumeGeom_m_pObject = 0;
-            if (_InterlockedDecrement((long*)&value4->m8) == 0)
+            if (_InterlockedDecrement((long*)&value4->m_uiRefCount) == 0)
             {
                 value4->DeleteThis();
             }
@@ -164,7 +165,7 @@ void BSShaderManager::Free(bool apArg1)
         {
             void* imageSpaceManager = ImageSpaceManager_pInstance;
             ImageSpaceManager_dtor(ImageSpaceManager_pInstance);
-            MemoryManager::Instance().Deallocate(imageSpaceManager, false);
+            operator delete(imageSpaceManager);
             value10 = imageSpaceManager;
         }
         ImageSpaceManager_pInstance = 0;
@@ -172,19 +173,19 @@ void BSShaderManager::Free(bool apArg1)
         Object3* cur = (Object3*)BSShaderManager_pspShader;
         do
         {
-            if (cur->m0 != 0)
+            if (cur->m_pObject != 0)
             {
-                if (1 < cur->m0->m8)
+                if (1 < cur->m_pObject->m8)
                 {
-                    BSsprintf_char_uint64(tmp, 0xff, "Shader %i is leaking.  There are %u references to it on shutdown.", i, cur->m0->m8);
+                    BSsprintf_char_uint64(tmp, 0xff, "Shader %i is leaking.  There are %u references to it on shutdown.", i, cur->m_pObject->m8);
                 }
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    Object4* value14 = cur->m0;
-                    (&cur->m0)[0] = 0;
+                    Object4* value14 = cur->m_pObject;
+                    (&cur->m_pObject)[0] = 0;
                     if (_InterlockedDecrement((long*)&value14->m8) == 0)
                     {
-                        value14->vf1();
+                        value14->DeleteThis();
                     }
                 }
             }
@@ -204,7 +205,7 @@ void BSShaderManager::Free(bool apArg1)
     {
         Object5* value21 = BSShaderManager_spMainCamera;
         BSShaderManager_spMainCamera = 0;
-        if (_InterlockedDecrement((long*)&value21->m8) == 0)
+        if (_InterlockedDecrement((long*)&value21->m_uiRefCount) == 0)
         {
             value21->DeleteThis();
         }
@@ -240,10 +241,10 @@ void BSShaderManager_Reinitialize()
     ImageSpaceManager* old = ImageSpaceManager_pInstance;
     if (old) {
         ImageSpaceManager_dtor(old);
-        MemoryManager::Instance().Deallocate(old, false);
+        operator delete(old);
         ImageSpaceManager_pInstance = nullptr;
     }
-    void* memory = MemoryManager::Instance().Allocate(0x1b8, 0, false);
+    void* memory = operator new(0x1b8);
     ImageSpaceManager_pInstance = memory ? ImageSpaceManager_ctor(memory) : nullptr;
 }
 }   // namespace ns_BSShaderManager_Reinitialize
@@ -524,7 +525,6 @@ void BSShaderManager_State_dtor(uint64_t self)
     if (oldClipVolumeGeom != 0) {
         const uint32_t atomicValue251 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldClipVolumeGeom)->value));
         if (atomicValue251 == 0) {
-            const uint64_t value311 = *reinterpret_cast<const uint64_t*>(oldClipVolumeGeom);
             reinterpret_cast<NiRefObject*>(oldClipVolumeGeom)->DeleteThis();
         }
     }
@@ -532,7 +532,6 @@ void BSShaderManager_State_dtor(uint64_t self)
     if (oldPipboyFXTexture != 0) {
         const uint32_t atomicValue461 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPipboyFXTexture)->value));
         if (atomicValue461 == 0) {
-            const uint64_t value521 = *reinterpret_cast<const uint64_t*>(oldPipboyFXTexture);
             reinterpret_cast<DispatchInterface_37*>(oldPipboyFXTexture)->DeleteThis();
         }
     }
@@ -1037,15 +1036,15 @@ void BSShaderManager_ReloadShaders_bool(bool abClear)
 
   BSSystemFileStreamer_UncacheAll((uint8_t)(1));
   int64_t *value2 = (int64_t *)BSShaderManager_pspShader;
-  int64_t value3 = 0xd;
+  int64_t i = 0xd;
   do {
     value1 = (int64_t *)*value2;
     if (value1 != nullptr) {
       ((Callback2V)(*(uint64_t *)(*value1 + 0x58)))((uint64_t)(value1), (uint64_t)(abClear));
     }
     ++value2;
-    --value3;
-  } while (value3 != 0);
+    --i;
+  } while (i != 0);
   ImageSpaceManager_ReloadShaders((uint64_t)(ImageSpaceManager_pInstance));
   BSDFDecals_Compute_ReloadShaders();
   BSDismemberCompute_ReloadShaders();
@@ -1626,7 +1625,7 @@ void BSTScatterTableBase_KillTable_lambda_76939555(BSTScatterTableBase* map, Ent
         }
         if (abFreeMemory) {
             entry = map->pTable;
-            MemoryManager::Instance().Deallocate((OwnedObject*)entry, false);
+            ourFree((OwnedObject*)entry);
             map->uiSize = 0;
             map->pTable = 0;
         }
@@ -1660,7 +1659,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(TraversalNode* apAVOb
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -2353,7 +2352,7 @@ void* BSTArray_BSGeometry_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_BS
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2369,7 +2368,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSReloadShaderI(void* apArg1, in
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2391,7 +2390,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
     pNext = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2400,7 +2399,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 // @f4 0x1427d8d60
 namespace ns_NiPointer_BSInstanceGroup_scalar_deleting_dtor {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_BSInstanceGroup_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -2424,7 +2423,7 @@ void* ImageSpaceManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2893,7 +2892,7 @@ struct NiRefObject;
 
 struct Object
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -2923,10 +2922,10 @@ void atexit_BSShaderManager_InstanceGroups()
             unsigned __int64 cur2 = (unsigned int)BSShaderManager_InstanceGroups_iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value5 = cur->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->DeleteThis();

@@ -123,12 +123,13 @@ void BSDecalStructuredBufferManager::InvalidateBuffers()
 // @f4 0x1428dd920  bsshader/BSDecalStructuredBufferManager.cpp:27
 uint64_t * BSDecalStructuredBufferManager_ctor(uint64_t *self)
 {
-  *(uint32_t *)(self + 3) = 100;
+  BSDecalStructuredBufferManager* pThis = reinterpret_cast<BSDecalStructuredBufferManager*>(self);
+  pThis->BufferSize = 100;
   ((fields::BSDecalStructuredBufferManager *)self)->AverageSize = 100;
-  self[2] = 0;
+  reinterpret_cast<uint64_t&>(pThis->pOutputBuffer) = 0;
   self[4] = 0x78;
   *self = 0;
-  self[1] = 0;
+  reinterpret_cast<uint64_t&>(pThis->pInputBuffer[1]) = 0;
   return self;
 }
 

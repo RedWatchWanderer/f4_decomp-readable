@@ -3,7 +3,7 @@
 #include <new>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/LEVELED_OBJECT.h"
 
 // @f4 0x14031d500  shared/formcomponents/TESForm.h:231
@@ -143,8 +143,7 @@ template<>
 // src: PC_PDB_2019 0x14031d980
 TESForm* ConcreteFormFactory<TESLevItem, 56>::Create()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(TESLevItem), 0, false);
-    return new (storage) TESLevItem;
+    return new TESLevItem;
 }
 }   // namespace ns_ConcreteFormFactory_TESLevItem_56_Create
 

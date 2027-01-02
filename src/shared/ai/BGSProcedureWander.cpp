@@ -35,6 +35,8 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "types/BSPathingGoal.h"
 #include "MemoryManager.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NewOverloads.h"
 
 // @f4 0x140714c10  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1186,10 +1188,9 @@ public:
 
 void BGSProcedureWanderExecState_InitLoadGame(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value1 != 0) {
-        const uint64_t value91 = *reinterpret_cast<const uint64_t*>(value1);
-        reinterpret_cast<DispatchInterface_c*>(value1)->InitLoadGame();
+    const uint64_t location = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (location != 0) {
+        reinterpret_cast<DispatchInterface_c*>(location)->InitLoadGame();
     }
 }
 
@@ -1210,7 +1211,6 @@ struct ScopedMemoryContext
     __forceinline ~ScopedMemoryContext() throw() { etMemContextS = previous; }
 };
 
-struct BSIntrusiveRefCounted { long refCount; };
 class BSPathingRequest : public BSIntrusiveRefCounted
 {
 public:
@@ -1233,10 +1233,10 @@ class BSTSmartPointer
 {
 public:
     T* pPtr;
-    __forceinline BSTSmartPointer(T* p = 0) throw() : pPtr(p) { if (p) _InterlockedIncrement(&p->refCount); }
+    __forceinline BSTSmartPointer(T* p = 0) throw() : pPtr(p) { if (p) _InterlockedIncrement(&p->uiRefCount); }
     template <class U>
-    __forceinline BSTSmartPointer(const BSTSmartPointer<U>& p) throw() : pPtr(p.pPtr) { if (pPtr) _InterlockedIncrement(&pPtr->refCount); }
-    __forceinline ~BSTSmartPointer() throw() { T* old = pPtr; if (old && !_InterlockedDecrement(&old->refCount)) delete old; }
+    __forceinline BSTSmartPointer(const BSTSmartPointer<U>& p) throw() : pPtr(p.pPtr) { if (pPtr) _InterlockedIncrement((long*)&pPtr->uiRefCount); }
+    __forceinline ~BSTSmartPointer() throw() { T* old = pPtr; if (old && !_InterlockedDecrement((long*)&old->uiRefCount)) delete old; }
     __forceinline T* operator->() const throw() { return pPtr; }
     void BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(T* p) throw();
 };
@@ -1824,7 +1824,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureWander(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1842,7 +1842,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureWander(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1858,7 +1858,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureWanderParamTypes(void* ap
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1875,7 +1875,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureWanderExecState(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1900,7 +1900,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureWander_ScalarDeletingDest
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1924,7 +1924,7 @@ void* BGSProcedureWander::BGSProcedureWander_scalar_deleting_dtor(unsigned int f
 {
 	this->BGSProcedureWander::~BGSProcedureWander();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1968,7 +1968,7 @@ void* BGSProcedureWanderExecState_scalar_deleting_dtor(BGSProcedureWanderExecSta
     apArg1->m0 = IProcedureTreeExecState_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

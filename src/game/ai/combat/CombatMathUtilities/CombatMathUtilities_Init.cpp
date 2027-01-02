@@ -1,13 +1,9 @@
 #include "f4_common.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 
 // The game's global array new (out-of-line copy 0x140042ee0).
-inline void* operator new[](size_t uiSize)
-{
-    return MemoryManager::Instance().Allocate(uiSize, 0, false);
-}
 
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT

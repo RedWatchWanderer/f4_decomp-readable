@@ -12,6 +12,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "BSSpinLock.h"
@@ -186,16 +187,16 @@ void TESModel::ClearDataComponent()
 {
     MemoryContextScope scope(0x62);
     void* a = pTexturesA;
-    MemoryManager::Instance().Deallocate(a, false);
+    operator delete[](a);
     void* b = pAddonsA;
     pTexturesA = 0;
     uiNumTextures = 0;
     uiNumTexturesSRGB = 0;
-    MemoryManager::Instance().Deallocate(b, false);
+    operator delete[](b);
     void* c = pMaterialsA;
     pAddonsA = 0;
     uiNumAddons = 0;
-    MemoryManager::Instance().Deallocate(c, false);
+    operator delete[](c);
     pMaterialsA = 0;
     NumMaterials = 0;
     scope.Restore();
@@ -1100,7 +1101,7 @@ void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* TESModel_scalar_deleting_dtor(void** self, uint32_t flags) {

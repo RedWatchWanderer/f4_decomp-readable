@@ -48,7 +48,7 @@ namespace hkRelArrayUtil
 class hkOArchive : public hkReferencedObject
 {
 public:
-    void write8u(hkUchar u);
+    void write8(hkUchar u);
     void writeArrayGeneric(const void* buf, int sizeelem, int nelem);
     int writeRaw(const void* buf, int nbytes);
     hkStreamWriter* getStreamWriter();
@@ -266,8 +266,7 @@ void hkObjectCopier::saveBody(
                             }
                             switch( enumBytes )
                             {
-                                // Q14: the game calls the folded write8/write8u body, bound as write8u
-                                case 1: dataOut.write8u( hkUchar(valueOut) ); break;
+                                case 1: dataOut.write8( hkUchar(valueOut) ); break;
                                 case 2: hkOArchive_write16( &dataOut, hkInt16(valueOut) ); break;
                                 case 4: hkOArchive_write32( &dataOut, hkInt32(valueOut) ); break;
                             }
@@ -419,8 +418,7 @@ void hkObjectCopier::saveBody(
 
                             switch( flagBytes )
                             {
-                                // Q14: the game calls the folded write8/write8u body, bound as write8u
-                                case 1: dataOut.write8u( hkUchar(valueOut) ); break;
+                                case 1: dataOut.write8( hkUchar(valueOut) ); break;
                                 case 2: hkOArchive_write16( &dataOut, hkInt16(valueOut) ); break;
                                 case 4: hkOArchive_write32( &dataOut, hkInt32(valueOut) ); break;
                             }

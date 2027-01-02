@@ -5,7 +5,7 @@
 #include "NiPoint2.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "NiRefObject.h"
 #include <type_traits>
@@ -747,6 +747,13 @@ bool BSShaderAccumulator::RegisterObject_Standard(BSShaderAccumulator* apAccumul
 }   // namespace ns_BSShaderAccumulator_RegisterObject_Standard
 
 // @f4 0x14282d670  bsshader/BSShaderAccumulator.cpp:306
+struct BSShaderAccumulator
+{
+    char pad0[0x18];
+    uint64_t m_kItems_m_pkHead; // +0x18
+    uint64_t m_kItems_m_pkTail; // +0x20
+};
+
 uint64_t BSPointerAllocator_Allocate(uint64_t);
 
 uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t apAccumulator, uint64_t apGeometry, BSShaderProperty*)
@@ -755,11 +762,11 @@ uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t apAccumulator, uin
     *reinterpret_cast<uint64_t*>(callResult251 + 0x10) = apGeometry;
     *reinterpret_cast<uint64_t*>(callResult251) = 0;
     *reinterpret_cast<uint64_t*>(callResult251 + 0x8) = *reinterpret_cast<const uint64_t*>(apAccumulator + 0x20);
-    const uint64_t value491 = *reinterpret_cast<const uint64_t*>(apAccumulator + 0x20);
+    const uint64_t value491 = reinterpret_cast<BSShaderAccumulator*>(apAccumulator)->m_kItems_m_pkTail;
     if (value491 != 0) {
         *reinterpret_cast<uint64_t*>(value491) = callResult251;
     } else {
-        *reinterpret_cast<uint64_t*>(apAccumulator + 0x18) = callResult251;
+        reinterpret_cast<BSShaderAccumulator*>(apAccumulator)->m_kItems_m_pkHead = callResult251;
     }
     *reinterpret_cast<uint32_t*>(apAccumulator + 0x28) = (*reinterpret_cast<const uint32_t*>(apAccumulator + 0x28) + 1);
     *reinterpret_cast<uint64_t*>(apAccumulator + 0x20) = callResult251;
@@ -787,7 +794,7 @@ bool BSShaderAccumulator_RegisterObject_ScreenSplatter(int64_t apAccumulator,uin
            (*(uint64_t (**)(uint64_t,uint64_t,uint64_t,uint64_t))(*apShaderProp + 0x158))((uint64_t)(apShaderProp), apGeometry, (uint64_t)(*(uint32_t *)&((fields::BSShaderAccumulator *)apAccumulator)->eRenderMode), (uint64_t)(apAccumulator))
   ;
   if ((value2 != nullptr) && (*value2 != 0)) {
-    *(uint32_t *)(apShaderProp + 0xc) = BSShaderManager_St_uiFrameCount;
+    reinterpret_cast<BSShaderProperty*>(apShaderProp)->uiLastAccumTime = BSShaderManager_St_uiFrameCount;
     for (value1 = *value2; value1 != 0; value1 = *(int64_t *)(value1 + 0x38)) {
       if (*(int *)(value1 + 0x48) != -1) {
         BSBatchRenderer_RegisterPassGeometryGroup((uint64_t)(apAccumulator + 200), (uint64_t)(value1), 0xffffffff, (uint64_t)(0));
@@ -1941,8 +1948,8 @@ struct Manager;
 struct BSShaderAccumulator
 {
     uint8_t unk00[0x4a0];
-    void* unk4a0;
-    void* unk4a8;
+    void* BatchRenderer_pGeometryGroupsA_16;
+    void* BatchRenderer_pGeometryGroupsA_17;
 };
 void BSShaderManager_SetRenderMode(uint32_t);
 void BSShaderAccumulator_RenderGeometryGroup(Manager*,uint32_t,uint32_t);
@@ -1955,12 +1962,12 @@ void BSShaderAccumulator_FinishAccumulating_VatsMask(BSShaderAccumulator* apAccu
     BSShaderManager_SetRenderMode(0x23);
     BSShaderAccumulator_RenderGeometryGroup((Manager*)apAccumulator, 0x10, 0);
 
-    if (apAccumulator->unk4a0)
-        BSBatchRenderer_GeometryGroup_ClearAndFreePasses(apAccumulator->unk4a0, 0xd);
+    if (apAccumulator->BatchRenderer_pGeometryGroupsA_16)
+        BSBatchRenderer_GeometryGroup_ClearAndFreePasses(apAccumulator->BatchRenderer_pGeometryGroupsA_16, 0xd);
 
     BSShaderManager_SetRenderMode(0x21);
 
-    void* obj = apAccumulator->unk4a8;
+    void* obj = apAccumulator->BatchRenderer_pGeometryGroupsA_17;
     if (obj)
     {
         if ((*((uint8_t*)obj + 0x20) & 1) > 0u)
@@ -1974,7 +1981,7 @@ void BSShaderAccumulator_FinishAccumulating_VatsMask(BSShaderAccumulator* apAccu
         }
     }
 
-    void* obj2 = apAccumulator->unk4a8;
+    void* obj2 = apAccumulator->BatchRenderer_pGeometryGroupsA_17;
     if (obj2)
         BSBatchRenderer_GeometryGroup_ClearAndFreePasses(obj2, 0xd);
 }
@@ -1984,8 +1991,8 @@ void BSShaderAccumulator_FinishAccumulating_VatsMask(BSShaderAccumulator* apAccu
 namespace ns_BSShaderAccumulator_FinishAccumulating_VatsMaskDebug {
 struct BSShaderAccumulator {
     uint8_t unk00[0x4a0];
-    void* unk4a0;
-    void* unk4a8;
+    void* BatchRenderer_pGeometryGroupsA_16;
+    void* BatchRenderer_pGeometryGroupsA_17;
 };
 
 struct FlagObject {
@@ -2004,12 +2011,12 @@ void BSShaderAccumulator_FinishAccumulating_VatsMaskDebug(BSShaderAccumulator* a
     BSShaderManager_SetRenderMode(0x23);
     BSShaderAccumulator_RenderGeometryGroup(apAccumulator, 0x10, 0);
 
-    if (apAccumulator->unk4a0)
-        BSBatchRenderer_GeometryGroup_ClearAndFreePasses(apAccumulator->unk4a0, 0xd);
+    if (apAccumulator->BatchRenderer_pGeometryGroupsA_16)
+        BSBatchRenderer_GeometryGroup_ClearAndFreePasses(apAccumulator->BatchRenderer_pGeometryGroupsA_16, 0xd);
 
     BSShaderManager_SetRenderMode(0x22);
 
-    FlagObject* flagObject = (FlagObject*)apAccumulator->unk4a8;
+    FlagObject* flagObject = (FlagObject*)apAccumulator->BatchRenderer_pGeometryGroupsA_17;
     if (flagObject)
     {
         if ((flagObject->flags & 1) > 0)
@@ -2021,8 +2028,8 @@ void BSShaderAccumulator_FinishAccumulating_VatsMaskDebug(BSShaderAccumulator* a
         }
     }
 
-    if (apAccumulator->unk4a8)
-        BSBatchRenderer_GeometryGroup_ClearAndFreePasses(apAccumulator->unk4a8, 0xd);
+    if (apAccumulator->BatchRenderer_pGeometryGroupsA_17)
+        BSBatchRenderer_GeometryGroup_ClearAndFreePasses(apAccumulator->BatchRenderer_pGeometryGroupsA_17, 0xd);
 }
 }   // namespace ns_BSShaderAccumulator_FinishAccumulating_VatsMaskDebug
 
@@ -2760,14 +2767,14 @@ struct BSShaderAccumulator
 {
     uint8_t pad0[0xc8];
     unsigned char mc8; // +0xc8
-    void QPassesWithinRange();
+    bool QPassesWithinRange();
 };
 
-void BSBatchRenderer_QPassesWithinRange(void*);
+bool BSBatchRenderer_QPassesWithinRange(void*);
 
-void BSShaderAccumulator::QPassesWithinRange()
+bool BSShaderAccumulator::QPassesWithinRange()
 {
-    BSBatchRenderer_QPassesWithinRange(&mc8);
+    return BSBatchRenderer_QPassesWithinRange(&mc8);
 }
 }   // namespace ns_BSShaderAccumulator_QPassesWithinRange
 
@@ -3274,7 +3281,7 @@ void* BSShaderAccumulator_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShaderAccumulator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

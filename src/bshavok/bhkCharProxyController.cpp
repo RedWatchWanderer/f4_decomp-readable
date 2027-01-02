@@ -33,6 +33,7 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0> class BSTEventSink;
@@ -1745,11 +1746,11 @@ uint32_t* bhkCharProxyController_GetBodyIdImpl(IndexedSource* self, uint32_t* re
 }   // namespace ns_bhkCharProxyController_GetBodyIdImpl
 
 // @f4 0x141dc54b0  bshavok/bhkCharProxyController.cpp:1029
-void bhkNPCollisionObject_GetBody();
+const hknpBody* bhkNPCollisionObject_GetBody();
 
-void bhkCharProxyController_GetBodyImpl(void)
+const hknpBody* bhkCharProxyController_GetBodyImpl(void)
 {
-    bhkNPCollisionObject_GetBody();
+    return bhkNPCollisionObject_GetBody();
 }
 
 // @f4 0x141dc54c0  bshavok/bhkCharProxyController.cpp:1037
@@ -1806,8 +1807,7 @@ void bhkCharProxyController_SetWorldImpl(uint64_t self, uint64_t apNewWorld)
         return;
     } else {
         if (callResult391 != 0) {
-            const uint64_t value551 = *reinterpret_cast<const uint64_t*>(self + 0x470);
-            hknpBSCharacterProxy_clearOverlappingTriggers(value551);
+            hknpBSCharacterProxy_clearOverlappingTriggers(*reinterpret_cast<const uint64_t*>(self + 0x470));
             const uint64_t value671 = *reinterpret_cast<const uint64_t*>(self);
             (*reinterpret_cast<const MemberCallback_49*>(value671 + 0x178))(self);
         }
@@ -1833,8 +1833,7 @@ uint64_t bhkCharProxyController_GetWorldImpl(uint64_t self)
     uint32_t outputValue1;
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
     (*reinterpret_cast<const MemberCallback_11*>(value61 + 0x208))(self, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value231 = outputValue1;
-    if (value231 != 0x7fffffff) {
+    if (outputValue1 != 0x7fffffff) {
         const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult391 = (*reinterpret_cast<const MemberCallback_27*>(value331 + 0x210))(self);
         const uint32_t value451 = *reinterpret_cast<const uint32_t*>(callResult391 + 0x6c);
@@ -1844,8 +1843,7 @@ uint64_t bhkCharProxyController_GetWorldImpl(uint64_t self)
                 const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x470);
                 const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value641 + 0x38);
                 if (value711 != 0) {
-                    const uint64_t value801 = *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
-                    return value801;
+                    return *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
                 } else {
                     return static_cast<uint64_t>(0);
                 }
@@ -1856,8 +1854,7 @@ uint64_t bhkCharProxyController_GetWorldImpl(uint64_t self)
             const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x470);
             const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value641 + 0x38);
             if (value711 != 0) {
-                const uint64_t value801 = *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
-                return value801;
+                return *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
             } else {
                 return static_cast<uint64_t>(0);
             }
@@ -2489,7 +2486,7 @@ public:
     bhkCharacterProxy* m_proxy;
 
 private:
-    virtual bool RemovePhysicsStepSubscriptionsImpl();
+    virtual bool AddPhysicsStepSubscriptionsImpl();
 };
 
 static bool StartSteps(bhkCharacterProxy* proxy)
@@ -2502,7 +2499,7 @@ static bool StartSteps(bhkCharacterProxy* proxy)
     return false;
 }
 
-bool bhkCharProxyController::RemovePhysicsStepSubscriptionsImpl()
+bool bhkCharProxyController::AddPhysicsStepSubscriptionsImpl()
 {
     if (!m_proxy->m_bSubscribed)
     {
@@ -3185,7 +3182,7 @@ extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_160(void** self, uint32_t flags) {
@@ -3248,7 +3245,7 @@ void* bhkCharacterProxy_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkCharacterProxy_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3408,8 +3405,8 @@ struct Object3;
 
 struct Object
 {
-    void* m0;
-    uint32_t m8;
+    void* pBuffer;
+    uint32_t iAllocSize;
     uint8_t padc[0x4];
     uint8_t m10;
 };
@@ -3442,14 +3439,14 @@ uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
 uint32_t BSTArray_Add_bhkCharProxyManager_HandleBumpedCharacterCmd(Object* aValue, HandleBumpedCharacterCmd* apArg1)
 {
     StackObj20 tmp;
-    uint32_t value = aValue->m8;
+    uint32_t value = aValue->iAllocSize;
     tmp.m8 = aValue;
     tmp.m0 = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
     uint32_t iindex = BSTArrayBase_AddUninitialized((uint8_t*)aValue + 0x10, &tmp, value, 0x30);
     if (iindex != 0xFFFFFFFF)
     {
         uint64_t offset = ((uint64_t)iindex + (uint64_t)iindex * 2) * 16;
-        void* dst = (uint8_t*)aValue->m0 + offset;
+        void* dst = (uint8_t*)aValue->pBuffer + offset;
         if (dst != 0)
         {
             Object3* sub = (Object3*)dst;

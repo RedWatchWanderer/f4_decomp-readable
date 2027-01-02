@@ -23,6 +23,7 @@ public:
 };
 
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
@@ -1196,7 +1197,6 @@ class CombatController
 {
 public:
     ~CombatController();
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 // src: PDB 1.10.155 (an object and its instance data)

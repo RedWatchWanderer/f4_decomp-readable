@@ -12,7 +12,7 @@
 #include "shared/BGSOpenCloseForm.h"
 #include "shared/FormFactoryBase.h"
 #include "shared/TESMagicTargetForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSModelMaterialSwap.h"
 #include "types/DestructibleObjectData.h"
 #include "types/BGSDestructibleObjectForm.h"
@@ -126,16 +126,12 @@ struct WeatherEntry {
     TESWeather *pWeather;
     unsigned uiChance;
     TESGlobal *pChanceVar;
-    void *operator new(size_t size) throw() { return MemoryManager::Instance().Allocate(size, 0, false); }
-    void operator delete(void *ptr) { MemoryManager::Instance().Deallocate(ptr, false); }
     WeatherEntry() : pWeather(0), uiChance(0), pChanceVar(0) {}
 };
 typedef BSSimpleList<WeatherEntry *> WeatherList;
 extern void BSSimpleList_WeatherEntry_RemoveAll(WeatherList *, void *, void *);
 struct WeatherNode : WeatherList {
     ~WeatherNode() { BSSimpleList_WeatherEntry_RemoveAll(this, 0, 0); }
-    void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
-    void *operator new(size_t size) throw() { return MemoryManager::Instance().Allocate(size, 0, false); }
     explicit WeatherNode(WeatherEntry *entry) {
         m_item = entry;
         m_pkNext = 0;

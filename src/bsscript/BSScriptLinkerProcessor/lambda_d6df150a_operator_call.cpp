@@ -2,24 +2,13 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
 #include "BSTArray_inst.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/ScrapHeap.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 // src: PC_PDB_2019 0x14279e3c0 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, enumeration, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)

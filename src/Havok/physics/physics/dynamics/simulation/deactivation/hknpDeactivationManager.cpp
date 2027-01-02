@@ -57,7 +57,7 @@ uint64_t hknpDeactivatedIsland_ctor(uint8_t* self)
     *(uint64_t *)&((fields::hknpDeactivatedIsland *)self)->m_bodyPairsWithoutCache_m_data = (uint64_t)0;
     *(uint32_t *)&((fields::hknpDeactivatedIsland *)self)->m_bodyPairsWithoutCache_m_size = 0;
     ((uint64_t*)(self + 0x4c))[0] = 0xffffffff80000000ull;
-    *(uint64_t*)(self) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<fields::hknpDeactivatedIsland*>(self)->m_inactiveCaches_m_startBlock) = (uint64_t)0;
     *(uint32_t *)&((fields::hknpDeactivatedIsland *)self)->m_inactiveCaches_m_numElements = 0;
     *(uint16_t*)(self + 0x58) = (uint16_t)0;
     ((fields::hknpDeactivatedIsland *)self)->m_garbageIndex = (uint16_t)0xffff;
@@ -8838,8 +8838,7 @@ void hknpDeactivationStepInfo::hknpDeactivationStepInfo_addActiveBodyPairs_hknpD
 {
     hkBlockStream_hknpCollisionPair_Reader reader;
     hkBlockStreamBase_Reader_setToStartOfStream(&reader);
-    void* value2 = reader.m_currentByteLocation;
-    Object* cur = (Object*)value2;
+    Object* cur = (Object*)reader.m_currentByteLocation;
     while (cur)
     {
         hkUnionFind_addEdge(this->m0, cur->m0, (&cur->m4)[0]);
@@ -10078,7 +10077,7 @@ struct TlsData {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    hkMemoryAllocator* unk58;
+    hkMemoryAllocator* m_heap;
 };
 
 void* hknpDeactivatedIsland_scalar_deleting_dtor(void* arg, uint32_t flags)
@@ -10086,7 +10085,7 @@ void* hknpDeactivatedIsland_scalar_deleting_dtor(void* arg, uint32_t flags)
     hknpDeactivatedIsland_dtor(arg, flags);
     if ((flags & 1) != 0 && arg != 0) {
         TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->unk58->blockFree(arg, 0x60);
+        tls->m_heap->blockFree(arg, 0x60);
     }
     return arg;
 }
@@ -10373,13 +10372,13 @@ struct Target
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10(Holder* holder, void* third, IndexSource* first, void* fourth, void* ninth, void* tenth, void* eleventh, uint32_t twelfth) = 0;
+    virtual void destructCollisionCache(Holder* holder, void* third, IndexSource* first, void* fourth, void* ninth, void* tenth, void* eleventh, uint32_t twelfth) = 0;
 };
 
 void hknpCollisionCache_destruct(IndexSource* first, Holder* second, void* third, void* fourth, void* ninth, void* tenth, void* eleventh, uint32_t twelfth)
 {
     Target* target = second->m_modifierManager->handlers[first->m_type];
-    target->unk10(second, third, first, fourth, ninth, tenth, eleventh, twelfth);
+    target->destructCollisionCache(second, third, first, fourth, ninth, tenth, eleventh, twelfth);
 }
 
 // @f4 0x14175a4b0  Havok/common/base/container/array/hkarray.h:351
@@ -10425,7 +10424,7 @@ typedef void (*Callback6V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uin
 void hknpCollisionCacheUtils_moveAndConsumeChildCachesZeroJacobianPointers(int64_t cache,int64_t tl,uint64_t childCdCacheStream,uint64_t childCdCacheStreamPpu, uint64_t childCdCacheWriter)
 {
   int64_t *value1 = *(int64_t **)
-            (*(int64_t *)(tl + 0x30) + 0x5a8 + (uint64_t)((fields::hknpCollisionCache *)cache)->m_type_m_storage * 8);
+            (reinterpret_cast<int64_t&>(reinterpret_cast<hknpSimulationThreadContext*>(tl)->m_modifierManager) + 0x5a8 + (uint64_t)((fields::hknpCollisionCache *)cache)->m_type_m_storage * 8);
   if ((((fields::hknpCollisionCache *)cache)->m_type_m_storage == 1) && (2 < ((fields::hknpCollisionCache *)cache)->m_sizeDiv16)) {
     *(uint64_t *)(cache + 0x28) = 0;
     *(uint16_t *)(cache + 0x30) = 0;

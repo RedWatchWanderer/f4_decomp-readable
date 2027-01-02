@@ -701,7 +701,7 @@ struct Lock;
 struct DICommandQueue
 {
     uint8_t pad0[0x70];
-    void* m70;
+    void* QueueLock;
 };
 
 struct DICommand
@@ -730,7 +730,7 @@ void Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(void*, void
 
 bool Scaleform_Render_DICommandQueue_AddCommand_DICommand_Merge(DICommandQueue* apArg1, DICommand_Merge* src)
 {
-    void* result = Scaleform_Render_DICommandQueue_allocCommandFromPage(apArg1, 0x40, &apArg1->m70);
+    void* result = Scaleform_Render_DICommandQueue_allocCommandFromPage(apArg1, 0x40, &apArg1->QueueLock);
     if (result != 0)
     {
         Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(result, src);
@@ -1602,20 +1602,36 @@ bool Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_HitTest(Render::DI
 // @f4 0x1422d1820  Scaleform/render/Render_DrawableImage_Queue.h:307
 // src: PC_PDB_2019 0x1422d1820 (declaration types; members are read and written at byte offsets)
 
+namespace Scaleform
+{
+namespace Render
+{
+struct DICommand_Merge
+{
+    char pad0[0x30];
+    unsigned int RedMultiplier; // +0x30
+    unsigned int GreenMultiplier; // +0x34
+    unsigned int BlueMultiplier; // +0x38
+    unsigned int AlphaMultiplier; // +0x3C
+};
+}
+}
+
 extern uint8_t Scaleform_Render_DICommand_Merge_vftable[];
 uint8_t* Scaleform_Render_DICommandQueue_allocCommandFromPage(uint8_t*, uint32_t, uint8_t*);
 void Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(uint8_t*, uint8_t*);
 
 bool Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_Merge(uint8_t* self, uint8_t* src)
 {
+    Scaleform::Render::DICommand_Merge* pDICommand_Merge = reinterpret_cast<Scaleform::Render::DICommand_Merge*>(src);
     uint8_t* allocCommandFromPage = Scaleform_Render_DICommandQueue_allocCommandFromPage(self, 0x40, (self + 0x70));
     if ((uint64_t)allocCommandFromPage != (uint64_t)0) {
         Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(allocCommandFromPage, src);
         *(uint64_t*)(allocCommandFromPage) = (uint64_t)Scaleform_Render_DICommand_Merge_vftable;
-        *(uint32_t*)(allocCommandFromPage + 0x30) = *(uint32_t*)(src + 0x30);
-        *(uint32_t*)(allocCommandFromPage + 0x34) = *(uint32_t*)(src + 0x34);
-        *(uint32_t*)(allocCommandFromPage + 0x38) = *(uint32_t*)(src + 0x38);
-        *(uint32_t*)(allocCommandFromPage + 0x3c) = *(uint32_t*)(src + 0x3c);
+        *(uint32_t*)(allocCommandFromPage + 0x30) = pDICommand_Merge->RedMultiplier;
+        *(uint32_t*)(allocCommandFromPage + 0x34) = pDICommand_Merge->GreenMultiplier;
+        *(uint32_t*)(allocCommandFromPage + 0x38) = pDICommand_Merge->BlueMultiplier;
+        *(uint32_t*)(allocCommandFromPage + 0x3c) = pDICommand_Merge->AlphaMultiplier;
         return (uint8_t)0x1 != 0;
     } else {
         return allocCommandFromPage != 0;
@@ -6312,7 +6328,7 @@ struct DICommand_Compare
     void* volatile m18;
     volatile int SourceRect_x2;
     volatile int SourceRect_y2;
-    void* volatile m28;
+    void* volatile DestPoint;
     void* volatile pImageCompare1;
 
     DICommand_Compare* Scaleform_Render_DICommand_Compare_ctor_DrawableImage(DrawableImage* apArg2, Object4* apArg3, Object5* apArg4);
@@ -6341,7 +6357,7 @@ DICommand_Compare* DICommand_Compare::Scaleform_Render_DICommand_Compare_ctor_Dr
     this->SourceRect_x2 = value2;
     this->m18 = 0;
     this->SourceRect_y2 = value3;
-    this->m28 = 0;
+    this->DestPoint = 0;
     this->m0 = Scaleform_Render_DICommand_Compare_vftable;
     if (cmp1 != 0)
     {
@@ -6867,10 +6883,10 @@ struct DrawableImage
 
 struct Scaleform_Render_Rect_long
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-    int mc; // +0xc
+    int x1; // +0x0
+    int y1; // +0x4
+    int x2; // +0x8
+    int y2; // +0xc
 };
 
 struct Object4
@@ -6890,10 +6906,10 @@ void* Scaleform_Render_DICommand_FillRect_ctor_DrawableImage(DICommand_FillRect*
     }
     apArg1->pImage = image;
     apArg1->m0 = Scaleform_Render_DICommand_FillRect_vftable;
-    int value = rect->mc;
-    int value2 = rect->m8;
-    int value3 = rect->m4;
-    apArg1->ApplyRect_x1 = rect->m0;
+    int value = rect->y2;
+    int value2 = rect->x2;
+    int value3 = rect->y1;
+    apArg1->ApplyRect_x1 = rect->x1;
     apArg1->ApplyRect_y1 = value3;
     apArg1->ApplyRect_x2 = value2;
     apArg1->ApplyRect_y2 = value;
@@ -7424,10 +7440,10 @@ struct DrawableImage
 
 struct Scaleform_Render_Rect_long
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-    int mc; // +0xc
+    int x1; // +0x0
+    int y1; // +0x4
+    int x2; // +0x8
+    int y2; // +0xc
 };
 
 struct Scaleform_Render_Point_long
@@ -7449,10 +7465,10 @@ void* DICommand_HitTest::Scaleform_Render_DICommand_HitTest_ctor_Rect(DrawableIm
     this->pImage = image;
     this->m0 = Scaleform_Render_DICommand_HitTest_vftable;
     this->SecondImage = 0;
-    int value3 = secondImage->mc;
-    int value2 = secondImage->m4;
-    int value4 = secondImage->m8;
-    this->SecondArea_x1 = secondImage->m0;
+    int value3 = secondImage->y2;
+    int value2 = secondImage->y1;
+    int value4 = secondImage->x2;
+    this->SecondArea_x1 = secondImage->x1;
     this->SecondArea_y1 = value2;
     this->SecondArea_x2 = value4;
     this->SecondArea_y2 = value3;
@@ -8664,7 +8680,7 @@ struct DrawableImageContext
     uint8_t pad38[0x110];
     void* pControlContext; // +0x148
     uint8_t pad150[0x8];
-    unsigned char m158; // +0x158
+    unsigned char TreeRootKillListLock; // +0x158
     uint8_t pad159[0x27];
     void* TreeRootKillList_Data_Data; // +0x180
     uint8_t pad188[0x10];
@@ -8718,7 +8734,7 @@ void Scaleform_Render_DrawableImageContext_dtor(DrawableImageContext* apArg1)
         Scaleform_RefCountImpl_Release(apArg1->Queue);
     }
     Scaleform_Memory_pGlobalHeap->Free(apArg1->TreeRootKillList_Data_Data);
-    Scaleform_Lock_dtor(&apArg1->m158);
+    Scaleform_Lock_dtor(&apArg1->TreeRootKillListLock);
     Scaleform_Render_ContextImpl_ContextCaptureNotify_dtor(&apArg1->m10);
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
@@ -11506,13 +11522,13 @@ void* Scaleform_Render_DrawableImage_GetAsImage(void* value)
 
 // @f4 0x1422d9a40  Scaleform/render/Render_DrawableImage_Queue.h:514
 namespace ns_Scaleform_Render_DICommand_ApplyFilter_GetCPUCaps {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class DICommand_ApplyFilter {
 public:
     virtual int Scaleform_Render_DICommand_ApplyFilter_GetCPUCaps();
 };
 
-int BGSActionData::Scaleform_Render_DICommand_ApplyFilter_GetCPUCaps() {
+int DICommand_ApplyFilter::Scaleform_Render_DICommand_ApplyFilter_GetCPUCaps() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_DICommand_ApplyFilter_GetCPUCaps
@@ -11573,26 +11589,26 @@ int Scaleform_Render_DICommand_CopyPixels_GetCPUCaps()
 
 // @f4 0x1422d9aa0  Scaleform/render/Render_DrawableImage_Queue.h:407
 namespace ns_Scaleform_Render_DICommand_CreateTexture_GetCPUCaps {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class DICommand_CreateTexture {
 public:
     virtual int Scaleform_Render_DICommand_CreateTexture_GetCPUCaps();
 };
 
-int BGSActionData::Scaleform_Render_DICommand_CreateTexture_GetCPUCaps() {
+int DICommand_CreateTexture::Scaleform_Render_DICommand_CreateTexture_GetCPUCaps() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_DICommand_CreateTexture_GetCPUCaps
 
 // @f4 0x1422d9ab0  Scaleform/render/Render_DrawableImage_Queue.h:538
 namespace ns_Scaleform_Render_DICommand_Draw_GetCPUCaps {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class DICommand_Draw {
 public:
     virtual int Scaleform_Render_DICommand_Draw_GetCPUCaps();
 };
 
-int BGSActionData::Scaleform_Render_DICommand_Draw_GetCPUCaps() {
+int DICommand_Draw::Scaleform_Render_DICommand_Draw_GetCPUCaps() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_DICommand_Draw_GetCPUCaps
@@ -11782,11 +11798,11 @@ namespace Render {
 class DrawableImage
 {
 public:
-    virtual unsigned int GetMipmapCount() const;
+    virtual unsigned int GetImageType() const;
 };
 
 // src: PC_PDB_2019 0x1422d9d60
-unsigned int DrawableImage::GetMipmapCount() const
+unsigned int DrawableImage::GetImageType() const
 {
     return ::Scaleform::Render::ImageBase::Type_DrawableImage;
 }
@@ -12538,17 +12554,17 @@ struct DICommand_CopyPixels
 
 struct DISourceImages
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* pImages_0; // +0x0
+    void* pImages_1; // +0x8
 };
 
 
 int Scaleform_Render_DICommand_CopyPixels_GetSourceImages(DICommand_CopyPixels* apArg1, DISourceImages* ps)
 {
-    ps->m0 = apArg1->pSource;
+    ps->pImages_0 = apArg1->pSource;
     if (apArg1->pAlphaSource != 0)
     {
-        ps->m8 = apArg1->pAlphaSource;
+        ps->pImages_1 = apArg1->pAlphaSource;
         return 2;
     }
     return 1;
@@ -12604,13 +12620,13 @@ struct DICommand_PixelDissolve
 
 struct DISourceImages
 {
-    void* m0; // +0x0
+    void* pImages_0; // +0x0
 };
 
 
 int Scaleform_Render_DICommand_PixelDissolve_GetSourceImages(DICommand_PixelDissolve* apArg1, DISourceImages* ps)
 {
-    ps->m0 = apArg1->pSource;
+    ps->pImages_0 = apArg1->pSource;
     return 1;
 }
 }   // namespace ns_Scaleform_Render_DICommand_PixelDissolve_GetSourceImages
@@ -12628,13 +12644,13 @@ struct DICommand_SourceRect
 
 struct DISourceImages
 {
-    void* m0; // +0x0
+    void* pImages_0; // +0x0
 };
 
 
 int Scaleform_Render_DICommand_SourceRect_GetSourceImages(DICommand_SourceRect* apArg1, DISourceImages* ps)
 {
-    ps->m0 = apArg1->pSource;
+    ps->pImages_0 = apArg1->pSource;
     return 1;
 }
 }   // namespace ns_Scaleform_Render_DICommand_SourceRect_GetSourceImages
@@ -13013,13 +13029,13 @@ DICommandType DICommand_Threshold::GetType() const
 
 // @f4 0x1422da6a0  Scaleform/render/Render_DrawableImage.h:307
 namespace ns_Scaleform_Render_DrawableImage_GetUse {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class DrawableImage {
 public:
     virtual int Scaleform_Render_DrawableImage_GetUse();
 };
 
-int BGSActionData::Scaleform_Render_DrawableImage_GetUse() {
+int DrawableImage::Scaleform_Render_DrawableImage_GetUse() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_GetUse

@@ -13,7 +13,7 @@
 #include "shared/BSShader.h"
 #include "types/BSDFPrePassShader.h"
 #include "enums/BSGraphics.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142861d60  bsshader/shaders/BSDFPrePassShader.cpp:2418
 
@@ -611,11 +611,11 @@ inline TexturePipelineState &GetRendererShadowState() {
 struct BSDFPrePassShader {
     unsigned char shaderData[0x118];
     unsigned uiCurrentTechniqueID;
-    void SetupMaterial(const MaterialTextures *material);
+    void SetupMaterialSecondary(const MaterialTextures *material);
 };
 
 // src: RTTI BSDFPrePassShader, material texture bindings in virtual slot 6
-void BSDFPrePassShader::SetupMaterial(const MaterialTextures *apMaterial) {
+void BSDFPrePassShader::SetupMaterialSecondary(const MaterialTextures *apMaterial) {
     if ((uiCurrentTechniqueID & (1u << 21)) || (uiCurrentTechniqueID & (1u << 22))) {
         {
             const TextureResource *resource = apMaterial->slot9 ? apMaterial->slot9->resource : 0;
@@ -934,7 +934,7 @@ BSDFPrePassShader* BSDFPrePassShader_ScalarDeletingDestructor(BSDFPrePassShader*
     BSDFPrePassShader_pInstance = 0;
     BSShader_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

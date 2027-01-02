@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <type_traits>
 #include <utility>
 #include "BSTArray.h"
@@ -130,7 +130,7 @@ public:
             }
             if (release) {
                 Entry* releasedEntries = entries;
-                MemoryManager::Instance().Deallocate(releasedEntries, false);
+                ourFree(releasedEntries);
                 capacity = 0;
                 entries = nullptr;
             }

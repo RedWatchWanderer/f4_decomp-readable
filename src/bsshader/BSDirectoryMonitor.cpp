@@ -1,7 +1,7 @@
 // Functions of bsshader/BSDirectoryMonitor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <windows.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include "shared/BSSemaphore.h"
 
@@ -52,7 +52,7 @@ extern "C" bool BSDirectoryMonitor_StartMonitoring(BSDirectoryMonitor* self, voi
 {
     void* rbx = self->pThread;
     if (rbx == nullptr) {
-        void* mem = MemoryManager::Instance().Allocate(0x78, 0, false);
+        void* mem = operator new(0x78);
         if (mem != nullptr) {
             rbx = BSDirectoryMonitorThread_ctor(mem, apDirectoryPath, arNotificationReceiver);
         } else {
@@ -186,7 +186,7 @@ void* BSDirectoryMonitorThread_scalar_deleting_dtor(BSDirectoryMonitorThread* se
     CloseHandle(self->SuspendSema.hSemaphore);
     BSThread_dtor(self);
     if ((shouldDelete & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -305,7 +305,7 @@ unsigned int BSDirectoryMonitorThread::ThreadProc()
     if (hdir == INVALID_HANDLE_VALUE)
         return 0;
     FILE_NOTIFY_INFORMATION* pBuffer =
-        static_cast<FILE_NOTIFY_INFORMATION*>(MemoryManager::Instance().Allocate(0x4000, 0, false));
+        static_cast<FILE_NOTIFY_INFORMATION*>(operator new[](0x4000));
     DWORD dwbytesReturned = 0;
     while (!bExit)
     {
@@ -327,7 +327,7 @@ unsigned int BSDirectoryMonitorThread::ThreadProc()
         }
         spinWait.Wait();
     }
-    MemoryManager::Instance().Deallocate(pBuffer, false);
+    operator delete[](pBuffer);
     CloseHandle(hdir);
     return 0;
 }

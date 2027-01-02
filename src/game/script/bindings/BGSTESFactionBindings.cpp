@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <utility>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/Collector.h"
 #include "shared/EntryFilter.h"
 #include "shared/ManagedObject.h"
@@ -292,11 +292,9 @@ uint8_t GameScript_SendPlayerToJailFunctor_LoadImpl(uint64_t self, uint64_t aSto
     uint8_t outputValue1;
     const uint64_t callResult1 = GameScript_ReadFormIDFromSave(aStorage, self + 0x10, arg3, arg4);
     if (static_cast<uint8_t>(callResult1) != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(aStorage);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface_30*>(aStorage)->Read(1, reinterpret_cast<uintptr_t>(&outputValue1));
         if (static_cast<uint32_t>(callResult2) == 0) {
-            const uint8_t value4 = outputValue1;
-            *reinterpret_cast<uint8_t*>(self + 0x14) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
+            *reinterpret_cast<uint8_t*>(self + 0x14) = static_cast<uint8_t>(static_cast<uint32_t>(outputValue1));
             return 1;
         }
         return 0;
@@ -1137,7 +1135,7 @@ extern __declspec(thread) int32_t etMemContextS; // allocation context of the cu
 
 inline void* AllocateScriptMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Saves the thread's allocation context on entry and puts it back on exit.
@@ -2266,7 +2264,7 @@ SendPlayerToJailFunctorFactory* SendPlayerToJailFunctorFactory_ScalarDeletingDes
     GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_SEND_PLAYER_TO_JAIL);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -2281,7 +2279,7 @@ void* BSScript_NativeFunction0_TESFaction_unsigned_int_scalar_deleting_dtor(void
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2296,7 +2294,7 @@ void* BSScript_NativeFunction0_TESFaction_void_scalar_deleting_dtor(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2311,7 +2309,7 @@ void* BSScript_NativeFunction0_TESFaction_bool_scalar_deleting_dtor(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2326,7 +2324,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_TESFaction_Actor(void* apArg
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2347,7 +2345,7 @@ NativeFunction* NativeFunction::BSScript_NativeFunction1_scalar_deleting_dtor_TE
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2362,7 +2360,7 @@ void* BSScript_NativeFunction1_TESFaction_void_bool_scalar_deleting_dtor(void* a
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2377,7 +2375,7 @@ void* BSScript_NativeFunction1_TESFaction_bool_TESFaction_scalar_deleting_dtor(v
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2392,7 +2390,7 @@ void* BSScript_NativeFunction2_TESFaction_void_int_bool_scalar_deleting_dtor(voi
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2407,7 +2405,7 @@ void* BSScript_NativeFunction2_TESFaction_void_bool_bool_scalar_deleting_dtor(vo
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2422,7 +2420,7 @@ void* BSScript_NativeFunction2_TESFaction_bool_bool_bool_scalar_deleting_dtor(vo
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2437,7 +2435,7 @@ void* BSScript_NativeFunction3_scalar_deleting_dtor_TESFaction(void* apArg1, int
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2452,7 +2450,7 @@ void* BSScript_NativeLatentFunction2_scalar_deleting_dtor_TESFaction(void* apArg
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2489,7 +2487,7 @@ SendPlayerToJailFunctor* GameScript_SendPlayerToJailFunctor_scalar_deleting_dtor
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3193,8 +3191,6 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 
@@ -3282,7 +3278,7 @@ uint32_t GetFunctorTypeID(const SendPlayerToJailFunctor*)
 // @f4 0x1413ed3e0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESFaction_unsigned_int_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESFaction_unsigned_int_HasStub();
 
@@ -3292,7 +3288,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESFaction_unsigned_int_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESFaction_unsigned_int_HasStub()
 {
     return pStub != 0;
 }
@@ -3316,7 +3312,7 @@ bool BSScript_NativeFunction0_TESFaction_void_HasStub(BSScript_NativeFunction0_T
 // @f4 0x1413ed400  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESFaction_bool_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESFaction_bool_HasStub();
 
@@ -3326,7 +3322,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESFaction_bool_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESFaction_bool_HasStub()
 {
     return pStub != 0;
 }
@@ -3335,7 +3331,7 @@ bool TESFile::BSScript_NativeFunction0_TESFaction_bool_HasStub()
 // @f4 0x1413ed410  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESFaction_unsigned_int_Actor_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction1 {
 public:
     bool BSScript_NativeFunction1_TESFaction_unsigned_int_Actor_HasStub();
 
@@ -3345,7 +3341,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction1_TESFaction_unsigned_int_Actor_HasStub()
+bool NativeFunction1::BSScript_NativeFunction1_TESFaction_unsigned_int_Actor_HasStub()
 {
     return pStub != 0;
 }
@@ -3354,7 +3350,7 @@ bool TESFile::BSScript_NativeFunction1_TESFaction_unsigned_int_Actor_HasStub()
 // @f4 0x1413ed420  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESFaction_void_unsigned_int_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction1 {
 public:
     bool BSScript_NativeFunction1_TESFaction_void_unsigned_int_HasStub();
 
@@ -3364,7 +3360,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction1_TESFaction_void_unsigned_int_HasStub()
+bool NativeFunction1::BSScript_NativeFunction1_TESFaction_void_unsigned_int_HasStub()
 {
     return pStub != 0;
 }
@@ -3373,7 +3369,7 @@ bool TESFile::BSScript_NativeFunction1_TESFaction_void_unsigned_int_HasStub()
 // @f4 0x1413ed430  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESFaction_void_bool_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction1 {
 public:
     bool BSScript_NativeFunction1_TESFaction_void_bool_HasStub();
 
@@ -3383,7 +3379,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction1_TESFaction_void_bool_HasStub()
+bool NativeFunction1::BSScript_NativeFunction1_TESFaction_void_bool_HasStub()
 {
     return pStub != 0;
 }
@@ -3407,7 +3403,7 @@ bool BSScript_NativeFunction1_TESFaction_bool_TESFaction_HasStub(BSScript_Native
 // @f4 0x1413ed450  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_TESFaction_void_int_bool_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_TESFaction_void_int_bool_HasStub();
 
@@ -3417,7 +3413,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_TESFaction_void_int_bool_HasStub()
+bool NativeFunction2::BSScript_NativeFunction2_TESFaction_void_int_bool_HasStub()
 {
     return pStub != 0;
 }
@@ -3441,7 +3437,7 @@ bool BSScript_NativeFunction2_TESFaction_void_bool_bool_HasStub(BSScript_NativeF
 // @f4 0x1413ed470  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_TESFaction_bool_bool_bool_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_TESFaction_bool_bool_bool_HasStub();
 
@@ -3451,7 +3447,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_TESFaction_bool_bool_bool_HasStub()
+bool NativeFunction2::BSScript_NativeFunction2_TESFaction_bool_bool_bool_HasStub()
 {
     return pStub != 0;
 }
@@ -3460,7 +3456,7 @@ bool TESFile::BSScript_NativeFunction2_TESFaction_bool_bool_bool_HasStub()
 // @f4 0x1413ed480  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction3_TESFaction_void_TESFaction_bool_bool_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction3 {
 public:
     bool BSScript_NativeFunction3_TESFaction_void_TESFaction_bool_bool_HasStub();
 
@@ -3470,7 +3466,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction3_TESFaction_void_TESFaction_bool_bool_HasStub()
+bool NativeFunction3::BSScript_NativeFunction3_TESFaction_void_TESFaction_bool_bool_HasStub()
 {
     return pStub != 0;
 }

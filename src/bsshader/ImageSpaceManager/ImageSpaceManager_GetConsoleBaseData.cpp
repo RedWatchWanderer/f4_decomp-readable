@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 struct ImageSpaceBaseData;
 class ImageSpaceManager;
@@ -26,7 +26,7 @@ public:
 
     MemoryContextScope ctx0(0x1f);
     if (*(int64_t *)(self + 0x78) == 0) {
-        v4 = (uint32_t *)(((uint8_t *)(MemoryManager::Instance().Allocate(0x58, 0, false))));
+        v4 = (uint32_t *)(((uint8_t *)(operator new(0x58))));
         if (v4 != (uint32_t *)0x0) {
             v2 = *(uint32_t **)(self + 0x60);
             *v4 = *v2;

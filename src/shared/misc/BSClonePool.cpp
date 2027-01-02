@@ -30,6 +30,7 @@
 #include "shared/ScatterTableCounts.h"
 #include "shared/TableEntry.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiAVObject.h"
 #include "shared/AlwaysMatchFunctor.h"
 #include "BSTArray.inl"
@@ -1283,7 +1284,7 @@ BSTScatterTableBase* BSTScatterTableBase_ctor_BSClonePools(BSTScatterTableBase* 
     table->pTerminator = &BSTScatterTableKernel_deadbeef_BSClonePools;
     BSTScatterTableEntry* entries;
     if (auiSize != 0) {
-        entries = static_cast<BSTScatterTableEntry*>(MemoryManager::Instance().Allocate(capacity * sizeof(BSTScatterTableEntry), 0, false));
+        entries = static_cast<BSTScatterTableEntry*>(ourMalloc(capacity * sizeof(BSTScatterTableEntry)));
     } else {
         entries = 0;
     }
@@ -1474,7 +1475,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_BSClonePools(BST
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1518,7 +1519,7 @@ ClonePool* ClonePool::BSClonePools_ClonePool_scalar_deleting_dtor(int flags)
     BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&UsedClones_pBuffer);
     BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&AvailableClones_pBuffer);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1573,8 +1574,8 @@ extern "C" void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(void* s
 struct ClonePool {
     volatile long uiRefCount;
     uint8_t unk04[4];
-    uint8_t unk08[0x18];
-    uint8_t unk20[0x18];
+    uint8_t AvailableClones[0x18];
+    uint8_t UsedClones[0x18];
     void* spBaseObject;
 };
 
@@ -1596,9 +1597,9 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release(
             reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
         }
     }
-    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&self->unk20);
-    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&self->unk08);
-    MemoryManager::Instance().Deallocate(self, false);
+    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&self->UsedClones);
+    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&self->AvailableClones);
+    operator delete(self);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release
 

@@ -27,7 +27,7 @@ struct hkbModifierGenerator
     uint8_t pad8[0x28];
     __int64 m_userData;
     uint8_t pad38[0x18];
-    unsigned char m50;
+    unsigned char m_partitionInfo;
     uint8_t pad51[0x27];
     void* m_syncInfo;
     uint8_t pad80[0x8];
@@ -59,7 +59,7 @@ void* hkbModifierGenerator_ctor_hkbModifier(hkbModifierGenerator* apArg1, hkbMod
 {
     hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_MODIFIER_GENERATOR);
     apArg1->m0 = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
+    hkbGeneratorPartitionInfo_ctor(&apArg1->m_partitionInfo);
     apArg1->m_syncInfo = 0;
     apArg1->m0 = hkbModifierGenerator_vftable;
     if (modifier != 0)
@@ -247,6 +247,12 @@ uint8_t hkbModifierGenerator_isValid(int64_t self,uint64_t character,uint64_t er
 
 // @f4 0x141eefb60  Havok/behavior/behavior/generator/modifier/hkbModifierGenerator.cpp:116
 namespace ns_hkbModifierGenerator_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbModifierGenerator_ctor(uint64_t, uint64_t);
@@ -254,7 +260,7 @@ extern void hkbModifierGenerator_ctor(uint64_t, uint64_t);
 void hkbModifierGenerator_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x98);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x98);
   if (value1 == 0) {
     return;
   }
@@ -404,7 +410,7 @@ struct hkbModifierGenerator
 struct Object4
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58;
+    hkMemoryAllocator* m_heap;
 };
 
 struct hkMemoryAllocator
@@ -473,14 +479,10 @@ void hkbModifierGenerator_updateSync(hkbModifierGenerator* apArg1, hkbContext* c
     Object4* result;
     void* memory;
     void* value5;
-    void* result3;
     void* value9;
     Object6* result6;
-    void* result7;
     hkbBehaviorGraph* value12;
     unsigned char result8;
-    void* result9;
-    void* result10;
 
     void* value = context->m_rootBehavior;
     if (context->m_rootBehavior == 0)
@@ -490,18 +492,17 @@ void hkbModifierGenerator_updateSync(hkbModifierGenerator* apArg1, hkbContext* c
     if (apArg1->m_syncInfo == 0)
     {
         result = (Object4*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        memory = result->m58->blockAlloc(0xa8);
+        memory = result->m_heap->blockAlloc(0xa8);
         value5 = memory;
         if (memory != 0)
         {
-            result3 = hkbGeneratorSyncInfo_ctor(memory);
-            value5 = result3;
+            value5 = hkbGeneratorSyncInfo_ctor(memory);
         }
         apArg1->m_syncInfo = (hkbGeneratorSyncInfo*)value5;
     }
     hkbGeneratorSyncInfo* syncInfo = apArg1->m_syncInfo;
     Object6* nodeClone = hkbBehaviorGraph_getNodeClone(value, apArg1->m_generator);
-    void* result5 = hkString_memCpy(syncInfo, nodeClone->m78, 0xa8);
+    hkString_memCpy(syncInfo, nodeClone->m78, 0xa8);
     syncInfo->m_isMirrored = 0;
     void* value16 = apArg1;
     if (apArg1->m_modifier != 0)
@@ -514,7 +515,7 @@ void hkbModifierGenerator_updateSync(hkbModifierGenerator* apArg1, hkbContext* c
         result6 = hkbBehaviorGraph_getNodeClone(value9, apArg1->m_modifier);
         if (result6->m_enable_m_bool != 0)
         {
-            result7 = hkStringPtr_ctor(&tmp);
+            hkStringPtr_ctor(&tmp);
             value12 = context->m_rootBehavior ? context->m_rootBehavior : context->m_character->m_behaviorGraph;
             if (value12->m_checkNodeValidity != 0)
             {
@@ -524,9 +525,9 @@ void hkbModifierGenerator_updateSync(hkbModifierGenerator* apArg1, hkbContext* c
                     goto L_106;
                 }
             }
-            result9 = result6->modifySyncInfo(context, syncInfo);
+            result6->modifySyncInfo(context, syncInfo);
             L_106: ;
-            result10 = hkStringPtr_dtor(&tmp);
+            hkStringPtr_dtor(&tmp);
         }
         value16 = result6;
     }
@@ -657,8 +658,6 @@ void hkbModifierGenerator_computePartitionInfo(hkbModifierGenerator* apArg1, hkA
     void* result;
     hkbBehaviorGraph* value5;
     unsigned char result2;
-    void* result3;
-    void* result4;
     Object5* sub = (Object5*)&apArg1->m50;
     Object4* nodeClone = activeChildren->m_data->m8;
     sub->m0 = activeChildren->m_data->m8->m50;
@@ -691,9 +690,9 @@ void hkbModifierGenerator_computePartitionInfo(hkbModifierGenerator* apArg1, hkA
                     goto L_c6;
                 }
             }
-            result3 = value3->modifyPartitionInfo(context, sub);
+            value3->modifyPartitionInfo(context, sub);
             L_c6: ;
-            result4 = hkStringPtr_dtor(&tmp);
+            hkStringPtr_dtor(&tmp);
             value9 = value3;
         }
     }

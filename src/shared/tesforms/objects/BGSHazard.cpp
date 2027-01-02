@@ -20,7 +20,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402ee370  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -636,12 +636,11 @@ uint64_t BGSImpactDataSet_GetImpactData_uint(uint64_t, unsigned int);
 
 uint64_t BGSHazard_GetDecalTextureSet(uint64_t self, unsigned int aehkMatType)
 {
-    const uint64_t impactDataSet = *reinterpret_cast<const uint64_t*>(self + 0xe8);
+    const uint64_t impactDataSet =reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::BGSHazard*>(self)->Data_pImpactDataSet);
     if (impactDataSet != 0) {
         const uint64_t callResult1 = BGSImpactDataSet_GetImpactData_uint(impactDataSet, aehkMatType);
         if (callResult1 != 0) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x68);
-            return value3;
+            return *reinterpret_cast<const uint64_t*>(callResult1 + 0x68);
         }
         return static_cast<uint64_t>(0);
     }
@@ -981,7 +980,7 @@ ConcreteFormFactory<BGSHazard, 52>* ConcreteFormFactory_BGSHazard_52_scalar_dele
 {
     object->ConcreteFormFactory<BGSHazard, 52>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1012,7 +1011,7 @@ ConcreteFormFactory<BGSHazard, 52>* ConcreteObjectFormFactory_BGSHazard_52_92_6_
 {
     object->ConcreteFormFactory<BGSHazard, 52>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1037,7 +1036,7 @@ BGSHazard* BGSHazard::BGSHazard_scalar_deleting_dtor(unsigned int a_flags)
 {
     BGSHazard_dtor();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1065,7 +1064,7 @@ BGSHazard* ConcreteFormFactory<BGSHazard, static_cast<ENUM_FORM_ID>(52)>::Create
     const int initialized = 2;
 
     const size_t formSize = 0x108;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSHazard_ctor(storage);
     }

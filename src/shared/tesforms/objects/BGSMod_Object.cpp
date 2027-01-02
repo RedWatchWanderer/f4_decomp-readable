@@ -36,6 +36,7 @@
 #include "shared/TraversalNode.h"
 #include "ENUM_FORM_ID.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BGSLocalizedString.h"
 #include "BSExtraData.h"
 #include "NiObjectNET.h"
@@ -69,6 +70,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "fields/TESObjectMISC.h"
 
 // @f4 0x1402f1550  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -582,7 +584,7 @@ extern "C" void BGSMod_Attachment_Mod_dtor(Mod* self)
     self->vtbl48 = &BGSMod_Attachment_Mod_vftable_BGSModelMaterialSwap;
     BGSMod_Attachment_Mod_ClearData(self);
     void* rsi = self->FilterKeywords_pArray;
-    MemoryManager::Instance().Deallocate(rsi, false);
+    operator delete[](rsi);
     self->FilterKeywords_pArray = nullptr;
     self->FilterKeywords_uiSize = 0;
     BGSAttachParentArray_dtor(&self->unk98);
@@ -1437,7 +1439,7 @@ namespace BSCRC32 { void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiD
 template <int N> struct BGSTypedKeywordValue { unsigned short usIndex; };
 template <int N> struct BGSTypedKeywordValueArray
 {
-    static void Free(void* apData) { MemoryManager::Instance().Deallocate(apData, false); }
+    static void Free(void* apData) { operator delete[](apData); }
     void Clear()
     {
         Free(pArray);
@@ -1920,7 +1922,7 @@ public:
 	virtual void Unk05();
 	virtual void Unk06();
 	virtual void GetFullNameLength();
-	virtual void GetFullName(uint32_t a_arg);  // 40
+	virtual void SetModel(uint32_t a_arg);  // 40
 
 	BSFixedString fullName;  // 08
 };
@@ -1966,7 +1968,7 @@ void BGSMod::Attachment::Mod::InitItemImpl()
 		SetLooseMod(looseMod);
 	}
 	if (HasNameFlag() && name.fullName.QLength())
-		name.GetFullName(0);
+		name.SetModel(0);
 	TESForm_SetInitialized(reinterpret_cast<uint32_t*>(this), true);
 }
 }   // namespace ns_BGSMod_Attachment_Mod_InitItemImpl
@@ -2138,12 +2140,12 @@ void BGSMod_Attachment_Mod_FindModsForLooseMod(uint64_t apLooseMod, uint64_t arM
     if (apLooseMod == 0) {
         return;
     }
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apLooseMod + 0x1a);
-    if (value1 != 0x23) {
+    const uint8_t formType =reinterpret_cast<fields::TESObjectMISC*>(apLooseMod)->cFormType;
+    if (formType != 0x23) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apLooseMod + 0x10);
-    if ((static_cast<uint8_t>((value2 >> 7)) & 1) == 0) {
+    const uint32_t formFlags =reinterpret_cast<fields::TESObjectMISC*>(apLooseMod)->iFormFlags;
+    if ((static_cast<uint8_t>((formFlags >> 7)) & 1) == 0) {
         return;
     }
     localState1.value1 = apLooseMod;
@@ -2724,7 +2726,7 @@ void* BGSMod_Attachment_Mod_AddModAssociationArray(const void* apThis)
     void* existing = BGSMod_Attachment_Mod_GetModAssociationArray(apThis);
     if (existing)
         return existing;
-    void* p = MemoryManager::Instance().Allocate(0x10, 0, false);
+    void* p = operator new(0x10);
     void* pretarray;
     if (p)
     {
@@ -2969,14 +2971,14 @@ uint64_t BGSMod_Attachment_Mod_Attach3D_NiNode(uint64_t, uint64_t, uint64_t, uin
 bool BGSMod_Object_lambda_1f42233b_operator_call(uint64_t *self,int64_t *apObject)
 
 {
-  uint32_t niNode;
+  uint32_t attachResult;
   int64_t ppotParent;
 
   if (apObject != nullptr) {
     ppotParent = reinterpret_cast<uint64_t>(reinterpret_cast<NiAVObject*>(apObject)->IsNode());
     if ((ppotParent != 0) && (ppotParent != *(int64_t *)*self)) {
-      niNode = (uint32_t)(BGSMod_Attachment_Mod_Attach3D_NiNode((uint64_t)(self[2]),(uint64_t)(ppotParent),(uint64_t)(*(int64_t *)*self),(uint64_t)(*(uint64_t *)self[3])));
-      *(uint32_t *)self[1] = niNode;
+      attachResult = (uint32_t)(BGSMod_Attachment_Mod_Attach3D_NiNode((uint64_t)(self[2]),(uint64_t)(ppotParent),(uint64_t)(*(int64_t *)*self),(uint64_t)(*(uint64_t *)self[3])));
+      *(uint32_t *)self[1] = attachResult;
     }
   }
   return *(int *)self[1] == 0;
@@ -4347,7 +4349,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_436208c6(TraversalNode* apAVObjec
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; index < icount && result != 1; ++index) {
@@ -4479,7 +4481,7 @@ struct BGSTypedKeywordValueArray_4
 
 inline void FreeStorage(void* storage)
 {
-    MemoryManager::Instance().Deallocate(storage, false);
+    operator delete[](storage);
 }
 
 void BGSTypedKeywordValueArray_4_dtor(BGSTypedKeywordValueArray_4* array)
@@ -4501,7 +4503,7 @@ struct BGSTypedKeywordValueArray_5
 void BGSTypedKeywordValueArray_5_dtor(BGSTypedKeywordValueArray_5* object)
 {
     void* link = object->pArray;
-    MemoryManager::Instance().Deallocate(link, false);
+    operator delete[](link);
     object->pArray = NULL;
     object->uiSize = 0;
 }
@@ -4690,7 +4692,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4716,7 +4718,7 @@ BSTScatterTableEntry_BGSMod_Attachment_Mod_ptr_TESObjectMISC_ptr* BSTScatterTabl
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4740,7 +4742,7 @@ BGSModAttachmentModFormFactory* BGSModAttachmentModFormFactory_DeletingDestructo
     IFormFactory_UnregisterFormFactory(0x90);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -4768,7 +4770,7 @@ void *ConcreteObjectFormFactory_scalar_deleting_dtor_BGSMod(void *thisPtr, int s
 
     if (shouldDeallocate & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
 
     return thisPtr;
@@ -4785,7 +4787,7 @@ void* BGSMod_Attachment_Mod_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSMod_Attachment_Mod_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4820,7 +4822,7 @@ struct BGSTypedKeywordValueArray_4
 void BGSTypedKeywordValueArray_4_Clear(BGSTypedKeywordValueArray_4* object)
 {
     void* link = object->pArray;
-    MemoryManager::Instance().Deallocate(link, false);
+    operator delete[](link);
     object->pArray = NULL;
     object->uiSize = 0;
 }
@@ -4837,7 +4839,7 @@ struct BGSTypedKeywordValueArray_5
 void BGSTypedKeywordValueArray_5_Clear(BGSTypedKeywordValueArray_5* object)
 {
     void* link = object->pArray;
-    MemoryManager::Instance().Deallocate(link, false);
+    operator delete[](link);
     object->pArray = NULL;
     object->uiSize = 0;
 }
@@ -4870,7 +4872,7 @@ BGSMod::Attachment::Mod* ConcreteFormFactory<BGSMod::Attachment::Mod, static_cas
     const int initialized = 2;
 
     const size_t objectSize = 0xc8;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSMod_Attachment_Mod_ctor_BGSMod_Object(storage);
     }
@@ -5089,14 +5091,14 @@ struct Mod
 {
     uint8_t pad0[0xb0];
     unsigned char mb0; // +0xb0
-    void HasFilterKeyword(BGSKeyword* apKeyword);
+    bool HasFilterKeyword(BGSKeyword* apKeyword);
 };
 
-void BGSTypedKeywordValueArray_4_HasKeyword(void*, BGSKeyword*);
+bool BGSTypedKeywordValueArray_4_HasKeyword(void*, BGSKeyword*);
 
-void Mod::HasFilterKeyword(BGSKeyword* apKeyword)
+bool Mod::HasFilterKeyword(BGSKeyword* apKeyword)
 {
-    BGSTypedKeywordValueArray_4_HasKeyword(&mb0, apKeyword);
+    return BGSTypedKeywordValueArray_4_HasKeyword(&mb0, apKeyword);
 }
 }   // namespace ns_BGSMod_Attachment_Mod_HasFilterKeyword
 
@@ -5230,8 +5232,7 @@ void BGSTypedKeywordValue_2_Load_TESFile(uint64_t self, uint64_t apFile, uint64_
 {
     uint32_t uitempint = 0;
     TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&uitempint), 4);
-    const uint32_t value3 = uitempint;
-    BGSTypedKeywordValue_2_Load_uint(self, value3, apOwner);
+    BGSTypedKeywordValue_2_Load_uint(self, uitempint, apOwner);
 }
 
 // @f4 0x1402f6ac0  shared/tesforms/character/BGSKeyword.h:261
@@ -5279,46 +5280,26 @@ __int64 RTDynamicCast(__int64, int, __int64, __int64, int);
 void BGSTypedKeywordValue_5_Load(BGSTypedKeywordValue* self, int auiID, __int64 apOwner)
 {
     __int64 v1002;
-    BGSTypedKeywordValue* v1003;
     int v_lh1;
-    unsigned int v1004;
-    __int64 v1005;
     __int64 file;
-    __int64 v1019;
-    __int64 v1020;
-    unsigned int v1034;
     __int64 formByNumericID;
-    __int64 v1048;
     __int64 v1049;
-    unsigned int v1050;
-    __int64 v1051;
-    unsigned int v1064;
     __int64 v1065;
     v1002 = (unsigned int)(auiID);
-    v1003 = self;
     v_lh1 = (int)((unsigned int)(v1002));
     if ((unsigned int)(auiID) != (unsigned int)0) {
         if (apOwner != (__int64)0) {
-            v1004 = (unsigned int)(-1);
-            v1005 = apOwner;
-            file = TESForm_GetFile(v1005, (int)(v1004));
-            v1019 = (__int64)&v_lh1;
-            v1020 = file;
-            TESForm_AddCompileIndex(v1019, v1020);
-            v1034 = (unsigned int)(v_lh1);
-            formByNumericID = TESForm_GetFormByNumericID((int)(v1034));
-            v1048 = (__int64)BGSKeyword_RTTI_Type_Descriptor;
+            file = TESForm_GetFile(apOwner, (int)(-1));
+            TESForm_AddCompileIndex((__int64)&v_lh1, file);
+            formByNumericID = TESForm_GetFormByNumericID((int)(v_lh1));
             v1049 = (__int64)TESForm_RTTI_Type_Descriptor;
-            v1050 = (unsigned int)0;
-            v1051 = formByNumericID;
-            v1002 = RTDynamicCast(v1051, (int)(v1050), v1049, v1048, 0);
+            v1002 = RTDynamicCast(formByNumericID, (int)(0), v1049, (__int64)BGSKeyword_RTTI_Type_Descriptor, 0);
         }
     }
     if (v1002 != (__int64)0) {
-        v1064 = (unsigned int)(5);
         v1065 = v1002;
-        v1002 = BGSKeyword_GetIndexForTypedKeyword(v1065, (int)(v1064));
-        v1003->KeywordIndex = (unsigned short)(v1002);
+        v1002 = BGSKeyword_GetIndexForTypedKeyword(v1065, (int)(5));
+        self->KeywordIndex = (unsigned short)(v1002);
     }
 }
 }   // namespace ns_BGSTypedKeywordValue_5_Load

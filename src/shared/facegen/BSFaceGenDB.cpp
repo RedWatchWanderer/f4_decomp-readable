@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BaseFormComponent.h"
@@ -538,9 +539,6 @@ public:
 
 class BSFaceGenMorphData : public NiRefObject {
 public:
-    static void* operator new(size_t aSize) throw() {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
     static void operator delete(void*) throw();
 };
 class BSFaceGenMorphDataHead : public BSFaceGenMorphData {
@@ -2101,7 +2099,7 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
                     InsertIntoTable(newTable, newCap, e);
                 }
             }
-            Entry* e = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry), 0, false);
+            Entry* e = (Entry*)operator new(sizeof(Entry));
             if (e) {
                 BSResource_EntryBase_ctor_BSResourceEntryDB(e, arID);
                 e->pData18 = 0;
@@ -2304,7 +2302,7 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
                     InsertIntoTable(newTable, newCap, e);
                 }
             }
-            Entry* e = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry), 0, false);
+            Entry* e = (Entry*)operator new(sizeof(Entry));
             if (e) {
                 BSResource_EntryBase_ctor_BSResourceEntryDB(e, arID);
                 e->pData18 = 0;
@@ -2391,9 +2389,6 @@ template <class Storage, class Args> struct Entry : EntryBase {
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -2602,9 +2597,6 @@ template <class Storage, class Args> struct Entry : EntryBase {
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -3787,7 +3779,7 @@ struct Object
     void* field2;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -3800,7 +3792,7 @@ void* BSTObjectArena_ctor_CoordData(void* apArg1)
     obj->field4 = nullptr;
     obj->field1 = nullptr;
     obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -3818,7 +3810,7 @@ struct Object
     void* field2;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -3831,7 +3823,7 @@ void* BSTObjectArena_ctor_TRI(void* apArg1)
     obj->field4 = nullptr;
     obj->field1 = nullptr;
     obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -3887,8 +3879,8 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 struct Object
 {
     uint8_t pad0[0x18];
-    void* field1;
-    void* field2;
+    void* pNext;
+    void* Data;
     int32_t field3;
 };
 
@@ -3896,8 +3888,8 @@ void* BSResource_Entry_ctor_CoordData(void* apArg1, const BSResource::ID& arName
 {
     BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
-    obj->field1 = nullptr;
-    obj->field2 = nullptr;
+    obj->pNext = nullptr;
+    obj->Data = nullptr;
     obj->field3 = 0;
     return apArg1;
 }
@@ -3910,8 +3902,8 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 struct Object
 {
     uint8_t pad0[0x18];
-    void* field1;
-    void* field2;
+    void* pNext;
+    void* Data;
     int32_t field3;
 };
 
@@ -3919,8 +3911,8 @@ void* BSResource_Entry_ctor_TRI(void* apArg1, const BSResource::ID& arNameID)
 {
     BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
-    obj->field1 = nullptr;
-    obj->field2 = nullptr;
+    obj->pNext = nullptr;
+    obj->Data = nullptr;
     obj->field3 = 0;
     return apArg1;
 }
@@ -4668,7 +4660,7 @@ struct Cls {
     uint8_t f0d;
     uint8_t f0e;
     uint8_t unk0f;
-    uint8_t unk10[8];
+    uint8_t NameText[8];
 };
 
 extern "C" Cls* BSResource_EntryDBTraits_CArgs_ctor_BSFaceGenDB_TRI_ArgsType(Cls* self, void* aNameText, Cls* arUserArgs)
@@ -4678,7 +4670,7 @@ extern "C" Cls* BSResource_EntryDBTraits_CArgs_ctor_BSFaceGenDB_TRI_ArgsType(Cls
     self->f0c = arUserArgs->f0c;
     self->f0d = arUserArgs->f0d;
     self->f0e = arUserArgs->f0e;
-    BSFixedString_ctor_2(&self->unk10, aNameText);
+    BSFixedString_ctor_2(&self->NameText, aNameText);
     return self;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSFaceGenDB_TRI_ArgsType
@@ -5433,7 +5425,7 @@ extern "C" void FR2MatrixVTC_float_dtor(FR2MatrixVTC_float* self)
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
     void* ptr = self->data;
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
     self->data = nullptr;
     self->data__Mylast = nullptr;
     self->data__Myend = nullptr;
@@ -5575,7 +5567,7 @@ extern "C" void std_vector_unsigned_char_std_allocator_unsigned_char_dtor(std_ve
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
     void* ptr = self->_Myfirst;
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
     self->_Myfirst = nullptr;
     self->_Mylast = nullptr;
     self->_Myend = nullptr;
@@ -5599,7 +5591,7 @@ extern "C" void std_vector_float_std_allocator_float_dtor(std_vector_float* self
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
     void* ptr = self->_Myfirst;
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
     self->_Myfirst = nullptr;
     self->_Mylast = nullptr;
     self->_Myend = nullptr;
@@ -6166,7 +6158,7 @@ struct BSFaceGenDB_FG_CoordData
 {
     int uiRefCount; // +0x0
     uint8_t pad4[0x4];
-    unsigned char m8; // +0x8
+    unsigned char Name; // +0x8
     uint8_t pad9[0x7];
     unsigned char Data[0xb8]; // +0x10
 };
@@ -6193,13 +6185,13 @@ int BSFaceGenDB_OutputDataInfoFunctor_operator_call_CoordData(Object4* apArg1, v
         _InterlockedIncrement((long*)&arHandle->pEntry->Data->uiRefCount);
         value3 = (BSFaceGenDB_FG_CoordData*)value2;
     }
-    void* result = BSFixedString_QString(&value3->m8, apArg2, arHandle);
+    void* result = BSFixedString_QString(&value3->Name, apArg2, arHandle);
     BSsprintf_char_uint64(apArg1, 0x208, "\011%3u\011%s\015\012", value3->uiRefCount - 1, result);
     NiBinaryStream_PutS(apArg1->pStream, apArg1);
     if (_InterlockedDecrement((long*)&value3->uiRefCount) == 0)
     {
         FanFgFileDataS_dtor(value3->Data);
-        BSFixedString_dtor(&value3->m8);
+        BSFixedString_dtor(&value3->Name);
         MemoryManager::Instance().Deallocate(value3, false);
     }
     return BSContainer::Continue;
@@ -6274,7 +6266,7 @@ void* BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_scalar_deleting_dtor(void* obje
     BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6290,7 +6282,7 @@ void* BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_scalar_deleting_dtor(void* obj
     BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6304,7 +6296,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSFaceGenDB_FG(void* a
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6325,7 +6317,7 @@ FanFgResidualS* FanFgResidualS::FanFgResidualS_scalar_deleting_dtor(uint32_t del
     FanFgResidualS_dtor(this);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6360,7 +6352,7 @@ FffTriDiffMorphS* FffTriDiffMorphS_scalar_deleting_dtor(FffTriDiffMorphS* apArg1
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6397,7 +6389,7 @@ FffTriStatMorphS* FffTriStatMorphS_scalar_deleting_dtor(FffTriStatMorphS* object
     BSTArrayHeapAllocator_dtor(&object->vtxIdxList);
     BSFixedString_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7968,7 +7960,7 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(HeapObject* object, void* argum
 // Allocates a heap object, initialises its base and clears its trailing fields.
 HeapObject* BSResource_REntryCache_Create_CoordData(void* owner, void* arID)
 {
-    HeapObject* object = static_cast<HeapObject*>(MemoryManager::Instance().Allocate(sizeof(HeapObject), 0, false));
+    HeapObject* object = static_cast<HeapObject*>(operator new(sizeof(HeapObject)));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->field_18 = 0;
@@ -7994,7 +7986,7 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(HeapObject* object, void* argum
 // Allocates a heap object, initialises its base and clears its trailing fields.
 HeapObject* BSResource_REntryCache_Create_TRI(void* owner, void* arID)
 {
-    HeapObject* object = static_cast<HeapObject*>(MemoryManager::Instance().Allocate(sizeof(HeapObject), 0, false));
+    HeapObject* object = static_cast<HeapObject*>(operator new(sizeof(HeapObject)));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->field_18 = 0;
@@ -12189,7 +12181,7 @@ extern "C" void std_vector_unsigned_char_std_allocator_unsigned_char_Tidy(Contai
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
     void* ptr = self->data;
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
     self->data = nullptr;
     self->unk08 = nullptr;
     self->unk10 = nullptr;
@@ -12213,7 +12205,7 @@ extern "C" void std_vector_float_std_allocator_float_Tidy(Container* self)
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
     void* ptr = self->data;
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
     self->data = nullptr;
     self->unk08 = nullptr;
     self->unk10 = nullptr;
@@ -12244,7 +12236,7 @@ extern "C" void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Tidy(Cls*
         rbx = reinterpret_cast<uint8_t*>(rbx) + 0x88;
     }
     rbx = self->begin;
-    MemoryManager::Instance().Deallocate(rbx, false);
+    operator delete(rbx);
     self->begin = nullptr;
     self->end = nullptr;
     self->cap = nullptr;
@@ -12387,7 +12379,7 @@ void FffTriFileDataS_clearAll(FffTriFileDataS* owner)
 namespace ns_std_Wrap_alloc_std_allocator_unsigned_char_deallocate {
 void std_Wrap_alloc_std_allocator_unsigned_char_deallocate(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_unsigned_char_deallocate
 
@@ -12395,7 +12387,7 @@ void std_Wrap_alloc_std_allocator_unsigned_char_deallocate(void*, void* _Ptr, un
 namespace ns_std_Wrap_alloc_std_allocator_float_deallocate {
 void std_Wrap_alloc_std_allocator_float_deallocate(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_float_deallocate
 
@@ -12403,7 +12395,7 @@ void std_Wrap_alloc_std_allocator_float_deallocate(void*, void* _Ptr, unsigned _
 namespace ns_std_Wrap_alloc_std_allocator_FanFgResidualS_deallocate {
 void std_Wrap_alloc_std_allocator_FanFgResidualS_deallocate(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_FanFgResidualS_deallocate
 
@@ -12411,7 +12403,7 @@ void std_Wrap_alloc_std_allocator_FanFgResidualS_deallocate(void*, void* _Ptr, u
 namespace ns_std_allocator_unsigned_char_deallocate {
 void std_allocator_unsigned_char_deallocate(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_unsigned_char_deallocate
 
@@ -12419,7 +12411,7 @@ void std_allocator_unsigned_char_deallocate(void*, void* _Ptr, unsigned __int64)
 namespace ns_std_allocator_float_deallocate {
 void std_allocator_float_deallocate(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_float_deallocate
 
@@ -12427,7 +12419,7 @@ void std_allocator_float_deallocate(void*, void* _Ptr, unsigned __int64)
 namespace ns_std_allocator_FanFgResidualS_deallocate {
 void std_allocator_FanFgResidualS_deallocate(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_FanFgResidualS_deallocate
 

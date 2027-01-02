@@ -1284,19 +1284,41 @@ namespace ns_hkTypeManager_getType {
 // src: PC_PDB_2019 0x141936f80
 namespace hkLegacyType {
     enum Type {
-        TYPE_VOID = 0,
-        TYPE_BOOL = 1,
-        TYPE_INT = 2,
-        TYPE_REAL = 3,
-        TYPE_CSTRING = 4,
-        TYPE_VECTOR4 = 5,
-        TYPE_QUATERNION = 6,
-        TYPE_MATRIX3 = 7,
-        TYPE_TRANSFORM = 8,
-        TYPE_OBJECT_PTR = 9,
-        TYPE_OBJECT = 10,
-        FLAG_ARRAY = 0x10,
-        FLAG_TUPLE = 0x20
+        TYPE_VOID,
+        TYPE_BYTE,
+        TYPE_INT,
+        TYPE_REAL,
+        TYPE_VEC_4,
+        TYPE_VEC_8,
+        TYPE_VEC_12,
+        TYPE_VEC_16,
+        TYPE_OBJECT,
+        TYPE_STRUCT,
+        TYPE_CSTRING,
+        TYPE_NUM_BASIC_TYPES,
+        TYPE_MASK_BASIC_TYPES = 0xf,
+        TYPE_ARRAY,
+        TYPE_ARRAY_BYTE,
+        TYPE_ARRAY_INT,
+        TYPE_ARRAY_REAL,
+        TYPE_ARRAY_VEC_4,
+        TYPE_ARRAY_VEC_8,
+        TYPE_ARRAY_VEC_12,
+        TYPE_ARRAY_VEC_16,
+        TYPE_ARRAY_OBJECT,
+        TYPE_ARRAY_STRUCT,
+        TYPE_ARRAY_CSTRING,
+        TYPE_TUPLE = 0x20,
+        TYPE_TUPLE_BYTE,
+        TYPE_TUPLE_INT,
+        TYPE_TUPLE_REAL,
+        TYPE_TUPLE_VEC_4,
+        TYPE_TUPLE_VEC_8,
+        TYPE_TUPLE_VEC_12,
+        TYPE_TUPLE_VEC_16,
+        TYPE_TUPLE_OBJECT,
+        TYPE_TUPLE_STRUCT,
+        TYPE_TUPLE_CSTRING
     };
 }
 
@@ -1489,9 +1511,9 @@ struct hkTypeManager
 {
     void* m0; // +0x0
     uint8_t pad8[0x60];
-    unsigned char m68; // +0x68
+    unsigned char m_classMap; // +0x68
     uint8_t pad69[0x17];
-    unsigned char m80; // +0x80
+    unsigned char m_typeMultiMap; // +0x80
     uint8_t pad81[0xf];
     unsigned char m_typeFreeList[0x70]; // +0x90
 };
@@ -1507,9 +1529,9 @@ void* hkTypeManager_dtor(hkTypeManager* apArg1)
 {
     apArg1->m0 = hkTypeManager_vftable;
     hkFreeList_freeAllMemory(apArg1->m_typeFreeList);
-    hkMultiMap_dtor_hkMultiMapOperations(&apArg1->m80);
-    hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_clear(&apArg1->m68);
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m68);
+    hkMultiMap_dtor_hkMultiMapOperations(&apArg1->m_typeMultiMap);
+    hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_clear(&apArg1->m_classMap);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m_classMap);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

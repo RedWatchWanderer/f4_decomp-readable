@@ -3,7 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <float.h>
@@ -18,6 +18,7 @@
 #include "layout/NiPointer_NiInterpolator.h"
 #include "layout/NiQuatTransform.h"
 #include "layout/NiQuaternion.h"
+#include "fields/NiTransformInterpolator.h"
 
 // @f4 0x141c26170  gamebryo/corelibs/nianimation/NiTransformController.cpp:139
 namespace ns_NiTransformController_CreateClone {
@@ -155,19 +156,19 @@ void* Create_NiTransformController()
 
 // @f4 0x141c26360  gamebryo/corelibs/nianimation/NiTransformController.cpp:29
 namespace ns_NiTransformController_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiTransformController.  src: RTTI
 extern const void* const NiTransformController_vftable[];
 
-struct CombatInventoryItem {
+struct NiTransformController {
     const void* const* vftable;
 
-    CombatInventoryItem* NiTransformController_ctor();
+    NiTransformController* NiTransformController_ctor();
 };
 // Base class constructor.
-void NiSingleInterpController_ctor(CombatInventoryItem* item);
+void NiSingleInterpController_ctor(NiTransformController* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiTransformController_ctor()
+// src: RTTI - NiTransformController constructor.
+NiTransformController* NiTransformController::NiTransformController_ctor()
 {
     NiSingleInterpController_ctor(this);
     vftable = NiTransformController_vftable;
@@ -347,14 +348,14 @@ unsigned int NiTransformController_CreateBlendInterpolator(void*, void*, bool bM
 {
 	if ((unsigned char)bAccumulateAnimations)
 	{
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x78, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x78);
 	if (!r1)
 	{
 	return 0;
 	}
 	return NiBlendAccumTransformInterpolator_ctor_bool(r1, (unsigned char)bManagerControlled, fWeightThreshold, ucArraySize);
 	}
-	unsigned __int64 r4 = (unsigned __int64)MemoryManager::Instance().Allocate(0x48, 0, false);
+	unsigned __int64 r4 = (unsigned __int64)operator new(0x48);
 	if (r4)
 	{
 	return NiBlendTransformInterpolator_ctor_bool(r4, (unsigned char)bManagerControlled, fWeightThreshold, ucArraySize);
@@ -510,7 +511,7 @@ void* NiBlendAccumTransformInterpolator_scalar_deleting_dtor(void* apArg1, int a
     NiBlendAccumTransformInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -554,7 +555,7 @@ void* ScalarDeletingDestructor(NiTransformController* object, unsigned int flags
     }
     NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -745,7 +746,7 @@ uint64_t NiTransformData_ReplaceScaleAnim(uint64_t, uint32_t, uint32_t, uint32_t
 
 void NiTransformInterpolator_SetPoseScale(uint64_t self, float fScale)
 {
-    *reinterpret_cast<float*>(self + 0x34) = fScale;
+    reinterpret_cast<fields::NiTransformInterpolator*>(self)->m_kTransformValue_m_fScale = fScale;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     if (value2 == 0) {
         return;

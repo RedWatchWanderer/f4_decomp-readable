@@ -15,7 +15,7 @@
 #include "enums/BSGraphics.h"
 #include "layout/BSGraphics_ShaderMacro.h"
 #include "layout/BSTArray_char.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428c8290  bsshader/shaders/BSImagespaceShader.cpp:83
 namespace ns_BSImagespaceShader_dtor {
@@ -840,7 +840,7 @@ void* BSImagespaceShader_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -982,10 +982,9 @@ ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_ComputeShader(void*, u
 	Localm18 mappedData;
 	BSGraphics_CheckCurrentThread();
 	ConstantGroup* pgroup = BSGraphics_Context_GetConstantBuffer_ComputeShader(BSGraphics_pCurContext, apShader, aeLevel);
-	unsigned __int64 v0 = pgroup->pBuffer;
-	if (v0)
+	if (pgroup->pBuffer)
 	{
-	BSGraphics_pContext->Map(v0, 0, 4, 0, &mappedData);
+	BSGraphics_pContext->Map(pgroup->pBuffer, 0, 4, 0, &mappedData);
 	pgroup->pData = mappedData.u0;
 	}
 	return pgroup;

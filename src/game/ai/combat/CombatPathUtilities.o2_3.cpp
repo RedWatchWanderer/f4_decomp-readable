@@ -3,7 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <new>
 #include <float.h>
@@ -48,7 +48,7 @@ extern char CombatPathT_vftable_CombatCoveredPath_CombatPathRequestHover_CombatP
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSTDerivedCreator_Create_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone()
 {
-    char* memory = static_cast<char*>(MemoryManager::Instance().Allocate(0x98, 0, false));
+    char* memory = static_cast<char*>(operator new(0x98));
     if (memory != 0) {
         CombatCoveredPath_ctor(memory);
         CombatPathRequestHover_ctor((memory + 0x78));
@@ -79,7 +79,7 @@ CombatObjectBase* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestLanding(vo
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestLanding, CombatPathDestinationLocation>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     if (memory) {
         return CombatPathT_ctor_CombatCoveredPath_CombatPathRequestLanding(memory);
     }
@@ -97,7 +97,7 @@ void CombatPathDestinationRefs_ctor_CombatPathUtilities_2(uint64_t);
 uint64_t * BSTDerivedCreator_Create_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(void)
 
 {
-  uint64_t *destination1 = (uint64_t *)MemoryManager::Instance().Allocate((uint64_t)(0xd0),(uint64_t)(0),(uint64_t)(0));
+  uint64_t *destination1 = (uint64_t *)operator new((uint64_t)(0xd0));
   if (destination1 != nullptr) {
     CombatCoveredPath_ctor((uint64_t)(destination1));
     destination1[0x19] = 0;
@@ -130,7 +130,7 @@ CombatObjectBase* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestOrbit(void
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestOrbit, CombatPathDestinationLocation>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xa8, 0, false);
+    void* memory = operator new(0xa8);
     if (memory) {
         return CombatPathT_ctor_CombatCoveredPath_CombatPathRequestOrbit(memory);
     }
@@ -158,7 +158,7 @@ CombatObjectBase* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestRotatePath
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestRotatePath, CombatPathDestinationLocation>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xa0, 0, false);
+    void* memory = operator new(0xa0);
     if (memory) {
         return CombatPathT_ctor_CombatCoveredPath_CombatPathRequestRotatePath(memory);
     }
@@ -186,7 +186,7 @@ CombatObjectBase* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_C
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestStandard, CombatPathDestinationActor>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xc0, 0, false);
+    void* memory = operator new(0xc0);
     if (memory) {
         return CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor(memory);
     }
@@ -214,7 +214,7 @@ CombatObjectBase* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_C
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestStandard, CombatPathDestinationLocation>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xa0, 0, false);
+    void* memory = operator new(0xa0);
     if (memory) {
         return CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation(memory);
     }
@@ -242,7 +242,7 @@ CombatObjectBase* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_C
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestStandard, CombatPathDestinationRef>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb8, 0, false);
+    void* memory = operator new(0xb8);
     if (memory) {
         return CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef(memory);
     }
@@ -270,7 +270,7 @@ CombatObjectBase* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStraightPa
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestStraightPath, CombatPathDestinationLocation>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xa0, 0, false);
+    void* memory = operator new(0xa0);
     if (memory) {
         return CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStraightPath(memory);
     }
@@ -348,7 +348,7 @@ typedef CombatPathT<CombatCoveredPath, CombatPathRequestWeightedMultiGoal,
 
 WeightedCoveredPath* BSTDerivedCreator_Create_CombatPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(WeightedCoveredPath), 0, false);
+    void* memory = operator new(sizeof(WeightedCoveredPath));
     return memory ? new (memory) WeightedCoveredPath : 0;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations
@@ -364,7 +364,7 @@ void CombatPathDestinationRefs_ctor_CombatPathUtilities_2(uint64_t);
 uint64_t * BSTDerivedCreator_Create_CombatPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(void)
 
 {
-  uint64_t *destination1 = (uint64_t *)MemoryManager::Instance().Allocate((uint64_t)(0xe8),(uint64_t)(0),(uint64_t)(0));
+  uint64_t *destination1 = (uint64_t *)operator new((uint64_t)(0xe8));
   if (destination1 != nullptr) {
     CombatCoveredPath_ctor((uint64_t)(destination1));
     CombatPathRequestWeightedMultiGoal_ctor((uint64_t)(destination1 + 0x19));
@@ -396,7 +396,7 @@ CombatObjectBase* CombatPathT_ctor_CombatPathUtilities_17(void* memory);  // Com
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>, CombatPathDestinationFollowActor>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x110, 0, false);
+    void* memory = operator new(0x110);
     if (memory) {
         return CombatPathT_ctor_CombatPathUtilities_17(memory);
     }
@@ -508,7 +508,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x14121f050
 CombatObjectBase* BSTDerivedCreator<RetreatPath, CombatObjectBase>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(RetreatPath), 0, false);
+    void* storage = operator new(sizeof(RetreatPath));
     return new (storage) RetreatPath;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPath_CombatPathingGoalPolicyRetreat_CombatPathDestinationNone
@@ -533,7 +533,7 @@ CombatObjectBase* CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPath
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestFlight, CombatPathDestinationActor>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x88, 0, false);
+    void* memory = operator new(0x88);
     if (memory) {
         return CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor(memory);
     }
@@ -556,7 +556,7 @@ CombatObjectBase* CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPath
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestFlight, CombatPathDestinationLocation>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x68, 0, false);
+    void* memory = operator new(0x68);
     if (memory) {
         return CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation(memory);
     }
@@ -584,7 +584,7 @@ CombatObjectBase* CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPath
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestFlight, CombatPathDestinationRef>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x80, 0, false);
+    void* memory = operator new(0x80);
     if (memory) {
         return CombatPathT_ctor_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef(memory);
     }
@@ -608,7 +608,7 @@ CombatObjectBase* CombatPathT_ctor_CombatPath_CombatPathRequestFlyingAttack(void
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestFlyingAttack, CombatPathDestinationNone>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
+    void* memory = operator new(0x50);
     if (memory) {
         return CombatPathT_ctor_CombatPath_CombatPathRequestFlyingAttack(memory);
     }
@@ -636,7 +636,7 @@ CombatObjectBase* CombatPathT_ctor_CombatPath_CombatPathRequestHover(void* memor
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestHover, CombatPathDestinationNone>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x60, 0, false);
+    void* memory = operator new(0x60);
     if (memory) {
         return CombatPathT_ctor_CombatPath_CombatPathRequestHover(memory);
     }
@@ -664,7 +664,7 @@ CombatObjectBase* CombatPathT_ctor_CombatPath_CombatPathRequestLanding(void* mem
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestLanding, CombatPathDestinationLocation>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x78, 0, false);
+    void* memory = operator new(0x78);
     if (memory) {
         return CombatPathT_ctor_CombatPath_CombatPathRequestLanding(memory);
     }
@@ -692,7 +692,7 @@ CombatObjectBase* CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatP
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestMultiGoal, CombatPathDestinationLocations>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x60, 0, false);
+    void* memory = operator new(0x60);
     if (memory) {
         return CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations(memory);
     }
@@ -713,7 +713,7 @@ CombatObjectBase* CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatP
 
 inline void* AllocateObject(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Allocates and constructs a managed object; returns null when the allocation fails.
@@ -739,7 +739,7 @@ CombatObjectBase* CombatPathT_ctor_CombatPath_CombatPathRequestOrbit(void* memor
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestOrbit, CombatPathDestinationLocation>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x70, 0, false);
+    void* memory = operator new(0x70);
     if (memory) {
         return CombatPathT_ctor_CombatPath_CombatPathRequestOrbit(memory);
     }
@@ -770,7 +770,6 @@ extern float CombatPath_DEFAULT_RADIUS;
 // src: RTTI (NiRefObject)
 class NiRefObject {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* block);
 
     NiRefObject() : refCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
@@ -867,7 +866,7 @@ CombatObjectBase* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPa
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestStandard, CombatPathDestinationActor>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x88, 0, false);
+    void* memory = operator new(0x88);
     if (memory) {
         return CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor(memory);
     }
@@ -1031,7 +1030,7 @@ public:
 template <>
 SpecialisedPath* BSTDerivedCreator<SpecialisedPath, CombatObjectBase>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(SpecialisedPath), 0, false);
+    void* memory = operator new(sizeof(SpecialisedPath));
 
     SpecialisedPath* created;
     if (memory != 0) {
@@ -1064,7 +1063,7 @@ CombatObjectBase* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPa
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestStandard, CombatPathDestinationRef>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x80, 0, false);
+    void* memory = operator new(0x80);
     if (memory) {
         return CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef(memory);
     }
@@ -1172,7 +1171,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x14121f670
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
+    void* storage = operator new(sizeof(Derived));
     return new (storage) Derived;
 }
 
@@ -1199,7 +1198,7 @@ CombatObjectBase* CombatPathT_ctor_CombatPath_CombatPathRequestWeightedMultiGoal
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestWeightedMultiGoal, CombatPathDestinationLocations>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x78, 0, false);
+    void* memory = operator new(0x78);
     if (memory) {
         return CombatPathT_ctor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(memory);
     }
@@ -1224,7 +1223,7 @@ CombatObjectBase* CombatPathT_ctor_CombatPath_CombatPathRequestWeightedMultiGoal
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestWeightedMultiGoal, CombatPathDestinationRefs>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     if (memory) {
         return CombatPathT_ctor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(memory);
     }
@@ -1247,7 +1246,7 @@ BSPathingRequest* CombatPathingRequestGeneric_ctor_CombatPathUtilities_2(void* m
 // engine heap for this creator.
 BSPathingRequest* Create(BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>, BSPathingRequest>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x1e8, 0, false);
+    void* memory = operator new(0x1e8);
     if (memory) {
         return CombatPathingRequestGeneric_ctor_CombatPathUtilities_2(memory);
     }
@@ -1266,7 +1265,7 @@ BSPathingRequest* CombatPathingRequestGeneric_ctor_CombatBehaviorCloseMovement_2
 // engine heap for this creator.
 BSPathingRequest* Create(BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyStandard>, BSPathingRequest>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x198, 0, false);
+    void* memory = operator new(0x198);
     if (memory) {
         return CombatPathingRequestGeneric_ctor_CombatBehaviorCloseMovement_2(memory);
     }
@@ -1365,8 +1364,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatApproachTargetPathController, CombatObjectBase>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x38, 0, false);  // sizeof(CombatApproachTargetPathController)
-    return memory ? new (memory) CombatApproachTargetPathController : 0;
+    return new CombatApproachTargetPathController;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatApproachTargetPathController
 
@@ -1424,8 +1422,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatFollowTargetPathController, CombatObjectBase>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x38, 0, false);
-    return memory ? new (memory) CombatFollowTargetPathController() : 0;
+    return new CombatFollowTargetPathController();
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatFollowTargetPathController
 
@@ -1494,8 +1491,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatPathingTweener, CombatObjectBase>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x30, 0, false);  // sizeof(CombatPathingTweener)
-    return memory ? new (memory) CombatPathingTweener : 0;
+    return new CombatPathingTweener;
 }
 }   // namespace ns_BSTDerivedCreator_CombatPathingTweener_CombatObjectBase_Create
 
@@ -1557,7 +1553,7 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
     {
     case 0:
         {
-            void* memory = MemoryManager::Instance().Allocate(0x250, 0, false);
+            void* memory = operator new(0x250);
             if (memory)
                 return CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard(memory, self, &self->spRequest);
             return 0;
@@ -1566,7 +1562,7 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
     case 2:
     case 3:
         {
-            CombatNavmeshSearch* search = (CombatNavmeshSearch*)MemoryManager::Instance().Allocate(0x258, 0, false);
+            CombatNavmeshSearch* search = (CombatNavmeshSearch*)operator new(0x258);
             if (search)
             {
                 CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(search, self, &self->spRequest);
@@ -1597,7 +1593,7 @@ struct CombatPathRequest_CombatPathingRequestMultiGoal
 
 void* CombatPathRequest_CombatPathingRequestMultiGoal_CreateRequest(CombatPathRequest_CombatPathingRequestMultiGoal* apArg1)
 {
-    void* mem = MemoryManager::Instance().Allocate(0x1a0, 0, false);
+    void* mem = operator new(0x1a0);
     CombatPathingRequest* req = (CombatPathingRequest*)mem;
     if (mem != 0)
     {
@@ -1633,7 +1629,7 @@ void CombatPathingRequest_ctor(void*) throw();
 
 static inline void* AllocMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct CombatPathingRequest {
@@ -1698,7 +1694,7 @@ namespace ns_CombatPathRequestAdapter_PathingRequestFly_CreateRequest {
 // Allocates from the game heap, setting the heap up first if needed.
 inline void* GameHeapAlloc(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Reference-counted object; the last reference deletes it.
@@ -1783,7 +1779,7 @@ void* CombatPathingRequestAdapter_ctor(void*, void*);
 
 static inline void* alloc_fly_action()
 {
-    void* request = MemoryManager::Instance().Allocate(0x198, 0, false);
+    void* request = operator new(0x198);
     if (request != 0)
     {
         return PathingRequestFlyAction_ctor(request);
@@ -1793,7 +1789,7 @@ static inline void* alloc_fly_action()
 
 void* CombatPathRequestAdapter_PathingRequestFlyAction_CreateRequest(CombatPathRequestAdapter_PathingRequestFlyAction* apArg1)
 {
-    void* adapter = MemoryManager::Instance().Allocate(0x170, 0, false);
+    void* adapter = operator new(0x170);
     void* result;
     if (adapter != 0)
     {
@@ -1842,13 +1838,13 @@ CombatPathingRequestAdapter* CombatPathingRequestAdapter_ctor(void* memory, Inne
 
 inline Inner* NewInner()
 {
-    void* innerMemory = MemoryManager::Instance().Allocate(0x188, 0, false);
+    void* innerMemory = operator new(0x188);
     return innerMemory ? PathingRequestFlyHover_ctor(innerMemory) : 0;
 }
 
 CombatPathingRequestAdapter* CombatPathRequestAdapter_PathingRequestFlyHover_CreateRequest(CombatPathingRequestAdapter** slot)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x170, 0, false);
+    void* memory = operator new(0x170);
     CombatPathingRequestAdapter* object = memory ? CombatPathingRequestAdapter_ctor(memory, NewInner()) : 0;
     CombatPathingRequestAdapter* old = *slot;
     if (object != old)
@@ -1867,7 +1863,7 @@ CombatPathingRequestAdapter* CombatPathRequestAdapter_PathingRequestFlyHover_Cre
 namespace ns_CombatPathRequestAdapter_PathingRequestFlyOrbit_CreateRequest {
 static inline void* LocalAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 class Payload;
@@ -1944,7 +1940,7 @@ struct CombatPathRequestGeneric {
 };
 
 CombatPathingRequest* __fastcall CombatPathRequestGeneric::InitPtr() {
-    void* mem = MemoryManager::Instance().Allocate(0x1e8, 0, false);
+    void* mem = operator new(0x1e8);
     CombatPathingRequest* res = mem ? CombatPathingRequestGeneric_ctor_CombatPathUtilities(mem, pad8, SearchData_pSearch) : 0;
     spRequest = res;
     return spRequest.pPtr;
@@ -4342,7 +4338,7 @@ const uint8_t* BSTArray_BSPathingStart_BSTArrayHeapAllocator_GetAt(const uint8_t
 
 // @f4 0x1412217d0  game/ai/combat/combatpathingrequestgeneric.h:62
 namespace ns_CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyFollow {
-// CombatPathingRequestStandard::GetBuilderType - class type of the path builder
+// CombatPathingRequestGeneric::GetBuilderType - class type of the path builder
 // this request builds.
 // src: PC_PDB_2019 0x1412217d0
 
@@ -4358,7 +4354,7 @@ struct CombatFlagsT  // src: PDB 1.10.155
     T Flags;
 };
 
-struct CombatPathingRequestStandard  // src: PDB 1.10.155
+struct CombatPathingRequestGeneric  // src: PDB 1.10.155
 {
     virtual unsigned int GetBuilderType() const;
 
@@ -4368,7 +4364,7 @@ struct CombatPathingRequestStandard  // src: PDB 1.10.155
 
 // Every builder variant of the standard request is a CombatPathBuilderStandard,
 // so each arm hands back its class type, initialised on first use.
-unsigned int CombatPathingRequestStandard::GetBuilderType() const
+unsigned int CombatPathingRequestGeneric::GetBuilderType() const
 {
     unsigned int uiNoneClassType;
     unsigned int uiLastClassType;
@@ -7534,7 +7530,7 @@ uint32_t CombatPathingTweener_GetClassType() {
 namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel {
 // src: reasoned name - lazily resolved goal-policy type ID for a combat navmesh search.
 // The search object embeds its follow goal policy at offset 0x1d0.
-struct CombatNavmeshSearch
+struct CombatNavmeshSearchT
 {
     uint64_t unk000;
     uint64_t unk008;
@@ -7594,7 +7590,7 @@ struct CombatNavmeshSearch
     uint64_t unk1B8;
     uint64_t pAlternateGoalNode;
     uint64_t unk1C8;
-    void* followGoalPolicy; // +0x1d0
+    void* pSearch; // +0x1d0
 };
 
 // Cached hash of "CombatPathingGoalPolicyFollow" and the one-time initialization flag.
@@ -7604,7 +7600,7 @@ extern uint32_t CombatPathingGoalPolicyFollow_GetClassType_local_static_guard;
 // String hash: stores the hash of name into out and returns the number of characters consumed.
 extern uint32_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* out, const char* name, int caseMode, uint32_t seed);
 
-void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(CombatNavmeshSearch* self, uint32_t policyId)
+void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(CombatNavmeshSearchT* self, uint32_t policyId)
 {
     uint32_t flags = CombatPathingGoalPolicyFollow_GetClassType_local_static_guard;
     uint32_t hash;
@@ -7623,7 +7619,7 @@ void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPat
     }
 
     if (hash == policyId && self != nullptr)
-        return &self->followGoalPolicy;
+        return &self->pSearch;
     return nullptr;
 }
 }   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel

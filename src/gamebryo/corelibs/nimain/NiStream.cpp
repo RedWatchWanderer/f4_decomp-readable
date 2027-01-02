@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <cstring>
 #include "NiObject.h"
@@ -697,63 +698,45 @@ int NiStream_ReadMultipleLinkIDs(layout::NiStream* self)
 {
     struct { __int64 q[2]; } lframe;
     layout::NiBinaryStream* istr;
-    layout::NiStream* v1004;
     __int64 v1005;
     __int64 v1006;
-    unsigned int v1007;
-    layout::NiBinaryStream* v1008;
     __int64 v1013;
-    unsigned int v1023;
-    unsigned int v1025;
     __int64 v1027;
     __int64 v1028;
     __int64 v1029;
     unsigned int v1030;
-    __int64 v1031;
     unsigned int addUninitialized;
     __int64 v1045;
-    __int64 v1046;
     __int64 v1047;
-    unsigned int v1048;
     unsigned int uiNum;
     unsigned int v1049;
     unsigned int ui;
-    layout::NiStream* v1051;
     __int64 t9;
     istr = reinterpret_cast<layout::NiBinaryStream*>(self->m_pkIstr);
-    v1004 = self;
     v1005 = (__int64)&uiNum;
     v1006 = *(__int64*)((char*)(istr));
-    v1007 = (unsigned int)(4);
-    v1008 = istr;
-    v1013 = ((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1006) + 40)))((__int64)(v1008), v1005, (int)(v1007));
-    v1023 = (unsigned int)(4);
+    v1013 = ((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1006) + 40)))((__int64)(istr), v1005, (int)(4));
     istr->m_uiAbsoluteCurrentPos += v1013;
-    v1025 = (unsigned int)(2816);
     v1027 = (__int64)&lframe;
     v1028 = *(__int64*)pLinkIDBlocksAS;
     v1029 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     v1030 = (unsigned int)(*(int*)((char*)(v1028) + 16));
-    v1031 = v1028 + (__int64)24;
     *(__int64*)((char*)((__int64)&lframe)) = v1029;
     *(__int64*)((char*)((__int64)&lframe) + 8) = v1028;
-    addUninitialized = BSTArrayBase_AddUninitialized(v1031, v1027, (int)(v1030), (int)(v1023));
+    addUninitialized = BSTArrayBase_AddUninitialized(v1028 + (__int64)24, v1027, (int)(v1030), (int)(4));
     if (addUninitialized != (unsigned int)(-1)) {
         v1045 = addUninitialized;
-        v1046 = *(__int64*)((char*)(v1028) + 8);
         t9 = v1045 << 2;
-        v1047 = v1046 + t9;
+        v1047 = *(__int64*)((char*)(v1028) + 8) + t9;
         if (v1047 != (__int64)0) {
-            v1048 = uiNum;
-            *(int*)((char*)(v1047)) = (int)(v1048);
+            *(int*)((char*)(v1047)) = (int)(uiNum);
         }
     }
     v1049 = uiNum;
     ui = (unsigned int)0;
     if (v1049 != (unsigned int)0) {
         do {
-            v1051 = v1004;
-            NiStream_ReadLinkID((__int64)(v1051));
+            NiStream_ReadLinkID((__int64)(self));
             v1049 = uiNum;
             ui = ui + (unsigned int)1;
         } while (ui < v1049);
@@ -1082,23 +1065,18 @@ extern uint64_t NiStream_ms_pkPostProcessFunctions;
 
 void NiStream_SDMShutdown()
 {
-    const uint64_t value1 = NiStream_ms_pkLoaders;
-    if (value1 == 0) {
-        const uint64_t value2 = NiStream_ms_pkPostProcessFunctions;
-        if (value2 == 0) {
+    if (NiStream_ms_pkLoaders == 0) {
+        if (NiStream_ms_pkPostProcessFunctions == 0) {
             return;
         }
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
-        delete reinterpret_cast<DispatchInterface_32*>(value2);
+        delete reinterpret_cast<DispatchInterface_32*>(NiStream_ms_pkPostProcessFunctions);
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    delete reinterpret_cast<DispatchInterface_18*>(value1);
-    const uint64_t value4 = NiStream_ms_pkPostProcessFunctions;
-    if (value4 == 0) {
+    delete reinterpret_cast<DispatchInterface_18*>(NiStream_ms_pkLoaders);
+    if (NiStream_ms_pkPostProcessFunctions == 0) {
         return;
     }
-    delete reinterpret_cast<DispatchInterface_32*>(value4);
+    delete reinterpret_cast<DispatchInterface_32*>(NiStream_ms_pkPostProcessFunctions);
 }
 }   // namespace ns_NiStream_SDMShutdown
 
@@ -1170,8 +1148,7 @@ extern uint8_t NiStream_bUseDefaultPath;
 
 uint8_t NiStream_GetNextSearchPath(uint64_t self, uint64_t pcPath, unsigned int)
 {
-    const uint8_t value1 = NiStream_bUseDefaultPath;
-    if (value1 != 0) {
+    if (NiStream_bUseDefaultPath != 0) {
         static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>(pcPath), static_cast<size_t>(0x104), reinterpret_cast<const char*>(self + 0x5f0), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x104) - 0x1))));
         NiStream_bUseDefaultPath = 0;
         return 1;
@@ -3645,7 +3622,7 @@ void* NiTArray_scalar_deleting_dtor_NiStream(ArrayObject* self, uint32_t flags)
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3671,7 +3648,7 @@ void* NiTLargeArray_scalar_deleting_dtor_NiTMallocInterface(NiTLargeArray_unsign
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3697,7 +3674,7 @@ void* NiTLargeArray_scalar_deleting_dtor_NiPointer(NiTLargeArray* self, uint32_t
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3723,7 +3700,7 @@ void* NiTLargeArray_scalar_deleting_dtor_BSFixedString(NiTLargeArray_BSFixedStri
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3749,7 +3726,7 @@ void* NiTLargeObjectArray_NiPointer_NiObject_scalar_deleting_dtor(NiTLargeObject
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3775,7 +3752,7 @@ void* NiTLargeObjectArray_BSFixedString_scalar_deleting_dtor(NiTLargeObjectArray
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3801,7 +3778,7 @@ void* NiTLargePrimitiveArray_unsigned_int_scalar_deleting_dtor(NiTLargePrimitive
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3833,7 +3810,7 @@ NiTMapBase* NiTMapBase::NiTMapBase_scalar_deleting_dtor_ushort(uint32_t flags)
     NiFree_NiMemoryDefines(m_ppkHashTable);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3861,7 +3838,7 @@ void* NiTMapBase_scalar_deleting_dtor_char_NiObject(NiTMapBase* apArg1, int apAr
     NiFree_NiMemoryDefines(apArg1->m_ppkHashTable);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3889,7 +3866,7 @@ void* NiTMapBase_scalar_deleting_dtor_NiTPointerAllocator_NiObject(NiTMapBase* a
     NiFree_NiMemoryDefines(apArg1->m_ppkHashTable);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3920,7 +3897,7 @@ void* NiTPointerMap_char_unsigned_short_scalar_deleting_dtor(NiTPointerMap_char_
     NiFree_NiMemoryDefines(apArg1->m_ppkHashTable);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3951,7 +3928,7 @@ void* NiTPointerMap_char_NiObject_cdecl_void_scalar_deleting_dtor(NiTPointerMap_
     NiFree_NiMemoryDefines(apArg1->m_ppkHashTable);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3985,7 +3962,7 @@ void* NiTPointerMap_NiObject_unsigned_int_scalar_deleting_dtor(NiTMap* self, uns
     NiFree(self->m_pData);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -4010,7 +3987,7 @@ void* NiTPrimitiveArray_void_cdecl_NiStream_NiObject_scalar_deleting_dtor(ArrayO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -4029,7 +4006,7 @@ void* ScalarDeletingDestructor(NiTStringPointerMap<unsigned short>* object, unsi
 {
     NiTStringTemplateMap_dtor_ushort(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4049,7 +4026,7 @@ void* ScalarDeletingDestructor(NiTStringPointerMap<NiObject* (*)()>* object, uns
 {
     NiTStringTemplateMap_dtor_NiObject(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4069,7 +4046,7 @@ void* ScalarDeletingDestructor(NiTStringTemplateMap<NiTPointerMap<const char*, u
 {
     NiTStringTemplateMap_dtor_ushort(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4091,7 +4068,7 @@ void* ScalarDeletingDestructor(NiTStringTemplateMap<NiTPointerMap<const char*, N
 {
     NiTStringTemplateMap_dtor_NiObject(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4109,7 +4086,7 @@ void* ScalarDeletingDestructor(NiStream* object, unsigned int flags)
 {
     NiStream_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4536,7 +4513,7 @@ void NiTMallocInterface_void_cdecl_NiStream_NiObject_Deallocate(void)
 namespace ns_NiTNewInterface_BSFixedString_Deallocate {
 inline void Free_141bbe410(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete[](memory);
 }
 
 void NiTNewInterface_BSFixedString_Deallocate(BSFixedString_dtor_* pArray)

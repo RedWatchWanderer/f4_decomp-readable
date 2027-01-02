@@ -3,7 +3,7 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTEventSource.h"
 #include "types/UIMessage.h"
 #include "types/MenuOpenCloseEvent.h"
@@ -409,7 +409,7 @@ MainMenu::MainMenu(const UIMessage&)
         }
         MainMenu_bShowIntroBink = false;
         if (videoPath) {
-            MemoryManager::Instance().Deallocate(videoPath, false);
+            operator delete[](videoPath);
         }
     }
 

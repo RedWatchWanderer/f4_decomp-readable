@@ -4,7 +4,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include <windows.h>
@@ -80,12 +80,6 @@ public:
         virtual ~Stack();
         Stack(const Stack& arOther);
 
-        static void* operator new(size_t aSize) {
-            return MemoryManager::Instance().Allocate(aSize, 0, false);
-        }
-        static void operator delete(void* apMem) {
-            MemoryManager::Instance().Deallocate(apMem, false);
-        }
 
         void IncRef() {
             _InterlockedIncrement(reinterpret_cast<long*>(&iRefCount));

@@ -3,7 +3,7 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413f0240  game/script/bindings/BGSTESFurnitureBindings.cpp:27
 
@@ -98,7 +98,6 @@ class IFunction : public BSIntrusiveRefCounted {
 public:
     virtual ~IFunction();
 
-    static void* operator new(size_t auiSize) throw() { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory);
 };
 

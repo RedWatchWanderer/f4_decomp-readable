@@ -10,6 +10,7 @@
 #include "NiPoint2.h"
 #include <xmmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "Actor.h"
@@ -189,10 +190,6 @@ class CombatPathController : public NiRefObject { public: char pad[0x30]; };
 // src: RTTI
 class CombatEnterCoverPathController : public CombatPathController {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     CombatEnterCoverPathController(CombatCoverLocation* apCoverLocation, float afEnterCoverDistance, float afEnterCoverTweenTime, float afCoverSprintDistanceMin, float afCoverSprintDistanceMax);
 };
 
@@ -462,8 +459,6 @@ public:
     CombatPathBuilder(const BSTSmartPointer<CombatPathingRequest>& arspRequest, const BSTSmartPointer<BSPathingSolution>& arspSolution);
     virtual ~CombatPathBuilder();
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 class CombatPathBuilderCovered : public CombatPathBuilder
@@ -1571,7 +1566,7 @@ bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef
 // both accept it.
 bool CombatPathRequest_CombatPathingRequestCovered_Build(CombatPathRequest_CombatPathingRequestCovered* source, void* apPath)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
@@ -1793,8 +1788,6 @@ class CombatCoveredPathDebugData : public CombatObjectBase
 public:
     explicit CombatCoveredPathDebugData(const BSFixedString& arName = QEmptyString()) : strName(arName) {}
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     NullPointer<void> spPath;        // 0x10
     BSTArray<void*> PointsA;         // 0x18
@@ -1859,7 +1852,6 @@ class CombatPathingRequest {
 public:
     CombatPathingRequest();
     virtual ~CombatPathingRequest();
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     void operator delete(void* apMemory);
     void IncRef() { _InterlockedIncrement(&iRefCount); }
     long DecRef() { return _InterlockedDecrement(&iRefCount); }

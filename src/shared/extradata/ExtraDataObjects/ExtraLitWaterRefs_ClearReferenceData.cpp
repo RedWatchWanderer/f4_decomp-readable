@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 typedef uint64_t vfunc_t(...);
 
 class ExtraLitWaterRefs;
@@ -32,7 +32,7 @@ void ExtraLitWaterRefs::ClearReferenceData()
         this_00 = *(uint8_t **)(self + 0x20);
         if (this_00 != (uint8_t *)0x0) {
             BSSimpleList_TESObjectREFR_RemoveAll(this_00,(vfunc_t *)0x0, (uint8_t *)0x0);
-            MemoryManager::Instance().Deallocate((void *)(this_00), false);
+            operator delete((void *)(this_00));
         }
         *(int64_t *)(self + 0x20) = v2;
     }

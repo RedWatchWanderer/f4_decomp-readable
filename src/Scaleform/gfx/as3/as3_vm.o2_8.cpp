@@ -3840,29 +3840,22 @@ static inline void Help_1(__int64& v1007, __int64 globalHeap, __int64 v1005)
 int atexit_Scaleform_GFx_AS3_Value_GetNull_v(void)
 {
     unsigned int v1001;
-    unsigned int v1002;
     unsigned int v1003;
-    unsigned int v1004;
     __int64 v1005;
     __int64 globalHeap;
     __int64 v1021;
-    __int64 v1007;
 
-    __int64 v1022;
     unsigned char t2;
     int t8;
     v1001 = (unsigned int)(*(int*)v_AS3_All_2);
-    v1002 = v1001;
-    v1003 = v1002 & (unsigned int)31;
+    v1003 = v1001 & (unsigned int)31;
     if ((signed char)((unsigned char)(v1003)) > (signed char)9) {
-        v1004 = v1001 >> (unsigned char)9;
-        t2 = (unsigned char)((unsigned char)(v1004) & (unsigned char)1);
+        t2 = (unsigned char)((unsigned char)(v1001 >> (unsigned char)9) & (unsigned char)1);
         if (t2 != (unsigned char)0) {
             v1005 = *(__int64*)v_Bonus_pWeakProxy_AS3_All_2;
             *(int*)((char*)(v1005)) -= 1;
             if (*(int*)((char*)(v1005)) == 0) {
                 globalHeap = *(__int64*)Scaleform_Memory_pGlobalHeap;
-                v1007 = *(__int64*)((char*)(globalHeap));
                 ((MemoryHeap*)(globalHeap))->Free(v1005);
             }
             v1021 = (unsigned int)0;
@@ -3873,8 +3866,7 @@ int atexit_Scaleform_GFx_AS3_Value_GetNull_v(void)
             *(__int64*)v_value_VS_2_VObj_AS3_All_2 = v1021;
             return (int)(v1021);
         }
-        v1022 = (__int64)v_AS3_All_2;
-        t8 = Scaleform_GFx_AS3_Value_ReleaseInternal(v1022);
+        t8 = Scaleform_GFx_AS3_Value_ReleaseInternal((__int64)v_AS3_All_2);
         return t8;
     }
     return (int)(v1003);
@@ -3909,29 +3901,22 @@ int Scaleform_GFx_AS3_Value_ReleaseInternal(__int64);
 int atexit_Scaleform_GFx_AS3_Value_GetUndefined_v(void)
 {
     unsigned int v1001;
-    unsigned int v1002;
     unsigned int v1003;
     __int64 v1005;
-    unsigned int v1004;
 
     __int64 globalHeap;
-    __int64 v1007;
     __int64 v1021;
-    __int64 v1022;
     unsigned char t2;
     int t8;
     v1001 = (unsigned int)(*(int*)v_AS3_All);
-    v1002 = v1001;
-    v1003 = v1002 & (unsigned int)31;
+    v1003 = v1001 & (unsigned int)31;
     if ((signed char)((unsigned char)(v1003)) > (signed char)9) {
-        v1004 = v1001 >> (unsigned char)9;
-        t2 = (unsigned char)((unsigned char)(v1004) & (unsigned char)1);
+        t2 = (unsigned char)((unsigned char)(v1001 >> (unsigned char)9) & (unsigned char)1);
         if (t2 != (unsigned char)0) {
             v1005 = *(__int64*)v_Bonus_pWeakProxy_AS3_All;
             *(int*)((char*)(v1005)) -= 1;
             if (*(int*)((char*)(v1005)) == 0) {
                 globalHeap = *(__int64*)Scaleform_Memory_pGlobalHeap;
-                v1007 = *(__int64*)((char*)(globalHeap));
                 ((MemoryHeap*)(globalHeap))->Free(v1005);
             }
             v1021 = (unsigned int)0;
@@ -3942,8 +3927,7 @@ int atexit_Scaleform_GFx_AS3_Value_GetUndefined_v(void)
             *(__int64*)v_value_VS_2_VObj_AS3_All = v1021;
             return (int)(v1021);
         }
-        v1022 = (__int64)v_AS3_All;
-        t8 = Scaleform_GFx_AS3_Value_ReleaseInternal(v1022);
+        t8 = Scaleform_GFx_AS3_Value_ReleaseInternal((__int64)v_AS3_All);
         return t8;
     }
     return (int)(v1003);

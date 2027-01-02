@@ -47,6 +47,7 @@
 #include "BSReadWriteLock.h"
 #include "enums/BSContainer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140af9a80  game/interface/menus/BarterMenu.cpp:234
 namespace ns_BarterMenuTentativeInventoryUIInterface_RemoveEntry {
@@ -520,10 +521,6 @@ class IUIMessageData : public UIMessage {};
 
 class OpenBarterMenuMessage : public IUIMessageData {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     explicit OpenBarterMenuMessage(Actor& vendor) : vendorHandle(vendor.GetActorHandle()) {}
 
@@ -1227,8 +1224,6 @@ namespace nsBarterMenu {
     // Invests the caps if the player confirms.  src: PC_PDB_2019 (class name); layout src: reasoned
     class ConfirmInvestmentCallback : public IMessageBoxCallback {
     public:
-        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         ConfirmInvestmentCallback(BarterMenu* menu, unsigned int caps) : pBarterMenu(menu), uiCaps(caps) {}
         virtual ~ConfirmInvestmentCallback();
         BarterMenu* pBarterMenu;   // +10

@@ -5,7 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/AllocatorStub.h"
 #include "shared/Interface.h"
@@ -208,6 +208,12 @@ void MessageMenuManager::MessageMenuManager_DisableCurrentWarningContext() {
 
 // @f4 0x1412adbd0  game/interface/menus/MessageBoxMenu.cpp:230
 namespace ns_MessageMenuManager_ShowMessages {
+struct MessageMenuManager
+{
+    char pad0[0x20];
+    unsigned int MessagesA_iSize; // +0x20
+};
+
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern "C" void* InterfaceStrings_QLoadingMenu();
@@ -217,7 +223,7 @@ extern "C" void UIMessageQueue_AddMessage(void* a, void* b, uint32_t c);
 
 extern "C" void MessageMenuManager_ShowMessages(MessageMenuManager* self)
 {
-    if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x20) == 0) {
+    if (self->MessagesA_iSize == 0) {
         return;
     }
     void* rbx = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -1028,7 +1034,7 @@ struct std_unique_ptr_BSGFxShaderFXTarget
 // src: reasoned name — creates the object and stores it in the pointer.
 void BSGFxObject_make_unique_ptr_MessageBoxMenu(std_unique_ptr_BSGFxShaderFXTarget* self, void* arParam1)
 {
-    BSGFxShaderFXTarget* object = (BSGFxShaderFXTarget*)MemoryManager::Instance().Allocate(0x210, 0, false);
+    BSGFxShaderFXTarget* object = (BSGFxShaderFXTarget*)operator new(0x210);
     if (object)
         object = (BSGFxShaderFXTarget*)MessageBoxMenu_FXMessageBoxMenu_ctor(object, arParam1);
     else
@@ -1232,13 +1238,13 @@ void MessageBoxData_dtor(MessageBoxData* thisPtr)
 
     char* bodyString = thisPtr->strBodyText.pString;
     if (bodyString != nullptr) {
-        MemoryManager::Instance().Deallocate(bodyString, false);
+        operator delete[](bodyString);
         thisPtr->strBodyText.pString = nullptr;
     }
 
     char* headerString = thisPtr->strHeaderText.pString;
     if (headerString != nullptr) {
-        MemoryManager::Instance().Deallocate(headerString, false);
+        operator delete[](headerString);
         thisPtr->strHeaderText.pString = nullptr;
     }
 
@@ -1367,7 +1373,7 @@ FXMessageBoxMenu* MessageBoxMenu_FXMessageBoxMenu_scalar_deleting_dtor(FXMessage
 	BSGFxShaderFXTarget_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1382,7 +1388,7 @@ void* MessageBoxData_scalar_deleting_dtor(void* apArg1, int apArg2)
     MessageBoxData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

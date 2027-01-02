@@ -228,14 +228,14 @@ struct hknpCompoundShape;
 struct hknpCompoundShape
 {
     uint8_t pad0[0x80];
-    unsigned char m80; // +0x80
+    unsigned char m_aabb; // +0x80
 };
 
 void hkAabbUtil_calcAabb_hkTransformf(void*, void*);
 
 void hknpCompoundShape_calcAabb(hknpCompoundShape* apArg1, void* transform)
 {
-    hkAabbUtil_calcAabb_hkTransformf(transform, &apArg1->m80);
+    hkAabbUtil_calcAabb_hkTransformf(transform, &apArg1->m_aabb);
 }
 }   // namespace ns_hknpCompoundShape_calcAabb
 
@@ -570,7 +570,7 @@ struct hknpCompoundShape
     uint8_t pad0[0xa0];
     unsigned char m_isMutable; // +0xa0
     uint8_t pada1[0x7];
-    unsigned char ma8; // +0xa8
+    unsigned char m_mutationSignals; // +0xa8
 };
 
 
@@ -578,7 +578,7 @@ void* hknpCompoundShape_getMutationSignals(hknpCompoundShape* apArg1)
 {
     if (apArg1->m_isMutable != 0)
     {
-        return &apArg1->ma8;
+        return &apArg1->m_mutationSignals;
     }
     return 0;
 }
@@ -862,6 +862,7 @@ hkMassElement* hkAllocateStack<hkMassElement>(int n, const char* what)
 }   // namespace ns_hkAllocateStack_hkMassElement
 
 // @f4 0x14165b300  Havok/common/base/memory/router/hkMemoryRouter.h:385
+struct hkMassElement;
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);
 
 
@@ -871,7 +872,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;  // src: reasoned
 
 
 // src: PC_PDB_2019 0x14165b300
-void hkDeallocateStack_hkMassElement(hkbGeneratorOutput* ptr, int n) {
+void hkDeallocateStack_hkMassElement(hkMassElement* ptr, int n) {
     int bytes = (n * 144 + 127) & ~127;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     stack->fastBlockFree(ptr, bytes);

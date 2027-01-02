@@ -27,7 +27,7 @@
 #include "shared/Vector3.h"
 #include "IMovementState.h"
 #include "TESObjectREFR.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/IMovementControllerRegisterInterface.h"
@@ -321,20 +321,13 @@ public:
 
 void MovementHandlerAgentAnimationDriven_SaveGame(uint64_t self, uint64_t arStream)
 {
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x20);
-    reinterpret_cast<DispatchInterface_19*>(arStream)->DoWrite(value2);
-    const float value5 = *reinterpret_cast<const float*>(self + 0x3c);
-    reinterpret_cast<DispatchInterface_27*>(arStream)->DoWrite(value5);
-    const float value8 = *reinterpret_cast<const float*>(self + 0x40);
-    reinterpret_cast<DispatchInterface_35*>(arStream)->DoWrite(value8);
-    const float value11 = *reinterpret_cast<const float*>(self + 0x44);
-    reinterpret_cast<DispatchInterface_43*>(arStream)->DoWrite(value11);
-    const float value14 = *reinterpret_cast<const float*>(self + 0x48);
-    reinterpret_cast<DispatchInterface_51*>(arStream)->DoWrite(value14);
-    const float value17 = *reinterpret_cast<const float*>(self + 0x4c);
-    reinterpret_cast<DispatchInterface_5f*>(arStream)->DoWrite(value17);
-    const float value20 = *reinterpret_cast<const float*>(self + 0x50);
-    reinterpret_cast<DispatchInterface_77*>(arStream)->DoWrite(value20);
+    reinterpret_cast<DispatchInterface_19*>(arStream)->DoWrite(*reinterpret_cast<const uint32_t*>(self + 0x20));
+    reinterpret_cast<DispatchInterface_27*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x3c));
+    reinterpret_cast<DispatchInterface_35*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x40));
+    reinterpret_cast<DispatchInterface_43*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x44));
+    reinterpret_cast<DispatchInterface_51*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x48));
+    reinterpret_cast<DispatchInterface_5f*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x4c));
+    reinterpret_cast<DispatchInterface_77*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x50));
 }
 
 // @f4 0x1402812c0  shared/pathfinding/movement/MovementHandlerAgentAnimationDriven.cpp:243
@@ -1186,7 +1179,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentAnimationDri
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1210,7 +1203,7 @@ IBSTCreator<MovementAgent>* AutoRegisterFactory_BSTDerivedCreator_MovementHandle
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1227,7 +1220,7 @@ void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgent
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1251,7 +1244,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentAnimationDrive
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1267,7 +1260,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_MovementAgent(void* apArg1, int 
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1289,7 +1282,7 @@ IBSTCreator<MovementAgent>* IBSTCreator_MovementAgent_scalar_deleting_dtor(IBSTC
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1329,7 +1322,7 @@ extern "C" MovementHandlerAgentAnimationDriven* MovementHandlerAgentAnimationDri
     }
     MovementHandlerAgent_dtor(self);
     if (f & 1) {
-        MemoryManager::Instance().Deallocate(obj, false);
+        operator delete(obj);
     }
     return obj;
 }

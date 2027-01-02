@@ -2,7 +2,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 
 // @f4 0x140202550  shared/misc/Workshop.cpp:2620
@@ -25,9 +25,6 @@ public:
 };
 struct PowerInputArray : BSTArrayHeapAllocator, BSTArrayBase {
   __forceinline PowerInputArray() throw() {}
-  void *operator new(size_t bytes) throw() {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
   void *BSTArray_scalar_deleting_dtor_BSTTuple3(unsigned);
 };
 struct VisitPowerInputs {

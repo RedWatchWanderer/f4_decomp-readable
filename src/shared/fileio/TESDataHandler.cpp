@@ -21,6 +21,7 @@
 #include "BSSimpleList.h"
 #include <ctype.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <emmintrin.h>
 #include <cstdint>
@@ -982,7 +983,7 @@ TESObjectCELL* TESDataHandler::NewCell(const char* apName, int aiX, int aiY, TES
 
     CellTagScope scope(0x67);
 
-    TESObjectCELL* allocated = (TESObjectCELL*)MemoryManager::Instance().Allocate(0xF0, 0, false);
+    TESObjectCELL* allocated = (TESObjectCELL*)operator new(0xF0);
     TESObjectCELL* pCell;
     if (allocated != nullptr)
         pCell = TESObjectCELL_ctor(allocated);
@@ -2018,7 +2019,7 @@ struct BSSystemFile_Info {
 };
 typedef BSSimpleList<TESFile *> FileListNode;
 static inline void *AllocateNode() {
-  return MemoryManager::Instance().Allocate(sizeof(FileListNode), 0, false);
+  return operator new(sizeof(FileListNode));
 }
 struct FileNode : FileListNode {
   FileNode(TESFile *file) {
@@ -2118,13 +2119,13 @@ void TESDataHandler::FindAndInsertFiles(const char *apDirectory) throw() {
 namespace ns_TESDataHandler_SortFileListByParentage {
 class TESFile;typedef BSSimpleList<TESFile*> List;
 class TESFile{public:bool TESFile_GetMaster();void TESFile_GenIndexTable(List*,unsigned);unsigned GetIndexCount();TESFile* GetIndexFile(unsigned);};
-inline void* Allocate(size_t n){return MemoryManager::Instance().Allocate(n,0,false);}inline void Free(void* p){MemoryManager::Instance().Deallocate(p,false);}
-void BSSimpleList_TESFile_RemoveAll(List*,bool,bool);
+
+inline void* Allocate(size_t n){return operator new(n);}void BSSimpleList_TESFile_RemoveAll(List*,bool,bool);
 struct Node:List{Node(TESFile* p){m_item=p;m_pkNext=0;}static void* operator new(size_t n){return Allocate(n);}};
 struct Array:BSTArrayHeapAllocator,BSTArrayBase{};
 class TESDataHandler{public:unsigned long long mLock,pSinksA_pBuffer,unk10,unk18,pPendingRegistersA_pBuffer,unk28,unk30,pPendingUnregistersA_pBuffer,unk40,unk48,unk50,unk58;void* pObjectList;Array pFormArrayA[159];void* pRegionList;unsigned long long cells0,arrayInteriorCells_m_pBase,cells10,addons0,arrayAddonNodes_m_pBase,addons10,listBadForms_m_pkHead,listBadForms_m_pkTail,bad10;unsigned iNextID;void* pActiveFile;List listFiles;void SortFileListByParentage();};
 // src: PC_PDB_2019 0x140116460
-void TESDataHandler::SortFileListByParentage(){List* head=&listFiles;List* pList=head;while(pList){if(!pList->m_pkNext&&!pList->m_item)break;TESFile* pfile=pList->m_item;bool badvanced=false;if(pfile->TESFile_GetMaster()){pfile->TESFile_GenIndexTable(head,0);unsigned i=0;if(pfile->GetIndexCount()){do{TESFile* pmaster=pfile->GetIndexFile(++i);if(pmaster){List* found=pList;while(found&&found->m_item!=pmaster)found=found->m_pkNext;if(found){List* next=pList->m_pkNext;if(next||pList->m_item){List* node=pList;List* prev=pList;while(node&&node->m_item!=pmaster){prev=node;node=node->m_pkNext;}if(node){if(node==pList){if(next){pList->m_pkNext=next->m_pkNext;pList->m_item=next->m_item;next->m_pkNext=0;BSSimpleList_TESFile_RemoveAll(next,false,false);Free(next);}else pList->m_item=0;}else{prev->m_pkNext=node->m_pkNext;node->m_pkNext=0;BSSimpleList_TESFile_RemoveAll(node,false,false);Free(node);}}if(pList->m_item){List* added=new Node(pList->m_item);added->m_pkNext=pList->m_pkNext;pList->m_pkNext=added;}}pList->m_item=pmaster;badvanced=true;}}}while(i<pfile->GetIndexCount());}}if(!badvanced)pList=pList->m_pkNext;}}
+void TESDataHandler::SortFileListByParentage(){List* head=&listFiles;List* pList=head;while(pList){if(!pList->m_pkNext&&!pList->m_item)break;TESFile* pfile=pList->m_item;bool badvanced=false;if(pfile->TESFile_GetMaster()){pfile->TESFile_GenIndexTable(head,0);unsigned i=0;if(pfile->GetIndexCount()){do{TESFile* pmaster=pfile->GetIndexFile(++i);if(pmaster){List* found=pList;while(found&&found->m_item!=pmaster)found=found->m_pkNext;if(found){List* next=pList->m_pkNext;if(next||pList->m_item){List* node=pList;List* prev=pList;while(node&&node->m_item!=pmaster){prev=node;node=node->m_pkNext;}if(node){if(node==pList){if(next){pList->m_pkNext=next->m_pkNext;pList->m_item=next->m_item;next->m_pkNext=0;BSSimpleList_TESFile_RemoveAll(next,false,false);operator delete(next);}else pList->m_item=0;}else{prev->m_pkNext=node->m_pkNext;node->m_pkNext=0;BSSimpleList_TESFile_RemoveAll(node,false,false);operator delete(node);}}if(pList->m_item){List* added=new Node(pList->m_item);added->m_pkNext=pList->m_pkNext;pList->m_pkNext=added;}}pList->m_item=pmaster;badvanced=true;}}}while(i<pfile->GetIndexCount());}}if(!badvanced)pList=pList->m_pkNext;}}
 }   // namespace ns_TESDataHandler_SortFileListByParentage
 
 // @f4 0x1401166b0  shared/fileio/TESDataHandler.cpp:3444
@@ -2175,7 +2176,7 @@ struct BSSimpleList_TESFile_ptr {
   void dispose() {
     m_pkNext = 0;
     BSSimpleList_TESFile_RemoveAll(this, 0, 0);
-    MemoryManager::Instance().Deallocate(this, false);
+    operator delete(this);
   }
 };
 
@@ -2506,7 +2507,7 @@ static __forceinline BSSimpleList<TESFile*>* InitNode(BSSimpleList<TESFile*>* n,
 }
 static __forceinline void AddHead(BSSimpleList<TESFile*>& list, TESFile* const& item) {
     if (list.m_item) {
-        BSSimpleList<TESFile*>* node = (BSSimpleList<TESFile*>*)MemoryManager::Instance().Allocate(16, 0, false);
+        BSSimpleList<TESFile*>* node = (BSSimpleList<TESFile*>*)operator new(16);
         node = node ? InitNode(node, list.m_item) : 0;
         node->m_pkNext = list.m_pkNext;
         list.m_pkNext = node;
@@ -2608,7 +2609,7 @@ bool TESDataHandler::SortAndLoadPluginsFromPluginsFile(bool abSortOnly) {
         BSSimpleList<TESFile*>* tail = dh->listFiles.m_pkNext;
         if (tail) {
             BSSimpleList_TESFile_RemoveAll(tail, 0, 0);
-            MemoryManager::Instance().Deallocate(tail, false);
+            operator delete(tail);
         }
         dh->listFiles.m_pkNext = next;
     }
@@ -6863,6 +6864,12 @@ uint32_t GridCellArray::ForEachAttachedCell(void* arFunctor, TESObjectCELL* apSt
 
 // @f4 0x1401208c0  shared/misc/GridCell.h:118
 namespace ns_GridCellArray_ForEachAttachedCell_lambda_48af346b {
+struct TES
+{
+    char pad0[0x20];
+    uint64_t pObjRoot; // +0x20
+};
+
 extern uint64_t tes;
 uint64_t GridCellArray_Get(uint64_t, uint32_t, uint32_t);
 void TESObjectCELL_AttachToWorld(uint64_t, uint64_t);
@@ -6889,7 +6896,7 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_48af346b(int64_t self,uint64_t
               if (apStartCell != pcell) goto finish;
               apStartCell = 0;
             }
-            TESObjectCELL_AttachToWorld((uint64_t)(pcell),*(uint64_t *)(tes + 0x20));
+            TESObjectCELL_AttachToWorld((uint64_t)(pcell),reinterpret_cast<TES*>(tes)->pObjRoot);
             TESObjectCELL_AttachModels((uint64_t)(pcell),(uint8_t)(1));
           }
 finish:
@@ -10117,7 +10124,7 @@ void BSSimpleList_TESFile_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_TESFile_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -10700,7 +10707,7 @@ void OwnedObjectHolder::std_unique_ptr_InitJL_std_default_delete_InitJL_dtor()
     if (held)
     {
         BSJobs_JobList_dtor(held);
-        MemoryManager::Instance().Deallocate(held, false);
+        operator delete(held);
     }
 }
 }   // namespace ns_std_unique_ptr_InitJL_std_default_delete_InitJL_dtor
@@ -11201,7 +11208,7 @@ extern "C" std_unique_ptr_InitJL_std_default_delete_InitJL_operator_assign_Struc
     void* ptr = self->ptr;
     if (ptr != nullptr) {
         BSJobs_JobList_dtor(ptr);
-        MemoryManager::Instance().Deallocate(ptr, false);
+        operator delete(ptr);
         self->ptr = nullptr;
     }
     return self;
@@ -11253,7 +11260,7 @@ void std_default_delete_InitJL_operator_call(void* unused, void* _Ptr)
 
     BSJobs_JobList_dtor(_Ptr);
 
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_default_delete_InitJL_operator_call
 
@@ -11415,7 +11422,7 @@ Cls* Cls::BSSimpleList_TESFile_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_TESFile_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -11432,7 +11439,7 @@ void* BSTEventSink_BSResource_Archive2_ClearRegistryEvent_scalar_deleting_dtor(P
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -11450,7 +11457,7 @@ void* BSTEventSink_BSStaticTriShapeDB_PSGRegisteredEvent_scalar_deleting_dtor(Po
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -11468,7 +11475,7 @@ void* BSTEventSink_BSResource_Archive2_RegisteredEvent_scalar_deleting_dtor(Poly
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -11492,7 +11499,7 @@ BSTScatterTableEntry_unsigned_int_TESForm_ptr* BSTScatterTableEntry_unsigned_int
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -11515,7 +11522,7 @@ BSTScatterTableEntry_unsigned_int_bool* BSTScatterTableEntry_unsigned_int_bool::
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -11538,7 +11545,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -11561,7 +11568,7 @@ BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* BSTScatterTableEntry_
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -11573,7 +11580,7 @@ namespace ns_BSTSmartPointer_scalar_deleting_dtor_NavMesh {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Object with an intrusive reference count at 0x30 and a virtual destructor.
@@ -11619,7 +11626,7 @@ void NiFree_NiMemoryDefines(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiTArray_scalar_deleting_dtor_BGSAddonNode(void** self, uint32_t flags) {
@@ -11651,7 +11658,7 @@ NiTArray_TESObjectCELL_ptr_NiTMallocInterface_TESObjectCELL* NiTArray_scalar_del
     NiFree_NiMemoryDefines(object->m_pBase);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11665,7 +11672,7 @@ void NiFree_NiMemoryDefines(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiTPrimitiveArray_BGSAddonNode_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -11686,7 +11693,7 @@ void NiFree_NiMemoryDefines(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiTPrimitiveArray_TESObjectCELL_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -11710,7 +11717,7 @@ void* ArchiveClearRegistrationListener_scalar_deleting_dtor(PolymorphicObject* o
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -11728,7 +11735,7 @@ void* TESDataHandler_ArchiveRegistrationListener_scalar_deleting_dtor(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -11743,7 +11750,7 @@ void* BGSCameraPathManager_scalar_deleting_dtor(void* object, unsigned int flags
 {
     BGSCameraPathManager_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11757,7 +11764,7 @@ void* BGSCreatedObjectManager_scalar_deleting_dtor(void* object, unsigned int fl
 {
     BGSCreatedObjectManager_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11776,7 +11783,7 @@ void* BGSLoadFormBuffer::BGSLoadFormBuffer_scalar_deleting_dtor(unsigned int fla
 {
     BGSLoadGameBuffer_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -11795,7 +11802,7 @@ void* BGSStoryManagerBranchNode::BGSStoryManagerBranchNode_scalar_deleting_dtor(
 {
     BGSStoryManagerBranchNode_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -11822,7 +11829,7 @@ BGSStoryManagerNodeBase* BGSStoryManagerNodeBase_scalar_deleting_dtor(BGSStoryMa
 	TESForm_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -11841,7 +11848,7 @@ void* BGSStoryManagerTreeForm::BGSStoryManagerTreeForm_scalar_deleting_dtor(unsi
 {
     TESForm_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -11855,7 +11862,7 @@ void* BSFixedStringCS_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     BSFixedStringCS_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11869,7 +11876,7 @@ void* InitJL_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     BSJobs_JobList_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11886,7 +11893,7 @@ void* TESDataHandler_PSGRegistrationListener_scalar_deleting_dtor(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -11901,7 +11908,7 @@ void* TESFile_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     TESFile_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12097,7 +12104,7 @@ void BSSimpleList_TESFile_AddHead(ValueChainNode* head, void** item, ValueChainN
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -12124,7 +12131,7 @@ void BSSimpleList_TESRegion_AddHead(ValueChainNode* head, void** item, ValueChai
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -12149,7 +12156,7 @@ struct NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_ptr {
 
 extern "C" void NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_AddHead(NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_ptr* self, void** element)
 {
-    NiTListItem_TESForm_ptr* pkNode = static_cast<NiTListItem_TESForm_ptr*>(MemoryManager::Instance().Allocate(0x18, false, false));
+    NiTListItem_TESForm_ptr* pkNode = static_cast<NiTListItem_TESForm_ptr*>(operator new(0x18));
     pkNode->m_element = *element;
     pkNode->m_pkPrev = nullptr;
     pkNode->m_pkNext = self->m_pkHead;
@@ -12310,7 +12317,7 @@ void BSSimpleList_TESFile_ptr::BSSimpleList_TESFile_AddTail(void* const& item, B
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_TESFile_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_TESFile_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_TESFile_ptr(item) : NULL;
         return;
     }
@@ -12378,7 +12385,7 @@ template BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResource::Stream,
 namespace ns_DFALL_NiTListItem_TESForm_Allocate {
 void* DFALL_NiTListItem_TESForm_Allocate()
 {
-    return MemoryManager::Instance().Allocate(24, 0, false);
+    return operator new(24);
 }
 }   // namespace ns_DFALL_NiTListItem_TESForm_Allocate
 
@@ -12781,7 +12788,7 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64
 namespace ns_DFALL_NiTListItem_TESForm_Deallocate {
 void DFALL_NiTListItem_TESForm_Deallocate(void*, void* p)
 {
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete(p);
 }
 }   // namespace ns_DFALL_NiTListItem_TESForm_Deallocate
 
@@ -12844,7 +12851,7 @@ struct Cache;
 void NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_DeleteItem(void* a, NiTListItem_TESForm_ptr* pkItem)
 {
     pkItem->m_element = 0;
-    MemoryManager::Instance().Deallocate(pkItem, false);
+    operator delete(pkItem);
 }
 }   // namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_DeleteItem
 
@@ -13396,7 +13403,7 @@ void InitJL_DoIt()
     void* value = InitJL_spInitJL;
     if (value != 0) {
         BSJobs_JobList_dtor(value);
-        MemoryManager::Instance().Deallocate(value, false);
+        operator delete(value);
         InitJL_spInitJL = 0;
     }
 }

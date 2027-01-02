@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include <stdlib.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSHandleRefObject.h"
@@ -549,7 +550,7 @@ bool TESQuest::Load(TESFile *apFile) {
       unsigned uiID = 0;
       TESFile_GetChunkData_uint(apFile, &uiID, 4);
       void *storage =
-          ::MemoryManager::Instance().Allocate(sizeof(BGSRefAlias), 0, false);
+          operator new(sizeof(BGSRefAlias));
       BGSRefAlias *alias = storage ? new (storage) BGSRefAlias(this, uiID) : 0;
       BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add_BGSRefAlias(&pAliasesA, alias);
       alias->Load(apFile);
@@ -1562,7 +1563,6 @@ class BGSStoryEvent
 {
 public:
 	BGSStoryEvent(const BGSStoryEvent& aEvent);
-	static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
 	unsigned int uiID;
 	unsigned int uiIndex;
@@ -1994,7 +1994,7 @@ struct BSTHashMap_unsigned_int_BGSLocation_ptr_BSTDefaultScatterTable {
                 }
             }
             BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* storage = pTable;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             pTable = 0;
             uiSize = 0;
         } else {
@@ -2084,7 +2084,7 @@ void TESQuest::ClearAliases() {
 
         pAliasedLocMap.clear();
         void* eventData = const_cast<BGSStoryEvent*>(pStartEventData);
-        MemoryManager::Instance().Deallocate(eventData, false);
+        operator delete(eventData);
         pStartEventData = 0;
         RemoveChange(0x10000000);
         for (auto alias : pAliasesA) {
@@ -2135,7 +2135,7 @@ struct BSTScatterTableEntry
 template <class Entry>
 struct BSTScatterTableHeapAllocator
 {
-    void Deallocate(Entry* apEntries) const { MemoryManager::Instance().Deallocate(apEntries, false); }
+    void Deallocate(Entry* apEntries) const { ourFree(apEntries); }
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -8393,8 +8393,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 public:
     BSTArray() {}
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 template <class T, class Allocator>

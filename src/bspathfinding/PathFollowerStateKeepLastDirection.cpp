@@ -11,7 +11,7 @@
 #include "shared/DispatchObject.h"
 #include "shared/IPathFollowerState.h"
 #include "types/ICheckEndReachedFunctor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142568fe0  bspathfinding/PathFollowerStateKeepLastDirection.cpp:32
 namespace ns_PathFollowerStateKeepLastDirection_ctor {
@@ -102,7 +102,7 @@ public:
 class KeepDirectionIDMap {
 public:
     virtual void v00();
-    virtual uint32_t GetID(const void* object);
+    virtual uint32_t GetCheckEndReachedFunctorIndex(const void* object);
 };
 
 // src: RTTI (.?AVPathFollowerStateKeepLastDirection@@); fields from this function
@@ -125,7 +125,7 @@ void PathFollowerStateKeepLastDirection_SaveGame(PathFollowerStateKeepLastDirect
     arStream->WriteFloat(state->y);
     arStream->WriteFloat(state->z);
     arStream->WriteFloat(state->fLastSpeed);
-    uint32_t uifunctorIndex = arFunctorMapper->GetID(state->pCheckEndReachedFunctor);
+    uint32_t uifunctorIndex = arFunctorMapper->GetCheckEndReachedFunctorIndex(state->pCheckEndReachedFunctor);
     arStream->WriteUInt32(uifunctorIndex);
 }
 
@@ -205,7 +205,7 @@ void* PathFollowerStateKeepLastDirection::PathFollowerStateKeepLastDirection_sca
 {
 	this->PathFollowerStateKeepLastDirection::~PathFollowerStateKeepLastDirection();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

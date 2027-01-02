@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <intrin.h>
 #include <string.h>
@@ -26,16 +26,6 @@ struct BSIntrusiveRefCounted
     unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
     unsigned int uiRefCount;
 };
-
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // Q14: the thread's memory context, saved and restored by a scope object
 struct MemoryContextScope

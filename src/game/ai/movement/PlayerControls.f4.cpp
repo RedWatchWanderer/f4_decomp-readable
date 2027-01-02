@@ -618,7 +618,7 @@ public:
     virtual void HandleEvent(const ButtonEvent* apEvent);
     virtual void unresolved_vfunc_9();
     virtual void unresolved_vfunc_10();
-    virtual void UpdateHeldStateActive(bool abActive);
+    virtual void SetHeldStateActive(bool abActive);
 
     char cHandlerData08[0x18];
 };
@@ -671,7 +671,7 @@ void PlayerControls::ForceReleaseHeldStateHandlers()
         {
             iter->HandleEvent(&releaseEvent);
             releaseEvent.eHandled = ::InputEvent::HR_HANDLED_CONTINUE;
-            iter->UpdateHeldStateActive(false);
+            iter->SetHeldStateActive(false);
             iter->bHeldStateActive = false;
         }
     }

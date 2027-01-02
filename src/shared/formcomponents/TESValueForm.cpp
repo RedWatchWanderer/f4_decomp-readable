@@ -13,17 +13,19 @@
 #include "shared/ManagedObject.h"
 #include "BaseFormComponent.h"
 #include "Actor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TBO_InstanceData.h"
 #include "enums/BSContainer.h"
 #include "types/TESValueForm.h"
+#include "types/BGSLoadFormBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
 
 // @f4 0x140169a30  shared/formcomponents/TESValueForm.cpp:36
 extern void* TESValueForm_vftable[];
 
 void** TESValueForm_ctor(void** apThis)
 {
-	*reinterpret_cast<unsigned int*>(apThis + 1) = 0;
+	reinterpret_cast<TESValueForm*>(apThis)->iValue = 0;
 	*apThis = TESValueForm_vftable;
 	return apThis;
 }
@@ -280,18 +282,19 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
 void TESValueForm_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x1b);
+    BGSSaveFormBuffer* pBGSSaveFormBuffer = reinterpret_cast<BGSSaveFormBuffer*>(apSaveGameBuffer);
+    const uint32_t value61 = reinterpret_cast<const uint32_t&>(pBGSSaveFormBuffer->Header.iChangeFlags);
     if ((static_cast<uint8_t>((value61 >> 1)) & 1) != 0) {
-        const uint32_t value231 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-        const uint32_t bufferPosition = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-        const uint32_t bufferSize = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
+        const uint32_t value231 =reinterpret_cast<TESValueForm*>(self)->iValue;
+        const uint32_t bufferPosition = pBGSSaveFormBuffer->iBufferPosition;
+        const uint32_t bufferSize = pBGSSaveFormBuffer->iBufferSize;
         if (!((bufferPosition + 4) <= bufferSize)) {
             BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (bufferPosition + 4));
         }
-        const uint32_t oldBufferPosition = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
-        const uint64_t buffer = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
+        const uint32_t oldBufferPosition = pBGSSaveFormBuffer->iBufferPosition;
+        const uint64_t buffer =reinterpret_cast<const uint64_t&>(pBGSSaveFormBuffer->Buffer);
         *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(oldBufferPosition) + buffer) = value231;
-        *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (bufferPosition + 4);
+        pBGSSaveFormBuffer->iBufferPosition = (bufferPosition + 4);
     }
 }
 
@@ -300,7 +303,7 @@ uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t
 
 void TESValueForm_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apLoadGameBuffer + 0x40);
+    const uint32_t value1 = reinterpret_cast<const uint32_t&>(reinterpret_cast<BGSLoadFormBuffer*>(apLoadGameBuffer)->iChangeFlags);
     if ((static_cast<uint8_t>((value1 >> 1)) & 1) == 0) {
         return;
     }
@@ -482,7 +485,7 @@ BaseFormComponent* TESValueForm_scalar_deleting_dtor(BaseFormComponent* componen
     component->vtable = BaseFormComponent_vftable;
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(component, false);
+        operator delete(component);
     }
     return component;
 }

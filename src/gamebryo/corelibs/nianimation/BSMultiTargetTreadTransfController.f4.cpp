@@ -3,7 +3,7 @@
 #include "NiObject.h"
 #include <new>
 #include "types/BSBlendTreadTransfInterpolator.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c1a780  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:66
 
@@ -50,9 +50,5 @@ public:
 NiObject* BSMultiTargetTreadTransfController::CreateObject()
 {
     MemoryContextScope context(0x74);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(BSMultiTargetTreadTransfController), 0, false);
-    if (memory) {
-        return new (memory) BSMultiTargetTreadTransfController;
-    }
-    return 0;
+    return new BSMultiTargetTreadTransfController;
 }

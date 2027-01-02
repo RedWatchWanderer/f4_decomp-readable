@@ -13,6 +13,7 @@
 #include "NiTransform.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
@@ -1555,7 +1556,6 @@ void ScopedCull_dtor(ScopedCull* self)
         self->spObject.m_pObject = nullptr;
         const uint32_t atomicValue461 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
         if (atomicValue461 == 0) {
-            const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value291);
             reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
         }
     }
@@ -1563,7 +1563,6 @@ void ScopedCull_dtor(ScopedCull* self)
     if (value581 != 0) {
         const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value581)->value));
         if (atomicValue671 == 0) {
-            const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value581);
             reinterpret_cast<DispatchInterface_4c*>(value581)->DeleteThis();
         }
     }
@@ -1871,7 +1870,7 @@ void* BSInputEventUser_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1889,7 +1888,7 @@ void* LocalMapCamera_DefaultState_scalar_deleting_dtor(PolymorphicObject* object
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1951,7 +1950,7 @@ void* LocalMapCamera_scalar_deleting_dtor(LocalMapCamera* apArg1, int apArg2)
     TESCamera_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1968,7 +1967,7 @@ void* TESCameraState_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2673,7 +2672,7 @@ EffectManager* BSDistantObjectInstanceRenderer_ctor(void* memory);
 
 inline void* AllocateEffectManager()
 {
-    return MemoryManager::Instance().Allocate(0x80, 0, false);
+    return operator new(0x80);
 }
 
 struct AllocationContextScope

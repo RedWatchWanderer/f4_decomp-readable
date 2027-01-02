@@ -59,6 +59,7 @@
 #include "BSPointerHandle.h"
 #include "BSTScatterTable.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14064c340  shared/sky/Sky.cpp:230
 namespace ns_Sky_ctor {
@@ -529,7 +530,7 @@ struct Sky
 struct TESClimate
 {
     uint8_t pad0[0x85];
-    unsigned char m85; // +0x85
+    unsigned char ucData_5; // +0x85
 };
 
 struct Moon
@@ -573,7 +574,7 @@ void Sky::InitMoons()
     void* value12;
     if (pCurrentClimate != 0)
     {
-        if ((pCurrentClimate->m85 & 0x80) != 0)
+        if ((pCurrentClimate->ucData_5 & 0x80) != 0)
         {
             if (pMasser == 0)
             {
@@ -605,13 +606,13 @@ void Sky::InitMoons()
             }
             pMasser = 0;
         }
-        if ((pCurrentClimate->m85 & 0x40) != 0)
+        if ((pCurrentClimate->ucData_5 & 0x40) != 0)
         {
             if (pSecunda != 0)
             {
                 return;
             }
-            result7 = MemoryManager::Instance().Allocate(0xd8, 0, false);
+            result7 = operator new(0xd8);
             value11 = 0;
             if (result7 != 0)
             {
@@ -638,7 +639,7 @@ namespace ns_Sky_SetWeatherExternal {
 // src: reasoned name
 struct GlobalObject {
     uint8_t pad000[0x48];
-    void*   field48;   // +0x48
+    void*   MyData_pLastKnownWeatherRegion;   // +0x48
 };
 
 // The object being attached / detached.  src: reasoned name
@@ -674,7 +675,7 @@ void Sky::SetWeatherExternal(TESWeather* apWeather, bool abOverride, bool abAcce
         else
         {
             pDefaultWeather = apWeather;
-            BSTSingletonSDMBase_pinstanceS_PlayerRegionState->field48 = NULL;
+            BSTSingletonSDMBase_pinstanceS_PlayerRegionState->MyData_pLastKnownWeatherRegion = NULL;
             pCurrentRegion = NULL;
         }
 
@@ -729,7 +730,7 @@ struct Sky
 struct TESWeather
 {
 	char pad00[0xdb8];
-	unsigned __int64 udb8;
+	unsigned __int64 WeatherSpellData_1_pSpell;
 };
 
 struct Member110_Type
@@ -773,7 +774,7 @@ void Sky::ResetWeather()
 	TESWeather* p502 = pLastWeather;
 	if (p502)
 	{
-	unsigned __int64 udb82 = p502->udb8;
+	unsigned __int64 udb82 = p502->WeatherSpellData_1_pSpell;
 	if (udb82)
 	{
 	unsigned char spellTarget = MagicTarget_IsSpellTarget(&pPlayer->k110, udb82);
@@ -838,7 +839,7 @@ struct Sky
 struct Type
 {
 	char pad00[0x48];
-	unsigned __int64 u48;
+	unsigned __int64 MyData_pLastKnownWeatherRegion;
 };
 
 extern Type* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
@@ -862,7 +863,7 @@ unsigned int Sky::ForceWeather(unsigned __int64 apWeather, bool abOverride)
 	}
 	pLastWeather = 0;
 	fCurrentWeatherPct = 0x3f800000;
-	BSTSingletonSDMBase_pinstanceS_PlayerRegionState->u48 = 0;
+	BSTSingletonSDMBase_pinstanceS_PlayerRegionState->MyData_pLastKnownWeatherRegion = 0;
 	float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
 	unsigned int u3942 = uiFlags;
 	fCurrentGameHour = hour;
@@ -1861,8 +1862,6 @@ void MemoryManager_UpdateInitState(__int64, __int64);
 void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
 {
     __int64 v1009;
-    __int64 v1010;
-    __int64 v1011;
     __int64 v1012;
     __int64 v1013;
     __int64 v1014;
@@ -1876,34 +1875,22 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
     struct S_v_lh1 { int f0; unsigned short f4; } soundHand;
 
     __int64 instance;
-    float v1034;
-    __int64 v1035;
     __int64 v1036;
-    __int64 v1037;
-    __int64 v1051;
     __int64 v1052;
-    unsigned int v1066;
     __int64 v1067;
-    unsigned int v1068;
-    unsigned int v1069;
     __int64 v1082;
     __int64 v1083;
     unsigned int v1084;
     __int64 v1085;
     __int64 skySoundList;
     __int64 initFence;
-    __int64 v1088;
-    unsigned int v1102;
     __int64 v1103;
-    unsigned int v1104;
     unsigned int v1105;
     __int64 allocate;
     __int64 v1119;
     __int64 v1120;
     if (apWeather != (__int64)0) {
         v1009 = apWeather + (__int64)3528;
-        v1010 = apWeather;
-        v1011 = self;
         if (v1009 != (__int64)0) {
             v1012 = (unsigned int)0;
             LocalL:;
@@ -1918,7 +1905,7 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
                     } else {
                         std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = ((unsigned char)0);
                     }
-                    if ((__int64)(baddSound) & 1) { v1017 = *(__int64*)((char*)(v1011) + 880); } else { v1017 = *(__int64*)((char*)(v1011) + 880); }
+                    if ((__int64)(baddSound) & 1) { v1017 = *(__int64*)((char*)(self) + 880); } else { v1017 = *(__int64*)((char*)(self) + 880); }
                     if ((unsigned char)(baddSound) != (unsigned char)0) {
                         LType:;
                         if (v1017 != (__int64)0) {
@@ -1930,7 +1917,7 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
                                 } else {
                                     v1020 = (unsigned int)(v1012);
                                 }
-                                if (v1020 == uisoundFormID && *(__int64*)((char*)(v1018) + 8) == v1010) {
+                                if (v1020 == uisoundFormID && *(__int64*)((char*)(v1018) + 8) == apWeather) {
                                     if (*(int*)((char*)(v1018) + 24) == (int)(v1015)) {
                                         std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = ((unsigned char)0);
                                         goto L1406548bb;
@@ -1947,21 +1934,14 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
                             soundHand.f0 = -1;
                             soundHand.f4 = (unsigned short)(v1012);
                             instance = BSAudioManager_QInstance();
-                            v1034 = (float)0;
-                            v1035 = v1014 + (__int64)32;
                             v1036 = (__int64)&soundHand;
-                            v1037 = instance;
-                            BSAudioManager_GetSoundHandle(v1037, v1036, v1035, v1034, (int)(v1012), v1012);
+                            BSAudioManager_GetSoundHandle(instance, v1036, v1014 + (__int64)32, (float)0, (int)(v1012), v1012);
                             if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
-                                v1051 = (__int64)MemoryManager_Instance_uiinitFence;
                                 v1052 = (__int64)MemoryManager_Instance_cbuffer;
-                                MemoryManager_UpdateInitState(v1052, v1051);
+                                MemoryManager_UpdateInitState(v1052, (__int64)MemoryManager_Instance_uiinitFence);
                             }
-                            v1066 = (unsigned int)0;
                             v1067 = (__int64)MemoryManager_Instance_cbuffer;
-                            v1068 = (unsigned int)0;
-                            v1069 = v1066 + (unsigned int)32;
-                            v1004s = MemoryManager_Allocate(v1067, (int)(v1069), (int)(v1068), (int)(v1066));
+                            v1004s = MemoryManager_Allocate(v1067, (int)((unsigned int)0 + (unsigned int)32), (int)(0), (int)(0));
                             v1082 = v1004s;
                             if (v1004s != (__int64)0) {
                                 v1083 = *(__int64*)((char*)(v1013));
@@ -1970,24 +1950,21 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
                                 std::atomic_signal_fence(std::memory_order_seq_cst); *(__int64*)((char*)(v1004s)) = v1085;
                                 *(__int64*)((char*)(v1004s) + 16) = v1083;
                                 *(int*)((char*)(v1004s) + 24) = (int)(v1084);
-                                *(__int64*)((char*)(v1004s) + 8) = v1010;
+                                *(__int64*)((char*)(v1004s) + 8) = apWeather;
                                 *(int*)((char*)(v1004s) + 28) = (int)((unsigned int)(v1012));
                             } else {
                                 v1082 = v1012;
                             }
-                            skySoundList = *(__int64*)((char*)(v1011) + 880);
+                            skySoundList = *(__int64*)((char*)(self) + 880);
                             if (v1082 != (__int64)0) {
                                 if (*(__int64*)((char*)(skySoundList)) != v1012) {
                                     if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
                                         initFence = (__int64)MemoryManager_Instance_uiinitFence;
-                                        v1088 = (__int64)MemoryManager_Instance_cbuffer;
-                                        MemoryManager_UpdateInitState(v1088, initFence);
+                                        MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, initFence);
                                     }
-                                    v1102 = (unsigned int)0;
                                     v1103 = (__int64)MemoryManager_Instance_cbuffer;
-                                    v1104 = (unsigned int)0;
-                                    v1105 = v1102 + (unsigned int)16;
-                                    allocate = MemoryManager_Allocate(v1103, (int)(v1105), (int)(v1104), (int)(v1102));
+                                    v1105 = (unsigned int)0 + (unsigned int)16;
+                                    allocate = MemoryManager_Allocate(v1103, (int)(v1105), (int)(0), (int)(0));
                                     v1119 = allocate;
                                     if (allocate != (__int64)0) {
                                         v1120 = *(__int64*)((char*)(skySoundList));
@@ -2356,14 +2333,14 @@ void Sky::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 
     if (ucwhich & 1)
     {
-        void* memory = MemoryManager::Instance().Allocate(0xd8, 0, false);
+        void* memory = operator new(0xd8);
         ReferenceEffect* effect = memory ? ModelReferenceEffect_ctor_ReferenceEffectController(memory, &effectOwner) : 0;
         AssignEffect(spCurrentReferenceEffect, effect);
         spCurrentReferenceEffect->LoadGame(apLoadGameBuffer);
     }
     if (ucwhich & 2)
     {
-        void* memory = MemoryManager::Instance().Allocate(0xd8, 0, false);
+        void* memory = operator new(0xd8);
         ReferenceEffect* effect = memory ? ModelReferenceEffect_ctor_ReferenceEffectController(memory, &effectOwner) : 0;
         AssignEffect(spLastReferenceEffect, effect);
         spLastReferenceEffect->LoadGame(apLoadGameBuffer);
@@ -2702,17 +2679,15 @@ extern Type* Sky_pInstance;
 
 unsigned char Sky_ReferenceEffectRotatesWithCamera()
 {
-	Type* v0 = Sky_pInstance;
-	if (v0)
+	if (Sky_pInstance)
 	{
-	Type1_48* p482 = v0->p48;
+	Type1_48* p482 = Sky_pInstance->p48;
 	if (p482)
 	{
 	Type2_fc0* pfc02 = p482->pfc0;
 	if (pfc02)
 	{
-	unsigned int v3 = pfc02->u30 >> 2;
-	if ((unsigned char)(v3) & 1)
+	if ((unsigned char)(pfc02->u30 >> 2) & 1)
 	{
 	return 1;
 	}
@@ -3490,7 +3465,7 @@ struct Unknown_Singleton {
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    void* unk48;
+    void* MyData_pLastKnownWeatherRegion;
 };
 
 Unknown_Globals* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -3665,7 +3640,7 @@ void Sky::Sky_PreloadWorldMapSkyTextures()
     fCurrentWeatherPct = 1.0f;
     pOverrideWeather = nullptr;
     pLastWeather = nullptr;
-    BSTSingletonSDMBase_pinstanceS_PlayerRegionState->unk48 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_PlayerRegionState->MyData_pLastKnownWeatherRegion = nullptr;
     float scale = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
     fCurrentGameHour = scale;
     fLastWeatherUpdate = scale;
@@ -4347,7 +4322,7 @@ void BSSimpleList_ReferenceEffect_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_ReferenceEffect_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -4366,7 +4341,7 @@ void BSSimpleList_SkySound_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_SkySound_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -4556,10 +4531,7 @@ struct TESObjectSTAT { char pad00[0x14]; unsigned int iFormID; };   // the membe
 uint32_t SkyStaticFindFunctor_operator_call(SkyStaticFindFunctor* arg1, TESObjectSTAT* apSkyStaticBase)
 {
     if (apSkyStaticBase != 0) {
-        const TESBoundObject* value1 = arg1->rTargetObj;
-        const uint32_t value2 = value1->iFormID;
-        const uint32_t value3 = apSkyStaticBase->iFormID;
-        if (value3 == value2) {
+        if (apSkyStaticBase->iFormID == arg1->rTargetObj->iFormID) {
             arg1->bFound = true;
             return BSContainer::Stop;
         }
@@ -4589,7 +4561,7 @@ Cls* Cls::BSSimpleList_ReferenceEffect_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_ReferenceEffect_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4606,7 +4578,7 @@ Entry* BSSimpleList_SkySound_scalar_deleting_dtor(Entry* entry, uint32_t flags)
     BSSimpleList_SkySound_dtor(entry);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(entry, false);
+        operator delete(entry);
     }
     return entry;
 }
@@ -4615,7 +4587,7 @@ Entry* BSSimpleList_SkySound_scalar_deleting_dtor(Entry* entry, uint32_t flags)
 // @f4 0x140657310
 namespace ns_NiPointer_NiTexture_scalar_deleting_dtor {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_NiTexture_scalar_deleting_dtor(layout::NiPointer_NiTexture* self, uint32_t flags) {
@@ -4640,7 +4612,7 @@ void* Sky_scalar_deleting_dtor(void* object, uint32_t flags)
     Sky_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4656,7 +4628,7 @@ void* SkyEffectController_scalar_deleting_dtor(void* object, uint32_t flags)
     SkyEffectController_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4672,7 +4644,7 @@ void* TempLoadGameBuffer_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSLoadGameBuffer_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4696,7 +4668,7 @@ void BSSimpleList_SkySound_AddHead(ValueChainNode* head, void** item, ValueChain
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -5201,14 +5173,14 @@ struct TESClimate
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
-    void GetWeatherOfType(unsigned int auiFlagNum);
+    TESWeather* GetWeatherOfType(unsigned int auiFlagNum);
 };
 
-void TESWeatherList_GetWeatherOfType(void*, unsigned int);
+TESWeather* TESWeatherList_GetWeatherOfType(void*, unsigned int);
 
-void TESClimate::GetWeatherOfType(unsigned int auiFlagNum)
+TESWeather* TESClimate::GetWeatherOfType(unsigned int auiFlagNum)
 {
-    TESWeatherList_GetWeatherOfType(&m50, auiFlagNum);
+    return TESWeatherList_GetWeatherOfType(&m50, auiFlagNum);
 }
 }   // namespace ns_TESClimate_GetWeatherOfType
 
@@ -5295,7 +5267,7 @@ struct BSSimpleList_ReferenceEffect_ptr   // the members used here
 };
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void BSSimpleList_ReferenceEffect_RemoveAll(BSSimpleList_ReferenceEffect_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {

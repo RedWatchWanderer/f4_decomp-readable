@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <stddef.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "types/NiRTTI.h"
 
@@ -145,19 +145,19 @@ void* Create_NiLightDimmerController()
 
 // @f4 0x141c3cb20  gamebryo/corelibs/nianimation/NiLightDimmerController.cpp:25
 namespace ns_NiLightDimmerController_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiLightDimmerController.  src: RTTI
 extern const void* const NiLightDimmerController_vftable[];
 
-struct CombatInventoryItem {
+struct NiLightDimmerController {
     const void* const* vftable;
 
-    CombatInventoryItem* NiLightDimmerController_ctor();
+    NiLightDimmerController* NiLightDimmerController_ctor();
 };
 // Base class constructor.
-void NiFloatInterpController_ctor(CombatInventoryItem* item);
+void NiFloatInterpController_ctor(NiLightDimmerController* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiLightDimmerController_ctor()
+// src: RTTI - NiLightDimmerController constructor.
+NiLightDimmerController* NiLightDimmerController::NiLightDimmerController_ctor()
 {
     NiFloatInterpController_ctor(this);
     vftable = NiLightDimmerController_vftable;
@@ -351,7 +351,7 @@ NiLightDimmerController* NiLightDimmerController_scalar_deleting_dtor(NiLightDim
 	NiTimeController_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

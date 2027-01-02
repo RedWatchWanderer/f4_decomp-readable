@@ -153,6 +153,12 @@ void hkbLayerGenerator::getChildren(int flags, ChildrenInfo &childrenInfo) {
 
 // @f4 0x141eeae70  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.cpp:408
 namespace ns_hkbLayerGenerator_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbLayerGenerator_ctor(uint64_t, uint64_t);
@@ -160,7 +166,7 @@ extern void hkbLayerGenerator_ctor(uint64_t, uint64_t);
 void hkbLayerGenerator_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xb8);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0xb8);
   if (value1 == 0) {
     return;
   }

@@ -3486,8 +3486,8 @@ struct TagInfo
 {
     int TagType;
     int unk04;
-    int TagDataOffset;
     int TagLength;
+    int TagDataOffset;
 };
 
 template <class D>
@@ -3553,19 +3553,19 @@ void GFx_DefineBitsLossless2Loader(LoadProcess* p, const TagInfo& tagInfo)
         if (bitmapFormat == 3)
         {
             UInt16 colorTableSize = UInt16(p->ReadU8()) + 1;
-            int dataSize = tagInfo.TagDataOffset + tagInfo.TagLength - p->Tell();
+            int dataSize = tagInfo.TagLength + tagInfo.TagDataOffset - p->Tell();
             imgSrc = *new ZlibImageSource(zlib, p->GetUnderlyingFile(), Render::ImageSize(width, height),
                                           ZlibImageSource::ColorMappedRGB, Render::Image_R8G8B8, colorTableSize, dataSize);
         }
         else if (bitmapFormat == 4)
         {
-            int dataSize = tagInfo.TagDataOffset + tagInfo.TagLength - p->Tell();
+            int dataSize = tagInfo.TagLength + tagInfo.TagDataOffset - p->Tell();
             imgSrc = *new ZlibImageSource(zlib, p->GetUnderlyingFile(), Render::ImageSize(width, height),
                                           ZlibImageSource::RGB16, Render::Image_R8G8B8, 0, dataSize);
         }
         else if (bitmapFormat == 5)
         {
-            int dataSize = tagInfo.TagDataOffset + tagInfo.TagLength - p->Tell();
+            int dataSize = tagInfo.TagLength + tagInfo.TagDataOffset - p->Tell();
             imgSrc = *new ZlibImageSource(zlib, p->GetUnderlyingFile(), Render::ImageSize(width, height),
                                           ZlibImageSource::RGB24, Render::Image_R8G8B8, 0, dataSize);
         }
@@ -3575,19 +3575,19 @@ void GFx_DefineBitsLossless2Loader(LoadProcess* p, const TagInfo& tagInfo)
         if (bitmapFormat == 3)
         {
             UInt16 colorTableSize = UInt16(p->ReadU8()) + 1;
-            int dataSize = tagInfo.TagDataOffset + tagInfo.TagLength - p->Tell();
+            int dataSize = tagInfo.TagLength + tagInfo.TagDataOffset - p->Tell();
             imgSrc = *new ZlibImageSource(zlib, p->GetUnderlyingFile(), Render::ImageSize(width, height),
                                           ZlibImageSource::ColorMappedRGBA, Render::Image_R8G8B8A8, colorTableSize, dataSize);
         }
         else if (bitmapFormat == 4)
         {
-            int dataSize = tagInfo.TagDataOffset + tagInfo.TagLength - p->Tell();
+            int dataSize = tagInfo.TagLength + tagInfo.TagDataOffset - p->Tell();
             imgSrc = *new ZlibImageSource(zlib, p->GetUnderlyingFile(), Render::ImageSize(width, height),
                                           ZlibImageSource::RGB16, Render::Image_R8G8B8A8, 0, dataSize);
         }
         else if (bitmapFormat == 5)
         {
-            int dataSize = tagInfo.TagDataOffset + tagInfo.TagLength - p->Tell();
+            int dataSize = tagInfo.TagLength + tagInfo.TagDataOffset - p->Tell();
             imgSrc = *new ZlibImageSource(zlib, p->GetUnderlyingFile(), Render::ImageSize(width, height),
                                           ZlibImageSource::RGBA, Render::Image_R8G8B8A8, 0, dataSize);
         }

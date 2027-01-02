@@ -7,7 +7,7 @@
 #include <xmmintrin.h>
 #include <DirectXMath.h>
 #include <emmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSSpinLock.h"
 #include "enums/BSCurrent_Action_TYPE.h"
@@ -616,7 +616,7 @@ extern "C" ActionArray* BSCurrent_ActionArray_ctor(ActionArray* self, uint32_t a
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 0xc) = 0;
     self->uiBufferSize = total;
     uint32_t size = total << 4;
-    self->pBuffer = MemoryManager::Instance().Allocate(size, 0x10, true);
+    self->pBuffer = ourMemalign(0x10, size);
     return self;
 }
 }   // namespace ns_BSCurrent_ActionArray_ctor
@@ -640,7 +640,7 @@ ActionArray::ActionArray(XMVECTOR* apBuffer, unsigned auiEffectiveSize, unsigned
 {
     unsigned capacityBytes = uiBufferSize * unsigned(sizeof(XMVECTOR));
     unsigned usedBytes = uiEffectiveSize * unsigned(sizeof(XMVECTOR));
-    pBuffer = static_cast<XMVECTOR*>(MemoryManager::Instance().Allocate(capacityBytes, __alignof(XMVECTOR), true));
+    pBuffer = static_cast<XMVECTOR*>(ourMemalign(__alignof(XMVECTOR), capacityBytes));
     memset(pBuffer, 0, capacityBytes);
     memcpy_s(pBuffer, capacityBytes, apBuffer, usedBytes);
     for (XMVECTOR* action = pBuffer; action;) {
@@ -668,7 +668,7 @@ void ActionArray::BSCurrent_ActionArray_dtor()
     void* buffer = pBuffer;
     if (buffer)
     {
-        MemoryManager::Instance().Deallocate(buffer, true);
+        ourMemalignFree(buffer);
     }
 }
 }   // namespace ns_BSCurrent_ActionArray_dtor

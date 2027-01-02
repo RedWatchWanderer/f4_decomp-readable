@@ -16,6 +16,7 @@
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c44c90  gamebryo/corelibs/nianimation/NiSequence.cpp:155
 namespace ns_NiSequence_LoadBinary {
@@ -128,33 +129,20 @@ struct NiObject {
 
 void NiSequence_LinkObject(__int64 self, __int64 kStream)
 {
-    __int64 v1009;
-    __int64 v1010;
-    __int64 v1024;
     __int64 objectFromLinkID;
     __int64 oldTextKeys;
-    __int64 v1039;
     unsigned int uiSize;
-    __int64 v1054;
-    unsigned int v1055;
     __int64 v1060;
     __int64 v1069;
     unsigned int ui;
     __int64 v1071;
-    unsigned int v1072;
-    __int64 v1073;
     __int64 objectFromLinkID2;
-    __int64 v1087;
     unsigned int v1088;
-    unsigned int v1089;
     __int64 v1090;
     unsigned int oldCtrlSize;
     unsigned int v1105;
     __int64 v1106;
     __int64 v1108;
-    __int64 v1109;
-    __int64 v1122;
-    __int64 v1123;
     __int64 t4;
     int t6;
     __int64 t8;
@@ -168,40 +156,31 @@ void NiSequence_LinkObject(__int64 self, __int64 kStream)
     int t37;
     __int64 t41;
     int t43;
-    v1009 = kStream;
-    v1010 = self;
     NiObject_LinkObject();
-    v1024 = v1009;
-    objectFromLinkID = NiStream_GetObjectFromLinkID(v1024);
-    oldTextKeys = *(__int64*)((char*)(v1010) + 72);
+    objectFromLinkID = NiStream_GetObjectFromLinkID(kStream);
+    oldTextKeys = *(__int64*)((char*)(self) + 72);
     if (oldTextKeys != objectFromLinkID) {
         if (objectFromLinkID != (__int64)0) {
             t4 = (__int64)&*(int*)((char*)(objectFromLinkID) + 8);
             t6 = (int)_InterlockedIncrement((long*)(t4));
         }
-        *(__int64*)((char*)(v1010) + 72) = objectFromLinkID;
+        *(__int64*)((char*)(self) + 72) = objectFromLinkID;
         if (oldTextKeys != (__int64)0) {
             t8 = (__int64)&*(int*)((char*)(oldTextKeys) + 8);
             t10 = (int)_InterlockedDecrement((long*)(t8));
             if (t10 == 0) {
-                v1039 = *(__int64*)((char*)(oldTextKeys));
                 ((NiRefObject*)(oldTextKeys))->DeleteThis();
             }
         }
     }
-    uiSize = (unsigned int)(*(unsigned short*)((char*)(v1010) + 42));
-    v1054 = v1010 + (__int64)48;
-    v1055 = uiSize;
-    v1060 = NiTArray_SetSize_NiTransformController(v1054, (int)(v1055));
+    uiSize = (unsigned int)(*(unsigned short*)((char*)(self) + 42));
+    v1060 = NiTArray_SetSize_NiTransformController(self + (__int64)48, (int)(uiSize));
     v1069 = (unsigned int)0;
     ui = (unsigned int)(v1069);
     if (uiSize != (unsigned int)0) {
         v1071 = (unsigned int)(v1069);
-        v1072 = (unsigned int)(65535);
         do {
-            v1073 = v1009;
-            objectFromLinkID2 = NiStream_GetObjectFromLinkID(v1073);
-            v1087 = objectFromLinkID2;
+            objectFromLinkID2 = NiStream_GetObjectFromLinkID(kStream);
             if (objectFromLinkID2 != (__int64)0) {
                 t18 = (__int64)&*(int*)((char*)(objectFromLinkID2) + 8);
                 t20 = (int)_InterlockedIncrement((long*)(t18));
@@ -209,54 +188,50 @@ void NiSequence_LinkObject(__int64 self, __int64 kStream)
             v1088 = (unsigned int)(*(int*)NiTArray_local_static_guard_NiTransformController);
             t21 = (unsigned char)((unsigned char)(v1088) & (unsigned char)1);
             if (t21 == (unsigned char)0) {
-                v1089 = v1088 | (unsigned int)1;
                 v1090 = (__int64)atexit_NiTArray_tcmp_NiTransformController;
                 *(__int64*)NiTArray_tcmp_NiTransformController = v1069;
-                *(int*)NiTArray_local_static_guard_NiTransformController = (int)(v1089);
+                *(int*)NiTArray_local_static_guard_NiTransformController = (int)(v1088 | (unsigned int)1);
                 atexit_atonexit(v1090);
             }
-            oldCtrlSize = (unsigned int)(*(unsigned short*)((char*)(v1010) + 66));
+            oldCtrlSize = (unsigned int)(*(unsigned short*)((char*)(self) + 66));
             if (ui >= oldCtrlSize) {
                 v1105 = ui + (unsigned int)1;
-                *(unsigned short*)((char*)(v1010) + 66) = (unsigned short)(v1105);
-                if (v1087 != *(__int64*)NiTArray_tcmp_NiTransformController) {
-                    *(unsigned short*)((char*)(v1010) + 68) += (unsigned short)1;
+                *(unsigned short*)((char*)(self) + 66) = (unsigned short)(v1105);
+                if (objectFromLinkID2 != *(__int64*)NiTArray_tcmp_NiTransformController) {
+                    *(unsigned short*)((char*)(self) + 68) += (unsigned short)1;
                 }
             } else {
                 v1106 = *(__int64*)NiTArray_tcmp_NiTransformController;
-                v1060 = *(__int64*)((char*)(v1010) + 56);
-                if (v1087 != v1106) {
+                v1060 = *(__int64*)((char*)(self) + 56);
+                if (objectFromLinkID2 != v1106) {
                     if (*(__int64*)((char*)(v1071) + v1060) == v1106) {
-                        *(unsigned short*)((char*)(v1010) + 68) += (unsigned short)1;
+                        *(unsigned short*)((char*)(self) + 68) += (unsigned short)1;
                     }
                 } else if (*(__int64*)((char*)(v1071) + v1060) != v1106) {
-                    *(unsigned short*)((char*)(v1010) + 68) += (unsigned short)(v1072);
+                    *(unsigned short*)((char*)(self) + 68) += (unsigned short)(65535);
                 }
             }
-            v1060 = *(__int64*)((char*)(v1010) + 56);
+            v1060 = *(__int64*)((char*)(self) + 56);
             v1108 = *(__int64*)((char*)(v1071) + v1060);
-            if (v1108 != v1087) {
-                if (v1087 != (__int64)0) {
-                    t31 = (__int64)&*(int*)((char*)(v1087) + 8);
+            if (v1108 != objectFromLinkID2) {
+                if (objectFromLinkID2 != (__int64)0) {
+                    t31 = (__int64)&*(int*)((char*)(objectFromLinkID2) + 8);
                     t33 = (int)_InterlockedIncrement((long*)(t31));
                 }
-                *(__int64*)((char*)(v1071) + v1060) = v1087;
+                *(__int64*)((char*)(v1071) + v1060) = objectFromLinkID2;
                 if (v1108 != (__int64)0) {
                     t35 = (__int64)&*(int*)((char*)(v1108) + 8);
                     t37 = (int)_InterlockedDecrement((long*)(t35));
                     if (t37 == 0) {
-                        v1109 = *(__int64*)((char*)(v1108));
                         v1060 = ((vc1*)(v1108))->s1();
                     }
                 }
             }
-            if (v1087 != (__int64)0) {
-                t41 = (__int64)&*(int*)((char*)(v1087) + 8);
+            if (objectFromLinkID2 != (__int64)0) {
+                t41 = (__int64)&*(int*)((char*)(objectFromLinkID2) + 8);
                 t43 = (int)_InterlockedDecrement((long*)(t41));
                 if (t43 == 0) {
-                    v1122 = *(__int64*)((char*)(v1087));
-                    v1123 = v1087;
-                    v1060 = reinterpret_cast<NiObject*>(v1123)->DeleteThis();
+                    v1060 = reinterpret_cast<NiObject*>(objectFromLinkID2)->DeleteThis();
                 }
             }
             ui = ui + (unsigned int)1;
@@ -284,11 +259,11 @@ void NiSequence_SaveBinary(void)
 }
 
 // @f4 0x141c44f40  gamebryo/corelibs/nianimation/NiSequence.cpp:194
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void NiSequence_IsEqual(void)
+bool NiSequence_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 
 // @f4 0x141c44f50  gamebryo/corelibs/nianimation/NiSequence.cpp:148
@@ -297,7 +272,7 @@ void NiSequence_ctor(void*, int, int, int);
 
 void NiSequence_CreateObject()
 {
-    void* result = MemoryManager::Instance().Allocate(88, 0, false);
+    void* result = operator new(88);
     if (result != 0) {
         NiSequence_ctor(result, 0, 12, 12);
     }
@@ -791,7 +766,7 @@ void* NiTArray_char_NiTMallocInterface_char_scalar_deleting_dtor(NiTArray_char_p
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -817,7 +792,7 @@ void* NiTArray_scalar_deleting_dtor_NiTransformController(NiTArray* self, uint32
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -843,7 +818,7 @@ void* NiTObjectArray_NiPointer_NiTransformController_scalar_deleting_dtor(NiTObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -869,7 +844,7 @@ void* NiTPrimitiveArray_char_scalar_deleting_dtor(NiTPrimitiveArray_char_ptr* se
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -885,7 +860,7 @@ void* NiSequence_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiSequence_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -919,7 +894,7 @@ void NiTNewInterface_NiPointer_NiTransformController_Deallocate(NiRefObject** it
                     object->DeleteThis();
             }
         }
-        MemoryManager::Instance().Deallocate(header, false);
+        operator delete[](header);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiTransformController_Deallocate

@@ -9283,7 +9283,7 @@ protected:
   void ReleaseManagedValue();
 };
 namespace NumberUtil {
-double POSITIVE_INFINITY();
+double NaN();
 }
 class MovieImpl {
 public:
@@ -9420,14 +9420,14 @@ void MovieRoot::ASValue2GFxValue(const Value &value,
     pdestVal->Type = V::Int;
     if (!value.Convert2Int32(pdestVal->mValue.sint)) {
       pAVM->OutputAndIgnoreException();
-      pdestVal->mValue.number = NumberUtil::POSITIVE_INFINITY();
+      pdestVal->mValue.number = NumberUtil::NaN();
     }
     break;
   case V::UInt32:
     pdestVal->Type = V::UInt32;
     if (!value.Convert2UInt32(pdestVal->mValue.uint)) {
       pAVM->OutputAndIgnoreException();
-      pdestVal->mValue.number = NumberUtil::POSITIVE_INFINITY();
+      pdestVal->mValue.number = NumberUtil::NaN();
     }
     break;
   case V::Int64: {
@@ -9437,7 +9437,7 @@ void MovieRoot::ASValue2GFxValue(const Value &value,
       pdestVal->mValue.number = v;
     else {
       pAVM->OutputAndIgnoreException();
-      pdestVal->mValue.number = NumberUtil::POSITIVE_INFINITY();
+      pdestVal->mValue.number = NumberUtil::NaN();
     }
     break;
   }
@@ -24734,8 +24734,8 @@ public:
     struct ActionEntry;
 
     enum ActionLevel {
-        AL_Highest = 0,
-        AL_Count_ = 7
+        AL_Highest,
+        AL_Total = 7
     };
 
     struct ActionQueueEntry {
@@ -24745,7 +24745,7 @@ public:
     };
 
     struct ActionQueueType {
-        ActionQueueEntry Entries[AL_Count_];
+        ActionQueueEntry Entries[AL_Total];
         int ModId;
         ActionEntry* pFreeEntry;
         unsigned int FreeEntriesCount;
@@ -24788,7 +24788,7 @@ public:
 };
 
 void MovieRoot::ActionQueueType::Clear() {
-    for (unsigned int i = 0; i < AL_Count_; ++i) {
+    for (unsigned int i = 0; i < AL_Total; ++i) {
         ActionQueueIterator iter(static_cast<ActionLevel>(i), this);
         while (iter.getNext() != 0) {
         }
@@ -35428,16 +35428,25 @@ enum BuiltinTraitsType
     Traits_Function,
     Traits_Dictionary,
     Traits_Vector_object,
-    Traits_Vector_int,
+    Traits_QName,
     Traits_XML,
     Traits_XMLList,
     Traits_Activation,
     Traits_Catch,
-    Traits_QName,
+    Traits_DisplayObject_Begin,
+    Traits_DisplayObject = Traits_DisplayObject_Begin,
     Traits_InteractiveObject,
     Traits_Shape,
     Traits_MorphShape,
-    Traits_AVM1Movie
+    Traits_AVM1Movie,
+    Traits_Bitmap,
+    Traits_SimpleButton,
+    Traits_DisplayObjectContainer,
+    Traits_Sprite,
+    Traits_MovieClip,
+    Traits_Stage,
+    Traits_Loader,
+    Traits_DisplayObject_End
 };
 
 // src: GFx/AS3/AS3_Traits.h:333 (offsets Flags +0x70, pParent +0x90 per disassembly)
@@ -46319,10 +46328,14 @@ namespace Scaleform
                 {
                     AL_Highest,
                     AL_High,
-                    AL_ControllerEvents,
-                    AL_Manual,
+                    AL_EnterFrame,
                     AL_Frame,
-                    AL_EnterFrame
+                    AL_ControllerEvents,
+                    AL_Render,
+                    AL_Count_,
+                    AL_Lowest = AL_Render,
+                    AL_Manual = AL_Count_,
+                    AL_Total
                 };
 
                 struct ActionEntry
@@ -46406,10 +46419,14 @@ namespace Scaleform
                 {
                     AL_Highest,
                     AL_High,
-                    AL_ControllerEvents,
-                    AL_Manual,
+                    AL_EnterFrame,
                     AL_Frame,
-                    AL_EnterFrame
+                    AL_ControllerEvents,
+                    AL_Render,
+                    AL_Count_,
+                    AL_Lowest = AL_Render,
+                    AL_Manual = AL_Count_,
+                    AL_Total
                 };
 
                 struct ActionEntry
@@ -54687,14 +54704,9 @@ enum BuiltinTraitsType {
   Traits_String,
   Traits_Namespace,
   Traits_Array,
-  Traits_ByteArray,
   Traits_Date,
   Traits_Function,
   Traits_Dictionary,
-  Traits_Vector_int,
-  Traits_Vector_uint,
-  Traits_Vector_double,
-  Traits_Vector_String,
   Traits_Vector_object,
   Traits_QName,
   Traits_XML,
@@ -75310,14 +75322,9 @@ enum BuiltinTraitsType
     Traits_String,
     Traits_Namespace,
     Traits_Array,
-    Traits_ByteArray,
     Traits_Date,
     Traits_Function,
     Traits_Dictionary,
-    Traits_Vector_int,
-    Traits_Vector_uint,
-    Traits_Vector_double,
-    Traits_Vector_String,
     Traits_Vector_object,
     Traits_QName,
     Traits_XML,
@@ -141452,7 +141459,7 @@ namespace ASUtils
 
 namespace NumberUtil
 {
-    double POSITIVE_INFINITY();
+    double NaN();
     double POSITIVE_ZERO();
     double StringToDouble(const char* str, unsigned long strLen, unsigned long* offset);
     double StringToInt(const char* str, unsigned long strLen, long radix, unsigned long* offset);
@@ -141791,7 +141798,7 @@ CheckResult Value::Convert2NumberInternal(Number& result, KindType kind) const
         unsigned long ws = ASUtils::SkipWhiteSpace(tail);
         __int64 byteIdx = UTF8Util::GetByteIndex(ws, pstr + offset, len - offset);
         if (static_cast<unsigned long>(offset + byteIdx) < len)
-            result = NumberUtil::POSITIVE_INFINITY();
+            result = NumberUtil::NaN();
         else
             result = d;
         return true;
@@ -141837,7 +141844,7 @@ inline CheckResult Value::Convert2NumberInline(Number& result) const
     switch (kind)
     {
     case kUndefined:
-        result = NumberUtil::POSITIVE_INFINITY();
+        result = NumberUtil::NaN();
         break;
     case kBoolean:
         result = value.VS._1.VBool ? 1.0 : NumberUtil::POSITIVE_ZERO();

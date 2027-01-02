@@ -1170,13 +1170,38 @@ namespace Scaleform
 }   // namespace ns_Scaleform_HeapPT_AllocLite_ReallocInPlace
 
 // @f4 0x142121e30  Scaleform/kernel/heappt/HeapPT_AllocLite.cpp:174
+namespace Scaleform
+{
+namespace HeapPT
+{
+struct AllocLite
+{
+    char pad0[0x28];
+    unsigned __int64 FreeBlocks; // +0x28
+};
+}
+}
+
+namespace Scaleform
+{
+namespace HeapPT
+{
+struct TreeSeg
+{
+    char pad0[0x20];
+    int64_t Buffer; // +0x20
+};
+}
+}
+
 extern void Scaleform_RadixTree_Remove_DualTNode_AllocLite_AddrAccessor(uint64_t, uint64_t);
 extern void Scaleform_RadixTreeMulti_Remove_HeapPT(uint64_t, uint64_t);
 
 void Scaleform_HeapPT_AllocLite_ReleaseSegment(int64_t self,int64_t seg)
 {
-  int64_t buffer = *(int64_t *)(seg + 0x20);
-  *(int64_t *)(self + 0x28) -= *(int64_t *)(buffer + 0x48);
+  int64_t buffer = reinterpret_cast<Scaleform::HeapPT::TreeSeg *>(seg)->Buffer;
+  reinterpret_cast<Scaleform::HeapPT::AllocLite
+  *>(self)->FreeBlocks -= *(int64_t *)(buffer + 0x48);
   Scaleform_RadixTreeMulti_Remove_HeapPT((uint64_t)(self + 0x18), (uint64_t)(buffer));
   Scaleform_RadixTree_Remove_DualTNode_AllocLite_AddrAccessor((uint64_t)(self + 0x20), (uint64_t)(buffer));
 }
@@ -1371,6 +1396,20 @@ namespace Scaleform
 
 // @f4 0x1421220b0  Scaleform/kernel/sf_radixtree.h:353
 namespace ns_Scaleform_RadixTreeMulti_Remove_HeapPT {
+namespace Scaleform
+{
+namespace HeapPT
+{
+struct DualTNode
+{
+    char pad0[0x10];
+    uint64_t Parent; // +0x10
+    uint64_t Child_0; // +0x18
+    uint64_t Child_1; // +0x20
+};
+}
+}
+
 struct DualTNode { char pad00[0x10]; DualTNode* Parent; DualTNode* Child[2]; };   // the members used here
 struct RadixTree_DualTNode { DualTNode* Root; };   // the members used here
 struct Scaleform_RadixTreeMulti { RadixTree_DualTNode Tree; };   // the members used here
@@ -1391,6 +1430,7 @@ void Scaleform_RadixTreeMulti_Remove_HeapPT(Scaleform_RadixTreeMulti* self, Dual
     DualTNode* t4;
     DualTNode* t5;
     uint64_t t0 = *(uint64_t*)(node);
+    Scaleform::HeapPT::DualTNode* pDualTNode = reinterpret_cast<Scaleform::HeapPT::DualTNode*>(t0);
     if (t0 != (uint64_t)node) {
         t1 = *(uint64_t*)(reinterpret_cast<uint8_t*>(node) + 0x8);
         *(uint64_t*)((uint8_t*)t1) = t0;
@@ -1405,10 +1445,10 @@ void Scaleform_RadixTreeMulti_Remove_HeapPT(Scaleform_RadixTreeMulti* self, Dual
                 *(uint64_t*)(((uint8_t*)t2 + (reinterpret_cast<uint64_t>(t3) != (uint64_t)node) * 8) + 0x18) = t0;
                 v0 = (uint64_t)(reinterpret_cast<uint64_t>(t3) != (uint64_t)node);
             }
-            *(uint64_t*)((uint8_t*)t0 + 0x10) = reinterpret_cast<uint64_t>(t2);
+            pDualTNode->Parent = reinterpret_cast<uint64_t>(t2);
             t4 = node->Child[0];
             if (t4 != (uint64_t)0) {
-                *(uint64_t*)((uint8_t*)t0 + 0x18) = reinterpret_cast<uint64_t>(t4);
+                pDualTNode->Child_0 = reinterpret_cast<uint64_t>(t4);
                 t4->Parent = reinterpret_cast<DualTNode*>(t0);
                 v1 = t4;
             } else {
@@ -1416,7 +1456,7 @@ void Scaleform_RadixTreeMulti_Remove_HeapPT(Scaleform_RadixTreeMulti* self, Dual
             }
             t5 = node->Child[1];
             if (t5 != (uint64_t)0) {
-                *(uint64_t*)((uint8_t*)t0 + 0x20) = reinterpret_cast<uint64_t>(t5);
+                pDualTNode->Child_1 = reinterpret_cast<uint64_t>(t5);
                 t5->Parent = reinterpret_cast<DualTNode*>(t0);
                 v2 = t5;
             } else {

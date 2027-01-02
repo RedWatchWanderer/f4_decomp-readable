@@ -8,7 +8,7 @@
 #include "AITimer.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
@@ -322,7 +322,6 @@ public:
 class CombatObject : public RefCounted
 {
 public:
-	__forceinline void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 };
 
 class CombatAimController : public CombatObject

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/NiRTTI.h"
 
 // @f4 0x141c77d10  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:75
@@ -38,11 +38,11 @@ void NiPSysResetOnLoopCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c77d50  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:95
-void NiTimeController_IsEqual();
+bool NiTimeController_IsEqual();
 
-void NiPSysResetOnLoopCtlr_IsEqual(void)
+bool NiPSysResetOnLoopCtlr_IsEqual(void)
 {
-    NiTimeController_IsEqual();
+    return NiTimeController_IsEqual();
 }
 
 // @f4 0x141c77d60  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:72
@@ -97,7 +97,7 @@ NiPSysResetOnLoopCtlr* NiPSysResetOnLoopCtlr_CreateObject()
     scope.Enter(0x3e);
 
     NiPSysResetOnLoopCtlr* controller = static_cast<NiPSysResetOnLoopCtlr*>(
-        MemoryManager::Instance().Allocate(sizeof(NiPSysResetOnLoopCtlr), 0, false));
+        operator new(sizeof(NiPSysResetOnLoopCtlr)));
     if (controller)
     {
         NiTimeController_ctor(controller);
@@ -189,7 +189,7 @@ void* NiPSysResetOnLoopCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiTimeController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

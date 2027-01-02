@@ -27,7 +27,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1404bd050  shared/tesforms/gameplay/BGSSoundCategory.cpp:98
 namespace ns_BGSSoundCategory_dtor {
@@ -1176,7 +1176,7 @@ BGSSoundCategoryFormFactory* BGSSoundCategoryFormFactory_DeletingDestructor(BGSS
     IFormFactory_UnregisterFormFactory(0x86);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -1202,7 +1202,7 @@ SoundCategoryFactory* ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_scalar
 
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -1240,7 +1240,7 @@ BGSSoundCategory* BGSSoundCategory_ScalarDeletingDestructor(BGSSoundCategory* ob
     object->vtableTESFullName = BaseFormComponent_vftable;
     TESForm_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1257,7 +1257,7 @@ void* BSISoundCategory_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1302,7 +1302,7 @@ BGSSoundCategory* ConcreteFormFactory<BGSSoundCategory, static_cast<ENUM_FORM_ID
     const int initialized = 2;
 
     const size_t objectSize = 0x78;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSSoundCategory_ctor(storage);
     }

@@ -10,7 +10,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <xmemory>
 #include <xutility>
 #include <chrono>
@@ -25,10 +25,22 @@
 
 // @f4 0x1425da080  bsplatform/BSCoreServicesManager.cpp:59
 // src: REASONED initializes selected object fields from the argument and defaults.
+namespace BSPlatform
+{
+struct BSCoreServicesManager
+{
+    uint64_t pParent; // +0x0
+    int iMotdProductId; // +0x8
+    char padC[0x4];
+    uint64_t sCachedMotdMessage_pString; // +0x10
+};
+}
+
 uint8_t* InitializeFieldsFromArgumentAt0And8And10And18(uint8_t* fields, uint64_t apParent) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = apParent;
-    *reinterpret_cast<uint32_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
+    BSPlatform::BSCoreServicesManager* pThis = reinterpret_cast<BSPlatform::BSCoreServicesManager*>(fields);
+    pThis->pParent = apParent;
+    pThis->iMotdProductId = 0;
+    pThis->sCachedMotdMessage_pString = 0;
     *reinterpret_cast<uint32_t*>(fields + 24) = 0;
     return fields;
 }
@@ -52,7 +64,7 @@ void BSPlatform_BSCoreServicesManager_dtor(BSCoreServicesManager* object)
     void* payload = object->sCachedMotdMessage_pString;
     if (payload != 0)
     {
-        MemoryManager::Instance().Deallocate((TriggerEnterEventSink*)payload, false);
+        operator delete[]((TriggerEnterEventSink*)payload);
         object->sCachedMotdMessage_pString = 0;
     }
 }
@@ -73,7 +85,7 @@ void BSPlatform_BSCoreServicesManager_Initialize(ValueHolder *self, uint32_t aiM
 // @f4 0x1425da120  bsplatform/BSCoreServicesManager.cpp:82
 // src: REASONED sets the field to the observed constant.
 void BSPlatform_BSCoreServicesManager_Shutdown(uint32_t* fields) {
-    fields[2] = 0x0;
+    reinterpret_cast<BSPlatform::BSCoreServicesManager*>(fields)->iMotdProductId = 0x0;
 }
 
 // @f4 0x1425da130  bsplatform/BSCoreServicesManager.cpp:90
@@ -88,14 +100,14 @@ struct TargetObject
     uint64_t unk00;
     uint8_t unk08;
     uint8_t unk09;
-    uint8_t unk0a;
+    uint8_t bInitialized;
     uint8_t unk0b;
 };
 
 extern "C" bool BSPlatform_BSCoreServicesManager_IsPlatformInitialized(TargetObject* self)
 {
     TargetObject* target = (TargetObject*)self->unk00;
-    if (target != nullptr && target->unk0a != 0)
+    if (target != nullptr && target->bInitialized != 0)
     {
         return true;
     }
@@ -207,9 +219,6 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
-    __forceinline void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_char; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
@@ -391,9 +400,6 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
-    __forceinline void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_BSExternalServerStatusInfo; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
@@ -453,7 +459,7 @@ struct FuncBase { ~FuncBase(); uint8_t pad[0x18]; FuncImpl* impl; };
 struct Func : FuncBase { __forceinline Func(const void* lambda); };
 
 Func::Func(const void* lambda) {
-    FuncImpl* p = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    FuncImpl* p = (FuncImpl*)operator new(0x20);
     if (!p) std::_Xbad_alloc();
     p->vtable = std_Func_impl_vftable_lambda_b868380e;
     p->a = *(const uint64_t*)lambda;
@@ -484,7 +490,7 @@ struct FuncBase { ~FuncBase(); uint8_t pad[0x18]; FuncImpl* impl; };
 struct Func : FuncBase { __forceinline Func(const void* lambda); };
 
 Func::Func(const void* lambda) {
-    FuncImpl* p = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    FuncImpl* p = (FuncImpl*)operator new(0x20);
     if (!p) std::_Xbad_alloc();
     p->vtable = std_Func_impl_vftable_lambda_d63480f7;
     p->a = *(const uint64_t*)lambda;
@@ -1469,7 +1475,7 @@ void* bnet_impl_UniquePtrFactory_StaticCast_Status_ExtServerStatusResult_BSCoreS
 // @f4 0x1425db720  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_b868380e {
 static inline void* Alloc32(size_t n) {
-    return MemoryManager::Instance().Allocate(n * 32, 0, false);
+    return operator new(n * 32);
 }
 void* std_Allocate_lambda_b868380e(size_t _Count) {
     void* _Ptr = 0;
@@ -1485,7 +1491,7 @@ void* std_Allocate_lambda_b868380e(size_t _Count) {
 // @f4 0x1425db790  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_d63480f7 {
 static inline void* Alloc32(size_t n) {
-    return MemoryManager::Instance().Allocate(n * 32, 0, false);
+    return operator new(n * 32);
 }
 void* std_Allocate_lambda_d63480f7(size_t _Count) {
     void* _Ptr = 0;
@@ -1506,7 +1512,7 @@ extern char std_Func_impl_vftable_lambda_b868380e;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_b868380e(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_b868380e;
@@ -1523,7 +1529,7 @@ extern char std_Func_impl_vftable_lambda_d63480f7;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_BSExternalServerStatusInfo(CallbackOwner* owner, const CallbackCapture* capture)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_d63480f7;
@@ -1540,7 +1546,7 @@ extern char std_Func_impl_vftable_lambda_b868380e;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_b868380e(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_b868380e;
@@ -1558,7 +1564,7 @@ extern char std_Func_impl_vftable_lambda_d63480f7;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_d63480f7(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_d63480f7;
@@ -1576,7 +1582,7 @@ extern char std_Func_impl_vftable_lambda_b868380e;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_b868380e(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_b868380e;
@@ -1615,7 +1621,7 @@ struct LambdaVal {
 
 void std_Func_class_Reset_alloc_BSExternalServerStatusInfo(std__Func_class *func, LambdaVal *_Val, void *_Ax) // src: PDB 1.10.155
 {
-	FuncImpl *impl = (FuncImpl *)MemoryManager::Instance().Allocate(0x20, 0, false);
+	FuncImpl *impl = (FuncImpl *)operator new(0x20);
 	if (impl == nullptr) {
 		std::_Xbad_alloc();
 		__debugbreak();

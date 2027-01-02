@@ -12,7 +12,9 @@
 #include "types/MovementMessage.h"
 #include "BSPathingLocation.h"
 #include "types/BSPathingDoor.h"
+#include "types/BSPathingNode.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1424cac60  bspathfinding/BSPathingNode.cpp:33
 namespace ns_BSPathingNode_ctor {
@@ -129,7 +131,7 @@ BSPathingNode* BSPathingNode_ctor_BSPathingDoor(BSPathingNode* self, const BSPat
 {
     BSPathingLocation_ctor_2(reinterpret_cast<BSPathingLocation*>(self), &arLocation);
 
-    void* owner = MemoryManager::Instance().Allocate(0x20, 0, false);
+    void* owner = operator new(0x20);
     BSPathingDoor* created = owner ? MovementMessageActivateDoor_ctor(reinterpret_cast<BSPathingDoor*>(owner), aspDoor) : 0;
 
     self->spActionAtNode.object = created;
@@ -344,11 +346,6 @@ class BSPathingNode
 public:
     BSPathingNode* Copy() const;
 
-    static void* operator new(size_t aSize) throw()
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
-
     BSPathingLocation Location;
     BSTSmartPointer<MovementMessage> spActionAtNode;
     NiPoint3 Tangent;
@@ -372,12 +369,12 @@ struct Counted {
 void BSPathingNode_SetActionAtNode(char* object, Counted* const* source)
 {
     Counted* incoming = *source;
-    Counted* old = *reinterpret_cast<Counted**>(object + 0x30);
+    Counted* old = reinterpret_cast<Counted*&>(reinterpret_cast<BSPathingNode*>(object)->spActionAtNode);
     if (incoming != old) {
         if (incoming) {
             _InterlockedIncrement(&incoming->uiRefCount);
         }
-        *reinterpret_cast<Counted**>(object + 0x30) = incoming;
+        reinterpret_cast<Counted*&>(reinterpret_cast<BSPathingNode*>(object)->spActionAtNode) = incoming;
         if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
             delete old;
         }
@@ -394,9 +391,9 @@ struct Source {
 uint32_t MovementMessageActivateDoor_GetClassType();
 
 // Answers whether the object's source (+0x30) reports the id MovementMessageActivateDoor_GetClassType returns.
-bool BSPathingNode_IsTeleportDoorNode(char* object)
+bool BSPathingNode_IsTeleportDoorNode(BSPathingNode* object)
 {
-    Source* source = *reinterpret_cast<Source**>(object + 0x30);
+    Source* source = reinterpret_cast<Source*&>(object->spActionAtNode);
     if (source) {
         uint32_t id = source->GetType();
         if (id == MovementMessageActivateDoor_GetClassType()) {
@@ -470,12 +467,11 @@ void BSPathingNode::SetTeleportDoor(BSTSmartPointer_BSPathingDoor* aspDoor)
         {
             BSPathingLocation_SetLocation(this, markerLoc);
         }
-        void* memory = MemoryManager::Instance().Allocate(0 + 0x20, 0, false);
+        void* memory = operator new(0 + 0x20);
         Object4* value7 = (Object4*)memory;
         if (memory != 0)
         {
-            Object4* result6 = MovementMessageActivateDoor_ctor(memory, aspDoor);
-            value7 = result6;
+            value7 = MovementMessageActivateDoor_ctor(memory, aspDoor);
         }
         if (value7 != (void*)spActionAtNode)
         {

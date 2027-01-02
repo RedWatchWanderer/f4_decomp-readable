@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiTransform.h"
 #include <DirectXMath.h>
 #include "Setting.h"
@@ -2341,19 +2342,16 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 
 void CullingJob_KillSDM()
 {
-    const uint64_t value41 = BSTSingletonSDMBase_pinstanceS_BatchCull;
-    if (value41 != 0) {
-        CullingJob_BatchCull_dtor(value41);
+    if (BSTSingletonSDMBase_pinstanceS_BatchCull != 0) {
+        CullingJob_BatchCull_dtor(BSTSingletonSDMBase_pinstanceS_BatchCull);
         BSTSingletonSDMBase_pinstanceS_BatchCull = 0;
     }
-    const uint64_t value321 = BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
-    if (value321 != 0) {
-        ScrapHeap_dtor((value321 + 8));
+    if (BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap != 0) {
+        ScrapHeap_dtor((BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap + 8));
         BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap = 0;
     }
-    const uint64_t value641 = BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
-    if (value641 != 0) {
-        ScrapHeap_dtor((value641 + 8));
+    if (BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap != 0) {
+        ScrapHeap_dtor((BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap + 8));
         BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap = 0;
     }
 }
@@ -2846,13 +2844,13 @@ struct BSEventFlag;
 struct BatchCull
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char BatchParamA; // +0x8
     uint8_t pad9[0x17];
     unsigned char m20; // +0x20
     uint8_t pad21[0x17];
-    unsigned char m38; // +0x38
+    unsigned char BatchCompleteEvent; // +0x38
     uint8_t pad39[0x7];
-    unsigned char m40; // +0x40
+    unsigned char BatchList; // +0x40
     uint8_t pad41[0x7];
     int SubGroupAllocLock; // +0x48
 };
@@ -2895,8 +2893,8 @@ BatchCull* CullingJob_BatchCull_ctor(BatchCull* apArg1)
     StackObj50 tmp;
     __int64 tmp2;
     BSTSingletonSDMBase_pinstanceS_BatchCull = apArg1;
-    BSTArrayHeapAllocator_ctor(&apArg1->m8);
-    Object2* sub = (Object2*)&apArg1->m8;
+    BSTArrayHeapAllocator_ctor(&apArg1->BatchParamA);
+    Object2* sub = (Object2*)&apArg1->BatchParamA;
     BSTArrayBase_ctor(&sub->m10);
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     tmp.m8 = sub;
@@ -2907,9 +2905,9 @@ BatchCull* CullingJob_BatchCull_ctor(BatchCull* apArg1)
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     tmp.m8 = sub2;
     BSTArrayBase_InitialReserve(&sub2->m10, &tmp, 0x100, 0x28);
-    BSEventFlag* sub3 = (BSEventFlag*)&apArg1->m38;
+    BSEventFlag* sub3 = (BSEventFlag*)&apArg1->BatchCompleteEvent;
     sub3->hEvent = CreateEventA(0, 0 + 1, 0, 0);
-    BSJobs_JobList_ctor(&apArg1->m40, BSFixedString_ctor_char(&tmp2, "BatchCull"), 0, 4, 0x4000, 0x800, 0, sub3, 1);
+    BSJobs_JobList_ctor(&apArg1->BatchList, BSFixedString_ctor_char(&tmp2, "BatchCull"), 0, 4, 0x4000, 0x800, 0, sub3, 1);
     BSFixedString_dtor(&tmp2);
     apArg1->SubGroupAllocLock = 0;
     return apArg1;
@@ -2946,7 +2944,7 @@ extern "C" void ScrapHeap_ctor(void* self, uint32_t count, uint32_t itemSize);
 
 struct SubGroupScrapHeap {
     uint8_t unk00[8];
-    uint8_t unk08[0x90];
+    uint8_t SGScrapHeap[0x90];
     uint32_t Lock;
 };
 
@@ -2954,7 +2952,7 @@ extern "C" SubGroupScrapHeap* CullingJob_SubGroupScrapHeap_ctor(SubGroupScrapHea
 {
     BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap = self;
     uint32_t count = ScrapHeap_QMaxMemory(self);
-    ScrapHeap_ctor(&self->unk08, count, 0x10000);
+    ScrapHeap_ctor(&self->SGScrapHeap, count, 0x10000);
     self->Lock = 0;
     return self;
 }
@@ -3195,7 +3193,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_bool {
 struct BSTScatterTableEntry_NiAVObject_ptr_bool { char pad00[0x10]; BSTScatterTableEntry_NiAVObject_ptr_bool* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_bool(BSTScatterTableEntry_NiAVObject_ptr_bool* self, uint32_t flags) {
@@ -3303,7 +3301,7 @@ void* BSCullingProcess_scalar_deleting_dtor(BSCullingProcess* object, uint32_t f
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3318,7 +3316,7 @@ void* CullingJob_BatchCull_scalar_deleting_dtor(void* apArg1, int apArg2)
     CullingJob_BatchCull_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3350,7 +3348,7 @@ BatchParam* CullingJob_BatchCull_BatchParam_scalar_deleting_dtor(BatchParam* apT
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -3381,7 +3379,7 @@ CullerArenaScrapHeap* CullerArenaScrapHeap::CullerArenaScrapHeap_scalar_deleting
 	unk08.ScrapHeap_dtor();
 	BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap = 0;
 	if (a_flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3396,7 +3394,7 @@ extern "C" void* CullingJob_SubGroupScrapHeap_scalar_deleting_dtor(void* self, u
     ScrapHeap_dtor(static_cast<uint8_t*>(self) + 8);
     BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap = 0;
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3460,6 +3458,17 @@ template unsigned int BSTArray<ns_BSTArray_CullingJob_BatchCull_CullParam_BSTArr
 
 // @f4 0x141cd0880  bsmain/BSCullingProcess.cpp:883
 namespace ns_CullingJob_BatchCull_AddGroupToBatch {
+namespace CullingJob
+{
+struct BatchCull
+{
+    char pad0[0x10];
+    unsigned int BatchParamA_iAllocSize; // +0x10
+    char pad14[0x4];
+    unsigned int BatchParamA_iSize; // +0x18
+};
+}
+
 typedef uint64_t code_t(...);
 
 extern "C" uint64_t BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_Add(int64_t *a1);
@@ -3471,7 +3480,7 @@ void CullingJob_BatchCull_AddGroupToBatch(int64_t self, uint64_t apGroup, bool a
     uint64_t *pu4;
     int64_t *pl2;
 
-    if (*(uint32_t *)(self + 0x18) < *(uint32_t *)(self + 0x10)) {
+    if (reinterpret_cast<CullingJob::BatchCull*>(self)->BatchParamA_iSize < reinterpret_cast<CullingJob::BatchCull*>(self)->BatchParamA_iAllocSize) {
         u3 = (uint32_t)BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_Add((int64_t *)(self + 8));
         pu4 = (uint64_t *)((uint64_t)u3 * 0x68 + *(int64_t *)(self + 8));
         *(pu4 + 1) = apCustomCamera;
@@ -4622,23 +4631,23 @@ extern "C" void BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPag
 
 // A 0x3a70-byte block header; the fields below are the ones this unit touches.
 struct Block {
-    uint64_t unk00;
+    uint64_t pHead;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint32_t unk30;
+    uint64_t pCurrHeadPos;
+    uint32_t Size;
 };
 
 void BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_ClearFront(Block* self, bool abFreeMemory) {
-    uint64_t base = self->unk00;
-    self->unk28 += 0x3a70;
+    uint64_t base = self->pHead;
+    self->pCurrHeadPos += 0x3a70;
     uint64_t limit = base + 0x3a70;
-    if (self->unk28 >= limit) {
+    if (self->pCurrHeadPos >= limit) {
         BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(self, abFreeMemory);
     }
-    --self->unk30;
+    --self->Size;
 }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_ClearFront
 
@@ -4840,13 +4849,13 @@ namespace ns_BSCullingProcess_GetRTTI {
 class NiRTTI;
 extern char BSCullingProcess_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class BSCullingProcess
 {
 public:
     const void* BSCullingProcess_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::BSCullingProcess_GetRTTI() const
+const void* BSCullingProcess::BSCullingProcess_GetRTTI() const
 {
     return &BSCullingProcess_ms_RTTI;
 }
@@ -5618,8 +5627,7 @@ uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(BSTOb
     uint64_t result;
     Page* value131 = self->pHead;
     Page* pnext = value131->pNext;
-    Page* value231 = self->pCurr;
-    if (value131 == value231) {
+    if (value131 == self->pCurr) {
         self->ppTail = reinterpret_cast<Page**>(self);
         self->pCurrAddPos = nullptr;
         self->pCurrHeadPos = nullptr;
@@ -5633,8 +5641,7 @@ uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(BSTOb
         self->pHead = pnext;
         result = callResult671;
     } else {
-        Page* value861 = self->pAvail;
-        value131->pNext = value861;
+        value131->pNext = self->pAvail;
         Page* value971 = self->pHead;
         self->pHead = pnext;
         self->pAvail = value971;

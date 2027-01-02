@@ -8,7 +8,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c76d00  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:69
 namespace ns_NiPSysPositionModifier_CreateClone {
@@ -39,7 +39,7 @@ struct NiPSysPositionModifier
 NiObject* NiPSysPositionModifier_CreateClone(NiPSysPositionModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysPositionModifier_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysPositionModifier), 0, false);
+	void* memory = operator new(sizeof(NiPSysPositionModifier));
 	NiPSysPositionModifier* clone;
 	if (memory) {
 		NiPSysModifier_ctor(memory);
@@ -86,11 +86,11 @@ void NiPSysPositionModifier_SaveBinary(void)
 }
 
 // @f4 0x141c76e20  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:104
-void NiPSysModifier_IsEqual();
+bool NiPSysModifier_IsEqual();
 
-void NiPSysPositionModifier_IsEqual(void)
+bool NiPSysPositionModifier_IsEqual(void)
 {
-    NiPSysModifier_IsEqual();
+    return NiPSysModifier_IsEqual();
 }
 
 // @f4 0x141c76e30  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:81
@@ -222,7 +222,7 @@ void* NiPSysPositionModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

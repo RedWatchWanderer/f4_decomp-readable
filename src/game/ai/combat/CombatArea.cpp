@@ -20,7 +20,7 @@
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include <xmmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <float.h>
 #include "BSFixedString.h"
@@ -168,7 +168,7 @@ struct CombatArea {
     void* unk08;
     CombatController* pCombatController;
     TESForm* pOwner;        // 18
-    uint8_t unk20[8];   // 20
+    uint8_t UpdateTimer[8];   // 20
     uint32_t ePriority;     // 28
     uint8_t bEnabled;      // 2C
     uint8_t bActive;      // 2D
@@ -185,7 +185,7 @@ void CombatArea_SaveGame(CombatArea* area, BGSSaveGameBuffer* apSaveGameBuffer)
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &area->ePriority, 4, 4, 0);
     CombatAreaBaseWrite(apSaveGameBuffer, area->bEnabled);
     CombatAreaBaseWrite(apSaveGameBuffer, area->bActive);
-    AITimer_SaveGame(area->unk20, apSaveGameBuffer);
+    AITimer_SaveGame(area->UpdateTimer, apSaveGameBuffer);
 }
 }   // namespace ns_CombatArea_SaveGame
 
@@ -205,7 +205,7 @@ struct CombatArea {
     void* unk08;
     CombatController* pCombatController;        // 10 (cleared on load)
     void* pOwner;        // 18 (a form)
-    uint8_t unk20[8];   // 20
+    uint8_t UpdateTimer[8];   // 20
     uint32_t ePriority;     // 28
     uint8_t bEnabled;      // 2C
     uint8_t bActive;      // 2D
@@ -227,7 +227,7 @@ void CombatArea_LoadGame(CombatArea* area, BGSLoadGameBuffer* apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &area->ePriority, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &area->bEnabled, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &area->bActive, 1, 1);
-    AITimer_LoadGame(area->unk20, apLoadGameBuffer);
+    AITimer_LoadGame(area->UpdateTimer, apLoadGameBuffer);
 }
 }   // namespace ns_CombatArea_LoadGame
 
@@ -936,7 +936,7 @@ void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, void* form,
 // src: RTTI (.?AVCombatAreaStandard@@, a CombatArea); fields from this function
 struct CombatAreaStandard {
     uint8_t unk00[0x30];
-    uint8_t unk30[0xa0];  // 30
+    uint8_t Shape[0xa0];  // 30
     TESForm* pSpace;          // D0
     float fBaseRadius;          // D8
 };
@@ -948,7 +948,7 @@ void CombatArea_SaveGame(CombatAreaStandard* area, BGSSaveGameBuffer* buffer);  
 void CombatAreaStandard_SaveGame(CombatAreaStandard* area, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatArea_SaveGame(area, apSaveGameBuffer);
-    CombatMathUtilities_Save_Shape(apSaveGameBuffer, area->unk30);
+    CombatMathUtilities_Save_Shape(apSaveGameBuffer, area->Shape);
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, area->pSpace, 0);
     CombatAreaWrite(apSaveGameBuffer, area->fBaseRadius);
 }
@@ -966,7 +966,7 @@ void* TESForm_GetFormByNumericID(uint32_t formID);                              
 class TESForm;
 struct CombatAreaStandard {
     uint8_t unk00[0x30];
-    uint8_t unk30[0xa0];  // 30
+    uint8_t Shape[0xa0];  // 30
     void* pSpace;          // D0
     float fBaseRadius;          // D8
 };
@@ -978,7 +978,7 @@ void CombatArea_LoadGame(CombatAreaStandard* area, BGSLoadGameBuffer* buffer);  
 void CombatAreaStandard_LoadGame(CombatAreaStandard* area, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatArea_LoadGame(area, apLoadGameBuffer);
-    CombatMathUtilities_Load_Shape(apLoadGameBuffer, area->unk30);
+    CombatMathUtilities_Load_Shape(apLoadGameBuffer, area->Shape);
     {
         uint32_t formID = 0;
         BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);
@@ -1199,14 +1199,14 @@ struct BGSSaveGameBuffer;
 struct CombatAreaHoldPosition
 {
     uint8_t pad0[0xe8];
-    unsigned char me8; // +0xe8
+    unsigned char HoldAreaArray; // +0xe8
     int8_t pade9[0xf];
     int HoldAreaArray_iSize; // +0xf8
     uint8_t padfc[0x4];
-    unsigned char m100; // +0x100
+    unsigned char InvalidateAreaTimer; // +0x100
     uint8_t pad101[0x7];
     int iActiveAreaIndex; // +0x108
-    __forceinline CombatAreaHoldPosition(const CombatAreaHoldPosition& rhs_) { me8 = rhs_.me8; HoldAreaArray_iSize = rhs_.HoldAreaArray_iSize; m100 = rhs_.m100; iActiveAreaIndex = rhs_.iActiveAreaIndex; memcpy(pad0, rhs_.pad0, sizeof(pad0)); memcpy(pade9, rhs_.pade9, sizeof(pade9)); memcpy(padfc, rhs_.padfc, sizeof(padfc)); memcpy(pad101, rhs_.pad101, sizeof(pad101)); }
+    __forceinline CombatAreaHoldPosition(const CombatAreaHoldPosition& rhs_) { HoldAreaArray = rhs_.HoldAreaArray; HoldAreaArray_iSize = rhs_.HoldAreaArray_iSize; InvalidateAreaTimer = rhs_.InvalidateAreaTimer; iActiveAreaIndex = rhs_.iActiveAreaIndex; memcpy(pad0, rhs_.pad0, sizeof(pad0)); memcpy(pade9, rhs_.pade9, sizeof(pade9)); memcpy(padfc, rhs_.padfc, sizeof(padfc)); memcpy(pad101, rhs_.pad101, sizeof(pad101)); }
     CombatAreaHoldPosition() {}
 };
 
@@ -1273,7 +1273,7 @@ void CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGame
 
     CombatAreaReference_SaveGame(apArg1, apSaveGameBuffer);
     int holdAreaArraySize;
-    if (&apArg1->me8 != 0)
+    if (&apArg1->HoldAreaArray != 0)
     {
         holdAreaArraySize = apArg1->HoldAreaArray_iSize;
     }
@@ -1291,7 +1291,7 @@ void CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGame
         __int64 cur2 = 0;
         do
         {
-            Object2* sub = (Object2*)&apArg1->me8;
+            Object2* sub = (Object2*)&apArg1->HoldAreaArray;
             auto t3 = (uint8_t*)sub->m0;
             Object3* areaData = (Object3*)(t3 + cur2);
             BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, (uint8_t*)sub->m0 + cur2, 4, 4, 0);
@@ -1316,7 +1316,7 @@ void CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGame
             --cur;
         } while ((cur) != 0);
     }
-    AITimer_SaveGame(&apArg1->m100, apSaveGameBuffer);
+    AITimer_SaveGame(&apArg1->InvalidateAreaTimer, apSaveGameBuffer);
     auto t1 = apSaveGameBuffer->iBufferPosition;
     int value22 = t1 + 4;
     int value23 = apArg1->iActiveAreaIndex;
@@ -1326,7 +1326,6 @@ void CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGame
         int value20 = apArg1->iActiveAreaIndex;
         Help_1(apSaveGameBuffer, value22, value19, value23, value20);
     }
-    void* __restrict value24 = apSaveGameBuffer->Buffer;
     (*(int*)((uint8_t*)apSaveGameBuffer->Buffer + ((unsigned int)apSaveGameBuffer->iBufferPosition))) = value23;
     apSaveGameBuffer->iBufferPosition = value22;
 }
@@ -1342,7 +1341,7 @@ struct CombatAreaHoldPosition
     uint8_t pad0[0xe8];
     void* HoldAreaArray_pBuffer;
     uint8_t padf0[0x10];
-    unsigned char m100;
+    unsigned char InvalidateAreaTimer;
     uint8_t pad101[0x7];
     int32_t iActiveAreaIndex;
 };
@@ -1388,7 +1387,7 @@ void CombatAreaHoldPosition_LoadGame(CombatAreaHoldPosition* apThis, BGSLoadGame
             --remaining;
         } while (remaining != 0);
     }
-    AITimer_LoadGame((NiObject*)&apThis->m100, apLoadGameBuffer);
+    AITimer_LoadGame((NiObject*)&apThis->InvalidateAreaTimer, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->iActiveAreaIndex, 4, 4);
 }
 }   // namespace ns_CombatAreaHoldPosition_LoadGame
@@ -2897,6 +2896,7 @@ void CombatController::NotifyGroupMembers(void* arEvent, void* apIgnoreMember) {
 // @f4 0x140fff390  game/ai/combat/CombatGroup.h:582
 namespace ns_CombatGroup_NotifyMembers_CombatHoldPositionAreaInvalidatedEvent {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
+struct CombatHoldPositionAreaInvalidatedEvent;
 
 struct NiPointer_Actor;
 
@@ -2966,7 +2966,7 @@ void CombatGroup::NotifyMembers(const T& arEvent, Actor* apIgnoreMember) const  
 }
 
 // Instantiate the specialization the game uses.
-template void CombatGroup::NotifyMembers<CombatSuppressiveFireRequest>(const CombatSuppressiveFireRequest& arEvent, Actor* apIgnoreMember) const;
+template void CombatGroup::NotifyMembers<CombatHoldPositionAreaInvalidatedEvent>(const CombatHoldPositionAreaInvalidatedEvent& arEvent, Actor* apIgnoreMember) const;
 }   // namespace ns_CombatGroup_NotifyMembers_CombatHoldPositionAreaInvalidatedEvent
 
 // @f4 0x140fff480  game/ai/combat/CombatBlackboard.inl:387
@@ -4058,9 +4058,8 @@ void CombatArea_lambda_7ac1b119_operator_call(char*, uint32_t*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void BSTSetBase_SetForEachConstShimFunctor_lambda_7ac1b119_operator_call(char* self, char* akKey)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(akKey);
     char* value2 = *reinterpret_cast<char**>(self);
-    uint32_t out1 = value1;
+    uint32_t out1 = *reinterpret_cast<uint32_t*>(akKey);
     CombatArea_lambda_7ac1b119_operator_call(value2, &out1);
 }
 
@@ -4123,7 +4122,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatAreaHoldPosition>*
 {
     object->AutoRegisterCombatObject<CombatAreaHoldPosition>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4188,7 +4187,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatAreaReference>* ob
 {
     object->AutoRegisterCombatObject<CombatAreaReference>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4253,7 +4252,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatAreaShape>* object
 {
     object->AutoRegisterCombatObject<CombatAreaShape>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4318,7 +4317,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatAreaStandard>* obj
 {
     object->AutoRegisterCombatObject<CombatAreaStandard>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4374,7 +4373,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAreaHoldPosition, BSTCr
 {
     object->AutoRegisterCreator<CombatAreaHoldPosition, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4430,7 +4429,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAreaReference, BSTCreat
 {
     object->AutoRegisterCreator<CombatAreaReference, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4486,7 +4485,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAreaShape, BSTCreateFac
 {
     object->AutoRegisterCreator<CombatAreaShape, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4542,7 +4541,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAreaStandard, BSTCreate
 {
     object->AutoRegisterCreator<CombatAreaStandard, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4589,7 +4588,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAreaH
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatAreaHoldPosition, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4636,7 +4635,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAreaR
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatAreaReference, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4683,7 +4682,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAreaS
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatAreaShape, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4730,7 +4729,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAreaS
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatAreaStandard, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4766,7 +4765,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAreaHoldPosition, CombatO
 {
     object->BSTDerivedCreator<CombatAreaHoldPosition, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4802,7 +4801,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAreaReference, CombatObje
 {
     object->BSTDerivedCreator<CombatAreaReference, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4838,7 +4837,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAreaShape, CombatObjectBa
 {
     object->BSTDerivedCreator<CombatAreaShape, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4874,7 +4873,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAreaStandard, CombatObjec
 {
     object->BSTDerivedCreator<CombatAreaStandard, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4889,7 +4888,7 @@ void* BSTSet_scalar_deleting_dtor_TESObjectREFR(void* apArg1, int apArg2)
     BSTScatterTableBase_dtor_PipboyMapData((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4917,7 +4916,7 @@ void* ScalarDeletingDestructor(CombatBlackboardKey<BSTSet<BSPointerHandle<TESObj
 {
     CombatBlackboardMemberBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4947,7 +4946,7 @@ void* ScalarDeletingDestructor(CombatBlackboardMember<CombatBlackboardMemberBase
 {
     CombatBlackboardMemberBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4965,7 +4964,7 @@ void* ScalarDeletingDestructor(CombatAreaHoldPosition* object, unsigned int flag
 {
     CombatAreaHoldPosition_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4987,7 +4986,7 @@ CombatArea* CombatArea::CombatAreaReference_scalar_deleting_dtor(uint32_t delete
 {
     this->CombatArea::~CombatArea();
     if (deleteFlags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5004,7 +5003,7 @@ void* CombatArea_ScalarDeletingDestructor(const void** area, uint32_t flags)
     *area = &CombatArea_vftable;
     CombatObjectBase_dtor(area);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(area, false);
+        operator delete(area);
     }
     return area;
 }
@@ -5183,7 +5182,7 @@ CombatObjectBase* CombatAreaHoldPosition_ctor(void* memory);  // CombatAreaHoldP
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatAreaHoldPosition, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x110, 0, false);
+    void* memory = operator new(0x110);
     if (memory) {
         return CombatAreaHoldPosition_ctor(memory);
     }
@@ -5292,8 +5291,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatAreaReference, CombatObjectBase>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0xE8, 0, false);  // sizeof(CombatAreaReference)
-    return memory ? new (memory) CombatAreaReference : 0;
+    return new CombatAreaReference;
 }
 }   // namespace ns_BSTDerivedCreator_CombatAreaReference_CombatObjectBase_Create
 
@@ -5349,7 +5347,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x141000da0
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
+    void* storage = operator new(sizeof(Derived));
     return new (storage) Derived;
 }
 
@@ -5366,10 +5364,6 @@ public:
     NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
     virtual ~NiRefObject();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void*);
 
     unsigned int m_uiRefCount;  // 08

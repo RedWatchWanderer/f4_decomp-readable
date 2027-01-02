@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "shared/ManagedObject.h"
 #include "shared/TwoPointers.h"
@@ -688,7 +688,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementTweenerAgentNodeFollo
 {
     object->AutoRegisterCreator<MovementTweenerAgentNodeFollower, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -737,7 +737,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementTwe
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -804,7 +804,7 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementTweenerA
 {
     object->AutoRegisterMovementAgentCreator<MovementTweenerAgentNodeFollower>::~AutoRegisterMovementAgentCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -840,7 +840,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementTweenerAgentNodeFollowe
 {
     object->BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -864,7 +864,7 @@ void* ITweenerNodeFollowerSetup::ITweenerNodeFollowerSetup_scalar_deleting_dtor(
 {
 	this->ITweenerNodeFollowerSetup::~ITweenerNodeFollowerSetup();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -882,7 +882,7 @@ void* ScalarDeletingDestructor(MovementTweenerAgentNodeFollower* object, unsigne
 {
     MovementTweenerAgentNodeFollower_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -936,7 +936,7 @@ template <>
 // src: PC_PDB_2019 0x140f3f960
 MovementAgent* BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent>::Create() const
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(MovementTweenerAgentNodeFollower), 0, false);
+    void* storage = operator new(sizeof(MovementTweenerAgentNodeFollower));
     return new (storage) MovementTweenerAgentNodeFollower;
 }
 }   // namespace ns_BSTDerivedCreator_MovementTweenerAgentNodeFollower_MovementAgent_Create

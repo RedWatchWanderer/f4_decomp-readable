@@ -15,6 +15,7 @@
 #include "BSNonReentrantSpinLock.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include "NiObject.h"
@@ -617,7 +618,7 @@ public:
 class BSShadowLight : public BSLight {
 public:
     void SetGodrayEmitter(bool abEmitter);
-    void SetGodrayNearClipDistance(float afDistance);
+    void SetGodrayIntensity(float afDistance);
 };
 
 void BSShadowLight_SetGodrayNearClipDistance(BSShadowLight* apLight, float afValue);
@@ -633,8 +634,6 @@ public:
 class BSFogProperty : public NiRefObject {
 public:
     BSFogProperty();
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pMem) { MemoryManager::Instance().Deallocate(pMem, false); }
 
     uint8_t pad_0010[0x30 - 0x10];
     NiColor kNearColor;                // 0x30
@@ -734,7 +733,7 @@ ShadowSceneNode::ShadowSceneNode(unsigned int auiLightQueueAddSize, unsigned int
     pSunShadowLight = new BSShadowDirectionalLight(splits);
     pSunShadowLight->SetLight(pdefaultsun);
     pSunShadowLight->SetGodrayEmitter(true);
-    pSunShadowLight->SetGodrayNearClipDistance(1.0f);
+    pSunShadowLight->SetGodrayIntensity(1.0f);
     BSShadowLight_SetGodrayNearClipDistance(pSunShadowLight, 0.0f);
     BSShadowLight_SetGodrayGridResolution(pSunShadowLight, 0x40);
 
@@ -1706,7 +1705,6 @@ struct ScopedMemoryContext {
 class BSFogProperty : public NiRefObject {
 public:
   BSFogProperty() throw();
-  static void *operator new(size_t aSize) throw() { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 
   unsigned char pad10[0x20];
   NiColor kNearColor;     // 0x30

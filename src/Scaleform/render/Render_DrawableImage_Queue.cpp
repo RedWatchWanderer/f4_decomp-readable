@@ -2110,18 +2110,18 @@ namespace ns_Scaleform_Render_DICommandQueue_isQueueEmpty_NTS {
 struct DICommandQueue {
     uint8_t unk00[0xa0];
     uint8_t unk_a0[0x10];
-    uint8_t unk_b0[0x10];
-    uint8_t unk_c0[0x10];
+    uint8_t Queues_1[0x10];
+    uint8_t Queues_2[0x10];
 };
 
 extern "C" bool Scaleform_Render_DICommandQueue_isQueueEmpty_NTS(DICommandQueue* self)
 {
-    uint8_t* a = self->unk_c0;
+    uint8_t* a = self->Queues_2;
     if (*reinterpret_cast<uint8_t**>(a + 8) != a) {
         goto fail;
     }
     {
-        uint8_t* b = self->unk_b0;
+        uint8_t* b = self->Queues_1;
         if (*reinterpret_cast<uint8_t**>(b + 8) != b) {
             goto fail;
         }
@@ -2145,15 +2145,15 @@ extern "C" void Scaleform_WaitCondition_Wait(void* self, void* src, int32_t coun
 
 struct DICommandQueue {
     uint8_t unk00[0x20];
-    uint8_t unk20[0x28];
-    uint8_t unk48[0x08];
+    uint8_t CommandSetMutex[0x28];
+    uint8_t CommandSetWC[0x08];
 };
 
 extern "C" void Scaleform_Render_DICommandQueue_lockCommandSetAndWait(DICommandQueue* self, void** pcommands)
 {
-    Scaleform_Mutex_DoLock(self->unk20);
+    Scaleform_Mutex_DoLock(self->CommandSetMutex);
     while (*pcommands != nullptr) {
-        Scaleform_WaitCondition_Wait(self->unk48, self->unk20, -1);
+        Scaleform_WaitCondition_Wait(self->CommandSetWC, self->CommandSetMutex, -1);
     }
 }
 }   // namespace ns_Scaleform_Render_DICommandQueue_lockCommandSetAndWait

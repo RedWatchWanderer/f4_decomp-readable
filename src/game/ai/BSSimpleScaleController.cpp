@@ -1,6 +1,6 @@
 // Functions of game/ai/BSSimpleScaleController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <stdint.h>
@@ -32,11 +32,6 @@ class BSSimpleScaleController : public NiTimeController_ctor_
 public:
     BSSimpleScaleController() throw();
     virtual ~BSSimpleScaleController();
-
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     virtual void DeleteThis();
     virtual void GetRTTI();
@@ -92,18 +87,27 @@ BSSimpleScaleController* BSSimpleScaleController::CreateClone(void* kCloning)
 }   // namespace ns_BSSimpleScaleController_CreateClone
 
 // @f4 0x140e91a80  game/ai/BSSimpleScaleController.cpp:30
+struct BSSimpleScaleController
+{
+    char pad0[0x10];
+    uint16_t m_uFlags; // +0x10
+    char pad12[0x3E];
+    uint32_t fEndTime; // +0x50
+};
+
 uint64_t NiTimeController_ctor(uint64_t);
 
 extern unsigned char BSSimpleScaleController_vftable[];
 
 uint64_t BSSimpleScaleController_ctor(uint64_t self)
 {
+    BSSimpleScaleController* pThis = reinterpret_cast<BSSimpleScaleController*>(self);
     NiTimeController_ctor(self);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSSimpleScaleController_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x48) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0x50) = 0;
-    const uint16_t flags = *reinterpret_cast<const uint16_t*>(self + 0x10);
-    *reinterpret_cast<uint16_t*>(self + 0x10) = static_cast<uint16_t>(((((static_cast<uint64_t>(static_cast<uint32_t>(flags)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(flags)) & static_cast<uint16_t>(0xfff7))) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(flags)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(flags)) & static_cast<uint16_t>(0xfff7)))) | 1)));
+    pThis->fEndTime = 0;
+    const uint16_t flags = pThis->m_uFlags;
+    pThis->m_uFlags = static_cast<uint16_t>(((((static_cast<uint64_t>(static_cast<uint32_t>(flags)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(flags)) & static_cast<uint16_t>(0xfff7))) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(flags)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(flags)) & static_cast<uint16_t>(0xfff7)))) | 1)));
     return self;
 }
 
@@ -168,7 +172,7 @@ void* BSSimpleScaleController::BSSimpleScaleController_scalar_deleting_dtor(unsi
 {
 	this->BSSimpleScaleController::~BSSimpleScaleController();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

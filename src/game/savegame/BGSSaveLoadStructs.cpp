@@ -7,6 +7,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include <windows.h>
 #include <new>
@@ -152,10 +153,8 @@ extern uint32_t iSaveGameFormTypeCount;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSSaveLoadFormInfo_GetFormType(BGSSaveLoadFormInfo* self)
 {
-    uint8_t value1 = self->cData;
-    uint8_t csaveGameFormType = value1 & 0x3f;
-    uint32_t value3 = iSaveGameFormTypeCount;
-    if (csaveGameFormType < value3) {
+    uint8_t csaveGameFormType = self->cData & 0x3f;
+    if (csaveGameFormType < iSaveGameFormTypeCount) {
         uint32_t value4 = *reinterpret_cast<uint32_t*>((cSaveGameFormTypes + csaveGameFormType * 4));
         return value4;
     }
@@ -469,7 +468,7 @@ extern "C" BGSSaveLoadStatsMap* BGSSaveLoadStatsMap_ctor(BGSSaveLoadStatsMap* se
 
 // @f4 0x140cffae0  game/savegame/BGSSaveLoadStructs.cpp:373
 namespace ns_BGSSaveLoadStatsMap_dtor {
-void Free(void* p){MemoryManager::Instance().Deallocate(p,false);}void NiFree_NiMemoryDefines(void*);extern void* BGSSaveLoadStatsMap_vftable[];extern void* NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable[];extern void* NiTMapBase_vftable_ENUM_FORM_ID[];struct List{void* data;List* next;void FreeData(){for(List* p=this;p;p=p->next)Free(p->data);}void BSSimpleList_MiscSaveStat_dtor();};struct NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr{NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* m_pkNext;unsigned m_key;List* m_val;};struct BSFile{virtual ~BSFile();};struct BGSSaveLoadStatsMap;struct MapVtable{void* slot0;unsigned (*Hash)(const BGSSaveLoadStatsMap*,unsigned);};struct BGSSaveLoadStatsMap{MapVtable* vtable;unsigned m_uiHashSize,field0c;NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr** m_ppkHashTable;void* field18;List MiscSaveStats;BSFile* pFile;NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* First()const{for(unsigned i=0;i<m_uiHashSize;++i)if(m_ppkHashTable[i])return m_ppkHashTable[i];return 0;}void Next(NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr*& pos,unsigned& key,List*& value)const{NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* item=pos;key=item->m_key;value=item->m_val;if(item->m_pkNext){pos=item->m_pkNext;return;}unsigned i=vtable->Hash(this,item->m_key);for(++i;i<m_uiHashSize;++i){item=m_ppkHashTable[i];if(item){pos=item;return;}}pos=0;}void NiTMapBase_RemoveAll_ENUM_FORM_ID();void BGSSaveLoadStatsMap_dtor();};void BGSSaveLoadStatsMap::BGSSaveLoadStatsMap_dtor(){vtable=(MapVtable*)BGSSaveLoadStatsMap_vftable;delete pFile;NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* pos=First();while(pos){unsigned key;List* value;Next(pos,key,value);if(value)value->FreeData();}MiscSaveStats.FreeData();MiscSaveStats.BSSimpleList_MiscSaveStat_dtor();vtable=(MapVtable*)NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable;NiTMapBase_RemoveAll_ENUM_FORM_ID();vtable=(MapVtable*)NiTMapBase_vftable_ENUM_FORM_ID;NiTMapBase_RemoveAll_ENUM_FORM_ID();NiFree_NiMemoryDefines(m_ppkHashTable);}
+void Free(void* p){operator delete(p);}void NiFree_NiMemoryDefines(void*);extern void* BGSSaveLoadStatsMap_vftable[];extern void* NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable[];extern void* NiTMapBase_vftable_ENUM_FORM_ID[];struct List{void* data;List* next;void FreeData(){for(List* p=this;p;p=p->next)Free(p->data);}void BSSimpleList_MiscSaveStat_dtor();};struct NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr{NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* m_pkNext;unsigned m_key;List* m_val;};struct BSFile{virtual ~BSFile();};struct BGSSaveLoadStatsMap;struct MapVtable{void* slot0;unsigned (*Hash)(const BGSSaveLoadStatsMap*,unsigned);};struct BGSSaveLoadStatsMap{MapVtable* vtable;unsigned m_uiHashSize,field0c;NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr** m_ppkHashTable;void* field18;List MiscSaveStats;BSFile* pFile;NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* First()const{for(unsigned i=0;i<m_uiHashSize;++i)if(m_ppkHashTable[i])return m_ppkHashTable[i];return 0;}void Next(NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr*& pos,unsigned& key,List*& value)const{NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* item=pos;key=item->m_key;value=item->m_val;if(item->m_pkNext){pos=item->m_pkNext;return;}unsigned i=vtable->Hash(this,item->m_key);for(++i;i<m_uiHashSize;++i){item=m_ppkHashTable[i];if(item){pos=item;return;}}pos=0;}void NiTMapBase_RemoveAll_ENUM_FORM_ID();void BGSSaveLoadStatsMap_dtor();};void BGSSaveLoadStatsMap::BGSSaveLoadStatsMap_dtor(){vtable=(MapVtable*)BGSSaveLoadStatsMap_vftable;delete pFile;NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* pos=First();while(pos){unsigned key;List* value;Next(pos,key,value);if(value)value->FreeData();}MiscSaveStats.FreeData();MiscSaveStats.BSSimpleList_MiscSaveStat_dtor();vtable=(MapVtable*)NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable;NiTMapBase_RemoveAll_ENUM_FORM_ID();vtable=(MapVtable*)NiTMapBase_vftable_ENUM_FORM_ID;NiTMapBase_RemoveAll_ENUM_FORM_ID();NiFree_NiMemoryDefines(m_ppkHashTable);}
 }   // namespace ns_BGSSaveLoadStatsMap_dtor
 
 // @f4 0x140cffc70  game/savegame/BGSSaveLoadStructs.cpp:411
@@ -537,7 +536,7 @@ void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* apSaveFileName, uint32_
     if (imp_access(pfileName, 0) != -1)
         imp_DeleteFileA(pfileName);
 
-    void* memory = MemoryManager::Instance().Allocate(0x1b0, 0, false);
+    void* memory = operator new(0x1b0);
     BSFile* stats = 0;
     if (memory)
     {
@@ -564,13 +563,19 @@ void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* apSaveFileName, uint32_
 
 // @f4 0x140cffe00  game/savegame/BGSSaveLoadStructs.cpp:398
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
+struct BGSSaveLoadStatsMap
+{
+    char pad0[0x30];
+    char* pFile; // +0x30
+};
+
 void BGSSaveLoadStatsMap_CloseFile(char* self)
 {
-    char* oldFile = *reinterpret_cast<char**>((self + 0x30));
+    char* oldFile =reinterpret_cast<BGSSaveLoadStatsMap*>(self)->pFile;
     if (oldFile != 0) {
         delete reinterpret_cast<NiFile*>(oldFile);
     }
-    *reinterpret_cast<char**>((self + 0x30)) = 0;
+    reinterpret_cast<BGSSaveLoadStatsMap*>(self)->pFile = 0;
 }
 
 // @f4 0x140cffe30  game/savegame/BGSSaveLoadStructs.cpp:840
@@ -578,7 +583,7 @@ namespace ns_BGSSaveLoadStatsMap_AddForm {
 struct TESForm;
 
 static inline void *allocateRecord(size_t bytes) {
-  return MemoryManager::Instance().Allocate(bytes, 0, false);
+  return operator new(bytes);
 }
 
 template <class T> struct PackedField {
@@ -788,7 +793,7 @@ namespace ns_BGSSaveLoadStatsMap_AddMiscSaveStat {
 struct Heap {};
 
 static inline void* allocate(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct MiscSaveStat {
@@ -1675,7 +1680,7 @@ void BSSimpleList_MiscSaveStat_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_MiscSaveStat_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -1734,8 +1739,7 @@ void NiTMapBase_dtor_ENUM_FORM_ID(char* self)
 {
     *reinterpret_cast<char**>(self) = NiTMapBase_vftable_ENUM_FORM_ID;
     NiTMapBase_RemoveAll_ENUM_FORM_ID(self);
-    char* value2 = *reinterpret_cast<char**>((self + 0x10));
-    NiFree_NiMemoryDefines(value2);
+    NiFree_NiMemoryDefines(*reinterpret_cast<char**>((self + 0x10)));
 }
 }   // namespace ns_NiTMapBase_dtor_ENUM_FORM_ID
 
@@ -1851,7 +1855,7 @@ void* BSSimpleList_MiscSaveStat_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSSimpleList_MiscSaveStat_RemoveAll(apArg1, 0, 0);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1862,7 +1866,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadBaseObjectStat
 struct BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats { char pad00[0x20]; BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadBaseObjectStats(BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* self, uint32_t flags) {
@@ -1889,7 +1893,7 @@ void* DeleteNiTMapENUM_FORM_IDBSSimpleListSavedFormData(void* object, uint32_t f
     NiTMapBase_RemoveAll_ENUM_FORM_ID(object);
     NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1907,7 +1911,7 @@ void* DeleteNiTMapBaseDFALLNiTMapItemENUM_FORM_IDBSSimpleListSavedFormDataENUM_F
     NiTMapBase_RemoveAll_ENUM_FORM_ID(object);
     NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1922,7 +1926,7 @@ void* BGSSaveLoadStatsMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSSaveLoadStatsMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1952,7 +1956,7 @@ void BSSimpleList_MiscSaveStat_AddHead(ValueChainNode* head, void** item, ValueC
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -1979,7 +1983,7 @@ void BSSimpleList_SavedFormData_AddHead(ValueChainNode* head, void** item, Value
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -2001,7 +2005,7 @@ template BSTScatterTableEntry<TESForm*, BGSSaveLoadBaseObjectStats, BSTScatterTa
 namespace ns_DFALL_NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData_Allocate {
 void* DFALL_NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData_Allocate()
 {
-    return MemoryManager::Instance().Allocate(24, 0, false);
+    return operator new(24);
 }
 }   // namespace ns_DFALL_NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData_Allocate
 
@@ -2057,7 +2061,7 @@ void BSTScatterTableKernel_ConstructEntry_BGSFormChanges(uint32_t *apEntry,uint6
     *apEntry = *aKey;
     apEntry[2] = *aValue;
     *(uint64_t *)(apEntry + 4) = 0;
-    *(uint64_t *)(apEntry + 4) = *(uint64_t *)(aValue + 2);
+    *(uint64_t *)(apEntry + 4) = reinterpret_cast<uint64_t&>(reinterpret_cast<BGSFormChanges*>(aValue)->UnloadedFormBuffer);
     *(uint64_t *)(apEntry + 6) = apNext;
   }
 }
@@ -2072,7 +2076,7 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm*, BGSSav
 namespace ns_DFALL_NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData_Deallocate {
 void DFALL_NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData_Deallocate(void*, void* p)
 {
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete(p);
 }
 }   // namespace ns_DFALL_NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData_Deallocate
 
@@ -2088,7 +2092,7 @@ struct NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct
 extern "C" void NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_DeleteItem(void* self, NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct* pkItem)
 {
     pkItem->m_val = 0;
-    MemoryManager::Instance().Deallocate(pkItem, false);
+    operator delete(pkItem);
 }
 }   // namespace ns_NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_DeleteItem
 
@@ -2232,9 +2236,6 @@ struct ListNode : BSSimpleList<void*> {
         m_item = item;
         m_pkNext = 0;
     }
-    __forceinline static void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
 };
 
 } // namespace LocalSl
@@ -2284,9 +2285,6 @@ struct ListNode : BSSimpleList<void*> {
     __forceinline ListNode(void* item) {
         m_item = item;
         m_pkNext = 0;
-    }
-    __forceinline static void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
 };
 
@@ -2359,7 +2357,7 @@ uint32_t NiTMapBase_KeyToHashIndex_ENUM_FORM_ID_Table::NiTMapBase_KeyToHashIndex
 namespace ns_NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_NewItem {
 void* NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_NewItem()
 {
-    return MemoryManager::Instance().Allocate(24, 0, false);
+    return operator new(24);
 }
 }   // namespace ns_NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_NewItem
 
@@ -2411,7 +2409,7 @@ struct MiscSaveStat;
 struct BSSimpleList_MiscSaveStat_ptr { MiscSaveStat* m_item; BSSimpleList_MiscSaveStat_ptr* m_pkNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void BSSimpleList_MiscSaveStat_RemoveAll(BSSimpleList_MiscSaveStat_ptr* self, void (*fn)(void*, void*), void* ctx) {

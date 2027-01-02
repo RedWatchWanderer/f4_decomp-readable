@@ -14,7 +14,7 @@
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413ced10  game/script/bindings/BGSIngredientItemBindings.cpp:20
 // src: STRING "Ingredient" (the script object type name it passes); reasoned name. It forwards the type id 0x21 and
@@ -103,9 +103,6 @@ struct NativeFunctionBase {
     unsigned char executionFlags[2];
     unsigned uiUserFlags;
     const char* sDocString;
-    static void* operator new(size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void*);
     NativeFunctionBase(const char* name, const char* object, bool isStatic, unsigned arity) throw() {
         BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, name, object, isStatic, arity);
@@ -519,7 +516,7 @@ void* BSScript_NativeFunction0_scalar_deleting_dtor_IngredientItem(void* object,
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -535,7 +532,7 @@ void* BSScript_NativeFunction0_IngredientItem_void_scalar_deleting_dtor(void* ap
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -557,7 +554,7 @@ NativeIngredientFunction* NativeIngredientFunction::BSScript_NativeFunction0_Ing
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 
     return this;
@@ -573,7 +570,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_IngredientItem(void* apArg1,
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

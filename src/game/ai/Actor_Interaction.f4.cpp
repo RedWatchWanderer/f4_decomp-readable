@@ -12,6 +12,7 @@
 #include "NiPoint3.h"
 #include "BSTSingletonImplicit.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "BSTEventSource.h"
@@ -45,18 +46,6 @@
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_Actor_StopInteractingQuick {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x1400030d0: the engine global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140e0eaa0 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names and the layouts of the stand-in
@@ -2485,7 +2474,7 @@ public:
 
 namespace InteractionUtils
 {
-    const BGSKeyword* GetPassengerSeatKeyword() throw();
+    const BGSKeyword* GetPassengerMountKeyword() throw();
 }
 
 class Actor : public TESObjectREFR
@@ -2499,7 +2488,7 @@ void Actor::CreateAndAssignInteraction(Actor& arMount, BSTSmartPointer<RefrInter
 {
     ScopedMemoryContext scope(0x65);
     arspInteractionOut.reset();
-    const BGSKeyword* pPassengerKeyword = InteractionUtils::GetPassengerSeatKeyword();
+    const BGSKeyword* pPassengerKeyword = InteractionUtils::GetPassengerMountKeyword();
     if (arMount.HasKeyword(pPassengerKeyword, 0)) {
         void* pMemory = MemoryManagerAllocate(sizeof(PassengerInteraction));
         PassengerInteraction* pPassenger = pMemory ? PassengerInteraction_ctor(pMemory, this, &arMount) : 0;

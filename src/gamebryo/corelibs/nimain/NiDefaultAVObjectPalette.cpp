@@ -24,6 +24,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/NameString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/NiDefaultAVObjectPalette.h"
 #include "types/NiAVObjectPalette.h"
 #include "BSTScatterTable.h"
@@ -453,19 +454,19 @@ template BSTScatterTableEntry<BSFixedString, char const*, BSTScatterTableDefault
 
 // @f4 0x141bc13e0  gamebryo/corelibs/nimain/NiAVObjectPalette.h:31
 namespace ns_NiAVObjectPalette_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiAVObjectPalette.  src: RTTI
 extern const void* const NiAVObjectPalette_vftable[];
 
-struct CombatInventoryItem {
+struct NiAVObjectPalette {
     const void* const* vftable;
 
-    CombatInventoryItem* NiAVObjectPalette_ctor();
+    NiAVObjectPalette* NiAVObjectPalette_ctor();
 };
 // Base class constructor.
-void NiObject_ctor(CombatInventoryItem* item);
+void NiObject_ctor(NiAVObjectPalette* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiAVObjectPalette_ctor()
+// src: RTTI - NiAVObjectPalette constructor.
+NiAVObjectPalette* NiAVObjectPalette::NiAVObjectPalette_ctor()
 {
     NiObject_ctor(this);
     vftable = NiAVObjectPalette_vftable;
@@ -522,7 +523,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_char(void* apArg1,
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -538,7 +539,7 @@ void* DeleteNiAVObjectPalette(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -569,7 +570,7 @@ void* NiDefaultAVObjectPalette_scalar_deleting_dtor(NiDefaultAVObjectPalette* ap
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -21,7 +21,7 @@
 #include "layout/hknpBodyId.h"
 #include "BSTArray.inl"
 #include "NiPoint4.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14026b180  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Simulation_lambda_3917b636_operator_call {
@@ -1935,28 +1935,20 @@ public:
 
 Instance* NVFlex_Simulation_Instance_operator_assign(Instance* arg1, Instance* arg2)
 {
-    const uint32_t value101 = *reinterpret_cast<uint32_t*>(&arg2->rotation.x);
-    *reinterpret_cast<uint32_t*>(&arg1->rotation.x) = value101;
-    const uint32_t value201 = *reinterpret_cast<uint32_t*>(&arg2->rotation.y);
-    *reinterpret_cast<uint32_t*>(&arg1->rotation.y) = value201;
-    const uint32_t value261 = *reinterpret_cast<uint32_t*>(&arg2->rotation.z);
-    *reinterpret_cast<uint32_t*>(&arg1->rotation.z) = value261;
-    const uint32_t value321 = *reinterpret_cast<uint32_t*>(&arg2->rotation.w);
-    *reinterpret_cast<uint32_t*>(&arg1->rotation.w) = value321;
-    const uint32_t value381 = *reinterpret_cast<uint32_t*>(&arg2->translation.x);
-    *reinterpret_cast<uint32_t*>(&arg1->translation.x) = value381;
-    const uint32_t value441 = *reinterpret_cast<uint32_t*>(&arg2->translation.y);
-    *reinterpret_cast<uint32_t*>(&arg1->translation.y) = value441;
-    const uint32_t value501 = *reinterpret_cast<uint32_t*>(&arg2->translation.z);
-    *reinterpret_cast<uint32_t*>(&arg1->translation.z) = value501;
-    const uint32_t value561 = arg2->group;
-    arg1->group = value561;
-    const uint32_t value621 = arg2->particleOffset;
-    arg1->particleOffset = value621;
-    const uint32_t value681 = arg2->sleepCounter;
-    arg1->sleepCounter = value681;
-    const uint32_t value741 = *reinterpret_cast<uint32_t*>(&arg2->lifetime);
-    *reinterpret_cast<uint32_t*>(&arg1->lifetime) = value741;
+    *reinterpret_cast<uint32_t*>(&arg1->rotation.x) = *reinterpret_cast<uint32_t*>(&arg2->rotation.x);
+    *reinterpret_cast<uint32_t*>(&arg1->rotation.y) = *reinterpret_cast<uint32_t*>(&arg2->rotation.y);
+    *reinterpret_cast<uint32_t*>(&arg1->rotation.z) = *reinterpret_cast<uint32_t*>(&arg2->rotation.z);
+    *reinterpret_cast<uint32_t*>(&arg1->rotation.w) = *reinterpret_cast<uint32_t*>(&arg2->rotation.w);
+    *reinterpret_cast<uint32_t*>(&arg1->translation.x) = *reinterpret_cast<uint32_t*>(&arg2->translation.x);
+    *reinterpret_cast<uint32_t*>(&arg1->translation.y) = *reinterpret_cast<uint32_t*>(&arg2->translation.y);
+    *reinterpret_cast<uint32_t*>(&arg1->translation.z) = *reinterpret_cast<uint32_t*>(&arg2->translation.z);
+    const uint32_t group2 = arg2->group;
+    arg1->group = group2;
+    const uint32_t particleOffset2 = arg2->particleOffset;
+    arg1->particleOffset = particleOffset2;
+    const uint32_t sleepCounter2 = arg2->sleepCounter;
+    arg1->sleepCounter = sleepCounter2;
+    *reinterpret_cast<uint32_t*>(&arg1->lifetime) = *reinterpret_cast<uint32_t*>(&arg2->lifetime);
     NiAVObject* oldNode = arg1->node.m_pObject;
     NiAVObject* value841 = arg2->node.m_pObject;
     if (oldNode != value841) {
@@ -1967,13 +1959,11 @@ Instance* NVFlex_Simulation_Instance_operator_assign(Instance* arg1, Instance* a
         if (oldNode != 0) {
             const uint32_t atomicValue1111 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldNode)->value));
             if (atomicValue1111 == 0) {
-                const uint64_t value1171 = *reinterpret_cast<const uint64_t*>(oldNode);
                 reinterpret_cast<DispatchInterface_78*>(oldNode)->DeleteThis();
             }
         }
     }
-    DebrisTemplate* value1231 = arg2->debris;
-    arg1->debris = value1231;
+    arg1->debris = arg2->debris;
     return arg1;
 }
 }   // namespace ns_NVFlex_Simulation_Instance_operator_assign
@@ -1989,7 +1979,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_NVFlex(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2018,7 +2008,7 @@ void* NVFlex_Simulation_Instance_scalar_deleting_dtor(Instance* object, unsigned
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -6,6 +6,7 @@
 #include <algorithm>
 #include "havok_base.h"
 #include "types/hkCustomAttributes.h"
+#include "types/hkClassEnum.h"
 
 // @f4 0x1417c5260  Havok/common/base/reflection/hkClassEnum.cpp:46
 namespace ns_hkClassEnum_getNameOfValue {
@@ -220,19 +221,19 @@ void hkClassEnum_writeSignature(uint64_t *self,uint64_t w)
   uint64_t value2 = *self;
   uint32_t strLen = (uint32_t)hkString_strLen(value2);
   hkOArchive_writeRaw((uint64_t)(buffer38), value2, strLen);
-  int numItems = *(int *)(self + 2);
-  int64_t value6 = (int64_t)numItems;
+  int numItems = reinterpret_cast<hkClassEnum *>(self)->m_numItems;
+  int64_t i = (int64_t)numItems;
   if (0 < numItems) {
     index = 0;
     do {
-      items = self[1];
+      items = reinterpret_cast<uint64_t&>(reinterpret_cast<hkClassEnum*>( self)->m_items);
       value2 = *(uint64_t *)(items + 8 + index);
       strLen = (uint32_t)hkString_strLen(value2);
       hkOArchive_writeRaw((uint64_t)(buffer38), value2, strLen);
       hkOArchive_write32((uint64_t)(buffer38), *(uint32_t *)(items + index));
       index += 0x10;
-      --value6;
-    } while (value6 != 0);
+      --i;
+    } while (i != 0);
   }
   hkOArchive_write32((uint64_t)(buffer38), (uint32_t)(numItems));
   hkOArchive_dtor((uint64_t)(buffer38));

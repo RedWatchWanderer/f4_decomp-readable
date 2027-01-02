@@ -14,7 +14,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "NiAVObject.h"
@@ -35,11 +35,20 @@
 
 // @f4 0x141bdc230  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:102
 namespace ns_NiCollisionTraversals_IFindIntersections_ctor {
+namespace NiCollisionTraversals
+{
+struct IFindIntersections
+{
+    char pad0[0x8];
+    unsigned int uiRefCount; // +0x8
+};
+}
+
 extern void* NiCollisionTraversals_IFindIntersections_vftable[];
 
 void** NiCollisionTraversals_IFindIntersections_ctor(void** apThis)
 {
-	*reinterpret_cast<unsigned int*>(apThis + 1) = 0;
+	reinterpret_cast<NiCollisionTraversals::IFindIntersections*>(apThis)->uiRefCount = 0;
 	*apThis = NiCollisionTraversals_IFindIntersections_vftable;
 	return apThis;
 }
@@ -282,7 +291,7 @@ void NiCollisionTraversals_CreateWorldVertices(Node* pkObj)
     } else {
         void* v = p->IsGeometry();
         if (v) {
-            void* p2 = MemoryManager::Instance().Allocate(0x78, 0, false);
+            void* p2 = operator new(0x78);
             NiCollisionData_CreateWorldVertices(p2 ? NiCollisionData_ctor_NiAVObject(p2, p) : nullptr);
         }
     }
@@ -930,7 +939,7 @@ public:
         enum Propagation { ON_SUCCESS, ON_FAILURE, ALWAYS, NEVER };
 
         Record(NiAVObject* root, NiAVObject* object, int depth, int maxDepth)
-            : m_pkRoot(root), m_pkObject(object), m_iDepth(depth), m_iMaxDepth(maxDepth)
+            : m_pkRoot(root), m_pkObject(object), m_iMaxDepth(depth), m_iBinSize(maxDepth)
         {
             m_bLocked = false;
             m_eIntersectCache = ALWAYS;
@@ -940,8 +949,8 @@ public:
         Propagation m_eIntersectCache;
         NiAVObject* m_pkRoot;
         NiAVObject* m_pkObject;
-        int m_iDepth;
         int m_iMaxDepth;
+        int m_iBinSize;
     };
 };
 
@@ -956,7 +965,7 @@ int TestCollisionsForRecord1(NiNode* pkNode, float fDeltaTime, NiCollisionGroup:
     for (unsigned int uiCnt = 0; uiCnt < uiTotalCnt; ++uiCnt) {
         NiAVObject* pkChild = pkNode->GetAt(uiCnt);
         if (pkChild) {
-            NiCollisionGroup::Record kNewRecord1(kRecord1.m_pkRoot, pkChild, kRecord1.m_iDepth, kRecord1.m_iMaxDepth);
+            NiCollisionGroup::Record kNewRecord1(kRecord1.m_pkRoot, pkChild, kRecord1.m_iMaxDepth, kRecord1.m_iBinSize);
             if (TestCollisions(fDeltaTime, kRecord0, kNewRecord1, bCollisionSuccess) == 1)
                 return 1;
         }
@@ -2169,11 +2178,11 @@ inline NiCollisionData* NiGetCollisionData(NiAVObject* pkObj)
 
 namespace NiCollisionTraversals
 {
-    int Find_OBBvsTRI(float fDeltaTime, NiAVObject* pkObj1, NiAVObject* pkObj2, NiCollisionGroup::Record& kRecord0, NiCollisionGroup::Record& kRecord1, bool& bCollision);
+    int Find_OBBvsOBB(float fDeltaTime, NiAVObject* pkObj1, NiAVObject* pkObj2, NiCollisionGroup::Record& kRecord0, NiCollisionGroup::Record& kRecord1, bool& bCollision);
 }
 
 // src: PC_PDB_2019 0x141bddf30
-int NiCollisionTraversals::Find_OBBvsTRI(float fDeltaTime, NiAVObject* pkObj1, NiAVObject* pkObj2, NiCollisionGroup::Record& kRecord0, NiCollisionGroup::Record& kRecord1, bool& bCollision)
+int NiCollisionTraversals::Find_OBBvsOBB(float fDeltaTime, NiAVObject* pkObj1, NiAVObject* pkObj2, NiCollisionGroup::Record& kRecord0, NiCollisionGroup::Record& kRecord1, bool& bCollision)
 {
     NiCollisionData* pkCD1 = NiGetCollisionData(pkObj1);
     NiCollisionData* pkCD2 = NiGetCollisionData(pkObj2);
@@ -2582,9 +2591,9 @@ namespace NiCollisionGroup
 	{
 		uint64_t unk00;          // 00
 		uint64_t unk08;          // 08
-		NiAVObject* m_pkRoot;    // 10
+		NiAVObject* m_pkObject;    // 10
 		int m_iMaxDepth;         // 18
-		int m_iBinaryOBBLevel;   // 1C
+		int m_iBinSize;   // 1C
 	};
 }
 
@@ -2603,10 +2612,10 @@ namespace NiCollisionTraversals
 			pkCD2->NiCollisionData_CreateWorldVertices();
 		pkCD1->NiCollisionData_UpdateWorldVertices();
 		pkCD2->NiCollisionData_UpdateWorldVertices();
-		pkCD1->CreateOBB(kRecord0.m_iBinaryOBBLevel);
-		pkCD2->CreateOBB(kRecord1.m_iBinaryOBBLevel);
-		NiAVObject* pkRoot0 = kRecord0.m_pkRoot;
-		NiAVObject* pkRoot1 = kRecord1.m_pkRoot;
+		pkCD1->CreateOBB(kRecord0.m_iBinSize);
+		pkCD2->CreateOBB(kRecord1.m_iBinSize);
+		NiAVObject* pkRoot0 = kRecord0.m_pkObject;
+		NiAVObject* pkRoot1 = kRecord1.m_pkObject;
 		const int iDepth0 = kRecord0.m_iMaxDepth;
 		const int iDepth1 = kRecord1.m_iMaxDepth;
 		return pkCD1->TestOBBCollisions(fDeltaTime, pkCD2, pkRoot0, pkRoot1, iDepth0, iDepth1);
@@ -3456,7 +3465,7 @@ uint32_t CandidateSearch::NiCollisionTraversals_InstalledIntersectionTests_FindA
 // @f4 0x141bdf140
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_NiCollisionTraversals(void** self, uint32_t flags) {
@@ -3486,7 +3495,7 @@ void* ScalarDeletingDestructor(NiCollisionTraversals::IFindIntersections* object
 {
     object->NiCollisionTraversals::IFindIntersections::~IFindIntersections();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

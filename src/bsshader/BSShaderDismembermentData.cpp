@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <xutility>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <vector>
 #include "BSTArray.h"
 #include <new>
@@ -335,7 +335,7 @@ void* BSDismember_BSShaderDismembermentExtraData_scalar_deleting_dtor(void* apAr
     BSDismember_BSShaderDismembermentExtraData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -379,13 +379,13 @@ namespace ns_BSDismember_BSShaderDismembermentExtraData_GetRTTI {
 class NiRTTI;
 extern char BSDismember_BSShaderDismembermentExtraData_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class BSShaderDismembermentExtraData
 {
 public:
     const void* BSDismember_BSShaderDismembermentExtraData_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::BSDismember_BSShaderDismembermentExtraData_GetRTTI() const
+const void* BSShaderDismembermentExtraData::BSDismember_BSShaderDismembermentExtraData_GetRTTI() const
 {
     return &BSDismember_BSShaderDismembermentExtraData_ms_RTTI;
 }

@@ -14,7 +14,7 @@
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413f2200  shared/formcomponents/TESLeveledList.h:263
 void* BGSTESLevCharacterBindings_lambda_e192f167_ctor(void** self, void* value) { *self = value; return self; }
@@ -235,7 +235,7 @@ void* BSScript_NativeFunction0_TESLevCharacter_void_scalar_deleting_dtor(void* a
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -249,7 +249,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_TESLevCharacter(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -468,7 +468,7 @@ void* UnpackScriptForm(const void* akVar) {
 // @f4 0x1413f29f0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESLevCharacter_void_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESLevCharacter_void_HasStub();
 
@@ -478,7 +478,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESLevCharacter_void_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESLevCharacter_void_HasStub()
 {
     return pStub != 0;
 }
@@ -487,7 +487,7 @@ bool TESFile::BSScript_NativeFunction0_TESLevCharacter_void_HasStub()
 // @f4 0x1413f2a00  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_TESLevCharacter {
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_HasStub_TESLevCharacter();
 
@@ -497,7 +497,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_HasStub_TESLevCharacter()
+bool NativeFunction2::BSScript_NativeFunction2_HasStub_TESLevCharacter()
 {
     return pStub != 0;
 }

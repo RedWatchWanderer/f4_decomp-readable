@@ -22,7 +22,7 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/RefBase.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/DetectionListener.h"
 #include "AITimeStamp.h"
 #include "types/ActorKnowledge.h"
@@ -333,7 +333,7 @@ void AITimeStamp_LoadGame(AITimeStamp* state, BGSLoadFormBuffer* stream);
 // Allocates memory from the game heap, setting the heap up first if needed.
 inline void* GameHeapAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Reference-counted engine object (NiRefObject: count at 0x08, slot 1 deletes it).
@@ -1058,7 +1058,7 @@ RefCell42a* NiPointer_DetectionState_operator_assign_ActorKnowledge(RefCell42a* 
 // @f4 0x140f5ed30
 namespace ns_NiPointer_ActorKnowledge_scalar_deleting_dtor {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_ActorKnowledge_scalar_deleting_dtor(layout::NiPointer_ActorKnowledge* self, uint32_t flags) {
@@ -1078,7 +1078,7 @@ namespace ns_NiPointer_DetectionListener_scalar_deleting_dtor {
 struct NiPointer_DetectionListener { DetectionListener* m_pObject; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_DetectionListener_scalar_deleting_dtor(NiPointer_DetectionListener* self, uint32_t flags) {
@@ -1133,7 +1133,7 @@ void* ActorKnowledge_scalar_deleting_dtor(ActorKnowledge* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1576,7 +1576,7 @@ struct NiRefObject;
 
 struct Object
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -1606,10 +1606,10 @@ void atexit_ActorKnowledge_QueuedDetectionListenerArray()
             unsigned __int64 cur2 = (unsigned int)ActorKnowledge_QueuedDetectionListenerArray_iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value5 = cur->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->DeleteThis();

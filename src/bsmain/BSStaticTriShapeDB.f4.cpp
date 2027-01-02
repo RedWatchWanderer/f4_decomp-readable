@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <utility>
@@ -1873,7 +1874,7 @@ Builder::Builder(const BSResource::ID& arID, BSSystemFile&& amSourceFile, bool a
             for (uint32_t i = 0; i < uiBatch; ++i) {
                 uint32_t uiDataSize = pRecs[i].IndexCount * 2u;
                 uiDataSize += pRecs[i].VertexCount * static_cast<uint32_t>((static_cast<uint64_t>(pRecs[i].VertexDescLow) << 2) & 0x3cull);
-                DataListElem* pElem = static_cast<DataListElem*>(MemoryManager::Instance().Allocate(static_cast<uint64_t>(uiDataSize) + 0x28, 0, false));
+                DataListElem* pElem = static_cast<DataListElem*>(ourMalloc(static_cast<uint64_t>(uiDataSize) + 0x28));
                 pElem->pNext = 0;
                 pElem->Psg = pRecs[i];
                 pElem->FileOffset = pRecs[0].Offset;
@@ -2483,7 +2484,7 @@ namespace ns_BSStaticTriShapeDB_CsgStream_ctor {
 // Heap allocation through the engine's memory manager.
 inline void* MemoryAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return ourMalloc(size);
 }
 
 // src: PC_PDB_2019 (class name)

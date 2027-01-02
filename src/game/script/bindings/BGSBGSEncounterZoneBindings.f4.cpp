@@ -35,7 +35,7 @@
 #include "types/BGSInstanceNamingRules.h"
 #include "types/BGSBaseAlias.h"
 #include "types/BGSMessage.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413a66d0  game/script/bindings/BGSBGSEncounterZoneBindings.cpp:74
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -274,21 +274,21 @@ struct BSTSmartPointer_BSScript_IVirtualMachine {
 // src: PC_PDB_2019 0x1413a6a30
 void BindBGSEncounterZoneToScript(BSTSmartPointer_BSScript_IVirtualMachine* holder) {
     AutoTag guard(0x17);
-    NativeFn* obj0 = reinterpret_cast<NativeFn*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    NativeFn* obj0 = reinterpret_cast<NativeFn*>(operator new(0x58));
     if (obj0) {
         obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction2_BGSEncounterZone_int_BGSKeyword_BGSKeyword_ctor(obj0, "CountActors", "EncounterZone", &GameScript_mem_EncounterZone_CountActors, holder));
     } else {
         obj0 = 0;
     }
     holder->pPtr->BindNativeMethod(obj0);
-    NativeFn* obj1 = reinterpret_cast<NativeFn*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    NativeFn* obj1 = reinterpret_cast<NativeFn*>(operator new(0x58));
     if (obj1) {
         obj1 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction2_ctor_BGSEncounterZone(obj1, "GetActors", "EncounterZone", &GameScript_mem_EncounterZone_GetActors, holder));
     } else {
         obj1 = 0;
     }
     holder->pPtr->BindNativeMethod(obj1);
-    NativeFn* obj2 = reinterpret_cast<NativeFn*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    NativeFn* obj2 = reinterpret_cast<NativeFn*>(operator new(0x58));
     if (obj2) {
         BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(obj2, "Reset", "EncounterZone", false, 0);
         obj2->vtbl = BSScript_NativeFunction0_BGSEncounterZone_void_vftable;
@@ -1190,7 +1190,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };

@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <utility>
 #include "BSScrapArray.h"
 #include <intrin.h>
@@ -4276,11 +4277,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -4291,9 +4292,9 @@ void* BSTObjectArena_ctor_BSResourceAssetLoader(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -4388,7 +4389,7 @@ extern void* BSFixedString_ctor_2(void* dest, const uintptr_t* source);
 // src: REASONED retains the source name and initializes the accompanying fields.
 uint8_t* InitializeRetainedNameAndMetadataAt8(uint8_t* fields, const uintptr_t* arFirst, const uint32_t* arSecond) {
     BSFixedString_ctor_2(fields, arFirst);
-    *reinterpret_cast<uint32_t*>(fields + 8) = *arSecond;
+    reinterpret_cast<uint32_t&>(reinterpret_cast<BSTTuple<BSFixedString,float>*>(fields)->Second) = *arSecond;
     return fields;
 }
 }   // namespace ns_BSTTuple_BSFixedString_float_ctor_BShkbUtils
@@ -4723,28 +4724,41 @@ hkbAnimationBindingWithTriggers_Trigger::hkbAnimationBindingWithTriggers_Trigger
 
 // @f4 0x14170bb60  bsanimation/bsanimationgraphdata.h:67
 namespace ns_AnimationGraphData_WeightedClipData_ctor_BShkbUtils {
+namespace AnimationGraphData
+{
+struct WeightedClipData
+{
+    uint64_t ulIdentifier; // +0x0
+    char pad8[0x10];
+    uint32_t fPlaybackSpeed; // +0x18
+    uint32_t fWeight; // +0x1C
+    uint32_t fMotionWeight; // +0x20
+    uint32_t fTime; // +0x24
+    uint8_t bMirroredAnimation; // +0x28
+    uint8_t bClipInvalid; // +0x29
+    uint8_t bDynamicallyLoaded; // +0x2A
+};
+}
+
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
 uint64_t AnimationGraphData_WeightedClipData_ctor_BShkbUtils(uint64_t self, uint64_t arCopyClip)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arCopyClip);
-    *reinterpret_cast<uint64_t*>(self) = value1;
+    AnimationGraphData::WeightedClipData* pWeightedClipData = reinterpret_cast<AnimationGraphData::WeightedClipData*>(arCopyClip);
+    AnimationGraphData::WeightedClipData* pWeightedClipData2 = reinterpret_cast<AnimationGraphData::WeightedClipData*>(self);
+    pWeightedClipData2->ulIdentifier = pWeightedClipData->ulIdentifier;
     BSFixedString_ctor_2((self + 8), (arCopyClip + 8));
     BSFixedString_ctor_2(self + 0x10, arCopyClip + 0x10);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x18);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x1c);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x20);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x24);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value11;
-    const uint8_t mirroredAnimation = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x28);
-    *reinterpret_cast<uint8_t*>(self + 0x28) = static_cast<uint8_t>(static_cast<uint32_t>(mirroredAnimation));
-    const uint8_t clipInvalid = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x29);
-    *reinterpret_cast<uint8_t*>(self + 0x29) = static_cast<uint8_t>(static_cast<uint32_t>(clipInvalid));
-    const uint8_t dynamicallyLoaded = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x2a);
-    *reinterpret_cast<uint8_t*>(self + 0x2a) = static_cast<uint8_t>(static_cast<uint32_t>(dynamicallyLoaded));
+    pWeightedClipData2->fPlaybackSpeed = pWeightedClipData->fPlaybackSpeed;
+    pWeightedClipData2->fWeight = pWeightedClipData->fWeight;
+    pWeightedClipData2->fMotionWeight = pWeightedClipData->fMotionWeight;
+    pWeightedClipData2->fTime = pWeightedClipData->fTime;
+    const uint8_t mirroredAnimation = pWeightedClipData->bMirroredAnimation;
+    pWeightedClipData2->bMirroredAnimation = static_cast<uint8_t>(static_cast<uint32_t>(mirroredAnimation));
+    const uint8_t clipInvalid = pWeightedClipData->bClipInvalid;
+    pWeightedClipData2->bClipInvalid = static_cast<uint8_t>(static_cast<uint32_t>(clipInvalid));
+    const uint8_t dynamicallyLoaded = pWeightedClipData->bDynamicallyLoaded;
+    pWeightedClipData2->bDynamicallyLoaded = static_cast<uint8_t>(static_cast<uint32_t>(dynamicallyLoaded));
     return self;
 }
 }   // namespace ns_AnimationGraphData_WeightedClipData_ctor_BShkbUtils
@@ -4764,7 +4778,7 @@ struct WeightedClipData
     void* ulIdentifier; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
-    unsigned char m10; // +0x10
+    unsigned char AnimationFilename; // +0x10
     uint8_t pad11[0x7];
     float fPlaybackSpeed; // +0x18
     float fWeight; // +0x1c
@@ -4781,7 +4795,7 @@ void* AnimationGraphData_WeightedClipData_ctor_SubgraphIdentifier(WeightedClipDa
 {
     apArg1->ulIdentifier = arulIdentifier.ulIdentifier;
     BSFixedString_ctor_char(&apArg1->m8, apClipGeneratorName);
-    BSFixedString_ctor_char(&apArg1->m10, apAnimationFilename);
+    BSFixedString_ctor_char(&apArg1->AnimationFilename, apAnimationFilename);
     apArg1->fPlaybackSpeed = afPlaybackSpeed;
     apArg1->fWeight = afWeight;
     apArg1->bMirroredAnimation = abMirrored;
@@ -5590,7 +5604,7 @@ struct Trailer
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint8_t unk10;
+    uint8_t m_transitions;
 };
 
 class hkbBehaviorGraph;
@@ -5671,7 +5685,7 @@ bool CompileExpressionFunctor_operator_call_hkbStateMachine(void* unused, hkbCon
         Trailer* ptransitions = item->m_transitions;
         void* pstateGenerator = item->m_generator;
         if (ptransitions)
-            hkbBehaviorLinkingUtils_compileExpressionConditions(arContext, &ptransitions->unk10);
+            hkbBehaviorLinkingUtils_compileExpressionConditions(arContext, &ptransitions->m_transitions);
         if (pstateGenerator)
         {
             CapView* capView = (CapView*)&arNodesToRecurse->allocator.capacity;
@@ -5700,7 +5714,7 @@ bool CompileExpressionFunctor_operator_call_hkbStateMachine(void* unused, hkbCon
     Trailer* tail = arStateMachine->m_wildcardTransitions;
     void* pending = 0;
     if (tail)
-        pending = &tail->unk10;
+        pending = &tail->m_transitions;
     if (pending)
         hkbBehaviorLinkingUtils_compileExpressionConditions(arContext, pending);
     return true;
@@ -5715,7 +5729,7 @@ void* BSTTuple_BSFixedString_int_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5803,7 +5817,7 @@ void* ScalarDeletingDestructor(ClipAddingFunctor* object, unsigned int flags)
 {
     object->ClipAddingFunctor::~ClipAddingFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5831,7 +5845,7 @@ void* ScalarDeletingDestructor(CompileExpressionFunctor* object, unsigned int fl
 {
     object->CompileExpressionFunctor::~CompileExpressionFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6026,12 +6040,10 @@ uint32_t BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Add(BSTObject
 {
     const uint64_t callResult1 = BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Reserve();
     if (callResult1 == 0) {
-        const uint32_t value2 = self->Size;
-        return (value2 - 1);
+        return (self->Size - 1);
     }
     LoadedBehavior_ctor_BSLoadedBehavior_2(callResult1, arElem);
-    const uint32_t value3 = self->Size;
-    return (value3 - 1);
+    return (self->Size - 1);
 }
 }   // namespace ns_BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Add
 
@@ -6072,12 +6084,10 @@ uint32_t BSTObjectArena_Add_AnimationGraphData(BSTObjectArena* self, uint64_t am
 {
     const uint64_t callResult1 = BSTObjectArena_Reserve_AnimationGraphData();
     if (callResult1 == 0) {
-        const uint32_t value2 = self->Size;
-        return (value2 - 1);
+        return (self->Size - 1);
     }
     AnimationGraphData_WeightedClipData_ctor_BShkbUtils(callResult1, amValue);
-    const uint32_t value3 = self->Size;
-    return (value3 - 1);
+    return (self->Size - 1);
 }
 }   // namespace ns_BSTObjectArena_Add_AnimationGraphData
 
@@ -7607,7 +7617,7 @@ void* BSTObjectArenaScrapAlloc_Allocate(PoolAllocator* allocator, uint32_t size)
 
 // A growing pool of 48-byte items, allocated 32 at a time; emptied blocks are kept for reuse.
 struct BSTObjectArena {
-    PoolItem* Allocate();
+    PoolItem* Reserve();
 
     PoolAllocator allocator;
     void* pHead;
@@ -7621,7 +7631,7 @@ struct BSTObjectArena {
 
 // src: reasoned name (hands out the next free item of the arena)
 // Returns the next unused item, starting a new block when the current one is full.
-PoolItem* BSTObjectArena::Allocate()
+PoolItem* BSTObjectArena::Reserve()
 {
     if (!pCurr || pCurrAddPos == pCurr->items + 32) {
         PoolBlock* pallocAddr;

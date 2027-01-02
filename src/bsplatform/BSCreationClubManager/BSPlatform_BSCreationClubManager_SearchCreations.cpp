@@ -4,13 +4,9 @@
 #include <functional>
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BSStringT.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x1400030d0
-inline void* operator new(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
 // src: RTTI
 

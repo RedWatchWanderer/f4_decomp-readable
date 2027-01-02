@@ -12815,7 +12815,7 @@ struct Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_long_long
 
 struct Scaleform_GFx_AS3_DefArgs2_long_long
 {
-    int m0; // +0x0
+    int _0; // +0x0
     long _1; // +0x4
 };
 
@@ -12853,7 +12853,7 @@ Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_long_long* Scaleform_GFx_AS
     apArg1->r = result;
     apArg1->Vm = vm;
     Object3* sub = (Object3*)&apArg1->m10;
-    sub->m0 = da->m0;
+    sub->m0 = da->_0;
     if (apArg4 != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(argv, &tmp, sub);
@@ -13050,7 +13050,7 @@ struct Scaleform_GFx_AS3_UnboxArgV2
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* _0; // +0x0
     void* _1; // +0x8
 };
 
@@ -13088,7 +13088,7 @@ Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Val
     apArg1->r = result;
     apArg1->Vm = vm;
     Object3* sub = (Object3*)&apArg1->m10;
-    sub->m0 = da->m0;
+    sub->m0 = da->_0;
     if (apArg4 != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &tmp, sub);
@@ -13945,9 +13945,9 @@ struct Object6;
 
 struct Object
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    int m10; // +0x10
+    void* Vm; // +0x0
+    void* Result; // +0x8
+    int r; // +0x10
     uint8_t pad14[0x4];
     unsigned char m18; // +0x18
     uint8_t pad19[0x7];
@@ -13956,7 +13956,7 @@ struct Object
 
 struct Object2
 {
-    int m0; // +0x0
+    int _0; // +0x0
     long _1; // +0x4
 };
 
@@ -13991,11 +13991,11 @@ void Scaleform_GFx_AS3_Value_Convert2Int32(void*, void*, void*);
 Object* Scaleform_GFx_AS3_UnboxArgV2_unsigned_long_long_long_ctor(Object* vm, VM* a_result, void* result, int argv, Object6* da, Object2* apArg6)
 {
     StackObj58 tmp;
-    vm->m8 = result;
-    vm->m0 = a_result;
-    vm->m10 = 0;
+    vm->Result = result;
+    vm->Vm = a_result;
+    vm->r = 0;
     Object3* sub = (Object3*)&vm->m18;
-    sub->m0 = apArg6->m0;
+    sub->m0 = apArg6->_0;
     if (argv != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2Int32(da, &tmp, sub);
@@ -14261,7 +14261,7 @@ struct Scaleform_GFx_AS3_UnboxArgV2
 
 struct Scaleform_GFx_AS3_DefArgs2_unsigned_long_unsigned_long
 {
-    int m0; // +0x0
+    int _0; // +0x0
     unsigned long _1; // +0x4
 };
 
@@ -14300,7 +14300,7 @@ Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Rectangle_ulong(
     apArg1->Vm = vm;
     apArg1->r = 0;
     Object3* sub = (Object3*)&apArg1->m18;
-    sub->m0 = da->m0;
+    sub->m0 = da->_0;
     if (apArg4 != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2UInt32(argv, &tmp, sub);
@@ -14501,7 +14501,7 @@ struct Scaleform_GFx_AS3_UnboxArgV2_bool_double_double
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* _0; // +0x0
     void* _1; // +0x8
 };
 
@@ -14540,7 +14540,7 @@ Scaleform_GFx_AS3_UnboxArgV2_bool_double_double* Scaleform_GFx_AS3_UnboxArgV2_bo
     apArg1->Vm = vm;
     apArg1->r = 0;
     Object3* sub = (Object3*)&apArg1->m18;
-    sub->m0 = da->m0;
+    sub->m0 = da->_0;
     if (apArg4 != 0)
     {
         Scaleform_GFx_AS3_Value_Convert2Number(argv, &tmp, sub);
@@ -15620,7 +15620,7 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_Point_ulong {
 struct Scaleform_GFx_AS3_UnboxArgV3
 {
     uint8_t unk00[0x28];
-    void* unk28;
+    void* a2;
 };
 
 void Scaleform_GFx_AS3_UnboxArgV2_ctor_bool_Point(Scaleform_GFx_AS3_UnboxArgV3* self, void* arg1, void* arg2, uint32_t mode, void* arg4, void* arg5);
@@ -15635,7 +15635,7 @@ Scaleform_GFx_AS3_UnboxArgV3* Scaleform_GFx_AS3_UnboxArgV3_ctor_Point_ulong(Scal
     else
         result = (uint8_t*)da + 0x10;
 
-    self->unk28 = result;
+    self->a2 = result;
     return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_Point_ulong
@@ -19159,6 +19159,27 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_display_GraphicsPathCommand_ctor(Graphics
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_display_GraphicsPathCommand_ctor
 
 // @f4 0x1422472c0  Scaleform/gfx/as3/obj/display/as3_obj_display_graphicspathcommand.cpp:42
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Classes
+{
+namespace fl_display
+{
+struct GraphicsPathCommand
+{
+    char pad0[0x54];
+    long CURVE_TO; // +0x54
+};
+}
+}
+}
+}
+}
+
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_display_GraphicsPathCommand_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
@@ -19167,7 +19188,7 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_display_GraphicsPathCommand_ctor(uint64_
   Scaleform_GFx_AS3_Class_ctor();
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_display_GraphicsPathCommand_vftable);
   *(uint32_t *)(self + 10) = 6;
-  *(uint32_t *)((int64_t)self + 0x54) = 3;
+  reinterpret_cast<Scaleform::GFx::AS3::Classes::fl_display::GraphicsPathCommand*>(self)->CURVE_TO = 3;
   *(uint32_t *)(self + 0xb) = 2;
   *(uint64_t *)((int64_t)self + 0x5c) = 1;
   *(uint32_t *)((int64_t)self + 100) = 5;
@@ -20234,8 +20255,8 @@ struct SimpleButton
     void* __restrict m0; // +0x0
     char pad8[0x68];
     void* pContextMenu; // +0x70
-    void* __restrict m78; // +0x78
-    void* __restrict m80; // +0x80
+    void* __restrict OverStateObject; // +0x78
+    void* __restrict UpStateObject; // +0x80
     void* DownStateObject; // +0x88
     void* HitTestStateObject; // +0x90
 };
@@ -20248,8 +20269,8 @@ void* Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_ctor(SimpleButton* apA
     Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(apArg1, t);
     apArg1->pContextMenu = 0;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_vftable;
-    apArg1->m78 = 0;
-    (&apArg1->m80)[0] = 0;
+    apArg1->OverStateObject = 0;
+    (&apArg1->UpStateObject)[0] = 0;
     apArg1->DownStateObject = 0;
     (&apArg1->HitTestStateObject)[0] = 0;
     return apArg1;

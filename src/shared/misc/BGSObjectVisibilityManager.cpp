@@ -5,7 +5,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <cstdint>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <emmintrin.h>
 #include "shared/HashMap.h"
 #include "shared/ManagedObject.h"
@@ -331,7 +331,7 @@ void BSTScatterTableKernel_NoOpFunctor_BGSObjectVisibilityManager(TableEntry* en
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    ourFree(memory);
 }
 
 struct BGSObjectVisibilityManager
@@ -1234,7 +1234,7 @@ void BSTScatterTableBase_KillTable_BGSObjectVisibilityManager(unsigned char* tab
         }
         if (abFreeMemory) {
             unsigned char* storage = entries;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             counts.capacity = 0;
             entries = nullptr;
         }
@@ -1265,7 +1265,7 @@ struct HashTable
     int unk00;
     uint32_t count;
     uint32_t limit;
-    uint32_t unk0C;
+    uint32_t uiLastFree;
     void* end;
     int m_version;
     BSTScatterTableEntry* buckets;
@@ -1293,7 +1293,7 @@ void BSTScatterTableBase_KillTable_CombatMathUtilities(HashTable* table, Release
         if (abFreeMemory)
         {
             BSTScatterTableEntry* block = table->buckets;
-            MemoryManager::Instance().Deallocate((void*)(block), false);
+            ourFree((void*)(block));
             table->count = 0;
             table->buckets = 0;
         }
@@ -1303,7 +1303,7 @@ void BSTScatterTableBase_KillTable_CombatMathUtilities(HashTable* table, Release
         table->count = 0;
     }
     table->limit = table->count;
-    table->unk0C = table->count;
+    table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_CombatMathUtilities
 
@@ -1390,7 +1390,7 @@ void BSTScatterTableBase_dtor_BGSObjectVisibilityManager(BSTScatterTableBase* se
             entries += 40;
         }
         void* buf = self->pTable;
-        MemoryManager::Instance().Deallocate(buf, false);
+        ourFree(buf);
         self->uiSize = 0;
         self->uiFree = 0;
         self->pTable = nullptr;
@@ -1437,7 +1437,7 @@ extern "C" void BSTScatterTableBase_dtor_CombatMathUtilities(BSTScatterTableBase
             elem = reinterpret_cast<BSTScatterTableEntry*>(reinterpret_cast<uint8_t*>(elem) + 0x90);
         }
         BSTScatterTableEntry* block = self->pTable;
-        MemoryManager::Instance().Deallocate(block, false);
+        ourFree(block);
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 4) = 0;
         self->pTable = nullptr;
         self->uiLastFree = 0;
@@ -1693,7 +1693,7 @@ bool BSTScatterTableKernel_AlwaysMatchFunctor_operator_call_BSPointerHandle()
 // @f4 0x1401bab10
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSObjectVisibilityManager(void** self, uint32_t flags) {
@@ -1715,7 +1715,7 @@ extern "C" BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_Comba
 {
     self->pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1755,7 +1755,7 @@ BGSObjectVisibilityManager* BGSObjectVisibilityManager_scalar_deleting_dtor(BGSO
 	TESForm_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1766,7 +1766,7 @@ namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSObjectVisibilityManager {
 // src: memory manager allocation with a 40-byte element stride.
 void* Allocate40ByteEntries(void*, uint32_t auiCount)
 {
-    return MemoryManager::Instance().Allocate(static_cast<size_t>(auiCount) * 40, 0, false);
+    return ourMalloc(static_cast<size_t>(auiCount) * 40);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSObjectVisibilityManager
 
@@ -1775,7 +1775,7 @@ namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatMathUtilities {
 // src: memory manager allocation with a 144-byte element stride.
 void* Allocate144ByteEntries(void*, uint32_t auiCount)
 {
-    return MemoryManager::Instance().Allocate(static_cast<size_t>(auiCount) * 144, 0, false);
+    return ourMalloc(static_cast<size_t>(auiCount) * 144);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatMathUtilities
 
@@ -1800,38 +1800,27 @@ void BSTScatterTableKernel_ConstructEntry_CombatMathUtilities(uint64_t apEntry, 
     if (apEntry == 0) {
         return;
     }
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aKey);
-    *reinterpret_cast<uint32_t*>(apEntry) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(aValue);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x10) = value3;
-    const __m128 value5 = _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x10));
-    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x20), value5);
-    const __m128 value7 = _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x20));
-    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x30), value7);
-    const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x30));
-    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x40), value9);
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(aValue + 0x40);
+    *reinterpret_cast<uint32_t*>(apEntry) = *reinterpret_cast<const uint32_t*>(aKey);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x10) = *reinterpret_cast<const uint32_t*>(aValue);
+    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x20), _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x10)));
+    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x30), _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x20)));
+    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x40), _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x30)));
+    const uint32_t centerX = *reinterpret_cast<const uint32_t*>(aValue + 0x40);
     *reinterpret_cast<uint64_t*>(apEntry + 0x80) = apNext;
-    *reinterpret_cast<uint32_t*>(apEntry + 0x50) = value11;
-    const uint32_t value14 = *reinterpret_cast<const uint32_t*>(aValue + 0x44);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x54) = value14;
-    const uint32_t value16 = *reinterpret_cast<const uint32_t*>(aValue + 0x48);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x58) = value16;
-    const uint32_t value18 = *reinterpret_cast<const uint32_t*>(aValue + 0x4c);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x5c) = value18;
-    const uint32_t value20 = *reinterpret_cast<const uint32_t*>(aValue + 0x50);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x60) = value20;
-    const uint32_t value22 = *reinterpret_cast<const uint32_t*>(aValue + 0x54);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x64) = value22;
-    const uint32_t value24 = *reinterpret_cast<const uint32_t*>(aValue + 0x60);
-    *reinterpret_cast<uint32_t*>(apEntry + 0x70) = value24;
+    *reinterpret_cast<uint32_t*>(apEntry + 0x50) = centerX;
+    *reinterpret_cast<uint32_t*>(apEntry + 0x54) = *reinterpret_cast<const uint32_t*>(aValue + 0x44);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x58) = *reinterpret_cast<const uint32_t*>(aValue + 0x48);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x5c) = *reinterpret_cast<const uint32_t*>(aValue + 0x4c);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x60) = *reinterpret_cast<const uint32_t*>(aValue + 0x50);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x64) = *reinterpret_cast<const uint32_t*>(aValue + 0x54);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x70) = *reinterpret_cast<const uint32_t*>(aValue + 0x60);
 }
 
 // @f4 0x1401bae40  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSObjectVisibilityManager {
 void BSTScatterTableHeapAllocator_Deallocate_BGSObjectVisibilityManager(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSObjectVisibilityManager
 
@@ -1839,7 +1828,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSObjectVisibilityManager(void*, v
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatMathUtilities {
 void BSTScatterTableHeapAllocator_Deallocate_CombatMathUtilities(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatMathUtilities
 
@@ -2427,7 +2416,7 @@ void BSTScatterTableBase_Rehash_BGSObjectVisibilityManager(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(ourMalloc(sizeof(Slot) * uinewsize));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -2447,7 +2436,7 @@ void BSTScatterTableBase_Rehash_BGSObjectVisibilityManager(unsigned char* table)
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSObjectVisibilityManager(table, entries, hash, slot->item);
             }
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSObjectVisibilityManager
@@ -2490,9 +2479,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatMathUtilities() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-                      0,
-                      false));
+        ourMalloc(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry)));
     capacity = uinewsize;
     freeCount = uinewsize;
     entries = newEntries;
@@ -2518,7 +2505,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatMathUtilities() {
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatMathUtilities

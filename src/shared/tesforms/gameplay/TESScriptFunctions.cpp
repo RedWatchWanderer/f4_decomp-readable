@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <limits.h>
 #include "BSFixedString.h"
@@ -100,6 +101,7 @@
 #include "enums/UserEvents.h"
 #include "types/hknpCharacterState.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "types/SCRIPT_EFFECT_DATA.h"
 
 // @f4 0x1404ee9c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_lambda_3917b636_operator_call {
@@ -306,7 +308,7 @@ struct BSStringT_char_1 {
     char *oldData = pString;
     if (required > sMaxLen) {
       size_t bytes = smaller<size_t>(required, size_t(-1) / sizeof(*pString));
-      pString = static_cast<char *>(MemoryManager::Instance().Allocate(bytes, 0, false));
+      pString = static_cast<char *>(operator new[](bytes));
       size_t allocated = pString ? bytes : 0;
       sMaxLen = static_cast<unsigned short>(
           allocated <= USHRT_MAX ? allocated : USHRT_MAX);
@@ -328,7 +330,7 @@ struct BSStringT_char_1 {
         sLen = 0;
       }
       if (oldData != pString && oldData)
-        MemoryManager::Instance().Deallocate(oldData, false);
+        operator delete[](oldData);
     }
   }
   void BSStringT_char_1_DynamicMemoryManagementPol_Set(const char *text, size_t length);
@@ -460,14 +462,14 @@ bool Cmd_GetButtonPressed_Execute(const SCRIPT_PARAMETER* apParameters, const ch
 namespace ns_Script_IsWaterObjectFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
-void Script_IsWaterObjectConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
+bool Script_IsWaterObjectConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
-void Script_IsWaterObjectFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue,
+bool Script_IsWaterObjectFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue,
     unsigned int& auiOffset)
 {
     ConditionCheckParams kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
-    Script_IsWaterObjectConditionFunction(&kdata, 0, 0, afReturnValue);
+    return Script_IsWaterObjectConditionFunction(&kdata, 0, 0, afReturnValue);
 }
 }   // namespace ns_Script_IsWaterObjectFunction
 
@@ -1282,15 +1284,15 @@ struct ConditionCheckParams {
 // Build the request from its source.
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* request, void* source);
 // Run the request.
-void Script_IsUniqueConditionFunction(ConditionCheckParams* request, void* a2, void* a3, void* a4);
+bool Script_IsUniqueConditionFunction(ConditionCheckParams* request, void* a2, void* a3, void* a4);
 
 // Build a request from the third argument and run it with the seventh.
-void Script_IsUniqueFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue,
+bool Script_IsUniqueFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue,
     unsigned int& auiOffset)
 {
     ConditionCheckParams kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
-    Script_IsUniqueConditionFunction(&kdata, NULL, NULL, afReturnValue);
+    return Script_IsUniqueConditionFunction(&kdata, NULL, NULL, afReturnValue);
 }
 }   // namespace ns_Script_IsUniqueFunction
 
@@ -1302,14 +1304,14 @@ struct ConditionCheckParams
 };
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
-void Script_HasLoaded3DConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
+bool Script_HasLoaded3DConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
-void Script_HasLoaded3DFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue,
+bool Script_HasLoaded3DFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue,
     unsigned int& auiOffset)
 {
     ConditionCheckParams kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
-    Script_HasLoaded3DConditionFunction(&kdata, 0, 0, afReturnValue);
+    return Script_HasLoaded3DConditionFunction(&kdata, 0, 0, afReturnValue);
 }
 }   // namespace ns_Script_HasLoaded3DFunction
 
@@ -2918,14 +2920,14 @@ bool Script_RadioShutOffFunction(const SCRIPT_PARAMETER* apParameters, const cha
 namespace ns_Script_IsGoreDisabledFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
-void Script_IsGoreDisabledConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
+bool Script_IsGoreDisabledConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
-void Script_IsGoreDisabledFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue,
+bool Script_IsGoreDisabledFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue,
     unsigned int& auiOffset)
 {
     ConditionCheckParams kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
-    Script_IsGoreDisabledConditionFunction(&kdata, 0, 0, afReturnValue);
+    return Script_IsGoreDisabledConditionFunction(&kdata, 0, 0, afReturnValue);
 }
 }   // namespace ns_Script_IsGoreDisabledFunction
 
@@ -5902,9 +5904,9 @@ uint8_t Script_ScriptEffectStartFunction(uint64_t apParameters, uint64_t apCompi
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     if (apScriptLocals != 0) {
-        const uint64_t scriptEffectData = *reinterpret_cast<const uint64_t*>(apScriptLocals + 0x20);
+        const uint64_t scriptEffectData =reinterpret_cast<const uint64_t&>(reinterpret_cast<ScriptLocals*>(apScriptLocals)->m_pScriptEffectData);
         if (scriptEffectData != 0) {
-            const uint8_t scriptEffectStart = *reinterpret_cast<const uint8_t*>(scriptEffectData);
+            const uint8_t scriptEffectStart =reinterpret_cast<SCRIPT_EFFECT_DATA*>(scriptEffectData)->m_bScriptEffectStart;
             if (scriptEffectStart != 0) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
@@ -5943,7 +5945,7 @@ uint8_t Script_ScriptEffectUpdateFunction(uint64_t apParameters, uint64_t apComp
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     if (apScript != 0) {
         if (apScript + 0x20 != 0) {
-            const uint8_t isMagicEffectScript = *reinterpret_cast<const uint8_t*>(apScript + 0x31);
+            const uint8_t isMagicEffectScript =reinterpret_cast<Script*>(apScript)->m_header.bIsMagicEffectScript;
             if (isMagicEffectScript != 0) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
@@ -7427,14 +7429,14 @@ bool Script_GetQuestCompleted(void* apParameters, void* apCompiledParams, void* 
 namespace ns_Script_IsBleedingOutFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
-void Script_IsBleedingOutConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
+bool Script_IsBleedingOutConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
-void Script_IsBleedingOutFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue,
+bool Script_IsBleedingOutFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue,
     unsigned int& auiOffset)
 {
     ConditionCheckParams kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
-    Script_IsBleedingOutConditionFunction(&kdata, 0, 0, afReturnValue);
+    return Script_IsBleedingOutConditionFunction(&kdata, 0, 0, afReturnValue);
 }
 }   // namespace ns_Script_IsBleedingOutFunction
 
@@ -7566,14 +7568,14 @@ bool Cmd_IsCasting_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
 namespace ns_Script_IsScenePackageRunningFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
-void Script_IsScenePackageRunningConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
+bool Script_IsScenePackageRunningConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
-void Script_IsScenePackageRunningFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue,
+bool Script_IsScenePackageRunningFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue,
     unsigned int& auiOffset)
 {
     ConditionCheckParams kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
-    Script_IsScenePackageRunningConditionFunction(&kdata, 0, 0, afReturnValue);
+    return Script_IsScenePackageRunningConditionFunction(&kdata, 0, 0, afReturnValue);
 }
 }   // namespace ns_Script_IsScenePackageRunningFunction
 
@@ -7581,14 +7583,14 @@ void Script_IsScenePackageRunningFunction(void* apParameters, void* apCompiledPa
 namespace ns_Script_IsUnlockedDoorFunction {
 
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
-void Script_IsUnlockedDoorConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
+bool Script_IsUnlockedDoorConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
-void Script_IsUnlockedDoorFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue,
+bool Script_IsUnlockedDoorFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, uint64_t afReturnValue,
     unsigned int& auiOffset)
 {
     ConditionCheckParams kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
-    Script_IsUnlockedDoorConditionFunction(&kdata, 0, 0, afReturnValue);
+    return Script_IsUnlockedDoorConditionFunction(&kdata, 0, 0, afReturnValue);
 }
 }   // namespace ns_Script_IsUnlockedDoorFunction
 
@@ -7715,7 +7717,7 @@ struct SCRIPT_PARAMETER;
 struct Script;
 struct ScriptLocals;
 
-struct TESQuest
+struct TESObjectREFR
 {
     bool NeedsUpdate() const
     {
@@ -7726,20 +7728,20 @@ struct TESQuest
 };
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* bytecode, uint32_t* offset,
-                   TESQuest* subject, TESQuest* container, Script* script,
-                   ScriptLocals* locals, TESQuest** target);
+                   TESObjectREFR* subject, TESObjectREFR* container, Script* script,
+                   ScriptLocals* locals, TESObjectREFR** target);
 void TESQuest_SetEnabled(TESQuest* target, bool needsUpdate);
 
 bool Script_StopQuestFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
-                   TESQuest* apRefObject, TESQuest* apContainer, Script* apScript,
+                   TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
                    ScriptLocals* apScriptLocals, double*, unsigned int& auiOffset)
 {
-    TESQuest* pQuest = 0;
+    TESObjectREFR* pQuest = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pQuest))
         return false;
 
     if (pQuest && pQuest->NeedsUpdate())
-        TESQuest_SetEnabled(pQuest, false);
+        TESQuest_SetEnabled(reinterpret_cast<TESQuest*>(pQuest), false);
     return true;
 }
 }   // namespace ns_Script_StopQuestFunction
@@ -10604,9 +10606,8 @@ uint8_t Script_EvaluatePackageFunction(uint64_t apParameters, uint64_t apCompile
 {
     Actor* pactor = reinterpret_cast<Actor*>(RTDynamicCast(apRefObject, 0, reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(Actor_RTTI_Type_Descriptor), 0));
     if (pactor != 0) {
-        const uint32_t value2 = pactor->iFormFlags;
-        if ((static_cast<uint8_t>((value2 >> 11)) & 1) == 0) {
-            if ((static_cast<uint8_t>((value2 >> 5)) & 1) == 0) {
+        if ((static_cast<uint8_t>((pactor->iFormFlags >> 11)) & 1) == 0) {
+            if ((static_cast<uint8_t>((pactor->iFormFlags >> 5)) & 1) == 0) {
                 Actor_EvaluatePackage(pactor, 0, 0);
                 return 1;
             }
@@ -10631,9 +10632,8 @@ uint8_t Script_ResetAIFunction(uint64_t apParameters, uint64_t apCompiledParams,
 {
     Actor* pactor = reinterpret_cast<Actor*>(RTDynamicCast(apRefObject, 0, reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(Actor_RTTI_Type_Descriptor), 0));
     if (pactor != 0) {
-        const uint32_t value2 = pactor->iFormFlags;
-        if ((static_cast<uint8_t>((value2 >> 11)) & 1) == 0) {
-            if ((static_cast<uint8_t>((value2 >> 5)) & 1) == 0) {
+        if ((static_cast<uint8_t>((pactor->iFormFlags >> 11)) & 1) == 0) {
+            if ((static_cast<uint8_t>((pactor->iFormFlags >> 5)) & 1) == 0) {
                 Actor_EvaluatePackage(pactor, 0, 1);
                 return 1;
             }
@@ -10972,17 +10972,15 @@ uint8_t Script_StopLookFunction(uint64_t apParameters, uint64_t apCompiledParams
     if (apRefObject != 0) {
         const uint64_t callResult481 = RTDynamicCast(apRefObject, 0, reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(Actor_RTTI_Type_Descriptor), 0);
         if (callResult481 != 0) {
-            const uint32_t value611 = BSUntypedPointerHandle_21_5_hNull;
-            outputValue1 = value611;
+            outputValue1 = BSUntypedPointerHandle_21_5_hNull;
             const uint64_t value761 = *reinterpret_cast<const uint64_t*>(callResult481 + 0x100);
             ExtraDataList_SetHeadTrackTargetExtra(value761, reinterpret_cast<uintptr_t>(&outputValue1));
             const uint64_t value881 = *reinterpret_cast<const uint64_t*>(callResult481 + 0x300);
             if (value881 != 0) {
                 AIProcess_ClearScriptHeadTrackTarget(value881, callResult481);
                 Actor_ClearLookAtTarget(callResult481);
-                const uint32_t value1161 = BSUntypedPointerHandle_21_5_hNull;
                 const uint64_t value1221 = *reinterpret_cast<const uint64_t*>(callResult481 + 0x300);
-                outputValue1 = value1161;
+                outputValue1 = BSUntypedPointerHandle_21_5_hNull;
                 AIProcess_SetPathLookAtTarget(value1221, reinterpret_cast<uintptr_t>(&outputValue1));
             }
         }
@@ -11681,8 +11679,7 @@ uint8_t Script_OnSayToDoneFunction(uint64_t apParameters, uint64_t apCompiledPar
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     if (apRefObject != 0) {
         if (apScriptLocals != 0) {
-            const uint64_t value4 = pTopic;
-            const uint64_t callResult2 = ScriptLocals_CheckActionFlag(apScriptLocals, value4, 0x40000);
+            const uint64_t callResult2 = ScriptLocals_CheckActionFlag(apScriptLocals, pTopic, 0x40000);
             if (static_cast<uint8_t>(callResult2) != 0) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
@@ -13094,7 +13091,7 @@ extern "C" void* ConditionCheckParams_ctor_TESCondition(void* pState);
 
 // Fills the working state and writes the result through pOut.  src: traced
 // callee (sibling of Script_GetDayOfWeekConditionFunction)
-extern "C" void Script_IsPCSleepingConditionFunction(void* pState, void* pUnused1, void* pUnused2,
+extern "C" bool Script_IsPCSleepingConditionFunction(void* pState, void* pUnused1, void* pUnused2,
                               void* pOut);
 
 // The 0x68-byte working state.  src: reasoned name
@@ -13104,14 +13101,14 @@ struct WorkingState {
 
 // Evaluates the state into the seventh argument.  src: reasoned name
 // (sibling of 0x1404fa0f0; differs only in the filler call)
-void Script_IsPCSleepingFunction(void* apParameters, void* apCompiledParams, void* apRefObject,
+bool Script_IsPCSleepingFunction(void* apParameters, void* apCompiledParams, void* apRefObject,
                    void* apContainer, void* apScript, void* apScriptLocals,
                    void* afReturnValue, unsigned int& auiOffset)
 {
     WorkingState kdata;
 
     ConditionCheckParams_ctor_TESCondition(&kdata);
-    Script_IsPCSleepingConditionFunction(&kdata, NULL, NULL, afReturnValue);
+    return Script_IsPCSleepingConditionFunction(&kdata, NULL, NULL, afReturnValue);
 }
 }   // namespace ns_Script_IsPCSleepingFunction
 
@@ -13122,7 +13119,7 @@ extern "C" void* ConditionCheckParams_ctor_TESCondition(void* aRecord);
 
 // Fills the scratch record and copies the result to the output.
 // src: reasoned name
-extern "C" void Script_IsPCAMurdererConditionFunction(void* aRecord, void* a2, void* a3, void* aOut);
+extern "C" bool Script_IsPCAMurdererConditionFunction(void* aRecord, void* a2, void* a3, void* aOut);
 
 // The scratch record.  src: reasoned name
 struct Scratch
@@ -13132,12 +13129,12 @@ struct Scratch
 
 // Builds the scratch record and reports it through the output.
 // src: reasoned name
-void Script_IsPCAMurdererFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue,
+bool Script_IsPCAMurdererFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue,
     unsigned int& auiOffset)
 {
     Scratch kdata;
     ConditionCheckParams_ctor_TESCondition(&kdata);
-    Script_IsPCAMurdererConditionFunction(&kdata, 0, 0, afReturnValue);
+    return Script_IsPCAMurdererConditionFunction(&kdata, 0, 0, afReturnValue);
 }
 }   // namespace ns_Script_IsPCAMurdererFunction
 
@@ -13635,7 +13632,7 @@ public:
 // stand-in: the singleton at pPlayer
 struct FactionManager {
     uint8_t pad00[0xb8];
-    TESObjectCELL* m_b8;           // b8
+    TESObjectCELL* pParentCell;           // b8
 };
 
 extern FactionManager* pPlayer;
@@ -13654,7 +13651,7 @@ bool Cmd_SetPCExpelled_Execute(const SCRIPT_PARAMETER* apParameters, const char*
     if (pfaction) {
         if (ivalue) {
             pfaction->SetFlag(4, true);
-            TESObjectCELL* pcell = pPlayer->m_b8;
+            TESObjectCELL* pcell = pPlayer->pParentCell;
             if (pcell) {
                 pcell->TESObjectCELL_GetOwner();
                 return true;
@@ -14768,8 +14765,8 @@ public:
     virtual void LoadPartial();
     virtual void LoadEdit();
     virtual void CreateDuplicateForm();
-    virtual void RemoveChange(uint32_t changeFlags);  // 13
-    virtual void AddChange(uint32_t changeFlags);     // 14
+    virtual void AddChange(uint32_t changeFlags);  // 13
+    virtual void RemoveChange(uint32_t changeFlags);     // 14
 };
 
 bool TESObjectREFR_GetAction(TESObjectREFR* ref, uint32_t flag);     // whether a reference flag is set
@@ -14800,13 +14797,13 @@ bool Cmd_SetDefaultOpen_Execute(const SCRIPT_PARAMETER* apParameters, const char
             TESObjectREFR_ClearAction(apRefObject, OBJECT_ACTION_OPEN_BY_DEFAULT);
         }
         const bool bnewOpenByDefault = TESObjectREFR_GetAction(apRefObject, OBJECT_ACTION_OPEN_BY_DEFAULT);
-        ExtraDataList_RemoveSavedAnimation(*reinterpret_cast<ExtraDataList**>(reinterpret_cast<char*>(apRefObject) + 0x100));
-        ExtraDataList_RemoveLastFinishedSequence(*reinterpret_cast<ExtraDataList**>(reinterpret_cast<char*>(apRefObject) + 0x100));
+        ExtraDataList_RemoveSavedAnimation(reinterpret_cast<ExtraDataList*&>(apRefObject->spExtraList));
+        ExtraDataList_RemoveLastFinishedSequence(reinterpret_cast<ExtraDataList*&>(apRefObject->spExtraList));
         if (bopenByDefault != bnewOpenByDefault) {
             if (BGSSaveLoadGame_GetChange(pSaveLoadGame, apRefObject, 0x400000)) {
-                reinterpret_cast<TESForm*>(apRefObject)->AddChange(0x400000);
-            } else {
                 reinterpret_cast<TESForm*>(apRefObject)->RemoveChange(0x400000);
+            } else {
+                reinterpret_cast<TESForm*>(apRefObject)->AddChange(0x400000);
             }
         }
         BGSOpenCloseForm_SetOpenState(apRefObject, bnewOpenByDefault, true);
@@ -16152,9 +16149,9 @@ bool Script_ReleaseWeatherOverride(const SCRIPT_PARAMETER* apParameters, const c
 // @f4 0x1405014c0  shared/tesforms/gameplay/TESScriptFunctions.cpp:12241
 namespace ns_Script_IsTimePassingFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
-uintptr_t Script_IsTimePassingConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
+bool Script_IsTimePassingConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
-uintptr_t Script_IsTimePassingFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue, unsigned int& auiOffset)
+bool Script_IsTimePassingFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue, unsigned int& auiOffset)
 {
     CallFrame kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
@@ -16338,7 +16335,7 @@ bool Cmd_DoTrap_Execute(const SCRIPT_PARAMETER* apParameters, const char* apComp
         if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, refObject, apContainer, apScript, apScriptLocals, &ptrap,
                           &value1, &fleveledDamage, &fpushback, &fdeathPushback, &fminVelocity, &icontinuous, &fstagger)) {
             uint32_t handle;
-            if (ptrap && (*reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(ptrap) + 0x28) & 0x3FF) == 0) {
+            if (ptrap && (reinterpret_cast<TESObjectREFR*>(ptrap)->m_uiRefCount & 0x3FF) == 0) {
                 handle = BSUntypedPointerHandle_21_5_hNull;
             } else {
                 uint32_t made;
@@ -16636,7 +16633,7 @@ public:
     virtual void SetLifeState();
     virtual void HasBeenAttacked();
     virtual void SetBeenAttacked();
-    virtual void Apply(void* object, float amount, void* extra); // 0x840
+    virtual void UseSkill(void* object, float amount, void* extra); // 0x840
 };
 
 extern PlayerCharacter* pPlayer;
@@ -16651,7 +16648,7 @@ bool Script_UseSkillFunction(void* apParameters, void* apCompiledParams, void* a
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pinfo, &fValue))
         return false;
     if (pinfo && fValue > 0.0f)
-        pPlayer->Apply(pinfo, fValue, NULL);
+        pPlayer->UseSkill(pinfo, fValue, NULL);
     return true;
 }
 }   // namespace ns_Script_UseSkillFunction
@@ -17038,9 +17035,9 @@ bool Script_HasActorRefOwnerFunction(void *, void *, const void *reference,
 // @f4 0x140501bf0  shared/tesforms/gameplay/TESScriptFunctions.cpp:24838
 namespace ns_Script_IsTimeSpanSunriseFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
-uintptr_t Script_IsTimeSpanSunriseConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
+bool Script_IsTimeSpanSunriseConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
-uintptr_t Script_IsTimeSpanSunriseFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue, unsigned int& auiOffset)
+bool Script_IsTimeSpanSunriseFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue, unsigned int& auiOffset)
 {
     CallFrame kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
@@ -17051,9 +17048,9 @@ uintptr_t Script_IsTimeSpanSunriseFunction(void*, void*, const void* apRefObject
 // @f4 0x140501c30  shared/tesforms/gameplay/TESScriptFunctions.cpp:24864
 namespace ns_Script_IsTimeSpanMorningFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
-uintptr_t Script_IsTimeSpanMorningConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
+bool Script_IsTimeSpanMorningConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
-uintptr_t Script_IsTimeSpanMorningFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue, unsigned int& auiOffset)
+bool Script_IsTimeSpanMorningFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue, unsigned int& auiOffset)
 {
     CallFrame kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
@@ -17064,9 +17061,9 @@ uintptr_t Script_IsTimeSpanMorningFunction(void*, void*, const void* apRefObject
 // @f4 0x140501c70  shared/tesforms/gameplay/TESScriptFunctions.cpp:24890
 namespace ns_Script_IsTimeSpanAfternoonFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
-uintptr_t Script_IsTimeSpanAfternoonConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
+bool Script_IsTimeSpanAfternoonConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
-uintptr_t Script_IsTimeSpanAfternoonFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue, unsigned int& auiOffset)
+bool Script_IsTimeSpanAfternoonFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue, unsigned int& auiOffset)
 {
     CallFrame kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
@@ -17077,9 +17074,9 @@ uintptr_t Script_IsTimeSpanAfternoonFunction(void*, void*, const void* apRefObje
 // @f4 0x140501cb0  shared/tesforms/gameplay/TESScriptFunctions.cpp:24916
 namespace ns_Script_IsTimeSpanEveningFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
-uintptr_t Script_IsTimeSpanEveningConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
+bool Script_IsTimeSpanEveningConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
-uintptr_t Script_IsTimeSpanEveningFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue, unsigned int& auiOffset)
+bool Script_IsTimeSpanEveningFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue, unsigned int& auiOffset)
 {
     CallFrame kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
@@ -17090,9 +17087,9 @@ uintptr_t Script_IsTimeSpanEveningFunction(void*, void*, const void* apRefObject
 // @f4 0x140501cf0  shared/tesforms/gameplay/TESScriptFunctions.cpp:24942
 namespace ns_Script_IsTimeSpanSunsetFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
-uintptr_t Script_IsTimeSpanSunsetConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
+bool Script_IsTimeSpanSunsetConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
-uintptr_t Script_IsTimeSpanSunsetFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue, unsigned int& auiOffset)
+bool Script_IsTimeSpanSunsetFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue, unsigned int& auiOffset)
 {
     CallFrame kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
@@ -17103,9 +17100,9 @@ uintptr_t Script_IsTimeSpanSunsetFunction(void*, void*, const void* apRefObject,
 // @f4 0x140501d30  shared/tesforms/gameplay/TESScriptFunctions.cpp:24968
 namespace ns_Script_IsTimeSpanNightFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
-uintptr_t Script_IsTimeSpanNightConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
+bool Script_IsTimeSpanNightConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
-uintptr_t Script_IsTimeSpanNightFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue, unsigned int& auiOffset)
+bool Script_IsTimeSpanNightFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue, unsigned int& auiOffset)
 {
     CallFrame kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
@@ -17129,9 +17126,9 @@ uintptr_t Script_IsTimeSpanMidnightFunction(void*, void*, const void* apRefObjec
 // @f4 0x140501db0  shared/tesforms/gameplay/TESScriptFunctions.cpp:25020
 namespace ns_Script_IsTimeSpanDayAnyFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
-uintptr_t Script_IsTimeSpanDayAnyConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
+bool Script_IsTimeSpanDayAnyConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
-uintptr_t Script_IsTimeSpanDayAnyFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue, unsigned int& auiOffset)
+bool Script_IsTimeSpanDayAnyFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue, unsigned int& auiOffset)
 {
     CallFrame kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
@@ -17142,9 +17139,9 @@ uintptr_t Script_IsTimeSpanDayAnyFunction(void*, void*, const void* apRefObject,
 // @f4 0x140501df0  shared/tesforms/gameplay/TESScriptFunctions.cpp:25046
 namespace ns_Script_IsTimeSpanNightAnyFunction {
 void ConditionCheckParams_ctor_TESObjectREFR(CallFrame* control, const void* input);
-uintptr_t Script_IsTimeSpanNightAnyConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
+bool Script_IsTimeSpanNightAnyConditionFunction(CallFrame* control, uint32_t flags, uint32_t mode, void* extra);
 
-uintptr_t Script_IsTimeSpanNightAnyFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue, unsigned int& auiOffset)
+bool Script_IsTimeSpanNightAnyFunction(void*, void*, const void* apRefObject, void*, void*, void*, void* afReturnValue, unsigned int& auiOffset)
 {
     CallFrame kdata;
     ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);

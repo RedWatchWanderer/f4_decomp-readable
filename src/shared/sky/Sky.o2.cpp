@@ -10,6 +10,7 @@
 #include "shared/Dispatcher.h"
 #include "shared/OwnerStandIn.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "types/Sky.h"
 
 // @f4 0x14064bd30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Sky_lambda_3917b636_operator_call {
@@ -225,8 +226,8 @@ void Sky_StartSkyBlend(InitObject* self)
 // src: PDB 1.10.155 name Sky::SetFastTravel; description (ours): sets or clears one field bit according to the requested state.
 void Sky_SetFastTravel(uint32_t* fields, bool abOn) {
     if (abOn) {
-        fields[229] |= 0x10;
+        reinterpret_cast<Sky*>(fields)->uiFlags |= 0x10;
     } else {
-        fields[229] &= ~0x10;
+        reinterpret_cast<Sky*>(fields)->uiFlags &= ~0x10;
     }
 }

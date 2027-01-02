@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -231,7 +231,7 @@ void BSTScatterTableBase_KillTable_ushort_char(PoolOwner* owner, void (*aFunctor
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             owner->count = 0;
             owner->entries = 0;
         }
@@ -399,7 +399,7 @@ void BSTScatterTableBase_dtor_ushort_char(BSTScatterTableBase* self)
             ++pTable;
         }
         pTable = self->pTable;
-        MemoryManager::Instance().Deallocate(pTable, false);
+        ourFree(pTable);
         self->uiSize = 0;
         self->uiFree = 0;
         self->pTable = nullptr;
@@ -462,7 +462,7 @@ void* ScalarDeletingDestructor(BSTEventSink<IdleInputEvent>* object, unsigned in
 {
     object->BSTEventSink<IdleInputEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -476,7 +476,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ushort_char(OwnedObject* object,
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -511,7 +511,7 @@ class ArrayAllocator;
 void* BSTScatterTableHeapAllocator_Allocate_ushort_char(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ushort_char
 
@@ -519,7 +519,7 @@ void* BSTScatterTableHeapAllocator_Allocate_ushort_char(ArrayAllocator*, uint32_
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_ushort_char {
 void BSTScatterTableHeapAllocator_Deallocate_ushort_char(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ushort_char
 
@@ -941,9 +941,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_ushort_char() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
+        ourMalloc(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry)));
     capacity = uinewsize;
     freeCount = uinewsize;
     entries = newEntries;
@@ -969,7 +967,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_ushort_char() {
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_ushort_char
@@ -1458,7 +1456,7 @@ void atexit_spInputLayer_PipboyMenu()
 {
 	void* block = spInputLayer;
 	if (block && !BSInputEnableLayer_DecRef(block)) {
-		MemoryManager::Instance().Deallocate(block, false);
+		operator delete(block);
 	}
 }
 }   // namespace ns_atexit_spInputLayer_PipboyMenu

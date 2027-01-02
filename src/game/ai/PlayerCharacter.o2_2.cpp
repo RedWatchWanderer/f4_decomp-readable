@@ -23,6 +23,7 @@
 #include "havok_base.h"
 #include "shared/HashTable.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiTMapItem.h"
 #include "fields/TESObjectCELL.h"
 #include "types/TESFaction.h"
@@ -318,7 +319,7 @@ template BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHan
 namespace ns_DFALL_NiTMapItem_unsigned_int_unsigned_char_Allocate {
 void* DFALL_NiTMapItem_unsigned_int_unsigned_char_Allocate()
 {
-    return MemoryManager::Instance().Allocate(16, 0, false);
+    return operator new(16);
 }
 }   // namespace ns_DFALL_NiTMapItem_unsigned_int_unsigned_char_Allocate
 
@@ -874,12 +875,13 @@ template void BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableKernel:
 // @f4 0x140ee2070  bscore/BSTScatterTable.h:209
 void BSTScatterTableKernel_ConstructEntry_CrimeGoldStruct(uint64_t *apEntry,uint64_t apNext,uint64_t *aKey,uint32_t *aValue)
 {
+  CrimeGoldStruct* pCrimeGoldStruct = reinterpret_cast<CrimeGoldStruct*>(aValue);
   if (apEntry != nullptr) {
     *apEntry = *aKey;
     *(uint32_t *)(apEntry + 1) = *aValue;
-    *(uint32_t *)((int64_t)apEntry + 0xc) = aValue[1];
-    *(uint32_t *)(apEntry + 2) = aValue[2];
-    *(uint32_t *)((int64_t)apEntry + 0x14) = aValue[3];
+    *(uint32_t *)((int64_t)apEntry + 0xc) = pCrimeGoldStruct->iNonViolent;
+    *(uint32_t *)(apEntry + 2) = pCrimeGoldStruct->iTotalNonViolentAccumulated;
+    *(uint32_t *)((int64_t)apEntry + 0x14) = pCrimeGoldStruct->iTotalViolentAccumulated;
     apEntry[3] = apNext;
   }
 }
@@ -1030,7 +1032,7 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<
 namespace ns_DFALL_NiTMapItem_unsigned_int_unsigned_char_Deallocate {
 void DFALL_NiTMapItem_unsigned_int_unsigned_char_Deallocate(void*, void* p)
 {
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete(p);
 }
 }   // namespace ns_DFALL_NiTMapItem_unsigned_int_unsigned_char_Deallocate
 
@@ -1048,7 +1050,7 @@ struct NiTMapItem_unsigned_int_unsigned_char {
 extern "C" void NiTMap_unsigned_int_unsigned_char_DeleteItem(void* self, NiTMapItem_unsigned_int_unsigned_char* pkItem)
 {
     pkItem->m_val = 0;
-    MemoryManager::Instance().Deallocate(pkItem, false);
+    operator delete(pkItem);
 }
 }   // namespace ns_NiTMap_unsigned_int_unsigned_char_DeleteItem
 
@@ -2213,7 +2215,7 @@ class NiTMap;
 // src: RTTI and modding community, map item allocation.
 NiTMapItem<uint32_t, uint8_t>* NiTMap_unsigned_int_unsigned_char_NewItem(NiTMap<uint32_t, uint8_t>*)
 {
-    return static_cast<NiTMapItem<uint32_t, uint8_t>*>(MemoryManager::Instance().Allocate(sizeof(NiTMapItem<uint32_t, uint8_t>), 0, false));
+    return static_cast<NiTMapItem<uint32_t, uint8_t>*>(operator new(sizeof(NiTMapItem<uint32_t, uint8_t>)));
 }
 }   // namespace ns_NiTMap_unsigned_int_unsigned_char_NewItem
 

@@ -15,7 +15,7 @@
 #include "shared/NiQuaternion.h"
 #include "NiPoint3.h"
 #include "shared/NiColorA.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141cfe280  bsmain/BSPSysScaleModifier.cpp:80
 uint64_t NiPSysModifier_CopyMembers();
@@ -42,7 +42,6 @@ void BSPSysScaleModifier_CopyMembers(uint64_t self, uint64_t pkDest)
         if (oldTableCurve != 0) {
             const uint32_t atomicValue521 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldTableCurve)->value));
             if (atomicValue521 == 0) {
-                const uint64_t value581 = *reinterpret_cast<const uint64_t*>(oldTableCurve);
                 reinterpret_cast<DispatchInterface_3d*>(oldTableCurve)->DeleteThis();
             }
         }
@@ -82,7 +81,7 @@ void BSTableCurve_LoadBinary(void*, void*);
 void BSPSysScaleModifier_LoadBinary(BSPSysScaleModifier* apArg1, void* kStream)
 {
     NiPSysModifier_LoadBinary(apArg1, kStream);
-    void* memory = MemoryManager::Instance().Allocate(0 + 0x20, 0, false);
+    void* memory = operator new(0 + 0x20);
     Object2* value5 = (Object2*)memory;
     if (memory != 0)
     {
@@ -192,7 +191,7 @@ void* BSPSysScaleModifier_CreateObject()
 {
     Marker marker;
 
-    BSPSysScaleModifier* pkObject = (BSPSysScaleModifier*)MemoryManager::Instance().Allocate(0x38, 0, false);
+    BSPSysScaleModifier* pkObject = (BSPSysScaleModifier*)operator new(0x38);
     if (pkObject != nullptr)
     {
         NiPSysModifier_ctor(pkObject);
@@ -469,7 +468,7 @@ void* BSPSysScaleModifier_scalar_deleting_dtor(BSPSysScaleModifier* object, uint
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

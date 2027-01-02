@@ -31,7 +31,7 @@
 #include "NiAVObject.h"
 #include "Actor.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
@@ -262,6 +262,17 @@ void DoorLockpick_UnregisterSink(Object* apSink)
 
 // @f4 0x14033ae70  shared/tesforms/objects/TESObjectDOOR.cpp:183
 namespace ns_TESObjectDOOR_ctor {
+struct TESObjectDOOR
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+    char pad1B[0xFD];
+    uint64_t pOpenSound; // +0x118
+    uint64_t pCloseSound; // +0x120
+    uint64_t pLoopSound; // +0x128
+    unsigned char cFlags; // +0x130
+};
+
 uint64_t TESBoundAnimObject_ctor();
 uint64_t BGSLocalizedString_ctor(uint64_t);
 uint64_t BGSModelMaterialSwap_ctor(uint64_t);
@@ -284,6 +295,7 @@ extern unsigned char TESObjectDOOR_vftable_BGSNativeTerminalForm[];
 
 uint64_t TESObjectDOOR_ctor(uint64_t self)
 {
+    TESObjectDOOR* pThis = reinterpret_cast<TESObjectDOOR*>(self);
     TESBoundAnimObject_ctor();
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
     BGSLocalizedString_ctor(self + 0x70);
@@ -304,17 +316,25 @@ uint64_t TESObjectDOOR_ctor(uint64_t self)
     BGSLocalizedString_ctor(self + 0x110);
     BSTArrayHeapAllocator_ctor(self + 0x138);
     BSTArrayBase_ctor(self + 0x148);
-    *reinterpret_cast<uint64_t*>(self + 0x118) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x120) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x128) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint8_t*>(self + 0x130) = static_cast<uint8_t>(0);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x20;
+    pThis->pOpenSound = static_cast<uint64_t>(0);
+    pThis->pCloseSound = static_cast<uint64_t>(0);
+    pThis->pLoopSound = static_cast<uint64_t>(0);
+    pThis->cFlags = static_cast<uint8_t>(0);
+    pThis->cFormType = 0x20;
     return self;
 }
 }   // namespace ns_TESObjectDOOR_ctor
 
 // @f4 0x14033afc0  shared/tesforms/objects/TESObjectDOOR.cpp:192
 namespace ns_TESObjectDOOR_dtor {
+struct TESObjectDOOR
+{
+    char pad0[0x138];
+    uint64_t RandomTeleports_pBuffer; // +0x138
+    char pad140[0x8];
+    unsigned int RandomTeleports_iSize; // +0x148
+};
+
 extern uint8_t BaseFormComponent_vftable[];
 extern uint8_t BGSOpenCloseForm_vftable[];
 extern uint8_t TESObjectDOOR_vftable_TESBoundAnimObject[];
@@ -346,9 +366,9 @@ void TESObjectDOOR_dtor(uint64_t *self)
   self[0x1b] = reinterpret_cast<uint64_t>(TESObjectDOOR_vftable_IKeywordFormBase);
   self[0x1e] = reinterpret_cast<uint64_t>(TESObjectDOOR_vftable_BGSNativeTerminalForm);
   TESObjectDOOR_ClearData();
-  if (self[0x27] != 0) {
+  if (reinterpret_cast<TESObjectDOOR*>(self)->RandomTeleports_pBuffer != 0) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0x27));
-    *(uint32_t *)(self + 0x29) = 0;
+    reinterpret_cast<TESObjectDOOR*>(self)->RandomTeleports_iSize = 0;
   }
   BSTArrayBase_dtor((uint64_t)(self + 0x29));
   BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x27));
@@ -3164,7 +3184,7 @@ BSXFlags* TESObjectDOOR_lambda_8cce1953_operator_call()
     const int initialized = 2;
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -3184,7 +3204,7 @@ BSXFlags* TESObjectDOOR_lambda_8cce1953_helper_func_cdecl()
     const int initialized = 2;
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -4524,7 +4544,7 @@ ConcreteFormFactory<TESObjectDOOR, 32>* ConcreteFormFactory_TESObjectDOOR_32_sca
 {
     object->ConcreteFormFactory<TESObjectDOOR, 32>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4555,7 +4575,7 @@ ConcreteFormFactory<TESObjectDOOR, 32>* ConcreteObjectFormFactory_TESObjectDOOR_
 {
     object->ConcreteFormFactory<TESObjectDOOR, 32>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4574,7 +4594,7 @@ void* DeleteEventSourceOfAutoLoadDoorRolloverEvent(void* object, uint32_t flags)
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4592,7 +4612,7 @@ void* DeleteEventSourceOfClearQuickContainerEvent(void* object, uint32_t flags) 
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4609,7 +4629,7 @@ void* AutoDoorFadeCallback_scalar_deleting_dtor(PolymorphicObject* object, uint3
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4625,7 +4645,7 @@ void* AutoLoadDoorRolloverData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedStringCS_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4642,7 +4662,7 @@ void* IFadeDoneCallback_scalar_deleting_dtor(PolymorphicObject* object, uint32_t
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4660,7 +4680,7 @@ void* NormalDoorFadeCallback_scalar_deleting_dtor(PolymorphicObject* object, uin
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4677,7 +4697,7 @@ void* TESObjectDOOR_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectDOOR_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4759,7 +4779,7 @@ TESObjectDOOR* ConcreteFormFactory<TESObjectDOOR, static_cast<ENUM_FORM_ID>(32)>
     const int initialized = 2;
 
     const size_t formSize = 0x150;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESObjectDOOR_ctor(storage);
     }

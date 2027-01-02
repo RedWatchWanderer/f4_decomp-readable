@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <type_traits>
 #include "Setting.h"
@@ -33,18 +34,10 @@ uint8_t* NiObject_ctor(uint8_t*);
 
 struct Slot32 {
     uint8_t b[32];
-    static void* operator new[](size_t sz)
-    {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
 };
 
 struct Slot4 {
     uint8_t b[4];
-    static void* operator new[](size_t sz)
-    {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
 };
 
 uint64_t BSDistantObjectInstanceDataBlock_ctor_uint(uint64_t self, uint32_t auiObject, uint32_t auiInstanceCount)
@@ -52,11 +45,11 @@ uint64_t BSDistantObjectInstanceDataBlock_ctor_uint(uint64_t self, uint32_t auiO
     NiObject_ctor((uint8_t*)self);
     ((BSDistantObjectInstanceDataBlock*)self)->uiObject = auiObject;
     *(uint64_t*)((uint8_t*)self) = (uint64_t)BSDistantObjectInstanceDataBlock_vftable;
-    *(uint32_t*)((uint8_t*)self + 0x20) = auiInstanceCount;
+    reinterpret_cast<fields::BSDistantObjectInstanceDataBlock*>(self)->uiInstanceCount = auiInstanceCount;
     uint8_t* r0 = (uint8_t*)new Slot32[auiInstanceCount];
     ((BSDistantObjectInstanceDataBlock*)self)->pData = (uint64_t)r0;
     uint8_t* r1 = (uint8_t*)new Slot4[auiInstanceCount];
-    *(uint64_t*)((uint8_t*)self + 0x18) = (uint64_t)r1;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<fields::BSDistantObjectInstanceDataBlock*>(self)->pIDs) = (uint64_t)r1;
     return self;
 }
 }   // namespace ns_BSDistantObjectInstanceDataBlock_ctor_uint
@@ -201,18 +194,10 @@ public:
 
 struct Instance {
     char pad[0x20];
-    static void* operator new[](size_t n)
-    {
-        return MemoryManager::Instance().Allocate(n, 0, false);
-    }
 };
 
 struct InstanceID {
     unsigned int value;
-    static void* operator new[](size_t n)
-    {
-        return MemoryManager::Instance().Allocate(n, 0, false);
-    }
 };
 
 void BSDistantObjectInstanceDataBlock::CopyMembers(
@@ -222,7 +207,7 @@ void BSDistantObjectInstanceDataBlock::CopyMembers(
 
     void* pData = pkDest->pData;
     if (pData) {
-        MemoryManager::Instance().Deallocate(pData, false);
+        operator delete[](pData);
     }
 
     pkDest->pData = new Instance[uiInstanceCount];
@@ -240,39 +225,31 @@ void NiObject_LoadBinary();
 
 struct Slot32 {
     uint8_t b[32];
-    static void* operator new[](size_t sz)
-    {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
 };
 
 struct Slot4 {
     uint8_t b[4];
-    static void* operator new[](size_t sz)
-    {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
 };
 
-void BSDistantObjectInstanceDataBlock_LoadBinary(uint8_t* self, uint8_t* kStream)
+void BSDistantObjectInstanceDataBlock_LoadBinary(uint8_t* self, NiStream* kStream)
 {
     NiObject_LoadBinary();
-    uint64_t t0 = *(uint64_t*)(kStream + 0x398);
+    uint64_t t0 = reinterpret_cast<uint64_t&>(kStream->m_pkIstr);
     reinterpret_cast<NiBinaryStream*>(t0)->Read(reinterpret_cast<void*>(self + 0x24), 4);
-    uint64_t t3 = *(uint64_t*)(kStream + 0x398);
+    uint64_t t3 = reinterpret_cast<uint64_t&>(kStream->m_pkIstr);
     reinterpret_cast<NiBinaryStream*>(t3)->Read(reinterpret_cast<void*>(self + 0x20), 4);
     uint32_t t6 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
     uint8_t* r7 = (uint8_t*)new Slot32[t6];
     uint32_t t8 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
     *(uint64_t *)&((fields::BSDistantObjectInstanceDataBlock *)self)->pData = (uint64_t)r7;
-    uint64_t t9 = *(uint64_t*)(kStream + 0x398);
+    uint64_t t9 = reinterpret_cast<uint64_t&>(kStream->m_pkIstr);
     uint64_t r11 = ((NiBinaryStream *)t9)->DoRead(r7, ((uint64_t)t8 << (uint8_t)0x5));
     *(uint64_t*)((uint8_t*)t9 + 0x8) = (*(uint64_t*)((uint8_t*)t9 + 0x8) + r11);
     uint32_t t12 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
     uint8_t* r13 = (uint8_t*)new Slot4[t12];
     uint32_t t14 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
     *(uint64_t *)&((fields::BSDistantObjectInstanceDataBlock *)self)->pIDs = (uint64_t)r13;
-    uint64_t t15 = *(uint64_t*)(kStream + 0x398);
+    uint64_t t15 = reinterpret_cast<uint64_t&>(kStream->m_pkIstr);
     uint64_t r17 = ((NiBinaryStream *)t15)->DoRead(r13, ((uint64_t)t14 << (uint8_t)0x2));
     *(uint64_t*)((uint8_t*)t15 + 0x8) = (*(uint64_t*)((uint8_t*)t15 + 0x8) + r17);
 }
@@ -479,11 +456,11 @@ void BSDistantObjectInstanceDataBlock_SaveBinary(BSDistantObjectInstanceDataBloc
 }   // namespace ns_BSDistantObjectInstanceDataBlock_SaveBinary
 
 // @f4 0x141d02c30  bsmain/BSDistantObjectInstanceDataBlock.cpp:70
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSDistantObjectInstanceDataBlock_IsEqual(void)
+bool BSDistantObjectInstanceDataBlock_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 
 // @f4 0x141d02d00  bsmain/BSDistantObjectInstanceDataBlock.cpp:85
@@ -576,7 +553,7 @@ void* BSDistantObjectInstanceDataBlock_scalar_deleting_dtor(void* apArg1, int ap
     BSDistantObjectInstanceDataBlock_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <new>
 #include "BSTArray.h"
@@ -134,7 +135,7 @@ public:
 	// Carves a block for one engine object out of the shared heap.
 	static void* AllocateBlock(unsigned __int64 size)
 	{
-		return ::MemoryManager::Instance().Allocate(size, 0, false);
+		return operator new(size);
 	}
 };
 
@@ -281,10 +282,6 @@ public:
 class BSSegmentDataStorage : public NiExtraData
 {
 public:
-    static void* operator new(size_t aSize)
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
 
     BSSegmentDataStorage(BSGeometrySegmentData* apSegmentData)
         : NiExtraData(BSSegmentDataStorage_TagS)

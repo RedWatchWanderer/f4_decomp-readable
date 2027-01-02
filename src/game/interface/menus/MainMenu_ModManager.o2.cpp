@@ -12,7 +12,7 @@
 #include "shared/BSSystemFile.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140b74050  game/interface/menus/MainMenu_ModManager.cpp:3669
 namespace ns_ModManager_FixModDependencies {
@@ -280,7 +280,6 @@ unsigned __int64 BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, unsigned
 void ModManager_VirtualKeyboardDone(void*, unsigned __int64 apEnteredText)
 {
 	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(ModManager_strEnteredText, apEnteredText, 0);
-	unsigned __int64 v0 = set;
 	ModManager_QueuedActions |= 8;
 }
 }   // namespace ns_ModManager_VirtualKeyboardDone
@@ -451,8 +450,6 @@ namespace ModManager {
     // Closes the menu when the user answers yes.  src: PC_PDB_2019 (class name); layout src: reasoned (0x10 bytes)
     class CloseModManager_ConfirmCallback : public IMessageBoxCallback {
     public:
-        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         CloseModManager_ConfirmCallback() : uiRefCount(0) {}
         int uiRefCount;
     };

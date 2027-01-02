@@ -1,7 +1,7 @@
 // Functions of game/script/bindings/BGSBGSInstanceNamingRulesBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSFixedString.h"
 #include "Setting.h"
@@ -80,7 +80,7 @@ void GameScript::BindBGSInstanceNamingRulesToScript(
 {
     TlsGuard guard;
 
-    void* p = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* p = operator new(0x58);
     typedef BSScript::NativeFunction1<BGSInstanceNamingRules, void,
                                       BGSInstanceNamingRules const*> NFCtor;
     NFCtor* fn;

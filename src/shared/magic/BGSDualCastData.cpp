@@ -12,7 +12,7 @@
 #include "types/BGSImpactDataSet.h"
 #include "types/TESEffectShader.h"
 #include "enums/OBJECT_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14006b480  shared/magic/BGSDualCastData.cpp:48
 namespace ns_BGSDualCastDataDEF_LoadFrom {
@@ -897,7 +897,7 @@ ConcreteFormFactory<BGSDualCastData, 133>* ConcreteFormFactory_BGSDualCastData_1
 {
     object->ConcreteFormFactory<BGSDualCastData, 133>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -922,7 +922,7 @@ void *ConcreteObjectFormFactory_BGSDualCastData_133_95_2_scalar_deleting_dtor(vo
 
     if (shouldDeallocate & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
 
     return thisPtr;
@@ -940,7 +940,7 @@ BGSDualCastData* BGSDualCastData_scalar_deleting_dtor(BGSDualCastData* self, uin
     TESForm_ClearData(self);
     TESBoundObject_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

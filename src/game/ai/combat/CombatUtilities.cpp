@@ -1585,7 +1585,7 @@ public:
 	virtual void SetRunsInLow();
 	virtual void SetObjectReference();
 	virtual void MoveHavok();
-	virtual NiPoint3 GetVelocity() const;
+	virtual NiPoint3 GetLinearVelocity() const;
 	virtual void ApplyMovementDelta();
 	virtual void SetActionComplete();
 	virtual void SetMovementComplete();
@@ -1641,7 +1641,7 @@ extern float CombatUtilities_fWorldGravity;
 // src: reasoned from PC_PDB_2019 0x1410afe60, CombatUtilities CalculateProjectileTrajectory
 void CombatUtilities_CalculateProjectileTrajectory_Projectile(const Projectile& arProjectile, float afTime, NiPoint3& arTrajectoryLocation)
 {
-	NiPoint3 projectileVelocity = arProjectile.GetVelocity();
+	NiPoint3 projectileVelocity = arProjectile.GetLinearVelocity();
 	float fGravity = arProjectile.GetGravity();
 
 	float fZ = projectileVelocity.z * afTime + arProjectile.position.z;
@@ -2069,7 +2069,7 @@ struct Type;
 struct Type
 {
 	char pad00[0x290];
-	unsigned __int64 u290;
+	unsigned __int64 iLayerFlagA_30;
 };
 
 extern Type* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
@@ -2077,7 +2077,7 @@ extern Type* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
 unsigned __int64 CombatUtilities_GetMovementCollisionLayers()
 {
 
-	return BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->u290 & 0xfffffffffe2faecf;
+	return BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->iLayerFlagA_30 & 0xfffffffffe2faecf;
 }
 }   // namespace ns_CombatUtilities_GetMovementCollisionLayers
 
@@ -2088,7 +2088,7 @@ struct Type;
 struct Type
 {
 	char pad00[0x290];
-	unsigned __int64 u290;
+	unsigned __int64 iLayerFlagA_30;
 };
 
 extern Type* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
@@ -2096,7 +2096,7 @@ void CalculateLOSInternal(unsigned __int64, unsigned __int64, unsigned __int64, 
 
 void CombatUtilities_CalculateMovementLOS(unsigned __int64 arActor, unsigned __int64 arStartLocation, unsigned __int64 arEndLocation, unsigned __int64 apHitLocation, unsigned __int64 apRefHit, unsigned __int64 apDistanceFraction)
 {
-	CalculateLOSInternal(arActor, arStartLocation, arEndLocation, BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->u290 & 0xfffffffffe2faecf, apHitLocation, apRefHit, apDistanceFraction);
+	CalculateLOSInternal(arActor, arStartLocation, arEndLocation, BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->iLayerFlagA_30 & 0xfffffffffe2faecf, apHitLocation, apRefHit, apDistanceFraction);
 }
 }   // namespace ns_CombatUtilities_CalculateMovementLOS
 
@@ -2216,7 +2216,7 @@ struct Type;
 struct Type
 {
 	char pad00[0x290];
-	unsigned __int64 u290;
+	unsigned __int64 iLayerFlagA_30;
 };
 
 extern Type* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
@@ -2224,7 +2224,7 @@ void CalculateLOSInternal(unsigned int, unsigned __int64, unsigned __int64, unsi
 
 void CombatUtilities_CalculateObstacleLOS(unsigned __int64 arStartLocation, unsigned __int64 arEndLocation, unsigned __int64 apHitLocation, unsigned __int64 apRefHit, unsigned __int64 apDistanceFraction)
 {
-	CalculateLOSInternal(0, arStartLocation, arEndLocation, BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->u290 & 0xffffffffbe2faecf, apHitLocation, apRefHit, apDistanceFraction);
+	CalculateLOSInternal(0, arStartLocation, arEndLocation, BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->iLayerFlagA_30 & 0xffffffffbe2faecf, apHitLocation, apRefHit, apDistanceFraction);
 }
 }   // namespace ns_CombatUtilities_CalculateObstacleLOS
 
@@ -3472,11 +3472,11 @@ float CombatUtilities::CalculateBoundDistanceSquared(const TESObjectREFR& arRef,
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x1410b72a0  game/ai/combat/CombatUtilities.cpp:2738
-void CombatUtilities_IsActorMovingAway_NiPoint3(unsigned __int64, unsigned __int64);
+bool CombatUtilities_IsActorMovingAway_NiPoint3(unsigned __int64, unsigned __int64);
 
-void CombatUtilities_IsActorMovingAway(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+bool CombatUtilities_IsActorMovingAway(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
-	CombatUtilities_IsActorMovingAway_NiPoint3(auiArg0, auiArg1 + 0xd0);
+	return CombatUtilities_IsActorMovingAway_NiPoint3(auiArg0, auiArg1 + 0xd0);
 }
 
 // @f4 0x1410b72c0  game/ai/combat/CombatUtilities.cpp:2712
@@ -3550,11 +3550,11 @@ bool CombatUtilities::IsActorMovingAway(Actor* apActor, const NiPoint3& arLocati
 }   // namespace ns_CombatUtilities_IsActorMovingAway_NiPoint3
 
 // @f4 0x1410b73a0  game/ai/combat/CombatUtilities.cpp:2775
-void CombatUtilities_IsActorMovingToward_NiPoint3(unsigned __int64, unsigned __int64);
+bool CombatUtilities_IsActorMovingToward_NiPoint3(unsigned __int64, unsigned __int64);
 
-void CombatUtilities_IsActorMovingToward(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+bool CombatUtilities_IsActorMovingToward(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
-	CombatUtilities_IsActorMovingToward_NiPoint3(auiArg0, auiArg1 + 0xd0);
+	return CombatUtilities_IsActorMovingToward_NiPoint3(auiArg0, auiArg1 + 0xd0);
 }
 
 // @f4 0x1410b73c0  game/ai/combat/CombatUtilities.cpp:2748
@@ -4309,15 +4309,13 @@ bool CombatUtilities::IsOffensiveItem(const BGSObjectInstance& arItem)
 uint8_t CombatUtilities_IsSecondaryItem(layout::BGSObjectInstance* arItem)
 {
     uint8_t result;
-    TESForm* value1 = arItem->pObject;
-    const uint8_t value31 = value1->cFormType;
-    if (value31 == 0x2b) {
+    if (arItem->pObject->cFormType == 0x2b) {
         TBO_InstanceData* instanceData = arItem->spInstanceData.pPtr;
         if (instanceData != 0) {
             const uint32_t value181 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(instanceData) + 0x110);
             result = (static_cast<uint8_t>((value181 >> 0x17)) & 1);
         } else {
-            const uint32_t value301 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(value1) + 0x2a8);
+            const uint32_t value301 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(arItem->pObject) + 0x2a8);
             result = (static_cast<uint8_t>((value301 >> 0x17)) & 1);
         }
     } else {
@@ -4931,10 +4929,10 @@ float CombatNavmeshUtilities_CalculateStraightPathDistanceSquared(BSPathingLocat
     const uint64_t callResult1 = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities();
     if (static_cast<uint8_t>(callResult1) == 0) {
         const float value2 = arStartLocation->Location.x;
-        const float value3 = arStartLocation->Location.y;
+        const float locationY = arStartLocation->Location.y;
         const float value4 = arIntersection->Location.y;
         const float value5 = arIntersection->Location.x;
-        return (((value3 - value4) * (value3 - value4)) + ((value2 - value5) * (value2 - value5)));
+        return (((locationY - value4) * (locationY - value4)) + ((value2 - value5) * (value2 - value5)));
     }
     return FLT_MAX;
 }
@@ -8715,7 +8713,7 @@ struct CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor_Struct {
     uint64_t unk00;
     uint64_t unk08;
     uint32_t unk10;
-    uint8_t unk14;
+    uint8_t bCanFloat;
     uint32_t unk_field_1;
     uint8_t unk_field_2;
 };
@@ -8725,7 +8723,7 @@ extern "C" CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor_Struct
     self->unk00 = 0;
     self->unk08 = 0;
     self->unk10 = 0x10000;
-    self->unk14 = 0;
+    self->bCanFloat = 0;
     void* pass = (arg->cFormType == 0x41) ? reinterpret_cast<uint8_t*>(arg) : nullptr;
     CombatPathingSearchPolicyStandard_Setup_Actor(self, pass);
     return self;
@@ -9257,22 +9255,22 @@ template void BSTArray<BSTTuple<BSFastNavmeshEdgeHandle,float>, BSScrapArrayAllo
 
 // @f4 0x1410bea40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_LineSegment {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_LineSegment(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_LineSegment(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_LineSegment(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }

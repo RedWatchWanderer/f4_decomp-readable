@@ -8,7 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include "OBJ_REFR.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiPointer.h"
 
@@ -106,8 +106,6 @@ public:
     virtual void GetRotationSpeedMult(NiPoint3& arMult) const;
     virtual unsigned int GetType() const;
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     NiPoint3 MaxRotationSpeedMult;                  // 10
     float fMaxSpeed;                                // 1c
@@ -135,8 +133,6 @@ class PathingRequest : public BSPathingRequest
 public:
     PathingRequest();   // 0x14077b570
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     unsigned char pad108[0x140 - 0x108];
 };

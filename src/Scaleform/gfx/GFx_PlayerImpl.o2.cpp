@@ -249,11 +249,23 @@ void MovieImpl::SetASMovieRoot(unsigned __int64 pasmgr)
 
 // @f4 0x142109000  Scaleform/gfx/GFx_PlayerImpl.h:775
 // src: PDB 1.10.155 name Scaleform::GFx::MovieImpl::SetActionErrorsSuppress; description (ours): sets or clears one field bit according to the requested state.
+namespace Scaleform
+{
+namespace GFx
+{
+struct MovieImpl
+{
+    char pad0[0x2F80];
+    unsigned long Flags; // +0x2F80
+};
+}
+}
+
 void Scaleform_GFx_MovieImpl_SetActionErrorsSuppress(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[3040] |= 0x40;
+        reinterpret_cast<Scaleform::GFx::MovieImpl*>(fields)->Flags |= 0x40;
     } else {
-        fields[3040] &= ~0x40;
+        reinterpret_cast<Scaleform::GFx::MovieImpl*>(fields)->Flags &= ~0x40;
     }
 }
 
@@ -750,10 +762,10 @@ struct MovieImpl {
     char pad48[0x2F40];
     Viewport* pIMECandidateListStyle;  // +0x2F88
 
-    void SetViewport(const Viewport& vp);
+    void SetIMECandidateListStyle(const Viewport& vp);
 };
 
-void MovieImpl::SetViewport(const Viewport& st) {
+void MovieImpl::SetIMECandidateListStyle(const Viewport& st) {
     if (!pIMECandidateListStyle) {
         pIMECandidateListStyle = new (pHeap) Viewport(st);
     } else {
@@ -1422,9 +1434,9 @@ void Scaleform_GFx_MovieImpl_SetSafeRect(void* apThis, const Scaleform__GFx__Mov
 // src: PDB 1.10.155 name Scaleform::GFx::MovieImpl::SetStageAutoOrients; description (ours): sets or clears one field bit according to the requested state.
 void Scaleform_GFx_MovieImpl_SetStageAutoOrients(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[3040] |= 0x4000;
+        reinterpret_cast<Scaleform::GFx::MovieImpl*>(fields)->Flags |= 0x4000;
     } else {
-        fields[3040] &= ~0x4000;
+        reinterpret_cast<Scaleform::GFx::MovieImpl*>(fields)->Flags &= ~0x4000;
     }
 }
 
@@ -1746,9 +1758,9 @@ void Movie::SetVariableArraySize() { pASMovieRoot->target(); }
 // src: PDB 1.10.155 name Scaleform::GFx::MovieImpl::SetVerboseAction; description (ours): sets or clears one field bit according to the requested state.
 void Scaleform_GFx_MovieImpl_SetVerboseAction(uint32_t* fields, bool enabled) {
     if (enabled) {
-        fields[3040] |= 0x4;
+        reinterpret_cast<Scaleform::GFx::MovieImpl*>(fields)->Flags |= 0x4;
     } else {
-        fields[3040] &= ~0x4;
+        reinterpret_cast<Scaleform::GFx::MovieImpl*>(fields)->Flags &= ~0x4;
     }
 }
 
@@ -1770,7 +1782,7 @@ struct Scaleform_Render_ScreenToWorld_SetView_Src {
 
 struct Scaleform_Render_ScreenToWorld_SetView_Dst {
     uint8_t unk00[0x50];
-    uint32_t unk50;
+    uint32_t MatView_M_0_0;
     uint32_t unk54;
     uint32_t unk58;
     uint32_t unk5c;
@@ -1786,7 +1798,7 @@ struct Scaleform_Render_ScreenToWorld_SetView_Dst {
 
 extern "C" void Scaleform_Render_ScreenToWorld_SetView(Scaleform_Render_ScreenToWorld_SetView_Dst* self, Scaleform_Render_ScreenToWorld_SetView_Src* src)
 {
-    self->unk50 = src->unk00;
+    self->MatView_M_0_0 = src->unk00;
     self->unk54 = src->unk04;
     self->unk58 = src->unk08;
     self->unk5c = src->unk0c;
@@ -2331,8 +2343,7 @@ void Scaleform_GFx_MovieImpl_StopDrag(uint64_t self, uint64_t mouseIndex)
 // @f4 0x14210a830  Scaleform/gfx/GFx_PlayerImpl.cpp:2237
 void Scaleform_GFx_MovieImpl_StopDragCharacter(layout::MovieImpl* self, uint64_t ch)
 {
-    layout::InteractiveObject* value1 = self->CurrentDragStates[0].pCharacter;
-    if (reinterpret_cast<uint64_t>(value1) == ch) {
+    if (reinterpret_cast<uint64_t>(self->CurrentDragStates[0].pCharacter) == ch) {
         self->CurrentDragStates[0].MouseIndex = 0xffffffffu;
         self->CurrentDragStates[0].pCharacter = nullptr;
         self->CurrentDragStates[0].pTopmostEntity = nullptr;

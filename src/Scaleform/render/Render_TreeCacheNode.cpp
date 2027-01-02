@@ -623,7 +623,7 @@ struct TreeCacheNode {
     void* unk10;
     uint8_t unk18[0x18];
     void* pParent;
-    uint8_t unk38[8];
+    uint8_t Effects[8];
     void* pMask;
 };
 
@@ -650,7 +650,7 @@ extern "C" void Scaleform_Render_TreeCacheNode_dtor(TreeCacheNode* self)
     if (r != nullptr) {
         Scaleform_Render_TreeCacheNode_RemoveFromParent(r);
     }
-    Scaleform_Render_CacheEffectChain_dtor(&self->unk38);
+    Scaleform_Render_CacheEffectChain_dtor(&self->Effects);
 }
 }   // namespace ns_Scaleform_Render_TreeCacheNode_dtor
 
@@ -1007,6 +1007,18 @@ void TreeCacheRoot::Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth() {
 }   // namespace ns_Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth
 
 // @f4 0x142360c50  Scaleform/render/Render_TreeCacheNode.cpp:2000
+namespace Scaleform
+{
+namespace Render
+{
+struct TreeCacheRoot
+{
+    char pad0[0x4A];
+    unsigned short Flags; // +0x4A
+};
+}
+}
+
 struct VObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -1053,10 +1065,9 @@ void Scaleform_Render_TreeCacheRoot_Draw(__int64 obj)
         __int64 second;
     } locals;
     unsigned int value3;
-    __int64 ptr4;
     __int64 value4;
     int value5;
-    unsigned int value = *(unsigned short*)(obj + 0x4a);
+    unsigned int value = reinterpret_cast<Scaleform::Render::TreeCacheRoot*>(obj)->Flags;
     if (((unsigned char)(unsigned int)(unsigned char)value & 3) != 1) {
         if (((unsigned char)value & 64) == 0) return;
     }
@@ -1067,17 +1078,15 @@ void Scaleform_Render_TreeCacheRoot_Draw(__int64 obj)
     if (*(int*)ptr3 != 0) {
         if (*(int*)(ptr3 + 4) != 0) {
             value3 = *(int*)(ptr2 + 0xcc);
-            ptr4 = *(__int64*)(obj + 0x28);
             value4 = (__int64)&value5;
             value5 = value3;
-            Scaleform_Render_HAL_BeginDisplay(*(__int64*)(ptr4 + 0x50), value4, ptr3);
+            Scaleform_Render_HAL_BeginDisplay(*(__int64*)(*(__int64*)(obj + 0x28) + 0x50), value4, ptr3);
         }
     }
-    __int64 value6 = *(__int64*)(obj + 0x80);
     __int64 renderer2D = *(__int64*)(obj + 0x28);
     __int64 value7 = (__int64)&locals;
     __int64 hal = *(__int64*)(renderer2D + 0x50);
-    locals.first = value6;
+    locals.first = *(__int64*)(obj + 0x80);
     locals.second = *(__int64*)(obj + 0x88);
     *(__int64*)hal;
     ((VObject*)hal)->DrawBundleEntries(value7, renderer2D);
@@ -1473,7 +1482,7 @@ struct Stream
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint8_t unk70;
+    uint8_t SorterShapeNode;
     uint8_t unk71;
     uint8_t unk72;
     uint8_t unk73;
@@ -1505,7 +1514,7 @@ bool Scaleform_Render_TreeCacheMeshBase_GetPatternChain(Stream* stream, Scalefor
         return false;
     }
 
-    uint8_t* buffer = &stream->unk70;
+    uint8_t* buffer = &stream->SorterShapeNode;
     result->Length = 1;
     result->end = buffer;
     result->begin = buffer;
@@ -2016,7 +2025,6 @@ uint8_t Scaleform_Render_CacheEffectChain_GetRange(uint64_t self)
 {
     const uint64_t effect = *reinterpret_cast<const uint64_t*>(self);
     if (effect != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(effect);
         reinterpret_cast<DispatchInterface_f*>(effect)->GetRange();
         return 1;
     }
@@ -2440,10 +2448,8 @@ public:
 void Scaleform_Render_TreeCacheNode_HandleRemoveNode(layout::Render_TreeCacheNode* self)
 {
     self->pRoot = nullptr;
-    layout::Render_TreeCacheNode* value81 = self->pMask;
-    if (value81 != 0) {
-        const uint64_t value171 = *reinterpret_cast<const uint64_t*>(value81);
-        reinterpret_cast<DispatchInterface_14*>(value81)->HandleRemoveNode();
+    if (self->pMask != 0) {
+        reinterpret_cast<DispatchInterface_14*>(self->pMask)->HandleRemoveNode();
     }
 }
 
@@ -2465,14 +2471,14 @@ bool TreeCacheNode::Scaleform_Render_TreeCacheNode_HasMask() const
 }   // namespace ns_Scaleform_Render_TreeCacheNode_HasMask
 
 // @f4 0x142361b70  Scaleform/render/Render_Bundle.h:362
-class NiObject {
+class BundleEntry {
 public:
     bool Scaleform_Render_BundleEntry_HasNextPattern();
 
     void* pNextPattern;
 };
 
-bool NiObject::Scaleform_Render_BundleEntry_HasNextPattern()
+bool BundleEntry::Scaleform_Render_BundleEntry_HasNextPattern()
 {
     return pNextPattern != 0;
 }

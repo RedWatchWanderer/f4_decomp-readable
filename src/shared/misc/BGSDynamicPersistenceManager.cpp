@@ -32,6 +32,7 @@
 #include "NiPointer.h"
 #include "BSTObjectArena.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class T, class Allocator> class BSTArray;
 template <class T> class NiPointer;
@@ -120,8 +121,8 @@ extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 
 struct QueuedPromoteReferencesTask {
     uint8_t unk00[0x40];
-    uint8_t unk40[0x18];
-    uint8_t unk58[0x18];
+    uint8_t RefDataArray[0x18];
+    uint8_t PromotedRefsArray[0x18];
     TESForm* pOwner;
 };
 
@@ -137,7 +138,7 @@ void QueuedPromoteReferencesTask_Run(QueuedPromoteReferencesTask* owner)
         BSResource_IEntryDB_bPrimaryLoadingThreadActive = 0;
     }
 
-    BGSDynamicPersistenceManager_PromoteReferences(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, &owner->unk40, owner->pOwner, &owner->unk58);
+    BGSDynamicPersistenceManager_PromoteReferences(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, &owner->RefDataArray, owner->pOwner, &owner->PromotedRefsArray);
 
     bool stillSet = BSResource_IEntryDB_QIsPrimaryLoadingThread();
     uint8_t current = BSResource_IEntryDB_bPrimaryLoadingThreadActive;
@@ -255,13 +256,13 @@ protected:
     const bool bPausable;
 };
 
-class CellLoaderTask : public IOTask {
+class QueuedPromoteReferencesTask : public IOTask {
 public:
     void GenerateKey() override;
 };
 
 // src: PC_PDB_2019 0x14018b7f0
-void CellLoaderTask::GenerateKey()
+void QueuedPromoteReferencesTask::GenerateKey()
 {
     const unsigned int sequence = _InterlockedIncrement(&IOTask_iStaticCounter);
     const unsigned char priority = keyFields.priority;
@@ -417,7 +418,7 @@ void BGSDynamicPersistenceManager_Destroy()
     if (value != 0) {
         BSTArray_dtor_QueuedPromoteReferencesTask(value);
         BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager = 0;
-        MemoryManager::Instance().Deallocate(value, false);
+        operator delete(value);
     }
     pDynamicPersistenceManager = 0;
 }
@@ -2018,7 +2019,7 @@ NiPointer_QueuedPromoteReferencesTask* NiPointer_QueuedPromoteReferencesTask::Ni
         delete counted;
     }
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2035,7 +2036,7 @@ void* BGSDynamicPersistenceManager_scalar_deleting_dtor(void* apArg1, int apArg2
     BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2047,7 +2048,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_BGSDynamicPersistenceManager(void* 
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2066,7 +2067,7 @@ void* QueuedPromoteReferencesTask_scalar_deleting_dtor(void* object, uint32_t fl
     QueuedPromoteReferencesTask_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2753,7 +2754,7 @@ struct Object4;
 struct Object
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int uiActiveEntry; // +0x8
     unsigned int uiAllocatedSize; // +0xc
     void* pRoot; // +0x10
     Object2* pAvailNodes; // +0x18
@@ -2803,7 +2804,7 @@ int BSTBTreePolicy_SetAtIfNotPresentImpl_uint_BSTScrapSet(Object* arKey, void* a
 {
     char tmp;
     BSTBTreePolicy_PreviousValueInvokedDetect tmp2;
-    BSTBTreePolicy_EntryAccum tmp3;
+    BSTBTreePolicy_EntryAccum accum;
     if (arKey->pRoot == 0)
     {
         Object3* value4;
@@ -2825,10 +2826,10 @@ int BSTBTreePolicy_SetAtIfNotPresentImpl_uint_BSTScrapSet(Object* arKey, void* a
     }
     void* root = arKey->pRoot;
     tmp2.rHandler = &tmp;
-    tmp3.pNode = 0;
+    accum.pNode = 0;
     int tmp4 = 0;
     tmp2.uiUniqueKey = 1;
-    unsigned char result2 = BSTBTreePolicy_InsertEntry_PreviousValueInvokedDetect_EntryAccum(arKey, root, &tmp4, &tmp3, arValue, apArg1, &tmp2, 1);
+    unsigned char result2 = BSTBTreePolicy_InsertEntry_PreviousValueInvokedDetect_EntryAccum(arKey, root, &tmp4, &accum, arValue, apArg1, &tmp2, 1);
     if (tmp4 != 0)
     {
         Object4* value9;
@@ -2846,11 +2847,11 @@ int BSTBTreePolicy_SetAtIfNotPresentImpl_uint_BSTScrapSet(Object* arKey, void* a
         }
         value9->m68 = 1;
         value9->m20 = root;
-        value9->m0 = tmp3.Entry;
-        value9->m28 = tmp3.pNode;
+        value9->m0 = accum.Entry;
+        value9->m28 = accum.pNode;
         arKey->pRoot = value9;
     }
-    arKey->m8 += tmp2.uiUniqueKey;
+    arKey->uiActiveEntry += tmp2.uiUniqueKey;
     return result2;
 }
 }   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_uint_BSTScrapSet

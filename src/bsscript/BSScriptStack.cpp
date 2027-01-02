@@ -14,6 +14,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <new>
 #include "BSSpinLock.h"
@@ -657,7 +658,7 @@ void BSScript_Stack_dtor(Stack* self)
     if (block) {
         if (BSScript_Object_DecRef(block) == 0) {
             BSScript_Object_dtor(block);
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
         }
     }
     Counted* shared = self->kCallback;
@@ -1159,6 +1160,15 @@ void Stack::BSScript_Stack_GetStackTraceFrame(uint32_t auiFrame, bool abWantFile
 }   // namespace ns_BSScript_Stack_GetStackTraceFrame
 
 // @f4 0x142705370  bsscript/BSScriptStack.cpp:1164
+namespace BSScript
+{
+struct Stack
+{
+    char pad0[0x60];
+    uint64_t pTop; // +0x60
+};
+}
+
 uint64_t BSScript_Stack_DumpBaseDebugInfo();
 uint64_t BSScript_Stack_DumpFrameDebugInfo(uint64_t, uint64_t, uint64_t, uint64_t, uint8_t);
 
@@ -1166,7 +1176,7 @@ uint64_t BSScript_Stack_DumpFrameDebugInfo(uint64_t, uint64_t, uint64_t, uint64_
 uint64_t BSScript_Stack_DumpDebugInfo_BSScriptStack(uint64_t self, uint64_t arkErrorLogger)
 {
     const uint64_t callResult211 = BSScript_Stack_DumpBaseDebugInfo();
-    const uint64_t top = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t top =reinterpret_cast<BSScript::Stack*>(self)->pTop;
     if (top == 0) {
         return callResult211;
     } else {
@@ -1515,7 +1525,7 @@ void BSScript_Stack_MemoryPageData_dtor(MemoryPageData* holder)
 {
     void* block = holder->pPage.pPtr;
     if (block) {
-        MemoryManager::Instance().Deallocate(block, false);
+        ourFree(block);
     }
 }
 }   // namespace ns_BSScript_Stack_MemoryPageData_dtor
@@ -1838,7 +1848,7 @@ struct Function;
 struct Function
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char sDocString; // +0x8
     uint8_t pad9[0x7];
     uint8_t bNative;
     uint8_t bStatic; // +0x10
@@ -1891,7 +1901,7 @@ void* BSScript_UnlinkedTypes_Function_ctor(Function* apArg1)
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_ctor_2(&apArg1->m8, BSFixedString_QEmptyString_empty);
+    BSFixedString_ctor_2(&apArg1->sDocString, BSFixedString_QEmptyString_empty);
     apArg1->bNative = 0x0; apArg1->bStatic = 0x0;
     (&apArg1->eFunctionType)[0] = 0;
     apArg1->ArgumentNamesA_pScrapHeap = 0;
@@ -1944,8 +1954,8 @@ struct BSFixedString {
 
 struct Entry {
     BSFixedString key;
-    uint64_t field_08;
-    void* field_10;
+    uint64_t Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -1966,9 +1976,9 @@ void BSTScatterTableBase_dtor_BSFixedString_uint_BSTScatterTableScrapAllocator(B
     Entry* entry = container->pTable;
     if (entry) {
         for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
-            if (entry->field_10) {
-                BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint_BSTScatterTableScrapAllocator(entry, &entry->field_08);
-                entry->field_10 = 0;
+            if (entry->pNext) {
+                BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint_BSTScatterTableScrapAllocator(entry, &entry->Value);
+                entry->pNext = 0;
                 entry->key.~BSFixedString();
             }
             ++entry;
@@ -2002,7 +2012,7 @@ void BSTSmartPointer_BSScript_MemoryPage_BSTSmartPointerAutoPtr_dtor(layout::BST
 {
     void* block = holder->pPtr;
     if (block) {
-        MemoryManager::Instance().Deallocate(block, false);
+        ourFree(block);
     }
 }
 }   // namespace ns_BSTSmartPointer_BSScript_MemoryPage_BSTSmartPointerAutoPtr_dtor
@@ -2161,7 +2171,7 @@ namespace ns_BSScript_MemoryPage_operator_delete {
 void BSScript_MemoryPage_operator_delete(void* apMem)
 {
     if (apMem != 0) {
-        MemoryManager::Instance().Deallocate(apMem, false);
+        ourFree(apMem);
     }
 }
 }   // namespace ns_BSScript_MemoryPage_operator_delete
@@ -2225,7 +2235,7 @@ EventSink* EventSink::std_Func_base_scalar_deleting_dtor_TypeInfo(uint32_t flags
     vftable = std_Func_base_vftable_TypeInfo;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2238,7 +2248,7 @@ extern uint8_t std_Func_base_vftable_TypeInfo[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_07eb95b2(void** self, uint32_t flags) {
@@ -2257,7 +2267,7 @@ extern uint8_t std_Func_base_vftable_BSFixedString[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_299489c7(void** self, uint32_t flags) {
@@ -2276,7 +2286,7 @@ extern uint8_t std_Func_base_vftable_bool_Object[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_95c1f664(void** self, uint32_t flags) {
@@ -2296,7 +2306,7 @@ void* BSScript_MemoryPage_scalar_deleting_dtor(void* apArg1, unsigned char apArg
     {
         if (apArg1 != 0)
         {
-            MemoryManager::Instance().Deallocate(apArg1, false);
+            ourFree(apArg1);
         }
     }
     return apArg1;
@@ -2458,7 +2468,7 @@ void BSTArray::BSTArray_Clear_Stack(bool abFreeMemory)
                 void* buffer = entry->data;
                 if (buffer)
                 {
-                    MemoryManager::Instance().Deallocate(buffer, false);
+                    ourFree(buffer);
                 }
                 ++entry;
             } while (--remaining);
@@ -2501,7 +2511,7 @@ void SmallPooledBlockArray_FreeRange(SmallPooledBlockArray* array, uint32_t aiSt
         do {
             void* block = ploc->pPage;
             if (block) {
-                MemoryManager::Instance().Deallocate(block, false);
+                ourFree(block);
             }
             ++ploc;
         } while (--remaining);
@@ -2672,7 +2682,7 @@ namespace ns_BSTSmartPointerAutoPtr_BSScript_MemoryPage_Release {
 void BSTSmartPointerAutoPtr_BSScript_MemoryPage_Release(void* apPtr)
 {
     if (apPtr != 0) {
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        ourFree(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerAutoPtr_BSScript_MemoryPage_Release
@@ -2702,7 +2712,7 @@ void BSTArray_RemoveLast_Stack(BSTArray* stack)
     uint32_t last = stack->iSize - 1;
     void* memory = stack->Entries()[last].memory;
     if (memory) {
-        MemoryManager::Instance().Deallocate(memory, false);
+        ourFree(memory);
     }
     --stack->iSize;
 }
@@ -3050,16 +3060,16 @@ void* std_Func_impl_Get_lambda_95c1f664(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_95c1f664
 
 // @f4 0x142709cf0  VC/functional:516
-class NiPointer {
+class std___Func_class {
 public:
     bool std_Func_class_Local_TypeInfo();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_TypeInfo()
+bool std___Func_class::std_Func_class_Local_TypeInfo()
 {
     return _Impl == this;
 }

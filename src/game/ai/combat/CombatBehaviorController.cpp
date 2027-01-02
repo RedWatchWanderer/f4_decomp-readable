@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "NiRefObject.h"
 #include "BSTArray_inst.h"
@@ -215,7 +216,7 @@ class CombatBehaviorTreeNode;
 
 static inline void* HeapAlloc(uint64_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -500,7 +501,7 @@ void CombatBehaviorController::Abort()
         newCurrentThread = *(uint8_t **)(self + 0x60);
         if (newCurrentThread != nullptr) {
             CombatBehaviorThread_dtor(newCurrentThread);
-            MemoryManager::Instance().Deallocate((void *)(newCurrentThread), false);
+            operator delete((void *)(newCurrentThread));
         }
         *(uint64_t *)(self + 0x60) = 0;
     }
@@ -1485,10 +1486,8 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
 uint64_t CombatBehaviorController_GetCurrentCombatController()
 {
-    const uint64_t value241 = CombatBehaviorController_pCurrentThread;
-    const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value241 + 0x158);
-    const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value281 + 0x68);
-    return value351;
+    const uint64_t value281 = *reinterpret_cast<const uint64_t*>(CombatBehaviorController_pCurrentThread + 0x158);
+    return *reinterpret_cast<const uint64_t*>(value281 + 0x68);
 }
 }   // namespace ns_CombatBehaviorController_GetCurrentCombatController
 
@@ -2402,7 +2401,7 @@ RefCell42a* NiPointer_CombatBehaviorResource_operator_assign(RefCell42a* self, R
 // @f4 0x1410c2250
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorThread {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorThread(void** self, uint32_t flags) {
@@ -2426,7 +2425,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorResource(void* apA
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2830,8 +2829,7 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
 bool CombatBehaviorController_QUpdating()
 {
-    const uint64_t value261 = CombatBehaviorController_pCurrentThread;
-    return value261 != static_cast<uint64_t>(0);
+    return CombatBehaviorController_pCurrentThread != static_cast<uint64_t>(0);
 }
 
 // @f4 0x1410c2d10  bscore/BSTScatterTable.h:1616

@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "BSFixedString.h"
@@ -151,7 +151,6 @@ public:
     uiRefCount = 0;
     vtable = ModManager_ModsChanged_ConfirmResetCallback_vftable;
   }
-  static void *operator new(size_t bytes) { return MemoryManager::Instance().Allocate(bytes, 0, false); }
 };
 } // namespace ModManager
 

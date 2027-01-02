@@ -18,6 +18,7 @@
 #include <emmintrin.h>
 #include <windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/Hazard.h"
@@ -3632,9 +3633,6 @@ class HitData
 public:
     // src: PC_PDB_2019 0x140fbde80
     HitData(const HitData& arHitData);
-
-    // Hit data is allocated from the game heap.
-    void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 
     DamageImpactData ImpactData;                       // 00
     BSPointerHandle<Actor> hAggressor;                 // 40

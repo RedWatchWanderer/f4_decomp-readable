@@ -2,7 +2,7 @@
 #include "Actor.h"
 #include "BSPathingLocation.h"
 #include "BSReadWriteLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ProcessLists.h"
 #include "types/BaseExtraList.h"
 #include "types/TaskQueueInterface.h"
@@ -158,7 +158,7 @@ static __forceinline void removeHead(RefList *node) {
     node->m_item = next->m_item;
     next->m_pkNext = 0;
     next->RemoveAll(0, 0);
-    MemoryManager::Instance().Deallocate(next, false);
+    operator delete(next);
   } else
     node->m_item.iBits = 0;
 }

@@ -5,7 +5,7 @@
 #include "TESObjectREFR.h"
 #include <cstdarg>
 #include <cstdio>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <algorithm>
 #include <intrin.h>
 #include <cstdint>
@@ -606,7 +606,7 @@ void ScriptRunManager_dtor(ScriptRunManager* apThis)
 	unsigned __int64 oldScriptRunner = apThis->m_pScriptRunner;
 	if (oldScriptRunner)
 	{
-	MemoryManager::Instance().Deallocate((void*)oldScriptRunner, false);
+	operator delete((void*)oldScriptRunner);
 	apThis->m_pScriptRunner = 0;
 	apThis->pCurrentRunner = 0;
 	return;
@@ -664,12 +664,6 @@ struct ScriptRunner {
     currentInfo = 0;
     runningScript = 0;
     failed = false;
-  }
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
   }
   bool Run(Script *, TESObjectREFR *, ScriptLocals *, TESObjectREFR *,
                      bool, bool, bool, float);
@@ -735,12 +729,6 @@ struct ScriptRunner {
     runningScript = 0;
     failed = false;
   }
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
   bool InitActionList(Script *apScript, TESObjectREFR *apOwnerObject,
                       ScriptLocals *apOwnerVars);
 };
@@ -801,12 +789,6 @@ public:
 
     void Endian(Script* script);
 
-    static void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
-    static void operator delete(void* p) {
-        MemoryManager::Instance().Deallocate(p, false);
-    }
 };
 
 void ScriptRunManager_Endian(ScriptRunner** runnerPtr, Script* apScript) {
@@ -974,7 +956,7 @@ void* ScriptLocals_scalar_deleting_dtor(void* object, uint32_t flags)
     ScriptLocals_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1087,7 +1069,7 @@ void atexit_ScriptRunManager_Instance_instance()
 {
     void* value = instance_TESScriptRunManager;
     if (value != 0) {
-        MemoryManager::Instance().Deallocate(value, false);
+        operator delete(value);
         instance_TESScriptRunManager = 0;
     }
     instance_pCurrentRunner = 0;

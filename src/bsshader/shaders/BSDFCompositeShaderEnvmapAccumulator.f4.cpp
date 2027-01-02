@@ -1,13 +1,10 @@
 // Functions of bsshader/shaders/BSDFCompositeShaderEnvmapAccumulator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14289c640  bsshader/shaders/BSDFCompositeShaderEnvmapAccumulator.cpp:54
 
 struct HeapArray {
-  static void *operator new[](size_t aSize) {
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-  }
 };
 
 struct EnvmapSlot : HeapArray {

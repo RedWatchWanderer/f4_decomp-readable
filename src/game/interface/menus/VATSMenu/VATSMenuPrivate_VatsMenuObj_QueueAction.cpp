@@ -2,7 +2,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiAVObject.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -21,18 +21,6 @@
 #include "types/AMMO_DATA.h"
 #include "enums/HitData_Flag.h"
 #include "enums/WEAPON_TYPE.h"
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-	return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-	MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140bd8890 (function name, parameter and locals)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, virtual function and template argument names, the

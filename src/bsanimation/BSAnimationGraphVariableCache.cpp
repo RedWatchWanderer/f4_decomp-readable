@@ -20,7 +20,7 @@
 #include "fields/BSAnimationGraphVariableCache.h"
 #include "types/AnimVariableCacheInfo.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141721220  bsanimation/BSAnimationGraphVariableCache.cpp:25
 namespace ns_BSAnimationGraphVariableCacheNS_InitSDM {
@@ -61,7 +61,7 @@ struct BSAnimationGraphVariableCache
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
     uint8_t pad11[0x7];
-    unsigned char m18; // +0x18
+    unsigned char VariableQuickLookupA; // +0x18
     uint8_t pad19[0xf];
     unsigned char m28; // +0x28
     uint8_t pad29[0x7];
@@ -88,7 +88,7 @@ void* BSAnimationGraphVariableCache_ctor(BSAnimationGraphVariableCache* apArg1, 
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     tmp.m8 = apArg1;
     BSTArrayBase_InitialReserve(&apArg1->m10, &tmp, auiCacheSize, 0x10);
-    BSTArrayHeapAllocator_ctor(&apArg1->m18);
+    BSTArrayHeapAllocator_ctor(&apArg1->VariableQuickLookupA);
     BSTArrayBase_ctor(&apArg1->m28);
     apArg1->rLock = arLock;
     apArg1->spGraphToCacheFor = 0;
@@ -543,7 +543,7 @@ void* AnimVariableCacheInfo_scalar_deleting_dtor(OwnedObject* object, uint32_t f
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

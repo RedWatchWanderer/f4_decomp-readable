@@ -40,6 +40,7 @@
 #include "shared/hkbVariableValue.h"
 #include "shared/hkbVariableBounds.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSIntrusiveRefCounted.h"
 #include "shared/HashTable.h"
 #include "BSTArray_inst.h"
@@ -76,7 +77,7 @@ struct ValueHandle;
 struct MapEntry
 {
     uint64_t Name_HeapTypeBits;
-    uint64_t unk08;
+    uint64_t Value;
     uint64_t unk10[16];
     MapEntry* next;
 };
@@ -103,7 +104,7 @@ void BSTScatterTableBase_dtor_SavedDirectAtModifierData(BSTScatterTableBase* map
     if (entry != 0) {
         for (uint32_t remaining = map->uiSize; remaining-- != 0;) {
             if (entry->next != 0) {
-                BSTScatterTableKernel_NoOpFunctor_SavedDirectAtModifierData(entry, &entry->unk08);
+                BSTScatterTableKernel_NoOpFunctor_SavedDirectAtModifierData(entry, &entry->Value);
                 entry->next = 0;
                 BSFixedString_dtor((ValueHandle*)entry);
             }
@@ -127,8 +128,8 @@ namespace ns_BSTScatterTableBase_dtor_SavedLayerGeneratorData {
 
 struct Entry {
     BSFixedString key;
-    uint64_t field_08;
-    void* field_10;
+    uint64_t Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -149,9 +150,9 @@ void BSTScatterTableBase_dtor_SavedLayerGeneratorData(BSTScatterTableBase* conta
     Entry* entry = container->pTable;
     if (entry) {
         for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
-            if (entry->field_10) {
-                BSTScatterTableKernel_NoOpFunctor_SavedLayerGeneratorData(entry, &entry->field_08);
-                entry->field_10 = 0;
+            if (entry->pNext) {
+                BSTScatterTableKernel_NoOpFunctor_SavedLayerGeneratorData(entry, &entry->Value);
+                entry->pNext = 0;
                 entry->key.~BSFixedString();
             }
             ++entry;
@@ -606,14 +607,14 @@ struct Object {
     uint8_t pad0[0x8];
     uintptr_t vtable;
     uint8_t pad10[0x8];
-    uintptr_t field18;
+    uintptr_t pNext;
 };
 
 void BSFixedString_dtor(Object* obj);
 
 void BSTScatterTableEntry_dtor_ClipGeneratorSaveData(Object* obj)
 {
-    obj->field18 = 0;
+    obj->pNext = 0;
     BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
     BSFixedString_dtor(obj);
 }
@@ -625,14 +626,14 @@ struct Object {
     uint8_t pad0[0x8];
     uintptr_t vtable;
     uint8_t pad10[0x8];
-    uintptr_t field18;
+    uintptr_t pNext;
 };
 
 void BSFixedString_dtor(Object* obj);
 
 void BSTScatterTableEntry_dtor_SavedManualSelectorGeneratorData(Object* obj)
 {
-    obj->field18 = 0;
+    obj->pNext = 0;
     BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
     BSFixedString_dtor(obj);
 }
@@ -2766,13 +2767,22 @@ void hkRefPtr_hkbProjectData_operator_assign(SharedObject** slot, SharedObject* 
 
 // @f4 0x141639c60
 namespace ns_BShkbUtils_ClipGeneratorSaveData_operator_assign {
+namespace BShkbUtils
+{
+struct ClipGeneratorSaveData
+{
+    char pad0[0x8];
+    int32_t fClipLocalTime; // +0x8
+};
+}
+
 void BSFixedString_operator_assign(void*, void*);
 
 void* BShkbUtils_ClipGeneratorSaveData_operator_assign(void* apArg1, void* apArg2)
 {
     BSFixedString_operator_assign(apArg1, apArg2);
-    int32_t value = *(int32_t*)((uint8_t*)apArg2 + 8);
-    *(int32_t*)((uint8_t*)apArg1 + 8) = value;
+    int32_t value = reinterpret_cast<BShkbUtils::ClipGeneratorSaveData*>(apArg2)->fClipLocalTime;
+    reinterpret_cast<BShkbUtils::ClipGeneratorSaveData*>(apArg1)->fClipLocalTime = value;
     return apArg1;
 }
 }   // namespace ns_BShkbUtils_ClipGeneratorSaveData_operator_assign
@@ -4046,7 +4056,7 @@ void* BSAnimationGraphLoadScrapper::AutoRegisterFactory_scalar_deleting_dtor_BSh
 {
 	this->BSAnimationGraphLoadScrapper::~BSAnimationGraphLoadScrapper();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4057,7 +4067,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_short_BSTScatterTableDefa
 struct BSTScatterTableEntry_short_short { char pad00[0x8]; BSTScatterTableEntry_short_short* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_short_BSTScatterTableDefaultKVStorage(BSTScatterTableEntry_short_short* self, uint32_t flags) {
@@ -4079,7 +4089,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_short(void* apArg1
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4104,7 +4114,7 @@ SomeClass* SomeClass::BSTScatterTableEntry_scalar_deleting_dtor_BShkbAnimationGr
     this->pNext = 0;
     BSFixedString_dtor(this);
     if (arg2 & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4122,7 +4132,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ClipGeneratorSaveData(void* entr
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(entry, false);
+        operator delete(entry);
     }
     return entry;
 }
@@ -4142,7 +4152,7 @@ extern "C" BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_Saved
     self->pNext = nullptr;
     BSFixedString_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -4158,7 +4168,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_SavedLayerGeneratorData(void* ap
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4173,7 +4183,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_SavedLookAtModifierData(void* ap
     BSTScatterTableEntry_dtor_SavedLookAtModifierData(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4200,7 +4210,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_SavedManualSelectorGeneratorData
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4229,7 +4239,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
     BSFixedString_dtor(this);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4256,7 +4266,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_SavedStateMachineData(BSTScatter
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4280,7 +4290,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_SavedSyncClipGenData(BSTScatterT
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4300,7 +4310,7 @@ extern "C" BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_Saved
     self->pNext = nullptr;
     BSFixedString_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -4316,7 +4326,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_bool(void* apArg1,
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4331,7 +4341,7 @@ void* BSTTuple_BSFixedString_short_scalar_deleting_dtor(void* apArg1, int apArg2
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4345,7 +4355,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTTuple_scalar_deleting_dtor_ClipGeneratorSaveData(uint8_t* self, uint32_t flags) {
@@ -4367,7 +4377,7 @@ void* BSTTuple_scalar_deleting_dtor_SavedDirectAtModifierData(void* apArg1, int 
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4382,7 +4392,7 @@ void* BSTTuple_scalar_deleting_dtor_SavedLayerGeneratorData(void* apArg1, int ap
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4431,7 +4441,7 @@ void* BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData::BSTTuple_scalar
     First.~BSFixedString();
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4445,7 +4455,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTTuple_scalar_deleting_dtor_SavedManualSelectorGeneratorData(uint8_t* self, uint32_t flags) {
@@ -4467,7 +4477,7 @@ void* BSTTuple_scalar_deleting_dtor_SavedPoseMatchingGenData(void* apArg1, int a
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4481,7 +4491,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTTuple_scalar_deleting_dtor_SavedStateMachineData(uint8_t* self, uint32_t flags) {
@@ -4503,7 +4513,7 @@ void* BSTTuple_scalar_deleting_dtor_SavedSyncClipGenData(void* apArg1, int apArg
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4518,7 +4528,7 @@ void* BSTTuple_scalar_deleting_dtor_SavedTweenerModifierData(void* apArg1, int a
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4609,7 +4619,7 @@ void* BSAnimationGraphLoadScrapper::BSAnimationGraphLoadScrapper_scalar_deleting
 {
 	this->BSAnimationGraphLoadScrapper::~BSAnimationGraphLoadScrapper();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4618,7 +4628,7 @@ void* BSAnimationGraphLoadScrapper::BSAnimationGraphLoadScrapper_scalar_deleting
 // @f4 0x14163b7a0
 namespace ns_BSFlattenedBoneRef_scalar_deleting_dtor {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSFlattenedBoneRef_scalar_deleting_dtor(layout::BSFlattenedBoneRef* self, uint32_t flags) {
@@ -4648,7 +4658,7 @@ void* BSIRagdollDriver::BSIRagdollDriver_scalar_deleting_dtor(unsigned int flags
 {
 	this->BSIRagdollDriver::~BSIRagdollDriver();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4684,7 +4694,7 @@ void* BSAnimationGraphLoadScrapper::BShkbAnimationGraphLoadScrapper_scalar_delet
 {
 	this->BSAnimationGraphLoadScrapper::~BSAnimationGraphLoadScrapper();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4695,7 +4705,7 @@ namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_hkbNode {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Heap object with nothing to tear down.
@@ -4722,7 +4732,7 @@ void* GraphPhysicsStepListener_scalar_deleting_dtor(void* apArg1, int apArg2)
     GraphPhysicsStepListener_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4789,7 +4799,7 @@ void* BShkbAnimationGraph_PushedSpeedContourInfo_scalar_deleting_dtor(void* apAr
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4802,11 +4812,11 @@ struct SavedActiveTransitionInfo;
 struct SavedActiveTransitionInfo
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char FromStateName; // +0x8
     uint8_t pad9[0xf];
-    unsigned char m18; // +0x18
+    unsigned char ToStateName; // +0x18
     uint8_t pad19[0xf];
-    unsigned char m28; // +0x28
+    unsigned char StateMachineTransitionHeldName; // +0x28
     uint8_t pad29[0x7];
     void* EventName; // +0x30
 };
@@ -4816,12 +4826,12 @@ void* BSFixedString_dtor(void*);
 void* BShkbUtils_SavedActiveTransitionInfo_scalar_deleting_dtor(SavedActiveTransitionInfo* apArg1, int apArg2)
 {
     BSFixedString_dtor(&apArg1->EventName);
-    BSFixedString_dtor(&apArg1->m28);
-    BSFixedString_dtor(&apArg1->m18);
-    BSFixedString_dtor(&apArg1->m8);
+    BSFixedString_dtor(&apArg1->StateMachineTransitionHeldName);
+    BSFixedString_dtor(&apArg1->ToStateName);
+    BSFixedString_dtor(&apArg1->FromStateName);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4835,7 +4845,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BShkbUtils_SavedIntervalTransitionInfo_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
@@ -4857,7 +4867,7 @@ void* BShkbUtils_SavedLayerData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4872,7 +4882,7 @@ void* SynchronizedClipNameVisitor_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSAnimGraphVisit_BShkbVisitor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4893,7 +4903,7 @@ void* bhkIWorldStepListener::bhkIWorldStepListener_scalar_deleting_dtor(unsigned
 {
 	this->bhkIWorldStepListener::~bhkIWorldStepListener();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -5081,7 +5091,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 struct TlsBlock
 {
     uint8_t unk00[0x58];
-    void* unk58;
+    void* m_heap;
 };
 
 
@@ -5093,13 +5103,13 @@ hkbGeneratorOutput* hkbGeneratorOutput_scalar_deleting_dtor(hkbGeneratorOutput* 
     {
         void* value = object->m_tracks;
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        hkMemoryRouter_easyFree(tls->unk58, value);
+        hkMemoryRouter_easyFree(tls->m_heap, value);
     }
 
     if (flags & 1)
     {
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        ((hkMemoryAllocator *)tls->unk58)->blockFree(object, 0x10);
+        ((hkMemoryAllocator *)tls->m_heap)->blockFree(object, 0x10);
     }
 
     return object;
@@ -8470,14 +8480,14 @@ struct Object {
     uint8_t pad0[0x8];
     uintptr_t vtable;
     uint8_t pad10[0x8];
-    uintptr_t field18;
+    uintptr_t pNext;
 };
 
 void BSFixedString_dtor(Object* obj);
 
 void BSTScatterTableKernel_DestructEntry_ClipGeneratorSaveData(Object* apEntry)
 {
-    apEntry->field18 = 0;
+    apEntry->pNext = 0;
     BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(apEntry) + 8));
     BSFixedString_dtor(apEntry);
 }
@@ -8489,14 +8499,14 @@ struct Object {
     uint8_t pad0[0x8];
     uintptr_t vtable;
     uint8_t pad10[0x8];
-    uintptr_t field18;
+    uintptr_t pNext;
 };
 
 void BSFixedString_dtor(Object* obj);
 
 void BSTScatterTableKernel_DestructEntry_SavedManualSelectorGeneratorData(Object* apEntry)
 {
-    apEntry->field18 = 0;
+    apEntry->pNext = 0;
     BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(apEntry) + 8));
     BSFixedString_dtor(apEntry);
 }

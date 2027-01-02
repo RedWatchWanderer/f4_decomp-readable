@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "Setting.h"
@@ -215,10 +215,6 @@ public:
 class BSLightingShaderMaterial : public ShaderMaterialBase_BSLightingShaderMaterialBase_ctor
 {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     BSLightingShaderMaterial() throw() {}
     virtual void Dummy() {}
@@ -348,7 +344,7 @@ struct GlowmapMaterialNew : CountedCopyBase
 // in place; null when the allocation fails.
 GlowmapMaterialNew* BSLightingShaderMaterialGlowmap_Create()
 {
-	void* memory = MemoryManager::Instance().Allocate(sizeof(GlowmapMaterialNew), 0, false);
+	void* memory = operator new(sizeof(GlowmapMaterialNew));
 	return new (memory) GlowmapMaterialNew;
 }
 }   // namespace ns_BSLightingShaderMaterialGlowmap_Create
@@ -468,7 +464,7 @@ struct ParallaxMaterialNew : CountedCopyBase
 // in place; null when the allocation fails.
 ParallaxMaterialNew* BSLightingShaderMaterialParallax_Create()
 {
-	void* memory = MemoryManager::Instance().Allocate(sizeof(ParallaxMaterialNew), 0, false);
+	void* memory = operator new(sizeof(ParallaxMaterialNew));
 	return new (memory) ParallaxMaterialNew;
 }
 }   // namespace ns_BSLightingShaderMaterialParallax_Create
@@ -588,7 +584,7 @@ struct DismembermentMaterialNew : CountedCopyBase
 // in place; null when the allocation fails.
 DismembermentMaterialNew* BSLightingShaderMaterialDismemberment_Create()
 {
-	void* memory = MemoryManager::Instance().Allocate(sizeof(DismembermentMaterialNew), 0, false);
+	void* memory = operator new(sizeof(DismembermentMaterialNew));
 	return new (memory) DismembermentMaterialNew;
 }
 }   // namespace ns_BSLightingShaderMaterialDismemberment_Create
@@ -708,7 +704,7 @@ struct FaceMaterialNew : CountedCopyBase
 // in place; null when the allocation fails.
 FaceMaterialNew* BSLightingShaderMaterialFace_Create()
 {
-	void* memory = MemoryManager::Instance().Allocate(sizeof(FaceMaterialNew), 0, false);
+	void* memory = operator new(sizeof(FaceMaterialNew));
 	return new (memory) FaceMaterialNew;
 }
 }   // namespace ns_BSLightingShaderMaterialFace_Create

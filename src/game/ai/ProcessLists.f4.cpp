@@ -27,6 +27,7 @@
 #include "BSHandleRefObject.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "Actor.h"
 #include "AIProcess.h"
@@ -2221,7 +2222,7 @@ void ProcessLists::CalculateAliveActorList() {
         ActorList* node = AliveActorList.m_pkNext;
         if (node) {
             BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(node, 0, 0);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         AliveActorList.m_pkNext = next;
     }
@@ -2395,7 +2396,7 @@ void ProcessLists::PopRandomDialogueActorList()
             pList->m_item = pNext->m_item;
             pNext->m_pkNext = 0;
             BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(pNext, 0, 0);
-            MemoryManager::Instance().Deallocate(pNext, false);
+            operator delete(pNext);
         }
         else
         {
@@ -3522,12 +3523,6 @@ namespace ns_ProcessLists_GetOwnerIfStealingIsCrime {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140f08340 (function name, parameters and the locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts and virtual slots
@@ -6348,7 +6343,7 @@ void BSSimpleList_Crime_dtor(CrimeList *);
 static inline void releaseNode(CrimeList *node) {
   node->m_pkNext = 0;
   BSSimpleList_Crime_dtor(node);
-  MemoryManager::Instance().Deallocate(node, false);
+  operator delete(node);
 }
 static inline void removeCrime(CrimeList &head, Crime *ref) {
   if (head.m_pkNext || head.m_item) {
@@ -6733,9 +6728,6 @@ public:
   bool bProcessed;
 };
 
-inline void FreeCrimeMemory(void *p) {
-  MemoryManager::Instance().Deallocate(p, false);
-}
 typedef BSSimpleList<Crime *> CrimeList;
 class ProcessLists {
   char eventSinkAndSemaphore[24];
@@ -6792,14 +6784,14 @@ void ProcessLists::UpdateTheCrimeList() {
                     head->m_item = next->m_item;
                     next->m_pkNext = 0;
                     BSSimpleList_Crime_dtor(next);
-                    FreeCrimeMemory(next);
+                    operator delete(next);
                   } else
                     head->m_item = 0;
                 } else {
                   previous->m_pkNext = node->m_pkNext;
                   node->m_pkNext = 0;
                   BSSimpleList_Crime_dtor(node);
-                  FreeCrimeMemory(node);
+                  operator delete(node);
                 }
                 break;
               }
@@ -6807,7 +6799,7 @@ void ProcessLists::UpdateTheCrimeList() {
             }
           }
           Crime_dtor(pcrime);
-          FreeCrimeMemory(pcrime);
+          operator delete(pcrime);
           node = head;
           continue;
         }
@@ -7032,18 +7024,6 @@ void ProcessLists::RemoveActorInCombatFollowerFleeTargetLists(Actor* apActor)
 namespace ns_ProcessLists_BuildFollowerListRecursive {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140f0b9b0 (function name, parameters and locals)
 // src: PDB 1.10.155 (classes, bases, members, layouts and parameter names of the stand-in types; untouched ranges are gaps named by their offset)
@@ -12346,8 +12326,8 @@ struct hknpActivationBehavior
 {
     enum Enum
     {
-        ACTIVATE = 0,
-        DO_NOT_ACTIVATE = 1
+        KEEP_DEACTIVATED,
+        ACTIVATE
     };
 };
 
@@ -12648,7 +12628,7 @@ void UpdatePoseBounds(const BSScrapArray<BSTTuple<Actor*, bhkNPCollisionObject*>
             hkVector4f poseBoundScale;
             ragdollPoseAABB.getHalfExtents(poseBoundScale);
             pphysicsWorld->setScaledConvexShapeScale(pBody->m_id, pposeBoundShape, poseBoundScale, hknpShape::SCALE_VERTICES);
-            pphysicsWorld->setBodyPosition(pBody->m_id, poseBoundCenter, hknpActivationBehavior::ACTIVATE);
+            pphysicsWorld->setBodyPosition(pBody->m_id, poseBoundCenter, hknpActivationBehavior::KEEP_DEACTIVATED);
         }
     }
     hknpBSWorld::DeferPhysicsCommands(false);

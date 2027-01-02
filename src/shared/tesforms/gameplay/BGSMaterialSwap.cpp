@@ -29,6 +29,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/IFormFactory.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/ScrapHeap.h"
 #include "enums/OBJECT_TYPE.h"
 #include "BSTArray.inl"
@@ -1210,7 +1211,7 @@ void BSTScatterTableBase_KillTable_BGSMaterialSwap(BSTScatterTableBase* table, C
         }
         if (abFreeMemory) {
             BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* released = table->pTable;
-            MemoryManager::Instance().Deallocate(released, false);
+            ourFree(released);
             table->uiSize = 0;
             table->pTable = 0;
         }
@@ -1633,7 +1634,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_BGSMaterialSwap(
     BSFixedString_dtor(&self->Key);
 
     if ((a2 & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -1664,7 +1665,7 @@ ConcreteFormFactory<BGSMaterialSwap, 145>* ConcreteFormFactory_BGSMaterialSwap_1
 {
     object->ConcreteFormFactory<BGSMaterialSwap, 145>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1695,7 +1696,7 @@ ConcreteFormFactory<BGSMaterialSwap, 145>* ConcreteObjectFormFactory_BGSMaterial
 {
     object->ConcreteFormFactory<BGSMaterialSwap, 145>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1746,7 +1747,7 @@ BGSMaterialSwap* BGSMaterialSwap_scalar_deleting_dtor(BGSMaterialSwap* materialS
     TESForm_dtor(materialSwap);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(materialSwap, false);
+        operator delete(materialSwap);
     }
     return materialSwap;
 }
@@ -1770,7 +1771,7 @@ template unsigned int BSTArray<char const*, BSScrapArrayAllocator>::AddUninitial
 
 void* BSTScatterTableHeapAllocator_Allocate_BGSMaterialSwap(void*, uint32_t auiCount)
 {
-    return MemoryManager::Instance().Allocate(static_cast<uint64_t>(auiCount) * 32, 0, false);
+    return ourMalloc(static_cast<uint64_t>(auiCount) * 32);
 }
 
 // @f4 0x1402d8420  bscore/BSTArray.inl:1188
@@ -1874,7 +1875,7 @@ template<class Form, int FormID>
 // src: PC_PDB_2019 0x1402d8510
 TESForm* ConcreteFormFactory<Form, FormID>::Create()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Form), 0, false);
+    void* storage = operator new(sizeof(Form));
     return new (storage) Form;
 }
 
@@ -1885,7 +1886,7 @@ template TESForm* ConcreteFormFactory<BGSMaterialSwap, 145>::Create();
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSMaterialSwap {
 void BSTScatterTableHeapAllocator_Deallocate_BGSMaterialSwap(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSMaterialSwap
 
@@ -2230,7 +2231,7 @@ void BSTScatterTableBase_Rehash_BGSMaterialSwap(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(ourMalloc(sizeof(Slot) * uinewsize));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -2250,7 +2251,7 @@ void BSTScatterTableBase_Rehash_BGSMaterialSwap(unsigned char* table)
                 BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableHeapAllocator(table, entries, hash, slot->item);
             }
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSMaterialSwap

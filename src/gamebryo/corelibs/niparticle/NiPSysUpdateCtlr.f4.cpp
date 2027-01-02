@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include "types/NiCloningProcess.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c67540  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:109
 namespace ns_NiPSysUpdateCtlr_CreateClone {
@@ -31,7 +31,6 @@ public:
     NiPSysUpdateCtlr() { lowKeyTime = 0.0f; highKeyTime = 0.0f; }
     virtual ~NiPSysUpdateCtlr();
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-    static void* operator new(size_t n) { return MemoryManager::Instance().Allocate(n,0,false); }
 
 };
 static_assert(sizeof(NiPSysUpdateCtlr) == 72, "class layout");
@@ -88,10 +87,6 @@ public:
 NiObject* NiPSysUpdateCtlr::CreateObject()
 {
     MemoryContextScope context(0x3E);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysUpdateCtlr), 0, false);
-    if (memory) {
-        return new (memory) NiPSysUpdateCtlr;
-    }
-    return 0;
+    return new NiPSysUpdateCtlr;
 }
 }   // namespace ns_NiPSysUpdateCtlr_CreateObject

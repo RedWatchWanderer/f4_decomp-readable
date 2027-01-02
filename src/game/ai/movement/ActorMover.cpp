@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <emmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <stdint.h>
 #include "NiPoint3.h"
@@ -223,10 +223,10 @@ uint8_t ActorMover::ActorMover_SetGoal_BSTSmartPointer(void* aspRequest)
         _InterlockedIncrement((long*)&result->pPtr->uiRefCount);
         if (value2 != 0)
         {
-            IMovementSetGoal* result2 = value2->GetInterface(IMovementSetGoal_TypeString);
-            if (result2 != 0)
+            IMovementSetGoal* psetGoal = value2->GetInterface(IMovementSetGoal_TypeString);
+            if (psetGoal != 0)
             {
-                value8 = result2->SetGoal(aspRequest);
+                value8 = psetGoal->SetGoal(aspRequest);
             }
             if (_InterlockedDecrement((long*)&value2->uiRefCount) == 0)
             {
@@ -518,7 +518,7 @@ void ActorMover::StopMoving(float afDecelerationMult)
         if (psetGoal)
         {
             PathingRequestStopMoving* pRequest;
-            if (PathingRequestStopMoving* pRawRequest = (PathingRequestStopMoving*)MemoryManager::Instance().Allocate(0x140, 0, false))
+            if (PathingRequestStopMoving* pRawRequest = (PathingRequestStopMoving*)operator new(0x140))
             {
                 pRequest = PathingRequestStopMoving_ctor(pRawRequest);
                 if (pRequest)
@@ -539,7 +539,7 @@ void ActorMover::StopMoving(float afDecelerationMult)
             BSPathingLocation_operator_assign(&pRequest->Goal.Location, &pRequest->Start.Location);
             pRequest->Goal.Location.uiClientData = uiGoalClientData;
 
-            IMovementParameters* pParameters = (IMovementParameters*)MemoryManager::Instance().Allocate(0x30, 0, false);
+            IMovementParameters* pParameters = (IMovementParameters*)operator new(0x30);
             if (pParameters)
             {
                 float fAngleAcceleration = Actor_GetNormalizedAngleAcceleration(pActor);
@@ -676,8 +676,8 @@ void ActorMover::SetLookAtTarget(NiPoint3 const & arPoint, float afToleranceCCW,
                 v3 = (int64_t *)((MovementControllerNPC *)v1)->GetInterface(IMovementSetState_TypeString);
                 if (v3 != nullptr) {
                     struct { uint32_t f0; float f1; float f2; float f3; float f4; float f5; float f6; } ft;
-                    ft.f1 = *(float *)a1;
-                    ft.f2 = *(float *)(a1 + 4);
+                    ft.f1 = reinterpret_cast<NiPoint3*>(a1)->x;
+                    ft.f2 = reinterpret_cast<NiPoint3*>(a1)->y;
                     ft.f0 = 2;
                     ft.f3 = *(float *)(a1 + 8);
                     ft.f4 = 0.0f;
@@ -1168,7 +1168,6 @@ unsigned char ActorMover::IsPathing()
     void* value2;
     IMovementQueryPathingState* pqueryPathingState;
     unsigned char isPathing;
-    void* result4;
     BSTSmartPointer_MovementControllerNPC* result = Actor_QMovementControllerNPC(pActor);
     MovementControllerNPC* value3 = result->pPtr;
     if (result->pPtr != 0)
@@ -1201,7 +1200,7 @@ unsigned char ActorMover::IsPathing()
     {
         if (_InterlockedDecrement((long*)&value3->uiRefCount) == 0)
         {
-            result4 = value3->vf0(1);
+            value3->vf0(1);
         }
     }
     return value6;
@@ -2543,7 +2542,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementParameters, BSTSmartP
 {
     object->AutoRegisterCreator<MovementParameters, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2599,7 +2598,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementParametersFixed, BSTS
 {
     object->AutoRegisterCreator<MovementParametersFixed, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2646,7 +2645,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementPar
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementParameters, IMovementParameters>, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2693,7 +2692,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementPar
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementParametersFixed, IMovementParameters>, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2758,7 +2757,7 @@ void* ScalarDeletingDestructor(AutoRegisterSmartPtrDerivedPathingType<MovementPa
 {
     object->AutoRegisterSmartPtrDerivedPathingType<MovementParameters, IMovementParameters, 64>::~AutoRegisterSmartPtrDerivedPathingType();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2823,7 +2822,7 @@ void* ScalarDeletingDestructor(AutoRegisterSmartPtrDerivedPathingType<MovementPa
 {
     object->AutoRegisterSmartPtrDerivedPathingType<MovementParametersFixed, IMovementParameters, 64>::~AutoRegisterSmartPtrDerivedPathingType();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2859,7 +2858,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementParameters, IMovementPa
 {
     object->BSTDerivedCreator<MovementParameters, IMovementParameters>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2895,7 +2894,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementParametersFixed, IMovem
 {
     object->BSTDerivedCreator<MovementParametersFixed, IMovementParameters>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2910,7 +2909,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_IMovementParameters(void** self, uint32_t flags) {
@@ -2940,7 +2939,7 @@ void* ScalarDeletingDestructor(IBSTCreator<IMovementParameters>* object, unsigne
 {
     object->IBSTCreator<IMovementParameters>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2962,7 +2961,7 @@ void* ActorMover::ScalarDeletingDestructor(unsigned int flags)
 {
     this->ActorMover::~ActorMover();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3021,8 +3020,7 @@ public:
 template <>
 IMovementParameters* BSTDerivedCreator<MovementParameters, IMovementParameters>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x30, 0, false);  // sizeof(MovementParameters)
-    return memory ? new (memory) MovementParameters : 0;
+    return new MovementParameters;
 }
 }   // namespace ns_BSTDerivedCreator_MovementParameters_IMovementParameters_Create
 
@@ -3049,7 +3047,7 @@ MovementParametersFixed* BSTDerivedCreator<MovementParametersFixed, IMovementPar
     const int initialized = 2;
 
     const size_t objectSize = 0x30;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return MovementParametersFixed_ctor(storage);
     }

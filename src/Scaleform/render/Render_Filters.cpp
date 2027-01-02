@@ -1259,7 +1259,7 @@ public:
     virtual void Unk07();
     virtual void Unk08();
     virtual void Unk09();
-    virtual void* Allocate(size_t size, uint32_t flags);
+    virtual void* Alloc(size_t size, uint32_t flags);
 };
 
 struct BevelFilter;
@@ -1302,7 +1302,7 @@ void BevelFilter::Scaleform_Render_BevelFilter_Clone(MemoryHeap* heap) {
     if (!heap) {
         heap = Scaleform_Memory_pGlobalHeap->GetAllocHeap(this);
     }
-    void* memory = heap->Allocate(0x48, 0);
+    void* memory = heap->Alloc(0x48, 0);
     if (memory) {
         Scaleform_Render_BevelFilter_ctor_BlurFilterParams(memory, Params, Angle, Distance * 0.05f);
     }
@@ -1743,12 +1743,12 @@ struct GlowFilter
 	char pad00[0x1c];
 	unsigned int Params_Passes;
 	char pad20[0x17];
-	unsigned char u37;
+	unsigned char Params_Colors_0_Channels_Alpha;
 };
 
 unsigned char Scaleform_Render_GlowFilter_IsContributing(GlowFilter* apThis)
 {
-	if (apThis->u37 > 0)
+	if (apThis->Params_Colors_0_Channels_Alpha > 0)
 	{
 	if (apThis->Params_Passes > 0)
 	{

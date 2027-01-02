@@ -14,6 +14,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "fields/hknpVehicleLinearCastWheelCollide.h"
 #include "types/hknpCollisionQueryType.h"
+#include "fields/hknpWorld.h"
 
 // @f4 0x141f9be40  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:120
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -932,7 +933,7 @@ hkBool hknpVehicleLinearCastWheelCollide::castSingleWheel(const hknpVehicleInsta
   	query.m_body = body;
 
   	threadSafetyCheck.acquireReadAccess();
-  	hknpShapeTagCodec* shapeTagCodec = *(hknpShapeTagCodec**)(worldBytes + 0x638);
+  	hknpShapeTagCodec* shapeTagCodec = (hknpShapeTagCodec*)((fields::hknpWorld*)worldBytes)->m_shapeTagCodec_m_pntr;
   	threadSafetyCheck.releaseReadAccess();
 
   	shapeTagCodec->overrideInitialFilterData(SHAPE_CAST, query.m_body, wheel.m_shape, &query.m_filterData);
@@ -1222,9 +1223,9 @@ struct LargeEntry
     __m128 unk10;
     __m128 unk20;
     __m128 unk30;
-    __m128 unk40;
+    __m128 m_rayEndPointWs;
     __m128 unk50;
-    __m128 unk60;
+    __m128 m_suspensionDirectionWs;
     __m128 unk70;
     __m128 unk80;
     __m128 unk90;
@@ -1291,8 +1292,8 @@ void hknpVehicleLinearCastWheelCollide_getCollisionOutputWithoutHit(void* unused
     __m128 broadcast = _mm_castsi128_ps(_mm_shuffle_epi32(_mm_castps_si128(mask), 0));
     out->m_currentSuspensionLength = scale;
     out->m_suspensionClosingSpeed = zero;
-    out->m_contactPoint_m_position = element->unk40;
-    __m128 shifted = _mm_xor_ps(broadcast, element->unk60);
+    out->m_contactPoint_m_position = element->m_rayEndPointWs;
+    __m128 shifted = _mm_xor_ps(broadcast, element->m_suspensionDirectionWs);
     __m128 unpacked = _mm_unpackhi_ps(shifted, (&out->m_contactPoint_m_separatingNormal.m_quad)[0]);
     __m128 result = _mm_shuffle_ps(shifted, unpacked, 0xc4);
     out->m_contactPoint_m_separatingNormal.m_quad = result;

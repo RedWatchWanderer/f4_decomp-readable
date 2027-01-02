@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstdint>
 #include "shared/BGSSaveLoadManager.h"
 #include "shared/BGSSaveLoadBuffer.h"
@@ -50,7 +51,7 @@ struct SaveBufferStorage
     ~SaveBufferStorage() throw()
     {
         char* p = buffer;
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete[](p);
         buffer = 0;
     }
     char* buffer;
@@ -70,11 +71,11 @@ BGSSaveGameBuffer::~BGSSaveGameBuffer() throw()
 namespace ns_BGSSaveGameBuffer_GetVersion {
 class BGSSaveLoadManager;
 extern BGSSaveLoadManager* pSaveLoadManager;
-void BGSSaveLoadManager_GetMinorVersion(void*);
+unsigned char BGSSaveLoadManager_GetMinorVersion(void*);
 
-void BGSSaveGameBuffer_GetVersion()
+unsigned char BGSSaveGameBuffer_GetVersion()
 {
-    BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);
+    return BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);
 }
 }   // namespace ns_BGSSaveGameBuffer_GetVersion
 

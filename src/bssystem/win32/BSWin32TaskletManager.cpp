@@ -6,7 +6,7 @@
 #include <Windows.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <emmintrin.h>
@@ -14417,7 +14417,7 @@ BSWin32Tasklet* BSWin32TaskletGroupData_ctor(void* memory);  // the tasklet's co
 // tasklet on the engine heap, stores it in the result and says whether that worked.
 bool BSWin32TaskletManager_CreateTaskGroupData(BSWin32TaskletManager* manager, BSWin32Tasklet** result)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
+    void* memory = operator new(0x50);
     BSWin32Tasklet* pData = memory ? BSWin32TaskletGroupData_ctor(memory) : 0;
     *result = pData;
     return pData != 0;
@@ -14503,7 +14503,7 @@ bool BSWin32TaskletManager::AttachTaskData(BSTaskletGroupData* apGroupData, BSTa
             *(void**)((uint8_t*)apTaskData + 0x10) == nullptr)
         {
             *(void**)((uint8_t*)apTaskData + 0x10) = apGroupData;
-            *((uint8_t*)apTaskData + 8) = 0;
+            apTaskData->bYielding = 0;
             if (abLastTask)
                 *((uint8_t*)apGroupData + 0x41) = 0;
             bResult = BSWin32TaskletManager_QueueTaskData(this, *(BSWin32TaskletData*)apTaskData);
@@ -14573,10 +14573,10 @@ bool BSWin32TaskletManager::CloseTaskGroupData(BSWin32TaskletManager* apGroupDat
 class BGSProcedureRangeCreator
 {
 public:
-    void BSWin32TaskletManager_DestroyTaskGroupData(BGSProcedureRange* apData);
+    void BSWin32TaskletManager_DestroyTaskGroupData(BSTaskletGroupData* apData);
 };
 
-void BGSProcedureRangeCreator::BSWin32TaskletManager_DestroyTaskGroupData(BGSProcedureRange* apData)
+void BGSProcedureRangeCreator::BSWin32TaskletManager_DestroyTaskGroupData(BSTaskletGroupData* apData)
 {
     delete apData;
 }
@@ -14854,7 +14854,7 @@ void* ScalarDeletingDestructor(BSTaskletManager* object, unsigned int flags)
 {
     BSTaskletManager_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14885,7 +14885,7 @@ void* BSWin32TaskletManager_scalar_deleting_dtor(BSWin32TaskletManager* apArg1, 
     BSTaskletManager_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

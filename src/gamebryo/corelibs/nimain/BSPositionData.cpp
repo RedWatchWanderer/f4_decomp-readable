@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <new>
 #include <windows.h>
@@ -12,6 +12,7 @@
 #include "Setting.h"
 #include "shared/NiBinaryStream.h"
 #include "NiExtraData.h"
+#include "types/NiStream.h"
 
 // @f4 0x141baa230  gamebryo/corelibs/nimain/BSPositionData.cpp:56
 namespace ns_BSPositionData_CreateClone {
@@ -40,12 +41,11 @@ uint64_t BSPositionData_LoadData(uint64_t, uint64_t, uint32_t);
 void BSPositionData_LoadBinary(uint64_t self, uint64_t arStream)
 {
     NiExtraData_LoadBinary();
-    const uint64_t istr = *reinterpret_cast<const uint64_t*>(arStream + 0x398);
+    const uint64_t istr =reinterpret_cast<const uint64_t&>(reinterpret_cast<NiStream*>(arStream)->m_pkIstr);
     uint32_t uisize = 0;
     const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<uintptr_t>(&uisize), 4);
     *reinterpret_cast<uint64_t*>(istr + 0x8) = (*reinterpret_cast<const uint64_t*>(istr + 0x8) + callResult2);
-    const uint32_t value7 = uisize;
-    BSPositionData_LoadData(self, arStream, value7);
+    BSPositionData_LoadData(self, arStream, uisize);
 }
 }   // namespace ns_BSPositionData_LoadBinary
 
@@ -103,11 +103,11 @@ void BSPositionData::SaveBinary(NiStream& arStream)
 }   // namespace ns_BSPositionData_SaveBinary
 
 // @f4 0x141baa350  gamebryo/corelibs/nimain/BSPositionData.cpp:134
-void NiExtraData_IsEqual();
+bool NiExtraData_IsEqual();
 
-void BSPositionData_IsEqual(void)
+bool BSPositionData_IsEqual(void)
 {
-    NiExtraData_IsEqual();
+    return NiExtraData_IsEqual();
 }
 
 // @f4 0x141baa360  gamebryo/corelibs/nimain/BSPositionData.cpp:143
@@ -143,7 +143,7 @@ struct PositionData
 
 void* BSPositionData_CreateObject()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x38, 0, false);
+    void* memory = operator new(0x38);
     PositionData* data = (PositionData*)memory;
 
     if (memory)
@@ -194,12 +194,12 @@ void BSPositionData_dtor(BSPositionData* apThis)
 	apThis->pVtable = BSPositionData_vftable;
 	if (u182)
 	{
-	MemoryManager::Instance().Deallocate((void*)u182, false);
+	operator delete((void*)u182);
 	}
 	unsigned __int64 u202 = apThis->pSkinningData;
 	if (u202)
 	{
-	MemoryManager::Instance().Deallocate((void*)u202, false);
+	operator delete((void*)u202);
 	}
 	NiExtraData_dtor(apThis);
 }
@@ -248,7 +248,7 @@ BSPositionData* BSPositionData_CreateFromEarlyVersion(unsigned __int64 arGeom, N
 	BSPositionData* result;
 	if (kLocal10.u0)
 	{
-	BSPositionData* r2 = static_cast<BSPositionData*>(MemoryManager::Instance().Allocate(0x38, 0, false));
+	BSPositionData* r2 = static_cast<BSPositionData*>(operator new(0x38));
 	BSPositionData* v1;
 	if (r2)
 	{
@@ -330,7 +330,7 @@ BSPositionData *BSPositionData_CreateFromVertexIndexData(const unsigned char *ap
   BSPositionData *ppd = 0;
   if (apVertexData && apIndexData) {
     void *storage =
-        MemoryManager::Instance().Allocate(sizeof(BSPositionData), 0, false);
+        operator new(sizeof(BSPositionData));
     ppd = storage ? BSPositionData_ctor_uint(storage, uisize + 2, uiskinsize) : 0;
 
     unsigned short *data = ppd->pData;
@@ -517,7 +517,7 @@ void* ScalarDeletingDestructor(BSPositionData* object, unsigned int flags)
 {
     BSPositionData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

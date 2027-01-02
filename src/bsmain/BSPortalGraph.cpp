@@ -4,7 +4,7 @@
 #include <string.h>
 #include <windows.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <math.h>
 #include "NiPoint3.h"
 #include <atomic>
@@ -38,6 +38,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "types/BSPortalGraphEntry.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -62,14 +63,14 @@ struct BSPortalGraphEntry
     uint8_t pad38[0x8];
     unsigned char m40;
     uint8_t pad41[0x27];
-    unsigned char m68;
+    unsigned char kCompoundFrustum;
     uint8_t pad69[0xd7];
     int uiWorldID;
 };
 
 struct Object2
 {
-    NiRefObject* m0;
+    NiRefObject* m_pObject;
 };
 
 struct NiRefObject
@@ -110,7 +111,7 @@ void BSPortalGraphEntry_dtor(BSPortalGraphEntry* apArg1)
             uint64_t count = (uint32_t)thisPtr->lMultiBoundRoomAccumList_iSize;
             do
             {
-                NiRefObject* ptr = value8->m0;
+                NiRefObject* ptr = value8->m_pObject;
                 if (ptr != 0)
                 {
                     long refCount = _InterlockedDecrement((long*)&ptr->m_uiRefCount);
@@ -138,7 +139,7 @@ void BSPortalGraphEntry_dtor(BSPortalGraphEntry* apArg1)
     }
     thisPtr->pPortalGraph = 0;
     thisPtr->uiWorldID = 0;
-    BSCompoundFrustum_dtor(&thisPtr->m68);
+    BSCompoundFrustum_dtor(&thisPtr->kCompoundFrustum);
     BSTScatterTableBase_dtor_BSCompoundFrustum(&thisPtr->m40);
     BSMultiBoundRoom* root2 = thisPtr->spMultiBoundRoomRoot;
     if (root2 != 0)
@@ -424,12 +425,13 @@ public:
 
 void BSPortalGraphEntry_SetPortalGraph(uint64_t self, uint64_t apPortalGraph)
 {
-    *reinterpret_cast<uint64_t*>(self + 0x10) = apPortalGraph;
-    const uint64_t oldMultiBoundRoomRoot = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    BSPortalGraphEntry    * pThis =reinterpret_cast<BSPortalGraphEntry*>(self);
+    reinterpret_cast<uint64_t&>(pThis->pPortalGraph) = apPortalGraph;
+    const uint64_t oldMultiBoundRoomRoot =reinterpret_cast<const uint64_t&>(pThis->spMultiBoundRoomRoot);
     if (oldMultiBoundRoomRoot == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
+reinterpret_cast<uint64_t&>(pThis->spMultiBoundRoomRoot) = 0;
     const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(oldMultiBoundRoomRoot + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return;
@@ -950,6 +952,13 @@ void BSPortalGraph::RemoveRoom(BSMultiBoundRoom* apRoom) {
 
 // @f4 0x141cbc970  bsmain/BSPortalGraph.cpp:278
 namespace ns_BSPortalGraph_AddPortal {
+struct BSPortalGraph
+{
+    char pad0[0x28];
+    uint64_t lPortalList_m_pkHead; // +0x28
+    uint64_t lPortalList_m_pkTail; // +0x30
+};
+
 uint64_t BSPointerAllocator_Allocate(uint64_t);
 
 void BSPortalGraph_AddPortal(uint64_t self, uint64_t apPortal)
@@ -958,16 +967,15 @@ void BSPortalGraph_AddPortal(uint64_t self, uint64_t apPortal)
         const uint64_t callResult301 = BSPointerAllocator_Allocate((self + 0x38));
         *reinterpret_cast<uint64_t*>(callResult301 + 0x10) = apPortal;
         *reinterpret_cast<uint64_t*>(callResult301) = 0;
-        const uint64_t value461 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-        *reinterpret_cast<uint64_t*>(callResult301 + 0x8) = value461;
+        *reinterpret_cast<uint64_t*>(callResult301 + 0x8) = *reinterpret_cast<const uint64_t*>(self + 0x30);
         const uint64_t oldPortalListTail = *reinterpret_cast<const uint64_t*>(self + 0x30);
         if (oldPortalListTail != 0) {
             *reinterpret_cast<uint64_t*>(oldPortalListTail) = callResult301;
         } else {
-            *reinterpret_cast<uint64_t*>(self + 0x28) = callResult301;
+            reinterpret_cast<BSPortalGraph*>(self)->lPortalList_m_pkHead = callResult301;
         }
         *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) + 1);
-        *reinterpret_cast<uint64_t*>(self + 0x30) = callResult301;
+        reinterpret_cast<BSPortalGraph*>(self)->lPortalList_m_pkTail = callResult301;
     }
 }
 }   // namespace ns_BSPortalGraph_AddPortal
@@ -2046,7 +2054,7 @@ void BSTScatterTableBase_KillTable_DoClearVisibilityMap(BSTScatterTableBase* sel
         }
         if (abFreeMemory) {
             BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* entries = self->pTable;
-            MemoryManager::Instance().Deallocate(entries, false);
+            ourFree(entries);
             self->uiSize = 0;
             self->pTable = NULL;
         }
@@ -2141,7 +2149,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSCompoundFrustum(OwnedObject* o
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2149,7 +2157,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSCompoundFrustum(OwnedObject* o
 // @f4 0x141cbe200
 namespace ns_NiPointer_BSMultiBoundRoom_scalar_deleting_dtor {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_BSMultiBoundRoom_scalar_deleting_dtor(layout::NiPointer_BSMultiBoundRoom* self, uint32_t flags) {
@@ -2173,7 +2181,7 @@ void* BSPortalGraph_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPortalGraph_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2188,7 +2196,7 @@ void* BSPortalGraphEntry_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPortalGraphEntry_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -17,6 +17,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/ArrayQuickSortFunctor.h"
 #include "shared/BSTArrayIterator.h"
@@ -1111,7 +1112,7 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_EventSources;
 
 struct Traverser {
     uint8_t unk00[8];
-    uint8_t unk08[8];
+    uint8_t SD2Writer[8];
     void* pPrefixSkip;
     void* rTable;
 };
@@ -1125,7 +1126,7 @@ extern "C" void BSResource_RegisterPrefix_Traverser_ProcessName(Traverser* self,
     void* r = BSResource_SkipPrefix_RemapTable(apNameText, self->pPrefixSkip, self->rTable);
     LocalID id;
     BSResource_ID_ctor_char_BSResourceID(&id, static_cast<const char*>(r));
-    BSResource_SDirectory2_Register(self->unk08, &id, apNameText, arSource);
+    BSResource_SDirectory2_Register(self->SD2Writer, &id, apNameText, arSource);
     void* base = BSTSingletonSDMBase_pinstanceS_EventSources;
     void* args[3];
     args[0] = apNameText;
@@ -1806,17 +1807,9 @@ unsigned char BSResource_SDirectory2_Retrieve_AsyncStream(__int64, __int64, __in
 int BSResource_TGetOrCreateStream_AsyncStream(__int64 apNameText, __int64 arResult, unsigned char abWriteable, __int64 apOptionalStart)
 {
     struct { __int64 q[9]; } plocation;
-    __int64 v1006;
-    __int64 v1007;
-    __int64 v1008;
-    __int64 v1009;
-    __int64 v1010;
     unsigned char v1011;
     unsigned int v1025;
-    __int64 v1026;
     __int64 reader;
-    __int64 v1040;
-    __int64 v1041;
     __int64 v1042;
     unsigned char asyncStream;
     __int64 v1056;
@@ -1833,26 +1826,16 @@ int BSResource_TGetOrCreateStream_AsyncStream(__int64 apNameText, __int64 arResu
     unsigned int v1084;
     __int64 v1093;
     __int64 v1094;
-    __int64 v1095;
     __int64 v1109;
-    unsigned int v1110;
     __int64 v_l8;
     __int64 v_w_rsp;
-    v1006 = arResult;
-    v1007 = apNameText;
-    v1008 = apNameText;
-    v1009 = (__int64)&plocation + (__int64)8;
-    v1010 = apOptionalStart;
     v1011 = (unsigned int)(abWriteable);
-    BSResource_ID_ctor_char_BSResourceID(v1009, v1008);
+    BSResource_ID_ctor_char_BSResourceID((__int64)&plocation + (__int64)8, apNameText);
     v1025 = (unsigned int)(1);
     if (v1011 == (unsigned char)0) {
-        v1026 = (__int64)&plocation;
-        reader = BSResource_SDirectory2_GetReader(v1026);
-        v1040 = (__int64)&plocation + (__int64)8;
-        v1041 = v1006;
+        reader = BSResource_SDirectory2_GetReader((__int64)&plocation);
         v1042 = *(__int64*)((char*)(reader));
-        asyncStream = BSResource_SDirectory2_Retrieve_AsyncStream(v1042, v1040, v1041);
+        asyncStream = BSResource_SDirectory2_Retrieve_AsyncStream(v1042, (__int64)&plocation + (__int64)8, arResult);
         v1056 = *(__int64*)((char*)((__int64)&plocation));
         v1025 = (unsigned char)(asyncStream == (unsigned char)0);
         BSResource_SDirectory2_HandlePolicy_ReleaseReader(v1056);
@@ -1863,7 +1846,7 @@ int BSResource_TGetOrCreateStream_AsyncStream(__int64 apNameText, __int64 arResu
     }
     v1070 = (__int64)BSResource_LocationTree_vftable;
     v1071 = (unsigned char)0;
-    *(__int64*)((char*)((__int64)&plocation) + 56) = v1010;
+    *(__int64*)((char*)((__int64)&plocation) + 56) = apOptionalStart;
     *(__int64*)((char*)((__int64)&plocation) + 40) = v1070;
     v1072 = *(__int64*)BSTSingletonSDMBase_pinstanceS_GlobalPaths;
     *(__int64*)((char*)((__int64)&plocation)) = (__int64)0;
@@ -1873,12 +1856,12 @@ int BSResource_TGetOrCreateStream_AsyncStream(__int64 apNameText, __int64 arResu
     *(__int64*)((char*)((__int64)&plocation) + 24) = v1073;
     v1074 = (__int64)&plocation + (__int64)8;
     *(__int64*)((char*)((__int64)&plocation) + 32) = v1074;
-    if (v1007 != (__int64)0) {
+    if (apNameText != (__int64)0) {
         v1075 = (__int64)&plocation + (__int64)24;
         v1076 = (__int64)&plocation;
         v1077 = (__int64)&plocation + (__int64)40;
-        v1078 = v1006;
-        v1079 = v1007;
+        v1078 = arResult;
+        v1079 = apNameText;
         v1084 = ((int (*)(__int64, __int64, __int64, __int64, unsigned char, __int64))(*(__int64*)BSResource_TGetOrCreateStream_data_2))(v1077, v1079, v1078, v1076, v1011, v1075);
         v1071 = (unsigned int)(*(unsigned char*)((char*)((__int64)&plocation) + 48));
         v1025 = v1084;
@@ -1890,18 +1873,16 @@ int BSResource_TGetOrCreateStream_AsyncStream(__int64 apNameText, __int64 arResu
     v1094 = (__int64)BSResource_Location_vftable;
     *(__int64*)((char*)((__int64)&plocation) + 40) = v1094;
     if (v1071 != (unsigned char)0) {
-        v1095 = (__int64)&plocation + (__int64)40;
-        ((void (*)(__int64))(*(__int64*)lambda_b53adc36_operator_call_data))(v1095);
+        ((void (*)(__int64))(*(__int64*)lambda_b53adc36_operator_call_data))((__int64)&plocation + (__int64)40);
     }
     LocalL:;
     v1109 = (__int64)&v_l8;
-    v1110 = v1025;
     (*(__int64*)((char*)(v1109) + 16));
     (*(__int64*)((char*)(v1109) + 24));
     (*(__int64*)((char*)(v1109) + 32));
     (*(__int64*)((char*)(v1109) + 40));
     v_w_rsp = v1109;
-    return (int)(v1110);
+    return (int)(v1025);
 }
 }   // namespace ns_BSResource_TGetOrCreateStream_AsyncStream
 
@@ -1923,17 +1904,9 @@ unsigned char BSResource_SDirectory2_Retrieve_ID_Stream(__int64, __int64, __int6
 int BSResource_TGetOrCreateStream_Stream(__int64 apNameText, __int64 arResult, unsigned char abWriteable, __int64 apOptionalStart)
 {
     struct { __int64 q[9]; } plocation;
-    __int64 v1006;
-    __int64 v1007;
-    __int64 v1008;
-    __int64 v1009;
-    __int64 v1010;
     unsigned char v1011;
     unsigned int v1025;
-    __int64 v1026;
     __int64 reader;
-    __int64 v1040;
-    __int64 v1041;
     __int64 v1042;
     unsigned char stream;
     __int64 v1056;
@@ -1950,26 +1923,16 @@ int BSResource_TGetOrCreateStream_Stream(__int64 apNameText, __int64 arResult, u
     unsigned int v1084;
     __int64 v1093;
     __int64 v1094;
-    __int64 v1095;
     __int64 v1109;
-    unsigned int v1110;
     __int64 v_l8;
     __int64 v_w_rsp;
-    v1006 = arResult;
-    v1007 = apNameText;
-    v1008 = apNameText;
-    v1009 = (__int64)&plocation + (__int64)8;
-    v1010 = apOptionalStart;
     v1011 = (unsigned int)(abWriteable);
-    BSResource_ID_ctor_char_BSResourceID(v1009, v1008);
+    BSResource_ID_ctor_char_BSResourceID((__int64)&plocation + (__int64)8, apNameText);
     v1025 = (unsigned int)(1);
     if (v1011 == (unsigned char)0) {
-        v1026 = (__int64)&plocation;
-        reader = BSResource_SDirectory2_GetReader(v1026);
-        v1040 = (__int64)&plocation + (__int64)8;
-        v1041 = v1006;
+        reader = BSResource_SDirectory2_GetReader((__int64)&plocation);
         v1042 = *(__int64*)((char*)(reader));
-        stream = BSResource_SDirectory2_Retrieve_ID_Stream(v1042, v1040, v1041);
+        stream = BSResource_SDirectory2_Retrieve_ID_Stream(v1042, (__int64)&plocation + (__int64)8, arResult);
         v1056 = *(__int64*)((char*)((__int64)&plocation));
         v1025 = (unsigned char)(stream == (unsigned char)0);
         BSResource_SDirectory2_HandlePolicy_ReleaseReader(v1056);
@@ -1980,7 +1943,7 @@ int BSResource_TGetOrCreateStream_Stream(__int64 apNameText, __int64 arResult, u
     }
     v1070 = (__int64)BSResource_LocationTree_vftable;
     v1071 = (unsigned char)0;
-    *(__int64*)((char*)((__int64)&plocation) + 56) = v1010;
+    *(__int64*)((char*)((__int64)&plocation) + 56) = apOptionalStart;
     *(__int64*)((char*)((__int64)&plocation) + 40) = v1070;
     v1072 = *(__int64*)BSTSingletonSDMBase_pinstanceS_GlobalPaths;
     *(__int64*)((char*)((__int64)&plocation)) = (__int64)0;
@@ -1990,12 +1953,12 @@ int BSResource_TGetOrCreateStream_Stream(__int64 apNameText, __int64 arResult, u
     *(__int64*)((char*)((__int64)&plocation) + 24) = v1073;
     v1074 = (__int64)&plocation + (__int64)8;
     *(__int64*)((char*)((__int64)&plocation) + 32) = v1074;
-    if (v1007 != (__int64)0) {
+    if (apNameText != (__int64)0) {
         v1075 = (__int64)&plocation + (__int64)24;
         v1076 = (__int64)&plocation;
         v1077 = (__int64)&plocation + (__int64)40;
-        v1078 = v1006;
-        v1079 = v1007;
+        v1078 = arResult;
+        v1079 = apNameText;
         v1084 = ((int (*)(__int64, __int64, __int64, __int64, unsigned char, __int64))(*(__int64*)BSResource_TGetOrCreateStream_data))(v1077, v1079, v1078, v1076, v1011, v1075);
         v1071 = (unsigned int)(*(unsigned char*)((char*)((__int64)&plocation) + 48));
         v1025 = v1084;
@@ -2007,18 +1970,16 @@ int BSResource_TGetOrCreateStream_Stream(__int64 apNameText, __int64 arResult, u
     v1094 = (__int64)BSResource_Location_vftable;
     *(__int64*)((char*)((__int64)&plocation) + 40) = v1094;
     if (v1071 != (unsigned char)0) {
-        v1095 = (__int64)&plocation + (__int64)40;
-        ((void (*)(__int64))(*(__int64*)lambda_b53adc36_operator_call_data))(v1095);
+        ((void (*)(__int64))(*(__int64*)lambda_b53adc36_operator_call_data))((__int64)&plocation + (__int64)40);
     }
     LocalL:;
     v1109 = (__int64)&v_l8;
-    v1110 = v1025;
     (*(__int64*)((char*)(v1109) + 16));
     (*(__int64*)((char*)(v1109) + 24));
     (*(__int64*)((char*)(v1109) + 32));
     (*(__int64*)((char*)(v1109) + 40));
     v_w_rsp = v1109;
-    return (int)(v1110);
+    return (int)(v1025);
 }
 }   // namespace ns_BSResource_TGetOrCreateStream_Stream
 
@@ -3334,19 +3295,19 @@ extern "C" void BSResource_GlobalLocations_dtor(GlobalLocations* self)
     while (node != nullptr) {
         void* cur = node;
         node = *reinterpret_cast<void**>(node);
-        MemoryManager::Instance().Deallocate(cur, false);
+        operator delete(cur);
     }
     node = self->pPendingMount;
     while (node != nullptr) {
         void* cur = node;
         node = *reinterpret_cast<void**>(node);
-        MemoryManager::Instance().Deallocate(cur, false);
+        operator delete(cur);
     }
     node = self->pFree;
     while (node != nullptr) {
         void* cur = node;
         node = *reinterpret_cast<void**>(node);
-        MemoryManager::Instance().Deallocate(cur, false);
+        operator delete(cur);
     }
     BSTSingletonSDMBase_pinstanceS_GlobalLocations = 0;
     self->vtable = &BSResource_Location_vftable;
@@ -3556,7 +3517,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IEntryDB(OwnedObject* object, ui
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3571,7 +3532,7 @@ void* BSResource_DevNull_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSResource_DevNull_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3599,7 +3560,7 @@ void* BSResource_EventSources_scalar_deleting_dtor(EventSources* apArg1, int apA
     BSTSingletonSDMBase_pinstanceS_EventSources = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3626,7 +3587,7 @@ void* BSResource_scalar_deleting_destructor(ExtensionToDB* this_, unsigned int f
     BSTSingletonSDMBase_pinstanceS_ExtensionToDB = 0;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this_, false);
+        operator delete(this_);
     }
     return this_;
 }
@@ -3641,7 +3602,7 @@ void* BSResource_GlobalLocations_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSResource_GlobalLocations_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3656,7 +3617,7 @@ void* BSResource_GlobalPaths_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSResource_GlobalPaths_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3678,7 +3639,7 @@ void* ScalarDeletingDestructor(BSResource::LocationTraverser* object, unsigned i
 {
     object->BSResource::LocationTraverser::~LocationTraverser();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3723,7 +3684,7 @@ namespace BSResource
 
             if ((flags & 1) != 0)
             {
-                MemoryManager::Instance().Deallocate(this, false);
+                operator delete(this);
             }
 
             return this;
@@ -3754,7 +3715,7 @@ void* BSResource::StreamBase::BSResource_DevNull_NullStream_scalar_deleting_dtor
     this->StreamBase::StreamBase();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3770,7 +3731,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSResource_RegisterFoundStreamTraverser_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -3783,7 +3744,7 @@ void* BSResource_RegisterFoundStreamTraverser_scalar_deleting_dtor(void** self, 
 
 // @f4 0x141b812f0
 namespace ns_BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor {
-extern void* BSResource_LocationTraverser_vftable[];void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(void*);struct ReplicateFoundFunctor{void* vtable;void* rID;void* rTargetID;void* hW;ReplicateFoundFunctor* BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned);};ReplicateFoundFunctor* ReplicateFoundFunctor::BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned flags){BSResource_SDirectory2_HandlePolicy_ReleaseWriter(hW);vtable=BSResource_LocationTraverser_vftable;if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
+extern void* BSResource_LocationTraverser_vftable[];void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(void*);struct ReplicateFoundFunctor{void* vtable;void* rID;void* rTargetID;void* hW;ReplicateFoundFunctor* BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned);};ReplicateFoundFunctor* ReplicateFoundFunctor::BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned flags){BSResource_SDirectory2_HandlePolicy_ReleaseWriter(hW);vtable=BSResource_LocationTraverser_vftable;if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor
 
 // @f4 0x141b81360
@@ -3807,7 +3768,7 @@ void* BSResource_RegisterPrefix_Traverser_scalar_deleting_dtor(Traverser* apArg1
     apArg1->m0 = BSResource_LocationTraverser_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3831,8 +3792,8 @@ void BSResource_GlobalPaths_AddPath(int64_t self,uint64_t apPath)
 
   BSFixedString_ctor((uint64_t)(auStackX_8));
   BSResource_GlobalPaths_MakeName((uint64_t)(self),(uint64_t)(auStackX_8),apPath);
-  char bSTArrayHeapAllocator = (char)(IsInSortedArray_BSFixedString_BSTArrayHeapAllocator((uint64_t)(self + 0x18),(uint64_t)(auStackX_8)));
-  if (bSTArrayHeapAllocator == '\0') {
+  char found = (char)(IsInSortedArray_BSFixedString_BSTArrayHeapAllocator((uint64_t)(self + 0x18),(uint64_t)(auStackX_8)));
+  if (found == '\0') {
     SortedInsert_BSFixedString_BSTArrayHeapAllocator((uint64_t)(self + 0x18),(uint64_t)(auStackX_8));
   }
   BSFixedString_dtor((uint64_t)(auStackX_8));
@@ -3859,7 +3820,7 @@ extern "C" void BSResource_GlobalLocations_ClearList(void* self, Entry** apList)
         do {
             Entry* pdel = pentry;
             pentry = pentry->pNext;
-            MemoryManager::Instance().Deallocate(pdel, false);
+            operator delete(pdel);
         } while (pentry != nullptr);
     }
 }
@@ -3940,7 +3901,7 @@ void BSTSmartPointer_operator_assign_BGSLocalizedString(unsigned __int64, BSReso
 
 void NullStream::DoClone(unsigned __int64 arspResult)
 {
-	BSResource_Stream* r1 = static_cast<BSResource_Stream*>(MemoryManager::Instance().Allocate(0x10, 0, false));
+	BSResource_Stream* r1 = static_cast<BSResource_Stream*>(operator new(0x10));
 	if (r1)
 	{
 	r1->pVtable = BSResource_StreamBase_vftable;

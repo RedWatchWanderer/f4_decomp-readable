@@ -5,7 +5,7 @@
 #include "shared/Member8_Object.h"
 #include "BSFixedString.h"
 #include "enums/UI_MESSAGE_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142050220  bsmenu/UIMessage.cpp:32
 namespace ns_UIMessage_ctor_BSFixedString {
@@ -64,7 +64,6 @@ unsigned __int64 BSFixedString_operator_assign(void*);
 void UIMessage_SetMenuAndType(Object* apThis, void*, unsigned int aeType)
 {
 	unsigned __int64 r0 = BSFixedString_operator_assign(&apThis->Menu);
-	unsigned __int64 v0 = r0;
 	apThis->eType = aeType;
 }
 
@@ -96,7 +95,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* UIMessage_scalar_deleting_dtor(void** self, uint32_t flags) {

@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 extern uint32_t BSCurrent_Action_Size;
 extern "C" __declspec(dllimport) errno_t __stdcall memcpy_s(void* destination, size_t numberOfElements, const void* source, size_t count);
@@ -32,7 +32,7 @@ ActionArray::ActionArray(__m128* apBuffer, unsigned int auiSize)
     unsigned int copyBytes = auiSize << 4;
     bufferSize <<= 4;
 
-    pBuffer = (__m128*)MemoryManager::Instance().Allocate(bufferSize, 16, true);
+    pBuffer = (__m128*)ourMemalign(16, bufferSize);
     memcpy_s(pBuffer, bufferSize, apBuffer, copyBytes);
 
     __m128* current = pBuffer;

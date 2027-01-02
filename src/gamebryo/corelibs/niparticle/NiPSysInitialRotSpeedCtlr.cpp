@@ -6,6 +6,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c746a0  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:61
 namespace ns_NiPSysInitialRotSpeedCtlr_CreateClone {
@@ -37,7 +38,7 @@ struct NiPSysInitialRotSpeedCtlr
 NiObject* NiPSysInitialRotSpeedCtlr_CreateClone(NiPSysInitialRotSpeedCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysInitialRotSpeedCtlr_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysInitialRotSpeedCtlr), 0, false);
+	void* memory = operator new(sizeof(NiPSysInitialRotSpeedCtlr));
 	NiPSysInitialRotSpeedCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -164,19 +165,19 @@ NiPSysInitialRotSpeedCtlr* NiPSysInitialRotSpeedCtlr_CreateObject()
 
 // @f4 0x141c74880  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedCtlr.cpp:25
 namespace ns_NiPSysInitialRotSpeedCtlr_ctor_char {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysInitialRotSpeedCtlr.  src: RTTI
 extern const void* const NiPSysInitialRotSpeedCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysInitialRotSpeedCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysInitialRotSpeedCtlr_ctor_char(const char* pcModifierName);
+    NiPSysInitialRotSpeedCtlr* NiPSysInitialRotSpeedCtlr_ctor_char(const char* pcModifierName);
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item, const char*);
+void NiPSysModifierFloatCtlr_ctor_char(NiPSysInitialRotSpeedCtlr* self, const char*);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysInitialRotSpeedCtlr_ctor_char(const char* pcModifierName)
+// src: RTTI - NiPSysInitialRotSpeedCtlr constructor.
+NiPSysInitialRotSpeedCtlr* NiPSysInitialRotSpeedCtlr::NiPSysInitialRotSpeedCtlr_ctor_char(const char* pcModifierName)
 {
     NiPSysModifierFloatCtlr_ctor_char(this, pcModifierName);
     vftable = NiPSysInitialRotSpeedCtlr_vftable;
@@ -336,7 +337,7 @@ void* NiPSysInitialRotSpeedCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

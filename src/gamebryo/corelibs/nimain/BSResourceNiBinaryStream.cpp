@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/BSResourceNiBinaryStream in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
@@ -282,7 +282,7 @@ extern "C" uint32_t BSResourceNiBinaryStream_GetLine(Cls* self, char* apDest, ui
                 void** vtbl = self->vtbl;
                 --uirem;
                 uint64_t n = reinterpret_cast<uint64_t(*)(Cls*, char*, uint32_t)>(vtbl[5])(self, &ch, 1);
-                *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 8) += n;
+                reinterpret_cast<BSResourceNiBinaryStream*>(self)->m_uiAbsoluteCurrentPos += n;
                 if (n == 0) {
                     break;
                 }
@@ -301,13 +301,22 @@ extern "C" uint32_t BSResourceNiBinaryStream_GetLine(Cls* self, char* apDest, ui
 
 // @f4 0x141b93ce0  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:429
 namespace ns_BSResourceNiBinaryStream_GetSize {
+namespace BSResource
+{
+struct Stream
+{
+    char pad0[0x8];
+    unsigned int uiTotalSize; // +0x8
+};
+}
+
 struct BSResourceNiBinaryStream {
     char m_pad_0x0[0x10];
     char* spStream;
     int GetSize();
 };
 
-int BSResourceNiBinaryStream::GetSize() { return spStream ? *(int*)(spStream + 0x8) : 0; }
+int BSResourceNiBinaryStream::GetSize() { return spStream ? reinterpret_cast<BSResource::Stream*>(spStream)->uiTotalSize : 0; }
 }   // namespace ns_BSResourceNiBinaryStream_GetSize
 
 // @f4 0x141b93d00  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:220
@@ -546,7 +555,7 @@ void* ScalarDeletingDestructor(BSResourceNiBinaryStream* object, unsigned int fl
 {
     BSResourceNiBinaryStream_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -586,11 +595,6 @@ public:
                     rStream->DoWrite(pBuffer, end - begin, &result);
             }
         }
-    }
-
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     void* BSResourceNiBinaryStream_BufferType_scalar_deleting_dtor(uint32_t deleteFlags);

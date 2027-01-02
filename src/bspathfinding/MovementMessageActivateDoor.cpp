@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTArray.h"
 #include <cstdint>
@@ -595,8 +595,13 @@ bool MovementMessageActivateDoor_Prepare(MovementMessageActivateDoor* slot, cons
 
 // @f4 0x142535140  bspathfinding/MovementMessageActivateDoor.cpp:261
 // src: PDB 1.10.155 name MovementMessageActivateDoor::Execute; description (ours): copies the selected field to the output and reports success.
+struct PathFollowerActionExecuteData
+{
+    uint32_t fNextParameter; // +0x0
+};
+
 bool MovementMessageActivateDoor_Execute(const void*, const uint32_t* arUpdateData, uint32_t* arOutExecuteData) {
-    arOutExecuteData[0] = arUpdateData[18];
+    reinterpret_cast<PathFollowerActionExecuteData*>(arOutExecuteData)->fNextParameter = arUpdateData[18];
     return true;
 }
 
@@ -786,7 +791,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -809,7 +814,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -832,7 +837,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -854,7 +859,7 @@ ActivateDoorMessageCreator* ActivateDoorMessageCreator::BSTDerivedCreator_scalar
     dispatch = IBSTCreator_MovementMessage_vftable;
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -866,7 +871,7 @@ extern void* MovementMessageActivateDoor_vftable_MovementMessageDoor[];extern vo
 struct BSPathingDoor{virtual ~BSPathingDoor();long uiRefCount;};
 struct Part{void* vtable;void IPathFollowerAction_dtor();};
 struct MovementMessageActivateDoor{void* vtable;void* field08;BSPathingDoor* spDoor;Part part;void MovementMessage_dtor();MovementMessageActivateDoor* MovementMessageActivateDoor_scalar_deleting_dtor(unsigned);};
-MovementMessageActivateDoor* MovementMessageActivateDoor::MovementMessageActivateDoor_scalar_deleting_dtor(unsigned flags){vtable=MovementMessageActivateDoor_vftable_MovementMessageDoor;part.vtable=MovementMessageActivateDoor_vftable_IPathFollowerAction;part.IPathFollowerAction_dtor();BSPathingDoor* p=spDoor;vtable=MovementMessageDoor_vftable;if(p && !_InterlockedDecrement(&p->uiRefCount))delete p;MovementMessage_dtor();if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
+MovementMessageActivateDoor* MovementMessageActivateDoor::MovementMessageActivateDoor_scalar_deleting_dtor(unsigned flags){vtable=MovementMessageActivateDoor_vftable_MovementMessageDoor;part.vtable=MovementMessageActivateDoor_vftable_IPathFollowerAction;part.IPathFollowerAction_dtor();BSPathingDoor* p=spDoor;vtable=MovementMessageDoor_vftable;if(p && !_InterlockedDecrement(&p->uiRefCount))delete p;MovementMessage_dtor();if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_MovementMessageActivateDoor_scalar_deleting_dtor
 
 // @f4 0x142535560
@@ -905,7 +910,7 @@ void* MovementMessageApproachingDoor_scalar_deleting_dtor(MovementMessageApproac
     MovementMessage_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -946,7 +951,7 @@ void* DeleteMovementMessageDoor(MovementMessageDoor* self, uint32_t flags)
     }
     MovementMessage_dtor(self);
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -993,8 +998,7 @@ public:
 
 MovementMessage* Creator::BSTDerivedCreator_MovementMessageActivateDoor_MovementMessage_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
-    MovementMessageActivateDoor* object = memory ? new (memory) MovementMessageActivateDoor() : 0;
+    MovementMessageActivateDoor* object = new MovementMessageActivateDoor();
     return object;
 }
 }   // namespace ns_BSTDerivedCreator_MovementMessageActivateDoor_MovementMessage_Create

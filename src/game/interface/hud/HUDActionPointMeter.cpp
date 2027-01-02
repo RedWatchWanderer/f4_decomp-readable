@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include <memory>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSTValueEventSourceSingleton.h"
 #include "shared/BSTValueState.h"
@@ -1507,7 +1507,7 @@ struct Object2;
 struct HUDComponentBase
 {
     uint8_t pad0[0xc8];
-    unsigned char mc8; // +0xc8
+    unsigned char ValidHUDModes; // +0xc8
 };
 
 struct Object2
@@ -1525,7 +1525,7 @@ void BSGFxShaderFXTarget_dtor(HUDComponentBase*);
 
 void HUDComponentBase_dtor(HUDComponentBase* apArg1)
 {
-    Object2* sub = (Object2*)&apArg1->mc8;
+    Object2* sub = (Object2*)&apArg1->ValidHUDModes;
     void* value7 = sub->m0;
     if (sub->m0 != 0)
     {
@@ -1641,7 +1641,7 @@ BSTEventSink<MeleeAttackJustReleasedEvent>* BSTEventSink_MeleeAttackJustReleased
 {
     sink->BSTEventSink<MeleeAttackJustReleasedEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -1664,7 +1664,7 @@ void* BSTEventSink<ShowingWideSubtitleEvent>::BSTEventSink_ShowingWideSubtitleEv
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1714,7 +1714,7 @@ BSTValueEventSink<ShowingWideSubtitleEvent>* BSTValueEventSink_ShowingWideSubtit
 {
     sink->BSTValueEventSink<ShowingWideSubtitleEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -1732,7 +1732,7 @@ void* DeleteEventSourceOfMeleeAttackJustReleasedEvent(void* object, uint32_t fla
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1750,7 +1750,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventShowingWideSubtitleEven
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1768,7 +1768,7 @@ void* DeleteEventSourceOfShowingWideSubtitleEvent(void* object, uint32_t flags) 
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1783,7 +1783,7 @@ void* HUDActionPointMeter_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDActionPointMeter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1797,7 +1797,7 @@ void* HUDModeType_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1876,18 +1876,19 @@ void BSTArray_HUDModeType_BSTArrayHeapAllocator_Clear(StringArray* array, bool a
 
 // @f4 0x140a05900  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_BSFixedStringCS_ClearValue {
-class NiAVObject {
+struct BSFixedStringCS;
+class BSTOptional {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedStringCS_dtor(NiAVObject* object);
+void BSFixedStringCS_dtor(BSFixedStringCS* self);
 
-void BSTOptional_BSFixedStringCS_ClearValue(NiAVObject* apArg1)
+void BSTOptional_BSFixedStringCS_ClearValue(BSTOptional* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedStringCS_dtor(apArg1);
+        BSFixedStringCS_dtor(reinterpret_cast<BSFixedStringCS*>(apArg1));
         apArg1->unk08 = 0;
     }
 }

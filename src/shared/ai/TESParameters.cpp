@@ -1,6 +1,7 @@
 // Functions of shared/ai/TESParameters in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include <stddef.h>
@@ -278,7 +279,7 @@ void TESParameters::Copy(const FUNCTION_DATA& arFuncData, FUNCTION_DATA& arCopyT
             BSFixedString* pstring = (BSFixedString*)arCopyToFuncData.pParam[i];
             if (pstring) {
                 pstring->BSFixedString_dtor();
-                MemoryManager::Instance().Deallocate(pstring, false);
+                operator delete(pstring);
             }
             arCopyToFuncData.pParam[i] = 0;
         }
@@ -291,7 +292,7 @@ void TESParameters::Copy(const FUNCTION_DATA& arFuncData, FUNCTION_DATA& arCopyT
         if (GetParamIsString(arFuncData, i)) {
             const BSFixedString* pstring = (const BSFixedString*)arFuncData.pParam[i];
             if (pstring) {
-                void* pMemory = MemoryManager::Instance().Allocate(sizeof(BSFixedString), 0, false);
+                void* pMemory = operator new(sizeof(BSFixedString));
                 arCopyToFuncData.pParam[i] = pMemory ? ((BSFixedString*)pMemory)->BSFixedString_ctor_2(*pstring) : 0;
             } else {
                 arCopyToFuncData.pParam[i] = 0;

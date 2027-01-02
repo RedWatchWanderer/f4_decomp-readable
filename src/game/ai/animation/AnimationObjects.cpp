@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <emmintrin.h>
 #include "BSFixedString.h"
 #include <new>
@@ -395,7 +396,7 @@ void AnimationObjects_dtor(AnimationObjects* apThis)
 	unsigned int decRef = BSInputEnableLayer_DecRef(u202);
 	if (!decRef)
 	{
-	MemoryManager::Instance().Deallocate((void*)u202, false);
+	operator delete((void*)u202);
 	}
 	}
 	BSTArray_dtor_AnimationObject(&apThis->AnimObject);
@@ -656,7 +657,7 @@ namespace ns_AnimationObjects_LoadGame {
 
 static inline void FreeHeap(void* p)
 {
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete(p);
 }
 
 class TESForm {
@@ -1588,7 +1589,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148(TraversalNode* node, Tra
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = node->GetChildren();
+            TraversalChildren* pnode = node->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -1840,7 +1841,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_AnimationObject(void** self, uint32_t flags) {
@@ -1866,7 +1867,7 @@ void* ScalarDeletingDestructor(AnimationObject* object, unsigned int flags)
 {
     AnimationObject_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

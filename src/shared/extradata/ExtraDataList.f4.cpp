@@ -8,6 +8,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -106,7 +107,7 @@ void BaseExtraList::RemoveAll(bool abDelete)
     ppTail = this;
     if (buffer)
     {
-        MemoryManager::Instance().Deallocate(buffer, false);
+        operator delete[](buffer);
         pFlags = 0;
     }
 }
@@ -2043,7 +2044,6 @@ class BSExtraData {
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08
@@ -2139,9 +2139,6 @@ public:
     explicit BSExtraData(unsigned char aeType) : pNext(0), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    // Extra data comes from the engine heap.
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-    static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
     BSExtraData*   pNext;     // 0x08
     unsigned short usFlags;   // 0x10
@@ -2250,10 +2247,6 @@ public:
 
 class BSExtraData {
 public:
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     explicit BSExtraData(uint8_t aucType) : pNext(0), usFlags(0), cEtype(aucType) {}
@@ -2335,7 +2328,6 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08
@@ -2434,7 +2426,6 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08
@@ -2525,7 +2516,6 @@ class BSExtraData
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 };
 
 // src: PC_PDB_2019 (ExtraCount)
@@ -2605,7 +2595,7 @@ void ExtraDataList::SetTimeLeft(float afTimeLeft)
         *(float *)(extraData + 0x18) = afTimeLeft;
     }
     else {
-        this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x20, 0, false)));
+        this_00 = ((uint8_t *)(operator new(0x20)));
         extraData = nullptr;
         ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != nullptr ? (uint8_t *)ExtraTimeLeft_ctor(this_00,afTimeLeft) : extraData)));
     }
@@ -2646,7 +2636,7 @@ void ExtraDataList::SetSoul(SOUL_LEVEL aeVal)
         extraData[0x18] = ((uint8_t)(a1));
     }
     else {
-        this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x20, 0, false)));
+        this_00 = ((uint8_t *)(operator new(0x20)));
         extraData = nullptr;
         ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != nullptr ? (uint8_t *)ExtraSoul_ctor(this_00,a1) : extraData)));
     }
@@ -2750,10 +2740,6 @@ class TESWorldSpace;
 
 class BSExtraData {
 public:
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     virtual ~BSExtraData();
@@ -2810,8 +2796,6 @@ class ExtraPlayerCrimeList : public BSExtraData
 public:
     ExtraPlayerCrimeList(Crime* pCrime);
 
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pv) { MemoryManager::Instance().Deallocate(pv, false); }
 
     BSSimpleList<Crime*>* pList;
 };
@@ -2842,8 +2826,6 @@ struct SimpleListNode : public BSSimpleList<T>
         this->m_pkNext = 0;
     }
 
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pv) { MemoryManager::Instance().Deallocate(pv, false); }
 };
 
 template <class T>
@@ -3084,7 +3066,6 @@ class BSExtraData {
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08
@@ -3689,7 +3670,7 @@ void ExtraDataList::SetInstanceData(TBO_InstanceData* apInstanceData, const TESB
         extra->instanceData = apInstanceData;
         extra->baseObject = apBaseObject;
     } else {
-        ExtraData.AddExtra(new (MemoryManager::Instance().Allocate(sizeof(ExtraInstanceData), 0, false)) ExtraInstanceData(apBaseObject, apInstanceData));
+        ExtraData.AddExtra(new ExtraInstanceData(apBaseObject, apInstanceData));
     }
 }
 }   // namespace ns_ExtraDataList_SetInstanceData
@@ -3737,8 +3718,6 @@ class BSExtraData
 public:
     BSExtraData(EXTRA_DATA_TYPE aeType) : pNext(0), usFlags(0), cEtype((unsigned char)aeType) {}
     virtual ~BSExtraData();
-
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 
     BSExtraData* pNext;         // 08
     unsigned short usFlags;     // 10
@@ -3810,8 +3789,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRef
 class ExtraEnableStateChildren : public BSExtraData {
 public:
     ExtraEnableStateChildren();
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
     BSSimpleList<ObjectRefHandle> kChildren;
 };
@@ -3819,8 +3796,6 @@ public:
 template <class T>
 struct SimpleListNode {
     SimpleListNode(const T& arItem) : m_item(arItem), m_pkNext(0) {}
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
     T m_item;
     BSSimpleList<T>* m_pkNext;
@@ -3962,10 +3937,6 @@ class BSExtraData {
 public:
     virtual ~BSExtraData() {}
 
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     BSExtraData(uint8_t aType) : pNext(0), pad10(0), cEtype(aType) {}
 
     BSExtraData* pNext;
@@ -4062,10 +4033,6 @@ public:
 
 class BSExtraData {
 public:
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     explicit BSExtraData(uint8_t aucType) : pNext(0), usFlags(0), cEtype(aucType) {}
@@ -4327,7 +4294,6 @@ class BSExtraData
 {
 public:
     virtual ~BSExtraData();
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
 
     BSExtraData* pNext;
     unsigned short usFlags;
@@ -4673,8 +4639,7 @@ void ExtraDataList::SetAcousticParent(BSPointerHandle<TESObjectREFR> aParentSpac
     if (!aParentSpace.IsNull()) {
         ExtraAcousticParent* pextra = static_cast<ExtraAcousticParent*>(GetByType(kAcousticParent));
         if (!pextra) {
-            void* pMemory = MemoryManager::Instance().Allocate(sizeof(ExtraAcousticParent), 0, false);
-            pextra = pMemory ? new (pMemory) ExtraAcousticParent : 0;
+            pextra = new ExtraAcousticParent;
             AddExtra(pextra);
         }
         pextra->ParentSpace.uiHandle = aParentSpace.uiHandle;
@@ -4712,7 +4677,6 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08
@@ -4815,10 +4779,6 @@ class BGSLocation;
 
 class BSExtraData {
 public:
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     BSExtraData() : pNext(0), usFlags(0), cEtype(0) {}
@@ -5207,7 +5167,7 @@ void ExtraDataList::AddRoomLinkedRoomRef(ObjectRefHandle ahRef)
             if (rooms->m_item.value == 0) {
                 rooms->m_item = ahRef;
             } else {
-                RoomLink* next = static_cast<RoomLink*>(MemoryManager::Instance().Allocate(sizeof(RoomLink), 0, false));
+                RoomLink* next = static_cast<RoomLink*>(operator new(sizeof(RoomLink)));
                 if (next) {
                     new (next) RoomLink;
                     next->m_item = rooms->m_item;
@@ -5244,7 +5204,6 @@ class BSExtraData
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 };
 
 class BGSLightingTemplate;
@@ -5257,8 +5216,6 @@ struct RoomRefData
         : iRoomCount(0), pRooms(0), iPortalCount(0), pPortals(0), bInitialized(false), pLightingTemplate(0), pOcclusion(0)
     {
     }
-
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 
     unsigned int iRoomCount;                    // 00
     void* pRooms;                               // 08
@@ -5427,9 +5384,6 @@ public:
   unsigned char cEtype;
   explicit BSExtraData(unsigned char type)
       : pNext(0), usFlags(0), cEtype(type) {}
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 class BaseExtraList {
 public:
@@ -5460,9 +5414,6 @@ template <class T> struct ListNode : BSSimpleList<T> {
   explicit ListNode(const T &item) {
     this->m_item = item;
     this->m_pkNext = 0;
-  }
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 class ExtraLitWaterRefs : public BSExtraData {
@@ -5522,8 +5473,6 @@ class ExtraSayTopicInfoOnceADay : public BSExtraData
 public:
     ExtraSayTopicInfoOnceADay(SayOnceTopicInfos* pInfos);
 
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pv) { MemoryManager::Instance().Deallocate(pv, false); }
 
     BSSimpleList<SayOnceTopicInfos*>* pList;
 };
@@ -5554,8 +5503,6 @@ struct SimpleListNode : public BSSimpleList<T>
         this->m_pkNext = 0;
     }
 
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pv) { MemoryManager::Instance().Deallocate(pv, false); }
 };
 
 template <class T>
@@ -5632,7 +5579,6 @@ class BSExtraData {
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08
@@ -5895,8 +5841,7 @@ void ExtraDataList::ExtraDataList_SetCell3D(NiRefObject* object)
                 }
             }
         } else {
-            void* memory = MemoryManager::Instance().Allocate(sizeof(ExtraCell3D), 0, false);
-            ExtraCell3D* created = memory ? new (memory) ExtraCell3D(object) : 0;
+            ExtraCell3D* created = new ExtraCell3D(object);
             ExtraDataList_AddExtra(created);
         }
     } else {
@@ -5994,7 +5939,7 @@ void ExtraDataList::ExtraDataList_SetbhkWorld(bhkWorld* apWorld)
         }
         else
         {
-            void* memory = MemoryManager::Instance().Allocate(sizeof(ExtraHavok), 0, false);
+            void* memory = operator new(sizeof(ExtraHavok));
             ExtraHavok* created = memory ? ExtraHavok_ctor(memory, apWorld) : 0;
             ExtraDataList_AddExtra(this, created);
         }
@@ -6120,8 +6065,7 @@ void ExtraDataList::SetRegionList(TESRegionList* apList)
         }
         else
         {
-            void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
-            extra = memory ? new (memory) ExtraRegionList(apList) : 0;
+            extra = new ExtraRegionList(apList);
             AddExtra(extra);
         }
     }
@@ -6189,8 +6133,7 @@ void ExtraDataList::SetSavedAnimation(const BGSLoadGameSubBuffer& arBuffer)
     }
     else
     {
-        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
-        pextra = memory ? new (memory) ExtraSavedAnimation() : 0;
+        pextra = new ExtraSavedAnimation();
         AddExtra(pextra);
     }
     pextra->buffer = arBuffer.Buffer;
@@ -6322,7 +6265,7 @@ void ExtraDataList::SetAction(uint32_t aeType)
     }
     else if (aeType != OBJECT_ACTION_USE_DEFAULT)
     {
-        void* memory = MemoryManager::Instance().Allocate(0x28, 0, false);
+        void* memory = operator new(0x28);
         extra = memory ? new (memory) ExtraAction((uint8_t)(aeType | 1)) : 0;
         ExtraDataList_AddExtra(this, extra);
     }
@@ -6393,7 +6336,7 @@ void ExtraDataList::ClearAction(OBJECT_ACTION aeType) {
         } else
             action->eAction = static_cast<uint8_t>(newAction);
     } else if (aeType == OBJECT_ACTION_USE_DEFAULT) {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ExtraAction), 0, false);
+        void* memory = operator new(sizeof(ExtraAction));
         AddExtra(memory ? new (memory) ExtraAction(0) : 0);
     }
 }
@@ -6422,7 +6365,6 @@ class BSExtraData
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
     static void operator delete(void* apMemory);
 
     BSExtraData* pNext;         // 08
@@ -6529,7 +6471,7 @@ void ExtraDataList::AddFactionChangesExtra()
     ContextGuard guard;
 
     if (!GetByType(EXTRA_FACTION_CHANGES)) {
-        BSExtraData* extra = reinterpret_cast<BSExtraData*>(MemoryManager::Instance().Allocate(0x40, 0, false));
+        BSExtraData* extra = reinterpret_cast<BSExtraData*>(operator new(0x40));
         if (extra)
             extra = reinterpret_cast<BSExtraData*>(ExtraFactionChanges_ctor_ExtraDataObjects(extra));
         ExtraDataList_AddExtra(this, extra);
@@ -6573,9 +6515,6 @@ class BSExtraData
 public:
     virtual ~BSExtraData();
 
-    // Extra data comes from the engine heap.
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-    static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
     BSExtraData*   pNext;     // 0x08
     unsigned short usFlags;   // 0x10
@@ -6655,7 +6594,6 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08
@@ -6774,8 +6712,6 @@ public:
     BSExtraData(EXTRA_DATA_TYPE aeType) : pNext(0), usFlags(0), cEtype((unsigned char)aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-
     BSExtraData* pNext;         // 08
     unsigned short usFlags;     // 10
     unsigned char cEtype;        // 12
@@ -6847,7 +6783,6 @@ class BSExtraData {
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08
@@ -7062,7 +6997,6 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08
@@ -7640,7 +7574,7 @@ bool ExtraDataList::HasAlias() const
 namespace ns_ExtraDataList_GetGrassHandleArray {
 static inline void* HeapAllocate(uint64_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 
@@ -7719,13 +7653,12 @@ inline uint32_t decref_28(uint8_t * v1, uint8_t * v3)
 
 void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *apTask)
 {
-    uint8_t *v1;
     uint8_t *this_00;
 
     MemoryContextScope ctx0(0x20);
     uint8_t *v4 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_CELL_GRASS_DATA)));
     if (v4 == nullptr) {
-        this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x38, 0, false)));
+        this_00 = ((uint8_t *)(operator new(0x38)));
         if (this_00 != nullptr) {
             v4 = (uint8_t *)ExtraCellGrassData_ctor(this_00);
         }
@@ -7741,8 +7674,7 @@ void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *apTask)
         }
         *(uint8_t **)(v4 + 0x30) = apTask;
         if (v3 != nullptr) {
-            v1 = v3 + 0x30;
-            decref_28(v1, v3);
+            decref_28(v3 + 0x30, v3);
         }
     }
 }
@@ -7824,10 +7756,6 @@ class BSExtraData {};
 class ExtraInteraction : public BSExtraData {
 public:
     explicit ExtraInteraction(const InteractionPtr& a_interaction);
-    void* operator new(size_t a_size)
-    {
-        return MemoryManager::Instance().Allocate(a_size, 0, false);
-    }
     void operator delete(void* a_memory);
 
     uint8_t unk[0x30];
@@ -8063,7 +7991,7 @@ void ExtraDataList::SetBendableSplineInfo(const float* apThickness, const float*
         }
         if (apDetachedEnd) temp.data.Data_bEndDetached = *apDetachedEnd;
         if (!ExtraBendableSplineParams_IsDefault(&temp.data)) {
-            void* memory = MemoryManager::Instance().Allocate(0x30, 0, false);
+            void* memory = operator new(0x30);
             pextra = memory ? ExtraBendableSplineParams_ctor(memory) : 0;
             ExtraDataList_AddExtra(this, pextra);
         }
@@ -8112,7 +8040,7 @@ struct BSTSmartPointerIntrusiveRefCount
     static void Release(T* pPtr)
     {
         if (pPtr && pPtr->DecRef() == 0)
-            MemoryManager::Instance().Deallocate(pPtr, false);
+            operator delete(pPtr);
     }
 };
 
@@ -8355,7 +8283,6 @@ public:
 class ExtraFXPickNodes : public BSExtraData
 {
 public:
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 
     ExtraFXPickNodes();
 
@@ -8671,9 +8598,6 @@ public:
         , pLightingTemplate(nullptr)
         , pImageSpace(nullptr) {}
 
-    static void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
 };
 
 
@@ -8683,9 +8607,6 @@ public:
 
     ExtraRoomRefData(RoomRefData* d);
 
-    static void* operator new(size_t sz) {
-        return MemoryManager::Instance().Allocate(sz, 0, false);
-    }
 };
 
 class ExtraDataList {

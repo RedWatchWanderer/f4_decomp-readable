@@ -4,7 +4,7 @@
 #include "NiTransform.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include "types/NiRTTI.h"
@@ -62,11 +62,11 @@ void BSXFlags_SaveBinary(void)
 }
 
 // @f4 0x141cadd70  bsmain/BSXFlags.cpp:124
-void NiIntegerExtraData_IsEqual();
+bool NiIntegerExtraData_IsEqual();
 
-void BSXFlags_IsEqual(void)
+bool BSXFlags_IsEqual(void)
 {
-    NiIntegerExtraData_IsEqual();
+    return NiIntegerExtraData_IsEqual();
 }
 
 // @f4 0x141cadd80  bsmain/BSXFlags.cpp:135
@@ -254,7 +254,7 @@ void* NiIntegerExtraData::BSXFlags_scalar_deleting_dtor(unsigned int flags)
 {
 	this->NiIntegerExtraData::~NiIntegerExtraData();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

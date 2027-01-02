@@ -4,7 +4,7 @@
 #include "NiPoint3.h"
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BaseFormComponent.h"
 #include "CHUNK_ID.h"
 #include "TESFileContainer.h"
@@ -24,12 +24,6 @@
 #include "shared/BGSEquipIndex.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140ea6bb0 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots

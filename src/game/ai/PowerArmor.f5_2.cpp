@@ -11,14 +11,13 @@
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
 #include "types/TESObjectCELL.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x1409cbfb0  game/ai/PowerArmor.cpp:1720
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_PowerArmor_HandleAddInventoryItem {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class TESBoundObject;
-class ActorValueInfo;
 struct ActorValue {
   char values[0x190];
   ActorValueInfo *pPOWER_ARMOR_BATTERY;
@@ -112,9 +111,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 }
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectHandle;
 
-struct ExtraDataList {
-  long uiRefCount;
-};
 struct BSTSmartPointerIntrusiveRefCount {};
 extern void ExtraDataList_dtor(ExtraDataList *) throw();
 template <class T, class Policy> struct BSTSmartPointer {
@@ -125,7 +121,7 @@ template <class T, class Policy> struct BSTSmartPointer {
   }
   __forceinline ~BSTSmartPointer() {
     ExtraDataList *extra = const_cast<ExtraDataList *>(pPtr);
-    if (extra && !_InterlockedDecrement(&extra->uiRefCount)) {
+    if (extra && !_InterlockedDecrement((long*)&extra->uiRefCount)) {
       ExtraDataList_dtor(extra);
       MemoryManager::Instance().Deallocate(extra, false);
     }

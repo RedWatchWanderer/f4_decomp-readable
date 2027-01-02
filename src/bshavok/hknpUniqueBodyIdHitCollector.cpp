@@ -83,7 +83,7 @@ struct hknpBSWorld
 struct Object3
 {
     uint8_t pad0[0x4e8];
-    unsigned char m4e8; // +0x4e8
+    unsigned char m_signals_m_bodyDestroyed; // +0x4e8
 };
 
 void hkSignal_unsubscribeAll(void*, void*);
@@ -139,7 +139,7 @@ void hknpUniqueBodyIdHitCollector::registerAsLatentCollector(Object3* arWorld)
         HkRemoveReference(spLatentWorld);
     }
     spLatentWorld = (hknpBSWorld*)arWorld;
-    hkSignal2_subscribe_hknpUniqueBodyIdHitCollector(&arWorld->m4e8, this, hknpUniqueBodyIdHitCollector_onBodyDestroyedSignal, 0);
+    hkSignal2_subscribe_hknpUniqueBodyIdHitCollector(&arWorld->m_signals_m_bodyDestroyed, this, hknpUniqueBodyIdHitCollector_onBodyDestroyedSignal, 0);
 }
 }   // namespace ns_hknpUniqueBodyIdHitCollector_registerAsLatentCollector
 
@@ -232,9 +232,9 @@ hknpClosestUniqueBodyIdHitCollector::hknpClosestUniqueBodyIdHitCollector(hkVecto
 
 // @f4 0x141db4d40  bshavok/hknpUniqueBodyIdHitCollector.cpp:73
 // Stores a 16-byte vector into the object's member at offset 0x400.
-void hknpClosestUniqueBodyIdHitCollector_SetCenter(char* object, const __m128* arCenter)
+void hknpClosestUniqueBodyIdHitCollector_SetCenter(hknpClosestUniqueBodyIdHitCollector* object, const __m128* arCenter)
 {
-    *reinterpret_cast<__m128*>(object + 0x400) = *arCenter;
+    reinterpret_cast<__m128&>(object->Center) = *arCenter;
 }
 
 // @f4 0x141db4d50  Havok/common/base/types/hkSignalSlots.hxx:23
@@ -258,7 +258,7 @@ Object* hkSignal2_Slot_ctor_hknpUniqueBodyIdHitCollector(Object* apArg1, void* _
     (&apArg1->m_next)[0] = (void*)(value & 0xfffffffffffffffc);
     apArg1->m_object = object;
     uintptr_t low = *(uint32_t*)_slots & 3;
-    *(uintptr_t*)_slots = low | (uintptr_t)apArg1;
+    reinterpret_cast<hkPtrAndInt<hkSlot,unsigned int,3>*>(_slots)->m_ptrAndInt = low | (uintptr_t)apArg1;
     apArg1->m0 = hkSignal2_Slot_vftable_hknpBodyId;
     return apArg1;
 }

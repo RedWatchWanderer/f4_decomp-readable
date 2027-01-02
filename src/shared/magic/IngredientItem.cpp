@@ -18,6 +18,7 @@
 #include "shared/ScatterTableCounts.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "fields/IngredientItem.h"
 #include "fields/MagicItem.h"
 #include "types/BGSLoadGameBuffer.h"
@@ -198,6 +199,12 @@ void IngredientItem_InitItemImpl(void* self) {
 
 // @f4 0x1400753a0  shared/magic/IngredientItem.cpp:174
 namespace ns_IngredientItem_GetDefaultKeyword {
+struct BGSDefaultObjectManager
+{
+    char pad0[0x768];
+    void* pObjectArray_233; // +0x768
+};
+
 struct GlobalData;
 
 GlobalData* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -212,7 +219,7 @@ public:
 void* IngredientItem::GetDefaultKeyword()
 {
     GlobalData* data = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(data) + 0x768);
+    return reinterpret_cast<BGSDefaultObjectManager*>(data)->pObjectArray_233;
 }
 }   // namespace ns_IngredientItem_GetDefaultKeyword
 
@@ -1999,7 +2006,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2029,7 +2036,7 @@ ConcreteFormFactory<IngredientItem, 33>* ConcreteFormFactory_IngredientItem_33_s
 {
     object->ConcreteFormFactory<IngredientItem, 33>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2048,7 +2055,7 @@ void* DeleteConcreteObjectFormFactoryOfIngredientItem(void* object, uint32_t fla
     IFormFactory_UnregisterFormFactory(33);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2067,7 +2074,7 @@ void* IngredientItem::IngredientItem_scalar_deleting_dtor(unsigned int flags)
 {
     IngredientItem_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2098,7 +2105,7 @@ IngredientItem* ConcreteFormFactory<IngredientItem, static_cast<ENUM_FORM_ID>(33
     const int initialized = 2;
 
     const size_t formSize = 0x188;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return IngredientItem_ctor(storage);
     }
@@ -2221,7 +2228,7 @@ void *ConcreteFormFactory_IngredientItem_33_GetFormName(ConcreteFormFactoryIngre
 
 bool TestFlag(void* self, unsigned int bit)
 {
-    unsigned short flags = *(unsigned short*)((char*)self + 0x180);
+    unsigned short flags = reinterpret_cast<fields::IngredientItem*>(self)->gamedata_usKnownEffectFlags;
     return (flags & (1u << bit)) != 0;
 }
 

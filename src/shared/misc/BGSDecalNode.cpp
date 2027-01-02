@@ -202,8 +202,7 @@ void BGSDecalNode::DetachChildEffect(BSTempEffect* apDecal)
     int skinnedNode = bSkinnedNode;
     void* tmp2 = apDecal;
     RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&m140, &m158, &tmp2, skinnedNode);
-    void* result3 = apDecal->Get3D();
-    NiNode_DetachChild_NiPointer(this, result3, &spobject);
+    NiNode_DetachChild_NiPointer(this, apDecal->Get3D(), &spobject);
     if (result != 0)
     {
         long count0 = _InterlockedDecrement((long*)&result->m_uiRefCount);
@@ -360,7 +359,6 @@ void BGSDecalNode_OnVisible(uint8_t* self, uint8_t* arCuller)
     uint32_t v2;
     uint64_t v3;
     uint64_t v4;
-    uint8_t* v5;
     uint64_t v6;
     uint64_t t0;
     uint64_t pdecal;
@@ -376,7 +374,6 @@ void BGSDecalNode_OnVisible(uint8_t* self, uint8_t* arCuller)
         }
         if (v0 != v3) {
             v4 = v0;
-            v5 = arCuller;
             do {
                 t0 = *(uint64_t*)((uint8_t*)v4);
                 pdecal = (uint64_t)((BSTempEffect *)t0)->Get3D();

@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include "types/ScrapHeap.h"
 #include "BSTAlignedHeapArrayAllocatorBase.h"
@@ -73,7 +74,6 @@ uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* self, uint64_t arFunctor, u
         self->iSize = static_cast<uint32_t>(static_cast<uint64_t>(iret) + 0x1);
         return iret;
     } else {
-        const uint64_t value401 = *reinterpret_cast<const uint64_t*>(arFunctor);
         if (auiAllocSize == 0) {
             const uint64_t callResult561 = reinterpret_cast<DispatchInterface_38*>(arFunctor)->Allocate(1, auiElemSize);
             if (static_cast<uint8_t>(callResult561) != 0) {
@@ -86,8 +86,7 @@ uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* self, uint64_t arFunctor, u
             const uint64_t callResult961 = reinterpret_cast<DispatchInterface_60*>(arFunctor)->Reallocate(static_cast<uint32_t>(static_cast<uint64_t>(iret) + 0x1), iret, 0, 0, auiElemSize);
             if (static_cast<uint8_t>(callResult961) != 0) {
                 self->iSize = (self->iSize + 1);
-                const uint32_t value1051 = self->iSize;
-                return (value1051 - 1);
+                return (self->iSize - 1);
             } else {
                 return (static_cast<uint32_t>(callResult961) | 0xffffffffu);
             }
@@ -155,7 +154,7 @@ extern "C" bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* self, uint
     if (aiMinNewSize > inewSize) {
         inewSize = aiMinNewSize;
     }
-    void* ptr = MemoryManager::Instance().Allocate(inewSize * aiElemSize, 0, false);
+    void* ptr = ourMalloc(inewSize * aiElemSize);
     self->pBuffer = ptr;
     if (ptr != nullptr) {
         self->iAllocSize = inewSize;
@@ -169,7 +168,7 @@ namespace ns_BSTArrayHeapAllocator_Deallocate {
 void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* allocator)
 {
     void* data = allocator->data;
-    MemoryManager::Instance().Deallocate(data, false);
+    ourFree(data);
     allocator->data = 0;
     allocator->capacity = 0;
 }
@@ -252,7 +251,7 @@ void** BSTAlignedHeapArrayAllocatorBase_ctor(BSTAlignedHeapArrayAllocatorBase* a
 {
 	apThis->pBuffer = nullptr;
 	apThis->iAllocSize = 0;
-	return reinterpret_cast<void**>(apThis);
+	return &apThis->pBuffer;
 }
 
 // @f4 0x141b11510  bscore/BSTArray.cpp:284
@@ -352,7 +351,7 @@ void BSTAlignedHeapArrayAllocatorBase::Deallocate()
 	unsigned __int64 oldBuffer = pBuffer;
 	if (oldBuffer)
 	{
-	MemoryManager::Instance().Deallocate((void*)oldBuffer, true);
+	ourMemalignFree((void*)oldBuffer);
 	pBuffer = 0;
 	iAllocSize = 0;
 	return;

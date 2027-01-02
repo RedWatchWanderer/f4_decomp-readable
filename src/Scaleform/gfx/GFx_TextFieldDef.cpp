@@ -588,7 +588,7 @@ ArrayDataBase::~ArrayDataBase()
 namespace ns_Scaleform_GFx_ResourcePtr_Scaleform_GFx_FontResource_dtor {
 struct Scaleform_GFx_ResourcePtr_Scaleform_GFx_FontResource {
     int HType;
-    void* unk08;
+    void* pResource;
 };
 
 void Scaleform_GFx_Resource_Release(void* object);
@@ -597,7 +597,7 @@ void Scaleform_GFx_ResourcePtr_Scaleform_GFx_FontResource_dtor(Scaleform_GFx_Res
 {
     if (object->HType != 0)
         return;
-    void* target = object->unk08;
+    void* target = object->pResource;
     if (target != 0)
         Scaleform_GFx_Resource_Release(target);
 }
@@ -618,7 +618,7 @@ struct Clipboard {
     void* vftable;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t PlainText;
     uint64_t PlainText_Length;
     uint64_t PlainText_Reserved_pBuffer;
     uint64_t PlainText_Reserved_Size;
@@ -634,7 +634,7 @@ void Scaleform_GFx_Clipboard_dtor(Clipboard* object)
         object->pStyledText = 0;
     }
 
-    Scaleform_WStringBuffer_dtor(reinterpret_cast<Object*>(&object->unk18));
+    Scaleform_WStringBuffer_dtor(reinterpret_cast<Object*>(&object->PlainText));
 
     object->vftable = &Scaleform_GFx_State_vftable;
     Scaleform_RefCountImplCore_dtor(object);
@@ -1413,13 +1413,13 @@ const TextKeyMap::KeyMapEntry* TextKeyMap::FindFirstEntry(unsigned int keyCode) 
 
 // @f4 0x1422f7de0  Scaleform/gfx/GFx_Loader.h:984
 namespace ns_Scaleform_GFx_Clipboard_GetAvailableFormats {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class Clipboard {
 public:
     virtual int Scaleform_GFx_Clipboard_GetAvailableFormats();
 };
 
-int BGSActionData::Scaleform_GFx_Clipboard_GetAvailableFormats() {
+int Clipboard::Scaleform_GFx_Clipboard_GetAvailableFormats() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_GetAvailableFormats
@@ -1474,13 +1474,13 @@ __int64 Scaleform_GFx_Clipboard_GetStyledText(Clipboard* p)
 
 // @f4 0x1422f7e30  Scaleform/gfx/GFx_Loader.h:983
 namespace ns_Scaleform_GFx_Clipboard_GetSupportedFormats {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class Clipboard {
 public:
     virtual int Scaleform_GFx_Clipboard_GetSupportedFormats();
 };
 
-int BGSActionData::Scaleform_GFx_Clipboard_GetSupportedFormats() {
+int Clipboard::Scaleform_GFx_Clipboard_GetSupportedFormats() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_GetSupportedFormats

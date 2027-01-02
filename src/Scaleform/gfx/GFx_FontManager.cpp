@@ -3408,12 +3408,24 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedEntry_Get
 }
 
 // @f4 0x1422e1760  Scaleform/gfx/GFx_FontManager.cpp:767
+namespace Scaleform
+{
+namespace GFx
+{
+struct FontManager
+{
+    char pad0[0x48];
+    uint64_t pEmptyFont; // +0x48
+};
+}
+}
+
 extern void Scaleform_RefCountImpl_AddRef(uint64_t);
 
 uint64_t Scaleform_GFx_FontManager_GetEmptyFont(int64_t self)
 {
-  Scaleform_RefCountImpl_AddRef(*(uint64_t *)(self + 0x48));
-  return *(uint64_t *)(self + 0x48);
+  Scaleform_RefCountImpl_AddRef(reinterpret_cast<Scaleform::GFx::FontManager*>(self)->pEmptyFont);
+  return reinterpret_cast<Scaleform::GFx::FontManager*>(self)->pEmptyFont;
 }
 
 // @f4 0x1422e1890  Scaleform/gfx/GFx_FontManager.cpp:25
@@ -3484,7 +3496,7 @@ extern void Scaleform_HashSetBase_RemoveAlt_FontManager(uint64_t, uint64_t);
 
 void Scaleform_GFx_FontManager_RemoveFontHandle(int64_t self,int64_t phandle)
 {
-  if (phandle != *(int64_t *)(self + 0x48)) {
+  if (phandle != reinterpret_cast<Scaleform::GFx::FontManager*>(self)->pEmptyFont) {
     Scaleform_HashSetBase_RemoveAlt_FontManager((uint64_t)(self + 0x10), (uint64_t)(&phandle));
   }
 }

@@ -12,7 +12,7 @@
 #include "NiObject.h"
 #include "types/NiStream.h"
 #include "types/NiRTTI.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c3f800  gamebryo/corelibs/nianimation/NiMorphData.cpp:189
 void NiObject_LinkObject();
@@ -356,7 +356,7 @@ struct MorphTarget {
 void NiMorphData_MorphTarget_dtor(MorphTarget* self) // src: PDB 1.10.155 NiMorphData::MorphTarget::~MorphTarget
 {
     void* targetVerts = self->m_aTargetVerts;
-    MemoryManager::Instance().Deallocate(targetVerts, false);
+    operator delete[](targetVerts);
 
     NiInterpolator* interpolator = self->m_spLegacyInterpolator;
     if (interpolator != nullptr) {
@@ -385,7 +385,7 @@ void NiMorphData_MorphTarget_ReplaceTargetVerts(void** slot, void* aTargetVerts)
 {
     void* old = *slot;
 
-    MemoryManager::Instance().Deallocate(old, false);
+    operator delete[](old);
 
     *slot = aTargetVerts;
 }
@@ -398,7 +398,6 @@ namespace ns_NiMorphData_MorphTarget_LoadBinary {
 struct NiPoint3
 {
     float x, y, z;
-    static void* operator new[](size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 
 // The raw stream under a load stream: its read function and running position.
@@ -542,40 +541,19 @@ extern "C" void NiMorphData_MorphTarget_dtor();
 
 __int64 NiMorphData_MorphTarget_vector_deleting_dtor(__int64 a0, int a1)
 {
-    unsigned int v1006;
-    __int64 v1007;
     int count;
     __int64 offset;
     __int64 v1010;
     __int64 v1014;
     __int64 v1015;
-    __int64 v1016;
     __int64 v1017;
-    __int64 v1031;
-    unsigned int v1032;
-    __int64 v1033;
     __int64 v1047;
-    __int64 v1048;
-    __int64 v1062;
-    __int64 v1078;
     __int64 v1079;
-    __int64 v1093;
-    unsigned int v1094;
-    __int64 v1095;
-    __int64 v1109;
-    __int64 v1126;
-    __int64 v1127;
-    __int64 v1141;
-    unsigned int v1142;
-    __int64 v1143;
-    __int64 v1157;
     unsigned char t1;
     __int64 t11;
     int t13;
     unsigned char t18;
     unsigned char t26;
-    v1006 = (unsigned int)(a1);
-    v1007 = a0;
     t1 = (unsigned char)((unsigned char)(a1) & (unsigned char)2);
     if (t1 != (unsigned char)0) {
         count = *(int*)((char*)(a0) - 8);
@@ -583,62 +561,45 @@ __int64 NiMorphData_MorphTarget_vector_deleting_dtor(__int64 a0, int a1)
         v1010 = a0 + (__int64)(-8);
         offset = (offset << (unsigned char)5) + (__int64)8;
         if (--count >= 0) {
-            v1014 = v1007 + offset;
+            v1014 = a0 + offset;
             do {
                 v1015 = *(__int64*)((char*)(v1014) - 40);
                 v1014 = v1014 - (__int64)32;
                 if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
-                    v1016 = (__int64)MemoryManager_Instance_uiinitFence;
                     v1017 = (__int64)MemoryManager_Instance_cbuffer;
-                    MemoryManager_UpdateInitState(v1017, v1016);
+                    MemoryManager_UpdateInitState(v1017, (__int64)MemoryManager_Instance_uiinitFence);
                 }
-                v1031 = (__int64)MemoryManager_Instance_cbuffer;
-                v1032 = (unsigned int)0;
-                v1033 = v1015;
-                MemoryManager_Deallocate(v1031, v1033, (int)(v1032));
+                MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, v1015, (int)(0));
                 v1047 = *(__int64*)((char*)(v1014) + 16);
                 if (v1047 != (__int64)0) {
                     t11 = (__int64)&*(int*)((char*)(v1047) + 8);
                     t13 = (int)_InterlockedDecrement((long*)(t11));
                     if (t13 == 0) {
-                        v1048 = *(__int64*)((char*)(v1047));
                         ((NiRefObject*)(v1047))->DeleteThis();
                     }
                 }
-                v1062 = v1014;
-                BSFixedString_dtor(v1062);
+                BSFixedString_dtor(v1014);
             } while (--count >= 0);
         }
-        t18 = (unsigned char)((unsigned char)(v1006) & (unsigned char)1);
+        t18 = (unsigned char)((unsigned char)(a1) & (unsigned char)1);
         if (t18 != (unsigned char)0) {
             if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
-                v1078 = (__int64)MemoryManager_Instance_uiinitFence;
                 v1079 = (__int64)MemoryManager_Instance_cbuffer;
-                MemoryManager_UpdateInitState(v1079, v1078);
+                MemoryManager_UpdateInitState(v1079, (__int64)MemoryManager_Instance_uiinitFence);
             }
-            v1093 = (__int64)MemoryManager_Instance_cbuffer;
-            v1094 = (unsigned int)0;
-            v1095 = v1010;
-            MemoryManager_Deallocate(v1093, v1095, (int)(v1094));
+            MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, v1010, (int)(0));
         }
-        v1109 = v1010;
-        return v1109;
+        return v1010;
     }
     NiMorphData_MorphTarget_dtor();
-    t26 = (unsigned char)((unsigned char)(v1006) & (unsigned char)1);
+    t26 = (unsigned char)((unsigned char)(a1) & (unsigned char)1);
     if (t26 != (unsigned char)0) {
         if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
-            v1126 = (__int64)MemoryManager_Instance_uiinitFence;
-            v1127 = (__int64)MemoryManager_Instance_cbuffer;
-            MemoryManager_UpdateInitState(v1127, v1126);
+            MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
         }
-        v1141 = (__int64)MemoryManager_Instance_cbuffer;
-        v1142 = (unsigned int)0;
-        v1143 = v1007;
-        MemoryManager_Deallocate(v1141, v1143, (int)(v1142));
+        MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, a0, (int)(0));
     }
-    v1157 = v1007;
-    return v1157;
+    return a0;
 }
 }   // namespace ns_NiMorphData_MorphTarget_vector_deleting_dtor
 
@@ -670,7 +631,7 @@ void* NiMorphData_scalar_deleting_dtor(NiMorphData* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

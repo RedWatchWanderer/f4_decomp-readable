@@ -351,11 +351,11 @@ void BoneData::SaveBinary(NiStream& arStream)
 
 // @f4 0x141bb2760  gamebryo/corelibs/nimain/BSSkinInstance.cpp:119
 namespace ns_BSSkin_BoneData_IsEqual {
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSSkin_BoneData_IsEqual(void)
+bool BSSkin_BoneData_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 }   // namespace ns_BSSkin_BoneData_IsEqual
 
@@ -1081,11 +1081,11 @@ void BSSkin_Instance_SaveBinary(Instance* node, NiStream& saver)
 
 // @f4 0x141bb2e10  gamebryo/corelibs/nimain/BSSkinInstance.cpp:877
 namespace ns_BSSkin_Instance_IsEqual {
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSSkin_Instance_IsEqual(void)
+bool BSSkin_Instance_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 }   // namespace ns_BSSkin_Instance_IsEqual
 
@@ -1635,7 +1635,6 @@ void Instance::SetNumBones(unsigned int auiBones)
 	unsigned __int64 u402 = spBoneData;
 	if (u402)
 	{
-	unsigned __int64 v1 = setSize;
 	BSTArray_SetSize_BSSkin(u402 + 0x10, auiBones);
 	}
 }
@@ -2571,7 +2570,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_19fcde81(TraversalNode* apAVObjec
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -3071,13 +3070,13 @@ namespace ns_BSSkin_BoneData_GetRTTI {
 class NiRTTI;
 extern char BSSkin_BoneData_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class BoneData
 {
 public:
     const void* BSSkin_BoneData_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::BSSkin_BoneData_GetRTTI() const
+const void* BoneData::BSSkin_BoneData_GetRTTI() const
 {
     return &BSSkin_BoneData_ms_RTTI;
 }
@@ -3088,13 +3087,13 @@ namespace ns_BSSkin_Instance_GetRTTI {
 class NiRTTI;
 extern char BSSkin_Instance_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class Instance
 {
 public:
     const void* BSSkin_Instance_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::BSSkin_Instance_GetRTTI() const
+const void* Instance::BSSkin_Instance_GetRTTI() const
 {
     return &BSSkin_Instance_ms_RTTI;
 }

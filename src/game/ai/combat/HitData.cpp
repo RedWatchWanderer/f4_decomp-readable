@@ -1352,6 +1352,20 @@ void HitData_SetVATSCommand(layout::HitData* object, Counted* const* aspVATSComm
 // @f4 0x140fbfde0  game/ai/combat/HitData.cpp:134
 namespace ns_HitData_Copy {
 // src: PC_PDB_2019 0x140fbfde0 (declaration types; members are read and written at byte offsets)
+struct HitData
+{
+    char pad0[0x40];
+    uint32_t hAggressor; // +0x40
+    uint32_t hTarget; // +0x44
+    uint32_t hSourceRef; // +0x48
+    char pad4C[0x4];
+    uint64_t spAttackData; // +0x50
+    char pad58[0x20];
+    uint64_t spVATSCommand; // +0x78
+    char pad80[0x48];
+    uint32_t EquipIndex; // +0xC8
+};
+
 
 uint8_t* BGSObjectInstance_operator_assign(uint8_t*, uint8_t*);
 uint8_t* DamageImpactData_operator_assign(uint8_t*, uint8_t*);
@@ -1360,14 +1374,16 @@ void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(uint8_t*);
 
 void HitData_Copy(uint8_t* self, uint8_t* arSource)
 {
+    HitData* pHitData2 = reinterpret_cast<HitData*>(arSource);
+    fields::HitData* pHitData = reinterpret_cast<fields::HitData*>(arSource);
     uint64_t v0;
     uint64_t v1;
     DamageImpactData_operator_assign(self, arSource);
-    ((fields::HitData *)self)->hAggressor_iBits = *(uint32_t*)(arSource + 0x40);
-    ((fields::HitData *)self)->hTarget_iBits = *(uint32_t*)(arSource + 0x44);
-    ((fields::HitData *)self)->hSourceRef_iBits = *(uint32_t*)(arSource + 0x48);
+    ((fields::HitData *)self)->hAggressor_iBits = pHitData2->hAggressor;
+    ((fields::HitData *)self)->hTarget_iBits = pHitData2->hTarget;
+    ((fields::HitData *)self)->hSourceRef_iBits = pHitData2->hSourceRef;
     uint64_t t0 = ((uint64_t*)(self + 0x50))[0];
-    uint64_t t1 = *(uint64_t*)(arSource + 0x50);
+    uint64_t t1 = pHitData2->spAttackData;
     if (t0 != t1) {
         if (t1 != (uint64_t)0) {
             _InterlockedIncrement((long*)((uint8_t*)t1 + 0x8));
@@ -1381,9 +1397,9 @@ void HitData_Copy(uint8_t* self, uint8_t* arSource)
         }
     }
     BGSObjectInstance_operator_assign((self + 0x58), (arSource + 0x58));
-    *(uint64_t *)&((fields::HitData *)self)->pCriticalEffect = *(uint64_t*)(arSource + 0x68);
-    *(uint64_t *)&((fields::HitData *)self)->pHitEffect = *(uint64_t*)(arSource + 0x70);
-    uint64_t t3 = *(uint64_t*)(arSource + 0x78);
+    *(uint64_t *)&((fields::HitData *)self)->pCriticalEffect = reinterpret_cast<uint64_t&>(pHitData->pCriticalEffect);
+    *(uint64_t *)&((fields::HitData *)self)->pHitEffect = reinterpret_cast<uint64_t&>(pHitData->pHitEffect);
+    uint64_t t3 = pHitData2->spVATSCommand;
     uint64_t t4 = ((uint64_t*)(self + 0x78))[0];
     if (t3 != t4) {
         if (t3 != (uint64_t)0) {
@@ -1395,24 +1411,24 @@ void HitData_Copy(uint8_t* self, uint8_t* arSource)
         *(uint64_t *)&((fields::HitData *)self)->spVATSCommand_pPtr = v1;
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release((uint8_t*)t4);
     }
-    *(uint64_t *)&((fields::HitData *)self)->pAmmo = *(uint64_t*)(arSource + 0x80);
-    BGSTypedFormValuePair_Copy((self + 0x88), (uint8_t*)*(uint64_t*)(arSource + 0x88));
-    *(uint32_t *)&((fields::HitData *)self)->fHealthDamage = *(uint32_t*)(arSource + 0x90);
-    *(uint32_t *)&((fields::HitData *)self)->fTotalDamage = *(uint32_t*)(arSource + 0x94);
-    *(uint32_t *)&((fields::HitData *)self)->fPhysicalDamage = *(uint32_t*)(arSource + 0x98);
-    *(uint32_t *)&((fields::HitData *)self)->fTargetedLimbDamage = *(uint32_t*)(arSource + 0x9c);
-    *(uint32_t *)&((fields::HitData *)self)->fPercentBlocked = *(uint32_t*)(arSource + 0xa0);
-    *(uint32_t *)&((fields::HitData *)self)->fResistedPhysicalDamage = *(uint32_t*)(arSource + 0xa4);
-    *(uint32_t *)&((fields::HitData *)self)->fResistedTypedDamage = *(uint32_t*)(arSource + 0xa8);
+    *(uint64_t *)&((fields::HitData *)self)->pAmmo = reinterpret_cast<uint64_t&>(pHitData->pAmmo);
+    BGSTypedFormValuePair_Copy((self + 0x88), (uint8_t*)reinterpret_cast<uint64_t&>(pHitData->pDamageTypesA));
+    *(uint32_t *)&((fields::HitData *)self)->fHealthDamage = reinterpret_cast<uint32_t&>(pHitData->fHealthDamage);
+    *(uint32_t *)&((fields::HitData *)self)->fTotalDamage = reinterpret_cast<uint32_t&>(pHitData->fTotalDamage);
+    *(uint32_t *)&((fields::HitData *)self)->fPhysicalDamage = reinterpret_cast<uint32_t&>(pHitData->fPhysicalDamage);
+    *(uint32_t *)&((fields::HitData *)self)->fTargetedLimbDamage = reinterpret_cast<uint32_t&>(pHitData->fTargetedLimbDamage);
+    *(uint32_t *)&((fields::HitData *)self)->fPercentBlocked = reinterpret_cast<uint32_t&>(pHitData->fPercentBlocked);
+    *(uint32_t *)&((fields::HitData *)self)->fResistedPhysicalDamage = reinterpret_cast<uint32_t&>(pHitData->fResistedPhysicalDamage);
+    *(uint32_t *)&((fields::HitData *)self)->fResistedTypedDamage = reinterpret_cast<uint32_t&>(pHitData->fResistedTypedDamage);
     *(uint32_t *)&((fields::HitData *)self)->eStagger = *(uint32_t*)(arSource + 0xac);
-    *(uint32_t *)&((fields::HitData *)self)->fSneakAttackBonus = *(uint32_t*)(arSource + 0xb0);
-    *(uint32_t *)&((fields::HitData *)self)->fBonusHealthDamageMult = *(uint32_t*)(arSource + 0xb4);
-    *(uint32_t *)&((fields::HitData *)self)->fPushBack = *(uint32_t*)(arSource + 0xb8);
-    *(uint32_t *)&((fields::HitData *)self)->fReflectedDamage = *(uint32_t*)(arSource + 0xbc);
-    *(uint32_t *)&((fields::HitData *)self)->fCriticalDamageMult = *(uint32_t*)(arSource + 0xc0);
-    ((fields::HitData *)self)->uiFlags = *(uint32_t*)(arSource + 0xc4);
-    ((fields::HitData *)self)->EquipIndex_uiIndex = *(uint32_t*)(arSource + 0xc8);
-    ((fields::HitData *)self)->uiMaterial = *(uint32_t*)(arSource + 0xcc);
+    *(uint32_t *)&((fields::HitData *)self)->fSneakAttackBonus = reinterpret_cast<uint32_t&>(pHitData->fSneakAttackBonus);
+    *(uint32_t *)&((fields::HitData *)self)->fBonusHealthDamageMult = reinterpret_cast<uint32_t&>(pHitData->fBonusHealthDamageMult);
+    *(uint32_t *)&((fields::HitData *)self)->fPushBack = reinterpret_cast<uint32_t&>(pHitData->fPushBack);
+    *(uint32_t *)&((fields::HitData *)self)->fReflectedDamage = reinterpret_cast<uint32_t&>(pHitData->fReflectedDamage);
+    *(uint32_t *)&((fields::HitData *)self)->fCriticalDamageMult = reinterpret_cast<uint32_t&>(pHitData->fCriticalDamageMult);
+    ((fields::HitData *)self)->uiFlags = pHitData->uiFlags;
+    ((fields::HitData *)self)->EquipIndex_uiIndex = pHitData2->EquipIndex;
+    ((fields::HitData *)self)->uiMaterial = pHitData->uiMaterial;
     *(uint32_t *)&((fields::HitData *)self)->eDamageLimb = *(uint32_t*)(arSource + 0xd0);
 }
 }   // namespace ns_HitData_Copy
@@ -1745,13 +1761,10 @@ uint32_t HitData_lambda_591cfa57_operator_call(lambda_591cfa57* self, TESForm* a
 {
     if (apwForm != 0) {
         if (static_cast<uint32_t>(auiValue) != 0) {
-            const uint8_t value1 = apwForm->cFormType;
-            if (value1 == 12) {
-                const uint64_t value2 = reinterpret_cast<uint64_t>(self->afDamageMultiplier);
-                const uint64_t value3 = reinterpret_cast<uint64_t>(self->apTarget);
+            if (apwForm->cFormType == 12) {
                 const uint64_t taskQueueInterface = TaskQueueInterface_pInstance;
-                const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3);
-                const float value6 = *reinterpret_cast<const float*>(value2);
+                const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self->apTarget);
+                const float value6 = *reinterpret_cast<const float*>(self->afDamageMultiplier);
                 const uint64_t value7 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(apwForm) + 0x20);
                 TaskQueueInterface_QueueUpdateDestructibleObject(taskQueueInterface, value5, (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(static_cast<uint32_t>(auiValue)))) * value6), value7, 0);
                 return BSContainer::Continue;

@@ -18,6 +18,14 @@
 
 // @f4 0x141dd62b0  bshavok/bhkMemory.cpp:72
 namespace ns_bhkThreadMemoryRouter_ctor {
+struct bhkThreadMemoryRouter
+{
+    char pad0[0x250];
+    unsigned int uiStackSize; // +0x250
+    unsigned int iThreadID; // +0x254
+    uint8_t bInit; // +0x258
+};
+
 void hkThreadMemory_ctor(uint64_t);
 void hkMemoryRouter_ctor(uint64_t);
 void BSFixedString_ctor_2(uint64_t, uint64_t);
@@ -28,14 +36,15 @@ bhkThreadMemoryRouter_ctor(uint32_t *self,uint64_t arName,uint32_t auiStackSize,
              uint32_t aeMemFlags)
 
 {
+  bhkThreadMemoryRouter* pThis = reinterpret_cast<bhkThreadMemoryRouter*>(self);
   *self = 0;
   hkThreadMemory_ctor((uint64_t)(self + 2));
   hkMemoryRouter_ctor((uint64_t)(self + 0x70));
   self[0x90] = aeMemFlags;
   BSFixedString_ctor_2((uint64_t)(self + 0x92),arName);
-  self[0x94] = auiStackSize;
-  self[0x95] = 0;
-  *(uint8_t *)(self + 0x96) = 0;
+  pThis->uiStackSize = auiStackSize;
+  pThis->iThreadID = 0;
+  pThis->bInit = 0;
   if (abPostponeInit == '\0') {
     bhkThreadMemoryRouter_Init((uint64_t)(self));
   }

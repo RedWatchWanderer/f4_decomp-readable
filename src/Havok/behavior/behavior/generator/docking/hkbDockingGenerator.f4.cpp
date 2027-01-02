@@ -287,9 +287,8 @@ class hkbNode : public hkbBindable
 public:
     enum GetChildrenFlagBits
     {
-        FLAG_ACTIVE_ONLY = 0x1,
-        FLAG_GENERATORS_ONLY = 0x2,
-        FLAG_IGNORE_REFERENCED_BEHAVIORS = 0x4
+        FLAG_ACTIVE_ONLY = 1,
+        FLAG_GENERATORS_ONLY = 4
     };
     typedef int GetChildrenFlags;
 
@@ -397,7 +396,7 @@ hkbClipGenerator* hkbDockingGenerator::findFirstLeafWardClip(const hkbContext& c
 
     if (nodeClone == nullptr || nodeClone->getType() != HKB_NODE_TYPE_CLIP_GENERATOR)
     {
-        const hkbNode::GetChildrenFlags flags = hkbNode::FLAG_ACTIVE_ONLY | hkbNode::FLAG_IGNORE_REFERENCED_BEHAVIORS;
+        const hkbNode::GetChildrenFlags flags = hkbNode::FLAG_ACTIVE_ONLY | hkbNode::FLAG_GENERATORS_ONLY;
         int maxChildren = nodeClone->getMaxNumChildren(flags);
         hkLocalArray<hkbNodeChildInfo> childInfos(maxChildren);
         hkbNode::ChildrenInfo children(childInfos);

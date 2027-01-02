@@ -5,6 +5,8 @@
 #include <atomic>
 #include "shared/NiTMallocInterface.h"
 #include "MemoryManager.h"
+#include "types/ImageSpaceEffectOption.h"
+#include "NewOverloads.h"
 
 // @f4 0x142874cf0  bsshader/ImageSpaceEffectBokehDepthOfField.cpp:45
 namespace ns_ImageSpaceEffectBokehDepthOfField_dtor {
@@ -214,7 +216,7 @@ void ImageSpaceEffect_SetEffectCount(ImageSpaceEffectBokehDepthOfField*, unsigne
 void ImageSpaceEffect_SetEffect(ImageSpaceEffectBokehDepthOfField*, unsigned index, ImageSpaceEffect& shader, ShaderPass* pass, unsigned flags);
 
 static inline ShaderPass* NewShaderPass() {
-    void* storage = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* storage = operator new(0x90);
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 
@@ -260,11 +262,11 @@ void ImageSpaceEffectBokehDepthOfField_Setup(ImageSpaceEffectBokehDepthOfField* 
 }   // namespace ns_ImageSpaceEffectBokehDepthOfField_Setup
 
 // @f4 0x142875330  bsshader/ImageSpaceEffectBokehDepthOfField.cpp:341
-void DOFIsActive();
+bool DOFIsActive();
 
-void ImageSpaceEffectBokehDepthOfField_IsActive(void)
+bool ImageSpaceEffectBokehDepthOfField_IsActive(void)
 {
-    DOFIsActive();
+    return DOFIsActive();
 }
 
 // @f4 0x142875c90  gamebryo/corelibs/nimain/NiTArray.inl:19
@@ -406,7 +408,7 @@ void* NiTArray_bool_NiTMallocInterface_bool_scalar_deleting_dtor(NiTArray_bool_N
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -432,7 +434,7 @@ void* NiTPrimitiveArray_bool_scalar_deleting_dtor(NiTPrimitiveArray_bool* self, 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -447,7 +449,7 @@ void* ImageSpaceEffectBokehDepthOfField_scalar_deleting_dtor(void* apArg1, int a
     ImageSpaceEffectBokehDepthOfField_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -474,7 +476,7 @@ void* ImageSpaceEffectOption_scalar_deleting_dtor(ImageSpaceEffectOption* apArg1
     ImageSpaceEffect_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

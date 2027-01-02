@@ -30,6 +30,7 @@
 #include "BSTSmallArrayHeapAllocator_48.h"
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include "shared/ChainTarget.h"
 #include "shared/CombatPathController.h"
@@ -1175,7 +1176,7 @@ struct Counter {
 struct CombatController;
 
 inline Counter* GetCounter(CombatController* owner) {
-    return *reinterpret_cast<Counter**>(reinterpret_cast<char*>(owner) + 0x40);
+    return reinterpret_cast<Counter*&>(owner->pCombatGroup);
 }
 
 inline uint32_t GetCount(Counter* counter) {
@@ -2183,7 +2184,6 @@ int CombatController::CheckAim(void* arLocation, void* arTargetLocation)
     unsigned char result4;
     NiRefObject* sub2;
     long oldRefCount;
-    void* result6;
     int tmp = hAttacker_iBits;
     void* value = spCachedAttacker_m_pObject;
     spattacker.tmp2.m10 = value;
@@ -2223,7 +2223,7 @@ int CombatController::CheckAim(void* arLocation, void* arTargetLocation)
         oldRefCount = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
         if (((oldRefCount - 1) & 0x3ff) == 0)
         {
-            result6 = sub2->DeleteThis();
+            sub2->DeleteThis();
         }
     }
     return value10;
@@ -2377,7 +2377,7 @@ struct Vtable
     void* unk18;
     void* unk20;
     void* unk28;
-    bool (*unk30)(void* component, void* data, float value);
+    bool (*CheckLocation)(void* component, void* data, float value);
 };
 
 struct CombatArea
@@ -2405,7 +2405,7 @@ bool CombatController::CheckCombatArea(Actor* apActor)
         float value = Actor_GetRadius(apActor);
         Local local;
         void* data = TESObjectREFR_GetWorldLocation(apActor, &local);
-        if (!vtable->unk30(pActiveCombatArea, data, value))
+        if (!vtable->CheckLocation(pActiveCombatArea, data, value))
             bresult = false;
     }
     return bresult;
@@ -2568,12 +2568,12 @@ void CombatController::AddDebugCombatArea(TESObjectREFR *apRef, const BGSWorldLo
     DebugSphere sphere = {0, CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType, 0, arWorldLocation.Point, afRadius};
     CombatArea *area = 0;
     if (apRef) {
-        void *storage = MemoryManager::Instance().Allocate(232, 0, false);
+        void *storage = operator new(232);
         if (storage) {
             area = CombatAreaReference_ctor(storage, this, apRef, sphere);
         }
     } else {
-        void *storage = MemoryManager::Instance().Allocate(216, 0, false);
+        void *storage = operator new(216);
         if (storage) {
             area = CombatAreaShape_ctor(storage, this, arWorldLocation.pSpace, sphere);
         }
@@ -3409,8 +3409,7 @@ uint64_t BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGS
 
 void CombatController_CacheActorHandles(CombatController* self)
 {
-    const uint32_t value61 = self->uiCacheCount;
-    if (value61 == 0) {
+    if (self->uiCacheCount == 0) {
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((reinterpret_cast<uint64_t>(&self->hAttacker)), reinterpret_cast<uint64_t>(&self->spCachedAttacker));
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(reinterpret_cast<uint64_t>(&self->hTarget), reinterpret_cast<uint64_t>(&self->spCachedTarget));
     }
@@ -6094,12 +6093,12 @@ struct PathingNodeFunctor
 };
 
 // BSTArray<BSPathingNode, BSTArrayHeapAllocator>. // src: PDB 1.10.155
-struct PathingNodeArray : BSTArrayHeapAllocator, BSTArrayBase
+struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase
 {
 };
 
 // BSTArray<BSPathingNode, BSTArrayHeapAllocator>::ForEach<lambda> // src: PDB 1.10.155
-int BSTArray_BSPathingNode_BSTArrayHeapAllocator_ForEach_lambda_7a02edfb(PathingNodeArray* aArray, const PathingNodeFunctor* functor)
+int BSTArray_BSPathingNode_BSTArrayHeapAllocator_ForEach_lambda_7a02edfb(BSTArray* aArray, const PathingNodeFunctor* functor)
 {
     BSPathingNode* begin;
     if (aArray->size == 0)
@@ -6725,8 +6724,8 @@ template void BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateB
 namespace ns_BSTScatterTableBase_KillTable_CombatController {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -6747,16 +6746,16 @@ void BSTScatterTableBase_KillTable_CombatController(BSTScatterTableBase* contain
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSFixedString_dtor(pentry);
             }
             ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -6772,8 +6771,8 @@ void BSTScatterTableBase_KillTable_CombatController(BSTScatterTableBase* contain
 namespace ns_BSTScatterTableBase_KillTable_CombatController_2 {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -6794,16 +6793,16 @@ void BSTScatterTableBase_KillTable_CombatController_2(BSTScatterTableBase* conta
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSFixedString_dtor(pentry);
             }
             ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -8083,7 +8082,7 @@ void BSFixedString_dtor(TableEntry* entry);
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    ourFree(memory);
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
@@ -8162,7 +8161,7 @@ void BSTScatterTableBase_dtor_CombatController_2(BSTScatterTableBase* thisTable)
             }
         }
         BSTScatterTableEntry* pAllocated = thisTable->pTable;
-        MemoryManager::Instance().Deallocate(pAllocated, false);
+        ourFree(pAllocated);
         thisTable->uiSize = 0;
         thisTable->uiFree = 0;
         thisTable->pTable = nullptr;
@@ -8371,7 +8370,7 @@ int BSContainer_HashMapDeleter_operator_call_BSTSmallArray(void* unused, void* u
 
         BSTArrayBase_dtor(&apItem->iSize);
 
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
 
     return BSContainer::Continue;
@@ -8389,7 +8388,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_3
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -8406,7 +8405,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatController(void* apArg1, i
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8422,7 +8421,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatController_2(void* apArg1,
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8454,7 +8453,7 @@ NiPointer* NiPointer_CombatArea_scalar_deleting_dtor(NiPointer* holder, uint32_t
         object->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -8486,7 +8485,7 @@ NiPointer* NiPointer_CombatObject_scalar_deleting_dtor(NiPointer* holder, uint32
         object->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -8501,7 +8500,7 @@ void* BSPathingStart_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingLocation_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8522,7 +8521,7 @@ CombatArea* CombatArea::CombatArea_scalar_deleting_dtor(uint32_t deletionFlags)
     CombatArea_dtor(this);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8536,7 +8535,7 @@ void* CombatAreaShape_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatArea_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8550,7 +8549,7 @@ void* CombatBehaviorController_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatBehaviorController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8572,7 +8571,7 @@ CombatBlackboard* CombatBlackboard::CombatBlackboard_scalar_deleting_dtor(uint32
     CombatBlackboard_dtor();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -8587,7 +8586,7 @@ void* CombatInventory_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatInventory_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -8604,7 +8603,7 @@ CombatState *CombatState_scalar_deleting_dtor(CombatState *thisPtr, int isDeallo
     CombatState_dtor(thisPtr);
     if (isDeallocate & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -9546,8 +9545,14 @@ uint8_t CombatArea_QActive(const CombatArea* holder)
 }
 
 // @f4 0x1408a93f0  game/ai/combat/CombatTargetSelector.h:58
+struct CombatTargetSelector
+{
+    char pad0[0x20];
+    unsigned Flags; // +0x20
+};
+
 unsigned CombatTargetSelector_QActive(unsigned* values) {
-    return values[8] & 1u;
+    return reinterpret_cast<CombatTargetSelector*>(values)->Flags & 1u;
 }
 
 // @f4 0x1408a9400  game/ai/combat/CombatViewController.h:59

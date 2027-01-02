@@ -13,7 +13,7 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
@@ -1147,12 +1147,6 @@ class SceneResultsCallBack : public REFREventCallbacks::IEventCallback {
 public:
   unsigned int iSceneFormID;
   explicit SceneResultsCallBack(unsigned int formID) : iSceneFormID(formID) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
   virtual ~SceneResultsCallBack();
   virtual void operator()();
   virtual bool Save(BSStorage &) const;
@@ -1503,8 +1497,6 @@ class SceneResultsCallBack : public REFREventCallbacks::IEventCallback {
 public:
     unsigned int iSceneFormID;
     explicit SceneResultsCallBack(unsigned int formID) : iSceneFormID(formID) {}
-    static void* operator new(size_t size) throw() { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     virtual ~SceneResultsCallBack();
     virtual void operator()();
     virtual bool Save(BSStorage&) const;

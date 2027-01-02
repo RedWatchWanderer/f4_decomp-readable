@@ -7,7 +7,7 @@
 #include "IKeywordFormBase.h"
 #include "BaseFormComponent.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include <stddef.h>
@@ -71,6 +71,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "fields/BGSScene.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -232,7 +233,7 @@ struct BSTScatterTableEntry
 template <class Entry>
 struct BSTScatterTableHeapAllocator
 {
-    void Deallocate(Entry* apEntries) const { MemoryManager::Instance().Deallocate(apEntries, false); }
+    void Deallocate(Entry* apEntries) const { ourFree(apEntries); }
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -684,11 +685,6 @@ unsigned char BSCRC32_GenerateCRC_uint64(__int64, __int64, int);
 bool BGSScene_HasKeyword(__int64 self, __int64 apKeyword, __int64 apData)
 {
     __int64 v1004;
-    __int64 v1005;
-    __int64 v1006;
-    __int64 v1007;
-    unsigned int v1008;
-    __int64 v1009;
     __int64 v1014;
     __int64 v1023;
     unsigned int v1024;
@@ -696,7 +692,6 @@ bool BGSScene_HasKeyword(__int64 self, __int64 apKeyword, __int64 apData)
     int v_lh0;
     __int64 v1026;
     __int64 v1027;
-    __int64 v1028;
     __int64 v1029;
     __int64 v1034;
     __int64 v1035;
@@ -707,12 +702,7 @@ bool BGSScene_HasKeyword(__int64 self, __int64 apKeyword, __int64 apData)
     __int64 t5;
     __int64 t6;
     v1004 = self + (__int64)(-32);
-    v1005 = apData;
-    v1006 = apKeyword;
-    v1007 = (__int64)&v_lh0;
-    v1008 = (unsigned int)0;
-    v1009 = v1004;
-    v1014 = BSCRC32_GenerateCRC_uint64(v1007, v1009, (int)(v1008));
+    v1014 = BSCRC32_GenerateCRC_uint64((__int64)&v_lh0, v1004, (int)(0));
     v1023 = *(__int64*)BGSScene_AllKeywordDataMap_pTable;
     if (v1023 != (__int64)0) {
         v1024 = (unsigned int)(*(int*)BGSScene_AllKeywordDataMap_uiSize);
@@ -720,8 +710,7 @@ bool BGSScene_HasKeyword(__int64 self, __int64 apKeyword, __int64 apData)
         v1026 = v1024 - (unsigned int)1;
         v1027 = v1026 & v1025;
         t5 = v1027 << 1;
-        v1028 = v1027 + t5;
-        t6 = v1028 << 3;
+        t6 = (v1027 + t5) << 3;
         v1014 = v1023 + t6;
         if (v1014 != (__int64)0 && *(__int64*)((char*)(v1014) + 16) != (__int64)0) {
             v1029 = *(__int64*)BGSScene_AllKeywordDataMap_pTerminator;
@@ -732,8 +721,8 @@ bool BGSScene_HasKeyword(__int64 self, __int64 apKeyword, __int64 apData)
                     if (v1034 == (__int64)0) return false;
                     v1035 = *(__int64*)((char*)(v1034) + 8);
                     v1036 = v1034 + (__int64)8;
-                    v1037 = v1005;
-                    v1038 = v1006;
+                    v1037 = apData;
+                    v1038 = apKeyword;
                     v1043 = ((bool (*)(__int64, __int64, __int64, __int64))(*(__int64*)((char*)(v1035) + 8)))(v1036, v1038, v1037, v1023);
                     return v1043;
                 }
@@ -888,10 +877,6 @@ public:
     void InitItem(BGSScene* scene);
     void GetQuestStages(unsigned short& begin, unsigned short& end) const;
 
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 enum SCENE_ACTION_TYPE {
@@ -2899,7 +2884,7 @@ struct BGSScene {
 
 void BGSScene::StartWalkAway()
 {
-    uint32_t* cursor = (uint32_t*)((char*)this + 0xcc);
+    uint32_t* cursor = &((fields::BGSScene*)this)->iCurrentActivePhase;
     uint32_t limit = PhasesA_iSize;
 
     if (*cursor >= limit)
@@ -2975,7 +2960,7 @@ void BGSScene::ResetSpeechChallengeInfos()
 
 // @f4 0x14058ef40  shared/tesforms/character/BGSScene.cpp:1496
 namespace ns_BGSScene_ResetAllSceneActions {
-// src: PC_PDB_2019 (BGSSceneAction, reduced: Reset(void*) is virtual slot 13)
+// src: PC_PDB_2019 (BGSSceneAction, reduced: Revert(void*) is virtual slot 13)
 class BGSSceneAction
 {
 public:
@@ -2992,7 +2977,7 @@ public:
     virtual void VirtualSlot10();
     virtual void VirtualSlot11();
     virtual void VirtualSlot12();
-    virtual void Reset(void* apData);
+    virtual void Revert(void* apData);
 };
 
 // src: PC_PDB_2019 (BSTArray<BGSSceneAction*,BSTArrayHeapAllocator>)
@@ -3018,7 +3003,7 @@ void BGSScene::ResetAllSceneActions()
     for (BGSSceneAction** it = ActionsA.begin(), **last = ActionsA.end(); it != last; ++it)
     {
         if (*it)
-            (*it)->Reset(0);
+            (*it)->Revert(0);
     }
 }
 }   // namespace ns_BGSScene_ResetAllSceneActions
@@ -3202,7 +3187,7 @@ public:
     virtual void Unk5E();
     virtual void Unk5F();
     virtual void Unk60();
-    virtual void SetCurrentScene(BGSScene* apScene);
+    virtual void StopCurrentDialogue(BGSScene* apScene);
 };
 
 // Receives a strong reference to the object a handle names; the caller releases it.
@@ -3285,7 +3270,7 @@ void BGSScene::BGSScene_EndAllSceneDialogue()
             TESObjectREFR* pActor = AcquireReference(pParentQuest->TESQuest_GetAliasedRef(p[i]));
             if (pActor) {
                 if (pActor->GetCurrentScene() == this)
-                    pActor->SetCurrentScene(0);
+                    pActor->StopCurrentDialogue(0);
                 pActor->DecRefCount();
             }
         }
@@ -4381,19 +4366,14 @@ struct ObservedLayout2 {
 uint32_t BGSScene_RestartAllCurrentPhaseActionsFunctor_operator_call(RestartAllCurrentPhaseActionsFunctor* arg1, const ObservedLayout2* apAction)
 {
     if (reinterpret_cast<uintptr_t>(apAction) != 0) {
-        const uint8_t value211 = apAction->field14;
-        if ((static_cast<uint8_t>(static_cast<uint32_t>(value211)) & 1) != 0) {
-            if ((static_cast<uint8_t>(static_cast<uint32_t>(value211)) & 2) == 0) {
-                const uint64_t value331 = apAction->field0;
+        if ((static_cast<uint8_t>(static_cast<uint32_t>(apAction->field14)) & 1) != 0) {
+            if ((static_cast<uint8_t>(static_cast<uint32_t>(apAction->field14)) & 2) == 0) {
                 const uint64_t callResult391 = reinterpret_cast<BGSSceneAction*>(reinterpret_cast<uintptr_t>(apAction))->GetActionType();
                 if (static_cast<uint32_t>(callResult391) != 0) {
-                    const uint64_t value461 = apAction->field0;
                     const uint64_t callResult521 = reinterpret_cast<DispatchInterface_34*>(reinterpret_cast<uintptr_t>(apAction))->GetActionType();
                     if (static_cast<uint32_t>(callResult521) != 3) {
-                        const uint64_t value601 = apAction->field0;
                         const uint64_t callResult661 = reinterpret_cast<DispatchInterface_42*>(reinterpret_cast<uintptr_t>(apAction))->GetActionType();
                         if (static_cast<uint32_t>(callResult661) != 5) {
-                            const uint64_t value741 = apAction->field0;
                             BGSScene* parentScene = arg1->pParentScene;
                             reinterpret_cast<DispatchInterface_53*>(reinterpret_cast<uintptr_t>(apAction))->StartAction(reinterpret_cast<uint64_t>(parentScene));
                         }
@@ -4725,7 +4705,6 @@ bool BGSScene_IsScenePackageActionActiveFunctor_operator_call(uint64_t arg1, uin
     if (apAction != 0) {
         const uint8_t value171 = *reinterpret_cast<const uint8_t*>(apAction + 0x14);
         if ((value171 & 1) != 0) {
-            const uint64_t value231 = *reinterpret_cast<const uint64_t*>(apAction);
             const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
             const uint64_t value301 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
             const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg1);
@@ -4902,8 +4881,7 @@ uint32_t BGSScene_StartSceneActionsOnEarlyExit_operator_call(uint64_t arg1, uint
     if ((static_cast<uint8_t>((value4 >> 12)) & 1) == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1);
-    reinterpret_cast<BGSSceneActionStartScene*>(apAction)->StartAction(value6);
+    reinterpret_cast<BGSSceneActionStartScene*>(apAction)->StartAction(*reinterpret_cast<const uint64_t*>(arg1));
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSScene_StartSceneActionsOnEarlyExit_operator_call
@@ -4996,7 +4974,6 @@ uint32_t BGSScene_GetOnlyStartSceneActionActiveInPhaseFunctor_operator_call(uint
     if (apAction != 0) {
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
         if (apAction != value1) {
-            const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apAction);
             const uint64_t callResult1 = reinterpret_cast<DispatchInterface_21*>(apAction)->QActionCanEnd();
             if (static_cast<uint8_t>(callResult1) == 0) {
                 const uint8_t value4 = *reinterpret_cast<const uint8_t*>(apAction + 0x14);
@@ -7322,8 +7299,7 @@ uint64_t TESForm_GetFormByNumericID(uint32_t);
 
 void SceneResultsCallBack_operator_call(SceneResultsCallBack* arg1)
 {
-    const uint32_t value1 = arg1->uiSceneFormID;
-    const uint64_t callResult1 = TESForm_GetFormByNumericID(value1);
+    const uint64_t callResult1 = TESForm_GetFormByNumericID(arg1->uiSceneFormID);
     if (callResult1 == 0) {
         return;
     }
@@ -7340,7 +7316,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSScene {
 struct BSTScatterTableEntry_BGSScene_ptr_float { char pad00[0x10]; BSTScatterTableEntry_BGSScene_ptr_float* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSScene(BSTScatterTableEntry_BGSScene_ptr_float* self, uint32_t flags) {
@@ -7360,7 +7336,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSScene_BGSKeywordForm(OwnedObj
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7371,7 +7347,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSScene_SCENE_QUESTSTAGE
 struct BSTScatterTableEntry_BGSScene_ptr_SCENE_QUESTSTAGEDATA { char pad00[0x10]; BSTScatterTableEntry_BGSScene_ptr_SCENE_QUESTSTAGEDATA* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSScene_SCENE_QUESTSTAGEDATA(BSTScatterTableEntry_BGSScene_ptr_SCENE_QUESTSTAGEDATA* self, uint32_t flags) {
@@ -7395,7 +7371,7 @@ void* DeleteConcreteEventCallbackFactoryOfSceneResultsCallBack(void* object, uin
     REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(object);
     REFREventCallbacks_IEventCallbackFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7412,7 +7388,7 @@ void* DeleteConcreteFormFactoryOfBGSScene(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(126);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7427,7 +7403,7 @@ void* BGSScene_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSScene_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7443,7 +7419,7 @@ void* BGSScenePhase_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSScenePhase_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7459,7 +7435,7 @@ void* SceneResultsCallBack_scalar_deleting_dtor(void* object, uint32_t flags)
     REFREventCallbacks_IEventCallback_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7544,8 +7520,6 @@ class IEventCallback : public BSIntrusiveRefCounted
 {
 public:
     virtual ~IEventCallback();
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 class IEventCallbackFactory
@@ -7607,7 +7581,7 @@ BGSScene* ConcreteFormFactory<BGSScene, static_cast<ENUM_FORM_ID>(126)>::DoCreat
     const int initialized = 2;
 
     const size_t objectSize = 0xe8;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSScene_ctor(storage);
     }

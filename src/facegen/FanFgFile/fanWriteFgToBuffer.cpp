@@ -2,17 +2,7 @@
 #include <string.h>
 #include <vector>
 #include <string>
-#include "MemoryManager.h"
-
-inline void* operator new(size_t size)
-{
-	return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
-inline void operator delete(void* memory)
-{
-	MemoryManager::Instance().Deallocate(memory, false);
-}
+#include "NewOverloads.h"
 
 template <class T>
 class FR2MatrixVTC

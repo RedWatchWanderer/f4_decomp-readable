@@ -23,7 +23,7 @@
 #include "NiTransform.h"
 #include "enums/BSVisit.h"
 #include "ENUM_FORM_ID.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1401e3110  shared/misc/RagDollData.cpp:50
 namespace ns_RagDollData_ctor {
@@ -58,7 +58,7 @@ RagDollData* RagDollData_ctor(RagDollData* apThis)
 
 inline void FreeBuffer(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete[](memory);
 }
 
 struct ByteSizedBuffer
@@ -778,8 +778,8 @@ public:
     virtual void UpdateSelectedDownwardPass(NiUpdateData&, unsigned int);
     virtual void UpdateRigidDownwardPass(NiUpdateData&, unsigned int);
     virtual void UpdateWorldBound();
-    virtual void UpdateWorldData(NiUpdateData*);
-    virtual void UpdateTransformAndBounds(NiUpdateData&);
+    virtual void UpdateWorldBound(NiUpdateData*);
+    virtual void UpdateWorldData(NiUpdateData&);
 
     NiNode* m_pkParent;
     NiTransform m_kLocal;
@@ -834,7 +834,7 @@ void ApplyRotationToFirstChild(NiAVObject& arObject, const NiMatrix3& arRot)
         if (pchild) {
             pchild->m_kLocal.m_Rotate = arRot;
             NiUpdateData UpdateData;
-            pchild->UpdateTransformAndBounds(UpdateData);
+            pchild->UpdateWorldData(UpdateData);
         }
     }
 }

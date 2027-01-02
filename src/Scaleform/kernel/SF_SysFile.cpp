@@ -217,14 +217,14 @@ struct File {
     virtual void a14();
     virtual void a15();
     virtual void a16();
-    virtual void target();
+    virtual void ChangeSize();
 };
 struct DelegatedFile {
     char m_pad[0x10];
     File* m_obj;
 };
 
-void Scaleform_DelegatedFile_ChangeSize(DelegatedFile* self) { self->m_obj->target(); }
+void Scaleform_DelegatedFile_ChangeSize(DelegatedFile* self) { self->m_obj->ChangeSize(); }
 }   // namespace ns_Scaleform_DelegatedFile_ChangeSize
 
 // @f4 0x14235ea10  Scaleform/kernel/SF_SysFile.cpp:59
@@ -422,14 +422,14 @@ struct File {
     virtual void a15();
     virtual void a16();
     virtual void a17();
-    virtual void target();
+    virtual void CopyFromStream();
 };
 struct DelegatedFile {
     char m_pad[0x10];
     File* pFile;
 };
 
-void Scaleform_DelegatedFile_CopyFromStream(DelegatedFile* self) { self->pFile->target(); }
+void Scaleform_DelegatedFile_CopyFromStream(DelegatedFile* self) { self->pFile->CopyFromStream(); }
 }   // namespace ns_Scaleform_DelegatedFile_CopyFromStream
 
 // @f4 0x14235eaf0  Scaleform/kernel/SF_SysFile.cpp:60

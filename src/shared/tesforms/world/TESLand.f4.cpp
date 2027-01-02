@@ -7,6 +7,7 @@
 #include "NiPoint3A.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <xmmintrin.h>
 #include "TESForm.h"
@@ -336,7 +337,7 @@ void TESObjectLAND::OutputToFile(const char* apLabel)
     }
     outFile.Close();
     if (buffer)
-        MemoryManager::Instance().Deallocate(buffer, false);
+        operator delete[](buffer);
 }
 }   // namespace ns_TESObjectLAND_OutputToFile
 
@@ -405,9 +406,6 @@ public:
   virtual void unresolved_vfunc_32(); virtual void unresolved_vfunc_33(); virtual void unresolved_vfunc_34();
   virtual void unresolved_vfunc_35(); virtual void unresolved_vfunc_36(); virtual void unresolved_vfunc_37();
   virtual void unresolved_vfunc_38(); virtual void unresolved_vfunc_39();
-  // NiMemObject's allocation through the engine heap
-  static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-  static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 
 class NiTimeController;
@@ -1443,7 +1441,7 @@ LoadedLandData* __fastcall LoadedLandData_Request() {
     }
     if (!res) {
         TLSAutoTag tag(0x69);
-        void* mem = MemoryManager::Instance().Allocate(0x6578, 0, false);
+        void* mem = operator new(0x6578);
         LoadedLandData* created = nullptr;
         if (mem) {
             created = TESObjectLAND_LoadedLandData_ctor(mem);

@@ -11,7 +11,7 @@
 #include "shared/Member18_Object.h"
 #include "BaseFormComponent.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/PackageList.h"
 #include "types/TESPackage.h"
 
@@ -858,14 +858,14 @@ struct TESAIForm
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
-    void HasPackage(TESPackage* apPack);
+    bool HasPackage(TESPackage* apPack);
 };
 
-void PackageList_HasPackage(void*, TESPackage*);
+bool PackageList_HasPackage(void*, TESPackage*);
 
-void TESAIForm::HasPackage(TESPackage* apPack)
+bool TESAIForm::HasPackage(TESPackage* apPack)
 {
-    PackageList_HasPackage(&m18, apPack);
+    return PackageList_HasPackage(&m18, apPack);
 }
 }   // namespace ns_TESAIForm_HasPackage
 
@@ -1178,7 +1178,7 @@ TESAIForm* TESAIForm::TESAIForm_scalar_deleting_dtor(uint32_t deleteFlags)
     dispatch = BaseFormComponent_vftable;
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

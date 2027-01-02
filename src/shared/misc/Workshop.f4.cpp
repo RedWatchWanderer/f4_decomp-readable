@@ -17,6 +17,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "TESObjectREFR.h"
 #include "BSSimpleList.h"
@@ -2012,7 +2013,6 @@ namespace Workshop {
         // src: PC_PDB_2019 0x1402366d0
         RequestStoreCallback(TESObjectREFR& arRef, const ContextData& arContext);
 
-        static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
         static void operator delete(void* apMem);
 
         uint64_t unk8;
@@ -2349,8 +2349,6 @@ namespace PowerUtils
     {
     public:
         ~PowerGrid();
-
-        static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
         bool IsEmpty() const { return uiCapacity - uiFree == 0; }
 
@@ -3828,7 +3826,7 @@ struct FuncBase
 
     FuncBase(const void* ap0, const void* ap1)
     {
-        void* pMem = MemoryManager::Instance().Allocate(sizeof(FuncImpl), 0, false);
+        void* pMem = operator new(sizeof(FuncImpl));
         if (!pMem)
             std::_Xbad_alloc();
         pImpl = ::new (pMem) FuncImpl(ap0, ap1);
@@ -7191,7 +7189,6 @@ typedef BSTTuple<TESBoundObject*, unsigned int> ScrapItem;
 class HeapScrapArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
-    static void* operator new(unsigned __int64 auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void*) {}
 
     __forceinline explicit HeapScrapArray(unsigned int auiReserve)
@@ -7397,9 +7394,9 @@ void Workshop::RequestScrapRef(TESObjectREFR& arRef, const ContextData& arContex
             strcpy_s(message, 260, Workshop_sWorkshopScrapPrompt_uValue_str);
     }
 
-    void* pCallbackMemory = MemoryManager::Instance().Allocate(0x50, 0, false);
+    void* pCallbackMemory = operator new(0x50);
     ExamineConfirmMenu::SetConfirmCallback(pCallbackMemory ? Workshop_RequestScrapCallback_ctor(pCallbackMemory, arRef, arContext, pItems) : 0);
-    void* pDataMemory = MemoryManager::Instance().Allocate(0x40, 0, false);
+    void* pDataMemory = operator new(0x40);
     ExamineConfirmMenu::InitDataScrap* pdata =
         pDataMemory ? ExamineConfirmMenu::ExamineConfirmMenu_InitDataScrap_ctor(pDataMemory, message, "$SCRAP", pname, *pItems) : 0;
     BSUIMessageData::SendUIPtrMessage(InterfaceStrings::QExamineConfirmMenu(), UIMT_SHOW, pdata);
@@ -8068,8 +8065,6 @@ namespace PowerUtils
     public:
         ~PowerGrid();
 
-        static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
-
         bool IsEmpty() const { return uiCapacity - uiFree == 0; }
 
         char cData00[0xc];
@@ -8173,8 +8168,6 @@ public:
 
     // Workshop::WorkshopMenuNode::Clear  // src: modding community (Buffout 4 PDB)
     void Clear();
-
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     uint8_t pad00[0x10];
     ChildArray children;  // src: reasoned (+0x10)
@@ -11212,11 +11205,6 @@ class BSTSet
 public:
     ~BSTSet() { BSTScatterTableBase_dtor_PowerUtils_GridConnection((BSTScatterTableBaseStub*)&uiPad08); }
 
-    void operator delete(void* apMemory)
-    {
-        MemoryManager::Instance().Deallocate(apMemory, false);
-    }
-
     unsigned __int64 uiPad00;
     unsigned int uiPad08;
     char pad0c[0x24];
@@ -12200,7 +12188,6 @@ struct BSTDefaultScatterTable;
 template <class K, template <class> class HashPolicy>
 class BSTSet {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     void Insert(const K& key) { table.SetAt(key, key); }
 

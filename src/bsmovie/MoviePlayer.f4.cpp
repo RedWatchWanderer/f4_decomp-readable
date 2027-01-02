@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142483c80  bsmovie/MoviePlayer.cpp:329
 namespace ns_MoviePlayer_Open {
@@ -76,8 +76,7 @@ private:
 // src: PC_PDB_2019 0x142483c80
 bool MoviePlayer::Open(const Movie::PlaybackSettings& arSettings) {
     AutoMemContext memoryContext(MEM_CONTEXT_MOVIE);
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Movie), 0, false);
-    pCurrentMovie = storage ? new (storage) Movie : nullptr;
+    pCurrentMovie = new Movie;
 
     const bool bresult = pCurrentMovie->OpenBink(arSettings);
     if (!bresult) {
@@ -107,12 +106,6 @@ public:
     struct PlaybackSettings;
     virtual ~Movie();
     bool Play(const PlaybackSettings&);
-    static void* operator new(size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-    static void operator delete(void* memory) {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
     Movie() : pBink(0), pTextureSet(0), unk18(0), PreferredAudioTrack(1), fScale(1.0f),
               fXCoordOffset(0), fYCoordOffset(0), ePlayingState(0), unk34(0) {}
     BINK* pBink;

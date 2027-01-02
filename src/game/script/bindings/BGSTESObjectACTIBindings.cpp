@@ -10,7 +10,7 @@
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413f7680  game/script/bindings/BGSTESObjectACTIBindings.cpp:20
 struct Holder {
@@ -95,7 +95,7 @@ void BindTESObjectACTIToScript(BSTSmartPointer<BSScript::IVirtualMachine, BSTSma
 {
     AllocationTagScope scope(23);
 
-    NativeFunction* method = (NativeFunction*)MemoryManager::Instance().Allocate(0x58, 0, false);
+    NativeFunction* method = (NativeFunction*)operator new(0x58);
     if (method != nullptr)
     {
         BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(method, "IsRadio", "Activator", false, 0);
@@ -192,7 +192,7 @@ void* BSScript_NativeFunction0_TESObjectACTI_bool_scalar_deleting_dtor(void* apA
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -333,7 +333,7 @@ void* UnpackScriptForm(const void* akVar) {
 
 // @f4 0x1413f7a40  bsscript/bsscriptnativefunctionimpl.inl:160
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESObjectACTI_bool_HasStub();
 
@@ -343,7 +343,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESObjectACTI_bool_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESObjectACTI_bool_HasStub()
 {
     return pStub != 0;
 }

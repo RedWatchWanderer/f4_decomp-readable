@@ -9,7 +9,7 @@
 #include "ActorValueOwner.h"
 #include "BSTEventSource.h"
 #include "BSPointerHandle.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include <math.h>
@@ -20,10 +20,6 @@
 #include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x140003110
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 namespace BSStringPool { class Entry; }
 template <class TInstance> class BSTSingletonImplicit;

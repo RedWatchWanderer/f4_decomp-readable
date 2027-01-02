@@ -1,6 +1,6 @@
 // Functions of game/script/bindings/BGSTESNPCBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -112,9 +112,6 @@ struct NativeFunction {
   unsigned uiUserFlags;
   const char *sDocString;
   Callback pStub;
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 // NF_util::NativeFunctionBase::NativeFunctionBase(const char *, const char *, bool, unsigned)
 extern void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(NativeFunction *, const char *, const char *, bool, unsigned);
@@ -316,7 +313,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -444,7 +441,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };

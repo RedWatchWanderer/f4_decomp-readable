@@ -23,7 +23,7 @@
 #include "shared/FactoryCreator.h"
 #include "shared/StaticObject.h"
 #include "shared/BSPathingRequest.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTDerivedCreator.h"
 #include "shared/BSPathingLockData.h"
 #include "BSFixedString.h"
@@ -215,26 +215,26 @@ struct BSPathingRequest
     ~BSPathingRequest();
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    unsigned char Start; // +0x10
     uint8_t pad11[0x47];
-    unsigned char m58; // +0x58
+    unsigned char Goal_Location; // +0x58
     uint8_t pad59[0x3f];
     BSPathingAvoidNodeArray* Restrictions_spAvoidNodeArray_m_pObject; // +0x98
     uint8_t pada0[0x30];
     BSPathingLockData* ActorAttributes_spLockData_pPtr; // +0xd0
     uint8_t padd8[0x8];
-    unsigned char me0; // +0xe0
+    unsigned char ActorAvoidanceParameters; // +0xe0
     uint8_t pade1[0x1f];
     IMovementParameters* spDefaultParameters_pPtr; // +0x100
     uint8_t pad108[0x18];
-    unsigned char m120; // +0x120
+    unsigned char OptionalStartArray; // +0x120
 };
 
 struct Object2
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct IMovementParameters
@@ -262,15 +262,15 @@ void* MovementActorAvoidanceParameters_dtor(void*);
 BSPathingRequest::~BSPathingRequest()
 {
     this->m0 = BSPathingRequest_vftable;
-    Object2* sub = (Object2*)&this->m120;
+    Object2* sub = (Object2*)&this->OptionalStartArray;
     void* value9 = sub->m0;
     if (sub->m0 != 0)
     {
         void* value7 = sub->m0;
-        if (sub->m10 != 0)
+        if (sub->iSize != 0)
         {
             void* cur = sub->m0;
-            unsigned __int64 cur2 = (unsigned int)sub->m10;
+            unsigned __int64 cur2 = (unsigned int)sub->iSize;
             do
             {
                 BSPathingLocation_dtor(cur);
@@ -280,10 +280,10 @@ BSPathingRequest::~BSPathingRequest()
             value7 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
         value9 = value7;
     }
-    BSTArrayBase_dtor(&sub->m10);
+    BSTArrayBase_dtor(&sub->iSize);
     BSTArrayHeapAllocator_dtor(sub);
     if (this->spDefaultParameters_pPtr != 0)
     {
@@ -293,7 +293,7 @@ BSPathingRequest::~BSPathingRequest()
             defaultParameters->vf0(1);
         }
     }
-    MovementActorAvoidanceParameters_dtor(&this->me0);
+    MovementActorAvoidanceParameters_dtor(&this->ActorAvoidanceParameters);
     if (this->ActorAttributes_spLockData_pPtr != 0)
     {
         BSPathingLockData* lockData = this->ActorAttributes_spLockData_pPtr;
@@ -306,8 +306,8 @@ BSPathingRequest::~BSPathingRequest()
     {
         BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(this->Restrictions_spAvoidNodeArray_m_pObject);
     }
-    BSPathingLocation_dtor(&this->m58);
-    BSPathingLocation_dtor(&this->m10);
+    BSPathingLocation_dtor(&this->Goal_Location);
+    BSPathingLocation_dtor(&this->Start);
 }
 }   // namespace ns_BSPathingRequest_dtor
 
@@ -1735,7 +1735,7 @@ IBSTCreator<BSPathingRequest>* AutoRegisterCreator_BSPathingRequest_ScalarDeleti
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1747,7 +1747,7 @@ namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSPathingRequest_BSTSmartP
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -1796,7 +1796,7 @@ void* IBSTCreator<BSPathingRequest>::AutoRegisterPathing_scalar_deleting_dtor_BS
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1819,7 +1819,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_BSPathingRequest_ScalarDeleting
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1833,7 +1833,7 @@ void* BSPathingRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1847,7 +1847,7 @@ void* IPathBuilderTracker_scalar_deleting_dtor(void* apArg1, int apArg2)
     IPathBuilderTracker_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1861,7 +1861,7 @@ void* NullPathBuilderTracker_scalar_deleting_dtor(void* apArg1, int apArg2)
     NullPathBuilderTracker_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2050,7 +2050,7 @@ BSPathingRequest* BSPathingRequest_ctor(void* memory);  // BSPathingRequest's co
 // engine heap for this creator.
 BSPathingRequest* Create(BSTDerivedCreator<BSPathingRequest, BSPathingRequest>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x140, 0, false);
+    void* memory = operator new(0x140);
     if (memory) {
         return BSPathingRequest_ctor(memory);
     }

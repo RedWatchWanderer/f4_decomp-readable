@@ -3,7 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include <intrin.h>
 #include <emmintrin.h>
@@ -329,9 +329,10 @@ void BSNullImplGameSound_SetEmitterPositionImpl(uint32_t* dest, const uint32_t* 
 // @f4 0x141af5480  bsaudio/BSNullImplGameSound.cpp:82
 // src: PDB 1.10.155 name BSNullImplGameSound::GetEmitterPositionImpl; description (ours): copies the observed fields in order.
 void BSNullImplGameSound_GetEmitterPositionImpl(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[50];
-    dest[1] = src[51];
-    dest[2] = src[52];
+    NiPoint3* aPosition = reinterpret_cast<NiPoint3*>(dest);
+    reinterpret_cast<uint32_t&>(aPosition->x) = src[50];
+    reinterpret_cast<uint32_t&>(aPosition->y) = src[51];
+    reinterpret_cast<uint32_t&>(aPosition->z) = src[52];
 }
 
 // @f4 0x141af54a0
@@ -350,7 +351,7 @@ void* BSNullImplGameSound_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSGameSound_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

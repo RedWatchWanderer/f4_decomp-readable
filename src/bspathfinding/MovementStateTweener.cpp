@@ -17,7 +17,7 @@
 #include "shared/FactoryBase.h"
 #include "shared/MovementAgent.h"
 #include "BSPathingLocation.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "types/IMovementQueryTweener.h"
 
@@ -198,7 +198,7 @@ extern uint8_t atexit_MovementStateTweener_QClassAgentType_typeString_address;
 void BSFixedString_ctor_char(Object* self, const char* text);
 void atexit_atonexit(void* target);
 
-void MovementStateFollowPath_RegisterWithController(MovementStateTweener* __restrict event, IMovementControllerRegisterInterface& arRegisterInterface)
+void MovementStateTweener_RegisterWithController(MovementStateTweener* __restrict event, IMovementControllerRegisterInterface& arRegisterInterface)
 {
     event->pRegisterInterface = &arRegisterInterface;
     void* outParam = &event->outParam;
@@ -916,7 +916,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -939,7 +939,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -962,7 +962,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -985,7 +985,7 @@ void* IBSTCreator<MovementAgent>::BSTDerivedCreator_scalar_deleting_dtor_Movemen
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1009,7 +1009,7 @@ void* IMovementState::MovementStateTransformOverride_scalar_deleting_dtor(unsign
 {
 	this->IMovementState::~IMovementState();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1023,7 +1023,7 @@ void* MovementStateTweener_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementStateTweener_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1049,7 +1049,7 @@ void MovementAgent_ctor(MovementStateTweener* object);
 // src: RTTI (allocates and constructs a MovementStateTweener)
 MovementStateTweener* CreateMovementStateTweener()
 {
-    MovementStateTweener* object = static_cast<MovementStateTweener*>(MemoryManager::Instance().Allocate(sizeof(MovementStateTweener), 0, false));
+    MovementStateTweener* object = static_cast<MovementStateTweener*>(operator new(sizeof(MovementStateTweener)));
     if (object) {
         MovementAgent_ctor(object);
         object->pRegisterInterface = 0;

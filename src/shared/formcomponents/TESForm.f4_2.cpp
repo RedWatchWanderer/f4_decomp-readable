@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1401556a0  shared/formcomponents/TESForm.cpp:6762
 namespace ns_BGSTypedFormValuePair_Load {
@@ -36,7 +37,6 @@ template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
-    static void* operator new(size_t stSize) { return ::MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSTArray()
@@ -230,9 +230,6 @@ public:
     }
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
-  }
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
   }
 };
 namespace BGSTypedFormValuePair {

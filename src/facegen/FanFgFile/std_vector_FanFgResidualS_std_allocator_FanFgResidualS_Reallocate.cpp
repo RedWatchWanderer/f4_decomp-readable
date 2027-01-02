@@ -1,11 +1,8 @@
 #include "f4_common.h"
 #define _HAS_EXCEPTIONS 0
 #include <vector>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
-// The engine routes global new/delete to its MemoryManager in this unit.
-inline void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-inline void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
 // src: PC_PDB_2019 (class name)
 template <class T>

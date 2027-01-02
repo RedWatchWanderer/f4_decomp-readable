@@ -14,6 +14,7 @@
 #include <new>
 #include <stdlib.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <string.h>
 #include <intrin.h>
@@ -492,8 +493,6 @@ public:
 class TESNPC : public TESActorBaseStart, public BGSPropertySheet {
 public:
     struct HeadRelatedData {
-        static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
-
         void* pHairColor;
     };
 
@@ -1335,7 +1334,7 @@ struct TESNPC {
 // Queues item, creating the pending list on first use.
 void TESNPC::TESNPC_AddRelationship(void* apRel) {
     if (!pRelationshipA) {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(PendingList), 0, false);
+        void* memory = operator new(sizeof(PendingList));
         pRelationshipA = memory ? new (memory) PendingList() : 0;
     }
     AddUnique_BGSRelationship_BSTArrayHeapAllocator(pRelationshipA, &apRel);
@@ -2443,7 +2442,7 @@ inline void TESNPC::ClearHeadParts()
     uint32_t count = uiNumHeadParts;
     BGSHeadPart** pParts = pHeadPartsA;
     if (pParts) {
-        MemoryManager::Instance().Deallocate(pParts, false);
+        operator delete[](pParts);
         pHeadPartsA = 0;
         count = 0;
     }
@@ -2595,7 +2594,6 @@ struct FacePresetData {
     unsigned char unmodeledMorphData[8];
     Table presets;
 
-    static void operator delete(void* data) { MemoryManager::Instance().Deallocate(data, false); }
 };
 
 inline void Table::ForEachRemovable(TESNPC* actor, TESRace*& race, SEX& sex, bool& useDefaultPresets,

@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "shared/FactoryMapEntry.h"
 #include "shared/IBSTCreator.h"
@@ -440,7 +441,7 @@ struct BGSAutoWeaponSoundDef {
 };
 
 // Resets the argument and starts the sound.  src: reasoned name
-bool BGSStandardSoundDef_DoMultiResolve(BGSAutoWeaponSoundDef* self, BSScrapArray_BSISoundDescriptor_Resolution* arResolutionA, void* apData)
+bool BGSAutoWeaponSoundDef_DoMultiResolve(BGSAutoWeaponSoundDef* self, BSScrapArray_BSISoundDescriptor_Resolution* arResolutionA, void* apData)
 {
     BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_SetSize(arResolutionA, 1);
 
@@ -826,11 +827,20 @@ void* BSTSmallArray_BSAudioMonitor_Request_3_ctor(void* apArg1)
 }   // namespace ns_BSTSmallArray_BSAudioMonitor_Request_3_ctor
 
 // @f4 0x1402cc100  shared/audio/BGSAudio.h:78
+namespace BGSAudio
+{
+struct FXContext
+{
+    char pad0[0x108];
+    void* pName; // +0x108
+};
+}
+
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
 void* BGSAudio_FXContext_ctor(char* apThis, const char* apNameText)
 {
-	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apNameText, "sound\\");
+	reinterpret_cast<BGSAudio::FXContext*>(apThis)->pName = BSResource_PrepareName(apThis, 0x104, apNameText, "sound\\");
 	return apThis;
 }
 
@@ -1080,7 +1090,7 @@ IBSTCreator<BGSSoundDescriptor>* AutoRegisterCreator_BGSAutoWeaponSoundDef_Scala
 {
     creator->IBSTCreator<BGSSoundDescriptor>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1105,7 +1115,7 @@ IBSTCreator<BGSSoundDescriptor>* AutoRegisterFactory_BSTDerivedCreator_BGSAutoWe
 {
     object->IBSTCreator<BGSSoundDescriptor>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1129,7 +1139,7 @@ IBSTCreator<BGSSoundDescriptor>* BSTDerivedCreator_BGSAutoWeaponSoundDef_ScalarD
 {
     creator->IBSTCreator<BGSSoundDescriptor>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1152,7 +1162,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1175,7 +1185,7 @@ IBSTCreator<BGSSoundDescriptor>* IBSTCreator_BGSSoundDescriptor_ScalarDeletingDe
 {
     creator->IBSTCreator<BGSSoundDescriptor>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1217,7 +1227,7 @@ BGSAutoWeaponSoundDef* BGSAutoWeaponSoundDef_scalar_deleting_dtor(BGSAutoWeaponS
     object->RateDataA.Destroy();
     BGSSoundDescriptor_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1233,7 +1243,7 @@ void* BGSSoundDescriptor_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSSoundDescriptor_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1250,7 +1260,7 @@ void* BSISoundDescriptor_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1307,7 +1317,7 @@ Resolution* Resolution::BSISoundDescriptor_Resolution_scalar_deleting_dtor(uint3
     MonitorsA.EntryValues::~EntryValues();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1584,7 +1594,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x1402ccad0
 BGSSoundDescriptor* BSTDerivedCreator<BGSAutoWeaponSoundDef, BGSSoundDescriptor>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSAutoWeaponSoundDef), 0, false);
+    void* storage = operator new(sizeof(BGSAutoWeaponSoundDef));
     return new (storage) BGSAutoWeaponSoundDef;
 }
 }   // namespace ns_BSTDerivedCreator_BGSAutoWeaponSoundDef_BGSSoundDescriptor_Create

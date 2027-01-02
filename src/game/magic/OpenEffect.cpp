@@ -1,7 +1,7 @@
 // Functions of game/magic/OpenEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/DispatchObject.h"
 #include "shared/EntryManager.h"
@@ -363,7 +363,7 @@ void* ScalarDeletingDestructor(OpenEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

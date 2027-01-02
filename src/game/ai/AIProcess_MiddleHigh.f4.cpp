@@ -20,6 +20,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "NiMatrix3.h"
@@ -114,7 +115,8 @@
 
 // @f4 0x140e6e8c0  game/ai/AIProcess_MiddleHigh.cpp:677
 namespace ns_EquippedItem_LoadGame {
-inline void* Allocate(size_t n){return MemoryManager::Instance().Allocate(n,0,false);}
+
+inline void* Allocate(size_t n){return operator new(n);}
 TESForm* TESForm_GetFormByNumericID(unsigned);
 class BGSLoadFormBuffer{public:void BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);};class EquippedItem;
 struct Instance{void* pObject;void* spInstanceData;void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(BGSLoadFormBuffer*);};struct Index{unsigned uiIndex;void BGSEquipIndex_LoadGame(BGSLoadFormBuffer*);};
@@ -426,7 +428,7 @@ public:
     virtual void GetBehaviorRootNameReplacement(); virtual void GetBehaviorRootData(); virtual void OnHeadInitialized(); virtual void InitNonNPCAnimation();
     virtual void CheckAndFixSkinAndBoneOrder(); virtual void ModifyAnimationUpdateData(); virtual void ShouldSaveAnimationOnUnloading(); virtual void ShouldSaveAnimationOnSaving();
     virtual void ShouldPerformRevert(); virtual void UpdateAnimation(); virtual void CollectPickNodes(); virtual void vfunc508();
-    virtual const BSTSmartPointer<BipedAnim>& GetCurrentBiped() const;
+    virtual const BSTSmartPointer<BipedAnim>& GetBiped() const;
 
     unsigned long long SourceFiles;
     unsigned long long unk010;
@@ -685,8 +687,8 @@ void EquippedWeaponData::GenerateFireLocationData(
         arWeapon.pObject->IsRangedWeapon())
     {
         NiPoint3 fireLocationOffset = NiPoint3::ZERO;
-        BGSEquipIndex equipIdx = aEquipIndex; // Q14: local copy keeps equip index in register across GetCurrentBiped/GetVisualsRace
-        const BSTSmartPointer<BipedAnim>& spBiped = arActor.GetCurrentBiped();
+        BGSEquipIndex equipIdx = aEquipIndex; // Q14: local copy keeps equip index in register across GetBiped/GetVisualsRace
+        const BSTSmartPointer<BipedAnim>& spBiped = arActor.GetBiped();
         const BSFixedString& weaponBoneName = ActorUtils::GetWeaponBoneName(*arActor.GetVisualsRace(), equipIdx);
         NiAVObject* pWeaponNode = spBiped ? BSUtilities::GetObjectByName(spBiped->pRoot, weaponBoneName, true, true) : 0;
         NiAVObject* pFire = pFireNode;
@@ -732,15 +734,12 @@ static_assert(sizeof(BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPo
 
 // @f4 0x140e6f170  game/ai/AIProcess_MiddleHigh.cpp:793
 namespace ns_EquippedWeaponData_PreloadWeapon {
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_HIGH = 0, IO_TASK_PRIORITY_MID = 3 };
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_CRITICAL, IO_TASK_PRIORITY_MID = 3 };
 
 class QueuedFile {
 public:
   QueuedFile(IO_TASK_PRIORITY, QueuedFile *, bool);
   virtual ~QueuedFile();
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   void QueueMe();
 
   char queueState[0x28];
@@ -830,7 +829,7 @@ public:
 // src: PC_PDB_2019 0x140e6f170
 void EquippedWeaponData::PreloadWeapon(Actor *apActor, const BGSObjectInstanceT<TESObjectWEAP> &arWeapon) {
   if (arWeapon.pObject) {
-    IO_TASK_PRIORITY ePriority = apActor == TESObjectREFR_pPlayerRefr ? IO_TASK_PRIORITY_HIGH : IO_TASK_PRIORITY_MID;
+    IO_TASK_PRIORITY ePriority = apActor == TESObjectREFR_pPlayerRefr ? IO_TASK_PRIORITY_CRITICAL : IO_TASK_PRIORITY_MID;
     spWeaponPreload = new QueuedFile(ePriority, 0, true);
     BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> queued(ePriority, spWeaponPreload.ptr);
     arWeapon.pObject->preloadable.QueueModelsImpl(queued, ePriority, spWeaponPreload.ptr, arWeapon.spInstanceData);
@@ -1650,8 +1649,6 @@ struct QueuedItem {
             delete loadingFile;
         }
     }
-
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     QueuedItem* pNext;
     TESForm* pObject;
@@ -2813,9 +2810,6 @@ class QueuedFile {
 public:
   QueuedFile(IO_TASK_PRIORITY, QueuedFile *, bool);
   virtual ~QueuedFile();
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   void QueueMe();
 
   char queueState[0x28];
@@ -5782,10 +5776,6 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>&, const Ke
 class AIPerkData {
 public:
     AIPerkData();
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     enum { kEntryPointCount = 158 };
     BSTArray<BGSPerkEntry*> PerkEntryArrays[kEntryPointCount];
 };
@@ -8331,8 +8321,6 @@ public:
 class bhkPhysicsSystem {
 public:
     explicit bhkPhysicsSystem(hknpPhysicsSystemData&);
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     unsigned char systemData[0x28];
 };
 
@@ -8340,8 +8328,6 @@ class bhkNPCollisionObject : public NiRefObject {};
 class bhkNPCollisionObjectUnlinked : public bhkNPCollisionObject {
 public:
     bhkNPCollisionObjectUnlinked(unsigned int, bhkPhysicsSystem&);
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     unsigned char collisionData[0x20];
 };
 

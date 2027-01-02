@@ -287,7 +287,6 @@ void hk1AxisSweep::collide(const AabbInt* pa, int numA, const AabbInt* pb, int n
 // @f4 0x141984bb0  Havok/common/base/algorithm/collide/1axissweep/hk1AxisSweep.cpp:236
 int64_t hk1AxisSweep_collide(int64_t pa,int numA,int *pairsOut,int maxNumPairs,layout::hkPadSpu_int* numPairsSkipped)
 {
-  uint32_t *value1;
   uint32_t value3;
   int value4;
   int value5;
@@ -366,8 +365,7 @@ int64_t hk1AxisSweep_collide(int64_t pa,int numA,int *pairsOut,int maxNumPairs,l
             }
           }
           value11 += 0x20;
-          value1 = (uint32_t *)(value11 - 9);
-        } while (*value1 <= value3);
+        } while (*(uint32_t *)(value11 - 9) <= value3);
       }
       --numA;
       value9 += 8;

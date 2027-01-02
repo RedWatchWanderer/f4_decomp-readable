@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include <stdint.h>
@@ -138,7 +139,7 @@ BGSObjectInstanceExtra::BGSObjectInstanceExtra(const BGSObjectInstanceExtra& sou
     usItemIndex = source.usItemIndex;
 
     if (source.instanceData) {
-        void* storage = MemoryManager::Instance().Allocate(0x10, 0, false);
+        void* storage = operator new(0x10);
         if (storage) {
             instanceData = BSTDataBuffer_1_BSDataBufferHeapAllocator_ctor_BGSObjectInstanceExtra(storage, source.instanceData);
             return;
@@ -165,7 +166,7 @@ void BGSObjectInstanceExtra_dtor(BGSObjectInstanceExtra* self)
     self->vtbl = BGSObjectInstanceExtra_vftable;
     if (p) {
         BSTDataBuffer_1_BSDataBufferHeapAllocator_FreeBuffer(p);
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
         self->vtbl = BSExtraData_vftable;
     } else {
         self->vtbl = BSExtraData_vftable;
@@ -470,7 +471,7 @@ void* BGSObjectInstanceExtra_MakeCopy(BSExtraData* arCopy)
 
     if (arCopy->cEtype == EXTRA_OBJECTINSTANCE)
     {
-        void* memory = MemoryManager::Instance().Allocate(0x28, 0, false);
+        void* memory = operator new(0x28);
         if (memory)
         {
             void* result = BGSObjectInstanceExtra_ctor(memory, arCopy);
@@ -867,7 +868,7 @@ struct Thing {
     virtual void Set3D() = 0;
     virtual void ShouldBackgroundClone() = 0;
     virtual void IsReadyForAttach() = 0;
-    virtual void* getPart(void* arg) = 0;
+    virtual void* Get3D(void* arg) = 0;
     uint8_t pad08[0x12];
     uint8_t type;
     uint8_t pad1b[0x35];
@@ -917,7 +918,7 @@ void BGSObjectInstanceExtra_RecreateSubsegmentDamage(Thing* self, Thing* arRef, 
         if (testFlag(pactor->flags2d0, 26)) return;
         if (pactor->sub.HasKeyword(ppreventSubsegmentDamage, nullptr)) return;
     }
-    result = pactor->getPart(nullptr);
+    result = pactor->Get3D(nullptr);
     if (!result) return;
     void* pbodyPartData = Actor_GetBodyPartData(pactor);
     if (!pbodyPartData) return;
@@ -1115,7 +1116,7 @@ void BGSObjectInstanceExtra::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (pOld)
     {
         const_cast<BSTDataBuffer<1, BSDataBufferHeapAllocator>*>(pOld)->FreeBuffer();
-        MemoryManager::Instance().Deallocate(const_cast<void*>(static_cast<const void*>(pOld)), false);
+        operator delete(const_cast<void*>(static_cast<const void*>(pOld)));
         pValues = 0;
     }
 
@@ -1123,7 +1124,7 @@ void BGSObjectInstanceExtra::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     {
         BSTDataBuffer<1, BSDataBufferHeapAllocator>* pNew =
             reinterpret_cast<BSTDataBuffer<1, BSDataBufferHeapAllocator>*>(
-                MemoryManager::Instance().Allocate(0x10, 0, false));
+                operator new(0x10));
         if (pNew)
         {
             pNew->Initialize(uimodcount * 8);
@@ -2131,24 +2132,18 @@ TESForm* TESForm_GetFormByNumericID(uint32_t);
 
 uint32_t BGSObjectInstanceExtra_lambda_400aa30d_operator_call(lambda_400aa30d* self, layout::BGSMod_ObjectIndexData* arData)
 {
-    const uint32_t value1 = arData->uiObjectID;
-    TESForm* callResult1 = TESForm_GetFormByNumericID(value1);
+    TESForm* callResult1 = TESForm_GetFormByNumericID(arData->uiObjectID);
     if (callResult1 != 0) {
-        const uint8_t value3 = callResult1->cFormType;
-        if (value3 == 0x90) {
-            const uint64_t value4 = reinterpret_cast<uint64_t>(self->abIgnoreCollections);
-            const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value4);
+        if (callResult1->cFormType == 0x90) {
+            const uint8_t value5 = *reinterpret_cast<const uint8_t*>(self->abIgnoreCollections);
             if (value5 != 0) {
-                const uint32_t value6 = callResult1->iFormFlags;
-                if ((static_cast<uint8_t>((value6 >> 7)) & 1) == 0) {
-                    const uint64_t value7 = reinterpret_cast<uint64_t>(self->uiresult);
-                    *reinterpret_cast<uint32_t*>(value7) = (*reinterpret_cast<const uint32_t*>(value7) + 1);
+                if ((static_cast<uint8_t>((callResult1->iFormFlags >> 7)) & 1) == 0) {
+                    *reinterpret_cast<uint32_t*>(self->uiresult) = (*reinterpret_cast<const uint32_t*>(self->uiresult) + 1);
                     return 1;
                 }
                 return 1;
             }
-            const uint64_t value6 = reinterpret_cast<uint64_t>(self->uiresult);
-            *reinterpret_cast<uint32_t*>(value6) = (*reinterpret_cast<const uint32_t*>(value6) + 1);
+            *reinterpret_cast<uint32_t*>(self->uiresult) = (*reinterpret_cast<const uint32_t*>(self->uiresult) + 1);
             return 1;
         }
         return 1;
@@ -4362,30 +4357,18 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(layout::BGSTyped
     unsigned int i;
     __int64 v1013;
     __int64 v1014;
-    layout::BGSTypedKeywordValue* v1015;
-    unsigned int v1016;
     unsigned int v1017;
     __int64 typedKeywordByIndex;
-    __int64 v1031;
     __int64 v_lh3;
     BSScrapArray_BGSKeyword_ptr* parent;
-    __int64 v1033;
-    unsigned int v1034;
     unsigned int allocSize;
     __int64 v1036;
     unsigned int addUninitialized;
     __int64 v1050;
-    __int64 v1051;
     __int64 v1052;
-    __int64 v1053;
     __int64 v1054;
-    __int64 v1055;
     unsigned int parentGroupNumber;
-    BSTScrapHashMap_BGSKeyword* v1069;
     __int64 v1070;
-    __int64 v1071;
-    unsigned int v1072;
-    __int64 v1073;
     __int64 v1074;
     unsigned int v1088;
     int v_lh2;
@@ -4411,44 +4394,32 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(layout::BGSTyped
         v1013 = (__int64)BSTArrayBase_IAllocatorFunctor_vftable;
         v1014 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         do {
-            v1015 = self->pArray;
-            v1016 = (unsigned int)(2);
-            v1017 = (unsigned int)(*(unsigned short*)((char*)(v1015) + (unsigned __int64)(i)*2));
-            typedKeywordByIndex = BGSKeyword_GetTypedKeywordByIndex((int)(v1016), (int)(v1017));
-            v1031 = typedKeywordByIndex;
+            v1017 = (unsigned int)(*(unsigned short*)((char*)(self->pArray) + (unsigned __int64)(i)*2));
+            typedKeywordByIndex = BGSKeyword_GetTypedKeywordByIndex((int)(2), (int)(v1017));
             v_lh3 = typedKeywordByIndex;
             if (typedKeywordByIndex != (__int64)0) {
                 parent = aFunc->parentA;
-                v1033 = (__int64)&lframe;
-                v1034 = (unsigned int)(8);
                 allocSize = (unsigned int)(static_cast<int>(parent->uiAllocSize));
                 v1036 = reinterpret_cast<__int64>(parent) + (__int64)24;
                 lframe[0] = v1014;
                 lframe[1] = (__int64)(parent);
-                addUninitialized = BSTArrayBase_AddUninitialized(v1036, v1033, (int)(allocSize), (int)(v1034));
+                addUninitialized = BSTArrayBase_AddUninitialized(v1036, (__int64)&lframe, (int)(allocSize), (int)(8));
                 lframe[0] = v1013;
                 if (addUninitialized != (unsigned int)(-1)) {
                     v1050 = addUninitialized;
-                    v1051 = (__int64)(parent->pBuffer);
                     t10 = v1050 << 3;
-                    v1052 = v1051 + t10;
+                    v1052 = (__int64)(parent->pBuffer) + t10;
                     if (v1052 != (__int64)0) {
-                        *(__int64*)((char*)(v1052)) = v1031;
+                        *(__int64*)((char*)(v1052)) = typedKeywordByIndex;
                     }
                 }
-                v1053 = (__int64)(aFunc->pcurrarray);
-                v1054 = *(__int64*)((char*)(v1053));
+                v1054 = *(__int64*)((char*)(aFunc->pcurrarray));
                 if (v1054 != (__int64)0) {
-                    v1055 = v1031;
-                    parentGroupNumber = (int)BGSAttachParentArray_GetParentGroupNumber(v1054, v1055);
+                    parentGroupNumber = (int)BGSAttachParentArray_GetParentGroupNumber(v1054, typedKeywordByIndex);
                     if (parentGroupNumber != (unsigned int)0) {
-                        v1069 = aFunc->ownermap;
                         v1070 = (__int64)(aFunc->pcurrarray);
-                        v1071 = (__int64)&v_lh2;
-                        v1072 = (unsigned int)0;
-                        v1073 = v1031;
-                        v1074 = reinterpret_cast<__int64>(v1069) + (__int64)8;
-                        BSCRC32_GenerateCRC_uint64(v1071, v1073, (int)(v1072));
+                        v1074 = reinterpret_cast<__int64>(aFunc->ownermap) + (__int64)8;
+                        BSCRC32_GenerateCRC_uint64((__int64)&v_lh2, typedKeywordByIndex, (int)(0));
                         v1088 = (unsigned int)(v_lh2);
                         v1089 = ((__int64*)(v1074))[4];
                         v1090 = (__int64)&v_lh0;
@@ -6801,7 +6772,7 @@ BSTArrayHeapAllocator* BSTDataBuffer_1_BSDataBufferHeapAllocator_ctor_BGSObjectI
     if (arCopy->data) {
         const uint32_t uitotalsize = self->capacity + 4;
 
-        self->data = MemoryManager::Instance().Allocate(uitotalsize, 0, false);
+        self->data = ourMalloc(uitotalsize);
         memcpy_s(self->data, uitotalsize, arCopy->data, uitotalsize);
         return self;
     }
@@ -7892,7 +7863,7 @@ void* BSTDataBuffer_1_BSDataBufferHeapAllocator_scalar_deleting_dtor(void* objec
 {
     BSTDataBuffer_1_BSDataBufferHeapAllocator_FreeBuffer(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7915,7 +7886,7 @@ BSTScatterTableEntry_BGSKeyword_ptr_BGSAttachParentArray_ptr* BSTScatterTableEnt
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7934,7 +7905,7 @@ void* BGSObjectInstanceExtra::BGSObjectInstanceExtra_scalar_deleting_dtor(unsign
 {
     BGSObjectInstanceExtra_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7955,7 +7926,7 @@ BSExtraData* BSExtraData_scalar_deleting_dtor(BSExtraData* object, unsigned int 
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8055,7 +8026,7 @@ uint64_t DynamicMemoryManagementPol_char_1_Allocate(void* allocator, uint64_t ui
     if (uiSize > maxSize)
         clampedSize = maxSize;
 
-    void* block = MemoryManager::Instance().Allocate(clampedSize, 0, false);
+    void* block = operator new[](clampedSize);
     *destination = block;
 
     return block ? clampedSize : 0;
@@ -8066,7 +8037,7 @@ uint64_t DynamicMemoryManagementPol_char_1_Allocate(void* allocator, uint64_t ui
 namespace ns_BSDataBufferHeapAllocator_Allocate {
 void* BSDataBufferHeapAllocator_Allocate(uint32_t auiSize)
 {
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
+    return ourMalloc(auiSize);
 }
 }   // namespace ns_BSDataBufferHeapAllocator_Allocate
 
@@ -8118,7 +8089,7 @@ namespace ns_DynamicMemoryManagementPol_char_1_Deallocate {
 void DynamicMemoryManagementPol_char_1_Deallocate(void* aUnused, void** arpArray)
 {
     void* block = *arpArray;
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete[](block);
     *arpArray = NULL;
 }
 }   // namespace ns_DynamicMemoryManagementPol_char_1_Deallocate
@@ -8129,7 +8100,7 @@ namespace ns_BSDataBufferHeapAllocator_Free {
 void FreeOptionalHeapAllocation(void* apMemory)
 {
     if (apMemory) {
-        MemoryManager::Instance().Deallocate(apMemory, false);
+        ourFree(apMemory);
     }
 }
 }   // namespace ns_BSDataBufferHeapAllocator_Free
@@ -8138,7 +8109,7 @@ void FreeOptionalHeapAllocation(void* apMemory)
 namespace ns_BSTDataBuffer_1_BSDataBufferHeapAllocator_FreeBuffer {
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    ourFree(memory);
 }
 
 struct BSTDataBuffer_1_BSDataBufferHeapAllocator
@@ -9529,7 +9500,7 @@ namespace ns_BSTDataBuffer_1_BSDataBufferHeapAllocator_AllocateBuffer {
 class BSDataBufferHeapAllocator {
 public:
     // src: reasoned (heap allocation seen in disasm 0x140044640)
-    static void* Allocate(unsigned int auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    static void* Allocate(unsigned int auiSize) { return ourMalloc(auiSize); }
 };
 
 // src: PC_PDB_2019 BSTDataBuffer<1,BSDataBufferHeapAllocator> (16 bytes)

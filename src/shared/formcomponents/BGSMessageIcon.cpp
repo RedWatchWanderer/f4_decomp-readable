@@ -1,7 +1,7 @@
 // Functions of shared/formcomponents/BGSMessageIcon in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
@@ -16,16 +16,16 @@ extern "C" void TESIcon_ctor(void* self);
 
 struct BGSMessageIcon {
     void* vtable;
-    void* unk08;
+    void* Icon;
 };
 
 extern "C" BGSMessageIcon* BGSMessageIcon_ctor(BGSMessageIcon* self)
 {
     self->vtable = &BGSMessageIcon_vftable;
-    TESIcon_ctor(&self->unk08);
-    void** obj = static_cast<void**>(self->unk08);
+    TESIcon_ctor(&self->Icon);
+    void** obj = static_cast<void**>(self->Icon);
     void (*fn)(void*) = reinterpret_cast<void (*)(void*)>(obj[2]);
-    fn(&self->unk08);
+    fn(&self->Icon);
     return self;
 }
 }   // namespace ns_BGSMessageIcon_ctor
@@ -287,7 +287,7 @@ void* BGSMessageIcon_scalar_deleting_dtor(BGSMessageIcon* self, unsigned int fla
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;

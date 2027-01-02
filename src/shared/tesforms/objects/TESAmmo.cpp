@@ -28,6 +28,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14030c560  bsmain/BSModelDB.h:365
 namespace ns_TESAmmo_lambda_3763db3e_ctor {
@@ -500,6 +501,12 @@ bool TESAmmo::TESAmmo_Load(TESFile* apFile)
 
 // @f4 0x14030cfc0  shared/tesforms/objects/TESAmmo.cpp:96
 namespace ns_TESAmmo_InitItemImpl {
+struct TESAmmo
+{
+    char pad0[0x160];
+    uint64_t data_pProjectile; // +0x160
+};
+
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
@@ -521,7 +528,7 @@ void TESAmmo_InitItemImpl(uint64_t self, uint64_t arg2)
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult361);
             const uint64_t callResult581 = TESForm_GetFormByNumericID(outputValue1);
             const uint64_t callResult901 = RTDynamicCast(callResult581, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSProjectile_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(self + 0x160) = callResult901;
+            reinterpret_cast<TESAmmo*>(self)->data_pProjectile = callResult901;
         }
         TESForm_SetInitialized(self, 1);
     }
@@ -1569,15 +1576,11 @@ static __forceinline void Help_1(__int64& v1009, __int64& a0, __int64& v1010, __
 int TESAmmo_lambda_ac199c06_operator_call(__int64 self, __int64 arData)
 {
     int ret_p2;
-    __int64 v1011;
     __int64 v1010;
-    unsigned int v1113;
     struct { __int64 q[3]; } lframe;
     __int64 v1009;
 
 
-    __int64 v1012;
-    __int64 v1013;
     __int64 v1018;
     __declspec(align(8)) __int64 pnewSystem;
 
@@ -1592,13 +1595,9 @@ int TESAmmo_lambda_ac199c06_operator_call(__int64 self, __int64 arData)
     __int64 v1035;
 
     __int64 v1041;
-    __int64 v1050;
-    __int64 v1051;
     unsigned int v1056;
     __int64 v1065;
-    __int64 v1066;
 
-    __int64 v1080;
     unsigned int v1081;
     unsigned int v1082;
     __int64 v1083;
@@ -1606,8 +1605,6 @@ int TESAmmo_lambda_ac199c06_operator_call(__int64 self, __int64 arData)
 
 
     int ad6e;
-    int v1106;
-    unsigned int v1109;
 
     {
         __int64& v1009_in1 = v1009;
@@ -1618,20 +1615,15 @@ int TESAmmo_lambda_ac199c06_operator_call(__int64 self, __int64 arData)
         v1009_in1 = a0_in1;
         v1010_in1 = *(__int64*)((char*)(a1_in1));
     }
-    v1011 = arData;
-    v1012 = *(__int64*)((char*)(v1010));
-    v1013 = arData + (__int64)8;
-    v1018 = ((bhkPhysicsSystem*)(v1010))->s40(v1013);
+    v1018 = ((bhkPhysicsSystem*)(v1010))->s40(arData + (__int64)8);
     pnewSystem = v1018;
     __int64 v1071;
-    __int64 v1036;
 
     __int64 v1027;
     __int64 v1033;
     if (v1018 != (__int64)0) {
         __int64 v1086;
         __int64 v1031;
-        __int64 v1085;
         v1027 = *(__int64*)((char*)(v1009));
         *(unsigned char*)((char*)(v1027)) = (bool)((unsigned char)1);
         v1028 = *(__int64*)((char*)(v1009) + 8);
@@ -1644,26 +1636,21 @@ int TESAmmo_lambda_ac199c06_operator_call(__int64 self, __int64 arData)
                 v1032 = (unsigned int)0;
                 *(__int64*)((char*)((__int64)&lframe) + 8u) = v1031;
                 v1033 = (__int64)&pnewSystem;
-                *(__int64*)((char*)((__int64)&lframe)) = v1011;
+                *(__int64*)((char*)((__int64)&lframe)) = arData;
                 *(__int64*)((char*)((__int64)&lframe) + 16) = v1033;
                 if (v1030 != (__int64)0) {
                     v1034 = *(__int64*)((char*)(v1030) + 256);
                     if (v1034 != (__int64)0) {
                         v1035 = *(__int64*)((char*)(v1034));
-                        v1036 = v1034;
-                        v1041 = ((__int64 (*)(__int64))(*(__int64*)((char*)(v1035) + 200)))(v1036);
+                        v1041 = ((__int64 (*)(__int64))(*(__int64*)((char*)(v1035) + 200)))(v1034);
                         if (v1041 != (__int64)0) {
-                            v1051 = v1034;
-                            v1050 = (__int64)&lframe;
-                            v1056 = TESAmmo_lambda_ad6e5855_operator_call(v1050, v1051);
+                            v1056 = TESAmmo_lambda_ad6e5855_operator_call((__int64)&lframe, v1034);
                             v1032 = v1056;
                         }
                     }
                     if (v1032 != (unsigned int)2) {
                     v1065 = *(__int64*)((char*)(v1030));
-                    v1066 = v1030;
-                    v1071 = ((__int64 (*)(__int64))(*(__int64*)((char*)(v1065) + 32)))(v1066);
-                    v1080 = v1071;
+                    v1071 = ((__int64 (*)(__int64))(*(__int64*)((char*)(v1065) + 32)))(v1030);
                     if (v1071 != (__int64)0) {
                         v1081 = (int)(*(unsigned short*)((char*)(v1071) + 306));
                         v1082 = (unsigned int)0;
@@ -1671,11 +1658,10 @@ int TESAmmo_lambda_ac199c06_operator_call(__int64 self, __int64 arData)
                             v1083 = (unsigned int)0;
                             LocalL:;
                             if (v1032 != (unsigned int)1) {
-                                v1084 = (*(__int64*)((char*)(v1080) + 296));
+                                v1084 = (*(__int64*)((char*)(v1071) + 296));
                                 v1086 = *(__int64*)((char*)(v1083) + v1084);
-                                v1085 = (__int64)&lframe;
                                 v1086 = *(__int64*)((char*)(v1083) + v1084);
-                                ad6e = BSVisit_TraverseScenegraphNPCollision_lambda_ad6e5855(v1086, v1085);
+                                ad6e = BSVisit_TraverseScenegraphNPCollision_lambda_ad6e5855(v1086, (__int64)&lframe);
                                 v1032 = (unsigned int)(ad6e);
                                 v1082 = v1082 + 1;
                                 v1083 = v1083 + (__int64)8;
@@ -2275,16 +2261,16 @@ extern "C" {
 struct TargetObject {
     uint64_t field_00;
     uint64_t field_08;
-    uint64_t field_10;
-    uint32_t field_18;
+    uint64_t BodyIdxA_pBuffer;
+    uint32_t iSize;
 };
 
 void bhkUtilFunctions_SystemIndexData_dtor(TargetObject* self) {
     TargetObject* sub_obj = reinterpret_cast<TargetObject*>(reinterpret_cast<uint8_t*>(self) + 8);
 
-    if (self->field_10 != 0) {
+    if (self->BodyIdxA_pBuffer != 0) {
         BSScrapArrayAllocator_Deallocate(sub_obj);
-        sub_obj->field_18 = 0;
+        sub_obj->iSize = 0;
     }
 
     BSTArrayBase_dtor((reinterpret_cast<uint8_t*>(sub_obj) + 0x18));
@@ -2314,7 +2300,7 @@ ConcreteFormFactory<TESAmmo, 44>* ConcreteFormFactory_TESAmmo_44_scalar_deleting
 {
     object->ConcreteFormFactory<TESAmmo, 44>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2345,7 +2331,7 @@ ConcreteFormFactory<TESAmmo, 44>* ConcreteObjectFormFactory_TESAmmo_44_20_1_scal
 {
     object->ConcreteFormFactory<TESAmmo, 44>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2416,7 +2402,7 @@ TESAmmo* TESAmmo_scalar_deleting_dtor(TESAmmo* object, uint32_t deletionFlags)
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2504,7 +2490,7 @@ TESAmmo* ConcreteFormFactory<TESAmmo, static_cast<ENUM_FORM_ID>(44)>::Create()
     const int initialized = 2;
 
     const size_t formSize = 0x1b0;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESAmmo_ctor(storage);
     }

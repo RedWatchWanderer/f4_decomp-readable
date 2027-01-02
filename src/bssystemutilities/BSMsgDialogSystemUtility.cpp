@@ -8,7 +8,7 @@
 #include <sstream>
 #include <stdlib.h>
 #include "types/BSMsgDialogSystemUtility.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14292d7e0  bssystemutilities/BSMsgDialogSystemUtility.cpp:25
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -59,7 +59,7 @@ void* BSMsgDialogSystemUtility::BSMsgDialogSystemUtility_scalar_deleting_dtor(un
 {
 	this->BSMsgDialogSystemUtility::~BSMsgDialogSystemUtility();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

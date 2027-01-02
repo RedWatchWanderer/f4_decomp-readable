@@ -1290,7 +1290,7 @@ struct hkDataObject;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* m_object; // +0x0
 };
 
 struct hkResult
@@ -1308,14 +1308,14 @@ Object* Reader_requireReferenceInfo(void*, void*, void*, void*);
 void* Reader_setReferencedObject(void* apArg1, hkResult* apArg2, void* id, hkDataObject* obj)
 {
     Object* result = Reader_requireReferenceInfo(apArg1, id, id, obj);
-    if (result->m0 != 0)
+    if (result->m_object != 0)
     {
         apArg2->m_enum = 1;
         return apArg2;
     }
     void* value2 = obj->m_impl;
     apArg2->m_enum = 0;
-    result->m0 = value2;
+    result->m_object = value2;
     return apArg2;
 }
 }   // namespace ns_Reader_setReferencedObject
@@ -2095,7 +2095,7 @@ public:
 
     enum Token
     {
-        TOKEN_ERROR
+        TOKEN_ERROR = 6
     };
 
     virtual ~hkXmlStreamParser() throw();

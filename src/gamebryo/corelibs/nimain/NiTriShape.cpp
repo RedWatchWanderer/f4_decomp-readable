@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <xmmintrin.h>
@@ -108,11 +109,11 @@ void NiTriShape_SaveBinary(void)
 }
 
 // @f4 0x141bc9dc0  gamebryo/corelibs/nimain/NiTriShape.cpp:161
-void NiTriBasedGeom_IsEqual();
+bool NiTriBasedGeom_IsEqual();
 
-void NiTriShape_IsEqual(void)
+bool NiTriShape_IsEqual(void)
 {
-    NiTriBasedGeom_IsEqual();
+    return NiTriBasedGeom_IsEqual();
 }
 
 // @f4 0x141bc9dd0  gamebryo/corelibs/nimain/NiTriShape.cpp:138
@@ -164,7 +165,7 @@ void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 
 void* NiTriShape_ctor_NiColorA_NiPoint2(NiTriShape* self, uint16_t usVertices, Ptr pkVertex, Ptr pkNormal, Ptr pkColor, Ptr pkTexture, uint32_t eNBTMethod, uint16_t usTriangles, void* pusTriList)
 {
-    void* data = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* data = operator new(0x90);
     if (0 != data)
     {
         data = NiTriShapeData_ctor_NiColorA_NiPoint2(data, usVertices, pkVertex, pkNormal, pkColor, pkTexture, eNBTMethod, usTriangles, pusTriList);
@@ -190,7 +191,7 @@ void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 
 void* NiTriShape_ctor_NiPoint2_DataFlags(NiTriShape* self, uint16_t usVertices, Ptr pkVertex, Ptr pkNormal, void* pkTexture, uint32_t eNBTMethod, uint16_t usTriangles, void* pusTriList)
 {
-    void* data = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* data = operator new(0x90);
     if (data)
     {
         data = NiTriShapeData_ctor_NiPoint2_DataFlags(data, usVertices, pkVertex, pkNormal, pkTexture, eNBTMethod, usTriangles, pusTriList);
@@ -215,7 +216,7 @@ void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 
 void* NiTriShape_ctor_ushort_NiPoint2(NiTriShape* self, uint16_t usVertices, Ptr pkVertex, Ptr pkTexture, uint16_t usTriangles, void* pusTriList)
 {
-    void* data = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* data = operator new(0x90);
     if (data)
     {
         data = NiTriShapeData_ctor_ushort_NiPoint2(data, usVertices, pkVertex, pkTexture, usTriangles, pusTriList);
@@ -240,7 +241,7 @@ void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 
 void* NiTriShape_ctor_NiColorA_DataFlags(NiTriShape* self, uint16_t usVertices, Ptr pkVertex, Ptr pkNormal, void* pkColor, uint32_t eNBTMethod, uint16_t usTriangles, void* pusTriList)
 {
-    void* data = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* data = operator new(0x90);
     if (data)
     {
         data = NiTriShapeData_ctor_NiColorA_DataFlags(data, usVertices, pkVertex, pkNormal, pkColor, eNBTMethod, usTriangles, pusTriList);
@@ -265,7 +266,7 @@ void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 
 void* NiTriShape_ctor_ushort_NiColorA(NiTriShape* self, uint16_t usVertices, Ptr pkVertex, Ptr pkColor, uint16_t usTriangles, void* pusTriList)
 {
-    void* data = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* data = operator new(0x90);
     if (data)
     {
         data = NiTriShapeData_ctor_ushort_NiColorA(data, usVertices, pkVertex, pkColor, usTriangles, pusTriList);
@@ -315,7 +316,7 @@ public:
 NiTriShape::NiTriShape(uint16_t usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex,
                        uint16_t usTriangles, uint16_t* pusTriList)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* memory = operator new(0x90);
     NiTriShapeData* data = memory ? NiTriShapeData_ctor_ushort_NiGeometryData(memory, usVertices, pkVertex, usTriangles, pusTriList) : 0;
 
     NiTriBasedGeom_ctor_NiTriBasedGeomData(this, data);
@@ -367,19 +368,19 @@ void NiTriShape_CopyTo(void)
 
 // @f4 0x141bca4a0  gamebryo/corelibs/nimain/NiTriShape.cpp:104
 namespace ns_NiTriShape_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiTriShape.  src: RTTI
 extern const void* const NiTriShape_vftable[];
 
-struct CombatInventoryItem {
+struct NiTriShape {
     const void* const* vftable;
 
-    CombatInventoryItem* NiTriShape_ctor();
+    NiTriShape* NiTriShape_ctor();
 };
 // Base class constructor.
-void NiTriBasedGeom_ctor(CombatInventoryItem* item);
+void NiTriBasedGeom_ctor(NiTriShape* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiTriShape_ctor()
+// src: RTTI - NiTriShape constructor.
+NiTriShape* NiTriShape::NiTriShape_ctor()
 {
     NiTriBasedGeom_ctor(this);
     vftable = NiTriShape_vftable;

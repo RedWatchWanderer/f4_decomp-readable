@@ -2,7 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -65,9 +65,6 @@ struct MemoryContext {
     explicit MemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
     ~MemoryContext() { etMemContextS = previous; }
 };
-static inline void FreeMemory(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
-}
 extern void ImageSpaceManager_InitEffects(ImageSpaceManager* self);
 extern void ImageSpaceManager_InitGeometry(ImageSpaceManager* self);
 extern void ImageSpaceManager_ResetToBaseData(ImageSpaceManager* self);
@@ -90,8 +87,8 @@ void ImageSpaceManager::Initialize() {
     }
     {
         MemoryContext freeContext(31);
-        FreeMemory(BSImagespaceShader_DefaultParam_pfVertexConstantGroup);
-        FreeMemory(BSImagespaceShader_DefaultParam_pfPixelConstantGroup);
+        operator delete[](BSImagespaceShader_DefaultParam_pfVertexConstantGroup);
+        operator delete[](BSImagespaceShader_DefaultParam_pfPixelConstantGroup);
     }
     kRefractionTint.r = 0.0f;
     kRefractionTint.g = 0.0f;

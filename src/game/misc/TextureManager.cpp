@@ -10,7 +10,7 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
@@ -103,7 +103,7 @@ struct ProcessObjectsCheck {
 
 extern "C" ProcessObjectsCheck* ProcessObjectsCheck_ctor(ProcessObjectsCheck* self)
 {
-    ProcessObjectsLocal* obj = static_cast<ProcessObjectsLocal*>(MemoryManager::Instance().Allocate(0x58, false, false));
+    ProcessObjectsLocal* obj = static_cast<ProcessObjectsLocal*>(operator new(0x58));
     void* zero = nullptr;
     if (obj != nullptr) {
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x10) = zero;
@@ -126,9 +126,9 @@ extern "C" ProcessObjectsCheck* ProcessObjectsCheck_ctor(ProcessObjectsCheck* se
 
 // @f4 0x140d698c0  game/misc/TextureManager.cpp:1557
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ProcessObjectsCheck_dtor(char* self)
+void ProcessObjectsCheck_dtor(ProcessObjectsCheck* self)
 {
-    char* process = *reinterpret_cast<char**>(self);
+    char* process =reinterpret_cast<char*&>(self->pProcess);
     if (process != 0) {
         (*reinterpret_cast<void (***)(char*, uint32_t)>((process + 0x8)))[0]((process + 0x8), 1);
     }
@@ -193,8 +193,7 @@ bool ProcessObjectsCheck::CheckFinished() {
 void ProcessObjectsCheck_Run(ProcessObjectsCheck* self)
 {
     self->bRunning = true;
-    ProcessObjectsLocal* value1 = self->pProcess;
-    value1->Run();
+    self->pProcess->Run();
 }
 
 // @f4 0x140d69940  game/misc/TextureManager.cpp:1571
@@ -885,16 +884,16 @@ extern "C" uint8_t TextureUpdateStage_bRoundToggleS;
 
 struct Cls {
     uint8_t unk00[0x128];
-    void** unk128;
+    void** m_kChildren_m_pBase;
     uint8_t unk130[2];
-    uint16_t unk132;
+    uint16_t m_kChildren_m_usSize;
     uint8_t unk134[0x104];
-    void* unk238;
+    void* pBSPortalGraph;
 };
 
 struct Cls_b {
     uint8_t unk00[0x60];
-    Cls* unk60;
+    Cls* spGrassNode;
 };
 
 extern "C" void ResetAllToggles()
@@ -905,13 +904,13 @@ extern "C" void ResetAllToggles()
     Cls* psn = static_cast<Cls*>(BSShaderManager_St);
     uint32_t i = 0;
     if (psn != nullptr) {
-        if (psn->unk132 > 8) {
-            ResetToggle(psn->unk128[8]);
+        if (psn->m_kChildren_m_usSize > 8) {
+            ResetToggle(psn->m_kChildren_m_pBase[8]);
         }
-        if (psn->unk132 > 9) {
-            ResetToggle(psn->unk128[9]);
+        if (psn->m_kChildren_m_usSize > 9) {
+            ResetToggle(psn->m_kChildren_m_pBase[9]);
         }
-        void* pgraph = psn->unk238;
+        void* pgraph = psn->pBSPortalGraph;
         if (pgraph != nullptr) {
             uint32_t I = i;
             if (BSPortalGraph_GetAlwaysRenderArrayCount(pgraph) != 0) {
@@ -925,12 +924,12 @@ extern "C" void ResetAllToggles()
     }
 
     Cls_b* rax = static_cast<Cls_b*>(BSTSingletonSDMBase_pinstanceS_BGSGrassManager);
-    Cls* proot = rax->unk60;
-    if (static_cast<uint16_t>(i) < proot->unk132) {
+    Cls* proot = rax->spGrassNode;
+    if (static_cast<uint16_t>(i) < proot->m_kChildren_m_usSize) {
         uint32_t count;
         do {
-            ResetToggle(proot->unk128[i]);
-            count = proot->unk132;
+            ResetToggle(proot->m_kChildren_m_pBase[i]);
+            count = proot->m_kChildren_m_usSize;
             ++i;
         } while (i < count);
     }
@@ -1557,6 +1556,19 @@ extern "C" ArchiveCacheEvent* ArchiveCacheEvent_ctor(ArchiveCacheEvent* self)
 
 // @f4 0x140d6b0d0  game/misc/TextureManager.cpp:1451
 namespace ns_ProcessObjectsLocal_ctor {
+struct ProcessObjectsLocal
+{
+    char pad0[0x10];
+    char* pPlayer3d; // +0x10
+    char* pPlayer3d1stPerson; // +0x18
+    unsigned int uiWantState; // +0x20
+    char pad24[0xC];
+    char* pRoot; // +0x30
+    char pad38[0x18];
+    char Undo; // +0x50
+    char Wait; // +0x51
+};
+
 void BSTextureStreamer_TextureModifyBatch_ctor(char*);
 extern char ProcessObjectsLocal_vftable_TextureUpdateStage[];
 extern char ProcessObjectsLocal_vftable_BSShaderProperty[];
@@ -1564,16 +1576,17 @@ extern char ProcessObjectsLocal_vftable_BSShaderProperty[];
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* ProcessObjectsLocal_ctor(char* self, char* apRoot, bool aUndo, bool aWait)
 {
+    ProcessObjectsLocal* pThis = reinterpret_cast<ProcessObjectsLocal*>(self);
     *reinterpret_cast<char**>((self + 0x24)) = reinterpret_cast<char*>(0x1000000);
-    *reinterpret_cast<char**>((self + 0x10)) = 0;
-    *reinterpret_cast<char**>((self + 0x18)) = 0;
-    *reinterpret_cast<uint32_t*>((self + 0x20)) = 0;
+    pThis->pPlayer3d = 0;
+    pThis->pPlayer3d1stPerson = 0;
+    pThis->uiWantState = 0;
     *reinterpret_cast<char**>(((self + 0x38) - 0x38)) = ProcessObjectsLocal_vftable_TextureUpdateStage;
     *reinterpret_cast<char**>(((self + 0x38) - 0x30)) = ProcessObjectsLocal_vftable_BSShaderProperty;
     BSTextureStreamer_TextureModifyBatch_ctor((self + 0x38));
-    *((self + 0x50)) = aUndo;
-    *((self + 0x51)) = aWait;
-    *reinterpret_cast<char**>((self + 0x30)) = apRoot;
+    pThis->Undo = aUndo;
+    pThis->Wait = aWait;
+    pThis->pRoot = apRoot;
     return self;
 }
 }   // namespace ns_ProcessObjectsLocal_ctor
@@ -1925,7 +1938,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSResource::CacheEvent>* object, uns
 {
     object->BSTEventSink<BSResource::CacheEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1955,7 +1968,7 @@ void* ArchiveCacheEvent_scalar_deleting_dtor(ArchiveCacheEvent* apArg1, int apAr
     apArg1->m0 = BSTEventSink_BSResource_CacheEvent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1980,7 +1993,7 @@ void* BSTEventSink<CellAttachDetachEvent>::CellDetachWatcher_scalar_deleting_dto
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2003,7 +2016,7 @@ void* ScalarDeletingDestructor(BSShaderProperty::ForEachVisitor* object, unsigne
 {
     object->BSShaderProperty::ForEachVisitor::~ForEachVisitor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2021,7 +2034,7 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2039,7 +2052,7 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2057,7 +2070,7 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2075,7 +2088,7 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2092,7 +2105,7 @@ char* ProcessObjects_scalar_deleting_dtor(char* arg0, uint8_t arg1)
     *reinterpret_cast<char**>(arg0) = ProcessObjects_vftable;
     *reinterpret_cast<char**>((arg0 + 0x8)) = BSShaderProperty_ForEachVisitor_vftable;
     if ((arg1 & 1) != 0) {
-        MemoryManager::Instance().Deallocate(arg0, false);
+        operator delete(arg0);
     }
     return arg0;
 }
@@ -2110,7 +2123,7 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2128,7 +2141,7 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2146,7 +2159,7 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2164,7 +2177,7 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2193,7 +2206,7 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
     object->vtable = ProcessObjects_vftable;
     object->vtable08 = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2775,11 +2788,10 @@ extern uint64_t BSShaderManager_St;
 
 uint64_t ProcessObjects2_Run(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = BSShaderManager_St;
-    if (value1 != 0) {
-        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x132);
+    if (BSShaderManager_St != 0) {
+        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(BSShaderManager_St + 0x132);
         if (!(value2 <= 8)) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
+            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St + 0x128);
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x40);
             return ProcessObjects_UpdateRec(self, value4, arg3, arg4);
         }
@@ -2797,11 +2809,10 @@ extern uint64_t BSShaderManager_St;
 
 uint64_t ProcessObjects3_Run(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = BSShaderManager_St;
-    if (value1 != 0) {
-        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x132);
+    if (BSShaderManager_St != 0) {
+        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(BSShaderManager_St + 0x132);
         if (!(value2 <= 9)) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
+            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St + 0x128);
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x48);
             return ProcessObjects_UpdateRec(self, value4, arg3, arg4);
         }

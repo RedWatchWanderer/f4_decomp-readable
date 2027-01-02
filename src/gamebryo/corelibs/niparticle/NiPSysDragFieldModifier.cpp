@@ -9,7 +9,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 #include "shared/NiBinaryStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c6e0a0  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:219
 namespace ns_NiPSysDragFieldModifier_CreateClone {
@@ -45,7 +45,7 @@ struct NiPSysDragFieldModifier
 NiObject* NiPSysDragFieldModifier_CreateClone(NiPSysDragFieldModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysDragFieldModifier_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysDragFieldModifier), 0, false);
+	void* memory = operator new(sizeof(NiPSysDragFieldModifier));
 	NiPSysDragFieldModifier* clone;
 	if (memory) {
 		NiPSysFieldModifier_ctor(memory);
@@ -185,7 +185,7 @@ void NiPSysDragFieldModifier_SaveBinary(int64_t self,int64_t kStream)
   uint8_t bBool [8];
   NiPSysFieldModifier_SaveBinary();
   bBool[0] = *(uint8_t *)&((fields::NiPSysDragFieldModifier *)self)->m_bUseDirection;
-  int64_t *ostr = *(int64_t **)(kStream + 0x3a0);
+  int64_t *ostr = reinterpret_cast<int64_t *&>(reinterpret_cast<NiStream*>(kStream)->m_pkOstr);
   int64_t value2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(reinterpret_cast<const void*>(bBool), (uint64_t)(1));
   ostr[1] += value2;
   NiPoint3_SaveBinary((uint64_t)(self + 0x54),(uint64_t)(kStream));
@@ -223,7 +223,7 @@ NiPSysDragFieldModifier* NiPSysDragFieldModifier_CreateObject()
     SavedState saved;
     saved.value = etMemContextS;
     etMemContextS = 0x3e;
-    NiPSysDragFieldModifier* pkObject = (NiPSysDragFieldModifier*)MemoryManager::Instance().Allocate(0x60, 0, false);
+    NiPSysDragFieldModifier* pkObject = (NiPSysDragFieldModifier*)operator new(0x60);
     if (pkObject)
     {
         NiPSysFieldModifier_ctor(pkObject);
@@ -465,7 +465,7 @@ void* NiPSysDragFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

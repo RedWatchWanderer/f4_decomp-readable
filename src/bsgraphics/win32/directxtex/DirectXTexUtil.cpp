@@ -1,7 +1,7 @@
 // Functions of bsgraphics/win32/directxtex/DirectXTexUtil in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <dxgiformat.h>
 #include <d3d11.h>
 #include <string.h>
@@ -293,7 +293,7 @@ int32_t Blob::DirectX_Blob_Initialize(size_t size)
 
     DirectX_Blob_Release(this);
 
-    _buffer = MemoryManager::Instance().Allocate(size, 16, true);
+    _buffer = ourMemalign(16, size);
     if (!_buffer)
     {
         DirectX_Blob_Release(this);
@@ -313,7 +313,7 @@ namespace ns_DirectX_Blob_Release {
 // _aligned_free through the game's memory manager
 static inline void AlignedFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, true);
+    ourMemalignFree(memory);
 }
 
 struct Blob

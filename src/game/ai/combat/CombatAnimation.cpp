@@ -396,15 +396,15 @@ struct CombatAnimation
 	unsigned __int64 ActionData_spRef;
 	char pad10[0x8];
 	unsigned __int64 ActionData_pAction;
-    void CanExecute();
+    bool CanExecute();
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESIdleManager;
-void TESIdleManager_HasAction(unsigned __int64, unsigned __int64, unsigned __int64);
+bool TESIdleManager_HasAction(unsigned __int64, unsigned __int64, unsigned __int64);
 
-void CombatAnimation::CanExecute()
+bool CombatAnimation::CanExecute()
 {
-	TESIdleManager_HasAction(BSTSingletonSDMBase_pinstanceS_TESIdleManager, ActionData_spRef, ActionData_pAction);
+	return TESIdleManager_HasAction(BSTSingletonSDMBase_pinstanceS_TESIdleManager, ActionData_spRef, ActionData_pAction);
 }
 }   // namespace ns_CombatAnimation_CanExecute
 
@@ -755,7 +755,7 @@ namespace ns_CombatAnimation_GetLength {
 struct CombatAnimation
 {
     unsigned char pad60[0x60];
-    float field60;            // 0x60
+    float ClipData;            // 0x60
 };
 
 extern "C" bool CombatAnimation_LoadClipData(void* self);
@@ -765,7 +765,7 @@ extern "C" float AnimationSystemUtils_GetAnimationEndTime(float* value);
 extern "C" float CombatAnimation_GetLength(CombatAnimation* self)
 {
     if (CombatAnimation_LoadClipData(self))
-        return AnimationSystemUtils_GetAnimationEndTime(&self->field60);
+        return AnimationSystemUtils_GetAnimationEndTime(&self->ClipData);
     return 0.0f;
 }
 }   // namespace ns_CombatAnimation_GetLength

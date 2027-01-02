@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "shared/NiBinaryStream.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c4d610  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:276
 namespace ns_NiEulerRotKey_CreateFromStream {
@@ -18,7 +19,6 @@ public:
     enum KeyType { NOINTERP, LINKEY, BEZKEY, TCBKEY, EULERKEY, STEPKEY, NUMKEYTYPES };
     NiAnimationKey() : m_fTime(-1.0f) {}
     ~NiAnimationKey() {}
-    static void* operator new[](size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete[](void* pvMem);
     float m_fTime;
 };

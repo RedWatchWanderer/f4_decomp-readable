@@ -26,6 +26,7 @@
 #include "BSTHashMap.h"
 #include "BSTScrapHashMap.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141734a60  bsanimation/BSRagdollUtils.cpp:26
 namespace ns_hkbnpSerializedRagdollInterfaceClass_ctor {
@@ -129,11 +130,11 @@ namespace ns_hkbnpSerializedRagdollInterface_setSkeleton {
 class hkbnpSerializedRagdollInterface
 {
 public:
-    virtual void setPoseWorldSpace(hkQsTransformf const* pose);
+    virtual void setSkeleton(hkaSkeleton const* pose);
 };
 
 // src: PC_PDB_2019 0x141734c70
-void hkbnpSerializedRagdollInterface::setPoseWorldSpace(hkQsTransformf const* pose)
+void hkbnpSerializedRagdollInterface::setSkeleton(hkaSkeleton const* pose)
 {
 }
 }   // namespace ns_hkbnpSerializedRagdollInterface_setSkeleton
@@ -158,11 +159,11 @@ namespace ns_hkbnpSerializedRagdollInterface_setPoseWorldSpace {
 class hkbnpSerializedRagdollInterface
 {
 public:
-    virtual void removeFromWorld() const;
+    virtual void setPoseWorldSpace() const;
 };
 
 // src: PC_PDB_2019 0x141734c90
-void hkbnpSerializedRagdollInterface::removeFromWorld() const
+void hkbnpSerializedRagdollInterface::setPoseWorldSpace() const
 {
 }
 }   // namespace ns_hkbnpSerializedRagdollInterface_setPoseWorldSpace
@@ -760,9 +761,9 @@ template <class Entry>
 struct BSTScatterTableHeapAllocator {
     Entry* Allocate(uint32_t count)
     {
-        return static_cast<Entry*>(MemoryManager::Instance().Allocate(count * sizeof(Entry), 0, false));
+        return static_cast<Entry*>(ourMalloc(count * sizeof(Entry)));
     }
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
     Entry* entries;

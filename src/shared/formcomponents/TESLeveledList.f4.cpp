@@ -20,6 +20,7 @@
 #include "shared/BGSLocalizedString.h"
 #include "shared/BGSPreloadable.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include "types/ContainerItemExtra.h"
 #include "types/BGSKeyword.h"
@@ -58,9 +59,6 @@ struct LEVELED_OBJECT {
   signed char cChanceNone;
   LEVELED_OBJECT() : pForm(0), pItemExtra(0), sCount(1), sLevel(1), cChanceNone(0) {}
   ~LEVELED_OBJECT();
-  static void *operator new[](size_t bytes) throw() {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
   void LEVELED_OBJECT_vector_deleting_dtor(unsigned);
 };
 // src: reasoned from leveled entries and script-added slot maintenance.
@@ -156,10 +154,8 @@ struct LEVELED_OBJECT {
         delete pItemExtra;
     }
 
-    static void* operator new[](size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
-    static void operator delete[](void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     TESForm* pForm;
     ContainerItemExtra* pItemExtra;
@@ -577,10 +573,6 @@ public:
     void Copy(const ContainerItemExtra* source);
     bool IsDefault() const;
 
-    static void* operator new(size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
 private:
     TESForm* pOwnerForm;
     union {
@@ -594,10 +586,6 @@ private:
 struct LEVELED_OBJECT {
     LEVELED_OBJECT() throw() : pForm(nullptr), pItemExtra(nullptr), sCount(1), sLevel(1), cChanceNone(0) {}
     ~LEVELED_OBJECT();
-
-    static void* operator new[](size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     TESForm* pForm;
     ContainerItemExtra* pItemExtra;
@@ -1075,9 +1063,6 @@ struct LEVELED_OBJECT {
     unsigned char cChanceNone;
     LEVELED_OBJECT() : pForm(0), pItemExtra(0), sCount(1), sLevel(1), cChanceNone(0) {}
     ~LEVELED_OBJECT();
-    static void *operator new[](size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
 };
 class TESLeveledList {
@@ -1120,7 +1105,7 @@ void TESLeveledList::RemoveAllScriptAddedLeveledObjects() {
     }
     ucScriptListCount = 0;
     LEVELED_OBJECT **scriptEntries = pScriptAddedListA;
-    MemoryManager::Instance().Deallocate(scriptEntries, false);
+    operator delete[](scriptEntries);
     pScriptAddedListA = 0;
 }
 }   // namespace ns_TESLeveledList_RemoveAllScriptAddedLeveledObjects

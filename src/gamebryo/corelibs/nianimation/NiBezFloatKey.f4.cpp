@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiBezFloatKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "shared/NiBinaryStream.h"
@@ -25,7 +26,6 @@ class NiAnimationKey {
 public:
     NiAnimationKey() : m_fTime(-1.0f) {}
     ~NiAnimationKey() {}
-    static void* operator new[](size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete[](void* pvMem);
     float m_fTime;
 };
@@ -62,11 +62,6 @@ NiAnimationKey* NiBezFloatKey::CreateFromStream(NiStream& stream, unsigned int u
 // src: PDB 1.10.155 name NiBezFloatKey::CreateArray.
 
 struct Elem {
-    void* operator new[](size_t bytes)
-    {
-        return MemoryManager::Instance().Allocate(bytes, 0, false);
-    }
-
     void operator delete[](void*) {}
 
     uint32_t value;
@@ -88,10 +83,6 @@ namespace ns_NiBezFloatKey_Insert {
 class NiMemObject
 {
 public:
-    static void* operator new[](size_t stSize)
-    {
-        return MemoryManager::Instance().Allocate(stSize, 0, false);
-    }
     static void operator delete[](void* pvMem, size_t)
     {
         MemoryManager::Instance().Deallocate(pvMem, false);

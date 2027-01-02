@@ -19,7 +19,7 @@
 #include "types/BGSInstanceNamingRules.h"
 #include "types/BGSBaseAlias.h"
 #include "types/BGSSoundDescriptorForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413f3780  game/script/bindings/BGSTESLevSpellBindings.cpp:51
 extern "C" {
@@ -74,14 +74,14 @@ struct VMHolder {
 // src: PC_PDB_2019 0x1413f3780
 void BindTESLevSpellToScript(VMHolder* holder) {
     AutoTag guard(0x17);
-    NativeFn* obj0 = reinterpret_cast<NativeFn*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    NativeFn* obj0 = reinterpret_cast<NativeFn*>(operator new(0x58));
     if (obj0) {
         obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction2_TESLevSpell_void_TESForm_unsigned_int_ctor(obj0, "AddForm", "LeveledSpell", &GameScript_mem_LeveledSpell_AddForm, holder));
     } else {
         obj0 = 0;
     }
     holder->pPtr->BindNativeMethod(obj0);
-    NativeFn* obj1 = reinterpret_cast<NativeFn*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    NativeFn* obj1 = reinterpret_cast<NativeFn*>(operator new(0x58));
     if (obj1) {
         BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(obj1, "Revert", "LeveledSpell", false, 0);
         obj1->vtbl = BSScript_NativeFunction0_TESLevSpell_void_vftable;

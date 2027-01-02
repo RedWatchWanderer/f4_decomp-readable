@@ -10,7 +10,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "shared/Collector.h"
@@ -2170,7 +2170,7 @@ void* TBO_InstanceData_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2211,7 +2211,7 @@ TESBoundAnimObject* TESBoundAnimObject_scalar_deleting_dtor(TESBoundAnimObject* 
 	TESForm_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -2249,7 +2249,7 @@ TESBoundObject* TESBoundObject_scalar_deleting_dtor(TESBoundObject* self, int fl
     self->vtable = TESObject_vftable;
     TESForm_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2273,7 +2273,7 @@ void* TESObject::TESObject_scalar_deleting_dtor(unsigned int flags)
 {
 	this->TESObject::~TESObject();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

@@ -99,7 +99,7 @@ struct hkbDetectCloseToGroundModifier
     uint8_t pad8[0x48];
     unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
-    unsigned char m58; // +0x58
+    unsigned char m_closeToGroundEvent; // +0x58
     uint8_t pad59[0x1f];
     unsigned char m_isCloseToGround; // +0x78
 };
@@ -130,7 +130,7 @@ void* hkbDetectCloseToGroundModifier_ctor(hkbDetectCloseToGroundModifier* apArg1
     apArg1->m0 = hkbModifier_vftable;
     apArg1->m_enable = mod->m_enable;
     apArg1->m0 = hkbDetectCloseToGroundModifier_vftable;
-    Object3* sub = (Object3*)&apArg1->m58;
+    Object3* sub = (Object3*)&apArg1->m_closeToGroundEvent;
     sub->m0 = 0xffffffff;
     sub->m8 = 0;
     apArg1->m_isCloseToGround = 0;

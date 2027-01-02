@@ -16,6 +16,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/EffectSetting.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TESConditionItem.h"
 #include "types/ScrapHeap.h"
 #include "shared/DynamicMemoryManagementPol.h"
@@ -863,7 +864,7 @@ void EffectItem_GetDescription(Message* message, GameString* arBuffer, const For
     ReplaceTagsWithText_EffectItemReplaceTagsFunc(arBuffer, &func);
     if (void* scratch = func.scratch)
     {
-        MemoryManager::Instance().Deallocate(scratch, false);
+        operator delete[](scratch);
     }
     scope.Leave();
 }
@@ -1279,7 +1280,7 @@ void BSStringT_char_1_DynamicMemoryManagementPol_dtor(BSStringT_char_1* object)
     void* resource = object->pString;
     if (resource != NULL)
     {
-        MemoryManager::Instance().Deallocate(resource, false);
+        operator delete[](resource);
         object->pString = NULL;
     }
 }
@@ -1301,7 +1302,7 @@ void EffectItemReplaceTagsFunc::EffectItemReplaceTagsFunc_dtor()
     void* memory = cBuffer_pString;
     if (memory)
     {
-        MemoryManager::Instance().Deallocate(memory, false);
+        operator delete[](memory);
         cBuffer_pString = 0;
     }
 }
@@ -1383,14 +1384,14 @@ struct EffectSetting
 {
     uint8_t pad0[0x198];
     void* strMagicItemDescription; // +0x8
-    void QMagicItemDescription();
+    const char* QMagicItemDescription();
 };
 
-void BGSLocalizedString_QString(void*);
+const char* BGSLocalizedString_QString(void*);
 
-void EffectSetting::QMagicItemDescription()
+const char* EffectSetting::QMagicItemDescription()
 {
-    BGSLocalizedString_QString(&strMagicItemDescription);
+    return BGSLocalizedString_QString(&strMagicItemDescription);
 }
 }   // namespace ns_EffectSetting_QMagicItemDescription
 

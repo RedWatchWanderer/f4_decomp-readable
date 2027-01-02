@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSIntrusiveRefCounted.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -1545,14 +1545,16 @@ Registration* TMenuFactory_TerminalHolotapeMenu_g_pTerminalHolotapeMenuNameA_cto
 }   // namespace ns_TMenuFactory_TerminalHolotapeMenu_g_pTerminalHolotapeMenuNameA_ctor
 
 // @f4 0x140b84250
-void BSFixedString_ctor_2(NiObject* object1, NiObject* object2);
+struct BSFixedString;
+struct HolotapeSaveData;
+void BSFixedString_ctor_2(BSFixedString* self, BSFixedString* aRhs);
 
-NiObject* HolotapeSaveData_ctor_HolotapeMenu(NiObject* object1, NiObject* object2)
+HolotapeSaveData* HolotapeSaveData_ctor_HolotapeMenu(HolotapeSaveData* self, HolotapeSaveData* object2)
 {
-    BSFixedString_ctor_2(object1, object2);
-    BSFixedString_ctor_2(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object1) + 8),
-                   reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object2) + 8));
-    return object1;
+    BSFixedString_ctor_2(reinterpret_cast<BSFixedString*>(self), reinterpret_cast<BSFixedString*>(object2));
+    BSFixedString_ctor_2(reinterpret_cast<BSFixedString*>(reinterpret_cast<uintptr_t>(self) + 8),
+                   reinterpret_cast<BSFixedString*>(reinterpret_cast<uintptr_t>(object2) + 8));
+    return self;
 }
 
 // @f4 0x140b84280
@@ -1871,7 +1873,7 @@ extern "C" HolotapeDataManager* HolotapeDataManager_scalar_deleting_dtor(Holotap
     BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor(&self->HolotapesDataA_pBuffer);
     BSTSingletonSDMBase_pinstanceS_HolotapeDataManager = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1907,7 +1909,7 @@ void BSFixedString_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* HolotapeSaveData_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {

@@ -12,7 +12,7 @@
 #include "types/BSPSysInheritVelocityModifier.h"
 #include "types/NiStream.h"
 #include "shared/NiBinaryStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c5c770  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:102
 namespace ns_BSPSysInheritVelocityModifier_CopyMembers {
@@ -419,7 +419,7 @@ void* BSPSysInheritVelocityModifier::BSPSysInheritVelocityModifier_scalar_deleti
 {
 	this->BSPSysInheritVelocityModifier::~BSPSysInheritVelocityModifier();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

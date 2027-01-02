@@ -18,11 +18,11 @@ namespace ns_hkString_toUpper {
 class hkString
 {
 public:
-    static char toLower(char c);
+    static char toUpper(char c);
 };
 
 // src: PC_PDB_2019 0x141654760
-char hkString::toLower(char c)
+char hkString::toUpper(char c)
 {
     if (c >= 'a' && c <= 'z')
         c -= 'a' - 'A';

@@ -1,7 +1,7 @@
 // Functions of bsmain/BSWArray in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -64,11 +64,11 @@ void BSWArray_SaveBinary(void)
 }
 
 // @f4 0x141cfcd70  bsmain/BSWArray.cpp:104
-void NiIntegersExtraData_IsEqual();
+bool NiIntegersExtraData_IsEqual();
 
-void BSWArray_IsEqual(void)
+bool BSWArray_IsEqual(void)
 {
-    NiIntegersExtraData_IsEqual();
+    return NiIntegersExtraData_IsEqual();
 }
 
 // @f4 0x141cfcd80  bsmain/BSWArray.cpp:113
@@ -280,7 +280,7 @@ extern "C" NiIntegersExtraData* BSWArray_scalar_deleting_dtor(NiIntegersExtraDat
     self->unk20 = nullptr;
     NiExtraData_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

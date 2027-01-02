@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSTValueEventSourceSingleton.h"
@@ -1251,7 +1251,7 @@ void* BSTEventSink<CurrentRadsPercentOfLethal>::BSTEventSink_CurrentRadsPercentO
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1306,7 +1306,7 @@ BSTValueEventSink<CurrentRadsPercentOfLethal>* BSTValueEventSink_CurrentRadsPerc
 {
     sink->BSTValueEventSink<CurrentRadsPercentOfLethal>::~BSTValueEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -1339,7 +1339,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1357,7 +1357,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventCurrentRadsPercentOfLet
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1372,7 +1372,7 @@ void* HUDPlayerHealthMeter_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDPlayerHealthMeter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

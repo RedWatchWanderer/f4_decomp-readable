@@ -126,7 +126,7 @@ public:
 class hkcdConvexCellsTree2D {
 public:
   char entity[24];
-  hkcdPlanarGeometry *m_mesh;
+  hkcdPlanarGeometry *m_cells;
   PolygonId createBoundaryCell();
   void buildFromSolid(hkcdPlanarSolid *solid);
 };
@@ -147,7 +147,7 @@ void hkcdConvexCellsTree2D::buildFromSolid(hkcdPlanarSolid *solid) {
       PolygonId inCell(0), outCell(0);
       if (cell.valueUnchecked()) {
         PlaneId plane(node.m_planeId);
-        switch (m_mesh->classify(cell, plane)) {
+        switch (m_cells->classify(cell, plane)) {
         case hkcdPlanarGeometryPredicates::ON_PLANE:
           inCell = outCell = PolygonId(0);
           break;
@@ -160,7 +160,7 @@ void hkcdConvexCellsTree2D::buildFromSolid(hkcdPlanarSolid *solid) {
           outCell = PolygonId(0);
           break;
         default:
-          m_mesh->split(cell, plane, inCell, outCell);
+          m_cells->split(cell, plane, inCell, outCell);
           break;
         }
       }

@@ -13,19 +13,13 @@
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "shared/BSIntToType.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 class NiAVObject;
 class NiNode;
@@ -743,7 +737,7 @@ void TESObjectCELL::FreeLoadedData()
             if (discard)
             {
                 discard->RemoveAll(0, 0);
-                MemoryManager::Instance().Deallocate(discard, false);
+                operator delete(discard);
             }
             activatingRefs.m_pkNext = pNextItem;
         }

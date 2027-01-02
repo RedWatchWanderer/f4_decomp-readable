@@ -10,7 +10,7 @@
 #include "types/BSIReverbType.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1404bc6f0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -427,19 +427,17 @@ unsigned char BGSReverbParameters_ReverbParams_operator_eq(Object* apThis, BGSRe
 	{
 	if (apThis->cReflections == arOther->cReflections)
 	{
-	unsigned char v0 = arOther->cReverb;
-	if (apThis->cReverb == v0)
+	if (apThis->cReverb == arOther->cReverb)
 	{
 	if (apThis->ucDecayHFRatio == arOther->ucDecayHFRatio)
 	{
 	if (apThis->ucReflectionDelay == arOther->ucReflectionDelay)
 	{
-	if (apThis->ucReverbDelay == (signed char)(v0))
+	if (apThis->ucReverbDelay == (signed char)(arOther->cReverb))
 	{
 	if (apThis->ucDiffusionPct == arOther->ucDiffusionPct)
 	{
-	unsigned char v1 = arOther->ucDensityPct;
-	if (apThis->ucDensityPct == v1)
+	if (apThis->ucDensityPct == arOther->ucDensityPct)
 	{
 	return 1;
 	}
@@ -813,7 +811,7 @@ BGSReverbParametersFormFactory* BGSReverbParametersFormFactory_DeletingDestructo
     IFormFactory_UnregisterFormFactory(0x8a);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -831,7 +829,7 @@ void* DeleteConcreteObjectFormFactoryOfBGSReverbParameters(void* object, uint32_
     IFormFactory_UnregisterFormFactory(138);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -859,7 +857,7 @@ BGSReverbParameters* BGSReverbParameters_ScalarDeletingDestructor(BGSReverbParam
     object->vtableBSIReverbType = BGSReverbParameters_vftable_BSIReverbType;
     TESForm_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -904,7 +902,7 @@ struct BGSReverbParameters
 // src: PDB 1.10.155 - ConcreteFormFactory<BGSReverbParameters,138>::Create
 BGSReverbParameters* ConcreteFormFactory_BGSReverbParameters_138_Create(void* apFactory)
 {
-    BGSReverbParameters* pForm = (BGSReverbParameters*)MemoryManager::Instance().Allocate(0x40, 0, false);
+    BGSReverbParameters* pForm = (BGSReverbParameters*)operator new(0x40);
     if (pForm)
     {
         TESForm_ctor(pForm);

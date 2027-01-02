@@ -5,7 +5,7 @@
 #include "BSTEventSink.h"
 #include "shared/CombatState.h"
 #include "NiPointer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class HandleManager;
 
@@ -236,12 +236,6 @@ public:
     uint64_t uiUnknown170;  // not used here
     NiPointer<Actor> spCachedAttacker;  // +0x178
 };
-
-// The game's global new: its heap, no failure check (same body as the game's own copy at 0x1400030d0).
-inline void* __cdecl operator new(size_t uiSize)
-{
-    return MemoryManager::Instance().Allocate(uiSize, 0, false);
-}
 
 class TBO_InstanceData;
 class TESObjectWEAP;

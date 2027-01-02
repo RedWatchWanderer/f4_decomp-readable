@@ -1,6 +1,6 @@
 // Functions of shared/tesforms/character/BGSScenePhase in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "shared/TESCondition.h"
@@ -58,8 +58,6 @@ namespace REFREventCallbacks
         virtual ~IEventCallback() {}
         virtual void Call() = 0;
 
-        static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-        static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     };
 }
 

@@ -147,7 +147,7 @@ public:
     virtual void Unknown00();
     virtual void Matches();
     virtual void GetCategoryVolume();
-    virtual void Detach();      // 0x18
+    virtual void SetCategoryVolume();      // 0x18
 };
 
 struct BSSoundCategoryHandle
@@ -166,7 +166,7 @@ void BSSoundCategoryHandle::SetVolume()
 {
     if (pCategory)
     {
-        pCategory->Detach();
+        pCategory->SetCategoryVolume();
         BSAudioManager_ComposeMessage(BSAudioManager_QInstance(), MVOLUME_LEVELS_CHANGED, 0, 0, 0, 0, &NiPoint3_ZERO);
     }
 }

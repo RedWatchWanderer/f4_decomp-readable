@@ -7,7 +7,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <xmmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <emmintrin.h>
 #include "BSSpinLock.h"
 #include <stdint.h>
@@ -634,7 +634,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentGraphDrivenA
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -657,7 +657,7 @@ IBSTCreator<MovementAgent>* MovementHandlerAgentGraphDrivenAnimationDrivenCreato
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -673,7 +673,7 @@ void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgent
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -684,7 +684,7 @@ namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentGraphDri
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 template <class Product>
@@ -729,7 +729,7 @@ MovementHandlerAgentGraphDrivenAnimationDriven* MovementHandlerAgentGraphDrivenA
 	MovementHandlerAgent_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -760,7 +760,7 @@ void MovementHandlerAgent_ctor(MovementHandlerAgentGraphDrivenAnimationDriven* o
 // src: RTTI (allocates and constructs a MovementHandlerAgentGraphDrivenAnimationDriven)
 MovementHandlerAgentGraphDrivenAnimationDriven* CreateMovementHandlerAgentGraphDrivenAnimationDriven()
 {
-    MovementHandlerAgentGraphDrivenAnimationDriven* object = static_cast<MovementHandlerAgentGraphDrivenAnimationDriven*>(MemoryManager::Instance().Allocate(sizeof(MovementHandlerAgentGraphDrivenAnimationDriven), 0, false));
+    MovementHandlerAgentGraphDrivenAnimationDriven* object = static_cast<MovementHandlerAgentGraphDrivenAnimationDriven*>(operator new(sizeof(MovementHandlerAgentGraphDrivenAnimationDriven)));
     if (object) {
         MovementHandlerAgent_ctor(object);
         object->vtable = MovementHandlerAgentGraphDrivenAnimationDriven_vftable_MovementAgent;

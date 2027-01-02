@@ -15,7 +15,7 @@
 #include <new>
 #include "TESObjectREFR.h"
 #include <math.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSPathingSolution.h"
@@ -925,7 +925,7 @@ BSContainer::ForEachResult lambda_53988c36a183fc66f0cb842d2b07498d::operator()(
     if (abremoveFollower)
     {
         // Free its info and take it out of the table.
-        MemoryManager::Instance().Deallocate(pfollowerInfo, false);
+        operator delete(pfollowerInfo);
         __this->followerInfoMap.Remove(ahfollower);
         bremovedAny = true;
     }

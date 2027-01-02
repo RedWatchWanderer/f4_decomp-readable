@@ -9,6 +9,12 @@
 
 // @f4 0x1419c1230  Havok/behavior/physicsbridge/ragdollcontroller/rigidbody/hkbnpRagdollRigidBodyController.cpp:35
 namespace ns_hkbnpRagdollRigidBodyController_ctor {
+struct hkbnpRagdollRigidBodyController
+{
+    char pad0[0x10];
+    uint64_t m_controller; // +0x10
+};
+
 typedef uint64_t code_t(...);
 typedef void * __restrict LPVOID;
 
@@ -43,7 +49,7 @@ uint64_t * hkbnpRagdollRigidBodyController_ctor(uint64_t *self,int64_t ragdollIn
   } else {
     pu9 = nullptr;
   }
-  self[2] = (int64_t)(pu9);
+  reinterpret_cast<hkbnpRagdollRigidBodyController*>(self)->m_controller = (int64_t)(pu9);
   int i1 = *(int *)(*(int64_t *)(l2 + 0x40) + 0x30);
   uint32_t u6 = *(uint32_t *)(0xcc + (int64_t)pu9) & 0x3fffffff;
   if ((int)u6 < i1) {
@@ -57,7 +63,7 @@ uint64_t * hkbnpRagdollRigidBodyController_ctor(uint64_t *self,int64_t ragdollIn
   *(int32_t *)(pu9 + 25) = i1;
   auto t1 = *(2 + self);
   *(uint64_t *)(0xb8 + (t1)) = *(pu9 + 0x18);
-  hknpRagdollKeyFrameHierarchyUtility_initialize((int64_t *)(0x50 + self[2]),pu9[0x18]);
+  hknpRagdollKeyFrameHierarchyUtility_initialize((int64_t *)(0x50 + reinterpret_cast<hkbnpRagdollRigidBodyController*>(self)->m_controller),pu9[0x18]);
   return self;
 }
 }   // namespace ns_hkbnpRagdollRigidBodyController_ctor

@@ -2415,13 +2415,13 @@ done:
 
 // @f4 0x1410b8640  game/ai/combat/CombatUtilities.cpp:3357
 namespace ns_CombatUtilities_CalculateMovementAngle {
-struct NiPoint2 {
+struct NiPoint3 {
     float x;
     float y;
 
-    NiPoint2(float x, float y) : x(x), y(y) {}
-    NiPoint2 operator-(const NiPoint2& other) const { return NiPoint2(x - other.x, y - other.y); }
-    float Dot(const NiPoint2& other) const { return x * other.x + y * other.y; }
+    NiPoint3(float x, float y) : x(x), y(y) {}
+    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y); }
+    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y; }
     float Length() const { return sqrtf(x * x + y * y); }
     void Unitize()
     {
@@ -2438,10 +2438,10 @@ struct NiPoint2 {
 };
 
 // src: reasoned name (angle at origin between the directions to the two points, in radians)
-float AngleBetween2D(const NiPoint2& arLocation, const NiPoint2& arDestination, const NiPoint2& arReferenceLocation)
+float AngleBetween2D(const NiPoint3& arLocation, const NiPoint3& arDestination, const NiPoint3& arReferenceLocation)
 {
-    NiPoint2 referenceVec = arReferenceLocation - arLocation;
-    NiPoint2 directionVec = arDestination - arLocation;
+    NiPoint3 referenceVec = arReferenceLocation - arLocation;
+    NiPoint3 directionVec = arDestination - arLocation;
     directionVec.Unitize();
     referenceVec.Unitize();
     float cosine = directionVec.Dot(referenceVec);
@@ -2969,8 +2969,8 @@ typedef uint64_t code_t(...);
 struct LambdaClosure
 {
     uint64_t field0; // +0x0
-    uint64_t field8; // +0x8
-    uint64_t field10; // +0x10
+    uint64_t arRangeFunctor; // +0x8
+    uint64_t frange; // +0x10
 
     uint64_t CombatUtilities_lambda_dc037346_operator_call(uint64_t apArg2);
 };
@@ -2983,15 +2983,15 @@ uint64_t LambdaClosure::CombatUtilities_lambda_dc037346_operator_call(uint64_t a
     LambdaClosure& self = *this;
     char enabled = (char)CombatUtilities_IsOffensiveItem(arEquippedItem);
     if (enabled != 0) {
-        uint64_t* __restrict actorPtr = ((uint64_t**)self.field8)[0];
+        uint64_t* __restrict actorPtr = ((uint64_t**)self.arRangeFunctor)[0];
         __declspec(align(8)) uint64_t rangeBits = 0;
         CombatUtilities_CalculateItemRanges(*(0 + actorPtr), arEquippedItem, (CombatRange*)&rangeBits, 0);
-        float value = *(float*)self.field10;
+        float value = *(float*)self.frange;
         float limit = *(float*)((uint8_t*)&rangeBits + 4);
         if (value <= limit) {
             value = limit;
         }
-        *(float*)self.field10 = value;
+        *(float*)self.frange = value;
     }
     return BSContainer::Continue;
 }

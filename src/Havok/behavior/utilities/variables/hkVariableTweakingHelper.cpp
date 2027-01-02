@@ -690,6 +690,7 @@ extern uint64_t hkVariableTweakingHelper_getVector4VariableIndex(uint64_t, uint6
 
 void hkVariableTweakingHelper_setTweakOn(int64_t *self,uint64_t variableName,uint8_t tweakOn)
 {
+  fields::hkVariableTweakingHelper* pThis = reinterpret_cast<fields::hkVariableTweakingHelper*>(self);
   int value1 = (int)hkVariableTweakingHelper_getBoolVariableIndex();
   if (value1 != -1) {
     *(uint8_t *)(*self + 9 + (int64_t)value1 * 0x10) = tweakOn;
@@ -697,15 +698,15 @@ void hkVariableTweakingHelper_setTweakOn(int64_t *self,uint64_t variableName,uin
   }
   value1 = (int)hkVariableTweakingHelper_getRealVariableIndex((uint64_t)(self), variableName);
   if (value1 != -1) {
-    *(uint8_t *)(self[4] + 0xc + (int64_t)value1 * 0x10) = tweakOn;
+    *(uint8_t *)(reinterpret_cast<int64_t&>(pThis->m_realVariableInfo_m_data) + 0xc + (int64_t)value1 * 0x10) = tweakOn;
   }
   value1 = (int)hkVariableTweakingHelper_getIntVariableIndex((uint64_t)(self), variableName);
   if (value1 != -1) {
-    *(uint8_t *)(self[2] + 0xc + (int64_t)value1 * 0x10) = tweakOn;
+    *(uint8_t *)(reinterpret_cast<int64_t&>(pThis->m_intVariableInfo_m_data) + 0xc + (int64_t)value1 * 0x10) = tweakOn;
   }
   value1 = (int)hkVariableTweakingHelper_getVector4VariableIndex((uint64_t)(self), variableName);
   if (value1 != -1) {
-    *(uint8_t *)((int64_t)value1 * 0x20 + 0x18 + self[6]) = tweakOn;
+    *(uint8_t *)((int64_t)value1 * 0x20 + 0x18 + reinterpret_cast<int64_t&>(pThis->m_vector4VariableInfo_m_data)) = tweakOn;
   }
 }
 
@@ -1241,8 +1242,8 @@ struct RealVariableInfo
 struct Object3
 {
     void* m0;
-    int m8;
-    unsigned char mc;
+    int m_value;
+    unsigned char m_tweakOn;
 };
 
 void hkArrayUtil_reserveMore(void*, hkArrayBase_hkVariableTweakingHelper_RealVariableInfo*, int);
@@ -1258,8 +1259,8 @@ void hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_pushBack(hkArrayBase_
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 16);
         hkStringPtr_ctor_2(sub, t);
-        sub->m8 = t->m_value;
-        sub->mc = t->m_tweakOn;
+        sub->m_value = t->m_value;
+        sub->m_tweakOn = t->m_tweakOn;
     }
     ++apArg1->m_size;
 }
@@ -1492,7 +1493,7 @@ struct Object3
 {
     void* m0;
     int m_value;
-    unsigned char m10;
+    unsigned char m_tweakOn;
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -1510,7 +1511,7 @@ void hkArray_pushBack_RealVariableInfo(hkArray_hkVariableTweakingHelper_RealVari
         Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 16);
         hkStringPtr_ctor_2(sub, e);
         sub->m_value = e->m_value;
-        sub->m10 = e->m_tweakOn_m_bool;
+        sub->m_tweakOn = e->m_tweakOn_m_bool;
     }
     ++apArg1->m_size;
 }

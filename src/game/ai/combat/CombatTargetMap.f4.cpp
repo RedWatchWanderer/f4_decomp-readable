@@ -12,6 +12,7 @@
 #include "Setting.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/BSPrecisionTimer.h"
@@ -753,7 +754,7 @@ bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef
 // both accept it.
 bool CombatPathRequest_Build_CombatPathingGoalPolicyFindTargetLocation(CombatPathRequest* source, void* apPath)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
@@ -847,7 +848,6 @@ class CombatPathingRequest {
 public:
     // src: PC_PDB_2019 0x1411ed6e0
     CombatPathingRequest();
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* block);
     virtual ~CombatPathingRequest();
     virtual void GetType();
@@ -1018,7 +1018,7 @@ public:
 // src: PC_PDB_2019 0x14109d810
 BSPathingRequest* BSTDerivedCreator<TargetLocationRequest, BSPathingRequest>::Create() const
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(TargetLocationRequest), 0, false);
+    void* storage = operator new(sizeof(TargetLocationRequest));
     return new (storage) TargetLocationRequest;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocation

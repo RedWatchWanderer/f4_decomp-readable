@@ -3,7 +3,7 @@
 #include "BaseFormComponent.h"
 #include <utility>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <new>
 #include "BSTArray.h"
@@ -484,7 +484,7 @@ extern __declspec(thread) int32_t etMemContextS; // allocation context of the cu
 
 inline void* AllocateScriptMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Saves the thread's allocation context on entry and puts it back on exit.
@@ -797,11 +797,11 @@ struct BGSListForm {
 
 struct Sub {
     uint8_t unk00[0x1a];
-    uint8_t unk1a;
+    uint8_t cFormType;
 };
 
 struct List {
-    uint32_t* unk00;
+    uint32_t* pBuffer;
     uint32_t unk08;
     uint8_t unk0c[4];
     uint32_t iSize;
@@ -812,7 +812,7 @@ extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* 
     for (uint32_t i = 0; i < self->ArrayOfForms_iSize; ++i) {
         void** arr = self->ArrayOfForms_pBuffer;
         Sub* pform = static_cast<Sub*>(arr[i]);
-        if (pform != nullptr && pform->unk1a == 4) {
+        if (pform != nullptr && pform->cFormType == 4) {
             void* r = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(arFunc->keywords);
             if (r != nullptr) {
                 *static_cast<void**>(r) = pform;
@@ -824,9 +824,9 @@ extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* 
         uint32_t j = 0;
         do {
             List* l = static_cast<List*>(self->pScriptAddedTempFormA);
-            uint32_t id = l->unk00[j];
+            uint32_t id = l->pBuffer[j];
             Sub* sub = static_cast<Sub*>(TESForm_GetFormByNumericID(id));
-            if (sub != nullptr && sub->unk1a == 4) {
+            if (sub != nullptr && sub->cFormType == 4) {
                 void* r = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(arFunc->keywords);
                 if (r != nullptr) {
                     *static_cast<void**>(r) = sub;
@@ -1069,7 +1069,7 @@ void* BSScript_NativeFunction0_TESForm_int_scalar_deleting_dtor(void* apArg1, in
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1084,7 +1084,7 @@ void* BSScript_NativeFunction0_TESForm_unsigned_int_scalar_deleting_dtor(void* a
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1101,7 +1101,7 @@ ScriptObject* BSScript_NativeFunction0_TESForm_void_scalar_deleting_dtor(ScriptO
     BSScript_NF_util_NativeFunctionBase_dtor(object);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1116,7 +1116,7 @@ void* BSScript_NativeFunction0_TESForm_bool_scalar_deleting_dtor(void* apArg1, i
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1131,7 +1131,7 @@ void* BSScript_NativeFunction1_TESForm_bool_BGSKeyword_scalar_deleting_dtor(void
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1145,7 +1145,7 @@ void* BSScript_NativeFunction1_TESForm_bool_BGSListForm_scalar_deleting_dtor(voi
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1611,7 +1611,7 @@ bool BSScript_NativeFunction0_TESForm_int_HasStub(BSScript_NativeFunction0_TESFo
 // @f4 0x1413efcf0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESForm_unsigned_int_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESForm_unsigned_int_HasStub();
 
@@ -1621,7 +1621,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESForm_unsigned_int_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESForm_unsigned_int_HasStub()
 {
     return pStub != 0;
 }
@@ -1645,7 +1645,7 @@ bool BSScript_NativeFunction0_TESForm_void_HasStub(BSScript_NativeFunction0_TESF
 // @f4 0x1413efd10  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESForm_bool_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESForm_bool_HasStub();
 
@@ -1655,7 +1655,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESForm_bool_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESForm_bool_HasStub()
 {
     return pStub != 0;
 }
@@ -1664,7 +1664,7 @@ bool TESFile::BSScript_NativeFunction0_TESForm_bool_HasStub()
 // @f4 0x1413efd20  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESForm_bool_BGSKeyword_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction1 {
 public:
     bool BSScript_NativeFunction1_TESForm_bool_BGSKeyword_HasStub();
 
@@ -1674,7 +1674,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction1_TESForm_bool_BGSKeyword_HasStub()
+bool NativeFunction1::BSScript_NativeFunction1_TESForm_bool_BGSKeyword_HasStub()
 {
     return pStub != 0;
 }
@@ -1683,7 +1683,7 @@ bool TESFile::BSScript_NativeFunction1_TESForm_bool_BGSKeyword_HasStub()
 // @f4 0x1413efd30  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESForm_bool_BGSListForm_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction1 {
 public:
     bool BSScript_NativeFunction1_TESForm_bool_BGSListForm_HasStub();
 
@@ -1693,7 +1693,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction1_TESForm_bool_BGSListForm_HasStub()
+bool NativeFunction1::BSScript_NativeFunction1_TESForm_bool_BGSListForm_HasStub()
 {
     return pStub != 0;
 }

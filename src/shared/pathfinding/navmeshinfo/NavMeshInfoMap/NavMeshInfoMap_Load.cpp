@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -94,9 +95,6 @@ public:
     NavMeshInfo();
     ~NavMeshInfo();
     static void* operator new(size_t n) { return operator_new(n); }
-    static void operator delete(void* p) {
-        MemoryManager::Instance().Deallocate(p, false);
-    }
     void CopyTo(NavMeshInfo*) const;
     void SetNavMesh(NavMesh*);
 };

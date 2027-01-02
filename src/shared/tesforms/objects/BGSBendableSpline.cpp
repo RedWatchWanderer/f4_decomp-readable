@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
@@ -467,7 +467,7 @@ ConcreteFormFactory<BGSBendableSpline, 53>* ConcreteFormFactory_BGSBendableSplin
 {
     object->ConcreteFormFactory<BGSBendableSpline, 53>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -498,7 +498,7 @@ ConcreteFormFactory<BGSBendableSpline, 53>* ConcreteObjectFormFactory_scalar_del
 {
     object->ConcreteFormFactory<BGSBendableSpline, 53>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -523,7 +523,7 @@ void* BGSBendableSpline::BGSBendableSpline_scalar_deleting_dtor(unsigned int fla
 {
 	this->BGSBendableSpline::~BGSBendableSpline();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -551,7 +551,7 @@ BGSBendableSpline* ConcreteFormFactory<BGSBendableSpline, static_cast<ENUM_FORM_
     const int initialized = 2;
 
     const size_t formSize = 0x90;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSBendableSpline_ctor(storage);
     }

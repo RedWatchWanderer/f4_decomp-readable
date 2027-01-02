@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <emmintrin.h>
 #include <ctype.h>
 #include <stdint.h>
@@ -160,14 +161,14 @@ void __fastcall LocalTarget(GameScript_Profiler* self, uint8_t abProfile) {
     LockGuard guard(&self->kDataLock);
     if (abProfile) {
         if (!self->pGlobalProfilingLog) {
-            void* mem = MemoryManager::Instance().Allocate(0x58, 0, false);
+            void* mem = operator new(0x58);
             self->pGlobalProfilingLog = mem ? BSLog_ctor(mem, "Global", "Logs/Script/Profiling", 0, 4, 0x800) : 0;
         }
     } else {
         void* log = self->pGlobalProfilingLog;
         if (log) {
             BSLog_dtor(log);
-            MemoryManager::Instance().Deallocate(log, false);
+            operator delete(log);
         }
         self->pGlobalProfilingLog = 0;
     }
@@ -446,7 +447,7 @@ void Profiler::GameScript_Profiler_UnregisterObjectForProfile(const void* ahCObj
     if (table.Find(ahCObj, plog)) {
         if (plog) {
             plog->BSLog_dtor();
-            MemoryManager::Instance().Deallocate(plog, false);
+            operator delete(plog);
         }
         uint32_t crc;
         BSCRC32_GenerateCRC_uint64(crc, ahCObj, 0);
@@ -740,8 +741,7 @@ void BGSGameScriptProfiler_lambda_4b4d6ab8_operator_call(char*, char*);
 uint32_t BGSGameScriptProfiler_lambda_9744c104_operator_call(char* self, char* arg1, char* apLog)
 {
     if (apLog != 0) {
-        char* value1 = *reinterpret_cast<char**>(self);
-        BGSGameScriptProfiler_lambda_4b4d6ab8_operator_call(value1, apLog);
+        BGSGameScriptProfiler_lambda_4b4d6ab8_operator_call(*reinterpret_cast<char**>(self), apLog);
     }
     return BSContainer::Continue;
 }
@@ -796,10 +796,8 @@ uint64_t BSFixedString_ctor_2();
 uint64_t BGSGameScriptProfiler_lambda_19d7f555_ctor(uint64_t self, uint64_t _ScriptName, uint64_t _EmptyHandle, uint64_t _SelfHandle, uint64_t _RetVal)
 {
     BSFixedString_ctor_2();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(_EmptyHandle);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(_SelfHandle);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value4;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(_EmptyHandle);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = *reinterpret_cast<const uint64_t*>(_SelfHandle);
     *reinterpret_cast<uint64_t*>(self + 0x18) = _RetVal;
     return self;
 }
@@ -1230,7 +1228,7 @@ void BSTScatterTableBase_KillTable_uint_BSLog_BSContainer_HashMapDeleter(BSTScat
                     void* data = entry->Value;
                     if (data) {
                         BSLog_dtor(data);
-                        MemoryManager::Instance().Deallocate(data, false);
+                        operator delete(data);
                     }
                     entry->pNext = 0;
                 }
@@ -1239,7 +1237,7 @@ void BSTScatterTableBase_KillTable_uint_BSLog_BSContainer_HashMapDeleter(BSTScat
         }
         if (abFreeMemory) {
             void* storage = container->pTable;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -1281,8 +1279,8 @@ struct EntryTable
 {
     uint32_t unk00;
     uint32_t count;
-    uint32_t unk08;
-    uint32_t unk0C;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint64_t EntryPages_Root_pVoidPrev;
     uint64_t EntryPages_Root_pVoidNext;
     BSTScatterTableEntry_BSFixedString_BSLog_ptr* entries;
@@ -1313,8 +1311,8 @@ void BSTScatterTableBase_KillTable_BSFixedString_BSLog_BSContainer_HashMapDelete
     } else {
         a_this->count = 0;
     }
-    a_this->unk08 = a_this->count;
-    a_this->unk0C = a_this->count;
+    a_this->uiFree = a_this->count;
+    a_this->uiLastFree = a_this->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSFixedString_BSLog_BSContainer_HashMapDeleter
 
@@ -1352,7 +1350,7 @@ void BSTScatterTableBase_KillTable_uint64_BSLog_BSContainer(BSTScatterTableBase*
                     void* data = entry->Value;
                     if (data) {
                         BSLog_dtor(data);
-                        MemoryManager::Instance().Deallocate(data, false);
+                        operator delete(data);
                     }
                     entry->pNext = 0;
                 }
@@ -1361,7 +1359,7 @@ void BSTScatterTableBase_KillTable_uint64_BSLog_BSContainer(BSTScatterTableBase*
         }
         if (abFreeMemory) {
             void* storage = container->pTable;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -1521,9 +1519,9 @@ struct RawProfileCallQuery
     void* m0; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0xf];
-    unsigned char m18; // +0x18
+    unsigned char sScriptName; // +0x18
     uint8_t pad19[0x7];
-    unsigned char m20; // +0x20
+    unsigned char sStateName; // +0x20
     uint8_t pad21[0x7];
     void* sFunctionName; // +0x28
 };
@@ -1546,8 +1544,8 @@ void* GameScript_RawProfileCallQuery_ctor(RawProfileCallQuery* apArg1, void* akS
     (*(int*)&sub->m0) = 0;
     (&sub->m8)[0] = 0;
     BSScript_Variable_Assign(sub, akSelfVar, asScriptName, asStateName);
-    BSFixedString_ctor_2(&apArg1->m18, asScriptName);
-    BSFixedString_ctor_2(&apArg1->m20, asStateName);
+    BSFixedString_ctor_2(&apArg1->sScriptName, asScriptName);
+    BSFixedString_ctor_2(&apArg1->sStateName, asStateName);
     BSFixedString_ctor_2(&apArg1->sFunctionName, asFunctionName);
     return apArg1;
 }
@@ -1665,7 +1663,7 @@ int BSContainer_HashMapDeleter_unsigned_int_BSLog_operator_call(void* apArg1, vo
     if (apItem != 0)
     {
         BSLog_dtor(apItem, apArg2, apItem);
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
     return BSContainer::Continue;
 }
@@ -1680,7 +1678,7 @@ int BSContainer_HashMapDeleter_BSFixedString_BSLog_operator_call(void* apArg1, v
     if (apItem != 0)
     {
         BSLog_dtor(apItem, apArg2, apItem);
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
     return BSContainer::Continue;
 }
@@ -1695,7 +1693,7 @@ int BSContainer_HashMapDeleter_unsigned_int64_BSLog_operator_call(void* apArg1, 
     if (apItem != 0)
     {
         BSLog_dtor(apItem, apArg2, apItem);
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
     return BSContainer::Continue;
 }
@@ -1704,7 +1702,7 @@ int BSContainer_HashMapDeleter_unsigned_int64_BSLog_operator_call(void* apArg1, 
 // @f4 0x141347060
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSLog_BSTScatterTableDefaultKVStorage {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSLog_BSTScatterTableDefaultKVStorage(void** self, uint32_t flags) {
@@ -1725,7 +1723,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSLog(void* apArg1
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1742,7 +1740,7 @@ BSTScatterTableEntry_unsigned___int64_BSLog_ptr* BSTScatterTableEntry_scalar_del
 {
     object->pNext = 0;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1757,7 +1755,7 @@ void* BSTTuple_BSFixedString_unsigned_int64_scalar_deleting_dtor(void* apArg1, i
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1772,7 +1770,7 @@ void* GameScript_Profiler_scalar_deleting_dtor(void* apArg1, int apArg2)
     GameScript_Profiler_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2075,8 +2073,7 @@ uint64_t BSTimer_GetHighPrecisionTickCountMicroseconds(const BSTimer* self)
 {
     const uint64_t callResult91 = BSTimer_GetHighPrecisionTime();
     const uint64_t highPrecisionInitTime = self->iHighPrecisionInitTime;
-    const uint64_t value261 = BSTimer_uiFrequency;
-    return (((callResult91 - highPrecisionInitTime) * 0xf4240) / value261);
+    return (((callResult91 - highPrecisionInitTime) * 0xf4240) / BSTimer_uiFrequency);
 }
 }   // namespace ns_BSTimer_GetHighPrecisionTickCountMicroseconds
 

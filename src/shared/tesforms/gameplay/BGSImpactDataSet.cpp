@@ -7,6 +7,7 @@
 #include <DirectXMath.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "Setting.h"
 #include "BSTArray.h"
@@ -2003,7 +2004,7 @@ BSTScatterTableEntry_BGSMaterialType_ptr_BGSImpactData_ptr* BSTScatterTableEntry
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2033,7 +2034,7 @@ ConcreteFormFactory<BGSImpactDataSet, 104>* ConcreteFormFactory_BGSImpactDataSet
 {
     object->ConcreteFormFactory<BGSImpactDataSet, 104>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2060,7 +2061,7 @@ ImpactDataSetFactory* ConcreteObjectFormFactory_BGSImpactDataSet_104_45_6_scalar
 
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -2106,7 +2107,7 @@ BGSImpactDataSet* BGSImpactDataSet_scalar_deleting_dtor(BGSImpactDataSet* form, 
     form->Destroy();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(form, false);
+        operator delete(form);
     }
     return form;
 }
@@ -2118,7 +2119,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_BGSImpactData(void* apArg1, unsigne
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2130,7 +2131,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_BGSTextureSet(void* apArg1, unsigne
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

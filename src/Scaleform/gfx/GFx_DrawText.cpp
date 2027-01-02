@@ -379,6 +379,17 @@ Scaleform::GFx::DrawTextManager::TextParams::TextParams()
 
 // @f4 0x1422ea930  Scaleform/gfx/GFx_DrawText.cpp:368
 namespace ns_Scaleform_GFx_DrawTextImpl_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+struct DrawTextManagerImpl
+{
+    void* pRootNode; // +0x0
+};
+}
+}
+
 extern uint8_t Scaleform_GFx_DrawTextImpl_vftable[];
 extern uint8_t Scaleform_GFx_DrawText_vftable[];
 
@@ -410,7 +421,7 @@ DrawTextImpl::~DrawTextImpl()
     if (depth != 0xFFFFFFFFu) {
         void* context = pDrawTextCtxt;
         void* container = *reinterpret_cast<void**>(static_cast<uint8_t*>(context) + 0x18);
-        Scaleform_Render_TreeContainer_Remove(*reinterpret_cast<void**>(container), depth, 1u);
+        Scaleform_Render_TreeContainer_Remove(reinterpret_cast<Scaleform::GFx::DrawTextManagerImpl*>(container)->pRootNode, depth, 1u);
     }
     void* node = pTextNode;
     if (node) {
@@ -1170,6 +1181,18 @@ void* Scaleform_GFx_DrawTextManagerImpl_scalar_deleting_dtor(void* apArg1, int a
 }   // namespace ns_Scaleform_GFx_DrawTextManagerImpl_scalar_deleting_dtor
 
 // @f4 0x1422eaea0  Scaleform/gfx/GFx_DrawText.cpp:977
+namespace Scaleform
+{
+namespace GFx
+{
+struct DrawTextManager
+{
+    char pad0[0x18];
+    int64_t pImpl; // +0x18
+};
+}
+}
+
 extern void Scaleform_Render_ContextImpl_Context_Capture(uint64_t);
 extern uint64_t Scaleform_Render_ContextImpl_Context_HasChanges(uint64_t);
 
@@ -1178,12 +1201,12 @@ void Scaleform_GFx_DrawTextManager_Capture(int64_t self,char onChangeOnly)
   char hasChanges;
 
   if (onChangeOnly != '\0') {
-    hasChanges = (char)Scaleform_Render_ContextImpl_Context_HasChanges((uint64_t)(*(int64_t *)(self + 0x18) + 0x70));
+    hasChanges = (char)Scaleform_Render_ContextImpl_Context_HasChanges((uint64_t)(reinterpret_cast<Scaleform::GFx::DrawTextManager*>(self)->pImpl + 0x70));
     if (hasChanges == '\0') {
       return;
     }
   }
-  Scaleform_Render_ContextImpl_Context_Capture((uint64_t)(*(int64_t *)(self + 0x18) + 0x70));
+  Scaleform_Render_ContextImpl_Context_Capture((uint64_t)(reinterpret_cast<Scaleform::GFx::DrawTextManager*>(self)->pImpl + 0x70));
 }
 
 // @f4 0x1422eafc0  Scaleform/gfx/GFx_DrawText.cpp:314
@@ -1819,20 +1842,21 @@ void* DrawTextManager::GetDisplayHandle()
 
 // @f4 0x1422eb970  Scaleform/gfx/GFx_DrawText.cpp:350
 namespace ns_Scaleform_GFx_DrawTextImpl_GetDocView {
+struct DocView;
 struct DrawTextImpl;
 
 struct DrawTextImpl
 {
     uint8_t pad0[0x18];
     void* pTextNode; // +0x18
-    void GetDocView();
+    DocView* GetDocView();
 };
 
-void Scaleform_Render_TreeText_GetDocView(void*);
+DocView* Scaleform_Render_TreeText_GetDocView(void*);
 
-void DrawTextImpl::GetDocView()
+DocView* DrawTextImpl::GetDocView()
 {
-    Scaleform_Render_TreeText_GetDocView(pTextNode);
+    return Scaleform_Render_TreeText_GetDocView(pTextNode);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_GetDocView
 
@@ -2165,14 +2189,14 @@ struct DrawTextManagerImpl
 {
     uint8_t pad0[0x70];
     unsigned char RenderContext[0x110]; // +0x70
-    void IsShutdownRenderingComplete();
+    bool IsShutdownRenderingComplete();
 };
 
-void Scaleform_Render_ContextImpl_Context_IsShutdownComplete(void*);
+bool Scaleform_Render_ContextImpl_Context_IsShutdownComplete(void*);
 
-void DrawTextManagerImpl::IsShutdownRenderingComplete()
+bool DrawTextManagerImpl::IsShutdownRenderingComplete()
 {
-    Scaleform_Render_ContextImpl_Context_IsShutdownComplete(RenderContext);
+    return Scaleform_Render_ContextImpl_Context_IsShutdownComplete(RenderContext);
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManagerImpl_IsShutdownRenderingComplete
 
@@ -2561,7 +2585,7 @@ struct DrawTextManagerImpl
     uint32_t DefaultTextParams_FontStyle;
     uint32_t DefaultTextParams_FontSize;
     uint8_t unk4c[0x50 - 0x4c];
-    uint8_t unk50[0x58 - 0x50];
+    uint8_t DefaultTextParams_FontName[0x58 - 0x50];
     uint8_t DefaultTextParams_Underline;
     uint8_t DefaultTextParams_Multiline;
     uint8_t DefaultTextParams_WordWrap;
@@ -2584,7 +2608,7 @@ void DrawTextManager::SetDefaultTextParams(const TextParams* params)
     target->DefaultTextParams_VAlignment = params->VAlignment;
     target->DefaultTextParams_FontStyle = params->FontStyle;
     target->DefaultTextParams_FontSize = params->FontSize;
-    Scaleform_String_operator_assign_SF_String(target->unk50, &params->unk18);
+    Scaleform_String_operator_assign_SF_String(target->DefaultTextParams_FontName, &params->unk18);
     target->DefaultTextParams_Underline = params->Underline;
     target->DefaultTextParams_Multiline = params->Multiline;
     target->DefaultTextParams_WordWrap = params->WordWrap;
@@ -3134,13 +3158,26 @@ void Scaleform_GFx_DrawTextImpl_SetMultiline(DrawTextImpl* apArg1)
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetMultiline
 
 // @f4 0x1422ed300  Scaleform/gfx/GFx_DrawText.cpp:102
+namespace Scaleform
+{
+namespace GFx
+{
+struct DrawTextImpl
+{
+    char pad0[0x10];
+    uint64_t pDrawTextCtxt; // +0x10
+    uint64_t pTextNode; // +0x18
+};
+}
+}
+
 extern void Scaleform_GFx_DrawTextManager_CheckFontStatesChange(uint64_t);
 extern void Scaleform_Render_TreeText_SetText_char(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_GFx_DrawTextImpl_SetText_String(int64_t self,uint64_t *str)
 {
-  Scaleform_GFx_DrawTextManager_CheckFontStatesChange(*(uint64_t *)(self + 0x10));
-  Scaleform_Render_TreeText_SetText_char(*(uint64_t *)(self + 0x18), (uint64_t)((int64_t)(*str & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*str & 0xfffffffffffffffc) & 0x7fffffffffffffff);
+  Scaleform_GFx_DrawTextManager_CheckFontStatesChange(reinterpret_cast<Scaleform::GFx::DrawTextImpl*>(self)->pDrawTextCtxt);
+  Scaleform_Render_TreeText_SetText_char(reinterpret_cast<Scaleform::GFx::DrawTextImpl*>(self)->pTextNode, (uint64_t)((int64_t)(*str & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*str & 0xfffffffffffffffc) & 0x7fffffffffffffff);
 }
 
 // @f4 0x1422ed350  Scaleform/gfx/GFx_DrawText.cpp:92

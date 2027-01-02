@@ -1138,7 +1138,7 @@ public:
 class hkbContext {
 public:
     hkbCharacter* m_character;
-    hkbBehaviorGraph* m_behavior;
+    hkbBehaviorGraph* m_rootBehavior;
 };
 
 template <class T, unsigned N>
@@ -1219,7 +1219,7 @@ class BSBehaviorGraphSwapSingleton : public IBehaviorGraphSwapSingleton, public 
 void BSBehaviorGraphSwapSingleton::OnSubBehaviorDeactivateImpl(const hkbContext& arContext, hkbBehaviorGraph& arSubBehavior)
 {
     BShkbAnimationGraph* panimationGraph = BShkbAnimationGraphHelpers::GetGraphFromContext(arContext);
-    hkbBehaviorGraph* prootBehavior = arContext.m_behavior ? arContext.m_behavior : arContext.m_character->m_behaviorGraph;
+    hkbBehaviorGraph* prootBehavior = arContext.m_rootBehavior ? arContext.m_rootBehavior : arContext.m_character->m_behaviorGraph;
     const hkbBehaviorGraph* psubBehaviorRootTemplate = prootBehavior ? static_cast<const hkbBehaviorGraph*>(prootBehavior->getNodeTemplate(&arSubBehavior)) : 0;
     BShkbAnimationGraphSwapData* pswapData = panimationGraph ? panimationGraph->pSwapData : 0;
     if (psubBehaviorRootTemplate && psubBehaviorRootTemplate == reinterpret_cast<const hkbBehaviorGraph*>(arSubBehavior.m_userData) && pswapData) {

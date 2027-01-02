@@ -15,6 +15,7 @@
 #include "enums/BSStorageDefs.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413580b0  game/script/BGSGameScriptStore.cpp:222
 namespace ns_GameScript_Store_dtor {
@@ -143,11 +144,9 @@ uint64_t GameScript_Store_GetPosition(uint64_t self)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->GetIsOpen();
     if (static_cast<uint8_t>(callResult1) != 0) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface_19*>(self)->GetIsGood();
         if (static_cast<uint8_t>(callResult2) != 0) {
-            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-            return value5;
+            return *reinterpret_cast<const uint64_t*>(self + 0x20);
         }
         return (callResult2 | 0xffffffffffffffffULL);
     }
@@ -519,7 +518,7 @@ namespace BSScript
 	{
 		this->IStore::~IStore();
 		if (flags & 1) {
-			MemoryManager::Instance().Deallocate(this, false);
+			operator delete(this);
 		}
 		return this;
 	}
@@ -534,7 +533,7 @@ void* GameScript_Store_scalar_deleting_dtor(void* apArg1, int apArg2)
     GameScript_Store_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -15,7 +15,7 @@
 #include <windows.h>
 #include <atomic>
 #include "shared/ManagedObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTArrayIterator.h"
 #include "BSTSingletonSDM.h"
 #include "types/TESObjectCELL.h"
@@ -151,8 +151,6 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 
 class FlexSimulation {
 public:
-    static void *operator new(size_t aSize) throw() { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-    static void operator delete(void *apMem) throw() { MemoryManager::Instance().Deallocate(apMem, false); }
     ~FlexSimulation() throw();
 };
 
@@ -959,13 +957,23 @@ int BSSemaphoreBase_dtor(BSSemaphoreBase* apThis)
 
 // @f4 0x14026a120
 namespace ns_NVFlex_FlexThread_dtor {
+namespace NVFlex
+{
+struct FlexThread
+{
+    char pad0[0x58];
+    uint64_t workReady; // +0x58
+    uint64_t workFinished; // +0x60
+};
+}
+
 uint64_t BSThread_dtor(uint64_t);
 
 uint64_t NVFlex_FlexThread_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t value1 = reinterpret_cast<NVFlex::FlexThread*>(self)->workFinished;
     static_cast<uint32_t>(CloseHandle(reinterpret_cast<void*>(value1)));
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t value3 = reinterpret_cast<NVFlex::FlexThread*>(self)->workReady;
     static_cast<uint32_t>(CloseHandle(reinterpret_cast<void*>(value3)));
     return BSThread_dtor(self);
 }
@@ -1029,7 +1037,7 @@ void* NVFlex_FlexThread_scalar_deleting_dtor(FlexThread* apArg1, int apArg2)
     BSThread_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1045,7 +1053,7 @@ void* NVFlex_Simulation_scalar_deleting_dtor(void* object, uint32_t flags)
     NVFlex_Simulation_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1060,7 +1068,7 @@ void* NVFlex_SpawnDebrisEvent_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor((char*)apArg1 + 0x18);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1231,7 +1239,7 @@ extern DebrisInstanceManager* NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceM
 
 DebrisInstanceManager* NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
+    void* memory = operator new(0x50);
     DebrisInstanceManager* created = memory ? NVFlex_DebrisInstanceManager_ctor(memory) : 0;
 
     DebrisInstanceManager* previous = NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;

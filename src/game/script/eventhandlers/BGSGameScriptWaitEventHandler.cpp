@@ -22,6 +22,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14147f7e0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -129,6 +130,15 @@ void* GameScript_WaitEventHandler_ctor(WaitEventHandler* self)
 
 // @f4 0x14147f8e0  game/script/eventhandlers/BGSGameScriptWaitEventHandler.cpp:41
 namespace ns_GameScript_WaitEventHandler_dtor {
+namespace GameScript
+{
+struct WaitEventHandler
+{
+    char pad0[0x18];
+    uint64_t spVM; // +0x18
+};
+}
+
 uint64_t BSTArray_Clear_BSScript_Object(uint64_t, uint8_t);
 uint64_t BSTArrayBase_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
@@ -151,7 +161,7 @@ uint64_t GameScript_WaitEventHandler_dtor(uint64_t self)
     BSTArray_Clear_BSScript_Object((self + 0x28), 1);
     BSTArrayBase_dtor(self + 0x38);
     BSTArrayHeapAllocator_dtor(self + 0x28);
-    const uint64_t vm = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t vm =reinterpret_cast<GameScript::WaitEventHandler*>(self)->spVM;
     if (vm == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStopEvent_vftable);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStartEvent_vftable);
@@ -561,7 +571,7 @@ CachedErrorMessageImpl_231741e1* CachedErrorMessageImpl_231741e1::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -585,7 +595,7 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_lambda_4c3a9600(uint32_
     vftable = std_Func_base_vftable_BSScrapArray;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -607,7 +617,7 @@ Cls* Cls::std_Func_impl_scalar_deleting_dtor_lambda_4d6e63e2(int flags)
 {
     vtbl = &std_Func_base_vftable_BSScrapArray;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -622,7 +632,7 @@ void* GameScript_WaitEventHandler_scalar_deleting_dtor(void* apArg1, int apArg2)
     GameScript_WaitEventHandler_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

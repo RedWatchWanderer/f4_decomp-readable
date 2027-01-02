@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <string.h>
 #include <ctype.h>
@@ -630,7 +631,7 @@ struct InstanceDataParserFunc
         void* memory = ValueString_pString;
         if (memory)
         {
-            MemoryManager::Instance().Deallocate(memory, false);
+            operator delete[](memory);
         }
     }
 
@@ -1181,7 +1182,7 @@ void InstanceDataParserFunc_dtor(InstanceDataParserFunc* object)
 {
     void* buffer = object->ValueString_pString;
     if (buffer) {
-        MemoryManager::Instance().Deallocate(buffer, false);
+        operator delete[](buffer);
         object->ValueString_pString = 0;
     }
 }
@@ -1235,11 +1236,8 @@ uint64_t TESForm_GetFormByNumericID(uint32_t);
 
 uint32_t QuestInstanceTextFindFunc_operator_call(QuestInstanceTextFindFunc* arg1, StringData* arData)
 {
-    const uint32_t value1 = arg1->uiAliasID;
-    const uint32_t value2 = arData->uiAliasID;
-    if (value2 == value1) {
-        const uint32_t value3 = arData->uiFullNameFormID;
-        const uint64_t callResult1 = TESForm_GetFormByNumericID(value3);
+    if (arData->uiAliasID == arg1->uiAliasID) {
+        const uint64_t callResult1 = TESForm_GetFormByNumericID(arData->uiFullNameFormID);
         arg1->pForm = reinterpret_cast<TESForm*>(callResult1);
         return BSContainer::Stop;
     }
@@ -1316,7 +1314,7 @@ struct NiRTTI
     const NiRTTI* baseRTTI;
 };
 
-class NiObject
+class BGSBaseAlias
 {
 public:
     virtual void Unk00();
@@ -1329,9 +1327,9 @@ extern NiRTTI BGSRefAlias_Type;
 extern NiRTTI BGSRefAlias_CollType;
 
 // Returns the object when its exact runtime type is one of two classes, else null.
-NiObject* BGSRefAlias_IsRefAlias(NiObject* apBase)
+BGSBaseAlias* BGSRefAlias_IsRefAlias(BGSBaseAlias* apBase)
 {
-    NiObject* pretalias = 0;
+    BGSBaseAlias* pretalias = 0;
     if (apBase)
     {
         if (apBase->QType()->name == BGSRefAlias_Type.name || apBase->QType()->name == BGSRefAlias_CollType.name)

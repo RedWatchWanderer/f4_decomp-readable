@@ -6390,6 +6390,27 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_events_ActivityEvent_ctor(ActivityEvent* 
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_ActivityEvent_ctor
 
 // @f4 0x1422166a0  Scaleform/gfx/as3/obj/events/as3_obj_events_activityevent.cpp:56
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Classes
+{
+namespace fl_events
+{
+struct ActivityEvent
+{
+    char pad0[0x50];
+    uint64_t ACTIVITY; // +0x50
+};
+}
+}
+}
+}
+}
+
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_ActivityEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(uint64_t *, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
@@ -6397,7 +6418,7 @@ uint64_t * Scaleform_GFx_AS3_Classes_fl_events_ActivityEvent_ctor(uint64_t *self
 {
   Scaleform_GFx_AS3_Class_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_ActivityEvent_vftable);
-  self[10] = (uint64_t)"activity";
+  reinterpret_cast<Scaleform::GFx::AS3::Classes::fl_events::ActivityEvent*>(self)->ACTIVITY = (uint64_t)"activity";
   return self;
 }
 
@@ -6787,7 +6808,7 @@ struct Event {
     ASStringNode* ref;
     uint64_t unk48;
     uint64_t unk50;
-    uint32_t unk58;
+    uint32_t Phase;
     uint8_t flags5c;
 };
 
@@ -6809,7 +6830,7 @@ Event* Scaleform_GFx_AS3_Instances_fl_events_Event_ctor(Event* object)
     qwords[9] = 0;
     qwords[10] = 0;
     object->flags5c &= 0xc0;
-    object->unk58 = 2;
+    object->Phase = 2;
     return object;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_ctor
@@ -7027,9 +7048,9 @@ struct FocusEvent
     int Phase; // +0x58
     unsigned char m5c; // +0x5c
     uint8_t pad5d[0x3];
-    unsigned char m60; // +0x60
+    unsigned char ShiftKey; // +0x60
     uint8_t pad61[0x3];
-    int m64; // +0x64
+    int KeyCode; // +0x64
     void* m68; // +0x68
 };
 
@@ -7080,8 +7101,8 @@ void* Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_ctor(FocusEvent* apArg1)
     (&apArg1->m5c)[0] &= -0x40;
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_vftable;
     apArg1->Phase = 2;
-    apArg1->m60 = 0;
-    (&apArg1->m64)[0] = 0;
+    apArg1->ShiftKey = 0;
+    (&apArg1->KeyCode)[0] = 0;
     apArg1->m68 = 0;
     return apArg1;
 }
@@ -7898,7 +7919,7 @@ struct Value
     uint32_t unk04;
     uint64_t Bonus;
     uint64_t field10;
-    uint64_t field18;
+    uint64_t value_VS__2;
 };
 
 struct Listener
@@ -7907,9 +7928,9 @@ struct Listener
     uint32_t unk04;
     uint32_t flags;
     uint32_t unk0c;
-    uint64_t field10;
+    uint64_t mFunction_Bonus;
     uint64_t field18;
-    uint64_t field20;
+    uint64_t mFunction_value_VS__2;
 };
 
 void Scaleform_GFx_AS3_Value_AddRefInternal(Value* source);
@@ -7919,9 +7940,9 @@ Listener* Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Listener_ctor_ui
 {
     destination->value = p;
     destination->flags = v->Flags;
-    destination->field10 = v->Bonus;
+    destination->mFunction_Bonus = v->Bonus;
     destination->field18 = v->field10;
-    destination->field20 = v->field18;
+    destination->mFunction_value_VS__2 = v->value_VS__2;
 
     uint32_t flags = v->Flags;
     if ((int)(flags & 0x1f) > 9) {
@@ -8140,10 +8161,10 @@ struct MouseEvent {
     SubObject* unk40;
     void* unk48;
     void* unk50;
-    uint32_t unk58;
+    uint32_t Phase;
     uint8_t unk5c;
     uint32_t unk60;
-    void* unk68;
+    void* RelatedObj;
     void* unk70;
     void* unk78;
     uint32_t unk80;
@@ -8171,8 +8192,8 @@ MouseEvent* Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_ctor(MouseEvent* ob
     (&object->unk50)[0] = 0;
     object->unk5c &= 0xc0;
     object->unk00 = &Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_vftable;
-    object->unk58 = 2;
-    (&object->unk68)[0] = 0;
+    object->Phase = 2;
+    (&object->RelatedObj)[0] = 0;
     object->unk86 = 0;
     object->unk85 = 0;
     object->unk84 = 0;
@@ -9492,7 +9513,7 @@ struct Scaleform_AutoPtr
 struct EventDispatcherImpl
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char Listeners; // +0x8
 };
 
 struct MemoryHeap
@@ -9524,7 +9545,7 @@ void Scaleform_AutoPtr_dtor_fl_events(Scaleform_AutoPtr* apArg1)
         {
             EventDispatcherImpl* value = apArg1->pObject;
             apArg1->Owner = 0;
-            Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ListenersHash_dtor(&value->m8);
+            Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ListenersHash_dtor(&value->Listeners);
             Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ListenersHash_dtor(value);
             Scaleform_Memory_pGlobalHeap->Free(value);
             value2 = value;

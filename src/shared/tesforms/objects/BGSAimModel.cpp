@@ -5,7 +5,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <string.h>
 #include "BSSpinLock.h"
@@ -727,7 +727,7 @@ ConcreteFormFactory<BGSAimModel, 141>* ConcreteFormFactory_BGSAimModel_141_scala
 {
     object->ConcreteFormFactory<BGSAimModel, 141>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -758,7 +758,7 @@ ConcreteFormFactory<BGSAimModel, 141>* ConcreteObjectFormFactory_BGSAimModel_141
 {
     object->ConcreteFormFactory<BGSAimModel, 141>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -775,7 +775,7 @@ void* BGSAimModel_scalar_deleting_dtor(void* object, uint32_t flags)
     TESForm_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -804,7 +804,7 @@ BGSAimModel* ConcreteFormFactory<BGSAimModel, static_cast<ENUM_FORM_ID>(141)>::D
     const int initialized = 2;
 
     const size_t objectSize = 0x60;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSAimModel_ctor(storage);
     }

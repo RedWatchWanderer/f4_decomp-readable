@@ -563,16 +563,16 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_vftable[];
 
-struct CombatInventoryItem {
+struct Accessibility {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
+    Accessibility* Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
+void Scaleform_GFx_AS3_Class_ctor(Accessibility* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
+Accessibility* Accessibility::Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_vftable;
@@ -901,6 +901,18 @@ void Scaleform_GFx_AS3_ClassTraits_fl_accessibility_AccessibilityProperties_dtor
 
 // @f4 0x1423bcd10
 namespace ns_Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+struct ASStringNode
+{
+    char pad0[0x18];
+    unsigned long RefCount; // +0x18
+};
+}
+}
+
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void* self);
 extern "C" void Scaleform_GFx_AS3_Instance_dtor(void* self);
 
@@ -916,15 +928,15 @@ struct AccessibilityProperties {
 extern "C" void Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityProperties_dtor(AccessibilityProperties* self)
 {
     void* p60 = self->shortcut;
-    if (--*reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(p60) + 0x18) == 0) {
+    if (--reinterpret_cast<Scaleform::GFx::ASStringNode*>(p60)->RefCount == 0) {
         Scaleform_GFx_ASStringNode_ReleaseNode(p60);
     }
     void* p50 = self->name;
-    if (--*reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(p50) + 0x18) == 0) {
+    if (--reinterpret_cast<Scaleform::GFx::ASStringNode*>(p50)->RefCount == 0) {
         Scaleform_GFx_ASStringNode_ReleaseNode(p50);
     }
     void* p40 = self->description;
-    if (--*reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(p40) + 0x18) == 0) {
+    if (--reinterpret_cast<Scaleform::GFx::ASStringNode*>(p40)->RefCount == 0) {
         Scaleform_GFx_ASStringNode_ReleaseNode(p40);
     }
     Scaleform_GFx_AS3_Instance_dtor(self);

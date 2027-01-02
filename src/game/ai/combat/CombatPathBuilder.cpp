@@ -10,6 +10,7 @@
 #include <new>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include "NiPoint3.h"
 #include <type_traits>
@@ -70,6 +71,7 @@
 #include "layout/CombatMathUtilities_GenericShape.h"
 #include "layout/CombatPathBuilder.h"
 #include "BSTArray.inl"
+#include "Actor.h"
 
 // @f4 0x1411e2870  bsmain/BSModelDB.h:365
 namespace ns_CombatPathBuilder_lambda_3763db3e_ctor {
@@ -2135,15 +2137,11 @@ void CombatPathBuilder::RetryPathSearch(unsigned int auiStage)
 namespace ns_CombatPathBuilder_GetTargetRadius {
 float CombatPathBuilder_GetTargetRadius(layout::CombatPathBuilder* self)
 {
-    layout::BSPathingSolution* value1 = self->spSolution.pPtr;
-    const uint8_t value2 = value1->bRequestGoalUnused;
-    if (value2 != 0) {
-        const float value3 = 10.0f;
-        return value3;
+    if (self->spSolution.pPtr->bRequestGoalUnused != 0) {
+        return 10.0f;
     }
     const uint64_t value3 = reinterpret_cast<uint64_t>(self->spRequest.pPtr);
-    const float value4 = *reinterpret_cast<const float*>(value3 + 0x8c);
-    return value4;
+    return *reinterpret_cast<const float*>(value3 + 0x8c);
 }
 }   // namespace ns_CombatPathBuilder_GetTargetRadius
 
@@ -3253,7 +3251,7 @@ struct CombatNavmeshSearch
     uint8_t pad179[0x17];
     unsigned char m190; // +0x190
     uint8_t pad191[0x17];
-    unsigned char m1a8; // +0x1a8
+    unsigned char WaypointArray; // +0x1a8
     uint8_t pad1a9[0xf];
     unsigned char m1b8; // +0x1b8
     uint8_t pad1b9[0x7];
@@ -3328,7 +3326,7 @@ void* CombatNavmeshSearch_ctor(CombatNavmeshSearch* apThis, CombatPathBuilder* a
     tmp2.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     tmp2.m8 = sub2;
     BSTArrayBase_InitialReserve(&sub2->m10, &tmp2, 0x18 + 8, 0x18);
-    BSTArrayHeapAllocator_ctor(&apThis->m1a8);
+    BSTArrayHeapAllocator_ctor(&apThis->WaypointArray);
     BSTArrayBase_ctor(&apThis->m1b8);
     apThis->pAlternateGoalNode = 0;
     apThis->eState = ::CombatNavmeshSearch::NONE;
@@ -6903,7 +6901,7 @@ void* CombatPathMovementMessageEvent_scalar_deleting_dtor(void* apArg1, int apAr
     MovementMessage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6934,7 +6932,7 @@ void* CheckNavmeshPathFilter::ScalarDeletingDestructor(unsigned int flags)
 {
     this->CheckNavmeshPathFilter::~CheckNavmeshPathFilter();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6949,7 +6947,7 @@ void* CombatNavmeshSearch_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatNavmeshSearch_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6964,7 +6962,7 @@ void* CombatPathBuilder_scalar_deleting_dtor(void* apArg1, int apArg2)
     CombatPathBuilder_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6986,7 +6984,7 @@ CombatPathBuilderOpen* CombatPathBuilderOpen_scalar_deleting_dtor(CombatPathBuil
 	CombatPathBuilder_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -7038,7 +7036,7 @@ CombatPathBuilderStandard* CombatPathBuilderStandard::CombatPathBuilderStandard_
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7053,7 +7051,7 @@ void* CombatPathMovementMessage_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementMessage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7068,7 +7066,7 @@ void* IPathBuilder_scalar_deleting_dtor(void* apArg1, int apArg2)
     IPathBuilder_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7190,14 +7188,14 @@ struct CheckNavmeshPathFilter
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
-    void CanCrossEdge();
+    bool CanCrossEdge();
 };
 
-void CombatPathingSearchPolicyStandard_CanCrossEdge(void*);
+bool CombatPathingSearchPolicyStandard_CanCrossEdge(void*);
 
-void CheckNavmeshPathFilter::CanCrossEdge()
+bool CheckNavmeshPathFilter::CanCrossEdge()
 {
-    CombatPathingSearchPolicyStandard_CanCrossEdge(&m8);
+    return CombatPathingSearchPolicyStandard_CanCrossEdge(&m8);
 }
 }   // namespace ns_CheckNavmeshPathFilter_CanCrossEdge
 
@@ -8112,11 +8110,11 @@ uint16_t BSPathingRequest::BSPathingRequest_GetRetryCount()
 
 // @f4 0x1411ebbd0  game/ai/combat/CombatPathUtilities.h:286
 namespace ns_CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetType {
-void CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
+unsigned int CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
 
-void CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetType(void)
+unsigned int CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetType(void)
 {
-    CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
+    return CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType();
 }
 }   // namespace ns_CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetType
 
@@ -8147,7 +8145,7 @@ uint64_t CombatEventSource_NotifyInternal_CombatPathTeleportEvent(uint64_t, uint
 
 void CombatPathMovementMessageEvent_CombatPathTeleportEvent_ProcessMessage(uint64_t self, uint64_t apActor)
 {
-    const uint64_t combatController = *reinterpret_cast<const uint64_t*>(apActor + 0x328);
+    const uint64_t combatController =reinterpret_cast<const uint64_t&>(reinterpret_cast<Actor*>(apActor)->pCombatController);
     if (combatController == 0) {
         return;
     }

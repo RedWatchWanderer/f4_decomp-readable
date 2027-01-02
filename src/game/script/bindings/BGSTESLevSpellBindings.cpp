@@ -12,7 +12,7 @@
 #include "TESForm.h"
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413f3660  game/script/bindings/BGSTESLevSpellBindings.cpp:28
 namespace ns_GameScript_mem_LeveledSpell_AddForm {
@@ -191,7 +191,7 @@ void* BSScript_NativeFunction0_TESLevSpell_void_scalar_deleting_dtor(void* apArg
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -206,7 +206,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_TESLevSpell(void* apArg1, in
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -438,7 +438,7 @@ bool BSScript_NativeFunction0_TESLevSpell_void_HasStub(Attached12ed* self)
 
 // @f4 0x1413f3e30  bsscript/bsscriptnativefunctionimpl.inl:160
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_TESLevSpell_void_TESForm_unsigned_int_HasStub();
 
@@ -448,7 +448,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_TESLevSpell_void_TESForm_unsigned_int_HasStub()
+bool NativeFunction2::BSScript_NativeFunction2_TESLevSpell_void_TESForm_unsigned_int_HasStub()
 {
     return pStub != 0;
 }

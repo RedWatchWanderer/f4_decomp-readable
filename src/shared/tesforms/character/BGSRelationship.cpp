@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
@@ -749,14 +750,14 @@ namespace ns_BGSRelationship_GetParentAssociationLabel {
 uint64_t TESActorBase_GetSex(uint64_t);
 uint64_t BGSAssociationType_GetAssociationLabel(uint64_t, uint32_t, uint32_t);
 
-uint64_t BGSRelationship_GetParentAssociationLabel(uint64_t self)
+uint64_t BGSRelationship_GetParentAssociationLabel(BGSRelationship* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (value1 != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    const uint64_t npc1 = reinterpret_cast<const uint64_t&>(self->pNPC1);
+    if (npc1 != 0) {
+        const uint64_t value2 = reinterpret_cast<const uint64_t&>(self->pAssocType);
         if (value2 != 0) {
-            const uint64_t callResult1 = TESActorBase_GetSex(value1);
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+            const uint64_t callResult1 = TESActorBase_GetSex(npc1);
+            const uint64_t value4 = reinterpret_cast<const uint64_t&>(self->pAssocType);
             return BGSAssociationType_GetAssociationLabel(value4, BGSAssociationType::PARENT, static_cast<uint32_t>(callResult1));
         }
         return static_cast<uint64_t>(0);
@@ -1396,7 +1397,7 @@ void* DeleteConcreteFormFactoryOfBGSRelationship(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(125);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1414,7 +1415,7 @@ void* DeleteConcreteObjectFormFactoryOfBGSRelationship(void* object, uint32_t fl
     IFormFactory_UnregisterFormFactory(125);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1430,7 +1431,7 @@ void* BGSRelationship_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSRelationship_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1466,7 +1467,7 @@ void TESForm_ctor(Result1*);
 
 Result1* ConcreteFormFactory_BGSRelationship_125_Create()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x40, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x40));
 	if (r1)
 	{
 	TESForm_ctor(r1);

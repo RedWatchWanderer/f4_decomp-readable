@@ -16,7 +16,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "BSTArray_inst.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
@@ -40,6 +40,7 @@
 #include "layout/NiPointer_CombatBehaviorResource.h"
 #include "shared/BSTTuple.h"
 #include "BSTArray.inl"
+#include "types/CombatBehaviorAcquireResource.h"
 
 // @f4 0x1410c5770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorResource_lambda_3917b636_operator_call {
@@ -1000,7 +1001,7 @@ bool CombatBehaviorController_GetResource(uint8_t*, uint8_t*, uint8_t*);
 
 uint64_t CombatBehaviorAcquireResource_ctor_BSFixedString(uint8_t* self, uint64_t arResourceID, uint32_t auiPriority, uint32_t aFlags)
 {
-    *(uint64_t*)(self) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<CombatBehaviorAcquireResource*>(self)->spResource) = (uint64_t)0;
     ((uint32_t*)(self + 0x8))[0] = auiPriority;
     *(uint64_t *)&((fields::CombatBehaviorAcquireResource *)self)->pChildThread = (uint64_t)0;
     *(uint32_t *)&((fields::CombatBehaviorAcquireResource *)self)->Flags_Flags = aFlags;
@@ -1183,7 +1184,6 @@ class CombatBehaviorThread
 {
 public:
     ~CombatBehaviorThread();
-    void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     void Ascend();
     void SetFailed(bool);
     bool CheckParent(const CombatBehaviorThread*) const;
@@ -1977,7 +1977,7 @@ void* ScalarDeletingDestructor(CombatBehaviorResource* object, unsigned int flag
 {
     CombatBehaviorResource_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

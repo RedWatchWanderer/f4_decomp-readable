@@ -10,7 +10,7 @@
 #include "enums/TESGrass_GRASS_WATER_STATE.h"
 #include "layout/TESGrass.h"
 #include "layout/TESGrass_GRASS_DATA.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14031a7b0  shared/tesforms/objects/TESGrass.cpp:37
 namespace ns_TESGrass_ctor {
@@ -709,7 +709,7 @@ ConcreteFormFactory<TESGrass, 39>* ConcreteFormFactory_TESGrass_39_scalar_deleti
 {
     object->ConcreteFormFactory<TESGrass, 39>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -740,7 +740,7 @@ ConcreteFormFactory<TESGrass, 39>* ConcreteObjectFormFactory_TESGrass_39_9_3_sca
 {
     object->ConcreteFormFactory<TESGrass, 39>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -771,7 +771,7 @@ TESGrass* TESGrass_ScalarDeletingDestructor(TESGrass* object, uint32_t flags)
     TESModel_dtor(&object->vtableTESModel);
     TESBoundObject_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -799,7 +799,7 @@ TESGrass* ConcreteFormFactory<TESGrass, static_cast<ENUM_FORM_ID>(39)>::DoCreate
     const int initialized = 2;
 
     const size_t formSize = 0xb8;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESGrass_ctor(storage);
     }
@@ -1097,9 +1097,9 @@ void TESGrass_SetDistanceFromWaterLevel(layout::TESGrass* self, uint16_t value)
 // src: PDB 1.10.155 name TESGrass::SetFitToSlope; description (ours): sets or clears one field bit according to the requested state.
 void TESGrass_SetFitToSlope(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[180] |= 0x4;
+        reinterpret_cast<fields::TESGrass*>(fields)->Data_cFlags |= 0x4;
     } else {
-        fields[180] &= ~0x4;
+        reinterpret_cast<fields::TESGrass*>(fields)->Data_cFlags &= ~0x4;
     }
 }
 
@@ -1117,9 +1117,9 @@ void TESGrass_SetUnderwaterState(TESGrass* self, int aeUnderwater) { self->Data_
 // src: PDB 1.10.155 name TESGrass::SetUniformScaling; description (ours): sets or clears one field bit according to the requested state.
 void TESGrass_SetUniformScaling(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[180] |= 0x2;
+        reinterpret_cast<fields::TESGrass*>(fields)->Data_cFlags |= 0x2;
     } else {
-        fields[180] &= ~0x2;
+        reinterpret_cast<fields::TESGrass*>(fields)->Data_cFlags &= ~0x2;
     }
 }
 

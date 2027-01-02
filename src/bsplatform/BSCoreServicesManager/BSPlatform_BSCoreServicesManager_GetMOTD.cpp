@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <functional>
 #include <new>
 
@@ -78,7 +78,7 @@ struct MOTDLambdaAllocator
 {
     void* allocate(size_t auiCount)
     {
-        void* pMemory = MemoryManager::Instance().Allocate(auiCount * 0x20, 0, false);
+        void* pMemory = operator new(auiCount * 0x20);
         if (pMemory == 0)
             std::_Xbad_alloc();
         return pMemory;

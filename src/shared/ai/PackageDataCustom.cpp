@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -267,7 +268,7 @@ TESCustomPackageData::TESCustomPackageData(TESFile* apFile, PACK_CUSTOM_DATA aCu
     pTemplateParent = (TESPackage*)(uintptr_t)aCustomData.iTemplateParentFormID;
     if (!aCustomData.iTemplateParentFormID) {
         pProcedureTree = LoadProcedureTreeItem(apFile);
-        void* pMemory = MemoryManager::Instance().Allocate(sizeof(BGSPackageDataNameMap), 0, false);
+        void* pMemory = operator new(sizeof(BGSPackageDataNameMap));
         spNameMap = pMemory ? ((BGSPackageDataNameMap*)pMemory)->Construct() : 0;
         spNameMap.pPtr->Load(apFile);
     }
@@ -1076,7 +1077,7 @@ public:
     virtual ~IPackageData();
     virtual void UnknownVirtual08();   // unused here
     virtual void Load(TESFile* apFile);
-    virtual void CopyFrom(IPackageData* apOther);
+    virtual void Copy(IPackageData* apOther);
     virtual bool Compare(const IPackageData* apOther) const;
     virtual void UnknownVirtual28();   // unused here
     virtual void UnknownVirtual30();   // unused here
@@ -1236,7 +1237,7 @@ void TESCustomPackageData::InitWarnToLeavePackageData(Actor* apActorToPursue, co
     const Creator* locCreator = Factory::QInstance().GetFactory(locationType);
     if (locCreator)
         location = locCreator->Create();
-    location->CopyFrom(const_cast<IPackageDataAIWorldLocationHandle*>(apWhileWithinLoc));
+    location->Copy(const_cast<IPackageDataAIWorldLocationHandle*>(apWhileWithinLoc));
 
     BGSPackageDataBool* exitFlag = static_cast<BGSPackageDataBool*>(Factory::QInstance().Create(kPackageDataBoolTypeName));
     exitFlag->uiFlags |= 2;
@@ -1618,7 +1619,7 @@ void TESCustomPackageData::InitWaitForDialoguePackageData()
     PackageDataFlags* pFlags = static_cast<PackageDataFlags*>(CreatePackageData(kPackageDataBoolTypeName));
     pFlags->uiFlags |= 2;
     BGSPackageDataLocation* phere = static_cast<BGSPackageDataLocation*>(CreatePackageData(kPackageDataLocationTypeName));
-    void* pMemory = MemoryManager::Instance().Allocate(sizeof(PackageLocation), 0, false);
+    void* pMemory = operator new(sizeof(PackageLocation));
     PackageLocation* phereLoc = pMemory ? static_cast<PackageLocation*>(pMemory)->PackageLocation_ctor() : 0;
     phereLoc->SetLocType((PACK_LOC_TYPE)PLT_CURRLOC);
     phere->pLocation = phereLoc;
@@ -2760,7 +2761,7 @@ void* BGSPackageDataNameMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSPackageDataNameMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2775,7 +2776,7 @@ void* TESCustomPackageData_scalar_deleting_dtor(void* apArg1, int apArg2)
     TESCustomPackageData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2882,6 +2883,15 @@ void BSTSmartPointerIntrusiveRefCount_BGSPackageDataNameMap_Release(BGSPackageDa
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BGSPackageDataNameMap_Release
 
 // @f4 0x140722720  shared/ai/PackageDataCustom.cpp:327
+namespace CustomUtils
+{
+struct HasForceGreetVisitor
+{
+    char pad0[0x8];
+    uint8_t bHasForceGreet; // +0x8
+};
+}
+
 class DispatchInterface_f {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2916,7 +2926,7 @@ public:
 void CustomUtils_HasForceGreetVisitor_VisitProcedure(uint64_t self, uint64_t apProcedure)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apProcedure)->IsForceGreet();
-    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(callResult1);
+    reinterpret_cast<CustomUtils::HasForceGreetVisitor*>(self)->bHasForceGreet = static_cast<uint8_t>(callResult1);
 }
 
 // @f4 0x140722740  shared/ai/IProcedureTreeItem.h:94

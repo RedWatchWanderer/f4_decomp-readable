@@ -34,7 +34,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140726450  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PackageLocation_lambda_3917b636_operator_call {
@@ -469,20 +469,16 @@ void PackageLocation_SetLocReference(PackageLocation* self, TESObjectREFR* apRef
     uint32_t outputValue1;
     self->eLocType = PLT_REFERENCE;
     if (reinterpret_cast<uint64_t>(apRef) != 0) {
-        const uint32_t value2 = apRef->m_uiRefCount;
-        if ((value2 & 0x3ff) == 0) {
-            const uint32_t value3 = BSUntypedPointerHandle_21_5_hNull;
-            self->eObjType = value3;
+        if ((apRef->m_uiRefCount & 0x3ff) == 0) {
+            self->eObjType = BSUntypedPointerHandle_21_5_hNull;
             return;
         }
         const uint64_t callResult1 = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(reinterpret_cast<uintptr_t>(&outputValue1));
-        const uint32_t value4 = outputValue1;
-        self->eObjType = value4;
+        self->eObjType = outputValue1;
         return;
     }
     const uint64_t callResult1 = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value3 = outputValue1;
-    self->eObjType = value3;
+    self->eObjType = outputValue1;
 }
 }   // namespace ns_PackageLocation_SetLocReference
 
@@ -2263,7 +2259,7 @@ extern "C" IAIWorldLocationHandle* PackageLocation_scalar_deleting_dtor(IAIWorld
     self->unk18 = 0;
     self->vtable = &IAIWorldLocationHandle_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

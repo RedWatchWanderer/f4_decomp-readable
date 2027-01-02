@@ -20,7 +20,7 @@
 #include "types/PathingCell.h"
 #include "shared/ScatterEntry.h"
 #include "types/TESObjectCELL.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSCRC32.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingCell.h"
@@ -281,12 +281,9 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_Pathing;
 
 uint64_t PathingCell_GetWorldSpace(PathingCell* self)
 {
-    const uint32_t value1 = self->Info.WorldSpaceID;
-    const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_Pathing;
-    TESForm* pform = Pathing_GetFormByNumericID(value2, value1);
+    TESForm* pform = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, self->Info.WorldSpaceID);
     if (pform != 0) {
-        const uint8_t value4 = pform->cFormType;
-        return (value4 == 0x4a) ? reinterpret_cast<uint64_t>(pform) : static_cast<uint64_t>(0);
+        return (pform->cFormType == 0x4a) ? reinterpret_cast<uint64_t>(pform) : static_cast<uint64_t>(0);
     }
     return reinterpret_cast<uint64_t>(pform);
 }
@@ -958,7 +955,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingCell(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -976,7 +973,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingCell(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -994,7 +991,7 @@ void* BSTDerivedCreator_PathingCell_BSPathingCell_scalar_deleting_dtor(Polymorph
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1019,7 +1016,7 @@ BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingCell__ptr* BSTScatterTabl
 {
     pNext = 0;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1041,7 +1038,7 @@ IBSTCreator<BSPathingCell>* IBSTCreator_BSPathingCell_ScalarDeletingDestructor(I
 {
     creator->IBSTCreator<BSPathingCell>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1058,7 +1055,7 @@ void* BSPathingCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1076,7 +1073,7 @@ void* PathingCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1100,10 +1097,6 @@ struct PathingCellInfo {
 
 class PathingCell : public BSPathingCell {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     PathingCell() {}
     virtual ~PathingCell();
     PathingCellInfo Info;

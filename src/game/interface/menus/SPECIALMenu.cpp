@@ -14,7 +14,7 @@
 #include "Setting.h"
 #include <string.h>
 #include <ctype.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "shared/AllocatorStub.h"
 #include "shared/BSTArrayIterator.h"
@@ -1223,7 +1223,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* sou
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
 void BSGFxObject_make_unique_ptr_char_14(BSGFxShaderFXTarget** arPointer, char* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSGFxShaderFXTarget* created;
     if (memory) {
         if (arParam1)
@@ -1343,7 +1343,7 @@ void* ScalarDeletingDestructor(nsSPECIALMenu::ConfirmResetPointsCallback* object
 {
     object->nsSPECIALMenu::ConfirmResetPointsCallback::~ConfirmResetPointsCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

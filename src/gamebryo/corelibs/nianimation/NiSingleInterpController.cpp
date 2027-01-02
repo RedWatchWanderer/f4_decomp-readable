@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiObject.h"
 #include "NiPointer.h"
@@ -52,9 +52,9 @@ public:
 void NiSingleInterpController_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
 {
     NiInterpController_CopyMembers();
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x48);
-    if (value291 != 0) {
-        const uint64_t callResult411 = NiObject_CreateSharedClone(value291, kCloning);
+    const uint64_t interpolator = *reinterpret_cast<const uint64_t*>(self + 0x48);
+    if (interpolator != 0) {
+        const uint64_t callResult411 = NiObject_CreateSharedClone(interpolator, kCloning);
         const uint64_t oldInterpolator = *reinterpret_cast<const uint64_t*>(pkDest + 0x48);
         if (oldInterpolator != callResult411) {
             if (callResult411 != 0) {
@@ -64,7 +64,6 @@ void NiSingleInterpController_CopyMembers(uint64_t self, uint64_t pkDest, uint64
             if (oldInterpolator != 0) {
                 const uint32_t atomicValue731 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldInterpolator)->value));
                 if (atomicValue731 == 0) {
-                    const uint64_t value791 = *reinterpret_cast<const uint64_t*>(oldInterpolator);
                     reinterpret_cast<DispatchInterface141c1f7e0_52*>(oldInterpolator)->DeleteThis();
                     return;
                 } else {
@@ -188,7 +187,7 @@ public:
     virtual void RegisterSaveObject();
     virtual void ChangeObject();
     virtual void GetLinkIDFromObject();
-    virtual bool Process(void* object);   // 0x58
+    virtual bool SaveLinkID(void* object);   // 0x58
 };
 
 // src: RTTI (NiSingleInterpController, virtual slot 30)
@@ -208,7 +207,7 @@ void NiInterpController_SaveBinary(NiSingleInterpController* controller, NiStrea
 bool NiSingleInterpController::NiSingleInterpController_SaveBinary(NiStream& kStream)
 {
     NiInterpController_SaveBinary(this, &kStream);
-    return kStream.Process(m_spInterpolator);
+    return kStream.SaveLinkID(m_spInterpolator);
 }
 }   // namespace ns_NiSingleInterpController_SaveBinary
 
@@ -744,7 +743,7 @@ void* ScalarDeletingDestructor(NiSingleInterpController* object, unsigned int fl
     }
     NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

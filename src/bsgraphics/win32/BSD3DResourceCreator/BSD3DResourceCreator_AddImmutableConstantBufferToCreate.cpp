@@ -4,11 +4,9 @@
 #include <new>
 #include "shared/BSTAtomicValue.h"
 #include "BSNonReentrantSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 struct ID3D11Buffer;
-
-inline void* operator new[](size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 
 class BSThread
 {

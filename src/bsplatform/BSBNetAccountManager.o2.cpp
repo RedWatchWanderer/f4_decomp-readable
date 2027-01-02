@@ -1,6 +1,6 @@
 // Functions of bsplatform/BSBNetAccountManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstdint>
 #include <vector>
 #include <stdint.h>
@@ -175,28 +175,28 @@ void std_vector_int_bnet_impl_StdAllocator_int_clear(std_vector_int_bnet__impl_S
 
 void std_allocator_deallocate_lambda_fb41d256(void*, void* block, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 
 // @f4 0x1425c27d0  VC/xmemory0:585
 
 void std_allocator_deallocate_BSEntitlement(void*, void* block, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 
 // @f4 0x1425c2810  VC/xmemory0:585
 
 void std_allocator_deallocate_BSBNetAccountManager_BSLegalDocument(void*, void* block, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 
 // @f4 0x1425c2850  VC/xmemory0:585
 
 void std_allocator_deallocate_Bind_BSBNetAccountManager(void*, void* block, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 
 // @f4 0x1425c28c0  bscore/BSTArray.inl:297

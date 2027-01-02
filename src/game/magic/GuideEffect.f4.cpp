@@ -30,7 +30,7 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "types/ClosestQuestTarget.h"
 #include "types/ActiveEffect.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140c5daf0  game/magic/GuideEffect.cpp:117
 namespace ns_FindNearestObjective {
@@ -399,8 +399,6 @@ class ActiveEffect
 public:
     ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
     virtual ~ActiveEffect();
-
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 
     uint64_t uiUnknown08;   // meaning unknown
     uint64_t uiUnknown10;   // meaning unknown

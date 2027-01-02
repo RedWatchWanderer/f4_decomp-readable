@@ -1187,6 +1187,7 @@ void _neighborWeld(const hknpSimulationThreadContext &tl, const hknpSolverInfo *
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x141781f80  Havok/common/base/memory/router/hkMemoryRouter.h:385
+struct ManifoldData;
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);
 
 
@@ -1196,7 +1197,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;  // src: reasoned
 
 
 // src: PC_PDB_2019 0x141781f80
-void hkDeallocateStack_hknpWeldingUtil_ManifoldData(hkbGeneratorOutput* ptr, int n) {
+void hkDeallocateStack_hknpWeldingUtil_ManifoldData(ManifoldData* ptr, int n) {
     int bytes = (n * 80 + 127) & ~127;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     stack->fastBlockFree(ptr, bytes);

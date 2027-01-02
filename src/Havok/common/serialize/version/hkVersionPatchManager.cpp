@@ -210,14 +210,14 @@ struct hkVersionPatchManager
 {
     uint8_t pad0[0x10];
     void* m_uidFromClassVersion; // +0x10
-    void getUid();
+    unsigned __int64 getUid();
 };
 
-void hkVersionPatchManager_UidFromClassVersion_get(void*);
+unsigned __int64 hkVersionPatchManager_UidFromClassVersion_get(void*);
 
-void hkVersionPatchManager::getUid()
+unsigned __int64 hkVersionPatchManager::getUid()
 {
-    hkVersionPatchManager_UidFromClassVersion_get(m_uidFromClassVersion);
+    return hkVersionPatchManager_UidFromClassVersion_get(m_uidFromClassVersion);
 }
 }   // namespace ns_hkVersionPatchManager_getUid
 
@@ -229,14 +229,14 @@ struct hkVersionPatchManager
 {
     uint8_t pad0[0x10];
     void* m_uidFromClassVersion; // +0x10
-    void getClassName();
+    const char* getClassName();
 };
 
-void hkVersionPatchManager_UidFromClassVersion_getName(void*);
+const char* hkVersionPatchManager_UidFromClassVersion_getName(void*);
 
-void hkVersionPatchManager::getClassName()
+const char* hkVersionPatchManager::getClassName()
 {
-    hkVersionPatchManager_UidFromClassVersion_getName(m_uidFromClassVersion);
+    return hkVersionPatchManager_UidFromClassVersion_getName(m_uidFromClassVersion);
 }
 }   // namespace ns_hkVersionPatchManager_getClassName
 
@@ -248,14 +248,14 @@ struct hkVersionPatchManager
 {
     uint8_t pad0[0x10];
     void* m_uidFromClassVersion; // +0x10
-    void getClassVersion();
+    int getClassVersion();
 };
 
-void hkVersionPatchManager_UidFromClassVersion_getVersion(void*);
+int hkVersionPatchManager_UidFromClassVersion_getVersion(void*);
 
-void hkVersionPatchManager::getClassVersion()
+int hkVersionPatchManager::getClassVersion()
 {
-    hkVersionPatchManager_UidFromClassVersion_getVersion(m_uidFromClassVersion);
+    return hkVersionPatchManager_UidFromClassVersion_getVersion(m_uidFromClassVersion);
 }
 }   // namespace ns_hkVersionPatchManager_getClassVersion
 
@@ -1239,14 +1239,14 @@ struct hkSerializeMultiMap {
     void* m_valueChain_m_data;
     uint32_t m_valueChain_m_size;
     int32_t m_valueChain_m_capacityAndFlags;
-    uint64_t unk10;
+    uint64_t m_indexMap;
     uint64_t unk18;
 };
 
 void hkSerializeMultiMap_dtor_hkVersionPatchManager(hkSerializeMultiMap* buffer)
 {
-    hkMapBase_clearAndDeallocate_uint64(&buffer->unk10, (&hkContainerHeapAllocator_s_alloc));
-    hkMapBase_dtor_uint64(&buffer->unk10);
+    hkMapBase_clearAndDeallocate_uint64(&buffer->m_indexMap, (&hkContainerHeapAllocator_s_alloc));
+    hkMapBase_dtor_uint64(&buffer->m_indexMap);
 
     int32_t count = buffer->m_valueChain_m_capacityAndFlags;
     buffer->m_valueChain_m_size = 0;
@@ -1323,14 +1323,14 @@ struct hkSerializeMultiMap {
     void* m_valueChain_m_data;
     uint32_t m_valueChain_m_size;
     int32_t m_valueChain_m_capacityAndFlags;
-    uint64_t unk10;
+    uint64_t m_indexMap;
     uint64_t unk18;
 };
 
 void hkSerializeMultiMap_dtor_uint64(hkSerializeMultiMap* buffer)
 {
-    hkMapBase_clearAndDeallocate_uint64(&buffer->unk10, (&hkContainerHeapAllocator_s_alloc));
-    hkMapBase_dtor_uint64(&buffer->unk10);
+    hkMapBase_clearAndDeallocate_uint64(&buffer->m_indexMap, (&hkContainerHeapAllocator_s_alloc));
+    hkMapBase_dtor_uint64(&buffer->m_indexMap);
 
     int32_t count = buffer->m_valueChain_m_capacityAndFlags;
     buffer->m_valueChain_m_size = 0;

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include <stddef.h>
 #include <new>
@@ -94,11 +94,11 @@ void NiColorExtraDataController_SaveBinary(void)
 }
 
 // @f4 0x141c39e90  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:146
-void NiExtraDataController_IsEqual();
+bool NiExtraDataController_IsEqual();
 
-void NiColorExtraDataController_IsEqual(void)
+bool NiColorExtraDataController_IsEqual(void)
 {
-    NiExtraDataController_IsEqual();
+    return NiExtraDataController_IsEqual();
 }
 
 // @f4 0x141c39ea0  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:122
@@ -274,7 +274,7 @@ void NiColorExtraDataController::NiColorExtraDataController_Update(const NiUpdat
 namespace ns_NiColorExtraDataController_CreatePoseInterpolator {
 typedef __m128 Value;struct Retained{void* field0;void* field8;void* field10;float x,y,z,w;Value GetValue()const{return _mm_loadu_ps(&x); }};struct Interpolator_NiColorInterpolator_ctor_NiColorA{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;Interpolator_NiColorInterpolator_ctor_NiColorA(const Value&) throw();};
 struct NiColorExtraDataController{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* m_pkTarget;void* m_spNext;void* m_spInterpolator;void* m_kExtraDataName;Retained* m_spExtraData;Interpolator_NiColorInterpolator_ctor_NiColorA* NiColorExtraDataController_CreatePoseInterpolator(unsigned short);};
-Interpolator_NiColorInterpolator_ctor_NiColorA* NiColorExtraDataController::NiColorExtraDataController_CreatePoseInterpolator(unsigned short usIndex){void* memory=MemoryManager::Instance().Allocate(sizeof(Interpolator_NiColorInterpolator_ctor_NiColorA),0,false);if(memory)return new(memory)Interpolator_NiColorInterpolator_ctor_NiColorA(m_spExtraData->GetValue());return 0;}
+Interpolator_NiColorInterpolator_ctor_NiColorA* NiColorExtraDataController::NiColorExtraDataController_CreatePoseInterpolator(unsigned short usIndex){void* memory=operator new(sizeof(Interpolator_NiColorInterpolator_ctor_NiColorA));if(memory)return new(memory)Interpolator_NiColorInterpolator_ctor_NiColorA(m_spExtraData->GetValue());return 0;}
 }   // namespace ns_NiColorExtraDataController_CreatePoseInterpolator
 
 // @f4 0x141c3a0a0  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:48
@@ -363,26 +363,26 @@ ColorInterpolator* NiBlendColorInterpolator_ctor_bool(void* memory, bool useDefa
 ColorInterpolator* NiColorExtraDataController_CreateBlendInterpolator(NiColorExtraDataController* controller, void* usIndex, bool bManagerControlled,
                                 void* bAccumulateAnimations, float fWeightThreshold, bool ucArraySize)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x60, 0, false);
+    void* memory = operator new(0x60);
     return memory ? NiBlendColorInterpolator_ctor_bool(memory, bManagerControlled, fWeightThreshold, ucArraySize) : 0;
 }
 }   // namespace ns_NiColorExtraDataController_CreateBlendInterpolator
 
 // @f4 0x141c3a190  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:34
 namespace ns_NiColorExtraDataController_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiColorExtraDataController.  src: RTTI
 extern const void* const NiColorExtraDataController_vftable[];
 
-struct CombatInventoryItem {
+struct NiColorExtraDataController {
     const void* const* vftable;
 
-    CombatInventoryItem* NiColorExtraDataController_ctor();
+    NiColorExtraDataController* NiColorExtraDataController_ctor();
 };
 // Base class constructor.
-void NiExtraDataController_ctor(CombatInventoryItem* item);
+void NiExtraDataController_ctor(NiColorExtraDataController* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiColorExtraDataController_ctor()
+// src: RTTI - NiColorExtraDataController constructor.
+NiColorExtraDataController* NiColorExtraDataController::NiColorExtraDataController_ctor()
 {
     NiExtraDataController_ctor(this);
     vftable = NiColorExtraDataController_vftable;
@@ -488,7 +488,7 @@ void* NiColorExtraDataController_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiExtraDataController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

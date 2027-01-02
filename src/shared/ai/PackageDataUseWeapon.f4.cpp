@@ -1,6 +1,6 @@
 // Functions of shared/ai/PackageDataUseWeapon in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/PackageLocation.h"
 
 // @f4 0x1407241c0  shared/ai/PackageDataUseWeapon.cpp:116
@@ -27,7 +27,7 @@ public:
 TESUseWeaponPackageData::~TESUseWeaponPackageData() {
     if (PackageTarget* data = pAttackTarget) {
         PackageTarget_dtor(data);
-        MemoryManager::Instance().Deallocate(data, false);
+        operator delete(data);
     }
     pAttackTarget = 0;
     delete pTargetLocation;

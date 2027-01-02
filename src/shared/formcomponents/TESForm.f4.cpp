@@ -6,6 +6,7 @@
 #include "BaseFormComponent.h"
 #include "TESFileContainer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstring>
 #include "BSTArray.h"
 #include <new>
@@ -596,10 +597,6 @@ struct BSTTuple {
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
-    void* operator new(size_t aSize)
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
 
     T* begin()
     {
@@ -693,8 +690,6 @@ template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
-    // src: reasoned (the engine's heap new, inline: the game calls MemoryManager::Allocate(size, 0, false) directly)
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     // null at both ends when empty (the game tests the size for each)
     T* begin() { return size == 0 ? 0 : static_cast<T*>(data); }

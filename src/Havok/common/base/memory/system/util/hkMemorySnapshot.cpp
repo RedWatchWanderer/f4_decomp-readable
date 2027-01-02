@@ -182,7 +182,7 @@ struct State {
     uint32_t m_providers_m_size;
     uint32_t m_providers_m_capacityAndFlags;
     uint8_t unk28[0x14];
-    SubObject unk40;
+    SubObject m_callTree;
 };
 
 void hkMemorySnapshot_swap(State* dest, State* source)
@@ -206,8 +206,8 @@ void hkMemorySnapshot_swap(State* dest, State* source)
     dest->m_providers_m_size = saved20;
     dest->m_providers_m_capacityAndFlags = saved24;
 
-    SubObject* srcSub = &source->unk40;
-    SubObject* dstSub = &dest->unk40;
+    SubObject* srcSub = &source->m_callTree;
+    SubObject* dstSub = &dest->m_callTree;
     source->m_providers_m_data = 0;
     source->m_providers_m_size = 0;
     source->m_providers_m_capacityAndFlags = 0x80000000;
@@ -220,6 +220,11 @@ void hkMemorySnapshot_swap(State* dest, State* source)
 
 // @f4 0x141a7c870  Havok/common/base/memory/system/util/hkMemorySnapshot.cpp:61
 namespace ns_hkMemorySnapshot_clear {
+struct hkMemorySnapshot
+{
+    __int64 m_mem; // +0x0
+};
+
 struct VolAt___int64 { volatile __int64 v; }; struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -245,83 +250,71 @@ struct vc2 {
 
 void hkMemorySnapshot_clear(__int64 self)
 {
-    __int64 v1007;
     __int64 v1008;
     __int64 v1009;
     unsigned int oldAllocationsCapacityAndFlags;
     __int64 v1011;
-    unsigned int v1012;
 
     __int64 v1014;
     unsigned int v1015;
     __int64 v1002;
     unsigned int v1028;
     __int64 v1029;
-    __int64 v1030;
-    __int64 v1031;
+    __int64 providers;
+    __int64 mem;
     __int64 v1032;
-    unsigned int v1033;
+    unsigned int capacityAndFlags;
     ;
     __int64 v1035;
-    unsigned int v1036;
-    unsigned int v1037;
     unsigned int providersCapacityAndFlags;
-    __int64 v1054;
+    __int64 mem2;
     __int64 v1056;
     __int64 v1057;
-    unsigned int v1058;
     unsigned int v1059;
-    unsigned int v1060;
-    v1007 = self;
-    v1008 = *(__int64*)((char*)(self));
+    v1008 = reinterpret_cast<hkMemorySnapshot *>(self)->m_mem;
     v1009 = (unsigned int)0;
-    oldAllocationsCapacityAndFlags = (unsigned int)(*(int*)((char*)(v1007) + 20));
-    *(int*)((char*)(v1007) + 16) = (int)((unsigned int)(v1009));
+    oldAllocationsCapacityAndFlags = (unsigned int)(*(int*)((char*)(self) + 20));
+    *(int*)((char*)(self) + 16) = (int)((unsigned int)(v1009));
     if ((int)(oldAllocationsCapacityAndFlags) >= 0) {
         v1011 = ((VolAt___int64*)((char*)(v1008)))->v;
-        v1012 = oldAllocationsCapacityAndFlags & (unsigned int)1073741823;
 
-        v1014 = *(__int64*)((char*)(v1007) + 8);
-        v1015 = (v1012 * (unsigned int)3) << (unsigned char)3;
+        v1014 = *(__int64*)((char*)(self) + 8);
+        v1015 = ((oldAllocationsCapacityAndFlags & (unsigned int)1073741823) * (unsigned int)3) << (unsigned char)3;
         v1002 = (*(__int64(**)(__int64, __int64, int))((char*)(v1011) + 32))(v1008, v1014, (int)(v1015));
     }
-    *(__int64*)((char*)(v1007) + 8) = v1009;
-    *(int*)((char*)(v1007) + 20) = (-2147483647 - 1);
+    *(__int64*)((char*)(self) + 8) = v1009;
+    *(int*)((char*)(self) + 20) = (-2147483647 - 1);
     v1028 = (unsigned int)(v1009);
-    if (*(int*)((char*)(v1007) + 32) > (int)((unsigned int)(v1009))) {
+    if (*(int*)((char*)(self) + 32) > (int)((unsigned int)(v1009))) {
         v1029 = v1009;
         do {
-            v1030 = *(__int64*)((char*)(v1007) + 24);
-            v1031 = *(__int64*)((char*)(v1007));
-            v1032 = v1030 + v1029;
-            v1033 = (unsigned int)(*(int*)((char*)(v1032) + 44));
+            providers = *(__int64*)((char*)(self) + 24);
+            mem = *(__int64*)((char*)(self));
+            v1032 = providers + v1029;
+            capacityAndFlags = (unsigned int)(*(int*)((char*)(v1032) + 44));
             *(int*)((char*)(v1032) + 40) = (int)((unsigned int)(v1009));
-            if ((int)(v1033) >= 0) {
-                __assume(v1031 != 0);
+            if ((int)(capacityAndFlags) >= 0) {
+                __assume(mem != 0);
                 v1035 = *(__int64*)((char*)(v1032) + 32);
-                v1036 = v1033 & (unsigned int)1073741823;
-                v1037 = v1036 * 4;
-                ((hkMemoryAllocator*)(v1031))->bufFree(v1035, (int)(v1037));
+                ((hkMemoryAllocator*)(mem))->bufFree(v1035, (int)((capacityAndFlags & (unsigned int)1073741823) * 4));
             }
             v1028 = v1028 + (unsigned int)1;
             *(__int64*)((char*)(v1032) + 32) = v1009;
             *(int*)((char*)(v1032) + 44) = (-2147483647 - 1);
             v1029 = v1029 + (__int64)48;
-        } while ((int)(v1028) < *(int*)((char*)(v1007) + 32));
+        } while ((int)(v1028) < *(int*)((char*)(self) + 32));
     }
-    providersCapacityAndFlags = (unsigned int)(*(int*)((char*)(v1007) + 36));
-    v1054 = *(__int64*)((char*)(v1007));
-    *(int*)((char*)(v1007) + 32) = (int)((unsigned int)(v1009));
+    providersCapacityAndFlags = (unsigned int)(*(int*)((char*)(self) + 36));
+    mem2 = *(__int64*)((char*)(self));
+    *(int*)((char*)(self) + 32) = (int)((unsigned int)(v1009));
     if ((int)(providersCapacityAndFlags) >= 0) {
-        v1057 = *(__int64*)((char*)(v1007) + 24);
-        v1058 = providersCapacityAndFlags & (unsigned int)1073741823;
-        v1056 = ((VolAt___int64*)((char*)(v1054)))->v;
-        v1059 = v1058 * (unsigned int)3;
-        v1060 = v1059 << (unsigned char)4;
-        (*(void(**)(__int64, __int64, int))((char*)(v1056) + 32))(v1054, v1057, (int)(v1060));
+        v1057 = *(__int64*)((char*)(self) + 24);
+        v1056 = ((VolAt___int64*)((char*)(mem2)))->v;
+        v1059 = (providersCapacityAndFlags & (unsigned int)1073741823) * (unsigned int)3;
+        (*(void(**)(__int64, __int64, int))((char*)(v1056) + 32))(mem2, v1057, (int)(v1059 << (unsigned char)4));
     }
-    ((int*)((char*)(v1007) + 36))[0] = (-2147483647 - 1);
-    *(__int64*)((char*)(v1007) + 24) = v1009;
+    ((int*)((char*)(self) + 36))[0] = (-2147483647 - 1);
+    *(__int64*)((char*)(self) + 24) = v1009;
     return;
 }
 }   // namespace ns_hkMemorySnapshot_clear
@@ -392,11 +385,17 @@ hkMemorySnapshot::ProviderId hkMemorySnapshot::addProvider(const char* name, Pro
 
 // @f4 0x141a7ca90  Havok/common/base/memory/system/util/hkMemorySnapshot.cpp:87
 namespace ns_hkMemorySnapshot_addParentProvider {
+struct hkMemorySnapshot
+{
+    char pad0[0x18];
+    uint64_t m_providers_m_data; // +0x18
+};
+
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
 void hkMemorySnapshot_addParentProvider(uint64_t *self,int provider,int parent)
 {
-  int64_t value1 = (int64_t)provider * 0x30 + self[3];
+  int64_t value1 = (int64_t)provider * 0x30 + reinterpret_cast<hkMemorySnapshot*>(self)->m_providers_m_data;
   if (*(uint32_t *)(value1 + 0x28) == (*(uint32_t *)(value1 + 0x2c) & 0x3fffffff)) {
     hkArrayUtil_reserveMore(*self, (uint64_t)(value1 + 0x20), (uint64_t)(4));
   }

@@ -18,7 +18,7 @@
 #include "shared/ScatterEntry.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 struct XAPO_REGISTRATION_PROPERTIES;
 
@@ -486,7 +486,7 @@ struct BSStateVariableFilter_XAPO
     void* m60; // +0x60
     void* m68; // +0x68
     int fCenterFrequency; // +0x70
-    float m74; // +0x74
+    float fFrequencyControl; // +0x74
     __int64 m78; // +0x78
     int eFilterMode; // +0x80
 };
@@ -511,7 +511,7 @@ void* BSStateVariableFilter_XAPO_ctor(BSStateVariableFilter_XAPO* apArg1)
     apArg1->m58 = 0;
     apArg1->m60 = 0;
     (&apArg1->m68)[0] = 0;
-    apArg1->m74 = (sinf_2(((*(float*)&apArg1->fCenterFrequency) * 3.1415927f) * 2.0833333e-05f)) * 2.0f;
+    apArg1->fFrequencyControl = (sinf_2(((*(float*)&apArg1->fCenterFrequency) * 3.1415927f) * 2.0833333e-05f)) * 2.0f;
     return apArg1;
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_ctor
@@ -585,7 +585,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSCXAPOWrapper(OwnedObject* obje
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -609,7 +609,7 @@ void* BSCXAPOWrapper::BSCXAPOWrapper_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BSCXAPOWrapper::~BSCXAPOWrapper();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -627,7 +627,7 @@ void CXAPOBase_dtor(BSDelayEffect_XAPO* wrapper);
 
 inline void FreeWrapper(BSDelayEffect_XAPO* wrapper)
 {
-    MemoryManager::Instance().Deallocate(wrapper, false);
+    operator delete(wrapper);
 }
 
 BSDelayEffect_XAPO* BSDelayEffect_XAPO_scalar_deleting_dtor(BSDelayEffect_XAPO* wrapper, uint32_t flags)
@@ -659,7 +659,7 @@ void* BSCXAPOWrapper::BSOverdrive_XAPO_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BSCXAPOWrapper::~BSCXAPOWrapper();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -683,7 +683,7 @@ void* BSCXAPOWrapper::BSStateVariableFilter_XAPO_scalar_deleting_dtor(unsigned i
 {
 	this->BSCXAPOWrapper::~BSCXAPOWrapper();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -800,30 +800,30 @@ class BSCXAPOWrapper;
 template bool BSTDefaultScatterTable<unsigned int, BSCXAPOWrapper* (__cdecl*)(void)>::TableBase::GetAtImpl(const unsigned int&, BSCXAPOWrapper*(*&)(void)) const;
 
 // @f4 0x141b04810  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:288
-void BSAudioEffects_BSDelayEffectParams_GetKeyS();
+unsigned int BSAudioEffects_BSDelayEffectParams_GetKeyS();
 
-void BSDelayEffect_XAPO_GetKey(void)
+unsigned int BSDelayEffect_XAPO_GetKey(void)
 {
-    BSAudioEffects_BSDelayEffectParams_GetKeyS();
+    return BSAudioEffects_BSDelayEffectParams_GetKeyS();
 }
 
 // @f4 0x141b04820  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:59
 namespace ns_BSOverdrive_XAPO_GetKey {
-void BSAudioEffects_BSOverdriveParams_GetKeyS();
+unsigned int BSAudioEffects_BSOverdriveParams_GetKeyS();
 
-void BSOverdrive_XAPO_GetKey(void)
+unsigned int BSOverdrive_XAPO_GetKey(void)
 {
-    BSAudioEffects_BSOverdriveParams_GetKeyS();
+    return BSAudioEffects_BSOverdriveParams_GetKeyS();
 }
 }   // namespace ns_BSOverdrive_XAPO_GetKey
 
 // @f4 0x141b04830  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:167
 namespace ns_BSStateVariableFilter_XAPO_GetKey {
-void BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
+unsigned int BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
 
-void BSStateVariableFilter_XAPO_GetKey(void)
+unsigned int BSStateVariableFilter_XAPO_GetKey(void)
 {
-    BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
+    return BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_GetKey
 
@@ -1169,7 +1169,7 @@ BSOverdrive_XAPO* BSCXAPOCache<BSOverdrive_XAPO, 16>::QFreeObject()
     }
     if (!pfreebie)
     {
-        pfreebie = (BSOverdrive_XAPO*)MemoryManager::Instance().Allocate(0x50, 0, false);
+        pfreebie = (BSOverdrive_XAPO*)operator new(0x50);
         if (!pfreebie)
             return pfreebie;
 
@@ -1253,7 +1253,7 @@ BSCXAPOWrapper* BSCXAPOCache_BSStateVariableFilter_XAPO_16_QFreeObject(BSCXAPOCa
 
     if (p == 0)
     {
-        void* mem = MemoryManager::Instance().Allocate(0x88, 0, false);
+        void* mem = operator new(0x88);
         p = mem != 0 ? (BSCXAPOWrapper*)BSStateVariableFilter_XAPO_ctor(mem) : (BSCXAPOWrapper*)0;
     }
     return p;

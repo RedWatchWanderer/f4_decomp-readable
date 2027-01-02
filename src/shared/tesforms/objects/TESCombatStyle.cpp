@@ -21,7 +21,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/TESCombatStyle.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14030e920  shared/tesforms/objects/TESCombatStyle.h:196
 // Returns the float stored at offset 0x20 of the object.
@@ -1249,7 +1249,7 @@ public:
     virtual void vfn03();
     virtual void vfn04();
     virtual void vfn05();
-    virtual void Print(int column, int lines, const char* format, ...);
+    virtual void PrintLine(int column, int lines, const char* format, ...);
 };
 
 // The combat style form: its name and its dueling/flanking flag.
@@ -1345,44 +1345,44 @@ extern uint32_t uiFlightMemberCount;
 // Prints a combat style's settings, group by group, to the debug text output.
 void TESCombatStyle_DisplayDebugText(StyleForm* style, IDebugText* output)
 {
-    output->Print(0, 1, "COMBAT STYLE: %s", style->GetFormEditorID());
+    output->PrintLine(0, 1, "COMBAT STYLE: %s", style->GetFormEditorID());
     output->SkipLine(0, 1);
     output->SkipLine(2, 2);
     output->SkipLine(1, 2);
 
-    output->Print(0, 1, "General:");
+    output->PrintLine(0, 1, "General:");
     for (uint32_t i = 0; i < uiGeneralMemberCount; ++i)
-        output->Print(0, 1, "%s: %.2f", GeneralMembers[i].name, GeneralMembers[i].get(style));
+        output->PrintLine(0, 1, "%s: %.2f", GeneralMembers[i].name, GeneralMembers[i].get(style));
     output->SkipLine(0, 1);
 
-    output->Print(0, 1, "Melee:");
+    output->PrintLine(0, 1, "Melee:");
     for (uint32_t i = 0; i < uiMeleeMemberCount; ++i)
-        output->Print(0, 1, "%s: %.2f", MeleeMembers[i].name, MeleeMembers[i].get(style));
+        output->PrintLine(0, 1, "%s: %.2f", MeleeMembers[i].name, MeleeMembers[i].get(style));
     output->SkipLine(0, 1);
 
-    output->Print(0, 1, "Ranged:");
+    output->PrintLine(0, 1, "Ranged:");
     for (uint32_t i = 0; i < uiRangedMemberCount; ++i)
-        output->Print(0, 1, "%s: %.2f", RangedMembers[i].name, RangedMembers[i].get(style));
+        output->PrintLine(0, 1, "%s: %.2f", RangedMembers[i].name, RangedMembers[i].get(style));
     output->SkipLine(0, 1);
 
-    output->Print(2, 1, "Close Range( %s ):", (style->flags & 1) ? "Dueling" : "Flanking");
+    output->PrintLine(2, 1, "Close Range( %s ):", (style->flags & 1) ? "Dueling" : "Flanking");
     for (uint32_t i = 0; i < uiCloseRangeMemberCount; ++i)
-        output->Print(2, 1, "%s: %.2f", CloseRangeMembers[i].name, CloseRangeMembers[i].get(style));
+        output->PrintLine(2, 1, "%s: %.2f", CloseRangeMembers[i].name, CloseRangeMembers[i].get(style));
     output->SkipLine(2, 1);
 
-    output->Print(2, 1, "Long Range:");
+    output->PrintLine(2, 1, "Long Range:");
     for (uint32_t i = 0; i < uiLongRangeMemberCount; ++i)
-        output->Print(2, 1, "%s: %.2f", LongRangeMembers[i].name, LongRangeMembers[i].get(style));
+        output->PrintLine(2, 1, "%s: %.2f", LongRangeMembers[i].name, LongRangeMembers[i].get(style));
     output->SkipLine(2, 1);
 
-    output->Print(2, 1, "Cover:");
+    output->PrintLine(2, 1, "Cover:");
     for (uint32_t i = 0; i < uiCoverMemberCount; ++i)
-        output->Print(2, 1, "%s: %.2f", CoverMembers[i].name, CoverMembers[i].get(style));
+        output->PrintLine(2, 1, "%s: %.2f", CoverMembers[i].name, CoverMembers[i].get(style));
     output->SkipLine(2, 1);
 
-    output->Print(2, 1, "Flight:");
+    output->PrintLine(2, 1, "Flight:");
     for (uint32_t i = 0; i < uiFlightMemberCount; ++i)
-        output->Print(2, 1, "%s: %.2f", FlightMembers[i].name, FlightMembers[i].get(style));
+        output->PrintLine(2, 1, "%s: %.2f", FlightMembers[i].name, FlightMembers[i].get(style));
     output->SkipLine(2, 1);
 }
 
@@ -1555,7 +1555,7 @@ ConcreteFormFactory<TESCombatStyle, 83>* ConcreteFormFactory_TESCombatStyle_83_s
 {
     object->ConcreteFormFactory<TESCombatStyle, 83>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1586,7 +1586,7 @@ ConcreteFormFactory<TESCombatStyle, 83>* ConcreteObjectFormFactory_TESCombatStyl
 {
     object->ConcreteFormFactory<TESCombatStyle, 83>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1611,7 +1611,7 @@ void* TESCombatStyle::TESCombatStyle_scalar_deleting_dtor(unsigned int flags)
 {
 	this->TESCombatStyle::~TESCombatStyle();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1639,7 +1639,7 @@ TESCombatStyle* ConcreteFormFactory<TESCombatStyle, static_cast<ENUM_FORM_ID>(83
     const int initialized = 2;
 
     const size_t formSize = 0xe8;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESCombatStyle_ctor(storage);
     }

@@ -9,7 +9,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "types/BSPathingAvoidNode.h"
 #include "types/MovementAgent.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14252ea00  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:315
 
@@ -62,8 +62,6 @@ private:
 
 class BSPathingAvoidNodeArray : public BSTArrayRefCounted<BSPathingAvoidNode> {
 public:
-    static void* operator new(size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
-    static void operator delete(void* a_memory) { MemoryManager::Instance().Deallocate(a_memory, false); }
 };
 
 class BSPathingAvoidNodeArraySmall36 {

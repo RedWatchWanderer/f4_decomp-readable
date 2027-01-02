@@ -141,15 +141,13 @@ extern void Scaleform_GFx_DisplayList_Clear(uint64_t, uint64_t);
 
 void Scaleform_GFx_DisplayObjContainer_dtor(uint64_t *self)
 {
-  int *value1;
   int64_t rootNode;
   uint64_t *value3;
 
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_DisplayObjContainer_vftable_RefCountBaseWeakSupport);
   self[3] = reinterpret_cast<uint64_t>(Scaleform_GFx_DisplayObjContainer_vftable_LogBase);
   if (self[0x21] != 0) {
-    value1 = (int *)(self[0x21] + 0x18);
-    --*value1;
+    --*(int *)(self[0x21] + 0x18);
     rootNode = self[0x21];
     if (*(int *)(rootNode + 0x18) == 0) {
       *(uint64_t *)(*(int64_t *)(rootNode + 8) + 0x10) = *(uint64_t *)(rootNode + 0x10);
@@ -1119,7 +1117,7 @@ struct Intermediate
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
+    void* pFontManager;
     void* unk40;
     void* unk48;
     void* unk50;
@@ -1805,7 +1803,7 @@ void* Scaleform_GFx_DisplayObjContainer_GetFontManager(Holder* holder)
         Intermediate* intermediate = (Intermediate*)holder->pASRoot;
         Holder* next = (Holder*)intermediate->unk10;
         Intermediate* target = (Intermediate*)next->unk78;
-        return target->unk38;
+        return target->pFontManager;
     }
 
     Dispatch* object = (Dispatch*)dispatch;
@@ -3283,7 +3281,7 @@ struct DisplayObjContainer;
 struct DisplayObjContainer
 {
     uint8_t pad0[0xd8];
-    unsigned char md8; // +0xd8
+    unsigned char mDisplayList; // +0xd8
 };
 
 void* Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase(void*);
@@ -3291,10 +3289,10 @@ void Scaleform_GFx_DisplayList_RemoveEntryAtIndex(void*, void*, void*);
 
 void Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_DisplayObjectBase(DisplayObjContainer* apArg1)
 {
-    void* result = Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase(&apArg1->md8);
+    void* result = Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase(&apArg1->mDisplayList);
     if ((__int64)result >= 0)
     {
-        Scaleform_GFx_DisplayList_RemoveEntryAtIndex(&apArg1->md8, apArg1, result);
+        Scaleform_GFx_DisplayList_RemoveEntryAtIndex(&apArg1->mDisplayList, apArg1, result);
     }
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_DisplayObjectBase
@@ -3810,7 +3808,7 @@ public:
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60();
+    virtual void UpdateViewAndPerspective();
 };
 
 struct Scaleform_GFx_DisplayObjContainer
@@ -3832,7 +3830,7 @@ void Scaleform_GFx_DisplayObjContainer_UpdateViewAndPerspective(Scaleform_GFx_Di
         {
             Item* item = *(Item**)((uint8_t*)self->mDisplayList_DisplayObjectArray_Data_Data + offset);
             if (item != 0)
-                item->unk60();
+                item->UpdateViewAndPerspective();
             offset += 0x10;
             --count;
         } while (count != 0);

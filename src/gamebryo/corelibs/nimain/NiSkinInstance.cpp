@@ -201,7 +201,7 @@ void NiSkinInstance_LinkObject(uint8_t* self, uint8_t* kStream)
         v6 = uint;
     }
     uint64_t t10 = *(uint64_t *)&((fields::NiSkinInstance *)self)->m_spSkinData_m_pObject;
-    uint32_t t11 = *(uint32_t*)((uint8_t*)t10 + 0x58);
+    uint32_t t11 = reinterpret_cast<NiSkinData*>(t10)->m_uiBones;
     uint8_t* uint2 = NiMalloc_uint64(((uint64_t)t11 * (uint64_t)8));
     *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBoneWorldTransforms = (uint64_t)uint2;
     if (t11 != 0) {
@@ -875,7 +875,7 @@ struct Matrix44 {
     float f5, f6, f7;
     uint32_t f8;
     float f9, f10, f11;
-    uint32_t f12, f13, f14, f15;
+    uint32_t m_Translate_x, f13, f14, m_fScale;
 };
 
 struct BoneNode {
@@ -902,7 +902,7 @@ void NiSkinInstance_GetBoneToRPHelper(void* owner, BoneNode* pkBone, BoneNode* p
             uint32_t a = src[0]; float d = *(float*)&src[3], c = *(float*)&src[2], b = *(float*)&src[1];
             dst[0] = a; *(float*)&dst[1] = b; *(float*)&dst[2] = c; *(float*)&dst[3] = d;
         }
-        kTransform->f12 = r->f12; kTransform->f13 = r->f13; kTransform->f14 = r->f14; kTransform->f15 = r->f15;
+        kTransform->m_Translate_x = r->m_Translate_x; kTransform->f13 = r->f13; kTransform->f14 = r->f14; kTransform->m_fScale = r->m_fScale;
     }
 }
 

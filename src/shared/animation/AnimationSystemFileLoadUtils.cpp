@@ -13,7 +13,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1407fe8c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationSystemFileLoadUtils_lambda_3917b636_operator_call {
@@ -577,11 +577,6 @@ struct IAnimationGraphManagerLoadingTask_dtor_ {
 
 struct QueuedReferenceAnimationTask : IAnimationGraphManagerLoadingTask_dtor_ {
     AnimationTargetPtr spRefrAnimToLoad;
-
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     void* AnimationSystemUtils_QueuedReferenceAnimationTask_scalar_deleting_dtor(uint32_t flags);
 };

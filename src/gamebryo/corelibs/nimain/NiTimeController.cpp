@@ -21,7 +21,7 @@
 #include "types/NiTimeController.h"
 #include "layout/NiPointer_NiTimeController.h"
 #include "layout/NiTimeController.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141ba6410  gamebryo/corelibs/nimain/NiTimeController.cpp:425
 namespace ns_NiTimeController_CopyMembers {
@@ -239,21 +239,22 @@ void NiStream_ReadLinkID(uint64_t);
 void NiTimeController_LoadBinary(int64_t self,int64_t kStream)
 
 {
+  NiStream* pNiStream = reinterpret_cast<NiStream*>(kStream);
   NiObject_LoadBinary();
   NiStream_ReadLinkID((uint64_t)(kStream));
-  int64_t *istr = *(int64_t **)(kStream + 0x398);
+  int64_t *istr = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   int64_t value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(self + 0x10), (uint64_t)(2));
   istr[1] += value2;
-  istr = *(int64_t **)(kStream + 0x398);
+  istr = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(self + 0x14), (uint64_t)(4));
   istr[1] += value2;
-  istr = *(int64_t **)(kStream + 0x398);
+  istr = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(self + 0x18), (uint64_t)(4));
   istr[1] += value2;
-  istr = *(int64_t **)(kStream + 0x398);
+  istr = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(self + 0x1c), (uint64_t)(4));
   istr[1] += value2;
-  istr = *(int64_t **)(kStream + 0x398);
+  istr = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<void*>(self + 0x20), (uint64_t)(4));
   istr[1] += value2;
   NiStream_ReadLinkID((uint64_t)(kStream));
@@ -285,7 +286,6 @@ uint64_t NiTimeController_LinkObject(layout::NiTimeController* self, uint64_t kS
         if (oldNext != 0) {
             const uint32_t atomicValue511 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldNext)->value));
             if (atomicValue511 == 0) {
-                const uint64_t value571 = *reinterpret_cast<const uint64_t*>(oldNext);
                 reinterpret_cast<DispatchInterface141ba6680_3c*>(oldNext)->DeleteThis();
             }
         }
@@ -1071,7 +1071,7 @@ extern "C" void* NiTimeController_scalar_deleting_dtor(NiTimeController_141ba708
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

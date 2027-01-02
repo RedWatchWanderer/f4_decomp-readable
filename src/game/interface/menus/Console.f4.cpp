@@ -15,6 +15,7 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -704,7 +705,7 @@ public:
     ~DynamicMemoryManagementPol() {
         char* p = this->pData;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            operator delete[](p);
             this->pData = 0;
         }
     }
@@ -1066,7 +1067,7 @@ public:
     {
         char* buffer = pString;
         if (buffer)
-            MemoryManager::Instance().Deallocate(buffer, false);
+            operator delete[](buffer);
     }
     const char* c_str() const { return pString ? pString : ""; }
     char* pString;
@@ -2459,7 +2460,7 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
                     char* data = value.pString;
                     if (data != 0)
                     {
-                        MemoryManager::Instance().Deallocate(data, false);
+                        operator delete[](data);
                         value.pString = 0;
                     }
                 }
@@ -2501,7 +2502,7 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
             char* data = value.pString;
             if (data != 0)
             {
-                MemoryManager::Instance().Deallocate(data, false);
+                operator delete[](data);
                 value.pString = 0;
             }
         }

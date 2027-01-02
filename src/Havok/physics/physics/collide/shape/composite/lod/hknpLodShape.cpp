@@ -106,7 +106,7 @@ struct hknpLodShape
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    unsigned char m30; // +0x30
+    unsigned char m_edgeWeldingMap; // +0x30
     uint8_t pad31[0x2f];
     int m_numLevelsOfDetail; // +0x60
     uint8_t pad64[0x44];
@@ -123,16 +123,16 @@ void hknpLodShape_dtor(hknpLodShape* apArg1)
     int value = apArg1->m_numLevelsOfDetail;
     apArg1->m0 = hknpLodShape_vftable;
     hkReferencedObject_removeReferences(apArg1->m_shapes, value, 8);
-    hknpSparseCompactMap_unsigned_short_dtor(&apArg1->m30);
+    hknpSparseCompactMap_unsigned_short_dtor(&apArg1->m_edgeWeldingMap);
     hknpShape_dtor(apArg1);
 }
 }   // namespace ns_hknpLodShape_dtor
 
 // @f4 0x141f92ba0  Havok/physics/physics/collide/shape/composite/lod/hknpLodShape.cpp:220
 namespace ns_hknpLodShape_getType {
-class hknpLodShape { public: virtual int calcSize() const; };
+class hknpLodShape { public: virtual int getType() const; };
 // src: PC_PDB_2019 0x141f92ba0
-int hknpLodShape::calcSize() const { return hknpShapeType::LOD; }
+int hknpLodShape::getType() const { return hknpShapeType::LOD; }
 }   // namespace ns_hknpLodShape_getType
 
 // @f4 0x141f92bb0  Havok/physics/physics/collide/shape/composite/lod/hknpLodShape.cpp:70
@@ -142,14 +142,14 @@ struct hknpLodShape;
 struct hknpLodShape
 {
     uint8_t pad0[0x120];
-    unsigned char m120; // +0x120
+    unsigned char m_maximumAabb; // +0x120
 };
 
 void hkAabbUtil_calcAabb_hkTransformf(void*, void*);
 
 void hknpLodShape_calcAabb(hknpLodShape* apArg1, void* transform)
 {
-    hkAabbUtil_calcAabb_hkTransformf(transform, &apArg1->m120);
+    hkAabbUtil_calcAabb_hkTransformf(transform, &apArg1->m_maximumAabb);
 }
 }   // namespace ns_hknpLodShape_calcAabb
 
@@ -788,7 +788,7 @@ struct IndexedObject {
     virtual void unkc8();
     virtual void unkd0();
     virtual void unkd8();
-    virtual void unke0(void* arg, void* range, void* extra);
+    virtual void buildSurfaceGeometry(void* arg, void* range, void* extra);
 };
 
 struct Container {
@@ -830,7 +830,7 @@ void* hknpLodShape_buildSurfaceGeometry(Container* container, void* result, Rang
         index = range->m_levelOfDetail;
 
     IndexedObject* item = container->items[index];
-    item->unke0(result, range, extra);
+    item->buildSurfaceGeometry(result, range, extra);
     return result;
 }
 

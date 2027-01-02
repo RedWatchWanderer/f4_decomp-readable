@@ -175,13 +175,23 @@ struct hknpCollisionQueryContext
     unsigned char m_rest[0x20];
 };
 
+struct hkcdRay
+{
+    unsigned char m_storage[0x30];
+};
+
 struct hknpRayCastQuery
 {
     unsigned char m_rest[0x20];
     hkcdRay m_ray;
 };
 
-struct hknpQueryFilterData;
+struct hknpQueryFilterData
+{
+    unsigned int m_materialId;
+    unsigned int m_collisionFilterInfo;
+    unsigned long long m_userData;
+};
 
 class hknpShapeKeyMask;
 struct hknpShapeQueryInfo
@@ -460,6 +470,10 @@ public:
 };
 
 namespace hkcdStaticTree { struct DynamicStorage5; }
+struct hknpStaticCompoundShapeTree
+{
+    hkArray<hkUint8> m_nodes;
+};
 
 class hknpStaticCompoundShapeData : public hkReferencedObject
 {
@@ -693,6 +707,11 @@ struct hknpBodyId {
         id.m_value = 0x7fffffff;
         return id;
     }
+};
+
+struct hkAabb16 {
+    uint16_t m_min[4];
+    uint16_t m_max[4];
 };
 
 class hknpBody {
@@ -2829,6 +2848,8 @@ struct hkcdRay {
     hkVector4f m_invDirection;
 };
 
+class hknpShapeKeyMask : public hkBaseObject {};
+class hknpCompoundShapeKeyMask : public hknpShapeKeyMask {};
 struct hknpCompoundShapeInternalsKeyMask : hknpCompoundShapeKeyMask {
     const hknpCompoundShape* m_shape;
     hkArray<hknpShapeKeyMask*> m_instanceMasks;
@@ -3397,6 +3418,8 @@ struct hkcdRay {
     hkVector4f m_invDirection;
 };
 
+class hknpShapeKeyMask : public hkBaseObject {};
+class hknpCompoundShapeKeyMask : public hknpShapeKeyMask {};
 struct hknpCompoundShapeInternalsKeyMask : hknpCompoundShapeKeyMask {
     const hknpCompoundShape* m_shape;
     hkArray<hknpShapeKeyMask*> m_instanceMasks;
@@ -3622,6 +3645,13 @@ public:
         {
             const typename STORAGE::Node* m_node;
         };
+    };
+};
+
+struct hkcdStaticMeshTreeBase
+{
+    struct Section : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>
+    {
     };
 };
 
@@ -5140,7 +5170,23 @@ void hknpCompoundShapeInternals_castRayImpl_hknpStaticCompoundShapeInternals_0(h
 
 // @f4 0x14154b3d0  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.inl:169
 namespace ns_hkcdStaticTree_Tree_collectLeavesWithCollector {
-struct Codec3Axis6;
+// Node in the tree's packed six-byte storage. // src: PDB 1.10.155
+namespace hkcdStaticTree
+{
+struct Codec3Axis6
+{
+    char pad0[0x3];
+    unsigned char m_hiData; // +0x3
+    unsigned short m_loData; // +0x4
+};
+}
+
+struct Codec3Axis6
+{
+    unsigned char unused[3];
+    signed char m_hiData;
+    unsigned short m_loData;
+};
 
 // Array of leaf indices gathered by the collector. // src: PDB 1.10.155
 struct hkArray_int
@@ -5175,10 +5221,10 @@ void collectLeavesWithCollector(hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorag
     do
     {
         uintptr_t nodeAddr = (uintptr_t)(cursor * 6) + (uintptr_t)tree->m_nodes_m_data;
-        signed char hiData = *(signed char*)(nodeAddr + 3);
+        signed char hiData = reinterpret_cast<hkcdStaticTree::Codec3Axis6*>(nodeAddr)->m_hiData;
         if (hiData < 0)
         {
-            int childIndex = currentNode + 2 * (*(unsigned short*)(nodeAddr + 4) | (((unsigned char)hiData & 0x7F) << 16));
+            int childIndex = currentNode + 2 * (reinterpret_cast<hkcdStaticTree::Codec3Axis6*>(nodeAddr)->m_loData | (((unsigned char)hiData & 0x7F) << 16));
             if (end > childIndex)
                 childIndex = end;
             end = childIndex;
@@ -5397,6 +5443,60 @@ public:
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
+
+class hkStringPtr
+{
+public:
+	void* m_ptr;
+
+	~hkStringPtr();
+};
+
+class hkMemoryAllocator
+{
+public:
+	virtual void Unknown00();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
+	virtual void Free(void* p, int numBytes);
+};
+
+class hkReferencedObject
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void getClassType();
+	virtual void DeleteThis() const;
+
+	union
+	{
+		mutable volatile long m_memSizeAndRefCount;
+		struct
+		{
+			unsigned short m_refCount;
+			unsigned short m_memSize;
+		};
+	};
+
+	void removeReference() const
+	{
+		if (m_memSize == 0)
+			return;
+		for (;;)
+		{
+			long old = m_memSizeAndRefCount;
+			long value = (long)((((unsigned int)old - 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
+			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
+			{
+				if ((unsigned short)value == 0)
+					DeleteThis();
+				break;
+			}
+		}
+	}
+};
 
 namespace hkTrait
 {
@@ -5697,6 +5797,10 @@ public:
     uint64_t m_userData;
     hkRefCountedProperties* m_properties;
     uint64_t m_shapeTail;
+};
+
+struct hknpStaticCompoundShapeTree {
+    uint64_t m_treeWords[5];
 };
 
 class hknpStaticCompoundShapeData : public hkReferencedObject {
@@ -6167,6 +6271,13 @@ public:
     };
 };
 
+struct hkcdStaticMeshTreeBase
+{
+    struct Section : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>
+    {
+    };
+};
+
 struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>
 {
 };
@@ -6339,6 +6450,13 @@ public:
         {
             const typename STORAGE::Node* m_node;
         };
+    };
+};
+
+struct hkcdStaticMeshTreeBase
+{
+    struct Section : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>
+    {
     };
 };
 
@@ -7241,6 +7359,7 @@ public:
 
 template <typename STORAGE>
 struct Tree {
+    struct Slot {};
 
     struct NodeContext {
         hkAabb m_aabb;                         // 0x00
@@ -7283,6 +7402,7 @@ struct Tree {
 };
 }
 
+struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
 struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
@@ -10205,6 +10325,10 @@ struct Tree {
         const typename STORAGE::Node* m_node;  // 0x30
     };
 
+    struct Slot {
+        hkUint32 m_index;
+    };
+
     template <typename VISITOR>
     void processLeaf(VISITOR& visitor, const NodeContext& leaf) const;
 };
@@ -10798,6 +10922,9 @@ public:
 
 template <typename STORAGE>
 struct Tree {
+    struct Slot {
+        hkUint32 m_data;
+    };
     struct NodeContext {
         hkAabb m_aabb;
         hkInt32 m_index;
@@ -10829,6 +10956,7 @@ struct Tree {
 }
 
 struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
+struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
 template <int N, typename SLOT>
@@ -11403,6 +11531,9 @@ public:
 
 template <typename STORAGE>
 struct Tree {
+    struct Slot {
+        hkUint32 m_data;
+    };
     struct NodeContext {
         hkAabb m_aabb;
         hkInt32 m_index;
@@ -11434,6 +11565,7 @@ struct Tree {
 }
 
 struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
+struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
 template <int N, typename SLOT>
@@ -12004,6 +12136,7 @@ public:
 
 template <typename STORAGE>
 struct Tree {
+    struct Slot {};
 
     struct NodeContext {
         hkAabb m_aabb;                         // 0x00
@@ -12046,6 +12179,7 @@ struct Tree {
 };
 }
 
+struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
 struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
@@ -12596,6 +12730,7 @@ public:
 
 template <typename STORAGE>
 struct Tree {
+    struct Slot {};
 
     struct NodeContext {
         hkAabb m_aabb;                         // 0x00
@@ -12638,6 +12773,7 @@ struct Tree {
 };
 }
 
+struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
 struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
@@ -17384,6 +17520,10 @@ struct Tree {
         const typename STORAGE::Node* m_node;  // 0x30
     };
 
+    struct Slot {
+        hkUint32 m_index;
+    };
+
     template <typename VISITOR>
     void processLeaf(VISITOR& visitor, const NodeContext& leaf) const;
 };
@@ -17977,6 +18117,10 @@ struct Tree {
         const typename STORAGE::Node* m_node;  // 0x30
     };
 
+    struct Slot {
+        hkUint32 m_index;
+    };
+
     template <typename VISITOR>
     void processLeaf(VISITOR& visitor, const NodeContext& leaf) const;
 };
@@ -18567,6 +18711,10 @@ struct Tree {
         hkInt32 m_index;                       // 0x20
         hkUint32 m_pad24[3];                   // 0x24
         const typename STORAGE::Node* m_node;  // 0x30
+    };
+
+    struct Slot {
+        hkUint32 m_index;
     };
 
     template <typename VISITOR>
@@ -19162,6 +19310,10 @@ struct Tree {
         hkInt32 m_index;                       // 0x20
         hkUint32 m_pad24[3];                   // 0x24
         const typename STORAGE::Node* m_node;  // 0x30
+    };
+
+    struct Slot {
+        hkUint32 m_index;
     };
 
     template <typename VISITOR>
@@ -19762,6 +19914,9 @@ public:
 
 template <typename STORAGE>
 struct Tree {
+    struct Slot {
+        hkUint32 m_data;
+    };
     struct NodeContext {
         hkAabb m_aabb;
         hkInt32 m_index;
@@ -19793,6 +19948,7 @@ struct Tree {
 }
 
 struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
+struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
 template <int N, typename SLOT>
@@ -20369,6 +20525,9 @@ public:
 
 template <typename STORAGE>
 struct Tree {
+    struct Slot {
+        hkUint32 m_data;
+    };
     struct NodeContext {
         hkAabb m_aabb;
         hkInt32 m_index;
@@ -20400,6 +20559,7 @@ struct Tree {
 }
 
 struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
+struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
 template <int N, typename SLOT>
@@ -21449,6 +21609,9 @@ public:
 
 template <typename STORAGE>
 struct Tree {
+    struct Slot {
+        hkUint32 m_data;
+    };
     struct NodeContext {
         hkAabb m_aabb;
         hkInt32 m_index;
@@ -21480,6 +21643,7 @@ struct Tree {
 }
 
 struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
+struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
 template <int N, typename SLOT>
@@ -22041,6 +22205,7 @@ public:
 
 template <typename STORAGE>
 struct Tree {
+    struct Slot {};
 
     struct NodeContext {
         hkAabb m_aabb;                         // 0x00
@@ -22083,6 +22248,7 @@ struct Tree {
 };
 }
 
+struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
 struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
@@ -22634,6 +22800,7 @@ public:
 
 template <typename STORAGE>
 struct Tree {
+    struct Slot {};
 
     struct NodeContext {
         hkAabb m_aabb;                         // 0x00
@@ -22676,6 +22843,7 @@ struct Tree {
 };
 }
 
+struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
 struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
@@ -23256,6 +23424,9 @@ public:
 
 template <typename STORAGE>
 struct Tree {
+    struct Slot {
+        hkUint32 m_data;
+    };
     struct NodeContext {
         hkAabb m_aabb;
         hkInt32 m_index;
@@ -23287,6 +23458,7 @@ struct Tree {
 }
 
 struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
+struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
 template <int N, typename SLOT>
@@ -23840,6 +24012,9 @@ public:
 
 template <typename STORAGE>
 struct Tree {
+    struct Slot {
+        hkUint32 m_data;
+    };
     struct NodeContext {
         hkAabb m_aabb;
         hkInt32 m_index;
@@ -23871,6 +24046,7 @@ struct Tree {
 }
 
 struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
+struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
 template <int N, typename SLOT>
@@ -24483,6 +24659,7 @@ struct Tree {
 }
 
 struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
+struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
 template <int STACK_SIZE, typename STACK_ITEM>
@@ -25079,6 +25256,7 @@ struct Tree {
 }
 
 struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
+struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
 template <int STACK_SIZE, typename STACK_ITEM>
@@ -30287,6 +30465,7 @@ struct Tree {
 }
 
 struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
+struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
 template <int STACK_SIZE, typename SLOT>
@@ -30889,6 +31068,7 @@ struct Tree {
 }
 
 struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
+struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
 template <int STACK_SIZE, typename SLOT>
@@ -31489,6 +31669,7 @@ struct Tree {
 }
 
 struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
+struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
 template <int N, typename SLOT>
@@ -32102,6 +32283,7 @@ struct Tree {
 }
 
 struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
+struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
 template <int N, typename SLOT>
@@ -32692,6 +32874,7 @@ struct Tree {
 }
 
 struct hknpStaticCompoundShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6> {};
+struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {};
 
 namespace hkcdTreeQueriesStacks {
 template <int N, typename SLOT>
@@ -33497,6 +33680,11 @@ namespace hkcdDynamicTree
 {
 	struct AnisotropicMetric
 	{
+		struct MetricData
+		{
+			hkVector4f m_center;
+			hkVector4f m_extent;
+		};
 	};
 
 	struct Codec32
@@ -33541,6 +33729,8 @@ namespace hkcdDynamicTree
 	struct DefaultDynamicStorage : DynamicStorage<0, AnisotropicMetric, CODEC>
 	{
 	};
+
+	struct DynamicStorage16 : DefaultDynamicStorage<Codec32> {};
 
 	template <typename STORAGE>
 	struct Tree : STORAGE
@@ -36655,7 +36845,10 @@ struct hknpStaticCompoundShapeTree : public hkcdStaticTree::DefaultTreeStorage6
 {
 };
 
-struct hknpStaticCompoundShapeData;
+struct hknpStaticCompoundShapeData : public hkReferencedObject
+{
+    hknpStaticCompoundShapeTree m_aabbTree;
+};
 
 struct hknpCollisionDispatchType { enum Enum {}; };
 struct hknpShapeType { enum Enum {}; };
@@ -36800,7 +36993,13 @@ public:
 class hknpStaticCompoundShapeInternals : public hknpStaticCompoundShape {};
 
 struct hknpShapeKeyMask : public hkBaseObject {};
-struct hknpCompoundShapeInternalsKeyMask;
+struct hknpCompoundShapeKeyMask : public hknpShapeKeyMask {};
+struct hknpCompoundShapeInternalsKeyMask : public hknpCompoundShapeKeyMask
+{
+    const hknpCompoundShape* m_shape;
+    hkArray<hknpShapeKeyMask*, hkContainerHeapAllocator> m_instanceMasks;
+    hkArray<unsigned int, hkContainerHeapAllocator> m_filter;
+};
 
 struct hknpCollisionQueryContext
 {
@@ -45153,7 +45352,10 @@ struct hknpCollisionQuery
     hkPadSpu<hkUint8> m_levelOfDetail;
 };
 
-struct hknpAabbQuery;
+struct hknpAabbQuery : public hknpCollisionQuery
+{
+    hkAabb m_aabb;
+};
 
 struct hknpCollisionResult
 {
@@ -45981,7 +46183,25 @@ struct hknpAabbQuery : public hknpCollisionQuery
     hkAabb m_aabb;
 };
 
-struct hknpCollisionResult;
+struct hknpCollisionResult
+{
+    struct BodyInfo
+    {
+        hknpBodyId m_bodyId;
+        hknpMaterialId m_shapeMaterialId;
+        hknpShapeKey m_shapeKey;
+        hkUint32 m_shapeCollisionFilterInfo;
+        hkUint64 m_shapeUserData;
+    };
+
+    hkVector4f m_position;
+    hkVector4f m_normal;
+    hkPadSpu<float> m_fraction;
+    BodyInfo m_queryBodyInfo;
+    BodyInfo m_hitBodyInfo;
+    hknpCollisionQueryType::Enum m_queryType;
+    int m_hitResult;
+};
 
 class hknpCollisionQueryCollector : public hkBaseObject
 {
@@ -46944,7 +47164,25 @@ struct hknpAabbQuery : public hknpCollisionQuery
     hkAabb m_aabb;
 };
 
-struct hknpCollisionResult;
+struct hknpCollisionResult
+{
+    struct BodyInfo
+    {
+        hknpBodyId m_bodyId;
+        hknpMaterialId m_shapeMaterialId;
+        hknpShapeKey m_shapeKey;
+        hkUint32 m_shapeCollisionFilterInfo;
+        hkUint64 m_shapeUserData;
+    };
+
+    hkVector4f m_position;
+    hkVector4f m_normal;
+    hkPadSpu<float> m_fraction;
+    BodyInfo m_queryBodyInfo;
+    BodyInfo m_hitBodyInfo;
+    hknpCollisionQueryType::Enum m_queryType;
+    int m_hitResult;
+};
 
 class hknpCollisionQueryCollector : public hkBaseObject
 {
@@ -47878,7 +48116,25 @@ struct hknpAabbQuery : public hknpCollisionQuery
     hkAabb m_aabb;
 };
 
-struct hknpCollisionResult;
+struct hknpCollisionResult
+{
+    struct BodyInfo
+    {
+        hknpBodyId m_bodyId;
+        hknpMaterialId m_shapeMaterialId;
+        hknpShapeKey m_shapeKey;
+        hkUint32 m_shapeCollisionFilterInfo;
+        hkUint64 m_shapeUserData;
+    };
+
+    hkVector4f m_position;
+    hkVector4f m_normal;
+    hkPadSpu<float> m_fraction;
+    BodyInfo m_queryBodyInfo;
+    BodyInfo m_hitBodyInfo;
+    hknpCollisionQueryType::Enum m_queryType;
+    int m_hitResult;
+};
 
 class hknpCollisionQueryCollector : public hkBaseObject
 {
@@ -50044,6 +50300,15 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+
 class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
@@ -50063,6 +50328,21 @@ protected:
     hkUint32 m_refObjLocalStore;
 };
 
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hknpStaticCompoundShapeData_operator_new(hk_size_t nbytes)
@@ -50092,6 +50372,14 @@ public:
     unsigned long m_slotID;
 };
 
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
 class hkMemoryAllocator
 {
 public:
@@ -50118,6 +50406,28 @@ protected:
     Allocator* m_solver;
     void* m_userData;
     hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
 };
 
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -50148,6 +50458,14 @@ public:
     unsigned long m_slotID;
 };
 
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
 class hkMemoryAllocator
 {
 public:
@@ -50174,6 +50492,28 @@ protected:
     Allocator* m_solver;
     void* m_userData;
     hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
 };
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -50207,6 +50547,14 @@ public:
     unsigned long m_slotID;
 };
 
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
 class hkMemoryAllocator
 {
 public:
@@ -50235,6 +50583,28 @@ protected:
     hkUint32 m_refObjLocalStore;
 };
 
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hkcdDynamicTree_Tree_SAHTask_operator_delete_DynamicStoragePtr(void* p)
 {
@@ -50259,6 +50629,15 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+
 class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
@@ -50278,6 +50657,21 @@ protected:
     hkUint32 m_refObjLocalStore;
 };
 
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hknpCompoundShapeInternals_ScaleAndTransformCollector_operator_delete_hknpStaticCompoundShapeInternals(void* p)
@@ -50310,6 +50704,14 @@ public:
     unsigned long m_slotID;
 };
 
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
 class hkMemoryAllocator
 {
 public:
@@ -50336,6 +50738,28 @@ protected:
     Allocator* m_solver;
     void* m_userData;
     hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
 };
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -50369,6 +50793,14 @@ public:
     unsigned long m_slotID;
 };
 
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
 class hkMemoryAllocator
 {
 public:
@@ -50395,6 +50827,28 @@ protected:
     Allocator* m_solver;
     void* m_userData;
     hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
 };
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -50428,6 +50882,14 @@ public:
     unsigned long m_slotID;
 };
 
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
 class hkMemoryAllocator
 {
 public:
@@ -50456,6 +50918,28 @@ protected:
     hkUint32 m_refObjLocalStore;
 };
 
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
 void hknpShapeKeyMask_operator_delete(void* p)
 {
@@ -50478,6 +50962,15 @@ typedef unsigned long long hkUlong;
 typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
 
 
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
@@ -50513,6 +51006,14 @@ public:
     unsigned long m_slotID;
 };
 
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
 class hkMemoryAllocator
 {
 public:
@@ -50539,6 +51040,28 @@ protected:
     Allocator* m_solver;
     void* m_userData;
     hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
 };
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -51725,6 +52248,39 @@ typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
 
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    virtual void __first_virtual_table_function__();
+    virtual const void* getClassType() const;
+    virtual void deleteThisReferencedObject() const;
+
+    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
+
+    // The low 16 bits are the reference count; objects without a memory size are not counted.
+    // (Havok declares this HK_FORCE_INLINE.)
+    __forceinline void removeReference() const
+    {
+        if (getMemorySizeAndFlags() != 0)
+        {
+            hkUint32 oldValue;
+            hkUint32 newValue;
+            do
+            {
+                oldValue = m_memSizeAndRefCount;
+                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount,
+                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
+            if ((newValue & 0xffff) == 0)
+            {
+                deleteThisReferencedObject();
+            }
+        }
+    }
+
+    mutable hkUint32 m_memSizeAndRefCount;
+};
+
 template<typename T>
 class hkRefPtr
 {
@@ -51807,6 +52363,26 @@ public:
     __m128 m_quad;
 };
 
+struct hkBool
+{
+    char m_bool;
+};
+
+class hkbEventPayload : public hkReferencedObject
+{
+};
+
+class hkbEventBase
+{
+public:
+    int                       m_id;
+    hkRefPtr<hkbEventPayload> m_payload;
+};
+
+class hkbEventProperty : public hkbEventBase
+{
+};
+
 struct hkContainerHeapAllocator
 {
     struct Allocator : public hkMemoryAllocator
@@ -51843,6 +52419,15 @@ public:
 
 namespace hkcdDynamicTree
 {
+    struct DynamicStorage16
+    {
+        typedef unsigned short Index;
+    };
+
+    struct DynamicStorage32
+    {
+        typedef unsigned int Index;
+    };
 
     struct DynamicStoragePtr
     {
@@ -51872,6 +52457,45 @@ template void hkArrayBase<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorageP
 namespace ns_hkArrayBase_clear_DynamicStoragePtr_SAHTask {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    virtual void __first_virtual_table_function__();
+    virtual const void* getClassType() const;
+    virtual void deleteThisReferencedObject() const;
+
+    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
+
+    // The low 16 bits are the reference count; objects without a memory size are not counted.
+    // (Havok declares this HK_FORCE_INLINE.)
+    __forceinline void removeReference() const
+    {
+        if (getMemorySizeAndFlags() != 0)
+        {
+            hkUint32 oldValue;
+            hkUint32 newValue;
+            do
+            {
+                oldValue = m_memSizeAndRefCount;
+                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount,
+                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
+            if ((newValue & 0xffff) == 0)
+            {
+                deleteThisReferencedObject();
+            }
+        }
+    }
+
+    mutable hkUint32 m_memSizeAndRefCount;
+};
 
 template<typename T>
 class hkRefPtr
@@ -51949,6 +52573,32 @@ public:
     int m_capacityAndFlags;
 };
 
+class hkVector4f
+{
+public:
+    __m128 m_quad;
+};
+
+struct hkBool
+{
+    char m_bool;
+};
+
+class hkbEventPayload : public hkReferencedObject
+{
+};
+
+class hkbEventBase
+{
+public:
+    int                       m_id;
+    hkRefPtr<hkbEventPayload> m_payload;
+};
+
+class hkbEventProperty : public hkbEventBase
+{
+};
+
 struct hkContainerHeapAllocator
 {
     struct Allocator : public hkMemoryAllocator
@@ -51976,8 +52626,24 @@ public:
     }
 };
 
+class hkAabb
+{
+public:
+    hkVector4f m_min;
+    hkVector4f m_max;
+};
+
 namespace hkcdDynamicTree
 {
+    struct DynamicStorage16
+    {
+        typedef unsigned short Index;
+    };
+
+    struct DynamicStorage32
+    {
+        typedef unsigned int Index;
+    };
 
     struct DynamicStoragePtr
     {
@@ -52104,6 +52770,7 @@ struct hkArrayUtil {
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
+struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
 template <typename T>
 class hkArrayBase {
 public:
@@ -52380,7 +53047,14 @@ bool hknpStaticCompoundShapeKeyMask::commitChanges()
 
 // @f4 0x141572720  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:820
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStoragePtr_compactIndices {
-struct CodecRawUlong;
+// Node stored in the dynamic tree; 64 bytes per slot.
+struct CodecRawUlong  // src: PDB 1.10.155
+{
+	unsigned __int64 m_aabbMin;
+	unsigned __int64 m_aabbMax;
+	unsigned __int64 m_aabb_m_max[2];
+	unsigned __int64 m_pad[4];
+};
 
 struct hkArray_hkcdDynamicTree_CodecRawUlong  // src: PDB 1.10.155
 {
@@ -53239,16 +53913,20 @@ void hkcdDynamicTree_Tree_SAHTask_init(SlotStore* self, void* payload, int flags
 }
 
 // @f4 0x1415731b0  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:378
+struct hknpCollisionQueryCollector
+{
+    char pad0[0x8];
+    int m_hints; // +0x8
+};
+
 void hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpStaticCompoundShapeInternals(uint64_t self, uint64_t transform, uint64_t scale, uint64_t invScale, uint64_t childCollector)
 {
-    const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(scale));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x20), value1);
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x20), _mm_load_ps(reinterpret_cast<const float*>(scale)));
     const __m128 value3 = _mm_load_ps(reinterpret_cast<const float*>(invScale));
     *reinterpret_cast<uint64_t*>(self + 0x48) = childCollector;
     *reinterpret_cast<uint64_t*>(self + 0x40) = transform;
     _mm_store_ps(reinterpret_cast<float*>(self + 0x30), value3);
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(childCollector + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value7;
+    *reinterpret_cast<uint32_t*>(self + 0x8) = reinterpret_cast<hknpCollisionQueryCollector*>(childCollector)->m_hints;
     const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(childCollector + 0x10));
     _mm_store_ps(reinterpret_cast<float*>(self + 0x10), value9);
 }
@@ -54363,7 +55041,14 @@ __forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld,
 
 namespace hkcdStaticTree
 {
-struct Codec3Axis6;
+struct Codec3Axis6
+{
+    __forceinline hkUint32 getData() const { return (hkUint32(m_hiData) << 16) | m_loData; }
+
+    hkUint8 m_xyz[3];
+    hkUint8 m_hiData;
+    hkUint16 m_loData;
+};
 
 class DynamicStorage6;
 
@@ -54925,7 +55610,14 @@ __forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld,
 
 namespace hkcdStaticTree
 {
-struct Codec3Axis6;
+struct Codec3Axis6
+{
+    __forceinline hkUint32 getData() const { return (hkUint32(m_hiData) << 16) | m_loData; }
+
+    hkUint8 m_xyz[3];
+    hkUint8 m_hiData;
+    hkUint16 m_loData;
+};
 
 class DynamicStorage6;
 

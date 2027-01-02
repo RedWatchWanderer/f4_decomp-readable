@@ -38,7 +38,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406ea100  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1784,7 +1784,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureOrbit(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1802,7 +1802,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureOrbit(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1818,7 +1818,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureOrbitParamTypes(void* apA
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1835,7 +1835,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureOrbitExecState(PolymorphicOb
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1860,7 +1860,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureOrbit_ScalarDeletingDestr
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1884,7 +1884,7 @@ void* BGSProcedureOrbit::BGSProcedureOrbit_scalar_deleting_dtor(unsigned int fla
 {
 	this->BGSProcedureOrbit::~BGSProcedureOrbit();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1929,7 +1929,7 @@ BGSProcedureOrbitExecState* BGSProcedureOrbitExecState_scalar_deleting_dtor(BGSP
     state->dispatchTable = IProcedureTreeExecState_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(state, false);
+        operator delete(state);
     }
     return state;
 }

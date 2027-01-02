@@ -56,11 +56,9 @@ public:
 void bhkNPCollisionObject_CopyMembers(layout::bhkNPCollisionObject* self, layout::bhkNPCollisionObject* apDest, uint64_t arCloneData)
 {
     NiCollisionObject_CopyMembers();
-    const uint16_t value291 = self->m_uFlags.Flags;
-    apDest->m_uFlags.Flags = static_cast<uint16_t>(static_cast<uint32_t>(value291));
+    apDest->m_uFlags.Flags = static_cast<uint16_t>(static_cast<uint32_t>(self->m_uFlags.Flags));
     bhkPhysicsSystem* value371 = self->spSystem.m_pObject;
     if (value371 != 0) {
-        const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value371);
         const uint64_t callResult521 = reinterpret_cast<DispatchInterface_34*>(value371)->CreateClone(arCloneData);
         bhkPhysicsSystem* oldSystem = apDest->spSystem.m_pObject;
         if (reinterpret_cast<uint64_t>(oldSystem) != callResult521) {
@@ -71,13 +69,11 @@ void bhkNPCollisionObject_CopyMembers(layout::bhkNPCollisionObject* self, layout
             if (oldSystem != 0) {
                 const uint32_t atomicValue851 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldSystem)->value));
                 if (atomicValue851 == 0) {
-                    const uint64_t value911 = *reinterpret_cast<const uint64_t*>(oldSystem);
                     reinterpret_cast<DispatchInterface_5e*>(oldSystem)->DeleteThis();
                 }
             }
         }
-        const uint32_t value971 = self->uiSystemBodyIdx;
-        apDest->uiSystemBodyIdx = value971;
+        apDest->uiSystemBodyIdx = self->uiSystemBodyIdx;
     }
 }
 

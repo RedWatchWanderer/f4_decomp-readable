@@ -1,15 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
-
-inline void* operator new[](size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-inline void operator delete[](void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
+#include "NewOverloads.h"
 
 class NiColorA
 {

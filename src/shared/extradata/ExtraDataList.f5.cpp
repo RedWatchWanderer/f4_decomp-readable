@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/ExtraDataList.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 
@@ -52,7 +53,6 @@ public:
         Data_fVolumetricLightIntensity = ExtraLightDataStruct_fDefaultVolumetricLightIntensity;
     }
     virtual ~ExtraLightData() throw();
-    static void* operator new(size_t size) throw() { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     __forceinline bool IsDefault() const throw()
     {
@@ -249,10 +249,6 @@ class BSExtraData;
 
 class BSExtraData {
 public:
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     BSExtraData() : pNext(0), usFlags(0), cEtype(0) {}
@@ -328,11 +324,6 @@ public:
         : BSExtraData(0x94)
         , fWeight(1.0f)
     {
-    }
-
-    void* operator new(size_t aSize)
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
     }
 
     virtual ~ExtraHeadTrackingWeight();

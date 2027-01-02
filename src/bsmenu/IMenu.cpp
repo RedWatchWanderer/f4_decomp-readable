@@ -492,6 +492,12 @@ bool IMenu::PassesRenderConditionText(MENU_RENDER_CONTEXT aeReason, const BSFixe
 
 // @f4 0x14210f450  bsmenu/IMenu.cpp:189
 namespace ns_IMenu_DisplayMenu {
+struct BSScaleformManager
+{
+    char pad0[0x18];
+    void* pRenderer; // +0x18
+};
+
 class IMenu;
 struct Settings {
     uint8_t pad0[0x248];
@@ -557,7 +563,7 @@ extern "C" void IMenu_DisplayMenu(IMenu* self, bool abRenderMenu)
     if (obj) {
         Handle* src = reinterpret_cast<Scaleform::GFx::Movie*>(obj)->GetDisplayHandle();
         Handle h(*src);
-        BSScaleformRenderer_DisplayMovie(*(void**)(BSTSingletonSDMBase_pinstanceS_BSScaleformManager + 0x18), &h, abRenderMenu && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->flag != 0);
+        BSScaleformRenderer_DisplayMovie(reinterpret_cast<BSScaleformManager*>(BSTSingletonSDMBase_pinstanceS_BSScaleformManager)->pRenderer, &h, abRenderMenu && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->flag != 0);
         _InterlockedExchange((long*)((uint8_t*)self + 0x5c), 0);
         Scaleform_Render_ContextImpl_RTHandle_dtor(&h);
     }

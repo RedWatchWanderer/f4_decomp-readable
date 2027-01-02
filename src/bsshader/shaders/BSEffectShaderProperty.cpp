@@ -18,6 +18,8 @@
 #include "types/NiStream.h"
 #include "layout/BSShaderAccumulator.h"
 #include "MemoryManager.h"
+#include "types/BSFadeNode.h"
+#include "NewOverloads.h"
 
 // @f4 0x1427ca350  bsshader/shaders/BSEffectShaderProperty.cpp:323
 namespace ns_BSEffectShaderProperty_CreateClone {
@@ -394,11 +396,11 @@ void BSEffectShaderProperty_SaveBinary(BSEffectShaderProperty* self, NiStream& k
 }   // namespace ns_BSEffectShaderProperty_SaveBinary
 
 // @f4 0x1427ca9d0  bsshader/shaders/BSEffectShaderProperty.cpp:185
-void BSShaderProperty_IsEqual();
+bool BSShaderProperty_IsEqual();
 
-void BSEffectShaderProperty_IsEqual(void)
+bool BSEffectShaderProperty_IsEqual(void)
 {
-    BSShaderProperty_IsEqual();
+    return BSShaderProperty_IsEqual();
 }
 
 // @f4 0x1427ca9e0  bsshader/shaders/BSEffectShaderProperty.cpp:38
@@ -1150,7 +1152,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetColor(TraversalNode* apAVObject, Do
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -1178,7 +1180,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(TraversalNode* apAVObjec
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -1193,6 +1195,19 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetColorAlpha(TraversalNode* apAVObjec
 
 // @f4 0x1427cbe60  bsshader/shaders/BSEffectShaderProperty.cpp:814
 namespace ns_DoSetColor_operator_call {
+struct NiColorA
+{
+    uint32_t r; // +0x0
+    uint32_t g; // +0x4
+    uint32_t b; // +0x8
+    uint32_t a; // +0xC
+};
+
+struct DoSetColor
+{
+    uint64_t kColor; // +0x0
+};
+
 class NiObject {
 public:
     virtual void ReservedSlot0() = 0;
@@ -1221,7 +1236,6 @@ uint32_t DoSetColor_operator_call(uint64_t arg1, uint64_t apAVObject)
     if (callResult221 != 0) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
         if (value301 != 0) {
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value301);
             const uint64_t callResult451 = reinterpret_cast<DispatchInterface_2d*>(value301)->GetRTTI();
             if (callResult451 == reinterpret_cast<uintptr_t>(BSEffectShaderProperty_ms_RTTI)) {
                 const uint64_t pprop = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
@@ -1231,16 +1245,13 @@ uint32_t DoSetColor_operator_call(uint64_t arg1, uint64_t apAVObject)
                     if (value761 == 0) {
                         BSShaderProperty_SetMaterial(pprop, value721, 1);
                     }
-                    const uint64_t value931 = *reinterpret_cast<const uint64_t*>(arg1);
+                    const uint64_t value931 = reinterpret_cast<DoSetColor*>(arg1)->kColor;
+                    NiColorA* pNiColorA = reinterpret_cast<NiColorA*>(value931);
                     const uint64_t value961 = *reinterpret_cast<const uint64_t*>(pprop + 0x58);
-                    const uint32_t value1001 = *reinterpret_cast<const uint32_t*>(value931);
-                    *reinterpret_cast<uint32_t*>(value961 + 0x48) = value1001;
-                    const uint32_t value1051 = *reinterpret_cast<const uint32_t*>(value931 + 0x4);
-                    *reinterpret_cast<uint32_t*>(value961 + 0x4c) = value1051;
-                    const uint32_t value1111 = *reinterpret_cast<const uint32_t*>(value931 + 0x8);
-                    *reinterpret_cast<uint32_t*>(value961 + 0x50) = value1111;
-                    const uint32_t value1171 = *reinterpret_cast<const uint32_t*>(value931 + 0xc);
-                    *reinterpret_cast<uint32_t*>(value961 + 0x54) = value1171;
+                    *reinterpret_cast<uint32_t*>(value961 + 0x48) = pNiColorA->r;
+                    *reinterpret_cast<uint32_t*>(value961 + 0x4c) = pNiColorA->g;
+                    *reinterpret_cast<uint32_t*>(value961 + 0x50) = pNiColorA->b;
+                    *reinterpret_cast<uint32_t*>(value961 + 0x54) = pNiColorA->a;
                 }
             }
         }
@@ -1279,7 +1290,6 @@ uint32_t DoSetColorAlpha_operator_call(uint64_t arg1, uint64_t apAVObject)
     if (callResult221 != 0) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
         if (value301 != 0) {
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value301);
             const uint64_t callResult451 = reinterpret_cast<DispatchInterface_2d*>(value301)->GetRTTI();
             if (callResult451 == reinterpret_cast<uintptr_t>(BSEffectShaderProperty_ms_RTTI)) {
                 const uint64_t pprop = *reinterpret_cast<const uint64_t*>(apAVObject + 0x138);
@@ -1290,8 +1300,7 @@ uint32_t DoSetColorAlpha_operator_call(uint64_t arg1, uint64_t apAVObject)
                         BSShaderProperty_SetMaterial(pprop, value721, 1);
                     }
                     const uint64_t value931 = *reinterpret_cast<const uint64_t*>(pprop + 0x58);
-                    const uint32_t value971 = *reinterpret_cast<const uint32_t*>(arg1);
-                    *reinterpret_cast<uint32_t*>(value931 + 0x54) = value971;
+                    *reinterpret_cast<uint32_t*>(value931 + 0x54) = *reinterpret_cast<const uint32_t*>(arg1);
                 }
             }
         }
@@ -1318,7 +1327,7 @@ void* BSEffectShaderProperty::BSEffectShaderProperty_scalar_deleting_dtor(unsign
 {
 	this->BSEffectShaderProperty::~BSEffectShaderProperty();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1355,7 +1364,7 @@ struct BSShaderProperty {
     float GetFadeAlpha();
 };
 
-float BSShaderProperty::GetFadeAlpha() { return *(float*)(pFadeNode + 0x1a0); }
+float BSShaderProperty::GetFadeAlpha() { return reinterpret_cast<BSFadeNode*>(pFadeNode)->fCurrentFade; }
 
 // @f4 0x1427cc000  bsshader/shaders/BSEffectShaderMaterial.h:82
 struct BSEffectShaderMaterial {

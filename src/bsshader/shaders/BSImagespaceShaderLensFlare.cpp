@@ -17,7 +17,7 @@
 #include "types/BSRenderPass.h"
 #include "types/BSLight.h"
 #include "types/ImageSpaceTexture.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
 // @f4 0x142818510  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:75
@@ -845,7 +845,7 @@ namespace ns_BSImagespaceShaderLensFlare_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -894,7 +894,7 @@ void* BSImagespaceShaderLensFlareVisibility_scalar_deleting_dtor(void* apArg1, i
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1080,7 +1080,7 @@ struct NiRefObject;
 
 struct Object
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -1110,10 +1110,10 @@ void atexit_BSImagespaceShaderLensFlare_SceneLights()
             unsigned __int64 cur2 = (unsigned int)BSImagespaceShaderLensFlare_SceneLights_iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value5 = cur->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->DeleteThis();

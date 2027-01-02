@@ -111,11 +111,11 @@ void BSMeshLODTriShape_SaveBinary(BSMeshLODTriShape* record, SaveContext* kStrea
 }
 
 // @f4 0x1428bd020  bsshader/BSMeshLODTriShape.cpp:75
-void BSTriShape_IsEqual();
+bool BSTriShape_IsEqual();
 
-void BSMeshLODTriShape_IsEqual(void)
+bool BSMeshLODTriShape_IsEqual(void)
 {
-    BSTriShape_IsEqual();
+    return BSTriShape_IsEqual();
 }
 
 // @f4 0x1428bd030  bsshader/BSMeshLODTriShape.cpp:48
@@ -278,11 +278,11 @@ unsigned int BSMeshLODTriShape::GetStartIndex(unsigned int aLodLevel) const
 }   // namespace ns_BSMeshLODTriShape_GetStartIndex
 
 // @f4 0x1428bd1f0  bsshader/BSMeshLODTriShape.cpp:233
-void BSMeshLODTriShape_GetNumPrimitivesAtLodMode();
+unsigned int BSMeshLODTriShape_GetNumPrimitivesAtLodMode();
 
-void BSMeshLODTriShape_GetRenderableTris(void)
+unsigned int BSMeshLODTriShape_GetRenderableTris(void)
 {
-    BSMeshLODTriShape_GetNumPrimitivesAtLodMode();
+    return BSMeshLODTriShape_GetNumPrimitivesAtLodMode();
 }
 
 // @f4 0x1428bd200  bsshader/BSMeshLODTriShape.cpp:244

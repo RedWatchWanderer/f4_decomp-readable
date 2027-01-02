@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 // addr: 0x140295fc0
 // src: PC_PDB_2019 0x140295fc0
 // src: public symbol name, PC_PDB_2019 0x140295fc0
@@ -26,11 +26,6 @@ struct LocalBSSimpleList
         m_pkNext = 0;
     }
 };
-
-inline void* operator new(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
 // TESRegionObjectList
 class TESRegionObjectList : public LocalBSSimpleList

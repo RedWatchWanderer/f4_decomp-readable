@@ -5553,7 +5553,6 @@ unsigned __int64 BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, unsigned
 void CreationClub_VirtualKeyboardDone(void*, unsigned __int64 apEnteredText)
 {
 	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(CreationClub_strEnteredText, apEnteredText, 0);
-	unsigned __int64 v0 = set;
 	CreationClub_QueuedActions |= 8;
 }
 }   // namespace ns_CreationClub_VirtualKeyboardDone
@@ -8180,6 +8179,19 @@ void BSPlatform_BSCreation_dtor(BSCreation* owner)
 
 // @f4 0x140b5b440
 namespace ns_BSPlatform_BSLegalDocument_dtor {
+namespace BSPlatform
+{
+struct BSLegalDocument
+{
+    char pad0[0x8];
+    char* sInternalName_pString; // +0x8
+    char pad10[0x8];
+    char* sInternalType_pString; // +0x18
+    char pad20[0x8];
+    char* sInternalURL_pString; // +0x28
+};
+}
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8188,34 +8200,35 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSPlatform_BSLegalDocument_dtor(char* self)
 {
+    BSPlatform::BSLegalDocument* pBSLegalDocument = reinterpret_cast<BSPlatform::BSLegalDocument*>(self);
     char* value2 = *reinterpret_cast<char**>((self + 0x38));
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Instance_cbuffer.Deallocate(value2, false);
-    char* value5 = *reinterpret_cast<char**>((self + 0x28));
-    if (value5 != 0) {
+    char* sInternalURL = pBSLegalDocument->sInternalURL_pString;
+    if (sInternalURL != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value5, false);
-        *reinterpret_cast<char**>((self + 0x28)) = 0;
+        MemoryManager_Instance_cbuffer.Deallocate(sInternalURL, false);
+        pBSLegalDocument->sInternalURL_pString = 0;
     }
-    char* value11 = *reinterpret_cast<char**>((self + 0x18));
-    if (value11 != 0) {
+    char* sInternalType = pBSLegalDocument->sInternalType_pString;
+    if (sInternalType != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value11, false);
-        *reinterpret_cast<char**>((self + 0x18)) = 0;
+        MemoryManager_Instance_cbuffer.Deallocate(sInternalType, false);
+        pBSLegalDocument->sInternalType_pString = 0;
     }
-    char* value17 = *reinterpret_cast<char**>((self + 0x8));
-    if (value17 != 0) {
+    char* sInternalName = pBSLegalDocument->sInternalName_pString;
+    if (sInternalName != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(value17, false);
-        *reinterpret_cast<char**>((self + 0x8)) = 0;
+        MemoryManager_Instance_cbuffer.Deallocate(sInternalName, false);
+        pBSLegalDocument->sInternalName_pString = 0;
     }
 }
 }   // namespace ns_BSPlatform_BSLegalDocument_dtor
@@ -10241,12 +10254,12 @@ uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, u
 
 void Scaleform_GFx_Value_SetNull(uint64_t self)
 {
+    Scaleform::GFx::Value* pThis = reinterpret_cast<Scaleform::GFx::Value*>(self);
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     if ((static_cast<uint8_t>((value1 >> 6)) & 1) != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        const uint64_t oldObjectInterface = *reinterpret_cast<const uint64_t*>(self);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(oldObjectInterface, self, value2);
-        *reinterpret_cast<uint64_t*>(self) = 0;
+        const uint64_t value2 =reinterpret_cast<const uint64_t&>(pThis->mValue);
+        const uint64_t oldObjectInterface =reinterpret_cast<const uint64_t&>(pThis->pObjectInterface);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(oldObjectInterface, self, value2);reinterpret_cast<uint64_t&>(pThis->pObjectInterface) = 0;
         *reinterpret_cast<uint32_t*>(self + 0x8) = 1;
         return;
     }
@@ -11356,13 +11369,13 @@ CopyableBlock* std_Func_impl_Move_Callable_fun_char(CopyableBlock* source, Copya
 namespace ns_std_Func_impl_Target_type_Callable_fun_BSPlatform {
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_RTTI_Type_Descriptor;
 
-class BGSProcedureRangeExecState
+class std___Func_impl
 {
 public:
     const void* std_Func_impl_Target_type_Callable_fun_BSPlatform() const;
 };
 
-const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_BSPlatform() const
+const void* std___Func_impl::std_Func_impl_Target_type_Callable_fun_BSPlatform() const
 {
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_RTTI_Type_Descriptor;
 }
@@ -11372,13 +11385,13 @@ const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_B
 namespace ns_std_Func_impl_Target_type_BSStringT_char_DynamicMemoryManagementPol {
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSStringT;
 
-class BGSProcedureRangeExecState
+class std___Func_impl
 {
 public:
     const void* std_Func_impl_Target_type_BSStringT_char_DynamicMemoryManagementPol() const;
 };
 
-const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_BSStringT_char_DynamicMemoryManagementPol() const
+const void* std___Func_impl::std_Func_impl_Target_type_BSStringT_char_DynamicMemoryManagementPol() const
 {
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSStringT;
 }
@@ -11388,13 +11401,13 @@ const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_BSStringT_char
 namespace ns_std_Func_impl_Target_type_Callable_fun_BSTArray_BSCreation {
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSCreation;
 
-class BGSProcedureRangeExecState
+class std___Func_impl
 {
 public:
     const void* std_Func_impl_Target_type_Callable_fun_BSTArray_BSCreation() const;
 };
 
-const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_BSTArray_BSCreation() const
+const void* std___Func_impl::std_Func_impl_Target_type_Callable_fun_BSTArray_BSCreation() const
 {
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSCreation;
 }
@@ -11404,13 +11417,13 @@ const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_B
 namespace ns_std_Func_impl_Target_type_Callable_fun_BSLegalDocument {
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSLegalDocument;
 
-class BGSProcedureRangeExecState
+class std___Func_impl
 {
 public:
     const void* std_Func_impl_Target_type_Callable_fun_BSLegalDocument() const;
 };
 
-const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_BSLegalDocument() const
+const void* std___Func_impl::std_Func_impl_Target_type_Callable_fun_BSLegalDocument() const
 {
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSLegalDocument;
 }
@@ -11420,13 +11433,13 @@ const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_B
 namespace ns_std_Func_impl_Target_type_Callable_fun_BSPlatform_BSCreation {
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSCreation_const_ptr64_RTTI_Type_Descriptor;
 
-class BGSProcedureRangeExecState
+class std___Func_impl
 {
 public:
     const void* std_Func_impl_Target_type_Callable_fun_BSPlatform_BSCreation() const;
 };
 
-const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_BSPlatform_BSCreation() const
+const void* std___Func_impl::std_Func_impl_Target_type_Callable_fun_BSPlatform_BSCreation() const
 {
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSCreation_const_ptr64_RTTI_Type_Descriptor;
 }
@@ -11436,13 +11449,13 @@ const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_B
 namespace ns_std_Func_impl_Target_type_Callable_fun_int {
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_int_RTTI_Type_Descriptor;
 
-class BGSProcedureRangeExecState
+class std___Func_impl
 {
 public:
     const void* std_Func_impl_Target_type_Callable_fun_int() const;
 };
 
-const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_int() const
+const void* std___Func_impl::std_Func_impl_Target_type_Callable_fun_int() const
 {
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_int_RTTI_Type_Descriptor;
 }
@@ -11452,13 +11465,13 @@ const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_i
 namespace ns_std_Func_impl_Target_type_Callable_fun_char {
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_char_const_ptr64_RTTI_Type_Descriptor;
 
-class BGSProcedureRangeExecState
+class std___Func_impl
 {
 public:
     const void* std_Func_impl_Target_type_Callable_fun_char() const;
 };
 
-const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_char() const
+const void* std___Func_impl::std_Func_impl_Target_type_Callable_fun_char() const
 {
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_char_const_ptr64_RTTI_Type_Descriptor;
 }

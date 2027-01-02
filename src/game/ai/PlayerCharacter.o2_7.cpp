@@ -76,14 +76,14 @@ void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHan
         ((TESForm *)(this_00))->SetTemporary();
     }
     *(uint32_t *)(this_00 + 0xd0) = *arLocation;
-    *(uint32_t *)(this_00 + 0xd4) = arLocation[1];
-    *(uint32_t *)(this_00 + 0xd8) = arLocation[2];
+    *(uint32_t *)(this_00 + 0xd4) = reinterpret_cast<uint32_t&>(reinterpret_cast<NiPoint3*>(arLocation)->y);
+    *(uint32_t *)(this_00 + 0xd8) = reinterpret_cast<uint32_t&>(reinterpret_cast<NiPoint3*>(arLocation)->z);
     if (apSpace != nullptr) {
-        if (apSpace[0x1a] == (uint8_t)0x3f) {
+        if (reinterpret_cast<TESForm*>(apSpace)->cFormType == (uint8_t)0x3f) {
             *(uint8_t **)(this_00 + 0xb8) = apSpace;
             v6 = true;
         }
-        else if (apSpace[0x1a] == (uint8_t)0x4a) {
+        else if (reinterpret_cast<TESForm*>(apSpace)->cFormType == (uint8_t)0x4a) {
             persistentCell = ((uint8_t *)(((TESWorldSpace *)(apSpace))->GetPersistentCell()));
             if (persistentCell != nullptr) {
                 *(uint8_t **)(this_00 + 0xb8) = persistentCell;
@@ -132,6 +132,14 @@ unsigned int PlayerCharacter_lambda_81847629_operator_call(Object* apThis, Equip
 
 // @f4 0x140ec6260  game/ai/PlayerCharacter.cpp:8426
 namespace ns_PlayerCharacter_lambda_6b9492dc_operator_call {
+struct BGSSaveFormBuffer
+{
+    char pad0[0x8];
+    int64_t Buffer; // +0x8
+    unsigned int iBufferSize; // +0x10
+    unsigned int iBufferPosition; // +0x14
+};
+
 struct lambda_6b9492dc { BGSSaveFormBuffer** apSaveGameBuffer; };   // the members used here
 
 void BGSSaveGameBuffer_SaveFormID_TESForm(uint64_t, uint64_t, uint64_t);
@@ -142,35 +150,35 @@ uint64_t PlayerCharacter_lambda_6b9492dc_operator_call(lambda_6b9492dc* self,uin
   BGSSaveGameBuffer_SaveFormID_TESForm(*(uint64_t *)self->apSaveGameBuffer, *pfaction, (uint64_t)(0));
   uint32_t value1 = crimegoldData->iViolent;
   int64_t value2 = *(int64_t *)self->apSaveGameBuffer;
-  uint32_t value3 = *(int *)(value2 + 0x14) + 4;
-  if (value3 > *(uint32_t *)(value2 + 0x10)) {
+  uint32_t value3 = reinterpret_cast<BGSSaveFormBuffer*>(value2)->iBufferPosition + 4;
+  if (value3 > reinterpret_cast<BGSSaveFormBuffer*>(value2)->iBufferSize) {
     BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), value3);
   }
-  *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + *(int64_t *)(value2 + 8)) = value1;
-  *(uint32_t *)(value2 + 0x14) = value3;
+  *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + reinterpret_cast<BGSSaveFormBuffer*>(value2)->Buffer) = value1;
+  reinterpret_cast<BGSSaveFormBuffer*>(value2)->iBufferPosition = value3;
   value2 = *(int64_t *)self->apSaveGameBuffer;
   value1 = crimegoldData->iNonViolent;
-  value3 = *(int *)(value2 + 0x14) + 4;
-  if (value3 > *(uint32_t *)(value2 + 0x10)) {
+  value3 = reinterpret_cast<BGSSaveFormBuffer*>(value2)->iBufferPosition + 4;
+  if (value3 > reinterpret_cast<BGSSaveFormBuffer*>(value2)->iBufferSize) {
     BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), value3);
   }
-  *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + *(int64_t *)(value2 + 8)) = value1;
-  *(uint32_t *)(value2 + 0x14) = value3;
+  *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + reinterpret_cast<BGSSaveFormBuffer*>(value2)->Buffer) = value1;
+  reinterpret_cast<BGSSaveFormBuffer*>(value2)->iBufferPosition = value3;
   value2 = *(int64_t *)self->apSaveGameBuffer;
   value1 = crimegoldData->iTotalNonViolentAccumulated;
-  value3 = *(int *)(value2 + 0x14) + 4;
-  if (value3 > *(uint32_t *)(value2 + 0x10)) {
+  value3 = reinterpret_cast<BGSSaveFormBuffer*>(value2)->iBufferPosition + 4;
+  if (value3 > reinterpret_cast<BGSSaveFormBuffer*>(value2)->iBufferSize) {
     BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), value3);
   }
-  *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + *(int64_t *)(value2 + 8)) = value1;
-  *(uint32_t *)(value2 + 0x14) = value3;
+  *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + reinterpret_cast<BGSSaveFormBuffer*>(value2)->Buffer) = value1;
+  reinterpret_cast<BGSSaveFormBuffer*>(value2)->iBufferPosition = value3;
   value2 = *(int64_t *)self->apSaveGameBuffer;
   value1 = crimegoldData->iTotalViolentAccumulated;
-  value3 = *(int *)(value2 + 0x14) + 4;
-  if (value3 > *(uint32_t *)(value2 + 0x10)) {
+  value3 = reinterpret_cast<BGSSaveFormBuffer*>(value2)->iBufferPosition + 4;
+  if (value3 > reinterpret_cast<BGSSaveFormBuffer*>(value2)->iBufferSize) {
     BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), value3);
   }
-  *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + *(int64_t *)(value2 + 8)) = value1;
+  *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + reinterpret_cast<BGSSaveFormBuffer*>(value2)->Buffer) = value1;
   *(uint32_t *)(value2 + 0x14) = value3;
   return 1;
 }
@@ -549,8 +557,6 @@ int Actor_IsFollowing_2(__int64, __int64);
 int PlayerCharacter_lambda_91616393_operator_call(__int64 obj, __int64 value, __int64 obj2)
 {
     __int64 ptr;
-    __int64 value4;
-    __int64 value5;
     __int64 ptr4;
     unsigned int interlockedDecrement;
     __int64 ptr5;
@@ -561,9 +567,7 @@ int PlayerCharacter_lambda_91616393_operator_call(__int64 obj, __int64 value, __
     __int64 ptr2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(value3, value2);
     __int64 ptr3 = ptr;
     if (ptr3 != 0) {
-        value4 = *(__int64*)obj;
-        value5 = ptr3;
-        ptr2 = Actor_IsFollowing_2(value5, value4);
+        ptr2 = Actor_IsFollowing_2(ptr3, *(__int64*)obj);
         if ((unsigned char)ptr2 != 0) {
             ptr2 = *(__int64*)(obj + 8);
             *(int*)ptr2 += 1;

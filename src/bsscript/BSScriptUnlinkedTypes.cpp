@@ -108,7 +108,7 @@ struct InstructionStream
     uint32_t uiNumArguments;
     uint32_t unk0c;
     uint32_t unk10;
-    uint32_t unk14;
+    uint32_t uiMemberVarBitCount;
     InstructionInfo* buffer;
     InstructionInfo* begin;
     InstructionInfo* current;
@@ -131,7 +131,7 @@ InstructionStream* BSScript_UnlinkedTypes_InstructionStream_ctor_BSTArray(Instru
     result->uiNumArguments = akInstructions->count;
     result->unk0c = 0;
     result->unk10 = 0;
-    result->unk14 = 0;
+    result->uiMemberVarBitCount = 0;
 
     uint64_t size = (uint64_t)akInstructions->count * 12;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&result->buffer, size, 8);
@@ -1459,12 +1459,26 @@ void Function::BSScript_UnlinkedTypes_Function_SetArgument(uint32_t auiIndex, vo
 
 // @f4 0x14278cd80  bsscript/BSScriptUnlinkedTypes.cpp:1353
 namespace ns_BSScript_UnlinkedTypes_Function_GetLocal {
+namespace BSScript
+{
+namespace UnlinkedTypes
+{
+struct Function
+{
+    char pad0[0x68];
+    int64_t LocalNamesA_pBuffer; // +0x68
+    char pad70[0x18];
+    int64_t LocalTypesA_pBuffer; // +0x88
+};
+}
+}
+
 extern uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 
 void BSScript_UnlinkedTypes_Function_GetLocal(int64_t self,uint64_t auiIndex,uint64_t arsName,uint64_t arsType)
 {
-  BSFixedString_operator_assign(arsName, *(int64_t *)(self + 0x68) + (auiIndex & 0xffffffff) * 8);
-  BSFixedString_operator_assign(arsType, *(int64_t *)(self + 0x88) + (auiIndex & 0xffffffff) * 8);
+  BSFixedString_operator_assign(arsName, reinterpret_cast<BSScript::UnlinkedTypes::Function*>(self)->LocalNamesA_pBuffer + (auiIndex & 0xffffffff) * 8);
+  BSFixedString_operator_assign(arsType, reinterpret_cast<BSScript::UnlinkedTypes::Function*>(self)->LocalTypesA_pBuffer + (auiIndex & 0xffffffff) * 8);
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Function_GetLocal
 
@@ -2110,7 +2124,7 @@ struct BSScript_UnlinkedTypes_InstructionBuilder
     void* pInstruction;            // 0x10
     uint8_t bAllArgsValid;          // 0x18
     unsigned char pad19[7];
-    void* field20;            // 0x20
+    void* AllArgumentsA;            // 0x20
 };
 
 // The functor being destroyed.
@@ -2145,7 +2159,7 @@ extern "C" void BSScript_UnlinkedTypes_UnpackInstructionsFunctor_dtor(UnpackInst
 
             *(uint32_t*)inner->pInstruction = inner->eOpcode;
             *(uint16_t*)((char*)inner->pInstruction + 4) = inner->field0c;
-            BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_dtor(&inner->field20);
+            BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_dtor(&inner->AllArgumentsA);
 
             ScrapHeap_Deallocate(self->pScrapHeap, self->pCurrentBuilder);
             self->pCurrentBuilder = 0;
@@ -4073,12 +4087,12 @@ struct CreationParameters;
 struct CreationParameters
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char sObjName; // +0x8
     uint8_t pad9[0x7];
-    unsigned char m10; // +0x10
+    unsigned char sStateName; // +0x10
     uint8_t pad11[0x7];
     void* kRetType; // +0x18
-    unsigned char m20; // +0x20
+    unsigned char kDescTable; // +0x20
     uint8_t pad21[0xf];
     unsigned char bStatic; // +0x30
     uint8_t pad31[0x3];
@@ -4098,11 +4112,11 @@ void atexit_BSFixedString_QEmptyString_empty();
 void* BSScript_Internal_NativeFunctionStub_CreationParameters_ctor(CreationParameters* apArg1)
 {
     BSFixedString_ctor(apArg1);
-    BSFixedString_ctor(&apArg1->m8);
-    BSFixedString_ctor(&apArg1->m10);
+    BSFixedString_ctor(&apArg1->sObjName);
+    BSFixedString_ctor(&apArg1->sStateName);
     apArg1->kRetType = 0;
     (*(int*)&apArg1->kRetType) = 0;
-    BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable(&apArg1->m20);
+    BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable(&apArg1->kDescTable);
     apArg1->bStatic = 0;
     apArg1->uiUserFlags = 0;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
@@ -4128,12 +4142,12 @@ struct NativeFunctionStub
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0x7];
-    unsigned char m18; // +0x18
+    unsigned char sObjName; // +0x18
     uint8_t pad19[0x7];
-    unsigned char m20; // +0x20
+    unsigned char sStateName; // +0x20
     uint8_t pad21[0x7];
     void* kRetType; // +0x28
-    unsigned char m30; // +0x30
+    unsigned char kDescTable; // +0x30
     uint8_t pad31[0xf];
     unsigned char bStatic; // +0x40
     unsigned char bCallableFromTasklets; // +0x41
@@ -4145,12 +4159,12 @@ struct NativeFunctionStub
 struct CreationParameters
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char sObjName; // +0x8
     uint8_t pad9[0x7];
-    unsigned char m10; // +0x10
+    unsigned char sStateName; // +0x10
     uint8_t pad11[0x7];
     void* kRetType; // +0x18
-    unsigned char m20; // +0x20
+    unsigned char kDescTable; // +0x20
     uint8_t pad21[0xf];
     unsigned char bStatic; // +0x30
     uint8_t pad31[0x3];
@@ -4168,15 +4182,15 @@ NativeFunctionStub* BSScript_Internal_NativeFunctionStub_ctor(NativeFunctionStub
     apArg1->uiRefCount = 0;
     (&apArg1->m0)[0] = BSScript_Internal_NativeFunctionStub_vftable;
     BSFixedString_ctor_2(&apArg1->m10, akParams);
-    BSFixedString_ctor_2(&apArg1->m18, &akParams->m8);
-    BSFixedString_ctor_2(&apArg1->m20, &akParams->m10);
+    BSFixedString_ctor_2(&apArg1->sObjName, &akParams->sObjName);
+    BSFixedString_ctor_2(&apArg1->sStateName, &akParams->sStateName);
     apArg1->kRetType = akParams->kRetType;
-    BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable(&apArg1->m30);
+    BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable(&apArg1->kDescTable);
     apArg1->bStatic = akParams->bStatic;
     apArg1->bCallableFromTasklets = 0;
     apArg1->uiUserFlags = akParams->uiUserFlags;
     BSFixedString_ctor_2(&apArg1->sDocString, &akParams->sDocString);
-    BSScript_Internal_VDescTable_Adopt(&apArg1->m30, &akParams->m20);
+    BSScript_Internal_VDescTable_Adopt(&apArg1->kDescTable, &akParams->kDescTable);
     return apArg1;
 }
 }   // namespace ns_BSScript_Internal_NativeFunctionStub_ctor

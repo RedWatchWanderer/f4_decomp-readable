@@ -50,6 +50,7 @@
 #include "BSTArray.inl"
 #include "BSTObjectArena.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1145,10 +1146,10 @@ void BSTArrayInternal_SwapElements(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void ArrayReverse_BSPathSmootherPOVLink_BSScrapArrayAllocator(BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator* arArray,uint32_t auiStart,uint32_t auiEnd)
 {
-  uint8_t value1 [96];
+  uint8_t tempBuffer [96];
   if (auiStart < auiEnd) {
     do {
-      BSTArrayInternal_SwapElements((uint64_t)auiStart * 0x60 + reinterpret_cast<int64_t>(arArray->pBuffer),(uint64_t)auiEnd * 0x60 + reinterpret_cast<int64_t>(arArray->pBuffer),(uint64_t)(value1),(uint64_t)(0x60));
+      BSTArrayInternal_SwapElements((uint64_t)auiStart * 0x60 + reinterpret_cast<int64_t>(arArray->pBuffer),(uint64_t)auiEnd * 0x60 + reinterpret_cast<int64_t>(arArray->pBuffer),(uint64_t)(tempBuffer),(uint64_t)(0x60));
       ++auiStart;
       --auiEnd;
     } while (auiStart < auiEnd);
@@ -3445,7 +3446,7 @@ void* AStarNode_scalar_deleting_dtor_BSPathSmootherPOVNode(void* apArg1, unsigne
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3460,7 +3461,7 @@ void* AStarSearch_scalar_deleting_dtor_BSPathSmootherPOVNode(void* apArg1, int a
     AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3475,7 +3476,7 @@ void* BSPathSmootherPOVSearch_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathSmootherPOVSearch_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

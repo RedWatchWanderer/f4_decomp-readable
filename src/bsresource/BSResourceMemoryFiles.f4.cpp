@@ -4,6 +4,7 @@
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
@@ -498,11 +499,6 @@ namespace BSResource
             , spBuffer(apBuffer)
             , uiFilePos(0)
         {
-        }
-
-        static void* operator new(size_t auiSize)
-        {
-            return MemoryManager::Instance().Allocate(auiSize, 0, false);
         }
 
         BSTSmartPointer<MemoryFileBuffer, BSTSmartPointerIntrusiveRefCount> spBuffer;

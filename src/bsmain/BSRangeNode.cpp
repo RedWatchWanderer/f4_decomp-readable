@@ -114,9 +114,9 @@ void BSRangeNode_LoadBinary(BSRangeNode* self, NiStream* arStream)
 {
     uint8_t cval;
     NiNode_LoadBinary();
-    const uint64_t value2 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
-    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(reinterpret_cast<uintptr_t>(&cval), 1);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
+    const uint64_t istr = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(reinterpret_cast<uintptr_t>(&cval), 1);
+    *reinterpret_cast<uint64_t*>(istr + 0x8) = (*reinterpret_cast<const uint64_t*>(istr + 0x8) + callResult2);
     self->cMin = static_cast<uint8_t>(static_cast<uint32_t>(cval));
     const uint64_t value8 = reinterpret_cast<uint64_t>(arStream->m_pkIstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5c*>(value8)->DoRead(reinterpret_cast<uintptr_t>(&cval), 1);
@@ -216,10 +216,10 @@ class BSRangeNode : public NiNode
 public:
     virtual bool IsEqual(NiObject* object);
 
-    uint8_t cFlags;    // +0x140
-    uint8_t cMin;      // +0x141
-    uint8_t cMax;      // +0x142
-    uint8_t cCurrent;  // +0x143
+    uint8_t bEnabled;    // +0x140
+    uint8_t cCurrent;      // +0x141
+    uint8_t cMin;      // +0x142
+    uint8_t cMax;  // +0x143
 };
 
 // src: PC_PDB_2019 0x141cbff70
@@ -229,7 +229,7 @@ bool BSRangeNode::IsEqual(NiObject* apObject)
     if (bres)
     {
         BSRangeNode* node = static_cast<BSRangeNode*>(apObject);
-        bres = cMax == node->cMax && cCurrent == node->cCurrent && cMin == node->cMin;
+        bres = cMin == node->cMin && cMax == node->cMax && cCurrent == node->cCurrent;
     }
     return bres;
 }

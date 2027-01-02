@@ -13,6 +13,7 @@
 #include "BSFixedString.h"
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
@@ -567,9 +568,9 @@ void BGSDecalManager_ProcessQueuedSkinnedDecals(void*);
 
 struct DismembermentManager {
     uint8_t pad0[0x82c0];
-    volatile uint64_t field82c0; // +0x82c0
+    volatile uint64_t StateRing_Committed; // +0x82c0
     uint8_t pad1[0x78];
-    volatile uint64_t field8340; // +0x8340
+    volatile uint64_t StateRing_PostProcessCursor; // +0x8340
 };
 
 void JobListManager_Dismemberments(void*)
@@ -580,8 +581,8 @@ void JobListManager_Dismemberments(void*)
         if (BSTSingletonSDMBase_pinstanceS_BGSDecalManager != 0) {
             std::atomic_signal_fence(std::memory_order_seq_cst);
             DismembermentManager* mgr = (DismembermentManager*)BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager;
-            uint64_t a = mgr->field8340;
-            uint64_t b = mgr->field82c0;
+            uint64_t a = mgr->StateRing_PostProcessCursor;
+            uint64_t b = mgr->StateRing_Committed;
             if (a == b) {
                 return BGSDecalManager_ProcessQueuedSkinnedDecals(BSTSingletonSDMBase_pinstanceS_BGSDecalManager);
             }
@@ -1389,6 +1390,17 @@ void JobListManager_SetThreadStageJob(void)
 
 // @f4 0x140cbdf50  game/misc/JobListManager.cpp:1232
 namespace ns_JobListManager_PlayerClothFilter {
+namespace BSClothUtils
+{
+struct BSTransformSet
+{
+    char pad0[0x88];
+    uint64_t BoneMap_pBuffer; // +0x88
+    char pad90[0xF8];
+    unsigned int uiRootIdx; // +0x188
+};
+}
+
 uint64_t TESObjectREFR_FindReferenceFor3D(uint64_t);
 
 extern uint64_t pPlayer;
@@ -1397,9 +1409,9 @@ bool JobListManager_PlayerClothFilter(uint64_t apTransformSet)
 {
     bool bplayerCloth;
     if (apTransformSet != 0) {
-        const uint32_t rootIdx = *reinterpret_cast<const uint32_t*>(apTransformSet + 0x188);
+        const uint32_t rootIdx =reinterpret_cast<BSClothUtils::BSTransformSet*>(apTransformSet)->uiRootIdx;
         if (rootIdx != 0xffffffffu) {
-            const uint64_t boneMapBuffer = *reinterpret_cast<const uint64_t*>(apTransformSet + 0x88);
+            const uint64_t boneMapBuffer =reinterpret_cast<BSClothUtils::BSTransformSet*>(apTransformSet)->BoneMap_pBuffer;
             const uint64_t player = pPlayer;
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(boneMapBuffer + (static_cast<uint64_t>(rootIdx) * 8));
             const uint64_t callResult461 = TESObjectREFR_FindReferenceFor3D(value421);
@@ -1863,7 +1875,7 @@ void std_unique_ptr_dtor_JobListManager(std_unique_ptr_JobListManager_ManagerJL*
     if (value1 != 0) {
         reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(reinterpret_cast<char*>(value1->JobsDone.hEvent));
         BSJobs_JobList_dtor(reinterpret_cast<char*>(value1));
-        MemoryManager::Instance().Deallocate(value1, false);
+        operator delete(value1);
     }
 }
 }   // namespace ns_std_unique_ptr_dtor_JobListManager
@@ -2079,7 +2091,7 @@ void std_default_delete_JobListManager_ManagerJL_operator_call(char* self, char*
     if (_Ptr != 0) {
         reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(*reinterpret_cast<char**>((_Ptr + 0x8)));
         BSJobs_JobList_dtor(_Ptr);
-        MemoryManager::Instance().Deallocate(_Ptr, false);
+        operator delete(_Ptr);
     }
 }
 }   // namespace ns_std_default_delete_JobListManager_ManagerJL_operator_call
@@ -2093,7 +2105,7 @@ void* BSResource_Entry_scalar_deleting_dtor_BSShaderData(void* apArg1, int apArg
     BSResource_EntryBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2115,7 +2127,7 @@ extern "C" ManagerJL* JobListManager_ManagerJL_scalar_deleting_dtor(ManagerJL* s
     CloseHandle(self->JobsDone);
     BSJobs_JobList_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2147,7 +2159,7 @@ void* JobListManager_ServingThread_scalar_deleting_dtor(ServingThread* apArg1, i
     BSThread_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2202,7 +2214,7 @@ void BSResource_REntryCache_Destroy_BSShaderData(void* unused, void* apEntry)
 
     BSResource_EntryBase_dtor((LocalOwnedObject*)apEntry);
 
-    MemoryManager::Instance().Deallocate((OwnedObject*)apEntry, false);
+    operator delete((OwnedObject*)apEntry);
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_BSShaderData
 
@@ -2635,7 +2647,7 @@ void std_unique_ptr_Delete_JobListManager(char* self)
     if (value1 != 0) {
         reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(*reinterpret_cast<char**>((value1 + 0x8)));
         BSJobs_JobList_dtor(value1);
-        MemoryManager::Instance().Deallocate(value1, false);
+        operator delete(value1);
     }
 }
 }   // namespace ns_std_unique_ptr_Delete_JobListManager
@@ -2653,7 +2665,7 @@ void std_unique_ptr_reset_JobListManager(char* self, char* _Ptr)
         if (value1 != 0) {
             reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(*reinterpret_cast<char**>((value1 + 0x8)));
             BSJobs_JobList_dtor(value1);
-            MemoryManager::Instance().Deallocate(value1, false);
+            operator delete(value1);
         }
         *reinterpret_cast<char**>(self) = _Ptr;
     }
@@ -3668,11 +3680,6 @@ class Worker_BSJobs_JobList_dtor
 public:
     ~Worker_BSJobs_JobList_dtor() throw();
 
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
-
     void* pad00;
     void* handle;       // 0x08
 };
@@ -3714,7 +3721,7 @@ void DestroySession()
         CloseHandle(session->m_handle);
         BSJobs_JobList_dtor(session);
 
-        MemoryManager::Instance().Deallocate(session, false);
+        operator delete(session);
     }
 }
 }   // namespace ns_atexit_JobListManager_pPostPhysicsUpdateJobList

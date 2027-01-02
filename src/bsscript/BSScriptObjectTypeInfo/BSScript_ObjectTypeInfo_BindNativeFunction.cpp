@@ -5,7 +5,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 extern int FormatTextBuffer(char*, size_t, const char*, ...);
 
@@ -67,10 +67,6 @@ struct FunctionNode
     FunctionNode* pNext;
     IFunctionPtr spFunction;
     FunctionNode(FunctionNode* apNext, IFunction* apFunction) : pNext(apNext), spFunction(apFunction) {}
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
 };
 
 class IComplexType : public BSIntrusiveRefCounted

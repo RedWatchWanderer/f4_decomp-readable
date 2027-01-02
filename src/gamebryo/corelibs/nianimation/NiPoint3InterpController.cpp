@@ -3,7 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include "BSFixedString.h"
@@ -51,11 +51,11 @@ void NiPoint3InterpController_SaveBinary(void)
 }
 
 // @f4 0x141c56190  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:109
-void NiSingleInterpController_IsEqual();
+bool NiSingleInterpController_IsEqual();
 
-void NiPoint3InterpController_IsEqual(void)
+bool NiPoint3InterpController_IsEqual(void)
 {
-    NiSingleInterpController_IsEqual();
+    return NiSingleInterpController_IsEqual();
 }
 
 // @f4 0x141c561a0  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:32
@@ -66,7 +66,7 @@ public:
 };
 
 __forceinline NiInterpolator* NewPositionedObject(const NiPoint3& position) {
-    void* memory = MemoryManager::Instance().Allocate(0x38, 0, false);
+    void* memory = operator new(0x38);
     return memory ? static_cast<NiInterpolator*>(memory)->NiPoint3Interpolator_ctor_NiPoint3(position) : 0;
 }
 
@@ -305,10 +305,6 @@ class NiPoint3InterpController;
 
 struct NiBlendInterpolator
 {
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     char data[0x58];
 };
 
@@ -324,19 +320,19 @@ NiBlendInterpolator* NiPoint3InterpController_CreateBlendInterpolator(const NiPo
 }   // namespace ns_NiPoint3InterpController_CreateBlendInterpolator
 
 // @f4 0x141c56350  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:27
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPoint3InterpController.  src: RTTI
 extern const void* const NiPoint3InterpController_vftable[];
 
-struct CombatInventoryItem {
+struct NiPoint3InterpController {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPoint3InterpController_ctor();
+    NiPoint3InterpController* NiPoint3InterpController_ctor();
 };
 // Base class constructor.
-void NiSingleInterpController_ctor(CombatInventoryItem* item);
+void NiSingleInterpController_ctor(NiPoint3InterpController* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPoint3InterpController_ctor()
+// src: RTTI - NiPoint3InterpController constructor.
+NiPoint3InterpController* NiPoint3InterpController::NiPoint3InterpController_ctor()
 {
     NiSingleInterpController_ctor(this);
     vftable = NiPoint3InterpController_vftable;
@@ -450,7 +446,7 @@ void* ScalarDeletingDestructor(NiPoint3InterpController* object, unsigned int fl
     }
     NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

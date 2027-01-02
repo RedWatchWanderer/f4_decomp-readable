@@ -8,7 +8,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "enums/BSGraphics.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428326d0  bsshader/shaders/BSBloodSplatterShaderProperty.cpp:67
 namespace ns_BSBloodSplatterShaderProperty_CopyMembers {
@@ -49,9 +49,9 @@ struct BSBloodSplatterShaderProperty
 {
 	void** pVtable;
 	char pad08[0x68];
-	unsigned __int64 u70;
-	unsigned __int64 u78;
-	unsigned __int64 u80;
+	unsigned __int64 spTexture_0;
+	unsigned __int64 spTexture_1;
+	unsigned __int64 spTexture_2;
 	unsigned int eTextureClampMode;
 	char pad8c[0x4];
 	unsigned __int64 pfFadeAlpha;
@@ -63,9 +63,9 @@ BSBloodSplatterShaderProperty* BSBloodSplatterShaderProperty_ctor(BSBloodSplatte
 {
 	BSShaderProperty_ctor(apThis);
 	apThis->pVtable = BSBloodSplatterShaderProperty_vftable;
-	apThis->u70 = 0;
-	apThis->u78 = 0;
-	apThis->u80 = 0;
+	apThis->spTexture_0 = 0;
+	apThis->spTexture_1 = 0;
+	apThis->spTexture_2 = 0;
 	apThis->eTextureClampMode = BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T;
 	apThis->pfFadeAlpha = 0;
 	return apThis;
@@ -118,7 +118,7 @@ struct BloodSplatterShaderPropertyView {
     void* unk68;
     void* unk70;
     void* unk78;
-    void* unk80;                      // 80 (when set, the pass uses technique 1)
+    void* spTexture_2;                      // 80 (when set, the pass uses technique 1)
 };
 
 // src: modding community (BSShaderProperty::GetRenderPasses(geometry, renderMode, accumulator), slot 43) and RTTI.
@@ -129,7 +129,7 @@ BloodSplatterPassList* GetRenderPasses(BloodSplatterShaderPropertyView* property
     if (property->iLastRenderPassState != idebugPasses) {
         BSShaderProperty_RenderPassArray_Clear(&property->kRenderPassList);
         BloodSplatterRenderPass* pass = BSShaderProperty_RenderPassArray_Add(&property->kRenderPassList, BSBloodSplatterShader_pInstance, property, geometry,
-                                                      property->unk80 != 0, false, 0, 0, 0, 0);
+                                                      property->spTexture_2 != 0, false, 0, 0, 0, 0);
         pass->eAccumulationHint = 0x13;
         property->iLastRenderPassState = idebugPasses;
     }
@@ -203,7 +203,7 @@ void* BSBloodSplatterShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg
     BSBloodSplatterShaderProperty_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -224,11 +224,11 @@ struct BSBloodSplatterShaderProperty {
     uint64_t pMaterial;
     uint64_t unk60;
     uint64_t unk68;
-    void* unk70;
+    void* spTexture_0;
 };
 
 void* BSBloodSplatterShaderProperty_GetBaseTexture(BSBloodSplatterShaderProperty* self) {
-    return self->unk70;
+    return self->spTexture_0;
 }
 
 // @f4 0x142832af0  bsshader/shaders/BSBloodSplatterShaderProperty.h:32

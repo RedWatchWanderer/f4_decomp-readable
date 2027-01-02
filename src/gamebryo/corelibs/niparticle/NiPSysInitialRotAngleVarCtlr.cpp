@@ -5,7 +5,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c742f0  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleVarCtlr.cpp:62
 namespace ns_NiPSysInitialRotAngleVarCtlr_CreateClone {
@@ -36,7 +36,7 @@ struct NiPSysInitialRotAngleVarCtlr
 NiObject* NiPSysInitialRotAngleVarCtlr_CreateClone(NiPSysInitialRotAngleVarCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysInitialRotAngleVarCtlr_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysInitialRotAngleVarCtlr), 0, false);
+	void* memory = operator new(sizeof(NiPSysInitialRotAngleVarCtlr));
 	NiPSysInitialRotAngleVarCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -83,11 +83,11 @@ void NiPSysInitialRotAngleVarCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c74410  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleVarCtlr.cpp:97
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysInitialRotAngleVarCtlr_IsEqual(void)
+bool NiPSysInitialRotAngleVarCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c744d0  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleVarCtlr.cpp:25
@@ -252,7 +252,7 @@ void* NiPSysInitialRotAngleVarCtlr_scalar_deleting_dtor(void* apArg1, int apArg2
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

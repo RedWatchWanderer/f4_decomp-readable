@@ -34,7 +34,7 @@
 #include "types/PositionPlayerEvent.h"
 #include "BSTSingletonSDM.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413b9130  game/script/bindings/BGSDebugBindings.cpp:51
 namespace ns_GameScript_st_Debug_CenterOnCell {
@@ -185,10 +185,6 @@ public:
     BSLog(const char* apName, const char* apPath, bool abTimestamp, unsigned int auiFlags, unsigned int auiBufferSize);
     bool WriteEntry(const char* apText, bool abFlush);
 
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void* apBlock);
 
     char m_pad00[0x58];
@@ -2995,7 +2991,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetFullName() const; // 0x1d0
+    virtual const char* GetFormEditorID() const; // 0x1d0
 
     unsigned int GetFormID() const { return iFormID; }
 
@@ -3170,7 +3166,7 @@ BSContainer::ForEachResult AliasDumpFunctor::operator()(const BGSBaseAlias* apAl
         {
             NiPointer<TESObjectREFR> hobj = LookupRefByHandle(rkParent->GetAliasedRef(apAlias->uiAliasID));
             if (hobj)
-                FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "REF '%s' -> '%s' (%08X)", (const char*)apAlias->AliasName, hobj->GetFullName(), hobj->GetFormID());
+                FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "REF '%s' -> '%s' (%08X)", (const char*)apAlias->AliasName, hobj->GetFormEditorID(), hobj->GetFormID());
             else
                 FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "REF '%s' -> NONE", (const char*)apAlias->AliasName);
         }
@@ -3178,7 +3174,7 @@ BSContainer::ForEachResult AliasDumpFunctor::operator()(const BGSBaseAlias* apAl
         {
             BGSLocation* ploc = rkParent->GetAliasedLoc(apAlias->uiAliasID);
             if (ploc)
-                FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "LOC '%s' -> '%s' (%08X)", (const char*)apAlias->AliasName, ploc->GetFullName(), ploc->GetFormID());
+                FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "LOC '%s' -> '%s' (%08X)", (const char*)apAlias->AliasName, ploc->GetFormEditorID(), ploc->GetFormID());
             else
                 FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "LOC '%s' -> NONE", (const char*)apAlias->AliasName);
         }

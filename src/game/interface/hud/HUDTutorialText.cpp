@@ -323,18 +323,19 @@ void BSTValueEventSink_HUDTutorialTextEvent_dtor(BSTValueEventSink<HUDTutorialTe
 
 // @f4 0x140ae0700
 namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDTutorialTextEvent {
-class NiAVObject {
+struct BSFixedString;
+class BSTEventValueData {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTValueEventSink_BSTEventValueData_dtor_HUDTutorialTextEvent(NiAVObject* apArg1)
+void BSTValueEventSink_BSTEventValueData_dtor_HUDTutorialTextEvent(BSTEventValueData* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk08 = 0;
     }
 }

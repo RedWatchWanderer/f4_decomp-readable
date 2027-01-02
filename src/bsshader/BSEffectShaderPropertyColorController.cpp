@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428c6140  bsshader/BSEffectShaderPropertyColorController.cpp:23
 namespace ns_BSEffectShaderPropertyColorController_CreateClone {
@@ -214,11 +215,11 @@ void Record::BSEffectShaderPropertyColorController_SaveBinary(File* file)
 }
 
 // @f4 0x1428c6310  bsshader/BSEffectShaderPropertyColorController.cpp:90
-void NiPoint3InterpController_IsEqual();
+bool NiPoint3InterpController_IsEqual();
 
-void BSEffectShaderPropertyColorController_IsEqual(void)
+bool BSEffectShaderPropertyColorController_IsEqual(void)
 {
-    NiPoint3InterpController_IsEqual();
+    return NiPoint3InterpController_IsEqual();
 }
 
 // @f4 0x1428c6320  bsshader/BSEffectShaderPropertyColorController.cpp:24
@@ -251,7 +252,7 @@ void* BSEffectShaderPropertyColorController_CreateObject()
 {
     Marker marker;
 
-    BSEffectShaderPropertyColorController* object = (BSEffectShaderPropertyColorController*)MemoryManager::Instance().Allocate(0x58, 0, false);
+    BSEffectShaderPropertyColorController* object = (BSEffectShaderPropertyColorController*)operator new(0x58);
     if (object != nullptr)
     {
         NiPoint3InterpController_ctor(object);
@@ -541,7 +542,7 @@ void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSEffectShaderPropertyColorController_scalar_deleting_dtor(void** self, uint32_t flags) {

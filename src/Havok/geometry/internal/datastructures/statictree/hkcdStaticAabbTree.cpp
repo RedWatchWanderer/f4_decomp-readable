@@ -1701,7 +1701,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;  // src: reasoned
 
 
 // src: PC_PDB_2019 0x141f3f290
-void hkDeallocateStack_DefaultTreeStorage6(hkbGeneratorOutput* ptr, int n) {
+void hkDeallocateStack_DefaultTreeStorage6(SlotPair* ptr, int n) {
     int bytes = (n * 96 + 127) & ~127;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     stack->fastBlockFree(ptr, bytes);
@@ -2858,7 +2858,7 @@ struct Arg2;
 
 struct Target {
     virtual void unk00() = 0;
-    virtual uint32_t unk08(uint32_t value, Arg2* arg, __m128* buffer) = 0;
+    virtual uint32_t processLeaf(uint32_t value, Arg2* arg, __m128* buffer) = 0;
 };
 
 struct Middle {
@@ -2896,7 +2896,7 @@ void hkcdTreeQueries_RayCastWrapper_processLeaf_hkcdStaticTree(Outer* outer, Arg
     __m128 buffer = broadcast;
 
     uint32_t value = packed->getData();
-    uint32_t result = target->unk08(value, leaf, &buffer);
+    uint32_t result = target->processLeaf(value, leaf, &buffer);
     middle->m_hasHit |= result;
 
     __m128 original = _mm_load_ps(outer->m_ray_m_direction);
@@ -3331,7 +3331,7 @@ struct hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_NodeContext
 struct AllPairsCollector
 {
     virtual void unk00() = 0;
-    virtual void unk08(int first, hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_NodeContext* second, int third, hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_NodeContext* fourth) = 0;
+    virtual void processPair(int first, hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_NodeContext* second, int third, hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_NodeContext* fourth) = 0;
 };
 
 struct Handle
@@ -3346,7 +3346,7 @@ void hkcdTreeQueries_BinaryTrampoline_processLeaves_hkcdStaticTree(uint64_t self
     AllPairsCollector* obj = (*query)->m_collector;
     int first = contextA->m_node->getData();
     int third = contextB->m_node->getData();
-    obj->unk08(first, contextA, third, contextB);
+    obj->processPair(first, contextA, third, contextB);
 }
 }   // namespace ns_hkcdTreeQueries_BinaryTrampoline_processLeaves_DefaultTreeStorage6
 

@@ -15,6 +15,7 @@
 #include "BSTArray_inst.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <xmmintrin.h>
 #include <locale.h>
 #include <windows.h>
@@ -108,13 +109,13 @@ uint64_t IndividualClipAnimationSpeedContour_dtor(uint64_t self)
 namespace ns_IndividualClipAnimationSpeedContour_GetContourTypeImpl {
 extern char IndividualClipAnimationSpeedContourNameSC;
 
-class BGSProcedureRangeExecState
+class IndividualClipAnimationSpeedContour
 {
 public:
     const void* IndividualClipAnimationSpeedContour_GetContourTypeImpl() const;
 };
 
-const void* BGSProcedureRangeExecState::IndividualClipAnimationSpeedContour_GetContourTypeImpl() const
+const void* IndividualClipAnimationSpeedContour::IndividualClipAnimationSpeedContour_GetContourTypeImpl() const
 {
     return &IndividualClipAnimationSpeedContourNameSC;
 }
@@ -287,13 +288,13 @@ SpeedSampledAnimationSpeedContour::~SpeedSampledAnimationSpeedContour()
 namespace ns_SpeedSampledAnimationSpeedContour_GetContourTypeImpl {
 extern char SpeedSampledAnimationSpeedContourNameSC;
 
-class BGSProcedureRangeExecState
+class SpeedSampledAnimationSpeedContour
 {
 public:
     const void* SpeedSampledAnimationSpeedContour_GetContourTypeImpl() const;
 };
 
-const void* BGSProcedureRangeExecState::SpeedSampledAnimationSpeedContour_GetContourTypeImpl() const
+const void* SpeedSampledAnimationSpeedContour::SpeedSampledAnimationSpeedContour_GetContourTypeImpl() const
 {
     return &SpeedSampledAnimationSpeedContourNameSC;
 }
@@ -530,13 +531,13 @@ bool Evaluate(CollectionAnimationSpeedContour* collection, float afDirectionC, v
 namespace ns_CollectionAnimationSpeedContour_GetContourTypeImpl {
 extern char CollectionAnimationSpeedContourNameSC;
 
-class BGSProcedureRangeExecState
+class CollectionAnimationSpeedContour
 {
 public:
     const void* CollectionAnimationSpeedContour_GetContourTypeImpl() const;
 };
 
-const void* BGSProcedureRangeExecState::CollectionAnimationSpeedContour_GetContourTypeImpl() const
+const void* CollectionAnimationSpeedContour::CollectionAnimationSpeedContour_GetContourTypeImpl() const
 {
     return &CollectionAnimationSpeedContourNameSC;
 }
@@ -1948,7 +1949,7 @@ public:
 void* AutoRegisterCreator_scalar_deleting_dtor_CollectionAnimationSpeedContour(IBSTCreator<AnimationSpeedContour>* self, unsigned char freeStorage) {
     self->IBSTCreator<AnimationSpeedContour>::~IBSTCreator();
     if (freeStorage & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1972,7 +1973,7 @@ IBSTCreator<AnimationSpeedContour>* AutoRegisterCreator_IndividualClipAnimationS
 {
     object->IBSTCreator<AnimationSpeedContour>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1996,7 +1997,7 @@ IBSTCreator<AnimationSpeedContour>* AutoRegisterCreator_SpeedSampledAnimationSpe
 {
     creator->IBSTCreator<AnimationSpeedContour>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2019,7 +2020,7 @@ void* IBSTCreator<AnimationSpeedContour>::AutoRegisterFactory_scalar_deleting_dt
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2042,7 +2043,7 @@ void* IBSTCreator<AnimationSpeedContour>::AutoRegisterFactory_scalar_deleting_dt
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2065,7 +2066,7 @@ void* IBSTCreator<AnimationSpeedContour>::AutoRegisterFactory_scalar_deleting_dt
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2086,7 +2087,7 @@ void* BSTDerivedCreator_scalar_deleting_dtor_CollectionAnimationSpeedContour(IBS
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2111,7 +2112,7 @@ IBSTCreator<AnimationSpeedContour>* BSTDerivedCreator_IndividualClipAnimationSpe
 {
     creator->IBSTCreator<AnimationSpeedContour>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2135,7 +2136,7 @@ IBSTCreator<AnimationSpeedContour>* BSTDerivedCreator_SpeedSampledAnimationSpeed
 {
     creator->IBSTCreator<AnimationSpeedContour>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2157,7 +2158,7 @@ IBSTCreator<AnimationSpeedContour>* IBSTCreator_AnimationSpeedContour_ScalarDele
 {
     creator->IBSTCreator<AnimationSpeedContour>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2187,7 +2188,7 @@ CollectionAnimationSpeedContour* CollectionAnimationSpeedContour_scalar_deleting
 	AnimationSpeedContour_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -2215,7 +2216,7 @@ void* BSSpeedSampleStateData_DirectionSampleData_scalar_deleting_dtor(DirectionS
     BSTArrayBase_dtor(&object->SpeedSampleA_iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2236,10 +2237,6 @@ private:
 class IndividualClipAnimationSpeedContour : public AnimationContourBase_AnimationSpeedContour_dtor {
 public:
     virtual ~IndividualClipAnimationSpeedContour() throw() {}
-
-    static void operator delete(void* memory) {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     void* IndividualClipAnimationSpeedContour_scalar_deleting_dtor(unsigned int flags);
 
@@ -2264,7 +2261,7 @@ void* SpeedSampledAnimationSpeedContour_scalar_deleting_dtor(void* apArg1, int a
     SpeedSampledAnimationSpeedContour_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2447,11 +2444,6 @@ class CollectionAnimationSpeedContour : public AnimationSpeedContour_ctor_
 public:
     CollectionAnimationSpeedContour() throw() : flag(0) {}
 
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     virtual void Dummy0();
 
     LocalBSTArray<void*> contours;     // 0x58
@@ -2495,7 +2487,7 @@ struct IndividualClipAnimationSpeedContour {
 IndividualClipAnimationSpeedContour* CreateIndividualClipAnimationSpeedContour()
 {
     IndividualClipAnimationSpeedContour* contour = static_cast<IndividualClipAnimationSpeedContour*>(
-        MemoryManager::Instance().Allocate(sizeof(IndividualClipAnimationSpeedContour), 0, false));
+        operator new(sizeof(IndividualClipAnimationSpeedContour)));
     if (contour) {
         AnimationSpeedContour_ctor(contour);
         contour->vtable = IndividualClipAnimationSpeedContour_vftable;
@@ -2548,11 +2540,6 @@ class SpeedSampledAnimationSpeedContour : public AnimationSpeedContour_ctor_
 {
 public:
     SpeedSampledAnimationSpeedContour() throw() { flag = true; }
-
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     virtual ~SpeedSampledAnimationSpeedContour();
 

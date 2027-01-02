@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "shared/DispatchObject.h"
 #include "fields/NiPSysFieldModifier.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c71c40  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:61
 namespace ns_NiPSysFieldAttenuationCtlr_CreateClone {
@@ -35,7 +35,7 @@ struct NiPSysFieldAttenuationCtlr
 NiObject* NiPSysFieldAttenuationCtlr_CreateClone(NiPSysFieldAttenuationCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysFieldAttenuationCtlr_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysFieldAttenuationCtlr), 0, false);
+	void* memory = operator new(sizeof(NiPSysFieldAttenuationCtlr));
 	NiPSysFieldAttenuationCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -99,28 +99,28 @@ void NiPSysFieldAttenuationCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c71d60  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:96
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysFieldAttenuationCtlr_IsEqual(void)
+bool NiPSysFieldAttenuationCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c71e20  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:25
 namespace ns_NiPSysFieldAttenuationCtlr_ctor_char {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysFieldAttenuationCtlr.  src: RTTI
 extern const void* const NiPSysFieldAttenuationCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysFieldAttenuationCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysFieldAttenuationCtlr_ctor_char(const char* pcModifierName);
+    NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr_ctor_char(const char* pcModifierName);
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item, const char*);
+void NiPSysModifierFloatCtlr_ctor_char(NiPSysFieldAttenuationCtlr* self, const char*);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysFieldAttenuationCtlr_ctor_char(const char* pcModifierName)
+// src: RTTI - NiPSysFieldAttenuationCtlr constructor.
+NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr::NiPSysFieldAttenuationCtlr_ctor_char(const char* pcModifierName)
 {
     NiPSysModifierFloatCtlr_ctor_char(this, pcModifierName);
     vftable = NiPSysFieldAttenuationCtlr_vftable;
@@ -280,7 +280,7 @@ NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr_scalar_deleting_dtor(NiPS
 {
     NiPSysModifierCtlr_dtor(controller);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(controller, false);
+        operator delete(controller);
     }
     return controller;
 }

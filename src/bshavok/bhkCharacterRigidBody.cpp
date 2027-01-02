@@ -91,6 +91,16 @@ void hknpBSCharacterRigidBody::setWorld(hknpBSWorld* apWorld)
 
 // @f4 0x141e1e1a0  bshavok/bhkCharacterRigidBody.cpp:123
 namespace ns_hknpBSCharacterRigidBody_addWorldSubscriptions {
+struct hknpBSCharacterRigidBody
+{
+    char pad0[0x10];
+    uint32_t m_bodyId; // +0x10
+    char pad14[0xC];
+    uint64_t m_world; // +0x20
+    char pad28[0x80];
+    uint8_t m_subscribedToWorld; // +0xA8
+};
+
 uint64_t hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t hkSignal1_subscribe_hknpBSCharacterRigidBody(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t hknpWorld_getEventSignal_hknpBodyId(uint64_t, uint32_t, uint32_t);
@@ -102,47 +112,59 @@ extern unsigned char hknpCharacterRigidBody_vcall_32[];
 
 void hknpBSCharacterRigidBody_addWorldSubscriptions(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (value1 == 0) {
+    hknpBSCharacterRigidBody* pThis = reinterpret_cast<hknpBSCharacterRigidBody*>(self);
+    const uint64_t world = pThis->m_world;
+    if (world == 0) {
         return;
     }
-    const uint8_t oldSubscribedToWorld = *reinterpret_cast<const uint8_t*>(self + 0xa8);
+    const uint8_t oldSubscribedToWorld = pThis->m_subscribedToWorld;
     if (oldSubscribedToWorld != 0) {
         return;
     }
-    hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody((value1 + 0x578), self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_onPreCollideSignal), reinterpret_cast<uintptr_t>("hknpCharacterRigidBody"));
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody((world + 0x578), self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_onPreCollideSignal), reinterpret_cast<uintptr_t>("hknpCharacterRigidBody"));
+    const uint64_t value4 = pThis->m_world;
     hkSignal1_subscribe_hknpBSCharacterRigidBody((value4 + 0x590), self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_onPostSolveSignal), reinterpret_cast<uintptr_t>("hknpCharacterRigidBody"));
-    const uint32_t bodyId = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint32_t bodyId = pThis->m_bodyId;
+    const uint64_t value7 = pThis->m_world;
     const uint64_t callResult3 = hknpWorld_getEventSignal_hknpBodyId(value7, hknpEventType::MANIFOLD_PROCESSED, bodyId);
     hkSignal2_subscribe_hknpBSCharacterRigidBody_hknpCharacterRigidBody(callResult3, self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_vcall_32), reinterpret_cast<uintptr_t>("hknpBSCharacterRigidBody manifold processed"));
-    *reinterpret_cast<uint8_t*>(self + 0xa8) = 1;
+    pThis->m_subscribedToWorld = 1;
 }
 }   // namespace ns_hknpBSCharacterRigidBody_addWorldSubscriptions
 
 // @f4 0x141e1e240  bshavok/bhkCharacterRigidBody.cpp:135
+struct hknpBSCharacterRigidBody
+{
+    char pad0[0x10];
+    uint32_t m_bodyId; // +0x10
+    char pad14[0xC];
+    uint64_t m_world; // +0x20
+    char pad28[0x80];
+    uint8_t m_subscribedToWorld; // +0xA8
+};
+
 uint64_t hkSignal_unsubscribeAll(uint64_t, uint64_t);
 uint64_t hknpWorld_getEventSignal_hknpBodyId(uint64_t, uint32_t, uint32_t);
 
 void hknpBSCharacterRigidBody_removeWorldSubscriptions(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (value1 == 0) {
+    hknpBSCharacterRigidBody* pThis = reinterpret_cast<hknpBSCharacterRigidBody*>(self);
+    const uint64_t world = pThis->m_world;
+    if (world == 0) {
         return;
     }
-    const uint8_t oldSubscribedToWorld = *reinterpret_cast<const uint8_t*>(self + 0xa8);
+    const uint8_t oldSubscribedToWorld = pThis->m_subscribedToWorld;
     if (oldSubscribedToWorld == 0) {
         return;
     }
-    hkSignal_unsubscribeAll((value1 + 0x578), self);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    hkSignal_unsubscribeAll((world + 0x578), self);
+    const uint64_t value4 = pThis->m_world;
     hkSignal_unsubscribeAll((value4 + 0x590), self);
-    const uint32_t bodyId = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint32_t bodyId = pThis->m_bodyId;
+    const uint64_t value7 = pThis->m_world;
     const uint64_t callResult3 = hknpWorld_getEventSignal_hknpBodyId(value7, hknpEventType::MANIFOLD_PROCESSED, bodyId);
     hkSignal_unsubscribeAll(callResult3, self);
-    *reinterpret_cast<uint8_t*>(self + 0xa8) = 0;
+    pThis->m_subscribedToWorld = 0;
 }
 
 // @f4 0x141e1e560  bshavok/bhkCharacterRigidBody.cpp:231
@@ -1188,8 +1210,8 @@ struct Object3;
 
 struct Object
 {
-    void* m0; // +0x0
-    int m8; // +0x8
+    void* pBuffer; // +0x0
+    int iAllocSize; // +0x8
     uint32_t mpad; // +0xc
     unsigned char m10; // +0x10
 };
@@ -1220,13 +1242,13 @@ int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 int BSTArray_Add_SetCharRBLinVelCmd(Object* apArg1, SetCharRBLinVelCmd* aValue)
 {
     StackObj20 tmp;
-    int value = apArg1->m8;
+    int value = apArg1->iAllocSize;
     tmp.m8 = apArg1;
     tmp.m0 = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
     unsigned int iindex = BSTArrayBase_AddUninitialized(&apArg1->m10, &tmp, value, 0x30);
     if (iindex != -1)
     {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + ((uint64_t)iindex * 0x30));
+        Object3* sub = (Object3*)((uint8_t*)apArg1->pBuffer + ((uint64_t)iindex * 0x30));
         if (sub != 0)
         {
             sub->m0 = aValue->pCharRb;

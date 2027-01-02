@@ -76,6 +76,12 @@ void hkDebugDisplayProcess_dtor(uint64_t *self)
 
 // @f4 0x1418e9f80  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:27
 namespace ns_hkDebugDisplayProcess_create {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern uint64_t hkDebugDisplayProcess_ctor(uint64_t);
@@ -83,7 +89,7 @@ extern uint64_t hkDebugDisplayProcess_ctor(uint64_t);
 int64_t hkDebugDisplayProcess_create(void)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x48);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x48);
   if (value1 != 0) {
     value1 = hkDebugDisplayProcess_ctor((uint64_t)(value1));
     if (value1 != 0) {
@@ -1002,11 +1008,12 @@ void* hkDebugDisplayProcess_displayGeometry_hkTransformf(Object* apArg1, void* a
 
 // @f4 0x1418ea5f0  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:73
 namespace ns_hkDebugDisplayProcess_displayGeometry {
+struct hkArrayBase;
 struct hkDebugDisplayHandler {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26();
-    virtual hkResult* displayGeometry(hkResult* ret, const hkVector4f& position, unsigned int color, int id, int tag);
+    virtual hkResult* displayGeometry(hkResult* ret, const hkArrayBase& position, unsigned int color, int id, int tag);
 };
-hkResult* hkDebugDisplayProcess_displayGeometry(char* thiz, hkResult* ret, const hkVector4f& geometries, unsigned int color, int id, int tag) {
+hkResult* hkDebugDisplayProcess_displayGeometry(char* thiz, hkResult* ret, const hkArrayBase& geometries, unsigned int color, int id, int tag) {
     hkDebugDisplayHandler* t = *(hkDebugDisplayHandler**)(thiz - 0x10);
     t->displayGeometry(ret, geometries, color, id, tag);
     return ret;
@@ -1505,14 +1512,14 @@ int hkProcess_getType()
 // @f4 0x1418ea930  Havok/common/visualize/hkProcess.h:82
 namespace ns_hkProcess_init {
 // src: PC_PDB_2019 (hkDebugDisplayHandler), 8 bytes
-class hkDebugDisplayHandler {
+class hkProcess {
 public:
-    virtual void lockForUpdate();
+    virtual void init();
 };
 
 // The base handler needs no update lock.
 // src: PC_PDB_2019 0x1418ea930
-void hkDebugDisplayHandler::lockForUpdate()
+void hkProcess::init()
 {
 }
 }   // namespace ns_hkProcess_init

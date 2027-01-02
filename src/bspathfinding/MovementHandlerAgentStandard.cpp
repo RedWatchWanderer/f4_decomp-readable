@@ -1,7 +1,7 @@
 // Functions of bspathfinding/MovementHandlerAgentStandard in the original source (src: PDB 1.10.155).
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "IMovementInterface.h"
@@ -273,14 +273,14 @@ struct BSStaticStringT_128_dtor_Target
     uint64_t unk_field_14;
     uint64_t unk_field_15;
     uint64_t unk_field_16;
-    uint64_t unk80;
+    uint64_t pRegisterInterface;
 };
 
 extern "C" void MovementHandlerAgentStandard_UnregisterWithController(BSStaticStringT_128_dtor_Target* self)
 {
-    if (self->unk80 != 0)
+    if (self->pRegisterInterface != 0)
     {
-        self->unk80 = 0;
+        self->pRegisterInterface = 0;
     }
 }
 
@@ -1136,7 +1136,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentStandard_Sca
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1161,7 +1161,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1186,7 +1186,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1211,7 +1211,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentStandard_Scala
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1252,7 +1252,7 @@ void* MovementHandlerAgentStandard_scalar_deleting_dtor(Object* apArg1, int apAr
     MovementAgent_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1272,7 +1272,7 @@ MovementAgent* MovementHandlerAgentStandard_ctor(void* memory);  // MovementHand
 // engine heap for this creator.
 MovementAgent* Create(BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* memory = operator new(0x90);
     if (memory) {
         return MovementHandlerAgentStandard_ctor(memory);
     }

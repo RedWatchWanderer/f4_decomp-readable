@@ -12,7 +12,9 @@
 #include "shared/NiColor.h"
 #include "NiExtraData.h"
 #include "types/NiRTTI.h"
+#include "types/NiColorExtraData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141bd0e80  gamebryo/corelibs/nimain/NiColorExtraData.cpp:54
 struct Object;
@@ -200,10 +202,11 @@ NiColorExtraData::NiColorExtraData(NiColor kColor)
 // @f4 0x141bd1150  gamebryo/corelibs/nimain/NiColorExtraData.cpp:35
 // src: PDB 1.10.155 name NiColorExtraData::SetValue; description (ours): copies the observed fields in order.
 void NiColorExtraData_SetValue(uint32_t* dest, const uint32_t* kColorA) {
-    dest[6] = kColorA[0];
-    dest[7] = kColorA[1];
-    dest[8] = kColorA[2];
-    dest[9] = kColorA[3];
+    NiColorExtraData* pThis = reinterpret_cast<NiColorExtraData*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->m_kColorA.r) = kColorA[0];
+    reinterpret_cast<uint32_t&>(pThis->m_kColorA.g) = kColorA[1];
+    reinterpret_cast<uint32_t&>(pThis->m_kColorA.b) = kColorA[2];
+    reinterpret_cast<uint32_t&>(pThis->m_kColorA.a) = kColorA[3];
 }
 
 // @f4 0x141bd1170  gamebryo/corelibs/nimain/NiColorExtraData.cpp:40
@@ -282,7 +285,7 @@ void* NiColorExtraData::NiColorExtraData_scalar_deleting_dtor(unsigned int flags
 {
 	this->NiColorExtraData::~NiColorExtraData();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

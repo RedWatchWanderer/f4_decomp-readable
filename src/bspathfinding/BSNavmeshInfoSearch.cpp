@@ -20,6 +20,7 @@
 #include "enums/CREATE_ASTARNODE_RESULT.h"
 #include "BSTObjectArena.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1424fba90  bspathfinding/BSNavmeshInfoSearch.cpp:52
 namespace ns_BSNavmeshInfoSearch_ctor {
@@ -1746,7 +1747,7 @@ extern "C" AStarNode* AStarNode_scalar_deleting_dtor_BSNavmeshInfo(AStarNode* se
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1760,7 +1761,7 @@ void* AStarSearch_scalar_deleting_dtor_BSNavmeshInfo(void* apArg1, int apArg2)
     AStarSearch_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1783,7 +1784,7 @@ void* BSNavmeshInfoSearch::BSNavmeshInfoSearch_scalar_deleting_dtor(unsigned int
 {
 	this->BSNavmeshInfoSearch::~BSNavmeshInfoSearch();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1807,7 +1808,7 @@ void* BSNavmeshInfoSearch::BSPrecomputedNavmeshInfoSearch_scalar_deleting_dtor(u
 {
 	this->BSNavmeshInfoSearch::~BSNavmeshInfoSearch();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2548,19 +2549,19 @@ struct CopyConstructNodeHelper {
 // Helper in another unit of the movement module.
 extern "C" int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(void* owner, void* path, float radius, const CopyConstructNodeHelper& context, void* request);
 
-// src: reasoned name from the neighbouring MovementPathManagerArbiter::RemoveAgent (modding community)
+// src: PDB 1.10.155 (the name)
 class IMovementState;
-struct MovementPathManagerArbiter {
+struct AStarSearch {
     void* field0;
     void* field8;
-    IMovementState* pMovementState;
+    IMovementState* NodeHeap_Arena_pHead;
 
     int TrackAgent(void* path, float radius, void* agent, void* request);
 };
 
-int MovementPathManagerArbiter::TrackAgent(void* aiKey, float afCost, void* arNodeData, void* arpRetNode) {
+int AStarSearch::TrackAgent(void* aiKey, float afCost, void* arNodeData, void* arpRetNode) {
     CopyConstructNodeHelper constructNodeHelper;
-    constructNodeHelper.rHeap = &this->pMovementState;
+    constructNodeHelper.rHeap = &this->NodeHeap_Arena_pHead;
     constructNodeHelper.rNodeData = arNodeData;
     return AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(this, aiKey, afCost, constructNodeHelper, arpRetNode);
 }

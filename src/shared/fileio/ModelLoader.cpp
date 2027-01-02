@@ -81,6 +81,7 @@
 #include "types/QueuedReference.h"
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
+#include "types/AttachDistant3DTask.h"
 
 namespace Scaleform { class SysAllocBase; }
 
@@ -200,6 +201,14 @@ void QueuedModel::GenerateKey() {
 
 // @f4 0x1400e0e70  shared/fileio/ModelLoader.cpp:299
 namespace ns_QueuedModel_ctor {
+struct QueuedModel
+{
+    char pad0[0xC8];
+    unsigned int BusyList; // +0xC8
+    char padCC[0x4];
+    unsigned int uiBaseModelIndex; // +0xD0
+};
+
 extern uint8_t BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile[];
 extern uint8_t BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB[];
 extern uint8_t QueuedModel_vftable_QueuedFile[];
@@ -215,8 +224,8 @@ uint64_t * QueuedModel_ctor(uint64_t *self,uint64_t aePriority)
   self[0xc] = (uint64_t)BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB;
   *(uint32_t *)(self + 0x11) = 0x80000000;
   BSTArrayBase_ctor((uint64_t)(self + 0x18));
-  *(uint32_t *)(self + 0x19) = 0xffffffff;
-  *(uint32_t *)(self + 0x1a) = 0xffffffff;
+  reinterpret_cast<QueuedModel*>(self)->BusyList = 0xffffffff;
+  reinterpret_cast<QueuedModel*>(self)->uiBaseModelIndex = 0xffffffff;
   *self = (uint64_t)QueuedModel_vftable_QueuedFile;
   self[0xc] = (uint64_t)QueuedModel_vftable_BSResource;
   return self;
@@ -225,17 +234,25 @@ uint64_t * QueuedModel_ctor(uint64_t *self,uint64_t aePriority)
 
 // @f4 0x1400e0ef0  shared/fileio/ModelLoader.cpp:309
 namespace ns_QueuedModel_RequestBaseModel {
+struct QueuedModel
+{
+    char pad0[0xC0];
+    unsigned int HandlesA_iSize; // +0xC0
+    char padC4[0xC];
+    unsigned int uiBaseModelIndex; // +0xD0
+};
+
 uint64_t TESModelDB_TESQueuedHandles_AddRequest();
 
 void QueuedModel_RequestBaseModel(uint64_t self)
 {
-    const uint32_t uioldSize = *reinterpret_cast<const uint32_t*>(self + 0xc0);
+    const uint32_t uioldSize = reinterpret_cast<QueuedModel*>(self)->HandlesA_iSize;
     TESModelDB_TESQueuedHandles_AddRequest();
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0xc0);
     if (uioldSize >= value3) {
         return;
     }
-    *reinterpret_cast<uint32_t*>(self + 0xd0) = uioldSize;
+    reinterpret_cast<QueuedModel*>(self)->uiBaseModelIndex = uioldSize;
 }
 }   // namespace ns_QueuedModel_RequestBaseModel
 
@@ -290,10 +307,10 @@ struct QueuedReference
     uint8_t pad8[0x58u];
     void* m60; // +0x60
     uint8_t pad68[376];
-    void* m1e0; // +0x1e0
+    void* ProjectToLoadA_0_pString; // +0x1e0
     int m1e8; // +0x1e8
     uint8_t pad1ec[0x10c];
-    void* m2f8; // +0x2f8
+    void* ProjectToLoadA_1_pString; // +0x2f8
     int32_t m300; // +0x300
     uint8_t pad304[0x4];
     int hRef; // +0x308
@@ -317,9 +334,9 @@ void* QueuedReference_ctor(QueuedReference* apArg1, BSPointerHandle_TESObjectREF
     QueuedModel_ctor(apArg1, aePriority);
     apArg1->m0 = QueuedReference_vftable_QueuedFile;
     apArg1->m60 = QueuedReference_vftable_BSResource;
-    (&apArg1->m1e0)[0] = 0;
+    (&apArg1->ProjectToLoadA_0_pString)[0] = 0;
     apArg1->m1e8 = 0;
-    (&apArg1->m2f8)[0] = 0;
+    (&apArg1->ProjectToLoadA_1_pString)[0] = 0;
     (&apArg1->m300)[0] = 0;
     apArg1->hRef = (&ahRef->m0)[0];
     apArg1->spCloned3D = 0;
@@ -332,6 +349,18 @@ void* QueuedReference_ctor(QueuedReference* apArg1, BSPointerHandle_TESObjectREF
 
 // @f4 0x1400e0fd0  shared/fileio/ModelLoader.cpp:345
 namespace ns_QueuedReference_dtor {
+struct TESObjectREFR
+{
+    char pad0[0xF0];
+    __int64 pLoadedData; // +0xF0
+};
+
+struct QueuedReference
+{
+    char pad0[0x308];
+    int hRef; // +0x308
+};
+
 struct NiRefObject {
     virtual void s0();
     virtual void DeleteThis();
@@ -362,39 +391,27 @@ void QueuedReference_dtor(__int64 self)
 {
     {
     struct { __int64 q[100]; } animloaderTask;
-    __int64 v1006;
-    __int64 v1007;
     __int64 v1008;
-    __int64 v1009;
     __int64 v1010;
     unsigned int v1011;
     __int64 v1012;
     int v_lh0;
     __int64 spref;
     __int64 v1026;
-    unsigned int v1027;
     __int64 v1028;
     unsigned char hasAnimationGraphManager;
     __int64 v1042;
     unsigned int v1043;
-    __int64 v1044;
     __int64 v1045;
     __int64 v1059;
     __int64 v1060;
-    unsigned int v1061;
     unsigned int interlockedDecrement;
-    __int64 v1064;
-    __int64 v1078;
     __int64 v1092;
-    unsigned int v1093;
     unsigned int interlockedDecrement2;
-    __int64 v1096;
     __int64 attachDistant3DTask;
     unsigned int v1111;
-    __int64 v1112;
     unsigned int v1113;
     __int64 oldCloned3D;
-    __int64 v1128;
     __int64 v1142;
     __int64 t13;
     unsigned int t15;
@@ -404,80 +421,68 @@ void QueuedReference_dtor(__int64 self)
     int t28;
     __int64 t33;
     int t35;
-    v1006 = (__int64)QueuedReference_vftable_QueuedFile;
-    v1007 = self;
     v1008 = (__int64)&spref;
-    *(__int64*)((char*)(self)) = v1006;
-    v1009 = (__int64)QueuedReference_vftable_BSResource;
+    *(__int64*)((char*)(self)) = (__int64)QueuedReference_vftable_QueuedFile;
     v1010 = (unsigned int)0;
-    *(__int64*)((char*)(self) + 96) = v1009;
-    v1011 = (unsigned int)(*(int*)((char*)(self) + 776));
+    *(__int64*)((char*)(self) + 96) = (__int64)QueuedReference_vftable_BSResource;
+    v1011 = (unsigned int)(reinterpret_cast<QueuedReference*>(self)->hRef);
     v1012 = (__int64)&v_lh0;
     v_lh0 = (int)(v1011);
     spref = v1010;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(v1012, v1008);
     v1026 = spref;
-    v1027 = (unsigned int)(-1);
     if (v1026 != (__int64)0) {
-        if (*(__int64*)((char*)(v1026) + 240) == v1010) {
+        if (reinterpret_cast<TESObjectREFR*>(v1026)->pLoadedData == v1010) {
             v1028 = v1026 + (__int64)72;
             hasAnimationGraphManager = IAnimationGraphManagerHolder_HasAnimationGraphManager(v1028);
             if (hasAnimationGraphManager != (unsigned char)0) {
-                v1042 = v1007 + (__int64)216;
+                v1042 = self + (__int64)216;
                 v1043 = (unsigned int)(v1010) + (unsigned int)2;
-                v1044 = (__int64)&spref;
                 v1045 = (__int64)&animloaderTask;
-                AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint(v1045, v1044, v1042, (int)(v1043), 3);
+                AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint(v1045, (__int64)&spref, v1042, (int)(v1043), 3);
                 v1059 = *(__int64*)((char*)((__int64)&animloaderTask) + 792);
                 if (v1059 != (__int64)0) {
                     v1060 = v1059 + (__int64)32;
-                    v1061 = v1027;
                     t13 = (__int64)&*(int*)((char*)(v1060) + 8);
                     interlockedDecrement = (int)_InterlockedDecrement((long*)(t13));
                     t15 = interlockedDecrement & (unsigned int)1023;
                     if (t15 == (unsigned int)0) {
-                        v1064 = *(__int64*)((char*)(v1060));
                         ((NiRefObject*)(v1060))->DeleteThis();
                     }
                 }
-                v1078 = (__int64)&animloaderTask;
-                IAnimationGraphManagerLoadingTask_dtor(v1078);
+                IAnimationGraphManagerLoadingTask_dtor((__int64)&animloaderTask);
             }
             v1026 = spref;
         }
         if (v1026 != (__int64)0) {
             v1092 = v1026 + (__int64)32;
-            v1093 = v1027;
             t20 = (__int64)&*(int*)((char*)(v1092) + 8);
             interlockedDecrement2 = (int)_InterlockedDecrement((long*)(t20));
             t22 = interlockedDecrement2 & (unsigned int)1023;
             if (t22 == (unsigned int)0) {
-                v1096 = *(__int64*)((char*)(v1092));
                 ((vc1*)(v1092))->DeleteThis();
             }
         }
     }
-    attachDistant3DTask = *(__int64*)((char*)(v1007) + 792);
+    attachDistant3DTask = *(__int64*)((char*)(self) + 792);
     v1111 = (unsigned int)(1);
     if (attachDistant3DTask != (__int64)0) {
-        t26 = (__int64)&*(int*)((char*)(attachDistant3DTask) + 48);
+        t26 = (__int64)&((AttachDistant3DTask*)attachDistant3DTask)->iRefCount;
         t28 = (int)_InterlockedDecrement((long*)(t26));
         if (t28 == 0) {
-            v1112 = *(__int64*)((char*)(attachDistant3DTask));
             v1113 = v1111;
             ((IOTask*)(attachDistant3DTask))->s0((int)(v1113));
         }
     }
-    oldCloned3D = *(__int64*)((char*)(v1007) + 784);
+    oldCloned3D = *(__int64*)((char*)(self) + 784);
     if (oldCloned3D != (__int64)0) {
-        t33 = (__int64)&*(int*)((char*)(oldCloned3D) + 8);
+        t33 = (__int64)&((NiAVObject*)oldCloned3D)->m_uiRefCount;
         t35 = (int)_InterlockedDecrement((long*)(t33));
         if (t35 == 0) {
-            v1128 = *(__int64*)((char*)(oldCloned3D));
             ((vc3*)(oldCloned3D))->DeleteThis();
         }
     }
-    v1142 = v1007 + (__int64)1040;
+    v1142 = self + (__int64)1040;
     do {
         v1142 = v1142 + (__int64)(-280);
         if (*(__int64*)((char*)(v1142)) != v1010) {
@@ -875,7 +880,7 @@ struct TESObjectREFR
 struct Object5
 {
     uint8_t pad0[0xb8];
-    void* mb8;
+    void* pParentCell;
 };
 
 struct Object6
@@ -932,18 +937,18 @@ void QueuedReference_DoOnCanceled(QueuedReference* apThis)
             value8->Set3D(0, 1);
             value10 = (Object5*)value8;
         }
-        if (value10->mb8 != 0)
+        if (value10->pParentCell != 0)
         {
-            TESObjectCELL_DecQueuedRefCount(value10->mb8);
+            TESObjectCELL_DecQueuedRefCount(value10->pParentCell);
             unsigned char result6 = TESObjectREFR_Is3DCritical(value10);
             if (result6 != 0)
             {
-                TESObjectCELL_DecCriticalQueuedRefCount(value10->mb8);
+                TESObjectCELL_DecCriticalQueuedRefCount(value10->pParentCell);
             }
             unsigned char result8 = TESObjectREFR_GetVisibleDistant(value10);
             if (result8 != 0)
             {
-                TESObjectCELL_DecQueuedDistantRefCount(value10->mb8, value10);
+                TESObjectCELL_DecQueuedDistantRefCount(value10->pParentCell, value10);
             }
         }
         value16 = (Object6*)value10;
@@ -1940,7 +1945,7 @@ struct TaskCounters
     uint8_t  unk1360[0x28];
     volatile uint32_t iRunningCount;  // 1388
     uint8_t  unk138c[0xa4];
-    volatile uint32_t unk1430;  // 1430: tasks queued
+    volatile uint32_t uiQueuedCount;  // 1430: tasks queued
 };
 
 // The main window (only its handle is used here).
@@ -1988,7 +1993,7 @@ void ModelLoader::ModelLoader_DisplayDebugLoadingText()
 
     TaskCounters* counters = pBackgroundProcessThread;
     uint32_t ibackgroundProcessingCount = counters->iRunningCount + counters->ProcessTaskQueue_uiCount;
-    uint32_t iqueuedCount = pIOManager->unk1430;
+    uint32_t iqueuedCount = pIOManager->uiQueuedCount;
     uint32_t ipostProcessingCount = pIOManager->ProcessTaskQueue_uiCount;
     if (iqueuedCount == 0 && ibackgroundProcessingCount == 0 && iqueuedReferenceCount == 0 && ipostProcessingCount == 0) {
         if (bjustDisplayedDebugText) {
@@ -2304,8 +2309,7 @@ void ModelLoader_LoadAddonNodes(uint64_t self, TESObjectREFR* apRef, uint64_t ap
 {
     if (apNode != 0) {
         if (apRef != 0) {
-            const uint32_t value261 = apRef->iFormFlags;
-            if ((static_cast<uint8_t>((value261 >> 7)) & 1) == 0) {
+            if ((static_cast<uint8_t>((apRef->iFormFlags >> 7)) & 1) == 0) {
                 BSXFlags* pbsx = BSXFlags_Find(apNode);
                 if (pbsx != 0) {
                     const uint32_t value491 = pbsx->m_iValue;
@@ -2437,8 +2441,7 @@ extern unsigned char QueuedActor_vftable_BSResource[];
 
 uint64_t QueuedActor_ctor(uint64_t self, uint64_t ahRef)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahRef);
-    uint32_t outputValue1 = value1;
+    uint32_t outputValue1 = *reinterpret_cast<const uint32_t*>(ahRef);
     QueuedReference_ctor(self, reinterpret_cast<uintptr_t>(&outputValue1));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(QueuedActor_vftable_QueuedFile);
     *reinterpret_cast<uint64_t*>(self + 0x60) = reinterpret_cast<uintptr_t>(QueuedActor_vftable_BSResource);
@@ -3247,6 +3250,20 @@ unsigned int GetExternalCountCallback()
 }   // namespace ns_GetExternalCountCallback
 
 // @f4 0x1400e6910  shared/fileio/ModelLoader.cpp:1727
+struct ModelLoader
+{
+    char pad0[0x1300];
+    uint8_t* pBackgroundProcessThread; // +0x1300
+};
+
+struct BackgroundProcessThread
+{
+    char pad0[0x40];
+    unsigned int m_ThreadID; // +0x40
+    char pad44[0x133C];
+    void* PauseEvent; // +0x1380
+};
+
 extern "C" {
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 void BSTaskThread_SignalTask(void* worker);
@@ -3258,11 +3275,11 @@ __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(
 // src: reasoned name
 void WaitForWorkerThread()
 {
-    uint8_t* worker = *reinterpret_cast<uint8_t**>(BSTSingletonSDMBase_pinstanceS_ModelLoader + 0x1300);
-    uint32_t threadId = *reinterpret_cast<uint32_t*>(worker + 0x40);
+    uint8_t* worker = reinterpret_cast<ModelLoader*>(BSTSingletonSDMBase_pinstanceS_ModelLoader)->pBackgroundProcessThread;
+    uint32_t threadId = reinterpret_cast<BackgroundProcessThread*>(worker)->m_ThreadID;
     if (threadId != GetCurrentThreadId()) {
         BSTaskThread_SignalTask(worker);
-        WaitForSingleObjectEx(*reinterpret_cast<void**>(worker + 0x1380), 0xffffffffUL, 0);
+        WaitForSingleObjectEx(reinterpret_cast<BackgroundProcessThread*>(worker)->PauseEvent, 0xffffffffUL, 0);
     }
 }
 
@@ -3277,11 +3294,11 @@ extern uint8_t* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 // src: reasoned name
 void SignalWorkerFromOtherThread()
 {
-    uint8_t* worker = *reinterpret_cast<uint8_t**>(BSTSingletonSDMBase_pinstanceS_ModelLoader + 0x1300);
-    uint32_t workerThreadId = *reinterpret_cast<uint32_t*>(worker + 0x40);
+    uint8_t* worker = reinterpret_cast<ModelLoader*>(BSTSingletonSDMBase_pinstanceS_ModelLoader)->pBackgroundProcessThread;
+    uint32_t workerThreadId = reinterpret_cast<BackgroundProcessThread*>(worker)->m_ThreadID;
     if (workerThreadId != GetCurrentThreadId()) {
         BSTaskThread_SignalTask(worker);
-        SetEvent(*reinterpret_cast<void**>(worker + 0x1380));
+        SetEvent(reinterpret_cast<BackgroundProcessThread*>(worker)->PauseEvent);
     }
 }
 
@@ -6453,11 +6470,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -6468,9 +6485,9 @@ void* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ctor(void* apArg
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -6726,16 +6743,15 @@ extern unsigned char BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vf
 void BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value191 != 0) {
-        QueuedFile_QueueMe(value191);
+    const uint64_t collection = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (collection != 0) {
+        QueuedFile_QueueMe(collection);
     }
-    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value331 != 0) {
-        const uint32_t atomicValue421 = reinterpret_cast<std::atomic<uint32_t>*>(value331 + 0x30)->fetch_sub(1) - 1;
+    const uint64_t collection2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (collection2 != 0) {
+        const uint32_t atomicValue421 = reinterpret_cast<std::atomic<uint32_t>*>(collection2 + 0x30)->fetch_sub(1) - 1;
         if (atomicValue421 == 0) {
-            const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value331);
-            reinterpret_cast<IOTask*>(value331)->Invoke(1);
+            reinterpret_cast<IOTask*>(collection2)->Invoke(1);
         }
     }
 }
@@ -7419,6 +7435,12 @@ void QueuedAnimationObject_dtor(QueuedAnimationObject* apThis)
 
 // @f4 0x1400eac50
 namespace ns_QueuedCharacter_dtor {
+struct QueuedCharacter
+{
+    char pad0[0x328];
+    uint64_t spQueuedHead; // +0x328
+};
+
 uint64_t QueuedReference_dtor(uint64_t);
 class IOTask {
 public:
@@ -7428,7 +7450,7 @@ public:
 
 uint64_t QueuedCharacter_dtor(uint64_t self)
 {
-    const uint64_t queuedHead = *reinterpret_cast<const uint64_t*>(self + 0x328);
+    const uint64_t queuedHead =reinterpret_cast<QueuedCharacter*>(self)->spQueuedHead;
     if (queuedHead == 0) {
         return QueuedReference_dtor(self);
     }
@@ -10566,6 +10588,15 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount_BSTextureDB_2(BSQueuedResour
 
 // @f4 0x1400ee490  bsmain/BSTextureDB.h:289
 // src: PDB 1.10.155 name BSTextureDB::QueuedHandlesWithCallback::DoOnCollectionFinished.
+namespace BSTextureDB
+{
+struct QueuedHandlesWithCallback
+{
+    char pad0[0xD0];
+    void* pArg; // +0xD0
+};
+}
+
 typedef void (*CompletionCallback)(void*);
 
 extern "C" void BSQueuedResourceCollectionBase_DoOnCollectionFinished(void* self);
@@ -10578,7 +10609,7 @@ void BSTextureDB_QueuedHandlesWithCallback_DoOnCollectionFinished(void* self)
     unsigned char* object = static_cast<unsigned char*>(self);
     CompletionCallback callback = *reinterpret_cast<CompletionCallback*>(object + 0xd8);
     if (callback)
-        callback(*reinterpret_cast<void**>(object + 0xd0));
+        callback(reinterpret_cast<BSTextureDB::QueuedHandlesWithCallback*>(object)->pArg);
 }
 
 // @f4 0x1400ee4c0  shared/fileio/ModelLoader.cpp:251
@@ -10629,19 +10660,19 @@ void** BSTHashMapBase_End_TESObjectREFR(char* apThis, void** apOut)
 // @f4 0x1400ee520  bscore/BSTObjectArena.h:535
 uint64_t BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_End(uint64_t arg1, uint64_t arg2)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    const uint64_t curr = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
     const uint64_t pcurrPos = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
-    if (value1 == 0) {
+    if (curr == 0) {
         *reinterpret_cast<uint64_t*>(arg2) = pcurrPos;
         *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
         return arg2;
     }
-    if (pcurrPos < (value1 + 0xc00)) {
+    if (pcurrPos < (curr + 0xc00)) {
         *reinterpret_cast<uint64_t*>(arg2) = pcurrPos;
         *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
         return arg2;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>((value1 + 0xc00));
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>((curr + 0xc00));
     *reinterpret_cast<uint64_t*>(arg2) = (value3 != 0) ? value3 : pcurrPos;
     *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
     return arg2;
@@ -12287,19 +12318,14 @@ extern uint64_t tes;
 
 void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
 {
-    TESObjectREFR* value1 = self->pRef;
-    if (value1 != 0) {
-        const uint64_t callResult1 = TESObjectREFR_Get3D(value1);
+    if (self->pRef != 0) {
+        const uint64_t callResult1 = TESObjectREFR_Get3D(self->pRef);
         if (callResult1 == 0) {
-            const uint64_t oldNode = reinterpret_cast<uint64_t>(self->spNode.m_pObject);
-            TESObjectREFR* value4 = self->pRef;
-            TESObjectREFR_Set3DSimple(value4, oldNode, 1);
+            const uint64_t value3 = reinterpret_cast<uint64_t>(self->spNode.m_pObject);
+            TESObjectREFR_Set3DSimple(self->pRef, value3, 1);
             const uint64_t value6 = reinterpret_cast<uint64_t>(self->pRef);
-            const uint64_t value7 = tes;
-            const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value6 + 0xb8);
-            TES_AttachModel(value7, value6, value8, 0, 0, 0);
-            TESObjectREFR* value10 = self->pRef;
-            TESObjectREFR_SetHasTemp3D(value10, 1);
+            TES_AttachModel(tes, value6, *reinterpret_cast<const uint64_t*>(value6 + 0xb8), 0, 0, 0);
+            TESObjectREFR_SetHasTemp3D(self->pRef, 1);
             return;
         }
         const uint64_t oldNode = reinterpret_cast<uint64_t>(self->spNode.m_pObject);
@@ -12307,7 +12333,6 @@ void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
             self->spNode.m_pObject = nullptr;
             const uint32_t atomicValue5 = reinterpret_cast<std::atomic<uint32_t>*>(oldNode + 0x8)->fetch_sub(1) - 1;
             if (atomicValue5 == 0) {
-                const uint64_t value6 = *reinterpret_cast<const uint64_t*>(oldNode);
                 reinterpret_cast<DispatchInterface_83*>(oldNode)->DeleteThis();
                 return;
             }
@@ -12320,7 +12345,6 @@ void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
         self->spNode.m_pObject = nullptr;
         const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(&value2->m_uiRefCount)->fetch_sub(1) - 1;
         if (atomicValue4 == 0) {
-            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value2);
             reinterpret_cast<DispatchInterface_83*>(value2)->DeleteThis();
             return;
         }
@@ -12680,7 +12704,7 @@ void BSTScatterTableBase_Rehash_QueuedReference(unsigned char* table)
 {
     typedef ScatterGrowSlot<uint32_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
+    Slot*& entries = reinterpret_cast<Slot*&>(reinterpret_cast<BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,NiPointer<QueuedReference>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,NiPointer<QueuedReference>,BSTScatterTableDefaultKVStorage> >,8> >*>(table)->pTable);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;

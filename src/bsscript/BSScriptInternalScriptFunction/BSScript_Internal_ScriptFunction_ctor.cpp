@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class BSFixedString {
 public:
@@ -78,10 +78,6 @@ public:
     ScriptFunction(CreationParameters& akParams);
 };
 }
-}
-
-inline void* operator new[](size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // src: PC_PDB_2019 0x1427ac870

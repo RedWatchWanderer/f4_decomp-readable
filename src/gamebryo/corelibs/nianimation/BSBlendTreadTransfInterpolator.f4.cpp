@@ -3,7 +3,7 @@
 #include "NiObject.h"
 #include <new>
 #include "types/NiCloningProcess.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c2b610  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:40
 
@@ -42,11 +42,7 @@ public:
 NiObject* BSBlendTreadTransfInterpolator::CreateObject()
 {
     MemoryContextScope context(0x74);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(BSBlendTreadTransfInterpolator), 0, false);
-    if (memory) {
-        return new (memory) BSBlendTreadTransfInterpolator;
-    }
-    return 0;
+    return new BSBlendTreadTransfInterpolator;
 }
 
 // @f4 0x141c2b6c0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:93
@@ -73,7 +69,6 @@ public:
     BSBlendTreadTransfInterpolator() { fCurrLerp = 0.0f; }
     virtual ~BSBlendTreadTransfInterpolator();
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-    static void* operator new(size_t n) { return MemoryManager::Instance().Allocate(n,0,false); }
     float fCurrLerp;
 };
 static_assert(sizeof(BSBlendTreadTransfInterpolator) == 80, "class layout");

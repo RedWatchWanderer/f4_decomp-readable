@@ -5,7 +5,9 @@
 #include <intrin.h>
 #include "shared/IFormFactory.h"
 #include "shared/NiColor.h"
+#include "types/ImageSpaceLUTData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1403995e0  shared/tesforms/world/TESImageSpace.cpp:31
 namespace ns_TESImageSpace_ctor {
@@ -118,7 +120,7 @@ struct TESImageSpace
 {
     void* m0; // +0x0
     uint8_t pad8[0x70];
-    unsigned char m78; // +0x78
+    unsigned char LutTexture; // +0x78
     uint8_t pad79[0xf];
     NiTexture* spLutTexture; // +0x88
 };
@@ -158,7 +160,7 @@ void TESImageSpace_dtor(TESImageSpace* apArg1)
             oldLutTexture->DeleteThis();
         }
     }
-    TESTexture_dtor(&apArg1->m78);
+    TESTexture_dtor(&apArg1->LutTexture);
     TESForm_dtor(apArg1);
 }
 }   // namespace ns_TESImageSpace_dtor
@@ -169,17 +171,17 @@ namespace ns_TESImageSpace_InitializeData {
 struct TESImageSpace
 {
 	char pad00[0x20];
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
-	unsigned int u2c;
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
+	unsigned int Data_fHDRDataA_0;
+	unsigned int Data_fHDRDataA_1;
+	unsigned int Data_fHDRDataA_2;
+	unsigned int Data_fHDRDataA_3;
+	unsigned int Data_fHDRDataA_4;
+	unsigned int Data_fHDRDataA_5;
+	unsigned int Data_fHDRDataA_6;
+	unsigned int Data_fHDRDataA_7;
+	unsigned int Data_fHDRDataA_8;
+	unsigned int Data_fCinematicDataA_0;
+	unsigned int Data_fCinematicDataA_1;
 	unsigned __int64 u4c;
 	unsigned __int64 u54;
 	unsigned __int64 u5c;
@@ -191,21 +193,21 @@ struct TESImageSpace
 
 void TESImageSpace_InitializeData(TESImageSpace* apThis)
 {
-	apThis->u20 = 0x40400000;
-	apThis->u24 = 0x40e00000;
-	apThis->u28 = 0x3f19999a;
-	apThis->u2c = 0x3f000000;
-	apThis->u30 = 0x3e19999a;
+	apThis->Data_fHDRDataA_0 = 0x40400000;
+	apThis->Data_fHDRDataA_1 = 0x40e00000;
+	apThis->Data_fHDRDataA_2 = 0x3f19999a;
+	apThis->Data_fHDRDataA_3 = 0x3f000000;
+	apThis->Data_fHDRDataA_4 = 0x3e19999a;
 	apThis->u54 = 0;
 	apThis->u5c = 0;
 	apThis->u64 = 0;
 	apThis->u70 = 0;
-	apThis->u34 = 0x3e19999a;
-	apThis->u3c = 0x3fc00000;
-	apThis->u38 = 0x3fe66666;
-	apThis->u40 = 0x40400000;
-	apThis->u44 = 0x3f666666;
-	apThis->u48 = 0x3fc00000;
+	apThis->Data_fHDRDataA_5 = 0x3e19999a;
+	apThis->Data_fHDRDataA_7 = 0x3fc00000;
+	apThis->Data_fHDRDataA_6 = 0x3fe66666;
+	apThis->Data_fHDRDataA_8 = 0x40400000;
+	apThis->Data_fCinematicDataA_0 = 0x3f666666;
+	apThis->Data_fCinematicDataA_1 = 0x3fc00000;
 	apThis->u4c = 0x3f8ccccd;
 }
 }   // namespace ns_TESImageSpace_InitializeData
@@ -335,7 +337,7 @@ uint8_t* TESImageSpace_GetImagespaceLUTTexture(uint8_t* self, uint8_t* a1)
         t2 = *strfilename;
         BSFixedString_ctor_char(a1, (uint8_t*)((t2 != (uint64_t)0) ? t2 : (uint64_t)""));
         if (t2 != (uint64_t)0) {
-            MemoryManager::Instance().Deallocate((uint8_t*)t2, false);
+            operator delete[]((uint8_t*)t2);
             v0 = t2;
         } else {
             v0 = (uint64_t)0;
@@ -354,7 +356,7 @@ extern "C" void BSFixedString_dtor(void* out);
 struct Local { void* pData; };
 
 struct Self {
-    void* f00; void* f08; void* f10; void* f18; float f20;
+    void* f00; void* f08; void* f10; void* f18; float fWeightA_0;
 };
 
 Self* TESImageSpace_GetImageSpaceLUTData(Self* self, Self* out)
@@ -363,9 +365,9 @@ Self* TESImageSpace_GetImageSpaceLUTData(Self* self, Self* out)
     void* p = TESImageSpace_GetImagespaceLUTTexture(self, &local);
     BSFixedString_operator_assign_2(out, p);
     BSFixedString_dtor(&local);
-    out->f20 = 1.0f;
+    out->fWeightA_0 = 1.0f;
     *(long long*)((char*)out + 0x24) = 0;
-    *(int*)((char*)out + 0x2c) = 0;
+    reinterpret_cast<int&>(reinterpret_cast<ImageSpaceLUTData*>(out)->fWeightA[3]) = 0;
     return out;
 }
 }   // namespace ns_TESImageSpace_GetImageSpaceLUTData
@@ -438,7 +440,7 @@ TESImageSpaceFormFactory* TESImageSpaceFormFactory_DeletingDestructor(TESImageSp
     IFormFactory_UnregisterFormFactory(0x5c);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -468,7 +470,7 @@ ConcreteFormFactory<TESImageSpace, 92>* ConcreteObjectFormFactory_TESImageSpace_
 {
     object->ConcreteFormFactory<TESImageSpace, 92>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -485,7 +487,7 @@ void* TESImageSpace_scalar_deleting_dtor(void* object, uint32_t flags)
     TESImageSpace_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -498,7 +500,7 @@ void TESImageSpace_ctor(void* entry);
 // Allocates a 0xC0-byte cache entry and hands it to the initializer.
 void ConcreteFormFactory_TESImageSpace_92_Create()
 {
-    void* entry = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* entry = operator new(0x90);
     if (entry)
         TESImageSpace_ctor(entry);
 }

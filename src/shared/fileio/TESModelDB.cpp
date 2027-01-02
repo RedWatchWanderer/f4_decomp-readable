@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ManagedObject.h"
 #include "types/TESModel.h"
 
@@ -678,7 +679,7 @@ struct LazyObjectOwner137c20
 NiPointer<IOTask>& LazyObjectOwner137c20::BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles_operator_arrow()
 {
 	if (!m_object.m_object) {
-		void* memory = MemoryManager::Instance().Allocate(0xd0, 0, false);
+		void* memory = operator new(0xd0);
 		IOTask* object = memory ? BSMaterialDB_QueuedHandles_ctor(memory, m_value, m_pointer) : 0;
 		IOTask* old = m_object.m_object;
 		if (object != old) {
@@ -725,7 +726,7 @@ extern "C" BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles* BSAutoQueu
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -741,7 +742,7 @@ void* BSModelDB_BSModelProcessor_scalar_deleting_dtor(void* object, unsigned int
 {
     BSModelDB_BSModelProcessor_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -754,7 +755,7 @@ void* TESModelDB_TESProcessor_scalar_deleting_dtor(void* object, unsigned int fl
 {
     BSModelDB_BSModelProcessor_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -892,17 +893,10 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
     void* value6;
     NiAVObjectPalette* ppal;
     void* result3;
-    void* result4;
-    void* result7;
     void* memory;
-    Object7* result9;
     NiNode* value15;
     void* oldNode;
-    void* result10;
     void* value22;
-    void* result11;
-    void* result12;
-    void* result13;
     void* result = RemoveEditorMarkers(arNode->m_pObject, arArgs, apNameText, arNode);
     if (bRenameModel != 0)
     {
@@ -914,12 +908,12 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
             result3 = BSFixedString_QString(&arNode->m_pObject->m_kName);
             if (result3 != 0)
             {
-                result4 = ppal->SetAVObject(&arNode->m_pObject->m_kName, 0);
+                ppal->SetAVObject(&arNode->m_pObject->m_kName, 0);
             }
             value6 = ppal;
         }
     }
-    void* result5 = BSModelDB_BSModelProcessor_PostCreate(apThis, arArgs, apNameText, arNode, aruiFlags);
+    BSModelDB_BSModelProcessor_PostCreate(apThis, arArgs, apNameText, arNode, aruiFlags);
     if ((arArgs->m8 & 1) != 0)
     {
         aruiFlags->m0 = 2;
@@ -935,14 +929,13 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
         }
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            result7 = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1c0, 0x10, 1);
         Object7* newNode;
         if (memory != 0)
         {
-            result9 = BSFadeNode_ctor_NiNode(memory, arNode->m_pObject);
-            newNode = result9;
+            newNode = BSFadeNode_ctor_NiNode(memory, arNode->m_pObject);
         }
         else
         {
@@ -963,7 +956,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
                 long count0 = _InterlockedDecrement((long*)&value15->m_uiRefCount);
                 if (count0 == 0)
                 {
-                    result10 = value15->DeleteThis();
+                    value15->DeleteThis();
                 }
             }
         }
@@ -978,9 +971,9 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
         UpdateData.m10 = 8;
         UpdateData.FadeNodeDepth = 0;
         UpdateData.fTime = 0.0f;
-        result11 = NiAVObject_Update(value18, &UpdateData);
-        result12 = ConfigureFadeNodeRange(value18, (float)((__int64)((unsigned int)uGridsToLoad_uValue_str)), 0);
-        result13 = BSFadeNode_SetLODMultType(value18, arArgs->eLODFadeMult);
+        NiAVObject_Update(value18, &UpdateData);
+        ConfigureFadeNodeRange(value18, (float)((__int64)((unsigned int)uGridsToLoad_uValue_str)), 0);
+        BSFadeNode_SetLODMultType(value18, arArgs->eLODFadeMult);
         value22 = value18;
     }
 }

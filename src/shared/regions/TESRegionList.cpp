@@ -1,7 +1,7 @@
 // Functions of shared/regions/TESRegionList in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSSimpleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "TESForm.h"
 #include <string.h>
@@ -92,7 +92,7 @@ protected:
             if (allocator) {
                 oldHead = allocator(&m_item, context);
             } else {
-                void* storage = MemoryManager::Instance().Allocate(sizeof(AllocatedRegionNode), 0, false);
+                void* storage = operator new(sizeof(AllocatedRegionNode));
                 oldHead = storage ? new (storage) AllocatedRegionNode(m_item) : nullptr;
             }
             oldHead->m_pkNext = m_pkNext;
@@ -307,7 +307,7 @@ void TESRegionList::Clear()
             m_item = node->m_item;
             node->m_pkNext = nullptr;
             BSSimpleList_TESRegion_RemoveAll(node, nullptr, nullptr);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         else
         {
@@ -499,9 +499,8 @@ void TESRegionList_GetDerivedData_NiPoint2(unsigned __int64 auiArg0, unsigned in
 {
 	TESRegionPoint testpt;
 	TESRegionPoint_ctor(&testpt);
-	float v0 = arPoint.x;
 	float pointY = arPoint.y;
-	testpt.Point_x = v0;
+	testpt.Point_x = arPoint.x;
 	testpt.Point_y = pointY;
 	TESRegionList_GetDerivedData_TESRegionPoint(auiArg0, aeFind, &testpt, apWorldSpace);
 }
@@ -525,9 +524,8 @@ void TESRegionList_GetDerivedData_NiPoint3(unsigned __int64 auiArg0, unsigned in
 {
 	TESRegionPoint testpt;
 	TESRegionPoint_ctor(&testpt);
-	float v0 = arPoint.x;
 	float pointY = arPoint.y;
-	testpt.Point_x = v0;
+	testpt.Point_x = arPoint.x;
 	testpt.Point_y = pointY;
 	TESRegionList_GetDerivedData_TESRegionPoint(auiArg0, aeFind, &testpt, apWorldSpace);
 }
@@ -578,7 +576,7 @@ template <class List> static __forceinline void ClearRegionNodes(List& head) {
         RegionNode* node = head.m_pkNext;
         if (node) {
             BSSimpleList_TESRegion_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         head.m_pkNext = next;
     }
@@ -587,10 +585,6 @@ template <class List> static __forceinline void ClearRegionNodes(List& head) {
 
 class TESRegionList : public RegionNode {
 public:
-    static void* operator new(size_t bytes) throw() {
-        return MemoryManager::Instance().Allocate(bytes, 0, false);
-    }
-    static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     static RegionNode Empty() {
         RegionNode head = {0, 0};
         return head;
@@ -773,7 +767,7 @@ void BSSimpleList_TESRegion_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_TESRegion_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -797,7 +791,7 @@ Cls* Cls::BSSimpleList_TESRegion_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_TESRegion_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -813,7 +807,7 @@ void* TESRegionList_scalar_deleting_dtor(void* object, uint32_t flags)
     TESRegionList_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -902,7 +896,7 @@ typedef void (*NodeDisposer)(BSSimpleList_TESRegion_ptr* node, void* context);
 
 inline void FreeListNode(BSSimpleList_TESRegion_ptr* node)
 {
-    MemoryManager::Instance().Deallocate(node, false);
+    operator delete(node);
 }
 
 void BSSimpleList_TESRegion_RemoveAll(BSSimpleList_TESRegion_ptr* head, NodeDisposer apDeallocateFn, void* apArg)
@@ -963,7 +957,7 @@ void BSSimpleList_TESRegion_RemoveHead(ItemList* list, NodeCallback apDeallocate
         else
         {
             BSSimpleList_TESRegion_RemoveAll(pkNext, 0, 0);
-            MemoryManager::Instance().Deallocate(pkNext, false);
+            operator delete(pkNext);
         }
     }
     else

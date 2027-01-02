@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "NiObject.h"
@@ -112,7 +113,7 @@ BSTaskJobber::BSTaskJobber(bool abSharedSlots, unsigned int auiMaxJobs)
 
     if (abSharedSlots) {
         size_t uitotalsize = static_cast<size_t>(auiMaxJobs) * 16;
-        void* pMem = MemoryManager::Instance().Allocate(uitotalsize, 0, false);
+        void* pMem = ourMalloc(uitotalsize);
         pJobListAddingHeads = static_cast<Task**>(pMem);
         ppJobListAddingTails = reinterpret_cast<Task***>(static_cast<Task**>(pMem) + uiMaxJobs);
         memset(pMem, 0, uitotalsize);
@@ -127,7 +128,7 @@ extern "C" void BSTaskJobber_dtor(void* self)
 {
     void* ptr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x18);
     *reinterpret_cast<void**>(self) = &BSTaskJobber_vftable;
-    MemoryManager::Instance().Deallocate(ptr, false);
+    ourFree(ptr);
 }
 
 // @f4 0x141b60de0  bssystem/BSTaskJobber.cpp:130
@@ -137,24 +138,24 @@ extern "C" void BSJobs_JobList_dtor(void* self);
 
 struct BSTaskJobber {
     uint8_t unk00[8];
-    void* unk08;
-    void* unk10;
+    void* pJobListA_0;
+    void* pJobListA_1;
 };
 
 extern "C" void BSTaskJobber_Shutdown(BSTaskJobber* self)
 {
     BSTaskJobber_Reset(self);
 
-    void* p1 = self->unk08;
+    void* p1 = self->pJobListA_0;
     if (p1 != nullptr) {
         BSJobs_JobList_dtor(p1);
-        MemoryManager::Instance().Deallocate(p1, false);
+        operator delete(p1);
     }
 
-    void* p2 = self->unk10;
+    void* p2 = self->pJobListA_1;
     if (p2 != nullptr) {
         BSJobs_JobList_dtor(p2);
-        MemoryManager::Instance().Deallocate(p2, false);
+        operator delete(p2);
     }
 }
 }   // namespace ns_BSTaskJobber_Shutdown
@@ -606,7 +607,7 @@ void* ScalarDeletingDestructor(BSTaskJobber::Task* object, unsigned int flags)
 {
     object->BSTaskJobber::Task::~Task();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

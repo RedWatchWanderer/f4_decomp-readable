@@ -12,6 +12,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <time.h>
 #include <xmmintrin.h>
@@ -437,8 +438,7 @@ uint64_t BSTEventSource_ChestLooted_Event_Notify(uint64_t, uint64_t);
 
 void ChestLooted_NotifyOfChestLooted(layout::BSPointerHandle_TESObjectREFR* ahChest)
 {
-    const uint32_t value1 = ahChest->iBits;
-    uint32_t outputValue1 = value1;
+    uint32_t outputValue1 = ahChest->iBits;
     const uint64_t callResult1 = ChestLooted_QEventSource();
     BSTEventSource_ChestLooted_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&outputValue1));
 }
@@ -2390,9 +2390,9 @@ struct Object3;
 struct Object
 {
     uint8_t pad0[0x10];
-    void* m10;
+    void* CombatGroups_m_pBase;
     uint8_t pad18[0x2];
-    unsigned short m1a;
+    unsigned short CombatGroups_m_usSize;
 };
 
 struct Object2
@@ -2419,7 +2419,7 @@ void PlayerCharacter_CheckGetAwayFromGuards(PlayerCharacter* apArg1)
     Object2 ftor;
     ftor.bCombatingAGuard = 0;
     int cur = 0;
-    if (cur < (&value10->m1a)[0])
+    if (cur < (&value10->CombatGroups_m_usSize)[0])
     {
         do
         {
@@ -2427,7 +2427,7 @@ void PlayerCharacter_CheckGetAwayFromGuards(PlayerCharacter* apArg1)
             {
                 break;
             }
-            void* value7 = *(void**)((uint8_t*)value10->m10 + ((unsigned __int64)(unsigned int)cur) * 8);
+            void* value7 = *(void**)((uint8_t*)value10->CombatGroups_m_pBase + ((unsigned __int64)(unsigned int)cur) * 8);
             if (value7 != 0)
             {
                 unsigned char result2 = CombatGroup_IsTarget(value7, apArg1);
@@ -2445,7 +2445,7 @@ void PlayerCharacter_CheckGetAwayFromGuards(PlayerCharacter* apArg1)
                 value11 = 1;
             }
             ++cur;
-        } while (((unsigned int)cur) < (&value10->m1a)[0]);
+        } while (((unsigned int)cur) < (&value10->CombatGroups_m_usSize)[0]);
     }
     pPlayer->mdfe_b3 = ftor.bCombatingAGuard;
 }
@@ -2852,7 +2852,7 @@ struct BSTSmartPointer_MovementControllerNPC
 struct Object2
 {
     uint8_t pad0[0x88];
-    unsigned char m88;
+    unsigned char Data_bAutoMove;
 };
 
 struct PlayerCharacter
@@ -3120,7 +3120,7 @@ struct PlayerCharacter
 struct Actor
 {
     uint8_t pad0[0xd0];
-    __m128 md0;
+    __m128 data_Location;
 };
 
 struct TESPackage
@@ -3182,10 +3182,10 @@ void PlayerCharacter::PlayerCharacter_InitiateCannibalPackage(Actor* apArg2)
             BSTSmartPointer_MovementControllerNPC* movementControllerNPC = Actor_QMovementControllerNPC(this);
             MovementControllerNPC_SetAIDriven(movementControllerNPC->pPtr);
             Actor_StopSprinting(this);
-            BSTSingletonSDMBase_pinstanceS_PlayerControls->m88 = 0;
+            BSTSingletonSDMBase_pinstanceS_PlayerControls->Data_bAutoMove = 0;
             this->mdfe |= 2;
             PlayerCamera_StartTempForced3rdPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
-            tmp = _mm_sub_ps(apArg2->md0, this->md0);
+            tmp = _mm_sub_ps(apArg2->data_Location, this->md0);
             float result7 = NiPoint3_GetZAngleFromVector(&tmp);
             tmp2.m0 = 0;
             tmp2.z = result7;
@@ -6178,9 +6178,9 @@ struct Object_140ea0ce0
 {
     void* vtable;
     uint8_t unk08[0xa8 - 0x08];
-    float unka8;
+    float m_kWorld_m_Translate_z;
     uint8_t unkac[0xd8 - 0xac];
-    float unkd8;
+    float data_Location_z;
 };
 
 extern "C" float Actor_GetCurrentEyeLevel(Object_140ea0ce0* actor);
@@ -6189,17 +6189,17 @@ extern "C" Object_140ea0ce0* Main_WorldRootCamera();
 struct Vtable_140ea0ce0
 {
     void* unk00[0x470 / sizeof(void*)];
-    bool (*unk470)(Object_140ea0ce0* actor);
+    bool (*Is3rdPersonVisible)(Object_140ea0ce0* actor);
 };
 
 float PlayerCharacter_GetCurrentEyeLevel(Object_140ea0ce0* actor)
 {
     Vtable_140ea0ce0* vtable = (Vtable_140ea0ce0*)actor->vtable;
-    if (vtable->unk470(actor))
+    if (vtable->Is3rdPersonVisible(actor))
         return Actor_GetCurrentEyeLevel(actor);
 
     Object_140ea0ce0* other = Main_WorldRootCamera();
-    return other->unka8 - actor->unkd8;
+    return other->m_kWorld_m_Translate_z - actor->data_Location_z;
 }
 
 // @f4 0x140ea0d30  game/ai/PlayerCharacter.cpp:14085
@@ -6445,7 +6445,7 @@ struct Type_1458d0898;
 struct Type_1458d0898
 {
 	char pad00[0x1e0];
-	unsigned int u1e0;
+	unsigned int uiMenuMode;
 };
 
 extern Type_1458d0898* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -6456,7 +6456,7 @@ unsigned char PlayerCharacter_ShouldHandleEquipNow()
 	unsigned char equipReady = Actor_IsEquipReady();
 	if (equipReady)
 	{
-	if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->u1e0 <= 0)
+	if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode <= 0)
 	{
 	return 1;
 	}
@@ -6671,8 +6671,8 @@ void PlayerCharacter::PlayerSleep()
     ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->UpdateTheCrimeList();
     ((Actor *)(self))->UpdateMagic(v3);
     ((Main *)(appMain))->HandlePlayerWaitSleep(v3);
-    if (*(uint32_t *)(self + 0xb6c) > isecondsToSleep) {
-        *(uint32_t *)(self + 0xb6c) -= isecondsToSleep;
+    if (reinterpret_cast<fields::PlayerCharacter*>(self)->uiSleepSeconds > isecondsToSleep) {
+        reinterpret_cast<fields::PlayerCharacter*>(self)->uiSleepSeconds -= isecondsToSleep;
     }
     else {
         ((PlayerCharacter *)(self))->WakeUp();
@@ -7379,6 +7379,12 @@ void PlayerCharacter::BeginLevelUp()
 
 // @f4 0x140ea1b30  game/ai/PlayerCharacter.cpp:6484
 namespace ns_PlayerCharacter_SetLevel {
+struct ActorValue
+{
+    char pad0[0xD8];
+    void* pHEALTH; // +0xD8
+};
+
 class PlayerCharacter;
 extern "C" void* Actor_GetActorBase(void* self);
 extern "C" void TESActorBaseData_SetLevel(void* self, uint16_t value);
@@ -7390,12 +7396,22 @@ extern "C" void PlayerCharacter_SetLevel(PlayerCharacter* self, uint16_t ausLeve
     void* obj = Actor_GetActorBase(self);
     TESActorBaseData_SetLevel(reinterpret_cast<uint8_t*>(obj) + 0x68, ausLevel);
     void* global = BSTSingletonImplicit_ActorValue_QInstance();
-    ActorValueStorage_RemoveBaseActorValue(reinterpret_cast<uint8_t*>(self) + 0x338, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(global) + 0xD8));
+    ActorValueStorage_RemoveBaseActorValue(reinterpret_cast<uint8_t*>(self) + 0x338, reinterpret_cast<ActorValue*>(global)->pHEALTH);
 }
 }   // namespace ns_PlayerCharacter_SetLevel
 
 // @f4 0x140ea1b80  game/ai/PlayerCharacter.cpp:6517
 namespace ns_PlayerCharacter_FinishLevelUp {
+struct ActorValue
+{
+    char pad0[0x8];
+    uint64_t pACTION_POINTS; // +0x8
+    char pad10[0xC8];
+    uint64_t pHEALTH; // +0xD8
+    char padE0[0x160];
+    uint64_t pSTAMINA; // +0x240
+};
+
 class PlayerCharacter;
 class ProcessLists;
 class TESDataHandler;
@@ -7428,24 +7444,24 @@ void PlayerCharacter::FinishLevelUp()
     ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->InitActorLeveledItems();
     ProcessLists_ForAllActors_CheckGetMatchesPCLevelVisitor(BSTSingletonSDMBase_pinstanceS_ProcessLists,(uint8_t *)(&visitor));
     uint8_t *instance = BSTSingletonImplicit_ActorValue_QInstance();
-    uint64_t v1 = *(uint64_t *)(instance + 0xd8);
+    uint64_t v1 = reinterpret_cast<ActorValue*>(instance)->pHEALTH;
     instance = BSTSingletonImplicit_ActorValue_QInstance();
     int64_t v2 = *(int64_t *)(self + 0x58);
-    uint64_t v3 = *(uint64_t *)(instance + 0xd8);
+    uint64_t v3 = reinterpret_cast<ActorValue*>(instance)->pHEALTH;
     float v5 = (*(float (**)(uint8_t *, uint64_t, uint64_t))(v2 + 0x38))(self + 0x58,2,v1);
     (*(void (**)(uint8_t *, uint64_t, float))(v2 + 0x40))(self + 0x58,v3,-v5);
     instance = BSTSingletonImplicit_ActorValue_QInstance();
-    v1 = *(uint64_t *)(instance + 8);
+    v1 = reinterpret_cast<ActorValue*>(instance)->pACTION_POINTS;
     instance = BSTSingletonImplicit_ActorValue_QInstance();
     v2 = *(int64_t *)(self + 0x58);
-    v3 = *(uint64_t *)(instance + 8);
+    v3 = reinterpret_cast<ActorValue*>(instance)->pACTION_POINTS;
     v5 = (*(float (**)(uint8_t *, uint64_t, uint64_t))(v2 + 0x38))(self + 0x58,2,v1);
     (*(void (**)(uint8_t *, uint64_t, float))(v2 + 0x40))(self + 0x58,v3,-v5);
     instance = BSTSingletonImplicit_ActorValue_QInstance();
-    v1 = *(uint64_t *)(instance + 0x240);
+    v1 = reinterpret_cast<ActorValue*>(instance)->pSTAMINA;
     instance = BSTSingletonImplicit_ActorValue_QInstance();
     v2 = *(int64_t *)(self + 0x58);
-    v3 = *(uint64_t *)(instance + 0x240);
+    v3 = reinterpret_cast<ActorValue*>(instance)->pSTAMINA;
     v5 = (*(float (**)(uint8_t *, uint64_t, uint64_t))(v2 + 0x38))(self + 0x58,2,v1);
     (*(void (**)(uint8_t *, uint64_t, float))(v2 + 0x40))(self + 0x58,v3,-v5);
     *(uint32_t *)(self + 0xbd0) = 0;
@@ -7707,27 +7723,24 @@ void PlayerCharacter_Resurrect(PlayerCharacter* apArg1)
     {
         void* value = apArg1->pCurrentProcess;
         AIProcess_dtor(apArg1->pCurrentProcess);
-        MemoryManager::Instance().Deallocate(value, false);
+        operator delete(value);
         value5 = value;
     }
-    void* memory = MemoryManager::Instance().Allocate(0xe8, 0, false);
+    void* memory = operator new(0xe8);
     void* value9 = memory;
     if (memory != 0)
     {
-        void* result6 = AIProcess_ctor(memory);
-        value9 = result6;
+        value9 = AIProcess_ctor(memory);
     }
     apArg1->pCurrentProcess = value9;
     {
         int tmp = hPlayer;
         void* processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-        int result7 = Actor_GetCurrentProcessType(apArg1);
-        ProcessLists_RemoveReference(processLists, &tmp, result7);
+        ProcessLists_RemoveReference(processLists, &tmp, Actor_GetCurrentProcessType(apArg1));
         AIProcess_MoveToHigh(apArg1->pCurrentProcess, apArg1);
         tmp = hPlayer;
         processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-        int result10 = Actor_GetCurrentProcessType(apArg1);
-        ProcessLists_RemoveReference(processLists, &tmp, result10);
+        ProcessLists_RemoveReference(processLists, &tmp, Actor_GetCurrentProcessType(apArg1));
     }
     ((Object3*)apArg1)->m428;
     apArg1->InitHavok();
@@ -10333,9 +10346,7 @@ void PlayerCharacter_ModPlayerGreetTimer(layout::PlayerCharacter* self)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(self) + 0xdfd);
     if ((value1 & 16) != 0) {
-        const float value2 = appTimer_fDelta;
-        const float value3 = self->fGreetTimer;
-        self->fGreetTimer = (value2 + value3);
+        self->fGreetTimer = (appTimer_fDelta + self->fGreetTimer);
     }
 }
 }   // namespace ns_PlayerCharacter_ModPlayerGreetTimer
@@ -11776,7 +11787,7 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x25];
-    unsigned char m25; // +0x25
+    unsigned char bResetGame; // +0x25
 };
 
 extern Object* appMain;
@@ -11794,7 +11805,7 @@ void PlayerCharacter_DeathMenu(char acButtonPressed)
     }
     if (acButtonPressed == 2)
     {
-        appMain->m25 = 1;
+        appMain->bResetGame = 1;
     }
 }
 }   // namespace ns_PlayerCharacter_DeathMenu
@@ -13839,7 +13850,7 @@ Actor * PlayerCharacter::GetBumpedActor()
         if (v3 != nullptr) {
             v4 = ((uint8_t *)(TESObjectREFR::FindReferenceFor3D((NiAVObject *)(*(uint8_t **)(v3 + 0x10)))));
             if (v4 != nullptr) {
-                _InterlockedIncrement((long *)&*(int *)(v4 + 0x28));
+                _InterlockedIncrement((long *)&reinterpret_cast<::TESObjectREFR*>(v4)->m_uiRefCount);
                 if (v4[0x1a] == (uint8_t)0x41) {
                     w_v5.v = v4;
                 }
@@ -13854,7 +13865,7 @@ Actor * PlayerCharacter::GetBumpedActor()
 // @f4 0x140eb2010  game/ai/PlayerCharacter.cpp:3866
 // src: PDB 1.10.155 name PlayerCharacter::StartPivotToFaceCamera; description (ours): sets the field to the observed constant.
 void PlayerCharacter_StartPivotToFaceCamera(uint32_t* fields) {
-    fields[745] = 0x3f000000;
+    reinterpret_cast<uint32_t&>(reinterpret_cast<fields::PlayerCharacter*>(fields)->fPivotToFaceCamera) = 0x3f000000;
 }
 
 // @f4 0x140eb2030  game/ai/PlayerCharacter.cpp:3872
@@ -15589,7 +15600,6 @@ extern Type* pPlayer;
 
 void PlayerCharacter_SpeakDoneCallback(void*, bool)
 {
-	Type* v0 = pPlayer;
 	pPlayer->udfd &= 0xfd;
 }
 }   // namespace ns_PlayerCharacter_SpeakDoneCallback
@@ -18303,7 +18313,7 @@ void BSTEventSource_JailEscape_Event_Notify(uint8_t *, uint8_t *);
 void PlayerCharacter::SetEscaping(bool abFlag, bool abEscaped)
 {
     uint8_t *self = (uint8_t *)this;
-    uint16_t v1;
+    uint16_t escapeCrimeGold;
     uint8_t *factionJailMarker;
     uint8_t *addCrimeGold;
     uint64_t v5;
@@ -18322,9 +18332,9 @@ void PlayerCharacter::SetEscaping(bool abFlag, bool abEscaped)
             (**(vfunc_t **)(*(int64_t *)self + 0x6b8)) (self,*(int64_t *)(self + 0xa28),0, *(uint16_t *)(*(int64_t *)(self + 0xa28) + 0xa0));
             addCrimeGold = sAddCrimeGold_uValue_str;
             currentPrisonFaction = *(int64_t *)(self + 0xa28);
-            v1 = *(uint16_t *)(currentPrisonFaction + 0xa0);
+            escapeCrimeGold = *(uint16_t *)(currentPrisonFaction + 0xa0);
             v5 = (**(vfunc_t **)(*(int64_t *)(currentPrisonFaction + 0x20) + 0x40))(currentPrisonFaction + 0x20);
-            BSsprintf(strTemp, 0x104, "%u %s %s", (uint64_t)v1, addCrimeGold, v5);
+            BSsprintf(strTemp, 0x104, "%u %s %s", (uint64_t)escapeCrimeGold, addCrimeGold, v5);
             BGSEscapeJailEvent_ctor(escapeJailevent,*(uint8_t **)(self + 0xcc8),*(uint8_t **)(self + 0xa28));
             this_00 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
             ((BGSStoryEventManager *)(this_00))->AddEvent(BGSEscapeJailEvent_uiIndex, (void const *)(escapeJailevent));
@@ -20592,6 +20602,14 @@ void PlayerCharacter::PlayerCharacter_CheckClampDamageModifier(ActorValueInfo* a
 // @f4 0x140eb7de0  game/ai/PlayerCharacter.cpp:15414
 namespace ns_PlayerCharacter_HandleAttributeDamaged {
 // src: PC_PDB_2019 0x140eb7de0 (declaration types; members are read and written at byte offsets)
+struct ActorValue
+{
+    char pad0[0xD8];
+    uint64_t pHEALTH; // +0xD8
+    char padE0[0x160];
+    uint64_t pSTAMINA; // +0x240
+};
+
 
 extern float fLowHealthTutorialPercentage_uValue_str;
 extern float fLowStaminaTutorialPercentage_uValue_str;
@@ -20613,7 +20631,7 @@ void PlayerCharacter_HandleAttributeDamaged(uint8_t* self, uint8_t* arInfo, floa
     bool r5;
     if ((uint8_t)((uint8_t)(pSaveLoadGame->iGlobalFlags >> (uint8_t)0x1) & (uint8_t)0x1) == (uint8_t)0x0) {
         instance = BSTSingletonImplicit_ActorValue_QInstance();
-        if ((uint64_t)arInfo == *(uint64_t*)(instance + 0xd8)) {
+        if ((uint64_t)arInfo == reinterpret_cast<ActorValue*>(instance)->pHEALTH) {
             if ((uint8_t)(*(self + 0xdff) & (uint8_t)0x40) == (uint8_t)0x0) {
                 r1 = HandleShowTutorialMenu(arInfo, afPercentage, fLowHealthTutorialPercentage_uValue_str, DO_HELP_LOW_HEALTH);
                 *(self + 0xdff) = (uint8_t)(*(self + 0xdff) & (uint8_t)0xbf);
@@ -20638,7 +20656,7 @@ void PlayerCharacter_HandleAttributeDamaged(uint8_t* self, uint8_t* arInfo, floa
             }
         } else {
             instance3 = BSTSingletonImplicit_ActorValue_QInstance();
-            if ((uint64_t)arInfo == *(uint64_t*)(instance3 + 0x240)) {
+            if ((uint64_t)arInfo == reinterpret_cast<ActorValue*>(instance3)->pSTAMINA) {
                 if ((uint8_t)(*(self + 0xe00) & (uint8_t)0x1) == (uint8_t)0x0) {
                     r5 = HandleShowTutorialMenu(arInfo, afPercentage, fLowStaminaTutorialPercentage_uValue_str, DO_HELP_LOW_STAMINA);
                     *(self + 0xe00) = (uint8_t)(*(self + 0xe00) & (uint8_t)0xfe);
@@ -21710,15 +21728,15 @@ void PlayerCharacter::AddRumorInfo(TESTopicInfo* apInfo)
 }   // namespace ns_PlayerCharacter_AddRumorInfo
 
 // @f4 0x140eb8a10  game/ai/PlayerCharacter.cpp:14783
-class MovementHandlerArbiter;
+class PlayerCharacter;
 
-// src: RTTI (slot 17 of MovementHandlerArbiter's vtable). Resets the 32-bit value at
+// src: PDB 1.10.155 (the name). Resets the 32-bit value at
 // +0x9e8 when the pointer at +0x9d8 is set.
-void PlayerCharacter_ClearRumorInfos(MovementHandlerArbiter* object)
+void PlayerCharacter_ClearRumorInfos(PlayerCharacter* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    if (*reinterpret_cast<void**>(bytes + 0x9d8)) {
-        *reinterpret_cast<unsigned int*>(bytes + 0x9e8) = 0;
+    if (reinterpret_cast<fields::PlayerCharacter*>(bytes)->RumorTopicInfoList_pBuffer) {
+        reinterpret_cast<fields::PlayerCharacter*>(bytes)->RumorTopicInfoList_iSize = 0;
     }
 }
 
@@ -23112,7 +23130,7 @@ struct Element {
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    void* unk40;
+    void* spObjectGraphManager;
     uint64_t unk48;
     uint64_t unk50;
 };
@@ -23323,15 +23341,15 @@ void PlayerCharacter::UpdatePipboyRadNeedle()
     if (r1stPBiped->data != 0) {
         Container* second = unk508(true);
         Element* element = second->data->element + epipboyObject;
-        if (element != 0 && element->unk40 != 0) {
-            IAnimationGraphManagerHolder_SetGraphVariable_float(element->unk40, &strRadLevelVar, frads);
+        if (element != 0 && element->spObjectGraphManager != 0) {
+            IAnimationGraphManagerHolder_SetGraphVariable_float(element->spObjectGraphManager, &strRadLevelVar, frads);
         }
     }
     Container* r3rdPBiped = unk508(false);
     if (r3rdPBiped->data != 0) {
         Element* element = r3rdPBiped->data->element + epipboyObject;
-        if (element != 0 && element->unk40 != 0) {
-            IAnimationGraphManagerHolder_SetGraphVariable_float(element->unk40, &strRadLevelVar, frads);
+        if (element != 0 && element->spObjectGraphManager != 0) {
+            IAnimationGraphManagerHolder_SetGraphVariable_float(element->spObjectGraphManager, &strRadLevelVar, frads);
         }
     }
 }
@@ -25199,12 +25217,12 @@ struct Object2
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct Object3
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* First; // +0x0
 };
 
 struct NiRefObject
@@ -25224,16 +25242,16 @@ void PlayerCharacter::RemovePlayerLights()
     if (sub->m0 != 0)
     {
         Object3* value8 = (Object3*)sub->m0;
-        if (sub->m10 != 0)
+        if (sub->iSize != 0)
         {
             Object3* cur = (Object3*)sub->m0;
-            unsigned __int64 cur2 = (unsigned int)sub->m10;
+            unsigned __int64 cur2 = (unsigned int)sub->iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->First != 0)
                 {
-                    NiRefObject* value6 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value6 = cur->First;
+                    long count0 = _InterlockedDecrement((long*)&cur->First->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value6->DeleteThis();
@@ -25245,7 +25263,7 @@ void PlayerCharacter::RemovePlayerLights()
             value8 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
         value10 = value8;
     }
 }
@@ -25746,8 +25764,8 @@ uint32_t PlayerCharacter_ProcessEvent_OtherEventEnabledEvent(uint64_t self, uint
     if ((static_cast<uint8_t>((newOtherEventFlag >> 8)) & 1) == 0) {
         return Continue;
     }
-    const uint32_t otherEventFlag = *reinterpret_cast<const uint32_t*>(arEvent + 0x4);
-    if ((static_cast<uint8_t>((otherEventFlag >> 8)) & 1) != 0) {
+    const uint32_t oldOtherEventFlag = *reinterpret_cast<const uint32_t*>(arEvent + 0x4);
+    if ((static_cast<uint8_t>((oldOtherEventFlag >> 8)) & 1) != 0) {
         return Continue;
     }
     Actor_ForceUpdateCachedMovementType((self + 0xfffffffffffffb58ULL));

@@ -8,7 +8,7 @@
 #include <windows.h>
 #include <Windows.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IMemoryStore.h"
 
 // @f4 0x141b1b910  bscore/BSSmallBlockAllocator.cpp:118
@@ -1292,38 +1292,50 @@ BlockPage*BSSmallBlockAllocator::AllocBlockPage(void** arpOutBuffer, bool abAddP
 
 // @f4 0x141b1cd20  bscore/BSSmallBlockAllocator.cpp:700
 namespace ns_BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage {
+namespace BSSmallBlockAllocatorUtil
+{
+struct BlockPage
+{
+    char pad0[0x8];
+    uint64_t pRight; // +0x8
+};
+}
+
+struct BSSmallBlockAllocator
+{
+    char pad0[0x1250];
+    uint64_t pMegaBlockPageList; // +0x1250
+    uint64_t pMegaBlockCurrAlloc; // +0x1258
+};
+
 void BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(uint64_t self, uint64_t apPage, uint64_t apOwner)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apOwner + 0x1ffff0);
-    *reinterpret_cast<uint64_t*>(apPage + 0x8) = value1;
+    reinterpret_cast<BSSmallBlockAllocatorUtil::BlockPage*>(apPage)->pRight = *reinterpret_cast<const uint64_t*>(apOwner + 0x1ffff0);
     *reinterpret_cast<uint16_t*>(apOwner + 0x1ffff8) = (*reinterpret_cast<const uint16_t*>(apOwner + 0x1ffff8) + 1);
     *reinterpret_cast<uint64_t*>(apOwner + 0x1ffff0) = apPage;
     *reinterpret_cast<uint16_t*>(apPage + 0x1e) = static_cast<uint16_t>(0xfeed);
-    const uint16_t value6 = *reinterpret_cast<const uint16_t*>(apOwner + 0x1ffff8);
-    if (value6 == 1) {
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apOwner + 0x1fffe8);
-        if (value7 != apOwner) {
+    const uint16_t freeBlockPages = *reinterpret_cast<const uint16_t*>(apOwner + 0x1ffff8);
+    if (freeBlockPages == 1) {
+        const uint64_t oldRight = *reinterpret_cast<const uint64_t*>(apOwner + 0x1fffe8);
+        if (oldRight != apOwner) {
             const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x1250);
             if (apOwner != value8) {
-                const uint64_t value9 = *reinterpret_cast<const uint64_t*>(apOwner + 0x1fffe0);
-                *reinterpret_cast<uint64_t*>(value7 + 0x1fffe0) = value9;
-                const uint64_t value11 = *reinterpret_cast<const uint64_t*>(apOwner + 0x1fffe0);
-                *reinterpret_cast<uint64_t*>(value11 + 0x1fffe8) = value7;
-                const uint64_t value13 = *reinterpret_cast<const uint64_t*>(self + 0x1250);
-                *reinterpret_cast<uint64_t*>(apOwner + 0x1fffe8) = value13;
+                *reinterpret_cast<uint64_t*>(oldRight + 0x1fffe0) = *reinterpret_cast<const uint64_t*>(apOwner + 0x1fffe0);
+                const uint64_t oldLeft = *reinterpret_cast<const uint64_t*>(apOwner + 0x1fffe0);
+                *reinterpret_cast<uint64_t*>(oldLeft + 0x1fffe8) = oldRight;
+                *reinterpret_cast<uint64_t*>(apOwner + 0x1fffe8) = *reinterpret_cast<const uint64_t*>(self + 0x1250);
                 const uint64_t value15 = *reinterpret_cast<const uint64_t*>(self + 0x1250);
-                const uint64_t value16 = *reinterpret_cast<const uint64_t*>(value15 + 0x1fffe0);
-                *reinterpret_cast<uint64_t*>(apOwner + 0x1fffe0) = value16;
+                *reinterpret_cast<uint64_t*>(apOwner + 0x1fffe0) = *reinterpret_cast<const uint64_t*>(value15 + 0x1fffe0);
                 const uint64_t value18 = *reinterpret_cast<const uint64_t*>(self + 0x1250);
-                const uint64_t value19 = *reinterpret_cast<const uint64_t*>(value18 + 0x1fffe0);
-                *reinterpret_cast<uint64_t*>(value19 + 0x1fffe8) = apOwner;
+                const uint64_t left = *reinterpret_cast<const uint64_t*>(value18 + 0x1fffe0);
+                *reinterpret_cast<uint64_t*>(left + 0x1fffe8) = apOwner;
                 const uint64_t value21 = *reinterpret_cast<const uint64_t*>(self + 0x1250);
                 *reinterpret_cast<uint64_t*>(value21 + 0x1fffe0) = apOwner;
-                *reinterpret_cast<uint64_t*>(self + 0x1250) = apOwner;
+                reinterpret_cast<BSSmallBlockAllocator*>(self)->pMegaBlockPageList = apOwner;
                 *reinterpret_cast<uint32_t*>(self + 0x1260) = (*reinterpret_cast<const uint32_t*>(self + 0x1260) + 1);
                 const uint64_t value25 = *reinterpret_cast<const uint64_t*>(self + 0x1258);
                 if (value25 == 0) {
-                    *reinterpret_cast<uint64_t*>(self + 0x1258) = apOwner;
+                    reinterpret_cast<BSSmallBlockAllocator*>(self)->pMegaBlockCurrAlloc = apOwner;
                     return;
                 }
                 return;
@@ -1411,7 +1423,7 @@ void* ScalarDeletingDestructor(BSSmallBlockAllocator* object, unsigned int flags
 {
     BSSmallBlockAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1433,7 +1445,7 @@ void* ScalarDeletingDestructor(BSSmallBlockAllocatorUtil::UserPoolBase* object, 
 {
     object->BSSmallBlockAllocatorUtil::UserPoolBase::~UserPoolBase();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

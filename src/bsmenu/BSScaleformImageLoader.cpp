@@ -16,6 +16,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1422e5860  bsmenu/BSScaleformImageLoader.cpp:65
 namespace ns_BSScaleformImageLoader_ctor {
@@ -101,7 +102,7 @@ void BSScaleformImageLoader_dtor(BSScaleformImageLoader* object)
 // @f4 0x1422e5ab0  bsmenu/BSScaleformImageLoader.cpp:98
 struct GlobalState {
     uint8_t unk000[0x1e0];
-    uint32_t unk1e0;
+    uint32_t uiMenuMode;
 };
 
 extern GlobalState* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -110,7 +111,7 @@ uint32_t Scaleform_GFx_ImageCreator_CreateImage();
 
 uint32_t BSScaleformImageLoader_CreateImage()
 {
-    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk1e0 > 0)
+    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode > 0)
         return Scaleform_GFx_ImageCreator_CreateImage();
     return 0;
 }
@@ -732,7 +733,7 @@ void BSTScatterTableBase_KillTable_BSScaleformImageLoader(BSTScatterTableBase* s
         }
         if (doFree) {
             BSTScatterTableEntry* table = self->pTable;
-            MemoryManager::Instance().Deallocate(table, false);
+            ourFree(table);
             self->uiSize = zero;
             self->pTable = 0;
         }
@@ -1127,7 +1128,7 @@ BSTScatterTableBase<TextureEntryTraits>::~BSTScatterTableBase()
             ++e;
         }
         entry_type* table = pTable;
-        MemoryManager::Instance().Deallocate(table, false);
+        ourFree(table);
         this->uiCapacity = 0;
         this->uiFreeCount = 0;
         pTable = 0;
@@ -1264,7 +1265,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSScaleformImageLoader(BSTScatte
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1383,7 +1384,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void BSTScatterTableHeapAllocator_Deallocate_BSScaleformImageLoader(void* apArg1, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 
 // @f4 0x1422e6ad0  bscore/bsthashmap.h:211
@@ -1648,7 +1649,7 @@ void BSTScatterTableBase_Rehash_BSScaleformImageLoader(Table_BSTScatterTableBase
     BSTScatterTableEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)ourMalloc((size_t)uinewsize * sizeof(BSTScatterTableEntry));
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -1677,7 +1678,7 @@ void BSTScatterTableBase_Rehash_BSScaleformImageLoader(Table_BSTScatterTableBase
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSScaleformImageLoader

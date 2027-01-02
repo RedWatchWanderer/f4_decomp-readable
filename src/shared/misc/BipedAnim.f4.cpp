@@ -16,6 +16,7 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "BSIntrusiveRefCounted.h"
@@ -808,7 +809,7 @@ public:
 	static void AddToBiped(const BGSObjectInstanceT<TESObjectARMO>& arArmor, TESRace* apRace, const BSTSmartPointer<BipedAnim>& arBiped, SEX aeSex, unsigned short ausRating);
 
 	uint8_t unk68[0x23e];
-	unsigned short usRating;
+	unsigned short data_usIndex;
 	uint8_t unk2a8[0x38];
 };
 
@@ -838,7 +839,7 @@ public:
 		if (_InterlockedDecrement(&uiRefCount) == 0)
 		{
 			this->~BipedAnim();
-			MemoryManager::Instance().Deallocate(this, false);
+			operator delete(this);
 		}
 	}
 
@@ -888,7 +889,7 @@ void BipedAnim::InitNaked(TESRace* apRace, TESObjectARMO* apSkin, SEX aeSex)
 	}
 
 	BSTSmartPointer<BipedAnim> apbipedAnim(this);
-	TESObjectARMO::AddToBiped(BGSObjectInstanceT<TESObjectARMO>(apSkin, 0), apRace, apbipedAnim, aeSex, apSkin->usRating);
+	TESObjectARMO::AddToBiped(BGSObjectInstanceT<TESObjectARMO>(apSkin, 0), apRace, apbipedAnim, aeSex, apSkin->data_usIndex);
 }
 }   // namespace ns_BipedAnim_InitNaked
 
@@ -2552,7 +2553,6 @@ class BipedAnim : public BSIntrusiveRefCounted
 {
 public:
     ~BipedAnim();
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void LoadBipedParts();
     void RemoveAllParts();
@@ -4759,12 +4759,6 @@ namespace ns_BipedAnim_ApplySkinnedObjects {
 // src: PC_PDB_2019 0x1401c2e60 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
 // and template arguments of the stand-in types; untouched ranges are gaps named by their offset)
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 class TESObjectREFR;
 class HandleManager;
@@ -7490,11 +7484,6 @@ public:
         UpdateAttachRootOverride();
     }
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     virtual ~OwnedController();
 
 protected:
@@ -7526,11 +7515,6 @@ class ModelReferenceEffect : public ReferenceEffect
 {
 public:
     ModelReferenceEffect(ReferenceEffectController& arController);
-
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     char pad_48[0xd8 - 0x48];
 };

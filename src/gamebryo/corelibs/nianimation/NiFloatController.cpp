@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiFloatController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include "BSFixedString.h"
@@ -59,7 +59,6 @@ void NiFloatController_CopyMembers(NiFloatController* self, NiFloatController* p
     NiTimeController_CopyMembers();
     NiFloatData* floatData = self->m_spFloatData.m_pObject;
     if (floatData != 0) {
-        const uint64_t value381 = *reinterpret_cast<const uint64_t*>(floatData);
         const uint64_t callResult441 = reinterpret_cast<DispatchInterface_2c*>(floatData)->CreateClone(kCloning);
         NiFloatData* oldFloatData = pDest->m_spFloatData.m_pObject;
         if (reinterpret_cast<uint64_t>(oldFloatData) != callResult441) {
@@ -70,7 +69,6 @@ void NiFloatController_CopyMembers(NiFloatController* self, NiFloatController* p
             if (oldFloatData != 0) {
                 const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldFloatData)->value));
                 if (atomicValue771 == 0) {
-                    const uint64_t value831 = *reinterpret_cast<const uint64_t*>(oldFloatData);
                     reinterpret_cast<DispatchInterface_56*>(oldFloatData)->DeleteThis();
                     return;
                 } else {
@@ -373,14 +371,11 @@ uint64_t NiFloatController_GetAnim(uint64_t self, uint64_t uiNumKeys, uint64_t e
 {
     const uint64_t floatData = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (floatData != 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(floatData + 0x10);
-        *reinterpret_cast<uint32_t*>(uiNumKeys) = value2;
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(floatData + 0x20);
-        *reinterpret_cast<uint32_t*>(eType) = value4;
+        *reinterpret_cast<uint32_t*>(uiNumKeys) = *reinterpret_cast<const uint32_t*>(floatData + 0x10);
+        *reinterpret_cast<uint32_t*>(eType) = *reinterpret_cast<const uint32_t*>(floatData + 0x20);
         const uint8_t keySize = *reinterpret_cast<const uint8_t*>(floatData + 0x24);
         *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(static_cast<uint32_t>(keySize));
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(floatData + 0x18);
-        return value8;
+        return *reinterpret_cast<const uint64_t*>(floatData + 0x18);
     }
     *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(floatData);
     *reinterpret_cast<uint32_t*>(eType) = static_cast<uint32_t>(floatData);
@@ -427,7 +422,7 @@ void NiFloatController::ReplaceAnim(uint32_t uiNumKeys, NiFloatKey* pkKeys, int 
     NiFloatData* newData = 0;
     if (m_spFloatData == 0)
     {
-        NiFloatData* allocated = (NiFloatData*)MemoryManager::Instance().Allocate(0x28, 0, false);
+        NiFloatData* allocated = (NiFloatData*)operator new(0x28);
         if (allocated)
         {
             NiObject_ctor(allocated);

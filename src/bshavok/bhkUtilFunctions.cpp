@@ -47,6 +47,7 @@
 #include "layout/NiAVObject.h"
 #include "layout/NiPointer_NiCollisionObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSTArray.inl"
 #include "BSTObjectArena.h"
@@ -3342,8 +3343,7 @@ void BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28(uint64_t self, uint64_t ar
                 const uint64_t value481 = *reinterpret_cast<const uint64_t*>(loopValue2);
                 if (value481 == 0) {
                     const uint32_t value711 = *reinterpret_cast<const uint32_t*>(loopValue1);
-                    const uint64_t value731 = outputValue1;
-                    const uint64_t callResult781 = bhkUtilFunctions_lambda_352b0f28_operator_call(value731, value711);
+                    const uint64_t callResult781 = bhkUtilFunctions_lambda_352b0f28_operator_call(outputValue1, value711);
                     if (static_cast<uint32_t>(callResult781) != 1) {
                         return;
                     } else {
@@ -3366,8 +3366,7 @@ void BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28(uint64_t self, uint64_t ar
                         return;
                     } else {
                         const uint32_t value711 = *reinterpret_cast<const uint32_t*>(loopValue1);
-                        const uint64_t value731 = outputValue1;
-                        const uint64_t callResult781 = bhkUtilFunctions_lambda_352b0f28_operator_call(value731, value711);
+                        const uint64_t callResult781 = bhkUtilFunctions_lambda_352b0f28_operator_call(outputValue1, value711);
                         if (static_cast<uint32_t>(callResult781) != 1) {
                             return;
                         } else {
@@ -5237,10 +5236,10 @@ struct CombinedData
     void* m0;
     uint32_t Geometry_m_memSizeAndRefCount;
     uint32_t mc;
-    void* m10;
+    void* Geometry_m_vertices_m_data;
     uint32_t Geometry_m_vertices_m_size;
     uint32_t Geometry_m_vertices_m_capacityAndFlags;
-    void* m20;
+    void* Geometry_m_triangles_m_data;
     uint32_t Geometry_m_triangles_m_size;
     uint32_t Geometry_m_triangles_m_capacityAndFlags;
     void* ConvexShapesA_m_data;
@@ -5253,7 +5252,7 @@ struct CombinedData
     uint32_t MaterialMap_uiFree;
     uint32_t MaterialMap_uiLastFree;
     void* MaterialMap_pTerminator;
-    void* m60;
+    void* MaterialMap_pThreadScrapHeap;
     void* MaterialMap_pTable;
 };
 
@@ -5269,11 +5268,11 @@ CombinedData* CombinedData_ctor(CombinedData* apArg1)
     uint32_t zero = 0;
     apArg1->Geometry_m_memSizeAndRefCount = 0xffff0001;
     (&apArg1->m0)[0] = hkGeometry_vftable;
-    (&apArg1->m10)[0] = (void*)zero;
+    (&apArg1->Geometry_m_vertices_m_data)[0] = (void*)zero;
     zero = 0;
     (&apArg1->Geometry_m_vertices_m_size)[0] = zero;
     apArg1->Geometry_m_vertices_m_capacityAndFlags = 0x80000000;
-    (&apArg1->m20)[0] = (void*)zero;
+    (&apArg1->Geometry_m_triangles_m_data)[0] = (void*)zero;
     (&apArg1->Geometry_m_triangles_m_size)[0] = zero;
     auto t1 = apArg1->Geometry_m_triangles_m_capacityAndFlags;
     (*(decltype(t1)*)(0x2c + (char*)apArg1)) = 0x80000000;
@@ -5288,7 +5287,7 @@ CombinedData* CombinedData_ctor(CombinedData* apArg1)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    auto* fieldPtr1 = &apArg1->m60;
+    auto* fieldPtr1 = &apArg1->MaterialMap_pThreadScrapHeap;
     (fieldPtr1)[0] = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
     (&apArg1->MaterialMap_pTable)[0] = (void*)zero;
     return apArg1;
@@ -5497,8 +5496,8 @@ void AllocatorArray::BSTArray_AVLevel_BSScrapArrayAllocator_dtor()
 namespace ns_BSTScatterTableBase_dtor_MaterialData {
 struct Entry {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct Table {
@@ -5520,9 +5519,9 @@ void BSTScatterTableBase_dtor_MaterialData(Table* table)
     Entry* entry = table->pTable;
     if (entry) {
         for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
-            if (entry->field_10) {
-                BSTScatterTableKernel_NoOpFunctor_MaterialData(entry, &entry->field_08);
-                entry->field_10 = 0;
+            if (entry->pNext) {
+                BSTScatterTableKernel_NoOpFunctor_MaterialData(entry, &entry->Value);
+                entry->pNext = 0;
             }
             ++entry;
         }
@@ -5840,7 +5839,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MaterialData {
 struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_MaterialData(BSTScatterTableEntry* self, uint32_t flags) {

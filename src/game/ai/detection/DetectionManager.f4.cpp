@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSPointerHandle.h"
@@ -360,8 +361,6 @@ public:
     void Clear();
     void Copy(const DetectionState* apSource);
     void SetDetectionData(DetectionLevels aLevels, DETECTION_TYPE aeType, bool abUseLOS, bool abHasLOSPoint, ACTOR_LOS_LOCATION aeLOS, const NiPoint3& arTargetPos, const NiPoint3& arDetectPoint, const NiPoint3& arLOSPoint);
-    void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-    void operator delete(void* pv) { MemoryManager::Instance().Deallocate(pv, false); }
 
     unsigned char pad_0010[0x48];
 };

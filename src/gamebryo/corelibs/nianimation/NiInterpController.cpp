@@ -8,7 +8,7 @@
 #include "NiObjectNET.h"
 #include "NiPointer.h"
 #include "types/NiExtraDataContainer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c1b5f0  gamebryo/corelibs/nianimation/NiInterpController.cpp:126
 void NiTimeController_CopyMembers();
@@ -51,11 +51,11 @@ void NiInterpController_SaveBinary(void)
 }
 
 // @f4 0x141c1b640  gamebryo/corelibs/nianimation/NiInterpController.cpp:155
-void NiTimeController_IsEqual();
+bool NiTimeController_IsEqual();
 
-void NiInterpController_IsEqual(void)
+bool NiInterpController_IsEqual(void)
 {
-    NiTimeController_IsEqual();
+    return NiTimeController_IsEqual();
 }
 
 // @f4 0x141c1b650  gamebryo/corelibs/nianimation/NiInterpController.cpp:41
@@ -396,7 +396,7 @@ void* NiInterpController_scalar_deleting_dtor(NiInterpController* self, unsigned
     {
         // The pool must be fully initialized before it can take a block back.
 
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;

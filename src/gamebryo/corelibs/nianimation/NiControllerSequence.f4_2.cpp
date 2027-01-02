@@ -2,7 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <float.h>
 #include <intrin.h>
 #include "BSTArray_inst.h"
@@ -50,8 +50,6 @@ public:
         return *this;
     }
 
-    static void* operator new[](size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-    static void operator delete[](void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
     T* m_pObject;
 };
@@ -145,8 +143,6 @@ public:
         InterpArrayItem() : m_pkBlendInterp(0), m_ucBlendIdx(NiBlendInterpolator_INVALID_INDEX), m_ucPriority(0xff) {}
         void LoadBinary(NiStream& kStream);
 
-        static void* operator new[](size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-        static void operator delete[](void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
         NiPointer<NiInterpolator> m_spInterpolator;
         NiPointer<NiInterpController> m_spInterpCtlr;
@@ -167,8 +163,6 @@ public:
             kStream.LoadFixedString(m_kInterpolatorID);
         }
 
-        static void* operator new[](size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-        static void operator delete[](void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
         BSFixedString m_kAVObjectName;
         BSFixedString m_kPropertyType;
@@ -594,8 +588,6 @@ inline const BSFixedString& BSFixedString::QEmptyString()
 
 class NiObject : public NiRefObject {
 public:
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-    static void operator delete(void* pMem) { MemoryManager::Instance().Deallocate(pMem, false); }
 };
 
 

@@ -4,7 +4,7 @@
 #include "CHUNK_ID.h"
 #include "ENUM_FORM_ID.h"
 #include "TESFileContainer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSHandleRefObject.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -284,11 +284,7 @@ void ConstructUnloadedRef(const UnloadedRefData& arData, NiPointer<TESObjectREFR
                 pProcessLists->RemoveReference(pActor->GetActorHandle(), pActor->GetCurrentProcessType());
                 AIProcess* pprocess = pActor->pCurrentProcess;
                 pActor->pCurrentProcess = 0;
-                if (pprocess)
-                {
-                    pprocess->~AIProcess();
-                    MemoryManager::Instance().Deallocate(pprocess, false);
-                }
+                delete pprocess;
             }
         }
     }

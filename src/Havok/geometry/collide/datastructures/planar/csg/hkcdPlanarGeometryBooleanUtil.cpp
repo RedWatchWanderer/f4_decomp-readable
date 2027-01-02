@@ -507,6 +507,12 @@ void hkcdBspBooleanImpl::setOperatorsForInPlaceMerge2d(hkcdPlanarCsgOperand* inp
 
 // @f4 0x141feba80  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarGeometryBooleanUtil.cpp:725
 namespace ns_hkcdBspBooleanImpl_finalizeInPlaceMerge2d {
+struct hkcdBspBooleanImpl
+{
+    char pad0[0x20];
+    int64_t m_result_0; // +0x20
+};
+
 extern void hkcdPlanarGeometryPrimitives_Collection_28_clear(uint64_t);
 extern void hkcdPlanarSolid_collapseIdenticalLabels(uint64_t);
 extern void hkcdPlanarSolid_optimizeStorage(uint64_t);
@@ -517,7 +523,7 @@ void hkcdBspBooleanImpl_finalizeInPlaceMerge2d(int64_t self,uint64_t operandInOu
 {
   uint64_t *regions2d;
 
-  uint64_t value1 = *(uint64_t *)(*(int64_t *)(self + 0x20) + 0x20);
+  uint64_t value1 = *(uint64_t *)(reinterpret_cast<hkcdBspBooleanImpl*>(self)->m_result_0 + 0x20);
   if (collapse) {
     hkcdPlanarSolid_collapseUnknownLabels(value1);
     hkcdPlanarSolid_collapseIdenticalLabels(value1);
@@ -531,7 +537,7 @@ void hkcdBspBooleanImpl_finalizeInPlaceMerge2d(int64_t self,uint64_t operandInOu
     }
     *(uint64_t *)&((fields::hkcdBspBooleanImpl *)self)->m_regions2d = 0;
   }
-  hkcdPlanarCsgOperand_operator_assign(operandInOut, *(uint64_t *)(self + 0x20));
+  hkcdPlanarCsgOperand_operator_assign(operandInOut, reinterpret_cast<hkcdBspBooleanImpl*>(self)->m_result_0);
 }
 }   // namespace ns_hkcdBspBooleanImpl_finalizeInPlaceMerge2d
 

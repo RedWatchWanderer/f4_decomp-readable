@@ -8,7 +8,7 @@
 #include <xmmintrin.h>
 #include <new>
 #include "shared/ScopedObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141d3ce10  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:590
 namespace ns_DirectX_GetMetadataFromWICMemory {
@@ -1526,7 +1526,7 @@ inline int GetWICDither(unsigned long flags)  // src: reasoned
 class ScopedByteArray {  // src: reasoned
 public:
   explicit ScopedByteArray(uint8_t* p) : _pointer(p) {}
-  ~ScopedByteArray() { MemoryManager::Instance().Deallocate(_pointer, false); }
+  ~ScopedByteArray() { operator delete[](_pointer); }
   uint8_t* get() const { return _pointer; }
   bool operator!() const { return _pointer == 0; }
 private:

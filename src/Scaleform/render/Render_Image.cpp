@@ -339,7 +339,7 @@ struct TextureManagerLocks
     uint64_t ImageLock_cs_OwningThread;
     uint64_t ImageLock_cs_LockSemaphore;
     uint64_t ImageLock_cs_SpinCount;
-    uint64_t unk40;
+    uint64_t TextureMutex;
     uint64_t unk48;
     uint64_t TextureMutex_pHandlers;
     uint64_t unk58;
@@ -358,7 +358,7 @@ void* Scaleform_Render_TextureManagerLocks_ctor(TextureManagerLocks* object, voi
     object->RefCount = 1;
     object->vtable = &Scaleform_Render_TextureManagerLocks_vftable;
     Scaleform_Lock_ctor(&object->ImageLock_cs_DebugInfo, 0);
-    Scaleform_Mutex_ctor(&object->unk40, 1, 0);
+    Scaleform_Mutex_ctor(&object->TextureMutex, 1, 0);
     Scaleform_WaitCondition_ctor(&object->TextureInitWC);
     return object;
 }
@@ -2566,10 +2566,10 @@ template <class T> class Matrix2x4;
 enum ImageFormat {
     Image_None = 0,
     Image_DXT1 = 50,
-    Image_First16ByteDXT = 51,
+    Image_DXT3 = 51,
     Image_BC7 = 53,
     Image_ATCICA = 64,
-    Image_Last16ByteBlock = 65,
+    Image_ATCICI = 65,
     Image_Y8_U2_V2 = 200,
     Image_Y8_U2_V2_A8 = 201,
     ImageFormat_Mask = 0xfff,
@@ -2640,8 +2640,8 @@ static inline size_t levelSize(ImageFormat format, unsigned long width, unsigned
     int base = format & ImageFormat_Mask;
     if (base == Image_DXT1)
         return blockCount(width) * blockCount(height) * 8;
-    if ((base >= Image_First16ByteDXT && base <= Image_BC7) || base == Image_ATCICA ||
-        base == Image_Last16ByteBlock)
+    if ((base >= Image_DXT3 && base <= Image_BC7) || base == Image_ATCICA ||
+        base == Image_ATCICI)
         return blockCount(width) * blockCount(height) * 16;
     return ImageData::GetFormatPitch(format, width, plane) * height;
 }
@@ -2880,14 +2880,14 @@ namespace Scaleform {
 
 struct AtomicOpsRawBase {};
 
-struct AtomicOpsRaw_8ByteImpl : AtomicOpsRawBase {
+struct AtomicOps : AtomicOpsRawBase {
     static __int64 Exchange_NoSync(__int64 volatile* p, __int64 val);
 };
 
 } // namespace Scaleform
 
 // src: PC_PDB_2019 0x142139f80
-__int64 Scaleform::AtomicOpsRaw_8ByteImpl::Exchange_NoSync(__int64 volatile* p, __int64 val)
+__int64 Scaleform::AtomicOps::Exchange_NoSync(__int64 volatile* p, __int64 val)
 {
     return _InterlockedExchange64(p, val);
 }
@@ -3829,7 +3829,7 @@ namespace Scaleform
             Image_DXT3 = 51,
             Image_BC7 = 53,  // 51..53: 16-byte blocks
             Image_ATCICA = 64,  // 64..65: 16-byte blocks too
-            Image_BC_Last16 = 65,
+            Image_ATCICI = 65,
             Image_Y8_U2_V2 = 200,
             Image_Y8_U2_V2_A8 = 201,
             ImageFormat_Mask = 0xfff
@@ -3893,7 +3893,7 @@ namespace Scaleform
                 unsigned fmt = format & ImageFormat_Mask;
                 if (fmt == Image_DXT1)
                     return Alg::Max(1u, (sz.Width + 3) / 4) * Alg::Max(1u, (sz.Height + 3) / 4) * 8;
-                if ((fmt >= Image_DXT3 && fmt <= Image_BC7) || (fmt >= Image_ATCICA && fmt <= Image_BC_Last16))
+                if ((fmt >= Image_DXT3 && fmt <= Image_BC7) || (fmt >= Image_ATCICA && fmt <= Image_ATCICI))
                     return Alg::Max(1u, (sz.Width + 3) / 4) * Alg::Max(1u, (sz.Height + 3) / 4) * 16;
                 return GetFormatPitch(format, sz.Width, plane) * sz.Height;
             }
@@ -4063,11 +4063,11 @@ namespace Scaleform
         enum ImageFormat
         {
             Image_DXT1 = 50,
-            Image_DXT3 = 51,
-            Image_DXT5 = 52,
-            Image_BC4 = 53,
+            Image_DXT3,
+            Image_DXT5,
+            Image_BC7 = 53,
             Image_ATCICA = 64,
-            Image_BC7 = 65,
+            Image_ATCICI,
             ImageFormat_Mask = 0xFFF
         };
 
@@ -4085,7 +4085,7 @@ namespace Scaleform
             const unsigned fmt = format & ImageFormat_Mask;
             if (fmt == Image_DXT1)
                 return Alg::Max<UInt32>((sz.Width + 3) / 4, 1) * Alg::Max<UInt32>((sz.Height + 3) / 4, 1) * 8;
-            else if (fmt == Image_DXT3 || fmt == Image_DXT5 || fmt == Image_BC4 || fmt == Image_ATCICA || fmt == Image_BC7)
+            else if (fmt == Image_DXT3 || fmt == Image_DXT5 || fmt == Image_BC7 || fmt == Image_ATCICA || fmt == Image_ATCICI)
                 return Alg::Max<UInt32>((sz.Width + 3) / 4, 1) * Alg::Max<UInt32>((sz.Height + 3) / 4, 1) * 16;
             return GetFormatPitch(format, sz.Width, plane) * sz.Height;
         }
@@ -6097,7 +6097,7 @@ struct TextureManager
     virtual void processInitTextures();
     uint8_t pad8[0x40];
     TextureManagerLocks* pLocks; // +0x48
-    unsigned char m50; // +0x50
+    unsigned char ImageUpdates; // +0x50
 };
 
 struct TextureManagerLocks
@@ -6116,7 +6116,7 @@ void Scaleform_Render_TextureManager_ProcessQueues(TextureManager* apArg1)
     Scaleform_Mutex_DoLock(&apArg1->pLocks->m40);
     apArg1->processTextureKillList();
     apArg1->processInitTextures();
-    Scaleform_Render_ImageUpdateQueue_ProcessUpdates(&apArg1->m50, apArg1);
+    Scaleform_Render_ImageUpdateQueue_ProcessUpdates(&apArg1->ImageUpdates, apArg1);
     Scaleform_Mutex_Unlock(&value->m40);
 }
 }   // namespace ns_Scaleform_Render_TextureManager_ProcessQueues
@@ -7872,11 +7872,11 @@ public:
     // The byte sink the typed writers funnel into.
     virtual void Write(const void* pData, unsigned int size);
 
-    void WriteUInt32(unsigned int v);
+    void WriteSInt32(unsigned int v);
 };
 }
 
-void Scaleform::File::WriteUInt32(unsigned int v)
+void Scaleform::File::WriteSInt32(unsigned int v)
 {
     unsigned int value = v;
     Write(&value, sizeof(value));

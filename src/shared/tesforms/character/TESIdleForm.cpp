@@ -19,6 +19,7 @@
 #include "BSFixedString.h"
 #include "types/TESIdleForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1405a83a0  shared/tesforms/character/TESIdleForm.cpp:51
 namespace ns_TESIdleForm_ctor {
@@ -74,6 +75,12 @@ TESIdleForm* TESIdleForm_ctor(TESIdleForm* apThis)
 // @f4 0x1405a8410  shared/tesforms/character/TESIdleForm.cpp:65
 namespace ns_TESIdleForm_dtor {
 // src: PC_PDB_2019 0x1405a8410 (declaration types; members are read and written at byte offsets)
+struct TESDataHandler
+{
+    char pad0[0x100D];
+    uint8_t bClearingData; // +0x100D
+};
+
 struct TESIdleForm
 {
     char pad0[0x30];
@@ -121,7 +128,7 @@ void TESIdleForm_dtor(uint8_t* self)
     *(uint64_t*)(self) = (uint64_t)TESIdleForm_vftable;
     TESIdleForm_ClearData(self);
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler != (uint64_t)0) {
-        if (*(uint8_t*)((uint8_t*)(uint8_t*)BSTSingletonSDMBase_pinstanceS_TESDataHandler + 0x100d) == (uint8_t)0x0) {
+        if (reinterpret_cast<TESDataHandler*>(BSTSingletonSDMBase_pinstanceS_TESDataHandler)->bClearingData == (uint8_t)0x0) {
             t0 = *(uint64_t *)&((fields::TESIdleForm *)self)->pParentIdle;
             if (t0 != (uint64_t)0) {
                 t1 = ((TESIdleForm*)t0)->pChildIdles;
@@ -203,9 +210,9 @@ struct TESIdleForm
     uint8_t pad2e[0xa];
     TESIdleForm* pParentIdle; // +0x38
     TESIdleForm* pPrevIdle; // +0x40
-    unsigned char m48; // +0x48
+    unsigned char BehaviorGraphName; // +0x48
     uint8_t pad49[0x7];
-    unsigned char m50; // +0x50
+    unsigned char AnimEventName; // +0x50
     uint8_t pad51[0x7];
     void* AnimFileName; // +0x58
 };
@@ -228,7 +235,7 @@ void TESIdleForm_InitializeData(TESIdleForm* apArg1)
     apArg1->pParentIdle = 0;
     apArg1->pPrevIdle = 0;
     void* result = BSFixedString_ctor_char(&tmp, 0);
-    BSFixedString_operator_assign_2(&apArg1->m48, result);
+    BSFixedString_operator_assign_2(&apArg1->BehaviorGraphName, result);
     BSFixedString_dtor(&tmp);
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -236,7 +243,7 @@ void TESIdleForm_InitializeData(TESIdleForm* apArg1)
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&apArg1->m50, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&apArg1->AnimEventName, BSFixedString_QEmptyString_empty);
     BSFixedString_operator_assign_2(&apArg1->AnimFileName, BSFixedString_ctor_char(&tmp, 0));
     BSFixedString_dtor(&tmp);
 }
@@ -1350,7 +1357,6 @@ public:
     }
     virtual ~NiFormArray();
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     void operator delete(void* apMemory);
 
     unsigned int GetSize() const { return m_uiSize; }
@@ -1443,6 +1449,13 @@ void TESIdleForm::InsertChildAfterIdle(TESIdleForm* apPrevIdle, TESIdleForm* apN
 
 // @f4 0x1405a96a0  shared/tesforms/character/TESIdleForm.cpp:933
 namespace ns_TESIdleForm_RemoveChildAtIndex {
+struct NiFormArray
+{
+    char pad0[0x14];
+    unsigned int m_uiSize; // +0x14
+    unsigned int m_uiESize; // +0x18
+};
+
 uint64_t NiFormArray_GetFormAt(uint64_t, uint64_t);
 void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(uint64_t);
 
@@ -1464,15 +1477,15 @@ void TESIdleForm_RemoveChildAtIndex(int64_t self,uint32_t aiIndex)
       *(uint64_t *)(value3 + 0x40) = formAt;
     }
     value3 = *(int64_t *)&((fields::TESIdleForm *)self)->pChildIdles;
-    if (aiIndex < *(uint32_t *)(value3 + 0x14)) {
+    if (aiIndex < reinterpret_cast<NiFormArray*>(value3)->m_uiSize) {
       value1 = *(int64_t *)(*(int64_t *)(value3 + 8) + (uint64_t)aiIndex * 8);
       *(uint64_t *)(*(int64_t *)(value3 + 8) + (uint64_t)aiIndex * 8) = 0;
       if (value1 != 0) {
-        --*(int *)(value3 + 0x18);
+        --reinterpret_cast<NiFormArray*>(value3)->m_uiESize;
       }
-      value2 = *(int *)(value3 + 0x14) - 1;
+      value2 = reinterpret_cast<NiFormArray*>(value3)->m_uiSize - 1;
       if (aiIndex == value2) {
-        *(uint32_t *)(value3 + 0x14) = value2;
+        reinterpret_cast<NiFormArray*>(value3)->m_uiSize = value2;
       }
     }
     NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact((uint64_t)(*(uint64_t *)&((fields::TESIdleForm *)self)->pChildIdles));
@@ -1487,7 +1500,7 @@ uint64_t TESIdleForm_RemoveChildAtIndex(uint64_t, uint32_t);
 void TESIdleForm_RemoveChild(uint64_t self, uint64_t apChild)
 {
     if (apChild != 0) {
-        const uint64_t childIdles = *reinterpret_cast<const uint64_t*>(self + 0x30);
+        const uint64_t childIdles =reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::TESIdleForm*>(self)->pChildIdles);
         if (childIdles != 0) {
             const uint64_t callResult221 = NiFormArray_GetIndexForForm(childIdles);
             TESIdleForm_RemoveChildAtIndex(self, static_cast<uint32_t>(callResult221));
@@ -1789,7 +1802,7 @@ void* DeleteConcreteFormFactoryOfTESIdleForm(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(81);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1804,7 +1817,7 @@ void* TESIdleForm_scalar_deleting_dtor(void* object, uint32_t flags)
     TESIdleForm_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1833,7 +1846,7 @@ TESIdleForm* ConcreteFormFactory<TESIdleForm, static_cast<ENUM_FORM_ID>(81)>::Do
     const int initialized = 2;
 
     const size_t objectSize = 0x70;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return TESIdleForm_ctor(storage);
     }
@@ -1856,11 +1869,6 @@ public:
 	unsigned int m_uiSize;
 	unsigned int m_uiESize;
 	unsigned int m_uiGrowBy;
-
-	static void* operator new(size_t aSize) throw()
-	{
-		return MemoryManager::Instance().Allocate(aSize, 0, false);
-	}
 
 	static void operator delete(void*) throw() {}
 
@@ -2051,9 +2059,9 @@ void TESIdleForm_SetFlag_Object::TESIdleForm_SetFlag(uint8_t mask, bool on)
 // src: PDB 1.10.155 name TESIdleForm::SetLooseIdle; description (ours): sets or clears one field bit according to the requested state.
 void TESIdleForm_SetLooseIdle(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[42] |= 0x1;
+        reinterpret_cast<fields::TESIdleForm*>(fields)->data_cFlags |= 0x1;
     } else {
-        fields[42] &= ~0x1;
+        reinterpret_cast<fields::TESIdleForm*>(fields)->data_cFlags &= ~0x1;
     }
 }
 

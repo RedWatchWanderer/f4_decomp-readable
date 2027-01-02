@@ -663,9 +663,9 @@ public:
 // src: PC_PDB_2019 (ATTACK_STATE_ENUM; the bow states assumed)
 enum ATTACK_STATE_ENUM
 {
-    ATTACK_STATE_BOW_ATTACHED = 8,
-    ATTACK_STATE_BOW_DRAWN = 9,
-    ATTACK_STATE_BOW_RELEASING = 10
+    ATTACK_STATE_BOW_ATTACHED = 9,
+    ATTACK_STATE_BOW_DRAWN,
+    ATTACK_STATE_BOW_RELEASING
 };
 
 
@@ -949,6 +949,12 @@ bool CombatBehaviorContextGun::StartCharge() throw()
 
 // @f4 0x14088fd20  game/ai/combat/CombatBehaviorRangedGun.cpp:408
 namespace ns_CombatBehaviorContextGun_StopSuppression {
+struct CombatProjectileAimController
+{
+    char pad0[0x34];
+    uint32_t Flags; // +0x34
+};
+
 extern "C" void CombatAimController_ClearAim(void* self);
 
 class CombatProjectileAimController;
@@ -957,9 +963,9 @@ extern "C" void CombatBehaviorContextGun_StopSuppression(CombatBehaviorContextGu
 {
     void* p10 = self->spAimController;
     if (p10 != nullptr && self->spSuppressionAimController != nullptr) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p10) + 0x34) &= 0xFFFFBFFFU;
+        reinterpret_cast<CombatProjectileAimController*>(p10)->Flags &= 0xFFFFBFFFU;
         void* p18 = self->spSuppressionAimController;
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p18) + 0x34) |= 2U;
+        reinterpret_cast<CombatProjectileAimController*>(p18)->Flags |= 2U;
         CombatAimController_ClearAim(p18);
         self->pCurrentAimController = self->spAimController;
     }
@@ -5006,16 +5012,16 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorGunFire_ctor(VtableObje
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunFire_ctor
 
 // @f4 0x140895410
-struct CombatBehaviorNode {
+struct CombatBehaviorTreeNodeObject {
     const void* const* dispatch;
 };
 
 extern "C" {
     extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorGunFireCharge_vftable[];
-    void CombatBehaviorTreeNode_ctor(CombatBehaviorNode*);
+    void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject*);
 }
 
-CombatBehaviorNode* CombatBehaviorTreeNodeObject_CombatBehaviorGunFireCharge_ctor(CombatBehaviorNode* node)
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorGunFireCharge_ctor(CombatBehaviorTreeNodeObject* node)
 {
     CombatBehaviorTreeNode_ctor(node);
     node->dispatch = CombatBehaviorTreeNodeObject_CombatBehaviorGunFireCharge_vftable;

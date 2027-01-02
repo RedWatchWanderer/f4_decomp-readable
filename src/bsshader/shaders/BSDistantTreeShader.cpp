@@ -10,7 +10,7 @@
 #include "types/BSDistantTreeShader.h"
 #include "types/BSShaderProperty.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142889380  bsshader/shaders/BSDistantTreeShader.cpp:48
 namespace ns_BSDistantTreeShader_ctor {
@@ -310,7 +310,7 @@ BSDistantTreeShader* BSDistantTreeShader_ScalarDeletingDestructor(BSDistantTreeS
     BSShader_DeleteShaders(object);
     BSShader_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

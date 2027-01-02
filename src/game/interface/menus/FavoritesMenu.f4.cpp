@@ -6,6 +6,7 @@
 #include "BaseFormComponent.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSTEventSink.h"
@@ -45,18 +46,6 @@
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_FavoritesManager_ShouldHandleEvent {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x14126f6c0 (function name and its parameter)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and layout names of the stand-in
@@ -877,18 +866,6 @@ namespace ns_FavoritesManager_Revert {
 // src: PDB 1.10.155 (class, struct, member, method and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
-
 class TESBoundObject;
 
 // src: PDB 1.10.155 (struct template BSTScatterTableDefaultHashPolicy)
@@ -1480,9 +1457,6 @@ class QueuedFile {
 public:
   QueuedFile(IO_TASK_PRIORITY, QueuedFile *, bool);
   virtual ~QueuedFile();
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   void QueueMe();
 
   char queueState[0x28];
@@ -1927,7 +1901,7 @@ void FavoritesMenu_dtor(FavoritesMenu* apThis)
         spInputLayer = 0;
         if (BSInputEnableLayer_DecRef((void*)layer) == 0)
         {
-            MemoryManager::Instance().Deallocate((void*)layer, false);
+            operator delete((void*)layer);
         }
     }
 

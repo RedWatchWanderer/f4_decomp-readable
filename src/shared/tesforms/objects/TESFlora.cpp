@@ -21,7 +21,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1403134f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -108,6 +108,12 @@ bool TESFlora_lambda_4b841932_operator_call(void* context, ManagedObject* const&
 
 // @f4 0x140313600  shared/tesforms/objects/TESFlora.cpp:59
 namespace ns_TESFlora_ctor {
+struct TESFlora
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+};
+
 uint64_t TESObjectACTI_ctor();
 uint64_t TESProduceForm_ctor(uint64_t);
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
@@ -131,7 +137,7 @@ uint64_t TESFlora_ctor(uint64_t self)
     TESProduceForm_ctor(self + 0x148);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESFlora_vftable_TESBoundAnimObject);
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESFlora_vftable_TESFullName);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x29;
+    reinterpret_cast<TESFlora*>(self)->cFormType = 0x29;
     *reinterpret_cast<uint64_t*>(self + 0x78) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSModelMaterialSwap);
     *reinterpret_cast<uint64_t*>(self + 0xb8) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSDestructibleObjectForm);
     *reinterpret_cast<uint64_t*>(self + 0xc8) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSOpenCloseForm);
@@ -727,7 +733,7 @@ ConcreteFormFactory<TESFlora, 41>* ConcreteFormFactory_TESFlora_41_scalar_deleti
 {
     object->ConcreteFormFactory<TESFlora, 41>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -758,7 +764,7 @@ ConcreteFormFactory<TESFlora, 41>* ConcreteObjectFormFactory_TESFlora_41_21_3_sc
 {
     object->ConcreteFormFactory<TESFlora, 41>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -774,7 +780,7 @@ TESFlora* TESFlora_scalar_deleting_dtor(TESFlora* flora, uint32_t flags)
     TESFlora_dtor(flora);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(flora, false);
+        operator delete(flora);
     }
     return flora;
 }
@@ -802,7 +808,7 @@ TESFlora* ConcreteFormFactory<TESFlora, static_cast<ENUM_FORM_ID>(41)>::DoCreate
     const int initialized = 2;
 
     const size_t formSize = 0x168;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESFlora_ctor(storage);
     }

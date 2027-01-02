@@ -1,6 +1,6 @@
 // Functions of shared/pathfinding/searches/PathingRequestFlyAction in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -181,26 +181,17 @@ uint64_t PathingRequestFly_CopyTo(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void PathingRequestFlyAction_CopyTo(uint64_t self, uint64_t apDest, uint64_t arg3, uint64_t arg4)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x160);
-    *reinterpret_cast<uint32_t*>(apDest + 0x160) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x164);
-    *reinterpret_cast<uint32_t*>(apDest + 0x164) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x168);
-    *reinterpret_cast<uint32_t*>(apDest + 0x168) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(self + 0x16c);
-    *reinterpret_cast<uint32_t*>(apDest + 0x16c) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(self + 0x170);
-    *reinterpret_cast<uint32_t*>(apDest + 0x170) = value9;
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(self + 0x178);
-    *reinterpret_cast<uint64_t*>(apDest + 0x178) = value11;
-    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(self + 0x180);
-    *reinterpret_cast<uint64_t*>(apDest + 0x180) = value13;
-    const uint64_t value15 = *reinterpret_cast<const uint64_t*>(self + 0x188);
-    *reinterpret_cast<uint64_t*>(apDest + 0x188) = value15;
+    *reinterpret_cast<uint32_t*>(apDest + 0x160) = *reinterpret_cast<const uint32_t*>(self + 0x160);
+    *reinterpret_cast<uint32_t*>(apDest + 0x164) = *reinterpret_cast<const uint32_t*>(self + 0x164);
+    *reinterpret_cast<uint32_t*>(apDest + 0x168) = *reinterpret_cast<const uint32_t*>(self + 0x168);
+    *reinterpret_cast<uint32_t*>(apDest + 0x16c) = *reinterpret_cast<const uint32_t*>(self + 0x16c);
+    *reinterpret_cast<uint32_t*>(apDest + 0x170) = *reinterpret_cast<const uint32_t*>(self + 0x170);
+    *reinterpret_cast<uint64_t*>(apDest + 0x178) = *reinterpret_cast<const uint64_t*>(self + 0x178);
+    *reinterpret_cast<uint64_t*>(apDest + 0x180) = *reinterpret_cast<const uint64_t*>(self + 0x180);
+    *reinterpret_cast<uint64_t*>(apDest + 0x188) = *reinterpret_cast<const uint64_t*>(self + 0x188);
     const uint8_t value17 = *reinterpret_cast<const uint8_t*>(self + 0x190);
     *reinterpret_cast<uint8_t*>(apDest + 0x190) = static_cast<uint8_t>(static_cast<uint32_t>(value17));
-    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(self + 0x194);
-    *reinterpret_cast<uint32_t*>(apDest + 0x194) = value19;
+    *reinterpret_cast<uint32_t*>(apDest + 0x194) = *reinterpret_cast<const uint32_t*>(self + 0x194);
     PathingRequestFly_CopyTo(self, apDest, arg3, arg4);
 }
 
@@ -699,7 +690,7 @@ IBSTCreator<BSPathingRequest>* IBSTCreator<BSPathingRequest>::AutoRegisterCreato
     this->IBSTCreator::~IBSTCreator();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -716,7 +707,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFlyAction(Polymorph
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -734,7 +725,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if (shouldDeallocate & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -758,7 +749,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestFlyAction_ScalarD
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -773,7 +764,7 @@ void* PathingRequestFlyAction_scalar_deleting_dtor(void* apArg1, int apArg2)
     PathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -801,7 +792,7 @@ PathingRequestFlyAction* BSTDerivedCreator<PathingRequestFlyAction, BSPathingReq
     const int initialized = 2;
 
     const size_t objectSize = 0x198;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return PathingRequestFlyAction_ctor(storage);
     }

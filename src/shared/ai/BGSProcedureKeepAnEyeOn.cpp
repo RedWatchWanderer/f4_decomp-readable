@@ -35,7 +35,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1406e6e70  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -328,11 +329,8 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, layout::BGSProcessContex
     __int64 ptr3;
     TESQuest* quest;
     __int64 value3;
-    __int64 value4;
     __int64 ptr4;
-    __int64 value5;
     __int64 end;
-    __int64 value7;
     __int64 cursor;
     __int64 ptr5;
     int value8;
@@ -356,13 +354,10 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, layout::BGSProcessContex
         spref.fifth = reinterpret_cast<__int64>(quest);
         if (ptr3 != 0) {
             value3 = ((Callback)*(__int64*)((char*)*(__int64*)ptr3 + 0x58))(ptr3);
-            value4 = value3;
             if (value3 != 0) {
                 ptr4 = ObjectListIterInterface_Begin(value3, (__int64)&spref.third);
-                value5 = (__int64)&end;
-                value7 = value4;
                 cursor = *(__int64*)ptr4;
-                ObjectListIterInterface_End(value7, value5);
+                ObjectListIterInterface_End(value3, (__int64)&end);
                 if (cursor == end) return;
                 do {
                     ptr5 = *(__int64*)(cursor + 0x30);
@@ -373,7 +368,7 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, layout::BGSProcessContex
                     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(fourth2, value10);
                     ptr6 = spref.first;
                     if (ptr6 != 0) {
-                        value11 = *(unsigned char*)(ptr6 + 0x1a) == 65 ? ptr6 : 0;
+                        value11 = reinterpret_cast<TESObjectREFR*>(ptr6)->cFormType == 65 ? ptr6 : 0;
                         if (value11 != 0) {
                             cursor = BGSProcedureKeepAnEyeOn_ConsiderPursuingActor(value, value11, obj) != 0 ? end : cursor;
                         }
@@ -392,7 +387,7 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, layout::BGSProcessContex
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(fourth3, second2);
             ptr8 = spref.second;
             if (ptr8 != 0) {
-                value15 = *(unsigned char*)(ptr8 + 0x1a) == 65 ? ptr8 : 0;
+                value15 = reinterpret_cast<TESObjectREFR*>(ptr8)->cFormType == 65 ? ptr8 : 0;
                 if (value15 != 0) {
                     BGSProcedureKeepAnEyeOn_ConsiderPursuingActor(value, value15, obj);
                 }
@@ -1545,7 +1540,7 @@ AutoRegisterCreator* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureKeepAn
     creator->vftable = IBSTCreator_IProcedure_vftable;
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1562,7 +1557,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureKeepAnEyeOn(Polymorph
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1578,7 +1573,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureKeepAnEyeOnParamTypes(voi
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1602,7 +1597,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureKeepAnEyeOn_ScalarDeletin
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1626,7 +1621,7 @@ void* BGSProcedureKeepAnEyeOn::BGSProcedureKeepAnEyeOn_scalar_deleting_dtor(unsi
 {
 	this->BGSProcedureKeepAnEyeOn::~BGSProcedureKeepAnEyeOn();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

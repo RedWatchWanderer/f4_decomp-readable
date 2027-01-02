@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BaseFormComponent.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdlib.h>
 #include "NiRefObject.h"
@@ -161,7 +162,7 @@ void ContainerObject_dtor(ContainerObject* holder)
     if (record)
     {
         ContainerItemExtra_dtor(record);
-        MemoryManager::Instance().Deallocate(record, false);
+        operator delete(record);
     }
 }
 }   // namespace ns_ContainerObject_dtor
@@ -179,20 +180,18 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void ContainerObject_InitItem(uint64_t self, uint64_t apOwner)
 {
-    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    uint32_t tempint = value101;
+    uint32_t tempint = *reinterpret_cast<const uint32_t*>(self + 0x8);
     const uint64_t callResult291 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&tempint), callResult291);
-    const uint32_t value471 = tempint;
-    const uint64_t callResult511 = TESForm_GetFormByNumericID(value471);
+    const uint64_t callResult511 = TESForm_GetFormByNumericID(tempint);
     const uint64_t callResult831 = RTDynamicCast(callResult511, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESBoundObject_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = callResult831;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<ContainerObject*>(self)->pObj) = callResult831;
     if (callResult831 == 0) {
         if (apOwner != 0) {
             reinterpret_cast<TESForm*>(apOwner)->GetFormEditorIDLength();
         }
     }
-    const uint64_t itemExtra = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t itemExtra =reinterpret_cast<const uint64_t&>(reinterpret_cast<ContainerObject*>(self)->pItemExtra);
     if (itemExtra != 0) {
         ContainerItemExtra_InitItem(itemExtra, apOwner);
     }
@@ -407,16 +406,16 @@ void TESContainer::InitComponent(void* apOwner)
             if (extra != nullptr)
             {
                 ContainerItemExtra_dtor(extra);
-                MemoryManager::Instance().Deallocate(extra, false);
+                operator delete(extra);
             }
-            MemoryManager::Instance().Deallocate(pobj, false);
+            operator delete(pobj);
         }
     }
 
     if (uiNumContainerObjects == 0)
     {
         ContainerObject** objects = pContainerObjectsA;
-        MemoryManager::Instance().Deallocate(objects, false);
+        operator delete[](objects);
     }
 
     etMemContextS = scope.saved;
@@ -471,9 +470,9 @@ void TESContainer::RemoveContainerObject(ContainerObject* apCObj)
         ContainerItemExtra* extra = apCObj->pItemExtra;
         if (extra) {
             ContainerItemExtra_dtor(extra);
-            MemoryManager::Instance().Deallocate(extra, false);
+            operator delete(extra);
         }
-        MemoryManager::Instance().Deallocate(apCObj, false);
+        operator delete(apCObj);
     }
     scope.Restore();
 }
@@ -1010,7 +1009,7 @@ void* ContainerItemExtra_scalar_deleting_dtor(void* object, uint32_t flags)
     ContainerItemExtra_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1035,12 +1034,12 @@ ContainerObject* ContainerObject_scalar_deleting_dtor(ContainerObject* apArg1, i
     {
         void* value = apArg1->pItemExtra;
         ContainerItemExtra_dtor(apArg1->pItemExtra, apArg2);
-        MemoryManager::Instance().Deallocate(value, false);
+        operator delete(value);
         value5 = value;
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1068,7 +1067,7 @@ TESContainer_scalar_deleting_dtor::TESContainer_scalar_deleting_dtor(int flag)
     TESContainer_FreeObjectList(this);
     vptr = BaseFormComponent_vftable;
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 }   // namespace ns_TESContainer_scalar_deleting_dtor

@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include <float.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include "BSTEventSink.h"
 #include <stdint.h>
@@ -448,12 +449,6 @@ template <class T> struct ClipMap {
 struct LoadedGraphData {
   ClipMap<const ClipGeneratorData *> mClipGenerators;
   ~LoadedGraphData();
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
 };
 typedef ClipMap<const LoadedGraphData *> GraphMap;
 extern bool BSTScatterTableKernel_SetAt_BSFixedString_LoadedGraphData_NoOpPreviousValueFunctor(GraphMap::Storage *, GraphMap::Entry *, unsigned,
@@ -751,10 +746,10 @@ extern "C" void BoundAnimationData_dtor(BoundAnimationData* self)
     BSFixedString_dtor(&self->AnimationFilepath);
 
     void* first = (void*)((uintptr_t)self->Rotation_InterpolatorDataA & ~(uintptr_t)1);
-    MemoryManager::Instance().Deallocate(first, false);
+    operator delete[](first);
 
     void* second = (void*)((uintptr_t)self->Translation_InterpolatorDataA & ~(uintptr_t)1);
-    MemoryManager::Instance().Deallocate(second, false);
+    operator delete[](second);
 }
 }   // namespace ns_BoundAnimationData_dtor
 
@@ -775,6 +770,7 @@ static __forceinline void Help_1(unsigned int& v1001, __int64& a0, __int64& v100
 
 void BoundAnimationData_GetTranslationAtTime(__int64 self, __int64 afDelta, __int64 arOut)
 {
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arOut);
     unsigned int v1001;
     __int64 v1002;
     unsigned int v1003;
@@ -792,14 +788,22 @@ void BoundAnimationData_GetTranslationAtTime(__int64 self, __int64 afDelta, __in
             return;
         }
     }
-    *(float*)((char*)(arOut)) = NiPoint3_ZERO;
-    *(float*)((char*)(arOut) + 4) = NiPoint3_ZERO_y;
-    *(float*)((char*)(arOut) + 8) = NiPoint3_ZERO_z;
+    pNiPoint3->x = NiPoint3_ZERO;
+    pNiPoint3->y = NiPoint3_ZERO_y;
+    pNiPoint3->z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_BoundAnimationData_GetTranslationAtTime
 
 // @f4 0x141610650  bsanimation/AnimationClipDataSingleton.cpp:1331
 namespace ns_BoundAnimationData_GetRotationAtTime {
+struct NiQuaternion
+{
+    int m_fW; // +0x0
+    int m_fX; // +0x4
+    int m_fY; // +0x8
+    int m_fZ; // +0xC
+};
+
 extern unsigned char NiQuaternion_IDENTITY[];
 extern unsigned char NiQuaternion_IDENTITY_m_fX[];
 extern unsigned char NiQuaternion_IDENTITY_m_fY[];
@@ -816,6 +820,7 @@ static __forceinline void Help_1(unsigned int& v1001, __int64& a0, __int64& v100
 
 int BoundAnimationData_GetRotationAtTime(__int64 self, __int64 afDelta, __int64 arOut)
 {
+    NiQuaternion* pNiQuaternion = reinterpret_cast<NiQuaternion*>(arOut);
     unsigned int v1001;
     __int64 v1002;
     unsigned int v1003;
@@ -839,13 +844,13 @@ int BoundAnimationData_GetRotationAtTime(__int64 self, __int64 afDelta, __int64 
       }
     }
     v1006 = (unsigned int)(*(int*)NiQuaternion_IDENTITY);
-    *(int*)((char*)(arOut)) = (int)(v1006);
+    pNiQuaternion->m_fW = (int)(v1006);
     v1007 = (unsigned int)(*(int*)NiQuaternion_IDENTITY_m_fX);
-    *(int*)((char*)(arOut) + 4) = (int)(v1007);
+    pNiQuaternion->m_fX = (int)(v1007);
     v1008 = (unsigned int)(*(int*)NiQuaternion_IDENTITY_m_fY);
-    *(int*)((char*)(arOut) + 8) = (int)(v1008);
+    pNiQuaternion->m_fY = (int)(v1008);
     v1009 = (unsigned int)(*(int*)NiQuaternion_IDENTITY_m_fZ);
-    *(int*)((char*)(arOut) + 12) = (int)(v1009);
+    pNiQuaternion->m_fZ = (int)(v1009);
     return (int)(v1009);
 }
 }   // namespace ns_BoundAnimationData_GetRotationAtTime
@@ -898,8 +903,7 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
 
 void BoundAnimationData_AttachToSingleton(BoundAnimationData* self)
 {
-    const uint8_t value1 = self->bBindingsAddedToSingleton;
-    if (value1 != 0) {
+    if (self->bBindingsAddedToSingleton != 0) {
         return;
     }
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
@@ -916,13 +920,13 @@ void BoundAnimationData_AttachToSingleton(BoundAnimationData* self)
 namespace ns_BSTInterpolatorData_NiPoint3_GetZeroItem {
 extern char NiPoint3_ZERO;
 
-class BGSProcedureRangeExecState
+class BSTInterpolatorData
 {
 public:
     const void* BSTInterpolatorData_NiPoint3_GetZeroItem() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTInterpolatorData_NiPoint3_GetZeroItem() const
+const void* BSTInterpolatorData::BSTInterpolatorData_NiPoint3_GetZeroItem() const
 {
     return &NiPoint3_ZERO;
 }
@@ -932,13 +936,13 @@ const void* BGSProcedureRangeExecState::BSTInterpolatorData_NiPoint3_GetZeroItem
 namespace ns_BSTInterpolatorData_NiQuaternion_GetZeroItem {
 extern char NiQuaternion_IDENTITY;
 
-class BGSProcedureRangeExecState
+class BSTInterpolatorData
 {
 public:
     const void* BSTInterpolatorData_NiQuaternion_GetZeroItem() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTInterpolatorData_NiQuaternion_GetZeroItem() const
+const void* BSTInterpolatorData::BSTInterpolatorData_NiQuaternion_GetZeroItem() const
 {
     return &NiQuaternion_IDENTITY;
 }
@@ -955,13 +959,14 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
 
 uint64_t BoundAnimationData_ctor(uint64_t self, uint64_t arAnimationFilepathC, float aDurationC, uint64_t arTranslationDataAC, uint64_t arRotationDataAC, uint8_t aEventCount, bool abShouldBoundAnimationsAddToSingletonC)
 {
-    *reinterpret_cast<uint32_t*>(self) = 0;
+    BoundAnimationData* pThis = reinterpret_cast<BoundAnimationData*>(self);
+    pThis->uiRefCount = 0;
     BSTInterpolatorData_NiPoint3_ctor((self + 8), arTranslationDataAC, 1);
     BSTInterpolatorData_NiQuaternion_ctor(self + 0x18, arRotationDataAC, 1);
     BSFixedString_ctor_2(self + 0x28, arAnimationFilepathC);
-    *reinterpret_cast<float*>(self + 0x30) = aDurationC;
-    *reinterpret_cast<uint8_t*>(self + 0x34) = static_cast<uint8_t>(static_cast<uint32_t>(aEventCount));
-    *reinterpret_cast<uint8_t*>(self + 0x35) = static_cast<uint8_t>(static_cast<uint32_t>(abShouldBoundAnimationsAddToSingletonC));
+    pThis->Duration = aDurationC;
+    pThis->EventCount = static_cast<uint8_t>(static_cast<uint32_t>(aEventCount));
+    pThis->bBindingsAddedToSingleton = static_cast<uint8_t>(static_cast<uint32_t>(abShouldBoundAnimationsAddToSingletonC));
     const uint64_t value8 = BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
     if (value8 == 0) {
         return self;
@@ -1798,7 +1803,7 @@ BSTInterpolatorData_NiPoint3* BSTInterpolatorData_NiPoint3_ctor(BSTInterpolatorD
 
     size_t allocSize = (size_t)count * 14;
 
-    char* buffer = (char*)MemoryManager::Instance().Allocate(allocSize, 0, false);
+    char* buffer = (char*)operator new[](allocSize);
     thisPtr->InterpolatorDataA = (uintptr_t)buffer;
 
     uintptr_t base = (uintptr_t)buffer & ~(uintptr_t)1;
@@ -2540,8 +2545,8 @@ template void BSTDefaultScatterTable<SubgraphIdentifier, SubgraphClipData*>::Tab
 namespace ns_BSTScatterTableBase_KillTable_BoundAnimationData {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -2562,16 +2567,16 @@ void BSTScatterTableBase_KillTable_BoundAnimationData(BSTScatterTableBase* conta
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSFixedString_dtor(pentry);
             }
             ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -2618,7 +2623,7 @@ void BSTScatterTableBase_KillTable_LoadedGraphData(BSTScatterTableBase* containe
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -2665,7 +2670,7 @@ void BSTScatterTableBase_KillTable_BSFixedString_ClipGeneratorData(BSTScatterTab
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -2767,7 +2772,7 @@ void BSTScatterTableBase_KillTable_SubgraphIdentifier_SubgraphClipData_BSContain
         if (abFreeMemory)
         {
             entry = self->pTable;
-            MemoryManager::Instance().Deallocate(entry, false);
+            ourFree(entry);
             self->uiSize = 0;
             self->pTable = nullptr;
         }
@@ -2832,7 +2837,7 @@ void BSTScatterTableBase::Clear(void* aFunctor, bool abFreeMemory)
                 if (pObject != NULL)
                 {
                     LoadedGraphData_dtor(pObject);
-                    MemoryManager::Instance().Deallocate(pObject, false);
+                    operator delete(pObject);
                 }
                 pentry->pNext = NULL;
                 pentry->Key.~BSFixedString();
@@ -2842,7 +2847,7 @@ void BSTScatterTableBase::Clear(void* aFunctor, bool abFreeMemory)
         if (abFreeMemory)
         {
             BSTScatterTableEntry_BSFixedString_LoadedGraphData_ptr* pData = this->pTable;
-            MemoryManager::Instance().Deallocate(pData, false);
+            ourFree(pData);
             this->uiSize = 0;
             this->pTable = NULL;
         }
@@ -2923,7 +2928,7 @@ void __fastcall BSTScatterTableBase_KillTable_ClipGeneratorData_BSContainer(BSTS
         if (abFreeMemory)
         {
             BSTScatterTableEntry_BSFixedString_ClipGeneratorData_ptr *block = table->pTable;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             table->uiSize = 0;
             table->pTable = nullptr;
         }
@@ -4235,8 +4240,7 @@ uint64_t BSFixedString_ctor_2();
 uint64_t BSTScatterTableDefaultKVStorage_BSFixedString_BSTTuple_float_bool_ctor(uint64_t self, uint64_t aKey, uint64_t aValue)
 {
     BSFixedString_ctor_2();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(aValue);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value2;
+    *reinterpret_cast<uint32_t*>(self + 0x8) = *reinterpret_cast<const uint32_t*>(aValue);
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(aValue + 0x4);
     *reinterpret_cast<uint8_t*>(self + 0xc) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
     return self;
@@ -4375,7 +4379,7 @@ uint64_t BSTScatterTableEntry_ctor_BSFixedString_BSTScatterTableDefaultKVStorage
 {
     BSFixedString_ctor_2(self, aKey);
     BSFixedString_ctor_2(self + 0x8, aValue);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = apNext;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<BSTScatterTableEntry<BSFixedString,BSFixedString,BSTScatterTableDefaultKVStorage>*>(self)->pNext) = apNext;
     return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_BSFixedString_BSTScatterTableDefaultKVStorage
@@ -4755,7 +4759,7 @@ struct BSTInterpolatorData_NiPoint3
 void BSTInterpolatorData_NiPoint3_dtor(BSTInterpolatorData_NiPoint3* reference)
 {
     void* object = (void*)((uintptr_t)reference->InterpolatorDataA & 0xfffffffffffffffeULL);
-    MemoryManager::Instance().Deallocate(object, false);
+    operator delete[](object);
 }
 }   // namespace ns_BSTInterpolatorData_NiPoint3_dtor
 
@@ -4769,7 +4773,7 @@ struct BSTInterpolatorData_NiQuaternion
 void BSTInterpolatorData_NiQuaternion_dtor(BSTInterpolatorData_NiQuaternion* reference)
 {
     void* object = (void*)((uintptr_t)reference->InterpolatorDataA & 0xfffffffffffffffeULL);
-    MemoryManager::Instance().Deallocate(object, false);
+    operator delete[](object);
 }
 }   // namespace ns_BSTInterpolatorData_NiQuaternion_dtor
 
@@ -4803,7 +4807,7 @@ void BSFixedString_dtor(TableEntry* entry);
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    ourFree(memory);
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
@@ -4864,7 +4868,7 @@ void BSFixedString_dtor(TableEntry* entry);
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    ourFree(memory);
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
@@ -4925,7 +4929,7 @@ void BSFixedString_dtor(TableEntry* entry);
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    ourFree(memory);
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
@@ -4969,8 +4973,8 @@ struct BSFixedString {
 
 struct Entry {
     BSFixedString key;
-    uint64_t field_08;
-    void* field_10;
+    uint64_t Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -4991,9 +4995,9 @@ void BSTScatterTableBase_dtor_BSTTuple_float(BSTScatterTableBase* container) {
     Entry* entry = container->pTable;
     if (entry) {
         for (uint32_t remaining = container->uiSize; remaining-- != 0;) {
-            if (entry->field_10) {
-                BSTScatterTableKernel_NoOpFunctor_BSTTuple_float(entry, &entry->field_08);
-                entry->field_10 = 0;
+            if (entry->pNext) {
+                BSTScatterTableKernel_NoOpFunctor_BSTTuple_float(entry, &entry->Value);
+                entry->pNext = 0;
                 entry->key.~BSFixedString();
             }
             ++entry;
@@ -5067,7 +5071,7 @@ void BSTScatterTableBase_dtor_ClipGeneratorData(Object2* object);
 
 static inline void FreeMemory(void* ptr)
 {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    ourFree(ptr);
 }
 
 void LoadedGraphData_dtor(LoadedGraphData* object)
@@ -5113,8 +5117,7 @@ uint64_t SubgraphAndOffsetDBData_dtor(SubgraphAndOffsetDBData* self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(SubgraphAndOffsetDBData_vftable);
     const uint64_t value191 = BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
     if (value191 != 0) {
-        const uint64_t value311 = self->IdentifierForData.ulIdentifier;
-        if (value311 != 0) {
+        if (self->IdentifierForData.ulIdentifier != 0) {
             AnimationClipDataSingleton_RemoveSubgraphAndOffsetData(value191, reinterpret_cast<uint64_t>(&self->IdentifierForData));
         }
     }
@@ -5166,7 +5169,7 @@ namespace ns_BoundAnimationData_operator_delete {
 void BoundAnimationData_operator_delete(void* apMem)
 {
     if (apMem != 0) {
-        MemoryManager::Instance().Deallocate(apMem, false);
+        ourFree(apMem);
     }
 }
 }   // namespace ns_BoundAnimationData_operator_delete
@@ -5176,7 +5179,7 @@ namespace ns_ClipGeneratorData_operator_delete {
 void ClipGeneratorData_operator_delete(void* apMem)
 {
     if (apMem != 0) {
-        MemoryManager::Instance().Deallocate(apMem, false);
+        ourFree(apMem);
     }
 }
 }   // namespace ns_ClipGeneratorData_operator_delete
@@ -5458,7 +5461,7 @@ uint32_t BSContainer_HashMapDeleter_operator_call_SubgraphClipData(void* context
     if (apItem)
     {
         apItem->Release();
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
     return BSContainer::Continue;
 }
@@ -5475,7 +5478,7 @@ int32_t BSContainer_HashMapDeleter_BSFixedString_LoadedGraphData_operator_call(v
     if (apItem)
     {
         LoadedGraphData_dtor(apItem);
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
     return BSContainer::Continue;
 }
@@ -5490,7 +5493,7 @@ int BSContainer_HashMapDeleter_BSFixedString_ClipGeneratorData_operator_call(voi
     if (apItem != 0)
     {
         BSFixedString_dtor(apItem, apArg2, apItem);
-        MemoryManager::Instance().Deallocate(apItem, false);
+        ourFree(apItem);
     }
     return BSContainer::Continue;
 }
@@ -5514,7 +5517,7 @@ IBSTCreator<BSAnimationDBData>* AutoRegisterCreator_SubgraphAndOffsetDBData_Scal
 {
     object->IBSTCreator<BSAnimationDBData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5537,7 +5540,7 @@ void* IBSTCreator<BSAnimationDBData>::AutoRegisterFactory_scalar_deleting_dtor_S
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -5561,7 +5564,7 @@ IBSTCreator<BSAnimationDBData>* BSTDerivedCreator_SubgraphAndOffsetDBData_Scalar
 {
     creator->IBSTCreator<BSAnimationDBData>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -5583,7 +5586,7 @@ BSTScatterTableEntry_SubgraphIdentifier_SubgraphClipData_ptr* BSTScatterTableEnt
     pNext = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5599,7 +5602,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BoundAnimationData(void* apArg1,
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5615,7 +5618,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_LoadedGraphData(void* apArg1, in
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5631,7 +5634,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ClipGeneratorData(void* apArg1, 
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5647,7 +5650,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSTTuple_float(void* apArg1, int
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5695,7 +5698,7 @@ namespace ns_BSTTuple_float_BSFixedString_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Interned engine string.
@@ -5749,7 +5752,7 @@ AnimBoundDataTemp* AnimBoundDataTemp::AnimBoundDataTemp_scalar_deleting_dtor(uin
 {
 	AnimBoundDataTemp_dtor();
 	if (a_flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -5766,7 +5769,7 @@ void AnimationClipDataSingleton_dtor(AnimationClipDataSingleton* clipData);
 
 inline void FreeClipData(void* block)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 
 AnimationClipDataSingleton* AnimationClipDataSingleton::AnimationClipDataSingleton_scalar_deleting_dtor(uint32_t deleteFlags)
@@ -5789,7 +5792,7 @@ void* BoundAnimationData_scalar_deleting_dtor(void* apArg1, int apArg2)
     {
         if (apArg1 != 0)
         {
-            MemoryManager::Instance().Deallocate(apArg1, false);
+            ourFree(apArg1);
         }
     }
     return apArg1;
@@ -5807,7 +5810,7 @@ void* ClipGeneratorData_scalar_deleting_dtor(void* apArg1, int apArg2)
     {
         if (apArg1 != 0)
         {
-            MemoryManager::Instance().Deallocate(apArg1, false);
+            ourFree(apArg1);
         }
     }
     return apArg1;
@@ -5823,7 +5826,7 @@ void* LoadedGraphData_scalar_deleting_dtor(void* apArg1, int apArg2)
     LoadedGraphData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5854,7 +5857,7 @@ void* SubgraphAndOffsetDBData_scalar_deleting_dtor(SubgraphAndOffsetDBData* apAr
     BSAnimationDBData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5884,10 +5887,6 @@ struct SubgraphClipData
     char base[0x10];           // 0x48
 
     void* SubgraphClipData_scalar_deleting_dtor(uint32_t flags);
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 void* SubgraphClipData::SubgraphClipData_scalar_deleting_dtor(uint32_t flags)
@@ -6126,7 +6125,7 @@ void BSTArray_Clear_BoundAnimationData(ElementArray* self, bool abFreeMemory)
                 if (element != nullptr) {
                     if (_InterlockedDecrement(&element->uiRefCount) == 0) {
                         BoundAnimationData_dtor(element);
-                        MemoryManager::Instance().Deallocate(element, false);
+                        ourFree(element);
                     }
                 }
                 ++items;
@@ -6191,7 +6190,7 @@ void BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTScatterTableHeapAlloc
     if (apEntry != 0) {
         BSFixedString_ctor_2(apEntry, aKey);
         BSFixedString_ctor_2(apEntry + 0x8, aValue);
-        *reinterpret_cast<uint64_t*>(apEntry + 0x10) = apNext;
+        reinterpret_cast<uint64_t&>(reinterpret_cast<BSTScatterTableEntry<BSFixedString,BSFixedString,BSTScatterTableDefaultKVStorage>*>(apEntry)->pNext) = apNext;
     }
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTScatterTableHeapAllocator
@@ -6216,7 +6215,7 @@ void SubgraphIdentifier_ctor_BSSubGraphDataTypes(void*);
 
 Result1* BSTDerivedCreator_SubgraphAndOffsetDBData_BSAnimationDBData_Create()
 {
-	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x10, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x10));
 	if (r1)
 	{
 	r1->pVtable = SubgraphAndOffsetDBData_vftable;
@@ -6263,12 +6262,12 @@ template void BSTDefaultScatterTable<SubgraphIdentifier, SubgraphClipData*>::Tab
 namespace ns_BSTScatterTableKernel_DestructEntry_BoundAnimationData {
 void BSFixedString_dtor(void*);
 
-class TESObjectREFR {
+class BSTScatterTableEntry {
 public:
     void BSTScatterTableKernel_DestructEntry_BoundAnimationData();
 };
 
-void TESObjectREFR::BSTScatterTableKernel_DestructEntry_BoundAnimationData()
+void BSTScatterTableEntry::BSTScatterTableKernel_DestructEntry_BoundAnimationData()
 {
     *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x10) = nullptr;
     BSFixedString_dtor(this);
@@ -6311,12 +6310,12 @@ void TESObjectREFR::BSTScatterTableKernel_DestructEntry_ClipGeneratorData()
 namespace ns_BSTScatterTableKernel_DestructEntry_float {
 void BSFixedString_dtor(void*);
 
-class TESObjectREFR {
+class BSTScatterTableEntry {
 public:
     void BSTScatterTableKernel_DestructEntry_float();
 };
 
-void TESObjectREFR::BSTScatterTableKernel_DestructEntry_float()
+void BSTScatterTableEntry::BSTScatterTableKernel_DestructEntry_float()
 {
     *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x10) = nullptr;
     BSFixedString_dtor(this);
@@ -6406,7 +6405,7 @@ void BSTArray_DestructItems_BoundAnimationData(BSTArray* buffer, uint32_t aiStar
         BoundAnimationData* object = *entry;
         if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
             BoundAnimationData_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 }
@@ -6531,13 +6530,13 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTScatterTableHeapAllocator(BS
 namespace ns_SubgraphAndOffsetDBData_GetDBDataTypeImpl {
 extern char SubgraphClipDataDBDataNameSC;
 
-class BGSProcedureRangeExecState
+class SubgraphAndOffsetDBData
 {
 public:
     const void* SubgraphAndOffsetDBData_GetDBDataTypeImpl() const;
 };
 
-const void* BGSProcedureRangeExecState::SubgraphAndOffsetDBData_GetDBDataTypeImpl() const
+const void* SubgraphAndOffsetDBData::SubgraphAndOffsetDBData_GetDBDataTypeImpl() const
 {
     return &SubgraphClipDataDBDataNameSC;
 }
@@ -6749,7 +6748,7 @@ void ReleaseReferencedResourceStorage(BoundAnimationData* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BoundAnimationData_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        ourFree(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BoundAnimationData_Release
@@ -6975,64 +6974,45 @@ void BSCRC32_GenerateCRC_uint64(__int64, __int64, int);
 void init_registerASubgraphAndOffsetDBData(void)
 {
     {
-        __int64 v1003;
         __int64 v_lh2;
         __int64 bSAnimationDBData;
-        __int64 v1017;
-        __int64 v1018;
-        unsigned int v1019;
         __int64 v1020;
         unsigned int v1034;
         int v_lh1;
         __int64 v1035;
         __int64 v1036;
         __int64 v1037;
-        unsigned int v1038;
         __int64 v1039;
-        __int64 v1040;
         unsigned char bShkbHkxDB;
-        __int64 v1054;
         __int64 v1068;
         __int64 v1069;
         __int64 v1070;
         __int64 v1071;
-        unsigned int v1072;
-        __int64 v1073;
         unsigned char bShkbHkxDB2;
         char v_lh0;
-        v1003 = (__int64)registerASubgraphAndOffsetDBData;
-        v_lh2 = v1003;
+        v_lh2 = (__int64)registerASubgraphAndOffsetDBData;
         bSAnimationDBData = BSTSingletonImplicit_QInstance_BSAnimationDBData();
-        v1017 = *(__int64*)SubgraphClipDataDBDataNameSC;
-        v1018 = (__int64)&v_lh1;
-        v1019 = (unsigned int)0;
         v1020 = bSAnimationDBData + (__int64)8;
-        BSCRC32_GenerateCRC_uint64(v1018, v1017, (int)(v1019));
+        BSCRC32_GenerateCRC_uint64((__int64)&v_lh1, *(__int64*)SubgraphClipDataDBDataNameSC, (int)(0));
         v1034 = (unsigned int)(v_lh1);
         v1035 = *(__int64*)((char*)(v1020) + 792);
         v1036 = (__int64)&v_lh0;
         v1037 = (__int64)SubgraphClipDataDBDataNameSC;
-        v1038 = v1034;
         v1039 = (__int64)&v_lh2;
-        v1040 = v1020;
-        bShkbHkxDB = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(v1040, v1035, (int)(v1038), v1037, v1039, v1036);
+        bShkbHkxDB = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(v1020, v1035, (int)(v1034), v1037, v1039, v1036);
         if (bShkbHkxDB == (unsigned char)0) {
             do {
-                v1054 = v1020;
-                BSTScatterTableBase_Rehash_BSAnimationDBData(v1054);
+                BSTScatterTableBase_Rehash_BSAnimationDBData(v1020);
                 v1068 = *(__int64*)((char*)(v1020) + 792);
                 v1069 = (__int64)&v_lh0;
                 v1070 = (__int64)&v_lh2;
                 v1071 = (__int64)SubgraphClipDataDBDataNameSC;
-                v1072 = v1034;
-                v1073 = v1020;
-                bShkbHkxDB2 = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(v1073, v1068, (int)(v1072), v1071, v1070, v1069);
+                bShkbHkxDB2 = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(v1020, v1068, (int)(v1034), v1071, v1070, v1069);
             } while (bShkbHkxDB2 == (unsigned char)0);
         }
     }
-    __int64 v1087 = (__int64)AutoRegisterCreator_vftable_SubgraphAndOffsetDBData;
     __int64 v1088 = (__int64)atexit_registerASubgraphAndOffsetDBData;
-    *(__int64*)registerASubgraphAndOffsetDBData = v1087;
+    *(__int64*)registerASubgraphAndOffsetDBData = (__int64)AutoRegisterCreator_vftable_SubgraphAndOffsetDBData;
     atexit((void (*)())v1088);
 }
 }   // namespace ns_init_registerASubgraphAndOffsetDBData

@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <new>
 #include "BSPathingLocation.h"
@@ -179,8 +180,6 @@ class PathManagerImpl : public BSThread
 {
 public:
     PathManagerImpl();
-
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     // Forgets the request being served and the request counters.
     void ClearRequests()
@@ -681,7 +680,6 @@ public:
     unsigned char pathData[0xb0 - sizeof(long)];
     BSPathingSolution();
     ~BSPathingSolution();
-    static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 
@@ -1161,7 +1159,7 @@ struct BSRayCastPath {
 };
 extern bool BSTArray_CopyTo_BSPathManager(void *, void *);
 template <class T> inline T *allocatePathObject() {
-  void *p = MemoryManager::Instance().Allocate(sizeof(T), 0, false);
+  void *p = operator new(sizeof(T));
   return p ? new (p) T : 0;
 }
 class PathingTaskData {
@@ -1291,7 +1289,7 @@ struct BSRayCastPath {
 extern bool BSTArray_CopyTo_BSNavmeshEdgeLocation(const void *, void *);
 extern bool BSTArray_CopyTo_BSPathManager(void *, void *);
 template <class T> inline T *allocatePathObject() {
-  void *p = MemoryManager::Instance().Allocate(sizeof(T), 0, false);
+  void *p = operator new(sizeof(T));
   return p ? new (p) T : 0;
 }
 class PathingTaskData {
@@ -1450,9 +1448,6 @@ public:
       bFirstOfJobBatch;
   PathingTaskData(const RequestPtr &, const QueuePtr &);
   ~PathingTaskData();
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 typedef BSTSmartPointer<PathingTaskData> TaskPtr;

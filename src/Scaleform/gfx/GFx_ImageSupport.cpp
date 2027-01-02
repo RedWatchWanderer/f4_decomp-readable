@@ -174,20 +174,20 @@ struct Params
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
     uint8_t pad41[0x7ff];
-    unsigned char m840; // +0x840
+    unsigned char AlphaScanline; // +0x840
     uint8_t pad841[0x43f];
-    unsigned char mc80; // +0xc80
+    unsigned char ScanlineWithAlpha0; // +0xc80
     uint8_t padc81[0xf];
     void* ScanlineWithAlpha0_pReadScanline; // +0xc90
     uint8_t padc98[0x8];
     void* ScanlineWithAlpha0_ReadScanlineSize; // +0xca0
     uint8_t padca8[0x818];
-    unsigned char m14c0; // +0x14c0
+    unsigned char ScanlineWithAlpha1; // +0x14c0
     uint8_t pad14c1[0x83f];
-    unsigned char m1d00; // +0x1d00
+    unsigned char ScanlineWithAlpha2; // +0x1d00
     uint8_t pad1d01[0x83f];
     void* ScanlineWithAlphas[3]; // +0x2540
-    unsigned char m2558; // +0x2558
+    unsigned char FinalScanline; // +0x2558
     uint8_t pad2559[0x103f];
     void* ZlibFile; // +0x3598
     void* Jin; // +0x35a0
@@ -231,15 +231,15 @@ void memset_2(void*, int, void*);
 Params* Scaleform_GFx_Params_ctor(Params* apArg1, void* jin, unsigned int width, int format)
 {
     Scaleform_Render_ImageScanlineBufferImpl_ctor(apArg1, Scaleform::Render::Image_R8G8B8, width, Scaleform::Render::Image_R8G8B8, &apArg1->m40, 0x800);
-    Object2* sub = (Object2*)&apArg1->m840;
+    Object2* sub = (Object2*)&apArg1->AlphaScanline;
     Scaleform_Render_ImageScanlineBufferImpl_ctor(sub, Scaleform::Render::Image_A8, width, Scaleform::Render::Image_A8, &sub->m40, 0x400);
-    Scaleform_Render_ImageScanlineBuffer_2048* sub2 = (Scaleform_Render_ImageScanlineBuffer_2048*)&apArg1->mc80;
+    Scaleform_Render_ImageScanlineBuffer_2048* sub2 = (Scaleform_Render_ImageScanlineBuffer_2048*)&apArg1->ScanlineWithAlpha0;
     Scaleform_Render_ImageScanlineBufferImpl_ctor(sub2, Scaleform::Render::Image_R8G8B8A8, width + 2, Scaleform::Render::Image_R8G8B8A8, sub2->TempBuffer, 0x800);
-    Object4* sub3 = (Object4*)&apArg1->m14c0;
+    Object4* sub3 = (Object4*)&apArg1->ScanlineWithAlpha1;
     Scaleform_Render_ImageScanlineBufferImpl_ctor(sub3, Scaleform::Render::Image_R8G8B8A8, width + 2, Scaleform::Render::Image_R8G8B8A8, sub3->TempBuffer, 0x800);
-    Object5* sub4 = (Object5*)&apArg1->m1d00;
+    Object5* sub4 = (Object5*)&apArg1->ScanlineWithAlpha2;
     Scaleform_Render_ImageScanlineBufferImpl_ctor(sub4, Scaleform::Render::Image_R8G8B8A8, width + 2, Scaleform::Render::Image_R8G8B8A8, sub4->TempBuffer, 0x800);
-    Object6* sub5 = (Object6*)&apArg1->m2558;
+    Object6* sub5 = (Object6*)&apArg1->FinalScanline;
     Scaleform_Render_ImageScanlineBufferImpl_ctor(sub5, Scaleform::Render::Image_R8G8B8A8, width, format, &sub5->m40, 0x1000);
     apArg1->ZlibFile = 0;
     apArg1->Jin = jin;
@@ -342,19 +342,27 @@ uint64_t Scaleform_Render_MemoryBufferImage_dtor(uint64_t self)
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     const uint32_t atomicValue171 = reinterpret_cast<std::atomic<uint32_t>*>((value61 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
     if (atomicValue171 == 0) {
-        const uint64_t value231 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value231);
-        reinterpret_cast<MemoryHeap*>(value231)->Free((value61 & 0xfffffffffffffffcULL));
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free((value61 & 0xfffffffffffffffcULL));
     }
-    const uint64_t value361 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-    reinterpret_cast<DispatchInterface_32*>(value361)->Free(value431);
+    reinterpret_cast<DispatchInterface_32*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<const uint64_t*>(self + 0x38));
     return Scaleform_Render_Image_dtor(self);
 }
 }   // namespace ns_Scaleform_Render_MemoryBufferImage_dtor
 
 // @f4 0x1423020f0
 namespace ns_Scaleform_GFx_MemoryBufferZlibImage_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+struct MemoryBufferZlibImage
+{
+    char pad0[0x58];
+    uint64_t Zlib; // +0x58
+};
+}
+}
+
 class DispatchInterface_40 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -394,20 +402,16 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 uint64_t Scaleform_GFx_MemoryBufferZlibImage_dtor(uint64_t self)
 {
-    const uint64_t oldZlib = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t oldZlib = reinterpret_cast<Scaleform::GFx::MemoryBufferZlibImage*>(self)->Zlib;
     if (oldZlib != 0) {
         Scaleform_RefCountImpl_Release(oldZlib);
     }
     const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     const uint32_t atomicValue311 = reinterpret_cast<std::atomic<uint32_t>*>((value231 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
     if (atomicValue311 == 0) {
-        const uint64_t value371 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value371);
-        reinterpret_cast<MemoryHeap*>(value371)->Free((value231 & 0xfffffffffffffffcULL));
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free((value231 & 0xfffffffffffffffcULL));
     }
-    const uint64_t value501 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value571 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-    reinterpret_cast<DispatchInterface_40*>(value501)->Free(value571);
+    reinterpret_cast<DispatchInterface_40*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<const uint64_t*>(self + 0x38));
     return Scaleform_Render_Image_dtor(self);
 }
 }   // namespace ns_Scaleform_GFx_MemoryBufferZlibImage_dtor
@@ -537,18 +541,12 @@ uint64_t Scaleform_GFx_MemoryBufferZlibImage_scalar_deleting_dtor(uint64_t arg1,
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
     const uint32_t atomicValue371 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>((value291 & 0xfffffffffffffffcULL))->value));
     if (atomicValue371 == 0) {
-        const uint64_t value431 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value431);
-        reinterpret_cast<MemoryHeap*>(value431)->Free((value291 & 0xfffffffffffffffcULL));
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free((value291 & 0xfffffffffffffffcULL));
     }
-    const uint64_t value561 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value631 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-    reinterpret_cast<DispatchInterface_46*>(value561)->Free(value631);
+    reinterpret_cast<DispatchInterface_46*>(Scaleform_Memory_pGlobalHeap)->Free(*reinterpret_cast<const uint64_t*>(arg1 + 0x38));
     Scaleform_Render_Image_dtor(arg1);
     if ((static_cast<uint8_t>(arg2) & 1) != 0) {
-        const uint64_t value871 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value871);
-        reinterpret_cast<DispatchInterface_64*>(value871)->Free(arg1);
+        reinterpret_cast<DispatchInterface_64*>(Scaleform_Memory_pGlobalHeap)->Free(arg1);
     }
     return arg1;
 }

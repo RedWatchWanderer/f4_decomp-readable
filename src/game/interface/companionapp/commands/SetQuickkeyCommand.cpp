@@ -1,7 +1,7 @@
 // Functions of game/interface/companionapp/commands/SetQuickkeyCommand in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "shared/HandleEntry.h"
@@ -218,7 +218,7 @@ void* SetQuickkeyCommand_DoValidate(SetQuickkeyCommand* self)
             bisValid = false;
         }
     }
-    void* memory = MemoryManager::Instance().Allocate(0x10, 0, false);
+    void* memory = operator new(0x10);
     if (memory)
         return PipboyCommandResult_ctor(memory, self->uiId, bisValid, 0);
     return memory;
@@ -234,11 +234,11 @@ struct SetQuickkeyCommand
     uint8_t pad0[0x8];
     int uiId; // +0x8
     uint8_t padc[0x1c];
-    unsigned char m28; // +0x28
+    unsigned char uiItemHandleId; // +0x28
     uint8_t pad29[0x7];
     int iQuickkeySlot; // +0x30
     uint8_t pad34[0x4];
-    unsigned char m38; // +0x38
+    unsigned char StackIds; // +0x38
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
@@ -251,11 +251,11 @@ void* SetQuickkeyCommand_DoExecute(SetQuickkeyCommand* apArg1)
 {
     {
         __int64 tmp;
-        InventoryInterface_Handle_ctor_uint(&tmp, &apArg1->m28);
-        FavoritesManager_SetQuickkeyItem_BSTArray(BSTSingletonSDMBase_pinstanceS_FavoritesManager, &tmp, &apArg1->m38, apArg1->iQuickkeySlot);
+        InventoryInterface_Handle_ctor_uint(&tmp, &apArg1->uiItemHandleId);
+        FavoritesManager_SetQuickkeyItem_BSTArray(BSTSingletonSDMBase_pinstanceS_FavoritesManager, &tmp, &apArg1->StackIds, apArg1->iQuickkeySlot);
         InventoryInterface_Handle_dtor(&tmp);
     }
-    void* memory = MemoryManager::Instance().Allocate(0 + 0x10, 0, false);
+    void* memory = operator new(0 + 0x10);
     if (memory != 0)
     {
         return PipboyCommandResult_ctor(memory, apArg1->uiId, 1, 0);
@@ -453,7 +453,7 @@ SetQuickkeyCommand* SetQuickkeyCommand_scalar_deleting_dtor(SetQuickkeyCommand* 
     PipboyCommand_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

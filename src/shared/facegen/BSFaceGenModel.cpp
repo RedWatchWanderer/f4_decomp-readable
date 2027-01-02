@@ -12,6 +12,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
 #include "shared/ManagedObject.h"
@@ -27,6 +28,8 @@
 #include "types/BSFaceGenModelExtraData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
+#include "fields/BSFaceGenModel.h"
+#include "types/BSFaceGenModelMeshData.h"
 
 // @f4 0x14067e7f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenModel_lambda_3917b636_operator_call {
@@ -75,11 +78,12 @@ bool BSFaceGenModel_lambda_4b841932_operator_call(void* unused, Record** aHandle
 // @f4 0x14067e890  shared/facegen/BSFaceGenModel.cpp:66
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10And18And20(uint8_t* fields) {
-    *reinterpret_cast<uint32_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 32) = 0;
+    BSFaceGenModelMeshData* pThis = reinterpret_cast<BSFaceGenModelMeshData*>(fields);
+    pThis->uiRefCount = 0;
+    reinterpret_cast<uint64_t&>(pThis->spModelRoot) = 0;
+    reinterpret_cast<uint64_t&>(pThis->spModel) = 0;
+    reinterpret_cast<uint64_t&>(pThis->hTri) = 0;
+    reinterpret_cast<uint64_t&>(pThis->spCharGenMorphs) = 0;
     return fields;
 }
 
@@ -92,8 +96,9 @@ extern uint32_t NiRefObject_ms_uiObjects;
 uint64_t * BSFaceGenModel_ctor(uint64_t *self)
 
 {
+  fields::BSFaceGenModel* pThis = reinterpret_cast<fields::BSFaceGenModel*>(self);
   *self = (uint64_t)NiRefObject_vftable;
-  *(uint32_t *)(self + 1) = 0;
+  pThis->m_uiRefCount = 0;
   _InterlockedIncrement((long *)(&NiRefObject_ms_uiObjects));
   *self = (uint64_t)BSFaceGenModel_vftable;
   self[2] = 0;
@@ -916,7 +921,7 @@ void *__fastcall BSFaceGenModel_scalar_deleting_dtor(void *thisPtr, int flags)
     BSFaceGenModel_dtor(thisPtr);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -969,7 +974,7 @@ void* BSFaceGenModelExtraData_scalar_deleting_dtor(BSFaceGenModelExtraData* apAr
     NiExtraData_dtor(apArg1);
     if ((1 & apArg2) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -985,7 +990,7 @@ void* BSFaceGenModelMeshData_scalar_deleting_dtor(void* object, uint32_t flags)
     BSFaceGenModelMeshData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1033,13 +1038,13 @@ namespace TRI {
 struct TriData {
     uint64_t unk00;
     uint64_t unk08;
-    uint8_t unk10;
+    uint8_t Data;
 };
 }
 }
 
 void* BSFaceGenDB_TRI_TriData_QData(BSFaceGenDB::TRI::TriData* self) {
-    return &self->unk10;
+    return &self->Data;
 }
 
 // @f4 0x14067fd40  shared/facegen/BSFaceGenModel.h:80
@@ -1089,13 +1094,13 @@ struct BSFaceGenModelMeshData
 struct Type1_18
 {
 	char pad00[0x20];
-	unsigned __int64 u20;
+	unsigned __int64 Data;
 };
 
 unsigned __int64 BSFaceGenModelMeshData::QTriData()
 {
 
-	return hTri->u20 + 0x10;
+	return hTri->Data + 0x10;
 }
 }   // namespace ns_BSFaceGenModelMeshData_QTriData
 
@@ -1112,7 +1117,7 @@ void ReleaseReferencedResourceStorage(BSFaceGenModelMeshData* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSFaceGenModelMeshData_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSFaceGenModelMeshData_Release

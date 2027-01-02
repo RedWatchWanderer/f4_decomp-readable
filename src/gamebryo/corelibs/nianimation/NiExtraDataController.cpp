@@ -7,7 +7,7 @@
 #include "NiObject.h"
 #include <stddef.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/NiBinaryStream.h"
 #include "NiExtraData.h"
@@ -243,38 +243,35 @@ struct NiExtraDataController {
 
 void NiExtraDataController_SetTarget(NiExtraDataController* typed1, uint64_t pkTarget)
 {
-    const uint64_t value181 = typed1->m_spExtraData;
-    if (value181 != 0) {
+    const uint64_t extraData = typed1->m_spExtraData;
+    if (extraData != 0) {
         typed1->m_spExtraData = 0;
-        const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value181)->value));
+        const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(extraData)->value));
         if (atomicValue381 == 0) {
-            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value181);
-            reinterpret_cast<NiRefObject*>(value181)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(extraData)->DeleteThis();
         }
     }
     NiTimeController_SetTarget(reinterpret_cast<uintptr_t>(typed1), pkTarget);
-    const uint64_t value611 = typed1->m_pkTarget;
-    if (value611 == 0) {
+    if (typed1->m_pkTarget == 0) {
         return;
     } else {
-        const uint64_t callResult741 = NiObjectNET_GetExtraData(value611, reinterpret_cast<uintptr_t>(typed1) + 0x50);
-        const uint64_t value791 = typed1->m_spExtraData;
-        if (value791 == callResult741) {
+        const uint64_t callResult741 = NiObjectNET_GetExtraData(typed1->m_pkTarget, reinterpret_cast<uintptr_t>(typed1) + 0x50);
+        const uint64_t extraData2 = typed1->m_spExtraData;
+        if (extraData2 == callResult741) {
             return;
         } else {
             if (callResult741 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult741)->value);
             }
             typed1->m_spExtraData = callResult741;
-            if (value791 == 0) {
+            if (extraData2 == 0) {
                 return;
             } else {
-                const uint32_t atomicValue1061 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value791)->value));
+                const uint32_t atomicValue1061 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(extraData2)->value));
                 if (atomicValue1061 != 0) {
                     return;
                 } else {
-                    const uint64_t value1121 = *reinterpret_cast<const uint64_t*>(value791);
-                    reinterpret_cast<DispatchInterface_73*>(value791)->DeleteThis();
+                    reinterpret_cast<DispatchInterface_73*>(extraData2)->DeleteThis();
                     return;
                 }
             }
@@ -424,7 +421,7 @@ struct NiTimeController
     float weightedLastTime;
     float scaledTime;
     bool updateScaledTime;
-    NiObjectNET* target;
+    NiStream* target;
     NiTimeController* next;
 };
 
@@ -434,18 +431,18 @@ struct NiFloatExtraDataController : NiTimeController
     BSFixedString m_kExtraDataName;
     NiExtraData* m_spExtraData;
 
-    void NiExtraDataController_PostLinkObject(NiObjectNET* object);
+    void NiExtraDataController_PostLinkObject(NiStream* kStream);
 };
 
-void NiObject_PostLinkObject(NiTimeController* controller, NiObjectNET* object);
+void NiObject_PostLinkObject(NiTimeController* controller, NiStream* object);
 NiExtraData* NiObjectNET_GetExtraData(NiObjectNET* object, const BSFixedString* name);
 
-void NiFloatExtraDataController::NiExtraDataController_PostLinkObject(NiObjectNET* kStream)
+void NiFloatExtraDataController::NiExtraDataController_PostLinkObject(NiStream* kStream)
 {
     NiObject_PostLinkObject(this, kStream);
     if (target)
     {
-        NiExtraData* replacement = NiObjectNET_GetExtraData(target, &m_kExtraDataName);
+        NiExtraData* replacement = NiObjectNET_GetExtraData(reinterpret_cast<NiObjectNET*>(target), &m_kExtraDataName);
         NiExtraData* previous = m_spExtraData;
         if (previous != replacement)
         {
@@ -745,7 +742,7 @@ void* NiExtraDataController_scalar_deleting_dtor(NiExtraDataController* apArg1, 
     NiTimeController_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

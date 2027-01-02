@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiLinRotKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "shared/NiAnimationKey.h"
@@ -19,10 +19,6 @@ public:
     NiAnimationKey() : m_fTime(-1.0f) {}
     ~NiAnimationKey() {}
 
-    static void* operator new[](unsigned __int64 uiSize)
-    {
-        return MemoryManager::Instance().Allocate(uiSize, 0, false);
-    }
     static void operator delete[](void*) {}
 
     float m_fTime;
@@ -81,10 +77,6 @@ struct Entry
     Entry() throw() : value(-1.0f) {}
     ~Entry() throw() {}
 
-    static void* operator new[](size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 Entry* NiLinRotKey_CreateArray(uint32_t uiNumKeys) throw()
@@ -105,12 +97,6 @@ public:
   float m_fTime;
   NiAnimationKey() : m_fTime(-1.0f) {}
   ~NiAnimationKey() {}
-  static void *operator new[](size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
-  static void operator delete[](void *block) {
-    MemoryManager::Instance().Deallocate(block, false);
-  }
 };
 class NiQuaternion {
 public:

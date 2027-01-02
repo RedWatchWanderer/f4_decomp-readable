@@ -23,7 +23,7 @@
 #include "types/NiControllerSequence.h"
 #include "BSFixedString.h"
 #include "BSTScatterTable.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14080ae50  shared/animation/BGSGamebryoSequenceGeneratorHolderSingleton.cpp:28
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_ctor {
@@ -320,7 +320,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_bbf62e76(TraversalNode* apAVObjec
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
+            TraversalChildren* group = apAVObject->IsNode();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {
@@ -468,7 +468,7 @@ extern "C" IGamebryoSequenceGeneratorHolderSingleton* BGSGamebryoSequenceGenerat
     self->vtable = &IGamebryoSequenceGeneratorHolderSingleton_vftable;
     BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -485,7 +485,7 @@ void* IGamebryoSequenceGeneratorHolderSingleton_scalar_deleting_dtor(Polymorphic
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

@@ -37,6 +37,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "BSExtraData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "SEX.h"
 #include "shared/TESModel.h"
 #include "shared/BGSLocalizedString.h"
@@ -352,6 +353,12 @@ BodyPart* PowerArmor_GetInternalBodyPartForDamage(Actor* apActor, BGSBodyPart* a
 
 // @f4 0x1409cb7a0  game/ai/PowerArmor.cpp:493
 namespace ns_PowerArmor_GetInternalHeadCondition {
+struct BGSBodyPart
+{
+    char pad0[0x100];
+    void* Data_pActorValue; // +0x100
+};
+
 extern "C" void* TESRace_GetBodyPartData(void* self);
 extern "C" void* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* self, int flag);
 
@@ -364,7 +371,7 @@ extern "C" void* PowerArmor_GetInternalHeadCondition(Actor& arActor)
         void* b = TESRace_GetBodyPartData(arActor.pRace);
         void* pheadPart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(b, BGSBodyPartDefs::LIMB_HEAD_1);
         if (pheadPart != nullptr) {
-            return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pheadPart) + 0x100);
+            return reinterpret_cast<BGSBodyPart*>(pheadPart)->Data_pActorValue;
         }
     }
     return nullptr;
@@ -1891,6 +1898,17 @@ uint32_t PowerArmor_lambda_bce2b7a5_operator_call(VisitedItem* const& item)
 
 // @f4 0x1409d0430  game/ai/PowerArmor.cpp:113
 namespace ns_PowerArmor_ResetModLimbConditionActorValues {
+struct ActorValue
+{
+    char pad0[0x198];
+    uint64_t pPOWER_ARMOR_HEAD_CONDITION; // +0x198
+    uint64_t pPOWER_ARMOR_TORSO_CONDITION; // +0x1A0
+    uint64_t pPOWER_ARMOR_LEFT_ARM_CONDITION; // +0x1A8
+    uint64_t pPOWER_ARMOR_RIGHT_ARM_CONDITION; // +0x1B0
+    uint64_t pPOWER_ARMOR_LEFT_LEG_CONDITION; // +0x1B8
+    uint64_t pPOWER_ARMOR_RIGHT_LEG_CONDITION; // +0x1C0
+};
+
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" uint64_t pModLimbConditionActorValuesA;
 extern "C" uint64_t pModLimbConditionActorValuesA_1;
@@ -1902,17 +1920,17 @@ extern "C" uint64_t pModLimbConditionActorValuesA_5;
 extern "C" void PowerArmor_ResetModLimbConditionActorValues()
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-    pModLimbConditionActorValuesA = *reinterpret_cast<uint64_t*>(p + 0x198);
+    pModLimbConditionActorValuesA = reinterpret_cast<ActorValue*>(p)->pPOWER_ARMOR_HEAD_CONDITION;
     p = reinterpret_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-    pModLimbConditionActorValuesA_1 = *reinterpret_cast<uint64_t*>(p + 0x1A0);
+    pModLimbConditionActorValuesA_1 = reinterpret_cast<ActorValue*>(p)->pPOWER_ARMOR_TORSO_CONDITION;
     p = reinterpret_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-    pModLimbConditionActorValuesA_2 = *reinterpret_cast<uint64_t*>(p + 0x1A8);
+    pModLimbConditionActorValuesA_2 = reinterpret_cast<ActorValue*>(p)->pPOWER_ARMOR_LEFT_ARM_CONDITION;
     p = reinterpret_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-    pModLimbConditionActorValuesA_3 = *reinterpret_cast<uint64_t*>(p + 0x1B0);
+    pModLimbConditionActorValuesA_3 = reinterpret_cast<ActorValue*>(p)->pPOWER_ARMOR_RIGHT_ARM_CONDITION;
     p = reinterpret_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-    pModLimbConditionActorValuesA_4 = *reinterpret_cast<uint64_t*>(p + 0x1B8);
+    pModLimbConditionActorValuesA_4 = reinterpret_cast<ActorValue*>(p)->pPOWER_ARMOR_LEFT_LEG_CONDITION;
     p = reinterpret_cast<uint8_t*>(BSTSingletonImplicit_ActorValue_QInstance());
-    pModLimbConditionActorValuesA_5 = *reinterpret_cast<uint64_t*>(p + 0x1C0);
+    pModLimbConditionActorValuesA_5 = reinterpret_cast<ActorValue*>(p)->pPOWER_ARMOR_RIGHT_LEG_CONDITION;
 }
 }   // namespace ns_PowerArmor_ResetModLimbConditionActorValues
 
@@ -2367,28 +2385,23 @@ struct ObservedLayout1 {
 uint64_t PowerArmor_lambda_af355c13_operator_call(const ObservedLayout1* typed1, const ObservedLayout2* typed2)
 {
     if (reinterpret_cast<uintptr_t>(typed2) != 0) {
-        const uint8_t value141 = typed2->cFormType;
-        if (value141 == 0x8f) {
-            const uint32_t value201 = typed2->iFormFlags;
-            if ((static_cast<uint8_t>((value201 >> 5)) & 1) == 0) {
+        if (typed2->cFormType == 0x8f) {
+            if ((static_cast<uint8_t>((typed2->iFormFlags >> 5)) & 1) == 0) {
                 const uint64_t value301 = typed2->field60;
                 if (value301 != 0) {
-                    const uint64_t value391 = typed1->arMod;
-                    const uint32_t value421 = *reinterpret_cast<const uint32_t*>(value391 + 0x14);
+                    const uint32_t value421 = *reinterpret_cast<const uint32_t*>(typed1->arMod + 0x14);
                     const uint32_t value451 = *reinterpret_cast<const uint32_t*>(value301 + 0x14);
                     if (value451 == value421) {
                         const uint64_t callResult541 = PowerArmor_GetFirstRequiredItem(reinterpret_cast<uintptr_t>(typed2), reinterpret_cast<uintptr_t>(typed2), value301);
                         if (callResult541 != 0) {
-                            const uint64_t value641 = typed1->prequiredBoundObject;
-                            *reinterpret_cast<uint64_t*>(value641) = callResult541;
+                            *reinterpret_cast<uint64_t*>(typed1->prequiredBoundObject) = callResult541;
                         }
                     }
                 }
             }
         }
     }
-    const uint64_t value711 = typed1->prequiredBoundObject;
-    const uint64_t value771 = *reinterpret_cast<const uint64_t*>(value711);
+    const uint64_t value771 = *reinterpret_cast<const uint64_t*>(typed1->prequiredBoundObject);
     return static_cast<uint8_t>(value771 == static_cast<uint64_t>(0));
 }
 
@@ -3364,7 +3377,7 @@ struct EventHandler {
 };
 
 struct RefCount {
-    volatile long unk00;
+    volatile long OwningThread;
     volatile long refCount;
 };
 
@@ -3383,7 +3396,7 @@ extern "C" void PowerArmor_EventHandler_RemoveListener(EventHandler* self)
         long val = rc->refCount;
         long next = val - 1;
         if (next == 0) {
-            rc->unk00 = next;
+            rc->OwningThread = next;
             _mm_mfence();
             _InterlockedCompareExchange(&rc->refCount, next, val);
         } else {
@@ -3564,6 +3577,12 @@ Result* GetEquippedObjectInstanceExtra()
 
 // @f4 0x1409d2d80  game/ai/PowerArmor.cpp:1279
 namespace ns_PowerArmor_lambda_8a9b1853_operator_call {
+struct BGSInventoryItem
+{
+    char pad0[0x8];
+    void* spStackData; // +0x8
+};
+
 extern "C" bool TESObjectARMO_Protects(void* a, void* b, uint32_t c);
 extern "C" void* BGSKeywordForm_GetFormAsKeywordForm(void* self);
 extern "C" void* PowerArmor_GetArmorKeyword();
@@ -3594,7 +3613,7 @@ extern "C" int PowerArmor_lambda_8a9b1853_operator_call(Cls* self, Sub** arItem)
                 } else {
                     rsi = nullptr;
                 }
-                void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arItem) + 8);
+                void* rbx = reinterpret_cast<BGSInventoryItem*>(arItem)->spStackData;
                 void* rax = PowerArmor_GetArmorKeyword();
                 bool r = BGSInventoryItem_Stack_HasKeyword(rbx, rax, rsi);
                 *self->blimbCovered = r;
@@ -4132,7 +4151,7 @@ uint32_t PowerArmor_lambda_0c6a0be4_operator_call(lambda_0c6a0be4* self, uint64_
     uint32_t t3;
     uint8_t* modFromID;
     BSScrapArray_NiAVObject* t5;
-    uint32_t bSScrapArrayAllocator;
+    uint32_t addedIndex;
     uint64_t t7;
     BSScrapArray_NiAVObject* t8;
     uint32_t bSScrapArrayAllocator2;
@@ -4147,7 +4166,7 @@ uint32_t PowerArmor_lambda_0c6a0be4_operator_call(lambda_0c6a0be4* self, uint64_
                     modFromID = BGSObjectInstanceExtra_GetModFromID(t3);
                     if ((uint64_t)modFromID == *(uint64_t*)((uint8_t*)self->pmod)) {
                         t5 = self->nodesToRemove;
-                        bSScrapArrayAllocator = AddUnique_NiAVObject_BSScrapArrayAllocator((uint8_t*)t5, (uint8_t*)&pobj);
+                        addedIndex = AddUnique_NiAVObject_BSScrapArrayAllocator((uint8_t*)t5, (uint8_t*)&pobj);
                         if (*(extraData + 0x2d) != (uint8_t)0x0) {
                             t7 = *(uint64_t*)(extraData + 0x20);
                             pobj = t7;
@@ -4160,7 +4179,7 @@ uint32_t PowerArmor_lambda_0c6a0be4_operator_call(lambda_0c6a0be4* self, uint64_
                             }
                             v1 = v0;
                         } else {
-                            v1 = (uint64_t)bSScrapArrayAllocator;
+                            v1 = (uint64_t)addedIndex;
                         }
                         v2 = (uint8_t*)v1;
                     } else {
@@ -4213,16 +4232,13 @@ uint32_t PowerArmor_lambda_e17eb040_operator_call(lambda_e17eb040* self, uint64_
     reinterpret_cast<NiAVObject*>(apNodeToRemove)->SetAppCulled(true);
     uint64_t spnodeToRemove = apNodeToRemove;
     _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apNodeToRemove)->value);
-    const uint64_t value391 = reinterpret_cast<uint64_t>(self->apNode);
-    const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value391);
+    const uint64_t value471 = *reinterpret_cast<const uint64_t*>(self->apNode);
     BGSMod_DetachParentsAddedByNode(reinterpret_cast<uintptr_t>(&spnodeToRemove), value471);
-    const uint64_t value551 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueNodeDetach(value551, apNodeToRemove);
+    TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, apNodeToRemove);
     const uint64_t value701 = spnodeToRemove;
     if (value701 != 0) {
         const uint32_t atomicValue801 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value701)->value));
         if (atomicValue801 == 0) {
-            const uint64_t value861 = *reinterpret_cast<const uint64_t*>(value701);
             reinterpret_cast<NiRefObject*>(value701)->DeleteThis();
         }
     }
@@ -4294,6 +4310,14 @@ extern "C" int PowerArmor_lambda_6471e187_operator_call(lambda_6471e187* self, B
 
 // @f4 0x1409d3590  game/ai/PowerArmor.cpp:1536
 namespace ns_GetPowerArmorConditionProtectedByArmor {
+struct BGSBodyPart
+{
+    char pad0[0x100];
+    uint64_t Data_pActorValue; // +0x100
+    char pad108[0xD];
+    unsigned char Data_cType; // +0x115
+};
+
 extern uint8_t pModLimbConditionActorValuesA[];
 extern uint64_t TESObjectARMO_Protects(uint64_t, uint64_t, uint64_t);
 extern uint64_t BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(uint64_t, uint64_t);
@@ -4308,7 +4332,7 @@ int64_t GetPowerArmorConditionProtectedByArmor(int64_t *arWearer,uint64_t arArmo
   int64_t result = 0;
   uint64_t value2 = (uint64_t)((Actor *)arWearer)->GetVisualsRace();
   value2 = TESRace_GetBodyPartData(value2);
-  uint64_t bodyPartData = TESRace_GetBodyPartData((uint64_t)(arWearer[0x83]));
+  uint64_t bodyPartData = TESRace_GetBodyPartData((uint64_t)(reinterpret_cast<int64_t&>(reinterpret_cast<Actor*>(arWearer)->pRace)));
   uint32_t i = 0;
   int64_t *value5 = (int64_t *)pModLimbConditionActorValuesA;
   do {
@@ -4316,9 +4340,9 @@ int64_t GetPowerArmorConditionProtectedByArmor(int64_t *arWearer,uint64_t arArmo
       return result;
     }
     value4 = BGSBodyPartData_GetBodyPart_ActorValueInfo(value2, (uint64_t)(*value5));
-    value4 = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(bodyPartData, (uint64_t)(*(uint8_t *)(value4 + 0x115)));
+    value4 = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(bodyPartData, (uint64_t)(reinterpret_cast<BGSBodyPart*>(value4)->Data_cType));
     if ((value4 != 0) &&
-       (value1 = (char)(TESObjectARMO_Protects(arArmor, *(uint64_t *)(value4 + 0x100), (uint64_t)(0))), value1 != '\0')) {
+       (value1 = (char)(TESObjectARMO_Protects(arArmor, reinterpret_cast<BGSBodyPart*>(value4)->Data_pActorValue, (uint64_t)(0))), value1 != '\0')) {
       result = *value5;
     }
     ++i;
@@ -5505,17 +5529,14 @@ uint64_t BipedAnim_RemovePart_BIPED_OBJECT(BipedAnim*, uint32_t, uint8_t);
 
 void RemoveArmorFromBiped(uint64_t arArmor, layout::BSTSmartPointer_BipedAnim* arspBiped)
 {
-    BipedAnim* value61 = arspBiped->pPtr;
-    if (value61 == 0) {
+    if (arspBiped->pPtr == 0) {
         return;
     } else {
         uint32_t i = 0;
         for (;;) {
-            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arArmor + 0x1e0);
             const uint64_t callResult421 = reinterpret_cast<DispatchInterface_2a*>(arArmor + 0x1e0)->FillsBipedSlot(i);
             if (static_cast<uint8_t>(callResult421) != 0) {
-                BipedAnim* value491 = arspBiped->pPtr;
-                BipedAnim_RemovePart_BIPED_OBJECT(value491, i, 1);
+                BipedAnim_RemovePart_BIPED_OBJECT(arspBiped->pPtr, i, 1);
             }
             i = (i + 1);
             if (i < 0x2c) {
@@ -6473,11 +6494,11 @@ unsigned int PowerArmor_lambda_efda3b11_operator_call(Object* apThis, BGSMod_Att
 	{
 	if (!apThis->abIgnoreCollections->u0 || !((unsigned char)(arMod->iFormFlags >> 7) & 1))
 	{
-	Type4_8* v0 = apThis->arFunctor;
-	unsigned char r0 = BGSMod_Attachment_Mod_TryAttach3DRecurse(arMod, v0->pfurn3d->u0, 0, v0->parmorinstdata->u0);
+	Type4_8* functor = apThis->arFunctor;
+	unsigned char r0 = BGSMod_Attachment_Mod_TryAttach3DRecurse(arMod, functor->pfurn3d->u0, 0, functor->parmorinstdata->u0);
 	if (r0)
 	{
-	BGSObjectInstanceExtra_AddMod(v0->pfurnitureInstanceExtra->u0, arMod, 0, 1, 1);
+	BGSObjectInstanceExtra_AddMod(functor->pfurnitureInstanceExtra->u0, arMod, 0, 1, 1);
 	}
 	}
 	}
@@ -10005,13 +10026,13 @@ void ForEachArmorAddonToBeReequipped_QueueAddonsFunctor(Actor* arWearer, uint64_
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arWearer->pInventoryList);
+    const uint64_t inventoryList = reinterpret_cast<uint64_t>(arWearer->pInventoryList);
     uint64_t localState2 = functor;
-    if (value1 != 0) {
-        const uint64_t callResult1 = BSReadWriteLock_LockForRead(value1 + 0x78);
-        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6afe4bd(value1 + 0x58, reinterpret_cast<uintptr_t>(&localState2));
-        if (value1 + 0x78 != 0) {
-            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(value1 + 0x78);
+    if (inventoryList != 0) {
+        const uint64_t callResult1 = BSReadWriteLock_LockForRead(inventoryList + 0x78);
+        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6afe4bd(inventoryList + 0x58, reinterpret_cast<uintptr_t>(&localState2));
+        if (inventoryList + 0x78 != 0) {
+            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(inventoryList + 0x78);
             return;
         }
         return;
@@ -10043,13 +10064,13 @@ void ForEachArmorAddonToBeReequipped_SetAddonTextureDegradeFunctor(Actor* arWear
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arWearer->pInventoryList);
+    const uint64_t inventoryList = reinterpret_cast<uint64_t>(arWearer->pInventoryList);
     uint64_t localState2 = functor;
-    if (value1 != 0) {
-        const uint64_t callResult1 = BSReadWriteLock_LockForRead(value1 + 0x78);
-        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_58ed5df1(value1 + 0x58, reinterpret_cast<uintptr_t>(&localState2));
-        if (value1 + 0x78 != 0) {
-            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(value1 + 0x78);
+    if (inventoryList != 0) {
+        const uint64_t callResult1 = BSReadWriteLock_LockForRead(inventoryList + 0x78);
+        const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_58ed5df1(inventoryList + 0x58, reinterpret_cast<uintptr_t>(&localState2));
+        if (inventoryList + 0x78 != 0) {
+            const uint64_t callResult3 = BSReadWriteLock_UnlockRead(inventoryList + 0x78);
             return;
         }
         return;
@@ -14617,8 +14638,7 @@ bool SetAddonTextureDegradeFunctor_operator_call(uint64_t arg1, uint64_t arArmor
 {
     const uint64_t parmorAddon = *reinterpret_cast<const uint64_t*>(arArmorAddon + 0x8);
     if (parmorAddon != 0) {
-        const uint32_t value221 = *reinterpret_cast<const uint32_t*>(arg1);
-        const uint64_t callResult271 = TESObjectARMA_GetBipedTESModel(parmorAddon, value221);
+        const uint64_t callResult271 = TESObjectARMA_GetBipedTESModel(parmorAddon, *reinterpret_cast<const uint32_t*>(arg1));
         if (callResult271 != 0) {
             const uint64_t callResult421 = DemandAndSetTextureDegrade(callResult271, 0);
             *reinterpret_cast<uint8_t*>(arg1 + 0x4) = static_cast<uint8_t>(callResult421);
@@ -14651,7 +14671,7 @@ void* BSTEventSink_TESTriggerEnterEvent_scalar_deleting_dtor(TriggerEnterEventSi
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -14676,7 +14696,7 @@ void* BSTEventSink<TESTriggerLeaveEvent>::BSTEventSink_TESTriggerLeaveEvent_scal
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14687,7 +14707,7 @@ namespace ns_BSTEventSink_TESHitEvent_scalar_deleting_dtor {
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Receiver interface for an event type.
@@ -14732,7 +14752,7 @@ void* PowerArmor_EventHandler_scalar_deleting_dtor(EventHandler* apArg1, unsigne
     apArg1->m0 = BSTEventSink_TESHitEvent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -14759,7 +14779,7 @@ LoadWatcher_scalar_deleting_dtor::LoadWatcher_scalar_deleting_dtor(int flag)
     MainStatus_UnregisterForStageEvents(this);
     vptr = BSTEventSink_MainStatus_StageEvent_vftable;
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 

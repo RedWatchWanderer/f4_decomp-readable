@@ -8,6 +8,7 @@
 #include "shared/Factory.h"
 #include "shared/MovementMessage.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSPathingSolution.h"
 #include "shared/BSTDerivedCreator.h"
 #include "shared/BSPathingRequest.h"
@@ -47,6 +48,12 @@ int MovementMessage_GetPathFollowerActionInterface(const MovementMessage*)
 }   // namespace ns_MovementMessage_GetPathFollowerActionInterface
 
 // @f4 0x142554100  bspathfinding/MovementMessageNewPath.cpp:69
+struct MovementMessagePathEvent
+{
+    char pad0[0x10];
+    char* spRequest; // +0x10
+};
+
 extern char MovementMessage_vftable[];
 extern char MovementMessagePathEvent_vftable[];
 
@@ -54,7 +61,7 @@ extern char MovementMessagePathEvent_vftable[];
 void MovementMessagePathEvent_dtor(char* self)
 {
     *reinterpret_cast<char**>(self) = MovementMessagePathEvent_vftable;
-    char* oldRequest = *reinterpret_cast<char**>((self + 0x10));
+    char* oldRequest =reinterpret_cast<MovementMessagePathEvent*>(self)->spRequest;
     if (oldRequest != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldRequest + 0x8)));
         if (interlockedDecrement == 0) {
@@ -989,7 +996,7 @@ IBSTCreator<MovementMessage>* AutoRegisterCreator_MovementMessageNewPath_ScalarD
 {
     object->IBSTCreator<MovementMessage>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1013,7 +1020,7 @@ IBSTCreator<MovementMessage>* AutoRegisterCreator_MovementMessagePathComplete_Sc
 {
     creator->IBSTCreator<MovementMessage>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1037,7 +1044,7 @@ IBSTCreator<MovementMessage>* AutoRegisterCreator_MovementMessagePathFailed_Scal
 {
     object->IBSTCreator<MovementMessage>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1060,7 +1067,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1083,7 +1090,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1094,7 +1101,7 @@ namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessagePathFailed 
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Creator base for movement message factories: the virtual destructor releases the object when the delete flag is set.
@@ -1135,7 +1142,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1158,7 +1165,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1181,7 +1188,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1204,7 +1211,7 @@ void* IBSTCreator<MovementMessage>::BSTDerivedCreator_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1228,7 +1235,7 @@ IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessagePathComplete_Scal
 {
     creator->IBSTCreator<MovementMessage>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1252,7 +1259,7 @@ IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessagePathFailed_Scalar
 {
     creator->IBSTCreator<MovementMessage>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1267,7 +1274,7 @@ void* MovementMessagePathCleared_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementMessagePathCleared_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1282,7 +1289,7 @@ void* MovementMessagePathComplete_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementMessagePathComplete_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1324,7 +1331,7 @@ void* MovementMessagePathEvent_scalar_deleting_dtor(MovementMessagePathEvent* ap
     apArg1->m0 = MovementMessage_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1339,7 +1346,7 @@ void* MovementMessagePathFailed_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementMessagePathFailed_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1375,10 +1382,6 @@ public:
 
 class MovementMessageNewPath : public MovementMessagePathEvent {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     virtual ~MovementMessageNewPath();
     BSTSmartPointer<BSPathingSolution> path;
 };
@@ -1429,11 +1432,6 @@ public:
     {
     }
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     virtual void GetMessageType();
 
     MovementPathHandle path;
@@ -1456,11 +1454,6 @@ public:
 	MovementMessage() : uiRefCount(0), unk10(0) {}
 
 	virtual void Unk00() = 0;
-
-	static void* operator new(size_t a_size)
-	{
-		return MemoryManager::Instance().Allocate(a_size, 0, false);
-	}
 
 	uint32_t uiRefCount;  // 08
 	uint64_t unk10;  // 10

@@ -1,6 +1,7 @@
 #include "NiPoint2.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 void *operator new[](unsigned __int64 aSize);
 class TESRegionPoint {
 public:
@@ -50,7 +51,7 @@ bool TESRegionPointList::LoadPoints(TESFile *apFile) {
   apFile->GetChunkData(pPoints, uiSize);
   iCount = 0;
   for (unsigned int i = 0; i < uiPoints; ++i) {
-    void *mem = MemoryManager::Instance().Allocate(8, 0, false);
+    void *mem = operator new(8);
     TESRegionPoint *pPt;
     if (mem)
       pPt = TESRegionPoint_ctor_NiPoint2(mem, &pPoints[i]);
@@ -78,6 +79,6 @@ bool TESRegionPointList::LoadPoints(TESFile *apFile) {
     ++iCount;
     m_item = pPt;
   }
-  MemoryManager::Instance().Deallocate(pPoints, false);
+  operator delete[](pPoints);
   return true;
 }

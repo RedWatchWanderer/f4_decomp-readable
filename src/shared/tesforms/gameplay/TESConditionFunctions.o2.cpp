@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <cstdint>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <stdlib.h>
 #include "shared/ArrayCount.h"
@@ -1887,7 +1888,7 @@ void BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_dtor(Resou
     Resource* resource = *holder;
     if (resource && BSScript_Object_DecRef(resource) == 0) {
         BSScript_Object_dtor(resource);
-        MemoryManager::Instance().Deallocate(resource, false);
+        ourFree(resource);
     }
 }
 }   // namespace ns_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_dtor
@@ -2050,7 +2051,7 @@ void BSScript_Object_operator_delete(void* apMem)
 {
     if (apMem == NULL)
         return;
-    MemoryManager::Instance().Deallocate(apMem, false);
+    ourFree(apMem);
 }
 }   // namespace ns_BSScript_Object_operator_delete
 
@@ -2173,6 +2174,12 @@ unsigned int CheckIfItemIsEquippedFunctor_operator_call(Object* apThis, TESForm*
 
 // @f4 0x1404dd760  shared/tesforms/gameplay/TESConditionFunctions.cpp:252
 namespace ns_FindAliasWithScript_operator_call {
+struct BGSRefAlias
+{
+    char pad0[0x10];
+    int64_t pOwningQuest; // +0x10
+};
+
 class MemoryManager;
 namespace BSScript {
 class Object;
@@ -2209,7 +2216,7 @@ int FindAliasWithScript_operator_call(int64_t a1,int64_t arRefAlias)
     char *v6;
     uint8_t *home_8;
 
-    if (*(int64_t *)(arRefAlias + 0x10) == *(int64_t *)(a1 + 8)) {
+    if (reinterpret_cast<BGSRefAlias*>(arRefAlias)->pOwningQuest == *(int64_t *)(a1 + 8)) {
         v4 = (int64_t *)(*(uint64_t (**)(int64_t *))(**(int64_t **)(a1 + 0x20) + 0x198))(*(int64_t **)(a1 + 0x20));
         hcurAlias = (*(uint64_t (**)(int64_t *, uint64_t, int64_t))(*v4 + 0x38))(v4,0xa1,arRefAlias);
         v3 = ((BSFixedString *)((uint8_t *)(a1 + 0x18)))->QLength();
@@ -2350,7 +2357,7 @@ void* std_Func_base_scalar_deleting_dtor_BSContainer_ForEachResult_Object(Polymo
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2368,7 +2375,7 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_f95be250(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2424,7 +2431,7 @@ void* EquippedItem_scalar_deleting_dtor(EquippedItem* apArg1, int apArg2)
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2484,7 +2491,7 @@ void* FindAliasWithScript_scalar_deleting_dtor(FindAliasWithScript* apArg1, int 
     apArg1->m0 = TESObjectREFRDef_IAliasFunctor_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2501,7 +2508,7 @@ void* IVisitProcedures_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2519,7 +2526,7 @@ void* BSScript_Object_scalar_deleting_dtor(void* apArg1, int apArg2)
     {
         if (apArg1 != 0)
         {
-            MemoryManager::Instance().Deallocate(apArg1, false);
+            ourFree(apArg1);
         }
     }
     return apArg1;
@@ -2614,7 +2621,7 @@ struct Object2
 
 struct Object3
 {
-    TBO_InstanceData* m0; // +0x0
+    TBO_InstanceData* pPtr; // +0x0
     uint8_t pad8[0x10];
     NiRefObject* m18; // +0x18
 };
@@ -2657,10 +2664,10 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Clear(BSTArray_EquippedItem_BSS
                         value5->DeleteThis();
                     }
                 }
-                if (cur->m0 != 0)
+                if (cur->pPtr != 0)
                 {
-                    TBO_InstanceData* value6 = cur->m0;
-                    if (_InterlockedDecrement((long*)&cur->m0->uiRefCount) == 0)
+                    TBO_InstanceData* value6 = cur->pPtr;
+                    if (_InterlockedDecrement((long*)&cur->pPtr->uiRefCount) == 0)
                     {
                         value6->vf0(1);
                     }
@@ -2875,6 +2882,14 @@ extern "C" bool ActorState_GetFlying(TargetStruct* self)
 
 // @f4 0x1404de1a0  bsscript/BSScriptTypeInfo.h:227
 namespace ns_BSScript_TypeInfo_GetRawType {
+namespace BSScript
+{
+struct TypeInfo
+{
+    __int64 pComplexTypeInfo; // +0x0
+};
+}
+
 struct IComplexType {
     virtual void s0();
     virtual int s1(__int64, int);
@@ -2905,12 +2920,9 @@ static __forceinline bool Cond_2(unsigned int v1007)
 
 unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
 {
-    unsigned int v1003;
     __int64 complexTypeInfo;
     __int64 pcomplexType;
-    __int64 v1006;
     int v1008;
-    __int64 v1009;
     unsigned int v1007;
     unsigned int v1014;
     unsigned char v1023;
@@ -2918,23 +2930,20 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
     int v1025;
     unsigned int v1028;
     unsigned char t6;
-    unsigned int v1029;
     unsigned int v1002 = *(int*)((char*)(self));
     unsigned char t3;
     if (v1002 >= (unsigned int)18) {
         unsigned int v1027;
-        v1003 = v1002 + -11;
-        if (Cond_1(v1003)) {
-            complexTypeInfo = *(__int64*)((char*)(self));
+        if (Cond_1(v1002 + -11)) {
+            complexTypeInfo = reinterpret_cast<BSScript::TypeInfo *>(self)->pComplexTypeInfo;
             t3 = (unsigned char)((unsigned char)(complexTypeInfo) & (unsigned char)1);
             if (t3 == (unsigned char)0) {
                 pcomplexType = complexTypeInfo;
                 goto LocalL;
             }
         }
-        complexTypeInfo = (*(__int64*)((char*)(self)));
-        v1006 = complexTypeInfo;
-        pcomplexType = v1006 & (__int64)(-2);
+        complexTypeInfo = (reinterpret_cast<BSScript::TypeInfo*>(self)->pComplexTypeInfo);
+        pcomplexType = complexTypeInfo & (__int64)(-2);
         LocalL:;
         v1007 = (unsigned int)(*(int*)((char*)(self)) + -11);
         if (Cond_2(v1007)) {
@@ -2946,7 +2955,6 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
         }
         v1008 = (unsigned int)(1);
         LCopy:;
-        v1009 = *(__int64*)((char*)(pcomplexType));
         v1014 = ((IComplexType*)(pcomplexType))->s1(complexTypeInfo, (int)(v1002));
         {
             unsigned char& v1023_in1 = v1023;
@@ -2959,8 +2967,7 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
         }
         return ((int)(v1028));
     } else {
-        v1029 = v1002;
-        return (int)(v1029);
+        return (int)(v1002);
     }
 }
 }   // namespace ns_BSScript_TypeInfo_GetRawType
@@ -4808,7 +4815,7 @@ void BSTSmartPointerIntrusiveRefCount_BSScript_Object_Release(void* apPtr)
     if (apPtr != 0) {
         if (BSScript_Object_DecRef(apPtr) == 0) {
             BSScript_Object_dtor(apPtr);
-            MemoryManager::Instance().Deallocate(apPtr, false);
+            ourFree(apPtr);
         }
     }
 }

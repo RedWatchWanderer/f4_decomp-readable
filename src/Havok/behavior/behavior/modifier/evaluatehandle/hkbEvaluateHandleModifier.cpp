@@ -267,6 +267,12 @@ void target(hkbClipTrigger* self) {
 
 // @f4 0x141ed2e30  Havok/behavior/behavior/modifier/evaluatehandle/hkbEvaluateHandleModifier.cpp:69
 namespace ns_hkbEvaluateHandleModifier_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbEvaluateHandleModifier_ctor_2(uint64_t, uint64_t);
@@ -274,7 +280,7 @@ extern void hkbEvaluateHandleModifier_ctor_2(uint64_t, uint64_t);
 void hkbEvaluateHandleModifier_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xf0);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0xf0);
   if (value1 == 0) {
     return;
   }

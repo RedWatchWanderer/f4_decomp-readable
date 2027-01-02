@@ -7,10 +7,11 @@
 #include <new>
 #include <string.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include "shared/NiBoundingVolume.h"
 #include "types/NiCapsule.h"
+#include "types/NiStream.h"
 
 // @f4 0x141beca40  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:549
 namespace ns_NiCapsuleBV_CreateFromStream {
@@ -36,7 +37,7 @@ extern NiPoint3 NiPoint3_ZERO;
 // src: reasoned name (allocates and constructs the object with unit scales, then initialises it with the owner)
 NiBoundingVolume* NiCapsuleBV_CreateFromStream(void* stream)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);
+    void* memory = operator new(0x40);
     NiBoundingVolume* pBV;
     if (memory) {
         NiPoint3 direction = NiPoint3_UNIT_X;
@@ -79,10 +80,10 @@ void NiCapsuleBV_LoadBinary(uint64_t self, uint64_t stream)
     NiBoundingVolume_LoadBinary();
     NiPoint3_LoadBinary(self + 0x8, stream);
     NiPoint3_LoadBinary(self + 0x14, stream);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
+    const uint64_t value4 = reinterpret_cast<const uint64_t&>(reinterpret_cast<NiStream*>(stream)->m_pkIstr);
     const uint64_t callResult4 = reinterpret_cast<NiBinaryStream*>(value4)->DoRead(self + 0x20, 4);
     *reinterpret_cast<uint64_t*>(value4 + 0x8) = (*reinterpret_cast<const uint64_t*>(value4 + 0x8) + callResult4);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
+    const uint64_t value8 = reinterpret_cast<const uint64_t&>(reinterpret_cast<NiStream*>(stream)->m_pkIstr);
     const uint64_t callResult5 = reinterpret_cast<DispatchInterface_67*>(value8)->DoRead(self + 0x3c, 4);
     *reinterpret_cast<uint64_t*>(value8 + 0x8) = (*reinterpret_cast<const uint64_t*>(value8 + 0x8) + callResult5);
     NiCapsuleBV_CalculateCapsule(self);
@@ -267,7 +268,7 @@ void NiCapsuleBV_ctor(void*, void*);
 
 void NiCapsuleBV_Clone(void* object)
 {
-    void* result = MemoryManager::Instance().Allocate(64, 0, false);
+    void* result = operator new(64);
     if (result != 0) {
         NiCapsuleBV_ctor(result, object);
     }
@@ -395,7 +396,7 @@ void* NiBoundingVolume::NiCapsuleBV_scalar_deleting_dtor(unsigned int flags)
 {
 	this->NiBoundingVolume::~NiBoundingVolume();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -450,7 +451,7 @@ NiCapsuleBV* NiCapsuleBV_ctor_float(void* memory, float radius, float extent, Ni
 // and extent 1, centered at the origin on the default axis).
 NiCapsuleBV* Create(NiCapsuleBV* volume)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);
+    void* memory = operator new(0x40);
     if (memory) {
         return NiCapsuleBV_ctor_float(memory, 1.0f, 1.0f, NiPoint3_ZERO, NiPoint3_UNIT_X);
     }

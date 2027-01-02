@@ -16,6 +16,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
@@ -298,9 +299,6 @@ public:
     }
   }
   ~BSTArray() throw() { Clear(); }
-  static void operator delete(void *pointer) {
-    MemoryManager::Instance().Deallocate(pointer, false);
-  }
 };
 namespace ExamineConfirmMenu {
 class ICallback {
@@ -895,11 +893,17 @@ void* ActorValue_QLOGIC_OUTPUT()
 
 // @f4 0x140248780  shared/ai/ActorValue.h:296
 namespace ns_ActorValue_QPOWER_GENERATED {
+struct ActorValue
+{
+    char pad0[0x340];
+    void* pPOWER_GENERATED; // +0x340
+};
+
 void *BSTSingletonImplicit_ActorValue_QInstance();
 
 void *ActorValue_QPOWER_GENERATED() {
   char *result = static_cast<char *>(BSTSingletonImplicit_ActorValue_QInstance());
-  return *reinterpret_cast<void **>(result + 0x340);
+  return reinterpret_cast<ActorValue*>(result)->pPOWER_GENERATED;
 }
 }   // namespace ns_ActorValue_QPOWER_GENERATED
 
@@ -3754,7 +3758,6 @@ class BSTSet : public BSTScatterTableHeader,
                public BSTScatterTable<BSTScatterTableTraits<K, K, BSTSetKeyValuePolicy, Hash<K>,
                    BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, K, BSTSetKeyValuePolicy> >, 8> > {
 public:
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 namespace PowerUtils {
@@ -4126,7 +4129,7 @@ struct Object4;
 struct Object
 {
     uint8_t pad0[0x8];
-    int m8;
+    int uiActiveEntry;
     unsigned int uiAllocatedSize;
     void* pRoot;
     Object2* pAvailNodes;
@@ -4176,7 +4179,7 @@ int BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(Object* arKey, void* arValue, void
 {
     unsigned char tmp;
     BSTBTreePolicy_PreviousValueInvokedDetect tmp2;
-    BSTBTreePolicy_EntryAccum tmp3;
+    BSTBTreePolicy_EntryAccum accum;
     if (arKey->pRoot == 0)
     {
         Object3* value4;
@@ -4198,10 +4201,10 @@ int BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(Object* arKey, void* arValue, void
     }
     void* root = arKey->pRoot;
     tmp2.rHandler = &tmp;
-    tmp3.pNode = 0;
+    accum.pNode = 0;
     int tmp4 = 0;
     tmp2.uiUniqueKey = 1;
-    unsigned char result2 = BSTBTreePolicy_InsertEntry_PreviousValueInvokedDetect_EntryAccum(arKey, root, &tmp4, &tmp3, arValue, apArg1, &tmp2, 0);
+    unsigned char result2 = BSTBTreePolicy_InsertEntry_PreviousValueInvokedDetect_EntryAccum(arKey, root, &tmp4, &accum, arValue, apArg1, &tmp2, 0);
     if (tmp4 != 0)
     {
         Object4* value9;
@@ -4219,11 +4222,11 @@ int BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(Object* arKey, void* arValue, void
         }
         value9->m68 = 1;
         value9->m20 = root;
-        value9->m0 = tmp3.Entry;
-        value9->m28 = tmp3.pNode;
+        value9->m0 = accum.Entry;
+        value9->m28 = accum.pNode;
         arKey->pRoot = value9;
     }
-    arKey->m8 += tmp2.uiUniqueKey;
+    arKey->uiActiveEntry += tmp2.uiUniqueKey;
     return result2;
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet
@@ -4457,8 +4460,7 @@ uint64_t TESObjectCELL_StaticNode()
 {
     layout::NiNode* callResult1 = TESObjectCELL_Get3D();
     if (callResult1 != 0) {
-        const uint16_t value2 = callResult1->m_kChildren.m_usSize;
-        if (!(static_cast<uint16_t>(3) >= value2)) {
+        if (!(static_cast<uint16_t>(3) >= callResult1->m_kChildren.m_usSize)) {
             layout::NiPointer_NiAVObject* value3 = callResult1->m_kChildren.m_pBase;
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value3) + 0x18);
             return value4;
@@ -4828,7 +4830,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_054c0f92(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+		_Where = (FuncImpl*)operator new(0x20);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -4863,7 +4865,7 @@ ConnectionCallback* std_Func_impl_Copy_lambda_0fbe6c20(const ConnectionCallback*
 {
     if (!_Where)
     {
-        _Where = static_cast<ConnectionCallback*>(MemoryManager::Instance().Allocate(32, 0, false));
+        _Where = static_cast<ConnectionCallback*>(operator new(32));
         if (!_Where)
         {
             std::_Xbad_alloc();
@@ -4926,7 +4928,7 @@ GridAdjacencyVisitor* GridAdjacencyVisitor::std_Func_impl_Copy_lambda_8ecb0e8b(G
 {
     if (!_Where)
     {
-        _Where = static_cast<GridAdjacencyVisitor*>(MemoryManager::Instance().Allocate(24, 0, false));
+        _Where = static_cast<GridAdjacencyVisitor*>(operator new(24));
         if (!_Where)
             std::_Xbad_alloc();
     }
@@ -4968,7 +4970,7 @@ void* FuncImpl::_Copy(void* _Where)
 {
     if (_Where == 0) {
         void* p = 0;
-        if ((p = MemoryManager::Instance().Allocate(0x28, 0, false)) == 0)
+        if ((p = operator new(0x28)) == 0)
             bad_alloc();
         _Where = p;
     }
@@ -5000,7 +5002,7 @@ GridConnectionVisitor* std_Func_impl_Copy_lambda_9656ec23(const GridConnectionVi
     if (!_Where)
     {
         _Where = static_cast<GridConnectionVisitor*>(
-            MemoryManager::Instance().Allocate(sizeof(GridConnectionVisitor), 0, false));
+            operator new(sizeof(GridConnectionVisitor)));
         if (!_Where)
             std::_Xbad_alloc();
     }
@@ -5036,7 +5038,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_99b9e662(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+		_Where = (FuncImpl*)operator new(0x20);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -5059,7 +5061,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Copy_lambda_a3113fde(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -5092,7 +5094,7 @@ Object* std_Func_impl_Copy_lambda_ad2bacf6(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x30, 0, false);
+		_Where = operator new(0x30);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -5128,7 +5130,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_c29ad068(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+		_Where = (FuncImpl*)operator new(0x20);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -5154,7 +5156,7 @@ extern const GridVisitorOperations std_Func_impl_vftable_lambda_e0e04721;
 
 inline void* AllocateVisitor(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 GridVisitor* std_Func_impl_Copy_lambda_e0e04721(const GridVisitor* source, GridVisitor* _Where)
@@ -5217,7 +5219,7 @@ void std_Func_impl_Delete_this_lambda_054c0f92(GridVisitor* visitor, bool _Deall
     visitor->operations->destroy(visitor, false);
     if (_Deallocate)
     {
-        MemoryManager::Instance().Deallocate(visitor, false);
+        operator delete(visitor);
     }
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_054c0f92
@@ -5233,7 +5235,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -5313,7 +5315,7 @@ void GridAdjacencyCallable::std_Func_impl_Delete_this_lambda_8ecb0e8b(bool _Deal
     Destroy(false);
     if (_Deallocate)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_8ecb0e8b
@@ -5335,7 +5337,7 @@ void std_Func_impl_Delete_this_GridConnection(CallableImpl* object, bool _Deallo
 
     if (_Deallocate)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 }
 }   // namespace ns_std_Func_impl_Delete_this_lambda_929d9fe2
@@ -5351,7 +5353,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -5387,7 +5389,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -5423,7 +5425,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -5459,7 +5461,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -5495,7 +5497,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -5531,7 +5533,7 @@ struct MemoryManagerAllocator
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
 };
 
@@ -6158,7 +6160,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_054c0f92(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+		_Where = (FuncImpl*)operator new(0x20);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -6192,7 +6194,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_0fbe6c20(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+		_Where = (FuncImpl*)operator new(0x20);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -6249,7 +6251,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Move_lambda_8ecb0e8b(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -6281,7 +6283,7 @@ Object* std_Func_impl_Move_lambda_929d9fe2(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x28, 0, false);
+		_Where = operator new(0x28);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6305,7 +6307,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Move_lambda_9656ec23(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -6338,7 +6340,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_99b9e662(FuncImpl* _Where)
 {
 	if (_Where == 0)
 	{
-		_Where = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+		_Where = (FuncImpl*)operator new(0x20);
 		if (_Where == 0)
 			std::_Xbad_alloc();
 	}
@@ -6361,7 +6363,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Move_lambda_a3113fde(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(operator new(0x18));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -6394,7 +6396,7 @@ Object* std_Func_impl_Move_lambda_ad2bacf6(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x30, 0, false);
+		_Where = operator new(0x30);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -6429,7 +6431,7 @@ GridVisitor* std_Func_impl_Move_lambda_c29ad068(const GridVisitor* source, GridV
     if (!_Where)
     {
         _Where = static_cast<GridVisitor*>(
-            MemoryManager::Instance().Allocate(sizeof(GridVisitor), 0, false));
+            operator new(sizeof(GridVisitor)));
         if (!_Where)
             std::_Xbad_alloc();
     }
@@ -6459,7 +6461,7 @@ Object* std_Func_impl_Move_lambda_e0e04721(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		_Where = MemoryManager::Instance().Allocate(0x10, 0, false);
+		_Where = operator new(0x10);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -7547,6 +7549,15 @@ template void hkArrayBase<ns_hkArrayBase_hkAabb_pushBack::hkAabb>::_pushBack(hkM
 
 // @f4 0x140251290  shared/misc/Workshop.cpp:10318
 namespace ns_Workshop_ForwardCastCollector_addHit {
+namespace Workshop
+{
+struct ForwardCastCollector
+{
+    char pad0[0x90];
+    void* pPhysicsWorld; // +0x90
+};
+}
+
 extern "C" void* TESHavokUtilities_FindBodyIdRef(void* self, uint32_t id);
 extern "C" bool TESObjectREFR_IsSpline(void* self);
 extern "C" void hknpClosestHitCollector_addHit(void* self, void* arg);
@@ -7554,7 +7565,7 @@ extern "C" void hknpClosestHitCollector_addHit(void* self, void* arg);
 extern "C" void Workshop_ForwardCastCollector_addHit(void* self, void* arHit)
 {
     uint32_t id = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arHit) + 0x40);
-    void* pdetectRefr = TESHavokUtilities_FindBodyIdRef(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x90), id);
+    void* pdetectRefr = TESHavokUtilities_FindBodyIdRef(reinterpret_cast<Workshop::ForwardCastCollector*>(self)->pPhysicsWorld, id);
     if (pdetectRefr != nullptr && TESObjectREFR_IsSpline(pdetectRefr)) {
         return;
     }
@@ -8781,7 +8792,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -8905,7 +8916,7 @@ FuncImplStorage* FuncImplAllocator::std_allocator_allocate_lambda_a3113fde(size_
 	void* ptr = 0;
 	if (_Count == 0)
 		;
-	else if (static_cast<size_t>(-1) / sizeof(FuncImplStorage) < _Count || (ptr = MemoryManager::Instance().Allocate(_Count * sizeof(FuncImplStorage), 0, false)) == 0)
+	else if (static_cast<size_t>(-1) / sizeof(FuncImplStorage) < _Count || (ptr = operator new(_Count * sizeof(FuncImplStorage))) == 0)
 		std::_Xbad_alloc();
 	return static_cast<FuncImplStorage*>(ptr);
 }
@@ -8929,7 +8940,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -9552,7 +9563,7 @@ hknpTriangleShape* hknpTriangleShape::createTriangleShape(hkVector4f const& a, h
 namespace ns_std_allocator_deallocate_lambda_054c0f92 {
 void std_allocator_deallocate_lambda_054c0f92(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_054c0f92
 
@@ -9560,7 +9571,7 @@ void std_allocator_deallocate_lambda_054c0f92(void* apArg1, void* _Ptr, unsigned
 namespace ns_std_allocator_deallocate_lambda_0fbe6c20 {
 void std_allocator_deallocate_lambda_0fbe6c20(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_0fbe6c20
 
@@ -9579,7 +9590,7 @@ void std_allocator_deallocate_lambda_1e2e2f32(void* apArg1, void* apArg2, unsign
 namespace ns_std_allocator_deallocate_lambda_8ecb0e8b {
 void std_allocator_deallocate_lambda_8ecb0e8b(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_8ecb0e8b
 
@@ -9587,7 +9598,7 @@ void std_allocator_deallocate_lambda_8ecb0e8b(void* apArg1, void* _Ptr, unsigned
 namespace ns_std_allocator_deallocate_lambda_929d9fe2 {
 void std_allocator_deallocate_lambda_929d9fe2(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_929d9fe2
 
@@ -9595,7 +9606,7 @@ void std_allocator_deallocate_lambda_929d9fe2(void* apArg1, void* _Ptr, unsigned
 namespace ns_std_allocator_deallocate_lambda_9656ec23 {
 void std_allocator_deallocate_lambda_9656ec23(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_9656ec23
 
@@ -9603,7 +9614,7 @@ void std_allocator_deallocate_lambda_9656ec23(void* apArg1, void* _Ptr, unsigned
 namespace ns_std_allocator_deallocate_lambda_99b9e662 {
 void std_allocator_deallocate_lambda_99b9e662(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_99b9e662
 
@@ -9611,7 +9622,7 @@ void std_allocator_deallocate_lambda_99b9e662(void* apArg1, void* _Ptr, unsigned
 namespace ns_std_allocator_deallocate_lambda_a3113fde {
 void std_allocator_deallocate_lambda_a3113fde(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_a3113fde
 
@@ -9619,7 +9630,7 @@ void std_allocator_deallocate_lambda_a3113fde(void* apArg1, void* _Ptr, unsigned
 namespace ns_std_allocator_deallocate_lambda_ad2bacf6 {
 void std_allocator_deallocate_lambda_ad2bacf6(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_ad2bacf6
 
@@ -9627,7 +9638,7 @@ void std_allocator_deallocate_lambda_ad2bacf6(void* apArg1, void* _Ptr, unsigned
 namespace ns_std_allocator_deallocate_lambda_c29ad068 {
 void std_allocator_deallocate_lambda_c29ad068(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_c29ad068
 
@@ -9635,7 +9646,7 @@ void std_allocator_deallocate_lambda_c29ad068(void* apArg1, void* _Ptr, unsigned
 namespace ns_std_allocator_deallocate_lambda_e0e04721 {
 void std_allocator_deallocate_lambda_e0e04721(void* apArg1, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_lambda_e0e04721
 

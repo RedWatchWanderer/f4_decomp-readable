@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "shared/NiBinaryStream.h"
@@ -700,7 +701,7 @@ NiPSysColorModifier* NiPSysColorModifier_scalar_deleting_dtor(NiPSysColorModifie
 	NiPSysModifier_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

@@ -12,7 +12,7 @@
 #include "shared/RegistryKey.h"
 #include "shared/UsesBSGFXFunctionHandler.h"
 #include "Scaleform_GFx_Value.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140a013e0  game/interface/components/ButtonHintBar.cpp:39
 namespace ns_ButtonHintBar_ctor {
@@ -453,7 +453,7 @@ void* DeleteBSTFunctionOfButtonHintBar(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTFunction_ButtonHintBar_vftable;
     BSGFxFunctionBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -517,7 +517,7 @@ void* ButtonHintBar_scalar_deleting_dtor(ButtonHintBar* object, uint32_t flags)
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

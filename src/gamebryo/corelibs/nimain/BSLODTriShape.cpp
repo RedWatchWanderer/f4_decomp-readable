@@ -12,16 +12,16 @@ extern "C" void NiTriShape_CopyMembers(void* self, void* other);
 
 struct Obj {
     uint8_t unk000[0x150];
-    uint32_t unk150;
-    uint32_t unk154;
+    uint32_t uiNumPrimitivesA_0;
+    uint32_t uiNumPrimitivesA_1;
     uint32_t unk158;
 };
 
 extern "C" void BSLODTriShape_CopyMembers(Obj* self, Obj* other)
 {
     NiTriShape_CopyMembers(self, other);
-    other->unk150 = self->unk150;
-    other->unk154 = self->unk154;
+    other->uiNumPrimitivesA_0 = self->uiNumPrimitivesA_0;
+    other->uiNumPrimitivesA_1 = self->uiNumPrimitivesA_1;
     other->unk158 = self->unk158;
 }
 
@@ -391,11 +391,11 @@ void BSLODTriShape::SaveBinary(NiStream& kStream) {
 }   // namespace ns_BSLODTriShape_SaveBinary
 
 // @f4 0x141bd8a00  gamebryo/corelibs/nimain/BSLODTriShape.cpp:70
-void NiTriShape_IsEqual();
+bool NiTriShape_IsEqual();
 
-void BSLODTriShape_IsEqual(void)
+bool BSLODTriShape_IsEqual(void)
 {
-    NiTriShape_IsEqual();
+    return NiTriShape_IsEqual();
 }
 
 // @f4 0x141bd8a10  gamebryo/corelibs/nimain/BSLODTriShape.cpp:43
@@ -475,19 +475,19 @@ extern "C" BSLODTriShape* BSLODTriShape_ctor_NiTriShapeData(BSLODTriShape* self,
 
 // @f4 0x141bd8b10  gamebryo/corelibs/nimain/BSLODTriShape.cpp:110
 namespace ns_BSLODTriShape_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of BSLODTriShape.  src: RTTI
 extern const void* const BSLODTriShape_vftable[];
 
-struct CombatInventoryItem {
+struct BSLODTriShape {
     const void* const* vftable;
 
-    CombatInventoryItem* BSLODTriShape_ctor();
+    BSLODTriShape* BSLODTriShape_ctor();
 };
 // Base class constructor.
-void NiTriShape_ctor(CombatInventoryItem* item);
+void NiTriShape_ctor(BSLODTriShape* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSLODTriShape_ctor()
+// src: RTTI - BSLODTriShape constructor.
+BSLODTriShape* BSLODTriShape::BSLODTriShape_ctor()
 {
     NiTriShape_ctor(this);
     vftable = BSLODTriShape_vftable;
@@ -515,11 +515,11 @@ int BSLODTriShape_GetStartIndex(const ValueTable* table, uint32_t aLodLevel)
 }
 
 // @f4 0x141bd8bd0  gamebryo/corelibs/nimain/BSLODTriShape.cpp:168
-void BSLODTriShape_GetNumPrimitivesAtLodMode();
+unsigned int BSLODTriShape_GetNumPrimitivesAtLodMode();
 
-void BSLODTriShape_GetRenderableTris(void)
+unsigned int BSLODTriShape_GetRenderableTris(void)
 {
-    BSLODTriShape_GetNumPrimitivesAtLodMode();
+    return BSLODTriShape_GetNumPrimitivesAtLodMode();
 }
 
 // @f4 0x141bd8be0  gamebryo/corelibs/nimain/BSLODTriShape.cpp:179

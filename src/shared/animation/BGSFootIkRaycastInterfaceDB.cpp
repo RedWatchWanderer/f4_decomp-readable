@@ -19,6 +19,7 @@
 #include "havok_base.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <stdint.h>
 #include "shared/HashNode.h"
@@ -115,7 +116,7 @@ struct BGSFootIkRaycastInterfaceDB {
     void* CharacterCastM_pTerminator;
     uint8_t unk30[8];
     void* CharacterCastM_pTable;
-    uint8_t unk40[0x10];
+    uint8_t CachedRaycastA[0x10];
     uint8_t unk50[0x10];
 };
 
@@ -160,9 +161,9 @@ extern "C" BGSFootIkRaycastInterfaceDB* BGSFootIkRaycastInterfaceDB_ctor(BGSFoot
             } while (count != 0);
         }
     }
-    BSTArrayHeapAllocator_ctor(&self->unk40);
+    BSTArrayHeapAllocator_ctor(&self->CachedRaycastA);
     BSTArrayBase_ctor(&self->unk50);
-    BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize(&self->unk40, 0x32);
+    BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize(&self->CachedRaycastA, 0x32);
     return self;
 }
 }   // namespace ns_BGSFootIkRaycastInterfaceDB_ctor
@@ -2638,7 +2639,7 @@ struct BSTHashMap
 struct CachedRaycastData
 {
     uint64_t unk00;
-    uint32_t field08;
+    uint32_t hRefr;
     uint32_t unk0c;
     uint64_t pWorld;
     uint32_t uiGroup;
@@ -2708,7 +2709,7 @@ int ReleaseFootIKDataFunctor_operator_call(FootIKState* self, AudioGraph* graph)
                 element->bUseWorldRaycast = 1;
                 element->bFree = 1;
                 uint32_t interfId = BSUntypedPointerHandle_21_5_hNull;
-                (&element->field08)[0] = interfId;
+                (&element->hRefr)[0] = interfId;
                 element->pWorld = 0;
                 element->uiGroup = 0;
             }
@@ -2730,7 +2731,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_hkbCharacter(OwnedObject* object
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2762,7 +2763,7 @@ void* BGSFootIkRaycastInterfaceDB_scalar_deleting_dtor(BGSFootIkRaycastInterface
     apArg1->m0 = BSIFootIkRaycastInterfaceDB_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3179,9 +3180,9 @@ template <class Entry>
 struct BSTScatterTableHeapAllocator {
     Entry* Allocate(uint32_t count)
     {
-        return static_cast<Entry*>(MemoryManager::Instance().Allocate(count * sizeof(Entry), 0, false));
+        return static_cast<Entry*>(ourMalloc(count * sizeof(Entry)));
     }
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
     Entry* entries;

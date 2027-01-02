@@ -251,6 +251,7 @@ char BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(int64_t *a1,uint3
 
 void MovementErrorTracker_Read(int64_t *self,int64_t *arStream)
 {
+  fields::MovementErrorTracker* pThis = reinterpret_cast<fields::MovementErrorTracker*>(self);
   uint32_t h8 [2];
 
   (**(code_t **)(*arStream + 8))(arStream,self + 3);
@@ -266,10 +267,10 @@ void MovementErrorTracker_Read(int64_t *self,int64_t *arStream)
   (**(code_t **)(*arStream + 8))(arStream,(int64_t)self + 0x24);
   (**(code_t **)(*arStream + 8))(arStream,self + 5);
   (**(code_t **)(*arStream + 8))(arStream,(int64_t)self + 0x2c);
-  *(short *)(self + 6) = (short)(int64_t)(*(float *)(self + 3) * 30.0f);
-  bool b2 = ((uint32_t)(int64_t)(*(float *)(self + 3) * 30.0f) & 0xffff) == *(uint32_t *)(self + 2);
+  pThis->ErrorBufferSize = (short)(int64_t)(pThis->fTimeWindow * 30.0f);
+  bool b2 = ((uint32_t)(int64_t)(pThis->fTimeWindow * 30.0f) & 0xffff) == pThis->Frames_iSize;
   ((fields::MovementErrorTracker *)self)->Buffering = b2;
-  ((fields::MovementErrorTracker *)self)->ErrorFrameCurrentIndex = b2 ? 0 : (uint16_t)(*(uint32_t *)(self + 2) - 1);
+  ((fields::MovementErrorTracker *)self)->ErrorFrameCurrentIndex = b2 ? 0 : (uint16_t)(pThis->Frames_iSize - 1);
 }
 }   // namespace ns_MovementErrorTracker_Read
 

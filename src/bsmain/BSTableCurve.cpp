@@ -7,7 +7,7 @@
 #include "NiRefObject.h"
 #include "types/BSTableCurve.h"
 #include "shared/NiBinaryStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141d094b0  bsmain/BSTableCurve.cpp:113
 namespace ns_BSTableCurve_ctor {
@@ -90,10 +90,6 @@ struct BSTableCurve
 struct ArrayItem
 {
     uint32_t value;
-    static void* operator new[](size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 static inline void ReadBytes(NiStream* stream, void* buffer, uint64_t size)
@@ -155,7 +151,7 @@ void* BSTableCurve_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTableCurve_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

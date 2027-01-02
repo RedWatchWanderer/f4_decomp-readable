@@ -24,6 +24,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/CombatMathUtilities_GenericShape.h"
+#include "fields/CombatPathingRequest.h"
 
 // @f4 0x1411ec530  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatPathingPolicy_lambda_3917b636_operator_call {
@@ -425,20 +426,33 @@ void CombatPathingSearchPolicyStandard::CombatPathingSearchPolicyStandard_Setup_
 
 // @f4 0x1411ecdc0  game/ai/combat/CombatPathingPolicy.cpp:72
 namespace ns_CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest {
+struct CombatPathingSearchPolicyStandard
+{
+    char pad0[0x8];
+    uint64_t pRequest; // +0x8
+    char pad10[0x1];
+    uint8_t bLargeActor; // +0x11
+    uint8_t bCanWalk; // +0x12
+    uint8_t bCanSwim; // +0x13
+    uint8_t bCanFloat; // +0x14
+};
+
 uint64_t BSPathingRequest_GetLargeCreature(uint64_t);
 
 void CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest(uint64_t self, uint64_t apRequest)
 {
-    *reinterpret_cast<uint64_t*>(self + 0x8) = apRequest;
+    CombatPathingSearchPolicyStandard* pThis = reinterpret_cast<CombatPathingSearchPolicyStandard*>(self);
+    pThis->pRequest = apRequest;
     const uint64_t callResult1 = BSPathingRequest_GetLargeCreature(apRequest);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    *reinterpret_cast<uint8_t*>(self + 0x11) = static_cast<uint8_t>(callResult1);
-    const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value3 + 0xdc);
-    *reinterpret_cast<uint8_t*>(self + 0x12) = (static_cast<uint8_t>(static_cast<uint32_t>(value5)) & 1);
-    const uint8_t value7 = *reinterpret_cast<const uint8_t*>(value3 + 0xdc);
-    *reinterpret_cast<uint8_t*>(self + 0x13) = ((static_cast<uint8_t>(static_cast<uint32_t>(value7)) >> 1) & 1);
-    const uint8_t value9 = *reinterpret_cast<const uint8_t*>(value3 + 0xdc);
-    *reinterpret_cast<uint8_t*>(self + 0x14) = ((static_cast<uint8_t>(static_cast<uint32_t>(value9)) >> 3) & 1);
+    const uint64_t request = pThis->pRequest;
+    fields::CombatPathingRequest* pCombatPathingRequest = reinterpret_cast<fields::CombatPathingRequest*>(request);
+    pThis->bLargeActor = static_cast<uint8_t>(callResult1);
+    const uint8_t value5 = pCombatPathingRequest->ActorAttributes_ucTraversalFlags;
+    pThis->bCanWalk = (static_cast<uint8_t>(static_cast<uint32_t>(value5)) & 1);
+    const uint8_t value7 = pCombatPathingRequest->ActorAttributes_ucTraversalFlags;
+    pThis->bCanSwim = ((static_cast<uint8_t>(static_cast<uint32_t>(value7)) >> 1) & 1);
+    const uint8_t value9 = pCombatPathingRequest->ActorAttributes_ucTraversalFlags;
+    pThis->bCanFloat = ((static_cast<uint8_t>(static_cast<uint32_t>(value9)) >> 3) & 1);
 }
 }   // namespace ns_CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest
 

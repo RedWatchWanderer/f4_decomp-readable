@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "types/NiFloatKey.h"
 #include "types/NiBoolKey.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c6fe70  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.cpp:81
 namespace ns_NiPSysEmitterCtlrData_CreateObject {
@@ -58,11 +58,7 @@ public:
 NiObject* NiPSysEmitterCtlrData::CreateObject()
 {
     MemoryContextScope context(0x3E);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysEmitterCtlrData), 0, false);
-    if (memory) {
-        return new (memory) NiPSysEmitterCtlrData;
-    }
-    return 0;
+    return new NiPSysEmitterCtlrData;
 }
 }   // namespace ns_NiPSysEmitterCtlrData_CreateObject
 

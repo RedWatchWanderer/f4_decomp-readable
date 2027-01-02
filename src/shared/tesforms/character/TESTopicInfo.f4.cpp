@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <string.h>
 #include "BSSpinLock.h"
@@ -44,7 +45,7 @@ public:
 
 static inline void* HeapAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -752,8 +753,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 public:
     BSTArray() {}
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 template <class T, class Allocator>
@@ -1817,7 +1816,7 @@ public:
     virtual void TESForm_v12();
     virtual void TESForm_v13();
     virtual void TESForm_v14();
-    virtual void SetDelete(bool abDeleted);
+    virtual void Revert(bool abDeleted);
 
     char pad08[0x1a - 0x08];
     uint8_t formType;
@@ -2055,7 +2054,7 @@ void TESTopicInfo::StartScene(TESObjectREFR* apRef)
     uint32_t iid = GetForcedAlias();
     if (iid != 0xffffffff && pscene->pParentQuest)
         pscene->pParentQuest->ForceRefIntoAlias(iid, apRef);
-    pscene->SetDelete(false);
+    pscene->Revert(false);
     pscene->CompleteAllActions(GetSceneStartPhaseIndex());
     pscene->SetSceneActive(true);
     pscene->iStartPhase = GetSceneStartPhaseIndex();

@@ -91,7 +91,7 @@ struct MemoryHeap
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* vf10(int, int);
+    virtual void* Alloc(int, int);
 };
 
 void Scaleform_Render_ContextImpl_Context_createEntryHelper(void*, void*);
@@ -99,7 +99,7 @@ void Scaleform_Render_TreeText_NodeData_ctor_2(void*);
 
 void Context::CreateEntry()
 {
-    void* result = pHeap->vf10(0xb0, 0);
+    void* result = pHeap->Alloc(0xb0, 0);
     if (result != 0)
     {
         Scaleform_Render_TreeText_NodeData_ctor_2(result);
@@ -911,9 +911,8 @@ int64_t Scaleform_StringLH_HashNode_ctor_Ptr_Render_Text_ImageDesc_NodeRef(Strin
 
   Scaleform_StringLH_CopyConstructHelper((uint64_t)(self), (uint64_t)(src->pFirst));
   const layout::Ptr_ImageDesc* value2 = src->pSecond;
-  layout::Text_ImageDesc* value3 = value2->pObject;
-  if (value3 != 0) {
-    value1 = (int *)(reinterpret_cast<int64_t>(value3) + 8);
+  if (value2->pObject != 0) {
+    value1 = (int *)(reinterpret_cast<int64_t>(value2->pObject) + 8);
     ++*value1;
   }
   self->Second.pObject = value2->pObject;
@@ -1866,7 +1865,7 @@ struct TextField
     ShadowParams* pShadow;
     void* pImageDescAssoc;
     uint8_t pad128[0x8];
-    unsigned char m130;
+    unsigned char TextDocListener;
 };
 
 struct MemoryHeap
@@ -1950,7 +1949,7 @@ void Scaleform_GFx_TextField_dtor(TextField* apArg1)
         Scaleform_Memory_pGlobalHeap->Free(value6);
         value12 = value6;
     }
-    Scaleform_RefCountNTSImplCore_dtor(&apArg1->m130);
+    Scaleform_RefCountNTSImplCore_dtor(&apArg1->TextDocListener);
     if (apArg1->pCSSData_pObject != 0)
     {
         if (apArg1->pCSSData_Owner != 0)
@@ -1990,7 +1989,7 @@ struct TranslateInfo;
 struct TranslateInfo
 {
     uint8_t pad0[0x840];
-    unsigned char m840; // +0x840
+    unsigned char ResultBuf; // +0x840
     uint8_t pad841[0x1f];
     unsigned char KeyBuf[0x20]; // +0x860
 };
@@ -2000,7 +1999,7 @@ void Scaleform_WStringBuffer_dtor(void*);
 void Scaleform_GFx_TextField_SetTextValue_TranslateInfo_dtor(TranslateInfo* apArg1)
 {
     Scaleform_WStringBuffer_dtor(apArg1->KeyBuf);
-    Scaleform_WStringBuffer_dtor(&apArg1->m840);
+    Scaleform_WStringBuffer_dtor(&apArg1->ResultBuf);
 }
 }   // namespace ns_Scaleform_GFx_TextField_SetTextValue_TranslateInfo_dtor
 
@@ -6900,6 +6899,18 @@ void* Scaleform_GFx_TextField_GetRectBounds(TextField* apArg1, void* apArg2)
 
 // @f4 0x142294580  Scaleform/gfx/GFx_ResourceHandle.h:299
 namespace ns_Scaleform_GFx_ResourceBinding_GetResourceData_ResourceHandle {
+namespace Scaleform
+{
+namespace GFx
+{
+struct ResourceHandle
+{
+    char pad0[0x8];
+    unsigned int BindIndex; // +0x8
+};
+}
+}
+
 void Scaleform_GFx_Resource_AddRef(void* payload);
 void Scaleform_GFx_Resource_Release(void* ptr);
 
@@ -6936,7 +6947,7 @@ ResourceBindData* Scaleform_GFx_ResourceBinding_GetResourceData_ResourceHandle(v
     result->pBinding = 0;
 
     if (h->HType == 1) {
-        Scaleform_GFx_ResourceBinding_GetResourceData_ResourceBindData(a, result, *(int*)((char*)h + 8));
+        Scaleform_GFx_ResourceBinding_GetResourceData_ResourceBindData(a, result, reinterpret_cast<Scaleform::GFx::ResourceHandle*>(h)->BindIndex);
         return result;
     }
 
@@ -7925,14 +7936,14 @@ namespace GFx
         uint8_t unk08[0xd8 - 0x08];
         TextDocView* pDocument;
         uint8_t unke0[0x128 - 0xe0];
-        unsigned int FocusGroupMask;
+        unsigned int FocusedControllerIdx;
     };
 
     bool TextField::IsFocusAllowed(MovieImpl* proot, unsigned int controllerIdx)
     {
         if (pDocument->IsNoFocus())
             return false;
-        return (FocusGroupMask == ~0u || FocusGroupMask == controllerIdx) &&
+        return (FocusedControllerIdx == ~0u || FocusedControllerIdx == controllerIdx) &&
                InteractiveObject::IsFocusAllowed(proot, controllerIdx);
     }
 }
@@ -8063,7 +8074,7 @@ bool Scaleform_GFx_TextField_IsFocusRectEnabled()
 // @f4 0x1422956b0  Scaleform/gfx/GFx_TextField.h:260
 namespace ns_Scaleform_GFx_TextField_IsForceAdvance {
 // src: PC_PDB_2019 0x1422956b0
-// Scaleform::GFx::TextField::IsHandCursor
+// Scaleform::GFx::TextField::IsForceAdvance
 
 namespace Scaleform
 {
@@ -8080,7 +8091,7 @@ public:
 class TextField : public InteractiveObject
 {
 public:
-	bool IsHandCursor() const;
+	bool IsForceAdvance() const;
 
 	void* pDef;                         // 0xd8
 	void* pDocument;                    // 0xe0
@@ -8090,7 +8101,7 @@ public:
 	unsigned long Flags;                // 0xfc
 };
 
-bool TextField::IsHandCursor() const
+bool TextField::IsForceAdvance() const
 {
 	return (Flags >> 15) & 1;
 }
@@ -11376,12 +11387,26 @@ void TextField::SetCursorInCompositionString(void* pos)
 }   // namespace ns_Scaleform_GFx_TextField_SetCursorInCompositionString
 
 // @f4 0x142298240  Scaleform/gfx/GFx_TextField.h:559
+namespace Scaleform
+{
+namespace GFx
+{
+struct TextField
+{
+    char pad0[0xE0];
+    int64_t pDocument; // +0xE0
+    char padE8[0x14];
+    unsigned long Flags; // +0xFC
+};
+}
+}
+
 extern void Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat(uint64_t, const Scaleform::Render::Text::ParagraphFormat&);
 
 void Scaleform_GFx_TextField_SetDefaultParagraphFormat(int64_t self, const Scaleform::Render::Text::ParagraphFormat& defaultParagraphFmt)
 {
-  Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat((uint64_t)(*(uint64_t *)(*(int64_t *)(self + 0xe0) + 0x10)), defaultParagraphFmt);
-  *(uint32_t *)(self + 0xfc) |= 0x10000;
+  Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat((uint64_t)(*(uint64_t *)(reinterpret_cast<Scaleform::GFx::TextField*>(self)->pDocument + 0x10)), defaultParagraphFmt);
+  reinterpret_cast<Scaleform::GFx::TextField*>(self)->Flags |= 0x10000;
 }
 
 // @f4 0x142298280  Scaleform/gfx/GFx_TextField.h:564
@@ -11389,8 +11414,8 @@ extern void Scaleform_Render_Text_StyledText_SetDefaultTextFormat(uint64_t, cons
 
 void Scaleform_GFx_TextField_SetDefaultTextFormat(int64_t self, const Scaleform::Render::Text::TextFormat& defaultTextFmt)
 {
-  Scaleform_Render_Text_StyledText_SetDefaultTextFormat((uint64_t)(*(uint64_t *)(*(int64_t *)(self + 0xe0) + 0x10)), defaultTextFmt);
-  *(uint32_t *)(self + 0xfc) |= 0x10000;
+  Scaleform_Render_Text_StyledText_SetDefaultTextFormat((uint64_t)(*(uint64_t *)(reinterpret_cast<Scaleform::GFx::TextField*>(self)->pDocument + 0x10)), defaultTextFmt);
+  reinterpret_cast<Scaleform::GFx::TextField*>(self)->Flags |= 0x10000;
 }
 
 // @f4 0x1422982b0  Scaleform/gfx/GFx_TextField.cpp:206
@@ -11444,8 +11469,8 @@ struct TextFilter
     int ShadowParams_Offset_x; // +0x2c
     float ShadowParams_Offset_y; // +0x30
     int ShadowParams_Strength; // +0x34
-    int m38; // +0x38
-    int m3c; // +0x3c
+    int ShadowParams_Colors_0; // +0x38
+    int ShadowParams_Colors_1; // +0x3c
     int ShadowFlags; // +0x40
     int ShadowAngle; // +0x44
     int ShadowDistance; // +0x48
@@ -11459,12 +11484,12 @@ struct Object3
     int BlurY; // +0x14
     int BlurStrength; // +0x18
     unsigned int ShadowParams_Mode; // +0x1c
-    int m20; // +0x20
-    int m24; // +0x24
-    int m28; // +0x28
-    int m2c; // +0x2c
-    float m30; // +0x30
-    int m34; // +0x34
+    int ShadowParams_Passes; // +0x20
+    int ShadowParams_BlurX; // +0x24
+    int ShadowParams_BlurY; // +0x28
+    int ShadowParams_Offset_x; // +0x2c
+    float ShadowParams_Offset_y; // +0x30
+    int ShadowParams_Strength; // +0x34
     int m38; // +0x38
     int m3c; // +0x3c
     unsigned int ShadowFlags; // +0x40
@@ -11486,15 +11511,15 @@ bool DocView::SetFilters(TextFilter* f)
     sub->BlurY = f->BlurY;
     sub->BlurStrength = f->BlurStrength;
     sub->ShadowParams_Mode = f->ShadowParams_Mode;
-    sub->m20 = f->ShadowParams_Passes;
-    sub->m24 = f->ShadowParams_BlurX;
-    sub->m28 = f->ShadowParams_BlurY;
+    sub->ShadowParams_Passes = f->ShadowParams_Passes;
+    sub->ShadowParams_BlurX = f->ShadowParams_BlurX;
+    sub->ShadowParams_BlurY = f->ShadowParams_BlurY;
     float value2 = f->ShadowParams_Offset_y;
-    sub->m2c = f->ShadowParams_Offset_x;
-    sub->m30 = value2;
-    sub->m34 = f->ShadowParams_Strength;
-    sub->m38 = f->m38;
-    sub->m3c = f->m3c;
+    sub->ShadowParams_Offset_x = f->ShadowParams_Offset_x;
+    sub->ShadowParams_Offset_y = value2;
+    sub->ShadowParams_Strength = f->ShadowParams_Strength;
+    sub->m38 = f->ShadowParams_Colors_0;
+    sub->m3c = f->ShadowParams_Colors_1;
     sub->ShadowFlags = f->ShadowFlags;
     sub->ShadowAngle = f->ShadowAngle;
     sub->ShadowDistance = f->ShadowDistance;

@@ -24,7 +24,7 @@
 #include "layout/BSTScatterTableKernel_BSFixedString_BGSMovementType.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14056c7c0  shared/tesforms/character/BGSMovementType.cpp:48
 namespace ns_BGSMovementType_ctor {
@@ -108,23 +108,23 @@ struct Object2
 struct BGSMovementType
 {
     uint8_t unk00[0x20];
-    void* unk20;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
+    void* MovementTypeData;
+    uint32_t MovementTypeData_DefaultData_Speeds_0_0;
+    uint32_t MovementTypeData_DefaultData_Speeds_0_1;
+    uint32_t MovementTypeData_DefaultData_Speeds_0_2;
     uint32_t unk34;
     uint32_t unk38;
-    uint32_t unk3c;
-    uint32_t unk40;
+    uint32_t MovementTypeData_DefaultData_Speeds_1_1;
+    uint32_t MovementTypeData_DefaultData_Speeds_1_2;
     uint32_t unk44;
     uint32_t unk48;
-    uint32_t unk4c;
-    uint32_t unk50;
+    uint32_t MovementTypeData_DefaultData_Speeds_2_1;
+    uint32_t MovementTypeData_DefaultData_Speeds_2_2;
     uint32_t unk54;
     uint32_t unk58;
-    uint32_t unk5c;
-    uint32_t unk60;
-    uint32_t unk64;
+    uint32_t MovementTypeData_DefaultData_Speeds_3_1;
+    uint32_t MovementTypeData_DefaultData_Speeds_3_2;
+    uint32_t MovementTypeData_DefaultData_Speeds_3_3;
     float matrix[3][4];
     uint32_t MovementTypeData_fFloatHeight;
     uint32_t MovementTypeData_fFlightAngleGain;
@@ -141,30 +141,30 @@ void BGSMovementType_InitializeData(BGSMovementType* __restrict object)
 {
     Object2 temp;
     void* str = BSFixedString_ctor_char((AliasName*)&temp, 0);
-    BSFixedString_operator_assign_2(&object->unk20, str);
+    BSFixedString_operator_assign_2(&object->MovementTypeData, str);
     BSFixedString_dtor(&temp);
 
-    object->unk2c = 0x42c80000;
-    object->unk28 = 0;
-    object->unk30 = 0x43c80000;
+    object->MovementTypeData_DefaultData_Speeds_0_1 = 0x42c80000;
+    object->MovementTypeData_DefaultData_Speeds_0_0 = 0;
+    object->MovementTypeData_DefaultData_Speeds_0_2 = 0x43c80000;
     object->unk34 = 0x442f0000;
     object->unk38 = 0;
 
     uint32_t count = 4;
 
-    object->unk3c = 0x42c80000;
-    object->unk40 = 0x43c80000;
+    object->MovementTypeData_DefaultData_Speeds_1_1 = 0x42c80000;
+    object->MovementTypeData_DefaultData_Speeds_1_2 = 0x43c80000;
     object->unk44 = 0x442f0000;
     object->unk48 = 0;
 
-    object->unk4c = 0x42c80000;
-    object->unk50 = 0x43c80000;
+    object->MovementTypeData_DefaultData_Speeds_2_1 = 0x42c80000;
+    object->MovementTypeData_DefaultData_Speeds_2_2 = 0x43c80000;
     object->unk54 = 0x442f0000;
     object->unk58 = 0;
 
-    object->unk5c = 0x42c80000;
-    object->unk60 = 0x43c80000;
-    object->unk64 = 0x442f0000;
+    object->MovementTypeData_DefaultData_Speeds_3_1 = 0x42c80000;
+    object->MovementTypeData_DefaultData_Speeds_3_2 = 0x43c80000;
+    object->MovementTypeData_DefaultData_Speeds_3_3 = 0x442f0000;
 
     for (uint32_t i = 0; i < count; ++i) {
         object->matrix[0][i] = fDefaultPitchSpeedC;
@@ -905,14 +905,24 @@ ConcreteFormFactory<BGSMovementType, 131>::ConcreteFormFactory(const char* name)
 }   // namespace ns_ConcreteFormFactory_BGSMovementType_131_ctor
 
 // @f4 0x14056d630  bspathfinding/MovementDefines.h:265
+namespace Movement
+{
+struct TypeData
+{
+    char pad0[0x78];
+    uint32_t fFloatHeight; // +0x78
+    uint32_t fFlightAngleGain; // +0x7C
+};
+}
+
 uint64_t BSFixedString_ctor();
 
 uint64_t Movement_TypeData_ctor(uint64_t self)
 {
     BSFixedString_ctor();
     __stosd(reinterpret_cast<unsigned long*>(self + 0x8), static_cast<unsigned long>(0), static_cast<uint64_t>(0x1c));
-    *reinterpret_cast<uint32_t*>(self + 0x78) = 0;
-    *reinterpret_cast<uint32_t*>(self + 0x7c) = 0x3dcccccd;
+    reinterpret_cast<Movement::TypeData*>(self)->fFloatHeight = 0;
+    reinterpret_cast<Movement::TypeData*>(self)->fFlightAngleGain = 0x3dcccccd;
     return self;
 }
 
@@ -955,7 +965,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSMovementType(void* apArg1, in
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -990,7 +1000,7 @@ MovementTypeFactory* MovementTypeFactory::ConcreteFormFactory_BGSMovementType_13
     this->ConcreteFormFactory::~ConcreteFormFactory();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1014,7 +1024,7 @@ BGSMovementTypeFormFactory* ConcreteObjectFormFactory_BGSMovementType_ScalarDele
     IFormFactory_UnregisterFormFactory(0x83);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -1030,7 +1040,7 @@ void* BGSMovementType_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSMovementType_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1067,7 +1077,7 @@ BGSMovementType* ConcreteFormFactory<BGSMovementType, static_cast<ENUM_FORM_ID>(
     const int initialized = 2;
 
     const size_t objectSize = 0xa0;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSMovementType_ctor(storage);
     }

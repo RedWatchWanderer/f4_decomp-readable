@@ -20,7 +20,7 @@ struct hclGatherAllVerticesOperator
     void* m0; // +0x0
     unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    unsigned char m10; // +0x10
+    unsigned char m_name; // +0x10
     uint8_t pad11[0x7];
     int m_type; // +0x18
     uint8_t pad1c[0x4];
@@ -40,13 +40,13 @@ void* hclGatherAllVerticesOperator_ctor(hclGatherAllVerticesOperator* apArg1)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hclOperator_vftable;
-    hkStringPtr_ctor_char(&apArg1->m10, 0);
+    hkStringPtr_ctor_char(&apArg1->m_name, 0);
     (&apArg1->m_type)[0] = 2;
     apArg1->m0 = hclGatherAllVerticesOperator_vftable;
     apArg1->m_vertexInputFromVertexOutput_m_capacityAndFlags = 0x80000000;
     apArg1->m_vertexInputFromVertexOutput_m_data = 0;
     apArg1->m_vertexInputFromVertexOutput_m_size = 0;
-    hkStringPtr_operator_assign_char(&apArg1->m10, "Gather All Vertices");
+    hkStringPtr_operator_assign_char(&apArg1->m_name, "Gather All Vertices");
     apArg1->m_gatherNormals = 0;
     return apArg1;
 }

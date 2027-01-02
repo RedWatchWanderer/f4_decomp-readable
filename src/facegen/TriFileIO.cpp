@@ -452,7 +452,7 @@ extern "C" __int64 FffTriFileDataS_GetSMFirstVertex(const FffTriFileDataS* self,
 
     char* entry = pBuffer + 48 * (unsigned __int64)auiIndex;
     if (entry != nullptr)
-        result = *reinterpret_cast<unsigned int*>(entry + 0x10);
+        result = reinterpret_cast<FffTriStatMorphS*>(entry)->firstVtxOffset;
 
     CompactingStore_Accessor_dtor(mAccess);
     return result;
@@ -1019,22 +1019,22 @@ template void BSTArray<ShortVert, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x142935f20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_Clear {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_Clear(bool abFreeMemory)
+void BSTArray::BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }

@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysModifierCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <atomic>
@@ -163,6 +163,12 @@ bool NiPSysModifierCtlr_IsEqual(NiPSysModifierCtlr* self, NiPSysModifierCtlr* pk
 
 // @f4 0x141c64950  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:34
 namespace ns_NiPSysModifierCtlr_dtor {
+struct NiPSysModifierCtlr
+{
+    char pad0[0x48];
+    uint64_t m_spInterpolator; // +0x48
+};
+
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t NiTimeController_dtor(uint64_t);
 class NiRefObject {
@@ -177,7 +183,7 @@ uint64_t NiPSysModifierCtlr_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>((self + 0x50) - 0x50) = reinterpret_cast<uintptr_t>(NiPSysModifierCtlr_vftable);
     BSFixedString_dtor((self + 0x50));
-    const uint64_t oldInterpolator = *reinterpret_cast<const uint64_t*>(self + 0x48);
+    const uint64_t oldInterpolator =reinterpret_cast<NiPSysModifierCtlr*>(self)->m_spInterpolator;
     if (oldInterpolator == 0) {
         return NiTimeController_dtor(self);
     }
@@ -701,7 +707,7 @@ void* NiPSysModifierCtlr_scalar_deleting_dtor(NiPSysModifierCtlr* apArg1, int ap
     NiTimeController_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

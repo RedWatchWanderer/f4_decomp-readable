@@ -9,7 +9,7 @@
 #include "NiPoint3.h"
 #include <string.h>
 #include <type_traits>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <stddef.h>
 #include <stdlib.h>
@@ -38,6 +38,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiAlphaProperty.h"
 #include "layout/NiTFlags_unsigned_short_NiProperty.h"
+#include "TESForm.h"
 
 // @f4 0x1401ce9f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -635,8 +636,8 @@ public:
     virtual void* IsFadeNode();
     virtual void* IsMultiBoundNode();
     virtual void* IsLeafAnim();
-    virtual void* IsTriShape();
-    virtual BSGeometry* IsGeometry();
+    virtual void* IsTriStrips();
+    virtual BSGeometry* IsTriShape();
 };
 
 class NiTimeController;
@@ -707,7 +708,7 @@ int GetGeometryCountInSceneGraph(NiAVObject* apRoot, bool abIgnoreDecals, bool a
 {
     int icount = 0;
     if (apRoot) {
-        if (apRoot->IsGeometry()) {
+        if (apRoot->IsTriShape()) {
             if ((!abIgnoreDecals || (apRoot->GetName() && strncmp(apRoot->GetName(), "Decal", 5)))
                 && (!abIgnoreSkinnedDecals || (apRoot->GetName() && strncmp(apRoot->GetName(), "Skinned Decal", 13)))
                 && (!abRestrictToBlocks || !strncmp(apRoot->GetName(), "Block (", 7)))
@@ -1021,7 +1022,7 @@ bool GetLocationCellOrWorld_TESForm_TESObjectCELL(uint64_t apLocation, uint64_t 
     *reinterpret_cast<uint64_t*>(arpCell) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(arpWorld) = static_cast<uint64_t>(0);
     if (apLocation != 0) {
-        const uint8_t formType = *reinterpret_cast<const uint8_t*>(apLocation + 0x1a);
+        const uint8_t formType =reinterpret_cast<TESForm*>(apLocation)->cFormType;
         if (static_cast<uint8_t>(static_cast<uint32_t>(formType)) == 0x4a) {
             *reinterpret_cast<uint64_t*>(arpWorld) = apLocation;
             return static_cast<bool>(1);
@@ -1039,7 +1040,7 @@ bool GetLocationCellOrWorld_TESForm_TESObjectCELL(uint64_t apLocation, uint64_t 
 struct GetLocationCell_Struct
 {
     uint8_t unk00[0x1a];
-    uint8_t unk1a;
+    uint8_t cFormType;
     uint8_t unk1b[0x05];
 };
 
@@ -1054,7 +1055,7 @@ extern "C" void* GetLocationCell(GetLocationCell_Struct* self)
         return nullptr;
     }
 
-    if (self->unk1a == 0x3f)
+    if (self->cFormType == 0x3f)
     {
         return self;
     }
@@ -1249,12 +1250,12 @@ struct Obj {
 
 struct Container {
     uint8_t unk00[0x138];
-    Obj* unk138;
+    Obj* spProperties_1;
 };
 
 extern "C" int32_t GlobalFunc_lambda_986b3433_operator_call(Container* self, Container* apGeometry)
 {
-    Obj* pshaderprop = apGeometry->unk138;
+    Obj* pshaderprop = apGeometry->spProperties_1;
     if (pshaderprop == nullptr) {
         return BSVisit::Continue;
     }
@@ -2140,7 +2141,7 @@ int BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_GlobalFunc(Trave
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
+            TraversalChildren* group = apAVObject->IsNode();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {
@@ -2170,7 +2171,7 @@ int BSVisit_TraverseScenegraphAVObjects_EditorMarkerRemover(TraversalNode* apAVO
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -2622,7 +2623,7 @@ namespace ns_BSEffectShaderData_ctor {
 
 uint64_t BSEffectShaderData_ctor(uint8_t* self)
 {
-    *(uint32_t*)(self) = 0;
+    reinterpret_cast<fields::BSEffectShaderData*>(self)->uiRefCount = 0;
     *(uint64_t *)&((fields::BSEffectShaderData *)self)->pNodeFilterFunction = (uint64_t)0;
     *(uint64_t *)&((fields::BSEffectShaderData *)self)->spBaseTexture_m_pObject = (uint64_t)0;
     *(uint64_t *)&((fields::BSEffectShaderData *)self)->spPaletteTexture_m_pObject = (uint64_t)0;
@@ -2802,15 +2803,10 @@ namespace std
     };
 }
 
-inline void FreeContainerProxy(void* proxy)
-{
-    MemoryManager::Instance().Deallocate(proxy, false);
-}
-
 void std_Deque_alloc_dtor_Value(std::_Container_base12* container)
 {
     container->_Orphan_all();
-    FreeContainerProxy(container->_Myproxy);
+    operator delete(container->_Myproxy);
     container->_Myproxy = 0;
     container->~_Container_base12();
 }
@@ -2835,7 +2831,7 @@ void std_Deque_alloc_dtor_Reader(std__Deque_alloc* collection)
 {
     collection->_Orphan_all();
     void* buffer = collection->_Myproxy;
-    MemoryManager::Instance().Deallocate(buffer, false);
+    operator delete(buffer);
     collection->_Myproxy = 0;
     collection->_Container_base12::~_Container_base12();
 }
@@ -2858,7 +2854,7 @@ void std_basic_string_char::std_basic_string_char_std_char_traits_char_std_alloc
 {
     if (_Myres >= 16) {
         char* p = ptr;
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     _Myres = 15;
     _Mysize = 0;
@@ -2883,7 +2879,7 @@ void std_deque_Json_Value_std_allocator_Json_Value_dtor(std::_Container_base12* 
     std_deque_Json_Value_std_allocator_Json_Value_Tidy(container);
     container->_Orphan_all();
     void* proxy = container->_Myproxy;
-    MemoryManager::Instance().Deallocate(proxy, false);
+    operator delete(proxy);
     container->_Myproxy = 0;
     container->~_Container_base12();
 }
@@ -2923,7 +2919,6 @@ void BSEffectShaderData_dtor(const BSEffectShaderData* typed1)
     if (oldBlockOutTexture != 0) {
         const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldBlockOutTexture)->value));
         if (atomicValue221 == 0) {
-            const uint64_t value281 = *reinterpret_cast<const uint64_t*>(oldBlockOutTexture);
             reinterpret_cast<DispatchInterface_1f*>(oldBlockOutTexture)->DeleteThis();
         }
     }
@@ -2931,7 +2926,6 @@ void BSEffectShaderData_dtor(const BSEffectShaderData* typed1)
     if (oldPaletteTexture != 0) {
         const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPaletteTexture)->value));
         if (atomicValue431 == 0) {
-            const uint64_t value491 = *reinterpret_cast<const uint64_t*>(oldPaletteTexture);
             reinterpret_cast<DispatchInterface_34*>(oldPaletteTexture)->DeleteThis();
         }
     }
@@ -2939,7 +2933,6 @@ void BSEffectShaderData_dtor(const BSEffectShaderData* typed1)
     if (oldBaseTexture != 0) {
         const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldBaseTexture)->value));
         if (atomicValue641 == 0) {
-            const uint64_t value701 = *reinterpret_cast<const uint64_t*>(oldBaseTexture);
             reinterpret_cast<DispatchInterface_49*>(oldBaseTexture)->DeleteThis();
         }
     }
@@ -2997,7 +2990,7 @@ void Json_Reader_ErrorInfo_dtor(ErrorInfo* holder)
     {
         void* buffer = holder->message___Bx__Ptr;
 
-        MemoryManager::Instance().Deallocate(buffer, false);
+        operator delete(buffer);
     }
 
     holder->message___Myres = 0xf;
@@ -3036,14 +3029,14 @@ void Json_Reader_dtor(Reader* self)
 {
     if (self->commentsBefore_._Myres >= 0x10) {
         void* block = self->commentsBefore_._Bx.block;
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
     self->commentsBefore_._Myres = 0xf;
     self->commentsBefore_._Mysize = 0;
     self->commentsBefore_._Bx.buf[0] = 0;
     if (self->document_._Myres >= 0x10) {
         void* block = self->document_._Bx.block;
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     }
     self->document_._Myres = 0xf;
     self->document_._Mysize = 0;
@@ -3421,7 +3414,7 @@ void* BSEffectShaderData_scalar_deleting_dtor(BSEffectShaderData* apArg1, int ap
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3437,7 +3430,7 @@ void* Json_Reader_ErrorInfo_scalar_deleting_dtor(void* object, uint32_t flags)
     Json_Reader_ErrorInfo_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3453,7 +3446,7 @@ void* NiAlphaProperty_scalar_deleting_dtor(void* object, uint32_t flags)
     NiObjectNET_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3469,7 +3462,7 @@ void* NiProperty_scalar_deleting_dtor(void* object, uint32_t flags)
     NiObjectNET_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3656,6 +3649,11 @@ void* BSEffectShaderData::QFillColor() {
 }   // namespace ns_BSEffectShaderData_QFillColor
 
 // @f4 0x1401d1c90  bssystem/BSSystemFile.h:124
+struct BSSystemFile
+{
+    unsigned int uiFlags; // +0x0
+};
+
 extern "C" {
 
     int32_t BSSystemFile_DoRead(int32_t*, void*, unsigned __int64, unsigned __int64&);
@@ -3665,10 +3663,10 @@ void BSSystemFile_Read(int32_t* out_val, void* apvBuffer, unsigned __int64 auiBy
     int32_t result = BSSystemFile_DoRead(out_val, apvBuffer, auiBytes, auiRead);
 
 
-    out_val[0] &= 0x80000000;
+    reinterpret_cast<BSSystemFile*>(out_val)->uiFlags &= 0x80000000;
 
 
-    out_val[0] |= result;
+    reinterpret_cast<BSSystemFile*>(out_val)->uiFlags |= result;
 }
 
 // @f4 0x1401d1d20  gamebryo/corelibs/nimain/NiAlphaProperty.inl:29
@@ -3883,7 +3881,7 @@ void MemoryManagerContainerProxyBase::_Free_proxy()
 {
     _Orphan_all();
     void* proxy = _Myproxy;
-    MemoryManager::Instance().Deallocate(proxy, false);
+    operator delete(proxy);
     _Myproxy = 0;
 }
 }   // namespace ns_std_Deque_alloc_Free_proxy_Value
@@ -3921,7 +3919,7 @@ void _Deque_alloc::_Free_proxy()
 	_Orphan_all();
 
 	void* pMap = _Myproxy;
-	MemoryManager::Instance().Deallocate(pMap, false);
+	operator delete(pMap);
 	_Myproxy = 0;
 }
 }   // namespace ns_std_Deque_alloc_Free_proxy_Reader
@@ -3946,7 +3944,7 @@ void std_basic_string_char::std_basic_string_char_std_char_traits_char_std_alloc
         uint8_t* _Ptr = data;
         if (1 <= _Newsize)
             memcpy_2(this, _Ptr, _Newsize);
-        MemoryManager::Instance().Deallocate(_Ptr, false);
+        operator delete(_Ptr);
     }
     _Myres = 0xf;
     _Mysize = _Newsize;
@@ -3958,7 +3956,7 @@ void std_basic_string_char::std_basic_string_char_std_char_traits_char_std_alloc
 namespace ns_std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_Tidy {
 static inline void Free_1401d2200(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 struct String_1401d2200
@@ -4052,7 +4050,7 @@ uint64_t std_char_traits_char_copy(uint64_t _First1, uint64_t _First2, uint64_t 
 namespace ns_std_Wrap_alloc_std_allocator_char_deallocate_GlobalFunc {
 void std_Wrap_alloc_std_allocator_char_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_char_deallocate_GlobalFunc
 
@@ -4060,7 +4058,7 @@ void std_Wrap_alloc_std_allocator_char_deallocate_GlobalFunc(void*, void* _Ptr, 
 namespace ns_std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc {
 void std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc
 
@@ -4068,7 +4066,7 @@ void std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc(void*, void* 
 namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc {
 void std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc
 
@@ -4076,7 +4074,7 @@ void std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc(vo
 namespace ns_std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc_2 {
 void std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc_2(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc_2
 
@@ -4084,7 +4082,7 @@ void std_Wrap_alloc_std_allocator_Json_Value_deallocate_GlobalFunc_2(void*, void
 namespace ns_std_Wrap_alloc_std_allocator_std_Container_proxy_deallocate {
 void std_Wrap_alloc_std_allocator_std_Container_proxy_deallocate(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_std_Container_proxy_deallocate
 
@@ -4092,7 +4090,7 @@ void std_Wrap_alloc_std_allocator_std_Container_proxy_deallocate(void*, void* _P
 namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2 {
 void std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2
 
@@ -4100,7 +4098,7 @@ void std_Wrap_alloc_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2(
 namespace ns_std_allocator_char_deallocate_GlobalFunc {
 void std_allocator_char_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_char_deallocate_GlobalFunc
 
@@ -4108,14 +4106,14 @@ void std_allocator_char_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int6
 
 void std_allocator_Json_Value_deallocate_GlobalFunc(void*, void* block, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 
 // @f4 0x1401d2580  VC/xmemory0:585
 namespace ns_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc {
 void std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc
 
@@ -4123,7 +4121,7 @@ void std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc(void*, void* _Ptr
 namespace ns_std_allocator_Json_Value_deallocate_GlobalFunc_2 {
 void std_allocator_Json_Value_deallocate_GlobalFunc_2(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_Json_Value_deallocate_GlobalFunc_2
 
@@ -4131,7 +4129,7 @@ void std_allocator_Json_Value_deallocate_GlobalFunc_2(void*, void* _Ptr, unsigne
 namespace ns_std_allocator_std_Container_proxy_deallocate {
 void std_allocator_std_Container_proxy_deallocate(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_std_Container_proxy_deallocate
 
@@ -4139,7 +4137,7 @@ void std_allocator_std_Container_proxy_deallocate(void*, void* _Ptr, unsigned __
 namespace ns_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2 {
 void std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_Json_Reader_ErrorInfo_deallocate_GlobalFunc_2
 

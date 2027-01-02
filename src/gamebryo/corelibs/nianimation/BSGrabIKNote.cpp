@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/BSGrabIKNote in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "shared/NiBinaryStream.h"
@@ -125,7 +125,6 @@ namespace ns_BSGrabIKNote_CreateClone {
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     virtual NiObject* CreateClone(NiCloningProcess& arCloneData);
 
@@ -486,18 +485,18 @@ void NiBinaryStreamSave<BSGrabIKNote::GRABIK_STATE>(NiBinaryStream& os, BSGrabIK
 
 // @f4 0x141c48a60  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM {
-void NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM(char* kStream, void* value)
+void NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM(NiStream* kStream, void* value)
 {
-	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
+	NiBinaryStream* pStream = kStream->m_pkIstr;
 	pStream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM
 
 // @f4 0x141c48a90  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE {
-void NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE(char* kStream, void* value)
+void NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE(NiStream* kStream, void* value)
 {
-	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
+	NiBinaryStream* pStream = kStream->m_pkIstr;
 	pStream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE
@@ -567,7 +566,7 @@ void* BSGrabIKNote_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSAnimNote_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -1053,11 +1053,6 @@ void TESObjectCELL_KillRefVelocities(TESObjectCELL* apThis, TESObjectREFR& arRef
     StackObj30 tmp2;
     bhkWorld* result;
     bhkWorld* result2;
-    void* result3;
-    void* result4;
-    void* result5;
-    void* result6;
-    void* result7;
     void* value10 = apThis;
     if (arRef.pLoadedData != 0)
     {
@@ -1078,7 +1073,7 @@ void TESObjectCELL_KillRefVelocities(TESObjectCELL* apThis, TESObjectREFR& arRef
         {
             if (pphysicsWorld != 0)
             {
-                result3 = hknpBSWorld_markForWrite(pphysicsWorld);
+                hknpBSWorld_markForWrite(pphysicsWorld);
             }
         }
         else
@@ -1088,16 +1083,15 @@ void TESObjectCELL_KillRefVelocities(TESObjectCELL* apThis, TESObjectREFR& arRef
         }
         tmp2.pphysicsWorld = pphysicsWorld;
         tmp2.writeMark = &writeMark;
-        result4 = arRef.Get3D();
-        result5 = BSVisit_TraverseScenegraphNPCollision_lambda_35d78784(result4, &tmp2);
+        BSVisit_TraverseScenegraphNPCollision_lambda_35d78784(arRef.Get3D(), &tmp2);
         if (writeMark.pWorld != 0)
         {
             if (writeMark.eMark == 0)
             {
-                result6 = hknpBSWorld_unmarkForRead(writeMark.pWorld);
+                hknpBSWorld_unmarkForRead(writeMark.pWorld);
                 return;
             }
-            result7 = hknpBSWorld_unmarkForWrite(writeMark.pWorld);
+            hknpBSWorld_unmarkForWrite(writeMark.pWorld);
         }
         value10 = pphysicsWorld;
     }
@@ -3472,10 +3466,8 @@ uint64_t TESObjectCELL_Reference_lambda_929c5b2e_helper_func_cdecl(BSTTuple* aRe
         uint32_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = aRefData->First.iBits;
-    localState1.value1 = value1;
-    const uint32_t value3 = aRefData->Second;
-    localState1.value2 = value3;
+    localState1.value1 = aRefData->First.iBits;
+    localState1.value2 = aRefData->Second;
     const uint64_t callResult1 = TESObjectCELL_Reference_lambda_929c5b2e_operator_call(0, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(aOpFlags));
     return callResult1;
 }
@@ -3639,8 +3631,7 @@ unsigned char IsValidAnimRef(unsigned __int64 apData, TESObjectREFR* apRef)
 	if (apRef)
 	{
 	unsigned __int64 r0 = apRef->Get3D();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	if (r0)
 	{
 	return 1;
 	}
@@ -4413,7 +4404,7 @@ namespace ns_BSTScatterTableBase_KillTable_BSTTuple_BSPointerHandle {
 void BSTScatterTableBase_KillTable_BSTTuple_BSPointerHandle(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
 {
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
+    unsigned char*& entries = reinterpret_cast<unsigned char*&>(reinterpret_cast<BSTScatterTableBase<BSTScatterTableTraits<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>,unsigned int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int> >,BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>,unsigned int,BSTScatterTableDefaultKVStorage> >,8> >*>(table)->pTable);
     if (entries) {
         unsigned char* entry = entries;
         for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
@@ -5091,6 +5082,12 @@ BSChildLockExtra* BSChildLockExtra_ctor(BSChildLockExtra* p)
 
 // @f4 0x1403e72d0  shared/tesforms/world/TESObjectCELL_Reference.cpp:217
 namespace ns_QueuedAttachData_ctor {
+struct NiAVObject
+{
+    char pad0[0x28];
+    void* m_pkParent; // +0x28
+};
+
 extern "C" void TESObjectREFR_GetHandle(void* self, void* other);
 extern "C" void LockChildAccess(void* self);
 
@@ -5104,7 +5101,7 @@ extern "C" QueuedAttachData* QueuedAttachData_ctor(QueuedAttachData* self, void*
     TESObjectREFR_GetHandle(aChildRef, self);
     self->RunMultiboundTest = aRunMultiboundTest;
     void* result = reinterpret_cast<TESObjectREFR*>(aChildRef)->Get3D();
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(result) + 0x28);
+    void* p = reinterpret_cast<NiAVObject*>(result)->m_pkParent;
     if (p != nullptr) {
         LockChildAccess(p);
     }
@@ -5457,12 +5454,12 @@ void std_default_delete_QueuedNodeAttaches_operator_call(void*, Arg1* _Ptr)
 	if (_Ptr)
 	{
 	BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor(&_Ptr->k10);
-	NiRefObject* v0 = _Ptr->spParentNode;
-	if (v0)
+	NiRefObject* ptmp = _Ptr->spParentNode;
+	if (ptmp)
 	{
-	if (!_InterlockedDecrement(&v0->m_uiRefCount))
+	if (!_InterlockedDecrement(&ptmp->m_uiRefCount))
 	{
-	v0->DeleteThis();
+	ptmp->DeleteThis();
 	}
 	}
 	MemoryManager::Instance().Deallocate(_Ptr, false);
@@ -5615,7 +5612,7 @@ struct QueuedCellAttachManager;
 struct QueuedCellAttachManager
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char QueuedAttaches; // +0x8
     uint8_t pad9[0xf];
     unsigned char m18; // +0x18
     uint8_t pad19[0xf];
@@ -5631,9 +5628,9 @@ void* BSTArrayHeapAllocator_dtor(void*);
 void* QueuedCellAttachManager_scalar_deleting_dtor(QueuedCellAttachManager* apArg1, int apArg2)
 {
     BSTScatterTableBase_dtor_BSTScatterTableTraits_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(&apArg1->m28, apArg2);
-    BSTArray_Clear_QueuedNodeAttaches(&apArg1->m8, 1);
+    BSTArray_Clear_QueuedNodeAttaches(&apArg1->QueuedAttaches, 1);
     BSTArrayBase_dtor(&apArg1->m18);
-    BSTArrayHeapAllocator_dtor(&apArg1->m8);
+    BSTArrayHeapAllocator_dtor(&apArg1->QueuedAttaches);
     BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager = 0;
     if ((apArg2 & 1) != 0)
     {
@@ -6168,9 +6165,8 @@ void BSTArray_Clear_QueuedNodeAttaches(Object* apArg1, unsigned char abFreeMemor
         if (apArg1->iSize != 0)
         {
             void* value = apArg1->pBuffer;
-            int value2 = apArg1->iSize;
             Object2* cur = (Object2*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             void* value11;
             do
             {
@@ -6887,7 +6883,7 @@ void BSTScatterTableBase_Rehash_BSTTuple_BSPointerHandle(unsigned char* table)
 {
     typedef ScatterGrowSlot<uint64_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
+    Slot*& entries = reinterpret_cast<Slot*&>(reinterpret_cast<BSTScatterTableBase<BSTScatterTableTraits<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>,unsigned int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int> >,BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>,unsigned int,BSTScatterTableDefaultKVStorage> >,8> >*>(table)->pTable);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;

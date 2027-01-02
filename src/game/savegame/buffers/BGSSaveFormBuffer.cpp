@@ -28,7 +28,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "types/BGSSaveFormBuffer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140d09300  game/savegame/buffers/BGSSaveFormBuffer.cpp:19
 namespace ns_BGSSaveFormBuffer_ctor {
@@ -290,7 +290,7 @@ void* BGSSaveFormBuffer_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSSaveGameBuffer_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

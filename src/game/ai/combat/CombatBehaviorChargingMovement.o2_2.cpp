@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <float.h>
 #include <new>
 #include <type_traits>
@@ -827,7 +828,7 @@ struct CombatBehaviorTreeNodeObject3
 {
     uint8_t pad0[0x28];
     int m28;
-    volatile int m2c;
+    volatile int Data2;
     void CombatBehaviorTreeNodeObject3_Enter_CombatBehaviorAnimate(CombatBehaviorThread* apArg2);
     uint8_t m30;
 
@@ -858,7 +859,7 @@ void CombatBehaviorTreeNodeObject3::CombatBehaviorTreeNodeObject3_Enter_CombatBe
     if (sub)
     {
         unsigned char value4 = this->m30;
-        int value3 = this->m2c;
+        int data2 = this->Data2;
         int value5 = (&this->m28)[0];
         auto t4 = (uint64_t*)sub;
         sub->m10 = 0xff7fffff;
@@ -866,7 +867,7 @@ void CombatBehaviorTreeNodeObject3::CombatBehaviorTreeNodeObject3_Enter_CombatBe
 
         (t4)[0] = 0;
         ((uint64_t*)sub)[1] = 0;
-        sub->m1c = value3;
+        sub->m1c = data2;
         sub->m18 = value5;
         sub->m20 = value4;
     }
@@ -967,6 +968,7 @@ void CombatBehaviorTreeNodeObject_Enter_CombatBehaviorFallbackSelector_NextChild
 
 // @f4 0x14086f440  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAOEAttack_Enter {
+struct CombatBehaviorTreeNodeObject;
 
 // Per-node frame: two cleared handles and two scores starting at the lowest float.
 struct AttackFrame
@@ -993,7 +995,7 @@ void CombatBehaviorStack_CheckBuffer(CombatBehaviorThread* stack, uint32_t size)
 void CombatBehaviorAOEAttack_Enter(void* frame);
 
 // Enter: pushes a fresh frame, then starts the current one.
-void CombatBehaviorTreeNodeObject_CombatBehaviorAOEAttack_Enter(CombatBehaviorNode* node, CombatBehaviorThread* apThread)
+void CombatBehaviorTreeNodeObject_CombatBehaviorAOEAttack_Enter(CombatBehaviorTreeNodeObject* node, CombatBehaviorThread* apThread)
 {
     uint32_t newUsed = apThread->Stack_uiSize + sizeof(AttackFrame);
     CombatBehaviorStack_CheckBuffer(apThread, newUsed);
@@ -2878,7 +2880,7 @@ bool BSTScatterTableBase_GetAtImpl_BSTTuple_uchar(BSTScatterTableBase* table, co
 
 // @f4 0x140870860  game/ai/combat/combatpathingrequestgeneric.h:62
 namespace ns_CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyCharge {
-// CombatPathingRequestStandard::GetBuilderType - class type of the path builder
+// CombatPathingRequestGeneric::GetBuilderType - class type of the path builder
 // this request builds.
 // src: PC_PDB_2019 0x140870860
 
@@ -2894,7 +2896,7 @@ struct CombatFlagsT  // src: PDB 1.10.155
     T Flags;
 };
 
-struct CombatPathingRequestStandard  // src: PDB 1.10.155
+struct CombatPathingRequestGeneric  // src: PDB 1.10.155
 {
     virtual unsigned int GetBuilderType() const;
 
@@ -2904,7 +2906,7 @@ struct CombatPathingRequestStandard  // src: PDB 1.10.155
 
 // Every builder variant of the standard request is a CombatPathBuilderStandard,
 // so each arm hands back its class type, initialised on first use.
-unsigned int CombatPathingRequestStandard::GetBuilderType() const
+unsigned int CombatPathingRequestGeneric::GetBuilderType() const
 {
     unsigned int uiNoneClassType;
     unsigned int uiLastClassType;
@@ -4564,11 +4566,11 @@ void* CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyWithdraw_CombatP
 }   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyWithdraw_CombatPathingSearchPolicyWithdraw
 
 // @f4 0x140872850  game/ai/combat/CombatPathBuilder.h:123
-void CombatPathBuilder_GetTargetRadius();
+float CombatPathBuilder_GetTargetRadius();
 
-void CombatPathBuilder_GetGoalRadius(void)
+float CombatPathBuilder_GetGoalRadius(void)
 {
-    CombatPathBuilder_GetTargetRadius();
+    return CombatPathBuilder_GetTargetRadius();
 }
 
 // @f4 0x140872860  game/ai/combat/CombatPathingPolicy.h:39
@@ -7729,7 +7731,7 @@ void CombatBehaviorDynamicSelector_ConditionalChildSelector_LoadGame(CombatBehav
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->fInterval, 4, 4);
 	AITimer_LoadGame(&apThis->UpdateTimer, apLoadGameBuffer);
 	Type* pcurrentThread = CombatBehaviorController_pCurrentThread;
-	unsigned __int64 r4 = (unsigned __int64)MemoryManager::Instance().Allocate(0x198, 0, false);
+	unsigned __int64 r4 = (unsigned __int64)operator new(0x198);
 	unsigned __int64 v1 = r4;
 	if (r4)
 	{
@@ -7973,7 +7975,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_LoadGame(uint64_t se
     value2[3] = 0x19;
     *(uint8_t *)(value2 + 4) = 1;
   }
-  CombatBehaviorAnimate_LoadGame((uint64_t)*(uint32_t *)(apThread + 0x24) + *apThread, apLoadGameBuffer);
+  CombatBehaviorAnimate_LoadGame((uint64_t)reinterpret_cast<CombatBehaviorThread*>(apThread)->uiStackPosition + *apThread, apLoadGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_LoadGame
 
@@ -10295,9 +10297,15 @@ bool CombatBehaviorThread::QCompleted() const
 }   // namespace ns_CombatBehaviorThread_QCompleted
 
 // @f4 0x140879090  game/ai/combat/CombatBehaviorMovementRequest.h:88
+struct CombatMovementRequest
+{
+    char pad0[0x10];
+    uint32_t Flags; // +0x10
+};
+
 bool CombatMovementRequest_QCompleted(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint32_t value1 = reinterpret_cast<CombatMovementRequest*>(self)->Flags;
     return (static_cast<uint8_t>((static_cast<int32_t>(value1) >> 0x1d)) & 7) == 2;
 }
 

@@ -1,7 +1,7 @@
 // Functions of shared/magic/BGSDualCastData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSImpactDataSet.h"
 #include "types/TESEffectShader.h"
 
@@ -59,7 +59,6 @@ public:
 template<>
 // src: PC_PDB_2019 0x14006c280
 TESForm* ConcreteFormFactory<BGSDualCastData, 133>::Create() {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSDualCastData), 0, false);
-    return new (storage) BGSDualCastData;
+    return new BGSDualCastData;
 }
 }   // namespace ns_ConcreteFormFactory_BGSDualCastData_133_Create

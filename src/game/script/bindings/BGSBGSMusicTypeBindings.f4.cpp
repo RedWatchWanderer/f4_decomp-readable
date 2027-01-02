@@ -5,7 +5,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413b1240  game/script/bindings/BGSBGSMusicTypeBindings.cpp:53
 
@@ -91,7 +91,6 @@ class IFunction : public BSIntrusiveRefCounted {
 public:
     virtual ~IFunction();
 
-    static void* operator new(size_t auiSize) throw() { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory);
 };
 

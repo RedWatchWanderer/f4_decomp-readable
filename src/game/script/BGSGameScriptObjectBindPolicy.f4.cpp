@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <memory>
 #include <new>
 #include "NiRefObject.h"
@@ -2005,12 +2006,6 @@ void GameScript::ObjectBindPolicy::ReadPackageFragmentExtraInfo(unsigned int aui
 
 // @f4 0x14131ece0  game/script/BGSGameScriptObjectBindPolicy.cpp:1506
 namespace ns_GameScript_ObjectBindPolicy_ReadPerkFragmentExtraInfo {
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
-
 // src: PC_PDB_2019 0x14131ece0 (GameScript::ObjectBindPolicy::ReadPerkFragmentExtraInfo; the name, the parameters
 // and the locals sobjectName, sfunctionName, sautoFragmentObj and pfragmentScript)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts and virtual

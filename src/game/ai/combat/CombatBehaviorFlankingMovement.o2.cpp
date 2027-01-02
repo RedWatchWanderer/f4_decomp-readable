@@ -12,6 +12,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <new>
 #include <cstdint>
@@ -537,7 +538,7 @@ struct CombatPathRequest {
 // Allocates a child object of size 0x1f8, attaches it, and updates the pointer.
 // src: reasoned name
 CombatPathingRequest* AttachNewChild(CombatPathRequest* self) {
-    void* mem = MemoryManager::Instance().Allocate(0x1f8, 0, false);
+    void* mem = operator new(0x1f8);
     CombatPathingRequest* pnewRequest = mem ? (CombatPathingRequest*)CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement_4(mem) : 0;
     self->spRequest->CopyTo(pnewRequest);
     return self->Assign(pnewRequest);
@@ -594,7 +595,7 @@ struct NiPointer
 
 BSPathingRequest* CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFlankDistant(NiPointer<BSPathingRequest>& request)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x1a8, 0, false);
+    void* memory = operator new(0x1a8);
     BSPathingRequest* created;
     if (memory)
     {
@@ -982,7 +983,7 @@ CombatObjectBase* CombatPathT_ctor_CombatBehaviorFlankingMovement_2(void* memory
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyDistract, CombatPathingSearchPolicyDistract>, CombatPathDestinationActor>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x1a0, 0, false);
+    void* memory = operator new(0x1a0);
     if (memory) {
         return CombatPathT_ctor_CombatBehaviorFlankingMovement_2(memory);
     }
@@ -1002,7 +1003,7 @@ CombatObjectBase* CombatPathT_ctor_CombatBehaviorFlankingMovement_4(void* memory
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank>, CombatPathDestinationActor>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x1a8, 0, false);
+    void* memory = operator new(0x1a8);
     if (memory) {
         return CombatPathT_ctor_CombatBehaviorFlankingMovement_4(memory);
     }
@@ -1019,7 +1020,7 @@ CombatObjectBase* CombatPathT_ctor_CombatBehaviorFlankingMovement_6(void* memory
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x138, 0, false);
+    void* memory = operator new(0x138);
     if (memory) {
         return CombatPathT_ctor_CombatBehaviorFlankingMovement_6(memory);
     }
@@ -1042,7 +1043,7 @@ CombatObjectBase* CombatPathT_ctor_CombatBehaviorFlankingMovement_8(void* memory
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyDistract, CombatPathingSearchPolicyDistract>, CombatPathDestinationActor>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x168, 0, false);
+    void* memory = operator new(0x168);
     if (memory) {
         return CombatPathT_ctor_CombatBehaviorFlankingMovement_8(memory);
     }
@@ -1065,7 +1066,7 @@ CombatObjectBase* CombatPathT_ctor_CombatBehaviorFlankingMovement_10(void* memor
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank>, CombatPathDestinationActor>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x170, 0, false);
+    void* memory = operator new(0x170);
     if (memory) {
         return CombatPathT_ctor_CombatBehaviorFlankingMovement_10(memory);
     }
@@ -1085,7 +1086,7 @@ CombatObjectBase* CombatPathT_ctor_CombatBehaviorFlankingMovement_12(void* memor
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x100, 0, false);
+    void* memory = operator new(0x100);
     if (memory) {
         return CombatPathT_ctor_CombatBehaviorFlankingMovement_12(memory);
     }
@@ -1105,7 +1106,7 @@ CombatObjectBase* CombatPathT_ctor_CombatBehaviorFlankingMovement_14(void* memor
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyDistract, CombatPathingSearchPolicyDistract>, CombatPathDestinationActor>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x148, 0, false);
+    void* memory = operator new(0x148);
     if (memory) {
         return CombatPathT_ctor_CombatBehaviorFlankingMovement_14(memory);
     }
@@ -1125,7 +1126,7 @@ CombatObjectBase* CombatPathT_ctor_CombatBehaviorFlankingMovement_16(void* memor
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank>, CombatPathDestinationActor>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x150, 0, false);
+    void* memory = operator new(0x150);
     if (memory) {
         return CombatPathT_ctor_CombatBehaviorFlankingMovement_16(memory);
     }
@@ -1142,7 +1143,7 @@ CombatObjectBase* CombatPathT_ctor_CombatBehaviorFlankingMovement_18(void* memor
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xe0, 0, false);
+    void* memory = operator new(0xe0);
     if (memory) {
         return CombatPathT_ctor_CombatBehaviorFlankingMovement_18(memory);
     }
@@ -1165,7 +1166,7 @@ CombatObjectBase* CombatPathT_ctor_CombatBehaviorFlankingMovement_20(void* memor
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyDistract, CombatPathingSearchPolicyDistract>, CombatPathDestinationActor>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x110, 0, false);
+    void* memory = operator new(0x110);
     if (memory) {
         return CombatPathT_ctor_CombatBehaviorFlankingMovement_20(memory);
     }
@@ -1188,7 +1189,7 @@ CombatObjectBase* CombatPathT_ctor_CombatBehaviorFlankingMovement_22(void* memor
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank>, CombatPathDestinationActor>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x118, 0, false);
+    void* memory = operator new(0x118);
     if (memory) {
         return CombatPathT_ctor_CombatBehaviorFlankingMovement_22(memory);
     }
@@ -1208,7 +1209,7 @@ CombatObjectBase* CombatPathT_ctor_CombatBehaviorFlankingMovement_24(void* memor
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xa8, 0, false);
+    void* memory = operator new(0xa8);
     if (memory) {
         return CombatPathT_ctor_CombatBehaviorFlankingMovement_24(memory);
     }
@@ -1230,7 +1231,7 @@ BSPathingRequest* CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovemen
 // engine heap for this creator.
 BSPathingRequest* Create(BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyDistract, CombatPathingSearchPolicyDistract>, BSPathingRequest>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x1f0, 0, false);
+    void* memory = operator new(0x1f0);
     if (memory) {
         return CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement_2(memory);
     }
@@ -1252,7 +1253,7 @@ BSPathingRequest* CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovemen
 // engine heap for this creator.
 BSPathingRequest* Create(BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank>, BSPathingRequest>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x1f8, 0, false);
+    void* memory = operator new(0x1f8);
     if (memory) {
         return CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement_4(memory);
     }
@@ -1301,7 +1302,6 @@ public:
     }
     virtual ~NiRefObject();
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory);
 
     uint32_t refCount;
@@ -1428,7 +1428,7 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
     {
     case 0:
         {
-            void* memory = MemoryManager::Instance().Allocate(0x258, 0, false);
+            void* memory = operator new(0x258);
             if (memory)
                 return CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyDistract_CombatPathingSearchPolicyDistract(memory, self, &self->spRequest);
             return 0;
@@ -1437,7 +1437,7 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
     case 2:
     case 3:
         {
-            CombatNavmeshSearch* search = (CombatNavmeshSearch*)MemoryManager::Instance().Allocate(0x260, 0, false);
+            CombatNavmeshSearch* search = (CombatNavmeshSearch*)operator new(0x260);
             if (search)
             {
                 CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyDistract_CombatPathingSearchPolicyTunnel(search, self, &self->spRequest);
@@ -1481,7 +1481,7 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
     {
     case 0:
     {
-        void* memory = MemoryManager::Instance().Allocate(0x210, 0, false);
+        void* memory = operator new(0x210);
         if (memory)
         {
             return CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlankDistant_CombatPathingSearchPolicyStandard(memory, builder, &builder->spRequest);
@@ -1492,7 +1492,7 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
     case 2:
     case 3:
     {
-        CombatNavmeshSearch* tunnel = static_cast<CombatNavmeshSearch*>(MemoryManager::Instance().Allocate(0x218, 0, false));
+        CombatNavmeshSearch* tunnel = static_cast<CombatNavmeshSearch*>(operator new(0x218));
         if (tunnel)
         {
             CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlankDistant_CombatPathingSearchPolicyTunnel(tunnel, builder, &builder->spRequest);
@@ -1541,7 +1541,7 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
     {
     case 0:
         {
-            void* memory = MemoryManager::Instance().Allocate(0x260, 0, false);
+            void* memory = operator new(0x260);
             if (memory)
                 return CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyFlank(memory, self, &self->spRequest);
             return 0;
@@ -1550,7 +1550,7 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
     case 2:
     case 3:
         {
-            CombatNavmeshSearch* search = (CombatNavmeshSearch*)MemoryManager::Instance().Allocate(0x268, 0, false);
+            CombatNavmeshSearch* search = (CombatNavmeshSearch*)operator new(0x268);
             if (search)
             {
                 CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyTunnel(search, self, &self->spRequest);
@@ -1599,7 +1599,7 @@ struct CombatPathRequestGeneric {
 };
 
 CombatPathingRequest* __fastcall CombatPathRequestGeneric::InitPtr() {
-    void* mem = MemoryManager::Instance().Allocate(0x1f0, 0, false);
+    void* mem = operator new(0x1f0);
     CombatPathingRequest* res = mem ? CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement(mem, pad8, SearchData_pSearch) : 0;
     spRequest = res;
     return spRequest.pPtr;
@@ -1641,7 +1641,7 @@ struct CombatPathRequestGeneric {
 };
 
 CombatPathingRequest* __fastcall CombatPathRequestGeneric::InitPtr() {
-    void* mem = MemoryManager::Instance().Allocate(0x1f8, 0, false);
+    void* mem = operator new(0x1f8);
     CombatPathingRequest* res = mem ? CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(mem, pad8, SearchData_pSearch) : 0;
     spRequest = res;
     return spRequest.pPtr;
@@ -1673,7 +1673,7 @@ struct CombatPathRequestGeneric
 // Creates a new job from the owner's settings, makes it the current job and returns it.
 CombatPathingRequest* CombatPathRequestGeneric::CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyFlankDistant()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x1A8, 0, false);
+    void* memory = operator new(0x1A8);
     CombatPathingRequest* created = memory ? CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement_5(memory, GoalData, target) : NULL;
     CombatPathingRequest* old = spRequest;
     if (created != old)
@@ -3319,7 +3319,7 @@ uint32_t CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyDistr
 
 // @f4 0x14112ec30  game/ai/combat/combatpathingrequestgeneric.h:62
 namespace ns_CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyFlank {
-// CombatPathingRequestStandard::GetBuilderType - class type of the path builder
+// CombatPathingRequestGeneric::GetBuilderType - class type of the path builder
 // this request builds.
 // src: PC_PDB_2019 0x14112ec30
 
@@ -3335,7 +3335,7 @@ struct CombatFlagsT  // src: PDB 1.10.155
     T Flags;
 };
 
-struct CombatPathingRequestStandard  // src: PDB 1.10.155
+struct CombatPathingRequestGeneric  // src: PDB 1.10.155
 {
     virtual unsigned int GetBuilderType() const;
 
@@ -3345,7 +3345,7 @@ struct CombatPathingRequestStandard  // src: PDB 1.10.155
 
 // Every builder variant of the standard request is a CombatPathBuilderStandard,
 // so each arm hands back its class type, initialised on first use.
-unsigned int CombatPathingRequestStandard::GetBuilderType() const
+unsigned int CombatPathingRequestGeneric::GetBuilderType() const
 {
     unsigned int uiNoneClassType;
     unsigned int uiLastClassType;
@@ -4403,10 +4403,11 @@ char* GetThreadScopedEntryAddress()
 // @f4 0x141130080  game/ai/combat/CombatBehaviorFlankingMovement.cpp:1231
 // src: PDB 1.10.155 name CombatPathingGoalPolicyDistract::GetGoalLocation; description (ours): copies three fields from the referenced object into the output.
 bool CombatPathingGoalPolicyDistract_GetGoalLocation(const uint32_t* const* fields, uint32_t* arGoalLocation) {
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arGoalLocation);
     const uint32_t* values = fields[5];
-    arGoalLocation[0] = values[13];
-    arGoalLocation[1] = values[14];
-    arGoalLocation[2] = values[15];
+    reinterpret_cast<uint32_t&>(pNiPoint3->x) = values[13];
+    reinterpret_cast<uint32_t&>(pNiPoint3->y) = values[14];
+    reinterpret_cast<uint32_t&>(pNiPoint3->z) = values[15];
     return true;
 }
 
@@ -6224,7 +6225,7 @@ struct Cls_118 {
 
 struct Cls_58 {
     uint8_t unk00[0x58];
-    uint32_t field58;
+    uint32_t uiDirection;
 };
 
 extern "C" uint32_t CombatPathingGoalPolicyFlank_IsGoal(CombatPathingGoalPolicyFlank* self)
@@ -6243,7 +6244,7 @@ extern "C" uint32_t CombatPathingGoalPolicyFlank_IsGoal(CombatPathingGoalPolicyF
         Cls_58* r = static_cast<Cls_58*>(self->spSearchData);
         Cls_118* q = static_cast<Cls_118*>(vt->ptr118);
         uint32_t v = q->field48 & 0xF;
-        r->field58 = v;
+        r->uiDirection = v;
     }
     return eresult;
 }
@@ -9601,7 +9602,7 @@ struct CombatPathRequestGeneric
     uint64_t unk20;
     uint64_t unk28;
     void* GoalData_spSearchData;
-    void* unk38;
+    void* SearchData;
     uint64_t SearchData_pRequest;
     uint64_t unk48;
     void* SearchData_spSearchData;
@@ -9633,7 +9634,7 @@ void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyDistract(CombatPat
     }
 
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, object->GoalData_spSearchData);
-    CombatPathingSearchPolicyStandard_SaveGame(&object->unk38, apSaveGameBuffer);
+    CombatPathingSearchPolicyStandard_SaveGame(&object->SearchData, apSaveGameBuffer);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, object->SearchData_spTargetLocationSearch);
     return CombatObjectT_Save_CombatObject(apSaveGameBuffer, object->SearchData_spSearchData);
 }
@@ -9879,7 +9880,7 @@ struct WriterArea {
 };
 
 // Stream writer with a vtable; the vtable slot used below writes an object reference into the stream.
-class BSPathingStreamWrite {
+class BGSSaveGameBuffer {
 public:
     virtual void streamOperation00() = 0;
     virtual void streamOperation01() = 0;
@@ -9906,10 +9907,10 @@ public:
     char request[0x40];
     char destination[0x40];
 
-    void Save(BSPathingStreamWrite* stream);
+    void Save(BGSSaveGameBuffer* apSaveGameBuffer);
 };
 
-void CombatPathT::Save(BSPathingStreamWrite* apSaveGameBuffer) {
+void CombatPathT::Save(BGSSaveGameBuffer* apSaveGameBuffer) {
     CombatCoveredPath_SaveGame(this, apSaveGameBuffer);
     CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyDistract(destination, apSaveGameBuffer);
     CombatPathDestinationActor_SaveGame(request, apSaveGameBuffer);
@@ -9922,7 +9923,7 @@ void CombatPathT::Save(BSPathingStreamWrite* apSaveGameBuffer) {
 
     void* sppath = nullptr;
     CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
-    reinterpret_cast<BSPathingStreamWrite*>(&stream)->DoWritePathingSolution(&sppath);
+    reinterpret_cast<BGSSaveGameBuffer*>(&stream)->DoWritePathingSolution(&sppath);
 
     void* object = sppath;
     if (object) {
@@ -11622,7 +11623,8 @@ extern "C" bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyD
 namespace ns_CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFlank {
 // Layout of the combat pathing request: only the policy subobjects this method touches are named.
 // src: RTTI, ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank
-struct CombatPathingRequest {
+// The original class is not known: the object is bigger than a CombatPathingRequest (0x168 bytes).
+struct UnknownObject_0x1a8 {
     char reserved[0x168];
     void* goalPolicy;   // +0x168
     char reserved2[0x30];
@@ -11637,7 +11639,7 @@ void CombatPathingSearchPolicyFlank_operator_assign(void* a1, void* a2);
 
 bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFlank(void* self, void* apSearch)
 {
-    CombatPathingRequest* request = (CombatPathingRequest*)self;
+    UnknownObject_0x1a8* request = (UnknownObject_0x1a8*)self;
     const bool bresult = CombatPathingRequest_SetupSearch(self, apSearch);
     if (bresult) {
         void* pgoalPolicy = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFlank(apSearch);

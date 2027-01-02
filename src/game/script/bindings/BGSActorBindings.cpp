@@ -43,6 +43,7 @@
 #include "shared/Shared.h"
 #include "shared/Form.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSStorage.h"
 #include "shared/EffectSetting.h"
 #include "shared/BGSObjectInstance.h"
@@ -107,6 +108,7 @@
 #include "layout/NiTFlags_unsigned_int.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "types/CombatController.h"
 
 // @f4 0x141386200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActorBindings_lambda_3917b636_operator_call {
@@ -1096,8 +1098,7 @@ void GameScript_mem_Actor_ClearArrested(uint64_t apVM, uint64_t auiStackID, Acto
     }
     AIProcess_SetArrested(process, 0);
     Actor_EvaluatePackage(apSelf, 0, 0);
-    const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-    ProcessLists_StopCombatandAlarmonActor(value5, apSelf, 1);
+    ProcessLists_StopCombatandAlarmonActor(BSTSingletonSDMBase_pinstanceS_ProcessLists, apSelf, 1);
 }
 }   // namespace ns_GameScript_mem_Actor_ClearArrested
 
@@ -1991,11 +1992,11 @@ bool GameScript_mem_Actor_IsAlarmed(void*, uint32_t, Actor* apSelf)
 namespace ns_GameScript_mem_Actor_IsAllowedToFly {
 // Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_Actor_IsAllowedToFly
 
-void Actor_CanFly(void*, void*, void*);
+bool Actor_CanFly(void*, void*, void*);
 
-void GameScript_mem_Actor_IsAllowedToFly(void* apVM, void* auiStackID, void* apSelf)
+bool GameScript_mem_Actor_IsAllowedToFly(void* apVM, void* auiStackID, void* apSelf)
 {
-    Actor_CanFly(apSelf, auiStackID, apSelf);
+    return Actor_CanFly(apSelf, auiStackID, apSelf);
 }
 }   // namespace ns_GameScript_mem_Actor_IsAllowedToFly
 
@@ -3511,7 +3512,7 @@ struct Actor
 struct Object2
 {
     uint8_t pad0[0xd0];
-    unsigned char md0;
+    unsigned char data_Location;
 };
 
 struct IVirtualMachine
@@ -3613,7 +3614,7 @@ void GameScript_mem_Actor_SetLookAt(IVirtualMachine* apVM, int auiStackID, Actor
         {
             if (arg2 != 0)
             {
-                Actor_SetLookAtTarget_NiPoint3(apSelf, &apArg4->md0, 1.17549435e-38f, 1.0f, 1.0f);
+                Actor_SetLookAtTarget_NiPoint3(apSelf, &apArg4->data_Location, 1.17549435e-38f, 1.0f, 1.0f);
                 void* currentProcess = apSelf->pCurrentProcess;
                 AIProcess_SetPathLookAtTarget(currentProcess, TESObjectREFR_GetHandle(apArg4, &tmp));
                 TESObjectREFR_SetTargeted(apArg4, 1);
@@ -3775,12 +3776,12 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 void GameScript_mem_Actor_SetRace(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
 {
-    const uint64_t race = *reinterpret_cast<const uint64_t*>(apSelf + 0x418);
+    Actor* pActor = reinterpret_cast<Actor*>(apSelf);    const uint64_t race =reinterpret_cast<const uint64_t&>(pActor->pRace);
     if (arg1 == race) {
         return;
     }
     Actor_SwitchRace(apSelf, arg1, apSelf == TESObjectREFR_pPlayerRefr, 1);
-    const uint64_t parentCell = *reinterpret_cast<const uint64_t*>(apSelf + 0xb8);
+    const uint64_t parentCell =reinterpret_cast<const uint64_t&>(pActor->pParentCell);
     if (parentCell == 0) {
         return;
     }
@@ -3788,7 +3789,7 @@ void GameScript_mem_Actor_SetRace(uint64_t apVM, uint64_t auiStackID, uint64_t a
     if (static_cast<uint8_t>(callResult2) == 0) {
         return;
     }
-    const uint64_t currentProcess = *reinterpret_cast<const uint64_t*>(apSelf + 0x300);
+    const uint64_t currentProcess =reinterpret_cast<const uint64_t&>(pActor->pCurrentProcess);
     AIProcess_Set3DUpdateFlag(currentProcess, RESET_MODEL | RESET_SKIN | RESET_HEAD | RESET_SCALE);
     ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, apSelf, IO_TASK_PRIORITY_CRITICAL, 0);
 }
@@ -4273,7 +4274,7 @@ void GameScript_mem_Actor_StartCannibal(uint8_t *apVM,uint32_t auiStackID,uint8_
     uint8_t s18[16];
 
     if (arg1 != nullptr) {
-        v2 = arg1[0x1a] == 0x41 ? arg1 : (uint8_t *)0x0;
+        v2 = reinterpret_cast<Actor*>(arg1)->cFormType == 0x41 ? arg1 : (uint8_t *)0x0;
         if (v2 != nullptr) {
             v1 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)arg1 + 0x600)))(arg1,0));
             if ((v1 != '\0') && (*(int64_t *)&((fields::Actor *)arg1)->pCurrentProcess != 0)) {
@@ -4331,7 +4332,7 @@ void GameScript_mem_Actor_StartFrenzyAttack(int apVM, float auiStackID, Actor* a
         void* pContainer = apSelf->pCombatController;
         if (pContainer != NULL)
         {
-            void* pNew = MemoryManager::Instance().Allocate(sizeof(TargetSelector), false, false);
+            void* pNew = operator new(sizeof(TargetSelector));
             if (pNew != NULL)
                 pNew = CombatTargetSelectorRandom_ctor(pNew, pContainer, CombatTargetSelector_PRIORITY::HIGH, arg1, arg2);
 
@@ -4712,7 +4713,7 @@ struct Data {
 
 struct DefaultObjectManager {
     unsigned char field_0000[0x1a0];
-    void* field_01a0;
+    void* pObjectArray_48;
 };
 
 struct TESActionData {
@@ -4745,7 +4746,7 @@ void GameScript_mem_Actor_StartSneaking(VirtualMachine* apVM, unsigned int auiSt
     Data zero;
     zero.fData = 0.0f;
     TESActionData actionData;
-    ActionInput_ctor(&actionData, ActionInput::AP_TRY, apSelf, manager->field_01a0, nullptr, zero);
+    ActionInput_ctor(&actionData, ActionInput::AP_TRY, apSelf, manager->pObjectArray_48, nullptr, zero);
     BSFixedString_ctor(&actionData.field_28);
     BSFixedString_ctor(&actionData.TargetAnimEvent);
     actionData.field_40 = _mm_setzero_si128();
@@ -4861,7 +4862,7 @@ void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t align
 
 inline void* AllocateScriptMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Saves the thread's allocation context on entry and puts it back on exit.
@@ -6056,11 +6057,11 @@ namespace ns_GameScript_BindActorToScript_mem_Actor_CanFlyHere_Actor_CanFlyHere 
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_CanFlyHere::Actor_CanFlyHere
 
-void Actor_CanFlyHere(void*, void*, void*);
+bool Actor_CanFlyHere(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_CanFlyHere_Actor_CanFlyHere(void* apArg1, void* apArg2, Actor* apSelf)
+bool GameScript_BindActorToScript_mem_Actor_CanFlyHere_Actor_CanFlyHere(void* apArg1, void* apArg2, Actor* apSelf)
 {
-    Actor_CanFlyHere(apSelf, apArg2, apSelf);
+    return Actor_CanFlyHere(apSelf, apArg2, apSelf);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_CanFlyHere_Actor_CanFlyHere
 
@@ -6306,11 +6307,11 @@ namespace ns_GameScript_BindActorToScript_mem_Actor_IsAlerted_Actor_IsAlerted {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsAlerted::Actor_IsAlerted
 
-void Actor_GetAlert(void*, void*, void*);
+bool Actor_GetAlert(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsAlerted_Actor_IsAlerted(void* apArg1, void* apArg2, Actor* apSelf)
+bool GameScript_BindActorToScript_mem_Actor_IsAlerted_Actor_IsAlerted(void* apArg1, void* apArg2, Actor* apSelf)
 {
-    Actor_GetAlert(apSelf, apArg2, apSelf);
+    return Actor_GetAlert(apSelf, apArg2, apSelf);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsAlerted_Actor_IsAlerted
 
@@ -6319,11 +6320,11 @@ namespace ns_GameScript_BindActorToScript_mem_Actor_IsArrestingTarget_Actor_IsAr
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsArrestingTarget::Actor_IsArrestingTarget
 
-void Actor_IsArrestingActor(void*, void*, void*);
+bool Actor_IsArrestingActor(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsArrestingTarget_Actor_IsArrestingTarget(void* apArg1, void* apArg2, Actor* apSelf)
+bool GameScript_BindActorToScript_mem_Actor_IsArrestingTarget_Actor_IsArrestingTarget(void* apArg1, void* apArg2, Actor* apSelf)
 {
-    Actor_IsArrestingActor(apSelf, apArg2, apSelf);
+    return Actor_IsArrestingActor(apSelf, apArg2, apSelf);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsArrestingTarget_Actor_IsArrestingTarget
 
@@ -6332,11 +6333,11 @@ namespace ns_GameScript_BindActorToScript_mem_Actor_IsBeingRidden_Actor_IsBeingR
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsBeingRidden::Actor_IsBeingRidden
 
-void Actor_IsBeingRidden(void*, void*, void*);
+bool Actor_IsBeingRidden(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsBeingRidden_Actor_IsBeingRidden(void* apArg1, void* apArg2, Actor* apSelf)
+bool GameScript_BindActorToScript_mem_Actor_IsBeingRidden_Actor_IsBeingRidden(void* apArg1, void* apArg2, Actor* apSelf)
 {
-    Actor_IsBeingRidden(apSelf, apArg2, apSelf);
+    return Actor_IsBeingRidden(apSelf, apArg2, apSelf);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsBeingRidden_Actor_IsBeingRidden
 
@@ -6363,11 +6364,11 @@ namespace ns_GameScript_BindActorToScript_mem_Actor_IsBribed_Actor_IsBribed {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsBribed::Actor_IsBribed
 
-void Actor_GetBribedbyPlayer(void*, void*, void*);
+bool Actor_GetBribedbyPlayer(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsBribed_Actor_IsBribed(void* apArg1, void* apArg2, Actor* apSelf)
+bool GameScript_BindActorToScript_mem_Actor_IsBribed_Actor_IsBribed(void* apArg1, void* apArg2, Actor* apSelf)
 {
-    Actor_GetBribedbyPlayer(apSelf, apArg2, apSelf);
+    return Actor_GetBribedbyPlayer(apSelf, apArg2, apSelf);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsBribed_Actor_IsBribed
 
@@ -6428,11 +6429,11 @@ namespace ns_GameScript_BindActorToScript_mem_Actor_IsDoingFavor_Actor_IsDoingFa
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsDoingFavor::Actor_IsDoingFavor
 
-void Actor_GetCommandState(void*, void*, void*);
+bool Actor_GetCommandState(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsDoingFavor_Actor_IsDoingFavor(void* apArg1, void* apArg2, Actor* apSelf)
+bool GameScript_BindActorToScript_mem_Actor_IsDoingFavor_Actor_IsDoingFavor(void* apArg1, void* apArg2, Actor* apSelf)
 {
-    Actor_GetCommandState(apSelf, apArg2, apSelf);
+    return Actor_GetCommandState(apSelf, apArg2, apSelf);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsDoingFavor_Actor_IsDoingFavor
 
@@ -6473,11 +6474,11 @@ namespace ns_GameScript_BindActorToScript_mem_Actor_IsGhost_Actor_IsGhost {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsGhost::Actor_IsGhost
 
-void Actor_GetGhost(void*, void*, void*);
+bool Actor_GetGhost(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsGhost_Actor_IsGhost(void* apArg1, void* apArg2, Actor* apSelf)
+bool GameScript_BindActorToScript_mem_Actor_IsGhost_Actor_IsGhost(void* apArg1, void* apArg2, Actor* apSelf)
 {
-    Actor_GetGhost(apSelf, apArg2, apSelf);
+    return Actor_GetGhost(apSelf, apArg2, apSelf);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsGhost_Actor_IsGhost
 
@@ -6691,11 +6692,11 @@ namespace ns_GameScript_BindActorToScript_mem_Actor_IsInKillMove_Actor_IsInKillM
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsInKillMove::Actor_IsInKillMove
 
-void Actor_InKillMove(void*, void*, void*);
+bool Actor_InKillMove(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsInKillMove_Actor_IsInKillMove(void* apArg1, void* apArg2, Actor* apSelf)
+bool GameScript_BindActorToScript_mem_Actor_IsInKillMove_Actor_IsInKillMove(void* apArg1, void* apArg2, Actor* apSelf)
 {
-    Actor_InKillMove(apSelf, apArg2, apSelf);
+    return Actor_InKillMove(apSelf, apArg2, apSelf);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsInKillMove_Actor_IsInKillMove
 
@@ -6718,11 +6719,11 @@ namespace ns_GameScript_BindActorToScript_mem_Actor_IsIntimidated_Actor_IsIntimi
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsIntimidated::Actor_IsIntimidated
 
-void Actor_GetIntimidatedbyPlayer(void*, void*, void*);
+bool Actor_GetIntimidatedbyPlayer(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsIntimidated_Actor_IsIntimidated(void* apArg1, void* apArg2, Actor* apSelf)
+bool GameScript_BindActorToScript_mem_Actor_IsIntimidated_Actor_IsIntimidated(void* apArg1, void* apArg2, Actor* apSelf)
 {
-    Actor_GetIntimidatedbyPlayer(apSelf, apArg2, apSelf);
+    return Actor_GetIntimidatedbyPlayer(apSelf, apArg2, apSelf);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsIntimidated_Actor_IsIntimidated
 
@@ -6731,11 +6732,11 @@ namespace ns_GameScript_BindActorToScript_mem_Actor_IsOnMount_Actor_IsOnMount {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsOnMount::Actor_IsOnMount
 
-void Actor_IsOnMount(void*, void*, void*);
+bool Actor_IsOnMount(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsOnMount_Actor_IsOnMount(void* apArg1, void* apArg2, Actor* apSelf)
+bool GameScript_BindActorToScript_mem_Actor_IsOnMount_Actor_IsOnMount(void* apArg1, void* apArg2, Actor* apSelf)
 {
-    Actor_IsOnMount(apSelf, apArg2, apSelf);
+    return Actor_IsOnMount(apSelf, apArg2, apSelf);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsOnMount_Actor_IsOnMount
 
@@ -6744,11 +6745,11 @@ namespace ns_GameScript_BindActorToScript_mem_Actor_IsOverEncumbered_Actor_IsOve
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsOverEncumbered::Actor_IsOverEncumbered
 
-void Actor_IsOverEncumbered(void*, void*, void*);
+bool Actor_IsOverEncumbered(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsOverEncumbered_Actor_IsOverEncumbered(void* apArg1, void* apArg2, Actor* apSelf)
+bool GameScript_BindActorToScript_mem_Actor_IsOverEncumbered_Actor_IsOverEncumbered(void* apArg1, void* apArg2, Actor* apSelf)
 {
-    Actor_IsOverEncumbered(apSelf, apArg2, apSelf);
+    return Actor_IsOverEncumbered(apSelf, apArg2, apSelf);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsOverEncumbered_Actor_IsOverEncumbered
 
@@ -6771,11 +6772,11 @@ namespace ns_GameScript_BindActorToScript_mem_Actor_IsRunning_Actor_IsRunning {
 class Actor;
 // Same code as 0x14088d7f0 (matched). Original: GameScript::BindActorToScript::mem_Actor_IsRunning::Actor_IsRunning
 
-void Actor_IsRunning(void*, void*, void*);
+bool Actor_IsRunning(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsRunning_Actor_IsRunning(void* apArg1, void* apArg2, Actor* apSelf)
+bool GameScript_BindActorToScript_mem_Actor_IsRunning_Actor_IsRunning(void* apArg1, void* apArg2, Actor* apSelf)
 {
-    Actor_IsRunning(apSelf, apArg2, apSelf);
+    return Actor_IsRunning(apSelf, apArg2, apSelf);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsRunning_Actor_IsRunning
 
@@ -6783,11 +6784,11 @@ void GameScript_BindActorToScript_mem_Actor_IsRunning_Actor_IsRunning(void* apAr
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsSeatOccupied_Actor_IsSeatOccupied {
 class Actor;
 class BGSKeyword;
-void Actor_IsSeatOccupied(void*, void*);
+bool Actor_IsSeatOccupied(void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsSeatOccupied_Actor_IsSeatOccupied(void*, void*, Actor* apSelf, BGSKeyword* arg1)
+bool GameScript_BindActorToScript_mem_Actor_IsSeatOccupied_Actor_IsSeatOccupied(void*, void*, Actor* apSelf, BGSKeyword* arg1)
 {
-    Actor_IsSeatOccupied(apSelf, arg1);
+    return Actor_IsSeatOccupied(apSelf, arg1);
 }
 }   // namespace ns_GameScript_BindActorToScript_mem_Actor_IsSeatOccupied_Actor_IsSeatOccupied
 
@@ -7512,7 +7513,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 
@@ -10915,7 +10916,7 @@ AttachAshPileFunctorFactory* AttachAshPileFunctorFactory_ScalarDeletingDestructo
     GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_ATTACH_ASH_PILE);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -10941,7 +10942,7 @@ MoveToPackLocFunctorFactory* MoveToPackLocFunctorFactory_ScalarDeletingDestructo
     GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_MOVE_TO_PACK_LOC);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -10967,7 +10968,7 @@ ResurrectFunctorFactory* ResurrectFunctorFactory_ScalarDeletingDestructor(Resurr
     GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_RESURRECT);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -10984,7 +10985,7 @@ Obj* BSScript_NativeFunction0_Actor_int_scalar_deleting_dtor(Obj* self, int flag
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11001,7 +11002,7 @@ Obj* BSScript_NativeFunction0_Actor_unsigned_int_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11018,7 +11019,7 @@ Obj* BSScript_NativeFunction0_Actor_float_scalar_deleting_dtor(Obj* self, int fl
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11035,7 +11036,7 @@ Obj* BSScript_NativeFunction0_Actor_Actor_scalar_deleting_dtor(Obj* self, int fl
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11052,7 +11053,7 @@ Obj* BSScript_NativeFunction0_Actor_TESFaction_scalar_deleting_dtor(Obj* self, i
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11069,7 +11070,7 @@ Obj* BSScript_NativeFunction0_Actor_TESNPC_scalar_deleting_dtor(Obj* self, int f
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11088,7 +11089,7 @@ void* NativeFunction0_VActor_TESObjectARMO_Delete(void* function, unsigned int f
     BSScript_NF_util_NativeFunctionBase_dtor(function);
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(function, false);
+        operator delete(function);
     }
     return function;
 }
@@ -11105,7 +11106,7 @@ Obj* BSScript_NativeFunction0_Actor_TESObjectREFR_scalar_deleting_dtor(Obj* self
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11122,7 +11123,7 @@ Obj* BSScript_NativeFunction0_Actor_TESPackage_scalar_deleting_dtor(Obj* self, i
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11139,7 +11140,7 @@ Obj* BSScript_NativeFunction0_Actor_TESRace_scalar_deleting_dtor(Obj* self, int 
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11156,7 +11157,7 @@ Obj* BSScript_NativeFunction0_scalar_deleting_dtor_Actor_ArrayWrapper(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11173,7 +11174,7 @@ Obj* BSScript_NativeFunction0_Actor_void_scalar_deleting_dtor(Obj* self, int fla
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11190,7 +11191,7 @@ Obj* BSScript_NativeFunction0_Actor_bool_scalar_deleting_dtor(Obj* self, int fla
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11207,7 +11208,7 @@ Obj* BSScript_NativeFunction1_Actor_int_unsigned_int_scalar_deleting_dtor(Obj* s
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11224,7 +11225,7 @@ Obj* BSScript_NativeFunction1_Actor_int_Actor_scalar_deleting_dtor(Obj* self, in
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11241,7 +11242,7 @@ void* BSScript_NativeFunction1_Actor_int_TESFaction_scalar_deleting_dtor(void* t
 
     if (shouldDeallocate & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
 
     return thisPtr;
@@ -11259,7 +11260,7 @@ Obj* BSScript_NativeFunction1_Actor_unsigned_int_Actor_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11276,7 +11277,7 @@ Obj* BSScript_NativeFunction1_scalar_deleting_dtor_Actor_TESObjectREFR(Obj* self
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11293,7 +11294,7 @@ Obj* BSScript_NativeFunction1_scalar_deleting_dtor_SpellItem(Obj* self, int flag
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11310,7 +11311,7 @@ Obj* BSScript_NativeFunction1_scalar_deleting_dtor_TESObjectWEAP(Obj* self, int 
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11327,7 +11328,7 @@ Obj* BSScript_NativeFunction1_Actor_void_BSFixedString_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11344,7 +11345,7 @@ Obj* BSScript_NativeFunction1_Actor_void_unsigned_int_scalar_deleting_dtor(Obj* 
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11361,7 +11362,7 @@ Obj* BSScript_NativeFunction1_Actor_void_Actor_scalar_deleting_dtor(Obj* self, i
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11378,7 +11379,7 @@ Obj* BSScript_NativeFunction1_Actor_void_BGSKeyword_scalar_deleting_dtor(Obj* se
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11395,7 +11396,7 @@ Obj* BSScript_NativeFunction1_Actor_void_BGSPerk_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11412,7 +11413,7 @@ Obj* BSScript_NativeFunction1_Actor_void_BGSTextureSet_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11429,7 +11430,7 @@ Obj* BSScript_NativeFunction1_Actor_void_BGSVoiceType_scalar_deleting_dtor(Obj* 
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11446,7 +11447,7 @@ Obj* BSScript_NativeFunction1_Actor_void_TESCombatStyle_scalar_deleting_dtor(Obj
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11463,7 +11464,7 @@ Obj* BSScript_NativeFunction1_Actor_void_TESFaction_scalar_deleting_dtor(Obj* se
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11480,7 +11481,7 @@ Obj* BSScript_NativeFunction1_Actor_void_TESForm_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11497,7 +11498,7 @@ Obj* BSScript_NativeFunction1_Actor_void_TESObjectREFR_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11514,7 +11515,7 @@ Obj* BSScript_NativeFunction1_Actor_void_TESRace_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11531,7 +11532,7 @@ Obj* BSScript_NativeFunction1_Actor_void_bool_scalar_deleting_dtor(Obj* self, in
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11548,7 +11549,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_BSFixedString_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11565,7 +11566,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_Actor_scalar_deleting_dtor(Obj* self, i
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11582,7 +11583,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_BGSKeyword_scalar_deleting_dtor(Obj* se
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11599,7 +11600,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_BGSPerk_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11616,7 +11617,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_EffectSetting_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11633,7 +11634,7 @@ ManagedObject* BSScript_NativeFunction1_Actor_bool_SpellItem_scalar_deleting_dto
     BSScript_NF_util_NativeFunctionBase_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -11650,7 +11651,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_TESFaction_scalar_deleting_dtor(Obj* se
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11667,7 +11668,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_TESForm_scalar_deleting_dtor(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11684,7 +11685,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_TESIdleForm_scalar_deleting_dtor(Obj* s
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11701,7 +11702,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_TESObjectREFR_scalar_deleting_dtor(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11718,7 +11719,7 @@ Obj* BSScript_NativeFunction1_Actor_bool_bool_scalar_deleting_dtor(Obj* self, in
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11735,7 +11736,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_Actor_SpellItem_TESObjectREFR
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11752,7 +11753,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_Actor_BSFixedString_float(Obj
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11769,7 +11770,7 @@ Obj* BSScript_NativeFunction2_Actor_void_float_float_scalar_deleting_dtor(Obj* s
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11783,7 +11784,7 @@ void BSScript_NF_util_NativeFunctionBase_dtor(Resource* resource);
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 struct Resource
@@ -11816,7 +11817,7 @@ Obj* BSScript_NativeFunction2_Actor_void_Actor_int_scalar_deleting_dtor(Obj* sel
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11833,7 +11834,7 @@ Obj* BSScript_NativeFunction2_Actor_void_Actor_bool_scalar_deleting_dtor(Obj* se
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11850,7 +11851,7 @@ Obj* BSScript_NativeFunction2_Actor_void_BGSOutfit_bool_scalar_deleting_dtor(Obj
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11872,7 +11873,7 @@ ScriptObject* ScriptObject::BSScript_NativeFunction2_Actor_void_BGSPerk_bool_sca
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -11889,7 +11890,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_Actor(Obj* self, int flag)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11909,7 +11910,7 @@ NativeFunctionBase* NativeFunctionBase::BSScript_NativeFunction2_Actor_void_TESF
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -11926,7 +11927,7 @@ Obj* BSScript_NativeFunction2_Actor_void_TESForm_int_scalar_deleting_dtor(Obj* s
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11940,7 +11941,7 @@ void BSScript_NF_util_NativeFunctionBase_dtor(NativeFunction* resource);
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 struct NativeFunction
@@ -11973,7 +11974,7 @@ Obj* BSScript_NativeFunction2_Actor_void_bool_bool_scalar_deleting_dtor(Obj* sel
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11990,7 +11991,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_BGSAction(Obj* self, int flag
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12007,7 +12008,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_BGSAssociationType(Obj* self,
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12024,7 +12025,7 @@ Obj* BSScript_NativeFunction2_Actor_bool_SpellItem_bool_scalar_deleting_dtor(Obj
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12041,7 +12042,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_TESIdleForm(Obj* self, int fl
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12058,7 +12059,7 @@ Obj* BSScript_NativeFunction2_scalar_deleting_dtor_Actor_bool_float(Obj* self, i
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12075,7 +12076,7 @@ Obj* BSScript_NativeFunction3_scalar_deleting_dtor_BGSHeadPart(Obj* self, int fl
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12092,7 +12093,7 @@ Obj* BSScript_NativeFunction3_scalar_deleting_dtor_Actor_TESForm(Obj* self, int 
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12109,7 +12110,7 @@ Obj* BSScript_NativeFunction3_Actor_void_bool_bool_bool_scalar_deleting_dtor(Obj
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12126,7 +12127,7 @@ Obj* BSScript_NativeFunction4_scalar_deleting_dtor_Actor_BSFixedString(Obj* self
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12141,7 +12142,7 @@ void* BSScript_NativeLatentFunction0_Actor_void_scalar_deleting_dtor(void* apArg
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -12156,7 +12157,7 @@ void* BSScript_NativeLatentFunction2_scalar_deleting_dtor_Actor(void* apArg1, in
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -12195,7 +12196,7 @@ void* GameScript_AttachAshPileFunctor_scalar_deleting_dtor(AttachAshPileFunctor*
     GameScript_DelayFunctor_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -12233,7 +12234,7 @@ MoveToPackLocFunctor* MoveToPackLocFunctor::operator()(uint32_t move)
     }
     GameScript_DelayFunctor_dtor(this);
     if (move & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -12257,7 +12258,7 @@ void* GameScript_ResurrectFunctor_scalar_deleting_dtor(FunctorObject* object, un
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -15501,7 +15502,7 @@ extern const void* const GameScript_AttachAshPileFunctor_vftable[];
 
 inline void* AllocateMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct BSTSmartPointerIntrusiveRefCount
@@ -15716,7 +15717,7 @@ struct BSTSmartPointer_GameScript_DelayFunctor
 
 void GameScript_ConcreteDelayFunctorFactory_Create_MoveToPackLocFunctor(const void* factory, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(ClearDestructionFunctor), 0, false);
+    void* storage = operator new(sizeof(ClearDestructionFunctor));
     BSTSmartPointer_GameScript_DelayFunctor temporary(new (storage) ClearDestructionFunctor);
     temporary.TransferTo(*apNewObj);
 }
@@ -15788,7 +15789,7 @@ struct BSTSmartPointer_GameScript_DelayFunctor
 
 void GameScript_ConcreteDelayFunctorFactory_Create_ResurrectFunctor(const void* factory, BSTSmartPointer_GameScript_DelayFunctor* apNewObj)
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(ClearDestructionFunctor), 0, false);
+    void* storage = operator new(sizeof(ClearDestructionFunctor));
     BSTSmartPointer_GameScript_DelayFunctor temporary(new (storage) ClearDestructionFunctor);
     temporary.TransferTo(*apNewObj);
 }

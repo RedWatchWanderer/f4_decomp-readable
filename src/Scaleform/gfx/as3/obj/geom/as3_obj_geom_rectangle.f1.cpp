@@ -831,6 +831,55 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_appendTranslation
 
 // @f4 0x1423cdf60  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:99
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_geom
+{
+struct ColorTransform
+{
+    char pad0[0x40];
+    double alphaMultiplier; // +0x40
+    double alphaOffset; // +0x48
+    double blueMultiplier; // +0x50
+    double blueOffset; // +0x58
+    double greenMultiplier; // +0x60
+    double greenOffset; // +0x68
+    double redMultiplier; // +0x70
+    double redOffset; // +0x78
+};
+}
+}
+}
+}
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_geom
+{
+struct Transform
+{
+    char pad0[0x40];
+    int64_t pDispObj; // +0x40
+};
+}
+}
+}
+}
+}
+
 extern uint64_t security_cookie;
 extern void Scaleform_Render_Cxform_ctor(uint64_t);
 extern void Scaleform_Render_Cxform_Normalize(uint64_t);
@@ -838,25 +887,27 @@ extern void Scaleform_GFx_DisplayObjectBase_SetCxform(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformSet(int64_t self,uint64_t result,int64_t value)
 {
+  Scaleform::GFx::AS3::Instances::fl_geom::Transform* pThis = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_geom::Transform*>(self);
+  Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform* pColorTransform = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform*>(value);
   uint8_t buffer58 [32];
   float frame38[8];
 
   uint64_t frame18 = security_cookie ^ (uint64_t)buffer58;
-  if (*(int64_t *)(self + 0x40) != 0) {
+  if (pThis->pDispObj != 0) {
     Scaleform_Render_Cxform_ctor((uint64_t)(frame38));
     if (value != 0) {
-      frame38[0] = (float)*(double *)(value + 0x70);
-      frame38[1] = (float)*(double *)(value + 0x60);
-      frame38[2] = (float)*(double *)(value + 0x50);
-      frame38[3] = (float)*(double *)(value + 0x40);
-      frame38[4] = (float)*(double *)(value + 0x78);
-      frame38[5] = (float)*(double *)(value + 0x68);
-      frame38[6] = (float)*(double *)(value + 0x58);
-      frame38[7] = (float)*(double *)(value + 0x48);
+      frame38[0] = (float)pColorTransform->redMultiplier;
+      frame38[1] = (float)pColorTransform->greenMultiplier;
+      frame38[2] = (float)pColorTransform->blueMultiplier;
+      frame38[3] = (float)pColorTransform->alphaMultiplier;
+      frame38[4] = (float)pColorTransform->redOffset;
+      frame38[5] = (float)pColorTransform->greenOffset;
+      frame38[6] = (float)pColorTransform->blueOffset;
+      frame38[7] = (float)pColorTransform->alphaOffset;
       Scaleform_Render_Cxform_Normalize((uint64_t)(frame38));
     }
-    Scaleform_GFx_DisplayObjectBase_SetCxform(*(uint64_t *)(self + 0x40), (uint64_t)(frame38));
-    (*(Scaleform::GFx::DisplayObject **)(self + 0x40))->SetAcceptAnimMoves(false);
+    Scaleform_GFx_DisplayObjectBase_SetCxform(pThis->pDispObj, (uint64_t)(frame38));
+    (reinterpret_cast<Scaleform::GFx::DisplayObject *&>(pThis->pDispObj))->SetAcceptAnimMoves(false);
   }
 }
 

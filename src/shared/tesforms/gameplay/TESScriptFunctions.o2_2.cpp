@@ -1168,10 +1168,8 @@ void* ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject(void* apRefObje
     void* result;
     void* result2;
     void* result3;
-    void* result4;
     void* result5;
     void* result6;
-    void* result7;
     void* result9;
     void* value11;
     if (abAttachToCamera != 0)
@@ -1193,7 +1191,7 @@ void* ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject(void* apRefObje
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            result4 = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
         void* value8;
@@ -1215,7 +1213,7 @@ void* ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject(void* apRefObje
     }
     if (MemoryManager_Instance_uiinitFence != 2)
     {
-        result7 = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result8 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xd8, 0, 0);
     void* value15 = 0;
@@ -1224,7 +1222,7 @@ void* ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject(void* apRefObje
         result9 = ModelReferenceEffect_ctor_ReferenceEffectController(result8, value11);
         value15 = result9;
     }
-    void* result10 = ReferenceEffect_InitializeTransientHitEffect(value15, afTime, abInterfaceEffect);
+    ReferenceEffect_InitializeTransientHitEffect(value15, afTime, abInterfaceEffect);
     return value15;
 }
 }   // namespace ns_ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject

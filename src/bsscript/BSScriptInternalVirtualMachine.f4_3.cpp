@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 
 // @f4 0x14274a0c0  bsscript/BSScriptInternalVirtualMachine.cpp:7773
@@ -227,10 +227,6 @@ struct CachedErrorMessageRaw {
 class VirtualMachine : public IVirtualMachine, public IVMObjectBindInterface, public IVMSaveLoadInterface, public IVMDebugInterface {
 public:
     struct PendingLatentReturn {
-        static void* operator new(size_t auiSize) {
-            return MemoryManager::Instance().Allocate(auiSize, 0, false);
-        }
-
         PendingLatentReturn(uint32_t auiStackID, const Variable& arReturnVal)
             : uiStackID(auiStackID), kReturnVal(arReturnVal) {}
 

@@ -363,7 +363,7 @@ struct Scaleform_MemoryHeapMH
 struct Object3
 {
     uint8_t pad0[0x8];
-    unsigned char m8;
+    unsigned char RootLock;
 };
 
 struct Object4
@@ -399,7 +399,7 @@ void Scaleform_HeapMH_AllocEngineMH_Free_PageMH(void*, Scaleform_HeapMH_PageMH*,
 
 void Scaleform_MemoryHeapMH_Free(void* apArg1, void* ptr)
 {
-    Scaleform_MemoryHeapMH* value2;
+    Scaleform_MemoryHeapMH* heap;
     Object3* value8;
     Object4* grEq;
     Object5* sub;
@@ -411,42 +411,42 @@ void Scaleform_MemoryHeapMH_Free(void* apArg1, void* ptr)
     Scaleform_HeapMH_PageMH* result = Scaleform_HeapMH_RootMH_ResolveAddress((uintptr_t)Scaleform_HeapMH_GlobalRootMH, ptr);
     if (result != 0)
     {
-        value2 = result->pHeap;
-        if (value2->UseLocks != 0)
+        heap = result->pHeap;
+        if (heap->UseLocks != 0)
         {
-            ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value2->m98);
-            Scaleform_HeapMH_AllocEngineMH_Free_PageMH(value2->pEngine, result, ptr, 0);
-            ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value2->m98);
+            ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&heap->m98);
+            Scaleform_HeapMH_AllocEngineMH_Free_PageMH(heap->pEngine, result, ptr, 0);
+            ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&heap->m98);
         }
         else
         {
-            Scaleform_HeapMH_AllocEngineMH_Free_PageMH(value2->pEngine, result, ptr, 0);
+            Scaleform_HeapMH_AllocEngineMH_Free_PageMH(heap->pEngine, result, ptr, 0);
         }
-        value24 = value2;
+        value24 = heap;
     }
     else
     {
         value8 = (Object3*)Scaleform_HeapMH_GlobalRootMH;
-        ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value8->m8);
+        ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value8->RootLock);
         grEq = Scaleform_RadixTree_FindGrEq_HeapMH((uint8_t*)Scaleform_HeapMH_GlobalRootMH + 0x48, ptr);
         sub = (Object5*)(((uintptr_t)grEq->pHeap) & 0xfffffffffffffffc);
-        ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value8->m8);
+        ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value8->RootLock);
 
         if (sub->mc0 != 0)
         {
             ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&sub->m98);
             value8 = (Object3*)Scaleform_HeapMH_GlobalRootMH;
-            ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value8->m8);
+            ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value8->RootLock);
             Scaleform_HeapMH_AllocEngineMH_Free_NodeMH(sub->mc8, grEq, ptr, true);
-            ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value8->m8);
+            ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value8->RootLock);
             ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&sub->m98);
         }
         else
         {
             value8 = (Object3*)Scaleform_HeapMH_GlobalRootMH;
-            ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value8->m8);
+            ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&value8->RootLock);
             Scaleform_HeapMH_AllocEngineMH_Free_NodeMH(sub->mc8, grEq, ptr, true);
-            ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value8->m8);
+            ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&value8->RootLock);
         }
         value24 = sub;
     }

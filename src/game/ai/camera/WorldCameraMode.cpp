@@ -147,7 +147,7 @@ struct Settings
 struct Target
 {
     uint8_t unk00[0xa0];
-    uint8_t unkA0;
+    uint8_t m_kWorld_m_Translate;
 };
 
 struct Holder
@@ -215,7 +215,7 @@ void WorldCameraMode::DoImmediateTransition()
     {
         int mode = 2;
         Target* target = ((Holder*)Main_spWorldRoot)->unk140;
-        BGSTerrainManager_Update(TESWorldSpace_GetTerrainManager(actor, 0), &target->unkA0, &mode, 0);
+        BGSTerrainManager_Update(TESWorldSpace_GetTerrainManager(actor, 0), &target->m_kWorld_m_Translate, &mode, 0);
     }
 
     BGSTerrainManager_bLockedUpdates = 1;
@@ -288,13 +288,13 @@ struct LocalType
 struct Type
 {
 	char pad00[0x48];
-	unsigned __int64 u48;
+	unsigned __int64 MyData_pLastKnownWeatherRegion;
 };
 
 struct Result4
 {
 	char pad00[0x738];
-	unsigned __int64 u738;
+	unsigned __int64 pObjectArray_227;
 };
 
 struct TESWaterReflections
@@ -457,12 +457,12 @@ void WorldCameraMode_DoCameraMoveTransition()
 	Type4_98* psky = v0->p98;
 	if (psky)
 	{
-	WorldCameraMode_pPreviousRegion = BSTSingletonSDMBase_pinstanceS_PlayerRegionState->u48;
+	WorldCameraMode_pPreviousRegion = BSTSingletonSDMBase_pinstanceS_PlayerRegionState->MyData_pLastKnownWeatherRegion;
 	Sky_StoreCloudTextures(psky);
 	Sky_PerformWeatherStateOp(psky, Sky::WSO_SAVE);
 	Sky_SetMode(psky, Sky::SM_FULL);
 	Result4* instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-	unsigned __int64 u7382 = instance->u738;
+	unsigned __int64 u7382 = instance->pObjectArray_227;
 	if (u7382)
 	{
 	Sky_ForceWeather(psky, u7382, 1);
@@ -488,6 +488,18 @@ void WorldCameraMode_DoCameraMoveTransition()
 
 // @f4 0x140840fa0  game/ai/camera/WorldCameraMode.cpp:369
 namespace ns_WorldCameraMode_UndoCameraMoveTransition {
+struct PlayerRegionState
+{
+    char pad0[0x48];
+    uint64_t MyData_pLastKnownWeatherRegion; // +0x48
+};
+
+struct TES
+{
+    char pad0[0x98];
+    uint8_t* pSky; // +0x98
+};
+
 class Sky;
 class WorldCameraMode;
 class Sky {
@@ -540,12 +552,12 @@ void WorldCameraMode::UndoCameraMoveTransition()
         }
         BGSTerrainChunk::SetMapMode(false);
         BGSDistantObjectBlock::SetMapMode(false);
-        self = *(uint8_t **)(tes + 0x98);
+        self = reinterpret_cast<TES*>(tes)->pSky;
         if (self != nullptr) {
             ((Sky *)(self))->PerformWeatherStateOp((Sky::WeatherStateOperation)(1));
             {
                 uint64_t saved = WorldCameraMode_pPreviousRegion;
-                *(uint64_t *)(BSTSingletonSDMBase_pinstanceS_PlayerRegionState + 0x48) = saved;
+                reinterpret_cast<PlayerRegionState*>(BSTSingletonSDMBase_pinstanceS_PlayerRegionState)->MyData_pLastKnownWeatherRegion = saved;
             }
             {
                 uint8_t mode = WorldCameraMode_bPreviousUnderwater;
@@ -1028,6 +1040,12 @@ void WorldCameraMode::SwitchWorldToLOD()
 
 // @f4 0x1408415c0  game/ai/camera/WorldCameraMode.cpp:181
 
+struct PlayerCharacter
+{
+    char pad0[0x8B0];
+    TESWorldSpace* pCachedWorldspace; // +0x8B0
+};
+
 struct GridCellArray
 {
     char pad0[0x10];
@@ -1066,7 +1084,7 @@ static inline void CullNode(void* node)
 void WorldCameraMode::ReturnWorldToNormal()
 {
     TESWorldSpace* pworld = (TESWorldSpace*)WorldCameraMode_DetermineMapWorld();
-    TESWorldSpace* pnonMapworld = *(TESWorldSpace**)((uint8_t*)pPlayer + 0x8b0);
+    TESWorldSpace* pnonMapworld = reinterpret_cast<PlayerCharacter*>(pPlayer)->pCachedWorldspace;
 
     while (pnonMapworld != 0 && pnonMapworld != pworld &&
         TESWorldSpace_GetTerrainManager(pnonMapworld, false) != 0)
@@ -1106,7 +1124,7 @@ void WorldCameraMode::ReturnWorldToNormal()
         {
             uint32_t index = *indices;
             void* node3D = TESObjectCELL_Get3D(cell);
-            if (node3D != 0 && index < *(uint16_t*)((uint8_t*)node3D + 0x132))
+            if (node3D != 0 && index < reinterpret_cast<NiNode*>(node3D)->m_kChildren.m_usSize)
             {
                 void* nodes = *(void**)((uint8_t*)node3D + 0x128);
                 void* node = *(void**)((uint8_t*)nodes + (uintptr_t)index * 8);
@@ -1140,7 +1158,7 @@ void WorldCameraMode::ReturnWorldToNormal()
                         {
                             uint32_t index = *indices;
                             void* node3D = TESObjectCELL_Get3D(gridCell);
-                            if (node3D != 0 && index < *(uint16_t*)((uint8_t*)node3D + 0x132))
+                            if (node3D != 0 && index < reinterpret_cast<NiNode*>(node3D)->m_kChildren.m_usSize)
                             {
                                 void* nodes = *(void**)((uint8_t*)node3D + 0x128);
                                 void* node = *(void**)((uint8_t*)nodes + (uintptr_t)index * 8);
@@ -1400,9 +1418,9 @@ extern "C" uint32_t WorldCameraMode_CulledCellNodes;
 
 struct Cls_ctx {
     uint8_t unk00[0x128];
-    void** unk128;
+    void** m_kChildren_m_pBase;
     uint8_t unk130[2];
-    uint16_t unk132;
+    uint16_t m_kChildren_m_usSize;
 };
 
 struct NiAVObject {
@@ -1461,8 +1479,8 @@ extern "C" int CullCellNodeFunctor_operator_call(CullCellNodeFunctor* self, void
     do {
         uint32_t idx = *table;
         Cls_ctx* ctx = static_cast<Cls_ctx*>(TESObjectCELL_Get3D(arCell));
-        if (ctx != nullptr && idx < ctx->unk132) {
-            void* pcellNode = ctx->unk128[idx];
+        if (ctx != nullptr && idx < ctx->m_kChildren_m_usSize) {
+            void* pcellNode = ctx->m_kChildren_m_pBase[idx];
             if (pcellNode != nullptr) {
                 reinterpret_cast<NiAVObject*>(pcellNode)->SetAppCulled(static_cast<uint8_t>(self->bCull));
             }

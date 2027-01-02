@@ -1,6 +1,6 @@
 // Functions of game/interface/companionapp/commands/ToggleQuestActiveStatusCommand in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSBaseAlias.h"
 #include "types/ToggleQuestActiveStatusCommand.h"
 #include "enums/QUEST_TYPE.h"
@@ -75,18 +75,13 @@ unsigned int Json_Value_asUInt(unsigned __int64);
 void ToggleQuestActiveStatusCommand_Init(ToggleQuestActiveStatusCommand* apThis, unsigned __int64 arParams)
 {
 	unsigned __int64 jsoncpp = Json_Value_operator_index_uint_jsoncpp(arParams, 0);
-	unsigned __int64 v0 = jsoncpp;
-	unsigned int asUInt = Json_Value_asUInt(v0);
+	unsigned int asUInt = Json_Value_asUInt(jsoncpp);
 	apThis->uiQuestId = asUInt;
-	unsigned __int64 v1 = asUInt;
 	unsigned __int64 jsoncpp2 = Json_Value_operator_index_uint_jsoncpp(arParams, 1);
-	unsigned __int64 v2 = jsoncpp2;
-	unsigned int asUInt2 = Json_Value_asUInt(v2);
+	unsigned int asUInt2 = Json_Value_asUInt(jsoncpp2);
 	apThis->uiInstanceId = asUInt2;
-	unsigned __int64 v3 = asUInt2;
 	unsigned __int64 jsoncpp3 = Json_Value_operator_index_uint_jsoncpp(arParams, 2);
-	unsigned __int64 v4 = jsoncpp3;
-	unsigned int asUInt3 = Json_Value_asUInt(v4);
+	unsigned int asUInt3 = Json_Value_asUInt(jsoncpp3);
 	unsigned __int64 v5 = asUInt3;
 	apThis->eQuestType = (unsigned int)v5;
 }
@@ -144,7 +139,7 @@ PipboyCommandResult* ToggleQuestActiveStatusCommand::DoValidate()
 				success = false;
 		}
 	}
-	void* memory = MemoryManager::Instance().Allocate(0x10, 0, false);
+	void* memory = operator new(0x10);
 	if (memory)
 		return static_cast<PipboyCommandResult*>(memory)->PipboyCommandResult_ctor(uiId, success, false);
 	return 0;
@@ -161,7 +156,7 @@ void PipboyCommandResult_ctor(unsigned __int64, unsigned int, unsigned char, uns
 void ToggleQuestActiveStatusCommand_DoExecute(ToggleQuestActiveStatusCommand* apThis)
 {
 	QuestMenuUtils_ToggleQuestActiveStatus(apThis->uiQuestId, apThis->uiInstanceId, apThis->eQuestType);
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x10, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)operator new(0x10);
 	if (r2)
 	{
 	PipboyCommandResult_ctor(r2, apThis->uiId, 1, 0);
@@ -178,7 +173,7 @@ void* ToggleQuestActiveStatusCommand_scalar_deleting_dtor(void* apArg1, int apAr
     PipboyCommand_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

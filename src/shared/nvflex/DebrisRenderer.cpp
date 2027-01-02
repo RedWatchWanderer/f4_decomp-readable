@@ -1,7 +1,7 @@
 // Functions of shared/nvflex/DebrisRenderer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <new>
 #include <stdint.h>
@@ -115,6 +115,17 @@ DebrisRenderer* NVFlex_DebrisRenderer_ctor(DebrisRenderer* self, void* sim)
 
 // @f4 0x140266210  shared/nvflex/DebrisRenderer.cpp:45
 namespace ns_NVFlex_DebrisRenderer_dtor {
+namespace NVFlex
+{
+struct DebrisRenderer
+{
+    char pad0[0x1C];
+    unsigned int m_debrisNodes_uiSize; // +0x1C
+    char pad20[0x18];
+    __int64 m_debrisNodes_pTable; // +0x38
+};
+}
+
 struct NiRefObject {
     virtual void s0();
     virtual void DeleteThis();
@@ -136,36 +147,26 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(__i
 
 __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
 {
-    __int64 v1005;
-    __int64 v1006;
-    __int64 debrisNodesTable;
+    NVFlex::DebrisRenderer* pThis = reinterpret_cast<NVFlex::DebrisRenderer*>(self);    __int64 debrisNodesTable;
     __int64 v1008;
     unsigned int v1009;
     __int64 v1010;
     __int64 v1011;
     __int64 v1012;
     __int64 v1026;
-    __int64 v1027;
-    __int64 v1041;
+    __int64 debrisNode;
     __int64 oldDebrisNodesTable;
-    __int64 v1058;
     __int64 v1059;
-    __int64 v1073;
-    unsigned int v1074;
-    __int64 v1075;
-    __int64 v1091;
     __int64 v1105;
     __int64 t11;
     int t13;
     __int64 t24;
-    v1005 = (__int64)NVFlex_DebrisRenderer_vftable_global;
-    v1006 = self;
-    *(__int64*)((char*)(self)) = v1005;
+    *(__int64*)((char*)(self)) = (__int64)NVFlex_DebrisRenderer_vftable_global;
     if (*bNVFlexInstanceDebris_uValue_str == (unsigned char)0) {
-        debrisNodesTable = *(__int64*)((char*)(self) + 56);
+        debrisNodesTable = pThis->m_debrisNodes_pTable;
         v1008 = (unsigned int)0;
         if (debrisNodesTable != (__int64)0) {
-            v1009 = (unsigned int)(*(int*)((char*)(self) + 28));
+            v1009 = (unsigned int)(pThis->m_debrisNodes_uiSize);
             if (v1009 != (unsigned int)0) {
                 v1010 = debrisNodesTable + (__int64)8;
                 do {
@@ -177,44 +178,38 @@ __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
                             BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(v1011, v1012);
                         }
                         v1026 = *(__int64*)((char*)(v1010));
-                        v1027 = *(__int64*)TaskQueueInterface_pInstance_global;
-                        TaskQueueInterface_QueueNodeDetach(v1027, v1026);
-                        v1041 = *(__int64*)((char*)(v1010));
+                        TaskQueueInterface_QueueNodeDetach(*(__int64*)TaskQueueInterface_pInstance_global, v1026);
+                        debrisNode = *(__int64*)((char*)(v1010));
                         *(__int64*)((char*)(v1010) + 8) = v1008;
-                        if (v1041 != (__int64)0) {
-                            t11 = (__int64)&*(int*)((char*)(v1041) + 8);
+                        if (debrisNode != (__int64)0) {
+                            t11 = (__int64)&*(int*)((char*)(debrisNode) + 8);
                             t13 = (int)_InterlockedDecrement((long*)(t11));
                             if (t13 == 0) {
-                                (*(__int64*)((char*)(v1041)));
-                                ((NiRefObject*)(v1041))->DeleteThis();
+                                (*(__int64*)((char*)(debrisNode)));
+                                ((NiRefObject*)(debrisNode))->DeleteThis();
                             }
                         }
                     }
                     v1010 = v1010 + (__int64)24;
                 } while (v1009 != (unsigned int)0);
             }
-            oldDebrisNodesTable = *(__int64*)((char*)(v1006) + 56);
+            oldDebrisNodesTable = *(__int64*)((char*)(self) + 56);
             if (*(int*)MemoryManager_Instance_uiinitFence_global != 2) {
-                v1058 = (__int64)MemoryManager_Instance_uiinitFence_global;
                 v1059 = (__int64)MemoryManager_Instance_cbuffer_global;
-                MemoryManager_UpdateInitState(v1059, v1058);
+                MemoryManager_UpdateInitState(v1059, (__int64)MemoryManager_Instance_uiinitFence_global);
             }
-            v1073 = (__int64)MemoryManager_Instance_cbuffer_global;
-            v1074 = (unsigned int)0;
-            v1075 = oldDebrisNodesTable;
-            MemoryManager_Deallocate(v1073, v1075, (int)(v1074));
-            *(int*)((char*)(v1006) + 28) = (int)((unsigned int)(v1008));
-            *(__int64*)((char*)(v1006) + 56) = v1008;
-        } else {
+            MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer_global, oldDebrisNodesTable, (int)(0));
             *(int*)((char*)(self) + 28) = (int)((unsigned int)(v1008));
+            *(__int64*)((char*)(self) + 56) = v1008;
+        } else {
+            pThis->m_debrisNodes_uiSize = (int)((unsigned int)(v1008));
         }
-        *(int*)((char*)(v1006) + 32) = 0;
-        *(int*)((char*)(v1006) + 36) = 0;
+        *(int*)((char*)(self) + 32) = 0;
+        *(int*)((char*)(self) + 36) = 0;
     }
-    v1091 = v1006 + (__int64)24;
-    BSTScatterTableBase_dtor_DebrisNode(v1091);
+    BSTScatterTableBase_dtor_DebrisNode(self + (__int64)24);
     v1105 = (__int64)NiRefObject_vftable_global;
-    *(__int64*)((char*)(v1006)) = v1105;
+    *(__int64*)((char*)(self)) = v1105;
     t24 = (__int64)NiRefObject_ms_uiObjects_global;
     _InterlockedDecrement((long*)(t24));
     return v1105;
@@ -565,7 +560,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* block = pTable;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             uiSize = 0;
             pTable = 0;
         }
@@ -606,7 +601,6 @@ inline uint32_t decref_21(int64_t * v1, int64_t * v2)
 
 void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t self,uint64_t aFunctor,char abFreeMemory)
 {
-    int64_t *v1;
     int64_t *v2;
     uint8_t *oldTable;
     int64_t *v4;
@@ -626,8 +620,7 @@ void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t self,uint64_t aFuncto
                     v2 = (int64_t *)*v4;
                     v4[1] = 0;
                     if (v2 != nullptr) {
-                        v1 = v2 + 1;
-                        decref_21(v1, v2);
+                        decref_21(v2 + 1, v2);
                     }
                 }
                 v4 += 3;
@@ -635,7 +628,7 @@ void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t self,uint64_t aFuncto
         }
         if (abFreeMemory != '\0') {
             oldTable = *(uint8_t **)(self + 0x20);
-            MemoryManager::Instance().Deallocate((void *)(oldTable), false);
+            ourFree((void *)(oldTable));
             *(uint32_t *)(self + 4) = 0;
             *(uint64_t *)(self + 0x20) = 0;
         }
@@ -862,7 +855,7 @@ void BSTScatterTableBase_dtor_DebrisNode(BSTScatterTableBase* apThis)
             ++pEntry;
         }
         pEntry = apThis->pTable;
-        MemoryManager::Instance().Deallocate(pEntry, false);
+        ourFree(pEntry);
         apThis->uiSize = 0;
         apThis->uiFree = 0;
         apThis->pTable = 0;
@@ -967,7 +960,7 @@ DebrisNodeEntry* BSTScatterTableEntry_scalar_deleting_dtor_DebrisNode(DebrisNode
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(entry, false);
+        operator delete(entry);
     }
 
     return entry;
@@ -984,7 +977,7 @@ void* NVFlex_DebrisRenderer_scalar_deleting_dtor(void* object, uint32_t flags)
     NVFlex_DebrisRenderer_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1008,7 +1001,7 @@ struct TESObjectCELLNiPointerNVFlex_DebrisNodeEntryAllocator {
 // Allocates the entry block for count entries.
 void* TESObjectCELLNiPointerNVFlex_DebrisNodeEntryAllocator::BSTScatterTableHeapAllocator_Allocate_DebrisNode(uint32_t auiCount)
 {
-    return MemoryManager::Instance().Allocate(auiCount * sizeof(TESObjectCELLNiPointerNVFlex_DebrisNodeEntry), 0, false);
+    return ourMalloc(auiCount * sizeof(TESObjectCELLNiPointerNVFlex_DebrisNodeEntry));
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_DebrisNode
 
@@ -1016,7 +1009,7 @@ void* TESObjectCELLNiPointerNVFlex_DebrisNodeEntryAllocator::BSTScatterTableHeap
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_DebrisNode {
 void BSTScatterTableHeapAllocator_Deallocate_DebrisNode(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_DebrisNode
 
@@ -1027,8 +1020,7 @@ uint64_t TESObjectCELL_DynamicNode()
 {
     layout::NiNode* callResult1 = TESObjectCELL_Get3D();
     if (callResult1 != 0) {
-        const uint16_t value2 = callResult1->m_kChildren.m_usSize;
-        if (!(static_cast<uint16_t>(4) >= value2)) {
+        if (!(static_cast<uint16_t>(4) >= callResult1->m_kChildren.m_usSize)) {
             layout::NiPointer_NiAVObject* value3 = callResult1->m_kChildren.m_pBase;
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value3) + 0x20);
             return value4;
@@ -1260,11 +1252,11 @@ void BSTScatterTableBase_Rehash_DebrisNode(unsigned char* table)
 {
     typedef ScatterGrowSlot<uint64_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
+    Slot*& entries = reinterpret_cast<Slot*&>(reinterpret_cast<BSTScatterTableBase<BSTScatterTableTraits<TESObjectCELL *,NiPointer<NVFlex::DebrisNode>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESObjectCELL *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectCELL *,NiPointer<NVFlex::DebrisNode>,BSTScatterTableDefaultKVStorage> >,8> >*>(table)->pTable);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(ourMalloc(sizeof(Slot) * uinewsize));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -1284,7 +1276,7 @@ void BSTScatterTableBase_Rehash_DebrisNode(unsigned char* table)
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2(table, entries, hash, slot->item);
             }
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_DebrisNode

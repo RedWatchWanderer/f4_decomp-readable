@@ -30,7 +30,7 @@
 #include "shared/ScatterTable.h"
 #include "shared/ScatterTableEntry.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/MapEntry.h"
 #include "Setting.h"
 #include "fields/TESResponse.h"
@@ -792,11 +792,11 @@ void TESResponse::InitItem(TESForm* apOwner)
 }   // namespace ns_TESResponse_InitItem
 
 // @f4 0x1406123a0  shared/tesforms/character/TESResponse.cpp:114
-void BGSLocalizedStringIL_QString();
+const char* BGSLocalizedStringIL_QString();
 
-void TESResponse_GetResponseText(void)
+const char* TESResponse_GetResponseText(void)
 {
-    BGSLocalizedStringIL_QString();
+    return BGSLocalizedStringIL_QString();
 }
 
 // @f4 0x1406123b0  shared/tesforms/character/TESResponse.cpp:396
@@ -901,14 +901,14 @@ struct TESResponse
 {
 	char pad00[0x14];
 	unsigned short FaceArchetype;
-    void GetAnimFaceArchType();
+    BGSKeyword* GetAnimFaceArchType();
 };
 
-void BGSKeyword_GetTypedKeywordByIndex(unsigned int, unsigned int);
+BGSKeyword* BGSKeyword_GetTypedKeywordByIndex(unsigned int, unsigned int);
 
-void TESResponse::GetAnimFaceArchType()
+BGSKeyword* TESResponse::GetAnimFaceArchType()
 {
-	BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AnimFaceArchetype, FaceArchetype);
+	return BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AnimFaceArchetype, FaceArchetype);
 }
 }   // namespace ns_TESResponse_GetAnimFaceArchType
 
@@ -2517,7 +2517,7 @@ template <class Pair> struct ScatterTable {
       entry->clear();
   }
   static void freeMemory(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
+    ourFree(p);
   }
 };
 struct DialogueResponse;
@@ -2709,7 +2709,7 @@ void ResponseWarn(const char* apTypeText, TESForm* apOwner, unsigned int auiID)
     char* allocated = infotext.pString;
     if (allocated != nullptr)
     {
-        MemoryManager::Instance().Deallocate(allocated, false);
+        operator delete[](allocated);
     }
 }
 }   // namespace ns_ResponseWarn
@@ -3041,7 +3041,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_BSTScatterTableDefau
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3052,7 +3052,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSCameraPath {
 struct BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr { char pad00[0x10]; BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSCameraPath(BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* self, uint32_t flags) {
@@ -3069,7 +3069,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_BGSSoundDescr
 struct BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr { char pad00[0x10]; BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESResponse_BGSSoundDescriptorForm(BSTScatterTableEntry_TESResponse_ptr_BGSSoundDescriptorForm_ptr* self, uint32_t flags) {
@@ -3086,7 +3086,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESIdleForm {
 struct BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr { char pad00[0x10]; BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESIdleForm(BSTScatterTableEntry_TESResponse_ptr_TESIdleForm_ptr* self, uint32_t flags) {
@@ -3114,7 +3114,7 @@ BSTScatterTableEntry_TESResponse_ptr_bool* BSTScatterTableEntry_TESResponse_ptr_
     pNext = 0;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

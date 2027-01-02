@@ -553,14 +553,14 @@ void hkMapBase_hkDataObject_Handle_int_HandleOps_clear(hkMapBase_hkDataObject_Ha
   int64_t index;
 
   int value1 = self->m_hashMod + 1;
-  int64_t value3 = (int64_t)value1;
+  int64_t i = (int64_t)value1;
   if (0 < value1) {
     index = 0;
     do {
       *(uint64_t *)(index + reinterpret_cast<int64_t>(self->m_elem)) = 0xffffffffffffffff;
-      --value3;
+      --i;
       index += 0x18;
-    } while (value3 != 0);
+    } while (i != 0);
   }
   self->m_numElems &= 0x80000000;
 }

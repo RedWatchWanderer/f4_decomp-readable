@@ -6,6 +6,7 @@
 #include <float.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/CombatBehaviorAction.h"
 #include "shared/CombatBehaviorAttacker.h"
 #include "shared/NodeData.h"
@@ -715,7 +716,7 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, CombatBehaviorTree
 // and the result for the value node is returned.
 TreeNodeResult CombatBehaviorTree_AddValueNodeT_TESObjectREFR(const char* apName, const ValueExpression* arValue, CombatBehaviorTreeNode* apNode)
 {
-	ValueNode* node = new (MemoryManager::Instance().Allocate(sizeof(ValueNode), 0, false)) ValueNode(apNode, *arValue);
+	ValueNode* node = new (operator new(sizeof(ValueNode))) ValueNode(apNode, *arValue);
 
 	apNode->Name.BSFixedString_operator_assign_2(BSFixedString(apName));
 	char pname[260];
@@ -757,7 +758,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
 void* CombatBehaviorTree_AddValueNodeT_CombatController(void* result, const char* apName, const NodeData* arValue, Owner* apNode)
 {
-    NodeBase* memory = static_cast<NodeBase*>(MemoryManager::Instance().Allocate(0x40, 0, false));
+    NodeBase* memory = static_cast<NodeBase*>(operator new(0x40));
     NodeBase* node;
     if (memory)
     {

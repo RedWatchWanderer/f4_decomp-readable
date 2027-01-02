@@ -6,6 +6,8 @@
 #include "shared/MovementAgent.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "types/MovementHandlerAgentUpdateDataSmallDelta.h"
+#include "NewOverloads.h"
 
 // @f4 0x142547a30  bspathfinding/MovementHandlerAgentSpeedPassThrough.cpp:24
 namespace ns_MovementHandlerAgentSpeedPassThrough_ctor {
@@ -75,7 +77,7 @@ class MovementHandlerAgentSpeedPassThrough;
 // 32-bit value at +0x90 of the context's first record into +0x20 of its second record.
 void MovementHandlerAgentSpeedPassThrough_UpdateSmallDelta(MovementHandlerAgentSpeedPassThrough* object, char** context)
 {
-    *reinterpret_cast<unsigned int*>(context[1] + 0x20) = *reinterpret_cast<unsigned int*>(context[0] + 0x90);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*&>(reinterpret_cast<MovementHandlerAgentUpdateDataSmallDelta*>(context)->rOutputDataSoFar) + 0x20) = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*&>(reinterpret_cast<MovementHandlerAgentUpdateDataSmallDelta*>(context)->rUpdateData) + 0x90);
 }
 
 // @f4 0x142547b70  bspathfinding/MovementHandlerAgentSpeedPassThrough.cpp:73
@@ -213,7 +215,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentSpeedPassThr
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -233,7 +235,7 @@ IBSTCreator<MovementAgent>* AutoRegisterFactory_scalar_deleting_dtor_MovementHan
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -256,7 +258,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -279,7 +281,7 @@ void* IBSTCreator<MovementAgent>::BSTDerivedCreator_scalar_deleting_dtor_Movemen
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -294,7 +296,7 @@ void* MovementHandlerAgentSpeedPassThrough_scalar_deleting_dtor(void* apArg1, in
     MovementHandlerAgent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -320,7 +322,7 @@ void MovementHandlerAgent_ctor(MovementHandlerAgentSpeedPassThrough* object);
 // src: RTTI (allocates and constructs a MovementHandlerAgentSpeedPassThrough)
 MovementHandlerAgentSpeedPassThrough* CreateMovementHandlerAgentSpeedPassThrough()
 {
-    MovementHandlerAgentSpeedPassThrough* object = static_cast<MovementHandlerAgentSpeedPassThrough*>(MemoryManager::Instance().Allocate(sizeof(MovementHandlerAgentSpeedPassThrough), 0, false));
+    MovementHandlerAgentSpeedPassThrough* object = static_cast<MovementHandlerAgentSpeedPassThrough*>(operator new(sizeof(MovementHandlerAgentSpeedPassThrough)));
     if (object) {
         MovementHandlerAgent_ctor(object);
         object->vtable = MovementHandlerAgentSpeedPassThrough_vftable_MovementAgent;

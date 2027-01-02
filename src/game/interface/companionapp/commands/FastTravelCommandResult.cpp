@@ -1,6 +1,6 @@
 // Functions of game/interface/companionapp/commands/FastTravelCommandResult in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -60,7 +60,7 @@ void FastTravelCommandResult_dtor(FastTravelCommandResult* apThis)
 	unsigned __int64 u182 = apThis->FailureMessage_pString;
 	if (u182)
 	{
-	MemoryManager::Instance().Deallocate((void*)u182, false);
+	operator delete[]((void*)u182);
 	apThis->FailureMessage_pString = 0;
 	apThis->pVtable = PipboyCommandResult_vftable;
 	return;
@@ -78,7 +78,7 @@ void* FastTravelCommandResult_scalar_deleting_dtor(void* apArg1, int apArg2)
     FastTravelCommandResult_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -99,7 +99,7 @@ void* PipboyCommandResult::PipboyCommandResult_scalar_deleting_dtor(unsigned int
 {
 	this->PipboyCommandResult::~PipboyCommandResult();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

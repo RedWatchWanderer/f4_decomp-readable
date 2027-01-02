@@ -11,7 +11,7 @@
 #include "shared/Sink.h"
 #include "BSScript_IVirtualMachine.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413f0a40  game/script/bindings/BGSTESGlobalBindings.cpp:25
 namespace ns_GameScript_mem_GlobalVariable_SetValue {
@@ -233,7 +233,7 @@ void* BSScript_NativeFunction0_TESGlobal_float_scalar_deleting_dtor(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -248,7 +248,7 @@ void* BSScript_NativeFunction1_TESGlobal_void_float_scalar_deleting_dtor(void* a
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -393,7 +393,7 @@ bool BSScript_NativeFunction0_TESGlobal_float_HasStub(Attached12ed* self)
 
 // @f4 0x1413f1170  bsscript/bsscriptnativefunctionimpl.inl:160
 class BSFile;
-class TESFile {
+class NativeFunction1 {
 public:
     bool BSScript_NativeFunction1_TESGlobal_void_float_HasStub();
 
@@ -403,7 +403,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction1_TESGlobal_void_float_HasStub()
+bool NativeFunction1::BSScript_NativeFunction1_TESGlobal_void_float_HasStub()
 {
     return pStub != 0;
 }

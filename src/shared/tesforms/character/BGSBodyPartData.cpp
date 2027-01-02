@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <stddef.h>
 #include <intrin.h>
@@ -436,7 +437,7 @@ uint64_t BGSBodyPart_InitItem(uint64_t, uint64_t);
 
 void BGSBodyPartData_InitItemImpl(uint64_t self)
 {
-    const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint32_t formFlags =reinterpret_cast<fields::BGSBodyPartData*>(self)->iFormFlags;
     if ((static_cast<uint8_t>((formFlags >> 3)) & 1) != 0) {
         return;
     } else {
@@ -480,7 +481,7 @@ void BGSBodyPartData::BGSBodyPartData_ClearParts()
         if (entry)
         {
             BGSBodyPart_dtor(entry);
-            MemoryManager::Instance().Deallocate(entry, false);
+            operator delete(entry);
         }
         pPartArray[i] = 0;
     }
@@ -753,7 +754,7 @@ void BGSBodyPartData_GenerateDefaultBodyPartData()
 {
     BGSBodyPartData_pDefaultBodyPartData = dynamic_cast<BGSBodyPartData*>(TESForm_GetFormByNumericID(0x1D));
     if (!BGSBodyPartData_pDefaultBodyPartData) {
-        void* memory = MemoryManager::Instance().Allocate(0x150, 0, false);
+        void* memory = operator new(0x150);
         BGSBodyPartData_pDefaultBodyPartData = memory ? BGSBodyPartData_ctor(memory) : 0;
         BGSBodyPartData_pDefaultBodyPartData->SetFormID(0x1D, true);
         BGSBodyPartData_pDefaultBodyPartData->SetFormEditorID("DefaultBodyPartData");
@@ -763,7 +764,7 @@ void BGSBodyPartData_GenerateDefaultBodyPartData()
 
     BGSBodyPartData_pPlayerBodyPartData = dynamic_cast<BGSBodyPartData*>(TESForm_GetFormByNumericID(0x1C));
     if (!BGSBodyPartData_pPlayerBodyPartData) {
-        void* memory = MemoryManager::Instance().Allocate(0x150, 0, false);
+        void* memory = operator new(0x150);
         BGSBodyPartData_pPlayerBodyPartData = memory ? BGSBodyPartData_ctor(memory) : 0;
         BGSBodyPartData_pPlayerBodyPartData->SetFormID(0x1C, true);
         BGSBodyPartData_pPlayerBodyPartData->SetFormEditorID("PlayerBodyPartData");
@@ -1049,7 +1050,7 @@ BGSBodyPartDataFormFactory* ConcreteObjectFormFactory_BGSBodyPartData_ScalarDele
     IFormFactory_UnregisterFormFactory(0x60);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -1065,7 +1066,7 @@ void* BGSBodyPart_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSBodyPart_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1081,7 +1082,7 @@ void* BGSBodyPartData_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSBodyPartData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1113,7 +1114,7 @@ BGSBodyPartData* ConcreteFormFactory<BGSBodyPartData, static_cast<ENUM_FORM_ID>(
     const int initialized = 2;
 
     const size_t objectSize = 0x150;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSBodyPartData_ctor(storage);
     }

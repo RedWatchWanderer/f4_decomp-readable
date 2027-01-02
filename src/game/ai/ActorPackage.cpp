@@ -231,7 +231,7 @@ void ActorPackage_NullOut(uint8_t* self)
     }
     uint32_t t6 = ((fields::ActorPackage *)self)->PackageLock_uiLockCount;
     if ((t6 + 0xffffffffu) == 0) {
-        *(uint32_t*)(self) = 0;
+        reinterpret_cast<fields::ActorPackage*>(self)->PackageLock_OwningThread = 0;
         _mm_mfence();
         _InterlockedCompareExchange((long*)(self + 0x4), 0, (int32_t)t6);
         return;

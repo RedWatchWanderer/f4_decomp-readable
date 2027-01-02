@@ -27,7 +27,7 @@
 #include "types/BSInputEnableLayer.h"
 #include "shared/BGSSceneAction.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140597410  shared/tesforms/character/BGSSceneAction.cpp:29
 namespace ns_BGSSceneAction_CreateAction {
@@ -1099,7 +1099,7 @@ BSTScatterTableEntry_BGSSceneActionDialogue_ptr_FOVDATA* BSTScatterTableEntry_BG
     pNext = 0;
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1115,7 +1115,7 @@ void* BGSSceneActionDialogue_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSSceneActionDialogue_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1148,7 +1148,7 @@ void* BGSSceneActionNPCResponseDialogue_scalar_deleting_dtor(BGSSceneActionNPCRe
     BSTArrayHeapAllocator_dtor(&self->items);
     self->vtable = &BGSSceneAction_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1184,7 +1184,7 @@ BGSSceneActionPackage* BGSSceneActionPackage_scalar_deleting_dtor(BGSSceneAction
     apArg1->m0 = BGSSceneAction_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1201,7 +1201,7 @@ void* BGSSceneActionRadio_scalar_deleting_dtor(PolymorphicObject* object, uint32
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

@@ -1,7 +1,7 @@
 // Functions of game/savegame/buffers/BGSLoadGameBuffer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140d06c40  game/savegame/buffers/BGSLoadGameBuffer.cpp:110
 // The calling thread's current allocation context id.
@@ -10,7 +10,7 @@ extern __declspec(thread) uint32_t etMemContextS;
 // Takes a block from the engine's heap.
 inline void* BSMalloc(size_t auiSize)
 {
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
+    return operator new[](auiSize);
 }
 
 // Switches the thread's allocation context for as long as it lives.

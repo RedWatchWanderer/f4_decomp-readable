@@ -235,6 +235,12 @@ void hkRemoteObjectProcess_getConsumableCommands(hkRemoteObjectProcess* apArg1, 
 
 // @f4 0x141a8f400  Havok/common/visualize/process/hkRemoteObjectProcess.cpp:105
 namespace ns_hkRemoteObjectProcess_create {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern uint64_t hkRemoteObjectProcess_ctor(uint64_t);
@@ -242,7 +248,7 @@ extern uint64_t hkRemoteObjectProcess_ctor(uint64_t);
 int64_t hkRemoteObjectProcess_create(void)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x50);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x50);
   if (value1 != 0) {
     value1 = hkRemoteObjectProcess_ctor((uint64_t)(value1));
     if (value1 != 0) {

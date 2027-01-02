@@ -47,10 +47,21 @@ Pointer* Scaleform_RadixTreeMulti_ctor_AllocAddrNode(Pointer* ptr)
 
 // @f4 0x14243e460  Scaleform/kernel/SF_AllocAddr.cpp:30
 // src: REASONED initializes selected object fields from the argument and defaults.
+namespace Scaleform
+{
+struct AllocAddr
+{
+    uint64_t pNodeHeap; // +0x0
+    uint64_t SizeTree; // +0x8
+    uint64_t AddrTree; // +0x10
+};
+}
+
 uint8_t* InitializeFieldsFromArgumentAt0And8And10(uint8_t* fields, uint64_t value) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = value;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
+    Scaleform::AllocAddr* pThis = reinterpret_cast<Scaleform::AllocAddr*>(fields);
+    pThis->pNodeHeap = value;
+    pThis->SizeTree = 0;
+    pThis->AddrTree = 0;
     return fields;
 }
 
@@ -947,10 +958,22 @@ void Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_SizeAccessor(Scaleform_R
 }   // namespace ns_Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_SizeAccessor
 
 // @f4 0x14243ef30  Scaleform/kernel/sf_radixtree.h:353
+namespace Scaleform
+{
+struct AllocAddrNode
+{
+    char pad0[0x28];
+    uint64_t SizeParent; // +0x28
+    uint64_t SizeChild_0; // +0x30
+    uint64_t SizeChild_1; // +0x38
+};
+}
+
 uint64_t Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_SizeAccessor(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_RadixTreeMulti_Remove_AllocAddrNode(uint64_t self, uint64_t node)
 {
+    Scaleform::AllocAddrNode* pAllocAddrNode = reinterpret_cast<Scaleform::AllocAddrNode*>(node);
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(node);
     if (value1 != node) {
         const uint64_t value81 = *reinterpret_cast<const uint64_t*>(node + 0x8);
@@ -966,20 +989,20 @@ void Scaleform_RadixTreeMulti_Remove_AllocAddrNode(uint64_t self, uint64_t node)
                 *reinterpret_cast<uint64_t*>(sizeParent + (((static_cast<uint64_t>(0) & 0xffffffffffffff00ULL) | static_cast<uint8_t>(value411 != node)) * 8) + 0x30) = value1;
             }
             *reinterpret_cast<uint64_t*>(value1 + 0x28) = sizeParent;
-            const uint64_t value601 = *reinterpret_cast<const uint64_t*>(node + 0x30);
-            if (value601 != 0) {
-                *reinterpret_cast<uint64_t*>(value1 + 0x30) = value601;
-                *reinterpret_cast<uint64_t*>(value601 + 0x28) = value1;
+            const uint64_t sizeChild = pAllocAddrNode->SizeChild_0;
+            if (sizeChild != 0) {
+                reinterpret_cast<Scaleform::AllocAddrNode*>(value1)->SizeChild_0 = sizeChild;
+                reinterpret_cast<Scaleform::AllocAddrNode*>(sizeChild)->SizeParent = value1;
             }
-            const uint64_t value771 = *reinterpret_cast<const uint64_t*>(node + 0x38);
-            if (value771 != 0) {
-                *reinterpret_cast<uint64_t*>(value1 + 0x38) = value771;
-                *reinterpret_cast<uint64_t*>(value771 + 0x28) = value1;
+            const uint64_t sizeChild2 = pAllocAddrNode->SizeChild_1;
+            if (sizeChild2 != 0) {
+                reinterpret_cast<Scaleform::AllocAddrNode*>(value1)->SizeChild_1 = sizeChild2;
+                reinterpret_cast<Scaleform::AllocAddrNode*>(sizeChild2)->SizeParent = value1;
             }
         }
-        *reinterpret_cast<uint64_t*>(node + 0x38) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(node + 0x30) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(node + 0x28) = static_cast<uint64_t>(0);
+        pAllocAddrNode->SizeChild_1 = static_cast<uint64_t>(0);
+        pAllocAddrNode->SizeChild_0 = static_cast<uint64_t>(0);
+        pAllocAddrNode->SizeParent = static_cast<uint64_t>(0);
     } else {
         Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_SizeAccessor(self, node, value1);
     }

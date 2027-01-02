@@ -81,7 +81,7 @@ public:
     virtual void v18() {}
     virtual void v20() {}
     virtual void IsSwitchNode() {}
-    virtual NiNode* IsNode();
+    virtual NiNode* IsFadeNode();
     virtual void IsMultiBoundNode() {}
     virtual void IsGeometry() {}
     virtual void IsTriStrips() {}
@@ -152,7 +152,7 @@ NiAVObject* BSUtilities::GetObjectByName(NiAVObject* root, const BSFixedString& 
                 if (root->GetRTTI() == (const NiRTTI*)&BSFlattenedBoneTree_ms_RTTI) {
                     bool created = abDefer;
                     pret = (NiAVObject*)((BSFlattenedBoneTree*)root)->GetOrCreateBoneNode(aName, created);
-                } else if (!abDefer && root->IsNode() && ((NiNode*)root)->m_usCount > 0) {
+                } else if (!abDefer && root->IsFadeNode() && ((NiNode*)root)->m_usCount > 0) {
                     NiAVObject* pchild = ((NiNode*)root)->m_pChildren[0];
                     if (pchild && pchild->GetRTTI() == (const NiRTTI*)&BSFlattenedBoneTree_ms_RTTI) {
                         bool created = false;
@@ -880,7 +880,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(NiAVObject* apAVObject, 
         } else {
             void* pnode = apAVObject->IsNode();
             if (pnode) {
-                uint32_t icount = *(uint16_t*)((uint8_t*)pnode + 0x132);
+                uint32_t icount = reinterpret_cast<NiNode*>(pnode)->m_kChildren.m_usSize;
                 if (icount != 0) {
                     do {
                         if (econtrol == 1) {

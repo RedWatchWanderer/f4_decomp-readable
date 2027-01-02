@@ -14,6 +14,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
@@ -1579,8 +1580,6 @@ namespace GameScript
                 : DelayFunctor(auiStackID), hActor(ahActor), pAshPile(apAshPile), spVM(apVM)
             {
             }
-
-            static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 
             BSPointerHandle<Actor> hActor;
             TESForm* pAshPile;
@@ -3910,8 +3909,6 @@ namespace GameScript
             {
             }
 
-            static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-
             BSPointerHandle<Actor> hActor;
             BSTSmartPointer<BSScript::IVirtualMachine> spVM;
         };
@@ -4267,8 +4264,6 @@ namespace GameScript
                 : DelayFunctor(auiStackID), hActor(ahActor), spVM(apVM)
             {
             }
-
-            static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 
             BSPointerHandle<Actor> hActor;
             BSTSmartPointer<BSScript::IVirtualMachine> spVM;
@@ -5300,7 +5295,7 @@ static inline void FreeString(BSStringT_char_1& s)
 {
     char* data = s.pString;
     if (data) {
-        MemoryManager::Instance().Deallocate(data, false);
+        operator delete[](data);
     }
 }
 
@@ -6160,7 +6155,7 @@ public:
     {
         if (pString)
         {
-            MemoryManager::Instance().Deallocate(pString, false);
+            operator delete[](pString);
             pString = 0;
         }
     }
@@ -7305,7 +7300,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -7433,7 +7428,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -7561,7 +7556,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -7689,7 +7684,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -7817,7 +7812,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -7945,7 +7940,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -8073,7 +8068,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -8201,7 +8196,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -11054,11 +11049,6 @@ private:
 class Array : public BSIntrusiveRefCounted {
 public:
     ~Array();
-
-    static void operator delete(void* apPtr)
-    {
-        MemoryManager::Instance().Deallocate(apPtr, false);
-    }
 
     TypeInfo ElementType;
     BSSpinLock ElementsLock;

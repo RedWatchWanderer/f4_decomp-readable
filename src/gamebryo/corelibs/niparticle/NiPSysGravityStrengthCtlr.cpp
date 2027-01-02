@@ -3,7 +3,7 @@
 #include "NiPoint3.h"
 #include "shared/DispatchObject.h"
 #include "types/NiPSysGravityModifier.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c73510  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:61
 namespace ns_NiPSysGravityStrengthCtlr_CreateClone {
@@ -36,7 +36,7 @@ struct NiPSysGravityStrengthCtlr
 NiObject* NiPSysGravityStrengthCtlr_CreateClone(NiPSysGravityStrengthCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysGravityStrengthCtlr_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysGravityStrengthCtlr), 0, false);
+	void* memory = operator new(sizeof(NiPSysGravityStrengthCtlr));
 	NiPSysGravityStrengthCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -83,11 +83,11 @@ void NiPSysGravityStrengthCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c73630  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:96
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysGravityStrengthCtlr_IsEqual(void)
+bool NiPSysGravityStrengthCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c736f0  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:25
@@ -103,19 +103,19 @@ DispatchObject* NiPSysGravityStrengthCtlr_ctor_char(DispatchObject* self, const 
 
 // @f4 0x141c73720  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:29
 namespace ns_NiPSysGravityStrengthCtlr_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysGravityStrengthCtlr.  src: RTTI
 extern const void* const NiPSysGravityStrengthCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysGravityStrengthCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysGravityStrengthCtlr_ctor();
+    NiPSysGravityStrengthCtlr* NiPSysGravityStrengthCtlr_ctor();
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor(CombatInventoryItem* item);
+void NiPSysModifierFloatCtlr_ctor(NiPSysGravityStrengthCtlr* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysGravityStrengthCtlr_ctor()
+// src: RTTI - NiPSysGravityStrengthCtlr constructor.
+NiPSysGravityStrengthCtlr* NiPSysGravityStrengthCtlr::NiPSysGravityStrengthCtlr_ctor()
 {
     NiPSysModifierFloatCtlr_ctor(this);
     vftable = NiPSysGravityStrengthCtlr_vftable;
@@ -229,7 +229,7 @@ void* NiPSysGravityStrengthCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

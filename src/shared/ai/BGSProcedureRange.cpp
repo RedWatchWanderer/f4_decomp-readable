@@ -17,6 +17,7 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <float.h>
@@ -508,7 +509,7 @@ void BGSProcedureRange::ProcessLow(BGSProcessContext& arContext) const
 			if (*((unsigned char*)targetRef + 0x1A) == 0x41) {
 				pleader = (Actor*)targetRef;
 			}
-			PathingRequest* newRequest = (PathingRequest*)MemoryManager::Instance().Allocate(0x140, 0, false);
+			PathingRequest* newRequest = (PathingRequest*)operator new(0x140);
 			if (newRequest != 0) {
 				newRequest = PathingRequest_ctor(newRequest);
 			}
@@ -2239,6 +2240,12 @@ void BGSRangeFormationsSingleton::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) 
 
 // @f4 0x14001ae50  shared/ai/BGSProcedureRange.cpp:2449
 namespace ns_BGSRangeFormationsSingleton_Revert {
+struct BGSRangeFormationsSingleton
+{
+    char pad0[0x1C];
+    unsigned int FollowerInfoMap_uiSize; // +0x1C
+};
+
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
 void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(__int64, __int64, int);
@@ -2247,61 +2254,47 @@ void MemoryManager_UpdateInitState(__int64, __int64);
 
 void BGSRangeFormationsSingleton_Revert(__int64 self)
 {
-    __int64 v1007;
-    __int64 v1008;
+    __int64 followerInfoMapTable;
     unsigned int v1009;
     __int64 v1010;
     __int64 v1011;
     __int64 v1012;
-    __int64 v1013;
     __int64 v1014;
-    __int64 v1028;
-    unsigned int v1029;
-    __int64 v1030;
-    unsigned int v1045;
-    unsigned int v1046;
+    unsigned int followerInfoMapSize;
     __int64 v1047;
     __int64 v1048;
-    unsigned int v1049;
     {
         __int64 v_lh0;
-    v1007 = *(__int64*)((char*)(self) + 56);
-    v1008 = self;
-    if (v1007 != (__int64)0) {
-        v1009 = (unsigned int)(*(int*)((char*)(self) + 28));
+    followerInfoMapTable = *(__int64*)((char*)(self) + 56);
+    if (followerInfoMapTable != (__int64)0) {
+        v1009 = (unsigned int)(reinterpret_cast<BGSRangeFormationsSingleton*>(self)->FollowerInfoMap_uiSize);
         if (v1009 != (unsigned int)0) {
-            v1010 = v1007 + (__int64)16;
+            v1010 = followerInfoMapTable + (__int64)16;
             v1011 = (unsigned int)0;
             do {
                 v1009 = v1009 - (unsigned int)1;
                 if (*(__int64*)((char*)(v1010)) != v1011) {
                     v1012 = *(__int64*)((char*)(v1010) - 8);
                     if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
-                        v1013 = (__int64)MemoryManager_Instance_uiinitFence;
                         v1014 = (__int64)MemoryManager_Instance_cbuffer;
-                        MemoryManager_UpdateInitState(v1014, v1013);
+                        MemoryManager_UpdateInitState(v1014, (__int64)MemoryManager_Instance_uiinitFence);
                     }
-                    v1028 = (__int64)MemoryManager_Instance_cbuffer;
-                    v1029 = (unsigned int)0;
-                    v1030 = v1012;
-                    MemoryManager_Deallocate(v1028, v1030, (int)(v1029));
+                    MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, v1012, (int)(0));
                     *(__int64*)((char*)(v1010)) = v1011;
                 }
                 v1010 = v1010 + (__int64)24;
             } while (v1009 != (unsigned int)0);
         }
     } else {
-        v1045 = (unsigned int)0;
-        *(int*)((char*)(self) + 28) = (int)(v1045);
+        *(int*)((char*)(self) + 28) = (int)(0);
     }
-    v1046 = (unsigned int)(*(int*)((char*)(v1008) + 28));
-    v1047 = v1008 + (__int64)72;
+    followerInfoMapSize = (unsigned int)(*(int*)((char*)(self) + 28));
+    v1047 = self + (__int64)72;
     v1048 = (__int64)&v_lh0;
-    v1049 = (unsigned int)0;
-    *(int*)((char*)(v1008) + 32) = (int)(v1046);
-    *(int*)((char*)(v1008) + 36) = (int)(v1046);
+    *(int*)((char*)(self) + 32) = (int)(followerInfoMapSize);
+    *(int*)((char*)(self) + 36) = (int)(followerInfoMapSize);
     }
-    BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(v1047, v1048, (int)(v1049));
+    BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange_2(v1047, v1048, (int)(0));
     return;
 }
 }   // namespace ns_BGSRangeFormationsSingleton_Revert
@@ -2360,13 +2353,13 @@ bool PlayerCamera_QCameraEquals(void*, int);
 
 struct Obj {
     char pad[0x4c];
-    char field4c;
+    char bMenuOpen;
 };
 
 bool IsPlayerInDialogue()
 {
     Obj* p = (Obj*)BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
-    if (p->field4c != 0 || PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0xc))
+    if (p->bMenuOpen != 0 || PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0xc))
         return true;
     return false;
 }
@@ -3591,8 +3584,8 @@ struct BSTScatterTableEntry {
 struct Self {
     uint32_t a;
     uint32_t count;
-    uint32_t f8;
-    uint32_t fc;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     char pad[0x10];
     BSTScatterTableEntry* list;
 };
@@ -3626,8 +3619,8 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_B
         self->count = 0;
     }
     uint32_t v = self->count;
-    self->f8 = v;
-    self->fc = v;
+    self->uiFree = v;
+    self->uiLastFree = v;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_BGSProcedureRange
 
@@ -4174,10 +4167,10 @@ struct BSTBTreePolicy_Node {
 };
 
 struct OuterEc60 {
-    uint32_t f0;
-    uint32_t f4;
-    uint64_t f8;
-    uint64_t f10;
+    uint32_t uiActiveEntry;
+    uint32_t uiAllocatedSize;
+    uint64_t pRoot;
+    uint64_t pAvailNodes;
 };
 
 extern "C" BSTBTreePolicy_Node* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t);
@@ -4185,14 +4178,14 @@ extern "C" BSTBTreePolicy_Node* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t
 OuterEc60* BSTBTreePolicy_ctor_Setting(OuterEc60* self, unsigned int)
 {
     uint64_t zero = 0;
-    self->f0 = (uint32_t)zero;
-    self->f8 = zero;
-    self->f10 = zero;
-    self->f4 = 4;
+    self->uiActiveEntry = (uint32_t)zero;
+    self->pRoot = zero;
+    self->pAvailNodes = zero;
+    self->uiAllocatedSize = 4;
     BSTBTreePolicy_Node* pnode = BSTObjectArenaHeapAlloc_Allocate(self, 0x80);
     pnode->uiUsedEntries = (uint32_t)zero;
     pnode->f40 = (void*)zero;
-    self->f8 = (uint64_t)pnode;
+    self->pRoot = (uint64_t)pnode;
     return self;
 }
 }   // namespace ns_BSTBTreePolicy_ctor_Setting
@@ -4279,7 +4272,7 @@ struct Obj {
     char pad0[8];
     bool flag8;
     char pad09[0x107];
-    void* field110;
+    void* pHandle;
     char pad118[8];
     SubMap map;
 };
@@ -4288,7 +4281,7 @@ struct Obj {
 // fields, and allocates and links an empty table into the embedded map.
 // src: RTTI (vftable of SettingCollectionMap<Setting>)
 void* SettingCollectionMapCtor(Obj* self, unsigned int auiMapSize) {
-    self->field110 = nullptr;
+    self->pHandle = nullptr;
     self->flag8 = false;
     ((void**)self)[0] = SettingCollectionMap_Setting_vftable;
     SubMap* map = &self->map;
@@ -5205,7 +5198,7 @@ void BSSimpleList_Setting_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_Setting_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -5472,7 +5465,7 @@ inline void DeleteNode(BSSimpleList_Setting_ptr* node)
     if (node)
     {
         BSSimpleList_Setting_dtor(node);
-        MemoryManager::Instance().Deallocate(node, false);
+        operator delete(node);
     }
 }
 
@@ -5933,7 +5926,7 @@ namespace ns_BSContainer_HashMapDeleter_operator_call_RangeFollowerInfo {
 // src: deallocation of the third argument followed by a constant integer result.
 int ReleaseHeapEntry(void*, void*, void* apItem)
 {
-    MemoryManager::Instance().Deallocate(apItem, false);
+    operator delete(apItem);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_RangeFollowerInfo
@@ -6012,7 +6005,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureRa
 {
     object->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6035,7 +6028,7 @@ IBSTCreator<IProcedure>* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureRa
 {
     object->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6057,7 +6050,7 @@ IPackageDataTypeCheck* BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDa
 {
     object->IPackageDataTypeCheck::~IPackageDataTypeCheck();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6072,7 +6065,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureRangeParamTypes(void* obj
 {
     BGSProcedureBase_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6093,7 +6086,7 @@ IProcedureTreeExecState* BGSTypedItem_scalar_deleting_dtor_BGSProcedureRangeExec
 {
     object->IProcedureTreeExecState::~IProcedureTreeExecState();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6116,7 +6109,7 @@ Cls* Cls::BSSimpleList_Setting_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_Setting_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6133,7 +6126,7 @@ void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_scalar_deleting_dtor(Polymo
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6156,7 +6149,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureRange_IProcedure_scalar_d
 {
     object->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6174,7 +6167,7 @@ void* BSTEventSink_MovementMessageUpdateRequestImmediate_scalar_deleting_dtor(Po
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6198,7 +6191,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6221,7 +6214,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6253,7 +6246,7 @@ BSTSmartPointer_BSNavmesh* BSTSmartPointer_BSNavmesh::BSTSmartPointer_scalar_del
 	if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
 		delete held;
 	if (a_flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6270,7 +6263,7 @@ void* SettingCollection_Setting_scalar_deleting_dtor(PolymorphicObject* object, 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -6285,7 +6278,7 @@ void* SettingCollectionList_Setting_scalar_deleting_dtor(void* object, unsigned 
 {
     SettingCollectionList_Setting_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6306,7 +6299,7 @@ void* SettingCollectionMap_Setting_scalar_deleting_dtor(void* self, int flag)
     ((SettingCollection<Setting>*)self)->SettingCollection<Setting>::SettingCollection();
     if (flag & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6334,7 +6327,7 @@ void* SettingT_GameSettingCollection_scalar_deleting_dtor(void* self, int flag)
     Setting_dtor(self);
     if (flag & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6362,7 +6355,7 @@ void* SettingT_INISettingCollection_scalar_deleting_dtor(void* self, int flag)
     Setting_dtor(self);
     if (flag & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6386,7 +6379,7 @@ void* BGSProcedureRange::BGSProcedureRange_scalar_deleting_dtor(unsigned int fla
 {
 	this->BGSProcedureRange::~BGSProcedureRange();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6405,7 +6398,7 @@ void* BGSProcedureRangeExecState::BGSProcedureRangeExecState_scalar_deleting_dto
 {
     BGSProcedureRangeExecState_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6422,7 +6415,7 @@ void* SettingCollectionMap_Entry_scalar_deleting_dtor(void* object, unsigned int
 {
     BSFixedString_dtor(object);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6442,7 +6435,7 @@ void* GameSettingCollection_scalar_deleting_dtor(void* self, int flag)
     ((SettingCollection<Setting>*)self)->SettingCollection<Setting>::SettingCollection();
     if (flag & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6463,7 +6456,7 @@ IMovementParameters* IMovementParameters_scalar_deleting_dtor(IMovementParameter
 {
     object->IMovementParameters::~IMovementParameters();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6483,7 +6476,7 @@ void* INISettingCollection::INISettingCollection_scalar_deleting_dtor(unsigned i
 {
     SettingCollectionList_Setting_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6504,7 +6497,7 @@ IMovementParameters* MovementParameters_scalar_deleting_dtor(IMovementParameters
 {
     object->IMovementParameters::~IMovementParameters();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6544,11 +6537,6 @@ class Holder
 public:
     void* RangeLeaderInfo_scalar_deleting_dtor(uint32_t flags);
 
-    static void operator delete(void* memory) throw()
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
-
     void* unknown00;                    // 0x00
     LocalBSTArray<void*> FollowersA;    // 0x08
 };
@@ -6575,7 +6563,7 @@ void* Setting::Setting_scalar_deleting_dtor(unsigned int flags)
 {
     Setting_dtor(this);
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6663,7 +6651,7 @@ void BSSimpleList_Setting_AddHead(ValueChainNode* head, void** item, ValueChainN
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -7073,9 +7061,9 @@ struct Node {
     char pad[8];
     Node* head;
     char pad2[0x28];
-    void* f40;
+    void* pNodes_0;
     char pad3[0x20];
-    int f68;
+    int uiUsedEntries;
 };
 
 void BSTBTreePolicy_DeleteNode_Setting(Node* self, Node* apNode, bool abFreeMemory)
@@ -7085,8 +7073,8 @@ void BSTBTreePolicy_DeleteNode_Setting(Node* self, Node* apNode, bool abFreeMemo
         self->count -= 4;
     } else {
         Node* old = self->head;
-        apNode->f68 = 0;
-        apNode->f40 = old;
+        apNode->uiUsedEntries = 0;
+        apNode->pNodes_0 = old;
         self->head = apNode;
     }
 }
@@ -8149,7 +8137,7 @@ extern void* SettingT_GameSettingCollection_pCollection;
 
 void SettingT_GameSettingCollection_InitCollection() {
     if (SettingT_GameSettingCollection_pCollection == 0) {
-        void* memory = MemoryManager::Instance().Allocate(0x138, 0, false);
+        void* memory = operator new(0x138);
         if (memory != 0) {
             SettingT_GameSettingCollection_pCollection = GameSettingCollection_ctor(memory);
         } else {
@@ -8177,7 +8165,7 @@ void SettingT_INISettingCollection_InitCollection()
 {
     if (SettingT_INISettingCollection_pCollection)
         return;
-    INISettingCollection* p = (INISettingCollection*)MemoryManager::Instance().Allocate(0x128, 0, false);
+    INISettingCollection* p = (INISettingCollection*)operator new(0x128);
     if (p) {
         p->pHandle = nullptr;
         p->f8 = 0;
@@ -9156,7 +9144,6 @@ struct BSSimpleList_Setting_ptr
     typedef void (*NodeCallback)(BSSimpleList_Setting_ptr* node, void* argument);
 
     ~BSSimpleList_Setting_ptr() { BSSimpleList_Setting_RemoveAll(0, 0); }
-    static void operator delete(void* pointer) { MemoryManager::Instance().Deallocate(pointer, false); }
 
     void BSSimpleList_Setting_RemoveAll(NodeCallback callback, void* argument);
 

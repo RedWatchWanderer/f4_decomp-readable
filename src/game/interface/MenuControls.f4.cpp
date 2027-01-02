@@ -23,7 +23,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "BSFixedString.h"
 #include "types/MenuControls.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1412a7b90  game/interface/MenuControls.cpp:87
 namespace ns_MenuControls_dtor {
@@ -365,7 +365,6 @@ class BSInputEventUser {
 public:
     BSInputEventUser() : inputEventHandlingEnabled(true) {}
     virtual ~BSInputEventUser();
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     void operator delete(void*) {}
 
     bool inputEventHandlingEnabled;
@@ -850,10 +849,10 @@ namespace Scaleform {
     struct Key {
         enum Code {
             Left = 37,
-            Up = 38,
-            Right = 39,
-            Down = 40,
-            Escape = 229
+            Up,
+            Right,
+            Down,
+            KeyCount = 229
         };
     };
     namespace GFx {
@@ -904,7 +903,7 @@ void GFxConvertHandler::HandleDirectionalEvent(DIRECTION_VAL aeDir, bool abPress
 {
     AllocatorContext context(66);
 
-    Scaleform::Key::Code code = Scaleform::Key::Escape;
+    Scaleform::Key::Code code = Scaleform::Key::KeyCount;
     Scaleform::GFx::Event::EventType type = abPressed ? Scaleform::GFx::Event::KeyDown : Scaleform::GFx::Event::KeyUp;
     switch (aeDir) {
     case DV_UP:

@@ -6,7 +6,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c709e0  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:61
 namespace ns_NiPSysEmitterInitialRadiusCtlr_CreateClone {
@@ -37,7 +37,7 @@ struct NiPSysEmitterInitialRadiusCtlr
 NiObject* NiPSysEmitterInitialRadiusCtlr_CreateClone(NiPSysEmitterInitialRadiusCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysEmitterInitialRadiusCtlr_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysEmitterInitialRadiusCtlr), 0, false);
+	void* memory = operator new(sizeof(NiPSysEmitterInitialRadiusCtlr));
 	NiPSysEmitterInitialRadiusCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -84,11 +84,11 @@ void NiPSysEmitterInitialRadiusCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c70b00  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:96
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysEmitterInitialRadiusCtlr_IsEqual(void)
+bool NiPSysEmitterInitialRadiusCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c70bc0  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:25
@@ -257,7 +257,7 @@ void* NiPSysEmitterInitialRadiusCtlr_scalar_deleting_dtor(void* apArg1, int apAr
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

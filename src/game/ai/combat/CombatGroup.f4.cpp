@@ -20,6 +20,7 @@
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "AITimer.h"
 #include "AITimeStamp.h"
 #include "BSReadWriteLock.h"
@@ -727,7 +728,6 @@ class CombatObject
 public:
     virtual ~CombatObject();
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apBlock);
 
     unsigned int uiRefCount;
@@ -1107,10 +1107,6 @@ public:
 class CombatBlackboard {
 public:
     ~CombatBlackboard();
-
-    static void operator delete(void* apPtr) {
-        MemoryManager::Instance().Deallocate(apPtr, false);
-    }
 
     uint64_t Map[6];
     uint64_t Stack[2];
@@ -2839,9 +2835,6 @@ public:
   float fHeading;
   char timing[12];
   CombatCluster();
-  static void *operator new(size_t n) {
-    return MemoryManager::Instance().Allocate(n, 0, false);
-  }
   template <class Member> void AddMember(Member *member, bool active) {
     if (active)
       MemberArray.Add(member->hActor);

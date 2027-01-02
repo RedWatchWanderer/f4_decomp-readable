@@ -1,11 +1,6 @@
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
-
-inline void* operator new[](size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
+#include "NewOverloads.h"
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

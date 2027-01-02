@@ -8,6 +8,7 @@
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c33500  gamebryo/corelibs/nianimation/NiBoolData.cpp:103
 namespace ns_NiBoolData_LoadBinary {
@@ -281,12 +282,10 @@ void NiBoolData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, floa
     if (numKeys <= 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x20);
-    uint64_t pkKeys = value2;
+    uint64_t pkKeys = *reinterpret_cast<const uint64_t*>(self + 0x18);
     NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::BOOLKEY, value3, reinterpret_cast<uintptr_t>(&pkKeys), self + 0x10, fStartTime, fEndTime);
-    const uint64_t value6 = pkKeys;
-    *reinterpret_cast<uint64_t*>(self + 0x18) = value6;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = pkKeys;
 }
 
 // @f4 0x141c339b0  gamebryo/corelibs/nianimation/NiBoolData.cpp:74
@@ -361,20 +360,20 @@ void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiB
     }
     if (apArg4->m_pObject != (void*)value8)
     {
-        Object5* value10 = apArg4->m_pObject;
+        Object5* ptmp = apArg4->m_pObject;
         if (value8 != 0)
         {
             void* value9 = apArg4->m_pObject;
             _InterlockedIncrement((long*)&value8->m_uiRefCount);
-            value10 = (Object5*)value9;
+            ptmp = (Object5*)value9;
         }
         (&apArg4->m_pObject)[0] = (Object5*)value8;
-        if (value10 != 0)
+        if (ptmp != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
+            long count0 = _InterlockedDecrement((long*)&ptmp->m_uiRefCount);
             if (count0 == 0)
             {
-                value10->DeleteThis();
+                ptmp->DeleteThis();
             }
         }
     }
@@ -480,7 +479,7 @@ void* NiBoolData_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiBoolData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

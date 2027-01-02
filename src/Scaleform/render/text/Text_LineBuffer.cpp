@@ -270,12 +270,30 @@ LineBuffer::LineBuffer()
 
 // @f4 0x1423e9320  Scaleform/render/text/Text_LineBuffer.h:70
 // src: PDB 1.10.155 name Scaleform::Render::Text::LineBufferGeometry::LineBufferGeometry; description (ours): initializes the selected object fields to their observed default values.
+namespace Scaleform
+{
+namespace Render
+{
+namespace Text
+{
+struct LineBufferGeometry
+{
+    unsigned int FirstVisibleLinePos; // +0x0
+    char pad4[0x1C];
+    unsigned int HScrollOffset; // +0x20
+    unsigned char Flags; // +0x24
+};
+}
+}
+}
+
 uint8_t* Scaleform_Render_Text_LineBufferGeometry_ctor(uint8_t* fields) {
-    *reinterpret_cast<uint32_t*>(fields + 0) = 0;
+    Scaleform::Render::Text::LineBufferGeometry* pThis = reinterpret_cast<Scaleform::Render::Text::LineBufferGeometry*>(fields);
+    pThis->FirstVisibleLinePos = 0;
     *reinterpret_cast<uint64_t*>(fields + 16) = 0;
     *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 32) = 0;
-    fields[36] = 0;
+    pThis->HScrollOffset = 0;
+    pThis->Flags = 0;
     return fields;
 }
 
@@ -433,7 +451,7 @@ struct Scaleform_Render_Text_LineBuffer_GlyphIterator {
     uint8_t* pGlyphs;
     uint8_t* pEndGlyphs;
     uint8_t unk10[8];
-    uint8_t unk18[0x7c];
+    uint8_t HighlighterIter[0x7c];
     uint32_t Delta;
 };
 
@@ -447,8 +465,8 @@ extern "C" void Scaleform_Render_Text_LineBuffer_GlyphIterator_operator_inc(Scal
         uint8_t* rax = rcx + 8;
         self->pGlyphs = rax;
         if ((*reinterpret_cast<uint16_t*>(rax + 4) & 0xf000U) > 0 && self->Delta > 0) {
-            if (!Scaleform_Render_Text_HighlighterPosIterator_IsFinished(&self->unk18)) {
-                Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign(&self->unk18, self->Delta);
+            if (!Scaleform_Render_Text_HighlighterPosIterator_IsFinished(&self->HighlighterIter)) {
+                Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign(&self->HighlighterIter, self->Delta);
                 self->Delta = 0;
             }
         }
@@ -2502,13 +2520,13 @@ struct GlyphIterator
     bool Scaleform_Render_Text_LineBuffer_GlyphIterator_IsSelected() const;
 
     uint8_t unk00[0x7C];
-    uint32_t UnderlineStyle; // 0x7C
+    uint32_t SelectionColor; // 0x7C
 };
 
 // Compares the field with zero.
 bool GlyphIterator::Scaleform_Render_Text_LineBuffer_GlyphIterator_IsSelected() const
 {
-    return UnderlineStyle != 0;
+    return SelectionColor != 0;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_IsSelected
 
@@ -3120,59 +3138,38 @@ void Scaleform_ArrayBase_RemoveMultipleAt_Text(ArrayBase* self, __int64 index, _
 {
     __int64 v1004;
     __int64 oldSize;
-    __int64 v1006;
-    ArrayBase* v1007;
     __int64 v1008;
-    __int64 v1009;
     __int64 globalHeap;
-    __int64 v1011;
-    __int64 v1001;
-    __int64 v1026;
-    __int64 v1027;
-    __int64 v1028;
-    __int64 v1029;
-    __int64 v1030;
     __int64 v1031;
-    __int64 v1032;
     __int64 t3;
     __int64 t10;
     __int64 t11;
     v1004 = num;
     oldSize = static_cast<__int64>(self->Data.Size);
-    v1006 = index;
-    v1007 = self;
     if (oldSize == v1004) {
         v1008 = (unsigned int)0;
         if (oldSize != (__int64)0) {
             t3 = (__int64)self->Data.Policy.Capacity & (__int64)(-2);
             if ((unsigned __int64)(t3) > (unsigned __int64)0) {
-                v1009 = (__int64)(self->Data.Data);
-                if (v1009 != (__int64)0) {
+                if ((__int64)(self->Data.Data) != (__int64)0) {
                     globalHeap = *(__int64*)Scaleform_Memory_pGlobalHeap;
-                    v1011 = *(__int64*)((char*)(globalHeap));
-                    v1001 = ((MemoryHeap*)(globalHeap))->Free(v1009, oldSize, v1006);
-                    v1007->Data.Data = reinterpret_cast<Line**>(v1008);
+                    ((MemoryHeap*)(globalHeap))->Free((__int64)(self->Data.Data), oldSize, index);
+                    self->Data.Data = reinterpret_cast<Line**>(v1008);
                 }
-                v1007->Data.Policy.Capacity = v1008;
+                self->Data.Policy.Capacity = v1008;
             }
         }
         do {
-            v1007->Data.Size = v1008;
+            self->Data.Size = v1008;
             v1004 = (__int64)0;
         } while (v1004 != (__int64)0);
         return;
     }
-    v1026 = (__int64)(self->Data.Data);
-    v1027 = oldSize - index;
-    v1028 = index + v1004;
-    t10 = v1028 << 3;
-    v1029 = v1026 + t10;
-    v1030 = v1027 - v1004;
-    t11 = v1006 << 3;
-    v1031 = v1026 + t11;
-    v1032 = v1030 << (unsigned char)3;
-    memmove((void*)v1031, (void*)v1029, v1032);
-    v1007->Data.Size -= v1004;
+    t10 = (index + v1004) << 3;
+    t11 = index << 3;
+    v1031 = (__int64)(self->Data.Data) + t11;
+    memmove((void*)v1031, (void*)((__int64)(self->Data.Data) + t10), ((oldSize - index) - v1004) << (unsigned char)3);
+    self->Data.Size -= v1004;
     return;
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_Text

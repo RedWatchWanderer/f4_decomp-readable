@@ -26,6 +26,7 @@
 #include "BSTArray.h"
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <Windows.h>
 #include <windows.h>
 #include "shared/Batch.h"
@@ -274,8 +275,8 @@ class hknpActivationBehavior
 public:
     enum Enum
     {
-        ACTIVATE = 0,
-        DEACTIVATE = 1
+        KEEP_DEACTIVATED,
+        ACTIVATE
     };
 };
 
@@ -1090,11 +1091,12 @@ void hknpBSWorld_rebuildBodyCollisionCaches(void* a_first, void* bodyId, Less a_
 }   // namespace ns_hknpBSWorld_rebuildBodyCollisionCaches
 
 // @f4 0x141d6d880  bshavok/bhkWorld.cpp:3346
-void hknpWorld_getActionManager();
+struct hknpActionManager;
+hknpActionManager* hknpWorld_getActionManager();
 
-void hknpBSWorld_getActionManager(void)
+hknpActionManager* hknpBSWorld_getActionManager(void)
 {
-    hknpWorld_getActionManager();
+    return hknpWorld_getActionManager();
 }
 
 // @f4 0x141d6d890  bshavok/bhkWorld.cpp:3381
@@ -1614,6 +1616,12 @@ void bhkWorld_SetOrigin(bhkWorld* object, Vector4* arOrigin)
 
 // @f4 0x141d6e6f0  bshavok/bhkWorld.cpp:1643
 namespace ns_bhkWorld_GetOrigin {
+struct bhkWorld
+{
+    char pad0[0x50];
+    __m128 Origin; // +0x50
+};
+
 extern __declspec(align(16)) unsigned char hkVector4fComparison_maskToComparison_4_bhkWorld[];
 extern __declspec(align(16)) unsigned char hkVector4fComparison_maskToComparison_8_bhkWorld[];
 extern __declspec(align(16)) unsigned char hkVector4fComparison_maskToComparison_16_bhkWorld[];
@@ -1624,68 +1632,38 @@ void bhkWorld_GetOrigin(__int64 self, NiPoint3* arOrigin)
     __m128 v1001;
     float v1002;
     __m128 v1003;
-    __m128 v1004;
-    __m128 v1005;
     __m128 v1006;
-    __m128 v1007;
-    __m128 v1008;
     __m128 v1009;
     __m128 t5001;
-    __m128 v1010;
     __m128 v1011;
     __m128 v1012;
-    __m128 v1013;
-    __m128 v1014;
     __m128 v1015;
-    __m128 v1016;
-    __m128 v1017;
     __m128 v1018;
     __m128 t5002;
-    __m128 v1019;
     __m128 v1020;
     __m128 v1021;
-    __m128 v1022;
-    __m128 v1023;
     __m128 v1024;
-    __m128 v1025;
-    __m128 v1026;
     __m128 v1027;
     __m128 t5003;
-    __m128 v1028;
     v1001 = (__m128)((__m128)(*(__m128*)hkVector4fComparison_maskToComparison_4_bhkWorld));
     v1002 = *(float*)fHk2BSScaleSC_bhkWorld;
-    v1003 = _mm_and_ps(v1001, *(__m128*)((char*)(self) + 80));
-    v1004 = (__m128)(v1003);
-    v1005 = _mm_shuffle_ps(v1004, v1003, (int)78);
-    v1006 = _mm_or_ps(v1005, v1003);
-    v1007 = (__m128)(v1006);
-    v1008 = _mm_shuffle_ps(v1007, v1006, (int)177);
-    v1009 = _mm_or_ps(v1008, v1006);
+    v1003 = _mm_and_ps(v1001, reinterpret_cast<bhkWorld *>(self)->Origin);
+    v1006 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1003), v1003, (int)78), v1003);
+    v1009 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1006), v1006, (int)177), v1006);
     t5001 = _mm_set_ss(v1002);
-    v1010 = _mm_mul_ss(v1009, t5001);
-    _mm_store_ss((float*)((__int64)&arOrigin->x), v1010);
+    _mm_store_ss((float*)((__int64)&arOrigin->x), _mm_mul_ss(v1009, t5001));
     v1011 = (__m128)((__m128)(*(__m128*)hkVector4fComparison_maskToComparison_8_bhkWorld));
-    v1012 = _mm_and_ps(v1011, *(__m128*)((char*)(self) + 80));
-    v1013 = (__m128)(v1012);
-    v1014 = _mm_shuffle_ps(v1013, v1012, (int)78);
-    v1015 = _mm_or_ps(v1014, v1012);
-    v1016 = (__m128)(v1015);
-    v1017 = _mm_shuffle_ps(v1016, v1015, (int)177);
-    v1018 = _mm_or_ps(v1017, v1015);
+    v1012 = _mm_and_ps(v1011, reinterpret_cast<bhkWorld *>(self)->Origin);
+    v1015 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1012), v1012, (int)78), v1012);
+    v1018 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1015), v1015, (int)177), v1015);
     t5002 = _mm_set_ss(v1002);
-    v1019 = _mm_mul_ss(v1018, t5002);
-    _mm_store_ss((float*)((__int64)&arOrigin->y), v1019);
+    _mm_store_ss((float*)((__int64)&arOrigin->y), _mm_mul_ss(v1018, t5002));
     v1020 = (__m128)((__m128)(*(__m128*)hkVector4fComparison_maskToComparison_16_bhkWorld));
-    std::atomic_signal_fence(std::memory_order_seq_cst); v1021 = _mm_and_ps(v1020, *(__m128*)((char*)(self) + 80));
-    v1022 = (__m128)(v1021);
-    v1023 = _mm_shuffle_ps(v1022, v1021, (int)78);
-    v1024 = _mm_or_ps(v1023, v1021);
-    v1025 = (__m128)(v1024);
-    v1026 = _mm_shuffle_ps(v1025, v1024, (int)177);
-    v1027 = _mm_or_ps(v1026, v1024);
+    std::atomic_signal_fence(std::memory_order_seq_cst); v1021 = _mm_and_ps(v1020, reinterpret_cast<bhkWorld *>(self)->Origin);
+    v1024 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1021), v1021, (int)78), v1021);
+    v1027 = _mm_or_ps(_mm_shuffle_ps((__m128)(v1024), v1024, (int)177), v1024);
     t5003 = _mm_set_ss(v1002);
-    v1028 = _mm_mul_ss(v1027, t5003);
-    _mm_store_ss((float*)((__int64)&arOrigin->z), v1028);
+    _mm_store_ss((float*)((__int64)&arOrigin->z), _mm_mul_ss(v1027, t5003));
     return;
 }
 }   // namespace ns_bhkWorld_GetOrigin
@@ -1708,21 +1686,13 @@ float bhkWorld_SethkOrigin(layout::bhkWorld* self, __int64 arOrigin)
 {
     Frame effectiveOrigin;
     layout::bhkWorld* v1007;
-    unsigned int v1009;
-    __int64 v1010;
     unsigned int v1011;
     hknpBSWorld* v1012;
     __int64 v1013;
-    hknpBSWorld* v1027;
-    __int64 v1028;
-    unsigned int v1029;
-    __int64 v1030;
     __int64 v1044;
     __m128 v1071;
     float t5001;
     v1007 = self;
-    v1009 = (unsigned int)(5433);
-    v1010 = arOrigin;
     v1011 = (unsigned int)(1);
     if (bhkAutoWorldMark_UseEmptyMarks == 0) {
         if (v1007 == (__int64)0) goto LocalL;
@@ -1736,11 +1706,7 @@ float bhkWorld_SethkOrigin(layout::bhkWorld* self, __int64 arOrigin)
     LocalL:;
     v1012 = nullptr;
     LCopy:;
-    v1027 = v1007->spWorldNP.m_pntr;
-    v1028 = (__int64)&effectiveOrigin;
-    v1029 = (unsigned int)0;
-    v1030 = v1010;
-    hknpWorld_shiftBroadPhase((__int64)(v1027), v1030, v1028, (int)(v1029));
+    hknpWorld_shiftBroadPhase((__int64)(v1007->spWorldNP.m_pntr), arOrigin, (__int64)&effectiveOrigin, (int)(0));
     if (v1012 != (__int64)0) {
         v1044 = reinterpret_cast<__int64>(v1012) + (__int64)1752;
         if (v1011 == (unsigned int)0) {
@@ -3736,7 +3702,7 @@ struct bhkWorld
 struct Result1
 {
 	char pad00[0x58];
-	unsigned __int64 u58;
+	unsigned __int64 m_heap;
 };
 
 struct Result3
@@ -3760,7 +3726,7 @@ void bhkWorld::ResizeClothBuffer()
 	if (u1502)
 	{
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	hkMemoryRouter_alignedFree(r1->u58, u1502);
+	hkMemoryRouter_alignedFree(r1->m_heap, u1502);
 	}
 	Result3* r3 = (Result3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	unsigned __int64 alignedAlloc = hkMemoryRouter_alignedAlloc(r3->u58, (unsigned int)bufferSize, 0x10);
@@ -3880,16 +3846,21 @@ const hknpBody* bhkPickData::GetBody() const
 
 // @f4 0x141d72d10  bshavok/bhkWorld.cpp:2215
 namespace ns_bhkPickData_GetNiAVObject_bhkWorld {
+struct bhkPickData
+{
+    char pad0[0xC0];
+    uint64_t spCastWorld; // +0xC0
+};
+
 uint64_t bhkUtilFunctions_GetAVObjectFromBodyID(uint64_t, uint32_t, uint64_t, uint64_t);
 
 uint64_t bhkPickData_GetNiAVObject_bhkWorld(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0xbc);
     if (value1 != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0xc0);
+        const uint64_t value2 = reinterpret_cast<bhkPickData*>(self)->spCastWorld;
         if (value2 != 0) {
-            const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0xa0);
-            return bhkUtilFunctions_GetAVObjectFromBodyID(value2, value3, arg3, arg4);
+            return bhkUtilFunctions_GetAVObjectFromBodyID(value2, *reinterpret_cast<const uint32_t*>(self + 0xa0), arg3, arg4);
         }
         return static_cast<uint64_t>(0);
     }
@@ -4140,10 +4111,16 @@ void bhkPickData::AddAllCollectorRayHit() const
 
 // @f4 0x141d72fb0  bshavok/bhkWorld.cpp:2228
 namespace ns_bhkPickData_SetHitFraction {
+struct bhkPickData
+{
+    char pad0[0x80];
+    float npResult_m_fraction; // +0x80
+};
+
 float bhkPickData_SetHitFraction(uint64_t self, float afFraction)
 {
     const float value1 = *reinterpret_cast<const float*>(self + 0x3c);
-    *reinterpret_cast<float*>(self + 0x80) = (value1 * afFraction);
+    reinterpret_cast<bhkPickData*>(self)->npResult_m_fraction = (value1 * afFraction);
     return (value1 * afFraction);
 }
 }   // namespace ns_bhkPickData_SetHitFraction
@@ -7471,12 +7448,12 @@ struct Data
     int field08;      // 0x08
     __m128 v10;       // 0x10
     __m128 v20;       // 0x20
-    uint64_t field30; // 0x30
+    uint64_t pPhysicsWorld; // 0x30
 };
 
 Data* DeferredPhysicsWorld_Command_hknpSetBodyVelocityCommand_ctor_hknpBSWorld(Data* self, Data* arNPCommand, uint64_t apPhysicsWorld)
 {
-    uint64_t* tail = &self->field30;
+    uint64_t* tail = &self->pPhysicsWorld;
     self->field00 = arNPCommand->field00;
     self->field04 = arNPCommand->field04;
     self->field08 = arNPCommand->field08;
@@ -7498,9 +7475,9 @@ extern uint8_t hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_vftable
 uint64_t hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_ctor(uint8_t* self, uint8_t* _slots, uint64_t method, const char* name)
 {
     *(uint64_t*)(self) = (uint64_t)hkSlot_vftable;
-    *(uint64_t*)(self + 0x8) = (*(uint64_t*)(_slots) & 0xfffffffffffffffcull);
+    *(uint64_t*)(self + 0x8) = (reinterpret_cast<hkPtrAndInt<hkSlot,unsigned int,3>*>(_slots)->m_ptrAndInt & 0xfffffffffffffffcull);
     ((uint64_t*)(self + 0x10))[0] = (uint64_t)0;
-    *(uint64_t*)(_slots) = ((uint64_t)(*(uint32_t*)(_slots) & 3) | (uint64_t)self);
+    reinterpret_cast<hkPtrAndInt<hkSlot,unsigned int,3>*>(_slots)->m_ptrAndInt = ((uint64_t)(*(uint32_t*)(_slots) & 3) | (uint64_t)self);
     *(uint64_t*)(self + 0x18) = method;
     *(uint64_t*)(self) = (uint64_t)hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyManager_vftable;
     return (uint64_t)self;
@@ -7517,9 +7494,9 @@ extern uint8_t hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_v
 uint64_t hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_ctor(uint8_t* self, uint8_t* _slots, uint64_t method, const char* name)
 {
     *(uint64_t*)(self) = (uint64_t)hkSlot_vftable;
-    *(uint64_t*)(self + 0x8) = (*(uint64_t*)(_slots) & 0xfffffffffffffffcull);
+    *(uint64_t*)(self + 0x8) = (reinterpret_cast<hkPtrAndInt<hkSlot,unsigned int,3>*>(_slots)->m_ptrAndInt & 0xfffffffffffffffcull);
     ((uint64_t*)(self + 0x10))[0] = (uint64_t)0;
-    *(uint64_t*)(_slots) = ((uint64_t)(*(uint32_t*)(_slots) & 3) | (uint64_t)self);
+    reinterpret_cast<hkPtrAndInt<hkSlot,unsigned int,3>*>(_slots)->m_ptrAndInt = ((uint64_t)(*(uint32_t*)(_slots) & 3) | (uint64_t)self);
     *(uint64_t*)(self + 0x18) = method;
     *(uint64_t*)(self) = (uint64_t)hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpConstraintManager_vftable;
     return (uint64_t)self;
@@ -10298,7 +10275,7 @@ void* BSTArray_scalar_deleting_dtor_bhkNPCollisionObject(void* apArg1, int apArg
     BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -10320,7 +10297,7 @@ BSTScatterTableEntry_bhkCharProxyController_ptr_unsigned_int* BSTScatterTableEnt
     pNext = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -10334,7 +10311,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_bhkCharRigidBodyController(Owned
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10345,7 +10322,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_hknpBSWorld {
 struct BSTScatterTableEntry { char pad00[0x8]; BSTScatterTableEntry* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_hknpBSWorld(BSTScatterTableEntry* self, uint32_t flags) {
@@ -10691,11 +10668,10 @@ Object* bhkBlockStreamAllocator_2048_scalar_deleting_dtor(Object* apThis, unsign
 	apThis->pVtable = hkBaseObject_vftable;
 	if ((unsigned char)(auiArg1) & 1)
 	{
-	unsigned short v2 = apThis->ua;
 	unsigned int v3 = 0x38;
-	if (v2 != 0xffff)
+	if (apThis->ua != 0xffff)
 	{
-	v3 = v2;
+	v3 = apThis->ua;
 	}
 	Result4* r4 = (Result4*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r4->p58->blockFree(apThis, v3);
@@ -10732,7 +10708,7 @@ struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2()
 struct hkArray_hknpCharacterProxy_ObjectInteraction {Entry* m_data;int m_size;unsigned m_capacityAndFlags;void Clear(Allocator* allocator){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000)==0)allocator->bufFree(m_data,(cap&0x3fffffff)*sizeof(Entry));m_data=0;m_capacityAndFlags=0x80000000;}};
 
 struct DeferredHkObjectInteractionsCmd {void* pHkCharacterProxy;hkArray_hknpCharacterProxy_ObjectInteraction ObjectInteractionsA;DeferredHkObjectInteractionsCmd* bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting_dtor(unsigned);};
-DeferredHkObjectInteractionsCmd* DeferredHkObjectInteractionsCmd::bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting_dtor(unsigned flags){ObjectInteractionsA.Clear(&hkContainerHeapAllocator_s_alloc);if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
+DeferredHkObjectInteractionsCmd* DeferredHkObjectInteractionsCmd::bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting_dtor(unsigned flags){ObjectInteractionsA.Clear(&hkContainerHeapAllocator_s_alloc);if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_bhkCharProxyManager_DeferredHkObjectInteractionsCmd_scalar_deleting_dtor
 
 // @f4 0x141d79d10
@@ -10863,7 +10839,7 @@ void* bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_scalar_deleting_dtor(voi
     bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -10878,7 +10854,7 @@ void* bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_scalar_deleting_dtor
     bhkCharRigidBodyManager_ThreadLocalCharRBDeferredCmds_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -10893,7 +10869,7 @@ void* DeferredPhysicsWorld_ThreadLocalCommands_scalar_deleting_dtor(void* apArg1
     DeferredPhysicsWorld_ThreadLocalCommands_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -10908,7 +10884,7 @@ void* bhkCharProxyManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkCharProxyManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -10923,7 +10899,7 @@ void* bhkCharRigidBodyManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkCharRigidBodyManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -10940,7 +10916,7 @@ void bhkMultithreadedSystem_dtor(void* self);
 void* bhkMultithreadedSystem_scalar_deleting_dtor(void* self, uint32_t flags) {
     bhkMultithreadedSystem_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11235,7 +11211,7 @@ namespace ns_BSTArray_Add_hknpSetBodyTransformCommand {
 class hknpApiCommand : public hkCommand { public: hknpBodyId m_bodyId; };
 
 
-namespace hknpActivationBehavior { enum Enum { ACTIVATE=0 }; }
+namespace hknpActivationBehavior { enum Enum { ACTIVATE = 1 }; }
 struct hknpSetBodyTransformCommand : hknpApiCommand {
     hknpActivationBehavior::Enum m_activationBehavior;
     hkTransformf m_transform;

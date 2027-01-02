@@ -877,7 +877,7 @@ struct SpectatorPackage
 {
     void* m0;
     uint8_t pad8[0xe8];
-    unsigned char mf0;
+    unsigned char ThreatInfoList;
     uint8_t padf1[0xf];
     unsigned char m100;
     uint8_t pad101[0x7];
@@ -994,9 +994,9 @@ void SpectatorPackage_dtor(SpectatorPackage* apArg1)
             value->DeleteThis();
         }
     }
-    BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_Clear(&apArg1->mf0, 1);
+    BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_Clear(&apArg1->ThreatInfoList, 1);
     BSTArrayBase_dtor(&apArg1->m100);
-    BSTArrayHeapAllocator_dtor(&apArg1->mf0);
+    BSTArrayHeapAllocator_dtor(&apArg1->ThreatInfoList);
     TESPackage_dtor(apArg1);
 }
 }   // namespace ns_SpectatorPackage_dtor

@@ -74,7 +74,7 @@ struct hkIstream
 struct Object2
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -113,7 +113,7 @@ hkIstream* hkIstream_ctor_int(hkIstream* apArg1, void* mem, int memSize)
     (&apArg1->m0)[0] = hkIstream_vftable;
     apArg1->m_streamReader = 0;
     Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* memory = result->m58->blockAlloc(0 + 0x28);
+    void* memory = result->m_heap->blockAlloc(0 + 0x28);
     void* value4 = 0;
     if (memory != 0)
     {
@@ -146,7 +146,7 @@ struct hkIstream
 struct Object2
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58;
+    hkMemoryAllocator* m_heap;
 };
 
 struct hkMemoryAllocator
@@ -185,7 +185,7 @@ hkIstream* hkIstream_ctor_hkMemoryTrack(hkIstream* apArg1, void* track)
     (&apArg1->m0)[0] = hkIstream_vftable;
     apArg1->m_streamReader = 0;
     Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* memory = result->m58->blockAlloc(0x28);
+    void* memory = result->m_heap->blockAlloc(0x28);
     void* value4 = 0;
     if (memory != 0)
     {

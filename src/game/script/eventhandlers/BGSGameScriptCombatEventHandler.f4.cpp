@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTEventSink.h"
 #include "BSTSingletonSDM.h"
 #include <string.h>
@@ -2567,7 +2568,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -2695,7 +2696,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -2823,7 +2824,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -2973,8 +2974,6 @@ class FilterArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 class HitFilterSet {
 public:
     HitFilterSet() : uiRefCount(0) {}
-
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
     uint32_t DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
@@ -3256,8 +3255,6 @@ class FilterArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 class MagicEffectApplyFilterSet {
 public:
     MagicEffectApplyFilterSet() : uiRefCount(0) {}
-
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
     uint32_t DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
@@ -3745,7 +3742,6 @@ namespace GameScript
 		public:
 			HitRegistrationList() {}
 			~HitRegistrationList() { BSTScatterTableBase_KillTable_HitFilterSet(&Registrations.kTable, BSTScatterTableKernel_NoOpFunctor_HitFilterSet, true); }
-			void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 			void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
 
 			struct
@@ -4119,7 +4115,6 @@ class MagicEffectApplyRegistrationList {
 public:
     MagicEffectApplyRegistrationList() : uiRefCount(0) {}
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void Register(const ObjectPtr& arObject, unsigned __int64 auiCaster, const TESForm* apEffect, bool abMatch)
@@ -4460,7 +4455,6 @@ namespace GameScript
 		public:
 			RadiationDamageRegistrationList() {}
 			~RadiationDamageRegistrationList() { BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&Registrations.kTable, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true); }
-			void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 			void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
 
 			void AddRegistration(const BSTSmartPointer<BSScript::Object>& apObject) { BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(&Registrations.kTable, apObject, apObject); }
@@ -7454,7 +7448,7 @@ typedef BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> Obje
 inline void DeleteRefCounted(BSScript::Object* apObject)
 {
     apObject->~Object();
-    MemoryManager::Instance().Deallocate(apObject, false);
+    ourFree(apObject);
 }
 
 // Q14: stand-in for BSTArray<HitFilter>
@@ -7465,8 +7459,6 @@ class FilterArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 class HitFilterSet {
 public:
     HitFilterSet() : uiRefCount(0) {}
-
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
     uint32_t DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
@@ -7782,7 +7774,7 @@ typedef BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> Obje
 inline void DeleteRefCounted(BSScript::Object* apObject)
 {
     apObject->~Object();
-    MemoryManager::Instance().Deallocate(apObject, false);
+    ourFree(apObject);
 }
 
 // Q14: stand-in for BSTArray<MagicEffectApplyFilter>
@@ -7793,8 +7785,6 @@ class FilterArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 class MagicEffectApplyFilterSet {
 public:
     MagicEffectApplyFilterSet() : uiRefCount(0) {}
-
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
     uint32_t DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
@@ -8349,7 +8339,6 @@ class HitRegistrationList {
 public:
     HitRegistrationList() : uiRefCount(0) {}
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     bool Load(const BSScript::IVMSaveLoadInterface& arSaveLoadInterface, const BSScript::IHandleReaderWriter& arHandleReaderWriter,
@@ -8752,7 +8741,6 @@ class MagicEffectApplyRegistrationList {
 public:
     MagicEffectApplyRegistrationList() : uiRefCount(0) {}
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     bool Load(const BSScript::IVMSaveLoadInterface& arSaveLoadInterface, const BSScript::IHandleReaderWriter& arHandleReaderWriter,

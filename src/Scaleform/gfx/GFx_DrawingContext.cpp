@@ -37,7 +37,7 @@ struct MemoryHeap
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void* allocate(uint32_t size, uint32_t flags);
+    virtual void* Alloc(uint32_t size, uint32_t flags);
 };
 
 struct Context
@@ -142,7 +142,7 @@ DrawingContext* Scaleform_GFx_DrawingContext_ctor(DrawingContext* target,
     target->unk10 = nullptr;
     target->unk18 = nullptr;
 
-    AllocatedObject* allocated = (AllocatedObject *)(wrapper->pHeap->allocate(0xa0, 0));
+    AllocatedObject* allocated = (AllocatedObject *)(wrapper->pHeap->Alloc(0xa0, 0));
     if (allocated) {
         Scaleform_Render_TreeNode_NodeData_ctor_EntryData(allocated, Scaleform::Render::ContextImpl::EntryData::ET_Container);
         allocated->vtable = Scaleform_Render_TreeContainer_NodeData_vftable;
@@ -300,9 +300,9 @@ struct MemoryHeap
 struct PackedShape
 {
     uint8_t pad0[0x30];
-    unsigned char m30; // +0x30
+    unsigned char FillStyles; // +0x30
     uint8_t pad31[0x17];
-    unsigned char m48; // +0x48
+    unsigned char StrokeStyles; // +0x48
     uint8_t pad49[0x17];
     void* Container_Data_Data; // +0x60
 };
@@ -315,8 +315,8 @@ void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_GFx_DrawingContext_PackedShape_dtor(PackedShape* apArg1)
 {
     Scaleform_Memory_pGlobalHeap->Free(apArg1->Container_Data_Data);
-    Scaleform_ArrayDataBase_dtor_Render_StrokeStyleType(&apArg1->m48);
-    Scaleform_ArrayDataBase_dtor_Render_FillStyleType(&apArg1->m30);
+    Scaleform_ArrayDataBase_dtor_Render_StrokeStyleType(&apArg1->StrokeStyles);
+    Scaleform_ArrayDataBase_dtor_Render_FillStyleType(&apArg1->FillStyles);
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_PackedShape_dtor

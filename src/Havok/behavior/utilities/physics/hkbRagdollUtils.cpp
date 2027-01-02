@@ -436,7 +436,7 @@ struct Source {
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
-    virtual Target* unk30();
+    virtual Target* createRagdollController();
 };
 
 struct Context {
@@ -453,7 +453,7 @@ void hkbRagdollUtils_driveControllerToPose(Source* source, void* setup, void* in
                    uint64_t worldFromModel, Target** out)
 {
     if (flag)
-        *out = source->unk30();
+        *out = source->createRagdollController();
 
     if (*out != 0)
     {

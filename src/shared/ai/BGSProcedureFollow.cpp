@@ -6,6 +6,7 @@
 #include <new>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <float.h>
 #include "shared/AutoRegisterFactory.h"
 #include "shared/BGSNamedPackageData.h"
@@ -775,7 +776,7 @@ struct BGSProcessContext {
     BGSProcedureFollowExecState* rExecState;
 };
 
-class BGSProcedureFollow {
+class BGSProcedureFollowTo {
 public:
     virtual void V0();
     virtual void Copy();
@@ -790,7 +791,7 @@ public:
     BSPointerHandle_TESObjectREFR BGSProcedureFollowTo_GetFollowTarget(BGSProcessContext& arContext);
 };
 
-BSPointerHandle_TESObjectREFR BGSProcedureFollow::BGSProcedureFollowTo_GetFollowTarget(BGSProcessContext& arContext) {
+BSPointerHandle_TESObjectREFR BGSProcedureFollowTo::BGSProcedureFollowTo_GetFollowTarget(BGSProcessContext& arContext) {
     BGSProcedureFollowExecState* rfollowExecState = arContext.rExecState;
     if (!rfollowExecState->hTarget.IsValid()) {
         UpdateTarget(arContext);
@@ -909,20 +910,21 @@ extern float fFollowingCompanionFailsAtDistanceRatio_uValue_str;
 
 uint64_t BGSProcedureFollowExecState_ctor(uint64_t self)
 {
+    BGSProcedureFollowExecState* pThis = reinterpret_cast<BGSProcedureFollowExecState*>(self);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSProcedureFollowExecState_vftable);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
-    *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x40) = static_cast<uint64_t>(0);
+    reinterpret_cast<uint32_t&>(pThis->hTarget) = 0;
+    reinterpret_cast<uint64_t&>(pThis->pEndWhenFollowerAtLocation) = static_cast<uint64_t>(0);
+    reinterpret_cast<uint64_t&>(pThis->pEndWhenLeaderAtLocation) = static_cast<uint64_t>(0);
+    reinterpret_cast<uint64_t&>(pThis->pEndWhenLeaderLeavesLocation) = static_cast<uint64_t>(0);
+    reinterpret_cast<uint64_t&>(pThis->spRequest) = static_cast<uint64_t>(0);
+    reinterpret_cast<uint64_t&>(pThis->spTargetNotFollowingPathBuildingQueue) = static_cast<uint64_t>(0);
+    reinterpret_cast<uint64_t&>(pThis->spTargetNotFollowingPathRequest) = static_cast<uint64_t>(0);
+    reinterpret_cast<uint64_t&>(pThis->spTargetNotFollowingPathNextPath) = static_cast<uint64_t>(0);
     CompanionWarpUtil_ctor((self + 0x48));
-    *reinterpret_cast<uint32_t*>(self + 0x54) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>(self + 0x58) = 0;
-    *reinterpret_cast<uint32_t*>(self + 0x5c) = 0x43000000;
-    *reinterpret_cast<uint32_t*>(self + 0x60) = 0x43800000;
+    reinterpret_cast<uint32_t&>(pThis->SpliceParameter) = 0xff7fffffu;
+    reinterpret_cast<uint32_t&>(pThis->fPursueTimer) = 0;
+    reinterpret_cast<uint32_t&>(pThis->fFollowRadiusMin) = 0x43000000;
+    reinterpret_cast<uint32_t&>(pThis->fFollowRadiusMax) = 0x43800000;
     *reinterpret_cast<uint64_t*>(self + 0x64) = 0x7f7fffff;
     *reinterpret_cast<uint16_t*>(self + 0x6c) = static_cast<uint16_t>(0);
     const float value18 = fFollowingCompanionFailsAtDistanceRatio_uValue_str;
@@ -1750,7 +1752,7 @@ public:
         }
         current = value;
         if (value && spTargetNotFollowingPathRequest.m_pointer && !spTargetNotFollowingPathNextPath.m_pointer) {
-            void* memory = MemoryManager::Instance().Allocate(sizeof(BSActorPathingMessageQueue), 0, false);
+            void* memory = operator new(sizeof(BSActorPathingMessageQueue));
             BSActorPathingMessageQueue* queue = 0;
             if (memory)
                 queue = static_cast<BSActorPathingMessageQueue*>(memory)->BSActorPathingMessageQueue_ctor();
@@ -1970,6 +1972,12 @@ void BGSProcedureFollowExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuff
 
 // @f4 0x1406deb00  shared/ai/BGSProcedureFollow.cpp:1786
 namespace ns_BGSProcedureFollowExecState_SetTargetNotFollowingPath {
+struct BGSProcedureFollowExecState
+{
+    char pad0[0x64];
+    uint32_t fDelayUntilMove; // +0x64
+};
+
 class BGSProcedureFollowExecState;
 extern "C" void BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(void* self);
 
@@ -1979,7 +1987,7 @@ extern "C" void BGSProcedureFollowExecState_SetTargetNotFollowingPath(BGSProcedu
     uint8_t old = p[0x6D];
     if (old != aTargetNotFollowingPath && old != 0) {
         BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(self);
-        *reinterpret_cast<uint32_t*>(p + 0x64) = 0x7F7FFFFF;
+        reinterpret_cast<BGSProcedureFollowExecState*>(p)->fDelayUntilMove = 0x7F7FFFFF;
         p[0x6D] = aTargetNotFollowingPath;
         return;
     }
@@ -1989,6 +1997,12 @@ extern "C" void BGSProcedureFollowExecState_SetTargetNotFollowingPath(BGSProcedu
 
 // @f4 0x1406deb50  shared/ai/BGSProcedureFollow.cpp:1799
 namespace ns_BGSProcedureFollowExecState_ClearTargetNotFollowingPathData {
+struct PathingRequest
+{
+    char pad0[0x90];
+    uint32_t Goal_fNormalizedSpeedAtGoal; // +0x90
+};
+
 extern "C" void BSActorPathingMessageQueue_scalar_deleting_dtor(void* self, uint32_t flag);
 extern "C" void BSPathingSolution_dtor(void* self);
 
@@ -2046,7 +2060,7 @@ extern "C" void BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(BGSP
     uint8_t* p28 = self->spRequest;
     self->SpliceParameter = 0xff7fffffU;
     if (p28 != nullptr) {
-        *reinterpret_cast<uint32_t*>(p28 + 0x90) = 0;
+        reinterpret_cast<PathingRequest*>(p28)->Goal_fNormalizedSpeedAtGoal = 0;
         uint8_t* p28b = self->spRequest;
         *(p28b + 0x13a) = 0;
     }
@@ -2932,7 +2946,7 @@ ProcedureCreator* ProcedureCreator::AutoRegisterCreator_scalar_deleting_dtor_BGS
     dispatch = IBSTCreator_IProcedure_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2956,7 +2970,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureFollowTo_BSTCreateFacto
 {
     object->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2973,7 +2987,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFollow(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2991,7 +3005,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFollowTo(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3009,7 +3023,7 @@ void* BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSPackageDataRef(Polymorphic
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3025,7 +3039,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureFollowParamTypes(void* ap
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3040,7 +3054,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureFollowToParamTypes(void* 
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3057,7 +3071,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureFollowExecState(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3082,7 +3096,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureFollow_ScalarDeletingDest
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3106,7 +3120,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureFollowTo_ScalarDeletingDe
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3130,7 +3144,7 @@ void* BGSProcedureFollow::BGSProcedureFollow_scalar_deleting_dtor(unsigned int f
 {
 	this->BGSProcedureFollow::~BGSProcedureFollow();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3145,7 +3159,7 @@ void* BGSProcedureFollowExecState_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSProcedureFollowExecState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3169,7 +3183,7 @@ void* BGSProcedureFollowTo::BGSProcedureFollowTo_scalar_deleting_dtor(unsigned i
 {
 	this->BGSProcedureFollowTo::~BGSProcedureFollowTo();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3285,14 +3299,14 @@ struct BSPathingGoal
 {
 	char pad00[0x10];
 	Member10_Object k10;
-    void GetGoalAngleToFace(float afOnFailureValue);
+    float GetGoalAngleToFace(float afOnFailureValue);
 };
 
-void BSPathingGoal_GetZAngle(BSPathingGoal*, void*, float);
+float BSPathingGoal_GetZAngle(BSPathingGoal*, void*, float);
 
-void BSPathingGoal::GetGoalAngleToFace(float afOnFailureValue)
+float BSPathingGoal::GetGoalAngleToFace(float afOnFailureValue)
 {
-	BSPathingGoal_GetZAngle(this, &k10, afOnFailureValue);
+	return BSPathingGoal_GetZAngle(this, &k10, afOnFailureValue);
 }
 
 // @f4 0x1406e08d0  bspathfinding/BSPathingRequest.h:174
@@ -3352,11 +3366,11 @@ CombatGroup_GetMember_Id CombatGroup_GetMember_Table::CombatGroup_GetMember(uint
 }
 
 // @f4 0x1406e0900  game/ai/ActorState.h:100
-void ActorState_DoGetMoveMode();
+unsigned short ActorState_DoGetMoveMode();
 
-void ActorState_GetMoveMode(void)
+unsigned short ActorState_GetMoveMode(void)
 {
-    ActorState_DoGetMoveMode();
+    return ActorState_DoGetMoveMode();
 }
 
 // @f4 0x1406e0910  shared/ai/BGSProcedure.h:354

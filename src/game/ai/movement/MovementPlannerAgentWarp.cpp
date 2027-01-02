@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
@@ -183,7 +183,7 @@ extern "C" void MovementPlannerAgentWarp_dtor(MovementPlannerAgentWarp* self)
 
 // @f4 0x140f3cd40  game/ai/movement/MovementPlannerAgentWarp.cpp:129
 namespace ns_MovementPlannerAgentWarp_RegisterWithController {
-class MovementPlannerArbiter;
+class MovementPlannerAgentWarp;
 
 extern const void* IMovementSetWarp_TypeString;  // an interface id
 
@@ -192,9 +192,9 @@ struct IMovementControllerRegisterInterface {
     virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
-// src: RTTI (slot 4 of MovementPlannerArbiter's vtable). Keeps the registry it is given at +0xa8 and
+// src: RTTI (slot 4 of MovementPlannerAgentWarp's vtable). Keeps the registry it is given at +0xa8 and
 // asks it (its second virtual function) for the interface IMovementSetWarp_TypeString, stored at +0x20.
-void MovementPlannerAgentWarp_RegisterWithController(MovementPlannerArbiter* object, IMovementControllerRegisterInterface& arRegisterInterface)
+void MovementPlannerAgentWarp_RegisterWithController(MovementPlannerAgentWarp* object, IMovementControllerRegisterInterface& arRegisterInterface)
 {
     char* bytes = reinterpret_cast<char*>(object);
     *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0xa8) = &arRegisterInterface;
@@ -204,7 +204,7 @@ void MovementPlannerAgentWarp_RegisterWithController(MovementPlannerArbiter* obj
 
 // @f4 0x140f3cd70  game/ai/movement/MovementPlannerAgentWarp.cpp:140
 namespace ns_MovementPlannerAgentWarp_UnregisterWithController {
-class MovementPlannerArbiter;
+class MovementPlannerAgentWarp;
 
 extern const void* IMovementSetWarp_TypeString;
 
@@ -216,9 +216,9 @@ struct IMovementControllerRegisterInterface {
     virtual void UnregisterInterface(const void* const* id);
 };
 
-// src: RTTI (slot 12 of MovementPlannerArbiter's vtable). Withdraws the interface IMovementSetWarp_TypeString from the
+// src: RTTI (slot 10 of MovementPlannerAgentWarp's vtable). Withdraws the interface IMovementSetWarp_TypeString from the
 // registry kept at +0xa8 (its fifth virtual function) and forgets the registry.
-void MovementPlannerAgentWarp_UnregisterWithController(MovementPlannerArbiter* object)
+void MovementPlannerAgentWarp_UnregisterWithController(MovementPlannerAgentWarp* object)
 {
     IMovementControllerRegisterInterface*& registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0xa8);
     if (registry) {
@@ -512,7 +512,7 @@ struct WarpTarget {
 struct MovementPlannerAgentWarpView {
     uint8_t unk00[0x28];
     uint8_t unk28[0x30];    // 28 (a saved location)
-    uint8_t unk58[0x30];    // 58 (a saved location)
+    uint8_t WarpLocation[0x30];    // 58 (a saved location)
     float fWarpTimer;            // 88
     uint32_t unk8C;
     WarpTarget* pActor;     // 90
@@ -528,7 +528,7 @@ void BSPathingLocation_Write(void* location, BSPathingStreamWrite* stream);  // 
 void MovementPlannerAgentWarp_SaveGame(MovementPlannerAgentWarpView* agent, BSPathingStreamWrite* arStream)
 {
     BSPathingLocation_Write(agent->unk28, arStream);
-    BSPathingLocation_Write(agent->unk58, arStream);
+    BSPathingLocation_Write(agent->WarpLocation, arStream);
     arStream->WriteFloat(agent->fWarpTimer);
     arStream->DoWriteNumericID(agent->pActor ? agent->pActor->iFormID : 0);
     arStream->WriteUInt32(agent->eState);
@@ -942,21 +942,20 @@ unsigned int BSTArray_Add_AVOID_NODE_TYPE(Object* apThis, NiPoint3* aP0, float a
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm38(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm38, capacity2, 0x24);
-	unsigned int v1 = r0;
 	if (r0 != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)r0];
+	if (ploc)
 	{
-	v2->u0 = aP0->x;
-	v2->u4 = aP0->y;
-	v2->u8 = aP0->z;
-	v2->f18 = aP1;
-	v2->f1c = aP2;
-	v2->u20 = aP3;
+	ploc->u0 = aP0->x;
+	ploc->u4 = aP0->y;
+	ploc->u8 = aP0->z;
+	ploc->f18 = aP1;
+	ploc->f1c = aP2;
+	ploc->u20 = aP3;
 	}
 	}
-	return v1;
+	return r0;
 }
 }   // namespace ns_BSTArray_Add_AVOID_NODE_TYPE
 
@@ -1208,7 +1207,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementPlannerAgentWarp, BST
 {
     object->AutoRegisterCreator<MovementPlannerAgentWarp, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1257,7 +1256,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementPla
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1324,7 +1323,7 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementPlannerA
 {
     object->AutoRegisterMovementAgentCreator<MovementPlannerAgentWarp>::~AutoRegisterMovementAgentCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1360,7 +1359,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementPlannerAgentWarp, Movem
 {
     object->BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1384,7 +1383,7 @@ void* IMovementSetWarp::IMovementSetWarp_scalar_deleting_dtor(unsigned int flags
 {
 	this->IMovementSetWarp::~IMovementSetWarp();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1402,7 +1401,7 @@ void* ScalarDeletingDestructor(MovementPlannerAgentWarp* object, unsigned int fl
 {
     MovementPlannerAgentWarp_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1441,7 +1440,7 @@ MovementPlannerAgentWarp* BSTDerivedCreator<MovementPlannerAgentWarp, MovementAg
     const int initialized = 2;
 
     const size_t objectSize = 0xc8;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return MovementPlannerAgentWarp_ctor(storage);
     }

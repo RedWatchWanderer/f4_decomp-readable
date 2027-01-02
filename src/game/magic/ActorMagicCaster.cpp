@@ -14,6 +14,7 @@
 #include "BSHandleRefObject.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <emmintrin.h>
@@ -176,7 +177,7 @@ struct ActorMagicCaster
     void* CastingArtData_pHavokWorld; // +0x98
     int CastingArtData_uiCollisionGroup; // +0xa0
     uint8_t pada4[0x4];
-    unsigned char ma8; // +0xa8
+    unsigned char CastingArtData_TechniqueSuffix; // +0xa8
     uint8_t pada9[0x7];
     void* spCloneTask; // +0xb0
     void* pCasterActor; // +0xb8
@@ -214,7 +215,7 @@ void* ActorMagicCaster_ctor(ActorMagicCaster* apArg1, Actor* apCasterActor, int 
     apArg1->CastingArtData_pHavokWorld = 0;
     apArg1->CastingArtData_uiCollisionGroup = 0;
     apArg1->m68 = RefAttachTechniqueInput_vftable;
-    BSFixedString_ctor(&apArg1->ma8);
+    BSFixedString_ctor(&apArg1->CastingArtData_TechniqueSuffix);
     apArg1->spCloneTask = 0;
     apArg1->pCasterActor = apCasterActor;
     apArg1->pMagicNode = 0;
@@ -2444,7 +2445,7 @@ public:
     void FreeBuffer()
     {
         char* p = pBuffer;
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete[](p);
         pBuffer = 0;
     }
 
@@ -3179,7 +3180,7 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetResult(BSAnimationGraphManager** ppResult, BSTSmartPointer_BSAnimationGraphManager* pBlock);  // 0x20
+    virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** ppResult, BSTSmartPointer_BSAnimationGraphManager* pBlock);  // 0x20
 };
 
 // The object holding the result source.  src: reasoned name
@@ -3211,7 +3212,7 @@ void ApplyResultToBlocks(ActorMagicCaster* pThis, BSTSmartPointer_BSAnimationGra
 {
     BSAnimationGraphManager* pResult = NULL;
     SourceHolder* pHolder = pThis->m_pHolder;
-    if (pHolder != NULL && pHolder->m_kSource.GetResult(&pResult, arspOldAnimGraphMgr))
+    if (pHolder != NULL && pHolder->m_kSource.GetAnimationGraphManagerImpl(&pResult, arspOldAnimGraphMgr))
     {
         if (arspNewAnimGraphMgr->pPtr != NULL)
             BSAnimationGraphManager_AddDependentManager(pResult, arspNewAnimGraphMgr, true);
@@ -3295,7 +3296,7 @@ bool ActorMagicCaster::CreateAnimationChannels(void* arChannelA)  // src: PC_PDB
     if (spRoot.m_pObject != nullptr)
     {
         AnimationGraphDataChannel* channel =
-            (AnimationGraphDataChannel*)MemoryManager::Instance().Allocate(0x28, 0, false);
+            (AnimationGraphDataChannel*)operator new(0x28);
         if (channel != nullptr)
         {
             void* root = spRoot.m_pObject;
@@ -3403,7 +3404,7 @@ public:
     void Free()
     {
         void* memory = Buffer;
-        MemoryManager::Instance().Deallocate(memory, false);
+        operator delete[](memory);
         Buffer = 0;
     }
     void* Buffer;
@@ -3444,7 +3445,7 @@ typedef uint64_t vfunc_t(...);
 namespace BSISoundDescriptor {
 struct ExtraResolutionData;
 }
-namespace BGSAnimSoundStateManager { BSFixedString const & QStopTag(); }
+namespace BGSAnimSoundStateManager { BSFixedString const & QPlayTag(); }
 uint32_t ActorMagicCaster_ProcessEvent(uint8_t *self,uint8_t *a1, uint8_t *a2);
 
 extern int64_t FixedStrings_strImod;
@@ -3468,7 +3469,7 @@ uint32_t ActorMagicCaster_ProcessEvent(uint8_t *self,BSAnimationGraphEvent* arEv
     char *v5;
     float fdistance;
 
-    uint8_t *v2 = ((uint8_t *)&(BGSAnimSoundStateManager::QStopTag()));
+    uint8_t *v2 = ((uint8_t *)&(BGSAnimSoundStateManager::QPlayTag()));
     if ((*(int64_t *)v2 == reinterpret_cast<int64_t>(arEventC->TagC.pData)) && (length = ((BSFixedString *)((uint8_t *)(&arEventC->PayloadC)))->QLength(), length != 0)) {
         v3 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(**(int64_t * *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject + 0x460)))(*(int64_t * *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject);
         if (!((v3 == nullptr) || (*(int64_t *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject == TESObjectREFR_pPlayerRefr))) {
@@ -4808,7 +4809,7 @@ void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_ActorWardHealthChannel(v
     ((BSFixedString*)((char*)p + 0x10))->~BSFixedString();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -4826,7 +4827,7 @@ void* ScalarDeletingDestructor(ActorMagicCaster* object, unsigned int flags)
 {
     ActorMagicCaster_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4846,7 +4847,7 @@ void* ScalarDeletingDestructor(BSAttachTechniques::AttachTechniqueInput* object,
 {
     BSAttachTechniques_AttachTechniqueInput_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4872,7 +4873,7 @@ void* BSAnimationGraphChannel_scalar_deleting_dtor(BSAnimationGraphChannel* apAr
     BSFixedString_dtor(&apArg1->ChannelName, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4910,7 +4911,7 @@ void* MagicItemDataCollector_scalar_deleting_dtor(MagicItemDataCollector* apArg1
     apArg1->m0 = MagicItemTraversalFunctor_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4935,7 +4936,7 @@ void* RefAttachTechniqueInput_scalar_deleting_dtor(RefAttachTechniqueInput* apAr
     BSAttachTechniques_AttachTechniqueInput_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

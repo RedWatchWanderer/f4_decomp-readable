@@ -6,7 +6,7 @@
 #include "NiPoint2.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <memory>
@@ -46,7 +46,7 @@ template <>
 struct BSTSmartPointerIntrusiveRefCount<BSInputEnableLayer> {
     static void Release(BSInputEnableLayer* apObj) {
         if (apObj && apObj->DecRef() == 0) {
-            MemoryManager::Instance().Deallocate(apObj, false);
+            operator delete(apObj);
         }
     }
 };

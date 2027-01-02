@@ -21,6 +21,7 @@
 #include <new>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <float.h>
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -1019,7 +1020,7 @@ public:
   virtual void vf14();
   virtual void SetAccelerationDecelerationMult(float, float);
   virtual void GetPathRequest();
-  virtual CombatPathingRequest *GetPathingRequest();
+  virtual CombatPathingRequest *GetRequest();
   void AddAvoidNode(const class BSPathingAvoidNode &);
 };
 class CombatPathingRequest {
@@ -1190,7 +1191,7 @@ void CombatBehaviorFindObject::Enter() {
       if (old)
         old->DecRefCount();
     }
-    CombatPathingRequest *request = spPath->GetPathingRequest();
+    CombatPathingRequest *request = spPath->GetRequest();
     request->flags &= ~1;
     request->flags |= 2;
     {
@@ -3093,7 +3094,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
 void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextAcquireObject(void* result, const char* apName, const NodeData* arValue, Owner* apNode)
 {
-    NodeBase* memory = static_cast<NodeBase*>(MemoryManager::Instance().Allocate(0x40, 0, false));
+    NodeBase* memory = static_cast<NodeBase*>(operator new(0x40));
     NodeBase* node;
     if (memory)
     {

@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <atomic>
 #include <windows.h>
@@ -57,8 +58,8 @@ struct SlotOwner
     uint32_t unk04;
     uint32_t unk08;
     uint32_t count;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint64_t unk18;
     uint64_t unk20;
     SlotEntry* entries;
@@ -85,7 +86,7 @@ void BGSCellNumericIDArrayMap_Clear(BGSCellNumericIDArrayMap* object)
                     }
                     BSTArrayBase_dtor(&array->size);
                     BSTArrayHeapAllocator_dtor(array);
-                    MemoryManager::Instance().Deallocate((BGSCellNumericIDArrayMap*)array, false);
+                    operator delete((BGSCellNumericIDArrayMap*)array);
                 }
                 entry->unk10 = 0;
             }
@@ -96,8 +97,8 @@ void BGSCellNumericIDArrayMap_Clear(BGSCellNumericIDArrayMap* object)
     {
         owner->count = 0;
     }
-    owner->unk10 = owner->count;
-    owner->unk14 = owner->count;
+    owner->uiFree = owner->count;
+    owner->uiLastFree = owner->count;
 }
 }   // namespace ns_BGSCellNumericIDArrayMap_Clear
 
@@ -363,10 +364,6 @@ struct WorldspaceCellMap {
     };
 };
 
-inline void operator delete(void* p) {
-    MemoryManager::Instance().Deallocate(p, false);
-}
-
 class BGSSaveLoadReferencesMap {
 public:
     // Clear
@@ -607,7 +604,7 @@ void BSTScatterTableBase_KillTable_uint_BSTArray_BSContainer_HashMapDeleter(BSTS
                         }
                         BSTArrayBase_dtor(&holder->base);
                         BSTArrayHeapAllocator_dtor(&holder->allocator);
-                        MemoryManager::Instance().Deallocate(holder, false);
+                        operator delete(holder);
                     }
                     entry->pNext = 0;
                 }
@@ -616,7 +613,7 @@ void BSTScatterTableBase_KillTable_uint_BSTArray_BSContainer_HashMapDeleter(BSTS
         }
         if (abFreeMemory) {
             void* memory = table->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             table->uiSize = 0;
             table->pTable = 0;
         }
@@ -672,7 +669,7 @@ void BSTScatterTableBase_KillTable_BGSCellNumericIDArrayMap_BSContainer(BSTScatt
                 {
                     BGSCellNumericIDArrayMap_Clear((OwnedObject*)object);
                     BSTScatterTableBase_dtor_uint_BSTArray(&object->unk08);
-                    MemoryManager::Instance().Deallocate((OwnedObject*)object, false);
+                    operator delete((OwnedObject*)object);
                 }
                 pentry->pNext = 0;
             }
@@ -681,7 +678,7 @@ void BSTScatterTableBase_KillTable_BGSCellNumericIDArrayMap_BSContainer(BSTScatt
         if (abFreeMemory)
         {
             BSTScatterTableEntry_unsigned_int_BGSCellNumericIDArrayMap_ptr* released = self->pTable;
-            MemoryManager::Instance().Deallocate((OwnedObject*)released, false);
+            ourFree((OwnedObject*)released);
             self->uiSize = 0;
             self->pTable = nullptr;
         }
@@ -739,7 +736,7 @@ extern "C" int BSContainer_HashMapDeleter_operator_call_uint_BSTArray(Alloc* sel
         }
         BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(apItem) + 0x10);
         BSTArrayHeapAllocator_dtor(apItem);
-        MemoryManager::Instance().Deallocate(apItem, false);
+        operator delete(apItem);
     }
     return BSContainer::Continue;
 }
@@ -761,8 +758,7 @@ uint32_t BSContainer_HashMapDeleter_operator_call_BGSCellNumericIDArrayMap(char*
     if (apItem != 0) {
         BGSCellNumericIDArrayMap_Clear(apItem);
         BSTScatterTableBase_dtor_uint_BSTArray((apItem + 0x8));
-        int value3 = MemoryManager_Instance_uiinitFence;
-        if (value3 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(apItem, false);
@@ -783,7 +779,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSTScatterTableDefaultK
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -804,7 +800,7 @@ BSTScatterTableEntry_unsigned_int_BGSCellNumericIDArrayMap_ptr* BSTScatterTableE
     pNext = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -831,7 +827,7 @@ BGSCellNumericIDArrayMap* BGSCellNumericIDArrayMap_scalar_deleting_dtor(BGSCellN
 	BSTScatterTableBase_dtor_uint_BSTArray(&apThis->k8);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

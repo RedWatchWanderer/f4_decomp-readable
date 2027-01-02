@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
@@ -32,9 +33,6 @@ struct MemoryContext {
 
 class NiMemObject {
 public:
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 
 class NiRefObject : public NiMemObject {

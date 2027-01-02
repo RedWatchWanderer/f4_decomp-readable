@@ -872,7 +872,7 @@ struct Unknown_Settings {
     uint64_t unk1c8;
     uint64_t unk1d0;
     uint64_t unk1d8;
-    uint32_t unk1e0;
+    uint32_t uiMenuMode;
 };
 
 // Updates the effects the spell already has on the target once its 3D is loaded; on the player, also removes the
@@ -905,7 +905,7 @@ void MagicTarget::StartSpell(MagicItem* apSpell)
             for (uint32_t i = 0; i < gatherSpellEffects.Effects.size; ++i) {
                 gatherSpellEffects.Effects.Data()[i]->UpdateEffect(0.0f);
             }
-            if (ptargetREFR == TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unk1e0 > 0) {
+            if (ptargetREFR == TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuMode > 0) {
                 Unknown_DoneEffectGatherFunctor gatherDoneEffects;
                 ActiveEffectList* pDoneList = GetActiveEffectList();
                 if (pDoneList) {

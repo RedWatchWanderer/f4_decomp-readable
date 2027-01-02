@@ -36,7 +36,7 @@
 #include "shared/StreamRequestKey.h"
 #include "shared/TreeNode.h"
 #include "shared/VolInt.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "shared/Sink.h"
 #include "types/BGSTerrainNode.h"
@@ -433,7 +433,7 @@ void BGSBtrDB::DBTraits::Create(BSTSmartPointer<BSResource::Stream, BSTSmartPoin
 
     if (BSStream_Load_char_NiBinaryStream(&kstream, apNameText, &nibinaryStream))
     {
-        void* mem = MemoryManager::Instance().Allocate(0x28, 0, false);
+        void* mem = operator new(0x28);
         BGSTerrainChunk* chunk = (BGSTerrainChunk*)mem;
         if (chunk != nullptr)
             chunk = (BGSTerrainChunk*)BGSTerrainChunk_ctor(chunk, arArgs.pNode, &kstream, arArgs.iCellX, arArgs.iCellY);
@@ -452,7 +452,7 @@ void BGSBtrDB::DBTraits::Create(BSTSmartPointer<BSResource::Stream, BSTSmartPoin
     if (pObjectRefMap != nullptr)
     {
         BSTScatterTableBase_dtor_NiObjectNET(&((ObjectRefMap*)pObjectRefMap)->mPol);
-        MemoryManager::Instance().Deallocate(pObjectRefMap, false);
+        operator delete(pObjectRefMap);
     }
     NiRefObject* refObject = (NiRefObject*)kstream.spNodeReferences;
     kstream.pObjectRefMap = nullptr;
@@ -472,7 +472,7 @@ void BGSTerrainChunk_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void BGSBtrDB_DBTraits_Destroy(void** arpChunk) {
@@ -1740,36 +1740,25 @@ struct LocalDB
 void BGSTerrainChunk_AttachWater(bool abSet)
 {
     struct { __int64 q[2]; } lframe;
-    __int64 v1003;
     __int64 v1004;
     __int64 v1005;
     __int64 v_lh2;
-    __int64 v1006;
-    __int64 v1007;
-    __int64 v1008;
     __int64 v1022;
     __int64 v1023;
     __int64 v1024;
     __int64 v1025;
-    __int64 v1026;
     __int64 v_lh1;
     __int64 v1040;
     __int64 v1041;
-    __int64 v1042;
     unsigned char releaseEntryAction;
-    __int64 v1057;
     __int64 v1062;
 
-    v1003 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
     bool flag = abSet;
     v1004 = (__int64)128;
-    v1005 = v1003 + (__int64)256;
+    v1005 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB + (__int64)256;
     v_lh2 = v1005;
-    v1006 = v1005 + (__int64)79360;
     do {
-        v1007 = (__int64)&v_lh2;
-        v1008 = v1006;
-        BSResource_EntryBucketQueue_Process_lambda_ae42f537(v1008, v1007);
+        BSResource_EntryBucketQueue_Process_lambda_ae42f537(v1005 + (__int64)79360, (__int64)&v_lh2);
         v1004 = v1004 - (__int64)1;
     } while (v1004 != (__int64)0);
 
@@ -1778,23 +1767,20 @@ void BGSTerrainChunk_AttachWater(bool abSet)
     v1024 = (__int64)&lframe;
     *(__int64*)((char*)((__int64)&lframe)) = v1023;
     v1025 = (__int64)&v_lh1;
-    v1026 = v1022 + (__int64)384;
     *(__int64*)((char*)((__int64)&lframe) + 8) = v1025;
     v_lh1 = v1004;
-    BSResource_REntryCache_ForEach_lambda_2c828c22(v1026, v1024);
+    BSResource_REntryCache_ForEach_lambda_2c828c22(v1022 + (__int64)384, v1024);
 
     v1040 = v_lh1;
     if (v1040 != (__int64)0) {
         v1041 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
-        v1042 = v1040;
-        releaseEntryAction = BSResource_EntryDBBaseUtil_ReleaseEntryAction(v1042);
+        releaseEntryAction = BSResource_EntryDBBaseUtil_ReleaseEntryAction(v1040);
         if (releaseEntryAction != (unsigned char)0) {
             LocalDB* pDB = (LocalDB*)v1041;
-            v1057 = v1040;
             uint32_t uNext = pDB->field_14300 + 0x7f;
             uint32_t uSlot = uNext ^ (uNext & ~0x7fu);
             v1062 = (__int64)&pDB->maQueues[uSlot];
-            BSResource_EntryQueue_Push_BGSTerrainChunk(v1062, v1057);
+            BSResource_EntryQueue_Push_BGSTerrainChunk(v1062, v1040);
         }
     }
     return;
@@ -1826,36 +1812,25 @@ struct LocalDB
 void BGSTerrainChunk_SetMapMode(bool abSet)
 {
     struct { __int64 q[2]; } lframe;
-    __int64 v1003;
     __int64 v1004;
     __int64 v1005;
     __int64 v_lh2;
-    __int64 v1006;
-    __int64 v1007;
-    __int64 v1008;
     __int64 v1022;
     __int64 v1023;
     __int64 v1024;
     __int64 v1025;
-    __int64 v1026;
     __int64 v_lh1;
     __int64 v1040;
     __int64 v1041;
-    __int64 v1042;
     unsigned char releaseEntryAction;
-    __int64 v1057;
     __int64 v1062;
 
-    v1003 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
     bool functor = abSet;
     v1004 = (__int64)128;
-    v1005 = v1003 + (__int64)256;
+    v1005 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB + (__int64)256;
     v_lh2 = v1005;
-    v1006 = v1005 + (__int64)79360;
     do {
-        v1007 = (__int64)&v_lh2;
-        v1008 = v1006;
-        BSResource_EntryBucketQueue_Process_lambda_ae42f537(v1008, v1007);
+        BSResource_EntryBucketQueue_Process_lambda_ae42f537(v1005 + (__int64)79360, (__int64)&v_lh2);
         v1004 = v1004 - (__int64)1;
     } while (v1004 != (__int64)0);
 
@@ -1864,23 +1839,20 @@ void BGSTerrainChunk_SetMapMode(bool abSet)
     v1024 = (__int64)&lframe;
     *(__int64*)((char*)((__int64)&lframe)) = v1023;
     v1025 = (__int64)&v_lh1;
-    v1026 = v1022 + (__int64)384;
     *(__int64*)((char*)((__int64)&lframe) + 8) = v1025;
     v_lh1 = v1004;
-    BSResource_REntryCache_ForEach_lambda_c5b4623b(v1026, v1024);
+    BSResource_REntryCache_ForEach_lambda_c5b4623b(v1022 + (__int64)384, v1024);
 
     v1040 = v_lh1;
     if (v1040 != (__int64)0) {
         v1041 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
-        v1042 = v1040;
-        releaseEntryAction = BSResource_EntryDBBaseUtil_ReleaseEntryAction(v1042);
+        releaseEntryAction = BSResource_EntryDBBaseUtil_ReleaseEntryAction(v1040);
         if (releaseEntryAction != (unsigned char)0) {
             LocalDB* pDB = (LocalDB*)v1041;
-            v1057 = v1040;
             uint32_t uNext = pDB->field_14300 + 0x7f;
             uint32_t uSlot = uNext ^ (uNext & ~0x7fu);
             v1062 = (__int64)&pDB->maQueues[uSlot];
-            BSResource_EntryQueue_Push_BGSTerrainChunk(v1062, v1057);
+            BSResource_EntryQueue_Push_BGSTerrainChunk(v1062, v1040);
         }
     }
     return;
@@ -2284,18 +2256,11 @@ uint64_t BSResource_RHandleType_operator_assign_BGSTerrainChunk(RHandleType*, ui
 
 uint32_t BGSTerrainChunk_lambda_e8842704_operator_call(lambda_e8842704* self, uint64_t aKey, uint64_t apEntry)
 {
-    RHandleType* value1 = self->h;
-    BSResource_RHandleType_operator_assign_BGSTerrainChunk(value1, apEntry);
-    RHandleType* value3 = self->h;
+    BSResource_RHandleType_operator_assign_BGSTerrainChunk(self->h, apEntry);
     CountTerrainChunkFunc* functor = self->aFunctor;
-    BSResource_Entry* value5 = value3->pEntry;
-    BGSTerrainChunk* value6 = value5->Data;
-    if (value6 != 0) {
-        BGSTerrainNode* value7 = value6->pNode;
-        if (value7 != 0) {
-            const BGSTerrainManager* value8 = functor->pManager;
-            BGSTerrainManager* value9 = value7->pManager;
-            if (value9 == value8) {
+    if (self->h->pEntry->Data != 0) {
+        if (self->h->pEntry->Data->pNode != 0) {
+            if (self->h->pEntry->Data->pNode->pManager == functor->pManager) {
                 functor->uiCount = (functor->uiCount + 1);
                 return BSContainer::Continue;
             }
@@ -2477,7 +2442,7 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
                     InsertIntoTable(newTable, newCap, e);
                 }
             }
-            Entry* e = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry), 0, false);
+            Entry* e = (Entry*)operator new(sizeof(Entry));
             if (e) {
                 BSResource_EntryBase_ctor_BSResourceEntryDB(e, arID);
                 e->pData18 = 0;
@@ -2619,7 +2584,7 @@ public:
 
     __forceinline static Entry* AllocEntry(const ID& arID)
     {
-        Entry* p = static_cast<Entry*>(MemoryManager::Instance().Allocate(sizeof(Entry), 0, false));
+        Entry* p = static_cast<Entry*>(operator new(sizeof(Entry)));
         if (p) {
             BSResource_EntryBase_ctor_BSResourceEntryDB(p, arID);
             p->pNext = 0;
@@ -4077,7 +4042,7 @@ struct Object
     void* field2;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -4090,7 +4055,7 @@ void* BSTObjectArena_ctor_BGSTerrainChunk(void* apArg1)
     obj->field4 = nullptr;
     obj->field1 = nullptr;
     obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -4104,8 +4069,8 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 struct Object
 {
     uint8_t pad0[0x18];
-    void* field1;
-    void* field2;
+    void* pNext;
+    void* Data;
     int32_t field3;
 };
 
@@ -4113,8 +4078,8 @@ void* BSResource_Entry_ctor_BGSTerrainChunk(void* apArg1, const BSResource::ID& 
 {
     BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
-    obj->field1 = nullptr;
-    obj->field2 = nullptr;
+    obj->pNext = nullptr;
+    obj->Data = nullptr;
     obj->field3 = 0;
     return apArg1;
 }
@@ -5200,7 +5165,7 @@ void BSResource_EntryDB_BGSBtrDB_DBTraits_dtor(BtrResourceEntryDatabase* databas
 
 inline void FreeEntryDatabase(void* block)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 
 BtrResourceEntryDatabase* BtrResourceEntryDatabase::BSResource_EntryDB_BGSBtrDB_DBTraits_scalar_deleting_dtor(uint32_t deleteFlags)
@@ -5228,7 +5193,7 @@ BGSTerrainChunk* BGSTerrainChunk::BGSTerrainChunk_scalar_deleting_dtor(uint32_t 
     BGSTerrainChunk_dtor();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5248,7 +5213,7 @@ void* ReleaseTrackedAllocation(void* object, uint32_t flags)
     BSFixedString_dtor(base + 0x20);
     BGSBtrDB_DBTraits_ArgsType_dtor(base);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(base, false);
+        operator delete(base);
     }
     return object;
 }
@@ -5934,7 +5899,7 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(BSResource_Entry* object, void*
 // Allocates a heap object, initialises its base and clears its trailing fields.
 BSResource_Entry* BSResource_REntryCache_Create_BGSTerrainChunk(void* owner, void* arID)
 {
-    BSResource_Entry* object = static_cast<BSResource_Entry*>(MemoryManager::Instance().Allocate(sizeof(BSResource_Entry), 0, false));
+    BSResource_Entry* object = static_cast<BSResource_Entry*>(operator new(sizeof(BSResource_Entry)));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->pNext = 0;

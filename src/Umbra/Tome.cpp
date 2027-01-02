@@ -82,27 +82,27 @@ struct Object
 
 struct Arg1
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
+	unsigned int v_0;
+	unsigned int v_1;
+	unsigned int v_2;
 };
 
 struct Arg2
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
+	unsigned int v_0;
+	unsigned int v_1;
+	unsigned int v_2;
 };
 
 void Umbra_Tome_getBounds(Object* apThis, Arg1* apArg1, Arg2* apArg2)
 {
-	apArg1->u0 = apThis->u14;
-	apArg1->u4 = apThis->u18;
-	apArg1->u8 = apThis->u1c;
-	apArg2->u0 = apThis->u20;
-	apArg2->u4 = apThis->u24;
+	apArg1->v_0 = apThis->u14;
+	apArg1->v_1 = apThis->u18;
+	apArg1->v_2 = apThis->u1c;
+	apArg2->v_0 = apThis->u20;
+	apArg2->v_1 = apThis->u24;
 	unsigned int u282 = apThis->u28;
-	apArg2->u8 = u282;
+	apArg2->v_2 = u282;
 }
 
 // @f4 0x1428a3d70

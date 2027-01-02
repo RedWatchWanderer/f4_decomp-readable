@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x1404e31f0
 // Shared/TESForms/Gameplay/TESScript.cpp
@@ -22,11 +22,6 @@ public:
                                  BSSimpleList<ScriptVariable*>* pCopyToList,
                                  Script* apUnused);
 };
-
-inline void* operator new(size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
 
 // Allocates one list node holding the copied variable, or returns null.
 inline BSSimpleList<ScriptVariable*>* NewListNode(ScriptVariable* apCopy)

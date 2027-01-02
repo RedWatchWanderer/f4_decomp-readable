@@ -11,6 +11,7 @@
 #include <memory>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <stdio.h>
 #include <stdarg.h>
@@ -619,15 +620,14 @@ struct Info   // the members used here
 
 uint8_t BSSystemDir_GetInfo(BSSystemDir* self, Info* arInfo)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftCreationTime);
-    *reinterpret_cast<uint64_t*>(&arInfo->CreateTime) = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftLastAccessTime);
-    *reinterpret_cast<uint64_t*>(arInfo) = value3;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftLastWriteTime);
-    *reinterpret_cast<uint64_t*>(&arInfo->ModifyTime) = value5;
-    const uint32_t value7 = self->FindData_.nFileSizeLow;
+    const uint64_t ftCreationTime = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftCreationTime);
+    *reinterpret_cast<uint64_t*>(&arInfo->CreateTime) = ftCreationTime;
+    const uint64_t ftLastAccessTime = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftLastAccessTime);
+    *reinterpret_cast<uint64_t*>(arInfo) = ftLastAccessTime;
+    const uint64_t ftLastWriteTime = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftLastWriteTime);
+    *reinterpret_cast<uint64_t*>(&arInfo->ModifyTime) = ftLastWriteTime;
     const uint32_t fileSizeHigh = self->FindData_.nFileSizeHigh;
-    arInfo->uiFileSize = ((static_cast<uint64_t>(fileSizeHigh) << 0x20) | static_cast<uint64_t>(value7));
+    arInfo->uiFileSize = ((static_cast<uint64_t>(fileSizeHigh) << 0x20) | static_cast<uint64_t>(self->FindData_.nFileSizeLow));
     return 1;
 }
 }   // namespace ns_BSSystemDir_GetInfo
@@ -643,7 +643,7 @@ Sky* Sky_ctor(void* memory);
 
 inline void* AllocateSky()
 {
-    return MemoryManager::Instance().Allocate(0x480, 0, false);
+    return operator new(0x480);
 }
 
 struct AllocationContextScope
@@ -720,7 +720,7 @@ inline uint8_t * acc_0x18_0(uint8_t *r) { return *(uint8_t * *)(r + 0x18); }
 
 uint8_t * BarterFindFunctor_GetOriginalReference(BarterFindFunctor* self, uint8_t *a1, layout::BGSInventoryItem* a2)
 {
-    int v1;
+    int bits;
     uint8_t *originalReference;
     uint64_t home_8;
 
@@ -728,10 +728,10 @@ uint8_t * BarterFindFunctor_GetOriginalReference(BarterFindFunctor* self, uint8_
     do {
         if (v3 == 0) break;
         originalReference = ExtraDataList_GetOriginalReference(acc_0x18_0((uint8_t *)(v3)),(uint8_t *)(&home_8));
-        v1 = *(int *)originalReference;
-        self->hOriginalRef.iBits = v1;
+        bits = *(int *)originalReference;
+        self->hOriginalRef.iBits = bits;
         v3 = v3->spNextStack.pPtr;
-    } while (v1 == BSUntypedPointerHandle_21_5_hNull);
+    } while (bits == BSUntypedPointerHandle_21_5_hNull);
     *(uint32_t *)a1 = self->hOriginalRef.iBits;
     return a1;
 }
@@ -781,10 +781,8 @@ unsigned int BSSystemFile_GetSizeOfFile(unsigned __int64 apcPath, Arg1* auiSize)
 	if (!(File.uiFlags & 0x3fffffff))
 	{
 	unsigned int doGetSize = BSSystemFile_DoGetSize(&File, auiSize);
-	unsigned int v0 = doGetSize;
-	unsigned int v1 = (File.uiFlags & 0x80000000) | v0;
-	File.uiFlags = v1;
-	result = v0;
+	File.uiFlags = (File.uiFlags & 0x80000000) | doGetSize;
+	result = doGetSize;
 	}
 	else
 	{
@@ -1187,7 +1185,7 @@ template void BSTArray<TESFile*, BSTArrayHeapAllocator>::MoveItems(unsigned int,
 namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_NewItem {
 void* NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_NewItem()
 {
-    return MemoryManager::Instance().Allocate(24, 0, false);
+    return operator new(24);
 }
 }   // namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_NewItem
 
@@ -2483,7 +2481,7 @@ class TESFile;
 struct BSSimpleList_TESFile_ptr { TESFile* m_item; BSSimpleList_TESFile_ptr* m_pkNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void BSSimpleList_TESFile_RemoveAll(BSSimpleList_TESFile_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
@@ -2531,7 +2529,7 @@ extern "C" void NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_RemoveAll(N
             NiTListItem_TESForm_ptr* pkDel = pkCurr;
             pkCurr = pkCurr->m_pkNext;
             pkDel->m_element = 0;
-            MemoryManager::Instance().Deallocate(pkDel, false);
+            operator delete(pkDel);
         } while (pkCurr != nullptr);
     }
     self->m_kAllocator = 0;
@@ -2711,7 +2709,7 @@ void BSSimpleList_TESFile_RemoveHead(ItemList* list, NodeCallback apDeallocateFn
         else
         {
             BSSimpleList_TESFile_RemoveAll(pkNext, 0, 0);
-            MemoryManager::Instance().Deallocate(pkNext, false);
+            operator delete(pkNext);
         }
     }
     else
@@ -3133,7 +3131,7 @@ void std_unique_ptr_InitJL_std_default_delete_InitJL_Delete(Reference* reference
     if (object == NULL)
         return;
     BSJobs_JobList_dtor(object);
-    MemoryManager::Instance().Deallocate(object, false);
+    operator delete(object);
 }
 }   // namespace ns_std_unique_ptr_InitJL_std_default_delete_InitJL_Delete
 
@@ -3143,7 +3141,7 @@ namespace ns_std_unique_ptr_InitJL_std_default_delete_InitJL_reset {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -3457,7 +3455,7 @@ void init_StartsEnabledQuestsMap()
     StartsEnabledQuestsMap_uiFree = capacity;
     StartsEnabledQuestsMap_uiLastFree = capacity;
 
-    uint8_t* buffer = (uint8_t*)MemoryManager::Instance().Allocate((size_t)capacity << 4, 0, false);
+    uint8_t* buffer = (uint8_t*)ourMalloc((size_t)capacity << 4);
     StartsEnabledQuestsMap_pTable = buffer;
 
     if (buffer) {
@@ -3816,7 +3814,7 @@ void atexit_InitJL_spInitJL()
     void* value = InitJL_spInitJL;
     if (value != 0) {
         BSJobs_JobList_dtor(value);
-        MemoryManager::Instance().Deallocate(value, false);
+        operator delete(value);
     }
 }
 }   // namespace ns_atexit_InitJL_spInitJL

@@ -11,6 +11,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <functional>
 #include <utility>
 #include <atomic>
@@ -790,14 +791,11 @@ void GameScript_Internal_DistanceEventData_DumpToLogIfMatches(DistanceEventData*
         __int64 sixth;
         __int64 seventh;
     } locals;
-    __int64 value5;
-    __int64 value6;
     __int64 errorLogger;
     __int64 fourth2;
     __int64 third2;
-    layout::BSScript_Object* value4 = obj->pObject.pPtr;
-    if (value4 != 0) {
-        if (BSScript_Object_GetHandle(value4) == aObject) {
+    if (obj->pObject.pPtr != 0) {
+        if (BSScript_Object_GetHandle(obj->pObject.pPtr) == aObject) {
             if ((unsigned int)BSFixedString_QLength(aScriptName) != 0) {
                 if (BSScript_IsTypeOrParentType(aScriptName, obj->pObject.pPtr) == 0) return;
             }
@@ -805,10 +803,8 @@ void GameScript_Internal_DistanceEventData_DumpToLogIfMatches(DistanceEventData*
             locals.fifth = aScriptName;
             locals.sixth = aVM;
             locals.seventh = reinterpret_cast<__int64>(obj);
-            value5 = ((IVirtualMachine*)aVM)->GetErrorLogger();
-            value6 = (__int64)&locals;
-            errorLogger = value5;
-            BSScript_ICachedErrorMessage_ctor(value6);
+            errorLogger = ((IVirtualMachine*)aVM)->GetErrorLogger();
+            BSScript_ICachedErrorMessage_ctor((__int64)&locals);
             locals.first = (__int64)BSScript_Internal_CachedErrorMessageImpl_lambda_47fb9cba_vftable;
             fourth2 = (__int64)&locals.fourth;
             third2 = (__int64)&locals.third;
@@ -1187,7 +1183,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 
@@ -2703,7 +2699,7 @@ void DistanceEventData::GameScript_Internal_DistanceEventData_dtor() {
     BSScript::Object* held = pObject;
     if (held && BSScript_Object_DecRef(held) == 0) {
         BSScript_Object_dtor(held);
-        MemoryManager::Instance().Deallocate(held, false);
+        ourFree(held);
     }
 }
 }   // namespace ns_GameScript_Internal_DistanceEventData_dtor
@@ -2815,7 +2811,7 @@ extern "C" BSTSmartPointer_GameScript_Internal_DistanceEventData* BSTSmartPointe
         }
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2841,7 +2837,7 @@ CachedErrorMessageImpl_403c2f17* CachedErrorMessageImpl_403c2f17::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2867,7 +2863,7 @@ CachedErrorMessageImpl_47fb9cba* CachedErrorMessageImpl_47fb9cba::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2893,7 +2889,7 @@ CachedErrorMessageImpl_6706071d* CachedErrorMessageImpl_6706071d::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2919,7 +2915,7 @@ CachedErrorMessageImpl_7bc3597f* CachedErrorMessageImpl_7bc3597f::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2932,7 +2928,7 @@ extern uint8_t std_Func_base_vftable_DistanceEventData[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_DistanceEventData(void** self, uint32_t flags) {
@@ -3063,7 +3059,7 @@ DistanceEventHandler* Destroy(DistanceEventHandler* self, unsigned int flags)
     BSTSingletonSDMBase_pinstanceS_DistanceEventHandler = 0;
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3823,16 +3819,16 @@ void* std_Func_impl_Get_lambda_a3690e09(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_a3690e09
 
 // @f4 0x14147f390  VC/functional:516
-class NiPointer {
+class std___Func_class {
 public:
     bool std_Func_class_Local_DistanceEventData();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_DistanceEventData()
+bool std___Func_class::std_Func_class_Local_DistanceEventData()
 {
     return _Impl == this;
 }

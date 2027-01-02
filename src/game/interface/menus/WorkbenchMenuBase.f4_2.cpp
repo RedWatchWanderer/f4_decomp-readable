@@ -22,7 +22,7 @@
 #include "types/ControlMap.h"
 #include "enums/UserEvents.h"
 #include "NiPointer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140bea0e0  game/interface/menus/WorkbenchMenuBase.cpp:112
 namespace ns_WorkbenchMenuBase_ctor {
@@ -144,7 +144,6 @@ class ExtraDataList {
 public:
     // src: PC_PDB_2019 (bound name)
     ExtraDataList();
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     uint8_t pad00[0x28];
 };
 

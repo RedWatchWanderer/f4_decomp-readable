@@ -31,6 +31,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140648cd0  bsmain/BSModelDB.h:365
 namespace ns_Precipitation_lambda_3763db3e_ctor {
@@ -351,20 +352,20 @@ struct Precipitation
 struct Object3
 {
     uint8_t pad0[0x320];
-    Object5* m320;
+    Object5* spWetnessEnvMap;
 };
 
 struct Object4
 {
     uint8_t pad0[0x8];
-    int m8;
+    int m_uiRefCount;
 };
 
 struct Object5
 {
     virtual void vf0();
     virtual void vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 extern Object3* BSShaderManager_St;
@@ -388,17 +389,17 @@ void Precipitation::SetWetnessEnvMap(BSFixedString* arName)
         BSResource_RHandleType_operator_assign_TESDataHandler(&hWaterEnvMapTexture, 0);
         Object3* value1 = BSShaderManager_St;
         Object4* value2 = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
-        if (value1->m320 != (void*)value2)
+        if (value1->spWetnessEnvMap != (void*)value2)
         {
-            Object5* value4 = value1->m320;
+            Object5* value4 = value1->spWetnessEnvMap;
             if (value2 != 0)
             {
-                _InterlockedIncrement((long*)&value2->m8);
+                _InterlockedIncrement((long*)&value2->m_uiRefCount);
             }
-            value1->m320 = (Object5*)value2;
+            value1->spWetnessEnvMap = (Object5*)value2;
             if (value4 != 0)
             {
-                long count0 = _InterlockedDecrement((long*)&value4->m8);
+                long count0 = _InterlockedDecrement((long*)&value4->m_uiRefCount);
                 if (count0 == 0)
                 {
                     void* vtable = *(void**)value4;
@@ -474,6 +475,16 @@ void Precipitation::UpdateWetnessEnvMap()
 
 // @f4 0x140649110  shared/sky/Precipitation.cpp:85
 namespace ns_Precipitation_ctor {
+struct Precipitation
+{
+    char pad0[0x78];
+    uint64_t hWaterEnvMapTexture; // +0x78
+    uint64_t spCurrentPrecip; // +0x80
+    uint64_t spLastPrecip; // +0x88
+    uint32_t fLastCubeSize; // +0x90
+    uint32_t fCurrentParticleDensity; // +0x94
+};
+
 uint64_t Precipitation_OcclusionMapData_ctor(uint64_t);
 uint64_t BSFixedString_ctor(uint64_t);
 
@@ -483,15 +494,16 @@ extern float Precipitation_fCurrentCubeSize;
 
 uint64_t Precipitation_ctor(uint64_t self)
 {
+    Precipitation* pThis = reinterpret_cast<Precipitation*>(self);
     *reinterpret_cast<uint64_t*>((self + 16) - 0x10) = reinterpret_cast<uintptr_t>(Precipitation_vftable);
     Precipitation_OcclusionMapData_ctor((self + 16));
     BSFixedString_ctor(self + 0x70);
-    *reinterpret_cast<uint64_t*>(self + 0x78) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x80) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x88) = static_cast<uint64_t>(0);
+    pThis->hWaterEnvMapTexture = static_cast<uint64_t>(0);
+    pThis->spCurrentPrecip = static_cast<uint64_t>(0);
+    pThis->spLastPrecip = static_cast<uint64_t>(0);
     const float value7 = real_45800000;
-    *reinterpret_cast<uint32_t*>(self + 0x90) = 0x45800000;
-    *reinterpret_cast<uint32_t*>(self + 0x94) = 0x3f800000;
+    pThis->fLastCubeSize = 0x45800000;
+    pThis->fCurrentParticleDensity = 0x3f800000;
     *reinterpret_cast<uint64_t*>(self + 0x98) = 0x3f800000;
     Precipitation_fCurrentCubeSize = value7;
     return self;
@@ -552,12 +564,11 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
 {
     apThis->spCamera_m_pObject = 0;
     apThis->spAccumulator_m_pObject = 0;
-    void* result2 = MemoryManager::Instance().Allocate(0x1a0, 0, false);
+    void* result2 = operator new(0x1a0);
     void* value4;
     if (result2 != 0)
     {
-        void* result3 = BSCullingProcess_ctor(result2, 0);
-        value4 = result3;
+        value4 = BSCullingProcess_ctor(result2, 0);
     }
     else
     {
@@ -568,8 +579,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
     Object2* value8;
     if (result5 != 0)
     {
-        Object2* result6 = NiCamera_ctor(result5);
-        value8 = result6;
+        value8 = NiCamera_ctor(result5);
     }
     else
     {
@@ -594,12 +604,11 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
             }
         }
     }
-    void* result9 = MemoryManager::Instance().Allocate(0x590, 0, false);
+    void* result9 = operator new(0x590);
     Object4* value15 = 0;
     if (result9 != 0)
     {
-        Object4* result10 = BSShaderAccumulator_ctor(result9, BRCM_NORMAL);
-        value15 = result10;
+        value15 = BSShaderAccumulator_ctor(result9, BRCM_NORMAL);
     }
     if ((void*)apThis->spAccumulator_m_pObject != value15)
     {
@@ -1631,7 +1640,7 @@ void* BSCuller_scalar_deleting_dtor(void* object, uint32_t flags)
     BSCuller_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1646,7 +1655,7 @@ void* Precipitation_scalar_deleting_dtor(void* object, uint32_t flags)
     Precipitation_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1662,7 +1671,7 @@ void* CullingJob_SubGroup_scalar_deleting_dtor(void* object, uint32_t flags)
     CullingJob_SubGroup_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2021,8 +2030,7 @@ uint64_t BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPag
     uint64_t result;
     Page* value131 = self->pHead;
     Page* pnext = value131->pNext;
-    Page* value231 = self->pCurr;
-    if (value131 == value231) {
+    if (value131 == self->pCurr) {
         self->ppTail = reinterpret_cast<Page**>(self);
         self->pCurrAddPos = nullptr;
         self->pCurrHeadPos = nullptr;
@@ -2035,8 +2043,7 @@ uint64_t BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPag
         self->pHead = pnext;
         result = callResult571;
     } else {
-        Page* value761 = self->pAvail;
-        value131->pNext = value761;
+        value131->pNext = self->pAvail;
         Page* value871 = self->pHead;
         self->pHead = pnext;
         self->pAvail = value871;
@@ -2201,10 +2208,10 @@ void StateOwner::NiCullingProcess_SetCustomCullPlanes(const RecordState& arPlane
 namespace ns_BSParticleShaderCubeEmitter_SetOcclusionWorldViewProj {
 struct XMMATRIX
 {
-    __m128 data0;
-    __m128 data1;
-    __m128 data2;
-    __m128 data3;
+    __m128 r_0;
+    __m128 r_1;
+    __m128 r_2;
+    __m128 r_3;
 };
 
 struct BSParticleShaderCubeEmitter
@@ -2219,10 +2226,10 @@ struct BSParticleShaderCubeEmitter
 
 void BSParticleShaderCubeEmitter::SetOcclusionWorldViewProj(const XMMATRIX* aOcclusionWorldViewProj)
 {
-    data0 = aOcclusionWorldViewProj->data0;
-    data1 = aOcclusionWorldViewProj->data1;
-    data2 = aOcclusionWorldViewProj->data2;
-    data3 = aOcclusionWorldViewProj->data3;
+    data0 = aOcclusionWorldViewProj->r_0;
+    data1 = aOcclusionWorldViewProj->r_1;
+    data2 = aOcclusionWorldViewProj->r_2;
+    data3 = aOcclusionWorldViewProj->r_3;
 }
 }   // namespace ns_BSParticleShaderCubeEmitter_SetOcclusionWorldViewProj
 

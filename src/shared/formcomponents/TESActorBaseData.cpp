@@ -27,6 +27,7 @@
 #include "shared/Form.h"
 #include "shared/FACTION_RANK.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiTMapItem.h"
 #include "Setting.h"
 #include "types/TESFaction.h"
@@ -440,7 +441,7 @@ void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* storage);
 
 inline void FreeTemplateForms(void* forms)
 {
-    MemoryManager::Instance().Deallocate(forms, false);
+    operator delete[](forms);
 }
 
 inline void BSTArray_FACTION_RANK::Clear()
@@ -2222,17 +2223,13 @@ uint64_t TESActorBaseData_IsActorBaseInTemplateHierarchy(uint64_t);
 void TESActorBaseData_lambda_94e5e77e_operator_call(lambda_94e5e77e* self, TESForm* apTemplate)
 {
     if (apTemplate != 0) {
-        const uint64_t value101 = reinterpret_cast<uint64_t>(self->apCheckBase);
-        const uint64_t value161 = *reinterpret_cast<const uint64_t*>(value101);
+        const uint64_t value161 = *reinterpret_cast<const uint64_t*>(self->apCheckBase);
         if (reinterpret_cast<uint64_t>(apTemplate) == value161) {
-            const uint64_t value241 = reinterpret_cast<uint64_t>(self->bretval);
-            *reinterpret_cast<uint8_t*>(value241) = 1;
+            *reinterpret_cast<uint8_t*>(self->bretval) = 1;
         } else {
-            const uint8_t value371 = apTemplate->cFormType;
-            if (value371 == 0x2d) {
+            if (apTemplate->cFormType == 0x2d) {
                 const uint64_t callResult431 = TESActorBaseData_IsActorBaseInTemplateHierarchy(value161);
-                const uint64_t value481 = reinterpret_cast<uint64_t>(self->bretval);
-                *reinterpret_cast<uint8_t*>(value481) = static_cast<uint8_t>(callResult431);
+                *reinterpret_cast<uint8_t*>(self->bretval) = static_cast<uint8_t>(callResult431);
             }
         }
     }
@@ -3046,7 +3043,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3070,7 +3067,7 @@ BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* BSTScatterTableEntry_TESLe
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3091,7 +3088,7 @@ void* DeleteNiTMapTESFormBool(void* object, uint32_t flags) {
     NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll(object);
     NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3116,7 +3113,7 @@ void NiFree_NiMemoryDefines(void* memory);
 
 inline void FreeMap(NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool* map)
 {
-    MemoryManager::Instance().Deallocate(map, false);
+    operator delete(map);
 }
 
 NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool* NiTMapBase_scalar_deleting_dtor_TESForm(NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool* map, uint32_t deletionFlags)
@@ -3159,7 +3156,7 @@ TESActorBaseData* TESActorBaseData_scalar_deleting_dtor(TESActorBaseData* self, 
     BSTArrayHeapAllocator_dtor(&self->FactionsA);
     self->vftable = (void*)BaseFormComponent_vftable;
     if ((flag & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3262,7 +3259,7 @@ void BSTSmallArrayHeapAllocator_1024_Allocate(void* apArg1, void* auiMinNewSize,
 namespace ns_DFALL_NiTMapItem_TESForm_bool_Allocate {
 void* DFALL_NiTMapItem_TESForm_bool_Allocate()
 {
-    return MemoryManager::Instance().Allocate(24, 0, false);
+    return operator new(24);
 }
 }   // namespace ns_DFALL_NiTMapItem_TESForm_bool_Allocate
 
@@ -3395,7 +3392,7 @@ template void BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESLevCharacter
 namespace ns_DFALL_NiTMapItem_TESForm_bool_Deallocate {
 void DFALL_NiTMapItem_TESForm_bool_Deallocate(void*, void* p)
 {
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete(p);
 }
 }   // namespace ns_DFALL_NiTMapItem_TESForm_bool_Deallocate
 
@@ -3421,7 +3418,7 @@ public:
 void NiTMap<TESForm*, bool>::DeleteItem(NiTMapItem<TESForm*, bool>* pkItem)
 {
     pkItem->m_val = false;
-    MemoryManager::Instance().Deallocate(pkItem, false);
+    operator delete(pkItem);
 }
 }   // namespace ns_NiTMap_TESForm_bool_DeleteItem
 
@@ -3656,7 +3653,7 @@ class NiTMap;
 // src: RTTI and modding community, map item allocation.
 NiTMapItem<TESForm*, bool>* NiTMap_TESForm_bool_NewItem(NiTMap<TESForm*, bool>*)
 {
-    return static_cast<NiTMapItem<TESForm*, bool>*>(MemoryManager::Instance().Allocate(sizeof(NiTMapItem<TESForm*, bool>), 0, false));
+    return static_cast<NiTMapItem<TESForm*, bool>*>(operator new(sizeof(NiTMapItem<TESForm*, bool>)));
 }
 }   // namespace ns_NiTMap_TESForm_bool_NewItem
 

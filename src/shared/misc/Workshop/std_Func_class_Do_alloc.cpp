@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include <memory>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 
 extern char std_Func_impl_vftable_lambda_1e2e2f32;
@@ -24,11 +24,6 @@ struct Callback
     void* space[3];
     Implementation* implementation;
 };
-
-inline void* operator new(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
 // Stores a heap copy of a three-pointer closure in a callback wrapper.
 void std_Func_class_Do_alloc_lambda_1e2e2f32(Callback* callback, Closure& _Val)

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -164,8 +165,6 @@ public:
 
 	void Copy(PackageTarget* apOther);
 
-	static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-	static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 	uint8_t eTargType;
 	TESForm* pObject;
@@ -1627,7 +1626,7 @@ public:
 
 class TESPackage {
 public:
-    TESObjectCELL* GetLocationCell(Actor* actor);
+    TESObjectCELL* GetSecondLocationCell(Actor* actor);
 
     uint8_t pad00[0x24];
     uint8_t PackData_cPackType;
@@ -1649,7 +1648,7 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 TESObjectCELL* TESObjectREFR_GetPackageStartLocationInteriorCell(Actor* actor);
 
 // src: reasoned name (TESPackage from RTTI; resolves PackageLocation cell for an actor)
-TESObjectCELL* TESPackage::GetLocationCell(Actor* apActor) {
+TESObjectCELL* TESPackage::GetSecondLocationCell(Actor* apActor) {
     TESObjectCELL* result = 0;
     PackageLocation* pLoc = TESPackage_GetPackageSecondLocation(this);
     if (!pLoc || PackageLocation_GetLocType(pLoc) == PLT_CURRLOC) {

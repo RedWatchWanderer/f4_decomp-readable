@@ -10,7 +10,7 @@
 #include "BSFixedString.h"
 #include "enums/BS_TASK_STATE.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402e5200  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
@@ -55,6 +55,14 @@ bool BGSArtObject_lambda_4b841932_operator_call(void* context, ManagedObject* co
 }   // namespace ns_BGSArtObject_lambda_4b841932_operator_call
 
 // @f4 0x1402e52b0  shared/tesforms/objects/BGSArtObject.cpp:41
+struct BGSArtObject
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+    char pad1B[0xAD];
+    uint32_t data; // +0xC8
+};
+
 uint64_t TESBoundObject_ctor();
 uint64_t BGSKeywordForm_ctor(uint64_t);
 uint64_t BGSModelMaterialSwap_ctor(uint64_t);
@@ -70,9 +78,9 @@ uint64_t BGSArtObject_ctor(uint64_t self)
     BGSKeywordForm_ctor(self + 0x68);
     BGSModelMaterialSwap_ctor(self + 0x88);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_TESBoundObject);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x81;
+    reinterpret_cast<BGSArtObject*>(self)->cFormType = 0x81;
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_BaseFormComponent);
-    *reinterpret_cast<uint32_t*>(self + 0xc8) = 0;
+    reinterpret_cast<BGSArtObject*>(self)->data = 0;
     *reinterpret_cast<uint64_t*>(self + 0x70) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_IKeywordFormBase);
     *reinterpret_cast<uint64_t*>(self + 0x88) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_BGSModelMaterialSwap);
     return self;
@@ -156,7 +164,7 @@ void* QueuedFile_QueueMe(void* object);
 // previous task when its last reference is dropped.  // src: RTTI (BGSArtObjectCloneTask)
 void* BGSArtObjectCloneTask_Create(NiPointer_BGSArtObjectCloneTask* slot, BGSArtObject* apArtObject)
 {
-    void* created = MemoryManager::Instance().Allocate(0xd0, 0, false);
+    void* created = operator new(0xd0);
     if (created)
         created = BGSArtObjectCloneTask_ctor(created, apArtObject);
 
@@ -1143,15 +1151,11 @@ struct ModelQueuedCollection : QueuedFile, PostFlushNotify {
     uint32_t BusyList;
 };
 
-static inline void HeapFree(void* block) {
-    MemoryManager::Instance().Deallocate(block, false);
-}
-
 // Destroys the queued collection and, when asked, returns its memory to the heap.
 ModelQueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BSModelDB_1(ModelQueuedCollection* self, unsigned int flags) {
     self->~ModelQueuedCollection();
     if (flags & 1)
-        HeapFree(self);
+        operator delete(self);
     return self;
 }
 }   // namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSModelDB_1
@@ -1180,7 +1184,7 @@ ConcreteFormFactory<BGSArtObject, 129>* ConcreteFormFactory_BGSArtObject_129_sca
 {
     object->ConcreteFormFactory<BGSArtObject, 129>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1211,7 +1215,7 @@ ConcreteFormFactory<BGSArtObject, 129>* ConcreteObjectFormFactory_BGSArtObject_1
 {
     object->ConcreteFormFactory<BGSArtObject, 129>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1228,7 +1232,7 @@ void* BGSArtObject_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSArtObject_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1243,7 +1247,7 @@ void* BGSArtObjectCloneTask_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSArtObjectCloneTask_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1259,7 +1263,7 @@ void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSModelDB_1(vo
     BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_1(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1313,7 +1317,7 @@ BGSArtObject* ConcreteFormFactory<BGSArtObject, static_cast<ENUM_FORM_ID>(129)>:
     const int initialized = 2;
 
     const size_t formSize = 0xd0;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSArtObject_ctor(storage);
     }

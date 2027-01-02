@@ -44,7 +44,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatGroup.h"
 #include "types/CombatAimController.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140fef110  game/ai/combat/CombatAimController.cpp:125
 namespace ns_CombatAimController_ctor {
@@ -3479,8 +3479,6 @@ class CombatProjectileDebugData {
 public:
     // One projectile's recorded path.  src: PC_PDB_2019 (class name).  Reasoned fields.
     struct ProjectileData {
-        static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
-
         BSTArray2<void*> LocationArray;
         NiPointerMember<Projectile> spProjectile;
     };

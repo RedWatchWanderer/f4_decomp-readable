@@ -1735,7 +1735,7 @@ public:
     char unk1D;
     char unk1E;
     char unk1F;
-    void * unk20;
+    void * pMovie;
 
     void * Scaleform_GFx_IMEManagerBase_GetActiveMovie();
 };
@@ -1743,7 +1743,7 @@ public:
 // Scaleform_GFx_IMEManagerBase_GetActiveMovie: returns the pointer stored at offset 0x20 of the object.
 void * Object20::Scaleform_GFx_IMEManagerBase_GetActiveMovie()
 {
-    return this->unk20;
+    return this->pMovie;
 }
 
 // @f4 0x1422e3230  Scaleform/kernel/sf_hash.h:1240
@@ -2008,12 +2008,12 @@ int64_t Scaleform_HashNode_GetHash_Movie(int64_t self)
   int64_t value1;
 
   int64_t result = 0x1505;
-  int64_t value3 = 8;
+  int64_t i = 8;
   do {
-    value1 = value3 - 1;
-    --value3;
+    value1 = i - 1;
+    --i;
     result = result * 0x1003f + (uint64_t)*(uint8_t *)(value1 + self);
-  } while (value3 != 0);
+  } while (i != 0);
   return result;
 }
 

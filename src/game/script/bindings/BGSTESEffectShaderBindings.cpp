@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <utility>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <new>
 #include "BSSpinLock.h"
@@ -306,7 +306,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_TESEffectShader(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -320,7 +320,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_TESEffectShader(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -538,7 +538,7 @@ TESEffectShader* BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(Variabl
 // @f4 0x1413e9b50  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction1 {
 public:
     bool BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_HasStub();
 
@@ -548,7 +548,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_HasStub()
+bool NativeFunction1::BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_HasStub()
 {
     return pStub != 0;
 }
@@ -557,7 +557,7 @@ bool TESFile::BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_HasStu
 // @f4 0x1413e9b60  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_TESEffectShader {
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_HasStub_TESEffectShader();
 
@@ -567,7 +567,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_HasStub_TESEffectShader()
+bool NativeFunction2::BSScript_NativeFunction2_HasStub_TESEffectShader()
 {
     return pStub != 0;
 }

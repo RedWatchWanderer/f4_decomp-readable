@@ -1173,6 +1173,18 @@ void TextLayerPrimitive::PinEntryBatches()
 }   // namespace ns_Scaleform_Render_TextLayerPrimitive_PinEntryBatches
 
 // @f4 0x142478330  Scaleform/render/Render_TextPrimitiveBundle.cpp:453
+namespace Scaleform
+{
+namespace Render
+{
+struct RenderQueueProcessor
+{
+    char pad0[0x48];
+    int64_t PrepareItemBuffer; // +0x48
+};
+}
+}
+
 extern uint64_t Scaleform_Render_TextPrepareBuffer_ProcessPrimitive(uint64_t, uint64_t);
 extern void Scaleform_Render_TextPrimitiveBundle_startPrimitive(uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -1181,7 +1193,7 @@ uint64_t Scaleform_Render_TextPrimitiveBundle_Prepare(int64_t self,int64_t item,
   if (*(int *)(qp + 0x2c) != 0) {
     return Scaleform::Render::RenderQueueItem_QIPrepareResult::QIP_Done;
   }
-  if (item != *(int64_t *)(qp + 0x48)) {
+  if (item != reinterpret_cast<Scaleform::Render::RenderQueueProcessor*>(qp)->PrepareItemBuffer) {
     Scaleform_Render_TextPrimitiveBundle_startPrimitive((uint64_t)(self - 0x38), (uint64_t)(item), (uint64_t)(qp + 0x48), (uint64_t)(qp));
   }
   uint64_t processPrimitive = Scaleform_Render_TextPrepareBuffer_ProcessPrimitive((uint64_t)(qp + 0x48), (uint64_t)(waitForCache));

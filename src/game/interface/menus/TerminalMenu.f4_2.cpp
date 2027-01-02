@@ -17,6 +17,7 @@
 #include "TESForm.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <utility>
 #include "BSTArray_inst.h"
 #include "shared/BSInputEventUser.h"
@@ -2999,7 +3000,7 @@ protected:
 
 class DynamicMemoryManagementPol {
 public:
-    static void Deallocate(void* memory) { ::MemoryManager::Instance().Deallocate(memory, false); }
+    static void Deallocate(void* memory) { operator delete[](memory); }
 };
 
 template <class CharT, int MAXSIZE, class Policy>

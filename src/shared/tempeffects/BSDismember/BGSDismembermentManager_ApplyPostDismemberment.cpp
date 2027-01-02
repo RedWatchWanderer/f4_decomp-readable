@@ -6,7 +6,7 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
 #include "BSSpinLock.h"
@@ -28,16 +28,6 @@
 #include "shared/BSStaticStringT.h"
 #include "shared/BSTAtomicValue.h"
 #include "NiPointer.h"
-
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-inline void operator delete(void* apPtr) throw()
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 class BSCombinedTriShape;
 class BSDynamicTriShape;

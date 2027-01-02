@@ -1,5 +1,6 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <ctype.h>
 #include "types/ScrapHeap.h"
@@ -7,7 +8,6 @@ class BSLog {
 public:
     char storage[0x58];
     BSLog(const char*,const char*,bool,unsigned,unsigned);
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 };
 extern void BSFixedString_ctor(BSFixedString*);
 extern void BSFixedString_dtor(BSFixedString*);

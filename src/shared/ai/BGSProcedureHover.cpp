@@ -25,7 +25,7 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/BSPathingRequest.h"
 #include "shared/IProcedureTreeExecState.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TESObjectCELL.h"
 #include "AIProcess.h"
 #include "Actor.h"
@@ -36,6 +36,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "types/BGSProcessContext.h"
+#include "types/BGSProcessParams.h"
 
 struct BSPathingFaceTarget;
 
@@ -366,8 +368,7 @@ public:
 
 uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arContext);
-    const uint64_t processingActor = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t processingActor = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(arContext));
     const uint64_t callResult1 = Actor_DoesFly(processingActor);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
@@ -385,7 +386,6 @@ uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
         if (atomicValue9 != 0) {
             return callResult2;
         }
-        const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value7);
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_66*>(value7)->Invoke(1);
         return callResult3;
     }
@@ -399,7 +399,6 @@ uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
     if (atomicValue9 != 0) {
         return callResult2;
     }
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value7);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_66*>(value7)->Invoke(1);
     return callResult3;
 }
@@ -761,7 +760,7 @@ class IAIWorldLocation
 
 public:
     // src: reasoned name for the serialized location type identifier
-    virtual const BSFixedString& GetTypeName() const;
+    virtual const BSFixedString& QType() const;
     // src: PC_PDB_2019 0x140009460
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
 };
@@ -795,7 +794,7 @@ void BGSProcedureHoverExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, C
 
     if (bhasTargetLocation)
     {
-        apSaveGameBuffer->SaveString(pTargetLocation->GetTypeName().QString(), 0);
+        apSaveGameBuffer->SaveString(pTargetLocation->QType().QString(), 0);
         pTargetLocation->SaveGame(apSaveGameBuffer);
     }
 
@@ -1434,7 +1433,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureHover(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1452,7 +1451,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHover(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1468,7 +1467,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureHoverParamTypes(void* apA
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1485,7 +1484,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureHoverExecState(PolymorphicOb
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1498,7 +1497,7 @@ namespace ns_BSTDerivedCreator_BGSProcedureHover_IProcedure_scalar_deleting_dtor
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -1545,7 +1544,7 @@ void* BGSProcedureHover::BGSProcedureHover_scalar_deleting_dtor(unsigned int fla
 {
 	this->BGSProcedureHover::~BGSProcedureHover();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1589,7 +1588,7 @@ void* BGSProcedureHoverExecState_scalar_deleting_dtor(BGSProcedureHoverExecState
     apArg1->m0 = IProcedureTreeExecState_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

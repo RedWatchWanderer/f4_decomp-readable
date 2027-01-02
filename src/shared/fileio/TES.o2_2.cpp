@@ -15,7 +15,7 @@
 #include "BSTArray.inl"
 #include "NiPointer.h"
 #include "shared/BSTTuple.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140109010  bsresource/bsresourcestreamer.h:365
 // A 64-byte node of the pool; nodes are chained through next.
@@ -254,7 +254,7 @@ void BSResource_REntryCache_Destroy_BGSDistantObjectBlock(void* unused, void* ap
 
     BSResource_EntryBase_dtor(apEntry);
 
-    MemoryManager::Instance().Deallocate(apEntry, false);
+    operator delete(apEntry);
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_BGSDistantObjectBlock
 
@@ -271,7 +271,7 @@ void BSResource_REntryCache_Destroy_BGSDistantTreeBlock(void* unused, void* obje
 
     BSResource_EntryBase_dtor(object);
 
-    MemoryManager::Instance().Deallocate(object, false);
+    operator delete(object);
 }
 
 // @f4 0x1401099f0  bsresource/bsresourceentrycache.h:796
@@ -285,7 +285,7 @@ void BSResource_REntryCache_Destroy_BGSTerrainChunk(void*, Resource* apEntry)
     if (apEntry)
     {
         BSResource_EntryBase_dtor(apEntry);
-        MemoryManager::Instance().Deallocate(apEntry, false);
+        operator delete(apEntry);
     }
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_BGSTerrainChunk
@@ -327,7 +327,7 @@ void AddCellGrassTask_Finish()
 
 // @f4 0x140109b30  bsmain/BSUtilities.h:163
 namespace ns_FloatToInt {
-int FloatToIntTruncate(float afFloat)
+int FloatToInt(float afFloat)
 {
     return (int)afFloat;
 }

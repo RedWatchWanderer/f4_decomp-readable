@@ -4,7 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
@@ -21,17 +21,6 @@
 #include <math.h>
 #include "shared/BSPathingLockData.h"
 #include "enums/PROCESS_TYPE.h"
-
-// src: PC_PDB_2019 0x1400030d0, 0x140003110: the engine's global allocation and release over its memory manager.
-inline void* operator new(size_t apSize)
-{
-    return MemoryManager::Instance().Allocate(apSize, 0, false);
-}
-
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 class BSPathingCell;
 class BGSListForm;

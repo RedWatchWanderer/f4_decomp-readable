@@ -14,7 +14,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <stdlib.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSIMusicTrack.h"
 #include "shared/FactoryMapEntry.h"
 #include "shared/IBSTCreator.h"
@@ -55,7 +55,7 @@ struct BGSMusicPaletteTrack
     TrackArray pLayersA[3];
     uint32_t field60;
     uint32_t field64;
-    uint32_t field68;
+    uint32_t pPlayingIndexA_2;
     uint32_t fDuration;
     uint32_t fFadeOutTime;
     uint64_t uiPlayTime;
@@ -86,7 +86,7 @@ BGSMusicPaletteTrack* BGSMusicPaletteTrack_ctor(BGSMusicPaletteTrack* object)
     (&object->field60)[0] = (uint32_t)-1;
     object->field64 = (uint32_t)-1;
     BGSMusicPaletteTrack* result = object;
-    object->field68 = (uint32_t)-1;
+    object->pPlayingIndexA_2 = (uint32_t)-1;
     return result;
 }
 }   // namespace ns_BGSMusicPaletteTrack_ctor
@@ -1122,7 +1122,7 @@ IBSTCreator<BSIMusicTrack>* AutoRegisterCreator_BGSMusicPaletteTrack_ScalarDelet
 {
     creator->IBSTCreator<BSIMusicTrack>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1142,7 +1142,7 @@ IBSTCreator<BSIMusicTrack>* AutoRegisterFactory_scalar_deleting_dtor_BGSMusicPal
     creator->IBSTCreator<BSIMusicTrack>::~IBSTCreator();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1154,7 +1154,7 @@ namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSMusicPaletteTrack {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -1203,7 +1203,7 @@ BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* BSTScatterTabl
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1225,7 +1225,7 @@ IBSTCreator<BSIMusicTrack>* IBSTCreator_BSIMusicTrack_ScalarDeletingDestructor(I
 {
     creator->IBSTCreator<BSIMusicTrack>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1241,7 +1241,7 @@ void* BGSMusicPaletteTrack_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSMusicPaletteTrack_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1278,7 +1278,7 @@ BGSMusicPaletteTrack* BSTDerivedCreator<BGSMusicPaletteTrack, BSIMusicTrack>::Cr
     const int initialized = 2;
 
     const size_t objectSize = 0x88;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BGSMusicPaletteTrack_ctor(storage);
     }

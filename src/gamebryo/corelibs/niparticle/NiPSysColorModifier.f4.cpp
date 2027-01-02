@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysColorModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "NiObject.h"
@@ -44,10 +44,6 @@ public:
 NiObject* NiPSysColorModifier::CreateObject()
 {
     MemoryContextScope context(0x3E);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysColorModifier), 0, false);
-    if (memory) {
-        return new (memory) NiPSysColorModifier;
-    }
-    return 0;
+    return new NiPSysColorModifier;
 }
 }   // namespace ns_NiPSysColorModifier_CreateObject

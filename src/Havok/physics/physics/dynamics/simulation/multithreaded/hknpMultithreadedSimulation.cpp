@@ -367,15 +367,15 @@ struct hknpWorld
 struct hknpCollisionCacheManager
 {
     uint8_t pad0[0x400];
-    unsigned char m400; // +0x400
+    unsigned char m_newCacheStream; // +0x400
     uint8_t pad401[0xff];
-    unsigned char m500; // +0x500
+    unsigned char m_newChildCacheStream; // +0x500
     uint8_t pad501[0x4ff];
-    unsigned char ma00; // +0xa00
+    unsigned char m_crossGridCacheStream; // +0xa00
     uint8_t pada01[0x7];
     int m_crossGridCacheStream_m_numTotalElements; // +0xa08
     uint8_t pada0c[0xf4];
-    unsigned char mb00; // +0xb00
+    unsigned char m_crossGridChildCacheStream; // +0xb00
 };
 
 struct hkMemoryAllocator
@@ -418,10 +418,10 @@ hknpSolverData* hknpMultithreadedSimulation::collideStage3(const hknpSimulationT
     hknpThreadSafetyCheck_releaseReadAccess(world->m_threadSafetyCheck);
     if (value4->m_crossGridCacheStream_m_numTotalElements != 0)
     {
-        hkBlockStreamBase_Stream_append(&value4->m400, threadContext.m_heapAllocator, &value4->ma00);
-        hkBlockStreamBase_Stream_append(&value4->m500, threadContext.m_heapAllocator, &value4->mb00);
-        hkBlockStreamBase_Stream_reset(&value4->ma00, threadContext.m_heapAllocator);
-        hkBlockStreamBase_Stream_reset(&value4->mb00, threadContext.m_heapAllocator);
+        hkBlockStreamBase_Stream_append(&value4->m_newCacheStream, threadContext.m_heapAllocator, &value4->m_crossGridCacheStream);
+        hkBlockStreamBase_Stream_append(&value4->m_newChildCacheStream, threadContext.m_heapAllocator, &value4->m_crossGridChildCacheStream);
+        hkBlockStreamBase_Stream_reset(&value4->m_crossGridCacheStream, threadContext.m_heapAllocator);
+        hkBlockStreamBase_Stream_reset(&value4->m_crossGridChildCacheStream, threadContext.m_heapAllocator);
     }
     hknpConstraintAtomSolverSetup_ConstraintStates_clearAndDeallocate(&m110);
     int value14 = m_activeConstraintGroups_m_capacityAndFlags;

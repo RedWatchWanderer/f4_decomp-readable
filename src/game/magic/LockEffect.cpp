@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/EntryManager.h"
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
@@ -16,19 +17,19 @@
 
 // @f4 0x140c62790  game/magic/LockEffect.cpp:49
 namespace ns_LockEffect_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of LockEffect.  src: RTTI
 extern const void* const LockEffect_vftable[];
 
-struct CombatInventoryItem {
+struct LockEffect {
     const void* const* vftable;
 
-    CombatInventoryItem* LockEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+    LockEffect* LockEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 // Base class constructor.
-void ActiveEffect_ctor(CombatInventoryItem* item, Actor*, MagicItem*, EffectItem*);
+void ActiveEffect_ctor(LockEffect* self, Actor*, MagicItem*, EffectItem*);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::LockEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+// src: RTTI - LockEffect constructor.
+LockEffect* LockEffect::LockEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ActiveEffect_ctor(this, apCaster, apSpell, apEffect);
     vftable = LockEffect_vftable;
@@ -216,7 +217,7 @@ void* ScalarDeletingDestructor(LockEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

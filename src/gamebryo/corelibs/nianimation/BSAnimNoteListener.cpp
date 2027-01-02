@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <float.h>
@@ -292,7 +293,7 @@ bool BSAnimNoteListener::Unregister(BSAnimNote::AnimNoteType aeType, IBSAnimNote
             pReceiverType = ptr;
         }
 
-        MemoryManager::Instance().Deallocate(pReceiverType, false);
+        operator delete(pReceiverType);
         NiTArray_Compact(this);
         return true;
     }
@@ -335,7 +336,7 @@ bool BSAnimNoteListener::BSAnimNoteListener_UnregisterAll()
         size_t n = uiRecASize;
         do {
             void* item = Pop();
-            MemoryManager::Instance().Deallocate(item, false);
+            operator delete(item);
         } while (--n);
         return true;
     }
@@ -363,13 +364,10 @@ void BSAnimNoteListener_Update(uint64_t self, uint64_t apNote)
             const uint32_t value401 = *reinterpret_cast<const uint32_t*>(apNote + 0x10);
             const uint32_t value431 = *reinterpret_cast<const uint32_t*>(value361);
             if (value431 == value401) {
-                const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value361 + 0x8);
-                const uint64_t value541 = *reinterpret_cast<const uint64_t*>(value471);
-                reinterpret_cast<DispatchInterface_39*>(value471)->Update(apNote);
+                reinterpret_cast<DispatchInterface_39*>(*reinterpret_cast<const uint64_t*>(value361 + 0x8))->Update(apNote);
             }
-            const uint16_t value601 = *reinterpret_cast<const uint16_t*>(self + 0x12);
             ui = (ui + 1);
-            if (ui < static_cast<uint32_t>(value601)) {
+            if (ui < static_cast<uint32_t>(*reinterpret_cast<const uint16_t*>(self + 0x12))) {
                 continue;
             } else {
                 return;
@@ -468,7 +466,7 @@ void* NiTArray_scalar_deleting_dtor_BSAnimNoteListener(NiTArray* self, uint32_t 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -494,7 +492,7 @@ void* NiTPrimitiveArray_scalar_deleting_dtor_BSAnimNoteListener(NiTPrimitiveArra
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;

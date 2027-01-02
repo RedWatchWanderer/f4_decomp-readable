@@ -15,6 +15,7 @@
 #include "types/PathingRequestLOS.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14078a8d0  shared/pathfinding/searches/NavMeshSearchLOS.cpp:46
 namespace ns_NavMeshSearchLOS_ctor {
@@ -143,7 +144,7 @@ extern "C" void NavMeshSearchLOS_dtor(NavMeshSearchLOS* self)
     if (rdi != nullptr) {
         if (_InterlockedDecrement(&rdi->iRefCount) == 0) {
             BSPathingLOSMap_dtor(rdi);
-            MemoryManager::Instance().Deallocate(rdi, false);
+            operator delete(rdi);
         }
     }
     void* rcx = self->spCurrentRequest;
@@ -477,7 +478,7 @@ extern "C" void BSTSmartPointer_BSPathingLOSMap_BSTSmartPointerIntrusiveRefCount
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->iRefCount) == 0) {
             BSPathingLOSMap_dtor(obj);
-            MemoryManager::Instance().Deallocate(obj, false);
+            operator delete(obj);
         }
     }
 }
@@ -562,7 +563,7 @@ void __fastcall BSPathingLOSMap_dtor(BSPathingLOSMap* thisptr);
 BSPathingLOSMap* __fastcall BSPathingLOSMap_scalar_deleting_dtor(BSPathingLOSMap* thisptr, int deallocate) {
   BSPathingLOSMap_dtor(thisptr);
   if (deallocate & 1) {
-    MemoryManager::Instance().Deallocate(thisptr, false);
+    operator delete(thisptr);
   }
   return thisptr;
 }
@@ -576,7 +577,7 @@ void* NavMeshSearchLOS_scalar_deleting_dtor(void* apArg1, int apArg2)
     NavMeshSearchLOS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -614,18 +615,17 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Add(Object* 
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->u0 = apArg1->pNavMesh;
-	v2->u8 = apArg1->usTriangle;
-	v2->u10 = apArg1->iEdgeIndex;
+	ploc->u0 = apArg1->pNavMesh;
+	ploc->u8 = apArg1->usTriangle;
+	ploc->u10 = apArg1->iEdgeIndex;
 	}
 	}
-	return v1;
+	return iindex;
 }
 
 // @f4 0x14078bea0  bscore/BSTArray.inl:731
@@ -832,7 +832,7 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_BSPathingLOSMap_Release(BSPathi
     }
     if (_InterlockedDecrement(&apPtr->iRefCount) == 0) {
         BSPathingLOSMap_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSPathingLOSMap_Release

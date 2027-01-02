@@ -29,11 +29,12 @@ void hknpPhysicsSystemData_ctor_CellHfCollision();
 uint64_t * hknpRagdollData_ctor(uint64_t *self)
 
 {
+  fields::hknpRagdollData* pThis = reinterpret_cast<fields::hknpRagdollData*>(self);
   hknpPhysicsSystemData_ctor_CellHfCollision();
   *self = (uint64_t)hknpRagdollData_vftable;
   self[0xf] = 0;
-  self[0x10] = 0;
-  *(uint32_t *)(self + 0x11) = 0;
+  reinterpret_cast<uint64_t&>(pThis->m_boneToBodyMap_m_data) = 0;
+  pThis->m_boneToBodyMap_m_size = 0;
   *(uint32_t *)&((fields::hknpRagdollData *)self)->m_boneToBodyMap_m_capacityAndFlags = 0x80000000;
   return self;
 }

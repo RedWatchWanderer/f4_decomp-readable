@@ -30,8 +30,7 @@ extern uint64_t NiAnimationKey_ms_equals_18;
 
 uint32_t NiColorKey_RegisterLoader()
 {
-    const uint8_t value1 = bRegistered_NiColorKey;
-    if (value1 != 0) {
+    if (bRegistered_NiColorKey != 0) {
         return 0;
     }
     bRegistered_NiColorKey = 1;

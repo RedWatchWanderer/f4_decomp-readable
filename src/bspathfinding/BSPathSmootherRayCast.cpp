@@ -22,7 +22,7 @@
 #include "shared/ScatterTable.h"
 #include "shared/Extra.h"
 #include "shared/Scratch.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/BSPathingLockData.h"
 #include "shared/BSFastNavmeshTriHandle.h"
@@ -33,6 +33,7 @@
 #include "types/BSNavmesh.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "types/PathSmootherRayCastUseTrianglePath.h"
 
 // @f4 0x14252a0e0  bspathfinding/BSPathSmootherRayCast.cpp:21
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -300,7 +301,7 @@ extern unsigned char IPathSmootherRayCast_vftable[];
 uint64_t PathSmootherRayCastUseTrianglePath_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PathSmootherRayCastUseTrianglePath_vftable);
-    const uint64_t actorLockData = *reinterpret_cast<const uint64_t*>(self + 0x48);
+    const uint64_t actorLockData =reinterpret_cast<const uint64_t&>(reinterpret_cast<PathSmootherRayCastUseTrianglePath*>(self)->Params.spActorLockData);
     if (actorLockData == 0) {
         const uint64_t callResult1 = BSTScatterTableBase_dtor_BSNavmeshTriangle(self + 0x18);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IPathSmootherRayCast_vftable);
@@ -996,7 +997,7 @@ bool EdgeFilterFunctor::operator()(const BSFastNavmeshEdgeLocation& arSource,
 // @f4 0x14252d7d0
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshTriangle(void** self, uint32_t flags) {
@@ -1043,7 +1044,7 @@ void* PathSmootherRayCastUsePreferredTris_scalar_deleting_dtor(PathSmootherRayCa
     apArg1->m0 = IPathSmootherRayCast_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1089,7 +1090,7 @@ void* PathSmootherRayCastUseTrianglePath_scalar_deleting_dtor(PathSmootherRayCas
     apArg1->m0 = IPathSmootherRayCast_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

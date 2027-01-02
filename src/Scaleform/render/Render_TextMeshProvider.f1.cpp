@@ -3169,12 +3169,12 @@ public:
     virtual void SetIndices(unsigned fillIndex, unsigned offset, uint16_t* indices, unsigned count);
 };
 
-class TextMeshProvider {
+class VectorGlyphShape {
     bool generateNullVectorMesh(VertexOutput* output);
 };
 
 // src: PC_PDB_2019 0x1424700a0
-bool TextMeshProvider::generateNullVectorMesh(VertexOutput* verOut)
+bool VectorGlyphShape::generateNullVectorMesh(VertexOutput* verOut)
 {
     VectorVertex ver = {0, 0, 0, 0};
     uint16_t tri[3];

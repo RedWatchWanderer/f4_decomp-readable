@@ -21,6 +21,7 @@
 #include <string.h>
 #include <functional>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "ActorValueOwner.h"
 #include <type_traits>
 #include "NiPoint3.h"
@@ -497,7 +498,7 @@ namespace ns_Workshop_GetHappiness {
 struct Callback
 {
     virtual void unknown000();
-    virtual float GetFormComponentType(void* value);
+    virtual float GetActorValue(void* value);
 };
 
 struct TESObjectREFR
@@ -513,7 +514,7 @@ int Workshop_GetHappiness(TESObjectREFR* arWorkshop)
     void* pinfo = WorkshopHappiness_DO_pForm;
     if (pinfo != NULL)
     {
-        return (int)arWorkshop->unknown058.GetFormComponentType(pinfo);
+        return (int)arWorkshop->unknown058.GetActorValue(pinfo);
     }
     return 0;
 }
@@ -524,7 +525,7 @@ namespace ns_Workshop_GetHappinessRatingTarget {
 struct Callback
 {
     virtual void unknown000();
-    virtual float GetFormComponentType(void* value);
+    virtual float GetActorValue(void* value);
 };
 
 struct TESObjectREFR
@@ -540,7 +541,7 @@ int Workshop_GetHappinessRatingTarget(TESObjectREFR* arWorkshop)
     void* pinfo = WorkshopRatingHappinessTarget_DO_pForm;
     if (pinfo != NULL)
     {
-        return (int)arWorkshop->unknown058.GetFormComponentType(pinfo);
+        return (int)arWorkshop->unknown058.GetActorValue(pinfo);
     }
     return 0;
 }
@@ -555,7 +556,7 @@ class Source
 {
 public:
     virtual void Dummy0();
-    virtual float GetValue(void* key);
+    virtual float GetActorValue(void* key);
 };
 
 class TESObjectREFR
@@ -572,9 +573,9 @@ int TESObjectREFR::Workshop_GetHappinessTarget()
     int b = 0;
     int a = b;
     if (WorkshopRatingHappinessTarget_DO_pForm)
-        a = (int)source.GetValue(WorkshopRatingHappinessTarget_DO_pForm);
+        a = (int)source.GetActorValue(WorkshopRatingHappinessTarget_DO_pForm);
     if (WorkshopHappiness_DO_pForm)
-        b = (int)source.GetValue(WorkshopHappiness_DO_pForm);
+        b = (int)source.GetActorValue(WorkshopHappiness_DO_pForm);
     return a - b;
 }
 }   // namespace ns_Workshop_GetHappinessTarget
@@ -1045,7 +1046,7 @@ namespace ns_Workshop_IsWorkshopActi {
 struct Interface
 {
     virtual void unknown000();
-    virtual bool GetFormComponentType(void* pointer, uint32_t value);
+    virtual bool HasKeyword(void* pointer, uint32_t value);
 };
 
 struct TESObjectREFR
@@ -1059,7 +1060,7 @@ extern void* Workshop_WorkshopKeyword_pForm;
 bool Workshop_IsWorkshopActi(TESObjectREFR* arRefr)
 {
     void* pointer = Workshop_WorkshopKeyword_pForm;
-    if (pointer != NULL && arRefr->unknown050.GetFormComponentType(pointer, 0))
+    if (pointer != NULL && arRefr->unknown050.HasKeyword(pointer, 0))
         return true;
     return false;
 }
@@ -1678,7 +1679,6 @@ unsigned int Workshop_AdjustScrapComponentCount_TESBoundObject(__int64 apBase, _
     __int64 v1008;
 
     unsigned int v1006 = aCount;
-    __int64 v1007 = arRewardItem;
     {
         __int64& v1008_in1 = v1008;
         __int64 a0_in1 = apBase;
@@ -1691,7 +1691,6 @@ unsigned int Workshop_AdjustScrapComponentCount_TESBoundObject(__int64 apBase, _
     if (v1008 != 0) {
         int v_lh2;
 
-        unsigned int v1041;
         __int64 v1042;
         __int64 v1043;
         __int64 v1044;
@@ -1700,39 +1699,36 @@ unsigned int Workshop_AdjustScrapComponentCount_TESBoundObject(__int64 apBase, _
 
         unsigned int v1048;
 
-        unsigned int v1023 = *(unsigned int*)((char*)(v1008) + 20);
+        unsigned int v1023 = reinterpret_cast<TESBoundObject*>(v1008)->iFormID;
         BSCRC32_GenerateCRC_2((void*)&v_lh2, (int)v1023, 0);
         __int64 table = *(__int64*)Workshop_ScrappableItemsMap_pTable;
-        __int64 v1047;
         if (table != 0) {
-            v1041 = *(unsigned int*)Workshop_ScrappableItemsMap_uiSize;
             v1042 = (__int64)(unsigned int)v_lh2;
-            v1043 = (__int64)(v1041 - 1);
+            v1043 = (__int64)(*(unsigned int*)Workshop_ScrappableItemsMap_uiSize - 1);
             Help_1(v1044, v1043, v1042, v1045);
             v1046 = v1045 + table;
             if (v1046 != 0 && *(__int64*)((char*)(v1046) + 8) != 0) {
-                v1047 = *(__int64*)Workshop_ScrappableItemsMap_pTerminator;
                 do {
                     if (*(int*)((char*)(v1046)) == (int)(v1023)) goto Lfound;
                     v1046 = *(__int64*)((char*)(v1046) + 8);
-                } while (v1046 != 0 && v1046 != v1047);
+                } while (v1046 != 0 && v1046 != *(__int64*)Workshop_ScrappableItemsMap_pTerminator);
             }
         }
         if ((unsigned char)v1022 == 0) goto LsetTrue;
         Lfound:;
         v1053 = false;
         if ((unsigned char)v1022 == 0) goto Ldone;
-        v1048 = (unsigned int)(*(unsigned char*)((char*)(v1008) + 26));
+        v1048 = (unsigned int)(reinterpret_cast<TESBoundObject*>(v1008)->cFormType);
         if ((unsigned char)v1048 != 43 && (unsigned char)v1048 != 29) goto Ldone;
         LsetTrue:;
         v1053 = true;
         Ldone:;
-        miscItem = *(unsigned char*)((char*)(v1008) + 26) == 35;
+        miscItem = reinterpret_cast<TESBoundObject*>(v1008)->cFormType == 35;
     } else {
         v1053 = false;
         miscItem = false;
     }
-    return GamePlayFormulas_GetAdjustedScrapCount(*(TESForm const*)(v1007), v1006, v1053, miscItem);
+    return GamePlayFormulas_GetAdjustedScrapCount(*(TESForm const*)(arRewardItem), v1006, v1053, miscItem);
 }
 }   // namespace ns_Workshop_AdjustScrapComponentCount_TESBoundObject
 
@@ -3341,7 +3337,7 @@ public:
 
 inline void* MemoryManager::GlobalAllocate(size_t auiSize)
 {
-    return ::MemoryManager::Instance().Allocate(auiSize, 0, false);
+    return operator new(auiSize);
 }
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -3698,7 +3694,7 @@ void Workshop::ExtraData::Load(TESFile* apFile)
     case CHUNK_ID_XWPG:
         {
             PowerUtils::PowerGrid* pGrid = static_cast<PowerUtils::PowerGrid*>(
-                MemoryManager::Instance().Allocate(sizeof(PowerUtils::PowerGrid), 0, false));
+                operator new(sizeof(PowerUtils::PowerGrid)));
             if (pGrid)
                 pGrid = PowerUtils_PowerGrid_ctor(pGrid);
             pCurrentPowerGrid = pGrid;
@@ -3825,8 +3821,7 @@ void Workshop_WorkshopMenuNode_Clear(layout::Workshop_WorkshopMenuNode* self)
     self->uiRow = 0;
     self->uiColumn = 0;
     self->bSelected = false;
-    const uint32_t value6 = self->ChildA.iSize;
-    if (value6 <= 0) {
+    if (self->ChildA.iSize <= 0) {
         return;
     }
     ClearArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator((reinterpret_cast<uint64_t>(&self->ChildA)), 1);
@@ -4700,7 +4695,7 @@ void SetHightlightedItem(NiAVObject* apObject)
     VatsEffectControl_Enable(false, true);
 
     VatsEffectTarget* sptarget = static_cast<VatsEffectTarget*>(
-        MemoryManager::Instance().Allocate(0xA8u, 0, false));
+        operator new(0xA8u));
 
     if (sptarget)
         sptarget = VatsEffectTarget_ctor(sptarget, apObject);
@@ -5081,9 +5076,6 @@ void atexit_atonexit(__int64);
 int Workshop_lambda_9dace970_operator_call(__int64 self, __int64 arspItemSnapPoint)
 {
     struct { __int64 q[14]; } lframe;
-    __int64 v1004;
-    __int64 v1005;
-    __int64 v1006;
     unsigned char v1011;
     __int64 v1020;
     __int64 v1021;
@@ -5098,68 +5090,53 @@ int Workshop_lambda_9dace970_operator_call(__int64 self, __int64 arspItemSnapPoi
     __int64 v1029;
     __int64 v1030;
     __int64 v1031;
-    __int64 v1032;
     __int64 v1037;
-    __int64 v1046;
-    __int64 v1047;
     __int64 extraData;
-    __int64 v1061;
     unsigned int v1062;
     unsigned int v1063;
     __int64 v1064;
     __int64 v1065;
     __int64 v1079;
     __int64 v1093;
-    __int64 v1094;
     __int64 v1095;
     __int64 v1096;
     __int64 v1110;
-    __int64 v1111;
-    __int64 v1112;
-    __int64 v1113;
     unsigned int v1114;
     unsigned int v1115;
     __int64 v_l8;
     unsigned char t9;
     __int64 v_w_rsp;
-    v1004 = self;
-    v1005 = arspItemSnapPoint;
-    v1006 = arspItemSnapPoint;
-    v1011 = IsValidSnapPoint(v1005);
+    v1011 = IsValidSnapPoint(arspItemSnapPoint);
     v1020 = (unsigned int)0;
     if (v1011 != (unsigned char)0) {
-        v1021 = *(__int64*)((char*)(v1004) + 8);
-        v1022 = *(__int64*)((char*)(v1004));
-        *(__int64*)((char*)((__int64)&lframe) + 48) = v1006;
+        v1021 = *(__int64*)((char*)(self) + 8);
+        v1022 = *(__int64*)((char*)(self));
+        *(__int64*)((char*)((__int64)&lframe) + 48) = arspItemSnapPoint;
         *(__int64*)((char*)((__int64)&lframe) + 24) = v1021;
-        v1023 = *(__int64*)((char*)(v1004) + 16);
+        v1023 = *(__int64*)((char*)(self) + 16);
         *(__int64*)((char*)((__int64)&lframe) + 16) = v1022;
         *(__int64*)((char*)((__int64)&lframe) + 32) = v1023;
-        v1024 = *(__int64*)((char*)(v1004) + 24);
+        v1024 = *(__int64*)((char*)(self) + 24);
         v_lh0 = v1020;
         *(__int64*)((char*)((__int64)&lframe) + 40) = v1024;
-        v1025 = *(__int64*)((char*)(v1004) + 32);
+        v1025 = *(__int64*)((char*)(self) + 32);
         *(__int64*)((char*)((__int64)&lframe) + 56) = v1025;
-        v1026 = *(__int64*)((char*)(v1004) + 40);
+        v1026 = *(__int64*)((char*)(self) + 40);
         *(__int64*)((char*)((__int64)&lframe) + 64) = v1026;
-        v1027 = *(__int64*)((char*)(v1004) + 48);
+        v1027 = *(__int64*)((char*)(self) + 48);
         *(__int64*)((char*)((__int64)&lframe) + 72) = v1027;
-        v1028 = *(__int64*)((char*)(v1004) + 56);
+        v1028 = *(__int64*)((char*)(self) + 56);
         *(__int64*)((char*)((__int64)&lframe) + 80) = v1028;
-        v1029 = *(__int64*)((char*)(v1004) + 64);
+        v1029 = *(__int64*)((char*)(self) + 64);
         *(__int64*)((char*)((__int64)&lframe) + 88) = v1029;
-        v1030 = *(__int64*)((char*)(v1004) + 72);
+        v1030 = *(__int64*)((char*)(self) + 72);
         *(__int64*)((char*)((__int64)&lframe) + 96) = v1030;
-        v1031 = *(__int64*)((char*)(v1004) + 80);
+        v1031 = *(__int64*)((char*)(self) + 80);
         *(__int64*)((char*)((__int64)&lframe) + 104) = v1031;
         if (v1022 != (__int64)0) {
-            v1032 = *(__int64*)((char*)(v1022));
             v1037 = ((TESObjectREFR*)(v1022))->s140();
             if (v1037 != (__int64)0) {
-                v1046 = (__int64)BSConnectPoint_Parents_TagS;
-                v1047 = v1037;
-                extraData = NiObjectNET_GetExtraData(v1047, v1046);
-                v1061 = extraData;
+                extraData = NiObjectNET_GetExtraData(v1037, (__int64)BSConnectPoint_Parents_TagS);
                 if (extraData != (__int64)0) {
                     v1062 = (unsigned int)(*(int*)anonymous_namespace_ForEachConnectPoint_local_static_guard_lambda_251b328c);
                     t9 = (unsigned char)((unsigned char)(v1062) & (unsigned char)1);
@@ -5173,23 +5150,19 @@ int Workshop_lambda_9dace970_operator_call(__int64 self, __int64 arspItemSnapPoi
                         atexit_atonexit(v1079);
                     }
                     v1093 = (__int64)&v_lh0;
-                    v1094 = v1061 + (__int64)24;
                     v1095 = (__int64)&lframe;
                     *(__int64*)((char*)((__int64)&lframe)) = v1093;
                     v1096 = (__int64)&lframe + (__int64)16;
                     *(__int64*)((char*)((__int64)&lframe) + 8) = v1096;
-                    BSTArray_ForEach_lambda_aad38bcc(v1094, v1095);
+                    BSTArray_ForEach_lambda_aad38bcc(extraData + (__int64)24, v1095);
                 }
             }
         }
     }
-    v1110 = *(__int64*)((char*)(v1004) + 56);
-    v1111 = (__int64)&v_l8;
-    v1112 = *(__int64*)((char*)(v1111) + 24);
-    v1113 = *(__int64*)((char*)(v1111) + 32);
+    v1110 = *(__int64*)((char*)(self) + 56);
     v1114 = (unsigned char)(*(unsigned char*)((char*)(v1110)) == (unsigned char)(v1020));
     v1115 = v1114;
-    v_w_rsp = v1111;
+    v_w_rsp = (__int64)&v_l8;
     return (int)(v1115);
 }
 }   // namespace ns_Workshop_lambda_9dace970_operator_call
@@ -5493,15 +5466,15 @@ void SplineUtils_ConnectSpline(int64_t *arEndpoint0,uint32_t aLinkType0,int64_t 
                   int64_t *arSpline)
 
 {
-  ExtraDataList_AddPowerLink((uint64_t)(arEndpoint0[0x20]),(uint64_t)(arSpline),aLinkType0);
+  ExtraDataList_AddPowerLink((uint64_t)(reinterpret_cast<int64_t&>(reinterpret_cast<TESObjectREFR*>(arEndpoint0)->spExtraList)),(uint64_t)(arSpline),aLinkType0);
   reinterpret_cast<TESObjectREFR*>(arEndpoint0)->AddChange(0x200);
-  ExtraDataList_AddPowerLink((uint64_t)(arEndpoint1[0x20]),(uint64_t)(arSpline),aLinkType1);
+  ExtraDataList_AddPowerLink((uint64_t)(reinterpret_cast<int64_t&>(reinterpret_cast<TESObjectREFR*>(arEndpoint1)->spExtraList)),(uint64_t)(arSpline),aLinkType1);
   reinterpret_cast<TESObjectREFR*>(arEndpoint1)->AddChange(0x200);
-  ExtraDataList_AddPowerLink((uint64_t)(arSpline[0x20]),(uint64_t)(arEndpoint0),aLinkType0);
+  ExtraDataList_AddPowerLink((uint64_t)(reinterpret_cast<int64_t&>(reinterpret_cast<TESObjectREFR*>(arSpline)->spExtraList)),(uint64_t)(arEndpoint0),aLinkType0);
   reinterpret_cast<TESObjectREFR*>(arSpline)->AddChange(0x200);
-  ExtraDataList_AddPowerLink((uint64_t)(arSpline[0x20]),(uint64_t)(arEndpoint1),aLinkType1);
+  ExtraDataList_AddPowerLink((uint64_t)(reinterpret_cast<int64_t&>(reinterpret_cast<TESObjectREFR*>(arSpline)->spExtraList)),(uint64_t)(arEndpoint1),aLinkType1);
   reinterpret_cast<TESObjectREFR*>(arSpline)->AddChange(0x200);
-  int64_t *linkedRef = (int64_t *)ExtraDataList_GetLinkedRef((uint64_t)(arEndpoint0[0x20]),Workshop_WorkshopItemKeyword_pForm,(uint8_t)(1));
+  int64_t *linkedRef = (int64_t *)ExtraDataList_GetLinkedRef((uint64_t)(reinterpret_cast<int64_t&>(reinterpret_cast<TESObjectREFR*>(arEndpoint0)->spExtraList)),Workshop_WorkshopItemKeyword_pForm,(uint8_t)(1));
   if (linkedRef != nullptr) {
     reinterpret_cast<TESObjectREFR*>(linkedRef)->AddChange(0x200);
   }
@@ -5679,16 +5652,13 @@ void PowerUtils_SetInitialState_Workshop(uint64_t arRefr)
     const uint64_t value171 = PowerUtils_WorkshopStartPoweredOnObject_pForm;
     if (value101 != 0) {
         if (value171 != 0) {
-            const uint64_t value371 = *reinterpret_cast<const uint64_t*>(arRefr + 0x50);
             const uint64_t callResult531 = reinterpret_cast<IKeywordFormBase*>((arRefr + 0x50))->HasKeyword(reinterpret_cast<const BGSKeyword *>(value171), 0);
             if (static_cast<uint8_t>(callResult531) != 0) {
                 const uint64_t value971 = *reinterpret_cast<const uint64_t*>(arRefr + 0x48);
                 const uint64_t callResult1051 = (*reinterpret_cast<const MemberCallback_69*>(value971 + 0x8))(arRefr + 0x48, reinterpret_cast<uintptr_t>(SendPoweredOnC));
             } else {
-                const uint64_t value691 = *reinterpret_cast<const uint64_t*>(arRefr + 0x50);
                 const uint64_t callResult831 = reinterpret_cast<IKeywordFormBase*>(arRefr + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword *>(value101), 0);
                 if (static_cast<uint8_t>(callResult831) != 0) {
-                    const uint64_t value971 = *reinterpret_cast<const uint64_t*>(arRefr + 0x48);
                     const uint64_t callResult1051 = reinterpret_cast<IAnimationGraphManagerHolder*>(arRefr + 0x48)->NotifyAnimationGraphImpl(*reinterpret_cast<BSFixedString const*>(reinterpret_cast<uintptr_t>(SendPoweredOffC)));
                 }
             }
@@ -6032,7 +6002,7 @@ struct TESObjectREFR {
     uint8_t unk00[0x58];
     SubObject unk58;
     uint8_t unk60[0x70];
-    __m128 unkd0;
+    __m128 data_Location;
 };
 
 struct QueryResult {
@@ -6048,7 +6018,7 @@ bool PowerUtils_IsWithinRadiatorRange(TESObjectREFR& arRadiator, TESObjectREFR& 
     QueryResult* result = BSTSingletonImplicit_ActorValue_QInstance(&arRadiator);
     float fradius = arRadiator.unk58.GetBaseActorValue(result->unk348);
     if (fradius > 0.0f) {
-        __m128 delta = _mm_sub_ps(arRadiator.unkd0, arCheck.unkd0);
+        __m128 delta = _mm_sub_ps(arRadiator.data_Location, arCheck.data_Location);
         float reach = TESObjectREFR_GetModelBoundSize(&arCheck) + fradius;
         float dy = delta.m128_f32[1];
         float dx = delta.m128_f32[0];
@@ -6925,7 +6895,7 @@ struct GridAdjacencyVisitor {
 BSContainer::ForEachResult GridAdjacencyVisitor::Workshop_lambda_a3113fde_operator_call(PowerUtils::GridAdjacencyMapNode& arNode) const
 {
     GridConnectionCapture capture(arNode, arOutArray);
-    void* memory = MemoryManager::Instance().Allocate(32, 0, false);
+    void* memory = operator new(32);
     if (!memory)
         std::_Xbad_alloc();
 
@@ -7047,7 +7017,7 @@ ForEachResult CheckConsistencyLambda::Workshop_lambda_191f9eff_operator_call(Gri
     capture.state = (uint8_t*)this + 8;
     capture.arNode = &arNode;
 
-    FuncImpl* impl = (FuncImpl*)MemoryManager::Instance().Allocate(0x28, 0, false);
+    FuncImpl* impl = (FuncImpl*)operator new(0x28);
     if ((&impl)[0] == nullptr)
         std::_Xbad_alloc();
 
@@ -9925,7 +9895,7 @@ void Workshop_StartWorkshop(TESObjectREFR* workbench) throw()
         hasWorkshopExtra = BaseExtraList_HasExtra(&list->ExtraData, kExtraType_Workshop);
     }
     if (!hasWorkshopExtra) {
-        void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* memory = operator new(0x58);
         BSExtraData* extra = memory ? Workshop_ExtraData_ctor(memory) : 0;
         ExtraDataList* list = spworkshop->extraList;
         BSAutoWriteLock locker(&list->ExtraRWLock);
@@ -10965,12 +10935,10 @@ bool Workshop_lambda_aef25697_operator_call(uint64_t self, uint64_t apComponent)
     if (apComponent != 0) {
         const uint64_t value51 = *reinterpret_cast<const uint64_t*>(apComponent + 0x98);
         if (value51 != 0) {
-            const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self);
-            *reinterpret_cast<uint8_t*>(value151) = 1;
+            *reinterpret_cast<uint8_t*>(*reinterpret_cast<const uint64_t*>(self)) = 1;
         }
     }
-    const uint64_t value211 = *reinterpret_cast<const uint64_t*>(self);
-    const uint8_t value261 = *reinterpret_cast<const uint8_t*>(value211);
+    const uint8_t value261 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(self));
     return value261 == static_cast<uint8_t>(0);
 }
 
@@ -11490,7 +11458,7 @@ namespace ns_Workshop_IsInteractionBlocked {
 struct Interface
 {
     virtual void unknown000();
-    virtual bool GetFormComponentType(void* pointer, uint32_t value);
+    virtual bool HasKeyword(void* pointer, uint32_t value);
 };
 
 struct TESObjectREFR
@@ -11504,7 +11472,7 @@ extern void* Workshop_WorkshopBlockInteractionKeyword_pForm;
 bool Workshop_IsInteractionBlocked(TESObjectREFR* arRefr)
 {
     void* pointer = Workshop_WorkshopBlockInteractionKeyword_pForm;
-    if (pointer != NULL && arRefr->unknown050.GetFormComponentType(pointer, 0))
+    if (pointer != NULL && arRefr->unknown050.HasKeyword(pointer, 0))
         return true;
     return false;
 }
@@ -12000,6 +11968,12 @@ void Workshop_RunBedChecks(TESObjectREFR* apThis)
 
 // @f4 0x140211bf0  shared/misc/Workshop.cpp:7098
 namespace ns_Workshop_lambda_5fc654ea_operator_call {
+struct BGSDefaultObjectManager
+{
+    char pad0[0xC10];
+    uint64_t pObjectArray_382; // +0xC10
+};
+
 uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(uint64_t);
 uint64_t Workshop_WorkshopCanShowRecipe(uint64_t, uint64_t);
 uint64_t Workshop_lambda_4835b2d0_operator_call(uint64_t, uint64_t, uint32_t, uint32_t, uint64_t);
@@ -12018,24 +11992,19 @@ uint32_t Workshop_lambda_5fc654ea_operator_call(uint64_t self, uint64_t apCObjFo
     };
     LocalHelperState2 localState2;
     uint64_t localState3;
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value121 = *reinterpret_cast<const uint64_t*>(value61);
+    const uint64_t value121 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
     if (!((value121 == 0) || ((static_cast<uint8_t>(((*reinterpret_cast<const uint32_t*>(value121 + 0x10)) >> 5)) & 1) != 0))) {
         localState3 = apCObjForm;
         const uint64_t callResult431 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(value121);
-        const uint64_t value481 = *reinterpret_cast<const uint64_t*>(callResult431 + 0xc10);
-        const uint64_t value551 = *reinterpret_cast<const uint64_t*>(self);
-        const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value551);
+        const uint64_t value481 = reinterpret_cast<BGSDefaultObjectManager*>(callResult431)->pObjectArray_382;
+        const uint64_t value581 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
         const uint64_t value661 = localState3;
         const uint64_t callResult751 = Workshop_WorkshopCanShowRecipe(value661, (value481 == value581) ? static_cast<uint64_t>(0) : value581);
         if (static_cast<uint8_t>(callResult751) != 0) {
-            const uint64_t value841 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-            *reinterpret_cast<uint8_t*>(value841) = 1;
-            const uint64_t value911 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+            *reinterpret_cast<uint8_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8)) = 1;
             const uint64_t value951 = localState3;
-            addNode.value1 = value911;
-            const uint64_t value1051 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-            addNode.value2 = value1051;
+            addNode.value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+            addNode.value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
             const uint64_t value1141 = *reinterpret_cast<const uint64_t*>(value951 + 0x60);
             if ((value1141 == 0) || ((*reinterpret_cast<const uint8_t*>(value1141 + 0x1a)) != 0x5e)) {
                 Workshop_lambda_4835b2d0_operator_call(reinterpret_cast<uintptr_t>(&addNode), value951, 0, 0, value1141);
@@ -12812,7 +12781,7 @@ struct Cls {
 
 struct Extra {
     uint8_t unk00[0x100];
-    void* unk100;
+    void* spExtraList;
 };
 
 extern "C" int Workshop_lambda_f87b9cb6_operator_call(lambda_f87b9cb6* self, Cls* obj)
@@ -12823,7 +12792,7 @@ extern "C" int Workshop_lambda_f87b9cb6_operator_call(lambda_f87b9cb6* self, Cls
     if (ptr != nullptr) {
         if (*reinterpret_cast<void**>(obj) == Workshop_WorkshopItemKeyword_pForm) {
             Extra* extra = reinterpret_cast<Extra*>(ptr);
-            void* resolved = ExtraDataList_GetOwnerAsRef(extra->unk100);
+            void* resolved = ExtraDataList_GetOwnerAsRef(extra->spExtraList);
             if (self->arOwnerActor == resolved) {
                 void* r = reinterpret_cast<TESObjectREFR*>(ptr)->Get3D();
                 if (r != nullptr) {
@@ -12881,6 +12850,12 @@ extern "C" bool Workshop_GetNavcutCollisionLayer(int* arLayer)
 // @f4 0x140216b10  shared/misc/Workshop.cpp:10502
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 
+struct hknpBody
+{
+    char pad0[0x44];
+    unsigned int m_collisionFilterInfo; // +0x44
+};
+
 extern uint64_t bhkNPCollisionObject_GetBody(uint64_t);
 
 uint64_t Workshop_lambda_e42b014b_operator_call(uint64_t *self,int64_t apColObj)
@@ -12888,7 +12863,7 @@ uint64_t Workshop_lambda_e42b014b_operator_call(uint64_t *self,int64_t apColObj)
   int64_t value1;
 
   if (((apColObj == 0) || (value1 = bhkNPCollisionObject_GetBody((uint64_t)(apColObj)), !value1)) ||
-     (value1 = bhkNPCollisionObject_GetBody((uint64_t)(apColObj)), ((*(uint32_t *)(value1 + 0x44) & 0x7f) - 2) != 0)) {
+     (value1 = bhkNPCollisionObject_GetBody((uint64_t)(apColObj)), ((reinterpret_cast<hknpBody*>(value1)->m_collisionFilterInfo & 0x7f) - 2) != 0)) {
     ++*(int *)*self;
     return 0;
   }
@@ -13441,7 +13416,7 @@ public:
     virtual void InitiateCannibalPackage();
     virtual void GetEyeHeading();
     virtual void GetEyeAngles();
-    virtual void Apply(Workshop_ContextData* params, float* b, void* unused) throw();
+    virtual void GetEyeVector(Workshop_ContextData* params, float* b, void* unused) throw();
     char pad[0xb8 - 8];
     TESObjectCELL* pParentCell;              // 0xb8
     char padc0[8];
@@ -13475,7 +13450,7 @@ void Workshop_ForceCloseWorkshop() throw()
     workshopContext.fZAngle = actor->data_Angle_z;
     workshopContext.pParentCell = actor->pParentCell;
     workshopContext.pWorldSpace = TESObjectREFR_GetWorldSpace(actor);
-    actor->Apply(&workshopContext, workshopContext.LookDir, 0);
+    actor->GetEyeVector(&workshopContext, workshopContext.LookDir, 0);
 }
 }   // namespace ns_Workshop_ForceCloseWorkshop
 
@@ -13871,6 +13846,12 @@ bool Workshop_IsPlacementItem(TESObjectREFR& arItem)
 
 // @f4 0x14021b0a0  shared/misc/Workshop.cpp:15176
 namespace ns_Workshop_lambda_9b3c5070_operator_call {
+struct TESObjectREFR
+{
+    char pad0[0xE0];
+    uint8_t* data_pObjectReference; // +0xE0
+};
+
 struct lambda_9b3c5070 { layout::NiPointer_TESObjectREFR* spcont; };   // the members used here
 
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* self, void** out);
@@ -13888,7 +13869,7 @@ extern "C" int Workshop_lambda_9b3c5070_operator_call(lambda_9b3c5070* self, voi
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arhItem, &spitem);
     void* ptr = spitem;
     if (ptr != nullptr) {
-        uint8_t* inner = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(ptr) + 0xe0);
+        uint8_t* inner = reinterpret_cast<TESObjectREFR*>(ptr)->data_pObjectReference;
         if (inner[0x1a] == 0x2a) {
             if (TESFurniture_IsWorkbench(inner, 0)) {
                 layout::NiPointer_TESObjectREFR* v = self->spcont;
@@ -14158,7 +14139,6 @@ namespace PowerUtils
     {
     public:
         ~PowerGrid();
-        static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
         unsigned int QSize() const { return AdjacencyMap_uiSize - uiFree; }
 
         unsigned __int64 unk00;
@@ -14184,6 +14164,16 @@ BSContainer::ForEachResult Workshop_lambda_7a779191_operator_call_Lambda::Worksh
 
 // @f4 0x14021b6a0  shared/misc/Workshop.cpp:17144
 namespace ns_Workshop_lambda_7a779191_helper_func_cdecl {
+namespace PowerUtils
+{
+struct PowerGrid
+{
+    char pad0[0xC];
+    unsigned int AdjacencyMap_uiSize; // +0xC
+    unsigned int AdjacencyMap_uiFree; // +0x10
+};
+}
+
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
 void PowerUtils_PowerGrid_dtor(__int64, __int64, unsigned char);
@@ -14208,39 +14198,27 @@ int Workshop_lambda_7a779191_helper_func_cdecl(__int64 arGrid, __int64 abRemove)
     unsigned int v1003;
 
     __int64 v1005;
-    __int64 v1006;
-    __int64 v1020;
     __int64 v1021;
-    __int64 v1035;
-    unsigned int v1036;
-    __int64 v1037;
-    unsigned int v1051;
     unsigned char v1004;
     {
-    unsigned int v1053;
     v1002 = *(__int64*)((char*)(arGrid));
     {
           unsigned int& v1003_in1 = v1003;
           __int64 v1002_in1 = v1002;
           unsigned char& v1004_in1 = v1004;
-          v1003_in1 = (unsigned int)(*(int*)((char*)(v1002_in1) + 12));
-          v1004_in1 = v1003_in1 == (unsigned int)*(int*)((char*)(v1002_in1) + 16);
+          v1003_in1 = (unsigned int)(reinterpret_cast<PowerUtils::PowerGrid*>(v1002_in1)->AdjacencyMap_uiSize);
+          v1004_in1 = v1003_in1 == (unsigned int)reinterpret_cast<PowerUtils::PowerGrid*>(v1002_in1)->AdjacencyMap_uiFree;
       }
     *(unsigned char*)((char*)(abRemove)) = v1004;
     if (v1004 != (unsigned char)0) {
         v1005 = *(__int64*)((char*)(arGrid));
         if (v1005 != (__int64)0) {
-            v1006 = v1005;
-            PowerUtils_PowerGrid_dtor(v1006, abRemove, v1004);
+            PowerUtils_PowerGrid_dtor(v1005, abRemove, v1004);
             if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
-                v1020 = (__int64)MemoryManager_Instance_uiinitFence;
                 v1021 = (__int64)MemoryManager_Instance_cbuffer;
-                MemoryManager_UpdateInitState(v1021, v1020);
+                MemoryManager_UpdateInitState(v1021, (__int64)MemoryManager_Instance_uiinitFence);
             }
-            v1035 = (__int64)MemoryManager_Instance_cbuffer;
-            v1036 = (unsigned int)0;
-            v1037 = v1005;
-            MemoryManager_Deallocate(v1035, v1037, (int)(v1036));
+            MemoryManager_Deallocate((__int64)MemoryManager_Instance_cbuffer, v1005, (int)(0));
         }
     }
     return BSContainer::Continue;
@@ -14309,51 +14287,35 @@ void WriteReference(layout::BSFile* arFile, layout::TESObjectREFR* arRefr)
 {
     struct { __int64 q[10]; } lframe;
     __int64 worldSpace;
-    layout::TESObjectREFR* v1019;
     layout::TESWorldSpace* worldSpace2;
     unsigned int worldSpace2FormID;
     TESObjectCELL* parentCell;
     __int64 v1035;
-    unsigned int v1036;
-    TESBoundObject* v1037;
-    unsigned int v1038;
     int v_lh3;
     unsigned int objectReferenceFormID;
-    unsigned int v1040;
     int v_lh1;
     __int64 v1041;
     int v_lh2;
-    layout::BSFile* v1042;
     __int64 v1047;
     __int64 v1056;
-    unsigned int v1057;
     __int64 v1058;
-    layout::BSFile* v1059;
     __int64 v1064;
     __int64 v1073;
-    unsigned int v1074;
     __int64 v1075;
-    layout::BSFile* v1076;
     __int64 v1081;
     __int64 v1090;
-    unsigned int v1091;
     __int64 v1092;
-    layout::BSFile* v1093;
     __int64 v1098;
     __int64 v1107;
-    layout::TESObjectREFR* v1108;
     float v1109;
     __int64 v1123;
     __int64 v1124;
-    unsigned int v1125;
-    layout::BSFile* v1126;
     __int64 v1131;
     if ((__int64)arRefr->data.pObjectReference != (__int64)0) {
         if ((__int64)arRefr->pParentCell != (__int64)0) {
             worldSpace = (__int64)TESObjectREFR_GetWorldSpace((__int64)(arRefr));
             if (worldSpace != (__int64)0) {
-                v1019 = arRefr;
-                worldSpace2 = TESObjectREFR_GetWorldSpace((__int64)(v1019));
+                worldSpace2 = TESObjectREFR_GetWorldSpace((__int64)(arRefr));
                 worldSpace2FormID = (unsigned int)(static_cast<int>(worldSpace2->iFormID));
             } else {
                 worldSpace2FormID = (unsigned int)0;
@@ -14361,50 +14323,36 @@ void WriteReference(layout::BSFile* arFile, layout::TESObjectREFR* arRefr)
             parentCell = arRefr->pParentCell;
             *(int*)((char*)((__int64)&lframe)) = (int)(worldSpace2FormID);
             v1035 = (__int64)&v_lh1;
-            v1036 = (unsigned int)(static_cast<int>(parentCell->iFormID));
-            v1037 = arRefr->data.pObjectReference;
-            v1038 = (unsigned int)(4);
-            v_lh3 = (int)(v1036);
-            objectReferenceFormID = (unsigned int)(static_cast<int>(v1037->iFormID));
-            v1040 = (unsigned int)(static_cast<int>(arRefr->iFormID));
-            v_lh1 = (int)(v1040);
+            v_lh3 = (int)(parentCell->iFormID);
+            objectReferenceFormID = (unsigned int)(static_cast<int>(arRefr->data.pObjectReference->iFormID));
+            v_lh1 = (int)(arRefr->iFormID);
             v1041 = *(__int64*)((char*)(arFile));
             v_lh2 = (int)(objectReferenceFormID);
-            v1042 = arFile;
-            v1047 = ((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1041) + 48)))((__int64)(v1042), v1035, (int)(v1038));
+            v1047 = ((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1041) + 48)))((__int64)(arFile), v1035, (int)(4));
             v1056 = (__int64)&v_lh2;
-            v1057 = (unsigned int)(4);
             arFile->m_uiAbsoluteCurrentPos += v1047;
             arFile->uiResult = v1047;
             v1058 = *(__int64*)((char*)(arFile));
-            v1059 = arFile;
-            v1064 = ((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1058) + 48)))((__int64)(v1059), v1056, (int)(v1057));
+            v1064 = ((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1058) + 48)))((__int64)(arFile), v1056, (int)(4));
             v1073 = (__int64)&v_lh3;
-            v1074 = (unsigned int)(4);
             arFile->m_uiAbsoluteCurrentPos += v1064;
             arFile->uiResult = v1064;
             v1075 = *(__int64*)((char*)(arFile));
-            v1076 = arFile;
-            v1081 = ((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1075) + 48)))((__int64)(v1076), v1073, (int)(v1074));
+            v1081 = ((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1075) + 48)))((__int64)(arFile), v1073, (int)(4));
             v1090 = (__int64)&lframe;
-            v1091 = (unsigned int)(4);
             arFile->m_uiAbsoluteCurrentPos += v1081;
             arFile->uiResult = v1081;
             v1092 = *(__int64*)((char*)(arFile));
-            v1093 = arFile;
-            v1098 = ((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1092) + 48)))((__int64)(v1093), v1090, (int)(v1091));
+            v1098 = ((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1092) + 48)))((__int64)(arFile), v1090, (int)(4));
             v1107 = (__int64)&lframe + (__int64)16;
-            v1108 = arRefr;
             v1109 = *(float*)real_3f800000_global;
             *(float*)((char*)((__int64)&lframe) + 76) = v1109;
             arFile->m_uiAbsoluteCurrentPos += v1098;
             arFile->uiResult = v1098;
-            TESObjectREFR_GetTransform((__int64)(v1108), v1107);
+            TESObjectREFR_GetTransform((__int64)(arRefr), v1107);
             v1123 = *(__int64*)((char*)(arFile));
             v1124 = (__int64)&lframe + (__int64)16;
-            v1125 = (unsigned int)(64);
-            v1126 = arFile;
-            v1131 = ((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1123) + 48)))((__int64)(v1126), v1124, (int)(v1125));
+            v1131 = ((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1123) + 48)))((__int64)(arFile), v1124, (int)(64));
             arFile->m_uiAbsoluteCurrentPos += v1131;
         }
     }
@@ -14531,7 +14479,7 @@ struct GridNode
 
 inline void* AllocateImpl(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // src: PC_PDB_2019 0x14021ba50
@@ -15758,10 +15706,8 @@ uint32_t Workshop_lambda_aabeb3da_operator_call(uint64_t self, uint64_t arMod)
 {
     BGSConstructibleObject* precipe = BGSConstructibleObject_FindRecipe(arMod);
     if (precipe != 0) {
-        const uint32_t value2 = precipe->iFormFlags;
-        if ((static_cast<uint8_t>((value2 >> 5)) & 1) == 0) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
-            Workshop_lambda_b620b0be_operator_call(value3, precipe);
+        if ((static_cast<uint8_t>((precipe->iFormFlags >> 5)) & 1) == 0) {
+            Workshop_lambda_b620b0be_operator_call(*reinterpret_cast<const uint64_t*>(self), precipe);
             return 1;
         }
         return 1;

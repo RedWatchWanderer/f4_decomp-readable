@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class Actor;
 class EffectItem;
@@ -38,7 +38,7 @@ void* DualValueModifierEffect_Instantiate(Actor* apCaster, MagicItem* apSpell, E
 {
     AllocationTagScope scope(0x5c);
 
-    void* memory = MemoryManager::Instance().Allocate(0xb8, 0, false);
+    void* memory = operator new(0xb8);
     if (memory) {
         memory = DualValueModifierEffect_ctor(memory, apCaster, apSpell, apEffect);
     }

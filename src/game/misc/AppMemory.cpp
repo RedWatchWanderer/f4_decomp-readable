@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "havok_base.h"
 #include <intrin.h>
 #include "shared/EntryManager.h"
@@ -27,13 +28,13 @@ void NiMemManager_SDMInit();
 
 static inline Part* CreatePart()
 {
-    void* memory = MemoryManager::Instance().Allocate(8, 0, false);
+    void* memory = operator new(8);
     return memory ? BSNiAllocator_ctor(memory) : 0;
 }
 
 void MemoryManager_RegisterMemoryManager()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x10, 0, false);
+    void* memory = operator new(0x10);
     NiStaticDataManager_ms_pkInitOptions = memory ? NiInitOptions_ctor(memory, CreatePart()) : 0;
     NiMemManager_SDMInit();
 }

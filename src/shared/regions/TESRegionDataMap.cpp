@@ -1,6 +1,6 @@
 // Functions of shared/regions/TESRegionDataMap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -196,7 +196,7 @@ extern "C" void BSFixedStringCS_ctor_2(void* object, void* source);
 // Copies a region data record into a fresh map object.  src: reasoned name
 void* TESRegionDataMap_Copy(void* source)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x18, 0, false);
+    void* memory = operator new(0x18);
     if (memory != NULL) {
         TESRegionData_ctor_2(memory, source);
         *(void**)memory = TESRegionDataMap_vftable;
@@ -253,7 +253,7 @@ void TESRegionData_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* TESRegionDataMap_scalar_deleting_dtor(void** self, uint32_t flags) {

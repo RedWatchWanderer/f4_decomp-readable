@@ -134,7 +134,7 @@ struct Object2
     uint8_t pad38[0x18];
     unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
-    unsigned char m58; // +0x58
+    unsigned char m_kP; // +0x58
     uint8_t pad59[0x13];
     float m_dampedValue; // +0x6c
     uint8_t pad70[0x10];
@@ -161,7 +161,7 @@ void* hkbDampingModifier_ctor(Object2* apArg1, hkbDampingModifier* that)
     (&apArg1->m_vecPreviousError)[0] = g_vectorfConstants_2_m128_f32_0;
     apArg1->m_userData |= 1;
     apArg1->mb0 = 0;
-    hkString_memCpy(&apArg1->m58, &that->m_kP, 0x28);
+    hkString_memCpy(&apArg1->m_kP, &that->m_kP, 0x28);
     apArg1->m_dampedVector = _mm_setzero_ps();
     apArg1->m_dampedValue = 0;
     return apArg1;
@@ -193,6 +193,12 @@ void hkbDampingModifier_activate(hkbDampingModifier* object)
 
 // @f4 0x141eceb40  Havok/behavior/behavior/modifier/damping/hkbDampingModifier.cpp:81
 namespace ns_hkbDampingModifier_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbDampingModifier_ctor(uint64_t, uint64_t);
@@ -200,7 +206,7 @@ extern void hkbDampingModifier_ctor(uint64_t, uint64_t);
 void hkbDampingModifier_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xc0);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0xc0);
   if (value1 == 0) {
     return;
   }

@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
@@ -31,7 +32,7 @@ extern uint8_t BSTMessageQueue_NiPointer_NiAVObject_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTCommonStaticMessageQueue_scalar_deleting_dtor_NiPointer(void** self, uint32_t flags) {
@@ -51,7 +52,7 @@ extern uint8_t BSTMessageQueue_NiPointer_NiAVObject_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTMessageQueue_NiPointer_NiAVObject_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -85,7 +86,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
     BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(Value);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -136,7 +137,7 @@ void* BSRayCastPath_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSRayCastPath_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -150,7 +151,7 @@ void* BSRayCastPathRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSRayCastPathRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -164,7 +165,7 @@ void* PathManagerImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
     PathManagerImpl_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -187,7 +188,7 @@ void* PathManagerMessage_scalar_deleting_dtor(PathManagerMessage* pOwner, uint32
 {
     BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(pOwner->spTaskData);
     if ((uiFlags & 1) != 0)
-        MemoryManager::Instance().Deallocate(pOwner, false);
+        operator delete(pOwner);
     return pOwner;
 }
 }   // namespace ns_PathManagerMessage_scalar_deleting_dtor
@@ -216,7 +217,7 @@ void* PathManagerServer_scalar_deleting_dtor(PathManagerServer* apArg1, int apAr
     BSThread_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -231,7 +232,7 @@ void* PathingTaskData_scalar_deleting_dtor(void* apArg1, int apArg2)
     PathingTaskData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -362,22 +363,21 @@ unsigned int BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(Object* apThi
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->p0 = aValue->spTaskData;
+	ploc->p0 = aValue->spTaskData;
 	PathingTaskData* v3 = aValue->spTaskData;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->uiRefCount);
 	}
-	v2->u8 = aValue->msgType;
+	ploc->u8 = aValue->msgType;
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add
 

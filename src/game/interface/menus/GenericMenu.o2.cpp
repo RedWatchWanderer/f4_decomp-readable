@@ -12,7 +12,7 @@
 #include "types/UIMessageQueue.h"
 #include "types/UIMessage.h"
 #include "enums/UI_MESSAGE_TYPE.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140b34030  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_GenericMenu_lambda_f831fef2_operator_call {
@@ -281,7 +281,7 @@ void* ScriptCompiler_scalar_deleting_dtor(void* apArg1, int apArg2)
     ScriptCompiler_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

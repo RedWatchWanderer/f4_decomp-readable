@@ -6,7 +6,7 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 
 // @f4 0x141cc2bb0  bsmain/BSMultiBoundShape.cpp:88
@@ -49,11 +49,11 @@ void BSMultiBoundShape_SaveBinary(void)
 }
 
 // @f4 0x141cc2c00  bsmain/BSMultiBoundShape.cpp:133
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSMultiBoundShape_IsEqual(void)
+bool BSMultiBoundShape_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 
 // @f4 0x141cc2c10  bsmain/BSMultiBoundShape.cpp:63
@@ -332,7 +332,7 @@ NiRefObject* BSMultiBoundShape_scalar_deleting_dtor(NiRefObject* object,
                                            uint32_t deletionFlags) {
     object->NiRefObject::~NiRefObject();
     if (deletionFlags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

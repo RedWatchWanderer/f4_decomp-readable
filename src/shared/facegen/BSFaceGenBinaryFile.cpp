@@ -7,7 +7,7 @@
 #include <string>
 #include <stddef.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdexcept>
 #include <vector>
 #include "BSFixedString.h"
@@ -252,11 +252,10 @@ public:
     virtual void Seek(int64_t) = 0;
 };
 
-uint8_t BSResourceFaceGenBinaryFile_seek(uint64_t self, uint64_t offsetFromBeginning)
+uint8_t BSResourceFaceGenBinaryFile_seek(BSResourceFaceGenBinaryFile* self, uint64_t offsetFromBeginning)
 {
-    const uint64_t stream = *reinterpret_cast<const uint64_t*>(self + 0x50);
+    const uint64_t stream =reinterpret_cast<const uint64_t&>(self->pStream);
     if (stream != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(stream);
         reinterpret_cast<DispatchInterface_13*>(stream)->Seek(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(offsetFromBeginning))));
         return 1;
     }
@@ -270,15 +269,13 @@ public:
     virtual ~DispatchInterface_1a();
 };
 
-void BSResourceFaceGenBinaryFile_close(uint64_t self)
+void BSResourceFaceGenBinaryFile_close(BSResourceFaceGenBinaryFile* self)
 {
-    const uint64_t oldStream = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    if (oldStream == 0) {
-        *reinterpret_cast<uint64_t*>(self + 0x50) = 0;
+    const uint64_t oldStream =reinterpret_cast<const uint64_t&>(self->pStream);
+    if (oldStream == 0) {reinterpret_cast<uint64_t&>(self->pStream) = 0;
         return;
     }
-    delete reinterpret_cast<DispatchInterface_1a*>(oldStream);
-    *reinterpret_cast<uint64_t*>(self + 0x50) = 0;
+    delete reinterpret_cast<DispatchInterface_1a*>(oldStream);reinterpret_cast<uint64_t&>(self->pStream) = 0;
 }
 
 // @f4 0x14066a390  shared/facegen/BSFaceGenBinaryFile.cpp:225
@@ -587,7 +584,7 @@ void std_vector_char::std_vector_char_std_allocator_char_dtor_BSFaceGenBinaryFil
     {
         _Orphan_all();
         void* block = _Myfirst;
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
         _Myfirst = 0;
         _Mylast = 0;
         _Myend = 0;
@@ -649,14 +646,14 @@ void FutBinaryFileC_dtor(FutBinaryFileC* object)
     FutBinaryFileC_close(object);
     if (object->fileId._Myres >= 0x10) {
         char* heap = object->fileId.pointer;
-        MemoryManager::Instance().Deallocate(heap, false);
+        operator delete(heap);
     }
     object->fileId._Myres = 0xf;
     object->fileId._Mysize = 0;
     object->fileId.buffer[0] = 0;
     if (object->m_fname._Myres >= 0x10) {
         char* heap = object->m_fname.pointer;
-        MemoryManager::Instance().Deallocate(heap, false);
+        operator delete(heap);
     }
     object->m_fname._Myres = 0xf;
     object->m_fname._Mysize = 0;
@@ -713,7 +710,7 @@ BSResourceFaceGenBinaryFile::BSResourceFaceGenBinaryFile(int flags) {
     pStream = nullptr;
     FutBinaryFileC_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 }   // namespace ns_BSResourceFaceGenBinaryFile_scalar_deleting_dtor
@@ -728,7 +725,7 @@ void* FutBinaryFileC_scalar_deleting_dtor(void* object, uint32_t flags)
     FutBinaryFileC_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -794,7 +791,7 @@ bool std_vector_char_std_allocator_char_Buy(std_vector_char* vector, size_t _Cap
     if (_Capacity > (size_t)-1)
         std::_Xlength_error("vector<T> too long");
 
-    void* memory = MemoryManager::Instance().Allocate(_Capacity, 0, false);
+    void* memory = operator new(_Capacity);
     if (memory != 0)
     {
         vector->_Myfirst = memory;
@@ -874,7 +871,7 @@ extern "C" void std_vector_char_std_allocator_char_Tidy_BSFaceGenBinaryFile(std_
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
     void* ptr = self->_Myfirst;
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
     self->_Myfirst = nullptr;
     self->_Mylast = nullptr;
     self->_Myend = nullptr;

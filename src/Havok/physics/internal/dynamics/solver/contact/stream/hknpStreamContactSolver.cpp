@@ -1791,11 +1791,11 @@ struct hknpCsContactJacInjector;
 class hknpStreamContactSolver
 {
 public:
-    virtual void resetHintUsingSameBodies(hknpCsContactJacInjector* injector);
+    virtual void hintUsingSameBodies(hknpCsContactJacInjector* injector);
 };
 
 // src: PC_PDB_2019 0x1416b8d80
-void hknpStreamContactSolver::resetHintUsingSameBodies(hknpCsContactJacInjector* injector)
+void hknpStreamContactSolver::hintUsingSameBodies(hknpCsContactJacInjector* injector)
 {
 }
 }   // namespace ns_hknpStreamContactSolver_hintUsingSameBodies
@@ -11061,7 +11061,7 @@ struct hknpStreamContactJacobian
 struct NormalJacobian
 {
     hkVector4f m_a;
-    hkVector4f m_b;
+    hkVector4f m_angVelB;
 };
 
 struct VelocityAccumulator
@@ -11112,12 +11112,12 @@ void StreamContactSolver_solveNormals_0_1_1_0_1(hknpCsUint8Reader& reader, const
         hkVector4f dotAngA;
         dotAngA.setMul(accum.m_angVelA, aj->m_a);
         hkVector4f dotAngB;
-        dotAngB.setMul(accum.m_angVelB, aj->m_b);
+        dotAngB.setMul(accum.m_angVelB, aj->m_angVelB);
         hkVector4f sum;
         sum.setAdd(dotAngA, dotAngB);
         sum.add(dotLin);
         hkSimdFloat32 dv;
-        dv.setSub(aj->m_b.getComponent<3>(), sum.horizontalAdd<3>());
+        dv.setSub(aj->m_angVelB.getComponent<3>(), sum.horizontalAdd<3>());
         converge.maxDv.setMax(converge.maxDv, dv);
 
         float* pi = &state->firstNormalImpulse;
@@ -11157,7 +11157,7 @@ void StreamContactSolver_solveNormals_0_1_1_0_1(hknpCsUint8Reader& reader, const
             accum.m_angVelA.add(angImpA);
 
             hkVector4f angImpB;
-            angImpB.setMul(aj->m_b, impB);
+            angImpB.setMul(aj->m_angVelB, impB);
             accum.m_angVelB.add(angImpB);
 
             accum.m_iterSumImpulses.add(deltaImpulse);
@@ -12868,13 +12868,13 @@ void BlockStreamReaderU8::hkBlockStream_Modifier_dtor()
 
 // @f4 0x1416d16c0
 namespace ns_hkBlockStreamBase_Modifier_dtor {
-class hkBaseObject {
+class Modifier {
 public:
     virtual void hkBlockStreamBase_Modifier_dtor();
 };
 
 // src: PC_PDB_2019 0x1416d16c0
-void hkBaseObject::hkBlockStreamBase_Modifier_dtor() {}
+void Modifier::hkBlockStreamBase_Modifier_dtor() {}
 }   // namespace ns_hkBlockStreamBase_Modifier_dtor
 
 // @f4 0x1416d16d0

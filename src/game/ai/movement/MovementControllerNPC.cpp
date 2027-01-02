@@ -14,6 +14,7 @@
 #include "BSScrapArray.h"
 #include <emmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include "NiPoint3.h"
 #include <stddef.h>
@@ -608,7 +609,7 @@ struct MovementControllerNPC
 
 void MovementControllerNPC_PlayIdle(MovementControllerNPC* self, uint32_t aIdleFormIDC, void* arDynamicIdleNameC, void* arCorrectionC, void* aspRequesterC)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb8, 0, false);
+    void* memory = operator new(0xb8);
     MovementMessagePlayIdle* created = memory ? MovementMessagePlayIdle_ctor_uint(memory, aIdleFormIDC, arDynamicIdleNameC, arCorrectionC, aspRequesterC) : 0;
     MovementMessagePlayIdle* old = self->object;
     if (created != old)
@@ -908,7 +909,7 @@ struct MovementControllerNPC {  // src: reasoned name, processes the refresh aft
     virtual void Reserved2();
     virtual void Reserved3();
     virtual void UnregisterInterface();
-    virtual void Refresh();
+    virtual void FlushIdle();
 };
 
 struct RefreshKey;
@@ -957,7 +958,7 @@ void RefreshableObject::RefreshState()
     }
 
     MovementControllerNPC& refreshHandler = handler;
-    return refreshHandler.Refresh();
+    return refreshHandler.FlushIdle();
 }
 }   // namespace ns_MovementControllerNPC_OnMoveToNotHigh
 
@@ -2665,8 +2666,8 @@ struct ControllerOwner;
 struct MovementControllerNPC
 {
     virtual ~MovementControllerNPC();
-    virtual void Advance();
-    virtual void Restart();
+    virtual void SetAnimationDriven();
+    virtual void SetMotionDriven();
     virtual void Complete();
     virtual bool GetMotionDriven();
     virtual bool GetAnimationDriven();
@@ -2680,13 +2681,13 @@ void MovementControllerNPC_ResetCurrentMovementType(ControllerOwner* owner)
         reinterpret_cast<unsigned char*>(owner) + controllerOffset);
 
     if (controller->GetMotionDriven())
-        return controller->Restart();
+        return controller->SetMotionDriven();
 
     if (controller->GetAnimationDriven())
     {
         if (controller->GetAllowRotation())
             return controller->Complete();
-        return controller->Advance();
+        return controller->SetAnimationDriven();
     }
 }
 }   // namespace ns_MovementControllerNPC_ResetCurrentMovementType
@@ -3201,7 +3202,7 @@ namespace ns_MovementControllerNPC_PostUpdateSmallDelta {
 class MovementControllerStopPart {
 public:
     virtual void Slot00();
-    virtual void RegisterInterface();  // slot 1
+    virtual void SetAnimationDriven();  // slot 1
     virtual void SetMotionDriven();  // slot 2
     virtual void SetAnimationDrivenAllowRotation();  // slot 3
 };
@@ -3230,7 +3231,7 @@ void MovementControllerNPC_PostUpdateSmallDelta(MovementControllerNPC* controlle
         controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
     case ::MovementControllerNPC::QMTC_ANIMATION_DRIVEN:
-        controller->part.RegisterInterface();
+        controller->part.SetAnimationDriven();
         controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
     case ::MovementControllerNPC::QMTC_ANIMATION_DRIVEN_ALLOW_ROTATION:
@@ -5989,7 +5990,7 @@ extern "C" uint32_t SaveArbiter_operator_call(Holder* self, Obj* apArbiter)
 // @f4 0x140f2e070
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MovementMessage {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_MovementMessage(void** self, uint32_t flags) {
@@ -6011,7 +6012,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_MovementArbiter(void* apArg1, in
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6020,7 +6021,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_MovementArbiter(void* apArg1, in
 // @f4 0x140f2e120
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_MovementMessage {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_MovementMessage(void** self, uint32_t flags) {
@@ -6053,7 +6054,7 @@ void* IMovementDirectControl::IMovementDirectControl_scalar_deleting_dtor(unsign
 {
 	this->IMovementDirectControl::~IMovementDirectControl();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6076,7 +6077,7 @@ IMovementMessageInterface* IMovementMessageInterface_ScalarDeletingDestructor(IM
     object->vtable = IMovementMessageInterface_vftable;
     IMovementInterface_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6100,7 +6101,7 @@ void* IMovementMotionDrivenControl::IMovementMotionDrivenControl_scalar_deleting
 {
 	this->IMovementMotionDrivenControl::~IMovementMotionDrivenControl();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6124,7 +6125,7 @@ void* IMovementPlannerDirectControl::IMovementPlannerDirectControl_scalar_deleti
 {
 	this->IMovementPlannerDirectControl::~IMovementPlannerDirectControl();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6142,7 +6143,7 @@ void* ScalarDeletingDestructor(IMovementQueryAnimDeltas* object, unsigned int fl
 {
     IMovementQueryAnimDeltas_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6160,7 +6161,7 @@ void* ScalarDeletingDestructor(IMovementSelectIdle* object, unsigned int flags)
 {
     IMovementSelectIdle_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6182,7 +6183,7 @@ void* IdleResultMovementData_scalar_deleting_dtor(IdleResultMovementData* object
 {
     BSFixedString_dtor(object->DynamicAnimationFilename);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6200,7 +6201,7 @@ void* ScalarDeletingDestructor(MovementControllerNPC* object, unsigned int flags
 {
     MovementControllerNPC_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6214,7 +6215,7 @@ void* OptWarpToMessage_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingLocation_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

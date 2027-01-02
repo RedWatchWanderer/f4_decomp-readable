@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "shared/DFALL.h"
@@ -236,7 +237,7 @@ struct Log
     virtual void unk02();
     virtual void unk03();
     virtual void unk04();
-    virtual void Print(void* channel, int a, int b, const char* format, va_list args, void* extra); // slot 5
+    virtual void VAPrintX(void* channel, int a, int b, const char* format, va_list args, void* extra); // slot 5
 };
 
 // printf-style front end for slot 5.
@@ -244,7 +245,7 @@ void DebugText_PrintX(Log* log, void* aiX, const char* apFormatString, ...)
 {
     va_list args;
     va_start(args, apFormatString);
-    log->Print(aiX, 0, 1, apFormatString, args, NULL);
+    log->VAPrintX(aiX, 0, 1, apFormatString, args, NULL);
 }
 
 // @f4 0x14211acd0  bsmenu/DebugText.cpp:406
@@ -941,7 +942,7 @@ void* ScalarDeletingDestructor(DebugText* object, unsigned int flags)
 {
     DebugText_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -956,7 +957,7 @@ void* DebugTextData_scalar_deleting_dtor(void* apArg1, int apArg2)
     DebugTextData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -976,7 +977,7 @@ void* ScalarDeletingDestructor(IDebugText* object, unsigned int flags)
 {
     object->IDebugText::~IDebugText();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1003,7 +1004,7 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* init
 
 void DFALL_NiTListItem_DebugTextData_Deallocate(void*, void* block)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 
 // @f4 0x14211c940  gamebryo/corelibs/nimain/nitpointerlistbase.inl:50
@@ -1018,7 +1019,7 @@ struct NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct
 extern "C" void NiTPointerListBase_DeleteItem_DFALL(void* self, NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct* pkItem)
 {
     pkItem->m_element = 0;
-    MemoryManager::Instance().Deallocate(pkItem, false);
+    operator delete(pkItem);
 }
 }   // namespace ns_NiTPointerListBase_DeleteItem_DebugTextData
 
@@ -1100,7 +1101,7 @@ void NiTPointerListBase_RemoveAll_DebugTextData(NiTPointerListBase* list)
         NiTListItem_DebugTextData_ptr* pkDel = pkCurr;
         pkCurr = pkCurr->m_pkNext;
         pkDel->m_element = 0;
-        MemoryManager::Instance().Deallocate(pkDel, false);
+        operator delete(pkDel);
     }
     list->m_kAllocator = 0;
     list->m_pkHead = 0;
@@ -1134,7 +1135,7 @@ extern "C" void* NiTPointerListBase_RemoveHead_DFALL(NiTPointerListBase* self)
     }
     DebugTextData* element = reinterpret_cast<DebugTextData*>(pkNode->m_element);
     pkNode->m_element = 0;
-    MemoryManager::Instance().Deallocate(pkNode, false);
+    operator delete(pkNode);
     --self->m_kAllocator;
     return element;
 }
@@ -1163,7 +1164,7 @@ void* NiTPointerListBase_RemoveTail_DFALL(NiTPointerListBase* list, NiTListItem_
 
 static void FreeNode(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 void* NiTPointerListBase::NiTPointerListBase_RemovePos_DFALL(NiTListItem_DebugTextData_ptr** kPos)
@@ -1220,7 +1221,7 @@ extern "C" void* NiTPointerListBase_RemoveTail_DFALL(NiTPointerListBase* self)
     }
     void* element = pkNode->m_element;
     pkNode->m_element = nullptr;
-    MemoryManager::Instance().Deallocate(pkNode, false);
+    operator delete(pkNode);
     --self->m_kAllocator;
     return element;
 }

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "BSNonReentrantSpinLock.h"
 #include "BSTArray_inst.h"
@@ -221,7 +222,6 @@ inline uint32_t decref_17(int64_t * v1, int64_t * returnMesh)
 
 bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *aspReturnMesh)
 {
-    int64_t *v1;
     uint8_t *v4;
     uint8_t *this_00;
     bool result;
@@ -235,8 +235,7 @@ bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *aspReturnMesh)
     int64_t *returnMesh = *(int64_t **)aspReturnMesh;
     if (returnMesh != nullptr) {
         *(uint64_t *)aspReturnMesh = 0;
-        v1 = returnMesh + 1;
-        decref_17(v1, returnMesh);
+        decref_17(returnMesh + 1, returnMesh);
     }
     if ((*(int64_t *)&((fields::BSFaceGenModel *)self)->spMeshData_pPtr == 0) || (v4 = *(uint8_t **)(*(int64_t *)&((fields::BSFaceGenModel *)self)->spMeshData_pPtr + 0x10), v4 == nullptr)) {
         result = false;
@@ -261,7 +260,7 @@ bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *aspReturnMesh)
         ((BSShaderProperty *)(this_00))->SetMaterial((BSShaderMaterial *)(*(uint8_t **)(this_00 + 0x58)), true);
     }
     if (*(int64_t *)(*(int64_t *)&((fields::BSFaceGenModel *)self)->spMeshData_pPtr + 0x18) != 0) {
-        v7 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x28, 0, false)));
+        v7 = ((uint8_t *)(operator new(0x28)));
         if (v7 != nullptr) {
             v8 = (uint8_t *) BSFaceGenBaseMorphExtraData_ctor_FffTriFileDataS (v7,*(uint8_t **)aspReturnMesh, (uint8_t *)(*(int64_t *)(*(int64_t *)(*(int64_t *)&((fields::BSFaceGenModel *)self)->spMeshData_pPtr + 0x18) + 0x20) + 0x10));
 LAB:
@@ -271,13 +270,13 @@ LAB:
         }
     }
     else {
-        v7 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x28, 0, false)));
+        v7 = ((uint8_t *)(operator new(0x28)));
         if (v7 != nullptr) {
             v8 = (uint8_t *)BSFaceGenBaseMorphExtraData_ctor_BSFaceGenMorphData(v7,*(uint8_t **)aspReturnMesh);
             goto LAB;
         }
     }
-    this_01 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x420, 0, false)));
+    this_01 = ((uint8_t *)(operator new(0x420)));
     if (this_01 != nullptr) {
         v9 = (uint8_t *)BSFaceGenModelExtraData_ctor(this_01,self);
     }
@@ -685,7 +684,6 @@ class BSFaceGenModelMeshData : public BSIntrusiveRefCounted
 {
 public:
     BSFaceGenModelMeshData() {}
-    void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 
     RawModelPtr<NiNode> spModelRoot;
     NiPointer<BSTriShape> spModel;

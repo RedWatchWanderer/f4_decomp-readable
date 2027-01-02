@@ -22,7 +22,7 @@
 #include "shared/SinkFlag.h"
 #include "shared/SinkLock.h"
 #include "BSTEventSource.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTEventSink.h"
 #include "shared/BSGFxDisplayObject.h"
 #include "types/BGSSoundDescriptorForm.h"
@@ -634,13 +634,10 @@ void BSGFxObject_InvokeT_char(uint64_t self, uint64_t apMemberName, uint64_t aAr
     pargsA.value1 = 0;
     pargsA.value2 = 6;
     BSGFxObject_Invoke_uint(self, apMemberName, 0, reinterpret_cast<uintptr_t>(&pargsA), 1);
-    const uint32_t value22 = pargsA.value2;
-    if ((static_cast<uint8_t>((value22 >> 6)) & 1) == 0) {
+    if ((static_cast<uint8_t>((pargsA.value2 >> 6)) & 1) == 0) {
         return;
     }
-    const uint64_t value32 = pargsA.value3;
-    const uint64_t value12 = pargsA.value1;
-    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value12, reinterpret_cast<uintptr_t>(&pargsA), value32);
+    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pargsA.value1, reinterpret_cast<uintptr_t>(&pargsA), pargsA.value3);
 }
 }   // namespace ns_BSGFxObject_InvokeT_char
 
@@ -1558,18 +1555,18 @@ void BSTEventSource_ShowingPerkVaultBoyState_dtor(BSTEventSource_ShowingPerkVaul
 
 // @f4 0x140a785b0  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_HUDPerkVaultBoyData_dtor {
-class NiAVObject {
+class BSTOptional {
 public:
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTOptional_HUDPerkVaultBoyData_dtor(NiAVObject* apArg1)
+void BSTOptional_HUDPerkVaultBoyData_dtor(BSTOptional* apArg1)
 {
     if (apArg1->unk18 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk18 = 0;
     }
 }
@@ -1796,18 +1793,18 @@ void LocalEventSource::BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_dtor(
 
 // @f4 0x140a78840
 namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDPerkVaultBoySwfDisplayEvent {
-class NiAVObject {
+class BSTEventValueData {
 public:
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTValueEventSink_BSTEventValueData_dtor_HUDPerkVaultBoySwfDisplayEvent(NiAVObject* apArg1)
+void BSTValueEventSink_BSTEventValueData_dtor_HUDPerkVaultBoySwfDisplayEvent(BSTEventValueData* apArg1)
 {
     if (apArg1->unk18 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk18 = 0;
     }
 }
@@ -1873,7 +1870,7 @@ extern uint8_t BSTEventSink_BSTValueRequestEvent_ShowingPerkVaultBoyState_vftabl
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_ShowingPerkVaultBoyState(void** self, uint32_t flags) {
@@ -1904,7 +1901,7 @@ void* BSTEventSink<HUDPerkVaultBoySwfDisplayEvent>::BSTEventSink_HUDPerkVaultBoy
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1920,7 +1917,7 @@ void* DeleteBSTFunctionOfHUDPerkVaultBoy(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTFunction_HUDPerkVaultBoy_vftable;
     BSGFxFunctionBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1935,7 +1932,7 @@ void* BSTValueEventSource_ShowingPerkVaultBoyState_scalar_deleting_dtor(void* ap
     BSTValueEventSource_ShowingPerkVaultBoyState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1968,7 +1965,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1986,7 +1983,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventShowingPerkVaultBoyStat
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2004,7 +2001,7 @@ void* DeleteEventSourceOfHUDPerkVaultBoySwfDisplayEvent(void* object, uint32_t f
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2031,7 +2028,7 @@ void* BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_scalar_deleting_dtor(K
     object->vtable = &BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState = 0;
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2045,7 +2042,7 @@ void* HUDPerkVaultBoy_scalar_deleting_dtor(void* apArg1, int apArg2)
     HUDPerkVaultBoy_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2059,7 +2056,7 @@ void* HUDPerkVaultBoyData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2193,18 +2190,18 @@ template void BSTArray<BSTEventSink<ShowingPerkVaultBoyState>*, BSTArrayHeapAllo
 
 // @f4 0x140a79290  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_HUDPerkVaultBoyData_ClearValue {
-class NiAVObject {
+class BSTOptional {
 public:
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTOptional_HUDPerkVaultBoyData_ClearValue(NiAVObject* apArg1)
+void BSTOptional_HUDPerkVaultBoyData_ClearValue(BSTOptional* apArg1)
 {
     if (apArg1->unk18 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk18 = 0;
     }
 }

@@ -25,7 +25,7 @@
 #include "types/TESDescription.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "BSScript_ErrorLogger.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141403320  game/script/bindings/BGSTESObjectREFRBindings.cpp:3806
 namespace ns_GameScript_latentMem_ObjectReference_ApplyHavokImpulse {
@@ -324,7 +324,7 @@ bool IVirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(uns
                 nx = 0.0f;
                 nz = 0.0f;
             }
-            void* memory = MemoryManager::Instance().Allocate(0x30, 0, false);
+            void* memory = operator new(0x30);
             ApplyHavokImpulseFunctor* functor;
             if (memory) {
                 functor = static_cast<ApplyHavokImpulseFunctor*>(memory);
@@ -707,7 +707,7 @@ public:
     static void Deallocate(char* string)
     {
         if (string)
-            MemoryManager::Instance().Deallocate(string, false);
+            operator delete[](string);
     }
 };
 

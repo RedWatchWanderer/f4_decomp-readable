@@ -15,6 +15,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/EntryManager.h"
 #include "shared/HandleEntry.h"
 #include "shared/HandleRefObject.h"
@@ -288,7 +289,7 @@ SpawnHazardEffect::SpawnHazardEffect(Actor* apCaster, MagicItem* apSpell, Effect
 
     ActorCause* pcause = (*(ActorVtable**)apCaster)->GetActorCause(apCaster);
     if (!pcause) {
-        void* memory = MemoryManager::Instance().Allocate(0x18, 0, false);
+        void* memory = operator new(0x18);
         pcause = memory ? ActorCause_ctor_Actor(memory, apCaster) : 0;
         (*(ActorVtable**)apCaster)->SetActorCause(apCaster, pcause);
     }
@@ -360,7 +361,7 @@ void* SpawnHazardEffect_scalar_deleting_dtor(SpawnHazardEffect* apArg1, int apAr
     ActiveEffect_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

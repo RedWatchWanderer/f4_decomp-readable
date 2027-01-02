@@ -25,6 +25,7 @@
 #include "SEX.h"
 #include "shared/BSStaticStringT.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSHandleRefObject.h"
 #include "types/BGSFootstepSet.h"
 #include "types/TESRace.h"
@@ -1697,7 +1698,7 @@ ConcreteFormFactory<TESObjectARMA, 105>* ConcreteFormFactory_TESObjectARMA_105_s
 {
     object->ConcreteFormFactory<TESObjectARMA, 105>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1728,7 +1729,7 @@ ConcreteFormFactory<TESObjectARMA, 105>* ConcreteObjectFormFactory_TESObjectARMA
 {
     object->ConcreteFormFactory<TESObjectARMA, 105>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1745,7 +1746,7 @@ void* TESObjectARMA_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectARMA_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1790,7 +1791,7 @@ TESObjectARMA* ConcreteFormFactory<TESObjectARMA, static_cast<ENUM_FORM_ID>(105)
     const int initialized = 2;
 
     const size_t formSize = 0x228;
-    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESObjectARMA_ctor(storage);
     }

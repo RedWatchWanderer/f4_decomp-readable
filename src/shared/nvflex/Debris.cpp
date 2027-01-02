@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <xutility>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <vector>
 #include "BSSpinLock.h"
 #include <stdexcept>
@@ -405,7 +406,7 @@ void NVFlex_UnloadDebris(DebrisTemplate* t)
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
             value3 = value2;
         }
-        MemoryManager::Instance().Deallocate(t, false);
+        operator delete(t);
     }
 }
 }   // namespace ns_NVFlex_UnloadDebris
@@ -683,7 +684,7 @@ int BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes(TraversalNode* apAV
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -702,7 +703,7 @@ namespace ns_std_Allocate_char_Debris {
 template <class Element>
 Element* AllocateElements(size_t count)
 {
-    return static_cast<Element*>(MemoryManager::Instance().Allocate(count * sizeof(Element), 0, false));
+    return static_cast<Element*>(operator new(count * sizeof(Element)));
 }
 
 template <class Element>
@@ -1551,7 +1552,7 @@ void* BSTArray_scalar_deleting_dtor_NVFlex(BSTArray_NVFlex_DebrisTemplate_ptr* o
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1583,10 +1584,6 @@ struct std_basic_filebuf_char
     char pad3[7];      // 0x89..0x8f
     void* _Myfile;     // 0x90
     ~std_basic_filebuf_char() {}
-    void operator delete(void* p)
-    {
-        MemoryManager::Instance().Deallocate(p, false);
-    }
 };
 
 void* std_basic_filebuf_char_std_char_traits_char_scalar_deleting_dtor(void* p, unsigned int flags)
@@ -1651,7 +1648,7 @@ void* std_Generic_error_category_scalar_deleting_dtor(PolymorphicObject* object,
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1672,7 +1669,7 @@ _Iostream_error_category* std_Iostream_error_category_scalar_deleting_dtor(_Iost
     category->vtable = std_error_category_vftable;
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(category, false);
+        operator delete(category);
     }
     return category;
 }
@@ -1689,7 +1686,7 @@ void* std_error_category_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1935,20 +1932,35 @@ __m128 DirectX_XMLoadFloat4(const float* pSource)
 }
 
 // @f4 0x140261d40  WindowsKits/8.0/include/um/directxpackedvector.inl:703
+namespace DirectX
+{
+namespace PackedVector
+{
+struct XMHALF4
+{
+    unsigned short x; // +0x0
+    unsigned short y; // +0x2
+    unsigned short z; // +0x4
+    unsigned short w; // +0x6
+};
+}
+}
+
 float DirectX_PackedVector_XMConvertHalfToFloat(uint32_t);
 
 __m128 DirectX_PackedVector_XMLoadHalf4(uint64_t pSource)
 {
+    DirectX::PackedVector::XMHALF4* pXMHALF4 = reinterpret_cast<DirectX::PackedVector::XMHALF4*>(pSource);
     __m128 vectorValue1;
-    const uint16_t value91 = *reinterpret_cast<const uint16_t*>(pSource);
+    const uint16_t value91 = pXMHALF4->x;
     const float callResult121 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value91));
-    const uint16_t value171 = *reinterpret_cast<const uint16_t*>(pSource + 0x2);
+    const uint16_t value171 = pXMHALF4->y;
     *reinterpret_cast<float*>(reinterpret_cast<uintptr_t>(&vectorValue1)) = callResult121;
     const float callResult271 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value171));
-    const uint16_t value321 = *reinterpret_cast<const uint16_t*>(pSource + 0x4);
+    const uint16_t value321 = pXMHALF4->z;
     *reinterpret_cast<float*>(reinterpret_cast<uintptr_t>(&vectorValue1) + 4) = callResult271;
     const float callResult421 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value321));
-    const uint16_t value471 = *reinterpret_cast<const uint16_t*>(pSource + 0x6);
+    const uint16_t value471 = pXMHALF4->w;
     *reinterpret_cast<float*>(reinterpret_cast<uintptr_t>(&vectorValue1) + 8) = callResult421;
     const float callResult571 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value471));
     *reinterpret_cast<float*>(reinterpret_cast<uintptr_t>(&vectorValue1) + 12) = callResult571;
@@ -2279,7 +2291,7 @@ char* std::_Wrap_alloc<std::allocator<char> >::allocate(size_t _Count)
     {
         if (_Count <= (size_t)-1)
         {
-            result = (char*)MemoryManager::Instance().Allocate(_Count, 0, false);
+            result = (char*)operator new(_Count);
         }
         if (!result)
             std::_Xbad_alloc();
@@ -2306,7 +2318,7 @@ char* std::allocator<char>::allocate(unsigned __int64 _Count)
     char* block = 0;
     if (_Count != 0) {
         if (_Count <= (unsigned __int64)-1) {
-            block = static_cast<char*>(MemoryManager::Instance().Allocate(_Count, 0, false));
+            block = static_cast<char*>(operator new(_Count));
         }
         if (block == 0)
             std::_Xbad_alloc();

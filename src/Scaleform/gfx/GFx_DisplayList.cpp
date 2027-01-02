@@ -659,11 +659,23 @@ void DisplayList::AddDisplayObject(DisplayObjectBase* owner, const CharPosInfo& 
 }   // namespace ns_Scaleform_GFx_DisplayList_AddDisplayObject_CharPosInfo
 
 // @f4 0x1422053e0  Scaleform/gfx/GFx_DisplayList.cpp:339
+namespace Scaleform
+{
+namespace GFx
+{
+struct DisplayList
+{
+    char pad0[0x28];
+    unsigned short ModId; // +0x28
+};
+}
+}
+
 extern void Scaleform_GFx_DisplayList_AddEntryAtIndex(void);
 
 void Scaleform_GFx_DisplayList_AddDisplayObject(int64_t self,uint64_t owner,uint64_t index,int64_t *ch)
 {
-  ++*(short *)(self + 0x28);
+  ++reinterpret_cast<Scaleform::GFx::DisplayList*>(self)->ModId;
   Scaleform_GFx_DisplayList_AddEntryAtIndex();
   *(uint16_t *)((int64_t)ch + 0x6a) &= 0xefef;
                      ((Scaleform::GFx::DisplayObjectBase *)ch)->OnEventLoad();
@@ -802,7 +814,7 @@ struct Object
     virtual void vf63();
     virtual void vf64();
     virtual void vf65();
-    virtual void* vf66(Object*);
+    virtual void* GetResourceMovieDef(Object*);
     uint8_t pad8[0x18];
     Object2* pASRoot; // +0x20
 };
@@ -922,20 +934,20 @@ void* memmove_2(void*, void*, unsigned __int64);
 void DisplayList::Clear(Object* owner)
 {
     void* value = owner->pASRoot->pMovieImpl;
-    void* result = owner->vf66(owner);
+    void* result = owner->GetResourceMovieDef(owner);
     Scaleform_GFx_MovieImpl_AddMovieDefToKillList(value, result);
     void* value12 = value;
     if (this->DisplayObjectArray_Data_Size != 0)
     {
-        Object4* value4;
+        Object4* displayObjectArray;
         do
         {
             ++this->ModId;
-            value4 = this->DisplayObjectArray_Data_Data;
+            displayObjectArray = this->DisplayObjectArray_Data_Data;
             this->pCachedChar = 0;
-            value4->pCharacter->OnEventUnload();
+            displayObjectArray->pCharacter->OnEventUnload();
             Scaleform_GFx_DisplayList_RemoveFromRenderTree(this, owner, 0);
-            value4->pCharacter->m38 = 0;
+            displayObjectArray->pCharacter->m38 = 0;
             if (this->DisplayObjectArray_Data_Size == 1)
             {
                 Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayList(this, this, 0);
@@ -950,7 +962,7 @@ void DisplayList::Clear(Object* owner)
                 --(*(__int64*)&this->DisplayObjectArray_Data_Size);
             }
         } while ((*(void**)&this->DisplayObjectArray_Data_Size) != 0);
-        value12 = value4;
+        value12 = displayObjectArray;
     }
     this->pCachedChar = 0;
     Scaleform_ArrayDataBase_ResizeNoConstruct_DisplayList(this, this, 0);
@@ -2725,7 +2737,7 @@ struct DisplayList
 
 struct Object2
 {
-    void* m0;
+    void* pCharacter;
 };
 
 void* Scaleform_GFx_DisplayList_UnloadDisplayObjectAtIndex(DisplayList*, void*, __int64, void*);
@@ -2742,7 +2754,7 @@ bool DisplayList::RemoveDisplayObject(void* owner, void* ch)
         cur2 = (Object2*)DisplayObjectArray_Data_Data;
         do
         {
-            if (cur2->m0 == ch)
+            if (cur2->pCharacter == ch)
             {
                 if (cur >= 0)
                 {

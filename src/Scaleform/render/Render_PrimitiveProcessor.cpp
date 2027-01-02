@@ -479,10 +479,10 @@ namespace Render {
 
 enum MeshCacheListType
 {
-    MCL_Uncached = -1,
+    MCL_Uncached,
     MCL_InFlight,
-    MCL_PrevFrame,
     MCL_ThisFrame,
+    MCL_PrevFrame,
     MCL_LRUTail,
     MCL_PendingFree,
     MCL_ItemCount
@@ -549,6 +549,20 @@ void MeshCache::MoveToCacheListFront(MeshCacheListType list, MeshCacheItem* p)
 }   // namespace ns_Scaleform_Render_MeshCache_MoveToCacheListFront
 
 // @f4 0x14243b150  Scaleform/render/Render_PrimitiveProcessor.cpp:26
+namespace Scaleform
+{
+namespace Render
+{
+struct RenderQueueProcessor
+{
+    char pad0[0x8];
+    uint64_t Caches_pCaches_0; // +0x8
+    char pad10[0x38];
+    uint64_t PrepareItemBuffer; // +0x48
+};
+}
+}
+
 extern uint64_t Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive(uint64_t, uint64_t);
 extern void Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -557,8 +571,8 @@ uint64_t Scaleform_Render_Primitive_Prepare(int64_t self,int64_t item,uint64_t *
   if (*(int *)((int64_t)qp + 0x2c) != 0) {
     return Scaleform::Render::RenderQueueItem_QIPrepareResult::QIP_Done;
   }
-  if (item != qp[9]) {
-    Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive((uint64_t)(qp + 9), (uint64_t)(item), (uint64_t)(self - 0x10), (uint64_t)(qp + 0x21), *qp, qp[1]);
+  if (item != reinterpret_cast<Scaleform::Render::RenderQueueProcessor*>(qp)->PrepareItemBuffer) {
+    Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive((uint64_t)(qp + 9), (uint64_t)(item), (uint64_t)(self - 0x10), (uint64_t)(qp + 0x21), *qp, reinterpret_cast<Scaleform::Render::RenderQueueProcessor*>(qp)->Caches_pCaches_0);
   }
   uint64_t processPrimitive = Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive((uint64_t)(qp + 9), (uint64_t)(waitForCache));
   return processPrimitive;

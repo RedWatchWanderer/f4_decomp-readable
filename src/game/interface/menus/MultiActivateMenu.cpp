@@ -12,7 +12,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/AllocatorStub.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/DynamicMemoryManagementPol.h"
@@ -1591,7 +1591,7 @@ void* ScalarDeletingDestructor(BSTEventSink<PickRefUpdateEvent>* object, unsigne
 {
     object->BSTEventSink<PickRefUpdateEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1618,7 +1618,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<CompanionMenuEn
 {
     object->BSTEventSink<BSTValueRequestEvent<CompanionMenuEnabled>>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1645,7 +1645,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<MultiActivateUs
 {
     object->BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1676,7 +1676,7 @@ BSTSmartPointer_IMultiActivateUser* __fastcall BSTSmartPointer_scalar_deleting_d
         }
     }
     if (a2 & 1) {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -1696,7 +1696,7 @@ void* ScalarDeletingDestructor(BSTValueEventSource<CompanionMenuEnabled>* object
 {
     BSTValueEventSource_CompanionMenuEnabled_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1716,7 +1716,7 @@ void* ScalarDeletingDestructor(BSTValueEventSource<MultiActivateUseRolloverEvent
 {
     BSTValueEventSource_MultiActivateUseRolloverEvent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1746,7 +1746,7 @@ CompanionListener* CompanionListener_scalar_deleting_dtor(CompanionListener* apT
 	apThis->pVtable = IMultiActivateUser_vftable;
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1766,7 +1766,7 @@ void* ScalarDeletingDestructor(IMultiActivateUser* object, unsigned int flags)
 {
     object->IMultiActivateUser::~IMultiActivateUser();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1784,7 +1784,7 @@ void* ScalarDeletingDestructor(MultiActivateManager* object, unsigned int flags)
 {
     MultiActivateManager_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

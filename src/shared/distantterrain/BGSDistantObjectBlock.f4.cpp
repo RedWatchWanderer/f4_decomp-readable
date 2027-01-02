@@ -17,7 +17,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "BSNonReentrantSpinLock.h"
 #include "shared/NiTNewInterface.h"
@@ -51,12 +51,6 @@ struct MemoryContext {
 };
 
 struct HeapObject {
-  static void *operator new(size_t auiSize) {
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-  }
-  static void operator delete(void *apMem) {
-    MemoryManager::Instance().Deallocate(apMem, false);
-  }
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -843,7 +837,7 @@ private:
 
 namespace BSCoreMessage
 {
-void Assert(const char* format, ...);
+void Warning(const char* format, ...);
 }
 
 
@@ -882,10 +876,10 @@ void BGSDistantObjectBlock::UpdateToggles()
                         const bool disabled = pform->IsDisabled();
                         pmesh->SetAppCulled(disabled);
                     } else {
-                        BSCoreMessage::Assert("LOD toggle parent %x is invalid. Regenerate object LOD.", id);
+                        BSCoreMessage::Warning("LOD toggle parent %x is invalid. Regenerate object LOD.", id);
                     }
                 } else {
-                    BSCoreMessage::Assert("LOD toggle parent %x could not be found. Regenerate object LOD.", id);
+                    BSCoreMessage::Warning("LOD toggle parent %x could not be found. Regenerate object LOD.", id);
                 }
             }
             root = spNode;

@@ -7,7 +7,7 @@
 #include "TESForm.h"
 #include "shared/ManagedObject.h"
 #include "types/BGSNativeTerminalForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1400544c0  shared/formcomponents/BGSNativeTerminalForm.cpp:27
 namespace ns_BGSNativeTerminalForm_ctor {
@@ -71,9 +71,9 @@ void BGSNativeTerminalForm_InitComponent(uint64_t self, uint64_t apForm)
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult341);
             const uint64_t callResult561 = TESForm_GetFormByNumericID(outputValue1);
             const uint64_t callResult881 = RTDynamicCast(callResult561, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSTerminal_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(self + 0x8) = callResult881;
+            reinterpret_cast<uint64_t&>(reinterpret_cast<BGSNativeTerminalForm*>(self)->pTerminal) = callResult881;
             if (callResult881 == 0) {
-                *reinterpret_cast<uint64_t*>(self + 0x8) = callResult881;
+                reinterpret_cast<uint64_t&>(reinterpret_cast<BGSNativeTerminalForm*>(self)->pTerminal) = callResult881;
             }
         }
     }
@@ -93,8 +93,7 @@ void BGSNativeTerminalForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
     if (pcopy == 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pcopy + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value2;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(pcopy + 0x8);
 }
 }   // namespace ns_BGSNativeTerminalForm_CopyComponent
 
@@ -287,7 +286,7 @@ BaseFormComponent* BGSNativeTerminalForm_scalar_deleting_dtor(BaseFormComponent*
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

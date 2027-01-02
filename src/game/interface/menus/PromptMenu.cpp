@@ -14,7 +14,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140ba8aa0  game/interface/menus/PromptMenu.cpp:29
 extern float fPrompt_DurationSecs_uValue_str;
@@ -286,7 +286,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* fir
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_36(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_36
@@ -333,13 +333,19 @@ uint64_t * PromptMenuData_ctor(uint64_t *self,int64_t apRequestObj)
 
 // @f4 0x140ba9b00
 namespace ns_PromptMenuData_dtor {
+struct PromptMenuData
+{
+    char pad0[0x18];
+    char* spRequestObj; // +0x18
+};
+
 void UIMessage_dtor(char*);
 extern char IUIMessageData_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void PromptMenuData_dtor(char* self)
 {
-    char* oldRequestObj = *reinterpret_cast<char**>((self + 0x18));
+    char* oldRequestObj =reinterpret_cast<PromptMenuData*>(self)->spRequestObj;
     if (oldRequestObj != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldRequestObj + 0x8)));
         if (interlockedDecrement == 0) {
@@ -397,7 +403,7 @@ void* IPromptMenuRequest_scalar_deleting_dtor(IPromptMenuRequest* apArg1, int ap
     BSFixedString_dtor(&apArg1->m10);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -460,7 +466,7 @@ void* PromptMenuData_scalar_deleting_dtor(PromptMenuData* apArg1, int apArg2)
     UIMessage_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -708,7 +714,7 @@ void atexit_PromptMenu_Call_strtemp()
     void* rbx = strtemp;
     if (rbx != 0)
     {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         strtemp = 0;
     }
 }

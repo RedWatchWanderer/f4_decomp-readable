@@ -1,6 +1,6 @@
 // Functions of shared/nvflex/Timer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <vector>
 #include <algorithm>
 #include <string.h>
@@ -203,7 +203,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_char_Timer(size_t _Count)
@@ -364,10 +364,8 @@ uint64_t std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(ui
 
 void std_Pop_heap_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t _First, uint64_t _Last, uint64_t _Pred)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(_Last - 0x8);
-    uint64_t outputValue1 = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(_First);
-    *reinterpret_cast<uint64_t*>(_Last - 0x8) = value3;
+    uint64_t outputValue1 = *reinterpret_cast<const uint64_t*>(_Last - 0x8);
+    *reinterpret_cast<uint64_t*>(_Last - 0x8) = *reinterpret_cast<const uint64_t*>(_First);
     std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(_First, 0, static_cast<uint64_t>((static_cast<int64_t>(((_Last - _First) - 8)) >> 3)), reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint8_t>(_Pred));
 }
 }   // namespace ns_std_Pop_heap_char_NVFlex_printTimerInfo_6_compCharStar
@@ -566,7 +564,7 @@ List* List::std_List_alloc_ctor()
 {
 	m_head = 0;
 	m_size = 0;
-	ListNode* node = static_cast<ListNode*>(MemoryManager::Instance().Allocate(sizeof(ListNode), 0, false));
+	ListNode* node = static_cast<ListNode*>(operator new(sizeof(ListNode)));
 	if (!node)
 		std::_Xbad_alloc();
 	node->m_next = node;
@@ -601,7 +599,7 @@ List* List::std_List_buy_ctor()
 {
 	m_head = 0;
 	m_size = 0;
-	ListNode* node = static_cast<ListNode*>(MemoryManager::Instance().Allocate(sizeof(ListNode), 0, false));
+	ListNode* node = static_cast<ListNode*>(operator new(sizeof(ListNode)));
 	if (!node)
 		std::_Xbad_alloc();
 	node->m_next = node;
@@ -757,7 +755,7 @@ std_list_std_pair_double_double* std_list_ctor(std_list_std_pair_double_double* 
     self->_Myhead = nullptr;
     self->_Mysize = 0;
 
-    std__List_node_std_pair_double_double_void_ptr* node = (std__List_node_std_pair_double_double_void_ptr*)MemoryManager::Instance().Allocate(sizeof(std__List_node_std_pair_double_double_void_ptr), 0, false);
+    std__List_node_std_pair_double_double_void_ptr* node = (std__List_node_std_pair_double_double_void_ptr*)operator new(sizeof(std__List_node_std_pair_double_double_void_ptr));
     if (node == nullptr)
     {
         std::_Xbad_alloc();
@@ -813,7 +811,7 @@ void std_List_alloc_dtor(void* const* storage)
 {
     void* block = *storage;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 }   // namespace ns_std_List_alloc_dtor
 
@@ -823,7 +821,7 @@ void std_List_buy_dtor(void* const* storage)
 {
     void* block = *storage;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 }   // namespace ns_std_List_buy_dtor
 
@@ -903,7 +901,7 @@ void std_Tree_alloc_dtor_char_double(void* const* storage)
 {
     void* block = *storage;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 }   // namespace ns_std_Tree_alloc_dtor_char_double
 
@@ -913,7 +911,7 @@ void std_Tree_alloc_dtor_long(void* const* storage)
 {
     void* block = *storage;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 }   // namespace ns_std_Tree_alloc_dtor_long
 
@@ -923,7 +921,7 @@ void std_Tree_buy_dtor_char_double(void* const* storage)
 {
     void* block = *storage;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 }   // namespace ns_std_Tree_buy_dtor_char_double
 
@@ -933,7 +931,7 @@ void std_Tree_buy_dtor_long(void* const* storage)
 {
     void* block = *storage;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 }   // namespace ns_std_Tree_buy_dtor_long
 
@@ -943,7 +941,7 @@ void std_Tree_comp_dtor_char_double(void* const* storage)
 {
     void* block = *storage;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 }   // namespace ns_std_Tree_comp_dtor_char_double
 
@@ -953,7 +951,7 @@ void std_Tree_comp_dtor_long(void* const* storage)
 {
     void* block = *storage;
 
-    MemoryManager::Instance().Deallocate(block, false);
+    operator delete(block);
 }
 }   // namespace ns_std_Tree_comp_dtor_long
 
@@ -963,7 +961,7 @@ struct ListNode;
 
 inline void ReleaseListNode(ListNode* node)
 {
-    MemoryManager::Instance().Deallocate(node, false);
+    operator delete(node);
 }
 
 struct std_list_std_pair_double_double
@@ -1008,7 +1006,7 @@ void std_map_dtor_char_double(std_map_char_ptr_double_std_less_char* self)
     }
 
     Node* object = self->_Myhead;
-    MemoryManager::Instance().Deallocate(object, false);
+    operator delete(object);
 }
 }   // namespace ns_std_map_dtor_char_double
 
@@ -1065,7 +1063,7 @@ void std_vector_char_std_allocator_char_dtor_Timer(std_vector_char_ptr* self)
     if (self->_Myfirst) {
         ((void (*)(std_vector_char_ptr*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
         void* entry = self->_Myfirst;
-        MemoryManager::Instance().Deallocate(entry, false);
+        operator delete(entry);
         self->_Myfirst = 0;
         self->_Mylast = 0;
         self->_Myend = 0;
@@ -1095,7 +1093,7 @@ static inline void linkSelf(void** slot, void* self)
 
 Node* std_Tree_alloc_Buyheadnode_long()
 {
-    Node* node = static_cast<Node*>(MemoryManager::Instance().Allocate(0x38, 0, false));
+    Node* node = static_cast<Node*>(operator new(0x38));
     if (!node)
         std::_Xbad_alloc();
 
@@ -1122,7 +1120,7 @@ struct std__Tree_node_std_pair_char_double_void_ptr
 
 inline void FreeTreeNode(std__Tree_node_std_pair_char_double_void_ptr* node)
 {
-    MemoryManager::Instance().Deallocate(node, false);
+    operator delete(node);
 }
 
 void std_Tree_Erase_char_double(OrderedTree* tree, std__Tree_node_std_pair_char_double_void_ptr* _Rootnode)
@@ -1159,7 +1157,7 @@ void Tree::std_Tree_Erase_long(std__Tree_node_std_pair_char_std_pair_long_double
     {
         std_Tree_Erase_long(_Pnode->_Right);
         _Pnode = _Pnode->_Left;
-        MemoryManager::Instance().Deallocate(_Rootnode, false);
+        operator delete(_Rootnode);
     }
 }
 }   // namespace ns_std_Tree_Erase_long
@@ -1168,7 +1166,7 @@ void Tree::std_Tree_Erase_long(std__Tree_node_std_pair_char_std_pair_long_double
 namespace ns_std_List_alloc_Freeheadnode {
 void std_List_alloc_Freeheadnode(void*, void* _Pnode)
 {
-    MemoryManager::Instance().Deallocate(_Pnode, false);
+    operator delete(_Pnode);
 }
 }   // namespace ns_std_List_alloc_Freeheadnode
 
@@ -1176,7 +1174,7 @@ void std_List_alloc_Freeheadnode(void*, void* _Pnode)
 namespace ns_std_Tree_alloc_Freeheadnode_char_double {
 void std_Tree_alloc_Freeheadnode_char_double(void*, void* _Pnode)
 {
-    MemoryManager::Instance().Deallocate(_Pnode, false);
+    operator delete(_Pnode);
 }
 }   // namespace ns_std_Tree_alloc_Freeheadnode_char_double
 
@@ -1184,7 +1182,7 @@ void std_Tree_alloc_Freeheadnode_char_double(void*, void* _Pnode)
 namespace ns_std_Tree_alloc_Freeheadnode_long {
 void std_Tree_alloc_Freeheadnode_long(void*, void* _Pnode)
 {
-    MemoryManager::Instance().Deallocate(_Pnode, false);
+    operator delete(_Pnode);
 }
 }   // namespace ns_std_Tree_alloc_Freeheadnode_long
 
@@ -1216,7 +1214,7 @@ void std::vector<char const*, std::allocator<char const*> >::_Reallocate(unsigne
     char const** fresh = nullptr;
     if (_Count != 0) {
         if (_Count <= 0x1fffffffffffffffull) {
-            fresh = static_cast<char const**>(MemoryManager::Instance().Allocate(_Count * 8, 0, false));
+            fresh = static_cast<char const**>(operator new(_Count * 8));
         }
         if (!fresh)
             std::_Xbad_alloc();
@@ -1228,7 +1226,7 @@ void std::vector<char const*, std::allocator<char const*> >::_Reallocate(unsigne
     char* oldFirst = _Myfirst;
     ptrdiff_t _Size = (_Mylast - _Myfirst) >> 3;
     if (oldFirst) {
-        MemoryManager::Instance().Deallocate(oldFirst, false);
+        operator delete(oldFirst);
     }
 
     _Orphan_all();
@@ -1361,7 +1359,7 @@ extern "C" void std_vector_char_std_allocator_char_Tidy_Timer(std_vector_char_pt
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
     void* ptr = self->_Myfirst;
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
     self->_Myfirst = nullptr;
     self->_Mylast = nullptr;
     self->_Myend = nullptr;
@@ -1389,7 +1387,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -1422,7 +1420,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -1523,7 +1521,7 @@ void std_list_clear(list* self)
 namespace ns_std_Wrap_alloc_std_allocator_char_deallocate_Timer {
 void std_Wrap_alloc_std_allocator_char_deallocate_Timer(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_char_deallocate_Timer
 
@@ -1531,7 +1529,7 @@ void std_Wrap_alloc_std_allocator_char_deallocate_Timer(void*, void* _Ptr, unsig
 namespace ns_std_allocator_char_deallocate_Timer {
 void std_allocator_char_deallocate_Timer(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_char_deallocate_Timer
 
@@ -1836,7 +1834,7 @@ std__Tree::iterator std__Tree::std_Tree_erase_Tmap_traits_char_double_Timer_2(co
         _Color(_Fixnode) = _Black;  // ensure stopping node is black
     }
 
-    MemoryManager::Instance().Deallocate(_Erasednode,false);
+    operator delete(_Erasednode);
 
     if (0 < _Mysize)
         --_Mysize;
@@ -2134,7 +2132,7 @@ std__Tree::iterator std__Tree::std_Tree_erase_Tmap_traits_char_pair_Timer_2(cons
             }
         _Color(_Fixnode) = _Black;  // ensure stopping node is black
     }
-    MemoryManager::Instance().Deallocate(_Erasednode,false);
+    operator delete(_Erasednode);
     if (0 < _Mysize)
         --_Mysize;
     return (_Make_iter(_Where));  // return successor iterator
@@ -2230,7 +2228,7 @@ void init_NVFlex_timeStack()
         std_Wrap_alloc_ctor_List_node(&allocator1);
     }
 
-    Node* node = (Node*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    Node* node = (Node*)operator new(0x20);
     if (!node)
         std::_Xbad_alloc();
 
@@ -2366,7 +2364,7 @@ namespace std {
 
         T* allocate(size_t a_count)
         {
-            T* p = static_cast<T*>(MemoryManager::Instance().Allocate(a_count * sizeof(T), 0, false));
+            T* p = static_cast<T*>(operator new(a_count * sizeof(T)));
             if (!p) {
                 std::_Xbad_alloc();
             }
@@ -2444,7 +2442,7 @@ struct NVFlexWrapAlloc {
     void DestroyPtr(NVFlexTimeNode** apPtr) { std_Wrap_alloc_destroy_List_node_pair_double_CollisionGeometryCache(this, apPtr); }
     void DestroyVal(void* apPair) { std_Wrap_alloc_destroy_List_node_pair_double_CollisionGeometryCache_2(this, apPair); }
     void Deallocate(NVFlexTimeNode* apMem) {
-        MemoryManager::Instance().Deallocate(apMem, false);
+        operator delete(apMem);
     }
 };
 
@@ -2503,7 +2501,7 @@ extern "C" void atexit_NVFlex_timings()
     std_Wrap_alloc_ctor_Tree_node_char(local);
     std_Wrap_alloc_destroy_Tree_node_pair_char_CollisionGeometryCache(local, reinterpret_cast<uint8_t*>(rbx) + 0x10);
     std_Wrap_alloc_ctor_Tree_node_char(local);
-    MemoryManager::Instance().Deallocate(rbx, false);
+    operator delete(rbx);
 }
 }   // namespace ns_atexit_NVFlex_timings
 
@@ -2529,6 +2527,6 @@ extern "C" void atexit_NVFlex_timingsCountAndLast()
     std_Wrap_alloc_ctor_long(local);
     std_Wrap_alloc_destroy_Tree_node_pair_char_CollisionGeometryCache_2(local, reinterpret_cast<uint8_t*>(rbx) + 0x10);
     std_Wrap_alloc_ctor_long(local);
-    MemoryManager::Instance().Deallocate(rbx, false);
+    operator delete(rbx);
 }
 }   // namespace ns_atexit_NVFlex_timingsCountAndLast

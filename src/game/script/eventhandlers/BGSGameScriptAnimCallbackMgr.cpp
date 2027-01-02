@@ -15,6 +15,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTEventSink.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/AlwaysMatch.h"
 #include "shared/BlockPool.h"
 #include "shared/ChainNode.h"
@@ -114,7 +115,7 @@ struct GlobalData
 {
 	uint8_t                         unk00;
 	uint8_t                         unk01[0xAF];
-	BSTSmartPointer<IVirtualMachine> unkB0;  // B0
+	BSTSmartPointer<IVirtualMachine> pImpl;  // B0
 };
 
 extern GlobalData* BSTSingletonSDMBase_pinstanceS_GameVM;
@@ -146,7 +147,7 @@ bool LatentAnimationCallback::GameScript_Internal_LatentAnimationCallback_Load(I
 	} else {
 		result = false;
 	}
-	pVM = BSTSingletonSDMBase_pinstanceS_GameVM->unkB0;
+	pVM = BSTSingletonSDMBase_pinstanceS_GameVM->pImpl;
 	return result;
 }
 }   // namespace ns_GameScript_Internal_LatentAnimationCallback_Load
@@ -614,7 +615,7 @@ void AnimationCallbacks::RemoveAllEvents(const BSTSmartPointer_BSScript_Object* 
     {
         BSScript_Object_dtor(pPtr);
 
-        MemoryManager::Instance().Deallocate(pPtr, false);
+        ourFree(pPtr);
     }
 }
 }   // namespace ns_GameScript_Internal_AnimationCallbacks_RemoveAllEvents
@@ -935,13 +936,13 @@ void GameScript_Internal_AnimationEventCallback_DumpEventInformationToLog(char*,
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSGameScriptAnimCallbackMgr_lambda_ef3d62ce_operator_call(char* self, char* arg1, char* aspCallback)
 {
-    char* value1 = *reinterpret_cast<char**>(aspCallback);
-    if (value1 != 0) {
+    char* animationEventCallback = *reinterpret_cast<char**>(aspCallback);
+    if (animationEventCallback != 0) {
         char* value2 = *reinterpret_cast<char**>((self + 0x18));
         char* value3 = *reinterpret_cast<char**>((self + 0x10));
         char* value4 = *reinterpret_cast<char**>((self + 0x8));
         char* value5 = *reinterpret_cast<char**>(self);
-        GameScript_Internal_AnimationEventCallback_DumpEventInformationToLog(value1, value5, value4, value3, value2);
+        GameScript_Internal_AnimationEventCallback_DumpEventInformationToLog(animationEventCallback, value5, value4, value3, value2);
     }
     return BSContainer::Continue;
 }
@@ -955,8 +956,7 @@ void BSTEventSource_BSAnimationGraphEvent_RegisterSink(char*, char*);
 uint32_t BGSGameScriptAnimCallbackMgr_lambda_8a637895_operator_call(char* self, char* apSource)
 {
     if (apSource != 0) {
-        char* value1 = *reinterpret_cast<char**>(self);
-        BSTEventSource_BSAnimationGraphEvent_RegisterSink(apSource, value1);
+        BSTEventSource_BSAnimationGraphEvent_RegisterSink(apSource, *reinterpret_cast<char**>(self));
     }
     return BSContainer::Continue;
 }
@@ -970,8 +970,7 @@ void BSTEventSource_BSAnimationGraphEvent_UnregisterSink(char*, char*);
 uint32_t BGSGameScriptAnimCallbackMgr_lambda_b2911cc2_operator_call(char* self, char* apSource)
 {
     if (apSource != 0) {
-        char* value1 = *reinterpret_cast<char**>(self);
-        BSTEventSource_BSAnimationGraphEvent_UnregisterSink(apSource, value1);
+        BSTEventSource_BSAnimationGraphEvent_UnregisterSink(apSource, *reinterpret_cast<char**>(self));
     }
     return BSContainer::Continue;
 }
@@ -1018,14 +1017,10 @@ uint32_t BGSGameScriptAnimCallbackMgr_lambda_29f1d852_operator_call(char* self, 
     Local20 out1;
     char* value1 = *reinterpret_cast<char**>(aspCallbackList);
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(self);
-        out1.f0 = value2;
-        char* value3 = *reinterpret_cast<char**>((self + 0x8));
-        out1.f8 = value3;
-        char* value4 = *reinterpret_cast<char**>((self + 0x10));
-        out1.f10 = value4;
-        char* value5 = *reinterpret_cast<char**>((self + 0x18));
-        out1.f18 = value5;
+        out1.f0 = *reinterpret_cast<char**>(self);
+        out1.f8 = *reinterpret_cast<char**>((self + 0x8));
+        out1.f10 = *reinterpret_cast<char**>((self + 0x10));
+        out1.f18 = *reinterpret_cast<char**>((self + 0x18));
         BSTScatterTableBase_ForEachImpl_lambda_ef3d62ce((value1 + 0x30), &out1);
     }
     return BSContainer::Continue;
@@ -1044,11 +1039,9 @@ char* BSTObjectArena_Reserve_GameScript(BSTObjectArena*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSGameScriptAnimCallbackMgr_lambda_ebcbc740_operator_call(lambda_ebcbc740* self, char* arg1, BSTSmartPointer_GameScript_Internal_AnimationCallbacks* aspCallbacks)
 {
-    BSTObjectArena* value1 = self->objsToDestruct;
-    char* result2 = BSTObjectArena_Reserve_GameScript(value1);
+    char* result2 = BSTObjectArena_Reserve_GameScript(self->objsToDestruct);
     if (result2 != 0) {
-        AnimationCallbacks* value3 = aspCallbacks->pPtr;
-        *reinterpret_cast<char**>(result2) = reinterpret_cast<char*>(value3);
+        *reinterpret_cast<char**>(result2) = reinterpret_cast<char*>(aspCallbacks->pPtr);
         AnimationCallbacks* value4 = aspCallbacks->pPtr;
         if (value4 != 0) {
             long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value4->uiRefCount));
@@ -1097,19 +1090,16 @@ uint32_t BGSGameScriptAnimCallbackMgr_lambda_c20c7763_operator_call(char* self, 
         char* f18;
     };
     Local20 out1;
-    char* value1 = *reinterpret_cast<char**>(aspCallbacks);
-    if (value1 != 0) {
+    char* animationCallbacks = *reinterpret_cast<char**>(aspCallbacks);
+    if (animationCallbacks != 0) {
         char* value2 = *reinterpret_cast<char**>(self);
         char* value3 = *reinterpret_cast<char**>((value2 + 0x40));
         char* value4 = value3 != 0 ? value3 : "";
         out1.f0 = value4;
-        char* value5 = *reinterpret_cast<char**>((self + 0x8));
-        out1.f8 = value5;
-        char* value6 = *reinterpret_cast<char**>((self + 0x10));
-        out1.f10 = value6;
-        char* value7 = *reinterpret_cast<char**>((self + 0x18));
-        out1.f18 = value7;
-        BSTScatterTableBase_ForEachImpl_lambda_29f1d852((value1 + 0x18), &out1, aspCallbacks, value1);
+        out1.f8 = *reinterpret_cast<char**>((self + 0x8));
+        out1.f10 = *reinterpret_cast<char**>((self + 0x10));
+        out1.f18 = *reinterpret_cast<char**>((self + 0x18));
+        BSTScatterTableBase_ForEachImpl_lambda_29f1d852((animationCallbacks + 0x18), &out1, aspCallbacks, animationCallbacks);
     }
     return BSContainer::Continue;
 }
@@ -1332,11 +1322,9 @@ extern char std_Func_impl_vftable_AnimationEventArguments[];
 char* std_Func_impl_ctor_Callable_obj_GameScript_AnimationEventArguments_BGSGameScriptAnimCallbackMgr(char* self, char* _Val)
 {
     *reinterpret_cast<char**>(self) = std_Func_impl_vftable_AnimationEventArguments;
-    char* v1 = *reinterpret_cast<char**>(_Val);
-    *reinterpret_cast<char**>(((self + 0x10) - 0x8)) = v1;
+    *reinterpret_cast<char**>(((self + 0x10) - 0x8)) = *reinterpret_cast<char**>(_Val);
     BSFixedString_ctor_2((self + 0x10), (_Val + 0x8));
-    char* v3 = *reinterpret_cast<char**>((_Val + 0x10));
-    *reinterpret_cast<char**>((self + 0x18)) = v3;
+    *reinterpret_cast<char**>((self + 0x18)) = *reinterpret_cast<char**>((_Val + 0x10));
     return self;
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_obj_GameScript_AnimationEventArguments_BGSGameScriptAnimCallbackMgr
@@ -1389,11 +1377,9 @@ extern char std_Func_impl_vftable_AnimationEventArguments[];
 char* std_Func_impl_ctor_Callable_obj_GameScript_AnimationEventArguments_BGSGameScriptAnimCallbackMgr_2(char* self, char* _Val)
 {
     *reinterpret_cast<char**>(self) = std_Func_impl_vftable_AnimationEventArguments;
-    char* v1 = *reinterpret_cast<char**>(_Val);
-    *reinterpret_cast<char**>(((self + 0x10) - 0x8)) = v1;
+    *reinterpret_cast<char**>(((self + 0x10) - 0x8)) = *reinterpret_cast<char**>(_Val);
     BSFixedString_ctor_2((self + 0x10), (_Val + 0x8));
-    char* v3 = *reinterpret_cast<char**>((_Val + 0x10));
-    *reinterpret_cast<char**>((self + 0x18)) = v3;
+    *reinterpret_cast<char**>((self + 0x18)) = *reinterpret_cast<char**>((_Val + 0x10));
     return self;
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_obj_GameScript_AnimationEventArguments_BGSGameScriptAnimCallbackMgr_2
@@ -1407,11 +1393,9 @@ extern char std_Func_impl_vftable_AnimationEventArguments[];
 char* std_Func_impl_ctor_Callable_obj_GameScript_AnimationEventArguments_BGSGameScriptAnimCallbackMgr_3(char* self, char* _Val)
 {
     *reinterpret_cast<char**>(self) = std_Func_impl_vftable_AnimationEventArguments;
-    char* v1 = *reinterpret_cast<char**>(_Val);
-    *reinterpret_cast<char**>(((self + 0x10) - 0x8)) = v1;
+    *reinterpret_cast<char**>(((self + 0x10) - 0x8)) = *reinterpret_cast<char**>(_Val);
     BSFixedString_ctor_2((self + 0x10), (_Val + 0x8));
-    char* v3 = *reinterpret_cast<char**>((_Val + 0x10));
-    *reinterpret_cast<char**>((self + 0x18)) = v3;
+    *reinterpret_cast<char**>((self + 0x18)) = *reinterpret_cast<char**>((_Val + 0x10));
     return self;
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_obj_GameScript_AnimationEventArguments_BGSGameScriptAnimCallbackMgr_3
@@ -3501,7 +3485,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_AnimationCallbacks(Entry
 		}
 		if (abFreeMemory) {
 			BSTScatterTableEntry* storage = pTable;
-			MemoryManager::Instance().Deallocate(storage, false);
+			ourFree(storage);
 			uiSize = 0;
 			pTable = 0;
 		}
@@ -3558,7 +3542,7 @@ void BSTScatterTableBase_KillTable_AnimationEventCallback(BSTScatterTableBase* l
                 if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
                 {
                     GameScript_Internal_AnimationEventCallback_dtor(holder);
-                    MemoryManager::Instance().Deallocate(holder, false);
+                    operator delete(holder);
                 }
             }
             ++pentry;
@@ -3566,7 +3550,7 @@ void BSTScatterTableBase_KillTable_AnimationEventCallback(BSTScatterTableBase* l
         if (abFreeMemory)
         {
             BSTScatterTableEntry* storage = list->pTable;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             list->uiSize = 0;
             list->pTable = 0;
         }
@@ -3633,7 +3617,7 @@ void BSTScatterTableBase_KillTable_CallbackList(BSTScatterTableBase* self, Entry
         if (abFreeMemory)
         {
             BSTScatterTableEntry* released = self->pTable;
-            MemoryManager::Instance().Deallocate(released, false);
+            ourFree(released);
             self->uiSize = 0;
             self->pTable = nullptr;
         }
@@ -3806,11 +3790,9 @@ void IVirtualMachine::PostErrorToLogger(char* aFunctorOrString, uint32_t aSeveri
 uint32_t BSStorage_Read_unsigned_int64(char* self, char* arkValue)
 {
     char* ucbytes;
-    char* value1 = *reinterpret_cast<char**>(self);
     uint32_t eresult = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, char**)>(self))[4](self, 8, &ucbytes);
     if (eresult == BSStorageDefs::NONE) {
-        char* value3 = ucbytes;
-        *reinterpret_cast<char**>(arkValue) = value3;
+        *reinterpret_cast<char**>(arkValue) = ucbytes;
     }
     return eresult;
 }
@@ -4277,11 +4259,9 @@ void BSFixedString_ctor_2(char*, char*);
 char* BSTScatterTableEntry_ctor_CallbackList(layout::BSTScatterTableEntry_BSFixedString_CallbackList* self, char* apNext, char* aKey, layout::BSTSmartPointer_CallbackList* aValue)
 {
     BSFixedString_ctor_2(reinterpret_cast<char*>(self), aKey);
-    layout::Internal_CallbackList* value2 = aValue->pPtr;
-    self->Value.pPtr = value2;
-    layout::Internal_CallbackList* value3 = aValue->pPtr;
-    if (value3 != 0) {
-        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value3));
+    self->Value.pPtr = aValue->pPtr;
+    if (aValue->pPtr != 0) {
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(aValue->pPtr));
     }
     self->pNext = reinterpret_cast<layout::BSTScatterTableEntry_BSFixedString_CallbackList*>(apNext);
     return reinterpret_cast<char*>(self);
@@ -4432,8 +4412,7 @@ void BSFixedString_ctor_2(char*, char*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 AnimEvent* GameScript_AnimCallbackMgr_AnimEvent_ctor_BGSGameScriptAnimCallbackMgr(AnimEvent* self, AnimEvent* arOther)
 {
-    uint32_t v1 = arOther->uiFormID;
-    self->uiFormID = v1;
+    self->uiFormID = arOther->uiFormID;
     BSFixedString_ctor_2((reinterpret_cast<char*>(&self->sEventName)), (reinterpret_cast<char*>(&arOther->sEventName)));
     return self;
 }
@@ -4479,15 +4458,25 @@ AnimationEventArguments* GameScript_AnimationEventArguments_ctor_TESObjectREFR(A
 }   // namespace ns_GameScript_AnimationEventArguments_ctor_TESObjectREFR
 
 // @f4 0x1412cf9b0  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.h:60
+namespace GameScript
+{
+namespace Internal
+{
+struct AnimationEventCallback
+{
+    unsigned int uiRefCount; // +0x0
+};
+}
+}
+
 void BSScript_Object_IncRef(char*);
 void BSFixedString_ctor_2(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* GameScript_Internal_AnimationEventCallback_ctor_BSTSmartPointer(char* self, char* apTargetObj, uint32_t auiSenderFormID, char* asEventName)
 {
-    *reinterpret_cast<uint32_t*>(self) = 0;
-    char* value1 = *reinterpret_cast<char**>(apTargetObj);
-    *reinterpret_cast<char**>((self + 0x8)) = value1;
+    reinterpret_cast<GameScript::Internal::AnimationEventCallback*>(self)->uiRefCount = 0;
+    *reinterpret_cast<char**>((self + 0x8)) = *reinterpret_cast<char**>(apTargetObj);
     char* targetObj = *reinterpret_cast<char**>(apTargetObj);
     if (targetObj != 0) {
         BSScript_Object_IncRef(targetObj);
@@ -4668,8 +4657,7 @@ char* GameScript_CleanupCallbacksFunctor_ctor(char* self, char* aspTargetObj)
     *reinterpret_cast<char**>((self + 0x28)) = 0;
     *reinterpret_cast<char**>((self + 0x30)) = 0;
     *reinterpret_cast<uint32_t*>((self + 0x38)) = 0;
-    char* value2 = *reinterpret_cast<char**>(aspTargetObj);
-    *reinterpret_cast<char**>((self + 0x40)) = value2;
+    *reinterpret_cast<char**>((self + 0x40)) = *reinterpret_cast<char**>(aspTargetObj);
     char* targetObj = *reinterpret_cast<char**>(aspTargetObj);
     if (targetObj != 0) {
         BSScript_Object_IncRef(targetObj);
@@ -4893,7 +4881,7 @@ void BSFixedString_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTScatterTableDefaultKVStorage_dtor_CallbackList(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x8));
+    char* value1 = reinterpret_cast<char*&>(reinterpret_cast<BSTScatterTableDefaultKVStorage<BSFixedString,BSTSmartPointer<GameScript::Internal::CallbackList,BSTSmartPointerIntrusiveRefCount> >*>(self)->Value);
     if (value1 != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
@@ -4988,6 +4976,18 @@ void BSTSmartPointer_GameScript_Internal_AnimationEventCallback::BSTSmartPointer
 
 // @f4 0x1412d01a0  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_LatentAnimationCallback {
+namespace GameScript
+{
+namespace Internal
+{
+struct LatentAnimationCallback
+{
+    char pad0[0x10];
+    char* pVM; // +0x10
+};
+}
+}
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -4996,23 +4996,21 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTSmartPointer_dtor_LatentAnimationCallback(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+    char* latentAnimationCallback = *reinterpret_cast<char**>(self);
+    if (latentAnimationCallback != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(latentAnimationCallback));
         if (interlockedDecrement == 0) {
-            char* vm = *reinterpret_cast<char**>((value1 + 0x10));
+            char* vm =reinterpret_cast<GameScript::Internal::LatentAnimationCallback*>(latentAnimationCallback)->pVM;
             if (vm != 0) {
                 long interlockedDecrement2 = _InterlockedDecrement(reinterpret_cast<long*>((vm + 0x8)));
                 if (interlockedDecrement2 == 0) {
-                    char* value5 = *reinterpret_cast<char**>(vm);
                     (*reinterpret_cast<void (***)(char*, uint32_t)>(vm))[0](vm, 1);
                 }
             }
-            int value7 = MemoryManager_Instance_uiinitFence;
-            if (value7 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(value1, false);
+            MemoryManager_Instance_cbuffer.Deallocate(latentAnimationCallback, false);
         }
         return;
     }
@@ -5122,7 +5120,7 @@ void ReleaseSharedObjectHolder(GameScript_Internal_AnimationEventCallback* holde
     BSScript::Object* object = holder->pTargetObj;
     if (object && BSScript_Object_DecRef(object) == 0) {
         BSScript_Object_dtor(object);
-        MemoryManager::Instance().Deallocate(object, false);
+        ourFree(object);
     }
 }
 }   // namespace ns_GameScript_Internal_AnimationEventCallback_dtor
@@ -5166,8 +5164,7 @@ void GameScript_CleanupCallbacksFunctor_dtor(char* self)
         uint32_t result2 = BSScript_Object_DecRef(oldTargetObj);
         if (result2 == 0) {
             BSScript_Object_dtor(oldTargetObj);
-            int value4 = MemoryManager_Instance_uiinitFence;
-            if (value4 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(oldTargetObj, false);
@@ -5197,7 +5194,7 @@ extern "C" void GameScript_CleanupListFunctor_dtor(CleanupListFunctor* self)
         return;
     }
     BSScript_Object_dtor(ptr);
-    MemoryManager::Instance().Deallocate(ptr, false);
+    ourFree(ptr);
 }
 }   // namespace ns_GameScript_CleanupListFunctor_dtor
 
@@ -5517,8 +5514,7 @@ layout::BSTSmartPointer_Object* BSTSmartPointer_operator_assign_BSScript_BGSGame
             uint32_t result4 = BSScript_Object_DecRef(ptmp);
             if (result4 == 0) {
                 BSScript_Object_dtor(ptmp);
-                int value6 = MemoryManager_Instance_uiinitFence;
-                if (value6 != 2) {
+                if (MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
                 MemoryManager_Instance_cbuffer.Deallocate(ptmp, false);
@@ -5763,12 +5759,28 @@ uint32_t GameScript_CleanupCallbacksFunctor_operator_call(uint8_t* self, uint64_
 
 // @f4 0x1412d0e60  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:191
 namespace ns_GameScript_CleanupListFunctor_operator_call {
+namespace GameScript
+{
+namespace Internal
+{
+struct CallbackList
+{
+    char pad0[0x20];
+    unsigned int kLatentCallbacks_iSize; // +0x20
+    char pad24[0x10];
+    unsigned int kEventCallbacks_uiSize; // +0x34
+    unsigned int kEventCallbacks_uiFree; // +0x38
+};
+}
+}
+
 extern void GameScript_Internal_CallbackList_RemoveEvent(void* a, void* b, void** c, unsigned char* d);
 
 int GameScript_CleanupListFunctor_operator_call(void* a, void* unused, void** aspWaitingObjects, unsigned char* arRemove) {
     GameScript_Internal_CallbackList_RemoveEvent(*aspWaitingObjects, a, aspWaitingObjects, arRemove);
     char* o = (char*)*aspWaitingObjects;
-    if (*(int*)(o + 0x20) == 0 && *(int*)(o + 0x34) - *(int*)(o + 0x38) == 0) {
+    GameScript::Internal::CallbackList* pCallbackList = reinterpret_cast<GameScript::Internal::CallbackList*>(o);
+    if (pCallbackList->kLatentCallbacks_iSize == 0 && pCallbackList->kEventCallbacks_uiSize - pCallbackList->kEventCallbacks_uiFree == 0) {
         *arRemove = 1;
     } else {
         *arRemove = 0;
@@ -5803,7 +5815,7 @@ extern "C" BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_Anima
         }
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -5874,7 +5886,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CallbackList(BSTScatterTableEntr
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5883,7 +5895,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CallbackList(BSTScatterTableEntr
 // @f4 0x1412d1070
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_AnimationCallbacks {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_AnimationCallbacks(void** self, uint32_t flags) {
@@ -5907,7 +5919,7 @@ void* BSTSmartPointer_scalar_deleting_dtor_LatentAnimationCallback(void* apArg1,
     BSTSmartPointer_dtor_LatentAnimationCallback(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5933,7 +5945,7 @@ BSScript_Internal_CachedErrorMessageImpl_char_ptr* BSScript_Internal_CachedError
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5959,7 +5971,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5985,7 +5997,7 @@ LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestruct
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6013,7 +6025,7 @@ void* std_Func_impl_scalar_deleting_dtor_AnimationEventArguments(Object* apArg1,
     apArg1->m0 = std_Func_base_vftable_BSScrapArray;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6028,7 +6040,7 @@ void* GameScript_AnimCallbackMgr_AnimEvent_scalar_deleting_dtor(void* apArg1, in
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6043,7 +6055,7 @@ void* GameScript_Internal_AnimationCallbacks_scalar_deleting_dtor(void* apArg1, 
     GameScript_Internal_AnimationCallbacks_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6059,7 +6071,7 @@ void* GameScript_Internal_AnimationEventCallback_scalar_deleting_dtor(void* obje
     GameScript_Internal_AnimationEventCallback_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6072,9 +6084,9 @@ struct CallbackList;
 struct CallbackList
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char sEventName; // +0x8
     uint8_t pad9[0x7];
-    unsigned char m10; // +0x10
+    unsigned char kLatentCallbacks; // +0x10
     uint8_t pad11[0xf];
     unsigned char m20; // +0x20
     uint8_t pad21[0xf];
@@ -6091,13 +6103,13 @@ void* BSFixedString_dtor(void*);
 void* GameScript_Internal_CallbackList_scalar_deleting_dtor(CallbackList* apArg1, int apArg2)
 {
     BSTScatterTableBase_KillTable_AnimationEventCallback(&apArg1->m30, BSTScatterTableKernel_NoOpFunctor_AnimationEventCallback, 1);
-    BSTArray_Clear_LatentAnimationCallback(&apArg1->m10, 1);
+    BSTArray_Clear_LatentAnimationCallback(&apArg1->kLatentCallbacks, 1);
     BSTArrayBase_dtor(&apArg1->m20);
-    BSTArrayHeapAllocator_dtor(&apArg1->m10);
-    BSFixedString_dtor(&apArg1->m8);
+    BSTArrayHeapAllocator_dtor(&apArg1->kLatentCallbacks);
+    BSFixedString_dtor(&apArg1->sEventName);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6125,7 +6137,7 @@ extern "C" LatentAnimationCallback* GameScript_Internal_LatentAnimationCallback_
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6244,16 +6256,13 @@ uint32_t BSTObjectArena_Add_GameScript(BSTObjectArena* self, BSTSmartPointer_Gam
 {
     char* result1 = BSTObjectArena_Reserve_GameScript();
     if (result1 != 0) {
-        AnimationCallbacks* value2 = arElem->pPtr;
-        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(value2);
-        AnimationCallbacks* value3 = arElem->pPtr;
-        if (value3 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value3->uiRefCount));
+        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(arElem->pPtr);
+        AnimationCallbacks* animationCallbacks = arElem->pPtr;
+        if (animationCallbacks != 0) {
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&animationCallbacks->uiRefCount));
         }
     }
-    uint32_t value6 = self->Size;
-    uint32_t value7 = value6 - 1;
-    return value7;
+    return self->Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_GameScript
 
@@ -6352,7 +6361,7 @@ void NodeArray::BSTArray_Clear_LatentAnimationCallback(bool abFreeMemory) {
                 if (node && _InterlockedDecrement(&node->refs) == 0) {
                     IVirtualMachine* o = node->obj;
                     if (o && _InterlockedDecrement(&o->refs) == 0) o->Delete(1);
-                    MemoryManager::Instance().Deallocate(node, false);
+                    operator delete(node);
                 }
                 ++items;
             } while (--count);
@@ -6582,9 +6591,6 @@ public:
     unsigned uiRemainingEvents;
     unsigned uiStackID;
     BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
-    static void operator delete(void* memory) throw() {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 } }
 
@@ -6686,18 +6692,14 @@ extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSScript_Internal_CachedErrorMessageImpl_char_GetErrorMsg_BGSGameScriptAnimCallbackMgr(char* self, char* arMessage)
 {
-    uint32_t value1 = BSFixedString_QEmptyString_local_static_guard;
-    if ((value1 & 1) == 0) {
-        uint32_t value2 = value1 | 1;
-        BSFixedString_QEmptyString_local_static_guard = value2;
+    if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
+        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
-    char* value6 = BSFixedString_QEmptyString_empty;
     char* cachedValue = *reinterpret_cast<char**>((self + 0x10));
-    if (cachedValue == value6) {
-        char* value8 = *reinterpret_cast<char**>((self + 0x8));
-        BSFixedString_operator_shl((self + 0x10), value8);
+    if (cachedValue == BSFixedString_QEmptyString_empty) {
+        BSFixedString_operator_shl((self + 0x10), *reinterpret_cast<char**>((self + 0x8)));
     }
     BSFixedString_operator_assign(arMessage, (self + 0x10));
 }
@@ -7069,13 +7071,25 @@ void ReleaseReferencedResourceStorage(AnimationEventCallback* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         GameScript_Internal_AnimationEventCallback_dtor(apPtr);
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_AnimationEventCallback
 
 // @f4 0x1412d32f0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_LatentAnimationCallback {
+namespace GameScript
+{
+namespace Internal
+{
+struct LatentAnimationCallback
+{
+    char pad0[0x10];
+    char* pVM; // +0x10
+};
+}
+}
+
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7087,16 +7101,14 @@ void BSTSmartPointerIntrusiveRefCount_Release_LatentAnimationCallback(char* apPt
     if (apPtr != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(apPtr));
         if (interlockedDecrement == 0) {
-            char* vm = *reinterpret_cast<char**>((apPtr + 0x10));
+            char* vm =reinterpret_cast<GameScript::Internal::LatentAnimationCallback*>(apPtr)->pVM;
             if (vm != 0) {
                 long interlockedDecrement2 = _InterlockedDecrement(reinterpret_cast<long*>((vm + 0x8)));
                 if (interlockedDecrement2 == 0) {
-                    char* value4 = *reinterpret_cast<char**>(vm);
                     (*reinterpret_cast<void (***)(char*, uint32_t)>(vm))[0](vm, 1);
                 }
             }
-            int value6 = MemoryManager_Instance_uiinitFence;
-            if (value6 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(apPtr, false);

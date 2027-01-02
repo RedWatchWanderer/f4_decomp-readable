@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <new>
 #include <stddef.h>
@@ -42,7 +42,7 @@ public:
 
 inline void* AllocateRecord(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Copies the eat-package record of the source into this holder, replacing any record held.
@@ -202,7 +202,7 @@ void TESEatPackageData_LoadGame(TESEatPackageData* apThis, unsigned __int64 apLo
 	unsigned __int64 v1 = loadDataEndian;
 	if (bhasLocation.u0)
 	{
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x20, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)operator new(0x20);
 	unsigned __int64 v0 = r2;
 	if (r2)
 	{
@@ -235,7 +235,7 @@ extern "C" TESEatPackageData* TESEatPackageData_scalar_deleting_dtor(TESEatPacka
     }
     self->vtable = &TESPackageData_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

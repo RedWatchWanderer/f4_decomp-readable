@@ -5,7 +5,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
@@ -310,10 +310,6 @@ public:
     uint8_t pad68[0x0c];
     bool bProcessed;             // +0x74
     uint8_t pad75[0x13];         // -> 0x88
-
-    void* operator new(size_t auiSize) {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
 
     Crime(PackageNS::CRIME_TYPE aeType, ObjectRefHandle ahTarget, ActorHandle ahCriminal, BGSObjectInstance* apObj, int aiCount, TESForm* apOwner);
     void AddtoActorKnowList(ActorHandle ahActor);

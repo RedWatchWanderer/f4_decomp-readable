@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nicollision/NiIntersector in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <float.h>
 #include "types/NiIntersector.h"
@@ -142,7 +142,7 @@ void* ScalarDeletingDestructor(NiIntersector* object, unsigned int flags)
 {
     object->NiIntersector::~NiIntersector();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

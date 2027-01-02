@@ -1629,7 +1629,7 @@ public:
     virtual void TESForm_8B();
     virtual void TESForm_8C();
     virtual void TESForm_8D();
-    virtual bool IsInThirdPerson() const;
+    virtual bool Is3rdPersonVisible() const;
 
     uint64_t formPadding[8];
 };
@@ -1740,7 +1740,7 @@ bool BGSAnimationSystemUtils::RunActionOnActorGetFile(
                 -1,
                 false,
                 0,
-                &arActor == pPlayer && !pPlayer->IsInThirdPerson());
+                &arActor == pPlayer && !pPlayer->Is3rdPersonVisible());
             BSFixedString animFullFilePath(animOutPath.Get());
             if (RunActionOnActorHelper(spmanager, arActionData, animFullFilePath)) {
                 arDynamicAnimationFilename = animFullFilePath;

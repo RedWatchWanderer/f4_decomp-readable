@@ -8,7 +8,7 @@
 #include <sstream>
 #include <stdlib.h>
 #include "BSTArray_inst.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14292d8c0  bssystemutilities/BSDiscBootSystemUtility.cpp:28
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -111,7 +111,7 @@ void* BSDiscBootSystemUtility::BSDiscBootSystemUtility_scalar_deleting_dtor(unsi
 {
 	this->BSDiscBootSystemUtility::~BSDiscBootSystemUtility();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

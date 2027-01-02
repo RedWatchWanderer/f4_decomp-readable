@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428d9170  bsshader/BSImagespaceComputeShader.cpp:7
 namespace ns_BSImagespaceComputeShader_ctor {
@@ -85,7 +85,7 @@ BSImagespaceComputeShader* BSImagespaceComputeShader_ScalarDeletingDestructor(BS
     object->vtableImageSpaceEffect = BSImagespaceComputeShader_vftable;
     BSImagespaceShader_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

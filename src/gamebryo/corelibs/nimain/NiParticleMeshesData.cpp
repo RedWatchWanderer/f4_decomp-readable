@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "NiRefObject.h"
@@ -23,6 +24,12 @@ void NiParticleMeshesData_LoadBinary(void* apArg1, void* kStream)
 }
 
 // @f4 0x141bd3af0  gamebryo/corelibs/nimain/NiParticleMeshesData.cpp:114
+struct NiParticleMeshesData
+{
+    char pad0[0x90];
+    uint64_t m_spParticleMeshes; // +0x90
+};
+
 uint64_t NiParticlesData_LinkObject();
 uint64_t NiStream_GetObjectFromLinkID(uint64_t);
 struct InterlockedWord4At8 {
@@ -39,14 +46,14 @@ void NiParticleMeshesData_LinkObject(uint64_t self, uint64_t kStream)
 {
     NiParticlesData_LinkObject();
     const uint64_t callResult241 = NiStream_GetObjectFromLinkID(kStream);
-    const uint64_t oldParticleMeshes = *reinterpret_cast<const uint64_t*>(self + 0x90);
+    const uint64_t oldParticleMeshes =reinterpret_cast<NiParticleMeshesData*>(self)->m_spParticleMeshes;
     if (oldParticleMeshes == callResult241) {
         return;
     } else {
         if (callResult241 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0x90) = callResult241;
+reinterpret_cast<NiParticleMeshesData*>(self)->m_spParticleMeshes = callResult241;
         if (oldParticleMeshes == 0) {
             return;
         } else {
@@ -260,8 +267,7 @@ void* NiParticleMeshesData_ctor(NiParticleMeshesData* apArg1)
     Object2* value5 = 0;
     if (memory != 0)
     {
-        Object2* result4 = NiNode_ctor(memory, 0);
-        value5 = result4;
+        value5 = NiNode_ctor(memory, 0);
     }
     if (apArg1->m_spParticleMeshes != (void*)value5)
     {
@@ -414,7 +420,7 @@ public:
     virtual void Slot60();
     virtual void Slot61();
     virtual void Slot62();
-    virtual void RemoveMesh(uint16_t index);
+    virtual void DetachChildAt(uint16_t index);
 };
 
 struct NiParticleMeshesData {
@@ -428,7 +434,7 @@ struct NiParticleMeshesData {
 void NiParticleMeshesData_SetActiveVertexCount(NiParticleMeshesData* data, uint16_t usActive)
 {
     for (uint16_t i = usActive; i < data->m_usActive; ++i)
-        data->m_spParticleMeshes->RemoveMesh(i);
+        data->m_spParticleMeshes->DetachChildAt(i);
 
     const uint16_t capacity = data->m_usVertices;
     data->m_usActive = usActive <= capacity ? usActive : capacity;
@@ -651,7 +657,7 @@ void* NiParticleMeshesData_scalar_deleting_dtor(NiParticleMeshesData* object, ui
     NiParticlesData_dtor(object);
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

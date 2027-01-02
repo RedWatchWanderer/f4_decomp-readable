@@ -637,13 +637,13 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_Ptr_GFx_ASStringNode_AS3_Obj_Vec_Al
 }
 
 // @f4 0x1422c87d0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:356
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class VectorBase {
 public:
     virtual int Scaleform_GFx_AS3_VectorBase_long_GetDefaultValue();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_VectorBase_long_GetDefaultValue() {
+int VectorBase::Scaleform_GFx_AS3_VectorBase_long_GetDefaultValue() {
     return 0;
 }
 
@@ -1057,11 +1057,32 @@ void Vector_uint::GetDynamicProperty(AbsoluteIndex ind, Value& value) {
 
 // @f4 0x1422c8970  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.h:434
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_GetEnclosedClassTraits {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_vec
+{
+struct Vector_object
+{
+    char pad0[0x28];
+    uint64_t pTraits; // +0x28
+};
+}
+}
+}
+}
+}
+
 extern uint64_t Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All_2(uint64_t);
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_GetEnclosedClassTraits(int64_t self)
 {
-  int64_t all = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All_2(*(uint64_t *)(self + 0x28));
+  int64_t all = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All_2(reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_vec::Vector_object*>(self)->pTraits);
   return *(uint64_t *)(*(int64_t *)(all + 0x28) + 0xd0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_GetEnclosedClassTraits
@@ -6605,7 +6626,7 @@ struct Scaleform_GFx_AS3_VectorBase_unsigned_long {
     uint8_t Fixed;
     uint8_t unk09[7];
     void* VMRef;
-    uint8_t unk18[8];
+    uint8_t ValueA[8];
 };
 
 struct Scaleform_GFx_AS3_VM_Error {
@@ -6632,7 +6653,7 @@ void Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBack_AS3_Obj_Vec_All(Scalefo
     }
 
     if (!object->Fixed)
-        Scaleform_ArrayDataDH_PushBack_ulong_2(&object->unk18, v);
+        Scaleform_ArrayDataDH_PushBack_ulong_2(&object->ValueA, v);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBack_AS3_Obj_Vec_All
 
@@ -7554,7 +7575,7 @@ struct Scaleform_GFx_ASStringNode
 struct Scaleform_GFx_AS3_VectorBase
 {
     uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
+    unsigned char ValueA; // +0x18
     uint8_t pad19[0x7];
     unsigned __int64 ValueA_Data_Size; // +0x20
     uint8_t pad28[0x8];
@@ -7563,13 +7584,13 @@ struct Scaleform_GFx_AS3_VectorBase
 
 struct Object4
 {
-    void* m0; // +0x0
+    void* Data_Data; // +0x0
     unsigned __int64 Data_Size; // +0x8
 };
 
 struct Object5
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
@@ -7584,18 +7605,18 @@ void Scaleform_GFx_AS3_VectorBase_PushBackValueUnsafe(Scaleform_GFx_AS3_VectorBa
         ++v->m10->RefCount;
         value2 = (Scaleform_GFx_ASStringNode*)value;
     }
-    Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(&apArg1->m18, apArg1->ValueA_Data_pHeap, apArg1->ValueA_Data_Size + 1);
-    Object4* sub = (Object4*)&apArg1->m18;
-    if (((uint8_t*)sub->m0 + (sub->Data_Size - 1) * 8) != 0)
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(&apArg1->ValueA, apArg1->ValueA_Data_pHeap, apArg1->ValueA_Data_Size + 1);
+    Object4* sub = (Object4*)&apArg1->ValueA;
+    if (((uint8_t*)sub->Data_Data + (sub->Data_Size - 1) * 8) != 0)
     {
-        Object5* value6 = (Object5*)((uint8_t*)sub->m0 + (sub->Data_Size - 1) * 8);
+        Object5* value6 = (Object5*)((uint8_t*)sub->Data_Data + (sub->Data_Size - 1) * 8);
         if (value2 != 0)
         {
-            void* value5 = (uint8_t*)sub->m0 + (sub->Data_Size - 1) * 8;
+            void* value5 = (uint8_t*)sub->Data_Data + (sub->Data_Size - 1) * 8;
             ++value2->RefCount;
             value6 = (Object5*)value5;
         }
-        value6->m0 = value2;
+        value6->pObject = value2;
     }
     if (value2 != 0)
     {
@@ -8255,59 +8276,38 @@ void Scaleform_ArrayBase_RemoveMultipleAt_long(ArrayBase* self, __int64 index, _
 {
     __int64 v1004;
     __int64 oldSize;
-    __int64 v1006;
-    ArrayBase* v1007;
     __int64 v1008;
-    __int64 v1009;
     __int64 globalHeap;
-    __int64 v1011;
-    __int64 v1001;
-    __int64 v1026;
-    __int64 v1027;
-    __int64 v1028;
-    __int64 v1029;
-    __int64 v1030;
     __int64 v1031;
-    __int64 v1032;
     __int64 t3;
     __int64 t10;
     __int64 t11;
     v1004 = num;
     oldSize = static_cast<__int64>(self->Data.Size);
-    v1006 = index;
-    v1007 = self;
     if (oldSize == v1004) {
         v1008 = (unsigned int)0;
         if (oldSize != (__int64)0) {
             t3 = (__int64)self->Data.Policy.Capacity & (__int64)(-2);
             if ((unsigned __int64)(t3) > (unsigned __int64)0) {
-                v1009 = (__int64)(self->Data.Data);
-                if (v1009 != (__int64)0) {
+                if ((__int64)(self->Data.Data) != (__int64)0) {
                     globalHeap = *(__int64*)Scaleform_Memory_pGlobalHeap;
-                    v1011 = *(__int64*)((char*)(globalHeap));
-                    v1001 = ((MemoryHeap*)(globalHeap))->Free(v1009, oldSize, v1006);
-                    v1007->Data.Data = reinterpret_cast<long*>(v1008);
+                    ((MemoryHeap*)(globalHeap))->Free((__int64)(self->Data.Data), oldSize, index);
+                    self->Data.Data = reinterpret_cast<long*>(v1008);
                 }
-                v1007->Data.Policy.Capacity = v1008;
+                self->Data.Policy.Capacity = v1008;
             }
         }
         do {
-            v1007->Data.Size = v1008;
+            self->Data.Size = v1008;
             v1004 = (__int64)0;
         } while (v1004 != (__int64)0);
         return;
     }
-    v1026 = (__int64)(self->Data.Data);
-    v1027 = oldSize - index;
-    v1028 = index + v1004;
-    t10 = v1028 << 2;
-    v1029 = v1026 + t10;
-    v1030 = v1027 - v1004;
-    t11 = v1006 << 2;
-    v1031 = v1026 + t11;
-    v1032 = v1030 << (unsigned char)2;
-    memmove((void*)v1031, (void*)v1029, v1032);
-    v1007->Data.Size -= v1004;
+    t10 = (index + v1004) << 2;
+    t11 = index << 2;
+    v1031 = (__int64)(self->Data.Data) + t11;
+    memmove((void*)v1031, (void*)((__int64)(self->Data.Data) + t10), ((oldSize - index) - v1004) << (unsigned char)2);
+    self->Data.Size -= v1004;
     return;
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_long
@@ -8337,59 +8337,38 @@ void Scaleform_ArrayBase_RemoveMultipleAt_ulong(layout::ArrayBase_ArrayDataDH_un
 {
     __int64 v1004;
     __int64 oldSize;
-    __int64 v1006;
-    layout::ArrayBase_ArrayDataDH_unsigned_long* v1007;
     __int64 v1008;
-    __int64 v1009;
     __int64 globalHeap;
-    __int64 v1011;
-    __int64 v1001;
-    __int64 v1026;
-    __int64 v1027;
-    __int64 v1028;
-    __int64 v1029;
-    __int64 v1030;
     __int64 v1031;
-    __int64 v1032;
     __int64 t3;
     __int64 t10;
     __int64 t11;
     v1004 = num;
     oldSize = static_cast<__int64>(self->Data.Size);
-    v1006 = index;
-    v1007 = self;
     if (oldSize == v1004) {
         v1008 = (unsigned int)0;
         if (oldSize != (__int64)0) {
             t3 = (__int64)self->Data.Policy.Capacity & (__int64)(-2);
             if ((unsigned __int64)(t3) > (unsigned __int64)0) {
-                v1009 = (__int64)(self->Data.Data);
-                if (v1009 != (__int64)0) {
+                if ((__int64)(self->Data.Data) != (__int64)0) {
                     globalHeap = *(__int64*)Scaleform_Memory_pGlobalHeap;
-                    v1011 = *(__int64*)((char*)(globalHeap));
-                    v1001 = ((MemoryHeap*)(globalHeap))->Free(v1009, oldSize, v1006);
-                    v1007->Data.Data = reinterpret_cast<unsigned long*>(v1008);
+                    ((MemoryHeap*)(globalHeap))->Free((__int64)(self->Data.Data), oldSize, index);
+                    self->Data.Data = reinterpret_cast<unsigned long*>(v1008);
                 }
-                v1007->Data.Policy.Capacity = v1008;
+                self->Data.Policy.Capacity = v1008;
             }
         }
         do {
-            v1007->Data.Size = v1008;
+            self->Data.Size = v1008;
             v1004 = (__int64)0;
         } while (v1004 != (__int64)0);
         return;
     }
-    v1026 = (__int64)(self->Data.Data);
-    v1027 = oldSize - index;
-    v1028 = index + v1004;
-    t10 = v1028 << 2;
-    v1029 = v1026 + t10;
-    v1030 = v1027 - v1004;
-    t11 = v1006 << 2;
-    v1031 = v1026 + t11;
-    v1032 = v1030 << (unsigned char)2;
-    memmove((void*)v1031, (void*)v1029, v1032);
-    v1007->Data.Size -= v1004;
+    t10 = (index + v1004) << 2;
+    t11 = index << 2;
+    v1031 = (__int64)(self->Data.Data) + t11;
+    memmove((void*)v1031, (void*)((__int64)(self->Data.Data) + t10), ((oldSize - index) - v1004) << (unsigned char)2);
+    self->Data.Size -= v1004;
     return;
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_ulong

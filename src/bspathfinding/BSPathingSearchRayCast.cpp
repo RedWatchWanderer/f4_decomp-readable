@@ -21,6 +21,7 @@
 #include "BSTArray.inl"
 #include "types/BSPathingCell.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142555620  bspathfinding/BSPathingSearchRayCast.cpp:53
 namespace ns_BSPathingSearchRayCast_ctor {
@@ -103,7 +104,7 @@ extern unsigned char BSPathingSearchRayCast_vftable[];
 uint64_t BSPathingSearchRayCast_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSPathingSearchRayCast_vftable);
-    const uint64_t request = *reinterpret_cast<const uint64_t*>(self + 0x68);
+    const uint64_t request =reinterpret_cast<const uint64_t&>(reinterpret_cast<BSPathingSearchRayCast*>(self)->spRequest);
     if (request == 0) {
         const uint64_t callResult1 = BSPathingLocation_dtor(self + 0x38);
         return BSPathingLocation_dtor(self + 0x8);
@@ -127,18 +128,18 @@ unsigned char* bhkPickData_ctor_BGSProcedureRange(void* storage);
 void** BSPathingLocation_GetCell(void* component);
 
 // src: REASONED resolves the source instance and initializes its companion configuration.
-bool InitializeCompanionConfiguration(unsigned char* owner) {
-    unsigned char* component = *reinterpret_cast<unsigned char**>(owner + 0x68);
+bool InitializeCompanionConfiguration(BSPathingSearchRayCast* owner) {
+    unsigned char* component = reinterpret_cast<unsigned char*&>(owner->spRequest);
     void* source = *BSPathingLocation_GetCell(component + 0x10);
     auto methods = *static_cast<ResolveInstanceMethod**>(source);
     void* instance = reinterpret_cast<BSPathingCell*>(source)->GetBhkWorld();
-    *reinterpret_cast<void**>(owner + 0x98) = instance;
+    reinterpret_cast<void*&>(owner->pHavokWorld) = instance;
     if (!instance) {
         return false;
     }
-    void* storage = MemoryManager::Instance().Allocate(0xE0, 16, true);
+    void* storage = ourMemalign(16, 0xE0);
     unsigned char* configuration = storage ? bhkPickData_ctor_BGSProcedureRange(storage) : nullptr;
-    *reinterpret_cast<unsigned char**>(owner + 0xA0) = configuration;
+    reinterpret_cast<unsigned char*&>(owner->pPickData) = configuration;
     *reinterpret_cast<uint32_t*>(configuration + 0x0C) = 0x6002A;
     return true;
 }
@@ -159,7 +160,7 @@ extern "C" void BSPathingSearchRayCast_CleanUpRayCasts(BSPathingSearchRayCast* s
     bhkPickData_dtor(ptr);
     void* p = self->pPickData;
     if (p != nullptr) {
-        MemoryManager::Instance().Deallocate(p, true);
+        ourMemalignFree(p);
     }
     self->pPickData = nullptr;
 }
@@ -992,7 +993,7 @@ extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_576(void** self, uint32_t flags) {
@@ -1043,7 +1044,7 @@ void* BSPathingSearchRayCast_scalar_deleting_dtor(BSPathingSearchRayCast* apArg1
     BSPathingLocation_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

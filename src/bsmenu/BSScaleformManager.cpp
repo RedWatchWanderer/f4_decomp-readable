@@ -5,7 +5,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <intrin.h>
 #include "Setting.h"
@@ -78,7 +78,7 @@ void BSScaleformManager_dtor(BSScaleformManager* self)
     self->pLoader = nullptr;
     if (pRenderer != nullptr) {
         BSScaleformRenderer_dtor(pRenderer);
-        MemoryManager::Instance().Deallocate(pRenderer, false);
+        operator delete(pRenderer);
     }
     self->pRenderer = nullptr;
     BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
@@ -93,7 +93,7 @@ void BSScaleformManager_dtor(BSScaleformManager* self)
 
     char* pString = self->ValidNameChars_pString;
     if (pString != nullptr) {
-        MemoryManager::Instance().Deallocate(pString, false);
+        operator delete[](pString);
         self->ValidNameChars_pString = nullptr;
     }
 
@@ -558,7 +558,7 @@ BSScaleformAllocatorPaged::BSScaleformAllocatorPaged()
     vtable = &BSScaleformAllocatorPaged_vftable;
     sysMemMapperVtable = &BSScaleformSysMemMapper_vftable;
 
-    void* block = MemoryManager::Instance().Allocate(0x358u, 0u, false);
+    void* block = operator new(0x358u);
     if (block) {
         pAllocator = Scaleform_SysAllocMapper_ctor(block, (uint8_t*)this + 0x10, 0x8000000u, 0x10000u, true);
     } else {
@@ -891,7 +891,7 @@ void* BSTEventSink<SFRendererInitializedEvent>::BSTEventSink_SFRendererInitializ
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -914,7 +914,7 @@ BSTScatterTableEntry_BSFixedStringWCS_BSFixedStringWCS* BSTScatterTableEntry_sca
 	BSFixedStringWCS_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -967,7 +967,7 @@ void* ScalarDeletingDestructor(BSResourceStreamParser* object, unsigned int flag
 {
     BSResourceStreamParser_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1009,7 +1009,7 @@ void* BSScaleformAllocatorPaged_scalar_deleting_dtor(BSScaleformAllocatorPaged* 
     apArg1->m0 = Scaleform_SysAllocBase_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1024,7 +1024,7 @@ void* BSScaleformManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSScaleformManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1038,7 +1038,7 @@ void* BSScaleformRenderer_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSScaleformRenderer_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1059,7 +1059,7 @@ void* BSScaleformSysMemMapper_scalar_deleting_dtor(BSScaleformSysMemMapper* sink
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -1112,7 +1112,7 @@ void* ScalarDeletingDestructor(BSStreamParserData* object, unsigned int flags)
 {
     BSStreamParserData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1192,7 +1192,7 @@ void* Scaleform_SysMemMapper_scalar_deleting_dtor(SysMemMapper* apArg1, unsigned
     apArg1->m0 = Scaleform_SysMemMapper_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1572,13 +1572,13 @@ void BSScaleformAllocatorPaged::Free()
 }   // namespace ns_BSScaleformAllocatorPaged_Free
 
 // @f4 0x142113150  Scaleform/src/gfx/GFx_Loader.h:285
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Scaleform::GFx::Translator virtual slot 1: returns zero.
+class Translator {
 public:
     virtual int Scaleform_GFx_Translator_GetCaps();
 };
 
-int BGSActionData::Scaleform_GFx_Translator_GetCaps() {
+int Translator::Scaleform_GFx_Translator_GetCaps() {
     return 0;
 }
 
