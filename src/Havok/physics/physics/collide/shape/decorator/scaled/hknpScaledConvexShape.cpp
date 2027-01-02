@@ -424,7 +424,7 @@ protected:
 class hknpDecoratorShape : public hknpShape
 {
 protected:
-    __declspec(align(16)) hkRefPtr<const hknpShape> m_childShape;
+    __declspec(align(16)) hkRefPtr<const hknpShape> m_coreShape;
 };
 
 // src: PC_PDB_2019 0x1416dfe50
@@ -461,7 +461,7 @@ int hknpScaledConvexShapeBase::getSupportingFace(const hkVector4f& direction,
     }
 
     hkVector4f planeOutLocal = directionLocal;
-    const int faceId = m_childShape->getSupportingFace(directionLocal, surfacePointLocal,
+    const int faceId = m_coreShape->getSupportingFace(directionLocal, surfacePointLocal,
         gskCache, useB, prevFaceId, planeOutLocal, minAngleOut);
 
     if (m_scale.getInt24W() == 0) {
@@ -520,7 +520,7 @@ private:
 class hknpDecoratorShape : public hknpShape
 {
 protected:
-    const hknpShape* m_childShape;
+    const hknpShape* m_coreShape;
 };
 
 class hknpScaledConvexShapeBase : public hknpDecoratorShape
@@ -535,7 +535,7 @@ private:
 // src: PC_PDB_2019 0x1416e0050
 hkReal hknpScaledConvexShapeBase::calcMinAngleBetweenFaces() const
 {
-    const hkReal childAngle = m_childShape->calcMinAngleBetweenFaces();
+    const hkReal childAngle = m_coreShape->calcMinAngleBetweenFaces();
     hkVector4f scale = m_scale;
     scale.normalize<3>();
     scale.setAbs(scale);
@@ -929,7 +929,7 @@ protected:
 class hknpConvexShape : public hknpShape {};
 class hknpDecoratorShape : public hknpShape {
 protected:
-    const hknpShape* m_childShape;
+    const hknpShape* m_coreShape;
 };
 
 class hknpScaledConvexShapeBase : public hknpDecoratorShape {
@@ -952,7 +952,7 @@ struct hknpShapeUtil {
 void hknpScaledConvexShapeBase::buildMassProperties(const MassConfig& massConfig,
                                                     hkDiagonalizedMassProperties& massPropertiesOut) const
 {
-    const hknpConvexShape* child = static_cast<const hknpConvexShape*>(m_childShape);
+    const hknpConvexShape* child = static_cast<const hknpConvexShape*>(m_coreShape);
     const int capacity = getNumberOfSupportVertices();
     hkcdVertex* buffer = hkAllocateStack<hkcdVertex>(capacity);
     const hkcdVertex* vertices = getSupportVertices(buffer, getNumberOfSupportVertices());

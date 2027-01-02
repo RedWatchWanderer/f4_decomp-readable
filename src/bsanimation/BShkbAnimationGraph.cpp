@@ -5430,13 +5430,12 @@ private:
     const void* data;
 };
 
-class BGSMaterialSwap {
-public:
-    struct Entry {
-        BSFixedString material;
-        float colorRemappingIndex;
-    };
+namespace BShkbUtils {
+struct ClipGeneratorSaveData {
+    BSFixedString sAnimationFileName;
+    float fClipLocalTime;
 };
+}
 
 
 template <class Key, class Value, class Storage>
@@ -5489,9 +5488,9 @@ private:
     Entry* pTerminator;
 };
 
-typedef BSTScatterTableEntry<BSFixedString, BGSMaterialSwap::Entry, BSTScatterTableDefaultKVStorage>
+typedef BSTScatterTableEntry<BSFixedString, BShkbUtils::ClipGeneratorSaveData, BSTScatterTableDefaultKVStorage>
     ScatterEntry;
-typedef BSTScatterTableTraits<BSFixedString, BGSMaterialSwap::Entry, BSTScatterTableDefaultKVStorage,
+typedef BSTScatterTableTraits<BSFixedString, BShkbUtils::ClipGeneratorSaveData, BSTScatterTableDefaultKVStorage,
                              BSTScatterTableDefaultHashPolicy<BSFixedString>,
                              BSTScatterTableHeapAllocator<ScatterEntry>, 8> ScatterTraits;
 
@@ -5499,7 +5498,7 @@ typedef BSTScatterTableTraits<BSFixedString, BGSMaterialSwap::Entry, BSTScatterT
 template <>
 template <>
 bool BSTScatterTableKernel<ScatterTraits>::GetAt(const ScatterEntry* apTable, unsigned int auiHashValue,
-                                                const BSFixedString& aKey, BGSMaterialSwap::Entry& aValue) const
+                                                const BSFixedString& aKey, BShkbUtils::ClipGeneratorSaveData& aValue) const
 {
     const ScatterEntry* entry = FindEntry(apTable, auiHashValue, aKey);
     const bool found = entry != nullptr;

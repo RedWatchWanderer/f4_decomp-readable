@@ -686,7 +686,7 @@ public:
 
 struct hknpCompressedMeshShapeTree
 {
-    hkUint8 m_pad0[0x10];
+    hkUint8 m_nodes[0x10];
     hkAabb m_domain;
     hkUint8 m_pad30[0x4];
     int m_bitsPerKey;

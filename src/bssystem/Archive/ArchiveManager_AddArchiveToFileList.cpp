@@ -29,9 +29,9 @@ void* operator new[](size_t aSize);
 class BSHash {
 public:
     enum HASHPROCESS {
-        HASH_DEFAULT = 0
+        HASH_FILENAME = 0
     };
-    BSHash(const char* apString, HASHPROCESS aeProcess = HASH_DEFAULT);
+    BSHash(const char* apString, HASHPROCESS aeProcess = HASH_FILENAME);
     int32_t WildCardCompare(BSHash& arOther);
     uint64_t uiHash;
 };
@@ -95,7 +95,7 @@ BSHash** ArchiveManager::AddArchiveToFileList(
             BSSimpleList<const char*>* pCur = apFileNameList;
             for (uint32_t i = 0; i < aiNumFiles; ++i) {
                 const char* pfilename = pCur->m_item;
-                apHashArray[i] = new BSHash(pfilename, BSHash::HASH_DEFAULT);
+                apHashArray[i] = new BSHash(pfilename, BSHash::HASH_FILENAME);
                 pCur = pCur->m_pkNext;
             }
             QuickSortHashArray(apHashArray, 0, static_cast<int32_t>(aiNumFiles - 1));

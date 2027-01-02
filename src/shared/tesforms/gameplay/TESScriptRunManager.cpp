@@ -90,7 +90,7 @@ private:
 // src: PC_PDB_2019 callee signature. The opcodes identify begin blocks and explicit references.
 enum SCRIPT_OUTPUT
 {
-    kBeginBlock = 0x10,
+    START_OF_FLOW_SECTION = 0x10,
     FLOW_REFERENCE_FUNCTION = 0x1c
 };
 
@@ -229,7 +229,7 @@ bool ScriptRunner::InitActionList(Script* apScript, TESObjectREFR* apOwnerObject
                 executionTarget = apOwnerObject;
             target = executionTarget;
 
-            if (opcode == kBeginBlock)
+            if (opcode == START_OF_FLOW_SECTION)
             {
                 const int block = *reinterpret_cast<const short*>(data + argumentOffset);
                 argumentOffset += sizeof(short);

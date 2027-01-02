@@ -19,7 +19,7 @@ public:
 
 class BGSTerrainManager {
 public:
-    enum UPDATE_TYPE { UT_0, UT_1, UT_2 };
+    enum UPDATE_TYPE { NONE, PARTIAL, FULL };
     void Update(const NiPoint3 &aViewPos, const UPDATE_TYPE &aeUpdateType, bool abExteriorPreload);
 };
 
@@ -101,7 +101,7 @@ void TESObjectDOOR::DoorTeleportPlayerArrivalCallback(__int64 aiArrivalData)
         if (!pnewParentCell->IsInterior() && TESObjectREFR_GetWorldSpace(pPlayer)) {
             TESObjectCELL_SkipVisibleDistantFadeForLoadedCells();
             TESWorldSpace_GetTerrainManager(TESObjectREFR_GetWorldSpace(pPlayer), false)->Update(
-                Main_spWorldRoot->spCamera->m_kWorld.m_Translate, BGSTerrainManager::UT_2, false);
+                Main_spWorldRoot->spCamera->m_kWorld.m_Translate, BGSTerrainManager::FULL, false);
         } else if (pnewParentCell->IsInterior() && BSTSingletonSDMBase_pinstanceS_ProcessLists->bUpdateActorsInPlayerCell) {
             TESObjectCELL_ProcessActorsAnimPose(pPlayer->pParentCell);
         }

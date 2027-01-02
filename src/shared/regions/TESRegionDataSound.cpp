@@ -11,6 +11,7 @@
 #include "types/BGSMusicType.h"
 #include "enums/REGION_DATA_ID.h"
 #include "BSTArray.inl"
+#include "CHUNK_ID.h"
 
 // @f4 0x14028f6b0  shared/regions/TESRegionDataSound.cpp:33
 struct S {
@@ -173,10 +174,10 @@ bool TESRegionDataSound::LoadRegionDataSound(TESFile* apFile)
     {
         switch (apFile->GetTESChunk())
         {
-        case kChunkRDSA:
+        case RDSA_ID:
             LoadRegionSoundArray(&this->regionSounds, apFile);
             break;
-        case kChunkRDMO:
+        case RDMO_ID:
             {
                 uint32_t tempint = 0;
                 apFile->GetChunkData(&tempint, 4);

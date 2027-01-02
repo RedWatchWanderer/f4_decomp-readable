@@ -18,6 +18,7 @@ struct TESPickNewIdleEvent;
 class BGSProcedureUseIdleMarkerExecState : public BGSTypedItem<BGSProcedureUseIdleMarkerExecState,IProcedureTreeExecState>, public BSTEventSink<TESPickNewIdleEvent>
 {
 public:
+    BGSProcedureUseIdleMarkerExecState();
     virtual ~BGSProcedureUseIdleMarkerExecState();
     void Process(BGSProcessContext &);
     virtual void RecycleChildren();

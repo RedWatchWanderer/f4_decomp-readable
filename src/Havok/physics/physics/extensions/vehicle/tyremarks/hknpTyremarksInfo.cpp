@@ -87,8 +87,8 @@ class hkMemoryAllocator;
 
 struct hknpTyremarkPoint
 {
-    __m128 data0;
-    __m128 data1;
+    __m128 m_pointLeft;
+    __m128 m_pointRight;
 };
 
 struct hkArray_hknpTyremarkPoint
@@ -132,8 +132,8 @@ void hknpTyremarksWheel::setNumPoints(int num_points)
         hknpTyremarkPoint* dest = arr->m_data + arr->m_size;
         if (dest != nullptr)
         {
-            __m128 data02 = tyrePoint.data0;
-            __m128 data12 = tyrePoint.data1;
+            __m128 data02 = tyrePoint.m_pointLeft;
+            __m128 data12 = tyrePoint.m_pointRight;
             _mm_store_ps(reinterpret_cast<float*>(dest), data02);
             _mm_store_ps(reinterpret_cast<float*>(dest) + 4, data12);
         }
@@ -151,7 +151,7 @@ namespace ns_hknpTyremarksWheel_addTyremarkPoint {
 struct hknpTyremarkPoint
 {
     __m128 unknown000;
-    __m128 unknown010;
+    __m128 m_pointRight;
 };
 
 struct hknpTyremarksWheel
@@ -172,17 +172,17 @@ void hknpTyremarksWheel::addTyremarkPoint(hknpTyremarkPoint& point)
     int32_t slot = ((count - 1) + index) % count;
     hknpTyremarkPoint& previous = entries[slot];
 
-    __m128 pointValue = _mm_shuffle_ps(point.unknown010, point.unknown010, 0xff);
+    __m128 pointValue = _mm_shuffle_ps(point.m_pointRight, point.m_pointRight, 0xff);
     if (_mm_ucomieq_ss(pointValue, zero))
     {
-        __m128 previousValue = _mm_shuffle_ps(previous.unknown010, previous.unknown010, 0xff);
+        __m128 previousValue = _mm_shuffle_ps(previous.m_pointRight, previous.m_pointRight, 0xff);
         if (_mm_ucomieq_ss(previousValue, zero))
             return;
     }
 
     hknpTyremarkPoint& destination = entries[index];
     destination.unknown000 = point.unknown000;
-    destination.unknown010 = point.unknown010;
+    destination.m_pointRight = point.m_pointRight;
     m_currentPosition = (m_currentPosition + 1) % m_numPoints;
 }
 }   // namespace ns_hknpTyremarksWheel_addTyremarkPoint
@@ -321,9 +321,9 @@ struct ReadAccess { hknpThreadSafetyCheck& check; ReadAccess(hknpThreadSafetyChe
 struct hknpBody { unsigned __int64 field00; unsigned __int64 field08; unsigned __int64 field10; unsigned __int64 field18; unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; hknpMotionId motionId; unsigned field6c; unsigned __int64 field70; unsigned __int64 field78; unsigned __int64 field80; unsigned __int64 field88; };
 class hknpWorld { public:  unsigned __int64 field00; unsigned __int64 field08; unsigned __int64 field10; unsigned __int64 field18; hknpBody* bodies;  unsigned __int64 field028; unsigned __int64 field030; unsigned __int64 field038; unsigned __int64 field040; unsigned __int64 field048; unsigned __int64 field050; unsigned __int64 field058; unsigned __int64 field060; unsigned __int64 field068; unsigned __int64 field070; unsigned __int64 field078; unsigned __int64 field080; unsigned __int64 field088; unsigned __int64 field090; unsigned __int64 field098; unsigned __int64 field0a0; unsigned __int64 field0a8; unsigned __int64 field0b0; unsigned __int64 field0b8; unsigned __int64 field0c0; unsigned __int64 field0c8; unsigned __int64 field0d0; unsigned __int64 field0d8; hknpMotion* motions; unsigned __int64 field0e8; unsigned __int64 field0f0; unsigned __int64 field0f8; unsigned __int64 field100; unsigned __int64 field108; unsigned __int64 field110; unsigned __int64 field118; unsigned __int64 field120; unsigned __int64 field128; unsigned __int64 field130; unsigned __int64 field138; unsigned __int64 field140; unsigned __int64 field148; unsigned __int64 field150; unsigned __int64 field158; unsigned __int64 field160; unsigned __int64 field168; unsigned __int64 field170; unsigned __int64 field178; unsigned __int64 field180; unsigned __int64 field188; unsigned __int64 field190; unsigned __int64 field198; unsigned __int64 field1a0; unsigned __int64 field1a8; unsigned __int64 field1b0; unsigned __int64 field1b8; unsigned __int64 field1c0; unsigned __int64 field1c8; unsigned __int64 field1d0; unsigned __int64 field1d8; unsigned __int64 field1e0; unsigned __int64 field1e8; unsigned __int64 field1f0; unsigned __int64 field1f8; unsigned __int64 field200; unsigned __int64 field208; unsigned __int64 field210; unsigned __int64 field218; unsigned __int64 field220; unsigned __int64 field228; unsigned __int64 field230; unsigned __int64 field238; unsigned __int64 field240; unsigned __int64 field248; unsigned __int64 field250; unsigned __int64 field258; unsigned __int64 field260; unsigned __int64 field268; unsigned __int64 field270; unsigned __int64 field278; unsigned __int64 field280; unsigned __int64 field288; unsigned __int64 field290; unsigned __int64 field298; unsigned __int64 field2a0; unsigned __int64 field2a8; unsigned __int64 field2b0; unsigned __int64 field2b8; unsigned __int64 field2c0; unsigned __int64 field2c8; unsigned __int64 field2d0; unsigned __int64 field2d8; unsigned __int64 field2e0; unsigned __int64 field2e8; unsigned __int64 field2f0; unsigned __int64 field2f8; unsigned __int64 field300; unsigned __int64 field308; unsigned __int64 field310; unsigned __int64 field318; unsigned __int64 field320; unsigned __int64 field328; unsigned __int64 field330; unsigned __int64 field338; unsigned __int64 field340; unsigned __int64 field348; unsigned __int64 field350; unsigned __int64 field358; unsigned __int64 field360; unsigned __int64 field368; unsigned __int64 field370; unsigned __int64 field378; unsigned __int64 field380; unsigned __int64 field388; unsigned __int64 field390; unsigned __int64 field398; unsigned __int64 field3a0; unsigned __int64 field3a8; unsigned __int64 field3b0; unsigned __int64 field3b8; unsigned __int64 field3c0; unsigned __int64 field3c8; unsigned __int64 field3d0; unsigned __int64 field3d8; unsigned __int64 field3e0; unsigned __int64 field3e8; unsigned __int64 field3f0; unsigned __int64 field3f8; unsigned __int64 field400; unsigned __int64 field408; unsigned __int64 field410; unsigned __int64 field418; unsigned __int64 field420; unsigned __int64 field428; unsigned __int64 field430; unsigned __int64 field438; unsigned __int64 field440; unsigned __int64 field448; unsigned __int64 field450; unsigned __int64 field458; unsigned __int64 field460; unsigned __int64 field468; unsigned __int64 field470; unsigned __int64 field478; unsigned __int64 field480; unsigned __int64 field488; unsigned __int64 field490; unsigned __int64 field498; unsigned __int64 field4a0; unsigned __int64 field4a8; unsigned __int64 field4b0; unsigned __int64 field4b8; unsigned __int64 field4c0; unsigned __int64 field4c8; unsigned __int64 field4d0; unsigned __int64 field4d8; unsigned __int64 field4e0; unsigned __int64 field4e8; unsigned __int64 field4f0; unsigned __int64 field4f8; unsigned __int64 field500; unsigned __int64 field508; unsigned __int64 field510; unsigned __int64 field518; unsigned __int64 field520; unsigned __int64 field528; unsigned __int64 field530; unsigned __int64 field538; unsigned __int64 field540; unsigned __int64 field548; unsigned __int64 field550; unsigned __int64 field558; unsigned __int64 field560; unsigned __int64 field568; unsigned __int64 field570; unsigned __int64 field578; unsigned __int64 field580; unsigned __int64 field588; unsigned __int64 field590; unsigned __int64 field598; unsigned __int64 field5a0; unsigned __int64 field5a8; unsigned __int64 field5b0; unsigned __int64 field5b8; unsigned __int64 field5c0; unsigned __int64 field5c8; unsigned __int64 field5d0; unsigned __int64 field5d8; unsigned __int64 field5e0; unsigned __int64 field5e8; unsigned __int64 field5f0; unsigned __int64 field5f8; unsigned __int64 field600; unsigned __int64 field608; unsigned __int64 field610; unsigned __int64 field618; unsigned __int64 field620; unsigned __int64 field628; unsigned __int64 field630; unsigned __int64 field638; unsigned __int64 field640; unsigned __int64 field648; unsigned __int64 field650; unsigned __int64 field658; unsigned __int64 field660; unsigned __int64 field668; unsigned __int64 field670; unsigned __int64 field678; unsigned __int64 field680; unsigned __int64 field688; mutable hknpThreadSafetyCheck threadSafety; const hknpMotion& getMotion(hknpMotionId id) const { ReadAccess access(threadSafety); return motions[static_cast<int>(id.value)]; } const hknpBody& getBody(hknpBodyId id) const { ReadAccess access(threadSafety); return bodies[static_cast<int>(id.m_value)]; } };
 
-struct hknpVehicleInstance:hkReferencedObject {unsigned __int64 field10;hknpBodyId chassisId;unsigned field1c;hknpWorld* world; const hknpMotion& getChassisMotion() const;};
+struct hknpVehicleInstance:hkReferencedObject {unsigned __int64 m_userData;hknpBodyId m_bodyId;unsigned field1c;hknpWorld* world; const hknpMotion& getChassisMotion() const;};
 // src: PC_PDB_2019 0x141f94fd0
-const hknpMotion& hknpVehicleInstance::getChassisMotion() const {return world->getMotion(world->getBody(chassisId).motionId);}
+const hknpMotion& hknpVehicleInstance::getChassisMotion() const {return world->getMotion(world->getBody(m_bodyId).motionId);}
 }   // namespace ns_hknpVehicleInstance_getChassisMotion
 #pragma pop_macro("g_vectorfConstants")
 

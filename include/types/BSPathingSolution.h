@@ -21,6 +21,8 @@ class BSPathingStreamWrite;
 class BSPathingSolution : public BSIntrusiveRefCounted
 {
 public:
+    BSPathingSolution();
+    ~BSPathingSolution();
     void Read(BSPathingStreamRead &);
     void Clear();
     bool IsValid() const;

@@ -2207,8 +2207,6 @@ public:
 	signed char m_defaultEventMode;
 };
 
-class hkbAssetLoader;
-
 class hkaSkeleton : public hkReferencedObject
 {
 public:

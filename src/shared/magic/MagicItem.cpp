@@ -1,4 +1,12 @@
 // Functions of shared/magic/MagicItem in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
@@ -9,7 +17,6 @@
 #include <atomic>
 #include <type_traits>
 #include "MemoryManager.h"
-#include "NewOverloads.h"
 #include "TESForm.h"
 #include <new>
 #include "shared/EffectItemData.h"
@@ -37,6 +44,8 @@
 #include "enums/MagicSystem.h"
 #include "types/MagicItem.h"
 #include "BSTArray.inl"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "NewOverloads.h"
 #include "shared/bscoremath.h"
 
 // @f4 0x1400775e0  bsmain/BSQueuedResourceCollection.h:216
@@ -152,7 +161,7 @@ float MagicItem_GetRange()
 namespace ns_MagicItem_CanBeTrap {
 
 namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
-namespace MagicSystem { enum Delivery { kSelf = 0, kTouch = 1, kAimed = 2, kTargetActor = 3, kTargetLocation = 4 }; }
+namespace MagicSystem { enum Delivery { SELF = 0, TOUCH = 1, AIMED = 2, TARGET_ACTOR = 3, TARGET_LOCATION = 4 }; }
 
 class __declspec(novtable) MagicItemTraversalFunctor {
 public:
@@ -208,7 +217,7 @@ public:
 bool MagicItem::CanBeTrap() {  // src: PC_PDB_2019 0x140077870
     bool result = false;
     if (GetSpellType() == 0) {
-        FindNonExcludedDeliveryFunctor findNonTouchRange(MagicSystem::kTouch);
+        FindNonExcludedDeliveryFunctor findNonTouchRange(MagicSystem::TOUCH);
         Traverse(findNonTouchRange);
         result = findNonTouchRange.r.uiIndex >= 0xFFFFFFFFu;
     }
@@ -4254,23 +4263,7 @@ int LargestAreaFunctor_QArea(const ValueHolder* object)
 }
 
 // @f4 0x14007b4d0  bscore/BSTSmallArray.inl:68
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls {
-public:
-    uint32_t f00;           // +0x00 flag word (0x80000000 = embedded form)
-    uint32_t unk04;         // +0x04 (Q4 debt)
-    void* f08;              // +0x08 embedded base or pointer
-
-    void* BSTSmallArrayHeapAllocator_48_QBuffer();
-};
-
-void* Cls::BSTSmallArrayHeapAllocator_48_QBuffer()
-{
-    if (f00 & 0x80000000u) {
-        return &f08;
-    }
-    return f08;
-}
+template void* BSTSmallArrayHeapAllocator<48>::QBuffer();
 
 // @f4 0x14007b4f0  shared/magic/EffectSetting.h:395
 namespace ns_EffectSetting_QCastingArt {

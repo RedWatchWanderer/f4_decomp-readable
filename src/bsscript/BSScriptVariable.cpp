@@ -73,7 +73,7 @@ namespace BSScript
             STRUCT = 7,
             ARRAY_OBJECT = 11,
             ARRAY_STRUCT = 17,
-            kArraysEnd = 18
+            ARRAY_TYPE_MAX = 18
         };
 
         TypeInfo() : uiRawType(0) { eRawType = NONE; }
@@ -85,7 +85,7 @@ namespace BSScript
             unsigned int type = (unsigned int)uiRawType;
             if (type >= ARRAY_OBJECT && type <= ARRAY_STRUCT)
                 return true;
-            return type >= kArraysEnd && (type & 1);
+            return type >= ARRAY_TYPE_MAX && (type & 1);
         }
 
         union
@@ -437,7 +437,7 @@ namespace BSScript
 {
     class Array;
 
-    // src: PC_PDB_2019 (BSScript::TypeInfo: one word, a raw type below kTypeCount or a complex type pointer whose low
+    // src: PC_PDB_2019 (BSScript::TypeInfo: one word, a raw type below ARRAY_TYPE_MAX or a complex type pointer whose low
     // bit marks an array of it)
     class TypeInfo
     {
@@ -459,12 +459,12 @@ namespace BSScript
             ARRAY_BOOL = 15,
             ARRAY_VAR = 16,
             ARRAY_STRUCT = 17,
-            kTypeCount = 18,
+            ARRAY_TYPE_MAX = 18,
         };
 
         bool IsArray() const
         {
-            return (eRawType >= ARRAY_OBJECT && eRawType <= ARRAY_STRUCT) || (eRawType >= kTypeCount && (uiData & 1) != 0);
+            return (eRawType >= ARRAY_OBJECT && eRawType <= ARRAY_STRUCT) || (eRawType >= ARRAY_TYPE_MAX && (uiData & 1) != 0);
         }
 
         union
@@ -2565,7 +2565,7 @@ namespace BSScript
         virtual int GetRawType() const;
     };
 
-    // src: PC_PDB_2019 (BSScript::TypeInfo: one word, a raw type below kTypeCount or a complex type pointer whose low bit
+    // src: PC_PDB_2019 (BSScript::TypeInfo: one word, a raw type below ARRAY_TYPE_MAX or a complex type pointer whose low bit
     // marks an array of it)
     class TypeInfo
     {
@@ -2587,7 +2587,7 @@ namespace BSScript
             ARRAY_BOOL = 15,
             ARRAY_VAR = 16,
             ARRAY_STRUCT = 17,
-            kTypeCount = 18,
+            ARRAY_TYPE_MAX = 18,
         };
 
         enum
@@ -2597,7 +2597,7 @@ namespace BSScript
 
         bool IsArray() const
         {
-            return (eRawType >= ARRAY_OBJECT && eRawType <= ARRAY_STRUCT) || (eRawType >= kTypeCount && (uiData & 1) != 0);
+            return (eRawType >= ARRAY_OBJECT && eRawType <= ARRAY_STRUCT) || (eRawType >= ARRAY_TYPE_MAX && (uiData & 1) != 0);
         }
 
         IComplexType* GetComplexType() const
@@ -2607,7 +2607,7 @@ namespace BSScript
 
         RawType GetRawType() const
         {
-            if (eRawType < kTypeCount)
+            if (eRawType < ARRAY_TYPE_MAX)
                 return eRawType;
             return (RawType)(GetComplexType()->GetRawType() + (IsArray() ? kArrayOffset : 0));
         }

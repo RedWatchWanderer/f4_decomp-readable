@@ -13,6 +13,7 @@
 #include "BSTEventSink.h"
 #include "types/ApplyColorUpdateEvent.h"
 #include "NewOverloads.h"
+#include "types/UIShaderFXInfo.h"
 
 // @f4 0x140b324e0  game/interface/menus/GameMenuBase.cpp:23
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -82,7 +83,6 @@ public:
 };
 
 class ButtonHintBar;
-struct UIShaderFXInfo { uint64_t unk00; uint64_t unk08; uint64_t unk10; uint64_t unk18; };
 
 struct UIStrings
 {

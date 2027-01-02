@@ -751,7 +751,7 @@ struct ActiveEffectList {
 class MagicItem;
 class TESBoundObject;
 namespace MagicSystem {
-enum CastingSource { kAny = 4 };
+enum CastingSource { CASTING_SOURCE_COUNT = 4 };
 }
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {
 public:
@@ -824,7 +824,7 @@ struct MagicTarget::DispelFromBoundObject {
         (hCaster == BSUntypedPointerHandle_21_5_hNull || entry->hCaster == hCaster) &&
         (!pObject || pObject == entry->pSource) &&
         (!pEffectItem || !pEffectItem->Compare(entry->pEffect)) &&
-        (eOnlyThisSource == MagicSystem::kAny ||
+        (eOnlyThisSource == MagicSystem::CASTING_SOURCE_COUNT ||
          entry->eCastingSource == eOnlyThisSource)) {
       if (pTarget->IsUpdating()) {
         pTarget->QueueSpellDispel(pSpell, hCaster, entry);

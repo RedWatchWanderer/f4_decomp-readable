@@ -1593,8 +1593,6 @@ struct Handle {
 
 __declspec(noalias) void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Handle& handle, BSPointerHandleSmartPointer& result);
 
-class NiNode;
-
 struct BSMagicShaderParticles {
     uint8_t unk00[0x10];
     uint8_t bHasData;

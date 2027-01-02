@@ -1,4 +1,13 @@
 // Functions of bspathfinding/BSNavmeshInfoSearch in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
@@ -8,6 +17,10 @@
 #include <string.h>
 #include <stdint.h>
 #include <atomic>
+#include "shared/AStarNode.h"
+#include "BSTSmartPointer.h"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "BSTArray.inl"
 
 // @f4 0x1424fc720  bscore/bstarrayalg.h:162
 namespace ns_AllocateSufficient_BSNavmeshInfo_BSScrapArrayAllocator {
@@ -29,70 +42,9 @@ void AllocateSufficient_BSNavmeshInfo_BSScrapArrayAllocator(Array* arArray, uint
 }   // namespace ns_AllocateSufficient_BSNavmeshInfo_BSScrapArrayAllocator
 
 // @f4 0x1424fdce0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSPathingDoor_176 {
-// The allocator of a small array: the capacity in the top bit of the first word, then either the inline
-// storage or the heap block the entries were moved to.
-// src: RTTI (BSTSmallArrayHeapAllocator class template)
-template <int InlineBytes>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacityAndStorage;  // 0x00, bit 31 set while the entries are still inline
-    union
-    {
-        void* inlineEntries[InlineBytes / sizeof(void*)];  // 0x08
-        void** heapEntries;                                // 0x08
-    };
-};
-
-typedef BSTSmallArrayHeapAllocator<176> SmallPointerStorage;
-typedef BSTArrayAllocatorFunctor<SmallPointerStorage> SmallPointerAllocator;
-
-// An array of up to 22 pointers held inline, growing to a heap block as needed.
-class SmallPointerArray : public SmallPointerStorage
-{
-public:
-    BSTArrayBase base;  // 0xb8
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_BSPathingDoor_176(SmallPointerArray* array, void* const& aValue)
-{
-    const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
-    SmallPointerAllocator allocator(array);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (iindex != uint32_t(-1))
-    {
-        void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSPathingDoor_176
+class BSNavmeshInfo;
+class BSPathingDoor;
+template unsigned int BSTArray<AStarNode<BSNavmeshInfo const*, BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>>*, BSTSmallArrayHeapAllocator<176>>::Add(AStarNode<BSNavmeshInfo const*, BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>>* const&);
 
 // @f4 0x1424fdf10  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSNavmeshInfo_BSPathingDoor {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0xb0>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized_BSPathingDoor();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_BSPathingDoor()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0xb0> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSNavmeshInfo_BSPathingDoor
+template unsigned int BSTArray<AStarNode<BSNavmeshInfo const*, BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>>*, BSTSmallArrayHeapAllocator<176>>::AddUninitialized();

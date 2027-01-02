@@ -4,6 +4,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "types/hclAction.h"
+#include "types/hclClothInstance.h"
+#include "types/hclTransformSet.h"
 
 // @f4 0x141f7ec10  Havok/cloth/cloth/constraint/boneplanes/hclBonePlanesConstraintSetCpu.cpp:62
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -12,15 +14,6 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclBonePlanesConstraintSetCpu
 
 class hclSimClothData;
-class hclClothData;
-class hclBuffer;
-
-// src: PDB 1.10.155 (base, m_transforms at its offset; the rest of the layout is unproven)
-class hclTransformSet : public hkReferencedObject
-{
-public:
-    hkArray<hkMatrix4f, hkContainerHeapAllocator> m_transforms;
-};
 
 // src: PDB 1.10.155 (base, members at their offsets, size 0x1e0; unnamed bytes are gaps named by their offset)
 class hclSimClothInstance : public hkReferencedObject
@@ -30,19 +23,6 @@ public:
     hkArray<hkVector4f, hkContainerHeapAllocator> m_particlePositions;
     hkArray<hkVector4f, hkContainerHeapAllocator> m_particlePositionsPrevious;
     unsigned char unknown038[0x1a8];
-};
-
-// src: PDB 1.10.155 (base, members at their offsets, size 0x60)
-class hclClothInstance : public hkReferencedObject
-{
-public:
-    const hclClothData* m_clothData;
-    unsigned int m_currentState;
-    float m_stateTiming;
-    hkArray<hclSimClothInstance*, hkContainerHeapAllocator> m_simClothInstances;
-    hkArray<hclBuffer*, hkContainerHeapAllocator> m_buffers;
-    hkArray<hclTransformSet*, hkContainerHeapAllocator> m_transformSets;
-    hkArray<const hclAction*, hkContainerHeapAllocator> m_actions;
 };
 
 enum hclConstraintSetType : unsigned int;

@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "shared/ProcessLists.h"
 #include "types/EffectItem.h"
+#include "enums/MagicSystem_Delivery.h"
 
 // @f4 0x140c57280  game/magic/CloakEffect.cpp:99
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
@@ -37,9 +38,6 @@ public:
 };
 
 class MagicItem;
-namespace MagicSystem {
-enum Delivery { kDeliveryCloak = 5 };
-}
 class Actor;
 
 extern NiPoint3 NiPoint3_ZERO;
@@ -382,7 +380,7 @@ void CloakEffect::FindTargets(float afSecondsElapsed) {
           _InterlockedIncrement(&actor->refCount);
         if (actor && actor != targetActor) {
           EffectItem *costliest =
-              magicItem->GetCostliestEffect(MagicSystem::kDeliveryCloak, false);
+              magicItem->GetCostliestEffect(MagicSystem::DELIVERY_COUNT, false);
           CloakCallback callback;
           callback.vtable = CloakEffectCallbackFunctor_vftable;
           callback.pCurr = 0;

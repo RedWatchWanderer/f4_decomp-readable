@@ -273,10 +273,10 @@ extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 // What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
-    kMessage_Update = 0,
-    kMessage_Show = 1,
-    kMessage_Reshow = 2,
-    kMessage_Hide = 3,
+    UIMT_UPDATE = 0,
+    UIMT_SHOW = 1,
+    UIMT_RESHOW = 2,
+    UIMT_HIDE = 3,
 };
 class UIMessageQueue;
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
@@ -609,11 +609,11 @@ public:
 
 enum UI_MESSAGE_RESULTS { UIMR_HANDLED = 0, UIMR_IGNORE = 1, UIMR_PASS_ON = 2 };
 enum UI_MESSAGE_TYPE {
-  kUpdate = 0,
-  kShow = 1,
-  kHide = 3,
-  kScaleformEvent = 5,
-  kMessage = 6
+  UIMT_UPDATE = 0,
+  UIMT_SHOW = 1,
+  UIMT_HIDE = 3,
+  UIMT_SCALEFORM_EVENT = 5,
+  UIMT_USER_EVENT = 6
 };
 
 struct UIMessageData {
@@ -744,7 +744,7 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
   MemoryContext context(0x42);
   UI_MESSAGE_RESULTS returnVal = StartMenuBase::ProcessMessage(arMessage);
   switch (arMessage.eType) {
-  case kUpdate: {
+  case UIMT_UPDATE: {
     if (arMessage.QData()) {
       UIMessageData *revent = arMessage.QData();
       if (revent->str == InterfaceStrings_QShowJournal()) {
@@ -761,7 +761,7 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
     }
     break;
   }
-  case kShow:
+  case UIMT_SHOW:
     if (pPlayer)
       PlayerCharacter_TogglePlayingTimeFreezing(pPlayer, true);
     UIUtils_KillScreenEffects();
@@ -770,14 +770,14 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
     BookMenu_SetBookVisibility(false);
     ++BSGraphics_gState_TaaDisableCounter;
     break;
-  case kHide:
+  case UIMT_HIDE:
     BookMenu_SetBookVisibility(true);
     if (HideScreen3D && BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel)
       BackgroundScreenModel_Hide(BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel);
     if (pPlayer)
       PlayerCharacter_TogglePlayingTimeFreezing(pPlayer, false);
     break;
-  case kScaleformEvent: {
+  case UIMT_SCALEFORM_EVENT: {
     Value value;
     menuObj.GetMember("shouldIgnoreInput", &value);
     bool ignoreInput = value.IsBool() && value.GetBool();
@@ -787,7 +787,7 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
       returnVal = IMenu::ProcessMessage(arMessage);
     break;
   }
-  case kMessage: {
+  case UIMT_USER_EVENT: {
     UIMessageData *pdata = arMessage.QData();
     if (pdata) {
       if (pdata->str == TogglePauseFS) {
@@ -867,7 +867,7 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
 // @f4 0x140b7f980  game/interface/menus/PauseMenu.cpp:786
 namespace ns_PauseMenu_TogglePauseMenu {
 
-enum UI_MESSAGE_TYPE { kShow = 1, kHide = 3, kUserEvent = 6 };
+enum UI_MESSAGE_TYPE { UIMT_SHOW = 1, UIMT_HIDE = 3, UIMT_USER_EVENT = 6 };
 enum MEM_CONTEXT { kUIContext = 0x42 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
@@ -955,14 +955,14 @@ void PauseMenu::TogglePauseMenu()
         pdata->text = TogglePauseFS;
         UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         const BSFixedString& menu = InterfaceStrings::QPauseMenu();
-        queue->AddMessage(menu, kUserEvent, pdata);
+        queue->AddMessage(menu, UIMT_USER_EVENT, pdata);
     } else {
         UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         const BSFixedString& favorites = InterfaceStrings::QFavoritesMenu();
-        queue->AddMessage(favorites, kHide);
+        queue->AddMessage(favorites, UIMT_HIDE);
         queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         const BSFixedString& menu = InterfaceStrings::QPauseMenu();
-        queue->AddMessage(menu, kShow);
+        queue->AddMessage(menu, UIMT_SHOW);
     }
 }
 }   // namespace ns_PauseMenu_TogglePauseMenu

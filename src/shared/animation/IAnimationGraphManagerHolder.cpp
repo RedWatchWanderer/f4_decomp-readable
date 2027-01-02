@@ -2192,8 +2192,8 @@ namespace BSContainer
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -2229,7 +2229,7 @@ struct ResetVariableFunctor
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph>& arspGraph)
     {
         bSuccessful = rHolder.InitializeAnimationGraphVariables(arspGraph) && bSuccessful;
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     const IAnimationGraphManagerHolder& rHolder;   // 00
@@ -2269,8 +2269,8 @@ void BSAnimationGraphManager::ForEachAnimationGraph(ResetVariableFunctor& arFunc
 {
     MemoryContextScope context(0x73);
     BSAutoLock<BSSpinLock> autoUpdateLock(slUpdateLock);
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t uigraph = 0; uigraph < spGraphA_iSize && result == BSContainer::kContinue; ++uigraph)
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    for (uint32_t uigraph = 0; uigraph < spGraphA_iSize && result == BSContainer::Continue; ++uigraph)
     {
         BSTSmartPointer<BShkbAnimationGraph>* graphs = (spGraphCapacity & 0x80000000)
             ? reinterpret_cast<BSTSmartPointer<BShkbAnimationGraph>*>(&spGraphData) : spGraphData;

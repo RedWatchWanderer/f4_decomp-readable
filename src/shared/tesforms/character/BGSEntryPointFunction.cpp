@@ -1,4 +1,13 @@
 // Functions of shared/tesforms/character/BGSEntryPointFunction in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include <stdint.h>
@@ -30,6 +39,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 #include "layout/TESFile.h"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "BSTArray.inl"
 
 // @f4 0x140561350  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSEntryPointFunction_lambda_3917b636_operator_call {
@@ -2376,77 +2387,11 @@ void* BGSEntryPointFunctionDataTwoValue_scalar_deleting_dtor(PolymorphicObject* 
 }   // namespace ns_BGSEntryPointFunctionDataTwoValue_scalar_deleting_dtor
 
 // @f4 0x140563750  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BGSEntryPointFunctionDataActivateChoice {
-// The allocator of a small array: the capacity in the top bit of the first word, then either the inline
-// storage or the heap block the entries were moved to.
-// src: RTTI (BSTSmallArrayHeapAllocator class template)
-template <int InlineBytes>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacityAndStorage;  // 0x00, bit 31 set while the entries are still inline
-    union
-    {
-        void* inlineEntries[InlineBytes / sizeof(void*)];  // 0x08
-        void** heapEntries;                                // 0x08
-    };
-};
-
-typedef BSTSmallArrayHeapAllocator<32> SmallPointerStorage;
-typedef BSTArrayAllocatorFunctor<SmallPointerStorage> SmallPointerAllocator;
-
-// An array of up to 4 pointers held inline, growing to a heap block as needed.
-class SmallPointerArray : public SmallPointerStorage
-{
-public:
-    BSTArrayBase base;  // 0x28
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_BGSEntryPointFunctionDataActivateChoice(SmallPointerArray* array, void* const& aValue)
-{
-    const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
-    SmallPointerAllocator allocator(array);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (iindex != uint32_t(-1))
-    {
-        void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BGSEntryPointFunctionDataActivateChoice
+class BGSEntryPointFunctionDataActivateChoice;
+template unsigned int BSTArray<BGSEntryPointFunctionDataActivateChoice*, BSTSmallArrayHeapAllocator<32>>::Add(BGSEntryPointFunctionDataActivateChoice* const&);
 
 // @f4 0x1405637d0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSEntryPointFunctionDataActivateChoice {
-// The block of a BSTSmallArray: up to N bytes stored inline, else on the heap.  src: RTTI (class key)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t GetCapacity() const { return capacity & ~0x80000000; }
-
-    uint32_t capacity;          // 0x00: high bit set = stored inline
-    union
-    {
-        void* heap;
-        char local[N];
-    };                          // 0x08
-};
-
-struct PointerArray : public BSTSmallArrayHeapAllocator<0x20>
-{
-    BSTArrayBase base;          // 0x28
-
-    uint32_t BSTArray_AddUninitialized_BGSEntryPointFunctionDataActivateChoice();
-};
-
-uint32_t PointerArray::BSTArray_AddUninitialized_BGSEntryPointFunctionDataActivateChoice()
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x20> > functor(this);
-    return base.AddUninitialized(functor, GetCapacity(), sizeof(void*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSEntryPointFunctionDataActivateChoice
+template unsigned int BSTArray<BGSEntryPointFunctionDataActivateChoice*, BSTSmallArrayHeapAllocator<32>>::AddUninitialized();
 
 // @f4 0x140563810  shared/tesforms/character/BGSEntryPointFunction.h:179
 namespace ns_BGSEntryPointFunctionData_CheckConvert {

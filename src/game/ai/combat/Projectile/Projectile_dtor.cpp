@@ -446,8 +446,6 @@ struct __declspec(align(16)) OBJ_REFR
     TESBoundObject* pObjectReference;
 };
 
-class TESObjectCELL;
-
 // src: PDB 1.10.155 (class, base, virtual slots 74 to 142 in the PDB's order, overload groups in descending slot
 // order, the bases up to 0xb8, the members; the size, 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,

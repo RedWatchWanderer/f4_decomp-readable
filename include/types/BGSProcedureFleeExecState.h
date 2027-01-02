@@ -20,6 +20,7 @@ class TESObjectREFR;
 class BGSProcedureFleeExecState : public BGSTypedItem<BGSProcedureFleeExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedureFleeExecState();
     virtual ~BGSProcedureFleeExecState();
     void ProcessHigh(BGSProcessContext &, bool);
     virtual void SaveGame(BGSSaveFormBuffer *, CustomActorPackageData *);

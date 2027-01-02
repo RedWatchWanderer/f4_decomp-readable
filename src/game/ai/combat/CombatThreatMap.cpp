@@ -216,7 +216,6 @@ bool CombatThreat::CheckCollision(Actor* apActor, NiPoint3 const& arLocation, fl
 namespace ns_CombatThreat_SaveGame {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-
 class BGSSaveGameBuffer;
 
 template <class T>
@@ -229,7 +228,6 @@ public:
     }
     T* m_pObject;
 };
-
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
@@ -245,7 +243,6 @@ public:
     void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
     T iFlags;
 };
-
 
 class BGSSaveGameBuffer {
 public:
@@ -881,7 +878,6 @@ void CombatThreatProjectile::CombatThreatProjectile_Initialize(const CombatThrea
 namespace ns_CombatThreatProjectile_CalculateCachedLinearVelocity {
 typedef uint64_t code_t(...);
 
-
 extern "C" __declspec(noalias) void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 
 static inline void Help_1(int64_t *& a3, int64_t a1)
@@ -1093,7 +1089,6 @@ public:
     float fGravity;
     unsigned int uiFlags;
 };
-
 
 class CombatThreat {
 public:
@@ -1624,7 +1619,6 @@ inline bool BSTScatterTableBase<Traits>::GetValueImpl(const key_type& kKey, V& r
     return false;
 }
 
-
 class CombatObjectBase : public NiRefObject
 {
 };
@@ -1676,14 +1670,11 @@ public:
     uint32_t uiHandle;   // name is a guess
 };
 
-
-
 class Actor : public TESObjectREFR
 {
 public:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetActorHandle();
 };
-
 
 class CombatObject : public NiRefObject
 {
@@ -1692,7 +1683,6 @@ class CombatObject : public NiRefObject
 class CombatThreat : public CombatObject
 {
 };
-
 
 class BSScrapArrayAllocator
 {
@@ -1818,7 +1808,6 @@ class CombatThreat : public NiRefObject
 {
 };
 
-
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
 {
@@ -1942,7 +1931,6 @@ public:
     uint32_t uiHandle;
 };
 
-
 namespace CombatMathUtilities {
     class Shape;
 }
@@ -2000,7 +1988,6 @@ public:
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 };
-
 
 struct ReadLockGuard {
     BSReadWriteLock* pLock;
@@ -2344,7 +2331,6 @@ public:
     BSPointerHandle(const BSPointerHandle& other) { uiHandle = other.uiHandle; }
 };
 
-
 class CombatThreat {
 public:
     virtual void unk00();
@@ -2639,8 +2625,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint32_t auiKey, uint32_t auiSeed);
 }
 
-
-
 // src: PC_PDB_2019 (NiRefObject part of CombatObject; vtable slots from the code)
 class CombatObject : public NiRefObject
 {
@@ -2650,7 +2634,6 @@ class CombatObject : public NiRefObject
 class CombatThreat : public CombatObject
 {
 };
-
 
 // src: symbol map (CombatObjectT<T, Manager, BGSSaveGameBuffer, BGSLoadGameBuffer>)
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>
@@ -3015,10 +2998,8 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-
 class Actor;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
-
 
 // src: PC_PDB_2019 (Actor: its position at 0xd0)
 class Actor
@@ -3061,22 +3042,20 @@ public:
     // Whether the threat comes from someone else and is aimed at the actor (or at no one in particular).
     bool ThreatensActor(const ActorHandle& arhActor) const
     {
-        return hAttacker != arhActor && (!hTarget.iBits || hTarget == arhActor);
+        return hOwner != arhActor && (!hTarget.iBits || hTarget == arhActor);
     }
 
     bool CheckCollision(const CombatMathUtilities::Shape& arShape, float afStartTime, float afEndTime) const;
 
     char cData08[0x34 - 0x8];
-    float fPriority;          // 0x34
+    float fDamage;          // 0x34
     char cData38[0x48 - 0x38];
     float fStartTime;         // 0x48
     float fEndTime;           // 0x4c
     char cData50[0x54 - 0x50];
-    ActorHandle hAttacker;    // 0x54
+    ActorHandle hOwner;    // 0x54
     ActorHandle hTarget;      // 0x58
 };
-
-
 
 // src: PC_PDB_2019 (BSTArray over the scrap allocator: data at 8, size at 0x18)
 template <class T, class Allocator>
@@ -3130,7 +3109,7 @@ struct ThreatPriorityCompare
 {
     int operator()(const NiPointer<CombatThreat>& arspA, const NiPointer<CombatThreat>& arspB) const
     {
-        return !(arspA->fPriority <= arspB->fPriority) ? -1 : 1;
+        return !(arspA->fDamage <= arspB->fDamage) ? -1 : 1;
     }
 };
 
@@ -3198,7 +3177,6 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 template <class T, class U>
@@ -3222,20 +3200,18 @@ public:
     // Whether the threat comes from someone else and is aimed at the actor (or at no one in particular).
     bool ThreatensActor(ActorHandle arhActor) const
     {
-        return hAttacker != arhActor && (!hTarget.iBits || hTarget == arhActor);
+        return hOwner != arhActor && (!hTarget.iBits || hTarget == arhActor);
     }
 
     char cData00[0x34];
-    float fPriority;          // 0x34
+    float fDamage;          // 0x34
     char cData38[0x48 - 0x38];
     float fStartTime;         // 0x48
     float fEndTime;           // 0x4c
     char cData50[0x54 - 0x50];
-    ActorHandle hAttacker;    // 0x54
+    ActorHandle hOwner;    // 0x54
     ActorHandle hTarget;      // 0x58
 };
-
-
 
 // src: PC_PDB_2019 (BSTArray over the scrap allocator: data at 8, size at 0x18)
 template <class T, class Allocator>
@@ -3289,7 +3265,7 @@ struct ThreatPriorityCompare
 {
     int operator()(const NiPointer<CombatThreat>& arspA, const NiPointer<CombatThreat>& arspB) const
     {
-        return !(arspA->fPriority <= arspB->fPriority) ? -1 : 1;
+        return !(arspA->fDamage <= arspB->fDamage) ? -1 : 1;
     }
 };
 
@@ -3369,7 +3345,6 @@ public:
 };
 template<class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {};
-
 
 class AITimeStamp
 {
@@ -3469,7 +3444,6 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 template <class T, class U>
@@ -3502,20 +3476,20 @@ public:
     // Whether the threat comes from someone else and is aimed at the actor (or at no one in particular).
     bool ThreatensActor(ActorHandle arhActor) const
     {
-        return hAttacker != arhActor && (!hTarget.iBits || hTarget == arhActor);
+        return hOwner != arhActor && (!hTarget.iBits || hTarget == arhActor);
     }
 
     char cData08[0x18 - 0x8];
-    NiPoint3 kPosition;    // 0x18
+    NiPoint3 ThreatLocation;    // 0x18
     char cData24[0x30 - 0x24];
     float fRadius;         // 0x30
     char cData34[0x48 - 0x34];
     float fStartTime;      // 0x48
     float fEndTime;        // 0x4c
     char cData50[0x54 - 0x50];
-    ActorHandle hAttacker; // 0x54
+    ActorHandle hOwner; // 0x54
     ActorHandle hTarget;   // 0x58
-    NiPoint3 kVelocity;    // 0x5c
+    NiPoint3 CachedLinearVelocity;    // 0x5c
 };
 
 extern unsigned int CombatThreatExplosion_GetClassType_local_static_guard;   // first-use guard of the class type below
@@ -3585,7 +3559,7 @@ BSContainer::ForEachResult lambda_6945c082a0351eb8eb2746ffe9620434::operator()(u
             && pThreat->fEndTime - AITimer_fTimer >= fCombatThreatSetupPathStartTime.uValue.f)
         {
             BSPathingAvoidNode kNode;
-            kNode.SetSphere(fCombatThreatSetupPathAnticipateTime.uValue.f * pThreat->kVelocity + pThreat->kPosition, arspThreat->fRadius);
+            kNode.SetSphere(fCombatThreatSetupPathAnticipateTime.uValue.f * pThreat->CachedLinearVelocity + pThreat->ThreatLocation, arspThreat->fRadius);
             kNode.fCost = fCombatThreatSetupPathAvoidNodeCost.uValue.f;
             pRequest->AddAvoidNode(kNode);
         }
@@ -4305,8 +4279,6 @@ struct ArrayElementDeleter {
     }
 };
 }
-
-
 
 // The buffer a save game is written to.  src: modding community (Buffout 4 PDB, name)
 class BGSSaveGameBuffer {
@@ -5281,7 +5253,6 @@ struct FactoryManager
     BSTStaticHashMapBase_ScatterTableType factories;
 };
 
-
 bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(BSTStaticHashMapBase_ScatterTableType* table, FactoryScatterEntry* entries, unsigned int crc,
                    const unsigned int* key, const void* const* value,
                    NoOpPreviousValueFunctor* keepPreviousValue);  // SetAt
@@ -5326,439 +5297,6 @@ void* AutoRegisterCombatObject_CombatThreatProjectile_ctor(void* self)
     return self;
 }
 }   // namespace ns_AutoRegisterCombatObject_CombatThreatProjectile_ctor
-
-// @f4 0x1410abbe0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatThreatExplosion {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_CombatThreatExplosion[];
-extern const void* const AutoRegisterCreator_vftable_CombatThreatExplosion[];
-
-struct FactoryManager {
-    void* vftable;       // 00
-    char factories[1];   // 08 (map name -> creator)
-};
-// BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-// Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const FixedString& name, void* const& creator);
-
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct LocalAutoRegisterCreator {
-    const void* const* vftable;
-
-    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatThreatExplosion(const FixedString& name);
-};
-
-// Register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatThreatExplosion(const FixedString& arIdentifier)
-{
-    vftable = AutoRegisterFactory_vftable_CombatThreatExplosion;
-    void* self = this;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, arIdentifier, self);
-    vftable = AutoRegisterCreator_vftable_CombatThreatExplosion;
-    return this;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatThreatExplosion
-
-// @f4 0x1410abc30  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatThreatLOF {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatThreatLOF;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatThreatLOF, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatThreatLOF, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatThreatLOF, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatThreatLOF, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatThreatLOF, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatThreatLOF, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatThreatLOF
-
-// @f4 0x1410abc80  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatThreatMelee {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatThreatMelee;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatThreatMelee, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatThreatMelee, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatThreatMelee, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatThreatMelee, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatThreatMelee, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatThreatMelee, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatThreatMelee
-
-// @f4 0x1410abcd0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_CombatThreatProjectile {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatThreatProjectile;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<CombatThreatProjectile, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatThreatProjectile, CombatObjectBase > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<CombatThreatProjectile, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatThreatProjectile, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<CombatThreatProjectile, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<CombatThreatProjectile, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_CombatThreatProjectile
-
-// @f4 0x1410abd20  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatThreatExplosion {
-// vftable (src: RTTI): the AutoRegisterFactory.
-extern const void* const AutoRegisterFactory_vftable_CombatThreatExplosion[];
-
-struct Key;
-
-struct FactoryManager {
-    void* vftable;       // 00
-    char factories[1];   // 08 (map key -> creator)
-};
-// The factory manager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-// Register a creator under a key.
-void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const Key& key, void* const& creator);
-
-// Stand-in for the AutoRegisterFactory.
-struct LocalAutoRegisterFactory {
-    const void* const* vftable;
-
-    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_CombatThreatExplosion(const Key& key);
-};
-
-// src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_CombatThreatExplosion(const Key& aIdentifier)
-{
-    vftable = AutoRegisterFactory_vftable_CombatThreatExplosion;
-    void* self = this;
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, aIdentifier, self);
-    return this;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatThreatExplosion
-
-// @f4 0x1410abd70  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatThreatLOF {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatThreatLOF;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatThreatLOF, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatThreatLOF
-
-// @f4 0x1410abdc0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatThreatMelee {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatThreatMelee;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatThreatMelee, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatThreatMelee
-
-// @f4 0x1410abe10  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_CombatThreatProjectile {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class CombatObjectBase;
-class CombatThreatProjectile;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<CombatThreatProjectile, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_CombatThreatProjectile
 
 // @f4 0x1410ac400  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_CombatThreat {
@@ -6893,7 +6431,6 @@ public:
     LowestPair CachedLinearVelocityTimer;
 };
 
-
 // Allocates a new explosion threat from the pool.
 // src: RTTI
 class CombatThreatExplosion : public CombatThreat {
@@ -6951,7 +6488,6 @@ public:
     char unknown05c[0xc];
     LowestPair CachedLinearVelocityTimer;
 };
-
 
 // Allocates a new CombatThreatLOF threat from the pool.
 // src: RTTI
@@ -7011,7 +6547,6 @@ public:
     LowestPair CachedLinearVelocityTimer;
 };
 
-
 // Allocates a new CombatThreatMelee threat from the pool.
 // src: RTTI
 class CombatThreatMelee : public CombatThreat {
@@ -7070,7 +6605,6 @@ public:
     LowestPair CachedLinearVelocityTimer;
 };
 
-
 // Allocates a new CombatThreatProjectile threat from the pool.
 // src: RTTI
 class CombatThreatProjectile : public CombatThreat {
@@ -7087,62 +6621,6 @@ CombatThreatProjectile* BSTDerivedCreator_CombatThreatProjectile_CombatObjectBas
 
 // @f4 0x1410ad280  bscore/BSTScatterTable.h:1666
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage>*) const;
-
-// @f4 0x1410ad2c0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_CombatThreatExplosion_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-// @f4 0x1410ad2e0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_CombatThreatLOF_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-// @f4 0x1410ad300  bssystem/bstcreatefactory.h:111
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_CombatThreatMelee_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-
-// @f4 0x1410ad320  bssystem/bstcreatefactory.h:111
-#pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef CombatObjectBase_DESTRUCTOR_DECLARED
-#define CombatObjectBase_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_CombatThreatProjectile_CombatObjectBase_Destroy(void*, CombatObjectBase* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1410ad340  bscore/BSTScatterTable.h:211
 namespace ns_BSTScatterTableKernel_DestructEntry_CombatThreat {
@@ -7262,7 +6740,6 @@ extern "C" void* BSTScatterTableBase_EndImpl_uint_NiPointer_CombatThreat_CombatT
     if (base_ptr != nullptr) {
         uint32_t index = this_ptr->field_0x04;
 
-
         void* calculated_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)index * 24);
 
         out_ptr_pair[0] = calculated_ptr;
@@ -7292,7 +6769,6 @@ extern "C" void* BSTScatterTableBase_EndImpl_uint_NiPointer_CombatThreat_CombatT
 
     if (base_ptr != nullptr) {
         uint32_t index = this_ptr->field_0x04;
-
 
         void* calculated_ptr = (void*)((uint8_t*)base_ptr + (uintptr_t)index * 24);
 
@@ -7798,7 +7274,6 @@ extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t 
 // src: reasoned
 
 // src: modding community
-
 
 // src: modding community
 struct BSTScatterTable;

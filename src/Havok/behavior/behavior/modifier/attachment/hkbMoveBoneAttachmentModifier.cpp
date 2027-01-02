@@ -277,7 +277,7 @@ struct hkbMoveBoneAttachmentModifier
     uint16_t allocSize;
     uint8_t unk0c[0x54];
     void* m_attachment;
-    uint8_t unk68[0x08];
+    uint8_t m_localFrame[0x08];
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -287,7 +287,7 @@ void hkbNode_dtor(hkbMoveBoneAttachmentModifier* object);
 
 hkbMoveBoneAttachmentModifier* hkbMoveBoneAttachmentModifier_scalar_deleting_dtor(hkbMoveBoneAttachmentModifier* object, unsigned int deleteFlags)
 {
-    hkStringPtr_dtor(&object->unk68[0]);
+    hkStringPtr_dtor(&object->m_localFrame[0]);
     hkStringPtr_dtor(&object->m_attachment);
     hkbNode_dtor(object);
     if (deleteFlags & 1)

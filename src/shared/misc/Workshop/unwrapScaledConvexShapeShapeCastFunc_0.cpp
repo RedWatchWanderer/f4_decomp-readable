@@ -104,7 +104,7 @@ struct hknpBody;
 class hknpCollisionQueryCollector;
 typedef hkUint32 hknpShapeKey;
 
-namespace hknpCollisionQueryType { enum Enum { QUERY_SHAPE_CAST = 2, QUERY_GET_CLOSEST_POINTS = 4 }; }
+namespace hknpCollisionQueryType { enum Enum { SHAPE_CAST = 2, GET_CLOSEST_POINTS = 4 }; }
 
 struct hknpMaterialId
 {
@@ -271,7 +271,7 @@ __forceinline void _dispatchShapeCastQuery(const hknpCollisionQueryDispatcherBas
         shapeInputB.m_shapeKey = targetShapeInfo.m_shapeKeyPath.m_key;
         shapeInputB.m_shape = targetShape;
 
-        if (!query.m_filter->isCollisionEnabled(hknpCollisionQueryType::QUERY_SHAPE_CAST,
+        if (!query.m_filter->isCollisionEnabled(hknpCollisionQueryType::SHAPE_CAST,
                                                 !queryAndTargetSwapped, shapeInputA, shapeInputB))
         {
             return;

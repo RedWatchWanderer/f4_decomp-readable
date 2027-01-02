@@ -157,8 +157,8 @@ class BSGrabIKNote : public BSAnimNote
 public:
     enum GRABIK_ARM
     {
-        GRABIK_LEFT = 0,
-        GRABIK_RIGHT = 1
+        BS_GIK_LEFT_ARM = 0,
+        BS_GIK_RIGHT_ARM = 1
     };
 
     enum GRABIK_STATE
@@ -167,7 +167,7 @@ public:
         BS_GIK_START = 1
     };
 
-    BSGrabIKNote() : BSAnimNote(ANT_GRABIK), eArm(GRABIK_LEFT), fGain(0.0f), eState(BS_GIK_NONE) {}
+    BSGrabIKNote() : BSAnimNote(ANT_GRABIK), eArm(BS_GIK_LEFT_ARM), fGain(0.0f), eState(BS_GIK_NONE) {}
 
     virtual NiObject* CreateClone(NiCloningProcess& arCloneData);
 

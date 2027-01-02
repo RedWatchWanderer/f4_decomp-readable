@@ -7,6 +7,7 @@
 class MovementMessageActorCollision : public MovementMessage
 {
 public:
+    MovementMessageActorCollision();
     virtual ~MovementMessageActorCollision();
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();

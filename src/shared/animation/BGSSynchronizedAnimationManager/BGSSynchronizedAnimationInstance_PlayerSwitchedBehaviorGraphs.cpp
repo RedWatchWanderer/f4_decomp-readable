@@ -27,9 +27,9 @@ class ActionInput
 public:
     enum ACTIONPRIORITY
     {
-        PRIORITY_0 = 0,
-        PRIORITY_1 = 1,
-        PRIORITY_2 = 2
+        AP_IMPERATIVE = 0,
+        AP_QUEUE = 1,
+        AP_TRY = 2
     };
 
     struct Data
@@ -208,7 +208,7 @@ bool BGSSynchronizedAnimationInstance::PlayerSwitchedBehaviorGraphs(Actor& arPla
         if (MatchesActorHandle(arPlayer, rChar.hRefr) && rChar.bAddedToScene)
         {
             ActionInput::Data inputData(0.0f);
-            TESActionData actionData(ActionInput::PRIORITY_2, &arPlayer, AnimationSystemUtils_GetDefaultObjectForActionInstantInitializeToBaseState(), 0, inputData);
+            TESActionData actionData(ActionInput::AP_TRY, &arPlayer, AnimationSystemUtils_GetDefaultObjectForActionInstantInitializeToBaseState(), 0, inputData);
             actionData.DoIt();
             bSwitched = true;
             static_cast<ActorAnimGraphAccess&>(arPlayer).NotifyAnimationGraph(rChar.sEventName);

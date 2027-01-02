@@ -655,7 +655,7 @@ namespace BSScript
         public:
             enum FreezeState
             {
-                FS_NONE = 0
+                FREEZE_UNFROZEN = 0
             };
 
             virtual void ReturnFromLatent(unsigned int auiStackID, const Variable& arRetValue);
@@ -733,7 +733,7 @@ void BSScript::Internal::VirtualMachine::ReturnFromLatent(unsigned int auiStackI
     bool bReturnNow = true;
     {
         BSAutoLock<BSSpinLock> lock(kFrozenStacksLock);
-        if (eFreezeState != FS_NONE)
+        if (eFreezeState != FREEZE_UNFROZEN)
         {
             AutoMemContext memContext(MC_VM_SYSTEM, true, "", 0);
             bReturnNow = false;

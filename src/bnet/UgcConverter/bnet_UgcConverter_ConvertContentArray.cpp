@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <type_traits>
+#include "enums/bnet_BNetError.h"
 
 namespace std {
 // src: standard library declaration
@@ -182,11 +183,6 @@ public:
     uint64_t nodeAllocatorState;
 };
 
-// src: RTTI for the request callbacks and the converter result values.
-enum BNetError : unsigned __int64 {
-    BNET_OK = 0,
-    kMissingContentArray = 0x0002000000000005ULL
-};
 
 }  // namespace bnet
 
@@ -244,19 +240,19 @@ void bnet_UgcConverter_ConvertContent(const bnet::ElementNode* apNode, bool abPa
 void bnet_UgcConverter_ConvertContentArray(const bnet::ElementNode& arRoot, bool abParseDetails, UgcContentArray& arContents, bnet::BNetError& arError,
     ContentErrorText& arErrorText)
 {
-    arError = bnet::kMissingContentArray;
+    arError = bnet::DataNotFound;
     ElementNodeArray kNodes;
     if (arRoot.GetElementNodeArray("content", kNodes) != bnet::ElementNode::kOK) {
         arErrorText = "Content array converter: \"content\" not found in Json";
         return;
     }
-    arError = bnet::BNET_OK;
+    arError = bnet::Success;
     const size_t requiredCapacity = arContents.size() + kNodes.size();
     arContents.reserve(requiredCapacity);
     for (ElementNodeArray::const_iterator pNode = kNodes.begin(), pEnd = kNodes.end(); pNode != pEnd; ++pNode) {
         arContents.push_back(BNetPayload());
         bnet_UgcConverter_ConvertContent(*pNode, abParseDetails, arContents.bnet_impl_FixedVector_UgcContent_StdAllocator_UgcContent_back(), arError, arErrorText);
-        if (arError != bnet::BNET_OK) {
+        if (arError != bnet::Success) {
             break;
         }
     }

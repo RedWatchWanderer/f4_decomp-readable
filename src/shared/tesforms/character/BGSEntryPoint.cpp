@@ -448,13 +448,13 @@ struct HandleEntryPointVisitor {
 
 class BGSEntryPoint {
 public:
-  enum ENTRY_POINT : int { kTotal = 158 };
+  enum ENTRY_POINT : int { ENTRY_POINT_COUNT = 158 };
   static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor *apPerkOwner, ...);
 };
 
 // src: PC_PDB_2019 0x140560d00
 bool BGSEntryPoint::HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor *apPerkOwner, ...) {
-  if (!apPerkOwner || !apPerkOwner->formID || aeEntryPoint >= kTotal)
+  if (!apPerkOwner || !apPerkOwner->formID || aeEntryPoint >= ENTRY_POINT_COUNT)
     return false;
   bool handled = false;
   if (apPerkOwner->HasPerkEntries(static_cast<unsigned char>(aeEntryPoint))) {

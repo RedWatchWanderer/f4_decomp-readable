@@ -147,7 +147,7 @@ public:
 class BSPathingAvoidNode
 {
 public:
-    enum AVOID_NODE_TYPE { AVOID_NODE_COMBAT_FOLLOW = 3 };
+    enum AVOID_NODE_TYPE { AVOID_NODE_SPHERE_TARGET = 3 };
 
     BSPathingAvoidNode(const NiPoint3& arLocation, float afRadius, float afCost, AVOID_NODE_TYPE aeType) : Point1(arLocation), fRadius(afRadius), fCost(afCost), eType(aeType) {}
 
@@ -212,7 +212,7 @@ public:
 class CombatNavmeshSearch
 {
 public:
-    enum STATE { STATE_NONE = 0, STATE_FAILED = 2 };
+    enum STATE { NONE = 0, FAILED = 2 };
 
     uint64_t unk000, unk008, NodeHeap_Arena_pHead, NodeHeap_Arena_ppTail, NodeHeap_Arena_pCurr, NodeHeap_Arena_pAvail, NodeHeap_Arena_pCurrAddPos, NodeHeap_Arena_pCurrHeadPos;
     uint64_t unk040, unk048, unk050, AStarNodeMap_pRoot, AStarNodeMap_pAvailNodes, unk068, unk070, unk078;
@@ -557,22 +557,22 @@ void CombatPathingGoalPolicyFollow::Setup(CombatNavmeshSearch* apSearch)
                 bool bFound;
                 unsigned int iFound = FindFirstGreaterEqualSorted(GoalLocationArray, uiBestKey, GoalLocationCompare(), bFound);
                 uiDesiredGoalIndex = bFound ? iFound : (unsigned int)-1;
-                pSearch->spRequest->RemoveAvoidNodes(BSPathingAvoidNode::AVOID_NODE_COMBAT_FOLLOW);
+                pSearch->spRequest->RemoveAvoidNodes(BSPathingAvoidNode::AVOID_NODE_SPHERE_TARGET);
 
                 float fSin = sinf(fCombatFollowTargetAvoidAimConeAngle.uValue.f * 0.5f * DEG_1_CombatPathUtilities);
                 float fAvoidRadius = fCombatFollowTargetAvoidDistanceMult.uValue.f * pSearch->spRequest->fActorRadius * fSin / (1.0f - fSin);
 
-                pSearch->spRequest->AddAvoidNode(BSPathingAvoidNode(targetPathingLocation.GetLocation(), fTargetRadius, kfMaxValue, BSPathingAvoidNode::AVOID_NODE_COMBAT_FOLLOW));
-                pSearch->spRequest->AddAvoidNode(BSPathingAvoidNode(targetPathingLocation.GetLocation() + aimVector * (fCombatFollowTargetAvoidDistanceMult.uValue.f * pSearch->spRequest->fActorRadius + fAvoidRadius), fAvoidRadius, kfMaxValue, BSPathingAvoidNode::AVOID_NODE_COMBAT_FOLLOW));
+                pSearch->spRequest->AddAvoidNode(BSPathingAvoidNode(targetPathingLocation.GetLocation(), fTargetRadius, kfMaxValue, BSPathingAvoidNode::AVOID_NODE_SPHERE_TARGET));
+                pSearch->spRequest->AddAvoidNode(BSPathingAvoidNode(targetPathingLocation.GetLocation() + aimVector * (fCombatFollowTargetAvoidDistanceMult.uValue.f * pSearch->spRequest->fActorRadius + fAvoidRadius), fAvoidRadius, kfMaxValue, BSPathingAvoidNode::AVOID_NODE_SPHERE_TARGET));
             }
             else
             {
-                apSearch->eState = CombatNavmeshSearch::STATE_FAILED;
+                apSearch->eState = CombatNavmeshSearch::FAILED;
             }
         }
     }
     else
     {
-        apSearch->eState = CombatNavmeshSearch::STATE_FAILED;
+        apSearch->eState = CombatNavmeshSearch::FAILED;
     }
 }

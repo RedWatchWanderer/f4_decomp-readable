@@ -135,7 +135,7 @@ unsigned int hclBonePlanesConstraintSet_spuElfsSupported(const hclBonePlanesCons
 struct hclTransformSetUsage {
     enum Component {
         COMPONENT_TRANSLATION = 0,
-        COMPONENT_ROTATION = 1,
+        COMPONENT_INVTRANSPOSE = 1,
     };
 };
 
@@ -158,7 +158,7 @@ void Obj::hclBonePlanesConstraintSet_getTransformSetUsage(hclTransformSetUsageTr
     const int n = m_bonePlanes.getSize();
     const Entry32_f7e9f0* entry = m_bonePlanes.begin();
     for (int i = 0; i < n; ++i, ++entry) {
-        tracker->flagTransformRead(m_transformSetIndex, entry->m_idx, hclTransformSetUsage::COMPONENT_ROTATION);
+        tracker->flagTransformRead(m_transformSetIndex, entry->m_idx, hclTransformSetUsage::COMPONENT_INVTRANSPOSE);
     }
 }
 

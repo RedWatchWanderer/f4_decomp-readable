@@ -428,7 +428,7 @@ struct hknpExternMeshShapeData : hkReferencedObject {
     hkArray<hkUint32> m_shapeTags;
     hkAabb m_aabb;
     hkcdSimdTree m_simdTree;
-    hkcdStaticTree::DefaultTreeStorage6* m_tree;
+    hkcdStaticTree::DefaultTreeStorage6* m_buildContext;
 };
 
 class hknpExternMeshShapeGeometry;
@@ -438,16 +438,16 @@ protected:
 
 private:
     const hknpExternMeshShapeGeometry* m_geometry;
-    const hknpExternMeshShapeData* m_data;
+    const hknpExternMeshShapeData* m_boundingVolumeData;
 };
 
 // src: PC_PDB_2019 0x14165ec10
 void hknpExternMeshShape::getAabb(hkAabb* __restrict aabb) const
 {
-    if (m_data->m_tree)
-        m_data->m_simdTree.m_nodes[1].getAabb(*aabb);
+    if (m_boundingVolumeData->m_buildContext)
+        m_boundingVolumeData->m_simdTree.m_nodes[1].getAabb(*aabb);
     else
-        *aabb = m_data->m_aabb;
+        *aabb = m_boundingVolumeData->m_aabb;
 }
 }   // namespace ns_hknpExternMeshShape_getAabb
 #pragma pop_macro("g_vectorfConstants")
@@ -1086,7 +1086,7 @@ extern const uint32_t hknpShapeKeyPath_usedBitsMaskTable[];  // key masks by the
 struct hknpShape {
     uint8_t pad00[0x12];
     uint8_t m_numShapeKeyBits;          // 12
-    uint8_t pad13;
+    uint8_t m_dispatchType;
     float m_convexRadius;               // 14
 };
 
@@ -15682,7 +15682,7 @@ struct RayCastQuery
             triangleShape->m_convexRadius = m_targetShape->m_convexRadius;
 
             const hkUint16 shapeTag = m_targetShape->m_geometry->getTriangleShapeTag(triangleIndex);
-            m_targetShapeTagCodec->decode(shapeTag, hknpCollisionQueryType::RAY_CAST, m_targetShapeInfo->m_body,
+            m_shapeTagCodec->decode(shapeTag, hknpCollisionQueryType::RAY_CAST, m_targetShapeInfo->m_body,
                 m_targetShapeInfo->m_rootShape, m_targetShape, shapeKey, triangleShape, &targetShapeFilterData);
 
             if (m_query->m_filter)
@@ -15745,7 +15745,7 @@ struct RayCastQuery
     const hknpExternMeshShape* m_targetShape;
     hknpCollisionQueryContext* m_queryContext;
     const hknpRayCastQuery* m_query;
-    const hknpShapeTagCodec* m_targetShapeTagCodec;
+    const hknpShapeTagCodec* m_shapeTagCodec;
     const hknpShapeQueryInfo* m_targetShapeInfo;
     const hknpQueryFilterData* m_targetShapeFilterData;
     hknpCollisionQueryCollector* m_collector;

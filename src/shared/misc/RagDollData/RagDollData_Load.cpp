@@ -2,6 +2,7 @@
 #include "NiPoint3.h"
 #include "types/RagDollBone.h"
 #include "types/FORM.h"
+#include "CHUNK_ID.h"
 
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager members)
 class MemoryManager {
@@ -26,11 +27,6 @@ inline void* operator new[](size_t auiSize, MemoryManager& arManager)
     return arManager.Allocate(auiSize, 0, false);
 }
 
-// A plugin chunk type.  src: PC_PDB_2019 (CHUNK_ID)
-enum CHUNK_ID {
-    CHUNK_XRGD = 0x44475258,
-    CHUNK_XRGB = 0x42475258
-};
 
 
 // The thread-safe file map of a plugin file: a BSTHashMap<unsigned int, TESFile*>.  src: PC_PDB_2019 (48 bytes)
@@ -92,7 +88,7 @@ public:
 bool RagDollData::Load(TESFile* apFile)
 {
     bool bretval = false;
-    if (apFile->GetTESChunk() == CHUNK_XRGD) {
+    if (apFile->GetTESChunk() == XRGD_ID) {
         uint32_t isize = apFile->m_actualChunkSize;
         iBoneCount = static_cast<uint8_t>(isize / sizeof(RagDollBone));
         if (isize % iBoneCount == 0) {
@@ -103,7 +99,7 @@ bool RagDollData::Load(TESFile* apFile)
             iBoneCount = 0;
         }
     }
-    if (apFile->GetTESChunk() == CHUNK_XRGB) {
+    if (apFile->GetTESChunk() == XRGB_ID) {
         apFile->GetChunkData(&Bip01Rot, sizeof(NiPoint3));
         return true;
     }

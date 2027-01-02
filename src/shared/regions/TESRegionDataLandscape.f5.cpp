@@ -3,6 +3,7 @@
 #include <math.h>
 #include "TESForm.h"
 #include "NewOverloads.h"
+#include "enums/REGION_DATA_ID.h"
 
 // @f4 0x14028d140  shared/regions/TESRegionDataLandscape.cpp:145
 
@@ -24,7 +25,6 @@ private:
 };
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
-enum REGION_DATA_ID { kLandscape = 5 };
 
 class TESRegionData {
 public:
@@ -59,7 +59,7 @@ void TESRegionDataLandscape::BlendInto(const TESRegionData* apRegionData, unsign
         return;
 
     BSString strtemp;
-    if (apRegionData->GetID() != kLandscape || !aiTotalBlending)
+    if (apRegionData->GetID() != REGION_DATA_LANDSCAPE_ID || !aiTotalBlending)
         return;
 
     const TESRegionDataLandscape* landscape = static_cast<const TESRegionDataLandscape*>(apRegionData);

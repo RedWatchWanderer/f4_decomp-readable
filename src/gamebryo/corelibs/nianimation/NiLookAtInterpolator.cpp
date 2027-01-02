@@ -768,8 +768,8 @@ void* field30;
 void* field38;
 void* field40;
 void* field48;
-NiPointer_NiInterpolator children[3];NiLookAtInterpolator* NiInterpolator_GetSequenceInterpolator(float,float);NiLookAtInterpolator* NiLookAtInterpolator_GetSequenceInterpolator(float,float);};
-NiLookAtInterpolator* NiLookAtInterpolator::NiLookAtInterpolator_GetSequenceInterpolator(float aStartTime,float aEndTime){NiLookAtInterpolator* pseqInterp=NiInterpolator_GetSequenceInterpolator(aStartTime,aEndTime);if(pseqInterp){for(int i=0;i<3;++i)if(children[i].m_pObject)pseqInterp->children[i]=children[i].m_pObject->GetInterval(aStartTime,aEndTime);}return pseqInterp;}
+NiPointer_NiInterpolator m_aspInterpolators[3];NiLookAtInterpolator* NiInterpolator_GetSequenceInterpolator(float,float);NiLookAtInterpolator* NiLookAtInterpolator_GetSequenceInterpolator(float,float);};
+NiLookAtInterpolator* NiLookAtInterpolator::NiLookAtInterpolator_GetSequenceInterpolator(float aStartTime,float aEndTime){NiLookAtInterpolator* pseqInterp=NiInterpolator_GetSequenceInterpolator(aStartTime,aEndTime);if(pseqInterp){for(int i=0;i<3;++i)if(m_aspInterpolators[i].m_pObject)pseqInterp->m_aspInterpolators[i]=m_aspInterpolators[i].m_pObject->GetInterval(aStartTime,aEndTime);}return pseqInterp;}
 }   // namespace ns_NiLookAtInterpolator_GetSequenceInterpolator
 
 // @f4 0x141c3f380  gamebryo/corelibs/nianimation/NiLookAtInterpolator.cpp:304

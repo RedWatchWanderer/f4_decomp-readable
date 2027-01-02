@@ -86,7 +86,7 @@ bool BGSAttackData_lambda_4b841932_operator_call(void* unused, Record** aHandle)
 // @f4 0x1406a3750  shared/ai/BGSAttackData.cpp:37
 namespace ns_AttackData_LoadFrom {
 struct AttackData {
-    float damageMultiplier;
+    float fDamageMult;
     float attackChance;
     unsigned __int64 attackSpell;
     unsigned flags;
@@ -96,7 +96,7 @@ struct AttackData {
     unsigned __int64 attackType;
     float knockdown;
     float recoveryTime;
-    float actionPointsMultiplier;
+    float fActionPointsMult;
 };
 
 struct ScrapStreamer {
@@ -117,7 +117,7 @@ struct ScrapStreamer {
 void AttackData_LoadFrom(AttackData& attack, ScrapStreamer& arStreamer) {
     unsigned uiattackSpell = 0;
     unsigned uiattackType = 0;
-    arStreamer.read(attack.damageMultiplier);
+    arStreamer.read(attack.fDamageMult);
     arStreamer.read(attack.attackChance);
     arStreamer.read(uiattackSpell);
     arStreamer.read(attack.flags);
@@ -128,7 +128,7 @@ void AttackData_LoadFrom(AttackData& attack, ScrapStreamer& arStreamer) {
     arStreamer.read(uiattackType);
     arStreamer.read(attack.knockdown);
     arStreamer.read(attack.recoveryTime);
-    arStreamer.read(attack.actionPointsMultiplier);
+    arStreamer.read(attack.fActionPointsMult);
     attack.attackSpell = uiattackSpell;
     attack.attackType = uiattackType;
     attack.staggerOffset = 0;

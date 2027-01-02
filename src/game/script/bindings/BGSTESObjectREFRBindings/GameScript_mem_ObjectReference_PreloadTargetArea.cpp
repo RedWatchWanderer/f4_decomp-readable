@@ -47,10 +47,10 @@ public:
 
 namespace ErrorLogger {
 enum Severity {
-    kInfo,
-    kWarning,
-    kError,
-    kFatal
+    ERR_INFO,
+    ERR_WARNING,
+    ERR_ERROR,
+    ERR_FATAL
 };
 }  // namespace ErrorLogger
 
@@ -189,11 +189,11 @@ void mem_ObjectReference_PreloadTargetArea(BSScript::IVirtualMachine* apVM, unsi
         if (pworld) {
             tes->PreloadWorld(pworld, icellx, icelly, false);
         } else {
-            GameScript::LogFormError((const TESForm*)apSelf, "Could not find a valid worldspace to preload.", apVM, auiStackID, BSScript::ErrorLogger::kError);
+            GameScript::LogFormError((const TESForm*)apSelf, "Could not find a valid worldspace to preload.", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     } else {
         BSScript::Internal::CachedErrorMessageImpl<const char*> error("PreloadTargetArea called for exterior while player is not in an interior");
-        apVM->PostCachedErrorToLogger(error, auiStackID, BSScript::ErrorLogger::kError);
+        apVM->PostCachedErrorToLogger(error, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 }
 }

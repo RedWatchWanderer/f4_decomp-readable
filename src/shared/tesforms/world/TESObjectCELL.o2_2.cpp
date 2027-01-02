@@ -222,8 +222,6 @@ struct hknpCollisionQuery
 	hknpQueryFilterData m_filterData;
 	unsigned char m_levelOfDetail;
 };
-struct hknpPointQuery;
-class hknpCollisionQueryCollector;
 extern const hkVector4f xmm_3f8000003f8000003f8000003f800000;
 struct hknpShapeQueryInfo
 {

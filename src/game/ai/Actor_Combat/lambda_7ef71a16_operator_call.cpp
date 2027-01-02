@@ -14,7 +14,7 @@ class TESIdleForm;
 class BGSEquipIndex { public: unsigned uiIndex; };
 class ActionInput {
 public:
-  enum ACTIONPRIORITY { Immediate = 0, Queued = 1, Normal = 2 };
+  enum ACTIONPRIORITY { AP_IMPERATIVE = 0, AP_QUEUE = 1, AP_TRY = 2 };
   struct Data {
     union {
       float f;
@@ -124,7 +124,7 @@ unsigned lambda_7ef71a16ea91ad4a432ce65b65d322a3::operator()(int aeAttackState,
   case 10:
   case 15:
   case 16: {
-    TESActionData actionData(ActionInput::Normal, __this,
+    TESActionData actionData(ActionInput::AP_TRY, __this,
         BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().pObjectArray[40], 0, ActionInput::Data(aEquipIndex));
     actionData.DoIt();
     break;
@@ -141,7 +141,7 @@ unsigned lambda_7ef71a16ea91ad4a432ce65b65d322a3::operator()(int aeAttackState,
       action = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().pObjectArray[53];
       BSFixedString_operator_assign(&eventString, FixedStrings_strAttackStopEvent);
     }
-    TESActionData actionData(ActionInput::Queued, __this, action, 0, ActionInput::Data(0.0f));
+    TESActionData actionData(ActionInput::AP_QUEUE, __this, action, 0, ActionInput::Data(0.0f));
     BSFixedString_operator_assign(&actionData.AnimEvent, eventString);
     actionData.DoIt();
   }

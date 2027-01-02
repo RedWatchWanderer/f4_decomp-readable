@@ -491,7 +491,7 @@ struct BGSSceneActionPlayerDialogue
 	unsigned __int64 pCurrentTopic;
 	char pad90[0x48];
 	unsigned __int64 pTopic;
-	unsigned int ue0;
+	unsigned int ePlayerInput;
 };
 
 unsigned __int64 BGSSceneAction_Revert();
@@ -501,7 +501,7 @@ void BGSSceneActionPlayerDialogue_Revert(BGSSceneActionPlayerDialogue* apThis)
 	apThis->iFlags &= 0xfdffbfff;
 	apThis->pTopic = 0;
 	unsigned __int64 revert = BGSSceneAction_Revert();
-	apThis->ue0 = 4;
+	apThis->ePlayerInput = 4;
 	apThis->pCurrentTopic = 0;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_Revert

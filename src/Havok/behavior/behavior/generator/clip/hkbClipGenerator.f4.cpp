@@ -487,7 +487,7 @@ class hkbClipGenerator : public hkbGenerator {
     int m_numAnimationTracks;
     hkQsTransformf m_extractedMotion;
     hkArray<void*> m_echos;
-    float m_localTime, m_time, m_previousTime, m_fraction;
+    float m_localTime, m_time, m_previousUserControlledTimeFraction, m_fraction;
     short m_bufferSize;
     bool m_atEnd;
 protected:
@@ -499,7 +499,7 @@ extern void hkString_memCpy(void*, const void*, int);
 hkbClipGenerator::hkbClipGenerator(const hkbClipGenerator& clipGen)
     : hkbGenerator(clipGen), m_animationBundleName(clipGen.m_animationBundleName), m_animationName(clipGen.m_animationName),
       m_userPartitionMask(clipGen.m_userPartitionMask), m_mapperData(clipGen.m_mapperData), m_binding(0),
-      m_extractedMotion(hkQsTransformf::IDENTITY), m_localTime(0), m_time(0), m_previousTime(0), m_fraction(0), m_bufferSize(0), m_atEnd(false) {
+      m_extractedMotion(hkQsTransformf::IDENTITY), m_localTime(0), m_time(0), m_previousUserControlledTimeFraction(0), m_fraction(0), m_bufferSize(0), m_atEnd(false) {
     hkString_memCpy(&m_cropStartAmountLocalTime, &clipGen.m_cropStartAmountLocalTime, 28);
     if (clipGen.m_animationControl) {
         m_animationControl.setAndDontIncrementRefCount(new hkaDefaultAnimationControl(clipGen.m_animationControl->m_binding, true, 2));
@@ -992,7 +992,7 @@ public:
 
 class hkbGenerator : public hkbNode
 {
-    char m_generatorData[0x28];
+    char m_partitionInfo[0x28];
 };
 
 class hkbEventBase
@@ -1476,7 +1476,7 @@ struct hkPodArray {
 class __declspec(novtable) hkaAnimationBinding : public hkReferencedObject {
 public:
     virtual ~hkaAnimationBinding();
-    hkStringPtr m_unk10;                  // +0x10
+    hkStringPtr m_originalSkeletonName;                  // +0x10
     hkRefPtr<hkReferencedObject> m_unk18; // +0x18
     hkPodArray<uint16_t> m_unk20;         // +0x20
     hkPodArray<uint16_t> m_unk30;         // +0x30

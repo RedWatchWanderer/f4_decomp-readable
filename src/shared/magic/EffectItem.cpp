@@ -334,7 +334,7 @@ struct EFFECT_ITEM_PRE_22
 
 struct EffectItem
 {
-    EffectItemData parameters;
+    EffectItemData data;
     EffectSetting* pEffectSetting;
     float fRawCost;
     Condition* Conditions;
@@ -354,20 +354,20 @@ bool EffectItem::Load(TESFile* apFile)
     {
     case 0x54494645: // EFIT
     {
-        parameters.fMagnitude = 0.0f;
-        parameters.iArea = 0;
-        parameters.iDuration = 0;
+        data.fMagnitude = 0.0f;
+        data.iArea = 0;
+        data.iDuration = 0;
         if (apFile->FormatVersion() < 22)
         {
             EFFECT_ITEM_PRE_22 odata = {};
             TESFile_GetChunkData_uint(apFile, &odata, sizeof(odata));
-            parameters.iArea = odata.iArea;
-            parameters.fMagnitude = static_cast<float>(odata.iMagnitude);
-            parameters.iDuration = odata.iDuration;
+            data.iArea = odata.iArea;
+            data.fMagnitude = static_cast<float>(odata.iMagnitude);
+            data.iDuration = odata.iDuration;
             EffectItem_RecalculateRawCost(this);
             return true;
         }
-        TESFile_GetChunkData_uint(apFile, &parameters, sizeof(parameters));
+        TESFile_GetChunkData_uint(apFile, &data, sizeof(data));
         EffectItem_RecalculateRawCost(this);
         return true;
     }

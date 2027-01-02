@@ -34,6 +34,7 @@
 #include "types/SCENE_QUESTSTAGEDATA.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "CHUNK_ID.h"
 
 // @f4 0x14059ec90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSScenePhase_lambda_3917b636_operator_call {
@@ -224,7 +225,7 @@ bool BGSScenePhase::Load(TESFile* apFile)
             SetQuestStages(kdata.usBeginStageID, kdata.usEndStageID);
             break;
         }
-        case kNextChunk:
+        case NEXT_ID:
             if (!iconditions) {
                 iconditions = 1;
             }

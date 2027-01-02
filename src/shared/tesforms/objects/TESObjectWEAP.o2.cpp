@@ -1114,7 +1114,7 @@ const char* WeaponPropertyBridge::BGSMod_Property_Bridge_GetViewablePropertyName
 // @f4 0x140359dc0  shared/formcomponents/TESLeveledList.h:263
 namespace ns_TESLeveledList_HasObject {
 // src: PC_PDB_2019 0x140359dc0
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 struct LEVELED_OBJECT
 {
@@ -1127,7 +1127,7 @@ struct Lambda
     unsigned int& raiFormID;
     BSContainer::ForEachResult operator()(TESForm* apForm) const
     {
-        return apForm->iFormID != raiFormID ? BSContainer::kContinue : BSContainer::kStop;
+        return apForm->iFormID != raiFormID ? BSContainer::Continue : BSContainer::Stop;
     }
 };
 
@@ -1147,8 +1147,8 @@ public:
 bool TESLeveledList::HasObject(unsigned int aiFormID)
 {
     Lambda kFunctor = { aiFormID };
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    for (unsigned int i = 0; i < ucBaseListCount && eResult == BSContainer::kContinue; ++i)
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (unsigned int i = 0; i < ucBaseListCount && eResult == BSContainer::Continue; ++i)
     {
         TESForm* pForm = pLeveledListA[i].pForm;
         if (pForm)
@@ -1160,7 +1160,7 @@ bool TESLeveledList::HasObject(unsigned int aiFormID)
                 eResult = kFunctor(pLeveledListA[i].pForm);
         }
     }
-    return eResult == BSContainer::kStop;
+    return eResult == BSContainer::Stop;
 }
 }   // namespace ns_TESLeveledList_HasObject
 

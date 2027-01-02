@@ -443,9 +443,11 @@ struct Unknown_Functor {
 
 
 // The name of a HUD mode.  src: PC_PDB_2019 HUDMenu (HUDModesA element type)
-class HUDModeType : public BSFixedString {
+class HUDModeType {
 public:
-    explicit HUDModeType(const char* name) : BSFixedString(name) {}
+    explicit HUDModeType(const char* apName) : ModeString(apName) {}
+
+    BSFixedString ModeString;
 };
 
 // ArrayEqualFunctor<HUDModeType, HUDModeType>: compares with ==.

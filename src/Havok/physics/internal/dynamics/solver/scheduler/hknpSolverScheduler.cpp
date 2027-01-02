@@ -650,7 +650,7 @@ namespace ns_hknpSolveTaskContext_ctor {
 extern unsigned long hkThreadNumber, hkMonitorStream_m_instance;
 class hkMonitorStream
 {
-    struct TimerCommand {const char* command;unsigned int time0,time1;};
+    struct TimerCommand {const char* m_commandAndMonitor;unsigned int time0,time1;};
 public:
     hkPadSpu<char*> m_start;
     hkPadSpu<char*> m_end;
@@ -664,7 +664,7 @@ public:
     {
         {
             TimerCommand* timer=reinterpret_cast<TimerCommand*>(getEnd());
-            timer->command=name;
+            timer->m_commandAndMonitor=name;
             timer->time0=static_cast<unsigned int>(__rdtsc());
             setEnd(reinterpret_cast<char*>(timer+1));
         }

@@ -670,7 +670,7 @@ struct hkaBone;
 
 struct hkaBone
 {
-    uint8_t pad0[0x8];
+    uint8_t m_name[0x8];
     unsigned char m_lockTranslation; // +0x8
 };
 

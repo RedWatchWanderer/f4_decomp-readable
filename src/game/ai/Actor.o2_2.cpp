@@ -123,6 +123,7 @@
 #include "layout/bhkNPCollisionObject.h"
 #include "MemoryManager.h"
 #include "NewOverloads.h"
+#include "enums/FIGHT_REACTION.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace ActorItemEquipped { struct Event; }
@@ -749,11 +750,11 @@ int UpdateFightReaction(unsigned int selector, void* object, void* data)
 {
     int etempReaction = TESReactionForm_GetFactionCombatRelation(&((unsigned char*)object)[0x30], data);
     switch (selector) {
-    case 0: return etempReaction;
-    case 1:
+    case FIGHT_REACTION_NEUTRAL: return etempReaction;
+    case FIGHT_REACTION_ENEMY:
         if (etempReaction != 0) return etempReaction;
         break;
-    case 3:
+    case FIGHT_REACTION_FRIEND:
         if (etempReaction == 2) return etempReaction;
         break;
     }
@@ -10571,7 +10572,7 @@ public:
 
 namespace { struct CalculateFactionFightReactionFunctor; }
 
-enum FIGHT_REACTION { FIGHT_REACTION_NONE };
+enum FIGHT_REACTION { FIGHT_REACTION_NEUTRAL };
 
 class ActorKnowledge
 {

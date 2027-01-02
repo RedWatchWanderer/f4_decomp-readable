@@ -113,8 +113,8 @@ class BSParticleShaderEmitter : public NiRefObject
 public:
     enum EMITTER_TYPE
     {
-        kSnow = 3,
-        kRain = 4
+        EMIT_ENVCUBESNOW = 3,
+        EMIT_ENVCUBERAIN = 4
     };
 
     virtual NiAVObject* GetBoundsObject() const;
@@ -630,13 +630,13 @@ protected:
 class BSParticleShaderSnowEmitter : public BSParticleShaderCubeEmitter
 {
 public:
-    BSParticleShaderSnowEmitter() : BSParticleShaderCubeEmitter(kSnow) {}
+    BSParticleShaderSnowEmitter() : BSParticleShaderCubeEmitter(EMIT_ENVCUBESNOW) {}
 };
 
 class BSParticleShaderRainEmitter : public BSParticleShaderCubeEmitter
 {
 public:
-    BSParticleShaderRainEmitter() : BSParticleShaderCubeEmitter(kRain) {}
+    BSParticleShaderRainEmitter() : BSParticleShaderCubeEmitter(EMIT_ENVCUBERAIN) {}
 };
 
 class BSEffectShaderProperty : public NiRefObject
@@ -793,17 +793,17 @@ class BGSShaderParticleGeometryData : public TESForm
 public:
     enum DataID
     {
-        kGravity,
-        kRotationVelocity,
-        kHalfWidth,
-        kHalfHeight,
-        kMinHeight,
-        kMaxHeight,
-        kRotationSpread,
-        kCellCountV,
-        kCellCountU,
-        kEmitterKind,
-        kBoxSize
+        DATA_GRAVITY_VELOCITY,
+        DATA_ROTATION_VELOCITY,
+        DATA_PARTICLE_SIZE_X,
+        DATA_PARTICLE_SIZE_Y,
+        DATA_CENTER_OFFSET_MIN,
+        DATA_CENTER_OFFSET_MAX,
+        DATA_START_ROTATION_RANGE,
+        DATA_NUM_SUBTEXTURES_X,
+        DATA_NUM_SUBTEXTURES_Y,
+        DATA_PARTICLE_TYPE,
+        DATA_BOX_SIZE
     };
 
     // src: PC_PDB_2019 0x14038ed20
@@ -826,19 +826,19 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float afWindMagnitude, 
     NiColorA* pColors = static_cast<NiColorA*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(4000 * sizeof(NiColorA), 8));
     unsigned short* pIndices = static_cast<unsigned short*>(operator new[](6000 * sizeof(unsigned short)));
 
-    const float fcubesize = (float)QDataU(kBoxSize);
+    const float fcubesize = (float)QDataU(DATA_BOX_SIZE);
     const float fstepscale = fcubesize * (1.0f / 9.0f);
     const NiPoint2 koffsetbase[4] =
     {
-        NiPoint2(QDataF(kHalfWidth), QDataF(kHalfHeight)),
-        NiPoint2(QDataF(kHalfWidth), -QDataF(kHalfHeight)),
-        NiPoint2(-QDataF(kHalfWidth), -QDataF(kHalfHeight)),
-        NiPoint2(-QDataF(kHalfWidth), QDataF(kHalfHeight))
+        NiPoint2(QDataF(DATA_PARTICLE_SIZE_X), QDataF(DATA_PARTICLE_SIZE_Y)),
+        NiPoint2(QDataF(DATA_PARTICLE_SIZE_X), -QDataF(DATA_PARTICLE_SIZE_Y)),
+        NiPoint2(-QDataF(DATA_PARTICLE_SIZE_X), -QDataF(DATA_PARTICLE_SIZE_Y)),
+        NiPoint2(-QDataF(DATA_PARTICLE_SIZE_X), QDataF(DATA_PARTICLE_SIZE_Y))
     };
-    const unsigned int uiCellCount = QDataU(kCellCountV) * QDataU(kCellCountU);
-    const float foffsetrange = QDataF(kMaxHeight) - QDataF(kMinHeight);
-    const float fInvCellV = 1.0f / (float)QDataU(kCellCountV);
-    const float fInvCellU = 1.0f / (float)QDataU(kCellCountU);
+    const unsigned int uiCellCount = QDataU(DATA_NUM_SUBTEXTURES_X) * QDataU(DATA_NUM_SUBTEXTURES_Y);
+    const float foffsetrange = QDataF(DATA_CENTER_OFFSET_MAX) - QDataF(DATA_CENTER_OFFSET_MIN);
+    const float fInvCellV = 1.0f / (float)QDataU(DATA_NUM_SUBTEXTURES_X);
+    const float fInvCellU = 1.0f / (float)QDataU(DATA_NUM_SUBTEXTURES_Y);
     const NiPoint2 ktexcoord[4] =
     {
         NiPoint2(fInvCellV, fInvCellU),
@@ -869,7 +869,7 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float afWindMagnitude, 
                     position.z = fmodf(position.z, fcubesize) + fcubesize;
                 }
 
-                const float fpartrot = (BSRandom::Float0To1() - 0.5f) * QDataF(kRotationSpread) * DEG_TO_RAD_BGSShaderParticleGeometryData;
+                const float fpartrot = (BSRandom::Float0To1() - 0.5f) * QDataF(DATA_START_ROTATION_RANGE) * DEG_TO_RAD_BGSShaderParticleGeometryData;
                 const float fCos = cosf(fpartrot);
                 const float fSin = sinf(fpartrot);
                 krot[0] = NiPoint2(fCos, fSin);
@@ -886,8 +886,8 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float afWindMagnitude, 
                 const float fWindY = krot[1].x * kScaled1.x + krot[1].y * kScaled1.y;
 
                 const unsigned int uiRandom = BSRandom::UnsignedInt(0, uiCellCount);
-                const float fTexX = (float)(uiRandom % QDataU(kCellCountV)) * fInvCellV;
-                const float fTexY = (float)(uiRandom / QDataU(kCellCountV)) * fInvCellU;
+                const float fTexX = (float)(uiRandom % QDataU(DATA_NUM_SUBTEXTURES_X)) * fInvCellV;
+                const float fTexY = (float)(uiRandom / QDataU(DATA_NUM_SUBTEXTURES_X)) * fInvCellU;
 
                 for (unsigned int c = 0; c < 4; ++c)
                 {
@@ -928,19 +928,19 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float afWindMagnitude, 
         shaderData.ApplyMaterialData(pnewGeometry, false);
 
     BSParticleShaderEmitter::EMITTER_TYPE eType;
-    switch (QDataU(kEmitterKind))
+    switch (QDataU(DATA_PARTICLE_TYPE))
     {
     case 0:
-        eType = BSParticleShaderEmitter::kRain;
+        eType = BSParticleShaderEmitter::EMIT_ENVCUBERAIN;
         break;
     case 1:
-        eType = BSParticleShaderEmitter::kSnow;
+        eType = BSParticleShaderEmitter::EMIT_ENVCUBESNOW;
         break;
     default:
-        eType = BSParticleShaderEmitter::kRain;
+        eType = BSParticleShaderEmitter::EMIT_ENVCUBERAIN;
         break;
     }
-    BSParticleShaderCubeEmitter* pEmitter = (eType == BSParticleShaderEmitter::kSnow)
+    BSParticleShaderCubeEmitter* pEmitter = (eType == BSParticleShaderEmitter::EMIT_ENVCUBESNOW)
         ? (new BSParticleShaderSnowEmitter)
         : static_cast<BSParticleShaderCubeEmitter*>(new BSParticleShaderRainEmitter);
     pprop->pEnvCubeEmitter = pEmitter;
@@ -952,8 +952,8 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float afWindMagnitude, 
     kWind.y = fWindSin;
     kWind.x = fWindCos;
     pEmitter->kWindVelocity = kWind * afWindMagnitude;
-    pEmitter->kGravityVelocity = NiPoint3(0.0f, 0.0f, -QDataF(kGravity));
-    pEmitter->fRotationVelocity = DEG_TO_RAD_BGSShaderParticleGeometryData * QDataF(kRotationVelocity);
+    pEmitter->kGravityVelocity = NiPoint3(0.0f, 0.0f, -QDataF(DATA_GRAVITY_VELOCITY));
+    pEmitter->fRotationVelocity = DEG_TO_RAD_BGSShaderParticleGeometryData * QDataF(DATA_ROTATION_VELOCITY);
     pEmitter->fEnvCubeSize = fcubesize;
     for (unsigned int i = 0; i < 40; ++i)
     {

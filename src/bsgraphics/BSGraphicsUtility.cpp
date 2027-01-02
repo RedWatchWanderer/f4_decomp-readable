@@ -178,7 +178,7 @@ public:
 static_assert(sizeof(NiColorA)==16 && sizeof(NiPoint2)==8 && sizeof(NiPoint3)==12,"vertex channels");
 
 namespace BSGraphics {
-    enum VertexDescEntry { Position, TexCoord0, TexCoord1, Normal, Binormal, Color, Skin, Landscape, Eye };
+    enum VertexDescEntry { VERTEX_DESC_ENTRY_POSITION, VERTEX_DESC_ENTRY_TEXCOORD0, VERTEX_DESC_ENTRY_TEXCOORD1, VERTEX_DESC_ENTRY_NORMAL, VERTEX_DESC_ENTRY_BINORMAL, VERTEX_DESC_ENTRY_COLOR, VERTEX_DESC_ENTRY_SKINNING_DATA, VERTEX_DESC_ENTRY_LANDSCAPE_DATA, VERTEX_DESC_ENTRY_EYE_DATA };
 }
 
 namespace DirectX
@@ -207,7 +207,7 @@ void PackVertexData_ProcessAttribute(void* apSourceData,unsigned& auiOffset,
     const unsigned stream=(auiDynamicFlags >> aeEntry)&1;
     if (apSourceData || stream) {
         auiOffset=apStride[stream];
-        if (aeEntry!=Position) {
+        if (aeEntry!=VERTEX_DESC_ENTRY_POSITION) {
             auiVertexDesc=(auiVertexDesc & ~(uint64_t(15)<<(4*aeEntry+4))) | (uint64_t(auiOffset)<<(4*aeEntry+2));
         }
         auiVertexDesc |= (uint64_t(1)<<44) << (10*stream+aeEntry);
@@ -236,15 +236,15 @@ uint64_t PackVertexData(unsigned int auiNumVertices, NiPoint3* apPositions, NiPo
     unsigned uieye_offset=0;
     uistride[0]=0;
     uistride[1]=0;
-    PackVertexData_ProcessAttribute(apPositions,uiPositionsOffset,uistride,uiDesc,Position,8,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apTexCoords0,uitexcoord0_offset,uistride,uiDesc,TexCoord0,4,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apTexCoords1,uitexcoord1_offset,uistride,uiDesc,TexCoord1,8,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apNormals,uinormal_offset,uistride,uiDesc,Normal,4,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apBinormals,uibinormal_offset,uistride,uiDesc,Binormal,4,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apColors,uicolor_offset,uistride,uiDesc,Color,4,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apSkinBoneWeights,uiskin_offset,uistride,uiDesc,Skin,12,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apLandscapeData1,uiland_offset,uistride,uiDesc,Landscape,8,auiDynamicFlags);
-    PackVertexData_ProcessAttribute(apEyeData,uieye_offset,uistride,uiDesc,Eye,4,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apPositions,uiPositionsOffset,uistride,uiDesc,VERTEX_DESC_ENTRY_POSITION,8,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apTexCoords0,uitexcoord0_offset,uistride,uiDesc,VERTEX_DESC_ENTRY_TEXCOORD0,4,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apTexCoords1,uitexcoord1_offset,uistride,uiDesc,VERTEX_DESC_ENTRY_TEXCOORD1,8,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apNormals,uinormal_offset,uistride,uiDesc,VERTEX_DESC_ENTRY_NORMAL,4,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apBinormals,uibinormal_offset,uistride,uiDesc,VERTEX_DESC_ENTRY_BINORMAL,4,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apColors,uicolor_offset,uistride,uiDesc,VERTEX_DESC_ENTRY_COLOR,4,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apSkinBoneWeights,uiskin_offset,uistride,uiDesc,VERTEX_DESC_ENTRY_SKINNING_DATA,12,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apLandscapeData1,uiland_offset,uistride,uiDesc,VERTEX_DESC_ENTRY_LANDSCAPE_DATA,8,auiDynamicFlags);
+    PackVertexData_ProcessAttribute(apEyeData,uieye_offset,uistride,uiDesc,VERTEX_DESC_ENTRY_EYE_DATA,4,auiDynamicFlags);
     uiDesc=(uiDesc & ~uint64_t(15)) | (uint64_t(uistride[0])>>2);
     uiDesc=(uiDesc & ~uint64_t(0xf0)) | (uint64_t(uistride[1])<<2);
     const unsigned uirequiredBufSize=uistride[0]*auiNumVertices;
@@ -6197,8 +6197,8 @@ namespace DirectX
 
 __m128 DirectX_XMQuaternionRotationAxis(const __m128& Axis, float Angle)
 {
-    __m128 Normal = Axis;
-    __m128 squared = _mm_mul_ps(Normal, Normal);
+    __m128 VERTEX_DESC_ENTRY_NORMAL = Axis;
+    __m128 squared = _mm_mul_ps(VERTEX_DESC_ENTRY_NORMAL, VERTEX_DESC_ENTRY_NORMAL);
     __m128 shuffled = _mm_shuffle_ps(squared, squared, 0x99);
     squared = _mm_add_ss(squared, shuffled);
     shuffled = _mm_shuffle_ps(shuffled, shuffled, 0x55);
@@ -6206,11 +6206,11 @@ __m128 DirectX_XMQuaternionRotationAxis(const __m128& Axis, float Angle)
     squared = _mm_shuffle_ps(squared, squared, 0x00);
     __m128 length = _mm_sqrt_ps(squared);
     __m128 mask = _mm_cmpneq_ps(DirectX_g_XMInfinity, squared);
-    Normal = _mm_div_ps(Normal, length);
-    Normal = _mm_and_ps(Normal, _mm_cmpneq_ps(length, _mm_setzero_ps()));
-    Normal = _mm_and_ps(Normal, mask);
-    Normal = _mm_or_ps(Normal, _mm_andnot_ps(mask, DirectX_g_XMQNaN));
-    return DirectX::XMQuaternionRotationNormal(Normal, Angle);
+    VERTEX_DESC_ENTRY_NORMAL = _mm_div_ps(VERTEX_DESC_ENTRY_NORMAL, length);
+    VERTEX_DESC_ENTRY_NORMAL = _mm_and_ps(VERTEX_DESC_ENTRY_NORMAL, _mm_cmpneq_ps(length, _mm_setzero_ps()));
+    VERTEX_DESC_ENTRY_NORMAL = _mm_and_ps(VERTEX_DESC_ENTRY_NORMAL, mask);
+    VERTEX_DESC_ENTRY_NORMAL = _mm_or_ps(VERTEX_DESC_ENTRY_NORMAL, _mm_andnot_ps(mask, DirectX_g_XMQNaN));
+    return DirectX::XMQuaternionRotationNormal(VERTEX_DESC_ENTRY_NORMAL, Angle);
 }
 }   // namespace ns_DirectX_XMQuaternionRotationAxis
 

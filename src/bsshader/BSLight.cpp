@@ -1708,8 +1708,6 @@ public:
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;  // 120
 };
 
-class BSFadeNode;
-
 class BSCullingProcess {
 public:
     virtual void GetRTTI();

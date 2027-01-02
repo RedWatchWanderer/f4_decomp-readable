@@ -3242,7 +3242,7 @@ public:
   mutable hkbBehaviorGraph *m_behavior;
   char m_pad[0x38 - 0x18];
   mutable hkbSyncVariableSetup *m_syncVariableSetup;
-  char m_pad2[0x48 - 0x40];
+  char m_eventTriggeredTransition[0x48 - 0x40];
   void *m_nodeIdToInternalState;
   hkbBehaviorGraph *getRootBehavior() const { return m_rootBehavior != 0 ? m_rootBehavior : m_character->m_behaviorGraph; }
 };

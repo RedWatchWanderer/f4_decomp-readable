@@ -96,7 +96,7 @@ class CombatPathController;
 class CombatPath : public CombatObject
 {
 public:
-    enum STATE { STATE_NONE = 0 };
+    enum STATE { NONE = 0 };
     enum SPEED { SPEED_NONE = 0, SPEED_WALK = 1 };
 
     float GetPathDistance() const;

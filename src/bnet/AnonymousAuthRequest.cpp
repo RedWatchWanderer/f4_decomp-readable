@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x1426c2530
 // src: RTTI (??_7AnonymousAuthRequest@bnet@@6B@) + the "/login/anonymous" string.
@@ -15,11 +16,6 @@ namespace bnet
     class Session;
     class AnonymousAuthCallback;
 
-    // bnet::BNetError is 64 bits wide.
-    enum BNetError : __int64
-    {
-        BNET_ERROR_MISSING_CLIENT_ID = 0x1000000000002
-    };
 
     size_t bnet_impl_StringUtil_CodePointLength_char(const char* apString);     // string length
 
@@ -106,7 +102,7 @@ namespace bnet
     {
         if (!bnet_BaseHttpRequest_HasBNETKey(this) && !*apClientId)
         {
-            Fail(BNET_ERROR_MISSING_CLIENT_ID, "Missing OAuth client id");
+            Fail(InvalidArgument, "Missing OAuth client id");
             return;
         }
         bnet_BaseHttpRequest_AddPlatform(this);

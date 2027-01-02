@@ -526,7 +526,7 @@ class hkbNode {
 public:
   virtual ~hkbNode();
   char pad[0x3b];
-  char m_flagByte; // 0x43
+  char m_type; // 0x43
   char pad2[0xc];
   hkbNode(hkFinishLoadedObjectFlag f);
 };
@@ -552,7 +552,7 @@ hkbEventsFromRangeModifier::hkbEventsFromRangeModifier(hkFinishLoadedObjectFlag 
   m_wasActiveInPreviousFrame_m_data = 0;
   m_wasActiveInPreviousFrame_m_size = 0;
   m_wasActiveInPreviousFrame_m_capacityAndFlags = 0x80000000;
-  if (f.m_finishing) m_flagByte = 0x4a;
+  if (f.m_finishing) m_type = 0x4a;
 }
 
 // @f4 0x141ed4490  Havok/common/base/container/array/hkArrayUtil.inl:52

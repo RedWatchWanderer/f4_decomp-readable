@@ -56,7 +56,6 @@ public:
   }
 };
 
-
 template <class T> class BSTSmartPointer {
 public:
   T *pPtr;
@@ -68,7 +67,6 @@ public:
     }
   }
 };
-
 
 class TESObjectREFR {
 public:
@@ -202,48 +200,6 @@ uint32_t BSTArray_Add_BSPointerHandle_Explosion(UInt32Array* array, const layout
 	return array->PushBack(aValue->iBits);
 }
 
-// @f4 0x140fb5900  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Add {
-// The allocator of a small array: the capacity in the top bit of the first word, then either the inline
-// storage or the heap block the entries were moved to.
-// src: RTTI (BSTSmallArrayHeapAllocator class template)
-template <int InlineBytes>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacityAndStorage;  // 0x00, bit 31 set while the entries are still inline
-    union
-    {
-        void* inlineEntries[InlineBytes / sizeof(void*)];  // 0x08
-        void** heapEntries;                                // 0x08
-    };
-};
-
-typedef BSTSmallArrayHeapAllocator<32> SmallPointerStorage;
-typedef BSTArrayAllocatorFunctor<SmallPointerStorage> SmallPointerAllocator;
-
-// An array of up to 4 pointers held inline, growing to a heap block as needed.
-class SmallPointerArray : public SmallPointerStorage
-{
-public:
-    BSTArrayBase base;  // 0x28
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Add(SmallPointerArray* array, void* const& aValue)
-{
-    const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
-    SmallPointerAllocator allocator(array);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (iindex != uint32_t(-1))
-    {
-        void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Add
-
 // @f4 0x140fb5a30  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_Manager {
 struct TransientRefData {
@@ -269,33 +225,6 @@ uint32_t BSPointerHandleExplosionBSUntypedPointerHandle215Array::AddUninitialize
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 4  /* sizeof(BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>) */);
 }
 }   // namespace ns_BSTArray_AddUninitialized_BSPointerHandle_Explosion
-
-// @f4 0x140fb5ab0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_AddUninitialized {
-// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
-// src: RTTI (class key and template argument); layout: modding community
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    uint32_t unknown004;
-    char storage[N];
-};
-
-// src: modding community (BSTSmallArray layout)
-class Array : public BSTSmallArrayHeapAllocator<0x20>, public BSTArrayBase {
-public:
-    uint32_t BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity & 0x7fffffff;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x20> > functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_AddUninitialized
 
 // @f4 0x140fb6150  bscore/BSTArray.inl:745
 namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert {

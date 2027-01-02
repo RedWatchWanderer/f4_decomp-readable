@@ -144,7 +144,7 @@ static inline AlignedPoint transformPoint(const NiTransform& transform, const Ni
 class BGSPrimitive {
 public:
   virtual ~BGSPrimitive();
-  enum PRIMITIVE_TYPE { None, Box };
+  enum PRIMITIVE_TYPE { PRIMITIVE_NONE, PRIMITIVE_BOX };
   PRIMITIVE_TYPE eType;
   NiPoint3 Radii;
 };
@@ -206,7 +206,7 @@ void BGSAIWorldLocationPrimitive::Setup() throw() {
       _mm_store_ps(&primTransform.m_Translate.x, _mm_load_ps(&NiTransform_IDENTITY.m_Translate.x));
       TESObjectREFR_GetTransform(spref, primTransform);
       InvertTransform(primTransform, InvTransform);
-      if (pPrim->eType == BGSPrimitive::Box) {
+      if (pPrim->eType == BGSPrimitive::PRIMITIVE_BOX) {
         if (!Resolve()) {
           NiPoint3& worldBottom = Point;
           AlignedPoint bottom;

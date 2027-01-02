@@ -31,7 +31,7 @@ extern const uint32_t hknpBSCustomCollisionFilter_QueryFilterValueSC;
 // src: Havok 2014.1.0 SDK, Common/Base/Memory/Router/hkMemoryRouter.h
 enum MEM_CONTEXT
 {
-    MC_COLLISION_QUERY = 0x33
+    MC_HAVOK_WORLD = 0x33
 };
 
 // src: Havok 2014.1.0 SDK, the memory-context guard (Enter stores the new
@@ -88,7 +88,7 @@ public:
 
 class hknpCollisionFilter : public hkReferencedObject {
 public:
-    enum Type { NUM_TYPES = 4 };
+    enum Type { TYPE_USER = 4 };
     hknpCollisionFilter(Type filterType) : m_type(filterType) {}
     hkEnum<Type, uint8_t> m_type;
 };
@@ -96,10 +96,10 @@ public:
 class hknpBSCustomCollisionFilter : public hknpCollisionFilter {
 public:
     // Q14: Separate default and layer constructors. Initialize the mask before CustomFilter.
-    hknpBSCustomCollisionFilter() : hknpCollisionFilter(NUM_TYPES), CollideAgainstLayers(0) {
+    hknpBSCustomCollisionFilter() : hknpCollisionFilter(TYPE_USER), CollideAgainstLayers(0) {
         IgnoreNoCollisionFlag = false;
     }
-    explicit hknpBSCustomCollisionFilter(uint64_t layers) : hknpCollisionFilter(NUM_TYPES), CollideAgainstLayers(layers) {
+    explicit hknpBSCustomCollisionFilter(uint64_t layers) : hknpCollisionFilter(TYPE_USER), CollideAgainstLayers(layers) {
         IgnoreNoCollisionFlag = false;
     }
     uint64_t CollideAgainstLayers;
@@ -698,7 +698,7 @@ private:
 // src: PC_PDB_2019 0x141dbd030
 void Process(bhkWorld& arWorld)
 {
-    AutoMemContext memContext(MC_COLLISION_QUERY, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_HAVOK_WORLD, true, __FILE__, __LINE__);
     BSAutoWriteLock writeLock(RequestBufferALock);
 
     ullRayCastRequestedBegin[0].StartBatch();

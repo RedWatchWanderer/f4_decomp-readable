@@ -58,10 +58,10 @@ class BSFixedString;
 // What a UI message asks a menu to do.  src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
     kUpdate = 0,
-    kShow = 1,
-    kReshow = 2,
-    kHide = 3,
-    kForceHide = 4
+    UIMT_SHOW = 1,
+    UIMT_RESHOW = 2,
+    UIMT_HIDE = 3,
+    UIMT_FORCE_HIDE = 4
 };
 
 // The queue of messages for the menus.  class key unknown (no RTTI)
@@ -97,7 +97,7 @@ void ShowHUD()
 {
     MemoryContextScope context(66);
     UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    queue->AddMessage(InterfaceStrings::QHUDMenu(), kShow);
+    queue->AddMessage(InterfaceStrings::QHUDMenu(), UIMT_SHOW);
 }
 }
 }   // namespace ns_SendHUDMessage_ShowHUD
@@ -110,10 +110,10 @@ class BSFixedString;
 // What a UI message asks a menu to do.  src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
     kUpdate = 0,
-    kShow = 1,
-    kReshow = 2,
-    kHide = 3,
-    kForceHide = 4
+    UIMT_SHOW = 1,
+    UIMT_RESHOW = 2,
+    UIMT_HIDE = 3,
+    UIMT_FORCE_HIDE = 4
 };
 
 // The queue of messages for the menus.  class key unknown (no RTTI)
@@ -149,7 +149,7 @@ void CloseHUD()
 {
     MemoryContextScope context(66);
     UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    queue->AddMessage(InterfaceStrings::QHUDMenu(), kHide);
+    queue->AddMessage(InterfaceStrings::QHUDMenu(), UIMT_HIDE);
 }
 }
 }   // namespace ns_SendHUDMessage_CloseHUD

@@ -31,6 +31,7 @@ static inline __m128 Neg(__m128 v) { return _mm_sub_ps(_mm_setzero_ps(), v); }
 #include "BSTSingletonImplicit.h"
 #include "TESObjectREFR.h"
 #include "Actor.h"
+#include "enums/ImpactResult.h"
 
 class NiNode;
 class BGSProjectile;
@@ -75,9 +76,9 @@ struct hknpMotionPropertiesId
 {
     enum Preset
     {
-        STATIC = 0,
-        DYNAMIC = 1,
-        KEYFRAMED = 2
+        PRESET_STATIC = 0,
+        PRESET_DYNAMIC = 1,
+        PRESET_KEYFRAMED = 2
     };
 };
 
@@ -150,7 +151,7 @@ class BGSEntryPoint
 public:
     enum ENTRY_POINT
     {
-        ENTRY_POINT_MOD_AMMO_RECOVERY = 0x15
+        MODIFY_RECOVER_ARROW_CHANCE = 0x15
     };
     static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apPerkOwner, ...);
 };
@@ -339,14 +340,6 @@ inline void InvertTransform(const NiTransform& arSource, NiTransform& arDest)
     StoreTranslationAndScale(arDest, kT);
 }
 
-enum ImpactResult
-{
-    IMPACT_RESULT_NONE,
-    IMPACT_RESULT_DESTROY,
-    IMPACT_RESULT_BOUNCE,
-    IMPACT_RESULT_IMPALE,
-    IMPACT_RESULT_STICK
-};
 
 class Projectile : public TESObjectREFRVirtuals
 {
@@ -450,7 +443,7 @@ void MissileProjectile::ProcessStick()
                             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
                                 static_cast<const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > >(hShooter), spshooter);
                             if (spshooter && spshooter == TESObjectREFR_pPlayerRefr)
-                                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_MOD_AMMO_RECOVERY, pPlayer, &fchance);
+                                BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MODIFY_RECOVER_ARROW_CHANCE, pPlayer, &fchance);
                             if (static_cast<float>(BSRandom::UnsignedInt(100)) < fchance)
                             {
                                 pactor->AddObjecttoContainer(reinterpret_cast<TESBoundObject*>(pAmmoSource), BSTSmartPointer<ExtraDataList, ::BSTSmartPointerIntrusiveRefCount>(), 1, 0, IRR_NONE);
@@ -504,11 +497,11 @@ void MissileProjectile::ProcessStick()
                 WorldWriteLocker kLocker(spCollisionObject ? bhkNPCollisionObject_GetWorld(spCollisionObject) : 0);
                 if (ptargetBody->uiFlags & 1)
                 {
-                    bhkWorld::SetMotion(spprojectile3D, hknpMotionPropertiesId::STATIC, false, false, true);
+                    bhkWorld::SetMotion(spprojectile3D, hknpMotionPropertiesId::PRESET_STATIC, false, false, true);
                 }
                 else
                 {
-                    bhkWorld::SetMotion(spprojectile3D, hknpMotionPropertiesId::KEYFRAMED, false, false, true);
+                    bhkWorld::SetMotion(spprojectile3D, hknpMotionPropertiesId::PRESET_KEYFRAMED, false, false, true);
                     uiFlags |= 0x80;
                     // A moving target needs the relative transform to carry the projectile with it.
                     NiAVObject* ptarget = rimpact.spColObj->pSceneObject;

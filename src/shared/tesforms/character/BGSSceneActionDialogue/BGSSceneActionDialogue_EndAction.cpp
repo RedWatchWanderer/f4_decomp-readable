@@ -33,7 +33,7 @@ public:
 
 class AIProcess {
 public:
-  enum HEAD_TRACK_TYPE { Dialogue = 4 };
+  enum HEAD_TRACK_TYPE { HEAD_TRACK_TYPE_SCRIPT = 4 };
   ObjectHandle GetCurrentHeadTrackTarget(HEAD_TRACK_TYPE) const throw();
   void ClearScriptHeadTrackTarget(Actor *) throw();
   DialogueItem *GetGreetingInfo() throw();
@@ -257,7 +257,7 @@ void BGSSceneActionDialogue::EndAction(BGSScene *apParentScene) throw() {
               QFaceHeadTrackTarget(apParentScene) && TestFlag(22)) {
             NiPointer<TESObjectREFR> sptarget(
                 pact->pCurrentProcess->GetCurrentHeadTrackTarget(
-                    AIProcess::Dialogue));
+                    AIProcess::HEAD_TRACK_TYPE_SCRIPT));
             if (sptarget.m_pObject &&
                 !pact->CalculateIsFacingActor(sptarget.m_pObject))
               return;

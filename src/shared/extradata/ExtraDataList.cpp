@@ -846,7 +846,7 @@ class ExtraDataList
 public:
     enum CLEAR_FOR
     {
-        CLEAR_FOR_FIRST = 0
+        CF_CONTAINER = 0
     };
 
     // src: PC_PDB_2019 0x1400824e0

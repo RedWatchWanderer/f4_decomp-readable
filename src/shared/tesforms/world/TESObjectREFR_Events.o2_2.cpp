@@ -6,6 +6,9 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTEVENTSOURCE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -27,6 +30,9 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "NewOverloads.h"
+#include "MemoryManager.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140446e00  bscore/bstevent.h:126
 struct TESExitFurnitureEvent;
@@ -1891,26 +1897,14 @@ void TESTriggerLeaveEvent_dtor(TESTriggerLeaveEvent* p) {
 }   // namespace ns_TESTriggerLeaveEvent_dtor
 
 // @f4 0x14044f400  bssystem/BSTSmartPointer.h:175
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* pPtr;
-
-    RefPtr* BSTSmartPointer_operator_assign_REFREventCallbacks(RefObject* apRhs);
+struct IEventCallback : public BSIntrusiveRefCounted
+{
+    virtual ~IEventCallback();
 };
 
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_REFREventCallbacks(RefObject* apRhs)
-{
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+template const BSTSmartPointer<IEventCallback, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<IEventCallback, BSTSmartPointerIntrusiveRefCount>::operator=(IEventCallback*);
+
 
 // @f4 0x140450ee0
 namespace ns_REFREventCallbacks_IEventCallback_scalar_deleting_dtor {

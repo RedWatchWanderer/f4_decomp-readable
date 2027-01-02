@@ -163,7 +163,7 @@ class hkReferencedObject
 public:
     virtual ~hkReferencedObject();
 
-    unsigned int m_referenceCount;
+    unsigned int m_memSizeAndRefCount;
 };
 
 class hkpConstraintData : public hkReferencedObject

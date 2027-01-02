@@ -42,7 +42,7 @@ public:
 class BSIStateManagerModifier : public hkbModifier_hkbNode_dtor {
 public:
     virtual ~BSIStateManagerModifier();
-    hkArray<hkVector4> states;
+    hkArray<hkVector4> m_stateData;
     hkBaseObject tracker;
 };
 

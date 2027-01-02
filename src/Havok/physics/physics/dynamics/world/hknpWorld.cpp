@@ -1303,7 +1303,7 @@ struct hknpDeactivationManager {
 };
 
 struct hknpBody {
-    uint8_t unk00[0x40];
+    uint8_t m_transform[0x40];
     uint32_t m_flags;         // 0x40
     uint8_t unk44[0x34];
     int32_t m_indexIntoActiveListOrDeactivatedIslandId;       // 0x78
@@ -2050,7 +2050,6 @@ namespace hkBlockStreamBase {
 		int m_numElements;
 	};
 }
-class hknpDeactivationManager;
 struct hknpIslandIdDiscriminant
 {
 };
@@ -3991,7 +3990,7 @@ struct hknpActivationMode
 
 struct hknpBody
 {
-    hkUint8 pad0[0x40];
+    hkUint8 m_transform[0x40];
     hkFlags<int, hkUint32> m_flags;
     hkUint8 pad44[0x28];
     hkUint32 m_motionId;
@@ -4362,8 +4361,6 @@ public:
     int m_numSpuThreads;
     hknpSimulationThreadContext m_threadContexts[12];
 };
-
-class hknpSolverData;
 
 class hknpWorld
 {
@@ -9313,8 +9310,6 @@ struct hknpCollisionQuery
     hkPadSpu<hkUint8> m_levelOfDetail;
 };
 
-struct hknpClosestPointsQuery;
-
 // src: PDB 1.10.155 (struct hknpShapeCastQuery: base hknpCollisionQuery, m_shape 0x20, m_ray 0x30, m_accuracy 0x60, m_startTolerance 0x64, m_hitTolerance 0x68 and m_body 0x70, the size 0x80, the gaps named by their offset)
 struct hknpShapeCastQuery : hknpCollisionQuery
 {
@@ -10501,7 +10496,7 @@ public:
 class hknpMaskedShape : public hknpShape
 {
 public:
-    __declspec(align(16)) const hknpShape* m_childShape;
+    __declspec(align(16)) const hknpShape* m_coreShape;
     hknpShapeKeyMask* m_childShapeKeyMask;
     const hknpShapeKeyMask* m_shapeKeyMask;
 };
@@ -10663,7 +10658,7 @@ void unwrapMaskedShapeShapeCastFunc<1>(
 
     const hknpMaskedShape* maskedTargetShape = static_cast<const hknpMaskedShape*>(targetShape);
     updatedTargetShapeInfo.m_shapeKeyMask = maskedTargetShape->m_shapeKeyMask;
-    targetShape = maskedTargetShape->m_childShape;
+    targetShape = maskedTargetShape->m_coreShape;
 
     const hknpCollisionQueryDispatcherBase* dispatcher = queryContext->m_dispatcher;
     if (updatedQuery.m_filter)
@@ -13078,14 +13073,14 @@ struct PostSolveSignal
 struct hknpWorldSignals
 {
 	char pad00[0x8];
-	Member8_Object k8;
-	Member10_Object k10;
-	Member18_Object k18;
-	Member20_Object k20;
-	Member28_Object k28;
+	Member8_Object m_worldShifted;
+	Member10_Object m_bodyBufferFull;
+	Member18_Object m_bodyBufferChanged;
+	Member20_Object m_bodyCreated;
+	Member28_Object m_bodyAdded;
 	BodyRemovedSignal m_bodyRemoved;
-	Member38_Object k38;
-	Member40_Object k40;
+	Member38_Object m_bodyDestroyed;
+	Member40_Object m_motionBufferFull;
 	MotionBufferChangedSignal m_motionBufferChanged;
 	MotionCreatedSignal m_motionCreated;
 	MotionDestroyedSignal m_motionDestroyed;
@@ -13132,14 +13127,14 @@ void hknpWorldSignals_dtor(hknpWorldSignals* apThis)
 	hkSignal_destroy(&apThis->m_motionDestroyed);
 	hkSignal_destroy(&apThis->m_motionCreated);
 	hkSignal_destroy(&apThis->m_motionBufferChanged);
-	hkSignal_destroy(&apThis->k40);
-	hkSignal_destroy(&apThis->k38);
+	hkSignal_destroy(&apThis->m_motionBufferFull);
+	hkSignal_destroy(&apThis->m_bodyDestroyed);
 	hkSignal_destroy(&apThis->m_bodyRemoved);
-	hkSignal_destroy(&apThis->k28);
-	hkSignal_destroy(&apThis->k20);
-	hkSignal_destroy(&apThis->k18);
-	hkSignal_destroy(&apThis->k10);
-	hkSignal_destroy(&apThis->k8);
+	hkSignal_destroy(&apThis->m_bodyAdded);
+	hkSignal_destroy(&apThis->m_bodyCreated);
+	hkSignal_destroy(&apThis->m_bodyBufferChanged);
+	hkSignal_destroy(&apThis->m_bodyBufferFull);
+	hkSignal_destroy(&apThis->m_worldShifted);
 	hkSignal_destroy(apThis);
 }
 }   // namespace ns_hknpWorldSignals_dtor

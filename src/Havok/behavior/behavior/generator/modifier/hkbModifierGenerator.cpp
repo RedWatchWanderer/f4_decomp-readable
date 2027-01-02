@@ -206,23 +206,23 @@ class hkbModifier : public hkbNode {
 };
 class hkbModifierGenerator : public hkbGenerator {
 public:
-  hkbGenerator *m_generator;
   hkbModifier *m_modifier;
+  hkbGenerator *m_generator;
   virtual void getChildren(int flags, ChildrenInfo &childrenInfo);
 };
 
 // src: PC_PDB_2019 0x141eef940
 void hkbModifierGenerator::getChildren(int flags, ChildrenInfo &childrenInfo) {
-  if (m_modifier) {
+  if (m_generator) {
     childrenInfo.m_childInfos.setSize(1);
-    childrenInfo.m_childInfos[0].m_node = m_modifier;
+    childrenInfo.m_childInfos[0].m_node = m_generator;
     if (flags & 1)
       childrenInfo.m_childInfos[0].m_syncToParent = true;
   }
-  if (!(flags & 4) && m_generator) {
+  if (!(flags & 4) && m_modifier) {
     int index = childrenInfo.m_childInfos.getSize();
     childrenInfo.m_childInfos.setSize(index + 1);
-    childrenInfo.m_childInfos[index].m_node = m_generator;
+    childrenInfo.m_childInfos[index].m_node = m_modifier;
     if (flags & 1)
       childrenInfo.m_childInfos[index].m_syncToParent = false;
   }

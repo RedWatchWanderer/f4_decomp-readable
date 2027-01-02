@@ -1735,8 +1735,6 @@ public:
     BSMultiBound* multiBound;
 };
 
-class BSMultiBoundRoom;
-
 class NiCullingProcess {
 public:
     virtual ~NiCullingProcess();

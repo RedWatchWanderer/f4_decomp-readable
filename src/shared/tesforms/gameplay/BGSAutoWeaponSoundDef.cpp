@@ -1,4 +1,8 @@
 // Functions of shared/tesforms/gameplay/BGSAutoWeaponSoundDef in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
@@ -17,7 +21,6 @@
 #include "shared/PolymorphicObject.h"
 #include "TESFileContainer.h"
 #include "shared/HashEntry.h"
-#include "shared/BSTDerivedCreator.h"
 #include "BSScrapArray.h"
 #include "fields/BGSAutoWeaponSoundDef.h"
 #include "types/BGSSoundCategory.h"
@@ -27,6 +30,8 @@
 #include "layout/BSResource_ID.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BGSSoundDescriptor.h"
 #include "BSTArray.inl"
+#include "types/BGSSoundDescriptor.h"
+#include "BSTCreateFactory.h"
 
 // @f4 0x1402cb2f0  shared/tesforms/gameplay/BGSAutoWeaponSoundDef.cpp:47
 namespace ns_BGSAutoWeaponSoundDef_ctor {
@@ -666,6 +671,7 @@ void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_ui
 
 // @f4 0x1402cbe30  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSAutoWeaponSoundDef {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSSoundDescriptor;
 class BGSAutoWeaponSoundDef;
 
@@ -730,6 +736,7 @@ AutoWeaponSoundCreator* AutoWeaponSoundCreator::AutoRegisterCreator_ctor_BGSAuto
 
 // @f4 0x1402cbe80  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSAutoWeaponSoundDef {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSSoundDescriptor;
 class BGSAutoWeaponSoundDef;
 
@@ -1600,30 +1607,9 @@ BGSSoundDescriptor* BSTDerivedCreator<BGSAutoWeaponSoundDef, BGSSoundDescriptor>
 }   // namespace ns_BSTDerivedCreator_BGSAutoWeaponSoundDef_BGSSoundDescriptor_Create
 
 // @f4 0x1402ccb70  bssystem/bstcreatefactory.h:111
-namespace ns_BSTDerivedCreator_BGSAutoWeaponSoundDef_BGSSoundDescriptor_Destroy {
 class BGSAutoWeaponSoundDef;
-
-class BGSSoundDescriptor {
-public:
-    virtual ~BGSSoundDescriptor();
-};
-
-template <class Derived, class Base>
-struct BSTDerivedCreator;
-
-template <>
-struct BSTDerivedCreator<BGSAutoWeaponSoundDef, BGSSoundDescriptor> {
-    virtual ~BSTDerivedCreator();
-    virtual BGSAutoWeaponSoundDef* Create();
-    virtual void Destroy(BGSSoundDescriptor* object);
-};
-
-// src: RTTI identifies the creator specialization. Destroy is named for the virtual deletion.
-void BSTDerivedCreator<BGSAutoWeaponSoundDef, BGSSoundDescriptor>::Destroy(BGSSoundDescriptor* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-}   // namespace ns_BSTDerivedCreator_BGSAutoWeaponSoundDef_BGSSoundDescriptor_Destroy
+class BGSSoundDescriptor;
+template void BSTDerivedCreator<BGSAutoWeaponSoundDef, BGSSoundDescriptor>::Destroy(const BGSSoundDescriptor*) const;
 
 // @f4 0x1402ccb90  bscore/BSTScatterTable.h:211
 void BSTScatterTableKernel_DestructEntry_BGSSoundDescriptor(void* apEntry)

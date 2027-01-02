@@ -433,7 +433,6 @@ namespace ns_MovementStateTweener_DoGetEulerAngles {
 // The interface name the movement query tweener registers under (set up by InitializeIMovementQueryTweenerFixedString).
 extern BSFixedString IMovementQueryTweener_TypeString;
 
-
 // The controller's registration interface: destructor, RegisterInterface, GetInterface, GetMutableInterface.
 class IMovementControllerRegisterInterface {
 public:
@@ -677,7 +676,6 @@ static inline NiMatrix3 multiply(const NiMatrix3 &lhs, const NiMatrix3 &rhs) {
     return result;
 }
 
-
 // Slot nine is unresolved on IMovementState. Both calls pass a point by reference.
 class IMovementState : public IMovementInterface {
 public:
@@ -774,107 +772,6 @@ void MovementStateTweener_MakeActorCCXform(char* object, NiTransform* arRetXForm
 }
 }   // namespace ns_MovementStateTweener_MakeActorCCXform
 
-// @f4 0x14254e290  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementStateTweener {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementStateTweener;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<MovementStateTweener, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public BSTDerivedCreator<MovementStateTweener, MovementAgent > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<MovementAgent>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<MovementStateTweener, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<MovementStateTweener, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<MovementStateTweener, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<MovementStateTweener, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementStateTweener
-
-// @f4 0x14254e2e0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementStateTweener {
-// vftable (src: RTTI): the AutoRegisterFactory.
-extern const void* const AutoRegisterFactory_vftable_MovementStateTweener[];
-
-
-struct FactoryManager {
-    void* vftable;       // 00
-    char factories[1];   // 08 (map key -> creator)
-};
-// The factory manager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-// Register a creator under a key.
-void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const BSFixedString& key, void* const& creator);
-
-// Stand-in for the AutoRegisterFactory.
-struct LocalAutoRegisterFactory {
-    const void* const* vftable;
-
-    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_MovementStateTweener(const BSFixedString& key);
-};
-
-// src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_MovementStateTweener(const BSFixedString& aIdentifier)
-{
-    vftable = AutoRegisterFactory_vftable_MovementStateTweener;
-    void* self = this;
-    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, aIdentifier, self);
-    return this;
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementStateTweener
-
 // @f4 0x14254e330  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementStateTweener_ctor {
 // Vtables stored into the object during construction.
@@ -901,6 +798,12 @@ CreatorObject* AutoRegisterMovementAgentCreator_MovementStateTweener_ctor(Creato
 
 // @f4 0x14254e420
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementStateTweener {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -916,7 +819,9 @@ void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -924,6 +829,12 @@ void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_Movem
 
 // @f4 0x14254e470
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementStateTweener {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -939,7 +850,9 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -947,6 +860,12 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 
 // @f4 0x14254e4c0
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementStateTweener {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -962,7 +881,9 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -970,6 +891,12 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 
 // @f4 0x14254e510
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementStateTweener {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -985,7 +912,9 @@ void* IBSTCreator<MovementAgent>::BSTDerivedCreator_scalar_deleting_dtor_Movemen
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -1060,20 +989,6 @@ MovementStateTweener* CreateMovementStateTweener()
     return 0;
 }
 }   // namespace ns_BSTDerivedCreator_MovementStateTweener_MovementAgent_Create
-
-// @f4 0x14254e6a0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef MovementAgent_DESTRUCTOR_DECLARED
-#define MovementAgent_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_MovementStateTweener_MovementAgent_Destroy(void*, MovementAgent* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3eec0  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_MovementStateTweener {

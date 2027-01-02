@@ -92,8 +92,8 @@ public:
     virtual void UnlockForProcess();
     const XAPO_REGISTRATION_PROPERTIES* m_pRegistrationProperties;
     void* m_pfnMatrixMixFunction;
-    void* m_pfl8ChannelMatrix;
-    uint32_t m_SrcFormatType;
+    void* m_pfl32MatrixCoefficients;
+    uint32_t m_nSrcFormatType;
     int m_fIsScalarMatrix;
     int m_fIsLocked;
     long m_lReferenceCount;
@@ -102,12 +102,12 @@ public:
 void CXAPOBase::UnlockForProcess()
 {
     m_fIsLocked = 0;
-    if (m_pfl8ChannelMatrix) {
-        CoTaskMemFree(m_pfl8ChannelMatrix);
-        m_pfl8ChannelMatrix = 0;
+    if (m_pfl32MatrixCoefficients) {
+        CoTaskMemFree(m_pfl32MatrixCoefficients);
+        m_pfl32MatrixCoefficients = 0;
     }
     m_pfnMatrixMixFunction = 0;
-    m_SrcFormatType = 7;
+    m_nSrcFormatType = 7;
     m_fIsScalarMatrix = 1;
 }
 }   // namespace ns_CXAPOBase_UnlockForProcess

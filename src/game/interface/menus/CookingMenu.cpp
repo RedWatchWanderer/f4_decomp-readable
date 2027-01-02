@@ -396,8 +396,8 @@ namespace ns_CookingMenu_FindValidRecipesAndCategories {
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
     enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -540,7 +540,7 @@ void CookingMenu::FindValidRecipesAndCategories()
         BGSConstructibleObject** end =
             BSTSingletonSDMBase_pinstanceS_TESDataHandler->recipeCount == 0 ? 0 : BSTSingletonSDMBase_pinstanceS_TESDataHandler->recipes + BSTSingletonSDMBase_pinstanceS_TESDataHandler->recipeCount;
         for (; it != end; ++it) {
-            if (*it && collect(*it) == BSContainer::kStop) {
+            if (*it && collect(*it) == BSContainer::Stop) {
                 break;
             }
         }

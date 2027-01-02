@@ -77,7 +77,7 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 class hknpCharacterState
 {
 public:
-    enum hknpCharacterStateType { kNoState = 11 };
+    enum hknpCharacterStateType { HK_CHARACTER_MAX_STATE_ID = 11 };
 };
 
 class hknpCharacterContext

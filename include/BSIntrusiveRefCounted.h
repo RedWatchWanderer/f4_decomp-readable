@@ -29,6 +29,10 @@ public:
     unsigned int IncRef();   // 0x14000e100
 #endif
 
+#if defined(BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS)
+    BSIntrusiveRefCounted() : uiRefCount(0) {}   // opt-in: a new object has no owner yet
+#endif
+
 protected:
     ~BSIntrusiveRefCounted() {}   // 0x14000d6e0 (empty)
 

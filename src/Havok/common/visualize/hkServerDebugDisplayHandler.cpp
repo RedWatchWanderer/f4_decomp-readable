@@ -1486,13 +1486,13 @@ public:
     uint64_t m_continueData;
     uint64_t m_hashCountMap_m_map_m_elem;
     uint64_t unk80;
-    int m_partsMode;   // 88
+    int m_simpleShapesPerPart;   // 88
 };
 
 // src: PC_PDB_2019 0x141a93b20
 hkResult hkServerDebugDisplayHandler::addGeometryLazily(const hkReferencedObject* source, hkDisplayGeometryBuilder* builder, const hkTransformf& transform, unsigned __int64 id, int tag, unsigned __int64 shapeIdHint) {
     hkResult res;
-    if (m_partsMode)
+    if (m_simpleShapesPerPart)
         res = addGeometryInParts(source, builder, transform, id, tag, shapeIdHint);
     else
         res = hkDebugDisplayHandler::addGeometryLazily(source, builder, transform, id, tag, shapeIdHint);

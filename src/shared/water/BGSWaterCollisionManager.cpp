@@ -863,7 +863,7 @@ namespace BSCurrent {
 }
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 
@@ -914,8 +914,8 @@ public:
     }
 
     template <class Functor> void ForEach(Functor aFunctor) {
-        BSContainer::ForEachResult eresult = BSContainer::kContinue;
-        for (iterator it = begin(), last = end(); it != last && eresult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        for (iterator it = begin(), last = end(); it != last && eresult == BSContainer::Continue; ++it)
             eresult = aFunctor(*it);
     }
 
@@ -1009,7 +1009,7 @@ void BGSWaterCollisionManager::BGSWaterUpdateI::Update(float afDeltaTime)
     hknpBSWorld *pworld = pcurCell ? pcurCell->GetbhkWorld()->spWorldNP : 0;
     RemovePostUpdate.ForEach([&](hknpBodyId aBodyId) -> BSContainer::ForEachResult {
         Remove(aBodyId, pworld);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     });
     RemovePostUpdate.clear();
 }
@@ -1814,8 +1814,8 @@ namespace ns_BSTScatterTableBase_ForEachImpl_lambda_88d50a50 {
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1824,7 +1824,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1881,7 +1881,7 @@ struct SetForEachConstShimFunctor {
     BSContainer::ForEachResult operator()(hknpBodyId const& key)
     {
         functor(key);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     F& functor;
@@ -1906,8 +1906,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_88d50a50<SetFor
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Item);
         do {
             ++entry;

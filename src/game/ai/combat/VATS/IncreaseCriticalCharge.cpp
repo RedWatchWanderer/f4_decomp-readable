@@ -171,7 +171,7 @@ class BGSEntryPoint
 public:
     enum ENTRY_POINT
     {
-        kModVATSCriticalFillChance = 0x6C  // name guessed from the local ffillCrit
+        SET_VATS_FILL_CRIT_ON_HIT = 0x6C  // name guessed from the local ffillCrit
     };
     static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apPerkOwner, ...);
 };
@@ -205,7 +205,7 @@ namespace
         BGSObjectInstanceT<TESObjectWEAP> weapon(GetPlayerWeapon().pObject ? GetPlayerWeapon() : pPlayer->GetUnarmedWeapon());
         float fcritAdjust = GamePlayFormulas::CalculateVATSCriticalChargeReward(*pPlayer, weapon);
         float ffillCrit = 0.0f;
-        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModVATSCriticalFillChance, pPlayer, &weapon, &pPlayer, &ffillCrit);
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::SET_VATS_FILL_CRIT_ON_HIT, pPlayer, &weapon, &pPlayer, &ffillCrit);
         float foldCharge = pPlayer->fVATSCriticalCharge;
         uint32_t uiOldCount = pPlayer->uiVATSCriticalCount;
         IncreaseCriticalCharge_float(fcritAdjust, ffillCrit > 0.0f);

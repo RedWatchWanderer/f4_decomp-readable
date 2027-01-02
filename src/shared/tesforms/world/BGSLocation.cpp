@@ -1108,8 +1108,8 @@ struct RefTypeFlagCheckCounter {
     union {
         uint64_t results;
         struct {
-            uint32_t value;
-            uint32_t extra;
+            uint32_t uiFoundCount;
+            uint32_t uiTotalCount;
         };
     };
 };
@@ -1121,9 +1121,9 @@ uint32_t BGSLocation_GetRefTypeFlagValueCount(BGSLocation* owner, BGSLocationRef
     RefTypeFlagCheckCounter counter(owner, apType, aeFlag, abVal, abIgnoreDisabled);
     BGSLocation_ForEachSpecialRef_RefTypeFlagCheckCounter(owner, &counter);
     if (apOutTypeCount) {
-        *apOutTypeCount = counter.extra;
+        *apOutTypeCount = counter.uiTotalCount;
     }
-    return counter.value;
+    return counter.uiFoundCount;
 }
 }   // namespace ns_BGSLocation_GetRefTypeFlagValueCount
 

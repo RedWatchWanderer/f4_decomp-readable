@@ -44,8 +44,8 @@ extern void NiPoint3_UnitizeVector(class NiPoint3 &v);
 
 class NiPSysMeshEmitter : public NiPSysEmitter {
 public:
-  enum InitialVelocityType { VELOCITY_USE_NORMALS = 0 };
-  enum MeshEmissionType { EMIT_FROM_FACE_SURFACE = 3 };
+  enum InitialVelocityType { NI_VELOCITY_USE_NORMALS = 0 };
+  enum MeshEmissionType { NI_EMIT_FROM_FACE_SURFACE = 3 };
   char geometryLists[0x70];
   InitialVelocityType m_eInitVelocityType;
   MeshEmissionType m_eEmissionType;
@@ -97,7 +97,7 @@ bool NiPSysMeshEmitter::EmitFromSkinnedFace(
     kPosition.y = (vertex0.y + vertex1.y + vertex2.y) * (1.f / 3.f);
     kPosition.z = (vertex0.z + vertex1.z + vertex2.z) * (1.f / 3.f);
 
-    if (m_eInitVelocityType == VELOCITY_USE_NORMALS) {
+    if (m_eInitVelocityType == NI_VELOCITY_USE_NORMALS) {
       NiPoint3 &kAvgNormal = normal1;
       kAvgNormal = NiPoint3((normal0.x + normal1.x + normal2.x) * (1.f / 3.f),
                             (normal0.y + normal1.y + normal2.y) * (1.f / 3.f),
@@ -109,7 +109,7 @@ bool NiPSysMeshEmitter::EmitFromSkinnedFace(
       kVelocity.z = _mm_cvtss_f32(_mm_load_ss(&kAvgNormal.z)) * speed;
     }
 
-    if (m_eEmissionType == EMIT_FROM_FACE_SURFACE) {
+    if (m_eEmissionType == NI_EMIT_FROM_FACE_SURFACE) {
       float r1sqrt = FastSqrt(BSRandom::Float0To1());
       float r2 = BSRandom::Float0To1();
       float weight0 = 1.0f - r1sqrt;

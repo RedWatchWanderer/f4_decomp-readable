@@ -68,20 +68,20 @@ class TypeInfo
 public:
     enum RawType
     {
-        kNone = 0,
-        kObject = 1,
-        kString = 2,
-        kInt = 3,
-        kFloat = 4,
-        kBool = 5,
-        kVar = 6,
-        kStruct = 7
+        NONE = 0,
+        OBJECT = 1,
+        STRING = 2,
+        INT = 3,
+        FLOAT = 4,
+        BOOL = 5,
+        VAR = 6,
+        STRUCT = 7
     };
 
     TypeInfo()
     {
         uData.pComplexTypeInfo = 0;
-        uData.eRawType = kNone;
+        uData.eRawType = NONE;
     }
     TypeInfo(RawType aeType)
     {
@@ -186,12 +186,12 @@ public:
     void CastToString(char* apBuffer, unsigned int auiBufferSize, bool abQuoteStrings, bool abObjectHandles) const;
 
     // Q14: stand-in bodies of the inline value accessors
-    bool IsInt() const { return VarType.GetRawType() == TypeInfo::kInt; }
-    bool IsFloat() const { return VarType.GetRawType() == TypeInfo::kFloat; }
-    bool IsBool() const { return VarType.GetRawType() == TypeInfo::kBool; }
+    bool IsInt() const { return VarType.GetRawType() == TypeInfo::INT; }
+    bool IsFloat() const { return VarType.GetRawType() == TypeInfo::FLOAT; }
+    bool IsBool() const { return VarType.GetRawType() == TypeInfo::BOOL; }
     int GetInt() const { return IsInt() ? static_cast<int>(uiValue) : 0; }
-    float GetFloat() const { return VarType.GetRawType() == TypeInfo::kFloat ? uiValue : 0.0f; }
-    bool GetBool() const { return VarType.GetRawType() == TypeInfo::kBool && uiValue != 0; }
+    float GetFloat() const { return VarType.GetRawType() == TypeInfo::FLOAT ? uiValue : 0.0f; }
+    bool GetBool() const { return VarType.GetRawType() == TypeInfo::BOOL && uiValue != 0; }
     void SetType(const TypeInfo& arType) { VarType = arType; }
     void SetInt(int aiValue)
     {
@@ -243,7 +243,7 @@ public:
     static Variable CreateVarFromValue(const BSFixedString& arValue, IVirtualMachine&)
     {
         Variable kvar;
-        TypeInfo ktype(TypeInfo::kString);
+        TypeInfo ktype(TypeInfo::STRING);
         kvar.SetType(ktype);
         kvar.FromString(arValue);
         return kvar;
@@ -257,7 +257,7 @@ public:
     static Variable CreateVarFromValue(int aiValue, IVirtualMachine&)
     {
         Variable kvar;
-        TypeInfo ktype(TypeInfo::kInt);
+        TypeInfo ktype(TypeInfo::INT);
         kvar.SetType(ktype);
         unsigned int uival = static_cast<unsigned int>(aiValue);
         kvar.SetInt(static_cast<int>(uival));
@@ -272,7 +272,7 @@ public:
     static Variable CreateVarFromValue(float afValue, IVirtualMachine&)
     {
         Variable kvar;
-        TypeInfo ktype(TypeInfo::kFloat);
+        TypeInfo ktype(TypeInfo::FLOAT);
         kvar.SetType(ktype);
         float fval = afValue;
         kvar.SetFloat(fval);
@@ -287,7 +287,7 @@ public:
     static Variable CreateVarFromValue(bool abValue, IVirtualMachine&)
     {
         Variable kvar;
-        TypeInfo ktype(TypeInfo::kBool);
+        TypeInfo ktype(TypeInfo::BOOL);
         kvar.SetType(ktype);
         bool bval = abValue;
         kvar.SetBool(bval);
@@ -420,7 +420,7 @@ class CodeTasklet : public IFuncCallQuery
 public:
     enum ResumeReason
     {
-        kResumeNone = 0
+        NOT_RESUMING = 0
     };
 
 private:
@@ -447,7 +447,7 @@ Variable CodeTasklet::CastVariable(const TypeInfo& aTargetType, const Variable& 
     if (aSource.VarType != aTargetType)
     {
         bool bcastSuccess = false;
-        if (aSource.VarType.GetRawType() == TypeInfo::kVar)
+        if (aSource.VarType.GetRawType() == TypeInfo::VAR)
         {
             kresult = CastVariable(aTargetType, aSource.AsVar(), true);
             bcastSuccess = true;
@@ -456,17 +456,17 @@ Variable CodeTasklet::CastVariable(const TypeInfo& aTargetType, const Variable& 
         {
             switch (aTargetType.GetRawType())
             {
-            case TypeInfo::kNone:
+            case TypeInfo::NONE:
                 bcastSuccess = true;
                 break;
 
-            case TypeInfo::kObject:
-                if (aSource.VarType.GetRawType() == TypeInfo::kNone)
+            case TypeInfo::OBJECT:
+                if (aSource.VarType.GetRawType() == TypeInfo::NONE)
                 {
                     kresult = std::move(Variable(aTargetType));
                     bcastSuccess = true;
                 }
-                else if (aSource.VarType.GetRawType() != TypeInfo::kObject)
+                else if (aSource.VarType.GetRawType() != TypeInfo::OBJECT)
                 {
                     kresult = std::move(Variable(aTargetType));
                 }
@@ -490,8 +490,8 @@ Variable CodeTasklet::CastVariable(const TypeInfo& aTargetType, const Variable& 
                 }
                 break;
 
-            case TypeInfo::kStruct:
-                if (aSource.VarType.GetRawType() == TypeInfo::kNone)
+            case TypeInfo::STRUCT:
+                if (aSource.VarType.GetRawType() == TypeInfo::NONE)
                 {
                     kresult = std::move(Variable(aTargetType));
                     bcastSuccess = true;
@@ -502,7 +502,7 @@ Variable CodeTasklet::CastVariable(const TypeInfo& aTargetType, const Variable& 
                 }
                 break;
 
-            case TypeInfo::kString:
+            case TypeInfo::STRING:
             {
                 char svarAsString[1024];
                 aSource.CastToString(svarAsString, sizeof(svarAsString), false, false);
@@ -511,10 +511,10 @@ Variable CodeTasklet::CastVariable(const TypeInfo& aTargetType, const Variable& 
                 break;
             }
 
-            case TypeInfo::kInt:
+            case TypeInfo::INT:
                 switch (aSource.VarType.GetRawType())
                 {
-                case TypeInfo::kString:
+                case TypeInfo::STRING:
                 {
                     const BSFixedString& sval = aSource.AsStringReference();
                     char* pendPtr = 0;
@@ -523,18 +523,18 @@ Variable CodeTasklet::CastVariable(const TypeInfo& aTargetType, const Variable& 
                     bcastSuccess = true;
                     break;
                 }
-                case TypeInfo::kFloat:
+                case TypeInfo::FLOAT:
                 {
                     // Q14: check raw type directly to avoid redundant guard in GetFloat
-                    float fvalue = aSource.VarType.GetRawType() == TypeInfo::kFloat ? reinterpret_cast<const float&>(aSource.uiValue) : 0.0f;
+                    float fvalue = aSource.VarType.GetRawType() == TypeInfo::FLOAT ? reinterpret_cast<const float&>(aSource.uiValue) : 0.0f;
                     kresult = TypeTraits<int>::CreateVarFromValue(static_cast<int>(fvalue), rkVM);
                     bcastSuccess = true;
                     break;
                 }
-                case TypeInfo::kBool:
+                case TypeInfo::BOOL:
                 {
                     // Q14: check raw type directly to avoid redundant guard in GetBool
-                    bool bvalue = aSource.VarType.GetRawType() == TypeInfo::kBool ? aSource.uiValue != 0 : false;
+                    bool bvalue = aSource.VarType.GetRawType() == TypeInfo::BOOL ? aSource.uiValue != 0 : false;
                     kresult = TypeTraits<int>::CreateVarFromValue(bvalue ? 1 : 0, rkVM);
                     bcastSuccess = true;
                     break;
@@ -544,10 +544,10 @@ Variable CodeTasklet::CastVariable(const TypeInfo& aTargetType, const Variable& 
                 }
                 break;
 
-            case TypeInfo::kFloat:
+            case TypeInfo::FLOAT:
                 switch (aSource.VarType.GetRawType())
                 {
-                case TypeInfo::kString:
+                case TypeInfo::STRING:
                 {
                     const BSFixedString& sval = aSource.AsStringReference();
                     char* pendPtr = 0;
@@ -556,17 +556,17 @@ Variable CodeTasklet::CastVariable(const TypeInfo& aTargetType, const Variable& 
                     bcastSuccess = true;
                     break;
                 }
-                case TypeInfo::kInt:
+                case TypeInfo::INT:
                 {
                     float fvalue = static_cast<float>(aSource.GetInt());
                     kresult = TypeTraits<float>::CreateVarFromValue(fvalue, rkVM);
                     bcastSuccess = true;
                     break;
                 }
-                case TypeInfo::kBool:
+                case TypeInfo::BOOL:
                 {
                     // Q14: check raw type directly to avoid redundant guard in GetBool
-                    bool bval = aSource.VarType.GetRawType() == TypeInfo::kBool ? aSource.uiValue != 0 : false;
+                    bool bval = aSource.VarType.GetRawType() == TypeInfo::BOOL ? aSource.uiValue != 0 : false;
                     float fvalue = bval ? 1.0f : 0.0f;
                     kresult = TypeTraits<float>::CreateVarFromValue(fvalue, rkVM);
                     bcastSuccess = true;
@@ -577,7 +577,7 @@ Variable CodeTasklet::CastVariable(const TypeInfo& aTargetType, const Variable& 
                 }
                 break;
 
-            case TypeInfo::kBool:
+            case TypeInfo::BOOL:
             {
                 bool bvalue = IsTrue(aSource);
                 kresult = TypeTraits<bool>::CreateVarFromValue(bvalue, rkVM);
@@ -585,7 +585,7 @@ Variable CodeTasklet::CastVariable(const TypeInfo& aTargetType, const Variable& 
                 break;
             }
 
-            case TypeInfo::kVar:
+            case TypeInfo::VAR:
                 bcastSuccess = !aSource.VarType.IsArray();
                 if (bcastSuccess)
                     kresult = TypeTraits<Variable>::CreateVarFromValue(aSource, rkVM);
@@ -597,7 +597,7 @@ Variable CodeTasklet::CastVariable(const TypeInfo& aTargetType, const Variable& 
             if (!bcastSuccess && (static_cast<unsigned int>(reinterpret_cast<unsigned __int64>(aTargetType.uData.pComplexTypeInfo)) - 11 <= 6 || (static_cast<unsigned int>(reinterpret_cast<unsigned __int64>(aTargetType.uData.pComplexTypeInfo)) >= 0x12 && (reinterpret_cast<unsigned __int64>(aTargetType.uData.pComplexTypeInfo) & 1))))
             {
                 TypeInfo sourceType = aSource.VarType;
-                if (TypeInfo(sourceType).GetRawType() == TypeInfo::kNone)
+                if (TypeInfo(sourceType).GetRawType() == TypeInfo::NONE)
                 {
                     kresult = std::move(Variable(aTargetType));
                     bcastSuccess = true;

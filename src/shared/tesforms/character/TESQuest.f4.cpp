@@ -5376,8 +5376,6 @@ public:
 };
 
 
-class TESTopicInfo;
-
 // src: PC_PDB_2019 0x14058da70 (SetSceneActive); src: PDB 1.10.155 (bases, the members with their offsets; the
 // size, 0xe8)
 class BGSScene : public TESForm, public IKeywordFormBase

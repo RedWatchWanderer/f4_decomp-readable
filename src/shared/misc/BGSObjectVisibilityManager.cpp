@@ -873,8 +873,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -925,9 +925,9 @@ void BSTScatterTableBase_ForEachImpl_CombatMathUtilities(const VisibilityBoxTabl
     if (t->pTable)
         end = t->pTable + t->uiCapacity;
 
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     while (it != end) {
-        if (eResult != BSContainer::kContinue)
+        if (eResult != BSContainer::Continue)
             break;
         char cUnused;
         eResult = static_cast<BSContainer::ForEachResult>(

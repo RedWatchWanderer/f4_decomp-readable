@@ -36247,7 +36247,7 @@ class hkcdVertex;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
   enum ScaleMode { Surface, Vertices };
-  enum FlagsEnum { IS_CONVEX = 1 };
+  enum FlagsEnum { IS_CONVEX_SHAPE = 1 };
   hkFlags<FlagsEnum, hkUint16> m_flags;
   unsigned char m_numShapeKeyBits, m_dispatchType;
   float m_convexRadius;
@@ -36438,7 +36438,7 @@ public:
                                         : hknpShape::Vertices;
         targetChildShapeInfo.m_shapeScaleMode = mode;
         targetChildShapeInfo.m_shapeScaleOffset.setZero();
-        if (shape->m_flags.anyIsSet(hknpShape::IS_CONVEX)) {
+        if (shape->m_flags.anyIsSet(hknpShape::IS_CONVEX_SHAPE)) {
           const hkRelArray<hkcdVertex> &vertices =
               static_cast<const hknpConvexShape *>(shape)->m_vertices;
           hknpShapeUtil_calcScalingParameters(shape->getType(), vertices.begin(), vertices.m_size, mode,
@@ -42659,7 +42659,7 @@ public:
     hkUint64 unk30;
     hkUint64 unk38;
     hkUint64 unk40;
-    hkUint64 unk48;
+    hkUint64 m_shape;
     hkUint64 unk50;
     hkUint64 unk58;
     hknpBodyId m_id;
@@ -52953,7 +52953,7 @@ struct hknpStaticCompoundShape;
 struct hknpStaticCompoundShapeKeyMask : public hknpShapeKeyMask
 {
     const hknpStaticCompoundShape* m_shape;
-    hkArrayBase<hknpShapeKeyMask*> m_childMasks;
+    hkArrayBase<hknpShapeKeyMask*> m_instanceMasks;
     unsigned int* m_filter_m_data;
     virtual bool commitChanges();
 };
@@ -52961,9 +52961,9 @@ struct hknpStaticCompoundShapeKeyMask : public hknpShapeKeyMask
 // src: PC_PDB_2019 0x141572640
 bool hknpStaticCompoundShapeKeyMask::commitChanges()
 {
-    for (int i = 0; i < m_childMasks.getSize(); ++i)
+    for (int i = 0; i < m_instanceMasks.getSize(); ++i)
     {
-        hknpShapeKeyMask* child = m_childMasks[i];
+        hknpShapeKeyMask* child = m_instanceMasks[i];
         if (child)
         {
             unsigned int* words = m_filter_m_data;

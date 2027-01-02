@@ -31,6 +31,7 @@
 #include "shared/BGSEquipIndex.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "TESForm.h"
+#include "enums/PLAYER_ACTION.h"
 
 class BGSLoadFormBuffer;
 class BGSPreviewTransform;
@@ -493,7 +494,7 @@ public:
 // MagicItemTraversalFunctor initializes an 8-byte result at +8 (0x140079f20).
 // Its visitors use this as a float (0x140fd7af0) or an integer (0x14007a710).
 class EffectItem;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
 class MagicItemTraversalFunctor
 {
@@ -873,7 +874,7 @@ class BGSEntryPoint
 public:
     enum ENTRY_POINT
     {
-        ENTRY_POINT_RICOCHET_CHANCE = 0x2c,
+        MOD_RICOCHET_CHANCE = 0x2c,
     };
 
     static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apPerkOwner, ...);
@@ -993,10 +994,6 @@ public:
                      float afHeight, bool abTargetCaster, bool abOnlyTarget);
 };
 
-enum PLAYER_ACTION
-{
-    PLAYER_ACTION_HIT_DESTRUCTIBLE = 9,
-};
 
 class PlayerCharacter
 {
@@ -1182,11 +1179,11 @@ bool Projectile::ProcessImpacts()
                     NiPointer<TESObjectREFR> spshooter;
                     RefHandleManager::GetSmartPointer(ObjectRefHandle(hShooter), spshooter);
                     Actor* pcollideeActor = spcollidee ? spcollidee->GetAsActor() : 0;
-                    if (pcollideeActor && pcollideeActor->HasPerkEntries(BGSEntryPoint::ENTRY_POINT_RICOCHET_CHANCE))
+                    if (pcollideeActor && pcollideeActor->HasPerkEntries(BGSEntryPoint::MOD_RICOCHET_CHANCE))
                     {
                         float fmaxChance = 1.0f;
                         BGSObjectInstance shooterInstance(spshooter, 0);
-                        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ENTRY_POINT_RICOCHET_CHANCE, pcollideeActor,
+                        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_RICOCHET_CHANCE, pcollideeActor,
                                                         &WeaponSource, &shooterInstance, &fmaxChance);
                         float fminChance = fRicochetMaxChanceMult_uValue_str * fmaxChance;
                         ActorValueInfo* permanentInfo = ActorValue::QInstance().pHEALTH;
@@ -1373,7 +1370,7 @@ bool Projectile::ProcessImpacts()
                             if ((static_cast<unsigned char>(spcollidee->iFormFlags >> 23) & 1) && spshooter &&
                                 spshooter == TESObjectREFR::pPlayerRefr)
                             {
-                                pPlayer->AddPlayerAction(PLAYER_ACTION_HIT_DESTRUCTIBLE, spcollidee);
+                                pPlayer->AddPlayerAction(PLAYER_ACTION_DESTROY_OBJECT, spcollidee);
                             }
                         }
                         if (p3DBefore != spcollidee->TESObjectREFR::Get3D())

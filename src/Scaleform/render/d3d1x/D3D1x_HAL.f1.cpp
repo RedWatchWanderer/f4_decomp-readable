@@ -2339,8 +2339,6 @@ struct ID3D11DeviceContext {
     virtual void OMSetRenderTargets(uint32_t flags, void* data, void* extra) = 0;
 };
 
-struct RefCountImpl;
-
 struct MatrixState {
     uint8_t unk00[0x288];
     RefCountImpl* S3DImpl;

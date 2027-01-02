@@ -3597,7 +3597,7 @@ private:
 
 enum class ENUM_FORM_ID : uint8_t
 {
-    kArmor = 0x1D
+    ARMO_ID = 0x1D
 };
 
 enum class ITEM_REMOVE_REASON
@@ -3724,7 +3724,7 @@ void PlayerCharacter::CopyToInventoryActor(Actor* apInvActor)
         for (unsigned slotIndex = 0; slotIndex < BipedAnim::kSlotCount; ++slotIndex) {
             const BIPOBJECT& slot = spbiped->objects[slotIndex];
             if (slot.item.object && slot.item.object->IsBoundObject() && slot.partClone && pskin != slot.item.object &&
-                (slot.item.object->formType != ENUM_FORM_ID::kArmor ||
+                (slot.item.object->formType != ENUM_FORM_ID::ARMO_ID ||
                  slot.item.object->GetPlayable(slot.item.instanceData))) {
                 apInvActor->AddObjecttoContainer(static_cast<TESBoundObject*>(slot.item.object),
                                                      BSTSmartPointer<ExtraDataList>(), 1, nullptr,
@@ -4940,8 +4940,8 @@ public:
 
 namespace BSContainer {
 enum class ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 }
 
@@ -4949,8 +4949,8 @@ class NiNode : public NiAVObject {
 public:
     template <class Func>
     BSContainer::ForEachResult ForEachChild(const Func& visit) const {
-        auto result = BSContainer::ForEachResult::kContinue;
-        for (uint32_t index = 0; result == BSContainer::ForEachResult::kContinue && index < m_kChildren.m_usSize; ++index) {
+        auto result = BSContainer::ForEachResult::Continue;
+        for (uint32_t index = 0; result == BSContainer::ForEachResult::Continue && index < m_kChildren.m_usSize; ++index) {
             NiAVObject* child = m_kChildren.m_pBase[index].getPtr();
             if (child) {
                 result = visit(child);
@@ -5013,7 +5013,7 @@ void PlayerCharacter::Generate1stTo3rdBoneMap(NiAVObject* ap3rdAV, BSFlattenedBo
     if (NiNode* p3rdNode = ap3rdAV->IsNode()) {
         p3rdNode->ForEachChild([&](NiAVObject* child) -> BSContainer::ForEachResult {
             Generate1stTo3rdBoneMap(child, ap1stBoneTree, ap3rdBoneTree, apNeckAV);
-            return BSContainer::ForEachResult::kContinue;
+            return BSContainer::ForEachResult::Continue;
         });
     }
 }
@@ -8304,14 +8304,14 @@ struct PlayerCharacter {
     uint64_t unk2E8;  // 2E8
     uint64_t pEditorLocForm;  // 2F0
     uint64_t pEditorLocation;  // 2F8
-    AIProcess* inner;  // 300
+    AIProcess* pCurrentProcess;  // 300
 
     void PlayerCharacter_ModAwarePlayerTimer();
 };
 
 void PlayerCharacter::PlayerCharacter_ModAwarePlayerTimer()
 {
-    inner->AIProcess_ModAwarePlayerTimer();
+    pCurrentProcess->AIProcess_ModAwarePlayerTimer();
 }
 }   // namespace ns_PlayerCharacter_ModAwarePlayerTimer
 
@@ -11726,8 +11726,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -11770,7 +11770,7 @@ void PlayerCharacter::SetPlayerStartSpells()
 
         for (TESForm* pForm : BSTSingletonSDMBase_pinstanceS_TESDataHandler->spellArray)
         {
-            if (pForm && SetStartSpellFunctor(pForm) == BSContainer::FER_STOP)
+            if (pForm && SetStartSpellFunctor(pForm) == BSContainer::Stop)
                 break;
         }
     }
@@ -14917,7 +14917,7 @@ extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern float fAICommentTimeWindow_uValue_str;
 
 enum PLAYER_ACTION {
-    kNoPlayerAction = 15,
+    PLAYER_ACTION_TOTAL = 15,
     PLAYER_ACTION_INVALID_MARKER = 16
 };
 
@@ -14939,7 +14939,7 @@ private:
 
     const VTable* vtable;
     unsigned char actorAndPlayerData[0xa64 - sizeof(VTable*)];
-    PlayerActionObject PlayerActionObjectsA[kNoPlayerAction];
+    PlayerActionObject PlayerActionObjectsA[PLAYER_ACTION_TOTAL];
     PLAYER_ACTION eMostRecentAction;
 };
 
@@ -14955,14 +14955,14 @@ void PlayerCharacter::AddPlayerAction(PLAYER_ACTION aeAction, TESObjectREFR* apA
     }
 
     PLAYER_ACTION ecurr = eMostRecentAction;
-    PLAYER_ACTION eprev = kNoPlayerAction;
+    PLAYER_ACTION eprev = PLAYER_ACTION_TOTAL;
     PlayerActionObject& entry = PlayerActionObjectsA[aeAction];
-    while (ecurr < kNoPlayerAction) {
+    while (ecurr < PLAYER_ACTION_TOTAL) {
         if (ecurr == aeAction) {
             if (eMostRecentAction == ecurr) {
-                eMostRecentAction = entry.eNext == PLAYER_ACTION_INVALID_MARKER ? kNoPlayerAction : entry.eNext;
+                eMostRecentAction = entry.eNext == PLAYER_ACTION_INVALID_MARKER ? PLAYER_ACTION_TOTAL : entry.eNext;
             } else {
-                PlayerActionObjectsA[eprev].eNext = entry.eNext == PLAYER_ACTION_INVALID_MARKER ? kNoPlayerAction : entry.eNext;
+                PlayerActionObjectsA[eprev].eNext = entry.eNext == PLAYER_ACTION_INVALID_MARKER ? PLAYER_ACTION_TOTAL : entry.eNext;
             }
             break;
         }
@@ -16756,8 +16756,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -16871,8 +16871,8 @@ protected:
     {
         const_iterator it = begin();
         const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
             eResult = aFunctor(it->kKey, it->kValue);
     }
 
@@ -21727,7 +21727,6 @@ void PlayerCharacter::AddRumorInfo(TESTopicInfo* apInfo)
 }   // namespace ns_PlayerCharacter_AddRumorInfo
 
 // @f4 0x140eb8a10  game/ai/PlayerCharacter.cpp:14783
-class PlayerCharacter;
 
 // src: PDB 1.10.155 (the name). Resets the 32-bit value at
 // +0x9e8 when the pointer at +0x9d8 is set.
@@ -24278,8 +24277,6 @@ enum QUEST_TYPE
     QTYPE_DLC03 = 10,
     QTYPE_COUNT = 11
 };
-
-class TESQuest;
 
 class TESQuest;
 

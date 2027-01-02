@@ -57,7 +57,7 @@ class BSPathingAvoidNode
 public:
     enum AVOID_NODE_TYPE
     {
-        AVOID_SPHERE = 0
+        AVOID_NODE_SPHERE = 0
     };
 
     void Read(BSPathingStreamRead& arStream);

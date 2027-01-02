@@ -329,7 +329,7 @@ namespace UserEvents
     {
         ICI_MAIN_GAMEPLAY = 0,
         ICI_CONSOLE = 6,
-        ICID_COUNT = 0x21,
+        ICI_COUNT = 0x21,
     };
 }
 
@@ -375,7 +375,7 @@ void ControlMap::PushInputContext(UserEvents::INPUT_CONTEXT_ID aeNewActiveContex
 {
     const UserEvents::INPUT_CONTEXT_ID eNewContext = aeNewActiveContext;
     nsControlMap_ContextArrayLock.LockForWrite();
-    if (ContextPriorityStack.size < MAX_CONTEXT_DEPTH && eNewContext < UserEvents::ICID_COUNT)
+    if (ContextPriorityStack.size < MAX_CONTEXT_DEPTH && eNewContext < UserEvents::ICI_COUNT)
     {
         if (ContextPriorityStack.size && eNewContext == UserEvents::ICI_MAIN_GAMEPLAY)
             ContextPriorityStack.Insert(0, aeNewActiveContext);

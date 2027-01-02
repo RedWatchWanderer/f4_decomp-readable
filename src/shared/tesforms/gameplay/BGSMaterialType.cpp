@@ -1107,8 +1107,6 @@ template void BSTDefaultScatterTable<unsigned int, BGSMaterialType*>::TableKerne
 void BSTScatterTableKernel_NoOpFunctor_uint_BGSMaterialType()
 {
 }
-class BGSMaterialType;
-template void BSTDefaultScatterTable<unsigned int, BGSMaterialType*>::TableKernel::NoOpFunctor(const unsigned int&, BGSMaterialType* const&);
 
 // @f4 0x1404b4320  shared/tesforms/gameplay/BGSMaterialType.h:65
 struct Record

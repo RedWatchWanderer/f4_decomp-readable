@@ -13,7 +13,7 @@ class TESIdleForm;
 
 class ActionInput {
 public:
-  enum ACTIONPRIORITY { Immediate = 0, Normal = 2 };
+  enum ACTIONPRIORITY { AP_IMPERATIVE = 0, AP_TRY = 2 };
   struct Data {
     union {
       float f;
@@ -201,7 +201,7 @@ void StopFlight(Actor *actor, bool abImmediate) {
   ObjectHandle handle;
   Actor_SetFlyState(&self, abImmediate ? FLY_STATE_NONE : FLY_STATE_LANDING);
   BGSDefaultObjectManager &defaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-  TESActionData actionData(ActionInput::Immediate, &self, defaults.objects[78],
+  TESActionData actionData(ActionInput::AP_IMPERATIVE, &self, defaults.objects[78],
                            0, ActionInput::Data(0.0f));
   BSTSmartPointer<BSPathingRequest> sprequest;
   Actor_GetCurrentActorMover(actor)->GetCurrentRequest(sprequest);

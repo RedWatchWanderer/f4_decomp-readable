@@ -230,7 +230,6 @@ public:
     uint32_t m_actualChunkSize;
 };
 
-
 class ExtraPowerLinks : public BSExtraData {
 public:
     struct Element {
@@ -557,7 +556,6 @@ struct BSExtraData
 // Interface subobject of the animation graph holder.  src: PDB 1.10.155
 struct IAnimationGraphManagerHolderVtbl;
 
-
 // Holds the animation graph manager of an object.  src: PDB 1.10.155
 class SimpleAnimationGraphManagerLoadingTask;
 struct SimpleAnimationGraphManagerHolder
@@ -600,7 +598,6 @@ struct BSTObjectArena
     char* pCurrHeadPos;        // 28
     unsigned int Size;         // 30
 };
-
 
 // Preloads the animation graphs an extra-data record needs.  src: PDB 1.10.155
 struct ExtraAnimGraphPreload : BSExtraData, SimpleAnimationGraphManagerHolder
@@ -690,7 +687,6 @@ enum IO_TASK_PRIORITY
     IO_TASK_PRIORITY_7 = 7
 };
 
-
 struct BSTSmartPointerIntrusiveRefCount
 {
     template <class T>
@@ -741,7 +737,6 @@ public:
     BSAnimationGraphManager* m_pad08;
     SimpleAnimationGraphManagerLoadingTask* m_pad10;
 };
-
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -874,7 +869,6 @@ struct NiRefObject
     virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
-
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1443,12 +1437,10 @@ namespace BSContainer
     };
 }
 
-
 namespace BSStringPool
 {
     class Entry;
 }
-
 
 // src: PDB 1.10.155 (the intrusive reference-count policy: Acquire and Release with their parameters)
 template <class T>
@@ -1478,7 +1470,6 @@ namespace ExtraAnimSounds
         unsigned int DescriptorID;
     };
 }
-
 
 // src: PDB 1.10.155 (base, the virtual destructor, SaveString and its parameters, the SaveSimpleData template,
 // ExpandBuffer and its parameter, members at their offsets, the size, 0x18); SaveSimpleData grows the buffer
@@ -2217,7 +2208,6 @@ struct hknpBodyId
 
 struct hkMemoryAllocator;
 
-
 struct hkLocalArray_hknpBodyId
 {
     void* m_data;
@@ -2591,7 +2581,6 @@ private:
     void ConstructItems(uint32_t index, uint32_t count, A1 first, A2 second, A3 third);
 };
 
-
 // src: PC_PDB_2019 0x1400cb420
 template <>
 template <>
@@ -2824,7 +2813,6 @@ struct AllocatorFunctorStorage
     const void* vftable;
     KeywordFormArray* allocator;
 };
-
 
 // TESObjectREFR  // src: PDB 1.10.155
 struct TESObjectREFR
@@ -3059,7 +3047,6 @@ public:
     }
 };
 
-
 template<class T, class F, class A, class B>
 // src: PC_PDB_2019 0x1400cbd00
 bool CompareArrays(const BSTArray<T, A>& arArray, const BSTArray<T, B>& arOtherArray, const F& arFunctor) {
@@ -3208,7 +3195,6 @@ public:
         return static_cast<const T*>(this->GetData())[index];
     }
 };
-
 
 template<class T, class Compare, class LeftAllocator, class RightAllocator>
 // src: PC_PDB_2019 0x1400cbea0
@@ -3521,7 +3507,6 @@ public:
         T* ptr;
     };
 
-
     void RemoveFast(uint32_t index, uint32_t count)
     {
         uint32_t moveCount = count;
@@ -3680,7 +3665,6 @@ void BSTArray_ConstructItems_BSStaticStringT(BSTArray_BSStaticStringT_260_BSScra
 namespace ns_BSTArray_ConstructItems_ExtraDataObjects {
 void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* source) throw();
 
-
 // Two strings that belong together.
 struct BSTTuple_BSFixedString_BSFixedString {
     BSTTuple_BSFixedString_BSFixedString(const BSFixedString& first, const BSFixedString& second) throw() : First(first), Second(second) {}
@@ -3836,7 +3820,6 @@ struct SubgraphHandle
 
     uint64_t uiHandle;
 };
-
 
 // A heap allocator with a local buffer of N bytes, used until the array outgrows it (top bit of the size).
 template <int N>
@@ -5357,7 +5340,6 @@ namespace ns_BGSLoadGameBuffer_LoadFormID_BGSProjectile {
 // Reads a form ID from the function's variable (a_form receives the BGSProjectile it resolves to, null when it is not
 // a projectile) and returns whether the read succeeded.
 
-
 class BGSProjectile : public TESForm  // src: RTTI
 {
 public:
@@ -5475,7 +5457,6 @@ public:
 	uint8_t ExtendedBuffer[0x18];
 	uint32_t iSize;  // 18
 };
-
 
 class ExtraLinkedRef
 {
@@ -5633,6 +5614,20 @@ bool RemoveFirstEqualFast_BGSKeyword_BSScrapArrayAllocator_BGSKeyword(BSTArray_B
 
 // @f4 0x1400cf8e0  shared/misc/GlobalFunc.h:166
 namespace ns_ReplaceTagsWithText_BaseNameParserFunc {
+class MemoryManager {
+public:
+  static void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
+  ScrapHeap *GetThreadScrapHeap();
+};
+extern char MemoryManager_Instance_cbuffer[];
+extern unsigned int MemoryManager_Instance_uiinitFence;
+
+inline MemoryManager &GetMemoryManager() {
+  if (MemoryManager_Instance_uiinitFence != 2)
+    MemoryManager::MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+  return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
+}
+
 class BSString {
 public:
   char *pString;
@@ -5672,7 +5667,7 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
   if (!strchr(aInOutText.c_str(), '<'))
     return;
   unsigned uibuffsize = aInOutText.length() + 1;
-  char *pbuffer = (char *)MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uibuffsize, 8);
+  char *pbuffer = (char *)GetMemoryManager().GetThreadScrapHeap()->Allocate(uibuffsize, 8);
   strcpy_s(pbuffer, uibuffsize, aInOutText.c_str());
   aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_Set("", 0);
   char *cursor = pbuffer;
@@ -5730,7 +5725,7 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
     open = strchr(cursor, '<');
   }
   aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(cursor);
-  MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pbuffer);
+  GetMemoryManager().GetThreadScrapHeap()->Deallocate(pbuffer);
 }
 
 template void ReplaceTagsWithText<BaseNameParserFunc>(BSString &, BaseNameParserFunc &);
@@ -5747,6 +5742,23 @@ namespace ns_ReplaceTagsWithText_TextPairParserFunc {
 // src: PDB 1.10.155 (MemoryManager::Instance, BSStringT's template arguments, members and member functions,
 //      TextPairParserFunc and its operator(), the parameter names)
 
+extern char MemoryManager_Instance_cbuffer[];
+extern unsigned int MemoryManager_Instance_uiinitFence;
+
+class MemoryManager
+{
+public:
+    static MemoryManager& Instance()
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
+    }
+    ScrapHeap* GetThreadScrapHeap();
+
+protected:
+    static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
+};
 
 template <>
 class BSStringT<char, -1, DynamicMemoryManagementPol>
@@ -5794,19 +5806,19 @@ void ReplaceTagsWithText_TextPairParserFunc(BSString& aInOutText, TextPairParser
     aInOutText.Set("", 0);
 
     char* ptext = pbuffer;
-    char* ptag = strchr(pbuffer, '<');
-    while (ptag)
+    char* pTagStart = strchr(pbuffer, '<');
+    while (pTagStart)
     {
         bool bReplaced = false;
-        char* ptagend = strchr(ptag, '>');
-        if (ptagend)
+        char* pTagEnd = strchr(pTagStart, '>');
+        if (pTagEnd)
         {
-            *ptagend = 0;
-            char* psubtag = strchr(ptag, '.');
-            if (psubtag && psubtag > ptagend)
+            *pTagEnd = 0;
+            char* psubtag = strchr(pTagStart, '.');
+            if (psubtag && psubtag > pTagEnd)
                 psubtag = NULL;
-            char* plabel = strchr(ptag, '=');
-            if (plabel && plabel > ptagend)
+            char* plabel = strchr(pTagStart, '=');
+            if (plabel && plabel > pTagEnd)
                 plabel = NULL;
             if (psubtag)
                 *psubtag++ = 0;
@@ -5824,10 +5836,10 @@ void ReplaceTagsWithText_TextPairParserFunc(BSString& aInOutText, TextPairParser
                 }
             }
 
-            const char* pswaptext = arReplaceFunc.TextPairParserFunc_operator_call(ptag + 1, psubtag, plabel);
+            const char* pswaptext = arReplaceFunc.TextPairParserFunc_operator_call(pTagStart + 1, psubtag, plabel);
             if (pswaptext)
             {
-                *ptag = 0;
+                *pTagStart = 0;
                 aInOutText += ptext;
                 unsigned int uiStart = 0;
                 if (bforcecap)
@@ -5835,12 +5847,12 @@ void ReplaceTagsWithText_TextPairParserFunc(BSString& aInOutText, TextPairParser
                 aInOutText += pswaptext;
                 if (bforcecap && *pswaptext && !isupper(static_cast<unsigned char>(*pswaptext)))
                     aInOutText.SetChar(uiStart, static_cast<char>(toupper(static_cast<unsigned char>(*pswaptext))));
-                ptext = ptagend + 1;
+                ptext = pTagEnd + 1;
                 bReplaced = true;
             }
             else
             {
-                *ptagend = '>';
+                *pTagEnd = '>';
                 if (psubtag)
                     psubtag[-1] = '.';
                 if (plabel)
@@ -5849,12 +5861,12 @@ void ReplaceTagsWithText_TextPairParserFunc(BSString& aInOutText, TextPairParser
         }
         if (!bReplaced)
         {
-            *ptag = 0;
+            *pTagStart = 0;
             aInOutText += ptext;
             aInOutText += "<";
-            ptext = ptag + 1;
+            ptext = pTagStart + 1;
         }
-        ptag = strchr(ptext, '<');
+        pTagStart = strchr(ptext, '<');
     }
     aInOutText += ptext;
     MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pbuffer);
@@ -6828,7 +6840,6 @@ public:
 // The thread-local slot of the thread's memory router (its stack allocator comes first).  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-
 // Frees numElements Ts taken from the thread's Havok stack allocator (blocks are 128-byte multiples).
 // src: modding community (Buffout 4 PDB)
 template <class T>
@@ -7055,60 +7066,6 @@ Obj* BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_ctor_uint(Obj* self, uint
     return self;
 }
 }   // namespace ns_BSTArray_BGSLocationRefType_BSTArrayHeapAllocator_ctor_uint
-
-// @f4 0x1400d1200  bscore/BSTArray.inl:72
-namespace ns_BSTArray_BSMagicShaderParticles_BSTSmallArrayHeapAllocator_40_ctor {
-template <uint32_t InlineBytes>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacityAndFlags;
-    union
-    {
-        void* heapStorage;
-        uint64_t inlineStorage[InlineBytes / sizeof(uint64_t)];
-    };
-};
-
-template <class Allocator>
-class BSTArrayAllocatorFunctor
-{
-public:
-    virtual bool Reserve(uint32_t capacity, uint32_t elementSize);
-    Allocator* allocator;
-};
-
-struct BSTArrayBase
-{
-    uint32_t iSize;
-};
-
-BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* size);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* size,
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<40> >* allocator,
-    uint32_t capacity, uint32_t elementSize);
-
-struct SmallPointerArray
-{
-    BSTSmallArrayHeapAllocator<40> allocator;
-    BSTArrayBase size;
-};
-
-SmallPointerArray* BSTArray_BSMagicShaderParticles_BSTSmallArrayHeapAllocator_40_ctor(SmallPointerArray* array,
-    uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    array->allocator.capacityAndFlags = 0x80000000u;
-    BSTArrayBase_ctor(&array->size);
-
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<40> > reserve;
-    const uint32_t requiredCapacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    array->size.iSize = 0;
-    reserve.allocator = &array->allocator;
-    if (BSTArrayBase_InitialReserve(&array->size, &reserve, requiredCapacity, sizeof(void*)) && aiInitialSize)
-        array->size.iSize = aiInitialSize;
-    return array;
-}
-}   // namespace ns_BSTArray_BSMagicShaderParticles_BSTSmallArrayHeapAllocator_40_ctor
 
 // @f4 0x1400d1290  bscore/BSTArray.inl:43
 namespace ns_BSTArray_DismemberedLimb_BSTArrayHeapAllocator_ctor {
@@ -7414,34 +7371,6 @@ Obj* BSTArray_MarkerUsedData_BSTArrayHeapAllocator_ctor(Obj* self)
     return self;
 }
 }   // namespace ns_BSTArray_MarkerUsedData_BSTArrayHeapAllocator_ctor
-
-// @f4 0x1400d1620  bscore/BSTArray.inl:43
-namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_ctor_ExtraDataObjects {
-extern "C" void BSTArrayBase_ctor(void* p);
-
-struct S { uint32_t f0; char pad[0x14]; };
-
-S* BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_ctor_ExtraDataObjects(S* self)
-{
-    self->f0 = 0x80000000;
-    BSTArrayBase_ctor((char*)self + 0x18);
-    return self;
-}
-}   // namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_ctor_ExtraDataObjects
-
-// @f4 0x1400d1650  bscore/BSTArray.inl:43
-namespace ns_BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_ctor {
-extern "C" void BSTArrayBase_ctor(void* p);
-
-struct S { uint32_t f0; char pad[0x14]; };
-
-S* BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_ctor(S* self)
-{
-    self->f0 = 0x80000000;
-    BSTArrayBase_ctor((char*)self + 0x18);
-    return self;
-}
-}   // namespace ns_BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_ctor
 
 // @f4 0x1400d1680  bscore/BSTArray.inl:56
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
@@ -8642,7 +8571,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-
 template class BSTArray<BSTSmallArray<SubgraphHandle, 2>, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_BSTSmallArray_SubgraphHandle_2_BSTArrayHeapAllocator_dtor
 
@@ -9082,7 +9010,6 @@ namespace ns_DismemberedLimb_dtor {
 extern void BSFixedString_dtor(void*);
 extern void BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_dtor(void*);
 
-
 void DismemberedLimb_dtor(DismemberedLimb* self)
 {
     BSFixedString_dtor((char*)self + 0x18);
@@ -9094,7 +9021,6 @@ void DismemberedLimb_dtor(DismemberedLimb* self)
 namespace ns_ExtraCellGrassData_dtor {
 // addr: 0x1400d3ae0
 // src: RTTI
-
 
 extern void* BSExtraData_vftable[];
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -9842,7 +9768,6 @@ namespace ns_BaseNameParserFunc_operator_call {
 // empty; any other key, or an empty string, gives null.
 
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* lhs, const char* rhs);
-
 
 // src: reasoned name (BSStringT-style string: data pointer, 16-bit length with 0xffff = not cached)
 struct BaseNameString
@@ -10891,8 +10816,11 @@ struct IOTask
     int iRefCount; // +0x30
 };
 
-
+extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSExtraData_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 
 void* ExtraFurnitureEntryData_scalar_deleting_dtor(ExtraFurnitureEntryData* apArg1, int apArg2)
 {
@@ -10907,7 +10835,11 @@ void* ExtraFurnitureEntryData_scalar_deleting_dtor(ExtraFurnitureEntryData* apAr
     apArg1->m0 = BSExtraData_vftable;
     if ((apArg2 & 1) != 0)
     {
-        operator delete(apArg1);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -11064,8 +10996,11 @@ struct TBO_InstanceData
     int uiRefCount; // +0x8
 };
 
-
+extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSExtraData_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 
 void* ExtraInstanceData_scalar_deleting_dtor(ExtraInstanceData* apArg1, int apArg2)
 {
@@ -11080,7 +11015,11 @@ void* ExtraInstanceData_scalar_deleting_dtor(ExtraInstanceData* apArg1, int apAr
     apArg1->m0 = BSExtraData_vftable;
     if ((apArg2 & 1) != 0)
     {
-        operator delete(apArg1);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -11260,9 +11199,12 @@ struct NiLight
     int m_uiRefCount; // +0x8
 };
 
-
+extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSExtraData_vftable[];
 extern unsigned char ExtraLight_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 
 void* ExtraLight_scalar_deleting_dtor(ExtraLight* apArg1, int apArg2)
 {
@@ -11278,16 +11220,20 @@ void* ExtraLight_scalar_deleting_dtor(ExtraLight* apArg1, int apArg2)
     }
     if (apArg1->LightData_spLight != 0)
     {
-        NiLight* oldLight = apArg1->LightData_spLight;
+        NiLight* value3 = apArg1->LightData_spLight;
         if (_InterlockedDecrement((long*)&apArg1->LightData_spLight->m_uiRefCount) == 0)
         {
-            oldLight->DeleteThis();
+            value3->DeleteThis();
         }
     }
     apArg1->m0 = BSExtraData_vftable;
     if ((apArg2 & 1) != 0)
     {
-        operator delete(apArg1);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -12424,43 +12370,6 @@ void* RagDollData_scalar_deleting_dtor(void* object, unsigned int flags)
 // @f4 0x1400d7cd0  bscore/BSTArray.inl:584
 template unsigned int BSTArray<float, BSTArrayHeapAllocator>::Add(const float&);
 
-// @f4 0x1400d7d30  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSMagicShaderParticles_BSTSmallArrayHeapAllocator_40_Add {
-// src: reasoned name (BSTSmallArray<T*, 40-byte inline buffer>::push_back): appends a copy of the pointer and
-// returns its index, or -1 if the block could not grow.
-
-// The heap-or-inline block of a BSTSmallArray: the top bit of the capacity word marks the inline buffer.
-// src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<40> > vtable)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacity;
-    union
-    {
-        void* heap;
-        char local[N];
-    };
-};
-
-class PointerSmallArray : public BSTSmallArrayHeapAllocator<40>, public BSTArrayBase
-{
-public:
-    uint32_t PushBack(void* const& item);
-};
-
-uint32_t PointerSmallArray::PushBack(void* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<40> > functor(this);
-    uint32_t iindex = AddUninitialized(functor, capacity & 0x7FFFFFFF, sizeof(void*));
-    if (iindex != 0xFFFFFFFF) {
-        void** items = (capacity & 0x80000000) ? (void**)local : (void**)heap;
-        new (&items[iindex]) (void*)(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSMagicShaderParticles_BSTSmallArrayHeapAllocator_40_Add
-
 // @f4 0x1400d7db0  bscore/BSTArray.inl:584
 template unsigned int BSTArray<DismemberedLimb*, BSTArrayHeapAllocator>::Add(DismemberedLimb* const&);
 
@@ -12561,48 +12470,6 @@ uint32_t BSTArray_SubGraphData_BSTSmallArrayHeapAllocator_112_Add(void* self, co
     return iindex;
 }
 }   // namespace ns_BSTArray_SubGraphData_BSTSmallArrayHeapAllocator_112_Add
-
-// @f4 0x1400d8210  bscore/BSTArray.inl:584
-namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_8_Add {
-// The allocator of a small array: the capacity in the top bit of the first word, then either the inline
-// storage or the heap block the entries were moved to.
-// src: RTTI (BSTSmallArrayHeapAllocator class template)
-template <int InlineBytes>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacityAndStorage;  // 0x00, bit 31 set while the entries are still inline
-    union
-    {
-        void* inlineEntries[InlineBytes / sizeof(void*)];  // 0x08
-        void** heapEntries;                                // 0x08
-    };
-};
-
-typedef BSTSmallArrayHeapAllocator<8> SmallPointerStorage;
-typedef BSTArrayAllocatorFunctor<SmallPointerStorage> SmallPointerAllocator;
-
-// An array of up to 1 pointers held inline, growing to a heap block as needed.
-class SmallPointerArray : public SmallPointerStorage
-{
-public:
-    BSTArrayBase base;  // 0x10
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_8_Add(SmallPointerArray* array, void* const& aValue)
-{
-    const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
-    SmallPointerAllocator allocator(array);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (iindex != uint32_t(-1))
-    {
-        void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_8_Add
 
 // @f4 0x1400d8290  bscore/BSTArray.inl:602
 template unsigned int BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Add(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>&&);

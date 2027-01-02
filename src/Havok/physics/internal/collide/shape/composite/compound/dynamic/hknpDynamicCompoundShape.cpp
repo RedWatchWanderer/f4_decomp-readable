@@ -249,7 +249,7 @@ struct Record {
 };
 
 struct hkAabb {
-    __m128 head;
+    __m128 m_min;
     uint32_t unk10;
     uint32_t unk14;
     uint32_t unk18;
@@ -297,7 +297,7 @@ void hknpDynamicCompoundShape_getInstanceAabb(const hknpDynamicCompoundShape* so
     __m128i tail = _mm_load_si128(reinterpret_cast<const __m128i*>(&value.unk10));
     _mm_store_ps(reinterpret_cast<float*>(&aabbOut.unk10),
                  _mm_castsi128_ps(_mm_srli_si128(_mm_slli_si128(tail, 4), 4)));
-    aabbOut.head = value.head;
+    aabbOut.m_min = value.m_min;
 }
 }   // namespace ns_hknpDynamicCompoundShape_getInstanceAabb
 
@@ -1193,7 +1193,6 @@ protected:
 public:
     hknpDynamicCompoundShapeData* m_boundingVolumeData;
 };
-class hkRefCountedProperties;
 struct hknpShapeInstanceIdDiscriminant
 {
 };
@@ -18462,7 +18461,6 @@ public:
   __declspec(align(16)) hkArray<hknpShapeInstance> m_instances;
 };
 class hknpDynamicCompoundShape : public hknpCompoundShape {};
-struct hknpShapeKeyMask;
 struct hknpDynamicCompoundShapeInternals;
 template <class Internals> class hknpCompoundShapeInternals {
 public:
@@ -18995,7 +18993,6 @@ public:
   __declspec(align(16)) hkArray<hknpShapeInstance> m_instances;
 };
 class hknpDynamicCompoundShape : public hknpCompoundShape {};
-struct hknpShapeKeyMask;
 struct hknpDynamicCompoundShapeInternals;
 template <class Internals> class hknpCompoundShapeInternals {
 public:

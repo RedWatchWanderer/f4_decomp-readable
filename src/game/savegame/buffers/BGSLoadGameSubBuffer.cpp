@@ -1188,13 +1188,13 @@ void QueuedSubBufferLoadFunctor::operator()(TESForm* apForm, BGSLoadGameSubBuffe
         {
             switch (eType)
             {
-            case 0: // QUEUED_SUB_BUFFER_ANIMATION
+            case QUEUED_SUB_BUFFER_ANIMATION: // QUEUED_SUB_BUFFER_ANIMATION
                 if (form65 != nullptr)
                     BGSLoadGameSubBuffer_DeleteBuffer(&aBuffer);
                 else
                     ExtraDataList_SetSavedAnimation(pref->spExtraList, &aBuffer);
                 return;
-            case 1: // QUEUED_SUB_BUFFER_CHAR_CONTROLLER
+            case QUEUED_SUB_BUFFER_CHAR_CONTROLLER: // QUEUED_SUB_BUFFER_CHAR_CONTROLLER
             {
                 char* pBuffer = aBuffer.pBuffer;
                 if (MemoryManager_Instance_uiinitFence != 2)
@@ -1202,7 +1202,7 @@ void QueuedSubBufferLoadFunctor::operator()(TESForm* apForm, BGSLoadGameSubBuffe
                 MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pBuffer, false);
                 return;
             }
-            case 2: // QUEUED_SUB_BUFFER_HAVOK_DATA
+            case QUEUED_SUB_BUFFER_HAVOK_DATA: // QUEUED_SUB_BUFFER_HAVOK_DATA
                 ExtraDataList_SetSavedHavokData(pref->spExtraList, &aBuffer);
                 return;
             default:
@@ -1212,13 +1212,13 @@ void QueuedSubBufferLoadFunctor::operator()(TESForm* apForm, BGSLoadGameSubBuffe
     }
     switch (eType)
     {
-    case 0:
+    case QUEUED_SUB_BUFFER_ANIMATION:
         BGSLoadGameSubBuffer_LoadAnimation(&aBuffer, apForm);
         return;
-    case 1:
+    case QUEUED_SUB_BUFFER_CHAR_CONTROLLER:
         BGSLoadGameSubBuffer_LoadCharController(&aBuffer, apForm);
         return;
-    case 2:
+    case QUEUED_SUB_BUFFER_HAVOK_DATA:
         BGSLoadGameSubBuffer_LoadHavokData(&aBuffer, apForm);
         return;
     default:

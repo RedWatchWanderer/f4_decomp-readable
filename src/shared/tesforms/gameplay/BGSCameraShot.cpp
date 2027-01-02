@@ -1353,7 +1353,7 @@ struct BGSCameraShotContext {
     uint32_t hTargetRef;
     NiPointer<NiAVObject> spCameraNode;
     NiPointer<NiAVObject> spImagespaceTarget;
-    NiPointer<NiAVObject> effectTarget;
+    NiPointer<NiAVObject> hCameraHandle;
     BSFixedString PrevCameraModel;
     uint32_t eCamUser;
     float fTargetOffscreenBorder;
@@ -1386,7 +1386,7 @@ BGSCameraShotContext* BGSCameraShotContext::BGSCameraShotContext_ctor() {
     hTargetRef = 0;
     spCameraNode = 0;
     spImagespaceTarget = 0;
-    effectTarget = 0;
+    hCameraHandle = 0;
     PrevCameraModel.Init();
     eCamUser = 0;
     bResetSprings = true;

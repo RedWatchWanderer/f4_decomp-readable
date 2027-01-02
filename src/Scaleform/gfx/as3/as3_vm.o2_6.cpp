@@ -671,8 +671,6 @@ protected:
     unsigned char unknown018[0x10];
 };
 
-class MovieImpl;
-
 class InteractiveObject;
 class AvmDisplayObjBase;
 class EventId;
@@ -962,8 +960,6 @@ public:
     virtual void OnEventUnload() = 0;
     virtual bool OnUnloading(bool) = 0;
 };
-
-class AvmInteractiveObjBase;
 
 namespace AS3
 {

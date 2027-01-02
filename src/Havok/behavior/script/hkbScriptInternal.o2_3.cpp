@@ -3224,8 +3224,6 @@ struct GlobalState {
     HksObject typeNames[16];
 };
 
-struct lua_State;
-
 }  // namespace hkbInternal
 
 static __forceinline uint32_t getType(hkbInternal::HksObject o) { return o.t & 0xfU; }
@@ -3423,8 +3421,6 @@ struct GlobalState {
     uint8_t unk1d8[0x1e0];
     HksObject typeNames[16];
 };
-
-struct lua_State;
 
 }  // namespace hkbInternal
 

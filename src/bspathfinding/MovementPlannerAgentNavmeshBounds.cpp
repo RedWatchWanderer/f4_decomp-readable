@@ -134,7 +134,6 @@ struct MovementPlannerAgentNavmeshBounds
     BSPathingSolution* spPath_pPtr; // +0x308
 };
 
-
 struct NavmeshBoundsBuildObstacleOperation
 {
     int uiRefCount; // +0x0
@@ -144,10 +143,13 @@ struct NavmeshBoundsBuildObstacleOperation
     unsigned char Location[0x30]; // +0x2c0
 };
 
-
+extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MovementPlannerAgentNavmeshBounds_vftable_MovementAgent[];
 extern unsigned char MovementPlannerAgentNavmeshBounds_vftable_IMovementPlannerAgent[];
 extern unsigned char MovementPlannerAgentNavmeshBounds_vftable_IMovementPathManagerAgent[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingLocation_dtor(void*);
 void* BSPathingSolution_dtor(void*);
 void MovementAgent_dtor(MovementPlannerAgentNavmeshBounds*);
@@ -171,7 +173,11 @@ MovementPlannerAgentNavmeshBounds::~MovementPlannerAgentNavmeshBounds()
         if (_InterlockedDecrement((long*)&this->spPath_pPtr->uiRefCount) == 0)
         {
             BSPathingSolution_dtor(value);
-            MemoryManager::Instance().Deallocate(value, false);
+            if (MemoryManager_Instance_uiinitFence != 2)
+            {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
         }
         value5 = value;
     }
@@ -184,7 +190,11 @@ MovementPlannerAgentNavmeshBounds::~MovementPlannerAgentNavmeshBounds()
         {
             BSPathingLocation_dtor(value7->Location);
             BSTArray_dtor_VelocityObstacle(&value7->m8);
-            MemoryManager::Instance().Deallocate(value7, false);
+            if (MemoryManager_Instance_uiinitFence != 2)
+            {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value7, 0);
         }
         value12 = value7;
     }
@@ -630,7 +640,6 @@ struct BSTSmallArray : BSTArray<T, N>
 {
 };
 
-
 // src: PDB 1.10.155
 struct NavmeshBoundsBuildObstacleOperation : BSIntrusiveRefCounted
 {
@@ -763,7 +772,6 @@ class BSPathingLocation {
 public:
     NiPoint3 Location;
 };
-
 
 namespace {
 // Walks a polygon's edges and records whether the path from the closest point crosses one.
@@ -1136,127 +1144,6 @@ void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
 }
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementPlannerAgentNavmeshBounds
 
-// @f4 0x14254a220  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentNavmeshBounds {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementPlannerAgentNavmeshBounds;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentNavmeshBounds, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public BSTDerivedCreator<MovementPlannerAgentNavmeshBounds, MovementAgent > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<MovementAgent>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<MovementPlannerAgentNavmeshBounds, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentNavmeshBounds, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<MovementPlannerAgentNavmeshBounds, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentNavmeshBounds, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentNavmeshBounds
-
-// @f4 0x14254a270  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentNavmeshBounds {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementAgent;
-class MovementPlannerAgentNavmeshBounds;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentNavmeshBounds, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentNavmeshBounds
-
 // @f4 0x14254a2c0  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementPlannerAgentNavmeshBounds_ctor {
 // Vtables stored into the object during construction.
@@ -1594,8 +1481,6 @@ public:
     float y;
 };
 
-
-
 namespace
 {
 // Tests a path edge against the edges of the path's sampled points.
@@ -1653,6 +1538,12 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementPlannerAgentNavmeshBound
 
 // @f4 0x14254aa20
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPlannerAgentNavmeshBounds {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1668,7 +1559,9 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -1676,6 +1569,12 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 
 // @f4 0x14254aa70
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPlannerAgentNavmeshBounds {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1691,7 +1590,9 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -1802,39 +1703,6 @@ void SlotSmallArray::BSTArray_ConstructDefaultItems_VelocityObstacle_672(uint32_
     }
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_VelocityObstacle_672
-
-// @f4 0x14254acf0  bssystem/bstcreatefactory.h:110
-// src: reasoned name unknown; kept as the placeholder.
-// Creator slot that allocates a 0x318-byte MovementPlannerAgentNavmeshBounds and constructs it.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-void* MovementPlannerAgentNavmeshBounds_ctor(void* self);
-
-void* BSTDerivedCreator_MovementPlannerAgentNavmeshBounds_MovementAgent_Create()
-{
-    void* mem = operator new(0x318);
-    if (mem)
-        return MovementPlannerAgentNavmeshBounds_ctor(mem);
-    return nullptr;
-}
-
-// @f4 0x14254ad40  bssystem/bstcreatefactory.h:111
-#pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef MovementAgent_DESTRUCTOR_DECLARED
-#define MovementAgent_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_Destroy_MovementPlannerAgentNavmeshBounds(void*, MovementAgent* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x14254ad60  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -1998,7 +1866,6 @@ public:
         uint8_t localBuf[672];
     };
 };
-
 
 struct Elem {
     uint8_t unk00[0xa8];
@@ -2165,7 +2032,6 @@ void atexit_autoRegisterMovementPlannerAgentNavmeshBounds()
 }
 
 // @f4 0x142c03a70
-
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 extern void* fNavmeshBoundsActorRadiusMultiplierSC;

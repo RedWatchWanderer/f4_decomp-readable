@@ -411,7 +411,7 @@ namespace ns_BSPlatform_BSCreationClubManager_OnGetPurchasedCreationsList {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 namespace bnet {
-enum BNetError : unsigned long long { BNETERROR_NONE = 0 };
+enum BNetError : unsigned long long { Success = 0 };
 class HttpResponseInfo;
 
 class UgcContent {
@@ -585,7 +585,7 @@ namespace ns_BSPlatform_BSCreationClubManager_OnGetFeaturedCreationsList {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 namespace bnet {
-enum BNetError : unsigned long long { BNETERROR_NONE = 0 };
+enum BNetError : unsigned long long { Success = 0 };
 class HttpResponseInfo;
 
 class UgcContent {
@@ -743,7 +743,7 @@ namespace ns_BSPlatform_BSCreationClubManager_OnSearchCreations {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 namespace bnet {
-enum BNetError : unsigned long long { BNETERROR_NONE = 0 };
+enum BNetError : unsigned long long { Success = 0 };
 class HttpResponseInfo;
 
 class UgcContent {
@@ -1100,7 +1100,7 @@ namespace ns_BSPlatform_BSCreationClubManager_OnGetCreationsListFromVccsEntitlem
 #define BSTARRAY_SPECIAL_MEMBERS
 
 namespace bnet {
-enum BNetError : unsigned long long { BNETERROR_NONE = 0 };
+enum BNetError : unsigned long long { Success = 0 };
 class HttpResponseInfo;
 
 class UgcContent {
@@ -1601,7 +1601,7 @@ namespace ns_BSPlatform_BSCreationClubManager_OnGetAuthoredCreationsList {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 namespace bnet {
-enum BNetError : unsigned long long { BNETERROR_NONE = 0 };
+enum BNetError : unsigned long long { Success = 0 };
 class HttpResponseInfo;
 
 class UgcContent {
@@ -4404,7 +4404,7 @@ public:
 
 enum BNetError : unsigned __int64
 {
-    kNoError = 0
+    Success = 0
 };
 
 namespace _impl
@@ -4556,7 +4556,7 @@ public:
 
 enum BNetError : unsigned __int64
 {
-    kNoError = 0
+    Success = 0
 };
 
 namespace _impl
@@ -8185,7 +8185,7 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_uint {
 void bnet_impl_Observer_Release(void *observer);
 
 namespace bnet {
-enum BNetError { BNetErrorNone };
+enum BNetError { Success };
 namespace _impl {
 class AsyncOperation;
 template <class Operation, int Error> class Observable;
@@ -8249,7 +8249,7 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_BSTArray_BSCreation {
 void bnet_impl_Observer_Release(void *observer);
 
 namespace bnet {
-enum BNetError { BNetErrorNone };
+enum BNetError { Success };
 namespace _impl {
 class AsyncOperation;
 template <class Operation, int Error> class Observable;
@@ -8313,7 +8313,7 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_BSCreation {
 void bnet_impl_Observer_Release(void *observer);
 
 namespace bnet {
-enum BNetError { BNetErrorNone };
+enum BNetError { Success };
 namespace _impl {
 class AsyncOperation;
 template <class Operation, int Error> class Observable;
@@ -8377,7 +8377,7 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_int {
 void bnet_impl_Observer_Release(void *observer);
 
 namespace bnet {
-enum BNetError { BNetErrorNone };
+enum BNetError { Success };
 namespace _impl {
 class AsyncOperation;
 template <class Operation, int Error> class Observable;

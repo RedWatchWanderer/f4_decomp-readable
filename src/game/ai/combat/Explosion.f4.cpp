@@ -999,7 +999,7 @@ struct ContainerItemExtra {
     ~ContainerItemExtra() { ContainerItemExtra_dtor(this); }
 };
 struct CALCED_OBJECT {
-    TESForm *pForm;
+    TESForm *pObject;
     char pad08[0x10];
     ContainerItemExtra extra;
     INSTANCE_FILTER filter;
@@ -1130,7 +1130,7 @@ void Explosion::Initialize() {
         BSScrapArray<CALCED_OBJECT> calcobjA(0x10, 0x58);
         TESLeveledList_CalculateCurrentFormList(pllist, Actor_GetLevel(pPlayer), 1, &calcobjA, DEFAULT, true, &filter, 0);
         TESForm *pCalced;
-        if (calcobjA.size && (pCalced = calcobjA[0].pForm))
+        if (calcobjA.size && (pCalced = calcobjA[0].pObject))
             INSTANCE_FILTER_operator_assign(&filter, calcobjA[0].filter);
         else
             pCalced = 0;

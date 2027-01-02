@@ -300,7 +300,7 @@ public:
     NiObjectNET* m_pkTarget;
     NiTimeController* m_spNext_m_pObject;
     void* unk48;
-    NiAVObject* lookAtTarget;  // 50
+    NiAVObject* m_pkLookAt;  // 50
 };
 
 bool NiTimeController_IsEqual(NiLookAtController* controller, NiLookAtController* other);  // the base IsEqual
@@ -312,10 +312,10 @@ bool IsEqual(NiLookAtController* controller, NiLookAtController* pkObject)
     if (!NiTimeController_IsEqual(controller, pkObject)) {
         return false;
     }
-    if ((controller->lookAtTarget && !pkObject->lookAtTarget) || (!controller->lookAtTarget && pkObject->lookAtTarget)) {
+    if ((controller->m_pkLookAt && !pkObject->m_pkLookAt) || (!controller->m_pkLookAt && pkObject->m_pkLookAt)) {
         return false;
     }
-    if (controller->lookAtTarget && !controller->lookAtTarget->IsEqual(pkObject->lookAtTarget)) {
+    if (controller->m_pkLookAt && !controller->m_pkLookAt->IsEqual(pkObject->m_pkLookAt)) {
         return false;
     }
     return true;

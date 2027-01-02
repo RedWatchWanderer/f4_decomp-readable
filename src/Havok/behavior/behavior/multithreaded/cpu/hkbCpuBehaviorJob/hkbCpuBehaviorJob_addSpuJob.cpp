@@ -385,8 +385,6 @@ public:
         JOB_LOW_PRIORITY = 1
     };
     enum WaitPolicy {};
-    struct JobQueueEntry;
-    struct DynamicData;
     struct CustomJobType
     {
         hkJobType m_jobType;   // 0x0

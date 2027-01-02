@@ -237,7 +237,7 @@ class hclSimClothData  // src: RTTI
 {
 public:
 	uint8_t                       unk00[0xB8];
-	hkArray<hclConstraintSet*> m_operators;  // B8
+	hkArray<hclConstraintSet*> m_staticConstraintSets;  // B8
 };
 
 class hclClothData  // src: RTTI
@@ -272,11 +272,11 @@ void hclSimulateOperator::hclSimulateOperator_getBufferUsage(hclBufferUsageTrack
 		for (int32_t i = 0; i < m_constraintExecution.m_size; ++i) {
 			int32_t index = m_constraintExecution.m_data[i];
 			if (index >= 0)
-				simCloth->m_operators.m_data[index]->getBufferUsage(tracker);
+				simCloth->m_staticConstraintSets.m_data[index]->getBufferUsage(tracker);
 		}
 	} else {
-		for (int32_t i = 0; i < simCloth->m_operators.m_size; ++i)
-			simCloth->m_operators.m_data[i]->getBufferUsage(tracker);
+		for (int32_t i = 0; i < simCloth->m_staticConstraintSets.m_size; ++i)
+			simCloth->m_staticConstraintSets.m_data[i]->getBufferUsage(tracker);
 	}
 }
 }   // namespace ns_hclSimulateOperator_getBufferUsage

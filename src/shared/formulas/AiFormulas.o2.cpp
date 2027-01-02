@@ -33,6 +33,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
+#include "ACTOR_VALUE_MODIFIER.h"
 #include "shared/bscoremath.h"
 
 // @f4 0x14065c0c0  shared/formulas/AiFormulas.cpp:1039
@@ -866,7 +867,7 @@ float AiFormulas::AVDeriveFatigueAPMax(const ActorValueOwner* apOwner, const Act
     const ActorValueInfo* pInfo = BSTSingletonImplicit<ActorValue>::QInstance().pHealth;
     float fbaseMaxAP = apOwner->GetPermanentActorValue(pInfo);
     pInfo = BSTSingletonImplicit<ActorValue>::QInstance().pHealth;
-    float ftempMaxAP = apOwner->GetModifier(1, pInfo);
+    float ftempMaxAP = apOwner->GetModifier(AVM_TEMPORARY, pInfo);
     float ftotalMaxAP = ftempMaxAP + fbaseMaxAP;
     pInfo = BSTSingletonImplicit<ActorValue>::QInstance().pFatigue;
     float ffatigue = apOwner->GetActorValue(pInfo);

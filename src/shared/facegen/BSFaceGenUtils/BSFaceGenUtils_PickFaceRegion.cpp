@@ -15,6 +15,7 @@
 #include "shared/BSTArrayIteratorBase.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/NiColorA.h"
+#include "enums/BSVisit_BSVisitControl.h"
 
 template <class T> __forceinline BSTArrayIterator<T> begin(BSTArray<T, BSTArrayHeapAllocator>& arArray)
 {
@@ -218,9 +219,6 @@ struct TESObjectREFRSlots {
 
 extern BSFixedString bted;   // the hair highlight extra data's name
 
-namespace BSVisit {
-enum BSVisitControl { BS_VISIT_CONTINUE = 0, BS_VISIT_STOP = 1 };
-}
 
 namespace BSFaceGenUtils {
 enum PickFaceGeomType { PICKFACE_NONE = 0, PICKFACE_HAIR = 1, PICKFACE_FACE = 2, PICKFACE_EYES = 3 };

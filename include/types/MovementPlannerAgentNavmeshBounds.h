@@ -17,6 +17,7 @@ class BSFixedString;
 class MovementPlannerAgentNavmeshBounds : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent
 {
 public:
+    MovementPlannerAgentNavmeshBounds();
     // src: PC_PDB_2019
     enum OBSTACLE_STATE
     {

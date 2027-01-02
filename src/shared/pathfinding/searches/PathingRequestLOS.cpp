@@ -170,7 +170,7 @@ struct PathingRequestLOS
     uint64_t unk130;
     uint64_t unk138;
     BSPathingLOSGridMap* spLOSGridMap;
-    SubObject subObject;
+    SubObject IgnoreLocations;
     float fIgnoreLocationRadius;
     FloatGroup floatGroup;
 };
@@ -195,7 +195,7 @@ void PathingRequestLOS_CopyTo(PathingRequestLOS* source, PathingRequestLOS* apDe
             previous->unk00(1);
     }
 
-    BSTArray_CopyTo_NiPoint3(&source->subObject, &apDest->subObject);
+    BSTArray_CopyTo_NiPoint3(&source->IgnoreLocations, &apDest->IgnoreLocations);
 
     apDest->fIgnoreLocationRadius = source->fIgnoreLocationRadius;
 
@@ -341,127 +341,6 @@ void PathingRequestLOS::Read(BSPathingStreamRead& arStream) {
     arStream.DoRead(fSearchCenterRadius);
 }
 }   // namespace ns_PathingRequestLOS_Read
-
-// @f4 0x1407971d0  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_PathingRequestLOS {
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class PathingRequestLOS;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<PathingRequestLOS, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > : public BSTDerivedCreator<PathingRequestLOS, BSPathingRequest > {
-public:
-    AutoRegisterFactory(uint32_t& key)
-    {
-        IBSTCreator<BSPathingRequest>* creator = this;
-        BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<PathingRequestLOS, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<PathingRequestLOS, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > {
-public:
-    AutoRegisterCreator(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<PathingRequestLOS, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterCreator(uint32_t& key)
-    : AutoRegisterFactory<BSTDerivedCreator<PathingRequestLOS, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_PathingRequestLOS
-
-// @f4 0x140797220  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_PathingRequestLOS {
-class BSPathingRequest;
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class PathingRequestLOS;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<PathingRequestLOS, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<BSPathingRequest>* creator = this;
-    BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_PathingRequestLOS
 
 // @f4 0x140797270  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestLOS {
@@ -704,51 +583,6 @@ void* PathingRequestLOS_scalar_deleting_dtor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace ns_PathingRequestLOS_scalar_deleting_dtor
-
-// @f4 0x1407976b0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_PathingRequestLOS_BSPathingRequest_Create {
-class PathingRequestLOS;
-class BSPathingRequest;
-
-extern PathingRequestLOS* PathingRequestLOS_ctor(void* storage);
-
-template <class Derived, class Base>
-class BSTDerivedCreator;
-
-template <>
-class BSTDerivedCreator<PathingRequestLOS, BSPathingRequest> {
-public:
-    virtual ~BSTDerivedCreator();
-    virtual PathingRequestLOS* Create();
-};
-
-// src: RTTI identifies the creator and both types. Create is named for the allocation and construction.
-PathingRequestLOS* BSTDerivedCreator<PathingRequestLOS, BSPathingRequest>::Create()
-{
-    const int initialized = 2;
-
-    const size_t objectSize = 0x178;
-    void* storage = operator new(objectSize);
-    if (storage) {
-        return PathingRequestLOS_ctor(storage);
-    }
-    return nullptr;
-}
-}   // namespace ns_BSTDerivedCreator_PathingRequestLOS_BSPathingRequest_Create
-
-// @f4 0x140797710  bssystem/bstcreatefactory.h:111
-#pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSPathingRequest_DESTRUCTOR_DECLARED
-#define BSPathingRequest_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_PathingRequestLOS_BSPathingRequest_Destroy(void*, BSPathingRequest* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x140797730  bspathfinding/BSPathingLOSGridMap.h:193
 // src: unknown; atomically increments a reference count kept at +0x80.

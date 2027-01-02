@@ -46,6 +46,7 @@
 #include "BSTArray.inl"
 #include "BSTScrapHashMap.h"
 #include "BSTScatterTable.h"
+#include "CHUNK_ID.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -332,7 +333,7 @@ void BSTArray_ForEach_lambda_e19177ee(void* apGroups, void* apFunctor);
 }
 
 enum EntrySlot {
-    kEntrySlotFirst = 0
+    Slot_Masks_Start = 0
 };
 
 class TemplateEntry {
@@ -1840,20 +1841,20 @@ public:
 // src: PC_PDB_2019 0x1402a6030
 void BGSCharacterTint::Template::Entry::Load(TESFile* apFile)
 {
-    if (apFile->GetTESChunk() != CHUNK_TTGP)
+    if (apFile->GetTESChunk() != TTGP_ID)
         return;
 
     Name.LoadChunk(*apFile);
     if (!apFile->NextChunk())
         return;
 
-    if (apFile->GetTESChunk() == CHUNK_TTEB)
+    if (apFile->GetTESChunk() == TTEB_ID)
     {
         if (!apFile->NextChunk())
             return;
     }
 
-    if (apFile->GetTESChunk() == CHUNK_TTEF)
+    if (apFile->GetTESChunk() == TTEF_ID)
     {
         uint16_t ussaveFlags = 0;
         apFile->GetChunkData(&ussaveFlags, 2);

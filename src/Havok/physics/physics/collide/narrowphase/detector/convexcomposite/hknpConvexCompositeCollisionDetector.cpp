@@ -312,11 +312,11 @@ class Stream;
 class hkThreadLocalBlockStreamAllocator;
 struct hknpBodyQuality {
   enum FlagsEnum {
-    NeighborWelding = 0x80,
-    MotionWelding = 0x100,
-    TriangleWelding = 0x200,
-    WeldingMask = NeighborWelding | MotionWelding | TriangleWelding,
-    MergeFriction = 1u << 18
+    ENABLE_NEIGHBOR_WELDING = 0x80,
+    ENABLE_MOTION_WELDING = 0x100,
+    ENABLE_TRIANGLE_WELDING = 0x200,
+    ANY_WELDING = ENABLE_NEIGHBOR_WELDING | ENABLE_MOTION_WELDING | ENABLE_TRIANGLE_WELDING,
+    MERGE_FRICTION_JACOBIANS = 1u << 18
   };
   typedef hkFlags<FlagsEnum, unsigned> Flags;
   int m_priority;
@@ -547,14 +547,14 @@ void _buildJacobiansForManifold(const hknpSimulationThreadContext &tl,
         cdBodyA.m_body->m_flags.get() | cdBodyB->m_body->m_flags.get() |
         manager->m_globalBodyFlags.get());
 
-    if (quality.anyIsSet(hknpBodyQuality::WeldingMask)) {
+    if (quality.anyIsSet(hknpBodyQuality::ANY_WELDING)) {
       hkMultiTimerScopeHelper _multiTimerHelper75(&collideTimers->m_weldingModifier);
       hknpWeldingModifier *weld = 0;
-      if (quality.anyIsSet(hknpBodyQuality::NeighborWelding))
+      if (quality.anyIsSet(hknpBodyQuality::ENABLE_NEIGHBOR_WELDING))
         weld = manager->m_neighborWeldingModifier;
-      else if (quality.anyIsSet(hknpBodyQuality::MotionWelding))
+      else if (quality.anyIsSet(hknpBodyQuality::ENABLE_MOTION_WELDING))
         weld = manager->m_motionWeldingModifier;
-      else if (quality.anyIsSet(hknpBodyQuality::TriangleWelding))
+      else if (quality.anyIsSet(hknpBodyQuality::ENABLE_TRIANGLE_WELDING))
         weld = manager->m_triangleWeldingModifier;
       hknpWeldingModifier::WeldingInfo info = {quality};
       weld->postMeshCollideCallback(tl, sharedData, info, cdBodyA, *cdBodyB, manifolds,
@@ -603,7 +603,7 @@ void _buildJacobiansForManifold(const hknpSimulationThreadContext &tl,
       continue;
     }
     const hknpMaterial *material = manifold.m_materialB;
-    if (material == cdBodyB->m_material && quality.anyIsSet(hknpBodyQuality::MergeFriction)) {
+    if (material == cdBodyB->m_material && quality.anyIsSet(hknpBodyQuality::MERGE_FRICTION_JACOBIANS)) {
       unsigned remaining = numManifolds - i - 1;
       if (mergeCount != remaining) {
         mergeCount = remaining;
@@ -825,7 +825,7 @@ public:
 class hknpBodyQuality
 {
 public:
-    enum FlagsEnum { ENABLE_WELDING = 4 };
+    enum FlagsEnum { FORCE_GSK_SINGLE_POINT_MANIFOLD = 4 };
     hkInt32 m_priority;
     hkFlags<FlagsEnum, hkUint32> m_supportedFlags;
     hkFlags<FlagsEnum, hkUint32> m_requestedFlags;
@@ -919,7 +919,7 @@ struct hknpGskCollisionCache : hknpCollisionCache
             qualityFlags = qualityA->m_supportedFlags.get() & qualityB->m_requestedFlags.get();
         if (((leafShapeB.m_flags | leafShapeA.m_flags) & 0x10) |
             ((materialA.m_flags | materialB.m_flags) & 0x200000))
-            qualityFlags.orWith(hknpBodyQuality::ENABLE_WELDING);
+            qualityFlags.orWith(hknpBodyQuality::FORCE_GSK_SINGLE_POINT_MANIFOLD);
         m_qualityFlagsOrTriggerFlags = (hkUint16)qualityFlags.get();
 
         if (bodyA.m_flags & bodyB.m_flags & 0x800)

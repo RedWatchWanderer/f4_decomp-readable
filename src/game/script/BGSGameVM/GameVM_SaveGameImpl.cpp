@@ -31,7 +31,7 @@ public:
 } // namespace Internal
 class ErrorLogger {
 public:
-  enum Severity { kInfo, kWarning, kError, kFatal };
+  enum Severity { ERR_INFO, ERR_WARNING, ERR_ERROR, ERR_FATAL };
 
 private:
   void PostCachedError(const ICachedErrorMessage &aErrorFunctor, Severity aeSeverity) throw();
@@ -150,9 +150,9 @@ extern GameScript::SoundCallbackMgr *BSTSingletonSDMBase_pinstanceS_SoundCallbac
 bool GameVM::SaveGameImpl(BSStorage &arStorage, bool abCalculatingFileSize) throw() {
   typedef BSScript::Internal::CachedErrorMessageImpl<const char *> Message;
   if (abCalculatingFileSize)
-    kLogger.PostCachedError(Message("Calculating save size..."), BSScript::ErrorLogger::kInfo);
+    kLogger.PostCachedError(Message("Calculating save size..."), BSScript::ErrorLogger::ERR_INFO);
   else
-    kLogger.PostCachedError(Message("Saving game..."), BSScript::ErrorLogger::kInfo);
+    kLogger.PostCachedError(Message("Saving game..."), BSScript::ErrorLogger::ERR_INFO);
   SaveFileHandleReaderWriter handleReaderWriter(kHandlePolicy);
   bool saved = pSaveLoadInterface->Save(arStorage, handleReaderWriter, abCalculatingFileSize);
   MemoryContext context(0x12);

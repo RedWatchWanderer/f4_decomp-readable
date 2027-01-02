@@ -290,7 +290,6 @@ namespace hkcdStaticTree {
     public:
     };
 }
-struct hknpExternMeshShapeData;
 struct hkSignal0 : public hkSignal
 {
 };

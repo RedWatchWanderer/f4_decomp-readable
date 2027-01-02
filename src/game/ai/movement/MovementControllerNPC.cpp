@@ -2703,8 +2703,6 @@ class MovementControllerNPC;
 struct Object;
 struct Object2;
 
-struct Object;
-
 struct Object2
 {
     void* m0;

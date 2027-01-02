@@ -1,5 +1,12 @@
 // Functions of shared/ai/BGSProcedureSleep in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
@@ -9,7 +16,6 @@
 #include <stdint.h>
 #include "shared/AutoRegisterFactory.h"
 #include "shared/BGSProcedureParamInfo.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/FactoryBase.h"
 #include "shared/Form.h"
 #include "shared/HandleEntry.h"
@@ -27,13 +33,11 @@
 #include "TESForm.h"
 #include "shared/BGSPackageDataList.h"
 #include "shared/BGSTypedItem.h"
-#include "shared/BSPathingRequest.h"
 #include "shared/RefCountedObject.h"
 #include "shared/IAIWorldLocation.h"
 #include "BSPointerHandle.h"
 #include "BSTArray_inst.h"
 #include "shared/IBSTCreator.h"
-#include "shared/BSPathingStreamRead.h"
 #include "AITimeStamp.h"
 #include "types/IPackageDataAIWorldLocationHandle.h"
 #include "types/IAITarget.h"
@@ -50,7 +54,11 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTCreateFactory.h"
 #include "NewOverloads.h"
+#include "MemoryManager.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1406febf0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -193,8 +201,6 @@ void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffe
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
-class IProcedureTreeExecState;
-
 struct LocalIBSTCreator
 {
     virtual void Unk00();
@@ -299,6 +305,13 @@ bool BGSProcedureSit_ValidateExecState(const BGSProcedureSit* context, IProcedur
 
 // @f4 0x1406ff200  shared/ai/BGSProcedureSleep.cpp:115
 namespace ns_BGSProcedureSit_InitExecState {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 class TESFile;
 class BGSPackageDataValidationContext;
 
@@ -484,6 +497,7 @@ void BGSProcedureSit::Process(BGSProcessContext& arContext)
 
 // @f4 0x1406ff4f0  shared/ai/BGSProcedureSleep.cpp:83
 namespace ns_BGSProcedureSit_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureSit; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -636,8 +650,6 @@ void BGSLoadGameBuffer_LoadDataEndian(LocalBGSLoadGameBuffer* apBuffer, void* ap
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffer, void* apString) throw();
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
-
-class IProcedureTreeExecState;
 
 struct LocalIBSTCreator
 {
@@ -876,6 +888,7 @@ void BGSProcedureSleep_Process(uint8_t* self, layout::BGSProcessContext* arConte
 
 // @f4 0x1406ffc70  shared/ai/BGSProcedureSleep.cpp:417
 namespace ns_BGSProcedureSleep_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureSleep; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -1354,6 +1367,13 @@ extern "C" void BGSProcedureSitSleepExecState_Process(BGSProcedureSitSleepExecSt
 
 // @f4 0x140700150  shared/ai/BGSProcedureSleep.cpp:1055
 namespace ns_BGSProcedureSitSleepExecState_SaveGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 
 // src: symbol map (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -1540,6 +1560,13 @@ void BGSProcedureSitSleepExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
 
 // @f4 0x140700260  shared/ai/BGSProcedureSleep.cpp:1077
 namespace ns_BGSProcedureSitSleepExecState_LoadGame {
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    void Destroy() { delete this; }
+    volatile long m_refCount;
+};
 // src: symbol map (BSCRC32::GenerateCRC)
 namespace BSCRC32
 {
@@ -2010,20 +2037,17 @@ int BGSProcedureSleep_lambda_42c335c2_operator_call(TypeMatcher* matcher, Form**
 
 // @f4 0x1407014f0  bssystem/BSTSmartPointer.h:224
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlyLand {
-struct BSPathingRequest
+struct BSPathingRequest : public BSIntrusiveRefCounted
 {
 	virtual ~BSPathingRequest();
-	long uiRefCount;
 };
 
 BSPathingRequest** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFlyLand(BSPathingRequest** apThis, BSPathingRequest* const* aRhs)
 {
 	BSPathingRequest* pNew = *aRhs;
 	BSPathingRequest* ptmp = *apThis;
-	if (pNew)
-		_InterlockedIncrement(&pNew->uiRefCount);
-	*apThis = pNew;
-	if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
+	*apThis = BSTSmartPointerIntrusiveRefCount<BSPathingRequest>::Acquire(pNew);
+	if (ptmp && !ptmp->DecRef())
 		delete ptmp;
 	return apThis;
 }
@@ -2717,31 +2741,15 @@ void* BGSProcedureSleep::BGSProcedureSleep_scalar_deleting_dtor(unsigned int fla
 
 // @f4 0x140701e70  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureSit_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureSit;
+template void BSTDerivedCreator<BGSProcedureSit, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x140701e90  bssystem/bstcreatefactory.h:111
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureSleep_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureSleep;
+template void BSTDerivedCreator<BGSProcedureSleep, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x140701eb0  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureSitParamTypes {

@@ -208,9 +208,9 @@ namespace BSScript
     public:
         enum ParentTraversalOrder
         {
-            kParentFirst = 0,
-            kChildFirst = 1,
-            kChildOnly = 2
+            PARENTS_FIRST = 0,
+            THIS_TYPE_ONLY = 1,
+            PARENTS_LAST = 2
         };
 
         virtual ~ObjectTypeInfo();
@@ -316,7 +316,7 @@ BSContainer::ForEachResult lambda_adca726c99bbb16ae76c37c241f2092b::operator()(c
             CheckStateFunctor fnCheckState;
             fnCheckState.arFunctor = &fnCheckFunc;
 
-            BSScript_ObjectTypeInfo_ForEachState_lambda_dfe4efeb(pclass.get(), fnCheckState, BSScript::ObjectTypeInfo::kChildOnly);
+            BSScript_ObjectTypeInfo_ForEachState_lambda_dfe4efeb(pclass.get(), fnCheckState, BSScript::ObjectTypeInfo::PARENTS_LAST);
 
             if (!bValid)
                 pclass->SetLinkedInvalid();

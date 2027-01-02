@@ -34,12 +34,12 @@ namespace BSScript
     public:
         enum RawType
         {
-            kNone = 0,
-            kObject = 1,
-            kString = 2,
-            kInt = 3,
-            kFloat = 4,
-            kBool = 5
+            NONE = 0,
+            OBJECT = 1,
+            STRING = 2,
+            INT = 3,
+            FLOAT = 4,
+            BOOL = 5
         };
 
         TypeInfo(RawType aType) : data(0) { eRawType = aType; }
@@ -141,7 +141,7 @@ namespace BSScript
             : NF_util::NativeFunctionBase(apName, apObjName, false, 0), pCallback(apCallback)
         {
             MemoryContextScope scope(0x12);
-            kRetType = TypeInfo(TypeInfo::kNone);
+            kRetType = TypeInfo(TypeInfo::NONE);
         }
         virtual ~NativeFunction0();
 
@@ -158,8 +158,8 @@ namespace BSScript
             : NF_util::NativeFunctionBase(apName, apObjName, false, 1), pCallback(apCallback)
         {
             MemoryContextScope scope(0x12);
-            kRetType = TypeInfo(TypeInfo::kNone);
-            kDescTable.pEntries[0].kType = TypeInfo(TypeInfo::kFloat);
+            kRetType = TypeInfo(TypeInfo::NONE);
+            kDescTable.pEntries[0].kType = TypeInfo(TypeInfo::FLOAT);
         }
         virtual ~NativeFunction1();
 

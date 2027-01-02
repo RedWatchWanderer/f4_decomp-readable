@@ -3015,7 +3015,6 @@ void* std_Func_impl_Get_lambda_95c1f664(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_95c1f664
 
 // @f4 0x142709cf0  VC/functional:516
-class BSFixedString;
 namespace BSScript {
     class TypeInfo;
 }
@@ -3186,7 +3185,6 @@ void* std_Func_impl_Target_type_lambda_95c1f664()
 }
 
 // @f4 0x142709ee0  VC/functional:516
-class BSFixedString;
 namespace BSScript {
     class TypeInfo;
 }

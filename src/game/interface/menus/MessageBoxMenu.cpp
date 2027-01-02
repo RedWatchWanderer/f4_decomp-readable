@@ -477,14 +477,14 @@ protected:
 UI_MESSAGE_RESULTS MessageBoxMenu::ProcessMessage(UIMessage& arMessage)
 {
     switch (arMessage.eType) {
-    case kMessage_Show:
+    case UIMT_SHOW:
         if (BSTSingletonSDMBase_pinstanceS_MessageMenuManager->count == 0 || TES_bLoadingMenuOpen) {
             return UIMR_IGNORE;
         }
         SendHUDMessage_PushHudMode(HUDMode::QMessageMode());
         ShowMessage();
         return UIMR_HANDLED;
-    case kMessage_Hide:
+    case UIMT_HIDE:
         if (BSTSingletonSDMBase_pinstanceS_MessageMenuManager->count != 0) {
             ShowMessage();
             return UIMR_IGNORE;

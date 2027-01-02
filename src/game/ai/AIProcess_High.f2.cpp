@@ -39,6 +39,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "enums/BUMP_TYPE.h"
 #include "ActorValueOwner.h"
+#include "enums/DETECTION_TYPE.h"
 #include "shared/bscoremath.h"
 
 // @f4 0x140e3bf70  game/ai/AIProcess_High.cpp:7154
@@ -1783,10 +1784,6 @@ public:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hShooter;   // 0x1a8
 };
 
-enum DETECTION_TYPE
-{
-    DETECTION_TYPE_SOUND = 2
-};
 
 class CombatUtilities
 {
@@ -1831,7 +1828,7 @@ bool lambda_53ba5a99b26e1012ca675fe7277392a1::operator()(Projectile* const& aspP
 
         if (fDistSq < (*fdistance) * (*fdistance))
         {
-            Actor_ForceDetectEvent(*ppTarget, *pPlayer, DETECTION_TYPE_SOUND, projectileLocation);
+            Actor_ForceDetectEvent(*ppTarget, *pPlayer, DETECTION_TYPE_EVENT, projectileLocation);
             *bviolated = true;
         }
     }

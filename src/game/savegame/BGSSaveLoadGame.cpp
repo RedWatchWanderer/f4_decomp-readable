@@ -1799,14 +1799,14 @@ struct BGSSaveLoadGame {
     uint64_t FormDataArray_pBuffer;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
-    BGSSaveLoadChangesMap* inner;  // 350
+    BGSSaveLoadChangesMap* pChangesMap;  // 350
 
     void BGSSaveLoadGame_IsFormIDInUse();
 };
 
 void BGSSaveLoadGame::BGSSaveLoadGame_IsFormIDInUse()
 {
-    inner->BGSSaveLoadChangesMap_HasChanges();
+    pChangesMap->BGSSaveLoadChangesMap_HasChanges();
 }
 }   // namespace ns_BGSSaveLoadGame_IsFormIDInUse
 

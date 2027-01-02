@@ -4,12 +4,10 @@
 #include "NiPoint3.h"
 #include <new>
 #include "NewOverloads.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x14009aac0  shared/extradata/ExtraDataList.cpp:17075
 
-enum EXTRA_DATA_TYPE {
-    kExtraData_MaterialSwap = 0xB9
-};
 
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
@@ -29,7 +27,7 @@ class BGSMaterialSwap;
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class ExtraMaterialSwap : public BSExtraData {
 public:
-    ExtraMaterialSwap() : BSExtraData(kExtraData_MaterialSwap), pSwap(nullptr) {}
+    ExtraMaterialSwap() : BSExtraData(EXTRA_MATERIAL_SWAP), pSwap(nullptr) {}
     virtual ~ExtraMaterialSwap();
 
     BGSMaterialSwap* pSwap;  // 18
@@ -50,13 +48,13 @@ public:
 void ExtraDataList::SetMaterialSwap(BGSMaterialSwap* apSwap)
 {
     if (apSwap) {
-        ExtraMaterialSwap* pExtra = static_cast<ExtraMaterialSwap*>(ExtraDataList_GetExtraData(this, kExtraData_MaterialSwap));
+        ExtraMaterialSwap* pExtra = static_cast<ExtraMaterialSwap*>(ExtraDataList_GetExtraData(this, EXTRA_MATERIAL_SWAP));
         if (!pExtra) {
             pExtra = new ExtraMaterialSwap();
             AddExtra(pExtra);
         }
         pExtra->pSwap = apSwap;
     } else {
-        RemoveExtra(kExtraData_MaterialSwap);
+        RemoveExtra(EXTRA_MATERIAL_SWAP);
     }
 }

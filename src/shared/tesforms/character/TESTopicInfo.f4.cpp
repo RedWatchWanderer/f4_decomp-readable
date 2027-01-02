@@ -1343,8 +1343,8 @@ class TESGlobal;
 
 enum TOPIC_INFO_RESULT_SCRIPT
 {
-    TOPIC_INFO_RESULT_BEGIN = 0,
-    TOPIC_INFO_RESULT_END = 1
+    TIRS_BEGIN = 0,
+    TIRS_END = 1
 };
 
 namespace TESTopicInfoEvent
@@ -1543,8 +1543,8 @@ BGSScene* TESTopicInfo::RunResult(
     TESObjectREFR_Events::SendTopicInfo(
         iFormID,
         spref,
-        (aeScript == TOPIC_INFO_RESULT_BEGIN) ? TESTopicInfoEvent::kBegin : TESTopicInfoEvent::kEnd,
-        (aeScript == TOPIC_INFO_RESULT_BEGIN) ? usBegin : usEnd,
+        (aeScript == TIRS_BEGIN) ? TESTopicInfoEvent::kBegin : TESTopicInfoEvent::kEnd,
+        (aeScript == TIRS_BEGIN) ? usBegin : usEnd,
         BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount>());
 
     if (TESTopicInfo* psharedInfo = pDataInfo)
@@ -1554,12 +1554,12 @@ BGSScene* TESTopicInfo::RunResult(
         TESObjectREFR_Events::SendTopicInfo(
             psharedInfo->iFormID,
             spref,
-            (aeScript == TOPIC_INFO_RESULT_BEGIN) ? TESTopicInfoEvent::kBegin : TESTopicInfoEvent::kEnd,
-            (aeScript == TOPIC_INFO_RESULT_BEGIN) ? kDataStages.usBeginStage : kDataStages.usEndStage,
+            (aeScript == TIRS_BEGIN) ? TESTopicInfoEvent::kBegin : TESTopicInfoEvent::kEnd,
+            (aeScript == TIRS_BEGIN) ? kDataStages.usBeginStage : kDataStages.usEndStage,
             BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount>());
     }
 
-    if (aeScript == TOPIC_INFO_RESULT_END)
+    if (aeScript == TIRS_END)
     {
         SetAllSaidTrackingData();
         AddChange(0x40000000);
@@ -1570,7 +1570,7 @@ BGSScene* TESTopicInfo::RunResult(
     if (!abSkipSceneStart)
     {
         pstartscene = GetScene();
-        if (aeScript == TOPIC_INFO_RESULT_BEGIN && (m_Data.usFlags & 1) == 0)
+        if (aeScript == TIRS_BEGIN && (m_Data.usFlags & 1) == 0)
         {
             StartScene(spref);
         }

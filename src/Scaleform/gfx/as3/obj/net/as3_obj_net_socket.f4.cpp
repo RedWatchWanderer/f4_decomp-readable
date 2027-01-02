@@ -6103,8 +6103,6 @@ namespace Scaleform
                 VU value;
             };
 
-            class StringManager;
-
             // src: PDB 1.10.155 (class, member StringManagerRef, GetStringManager)
             class VM
             {

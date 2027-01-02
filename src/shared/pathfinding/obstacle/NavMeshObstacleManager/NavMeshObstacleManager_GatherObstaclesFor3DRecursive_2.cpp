@@ -6,17 +6,9 @@
 #include <new>
 #include "NiPointer.h"
 #include "types/NiRTTI.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 
-namespace BSContainer
-{
-// src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
-}
 
 class NiNode;
 
@@ -35,9 +27,9 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachChild(const F& aFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         unsigned int i = 0;
-        while (eResult == BSContainer::kContinue && i < GetArrayCount())
+        while (eResult == BSContainer::Continue && i < GetArrayCount())
         {
             NiAVObject* pChild = GetAt(i);
             if (pChild)
@@ -124,7 +116,7 @@ private:
         BSContainer::ForEachResult operator()(NiAVObject* apChild) const
         {
             GatherObstaclesFor3DRecursive(apChild, rbForceObstacleCreation, rOUTspObstaclesA);
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
     };
 

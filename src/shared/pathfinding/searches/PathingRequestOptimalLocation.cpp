@@ -257,92 +257,6 @@ void PathingRequestOptimalLocation_Read(uint64_t self, uint64_t arStream)
     reinterpret_cast<DispatchInterface_5c*>(arStream)->DoRead(self + 0x14c);
 }
 
-// @f4 0x140797c10  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_PathingRequestOptimalLocation {
-struct PathingFactoryDispatch;
-struct PathingFactoryTable;
-struct OptimalLocationFactory;
-
-struct PathingFactoryManager {
-    void* dispatch;
-
-    PathingFactoryTable& GetTable() {
-        return *reinterpret_cast<PathingFactoryTable*>(this + 1);
-    }
-};
-
-extern const PathingFactoryDispatch AutoRegisterFactory_vftable_PathingRequestOptimalLocation;
-extern const PathingFactoryDispatch AutoRegisterCreator_vftable_PathingRequestOptimalLocation;
-extern PathingFactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
-extern void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(PathingFactoryTable* table, const uint32_t& key,
-                        OptimalLocationFactory* const& factory);
-
-struct OptimalLocationFactory {
-    const PathingFactoryDispatch* dispatch;
-
-    OptimalLocationFactory* AutoRegisterCreator_ctor_PathingRequestOptimalLocation(const uint32_t& key);
-};
-
-OptimalLocationFactory* OptimalLocationFactory::AutoRegisterCreator_ctor_PathingRequestOptimalLocation(const uint32_t& arIdentifier) {
-    dispatch = &AutoRegisterFactory_vftable_PathingRequestOptimalLocation;
-    OptimalLocationFactory* registeredFactory = this;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(&BSTSingletonImplicit_QInstance_BSPathingRequest()->GetTable(), arIdentifier, registeredFactory);
-    dispatch = &AutoRegisterCreator_vftable_PathingRequestOptimalLocation;
-    return this;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_PathingRequestOptimalLocation
-
-// @f4 0x140797c60  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_PathingRequestOptimalLocation {
-template <class T0, uint32_t N1>
-class BSTSmartPointerPathingFactoryManager;
-class PathingRequestOptimalLocation;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(uint32_t& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<PathingRequestOptimalLocation, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterFactory(uint32_t& key)
-{
-    IBSTCreator<BSPathingRequest>* creator = this;
-    BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_PathingRequestOptimalLocation
-
 // @f4 0x140797cb0  bspathfinding/bstpathingfactory.h:127
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestOptimalLocation {
 extern const uint8_t AutoRegisterFactory_vftable_PathingRequestOptimalLocation;
@@ -508,20 +422,6 @@ uint64_t * BSTDerivedCreator_PathingRequestOptimalLocation_BSPathingRequest_Crea
   return (uint64_t *)0x0;
 }
 }   // namespace ns_BSTDerivedCreator_PathingRequestOptimalLocation_BSPathingRequest_Create
-
-// @f4 0x140797ff0  bssystem/bstcreatefactory.h:111
-#pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSPathingRequest_DESTRUCTOR_DECLARED
-#define BSPathingRequest_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_PathingRequestOptimalLocation_BSPathingRequest_Destroy(void*, BSPathingRequest* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
 
 // @f4 0x140798010  shared/pathfinding/searches/PathingRequestOptimalLocation.h:40
 // src: reasoned name (a small helper whose real name is not known yet). Returns the float member at offset 0x14C.

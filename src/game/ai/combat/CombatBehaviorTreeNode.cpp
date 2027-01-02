@@ -369,14 +369,14 @@ struct CombatBehaviorTreeWrapperNode {
     uint64_t pParent;  // 10
     uint64_t pChildArray;  // 18
     uint64_t unk20;  // 20
-    CombatBehaviorTreeNode* inner;  // 28
+    CombatBehaviorTreeNode* pNode;  // 28
 
     void CombatBehaviorTreeWrapperNode_Enter();
 };
 
 void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_Enter()
 {
-    inner->Enter();
+    pNode->Enter();
 }
 }   // namespace ns_CombatBehaviorTreeWrapperNode_Enter
 
@@ -398,14 +398,14 @@ struct CombatBehaviorTreeWrapperNode {
     uint64_t pParent;  // 10
     uint64_t pChildArray;  // 18
     uint64_t unk20;  // 20
-    CombatBehaviorTreeNode* inner;  // 28
+    CombatBehaviorTreeNode* pNode;  // 28
 
     void CombatBehaviorTreeWrapperNode_Exit();
 };
 
 void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_Exit()
 {
-    inner->Exit();
+    pNode->Exit();
 }
 }   // namespace ns_CombatBehaviorTreeWrapperNode_Exit
 
@@ -428,14 +428,14 @@ struct CombatBehaviorTreeWrapperNode {
     uint64_t pParent;  // 10
     uint64_t pChildArray;  // 18
     uint64_t unk20;  // 20
-    CombatBehaviorTreeNode* inner;  // 28
+    CombatBehaviorTreeNode* pNode;  // 28
 
     void CombatBehaviorTreeWrapperNode_Update();
 };
 
 void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_Update()
 {
-    inner->Update();
+    pNode->Update();
 }
 }   // namespace ns_CombatBehaviorTreeWrapperNode_Update
 
@@ -459,14 +459,14 @@ struct CombatBehaviorTreeWrapperNode {
     uint64_t pParent;  // 10
     uint64_t pChildArray;  // 18
     uint64_t unk20;  // 20
-    CombatBehaviorTreeNode* inner;  // 28
+    CombatBehaviorTreeNode* pNode;  // 28
 
     void CombatBehaviorTreeWrapperNode_Abort();
 };
 
 void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_Abort()
 {
-    inner->Abort();
+    pNode->Abort();
 }
 }   // namespace ns_CombatBehaviorTreeWrapperNode_Abort
 
@@ -491,14 +491,14 @@ struct CombatBehaviorTreeWrapperNode {
     uint64_t pParent;  // 10
     uint64_t pChildArray;  // 18
     uint64_t unk20;  // 20
-    CombatBehaviorTreeNode* inner;  // 28
+    CombatBehaviorTreeNode* pNode;  // 28
 
     void CombatBehaviorTreeWrapperNode_SaveGame();
 };
 
 void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_SaveGame()
 {
-    inner->SaveGame();
+    pNode->SaveGame();
 }
 }   // namespace ns_CombatBehaviorTreeWrapperNode_SaveGame
 
@@ -524,14 +524,14 @@ struct CombatBehaviorTreeWrapperNode {
     uint64_t pParent;  // 10
     uint64_t pChildArray;  // 18
     uint64_t unk20;  // 20
-    CombatBehaviorTreeNode* inner;  // 28
+    CombatBehaviorTreeNode* pNode;  // 28
 
     void CombatBehaviorTreeWrapperNode_LoadGame();
 };
 
 void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_LoadGame()
 {
-    inner->LoadGame();
+    pNode->LoadGame();
 }
 }   // namespace ns_CombatBehaviorTreeWrapperNode_LoadGame
 
@@ -558,14 +558,14 @@ struct CombatBehaviorTreeWrapperNode {
     uint64_t pParent;  // 10
     uint64_t pChildArray;  // 18
     uint64_t unk20;  // 20
-    CombatBehaviorTreeNode* inner;  // 28
+    CombatBehaviorTreeNode* pNode;  // 28
 
     void CombatBehaviorTreeWrapperNode_Validate();
 };
 
 void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_Validate()
 {
-    inner->Validate();
+    pNode->Validate();
 }
 }   // namespace ns_CombatBehaviorTreeWrapperNode_Validate
 

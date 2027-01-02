@@ -5153,8 +5153,6 @@ struct ManagerVtable {
     GetViewFn CreateRenderTargetView;
 };
 
-struct ID3D11Device;
-
 typedef RenderBuffer* (*CreateRenderTargetFn)(RenderBufferManager*, Object*, uint32_t, uint32_t, Texture*);
 typedef RenderBuffer* (*CreateDepthBufferFn)(RenderBufferManager*, Object*, bool);
 

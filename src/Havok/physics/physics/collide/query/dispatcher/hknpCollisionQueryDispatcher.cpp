@@ -253,7 +253,6 @@ struct hknpMotionId : public hkHandle<unsigned int,2147483647,hknpMotionIdBaseDi
 	explicit hknpMotionId(int value) : hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>(value) {}
 	hknpMotionId(const hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>(handle) {}
 };
-class hknpBody;
 struct hknpShapeKeyPath
 {
 	unsigned int m_key;

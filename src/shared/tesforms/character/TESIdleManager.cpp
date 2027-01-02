@@ -1181,7 +1181,7 @@ class TESIdleForm;
 
 namespace BSContainer {
     enum ForEachResult {
-        kContinue = 1
+        Continue = 1
     };
 }
 
@@ -1248,7 +1248,7 @@ class TESIdleForm : public TESForm {
 public:
     template <class T>
     void ForEachIdle(T& arFunctor) {
-        if (arFunctor(this) == BSContainer::kContinue && pChildArray) {
+        if (arFunctor(this) == BSContainer::Continue && pChildArray) {
             TESForm* pChildForm = nullptr;
             for (uint32_t i = 0; pChildArray->GetAt(i, pChildForm); ++i) {
                 if (pChildForm) {

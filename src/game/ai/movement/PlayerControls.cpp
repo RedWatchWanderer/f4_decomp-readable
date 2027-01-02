@@ -563,8 +563,8 @@ class PlayerControls {
 public:
     enum LERP_GRAPH {
         LG_MOVEMENT_THIRD = 0,
-        LERP_GRAPH_1 = 1,
-        LERP_GRAPH_2 = 2
+        LG_MOVEMENT_FIRST = 1,
+        LG_LOOKING = 2
     };
 
 #pragma pack(push, 4)

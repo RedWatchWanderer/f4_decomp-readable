@@ -2492,8 +2492,8 @@ namespace ns_BSTScatterTableBase_ForEachImpl_BSResource {
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -2502,7 +2502,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -2587,7 +2587,7 @@ struct SetForEachConstShimFunctor {
     BSContainer::ForEachResult operator()(BSResource::ID const& key)
     {
         functor(key);
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     F& functor;
@@ -2612,8 +2612,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BSResource<SetForEachC
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Item);
         do {
             ++entry;
@@ -6827,8 +6827,6 @@ struct Entry {
     __forceinline const Info& GetKey() const { return Key; }
 };
 }
-
-class MasterTexture;
 
 } // namespace BSTextureArray
 
@@ -11586,8 +11584,6 @@ struct Entry {
 };
 }
 
-class MasterTexture;
-
 } // namespace BSTextureArray
 
 namespace BSGraphics {
@@ -12716,8 +12712,6 @@ struct Entry {
     __forceinline const Info& GetKey() const { return Key; }
 };
 }
-
-class MasterTexture;
 
 } // namespace BSTextureArray
 

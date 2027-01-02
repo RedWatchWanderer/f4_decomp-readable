@@ -12,6 +12,7 @@ struct MovementHandlerAgentUpdateDataSmallDelta;
 class MovementHandlerAgentStairsHelper : public MovementHandlerAgent
 {
 public:
+    MovementHandlerAgentStairsHelper();
     virtual ~MovementHandlerAgentStairsHelper();
     static const BSFixedString &QClassAgentType();
     virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta &);

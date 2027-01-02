@@ -1800,7 +1800,6 @@ namespace BSContainer {
     };
 }
 
-
 // A heap block with room for N bytes in place: the top bit of the capacity word says the data is the local buffer.
 // src: PC_PDB_2019 (class name)
 template <unsigned int N>
@@ -2917,6 +2916,11 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSXAudio2DataSrc(OwnedObject* ob
 
 // @f4 0x141af9320
 namespace ns_BSAudioDataSrcBase_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
 // src: RTTI (.?AVBSAudioDataSrcBase@@)
 class BSAudioDataSrcBase : public BSIntrusiveRefCounted {
 public:
@@ -2929,7 +2933,10 @@ void* ScalarDeletingDestructor(BSAudioDataSrcBase* object, unsigned int flags)
 {
     object->BSAudioDataSrcBase::~BSAudioDataSrcBase();
     if (flags & 1) {
-        operator delete(object);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
     }
     return object;
 }
@@ -3097,17 +3104,6 @@ uint32_t AppendInlineEntryOfSizeC(uint8_t* fields) {
 }
 }   // namespace ns_BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_AddUninitialized
 
-// @f4 0x141af9680  bscore/BSTArray.h:838
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_Allocate {
-struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36 {
-    char m_pad_0x0[0x8];
-    void* pAllocator;
-};
-
-extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 36); }
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_Allocate
-
 // @f4 0x141af9690  bscore/BSTScatterTable.h:1665
 class BSXAudio2DataSrc;
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSXAudio2DataSrc { struct PacketAlignedBuffer; }   // BSResource::AsyncStream::PacketAlignedBuffer
@@ -3218,27 +3214,6 @@ void BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36::BSTArray_BSResource_I
     }
 }
 }   // namespace ns_BSTArray_BSResource_ID_BSTSmallArrayHeapAllocator_36_Clear
-
-// @f4 0x141af9800  bscore/BSTArray.h:847
-namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_Deallocate {
-class PinnedArrayAllocator;
-void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
-
-class BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36
-{
-public:
-    void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_Deallocate();
-
-private:
-    const void* vtable;
-    PinnedArrayAllocator* pAllocator;
-};
-
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_Deallocate()
-{
-    BSTSmallArrayHeapAllocatorCore_Deallocate(pAllocator);
-}
-}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_Deallocate
 
 // @f4 0x141af9810  bscore/BSTScatterTable.h:1666
 class BSXAudio2DataSrc;
@@ -3624,7 +3599,6 @@ struct AllocatorFunctor {
 
     explicit AllocatorFunctor(void* a) : vftable(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable), allocator(a) {}
 };
-
 
 // dynamic initializer for 'BSXAudio2DataSrc::WavExt'  // src: PC_PDB_2019 0x142aec0c0
 void init_BSXAudio2DataSrc_WavExt()

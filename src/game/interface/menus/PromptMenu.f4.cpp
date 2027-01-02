@@ -131,10 +131,10 @@ extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 // What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
-    kMessage_Update = 0,
-    kMessage_Show = 1,
-    kMessage_Reshow = 2,
-    kMessage_Hide = 3,
+    UIMT_UPDATE = 0,
+    UIMT_SHOW = 1,
+    UIMT_RESHOW = 2,
+    UIMT_HIDE = 3,
 };
 class UIMessageQueue;
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
@@ -578,9 +578,9 @@ public:
 
 // What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
-    kMessage_Show = 1,
-    kMessage_Reshow = 2,
-    kMessage_Hide = 3,
+    UIMT_SHOW = 1,
+    UIMT_RESHOW = 2,
+    UIMT_HIDE = 3,
 };
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
@@ -678,8 +678,8 @@ UI_MESSAGE_RESULTS PromptMenu::ProcessMessage(UIMessage& arMessage)
 {
     UI_MESSAGE_RESULTS result = UIMR_HANDLED;
     switch (arMessage.eType) {
-    case kMessage_Show:
-    case kMessage_Reshow:
+    case UIMT_SHOW:
+    case UIMT_RESHOW:
         AcquireRequestObject(arMessage);
         if (spRequestObj) {
             Scaleform::GFx::Value arg(spRequestObj->strPromptMessage.QString());
@@ -692,7 +692,7 @@ UI_MESSAGE_RESULTS PromptMenu::ProcessMessage(UIMessage& arMessage)
             UpdateVisibility();
         } else {
             UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-            queue->AddMessage(InterfaceStrings::QPromptMenu(), kMessage_Hide);
+            queue->AddMessage(InterfaceStrings::QPromptMenu(), UIMT_HIDE);
         }
         break;
     default:
@@ -951,8 +951,8 @@ const BSFixedString& QPromptMenu();
 }
 
 enum UI_MESSAGE_TYPE {
-    UI_MESSAGE_UPDATE = 0,
-    UI_MESSAGE_SHOW = 1
+    UIMT_UPDATE = 0,
+    UIMT_SHOW = 1
 };
 
 
@@ -1016,7 +1016,7 @@ void ShowMenu(IPromptMenuRequest* apRequestObj)
     if (apRequestObj) {
         std::unique_ptr<UIMessage> pdata(new PromptMenuData(apRequestObj));
         UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        queue->AddMessage(InterfaceStrings::QPromptMenu(), UI_MESSAGE_SHOW, pdata);
+        queue->AddMessage(InterfaceStrings::QPromptMenu(), UIMT_SHOW, pdata);
     }
 }
 

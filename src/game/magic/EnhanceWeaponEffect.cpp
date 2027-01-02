@@ -1796,8 +1796,6 @@ struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object;
-
 struct ActorInventoryEvent
 {
     int eEvent;

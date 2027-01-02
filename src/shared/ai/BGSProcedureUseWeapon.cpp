@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSProcedureUseWeapon in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -16,7 +20,6 @@
 #include "BSScrapArray.h"
 #include "shared/BGSTypedItem.h"
 #include "shared/BSIntToType.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/Collector.h"
 #include "shared/EntryManager.h"
 #include "shared/FixedString.h"
@@ -39,8 +42,6 @@
 #include "shared/IProcedureTreeExecState.h"
 #include "shared/ReferenceHandle.h"
 #include "shared/IBSTCreator.h"
-#include "shared/BSPathingRequest.h"
-#include "shared/BSPathingStreamRead.h"
 #include "AITimeStamp.h"
 #include "shared/Form.h"
 #include "fields/BGSProcedureUseWeaponExecState.h"
@@ -79,6 +80,7 @@
 #include "layout/NiPointer_EquippedItemData.h"
 #include "shared/BSTTuple.h"
 #include "BSTArray.inl"
+#include "BSTCreateFactory.h"
 
 // @f4 0x14070ecc0  bsmain/BSModelDB.h:365
 uint64_t *BGSProcedureUseWeapon_lambda_3763db3e_ctor(uint64_t *destination, uint64_t _ArHandle,
@@ -236,6 +238,7 @@ extern "C" void BGSProcedureUseWeapon_Process(void* self, layout::BGSProcessCont
 
 // @f4 0x14070f1d0  shared/ai/BGSProcedureUseWeapon.cpp:222
 namespace ns_BGSProcedureUseWeapon_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureUseWeapon; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -1215,6 +1218,33 @@ void BGSProcedureUseWeaponExecState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffe
 
 // @f4 0x140711e60  shared/ai/BGSProcedureUseWeapon.cpp:1538
 namespace ns_BGSProcedureUseWeaponExecState_LoadGame {
+class BSFixedString;
+class BSPathingStreamRead {
+public:
+    virtual bool DoRead(bool &);
+    virtual bool DoRead(char &);
+    virtual bool DoRead(unsigned char &);
+    virtual bool DoRead(short &);
+    virtual bool DoRead(unsigned short &);
+    virtual bool DoRead(int &);
+    virtual bool DoRead(unsigned int &);
+    virtual bool DoRead(__int64 &);
+    virtual bool DoRead(unsigned __int64 &);
+    virtual bool DoRead(float &);
+    virtual bool DoRead(BSFixedString &);
+    virtual bool DoReadNumericID(unsigned int &);
+    virtual bool DoReadNumericID(unsigned int &, bool &);
+    virtual bool DoReadPathingRequest(void *);
+    virtual bool DoReadPathingSolution(void *);
+    virtual bool DoReadPlayIdleResult(void *);
+    virtual ~BSPathingStreamRead();
+    virtual unsigned int GetType() const;
+    virtual unsigned int GetStaticDataVersionNumber() const;
+    virtual unsigned int GetDynamicDataVersionNumber() const;
+public:
+    bool ReadNumericID(unsigned int &, bool &);
+    bool ReadNumericID(unsigned int &);
+};
 // src: symbol map (BSFixedString); constructor and destructor are out of line
 class BSFixedString
 {
@@ -3182,18 +3212,8 @@ template void BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAl
 }   // namespace ns_BSTArray_Clear_BGSAttackData
 
 // @f4 0x140713b80  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureUseWeapon;
+template void BSTDerivedCreator<BGSProcedureUseWeapon, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x140713ba0  bscore/BSTArray.inl:1452
 template void BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);

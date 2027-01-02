@@ -180,7 +180,7 @@ class BGSEntryPoint
 public:
     enum ENTRY_POINT
     {
-        kModTargetDamage = 0x73
+        MOD_OUTGOING_LIMB_DAMAGE = 0x73
     };
     static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apPerkOwner, ...);
 };
@@ -236,7 +236,7 @@ void DamageExternalLimb(Actor& arHitActor, const HitData& arHitData, BGSBodyPart
         if (spaggressor)
         {
             BGSObjectInstance targetInstance(&arHitActor, 0);
-            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModTargetDamage, spaggressor, &targetInstance,
+            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_OUTGOING_LIMB_DAMAGE, spaggressor, &targetInstance,
                                             pweaponObject ? &rweapon : &unarmedInstance, &flimbDamage);
         }
         float flimbConditionPre = arHitActor.GetActorValue(*plimbCondition);

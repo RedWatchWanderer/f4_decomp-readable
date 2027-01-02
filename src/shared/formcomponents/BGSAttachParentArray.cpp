@@ -358,7 +358,7 @@ public:
     unsigned long long unk00;   // 0x00
     unsigned int uiSize;        // 0x08
     unsigned int uiUnk0C;       // 0x0c
-    unsigned char* pCursor;     // 0x10
+    unsigned char* pLoc;     // 0x10
     unsigned short usVersion;   // 0x18
     unsigned short usUnk1A;     // 0x1a
     unsigned int uiUnk1C;       // 0x1c
@@ -368,7 +368,7 @@ public:
     {
         unsigned char* pValue = reinterpret_cast<unsigned char*>(&arValue);
         for (unsigned int i = 0; i < sizeof(T); ++i)
-            *pValue++ = *pCursor++;
+            *pValue++ = *pLoc++;
         return *this;
     }
 };

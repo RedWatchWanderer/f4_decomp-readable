@@ -9,6 +9,7 @@
 #include <new>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/BSStorageDefs_SeekMode.h"
 inline BSFixedString::operator const char*() const { return QString(); }
 inline bool operator==(const BSFixedString& lhs, const BSFixedString& rhs) { return lhs.pData == rhs.pData; }
 inline const BSFixedString& BSShaderDataEmptyPath() {
@@ -20,7 +21,6 @@ inline const BSFixedString& BSFixedString::QEmptyString() {
 }
 namespace BSStorageDefs {
 enum ErrorCode { NONE };
-enum SeekMode { kBeginning, kCurrent, kEnd };
 }
 class BSStorage {
 public:
@@ -235,7 +235,7 @@ private:
 }
 class ErrorLogger {
 public:
-    enum Severity { kInfo, kWarning, kError, kFatal };
+    enum Severity { ERR_INFO, ERR_WARNING, ERR_ERROR, ERR_FATAL };
     template <class T>
     void PostError(T& message, const char* filename, Severity severity);
     // Q14: The literal overload constructs the cached message at its call sites.
@@ -244,7 +244,7 @@ public:
     }
     template <class Message>
     void PostWarning(const Message& message, const char* filename) {
-        PostCachedError(Internal::CachedErrorMessageImpl<Message>(message), filename, kWarning);
+        PostCachedError(Internal::CachedErrorMessageImpl<Message>(message), filename, ERR_WARNING);
     }
 private:
     void PostCachedError(const ICachedErrorMessage& message, const char* filename, Severity severity);
@@ -374,7 +374,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
     } else {
         arUnlinkedClass.bHasDebugInfo = false;
         rErrorHandler.PostLiteral("Error reading debugging info flag from store.", pScriptStore->GetName(),
-                                  ErrorLogger::kFatal);
+                                  ErrorLogger::ERR_FATAL);
         success = false;
     }
     arUnlinkedClass.bHasDebugInfo = ucexists && (ucLoadFlags & kLoadDebugInfo);
@@ -388,7 +388,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
               debug.SourceModificationTime = timestamp;
           } else {
               rErrorHandler.PostError("Error reading debug source modification time from store.",
-                                      pScriptStore->GetName(), ErrorLogger::kFatal);
+                                      pScriptStore->GetName(), ErrorLogger::ERR_FATAL);
               success = false;
           }
       }
@@ -399,7 +399,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
               functionCount = word;
           else {
               rErrorHandler.PostError("Error reading debug function count from store.",
-                                      pScriptStore->GetName(), ErrorLogger::kFatal);
+                                      pScriptStore->GetName(), ErrorLogger::ERR_FATAL);
               success = false;
           }
       }
@@ -410,17 +410,17 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
           if (ucLoadFlags & kLoadDebugInfo) {
               if (!StringTable.ReadString(*pScriptStore, newFunc.sObjectName)) {
                   rErrorHandler.PostError("Error reading debug function object name from store.",
-                                          pScriptStore->GetName(), ErrorLogger::kFatal);
+                                          pScriptStore->GetName(), ErrorLogger::ERR_FATAL);
                   success = false;
               }
               if (success && !StringTable.ReadString(*pScriptStore, newFunc.sStateName)) {
                   rErrorHandler.PostError("Error reading debug function state name from store.",
-                                          pScriptStore->GetName(), ErrorLogger::kFatal);
+                                          pScriptStore->GetName(), ErrorLogger::ERR_FATAL);
                   success = false;
               }
               if (success && !StringTable.ReadString(*pScriptStore, newFunc.sFunctionName)) {
                   rErrorHandler.PostError("Error reading debug function name from store.",
-                                          pScriptStore->GetName(), ErrorLogger::kFatal);
+                                          pScriptStore->GetName(), ErrorLogger::ERR_FATAL);
                   success = false;
               }
           } else {
@@ -428,7 +428,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
                         StringTable.SkipString(*pScriptStore);
               if (!success)
                   rErrorHandler.PostError("Error skipping debug information.", pScriptStore->GetName(),
-                                          ErrorLogger::kFatal);
+                                          ErrorLogger::ERR_FATAL);
           }
           if (success) {
               success = pScriptStore->Read(byte) == NONE && byte < FunctionDebugInfo::kTotal;
@@ -436,7 +436,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
                   newFunc.eFunctionType = static_cast<FunctionDebugInfo::Type>(byte);
               else
                   rErrorHandler.PostError("Error reading debug function type from store.",
-                                          pScriptStore->GetName(), ErrorLogger::kFatal);
+                                          pScriptStore->GetName(), ErrorLogger::ERR_FATAL);
           }
           uint16_t instructionCount = 0;
           if (success) {
@@ -444,7 +444,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
                   instructionCount = word;
               else {
                   rErrorHandler.PostError("Error reading debug function instruction count from store.",
-                                          pScriptStore->GetName(), ErrorLogger::kFatal);
+                                          pScriptStore->GetName(), ErrorLogger::ERR_FATAL);
                   success = false;
               }
           }
@@ -458,7 +458,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
                   lineNumber = line;
               else {
                   rErrorHandler.PostLiteral("Error reading debug instruction line number from store.",
-                                            pScriptStore->GetName(), ErrorLogger::kFatal);
+                                            pScriptStore->GetName(), ErrorLogger::ERR_FATAL);
                   success = false;
               }
               if (keep)
@@ -476,7 +476,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
               groupCount = word;
           else {
               rErrorHandler.PostError("Error reading property group count from store.",
-                                      pScriptStore->GetName(), ErrorLogger::kFatal);
+                                      pScriptStore->GetName(), ErrorLogger::ERR_FATAL);
               success = false;
           }
           BSTScrapSet<BSFixedString> alreadyGroupedProperties;
@@ -488,17 +488,17 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
               if (ucLoadFlags & kLoadDebugInfo) {
                   if (!StringTable.ReadString(*pScriptStore, newGroupInfo.sObjName)) {
                       rErrorHandler.PostLiteral("Error reading property group object name from store.",
-                                                pScriptStore->GetName(), ErrorLogger::kFatal);
+                                                pScriptStore->GetName(), ErrorLogger::ERR_FATAL);
                       success = false;
                   }
                   if (success && !StringTable.ReadString(*pScriptStore, newGroupInfo.sGroupName)) {
                       rErrorHandler.PostError("Error reading property group name from store.",
-                                              pScriptStore->GetName(), ErrorLogger::kFatal);
+                                              pScriptStore->GetName(), ErrorLogger::ERR_FATAL);
                       success = false;
                   }
                   if (success && !ReadDocString(newGroupInfo.sDocString)) {
                       rErrorHandler.PostError("Error reading property group doc string from store.",
-                                              pScriptStore->GetName(), ErrorLogger::kFatal);
+                                              pScriptStore->GetName(), ErrorLogger::ERR_FATAL);
                       success = false;
                   }
               } else {
@@ -506,7 +506,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
                             StringTable.SkipString(*pScriptStore);
                   if (!success)
                       rErrorHandler.PostLiteral("Error skipping debug information.", pScriptStore->GetName(),
-                                                ErrorLogger::kFatal);
+                                                ErrorLogger::ERR_FATAL);
               }
               if (success) {
                   uint32_t flags;
@@ -514,7 +514,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
                       newGroupInfo.uiUserFlags = flags;
                   else {
                       rErrorHandler.PostLiteral("Error reading property group user-flags from store.",
-                                                pScriptStore->GetName(), ErrorLogger::kFatal);
+                                                pScriptStore->GetName(), ErrorLogger::ERR_FATAL);
                       success = false;
                   }
               }
@@ -525,7 +525,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
                       propertyCount = propertyWord;
                   else {
                       rErrorHandler.PostLiteral("Error reading property group property count from store.",
-                                                pScriptStore->GetName(), ErrorLogger::kFatal);
+                                                pScriptStore->GetName(), ErrorLogger::ERR_FATAL);
                       success = false;
                   }
               }
@@ -537,7 +537,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
                       BSFixedString spropertyName;
                       if (!StringTable.ReadString(*pScriptStore, spropertyName)) {
                           rErrorHandler.PostLiteral("Error reading property group property name from store.",
-                                                    pScriptStore->GetName(), ErrorLogger::kFatal);
+                                                    pScriptStore->GetName(), ErrorLogger::ERR_FATAL);
                           success = false;
                       } else if (alreadyGroupedProperties.Contains(spropertyName)) {
                           rErrorHandler.PostWarning(DuplicateMember<PropertyGroupInfo>(spropertyName, newGroupInfo), pScriptStore->GetName());
@@ -547,7 +547,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
                       }
                   } else if (!StringTable.SkipString(*pScriptStore)) {
                       rErrorHandler.PostLiteral("Error skipping debug information.", pScriptStore->GetName(),
-                                                ErrorLogger::kFatal);
+                                                ErrorLogger::ERR_FATAL);
                       success = false;
                   }
               }
@@ -567,7 +567,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
           uint16_t structCount = 0;
           if (pScriptStore->Read(structCount) != NONE) {
               rErrorHandler.PostLiteral("Error reading struct order count from store.", pScriptStore->GetName(),
-                                        ErrorLogger::kFatal);
+                                        ErrorLogger::ERR_FATAL);
               success = false;
           }
           BSTScrapSet<BSFixedString> alreadyDefinedStructs;
@@ -578,25 +578,25 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
               if (ucLoadFlags & kLoadDebugInfo) {
                   if (!StringTable.ReadString(*pScriptStore, newStructOrderInfo.sObjName)) {
                       rErrorHandler.PostLiteral("Error reading struct order object name from store.",
-                                                pScriptStore->GetName(), ErrorLogger::kFatal);
+                                                pScriptStore->GetName(), ErrorLogger::ERR_FATAL);
                       success = false;
                   }
                   if (success && !StringTable.ReadString(*pScriptStore, newStructOrderInfo.sStructName)) {
                       rErrorHandler.PostLiteral("Error reading struct order struct name from store.",
-                                                pScriptStore->GetName(), ErrorLogger::kFatal);
+                                                pScriptStore->GetName(), ErrorLogger::ERR_FATAL);
                       success = false;
                   }
               } else {
                   success = StringTable.SkipString(*pScriptStore) && StringTable.SkipString(*pScriptStore);
                   if (!success)
                       rErrorHandler.PostLiteral("Error skipping debug information.", pScriptStore->GetName(),
-                                                ErrorLogger::kFatal);
+                                                ErrorLogger::ERR_FATAL);
               }
               uint16_t variableCount = 0;
               if (success) {
                   if (pScriptStore->Read(variableCount) != NONE) {
                       rErrorHandler.PostLiteral("Error reading struct order var count from store.",
-                                                pScriptStore->GetName(), ErrorLogger::kFatal);
+                                                pScriptStore->GetName(), ErrorLogger::ERR_FATAL);
                       success = false;
                   }
               }
@@ -609,17 +609,17 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
                       BSFixedString svarName;
                       if (!StringTable.ReadString(*pScriptStore, svarName)) {
                           rErrorHandler.PostLiteral("Error reading struct order var name from store.",
-                                                    pScriptStore->GetName(), ErrorLogger::kFatal);
+                                                    pScriptStore->GetName(), ErrorLogger::ERR_FATAL);
                           success = false;
                       } else if (alreadyOrderedVars.Contains(svarName)) {
-                          BSScript_ErrorLogger_PostError_lambda_73eb13ee(rErrorHandler, DuplicateMember<StructOrderInfo>(svarName, newStructOrderInfo), pScriptStore->GetName(), ErrorLogger::kWarning);
+                          BSScript_ErrorLogger_PostError_lambda_73eb13ee(rErrorHandler, DuplicateMember<StructOrderInfo>(svarName, newStructOrderInfo), pScriptStore->GetName(), ErrorLogger::ERR_WARNING);
                       } else {
                           newStructOrderInfo.VarNamesA.PushBack(svarName);
                           alreadyOrderedVars.Insert(svarName);
                       }
                   } else if (!StringTable.SkipString(*pScriptStore)) {
                       rErrorHandler.PostError("Error skipping debug information.", pScriptStore->GetName(),
-                                              ErrorLogger::kFatal);
+                                              ErrorLogger::ERR_FATAL);
                       success = false;
                   }
               }

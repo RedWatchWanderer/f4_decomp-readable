@@ -1,4 +1,8 @@
 // Functions of shared/ai/BGSProcedureKeepAnEyeOn in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -7,7 +11,6 @@
 #include "shared/AutoRegisterFactory.h"
 #include "shared/BGSProcedureParamInfo.h"
 #include "shared/BGSSaveLoadBuffer.h"
-#include "shared/BSTDerivedCreator.h"
 #include "shared/EntryManager.h"
 #include "shared/FactoryBase.h"
 #include "shared/Form.h"
@@ -21,7 +24,6 @@
 #include "shared/IProcedureTreeExecState.h"
 #include "shared/IBSTCreator.h"
 #include "BSTSingletonImplicit.h"
-#include "shared/BSPathingRequest.h"
 #include "fields/BGSProcedureKeepAnEyeOnExecState.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/CustomActorPackageData.h"
@@ -35,6 +37,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTCreateFactory.h"
 #include "NewOverloads.h"
 #include "TESObjectREFR.h"
 
@@ -195,6 +198,7 @@ extern "C" void BGSProcedureKeepAnEyeOn_Process(void* self, BGSProcessContext* a
 
 // @f4 0x1406e7040  shared/ai/BGSProcedureKeepAnEyeOn.cpp:75
 namespace ns_BGSProcedureKeepAnEyeOn_InitSDM {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureKeepAnEyeOn; // src: RTTI
 
 class BSFixedString // src: RTTI
@@ -1339,6 +1343,7 @@ void* BGSProcedureBase_GetParam_IPackageDataAIWorldLocationHandle(void* self, la
 
 // @f4 0x1406e7d60  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureKeepAnEyeOn {
+template <class Derived, class Base> struct BSTDerivedCreator {};
 class BGSProcedureKeepAnEyeOn;
 
 
@@ -1636,18 +1641,8 @@ void* BGSProcedureKeepAnEyeOn::BGSProcedureKeepAnEyeOn_scalar_deleting_dtor(unsi
 }   // namespace ns_BGSProcedureKeepAnEyeOn_scalar_deleting_dtor
 
 // @f4 0x1406e8170  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureKeepAnEyeOn_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+class BGSProcedureKeepAnEyeOn;
+template void BSTDerivedCreator<BGSProcedureKeepAnEyeOn, IProcedure>::Destroy(const IProcedure*) const;
 
 // @f4 0x1406e8190  shared/ai/BGSProcedureKeepAnEyeOn.h:57
 namespace ns_BGSProcedureKeepAnEyeOn_GetMentalOnly {

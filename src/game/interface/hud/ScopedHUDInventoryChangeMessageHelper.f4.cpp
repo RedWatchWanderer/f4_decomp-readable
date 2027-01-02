@@ -24,7 +24,7 @@ public:
 struct HUDInventoryChangeMessageEvent {
     TESBoundObject* pBoundObject;
     BSFixedStringCS FullDisplayName;
-    unsigned int uiCount;
+    unsigned int Count;
     unsigned int eChangeType;
 
 private:
@@ -84,7 +84,7 @@ void ScopedHUDInventoryChangeMessageHelper::HandleRemoveFromStack(const ExtraDat
         if (iFound == -1) {
             RemoveItemDataA.Add(newData);
         } else {
-            RemoveItemDataA[iFound].uiCount += aNumRemoved;
+            RemoveItemDataA[iFound].Count += aNumRemoved;
         }
     }
 }

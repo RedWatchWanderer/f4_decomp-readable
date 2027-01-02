@@ -1,10 +1,11 @@
 #include "f4_common.h"
 #include <functional>
+#include "enums/BSPlatform_BNetResult.h"
+#include "enums/bnet_BNetError.h"
 
 // src: PC_PDB_2019 0x1425da870
 
 namespace bnet {
-enum class BNetError : unsigned __int64 { BNET_ERROR_OK = 0 };
 namespace _impl {
 template <class T> class StdAllocator { public: int dummy; };
 class FixedString {
@@ -34,7 +35,6 @@ public:
 }
 
 namespace BSPlatform {
-enum class BNetResult : int { BNET_RESULT_OK = 0 };
 class BSCoreServicesManager;
 class BSAsyncRequestBase {
 public:
@@ -104,7 +104,7 @@ void BSCoreServicesManager::OnGetMOTD(unsigned __int64 aOperationId,
     if (prequest) {
         BNetResult eresult = GetBNetResult(aeErrorCode);
         bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message> >* vec = aupResult.m_ptr;
-        if (vec && eresult == BNetResult::BNET_RESULT_OK && vec->m_count > 0) {
+        if (vec && eresult == BNetResult::BNET_SUCCESS && vec->m_count > 0) {
             char* text = vec->Data()->m_serverMessage.Get();
             BSStringT_char_1_DynamicMemoryManagementPol_Set((char*)&sCachedMotdMessage, text, 0);
         }

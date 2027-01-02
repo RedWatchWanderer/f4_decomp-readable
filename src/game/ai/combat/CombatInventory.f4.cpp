@@ -3064,8 +3064,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -3139,8 +3139,8 @@ public:
     void ConditionalRemove(F& aFunctor, bool abRemoveFast)
     {
         iterator curr = begin();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (curr != end() && eResult == BSContainer::kContinue)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        while (curr != end() && eResult == BSContainer::Continue)
         {
             bool bshouldDelete = false;
             eResult = aFunctor(*curr, bshouldDelete);
@@ -3189,7 +3189,7 @@ struct lambda_149f5a7c4a9afa31f2bc9403329a990f
             pInventory->usAvailableSlots &= ~arspItem->usSlots;
             abShouldDelete = true;
         }
-        return BSContainer::kContinue;
+        return BSContainer::Continue;
     }
 
     const uint16_t& rusSlots;
@@ -3210,8 +3210,8 @@ namespace BSContainer
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -3285,8 +3285,8 @@ public:
     void ConditionalRemove(F& aFunctor, bool abRemoveFast)
     {
         iterator curr = begin();
-        BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        while (curr != end() && eResult == BSContainer::kContinue)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        while (curr != end() && eResult == BSContainer::Continue)
         {
             bool bshouldDelete = false;
             eResult = aFunctor(*curr, bshouldDelete);

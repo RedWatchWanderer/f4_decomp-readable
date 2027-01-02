@@ -1072,8 +1072,6 @@ struct ShapeMeshProvider {
     MeshProvider_RCImpl   provider;       // 0x10
 };
 
-struct ShapeDataInterface;
-
 struct MemoryHeap {
     virtual void Unk00() {}
     virtual void Unk01() {}

@@ -21,6 +21,7 @@ class NiTransform;
 class MovementTweenerArbiter : public MovementArbiter, public IMovementSetTweener, public IMovementQueryTweener
 {
 public:
+    MovementTweenerArbiter();
     virtual ~MovementTweenerArbiter();
     static const BSFixedString &QClassArbiterType();
     virtual bool GetCCTransform(NiTransform &) const;

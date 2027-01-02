@@ -49,6 +49,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSScript_Variable.h"
+#include "enums/ScreenSplatterType.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -3923,12 +3924,11 @@ void GameScript_BindGameToScript_st_Game_ShowTrainingMenu_Game_ShowTrainingMenu(
 }
 
 // @f4 0x1413c5ad0  game/script/bindings/BGSGameBindings.cpp:1294
-enum ScreenSplatterType { DefaultSplatter = 0 };
 class ScreenSplatter { public: static void Activate(unsigned, float, ScreenSplatterType); };
 
 void GameScript_BindGameToScript_st_Game_TriggerScreenBlood_Game_TriggerScreenBlood(void*, void*, void*, unsigned count)
 {
-    ScreenSplatter::Activate(count, 0.0f, DefaultSplatter);
+    ScreenSplatter::Activate(count, 0.0f, SCREENSPLATTER_BLOOD);
 }
 
 // @f4 0x1413c5af0  game/script/bindings/BGSGameBindings.cpp:1296

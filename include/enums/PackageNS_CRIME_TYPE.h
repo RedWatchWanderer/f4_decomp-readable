@@ -1,0 +1,18 @@
+// PackageNS::CRIME_TYPE
+// src: PDB
+#pragma once
+
+namespace PackageNS {
+enum CRIME_TYPE
+{
+    CRIME_TYPE_NONE = -1,
+    CRIME_TYPE_STEAL = 0,
+    CRIME_TYPE_PICKPOCKET = 1,
+    CRIME_TYPE_TRESPASS = 2,
+    CRIME_TYPE_ATTACK = 3,
+    CRIME_TYPE_MURDER = 4,
+    CRIME_TYPE_ESCAPE = 5,
+    CRIME_TYPE_UNUSED = 6,
+    CRIME_TYPE_COUNT = 7,
+};
+}

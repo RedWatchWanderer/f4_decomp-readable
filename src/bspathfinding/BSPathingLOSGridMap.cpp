@@ -705,8 +705,8 @@ struct BSPathingLOSGrid;
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct AddToCollectionFunctor
@@ -737,7 +737,7 @@ void BSPathingLOSGrid::CopyTo(BSPathingLOSGrid& arCopy)
 {
     AddToCollectionFunctor add = { &arCopy };
     for (Item** it = begin(), **last = end(); it != last; ++it) {
-        if (add.BSPathingLOSGridMap_lambda_cf1976af_operator_call(*it) != kContinue)
+        if (add.BSPathingLOSGridMap_lambda_cf1976af_operator_call(*it) != Continue)
             break;
     }
     arCopy.pNavMeshInfo = pNavMeshInfo;

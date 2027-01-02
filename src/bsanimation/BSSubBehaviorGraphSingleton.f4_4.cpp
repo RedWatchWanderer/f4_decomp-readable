@@ -8,22 +8,14 @@
 #include "shared/SubgraphIdentifier.h"
 #include "types/QueuedChildren.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/BS_TASK_STATE.h"
+#include "enums/IO_TASK_PRIORITY.h"
 
 // @f4 0x141713200  bsanimation/BSSubBehaviorGraphSingleton.cpp:84
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #define BSTARRAY_SPECIAL_MEMBERS   // the game's own BSTArrayBase and BSTArrayHeapAllocator constructors
 
-// src: PDB 1.10.155
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_NORMAL = 0
-};
 
-// src: PDB 1.10.155
-enum BS_TASK_STATE
-{
-    BS_TASK_STATE_NONE = 0
-};
 
 // The pool's copy constructor, out of line: it counts the entry the source holds.  src: PDB 1.10.155
 void BSFixedString_ctor_2(BSFixedString* apTarget, const BSFixedString* apSource);

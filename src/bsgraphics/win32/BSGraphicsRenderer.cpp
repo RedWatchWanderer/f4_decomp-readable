@@ -1533,7 +1533,6 @@ namespace BSGraphics
 }
 
 
-class BSD3DResourceCreator;
 namespace BSGraphics
 {
     class RenderTargetManager
@@ -13421,7 +13420,7 @@ namespace BSGraphics
 {
 enum TextureAddressMode
 {
-    TAM_CLAMP = 0
+    TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T = 0
 };
 
 enum TextureFilterMode
@@ -24319,7 +24318,7 @@ namespace BSGraphics {
 
 enum class RasterStateCullMode : uint32_t {
     RASTER_STATE_CULL_MODE_NONE = 0,
-    Front = 1,
+    RASTER_STATE_CULL_MODE_BACK = 1,
     RASTER_STATE_CULL_MODE_FRONT = 2,
 };
 
@@ -24360,9 +24359,9 @@ namespace ns_BSGraphics_Renderer_RasterStateSetFillMode {
 namespace BSGraphics {
 
 enum class RasterStateFillMode : uint32_t {
-    kSolid = 0,
+    RASTER_STATE_FILL_MODE_SOLID = 0,
     RASTER_STATE_FILL_MODE_WIREFRAME = 1,
-    kPoint = 2
+    RASTER_STATE_FILL_MODE_COUNT = 2
 };
 
 struct Renderer {
@@ -24404,9 +24403,9 @@ namespace ns_BSGraphics_Renderer_RasterStateSetScissorMode {
 namespace BSGraphics {
 
 enum class RasterStateScissorMode : uint32_t {
-    None = 0,
+    RASTER_STATE_SCISSOR_MODE_DISABLED = 0,
     RASTER_STATE_SCISSOR_MODE_ENABLED = 1,
-    Back = 2,
+    RASTER_STATE_SCISSOR_MODE_COUNT = 2,
 };
 
 struct RasterStateBlock {

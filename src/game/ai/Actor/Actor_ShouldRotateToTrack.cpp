@@ -2,6 +2,7 @@
 #include "TESForm.h"
 #include "types/BGSScene.h"
 #include "types/ActorMover.h"
+#include "enums/BGSBodyPartDefs_LIMB_ENUM.h"
 
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -177,9 +178,6 @@ public:
   NiTimeController *GetController(const NiRTTI *) const throw();
 };
 class NiAVObject : public NiObjectNET {};
-namespace BGSBodyPartDefs {
-enum LIMB_ENUM { Head = 1 };
-}
 namespace ActorUtils {
 NiAVObject *GetBodyPart3D(const Actor &, const BGSBodyPartDefs::LIMB_ENUM &,
                           bool, bool) throw();
@@ -218,7 +216,7 @@ bool Actor::ShouldRotateToTrack() throw() {
   if (pCurrentProcess->GetCurrentHeadTrackType()) {
     TESObjectREFR *target = spref.m_pObject;
     NiAVObject *phead =
-        ActorUtils::GetBodyPart3D(*this, BGSBodyPartDefs::Head, false, false);
+        ActorUtils::GetBodyPart3D(*this, BGSBodyPartDefs::LIMB_HEAD_1, false, false);
     if (phead) {
       NiTimeController *pcontroller = phead->GetController(&NiFloatExtraDataController_ms_RTTI);
       if (pcontroller) {

@@ -11,14 +11,11 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "enums/BSCRC32_ForceCaseMode.h"
 
 
 namespace BSCRC32
 {
-    enum ForceCaseMode
-    {
-        FCM_NONE = 0
-    };
 
     unsigned int GenerateCRC(unsigned int& aruiCRC, const char* __restrict apString, ForceCaseMode aeMode, unsigned int auiSeed);   // 0x141b10470
 }
@@ -188,7 +185,7 @@ public:
     static unsigned int QStaticType()
     {
         if (!MovementParameters_GetClassType_icrc)
-            BSCRC32::GenerateCRC(MovementParameters_GetClassType_icrc, "MovementParameters", BSCRC32::FCM_NONE, 0);
+            BSCRC32::GenerateCRC(MovementParameters_GetClassType_icrc, "MovementParameters", BSCRC32::FORCE_CASE_NONE, 0);
         return MovementParameters_GetClassType_icrc;
     }
 

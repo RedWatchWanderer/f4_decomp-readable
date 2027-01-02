@@ -11070,8 +11070,6 @@ struct Value
     void* field18;
 };
 
-struct ReadArgsObjectValue;
-
 struct WeakProxy
 {
     int32_t RefCount;

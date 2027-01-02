@@ -540,8 +540,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -638,7 +638,7 @@ void BGSSceneActionPackage::CalculateCurrentScenePackage(BGSScene* apParentScene
 
     for (TESPackage** package = packageBegin; package != packageEnd; ++package)
     {
-        if (BGSSceneActionPackage_CalculateCurrentScenePackageFunctor_operator_call(&func, *package) != BSContainer::kContinue)
+        if (BGSSceneActionPackage_CalculateCurrentScenePackageFunctor_operator_call(&func, *package) != BSContainer::Continue)
             break;
     }
 

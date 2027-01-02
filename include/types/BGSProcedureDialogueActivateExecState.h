@@ -17,6 +17,7 @@ class IAIWorldLocation;
 class BGSProcedureDialogueActivateExecState : public BGSTypedItem<BGSProcedureDialogueActivateExecState,IProcedureTreeExecState>
 {
 public:
+    BGSProcedureDialogueActivateExecState();
     virtual ~BGSProcedureDialogueActivateExecState();
     virtual void RecycleChildren();
     virtual void CleanUp(BGSProcedureCleanUpContext &);

@@ -12,6 +12,8 @@
 #include "shared/QueuedFile.h"
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
+#include "enums/IO_TASK_PRIORITY.h"
+#include "enums/MEM_CONTEXT.h"
 
 template <unsigned int BufferBytes> class BSTSmallArrayHeapAllocator;
 class BSGeometry;
@@ -42,15 +44,8 @@ enum BS_TASK_STATE
     BS_TASK_STATE_FORCE_DWORD = 0x7fffffff
 };
 
-// src: PDB 1.10.155 (enumeration IO_TASK_PRIORITY)
-enum IO_TASK_PRIORITY
-{
-    IOPRIORITY_NONE = 0
-};
 
 
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT)
-enum MEM_CONTEXT { MEMC_NONE = 0 };
 
 
 // src: PDB 1.10.155 (class template BSTSmartPointer: member pPtr; the size, 0x8)

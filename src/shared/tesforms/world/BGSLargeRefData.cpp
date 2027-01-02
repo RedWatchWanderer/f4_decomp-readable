@@ -255,8 +255,8 @@ namespace BSContainer
 {
 	enum ForEachResult
 	{
-		kStop = 0,
-		kContinue = 1
+		Stop = 0,
+		Continue = 1
 	};
 }
 
@@ -375,8 +375,8 @@ void BGSLargeRefData::RemoveOverlapDataForRef(unsigned int auiRefID)
 	OverlapRefDataRemoverFunc refremover(auiRefID);
 	OverlapMap::iterator it = CellOverlappingRefMap.begin();
 	OverlapMap::iterator itEnd = CellOverlappingRefMap.end();
-	BSContainer::ForEachResult eResult = BSContainer::kContinue;
-	while (it != itEnd && eResult == BSContainer::kContinue)
+	BSContainer::ForEachResult eResult = BSContainer::Continue;
+	while (it != itEnd && eResult == BSContainer::Continue)
 	{
 		eResult = refremover(it->pValue);
 		++it;
@@ -1141,8 +1141,8 @@ extern TES* tes;
 
 enum ForEachResult
 {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 
 struct OwnerCellChecker
@@ -1166,7 +1166,7 @@ struct OwnerCellChecker
                 }
             }
         }
-        return bFound ? kStop : kContinue;
+        return bFound ? Stop : Continue;
     }
 };
 
@@ -1194,11 +1194,11 @@ ForEachResult FormArray::BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_OwnerCel
 {
     iterator it = begin();
     TESForm** itEnd = end();
-    ForEachResult eResult = kContinue;
+    ForEachResult eResult = Continue;
     for (; it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != kContinue)
+        if (eResult != Continue)
             break;
     }
     return eResult;
@@ -1212,8 +1212,8 @@ namespace ns_BSTScatterTableBase_ForEachImpl_BGSLargeRefData {
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
 enum ForEachResult {
-    kStop,
-    kContinue
+    Stop,
+    Continue
 };
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
@@ -1222,7 +1222,7 @@ struct ArrayElementDeleter {
     ForEachResult operator()(T*& item) const
     {
         delete item;
-        return kContinue;
+        return Continue;
     }
 };
 }
@@ -1301,8 +1301,8 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BGSLargeRefData<BSCont
         }
     }
     Entry* stop = pTable ? pTable + uiSize : 0;
-    BSContainer::ForEachResult result = BSContainer::kContinue;
-    while (entry != stop && result == BSContainer::kContinue) {
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (entry != stop && result == BSContainer::Continue) {
         result = functor(entry->Key, entry->Value);
         do {
             ++entry;
@@ -1370,8 +1370,8 @@ public:
 namespace BSContainer {
 // What a visitor returns: keep walking or stop.  src: reasoned name
 enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
+    Stop = 0,
+    Continue = 1
 };
 }
 
@@ -1444,8 +1444,8 @@ void ForEachValue(const BSTHashMap<Key, Value, Table>& arHashMap, Func& arFuncto
 {
     typename BSTHashMap<Key, Value, Table>::Iterator it = arHashMap.begin();
     typename BSTHashMap<Key, Value, Table>::Entry* last = arHashMap.end();
-    ForEachResult result = kContinue;
-    for (; it.current != last && result == kContinue; ++it) {
+    ForEachResult result = Continue;
+    for (; it.current != last && result == Continue; ++it) {
         result = arFunctor(it.current->value);
     }
 }
@@ -1937,7 +1937,7 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 
 enum IO_TASK_PRIORITY
 {
-    IO_TASK_PRIORITY_NORMAL = 2
+    IO_TASK_PRIORITY_HIGH = 2
 };
 
 class IOTask
@@ -1972,7 +1972,7 @@ class QueuedPromoteReferencesTask : public IOTask
 {
 public:
     QueuedPromoteReferencesTask(TESObjectCELL* apOwner)
-        : IOTask(IO_TASK_PRIORITY_NORMAL, true)
+        : IOTask(IO_TASK_PRIORITY_HIGH, true)
         , references()
         , largeReferences()
         , owner(apOwner)
@@ -2011,7 +2011,7 @@ void BSTArrayBase_ctor(void* apThis);
 
 enum IO_TASK_PRIORITY
 {
-    kIOTaskPriorityTwo = 2
+    IO_TASK_PRIORITY_HIGH = 2
 };
 
 class IOTask
@@ -2057,7 +2057,7 @@ private:
 };
 
 QueuedPromoteReferencesTask::QueuedPromoteReferencesTask(TESForm* apOwner)
-    : IOTask(kIOTaskPriorityTwo, true)
+    : IOTask(IO_TASK_PRIORITY_HIGH, true)
 {
     pOwner = apOwner;
 }

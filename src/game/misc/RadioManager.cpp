@@ -11589,8 +11589,6 @@ namespace
 {
     struct TransmitterData;
 
-    struct TransmitterData;
-
     struct RepeaterData;
 
     struct ReceiverData
@@ -11744,8 +11742,6 @@ namespace
 {
     struct TransmitterData;
 
-    struct TransmitterData;
-
     struct RepeaterData
     {
         BSTHashMap<unsigned, RepeaterData*> repeaters;
@@ -11879,8 +11875,6 @@ namespace
 template <> struct ScatterTableEndMarker<unsigned, TransmitterData*> { static void* Get() { return &BSTScatterTableKernel_deadbeef_Handles; } };
 namespace
 {
-    struct TransmitterData;
-
     struct TransmitterData;
 
     struct SceneChannel

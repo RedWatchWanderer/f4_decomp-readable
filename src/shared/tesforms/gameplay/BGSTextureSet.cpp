@@ -669,10 +669,10 @@ public:
     // src: PC_PDB_2019 (BSShaderProperty::TextureTypeEnum)
     enum TextureTypeEnum
     {
-        BSTT_DIFFUSE = 0,
-        BSTT_NORMAL = 1,
-        BSTT_SMOOTHSPEC = 2,
-        BSTT_GREYSCALE = 3,
+        TEXTYPE_DIFFUSE = 0,
+        TEXTYPE_NORMAL = 1,
+        TEXTYPE_GLOW = 2,
+        TEXTYPE_HEIGHT = 3,
         TEXTYPE_ENV = 4,
         TEXTYPE_WRINKLES = 5,
         TEXTYPE_MULTILAYER = 6,
@@ -726,16 +726,16 @@ void BGSTextureSet::SetTextureFilename(BSShaderProperty::TextureTypeEnum aiType,
     MemoryContextScope scope(0x62);
     switch (aiType)
     {
-    case BSShaderProperty::BSTT_DIFFUSE:
+    case BSShaderProperty::TEXTYPE_DIFFUSE:
         TexturesA[0].SetTextureName(const_cast<char*>(aFilename));
         break;
-    case BSShaderProperty::BSTT_NORMAL:
+    case BSShaderProperty::TEXTYPE_NORMAL:
         TexturesA[1].SetTextureName(const_cast<char*>(aFilename));
         break;
-    case BSShaderProperty::BSTT_SMOOTHSPEC:
+    case BSShaderProperty::TEXTYPE_GLOW:
         TexturesA[2].SetTextureName(const_cast<char*>(aFilename));
         break;
-    case BSShaderProperty::BSTT_GREYSCALE:
+    case BSShaderProperty::TEXTYPE_HEIGHT:
         TexturesA[3].SetTextureName(const_cast<char*>(aFilename));
         break;
     case BSShaderProperty::TEXTYPE_ENV:

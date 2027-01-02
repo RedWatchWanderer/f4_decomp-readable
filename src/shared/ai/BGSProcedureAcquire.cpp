@@ -342,7 +342,6 @@ public:
     Actor* pUnknownActor00;
 };
 
-
 class BGSProcessContext {
 public:
     BGSProcessParams& rParams;
@@ -545,7 +544,6 @@ template <class T> struct IBSTCreator {
     virtual T* Create() const = 0;
     virtual void Recycle(T* object) const = 0;
 };
-
 
 template <class Key, class Creator, unsigned int InlineCapacity, template <class> class Singleton>
 class BSTFactoryManager : public Singleton<BSTFactoryManager<Key, Creator, InlineCapacity, Singleton>> {
@@ -803,8 +801,6 @@ public:
     uint8_t pad18[0x30 - 0x18];
 };
 
-
-
 // src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
 template <class T>
 struct BSTSmartPointer
@@ -836,6 +832,18 @@ public:
     virtual void DoWriteNumericID();
     // src: reasoned name (slot 12, writes a pathing request smart pointer)
     virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
+};
+
+// src: symbol map (PathingStreamSaveGame); constructor and destructor are out of line
+struct PathingStreamSaveGame
+{
+    void PathingStreamSaveGame_ctor(BGSSaveGameBuffer* buffer);                // constructor
+    void PathingStreamSaveGame_dtor();                                         // destructor
+
+    BSPathingStreamWrite& Stream() { return *reinterpret_cast<BSPathingStreamWrite*>(this); }
+
+    void* m_vtable;                 // 00
+    BGSSaveGameBuffer* m_buffer;    // 08
 };
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)
@@ -1327,7 +1335,6 @@ IAITarget* BGSProcedureBase::GetParam<IAITarget>(BGSProcessContext& arContext, u
 namespace ns_AutoRegisterCreator_ctor_BGSProcedureAcquire {
 class BGSProcedureAcquire;
 
-
 template <class Key, class Product, int Buckets>
 class BSTCreateFactoryManager
 {
@@ -1460,37 +1467,6 @@ BGSProcedureTyped<Base, PARAMS>::BGSProcedureTyped()
 template BGSProcedureTyped<BGSProcedureBase, kProcedureAcquireParamTypes>::BGSProcedureTyped();
 }   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureAcquireParamTypes_ctor
 
-// @f4 0x1406c3270  bscore/BSTArray.inl:56
-namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_ctor_uint {
-extern "C" void BSTArrayBase_ctor(void* self);
-extern "C" void BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
-extern "C" void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_vftable;
-
-struct BSTSmallArrayHeapAllocator {
-    uint32_t capacity;
-    uint32_t pad04;
-    uint64_t unk08[0x7f];
-    uint64_t unk400;
-    BSTArrayBase array;
-};
-
-struct Functor {
-    void* vtable;
-    void* allocator;
-};
-
-extern "C" BSTSmallArrayHeapAllocator* BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_ctor_uint(BSTSmallArrayHeapAllocator* self, uint32_t aiReserveSize)
-{
-    self->capacity = 0x80000000U;
-    BSTArrayBase_ctor(&self->array);
-    Functor functor;
-    functor.vtable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_vftable;
-    functor.allocator = self;
-    BSTArrayBase_InitialReserve(&self->array, &functor, aiReserveSize, 8);
-    return self;
-}
-}   // namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_ctor_uint
-
 // @f4 0x1406c32f0  bscore/BSTSmallArray.inl:141
 namespace ns_BSTSmallArray_TESFaction_128_ctor_uint {
 extern "C" void BSTArrayBase_ctor(void* self);
@@ -1525,8 +1501,6 @@ extern "C" BSTSmallArrayHeapAllocator* BSTSmallArray_TESFaction_128_ctor_uint(BS
 // @f4 0x1406c3360  shared/ai/BGSProcedureAcquire.h:56
 namespace ns_BGSProcedureAcquire_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureAcquire)
-
-
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -1722,20 +1696,6 @@ void* BGSProcedureAcquireExecState_scalar_deleting_dtor(void** self, uint32_t fl
 }
 }   // namespace ns_BGSProcedureAcquireExecState_scalar_deleting_dtor
 
-// @f4 0x1406c3760  bssystem/bstcreatefactory.h:111
-#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef IProcedure_DESTRUCTOR_DECLARED
-#define IProcedure_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSProcedureAcquire_IProcedure_Destroy(void*, IProcedure* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
-
 // @f4 0x1406c3780  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureAcquireParamTypes {
 extern const BGSProcedureParamInfo kProcedureAcquireParamTypes[];
@@ -1745,41 +1705,6 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureAcquireParamTypes(const voi
     return kProcedureAcquireParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureAcquireParamTypes
-
-// @f4 0x1406c37a0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_InitialReserve {
-// A small-buffer heap allocator: a flag/capacity word, then a block that is
-// either the heap pointer or the N bytes of inline storage.  src: RTTI (the
-// class key of the allocator functor's vtable)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t flags;      // 0x00
-    uint32_t capacity;   // 0x04
-    union {
-        void* data;      // 0x08, when the block lives on the heap
-        char buffer[N];  // 0x08, otherwise
-    };
-};
-
-// An 8-byte-element array whose allocator is stored first and whose element
-// count follows it.  src: reasoned name (0x410-byte array object)
-struct SmallPointerArray {
-    BSTSmallArrayHeapAllocator<0x400> alloc;   // 0x00
-    BSTArrayBase base;                         // 0x408
-};
-
-extern "C" bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor,
-                              uint32_t capacity, uint32_t itemSize);
-
-// Reserves room for capacity pointers in the array's small-buffer allocator.
-// src: reasoned name (array reservation)
-void SmallPointerArray_Reserve(SmallPointerArray* self, uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x400> > functor(&self->alloc);
-    BSTArrayBase_InitialReserve(&self->base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_InitialReserve
 
 // @f4 0x1406c37e0  shared/ai/BGSProcedure.h:342
 extern const BGSProcedureParamInfo kProcedureAcquireParamTypes[];

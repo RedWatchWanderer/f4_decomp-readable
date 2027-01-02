@@ -59,13 +59,10 @@ public:
 #include <intrin.h>
 #include "enums/PTYPE.h"
 #include "NiPointer.h"
+#include "enums/ACTOR_ACTION_TYPE.h"
+#include "enums/PACKAGE_PROCEDURE_TYPE.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_STATE_NORMAL = 0,
-    SIT_SLEEP_STATE_IS_SITTING = 3,
-    SIT_SLEEP_STATE_IS_SLEEPING = 7
-};
 
 enum ACTOR_LIFE_STATE
 {
@@ -953,17 +950,7 @@ enum PACK_INTERRUPT_LOCATION
     PIL_SPECTATOR_THREATREF = 0
 };
 
-enum ACTOR_ACTION_TYPE
-{
-    ACTOR_ACTION_TYPE_COMBAT = 3
-};
 
-enum PACKAGE_PROCEDURE_TYPE
-{
-    PACKAGE_PROCEDURE_TYPE_14 = 14,
-    PACKAGE_PROCEDURE_TYPE_17 = 17,
-    PACKAGE_PROCEDURE_TYPE_30 = 30
-};
 
 class BGSPackageDataList
 {
@@ -1059,7 +1046,7 @@ template <class T> inline bool TestBit(T aFlags, unsigned int auiBit)
 // Q14: the procedures that keep an actor from watching a fight
 inline bool IsSpectatorBlockingProcedure(const TESPackage* apPackage)
 {
-    return apPackage && (apPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_TYPE_14 || apPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_TYPE_17 || apPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_TYPE_30);
+    return apPackage && (apPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_OBSERVE_COMBAT || apPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_FLEE || apPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_FLEE_NON_COMBAT);
 }
 
 // src: PC_PDB_2019 0x140d95240
@@ -1082,7 +1069,7 @@ void Actor::InitiateSpectator(Actor* apCombatant)
         return;
 
     SIT_SLEEP_STATE esitSleepState = GetSitSleepState();
-    if (esitSleepState != SIT_SLEEP_STATE_NORMAL && esitSleepState != SIT_SLEEP_STATE_IS_SITTING && esitSleepState != SIT_SLEEP_STATE_IS_SLEEPING)
+    if (esitSleepState != SIT_SLEEP_NORMAL && esitSleepState != SIT_SLEEP_IS_SITTING && esitSleepState != SIT_SLEEP_IS_SLEEPING)
         return;
 
     if (pCurrentProcess && pCurrentProcess->GetCommandState())
@@ -1141,7 +1128,7 @@ void Actor::InitiateSpectator(Actor* apCombatant)
         ClearPath();
         BGSScene* pscene = GetCurrentScene();
         if (pscene)
-            pscene->EvaluateOutsideActorAction(this, ACTOR_ACTION_TYPE_COMBAT, false);
+            pscene->EvaluateOutsideActorAction(this, ACTOR_ACTION_OBSERVE_COMBAT, false);
     }
     else
     {

@@ -4,6 +4,7 @@
 // HKARRAY_SPECIAL_MEMBERS is defined before the first #include; they need the complete element type.
 #pragma once
 #include "f4_common.h"
+#ifndef HK_MASKTOCMP_F   // hkPlanarPrelude.h already provides the class
 
 class hkMemoryAllocator;
 class hkResult;
@@ -83,3 +84,5 @@ template<class T, class Allocator> hkArray<T, Allocator>::~hkArray()
     clearAndDeallocate();
 }
 #endif
+
+#endif   // HK_MASKTOCMP_F

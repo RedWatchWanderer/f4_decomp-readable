@@ -44,9 +44,6 @@ public:
     Script* pCurrentScript;   // 0x70
     BSSimpleList<SCRIPT_LINE *> listLines;   // 0x78
 };
-struct ScriptVariable;
-struct SCRIPT_REFERENCED_OBJECT;
-struct SCRIPT_LINE;
 
 static inline bool IsEmpty(const BSSimpleList<SCRIPT_REFERENCED_OBJECT *> * apList)
 {

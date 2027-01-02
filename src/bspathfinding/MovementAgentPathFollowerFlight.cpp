@@ -41,14 +41,13 @@ struct MovementAgentPathFollowerFlight
     unsigned char m78; // +0x78
 };
 
-
 struct BSPathingRequest
 {
     virtual void* vf0(int);
     int uiRefCount; // +0x8
 };
 
-
+extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IMovementQueryState_vftable[];
 extern unsigned char IMovementSetState_vftable[];
 extern unsigned char IMovementQueryFlight_vftable[];
@@ -60,7 +59,10 @@ extern unsigned char MovementAgentPathFollowerFlight_vftable_IMovementPathManage
 extern unsigned char MovementAgentPathFollowerFlight_vftable_IMovementHandlerAgent[];
 extern unsigned char MovementAgentPathFollowerFlight_vftable_IMovementQueryPathFollowing[];
 extern unsigned char MovementAgentPathFollowerFlight_vftable_IMovementQueryFlight[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSBezierCurve_dtor(void*);
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingSolution_dtor(void*);
 void MovementAgent_dtor(void*);
 void* IMovementInterface_dtor(void*);
@@ -84,20 +86,24 @@ MovementAgentPathFollowerFlight::~MovementAgentPathFollowerFlight()
     void* value7 = this->spPath_pPtr;
     if (this->spPath_pPtr != 0)
     {
-        void* oldPath = this->spPath_pPtr;
+        void* value3 = this->spPath_pPtr;
         if (_InterlockedDecrement((long*)&this->spPath_pPtr->uiRefCount) == 0)
         {
-            BSPathingSolution_dtor(oldPath);
-            MemoryManager::Instance().Deallocate(oldPath, false);
+            BSPathingSolution_dtor(value3);
+            if (MemoryManager_Instance_uiinitFence != 2)
+            {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
         }
-        value7 = oldPath;
+        value7 = value3;
     }
     if (this->spRequest_pPtr != 0)
     {
-        BSPathingRequest* request = this->spRequest_pPtr;
+        BSPathingRequest* value8 = this->spRequest_pPtr;
         if (_InterlockedDecrement((long*)&this->spRequest_pPtr->uiRefCount) == 0)
         {
-            request->vf0(1);
+            value8->vf0(1);
         }
     }
     this->m48 = IMovementQueryFlight_vftable;
@@ -400,7 +406,6 @@ void MovementAgentPathFollowerFlight_SetFaceTarget_float(MovementAgentPathFollow
 namespace ns_MovementAgentPathFollowerFlight_QFaceTarget {
 class MovementAgentPathFollowerFlight;
 
-
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
@@ -535,7 +540,6 @@ void MovementAgentPathFollowerFlight_UpdateLargeDelta_MovementHandlerAgentUpdate
 namespace ns_MovementAgentPathFollowerFlight_QLastGoalReached {
 class MovementAgentPathFollowerFlight;
 
-
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
@@ -583,7 +587,6 @@ float MovementAgentPathFollowerFlight_QCurrentPathParameter()
 // @f4 0x142540860  bspathfinding/MovementAgentPathFollowerFlight.cpp:407
 namespace ns_MovementAgentPathFollowerFlight_IsPathing {
 class MovementAgentPathFollowerFlight;
-
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -966,128 +969,6 @@ void* BSPathingStreamRead::ReadEnum(uint32_t* areRetValue)
     return status;
 }
 
-// @f4 0x142542170  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementAgentPathFollowerFlight {
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementAgentPathFollowerFlight;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-template <>
-class AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent > {
-public:
-    AutoRegisterFactory(BSFixedString& key)
-    {
-        IBSTCreator<MovementAgent>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-    }
-};
-
-// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
-template <class T, class Manager>
-class AutoRegisterCreator;
-
-template <>
-class AutoRegisterCreator<MovementAgentPathFollowerFlight, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > {
-public:
-    AutoRegisterCreator(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-AutoRegisterCreator<MovementAgentPathFollowerFlight, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterCreator(BSFixedString& key)
-    : AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >(key)
-{
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementAgentPathFollowerFlight
-
-// @f4 0x1425421c0  bssystem/bstfactory.h:205
-namespace ns_AutoRegisterFactory_ctor_MovementAgentPathFollowerFlight {
-class BSFixedString;
-template <class T0, class T1, uint32_t N2>
-class BSTCreateFactoryManager;
-class MovementAgent;
-class MovementAgentPathFollowerFlight;
-
-// The interface of a factory that creates objects of type T.  src: RTTI
-template <class T>
-class IBSTCreator {
-public:
-    virtual T* Create() = 0;
-};
-
-// Creates a Derived as a Base.  src: RTTI
-template <class Derived, class Base>
-struct BSTDerivedCreator : IBSTCreator<Base> {
-    Base* Create();
-};
-
-// The creators of the factory manager, by key.
-class CreatorMap {
-public:
-    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
-};
-
-// The factory manager: its creators follow the first field.
-struct FactoryManager {
-    void* vtable;
-    CreatorMap creators;
-};
-
-// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
-
-// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
-template <class Creator, class Manager>
-class AutoRegisterFactory : public Creator {
-public:
-    AutoRegisterFactory(BSFixedString& key);
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
-{
-    IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
-}
-}   // namespace ns_AutoRegisterFactory_ctor_MovementAgentPathFollowerFlight
-
 // @f4 0x142542210  bspathfinding/MovementAgent.h:166
 namespace ns_AutoRegisterMovementAgentCreator_MovementAgentPathFollowerFlight_ctor {
 // Vtables stored into the object during construction.
@@ -1129,7 +1010,6 @@ public:
     virtual ~MovementAgentPathFollowerFlight();
 };
 
-
 template <class T>
 void InstantiateVtable() {
     T obj;
@@ -1155,7 +1035,6 @@ public:
     // src: RTTI 0x14254238c
     virtual ~MovementAgentPathFollowerFlight();
 };
-
 
 template <class T>
 void InstantiateVtable() {
@@ -1183,7 +1062,6 @@ public:
     virtual ~MovementAgentPathFollowerFlight();
 };
 
-
 template <class T>
 void InstantiateVtable() {
     T obj;
@@ -1209,7 +1087,6 @@ public:
     // src: RTTI 0x1425423a4
     virtual ~MovementAgentPathFollowerFlight();
 };
-
 
 template <class T>
 void InstantiateVtable() {
@@ -1237,7 +1114,6 @@ public:
     virtual ~MovementAgentPathFollowerFlight();
 };
 
-
 template <class T>
 void InstantiateVtable() {
     T obj;
@@ -1263,7 +1139,6 @@ public:
     // src: RTTI 0x1425423bc
     virtual ~MovementAgentPathFollowerFlight();
 };
-
 
 template <class T>
 void InstantiateVtable() {
@@ -1291,7 +1166,6 @@ public:
     virtual ~MovementAgentPathFollowerFlight();
 };
 
-
 template <class T>
 void InstantiateVtable() {
     T obj;
@@ -1303,6 +1177,12 @@ template void InstantiateVtable<MovementAgentPathFollowerFlight>();
 
 // @f4 0x1425423e0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementAgentPathFollowerFlight {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1318,7 +1198,9 @@ void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -1350,6 +1232,12 @@ MovementAgentCreator* MovementAgentCreator::AutoRegisterFactory_scalar_deleting_
 
 // @f4 0x142542480
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementAgentPathFollowerFlight {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1365,7 +1253,9 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -1438,40 +1328,6 @@ void* MovementAgentPathFollowerFlight_scalar_deleting_dtor(void* apArg1, int apA
     return apArg1;
 }
 }   // namespace ns_MovementAgentPathFollowerFlight_scalar_deleting_dtor
-
-// @f4 0x1425425f0  bssystem/bstcreatefactory.h:110
-namespace ns_BSTDerivedCreator_MovementAgentPathFollowerFlight_MovementAgent_Create {
-
-class MovementAgentPathFollowerFlight;
-
-
-MovementAgent* MovementAgentPathFollowerFlight_ctor(void* memory);  // MovementAgentPathFollowerFlight's constructor; returns the new object
-
-// src: RTTI (slot 1 of BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent>'s vtable, shared by the factory classes built on it). Makes a new MovementAgentPathFollowerFlight on the
-// engine heap for this creator.
-MovementAgent* Create(BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent>* creator)
-{
-    void* memory = operator new(0xe0);
-    if (memory) {
-        return MovementAgentPathFollowerFlight_ctor(memory);
-    }
-    return 0;
-}
-}   // namespace ns_BSTDerivedCreator_MovementAgentPathFollowerFlight_MovementAgent_Create
-
-// @f4 0x142542640  bssystem/bstcreatefactory.h:111
-#pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef MovementAgent_DESTRUCTOR_DECLARED
-#define MovementAgent_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_MovementAgentPathFollowerFlight_MovementAgent_Destroy(void*, MovementAgent* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142542660  bspathfinding/IMovementQueryFlight.h:41
 namespace ns_IMovementQueryFlight_QClassType {

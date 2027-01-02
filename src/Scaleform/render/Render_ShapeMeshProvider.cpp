@@ -3098,7 +3098,7 @@ class FillData {
 public:
     PrimitiveFillType PrimFill;
     ImageFillMode FillMode;
-    const VertexFormat* pFormat;
+    const VertexFormat* pVFormat;
 
     explicit FillData(FillType type);
     explicit FillData(GradientData* gradient);
@@ -3112,7 +3112,7 @@ public:
         pGradient = fill.pGradient;
         PrimFill = fill.PrimFill;
         FillMode = fill.FillMode;
-        pFormat = fill.pFormat;
+        pVFormat = fill.pVFormat;
         return *this;
     }
 };
@@ -3193,7 +3193,7 @@ void ShapeMeshProvider::GetFillData(FillData* pdata, unsigned drawLayer, unsigne
 {
     if (meshGenFlags & MeshGen_Mask) {
         *pdata = FillData(Fill_Mask);
-        pdata->pFormat = &Scaleform_Render_VertexXY16iCF32_Format;
+        pdata->pVFormat = &Scaleform_Render_VertexXY16iCF32_Format;
     } else {
         ComplexFill* complex = getComplexFill(drawLayer, fillIndex, nullptr);
         if (complex) {
@@ -3204,7 +3204,7 @@ void ShapeMeshProvider::GetFillData(FillData* pdata, unsigned drawLayer, unsigne
                 *pdata = FillData(image->GetAsImage(), complex->FillMode);
                 if (DrawLayers[drawLayer].Image9GridType && (meshGenFlags & MeshGen_Scale9)) {
                     pdata->PrimFill = PrimFill_UVTexture;
-                    pdata->pFormat = &Scaleform_Render_Image9GridVertex_Format;
+                    pdata->pVFormat = &Scaleform_Render_Image9GridVertex_Format;
                 }
             }
         } else {

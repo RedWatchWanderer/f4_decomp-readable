@@ -826,8 +826,8 @@ namespace ns_PauseMenu_PopulateHelpTopics {
 
 namespace BSContainer {
     enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
@@ -894,7 +894,7 @@ void PauseMenu::PopulateHelpTopics(Value* arHelpList) {
         TESForm** it = list->forms.begin();
         TESForm** end = list->forms.end();
         for (; it != end; ++it) {
-            if (func(*it) == BSContainer::kAbort) {
+            if (func(*it) == BSContainer::Stop) {
                 break;
             }
         }

@@ -958,7 +958,7 @@ template<class T, class Owner> struct NiTFlags
 template<class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase {};
 class TESQuest;
-enum SCENE_PROGRESSION_TYPE { SCENE_PROGRESSION_PAUSE = 1, Progression2 = 2 };
+enum SCENE_PROGRESSION_TYPE { SCENE_PROGRESSION_PAUSE = 1, SCENE_PROGRESSION_END = 2 };
 enum ACTOR_ACTION_TYPE { ACTOR_ACTION_COMBAT = 1, ACTOR_ACTION_PLAYER_DIALOGUE, ACTOR_ACTION_OBSERVE_COMBAT };
 
 class BGSScene;
@@ -1044,7 +1044,7 @@ void BGSScene::EvaluateProgressionFlag(SCENE_PROGRESSION_TYPE aeType, bool abAct
                 BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SpeakerShutMenu(spspeaker, this, true);
         }
         break;
-    case Progression2:
+    case SCENE_PROGRESSION_END:
         if (!abActionDone)
             m_uFlags.flags |= 0x100000;
         break;

@@ -59,13 +59,13 @@ private:
 class hkbScriptCondition
 {
 public:
-    hkbScriptCondition(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
+    hkbScriptCondition(hkFinishLoadedObjectFlag flag) : m_conditionScript(flag) {}
 
     virtual void Slot0();
 
 private:
     char m_pad[0x8];
-    hkStringPtr m_name;
+    hkStringPtr m_conditionScript;
 
 };
 

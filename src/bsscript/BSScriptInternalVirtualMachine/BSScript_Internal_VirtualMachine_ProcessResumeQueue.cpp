@@ -94,8 +94,8 @@ private:
 class Stack {
 public:
   enum State {
-    kRunning, kFinished, kWaitingOnMemory, kWaitingOnLatentFunction, kWaitingInOtherStackForCall,
-    kWaitingInOtherStackForReturn, kWaitingInOtherStackForReturnNoPop, kRetryReturnNoPop, kRetryCall
+    STATE_RUNNING, STATE_FINISHED, STATE_WAITING_ON_MEMORY, STATE_WAITING_ON_LATENT_FUNCTION, STATE_WAITING_ON_OTHER_STACK_FOR_CALL,
+    STATE_WAITING_ON_OTHER_STACK_FOR_RETURN, STATE_WAITING_ON_OTHER_STACK_FOR_RETURN_NO_POP, STATE_RETRY_RETURN_NO_POP, STATE_RETRY_CALL
   };
   long uiRefCount;              // 0x0 (BSIntrusiveRefCounted; the PDB says unsigned int, long here because _Interlocked* takes long*)
   unsigned char pad_0004[0x64];
@@ -291,19 +291,19 @@ void VirtualMachine::ProcessResumeQueue(float afTimeBudget, unsigned int &aruiSu
     }
     if (bFound) {
       switch (psuspendedStack->eState) {
-      case Stack::kWaitingOnMemory:
-      case Stack::kWaitingInOtherStackForCall:
-      case Stack::kRetryCall:
-        psuspendedStack->SetState(Stack::kRunning, *this);
+      case Stack::STATE_WAITING_ON_MEMORY:
+      case Stack::STATE_WAITING_ON_OTHER_STACK_FOR_CALL:
+      case Stack::STATE_RETRY_CALL:
+        psuspendedStack->SetState(Stack::STATE_RUNNING, *this);
         AttemptFunctionCall(psuspendedStack.pPtr, kSuspendedStack.pFuncCallQuery, false);
         break;
-      case Stack::kWaitingInOtherStackForReturn:
-        psuspendedStack->SetState(Stack::kRunning, *this);
+      case Stack::STATE_WAITING_ON_OTHER_STACK_FOR_RETURN:
+        psuspendedStack->SetState(Stack::STATE_RUNNING, *this);
         AttemptFunctionReturn(psuspendedStack.pPtr, true, false);
         break;
-      case Stack::kWaitingInOtherStackForReturnNoPop:
-      case Stack::kRetryReturnNoPop:
-        psuspendedStack->SetState(Stack::kRunning, *this);
+      case Stack::STATE_WAITING_ON_OTHER_STACK_FOR_RETURN_NO_POP:
+      case Stack::STATE_RETRY_RETURN_NO_POP:
+        psuspendedStack->SetState(Stack::STATE_RUNNING, *this);
         AttemptFunctionReturn(psuspendedStack.pPtr, false, false);
         break;
       default:

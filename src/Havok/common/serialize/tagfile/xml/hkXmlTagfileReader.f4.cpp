@@ -1128,8 +1128,6 @@ public:
     virtual void setObject(int index, hkDataObjectImpl* val) = 0;
 };
 
-class hkDataClassImpl;
-
 // src: Havok 2013.2 Common/Serialize/Data/hkDataObject.h
 class hkDataObject_Value
 {

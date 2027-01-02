@@ -1,4 +1,13 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYMEMBERS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -7,7 +16,6 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
-#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <new>
@@ -72,6 +80,8 @@
 #include "NiPointer.h"
 #include "enums/BGSBodyPartDefs.h"
 #include "BSTObjectArena.h"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "NewOverloads.h"
 #include "MagicTarget.h"
 #include "fields/HitData.h"
 #include "types/TESPackage.h"
@@ -2300,14 +2310,7 @@ template void BSTArray<Actor*, BSScrapArrayAllocator>::MoveItems(unsigned int, u
 template void BSTArray<TESPackage*, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140dec530  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_MoveItems {
-// src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
-void MoveInlineArrayItemsOfSize10(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
-    void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
-        ? array + 8 : *reinterpret_cast<void**>(array + 8);
-    reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(items, aiDestIndex, aiSrcIndex, aiCount, 0x10);
-}
-}   // namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_MoveItems
+template void BSTArray<IDLE_REPLAY_DELAY, BSTSmallArrayHeapAllocator<16>>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140dec570  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
@@ -5768,7 +5771,6 @@ template void BSTArray<Actor*, BSScrapArrayAllocator>::Remove(unsigned int, unsi
 template void BSTArray<TESPackage*, BSScrapArrayAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140df1dc0  bscore/BSTArray.inl:1040
-// src: PDB 1.10.155 name BSTArray::Remove; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
 void BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_Remove(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
     uint32_t oldCount = entries->size;
@@ -5786,6 +5788,7 @@ void BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_Remove(uint8_t* field
     entries->MoveItems(items, first, first + count, remaining, 0x10);
     entries->size -= count;
 }
+template void BSTArray<IDLE_REPLAY_DELAY, BSTSmallArrayHeapAllocator<16>>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140df1e40  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_RemoveAt {
@@ -5935,69 +5938,10 @@ template void BSTArray<BSTEventSink<bhkCharacterMoveFinishEvent>*, BSTArrayHeapA
 template void BSTArray<BSTEventSink<bhkCharacterStateChangeEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140df2440  bscore/BSTArray.inl:1121
-namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_RemoveFast_BSTArrayIterator {
-
-template<unsigned Bytes> class BSTSmallArrayHeapAllocator {
-protected:
-    unsigned capacity : 31;
-    unsigned isLocal : 1;
-    union {
-        void* heap;
-        unsigned char local[Bytes];
-    };
-    void* GetData() { return isLocal ? local : heap; }
-};
-
-template<class T> class BSTArrayIterator {
-public:
-    T* pCurrent;
-    template<class A> BSTArrayIterator(A& a, unsigned i) {
-        if (a.size == 0)
-            pCurrent = 0;
-        else
-            pCurrent = a.GetData() + i;
-    }
-    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
-};
-
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* GetData() { return static_cast<T*>(Allocator::GetData()); }
-    unsigned IndexOf(BSTArrayIterator<T> it) {
-        return static_cast<unsigned>(it.pCurrent - GetData());
-    }
-    BSTArrayIterator<T> RemoveFast(BSTArrayIterator<T> aWhere);
-};
-typedef BSTArray<IDLE_REPLAY_DELAY, BSTSmallArrayHeapAllocator<16>> DelayArray;
-typedef BSTArrayIterator<IDLE_REPLAY_DELAY> DelayIterator;
-
-template<>
-// src: PC_PDB_2019 0x140df2440
-DelayIterator DelayArray::RemoveFast(DelayIterator aWhere)
-{
-    unsigned index = IndexOf(aWhere);
-    unsigned remaining = size - index - 1;
-    unsigned moved = remaining < 1 ? remaining : 1;
-    const unsigned srcIndex = size - moved;
-    MoveItems(GetData(), index, srcIndex, moved, sizeof(IDLE_REPLAY_DELAY));
-    --size;
-    return DelayIterator(*this, index);
-}
-}   // namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_RemoveFast_BSTArrayIterator
+template BSTArrayIterator<IDLE_REPLAY_DELAY> BSTArray<IDLE_REPLAY_DELAY, BSTSmallArrayHeapAllocator<16>>::RemoveFast(BSTArrayIterator<IDLE_REPLAY_DELAY>);
 
 // @f4 0x140df2500  bscore/BSTArray.inl:1146
-// src: PDB 1.10.155 name BSTArray::RemoveFast; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
-void BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_RemoveFast(uint8_t* fields, uint32_t first, uint32_t count) {
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
-    uint32_t oldCount = entries->size;
-    uint32_t remaining = oldCount - first - count;
-    uint32_t moved = remaining < count ? remaining : count;
-    uint32_t from = oldCount - moved;
-    void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
-        ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
-    entries->MoveItems(items, first, from, moved, 0x10);
-    entries->size -= count;
-}
+template void BSTArray<IDLE_REPLAY_DELAY, BSTSmallArrayHeapAllocator<16>>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140df2560  bscore/BSTObjectArena.h:105
 template void BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
@@ -6409,38 +6353,8 @@ void HitData_SetAggressor(layout::HitData* dest, const layout::BSPointerHandle_A
 }
 
 // @f4 0x140df2ae0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_SetAllocSize {
-struct SpellItem;  // SpellItem
-
-// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
-template <uint32_t LocalSize>
-class BSTSmallArrayHeapAllocator {
-public:
-    // The capacity without the "items are local" flag (the top bit).  src: reasoned
-    uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
-
-    uint32_t capacityAndFlag;
-    union {
-        void* heapData;
-        uint8_t localData[LocalSize];
-    };
-};
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<SpellItem*, BSTSmallArrayHeapAllocator<8>>
-struct SpellItemPtrArraySmall8 : BSTSmallArrayHeapAllocator<8>, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void SpellItemPtrArraySmall8::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = GetCapacity();
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8>> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, sizeof(SpellItem*));
-}
-}   // namespace ns_BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_SetAllocSize
+class SpellItem;
+template bool BSTArray<SpellItem*, BSTSmallArrayHeapAllocator<8>>::SetAllocSize(unsigned int);
 
 // @f4 0x140df2b20  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSAnimationGraphChannel {

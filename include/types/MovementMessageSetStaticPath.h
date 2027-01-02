@@ -10,6 +10,7 @@ class BSPathingStreamWrite;
 class MovementMessageSetStaticPath : public MovementMessage
 {
 public:
+    MovementMessageSetStaticPath();
     virtual ~MovementMessageSetStaticPath();
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();

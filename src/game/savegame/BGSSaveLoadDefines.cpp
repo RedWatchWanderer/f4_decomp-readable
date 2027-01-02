@@ -77,17 +77,17 @@ void BGSSaveLoadFile_Write(BGSSaveLoadFile* writer, const void* data, uint32_t s
 // Writes value as 1, 2 or 4 bytes for size codes 0, 1 and 2.
 void SaveGameSizeToFile(BGSSaveLoadFile* apFile, uint32_t aiSize, uint32_t sizeCode) {
     switch (sizeCode) {
-    case 0: {
+    case SIZE_CHAR: {
         uint8_t byteValue = static_cast<uint8_t>(aiSize);
         BGSSaveLoadFile_Write(apFile, &byteValue, 1);
         break;
     }
-    case 1: {
+    case SIZE_SHORT: {
         uint16_t wordValue = static_cast<uint16_t>(aiSize);
         BGSSaveLoadFile_Write(apFile, &wordValue, 2);
         break;
     }
-    case 2:
+    case SIZE_INT:
         BGSSaveLoadFile_Write(apFile, &aiSize, 4);
         break;
     }
@@ -100,13 +100,13 @@ void SaveGameSizeToBuffer(void* destination, uint32_t value, int32_t sizeCode)
 {
     switch (sizeCode)
     {
-    case 0:
+    case SIZE_CHAR:
         *(uint8_t*)destination = (uint8_t)value;
         break;
-    case 1:
+    case SIZE_SHORT:
         *(uint16_t*)destination = (uint16_t)value;
         break;
-    case 2:
+    case SIZE_INT:
         *(uint32_t*)destination = value;
         break;
     }
@@ -118,19 +118,19 @@ extern "C" void BGSSaveLoadFile_Read(void* self, void* out, uint32_t size);
 extern "C" uint32_t LoadGameSizeFromFile(void* self, uint32_t* out, uint32_t type)
 {
     switch (type) {
-    case 0: {
+    case SIZE_CHAR: {
         uint8_t buf = 0;
         BGSSaveLoadFile_Read(self, &buf, 1);
         *out = buf;
         return 1;
     }
-    case 1: {
+    case SIZE_SHORT: {
         uint16_t buf = 0;
         BGSSaveLoadFile_Read(self, &buf, 2);
         *out = buf;
         return 2;
     }
-    case 2:
+    case SIZE_INT:
         BGSSaveLoadFile_Read(self, out, 4);
         return 4;
     default:

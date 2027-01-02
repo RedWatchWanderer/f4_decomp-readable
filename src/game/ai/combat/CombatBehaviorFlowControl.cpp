@@ -1491,7 +1491,7 @@ struct BGSSaveFormBuffer
 {
     void* unk00;
     uint8_t* Buffer;
-    uint32_t capacity;
+    uint32_t iBufferSize;
     uint32_t iBufferPosition;
 
     void BGSSaveGameBuffer_ExpandBuffer(uint32_t required);
@@ -1500,7 +1500,7 @@ struct BGSSaveFormBuffer
     void WriteValue(T value)
     {
         uint32_t end = iBufferPosition + sizeof(T);
-        if (end > capacity)
+        if (end > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(end);
         *reinterpret_cast<T*>(Buffer + iBufferPosition) = value;
         iBufferPosition = end;

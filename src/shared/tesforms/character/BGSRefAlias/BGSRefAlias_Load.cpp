@@ -354,7 +354,7 @@ class BGSRefAlias : public BGSBaseAlias
 public:
     virtual bool Load(TESFile* apFile);
 
-    enum FILL_TYPE { FILL_CONDITIONS, FILL_FORCED, FILL_FROM_ALIAS, FILL_FROM_EVENT, FILL_CREATED, FILL_FROM_EXTERNAL, FILL_UNIQUE_ACTOR, FILL_NEAR_ALIAS };
+    enum FILL_TYPE { CONDITIONS, FORCED, FROMALIAS, FROMEVENT, CREATED, FROMEXTERNAL, UNIQUEACTOR, NEARALIAS };
     struct ConditionFillData { TESForm* pClosestTo; };
     struct FromAliasFillData { unsigned uiForcedFromAlias; TESForm* pForcedRefType; };
     struct FromEventFillData { uint64_t uiForcedFromEvent; uint64_t uiForcedEventData; };
@@ -395,7 +395,7 @@ bool BGSRefAlias::Load(TESFile* apFile)
     if (!apFile->NextChunk())
         return false;
 
-    eFillType = FILL_CONDITIONS;
+    eFillType = CONDITIONS;
     FillData.uiBits[0] = 0xffffffff;
     BGSKeywordForm* pKeywords = nullptr;
     TESContainer* pContainer = nullptr;
@@ -471,7 +471,7 @@ bool BGSRefAlias::Load(TESFile* apFile)
             uiFlags |= 1;
             break;
         case 'RFLA': {
-            eFillType = FILL_FORCED;
+            eFillType = FORCED;
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
             TESForm_AddCompileIndex(uitempint, apFile);
@@ -486,7 +486,7 @@ bool BGSRefAlias::Load(TESFile* apFile)
             break;
         }
         case 'AFLA': {
-            eFillType = FILL_FROM_ALIAS;
+            eFillType = FROMALIAS;
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
             QFromAliasFillData()->uiForcedFromAlias = uitempint;
@@ -499,7 +499,7 @@ bool BGSRefAlias::Load(TESFile* apFile)
             break;
         }
         case 'EFLA': {
-            eFillType = FILL_FROM_EVENT;
+            eFillType = FROMEVENT;
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
             QFromEventFillData()->uiForcedFromEvent = uitempint;
@@ -515,7 +515,7 @@ bool BGSRefAlias::Load(TESFile* apFile)
             break;
         }
         case 'OCLA': {
-            eFillType = FILL_CREATED;
+            eFillType = CREATED;
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
             QCreatedFillData()->pCreateObject = AsPointer<TESForm>(uitempint);
@@ -534,7 +534,7 @@ bool BGSRefAlias::Load(TESFile* apFile)
             break;
         }
         case 'QELA': {
-            eFillType = FILL_FROM_EXTERNAL;
+            eFillType = FROMEXTERNAL;
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
             BGSRefAlias_QFromExternalFillData(this)->pExternalQuest = AsPointer<TESForm>(uitempint);
@@ -547,14 +547,14 @@ bool BGSRefAlias::Load(TESFile* apFile)
             break;
         }
         case 'AULA': {
-            eFillType = FILL_UNIQUE_ACTOR;
+            eFillType = UNIQUEACTOR;
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
             QUniqueActorFillData()->pUniqueActor = AsPointer<TESForm>(uitempint);
             break;
         }
         case 'ANLA': {
-            eFillType = FILL_NEAR_ALIAS;
+            eFillType = NEARALIAS;
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
             QNearAliasFillData()->uiNearAlias = uitempint;
@@ -567,7 +567,7 @@ bool BGSRefAlias::Load(TESFile* apFile)
             break;
         }
         case 'CCLA': {
-            eFillType = FILL_CONDITIONS;
+            eFillType = CONDITIONS;
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
             BGSRefAlias_QConditionalFillData(this)->pClosestTo = AsPointer<TESForm>(uitempint);
@@ -655,8 +655,8 @@ bool BGSRefAlias::Load(TESFile* apFile)
         if (!apFile->NextChunk())
             return false;
     }
-    if (eFillType == FILL_CONDITIONS && (!pConditions || pConditions->IsEmpty())) {
-        eFillType = FILL_FORCED;
+    if (eFillType == CONDITIONS && (!pConditions || pConditions->IsEmpty())) {
+        eFillType = FORCED;
         FillData.Forced = BSUntypedPointerHandle_21_5_hNull;
     }
     return true;

@@ -1125,7 +1125,7 @@ private:
 
 class BSShaderProperty : public NiShadeProperty {
 public:
-    enum EShaderPropertyFlag { kFlagCount = 64 };
+    enum EShaderPropertyFlag { BSSP_FLAG_COUNT = 64 };
 
     static bool SetFlagRecurse(NiAVObject* object, EShaderPropertyFlag flag, bool enable,
                                bool lightingShaderOnly, EShaderPropertyFlag dontSetFlag);
@@ -1160,7 +1160,7 @@ bool BSShaderProperty::SetFlagRecurse(NiAVObject* apObject, EShaderPropertyFlag 
         if (apObject->AsGeometry()) {
             if (BSShaderProperty* pproperty = static_cast<BSGeometry*>(apObject)->GetShaderProperty()) {
                 if (!abLightingShaderOnly || pproperty->GetRTTI() == &BSLightingShaderProperty_ms_RTTI) {
-                    if (aDontSetFlag == kFlagCount || (pproperty->GetFlags() & (1ULL << aDontSetFlag)) <= 0)
+                    if (aDontSetFlag == BSSP_FLAG_COUNT || (pproperty->GetFlags() & (1ULL << aDontSetFlag)) <= 0)
                         pproperty->SetFlag(aeFlag, abEnable);
                     bret = true;
                 }

@@ -734,14 +734,14 @@ public:
 };
 class Action : public Velocities {
     XMVECTOR ParamA[1];
-    enum TYPE { NONE, kSphere };
+    enum TYPE { NONE, SPHERE };
     void SetType(TYPE type) {
         ParamA[0] = XMVectorPermute(ParamA[0], XMLoadInt(reinterpret_cast<const uint32_t*>(&type)), 0, 1, 2, 4);
     }
 public:
     Action(const Velocities& velocities, const XMVECTOR& sphere) : Velocities(velocities) {
         ParamA[0] = sphere;
-        SetType(kSphere);
+        SetType(SPHERE);
     }
 };
 class ActionArray {
@@ -781,7 +781,7 @@ public:
 };
 class Action : public Velocities {
 public:
-    enum TYPE : int { NONE, kSphere, kTwoValues, kTwoValuesAlt };
+    enum TYPE : int { NONE, SPHERE, kTwoValues, kTwoValuesAlt };
 private:
     XMVECTOR ParamA[1];
     void SetType(TYPE type) {
@@ -791,7 +791,7 @@ public:
     Action(const Velocities& velocities, const XMVECTOR& value0, const XMVECTOR& value1, TYPE type) : Velocities(velocities) {
         switch (type) {
         case NONE: ParamA[0] = ZeroC; break;
-        case kSphere: ParamA[0] = value0; break;
+        case SPHERE: ParamA[0] = value0; break;
         case kTwoValues:
             ParamA[0] = value0;
             ParamA[1] = value1;
@@ -846,7 +846,7 @@ public:
     enum TYPE
     {
         NONE = 0,
-        kSphere = 1,
+        SPHERE = 1,
         kCapsule = 2,
         kPlane = 3
     };

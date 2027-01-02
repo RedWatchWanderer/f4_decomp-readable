@@ -26,10 +26,10 @@ namespace BSScript
     public:
         enum Severity
         {
-            kInfo = 0,
-            kWarning,
-            kError,
-            kFatal
+            ERR_INFO = 0,
+            ERR_WARNING,
+            ERR_ERROR,
+            ERR_FATAL
         };
     };
 
@@ -237,7 +237,7 @@ public:
 
 enum WEAPON_STATE : unsigned int
 {
-    WEAPON_STATE_DRAWN = 3
+    WEAPON_DRAWN = 3
 };
 
 class Actor : public TESObjectREFR
@@ -332,7 +332,7 @@ BSScript::Variable GameScript::AddItemFunctor::operator()()
                 if (pref)
                 {
                     if (iCount != 1)
-                        pVM->PostErrorToLogger("Forcing item count to 1 - cannot add more then one copy of a reference to a container", uiStackID, BSScript::ErrorLogger::kWarning);
+                        pVM->PostErrorToLogger("Forcing item count to 1 - cannot add more then one copy of a reference to a container", uiStackID, BSScript::ErrorLogger::ERR_WARNING);
                     GameScript_AddInventoryRefItem(pcontainer, pref, usUniqueID, bSilent, uiStackID, pVM);
                 }
                 else
@@ -343,7 +343,7 @@ BSScript::Variable GameScript::AddItemFunctor::operator()()
             else if (pref)
             {
                 if (iCount != 1)
-                    pVM->PostErrorToLogger("Forcing item count to 1 - cannot add more then one copy of a reference to a container", uiStackID, BSScript::ErrorLogger::kWarning);
+                    pVM->PostErrorToLogger("Forcing item count to 1 - cannot add more then one copy of a reference to a container", uiStackID, BSScript::ErrorLogger::ERR_WARNING);
                 GameScript_AddRefItem(pcontainer, pref, bSilent, uiStackID, pVM);
             }
             else
@@ -362,12 +362,12 @@ BSScript::Variable GameScript::AddItemFunctor::operator()()
         }
         else
         {
-            pVM->PostErrorToLogger("Cannot add a None item to a container", uiStackID, BSScript::ErrorLogger::kError);
+            pVM->PostErrorToLogger("Cannot add a None item to a container", uiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     }
     else
     {
-        pVM->TraceStack("Cannot add items to a None container", uiStackID, BSScript::ErrorLogger::kError);
+        pVM->TraceStack("Cannot add items to a None container", uiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))

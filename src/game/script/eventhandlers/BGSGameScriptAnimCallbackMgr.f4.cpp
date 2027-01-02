@@ -1408,7 +1408,7 @@ public:
         : uiSenderFormID(auiSenderFormID), sEventName(asEventName) {}
     bool Load(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSStorage& aStorage, bool& arValidObject);
 
-    BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> spObject;
+    BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> pTargetObj;
     unsigned int uiSenderFormID;
     BSFixedString sEventName;
 };
@@ -1458,7 +1458,7 @@ bool GameScript::Internal::CallbackList::Load(BSScript::IVMSaveLoadInterface con
         bool bValid = validObject;   // Q14: copy read once after the call, as in the game
         if (bResult && bValid) {
             BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> spObject;
-            spObject = speventCallback->spObject;
+            spObject = speventCallback->pTargetObj;
             BSScript::Object* pKey = spObject.pPtr;
             kEventCallbacks.SetAt(pKey, speventCallback);
         }

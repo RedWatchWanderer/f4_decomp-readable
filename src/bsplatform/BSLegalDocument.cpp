@@ -43,7 +43,7 @@ namespace BSPlatform
         // src: PC_PDB_2019 (BSPlatform::BSLegalDocument::DocumentType); 5 is the "no type yet" value
         enum DocumentType
         {
-            DT_NONE = 5
+            LEGAL_OTHER = 5
         };
 
         BSLegalDocument();
@@ -55,7 +55,7 @@ namespace BSPlatform
         std::unique_ptr<char[]> upBody;                                     // 38
     };
 
-    BSLegalDocument::BSLegalDocument() : iDocumentId(-1), eType(DT_NONE)
+    BSLegalDocument::BSLegalDocument() : iDocumentId(-1), eType(LEGAL_OTHER)
     {
     }
 }
@@ -99,7 +99,7 @@ namespace BSPlatform
     public:
         enum DocumentType
         {
-            kDocType_Unknown = 5
+            LEGAL_OTHER = 5
         };
 
         BSLegalDocument(const bnet::LegalDocument& arLegalDocument);
@@ -126,7 +126,7 @@ BSStringT<T, Size, Policy>::BSStringT()
 // src: PC_PDB_2019 0x14256c2b0
 BSPlatform::BSLegalDocument::BSLegalDocument(const bnet::LegalDocument& arLegalDocument)
     : iDocumentId(-1),
-      eType(kDocType_Unknown),
+      eType(LEGAL_OTHER),
       sInternalName(),
       sInternalType(),
       sInternalURL(),
@@ -219,7 +219,7 @@ class BSLegalDocument
 public:
     enum DocumentType
     {
-        kDocumentTypeNone = 0
+        LEGAL_TERMS_OF_SERVICE = 0
     };
 
     BSLegalDocument& operator=(const BSLegalDocument& rhs);
@@ -472,7 +472,7 @@ namespace BSPlatform {
 class BSLegalDocument {
 public:
     void SetDocument(const bnet::LegalDocument& arLegalDocument);
-    enum DocumentType { DOCUMENT_TYPE_NONE };
+    enum DocumentType { LEGAL_TERMS_OF_SERVICE };
     void Clear();
     int iDocumentId;
     DocumentType eType;

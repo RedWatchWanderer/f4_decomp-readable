@@ -277,7 +277,7 @@ class StructTypeInfo;
 
 class ObjectTypeInfo {
 public:
-    enum LinkValidState { kNotLinked = 0, kCurrentlyLinking = 1, kLinkedInvalid = 2, kLinkedValid = 3 };
+    enum LinkValidState { NOT_LINKED = 0, CURRENTLY_LINKING = 1, LINKED_INVALID = 2, LINKED_VALID = 3 };
     explicit ObjectTypeInfo(const BSFixedString& asName);
     LinkValidState GetLinkValidState() const;
     void IncRef();
@@ -339,7 +339,7 @@ namespace Internal {
 class StructTypeInfo {
     friend struct lambda_084677c32354c26731fef0d8fd2b4c57;
 public:
-    enum LinkValidState { kNotLinked = 0, kCurrentlyLinking = 1, kLinkedInvalid = 2, kLinkedValid = 3 };
+    enum LinkValidState { NOT_LINKED = 0, CURRENTLY_LINKING = 1, LINKED_INVALID = 2, LINKED_VALID = 3 };
     explicit StructTypeInfo(const BSFixedString& asName);
     LinkValidState GetLinkValidState() const;
     void IncRef();
@@ -412,13 +412,13 @@ bool LinkerProcessor::ConvertVariableType(const BSFixedString& aType, TypeInfo& 
         }
 
         if (bIsStruct) {
-            if (spStructType->GetLinkValidState() == StructTypeInfo::kLinkedInvalid) {
+            if (spStructType->GetLinkValidState() == StructTypeInfo::LINKED_INVALID) {
                 arConvertedType = VariableType(static_cast<TypeInfo::RawType>(0));
                 bResult = false;
             } else {
                 arConvertedType = VariableType(spStructType, bIsArray);
             }
-        } else if (spObjectType->GetLinkValidState() == ObjectTypeInfo::kLinkedInvalid) {
+        } else if (spObjectType->GetLinkValidState() == ObjectTypeInfo::LINKED_INVALID) {
             arConvertedType = VariableType(static_cast<TypeInfo::RawType>(0));
             bResult = false;
         } else {

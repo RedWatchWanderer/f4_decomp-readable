@@ -1,4 +1,14 @@
 // Functions of bsanimation/BShkbHkxDB in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYTEMPLATES_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMALLARRAY_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDCTOR_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string>
@@ -45,6 +55,10 @@
 #include "layout/BShkbHkxDB_DBTraits_ArgsType.h"
 #include "layout/BShkbHkxDB_ProjectDBData.h"
 #include "BSTScatterTable.h"
+#include "BSTCreateFactory.h"
+#include "types/LoadedBehavior.h"
+#include "BSTSmallArrayHeapAllocator.h"
+#include "BSTArray.inl"
 
 namespace BSResource { struct ID; }
 
@@ -2528,16 +2542,7 @@ void* BSTArray_ctor_BShkbHkxDB_48(Object* obj)
 }   // namespace ns_BSTArray_ctor_BShkbHkxDB_48
 
 // @f4 0x1414a8fb0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_ctor {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_ctor(void* apArg1)
-{
-    *(int*)apArg1 = 0x80000000;
-    BSTArrayBase_ctor((char*)apArg1 + 0x10);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_ctor
+template BSTArray<LoadedBehavior, BSTSmallArrayHeapAllocator<8>>::BSTArray();
 
 // @f4 0x1414a8fe0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSAnimationDBData {
@@ -4505,7 +4510,7 @@ enum ErrorCode { ERROR_OK = 0 };
 
 class EntryDBBaseUtil {
 public:
-    enum RequestAction { REQUEST_NONE = 0, REQUEST_ONE = 1 };
+    enum RequestAction { RA_NONE = 0, RA_LOAD = 1 };
 public:
     ErrorCode DemandEntryAction(char const*, EntryBase*, BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount>&, RequestAction&, bool) const throw();
     static void PostDemandEntryAction(EntryBase*) throw();
@@ -4533,10 +4538,10 @@ public:
 BSResource::ErrorCode BSResource::EntryDBBase<BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits> > >::DemandEntry(char const* apNameText, MyEntry* apEntry, MyHandle& arResult, BShkbHkxDB::DBTraits::ArgsType const& arUserArgs, bool abSearchIfNoStream) throw()
 {
     BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spStream;
-    BSResource::EntryDBBaseUtil::RequestAction eaction = BSResource::EntryDBBaseUtil::REQUEST_NONE;
+    BSResource::EntryDBBaseUtil::RequestAction eaction = BSResource::EntryDBBaseUtil::RA_NONE;
     BSResource::ErrorCode eresult = (BSResource::ErrorCode)BSResource_EntryDBBaseUtil_DemandEntryAction(this, (void*)apNameText, apEntry, (void*)&spStream, (void*)&eaction, (int)abSearchIfNoStream);
     BSResource_RHandleType_operator_assign_BShkbHkxDB(&arResult, apEntry);
-    if (eaction == BSResource::EntryDBBaseUtil::REQUEST_ONE)
+    if (eaction == BSResource::EntryDBBaseUtil::RA_LOAD)
     {
         BSFixedString streamName;
         char const* pcurr = apNameText;
@@ -4612,31 +4617,15 @@ void BSTCreateFactoryManager<BSFixedString, BSAnimationDBData, 32>::Destroy(BSFi
 
 // @f4 0x1414ac1f0  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSAnimationDBData_DESTRUCTOR_DECLARED
-#define BSAnimationDBData_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BShkbHkxDB_ProjectDBData_BSAnimationDBData_Destroy(void*, BSAnimationDBData* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
+namespace BShkbHkxDB { class ProjectDBData; }
+template void BSTDerivedCreator<BShkbHkxDB::ProjectDBData, BSAnimationDBData>::Destroy(const BSAnimationDBData*) const;
 
 // @f4 0x1414ac210  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef BSAnimationDBData_DESTRUCTOR_DECLARED
-#define BSAnimationDBData_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BShkbHkxDB_hkxDBData_BSAnimationDBData_Destroy(void*, BSAnimationDBData* apCreatedObject)
-{
-    delete apCreatedObject;
-}
 #pragma pop_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
+namespace BShkbHkxDB { class hkxDBData; }
+template void BSTDerivedCreator<BShkbHkxDB::hkxDBData, BSAnimationDBData>::Destroy(const BSAnimationDBData*) const;
 
 // @f4 0x1414ac230  bscore/bstsingleton.h:225
 namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSResource {

@@ -525,7 +525,7 @@ public:
     MenuFlags Flags;
     unsigned AdvanceWithoutRenderCount_Value;
     unsigned unknown060;
-    unsigned char cDepth;
+    unsigned char ucDepthPriority;
     unsigned char unknown065[3];
     UserEvents::INPUT_CONTEXT_ID eInputContext;
 };
@@ -834,7 +834,7 @@ public:
         BSAutoReadLock lock(MenuStackRWLock);
         arMenu.Take(nullptr);
         for (MenuIterator it = MenuStack.rbegin(); !arMenu && it != MenuStack.rend(); --it) {
-            if ((*it)->cDepth < aeBelow)
+            if ((*it)->ucDepthPriority < aeBelow)
                 arMenu = *it;
         }
     }

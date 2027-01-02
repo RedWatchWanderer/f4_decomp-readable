@@ -368,9 +368,9 @@ public:
     virtual ~hkbNode();
 
     unsigned char m_padding08_30[0x30 - 0x08];
-    unsigned __int64 m_flags;
+    unsigned __int64 m_userData;
     unsigned char m_padding38_43[0x43 - 0x38];
-    unsigned char m_flagsByte;
+    unsigned char m_type;
     unsigned char m_padding44_50[0x50 - 0x44];
 };
 
@@ -419,8 +419,8 @@ hkbTwistModifier::hkbTwistModifier(hkFinishLoadedObjectFlag flag)
     , m_parentBoneIndices(flag)
 {
     if (flag.m_finishing)
-        m_flagsByte = 0x5b;
-    m_flags |= 1;
+        m_type = 0x5b;
+    m_userData |= 1;
 }
 }   // namespace ns_hkbTwistModifier_ctor_hkFinishLoadedObjectFlag
 

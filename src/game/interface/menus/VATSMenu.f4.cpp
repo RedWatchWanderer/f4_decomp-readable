@@ -162,10 +162,10 @@ extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 // What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
-    kMessage_Update = 0,
-    kMessage_Show = 1,
-    kMessage_Reshow = 2,
-    kMessage_Hide = 3,
+    UIMT_UPDATE = 0,
+    UIMT_SHOW = 1,
+    UIMT_RESHOW = 2,
+    UIMT_HIDE = 3,
 };
 class UIMessageQueue;
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
@@ -277,10 +277,10 @@ VATSMenu::VATSMenu(const UIMessage&)
 namespace ns_VATSMenu_ProcessMessage {
 // What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
-    kMessage_Update = 0,
-    kMessage_Show = 1,
-    kMessage_Hide = 3,
-    kMessage_ScaleformEvent = 5,
+    UIMT_UPDATE = 0,
+    UIMT_SHOW = 1,
+    UIMT_HIDE = 3,
+    UIMT_SCALEFORM_EVENT = 5,
 };
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
@@ -526,15 +526,15 @@ UI_MESSAGE_RESULTS VATSMenu::ProcessMessage(UIMessage& arMessage)
 {
     UI_MESSAGE_RESULTS result = UIMR_HANDLED;
     switch (arMessage.eType) {
-    case kMessage_Update:
-    case kMessage_ScaleformEvent:
+    case UIMT_UPDATE:
+    case UIMT_SCALEFORM_EVENT:
         pVatsMenuObj->HandleMessage(arMessage);
         result = IMenu::ProcessMessage(arMessage);
         break;
     default:
         result = IMenu::ProcessMessage(arMessage);
         break;
-    case kMessage_Hide: {
+    case UIMT_HIDE: {
         int state = pVatsMenuObj->currentState;
         if (MenuStates[state].kind != 8) {
             pVatsMenuObj->SetMenuState(state == 5 ? VATSMenuPrivate::STATE_TO_EXIT_FROM_PLAYBACK
@@ -557,7 +557,7 @@ UI_MESSAGE_RESULTS VATSMenu::ProcessMessage(UIMessage& arMessage)
         }
         break;
     }
-    case kMessage_Show:
+    case UIMT_SHOW:
         if (GetUI()->GetMenuOpen(InterfaceStrings::QPauseMenu())
             || GetUI()->GetMenuOpen(InterfaceStrings::QFavoritesMenu())
             || GetUI()->GetMenuOpen(InterfaceStrings::QPipboyMenu())

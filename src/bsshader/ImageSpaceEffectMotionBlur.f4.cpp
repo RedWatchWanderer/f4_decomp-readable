@@ -5,14 +5,9 @@
 #include "shared/BSShader.h"
 #include "types/ImageSpaceEffectParam.h"
 #include "NewOverloads.h"
+#include "enums/BSGraphics_TextureFilterMode.h"
 
 // @f4 0x142871640  bsshader/ImageSpaceEffectMotionBlur.cpp:35
-
-namespace BSGraphics {
-    enum TextureFilterMode {
-        TEXTURE_FILTER_MODE_0 = 0
-    };
-}
 
 
 template <class T, class TAlloc> class NiTArray
@@ -183,7 +178,7 @@ void ImageSpaceEffectMotionBlur::Setup(ImageSpaceManager* manager, ImageSpaceEff
 {
     SetEffectCount(1);
     textures.SetSize(3);
-    SetTexture(2, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_0);
+    SetTexture(2, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
 
     ImageSpaceTexture* pMotionVectors = textures.m_pBase[2];
     ImageSpaceTexture_SetTextureRenderTarget(pMotionVectors, 0x20);
@@ -196,7 +191,7 @@ void ImageSpaceEffectMotionBlur::Setup(ImageSpaceManager* manager, ImageSpaceEff
     pparam->ResizeConstantGroup(pshader->unk0D8 - 1, pshader->unk0F0);
 
     effectParams.SetAt(0, pparam);
-    SetEffectInputs(0, 1, 2, BSGraphics::TEXTURE_FILTER_MODE_0, BSGraphics::TEXTURE_FILTER_MODE_0);
+    SetEffectInputs(0, 1, 2, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     SetEffect(0, pshader, pparam, 0);
 }
 

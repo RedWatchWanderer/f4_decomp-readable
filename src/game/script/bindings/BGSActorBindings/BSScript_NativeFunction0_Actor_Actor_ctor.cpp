@@ -47,7 +47,7 @@ namespace BSScript
     class TypeInfo
     {
     public:
-        enum RawType { kNoneType = 0, kObject = 1 };
+        enum RawType { NONE = 0, OBJECT = 1 };
 
         TypeInfo() {}
         TypeInfo(RawType type) : data(0) { rawType = type; }
@@ -103,7 +103,7 @@ namespace BSScript
         BSTSmartPointer<ObjectTypeInfo> objectType;
         TypeInfo objectTypeInfo;
         TypeInfo noneTypeInfo;
-        TypeInfo result = *(vm.GetScriptObjectType(formType, objectType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&objectTypeInfo, objectType, false) : new (&noneTypeInfo) TypeInfo(TypeInfo::kObject));
+        TypeInfo result = *(vm.GetScriptObjectType(formType, objectType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&objectTypeInfo, objectType, false) : new (&noneTypeInfo) TypeInfo(TypeInfo::OBJECT));
         return result;
     }
 

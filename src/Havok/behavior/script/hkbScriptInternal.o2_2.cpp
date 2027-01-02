@@ -487,8 +487,6 @@ struct Object2
     uint64_t m14;
 };
 
-struct lua_State;
-
 struct Object4
 {
     uint32_t t;
@@ -8146,8 +8144,6 @@ struct lua_State
     StackValue* m_apistack_top;
     StackValue* m_apistack_base;
 };
-
-struct HksObject;
 
 void hksL_checktable(lua_State* state, int index);
 

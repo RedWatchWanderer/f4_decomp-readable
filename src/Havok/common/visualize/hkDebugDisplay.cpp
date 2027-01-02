@@ -1716,8 +1716,6 @@ public:
 
 
 
-class hkTransformf;
-
 
 
 // hkColor::RED, hkColor::GREEN, hkColor::BLUE

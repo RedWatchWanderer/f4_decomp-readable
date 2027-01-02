@@ -872,7 +872,7 @@ NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoad
 struct CombatMember {
     void CombatMember_LoadGame(BGSLoadGameBuffer* buffer, CombatGroup* apGroup);
 
-    ReferenceHandle target;
+    ReferenceHandle hActor;
     uint32_t unk04;
     uint32_t unk08;
     CombatFlagsT_int flags;
@@ -883,7 +883,7 @@ struct CombatMember {
 // second flag word after it, which goes into the upper half.
 void CombatMember::CombatMember_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer, CombatGroup* apGroup)
 {
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &target);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &hActor);
     LoadValue(apLoadGameBuffer, unk04);
     LoadValue(apLoadGameBuffer, unk08);
     if (apLoadGameBuffer->GetVersion() >= 0x12) {
@@ -7996,8 +7996,6 @@ typedef uint64_t code_t(...);
 struct Object;
 struct CombatHandlePtr_Actor;
 
-struct Object;
-
 struct CombatHandlePtr_Actor
 {
     void* spObject; // +0x0
@@ -10719,7 +10717,7 @@ public:
     uint32_t uiGroupID;
     uint32_t uiGroupNum;
     MemberArray TargetArray;
-    MemberArray MemberArrayData;
+    MemberArray MemberArray;
     int CombatGroup_ForEachActiveMemberT_lambda_65dba650(const void* functor, Actor* ignore) const;
 };
 int CombatGroup_lambda_65dba650_operator_call(const void* functor, Actor* actor) throw();
@@ -10727,8 +10725,8 @@ int CombatGroup_lambda_65dba650_operator_call(const void* functor, Actor* actor)
 int CombatGroup::CombatGroup_ForEachActiveMemberT_lambda_65dba650(const void* arFunctor, Actor* apIgnoreMember) const
 {
     int result = 1;
-    for (uint32_t i = 0; i < MemberArrayData.base.size && result == 1; ++i) {
-        Actor* spmember = ((CombatMember*)MemberArrayData.allocator.data)[i].hActor.get();
+    for (uint32_t i = 0; i < MemberArray.base.size && result == 1; ++i) {
+        Actor* spmember = ((CombatMember*)MemberArray.allocator.data)[i].hActor.get();
         if (spmember) {
             if (spmember->IsInActiveCombat() && !spmember->IsDead(false) && spmember != apIgnoreMember)
                 result = CombatGroup_lambda_65dba650_operator_call(arFunctor, spmember);
@@ -11084,7 +11082,7 @@ public:
     uint32_t uiGroupID;
     uint32_t uiGroupNum;
     MemberArray TargetArray;
-    MemberArray MemberArrayData;
+    MemberArray MemberArray;
     int CombatGroup_ForEachActiveMemberT_lambda_abdbd35d(const void* functor, Actor* ignore) const;
 };
 int CombatGroup_lambda_abdbd35d_operator_call(const void* functor, Actor* actor) throw();
@@ -11092,8 +11090,8 @@ int CombatGroup_lambda_abdbd35d_operator_call(const void* functor, Actor* actor)
 int CombatGroup::CombatGroup_ForEachActiveMemberT_lambda_abdbd35d(const void* arFunctor, Actor* apIgnoreMember) const
 {
     int result = 1;
-    for (uint32_t i = 0; i < MemberArrayData.base.size && result == 1; ++i) {
-        Actor* spmember = ((CombatMember*)MemberArrayData.allocator.data)[i].hActor.get();
+    for (uint32_t i = 0; i < MemberArray.base.size && result == 1; ++i) {
+        Actor* spmember = ((CombatMember*)MemberArray.allocator.data)[i].hActor.get();
         if (spmember) {
             if (spmember->IsInActiveCombat() && !spmember->IsDead(false) && spmember != apIgnoreMember)
                 result = CombatGroup_lambda_abdbd35d_operator_call(arFunctor, spmember);

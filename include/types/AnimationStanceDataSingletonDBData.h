@@ -10,6 +10,7 @@ class BSFixedString;
 class AnimationStanceDataSingletonDBData : public BSAnimationDBData
 {
 public:
+    AnimationStanceDataSingletonDBData();
     virtual ~AnimationStanceDataSingletonDBData();
     virtual const BSFixedString &GetDBDataTypeImpl() const;
 

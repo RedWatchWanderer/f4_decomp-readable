@@ -195,7 +195,7 @@ struct BSDirectAtModifier
     char pad84[0x38];
     float m_currentGain;
     char padC0[0x90];
-    hkBool m_counteractSourceBoneWorldSpaceDelta;
+    hkBool m_snapToTarget;
 };
 
 extern "C" float BSCustomUtils_CalcTimeDeltaAdjustedGain(float gain, float timeStep);
@@ -207,10 +207,10 @@ void UpdateGains(BSDirectAtModifier& arMod, hkBool aDirectAt, float aTimeStep)
 {
     float gain = BSCustomUtils_CalcTimeDeltaAdjustedGain(aDirectAt.m_bool ? arMod.m_onGain : arMod.m_offGain, aTimeStep);
     float leadIn = BSCustomUtils_CalcTimeDeltaAdjustedGain(aDirectAt.m_bool ? arMod.m_onLeadIn : arMod.m_offLeadIn, aTimeStep);
-    if (arMod.m_counteractSourceBoneWorldSpaceDelta.m_bool)
+    if (arMod.m_snapToTarget.m_bool)
     {
         arMod.m_currentGain = 1.0f;
-        arMod.m_counteractSourceBoneWorldSpaceDelta.m_bool = 0;
+        arMod.m_snapToTarget.m_bool = 0;
         return;
     }
     float currentGain = arMod.m_currentGain;

@@ -206,16 +206,16 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        FOR_EACH_RESULT_STOP = 0,
-        FOR_EACH_RESULT_CONTINUE = 1
+        Stop = 0,
+        Continue = 1
     };
 }
 
 enum RESET_3D_FLAGS
 {
-    RESET_3D_FLAG_SKIN = 0x20,
-    RESET_3D_FLAG_HEAD = 0x100,
-    RESET_3D_FLAG_WEAPON = 0x400,
+    RESET_SKELETON = 0x20,
+    RESET_HAVOK = 0x100,
+    RESET_KEEP_HEAD = 0x400,
     RESET_3D_FLAGS_POWER_ARMOR = 0x520
 };
 
@@ -239,9 +239,9 @@ class EquippedItemArray;
 
 enum SIT_SLEEP_STATE
 {
-    SIT_SLEEP_STATE_NORMAL = 0,
-    SIT_SLEEP_STATE_IS_SITTING = 3,
-    SIT_SLEEP_STATE_IS_SLEEPING = 7
+    SIT_SLEEP_NORMAL = 0,
+    SIT_SLEEP_IS_SITTING = 3,
+    SIT_SLEEP_IS_SLEEPING = 7
 };
 
 enum ACTOR_LIFE_STATE

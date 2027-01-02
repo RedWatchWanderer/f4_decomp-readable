@@ -11,6 +11,7 @@ struct IXAudio2;
 class BSXAudio2Audio : public BSAudio
 {
 public:
+    BSXAudio2Audio();
     virtual ~BSXAudio2Audio();
     IXAudio2MasteringVoice *QMasteringVoice(bool) const;
     unsigned int QChannelMask() const;

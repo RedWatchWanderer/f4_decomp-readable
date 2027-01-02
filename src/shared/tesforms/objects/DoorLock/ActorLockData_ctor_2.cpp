@@ -8,6 +8,7 @@
 #include "types/ScrapHeap.h"
 #include "MemoryManager.h"
 #include "NewOverloads.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 // Holds a read lock for its scope.  src: PC_PDB_2019 (class name)
 class BSAutoReadLock {
@@ -23,14 +24,6 @@ public:
 };
 
 // The engine's containers.  src: PC_PDB_2019 (namespace name)
-namespace BSContainer {
-    // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
-    };
-}
-
 
 // BSTArrayBase::BSTArrayBase  // src: PC_PDB_2019 0x141b10d00 (called by placeholder: BSTArray.h does not declare it)
 void BSTArrayBase_ctor(BSTArrayBase* array);

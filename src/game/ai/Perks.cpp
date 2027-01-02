@@ -371,7 +371,7 @@ void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis) throw();   // BST
 void BSTArrayBase_ctor(BSTArrayBase* apThis) throw();            // BSTArrayBase::BSTArrayBase; Q14: nothrow
 bool BSTArrayBase_InitialReserve(BSTArrayBase* apThis, const BSTArrayBase::IAllocatorFunctor& arAllocator, uint32_t auiCount, uint32_t auiItemSize) throw();   // BSTArrayBase::InitialReserve; Q14: nothrow
 
-namespace BSContainer { enum ForEachResult { STOP = 0, CONTINUE = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -394,7 +394,7 @@ public:
         T* p = begin();
         T* pEnd = end();
         for (; p != pEnd; ++p)
-            if (arFunctor(*p) != BSContainer::CONTINUE)
+            if (arFunctor(*p) != BSContainer::Continue)
                 break;
     }
 };
@@ -835,7 +835,7 @@ class Actor;
 class BGSPerk;
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 class PerkRankData {
@@ -891,7 +891,7 @@ public:
     {
         if (pPerkRankA) {
             for (PerkRankData* pEntry : *pPerkRankA) {
-                if (arVisitor(pEntry) != BSContainer::kContinue)
+                if (arVisitor(pEntry) != BSContainer::Continue)
                     break;
             }
         }
@@ -935,8 +935,8 @@ namespace BSContainer
 {
     enum ForEachResult
     {
-        kStop = 0,
-        kContinue = 1,
+        Stop = 0,
+        Continue = 1,
     };
 }
 
@@ -970,7 +970,7 @@ inline void VisitPerkRanks(const BSTArray<PerkRankData*>& arRanks, PerkRankVisit
 {
     for (PerkRankData* pRankData : arRanks)
     {
-        if (arVisitor(pRankData) != BSContainer::kContinue)
+        if (arVisitor(pRankData) != BSContainer::Continue)
             break;
     }
 }

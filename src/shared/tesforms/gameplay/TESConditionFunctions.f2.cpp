@@ -904,7 +904,6 @@ bool Script::GetOffersServiceConditionFunction(ConditionCheckParams& arData, voi
 }   // namespace ns_Script_GetOffersServiceConditionFunction
 
 // @f4 0x1404ce6f0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5222
-class ConditionCheckParams;
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;

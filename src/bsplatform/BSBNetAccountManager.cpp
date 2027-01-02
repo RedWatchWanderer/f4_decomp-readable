@@ -582,7 +582,7 @@ namespace ns_BSPlatform_BSBNetAccountManager_OnListLegalDocuments {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 namespace bnet {
-enum BNetError : unsigned long long { BNETERROR_NONE = 0 };
+enum BNetError : unsigned long long { Success = 0 };
 class HttpResponseInfo;
 
 class LegalDocument {
@@ -752,7 +752,7 @@ void BSBNetAccountManager::OnListLegalDocuments(uint64_t aOperationId,
 // @f4 0x1425b7160  bsplatform/BSBNetAccountManager.cpp:1812
 namespace ns_BSPlatform_BSBNetAccountManager_OnAcceptLegalDocument {
 namespace bnet {
-enum BNetError : unsigned __int64 { kNoError = 0 };
+enum BNetError : unsigned __int64 { Success = 0 };
 class HttpResponseInfo;
 class User;
 }
@@ -834,7 +834,7 @@ namespace ns_BSPlatform_BSBNetAccountManager_OnListEntitlements {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 namespace bnet {
-enum BNetError : unsigned long long { BNETERROR_NONE = 0 };
+enum BNetError : unsigned long long { Success = 0 };
 class HttpResponseInfo;
 
 namespace Entitlements {
@@ -1576,7 +1576,7 @@ public:
 
 enum BNetError : unsigned __int64
 {
-    kNoError = 0
+    Success = 0
 };
 
 template <class T>
@@ -2299,7 +2299,7 @@ public:
 
 enum BNetError : unsigned __int64
 {
-    kNoError = 0
+    Success = 0
 };
 
 template <class T>
@@ -2540,7 +2540,7 @@ namespace bnet {
 
 class AccountResult;
 enum AccountAuthenticationStatus { kStatus0 };
-enum BNetError { kError0 };
+enum BNetError { Success };
 
 template <class T>
 class UniquePtr
@@ -3127,7 +3127,7 @@ public:
 
 enum BNetError : unsigned __int64
 {
-    kNoError = 0
+    Success = 0
 };
 
 namespace _impl
@@ -5617,7 +5617,7 @@ class AccountResult;
 
 enum BNetError : unsigned __int64
 {
-    kNoError = 0
+    Success = 0
 };
 
 template <class T>
@@ -5714,7 +5714,7 @@ private:
     void* m_control;
 };
 
-enum BNetError : uint64_t { kNoError = 0 };
+enum BNetError : uint64_t { Success = 0 };
 
 class AccountAuthenticationStatus
 {
@@ -5752,7 +5752,7 @@ template <>
 Callback<UniquePtr<AccountResult>, AccountAuthenticationStatus>::Callback(const Callback& other)
     : m_operationId(other.m_operationId)
     , m_dataSet(other.m_dataSet)
-    , m_error(kNoError)
+    , m_error(Success)
 {
     const bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
     if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("!m_dataSet", "In Callback copy constructor: Copy construction only valid before the data is set.", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48))
@@ -5778,7 +5778,7 @@ class AccountResult;
 
 enum BNetError : unsigned __int64
 {
-    kNoError = 0
+    Success = 0
 };
 
 template <class T>
@@ -5826,7 +5826,7 @@ private:
 // src: PC_PDB_2019 0x1425bb980
 template <>
 Callback<UniquePtr<AccountResult>, AccountAuthenticationStatus>::Callback()
-    : m_operationId(0xffffffffffffffffULL), m_dataSet(false), m_data(), m_error(kNoError), m_status()
+    : m_operationId(0xffffffffffffffffULL), m_dataSet(false), m_data(), m_error(Success), m_status()
 {
 }
 }
@@ -5843,7 +5843,7 @@ public:
     virtual ~BaseCallback();
 };
 
-enum BNetError : uint64_t { kNoError = 0 };
+enum BNetError : uint64_t { Success = 0 };
 
 class ResponseText {
 public:
@@ -5882,7 +5882,7 @@ private:
 // src: PC_PDB_2019 0x1425bba40
 template <>
 Callback<bool, HttpResponseInfo>::Callback(const Callback& other)
-    : m_operationId(other.m_operationId), m_dataSet(other.m_dataSet), m_error(kNoError) {
+    : m_operationId(other.m_operationId), m_dataSet(other.m_dataSet), m_error(Success) {
     const bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
     if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("!m_dataSet", "In Callback copy constructor: Copy construction only valid before the data is set.", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_4, 0x48)) {
         __debugbreak();
@@ -7450,7 +7450,7 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_BSEntitlement {
 void bnet_impl_Observer_Release(void *observer);
 
 namespace bnet {
-enum BNetError { BNetErrorNone };
+enum BNetError { Success };
 namespace _impl {
 class AsyncOperation;
 template <class Operation, int Error> class Observable;
@@ -7514,7 +7514,7 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_BSLegalDocument {
 void bnet_impl_Observer_Release(void *observer);
 
 namespace bnet {
-enum BNetError { BNetErrorNone };
+enum BNetError { Success };
 namespace _impl {
 class AsyncOperation;
 template <class Operation, int Error> class Observable;
@@ -9033,7 +9033,7 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
 namespace ns_bnet_Callback_scalar_deleting_dtor_AccountResult {
 namespace bnet {
 
-enum BNetError { BNetError_None };
+enum BNetError { Success };
 
 class AccountResult;
 
@@ -9212,7 +9212,7 @@ namespace ns_bnet_CallbackBind_scalar_deleting_dtor_AccountResult {
 
 namespace bnet {
 
-enum BNetError { BNetError_None };
+enum BNetError { Success };
 
 class AccountResult;
 

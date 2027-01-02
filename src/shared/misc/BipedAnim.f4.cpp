@@ -2824,7 +2824,7 @@ void BipedAnim::LoadBipedParts()
 
 // @f4 0x1401bfa40  shared/misc/BipedAnim.cpp:1359
 namespace ns_BipedAnim_QueueBipedParts {
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 0 };
+enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_CRITICAL = 0 };
 
 class QueuedFile {
 public:

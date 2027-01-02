@@ -721,6 +721,14 @@ namespace ns_BSTScatterTableBase_KillTable_PlayerCharacter {
 // and clear the slot's chain link; optionally give the slot array back to the
 // memory manager. Either way the table ends up with no entries left.
 
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern unsigned int MemoryManager_Instance_uiinitFence;
+
+extern "C" {
+void MemoryManager_Deallocate(void* apManager, void* apBlock, bool abFree);
+void MemoryManager_UpdateInitState(void* apManager, unsigned int* apFence);
+}
+
 // A reference handle: the 32-bit encoded form of a reference.
 class BSPointerHandle
 {
@@ -747,7 +755,9 @@ public:
 // The memory manager's release path, as the smart pointer and the table use it.
 inline void ReleaseBlock(void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apBlock, false);
 }
 
 inline void ReleaseTarget(VatsEffectTarget* apTarget)
@@ -1863,7 +1873,6 @@ public:
     NiTObjectArray m_kChildren;
 };
 
-
 uint32_t PlayerCharacter_lambda_72a26a41_operator_call(Visitor* visitor, NiNode* node);
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_72a26a41(NiAVObject* ap3D, Visitor* visitor)
@@ -2141,7 +2150,6 @@ namespace ns_BSTAnimationGraphDataChannel_ctor_PlayerFirstSpeedSmoothedChannel {
 // src: PC_PDB_2019 0x140ed5840
 // src: public symbol name, PC_PDB_2019 0x140ed5840
 
-
 // BSIntrusiveRefCounted
 struct LocalBSIntrusiveRefCounted
 {
@@ -2205,7 +2213,6 @@ public:
     BSFixedString(const BSFixedString& copy);
     void* pData;
 };
-
 
 // src: RTTI
 struct BSAnimationGraphChannelData {
@@ -2431,18 +2438,6 @@ template BSTArray<BSTEventSource<BSTransformDeltaEvent>*, BSScrapArrayAllocator>
 // @f4 0x140ed5f40  bscore/BSTArray.inl:43
 class ImageSpaceModifierInstanceForm;
 template BSTArray<ImageSpaceModifierInstanceForm*, BSTArrayHeapAllocator>::BSTArray();
-
-// @f4 0x140ed5f60  bscore/BSTArray.inl:43
-namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_ctor {
-void BSTArrayBase_ctor(void*);
-
-void* BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_ctor(void* apArg1)
-{
-    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x28);
-    return apArg1;
-}
-}   // namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_ctor
 
 // @f4 0x140ed5f90  bscore/BSTArray.inl:43
 class TESImageSpaceModifier;
@@ -3795,7 +3790,6 @@ namespace ns_NiTMapBase_dtor_uchar {
 void NiFree(void* p);
 void NiTMapBase_RemoveAll_uchar(void* self);
 
-
 template <class Alloc, class K, class V>
 class NiTMapBase
 {
@@ -3954,13 +3948,7 @@ typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
-
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hknpBSMouseSpringAction_operator_new(hk_size_t nbytes)
@@ -4365,8 +4353,6 @@ class BSPointerHandle
 public:
     Handle m_handle;
 };
-
-
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0, the members start at 2d0)
 class Actor : public TESObjectREFR
@@ -5535,48 +5521,6 @@ template unsigned int BSTArray<BSTEventSink<TravelMarkerStateChange::Event>*, BS
 // @f4 0x140edff10  bscore/BSTArray.inl:584
 namespace WeaponAttack { struct Event; }
 template unsigned int BSTArray<BSTEventSink<WeaponAttack::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<WeaponAttack::Event>* const&);
-
-// @f4 0x140edff70  bscore/BSTArray.inl:584
-namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Add {
-// The allocator of a small array: the capacity in the top bit of the first word, then either the inline
-// storage or the heap block the entries were moved to.
-// src: RTTI (BSTSmallArrayHeapAllocator class template)
-template <int InlineBytes>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    uint32_t capacityAndStorage;  // 0x00, bit 31 set while the entries are still inline
-    union
-    {
-        void* inlineEntries[InlineBytes / sizeof(void*)];  // 0x08
-        void** heapEntries;                                // 0x08
-    };
-};
-
-typedef BSTSmallArrayHeapAllocator<32> SmallPointerStorage;
-typedef BSTArrayAllocatorFunctor<SmallPointerStorage> SmallPointerAllocator;
-
-// An array of up to 4 pointers held inline, growing to a heap block as needed.
-class SmallPointerArray : public SmallPointerStorage
-{
-public:
-    BSTArrayBase base;  // 0x28
-};
-
-// Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Add(SmallPointerArray* array, void* const& aValue)
-{
-    const uint32_t capacity = array->capacityAndStorage & 0x7fffffff;
-    SmallPointerAllocator allocator(array);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, sizeof(void*));
-    if (iindex != uint32_t(-1))
-    {
-        void** entries = array->capacityAndStorage & 0x80000000 ? array->inlineEntries : array->heapEntries;
-        new (entries + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Add
 
 // @f4 0x140edfff0  bscore/BSTArray.inl:602
 template unsigned int BSTArray<BSTTuple<int,int>, BSTArrayHeapAllocator>::Add(BSTTuple<int,int>&&);

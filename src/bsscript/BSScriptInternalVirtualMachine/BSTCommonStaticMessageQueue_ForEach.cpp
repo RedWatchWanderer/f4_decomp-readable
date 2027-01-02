@@ -1,12 +1,9 @@
 #include "f4_common.h"
 #include "shared/BSStorage.h"
 #include "shared/BSTMessageQueue.h"
+#include "enums/BSContainer_ForEachResult.h"
 
 
-namespace BSContainer
-{
-    enum ForEachResult { kStop = 0, kContinue = 1 };
-}
 
 namespace BSScript
 {
@@ -94,7 +91,7 @@ void BSTCommonStaticMessageQueue<T, N>::ForEach(F& akFunctor) const
         T* pmessage = pLLQueue->kUsed.Next();
         if (pmessage)
         {
-            bContinue = akFunctor(*pmessage) == BSContainer::kContinue;
+            bContinue = akFunctor(*pmessage) == BSContainer::Continue;
             pLLQueue->kUsed.Add(pmessage);
         }
         else
@@ -127,7 +124,7 @@ namespace BSScript
                 BSContainer::ForEachResult operator()(const SuspendedStack& arStack)
                 {
                     bSuccess = bSuccess && arStack.WriteStack(rkStorage, kSaveLoadInterface);
-                    return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
+                    return bSuccess ? BSContainer::Continue : BSContainer::Stop;
                 }
 
                 BSStorage& rkStorage;

@@ -75,7 +75,7 @@ public:
     bool operator!=(const ConstIterator& aOther) const { return pItem != aOther.pItem; }
     const T* pItem;
 };
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
@@ -108,7 +108,7 @@ public:
         iterator it = begin();
         const iterator last = end();
         for (; it != last; ++it)
-            if (aFunction(*it) != BSContainer::kContinue)
+            if (aFunction(*it) != BSContainer::Continue)
                 break;
     }
 };
@@ -850,7 +850,7 @@ void BGSChargenUtils::Initialize(TESObjectREFR* apVendor, EditMode aMode)
         const AddHeadPart addHeadPart(prace, esex, this, apVendor);
         const BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>& rparts = BSTSingletonSDMBase_pinstanceS_TESDataHandler->HeadPartsA;
         for (BSTArrayIterator<BGSHeadPart*> it = rparts.begin(), last = rparts.end(); it != last; ++it)
-            if (*it && addHeadPart.ChargenUtils_lambda_ba2194f8_operator_call(*it) == BSContainer::kStop)
+            if (*it && addHeadPart.ChargenUtils_lambda_ba2194f8_operator_call(*it) == BSContainer::Stop)
                 break;
         HeadPartsA[4].Add(nullptr);
         if (psortedOptionList)

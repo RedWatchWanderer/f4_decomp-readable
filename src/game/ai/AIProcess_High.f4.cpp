@@ -243,7 +243,7 @@ private:
 };
 
 class Actor : public TESObjectREFR {};
-enum DEFAULT_OBJECT : int { kDefaultObjectCount = 0x18a };
+enum DEFAULT_OBJECT : int { DO_COUNT = 0x18a };
 
 
 class BGSDefaultObjectManager : public BSTSingletonImplicit<BGSDefaultObjectManager> {
@@ -252,7 +252,7 @@ public:
 
 private:
     unsigned char formData[0x20];
-    BGSAction* objects[kDefaultObjectCount];
+    BGSAction* objects[DO_COUNT];
 };
 
 class BSFixedString {
@@ -655,7 +655,7 @@ enum DEFAULT_OBJECT
     DO_ACTION_TURN_RIGHT = 96,
     DO_ACTION_TURN_LEFT = 97,
     DO_ACTION_IDLE_STOP_INSTANT = 105,
-    DEFAULT_OBJECT_COUNT = 394
+    DO_COUNT = 394
 };
 
 class BGSDefaultObjectManager : public TESForm
@@ -669,7 +669,7 @@ public:
         return static_cast<T*>(pDefaultObjectA[eObject]);
     }
 
-    TESForm* pDefaultObjectA[DEFAULT_OBJECT_COUNT];
+    TESForm* pDefaultObjectA[DO_COUNT];
 };
 
 class ActionInput

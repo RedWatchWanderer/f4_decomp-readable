@@ -112,7 +112,7 @@ namespace GFx {
 class Value
 {
 public:
-    enum ValueType { TypeUndefined = 0, ManagedFlag = 0x40 };
+    enum ValueType { VT_Undefined = 0, ManagedFlag = 0x40 };
 
     class ObjectInterface
     {
@@ -157,7 +157,7 @@ public:
     {
         if (IsManagedValue())
             ReleaseManagedValue();
-        Type = TypeUndefined;
+        Type = VT_Undefined;
     }
 
 protected:

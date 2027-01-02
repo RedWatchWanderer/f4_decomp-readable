@@ -34,7 +34,7 @@ struct hkSkinnedRefMeshShape;
 struct hkSkinnedRefMeshShape
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     void* m_skinnedMeshShape; // +0x10
     void* m_bones_m_data; // +0x18
@@ -66,7 +66,7 @@ static inline void HkAddReference(void* p)
 
 void* hkSkinnedRefMeshShape_ctor_hkSkinnedMeshShape(hkSkinnedRefMeshShape* apArg1, void* fullSkin, Tag)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkSkinnedRefMeshShape_vftable;
     if (fullSkin != 0)
     {
@@ -95,7 +95,7 @@ struct hkSkinnedRefMeshShape
 {
 	void** pVtable;
 	char pad08[0x30];
-	hkStringPtr k38;
+	hkStringPtr m_name;
 };
 extern void* hkSkinnedRefMeshShape_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
@@ -103,7 +103,7 @@ void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
 hkSkinnedRefMeshShape* hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag(hkSkinnedRefMeshShape* apThis)
 {
 	apThis->pVtable = hkSkinnedRefMeshShape_vftable;
-	hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apThis->k38);
+	hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apThis->m_name);
 	return apThis;
 }
 }   // namespace ns_hkSkinnedRefMeshShape_ctor_hkFinishLoadedObjectFlag

@@ -168,7 +168,7 @@ private:
     BSSpinLock kFrozenStacksLock;
     char PendingLatentReturns[0xbdf0 - 0xbdcc];
     unsigned uiFrozenStackCount;
-    enum FreezeState { Running, Freezing, Frozen } eFreezeState;
+    enum FreezeState { FREEZE_UNFROZEN, FREEZE_WAITING_ON_STACKS, FREEZE_FROZEN } eFreezeState;
 };
 
 // src: PC_PDB_2019 0x1427317c0
@@ -197,12 +197,12 @@ void VirtualMachine::Update(float afUpdateBudget) {
     bool notify = false;
     {
         BSAutoLock<BSSpinLock> frozen(kFrozenStacksLock);
-        bool wasFrozen = eFreezeState != Running;
+        bool wasFrozen = eFreezeState != FREEZE_UNFROZEN;
         if (rkClientVM.IsVMFrozen()) {
             if (wasFrozen) {
-                if (AllStacksFrozen() && eFreezeState != Frozen) {
+                if (AllStacksFrozen() && eFreezeState != FREEZE_FROZEN) {
                     BSScript_ErrorLogger_PostError_char_13(&rkErrorLogger, "VM is frozen", ErrorLogger::ERR_INFO);
-                    eFreezeState = Frozen;
+                    eFreezeState = FREEZE_FROZEN;
                 }
             } else {
                 ErrorLogger& logger = rkErrorLogger;
@@ -210,7 +210,7 @@ void VirtualMachine::Update(float afUpdateBudget) {
                 BSAutoLock<BSSpinLock> running(kRunningStacksLock);
                 for (Stack* stack : kAllRunningStacks)
                     stack->eFreezeState = BSScript::Stack_FreezeState::FREEZE_FREEZING;
-                eFreezeState = Freezing;
+                eFreezeState = FREEZE_WAITING_ON_STACKS;
             }
         } else {
             if (wasFrozen) {
@@ -220,7 +220,7 @@ void VirtualMachine::Update(float afUpdateBudget) {
                 for (Stack* stack : kAllRunningStacks)
                     if (stack->eState)
                         stack->eFreezeState = BSScript::Stack_FreezeState::FREEZE_UNFROZEN;
-                eFreezeState = Running;
+                eFreezeState = FREEZE_UNFROZEN;
             }
             ProcessResetQueue(fResetProcessingMaxC);
             ProcessMessageQueue(fMessageProcessingMaxC, uirunningStacksCount, uiwaitingFunctionMessagesCount);

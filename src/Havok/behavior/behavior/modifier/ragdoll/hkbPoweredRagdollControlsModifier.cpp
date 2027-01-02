@@ -156,7 +156,7 @@ struct hkbPoweredRagdollControlsModifier
     void* m0;
     uint8_t pad8[0x78];
     hkbBoneIndexArray* m_bones;
-    uint8_t pad88[0x8];
+    uint8_t m_worldFromModelModeData[0x8];
     hkbBoneWeightArray* m_boneWeights;
 };
 
@@ -217,7 +217,7 @@ struct hkbPoweredRagdollControlsModifier
 {
     uint8_t pad0[0x80];
     hkbBoneIndexArray* m_bones; // +0x80
-    uint8_t pad88[0x8];
+    uint8_t m_worldFromModelModeData[0x8];
     hkbBoneWeightArray* m_boneWeights; // +0x90
 };
 
@@ -453,9 +453,9 @@ public:
     virtual ~hkbNode();
 
     unsigned char m_padding08_30[0x30 - 0x08];
-    unsigned __int64 m_flags;
+    unsigned __int64 m_userData;
     unsigned char m_padding38_43[0x43 - 0x38];
-    unsigned char m_flagsByte;
+    unsigned char m_type;
     unsigned char m_padding44_50[0x50 - 0x44];
 };
 
@@ -483,9 +483,9 @@ hkbPoweredRagdollControlsModifier::hkbPoweredRagdollControlsModifier(hkFinishLoa
 {
     if (flag.m_finishing)
     {
-        m_flagsByte = 0x55;
+        m_type = 0x55;
     }
-    m_flags |= 1;
+    m_userData |= 1;
 }
 }   // namespace ns_hkbPoweredRagdollControlsModifier_ctor_hkFinishLoadedObjectFlag
 

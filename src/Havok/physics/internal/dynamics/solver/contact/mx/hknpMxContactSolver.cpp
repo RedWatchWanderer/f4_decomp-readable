@@ -747,7 +747,6 @@ namespace hkBlockStreamBase {
 		LinkedRange() : hkBlockStreamBase::Range(), m_next(0) {}
 	};
 }
-class hknpSimulationThreadContext;
 namespace hkBlockStreamBase {
 	class Writer
 	{

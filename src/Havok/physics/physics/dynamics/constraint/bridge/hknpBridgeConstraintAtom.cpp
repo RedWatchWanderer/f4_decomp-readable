@@ -97,7 +97,7 @@ struct hknpMalleableConstraintData
     uint64_t unk08;
     uint64_t m_userData;
     uint64_t m_constraintData;
-    hknpBridgeConstraintAtom sub;
+    hknpBridgeConstraintAtom m_atom;
     uint8_t m_wantsRuntime;
     float m_strength;
 };
@@ -111,10 +111,10 @@ hknpMalleableConstraintData* hknpMalleableConstraintData_ctor_hkpConstraintData(
     bool savedFlag = wantsRuntime;
     hkpWrappedConstraintData_ctor_hkpConstraintData(self, constraintData);
     self->vtable = hknpMalleableConstraintData_vftable;
-    hknpBridgeConstraintAtom_ctor(&self->sub);
+    hknpBridgeConstraintAtom_ctor(&self->m_atom);
     (&self->m_wantsRuntime)[0] = savedFlag;
     self->m_strength = 0.01f;
-    hknpBridgeConstraintAtom_init(reinterpret_cast<Holder*>(&self->sub), reinterpret_cast<Target*>(self), savedFlag);
+    hknpBridgeConstraintAtom_init(reinterpret_cast<Holder*>(&self->m_atom), reinterpret_cast<Target*>(self), savedFlag);
     return self;
 }
 }   // namespace ns_hknpMalleableConstraintData_ctor_hkpConstraintData

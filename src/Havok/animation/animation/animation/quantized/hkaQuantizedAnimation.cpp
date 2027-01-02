@@ -245,7 +245,6 @@ public:
     hkStringPtr m_trackName;   // 0x0
     hkArray<hkaAnnotationTrack::Annotation,hkContainerHeapAllocator> m_annotations;   // 0x8
 };
-class hkaSkeleton;
 
 
 // Havok 2014 hkaQuantizedAnimation.h:244 (QuantizedAnimationHeader), copied at file scope
@@ -573,7 +572,6 @@ public:
     hkStringPtr m_trackName;   // 0x0
     hkArray<hkaAnnotationTrack::Annotation,hkContainerHeapAllocator> m_annotations;   // 0x8
 };
-class hkaSkeleton;
 
 
 // Havok 2014 hkaQuantizedAnimation.h:244 (QuantizedAnimationHeader), copied at file scope

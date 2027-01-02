@@ -15,7 +15,7 @@ public:
     bool Check(T aFlags) const { return (Flags & aFlags) != 0; }   // 0x14086bfc0
     bool CheckAll(T aFlags) const { return (Flags & aFlags) == aFlags; }   // 0x1408aaf40
     T GetMasked(T aMask) const { return Flags & aMask; }   // 0x1408aafa0
-    T GetValue(unsigned int, T) const;   // 0x1408aafc0
+    T GetValue(unsigned int auiOffset, T aMask) const { return Flags >> auiOffset & aMask; }   // 0x1408aafc0
     T QFlags() const { return Flags; }   // 0x140879500
     void Set(T aFlags, bool abSet)   // 0x14087d160
     {

@@ -197,7 +197,7 @@ public:
 class BGSTerrainManager {
 public:
     enum UPDATE_TYPE {
-        UPDATE_LOAD = 2
+        FULL = 2
     };
     void Update(const NiPoint3& arPos, const UPDATE_TYPE& arType, bool abUnk);
 };
@@ -821,7 +821,7 @@ void BGSSaveLoadManager::EndLoadGame()
     TESWorldSpace* pworldSpace = TESObjectREFR_GetWorldSpace(pPlayer);
     if (pworldSpace) {
         TESObjectCELL::SkipVisibleDistantFadeForLoadedCells();
-        pworldSpace->GetTerrainManager(false)->Update(Main_spWorldRoot->pCameraRoot->m_kWorld.m_Translate, BGSTerrainManager::UPDATE_LOAD, false);
+        pworldSpace->GetTerrainManager(false)->Update(Main_spWorldRoot->pCameraRoot->m_kWorld.m_Translate, BGSTerrainManager::FULL, false);
         tes->UpdateCurrentGridCell(pPlayer->data.Location, true, 0);
     }
     pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_VERY_LOW);

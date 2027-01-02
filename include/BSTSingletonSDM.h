@@ -20,18 +20,27 @@ template<class T0> struct BSTSingletonSDMBase;
 
 template<class T0, class T1> struct BSTSingletonSDMBase<BSTSDMTraits<T0, T1> > : public BSTSDMTraits<T0, T1>, public T1
 {
-    static T0* pinstanceS;      // the one object, or null
-
     static void KillSDM()
     {
-        if (pinstanceS)
+        T0*& pInstance = QInstancePtr();
+        if (pInstance)
         {
-            T1::Destroy(pinstanceS);
-            pinstanceS = 0;
+            T1::Destroy(pInstance);
+            pInstance = 0;
         }
+    }
+
+    static T0& QInstance() { return *QInstancePtr(); }   // src: PC_PDB_2019, like QInstancePtr
+
+private:
+    static T0*& QInstancePtr()
+    {
+        static T0* pinstanceS;      // the one object, or null
+        return pinstanceS;
     }
 };
 
 template<class T0, template<class> class T1> struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T0, T1<T0> > >
 {
+    static T0& QInstance() { return BSTSingletonSDMBase<BSTSDMTraits<T0, T1<T0> > >::QInstance(); }   // src: PC_PDB_2019
 };

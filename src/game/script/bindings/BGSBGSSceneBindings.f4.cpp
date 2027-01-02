@@ -219,12 +219,12 @@ class ObjectTypeInfo;
 class TypeInfo {
 public:
     enum RawType {
-        kNone = 0,
-        kObject = 1,
-        kString = 2,
-        kInt = 3,
-        kFloat = 4,
-        kBool = 5
+        NONE = 0,
+        OBJECT = 1,
+        STRING = 2,
+        INT = 3,
+        FLOAT = 4,
+        BOOL = 5
     };
 
     union Data {
@@ -278,7 +278,7 @@ public:
 
     void SetBool(bool abVal)
     {
-        if (VarType.GetRawType() == TypeInfo::kBool) {
+        if (VarType.GetRawType() == TypeInfo::BOOL) {
             uiValue.raw = abVal ? 1ULL : 0ULL;
         }
     }
@@ -306,7 +306,7 @@ template <>
 struct TypeTraits<bool> {
     static __forceinline Variable PackToVariable(bool aVal, IVirtualMachine&)
     {
-        TypeInfo ti(TypeInfo::kBool);
+        TypeInfo ti(TypeInfo::BOOL);
         Variable v(ti);
         v.SetBool(aVal);
         return v;

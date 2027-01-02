@@ -1332,7 +1332,7 @@ extern __declspec(thread) void* BSGraphics_pCurContext;
 namespace BSGraphics {
 
 enum TextureAddressMode {
-    TAM_WRAP = 0,
+    TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T = 0,
     TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T = 1,
     TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T = 2,
     TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T = 3
@@ -1342,7 +1342,7 @@ enum TextureFilterMode {
     TEXTURE_FILTER_MODE_NEAREST = 0,
     TEXTURE_FILTER_MODE_BILERP = 1,
     TEXTURE_FILTER_MODE_TRILERP = 2,
-    TFM_ANISOTROPIC = 3
+    TEXTURE_FILTER_MODE_ANISO = 3
 };
 
 struct RendererShadowState {

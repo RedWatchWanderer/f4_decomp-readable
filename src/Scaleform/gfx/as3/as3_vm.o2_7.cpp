@@ -11038,7 +11038,7 @@ public:
     Block* pNext;
     unsigned long IsInitialized : 1;
     unsigned long Type;
-    State* pState;
+    State* State;
     unsigned __int64 From;
     unsigned __int64 CurOpStackSize;
 };
@@ -11140,12 +11140,12 @@ void Tracer::TraceBlock(unsigned __int64 bcp, const TR::Block& initBlock)
         RegisterOrigOpCode(bcp);
         unsigned char code = pCode[bcp];
         ++bcp;
-        TR::State* state = CurrBlock->pState;
+        TR::State* state = CurrBlock->State;
         Abc::Code::OpCode op = static_cast<Abc::Code::OpCode>(code);
         if (!SubstituteOpCode(op, bcp, *state)) {
             if (CF.pOwner->pVM->HasException)
                 return;
-            CurrBlock->pState->exec_opcode(op, bcp);
+            CurrBlock->State->exec_opcode(op, bcp);
         }
     }
 }

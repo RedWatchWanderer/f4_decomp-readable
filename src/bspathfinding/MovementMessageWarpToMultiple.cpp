@@ -288,60 +288,6 @@ char BSPathingStreamWrite_Write_MovementMessageWarpToLocation(BSPathingStreamWri
 }
 }   // namespace ns_BSPathingStreamWrite_Write_MovementMessageWarpToLocation
 
-// @f4 0x142536080  bssystem/bstcreatefactory.h:124
-namespace ns_AutoRegisterCreator_ctor_MovementMessageWarpToMultiple {
-// vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
-// BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_MovementMessageWarpToMultiple[];
-extern const void* const AutoRegisterCreator_vftable_MovementMessageWarpToMultiple[];
-
-struct FactoryManager {
-    void* vftable;       // 00
-    char factories[1];   // 08 (map name -> creator)
-};
-// BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();
-// Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(void* factories, const FixedString& name, void* const& creator);
-
-// Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct LocalAutoRegisterCreator {
-    const void* const* vftable;
-
-    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_MovementMessageWarpToMultiple(const FixedString& name);
-};
-
-// Register this creator under `name`.
-LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_MovementMessageWarpToMultiple(const FixedString& arIdentifier)
-{
-    vftable = AutoRegisterFactory_vftable_MovementMessageWarpToMultiple;
-    void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(BSTSingletonImplicit_QInstance_MovementMessage()->factories, arIdentifier, self);
-    vftable = AutoRegisterCreator_vftable_MovementMessageWarpToMultiple;
-    return this;
-}
-}   // namespace ns_AutoRegisterCreator_ctor_MovementMessageWarpToMultiple
-
-// @f4 0x1425360d0  bssystem/bstfactory.h:205
-// vtable of AutoRegisterFactory<BSTDerivedCreator<MovementMessageWarpToMultiple, MovementMessage>,
-// BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>
-extern const void* const AutoRegisterFactory_vftable_MovementMessageWarpToMultiple;
-
-class BSFixedString;
-
-void* BSTSingletonImplicit_QInstance_MovementMessage();
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(void* creators, const BSFixedString* name, const void* const* creator);
-
-// src: RTTI AutoRegisterFactory<BSTDerivedCreator<MovementMessageWarpToMultiple, MovementMessage>, ...> (constructor):
-// registers the creator under its name with the pathing factory manager.
-const void** AutoRegisterFactory_MovementMessageWarpToMultiple(const void** creator, const BSFixedString* name)
-{
-    *creator = &AutoRegisterFactory_vftable_MovementMessageWarpToMultiple;
-    const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementMessage()) + 8, name, &self);
-    return creator;
-}
-
 // @f4 0x142536120  bspathfinding/bstpathingfactory.h:116
 namespace ns_AutoRegisterPathing_ctor_MovementMessageWarpToMultiple {
 extern const uint8_t AutoRegisterFactory_vftable_MovementMessageWarpToMultiple;
@@ -441,6 +387,12 @@ void BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_dtor(Array* ar
 
 // @f4 0x1425362d0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageWarpToMultiple {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -456,7 +408,9 @@ void* IBSTCreator<MovementMessage>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -464,6 +418,12 @@ void* IBSTCreator<MovementMessage>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 
 // @f4 0x142536320
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageWarpToMultiple {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -479,7 +439,9 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -487,6 +449,12 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 
 // @f4 0x142536370
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageWarpToMultiple {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 // src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -502,7 +470,9 @@ void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		operator delete(this);
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
 	}
 	return this;
 }
@@ -632,20 +602,6 @@ void MovementMessageWarpToLocationArray::ConstructDefaultItems(uint32_t aiStartI
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_MovementMessageWarpToLocation
 
-// @f4 0x142536600  bssystem/bstcreatefactory.h:111
-#pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef MovementMessage_DESTRUCTOR_DECLARED
-#define MovementMessage_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_MovementMessageWarpToMultiple_MovementMessage_Destroy(void*, MovementMessage* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
-
 // @f4 0x142536620  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_MovementMessageWarpToLocation {
 struct MovementMessageWarpToLocation
@@ -674,7 +630,6 @@ void BSTArray_DestructItems_MovementMessageWarpToLocation(BSTArray_MovementMessa
 // @f4 0x142536660  bspathfinding/bspathingstreamhelper.h:239
 namespace ns_BSPathingStream_Trait_Read_MovementMessageWarpToLocation {
 extern "C" void BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
-
 
 struct Elem {
     void* vtable;

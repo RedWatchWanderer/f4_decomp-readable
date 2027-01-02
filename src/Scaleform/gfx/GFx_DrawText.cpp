@@ -1300,8 +1300,6 @@ struct TextParams
     uint8_t data[1];
 };
 
-struct TreeContainer;
-
 struct DrawTextImpl
 {
     virtual void Slot00();

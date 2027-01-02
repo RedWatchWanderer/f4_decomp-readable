@@ -854,8 +854,8 @@ public:
 };
 
 enum STAGGER_MAGNITUDE {
-    kStaggerNone = 0,
-    kStaggerLarge = 4
+    STAGGER_NONE = 0,
+    STAGGER_EXTRA_LARGE = 4
 };
 
 class CombatFormulas {

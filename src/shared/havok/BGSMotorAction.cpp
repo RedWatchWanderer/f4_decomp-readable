@@ -218,8 +218,6 @@ int32_t BGSMotorAction_Remove(TESObjectREFR& arReference)
 // @f4 0x140059bb0  shared/havok/BGSMotorAction.cpp:478
 namespace ns_BGSMotorAction_HasMotorAction {
 
-
-
 class ExtraDataList
 {
 public:
@@ -227,8 +225,6 @@ public:
     BaseExtraList ExtraData;
     BSReadWriteLock ExtraRWLock;
 };
-
-
 
 class TESObjectREFR
 {
@@ -348,7 +344,6 @@ struct BSAutoReadLock
 
     BSReadWriteLock* lock;
 };
-
 
 class InitActionI
 {
@@ -693,7 +688,6 @@ struct Object2
 {
     virtual void vf0(int);
 };
-
 
 extern unsigned char InitActionI_vftable[];
 void* BSFixedString_dtor(void*);
@@ -1055,7 +1049,6 @@ extern unsigned int hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
 // Per-thread Havok memory router; only the heap allocator at 0x58 is used here.
 struct hkMemoryRouter
 {
@@ -1111,7 +1104,6 @@ extern char hkBaseObject_vftable[];
 extern unsigned int hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
 
 // Per-thread Havok memory router; only the heap allocator at 0x58 is used here.
 struct hkMemoryRouter
@@ -1170,7 +1162,6 @@ extern unsigned int hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-
 // Per-thread Havok memory router; only the heap allocator at 0x58 is used here.
 struct hkMemoryRouter
 {
@@ -1201,7 +1192,6 @@ struct hknpAction : hkReferencedObject
 {
     unsigned __int64 m_userData; // 0x10
 };
-
 
 // A unary action: the action plus the body it applies to.
 struct hknpUnaryAction : hknpAction
@@ -1279,31 +1269,12 @@ int BGSMotorAction_Action_Attach(__int64 obj, __int64 apWorld)
 }
 }   // namespace ns_BGSMotorAction_Action_Attach
 
-// @f4 0x14005ab30  bssystem/bstcreatefactory.h:111
-#pragma push_macro("InitActionI_DESTRUCTOR_DECLARED")
-// src: BSTDerivedCreator RTTI identifies the product's base interface.
-
-#ifndef InitActionI_DESTRUCTOR_DECLARED
-#define InitActionI_DESTRUCTOR_DECLARED
-#endif
-
-void BSTDerivedCreator_BGSMotorAction_FanMotor_InitActionI_Destroy(void*, InitActionI* apCreatedObject)
-{
-    delete apCreatedObject;
-}
-#pragma pop_macro("InitActionI_DESTRUCTOR_DECLARED")
-
 // @f4 0x14005ab50  shared/havok/BGSMotorAction.cpp:138
 namespace ns_BGSMotorAction_Action_Detach {
 // src: PC_PDB_2019 0x14005ab50
 // Shared/Havok/BGSMotorAction.cpp
 
 class hknpBSWorld;
-
-
-
-
-
 
 hknpActionManager* hknpBSWorld_getActionManager(hknpBSWorld* apWorld); // 0x141d6d880: the world's action manager
 void hknpBSWorld_markForWrite(hknpBSWorld* apWorld);               // 0x141d6d890: lock the world for write
@@ -1371,11 +1342,6 @@ int BGSMotorAction_FanMotor_GetType(void* self) { return 1; }
 
 // @f4 0x14005ac10  shared/havok/BGSMotorAction.cpp:389
 namespace ns_BGSMotorAction_FanMotor_LoadGame {
-
-
-
-
-
 
 namespace BGSMotorAction
 {
@@ -1455,7 +1421,6 @@ public:
     uint32_t m_size;        // 14
 };
 
-
 // src: PC_PDB_2019 (BGSSaveFormBuffer)
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
@@ -1463,7 +1428,6 @@ public:
     uint8_t Header[0x10];   // 18
     TESForm* pForm;         // 28
 };
-
 
 // src: RTTI (InitActionI)
 class InitActionI
@@ -1513,8 +1477,6 @@ void BGSMotorAction::FanMotor::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) con
 
 // @f4 0x14005b4f0  Havok/physics/physics/extensions/actions/hknpAction.h:95
 
-
-
 // src: PC_PDB_2019 0x14005b4f0
 void hknpUnaryAction::getBodies(hknpBodyId const*& bodiesOut, int& numBodiesOut) const
 {
@@ -1529,11 +1491,9 @@ namespace ns_hknpWorld_getBodyUnchecked {
 // src: public symbol name, PC_PDB_2019 0x14005b500
 // hknpWorld::getBodyUnchecked(bodyId): read-locked body lookup by body id
 
-
 struct hknpBodyId {
     int32_t m_value;
 };
-
 
 extern "C" {
 // acquireReadAccess
@@ -1926,7 +1886,6 @@ unsigned int hknpWorld::isBodyValid(hknpBodyId bodyId) const
 
 // @f4 0x14005b660  Havok/physics/physics/extensions/actions/hknpAction.h:58
 
-
 // src: PC_PDB_2019 0x14005b660
 void hknpAction::onActionAdded(hknpActionManager* manager)
 {
@@ -1934,13 +1893,11 @@ void hknpAction::onActionAdded(hknpActionManager* manager)
 
 // @f4 0x14005b670  Havok/physics/physics/extensions/actions/hknpAction.h:61
 
-
 // src: PC_PDB_2019 0x14005b670
 void __stdcall hknpAction::onActionRemoved(hknpActionManager* manager) {}
 
 // @f4 0x14005b680  Havok/physics/physics/extensions/actions/hknpAction.h:65
 class hkVector4f;
-
 
 // src: PC_PDB_2019 0x14005b680
 void hknpAction::onWorldShifted(hkVector4f const& offset)
@@ -1948,7 +1905,6 @@ void hknpAction::onWorldShifted(hkVector4f const& offset)
 }
 
 // @f4 0x14005b690  Havok/physics/physics/extensions/actions/hknpAction.h:51
-
 
 // src: PC_PDB_2019 0x14005b690
 void hknpAction::removeBody(hknpBodyId bodyId)
@@ -1960,9 +1916,6 @@ void hknpAction::removeBody(hknpBodyId bodyId)
 
 // The Havok physics action classes are not part of the shared headers, so the pieces this
 // override needs are declared here.
-
-
-
 
 // Forgets the driven body when the action is asked to remove it.
 void hknpUnaryAction::removeBody(hknpBodyId bodyId)

@@ -564,7 +564,7 @@ struct MemoryContext {
 namespace BSScript {
 class Stack;
 namespace ErrorLogger {
-enum Severity { ERR_INFO, ERR_WARNING, ERR_ERROR, ERR_FATAL, kCritical };
+enum Severity { ERR_INFO, ERR_WARNING, ERR_ERROR, ERR_FATAL, ERR_COUNT };
 }
 
 // src: PC_PDB_2019 0x14270ac20
@@ -588,7 +588,7 @@ void FormatError(Stack *apStack, const char *asText,
   case ErrorLogger::ERR_FATAL:
     sseverity = sFatalSeverityC;
     break;
-  case ErrorLogger::kCritical:
+  case ErrorLogger::ERR_COUNT:
     sseverity = sInvalidSeverityC;
     break;
   }
@@ -655,7 +655,7 @@ struct MemoryContext {
 namespace BSScript {
 class ErrorLogger {
 public:
-  enum Severity { ERR_INFO, ERR_WARNING, ERR_ERROR, ERR_FATAL, Unknown };
+  enum Severity { ERR_INFO, ERR_WARNING, ERR_ERROR, ERR_FATAL, ERR_COUNT };
 };
 
 // src: PC_PDB_2019 0x14270b000
@@ -685,7 +685,7 @@ void FormatError(const char *asSelfName, const char *asObjName,
       case ErrorLogger::ERR_FATAL:
         sseverity = sFatalSeverityC;
         break;
-      case ErrorLogger::Unknown:
+      case ErrorLogger::ERR_COUNT:
         sseverity = sInvalidSeverityC;
         break;
       }
@@ -741,7 +741,7 @@ struct MemoryContext {
 
 namespace BSScript {
 namespace ErrorLogger {
-enum Severity { ERR_INFO, ERR_WARNING, ERR_ERROR, ERR_FATAL, kCritical };
+enum Severity { ERR_INFO, ERR_WARNING, ERR_ERROR, ERR_FATAL, ERR_COUNT };
 }
 
 // src: PC_PDB_2019 0x14270b250
@@ -768,7 +768,7 @@ void FormatError(const char *asText, ErrorLogger::Severity aeSeverity,
   case ErrorLogger::ERR_FATAL:
     sseverity = sFatalSeverityC;
     break;
-  case ErrorLogger::kCritical:
+  case ErrorLogger::ERR_COUNT:
     sseverity = sInvalidSeverityC;
     break;
   }
@@ -827,7 +827,7 @@ enum Severity {
     ERR_WARNING = 1,
     ERR_ERROR = 2,
     ERR_FATAL = 3,
-    kInvalid = 4
+    ERR_COUNT = 4
 };
 
 struct lambda_96ccd3487d363b9ff44245908443dff5 {
@@ -847,7 +847,7 @@ void lambda_96ccd3487d363b9ff44245908443dff5::operator()(BSFixedString& arsMessa
     case ERR_WARNING: severityString = sWarningSeverityC; break;
     case ERR_ERROR:   severityString = sErrorSeverityC;   break;
     case ERR_FATAL:   severityString = sFatalSeverityC;   break;
-    case kInvalid: severityString = sInvalidSeverityC; break;
+    case ERR_COUNT: severityString = sInvalidSeverityC; break;
     }
 
     BSFixedString errMessage;

@@ -639,11 +639,11 @@ namespace MiscStatManager
 }
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 namespace ActorKill { struct Event; }
-enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
+enum BSEventNotifyControl { Continue = 0, Stop = 1 };
 
 extern BGSKeyword* ActorTypeHuman_DO_pForm;
 extern BGSKeyword* ActorTypeSynth_DO_pForm;
@@ -697,7 +697,7 @@ BSContainer::ForEachResult ActorKillToMiscStatHandler::operator()(const BGSKeywo
         MiscStatManager::Increment(TESTrackedEvents_strTurretsKilled, true);
         bStatIncremented = true;
     }
-    return BSContainer::kContinue;
+    return BSContainer::Continue;
 }
 }
 }   // namespace ns_ActorKillToMiscStatHandler_operator_call

@@ -3037,7 +3037,6 @@ namespace BSScript {
     class Object;
 }
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
-class TESObjectREFR;
 template std::function<void(BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,bool,TESObjectREFR *,TESObjectREFR *)>::~function(void);
 
 // @f4 0x141334d20
@@ -3129,7 +3128,6 @@ namespace BSScript {
     class Object;
 }
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
-class TESObjectREFR;
 template void std::_Func_class<void,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,bool,TESObjectREFR *,TESObjectREFR *,std::_Nil,std::_Nil,std::_Nil>::operator()(const BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> &, bool, TESObjectREFR *, TESObjectREFR *) const;
 
 // @f4 0x141334f70
@@ -4494,7 +4492,6 @@ namespace BSScript {
     class Object;
 }
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
-class TESObjectREFR;
 template bool std::_Func_class<void,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,bool,TESObjectREFR *,TESObjectREFR *,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x1413361a0  VC/functional:239
@@ -4613,7 +4610,6 @@ namespace BSScript {
     class Object;
 }
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
-class TESObjectREFR;
 template void std::_Func_class<void,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,bool,TESObjectREFR *,TESObjectREFR *,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x141336310  bscore/bstscrapstlallocator.h:105

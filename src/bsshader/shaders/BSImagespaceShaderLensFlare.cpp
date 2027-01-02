@@ -19,6 +19,10 @@
 #include "types/ImageSpaceTexture.h"
 #include "NewOverloads.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "enums/BSGraphics_AlphaBlendMode.h"
+#include "enums/BSGraphics_AlphaBlendWriteMode.h"
+#include "enums/BSGraphics_RasterStateCullMode.h"
+#include "enums/BSGraphics_SetRenderTargetMode.h"
 
 // @f4 0x142818510  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:75
 namespace ns_BSLensFlareSpriteRenderData_StartTextureLoad {
@@ -413,10 +417,6 @@ void RefreshRenderState()
 
 // @f4 0x14281a010  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:372
 namespace BSGraphics {
-enum SetRenderTargetMode { kRestoreTarget = 3 };
-enum AlphaBlendWriteMode { kDefaultColorWrites = 1 };
-enum RasterStateCullMode { kDefaultCullMode = 1 };
-enum AlphaBlendMode { kNoBlending = 0 };
 enum ShadowStateDirtyFlags { kRasterStateDirty = 8, kAlphaBlendStateDirty = 16 };
 
 class RenderTargetManager {
@@ -494,10 +494,10 @@ class BSImagespaceShaderLensFlare {
 // src: PC_PDB_2019 0x14281a010
 void BSImagespaceShaderLensFlare::RestoreRenderState()
 {
-    BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, 1, BSGraphics::kRestoreTarget);
-    BSGraphics_gRenderer.AlphaBlendStateSetWriteMode(BSGraphics::kDefaultColorWrites);
-    BSGraphics_gRenderer.RasterStateSetCullMode(BSGraphics::kDefaultCullMode);
-    BSGraphics_gRenderer.AlphaBlendStateSetMode(BSGraphics::kNoBlending);
+    BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, 1, BSGraphics::SRTM_RESTORE);
+    BSGraphics_gRenderer.AlphaBlendStateSetWriteMode(BSGraphics::ALPHA_BLEND_WRITE_MODE_DEFAULT);
+    BSGraphics_gRenderer.RasterStateSetCullMode(BSGraphics::RASTER_STATE_CULL_MODE_DEFAULT);
+    BSGraphics_gRenderer.AlphaBlendStateSetMode(BSGraphics::ALPHA_BLEND_MODE_DISABLED);
     BSGraphics_gRenderTargetManager.SetCurrentViewportDefault();
 }
 

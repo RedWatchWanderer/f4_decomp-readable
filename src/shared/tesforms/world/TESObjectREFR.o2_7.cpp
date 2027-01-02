@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x140410140  shared/tesforms/world/TESObjectREFR.cpp:14512
 class TESForm
@@ -51,10 +52,6 @@ public:
     TESObjectCELL* GetTeleportCell();
 };
 
-enum PACKAGE_OBJECT_TYPE
-{
-    POT_NONE = 0
-};
 
 struct OBJ_REFR
 {
@@ -311,7 +308,7 @@ bool TESObjectREFR::IsCrimeToActivate()
         uint8_t baseType = data.pObjectReference->cFormType;
         if (baseType == 0x20)
         {
-            PACKAGE_OBJECT_TYPE eUseItem = POT_NONE;
+            PACKAGE_OBJECT_TYPE eUseItem = POTYPE_NONE;
             if (IsAnOwner(pPlayer, true, false) || (pact && IsAnOwner(pact, true, false)))
             {
                 DoorTeleportData* pTel = GetTeleport();
@@ -319,7 +316,7 @@ bool TESObjectREFR::IsCrimeToActivate()
                 {
                     TESObjectCELL* pcell = pTel->GetTeleportCell();
                     bflag = pcell && pcell->GetOwner() && (pcell->m_flags40 & 1) && !pcell->GetPublicState() && !pcell->IsActorCellOwner(pPlayer) &&
-                        (!plock || !plock->pKey || !pPlayer->HasObjects(plock->pKey, POT_NONE, 1, 0, eUseItem));
+                        (!plock || !plock->pKey || !pPlayer->HasObjects(plock->pKey, POTYPE_NONE, 1, 0, eUseItem));
                 }
                 else
                 {
@@ -333,7 +330,7 @@ bool TESObjectREFR::IsCrimeToActivate()
 
                 if (plock && (plock->cFlags & 1))
                 {
-                    if (!plock->pKey || !pPlayer->HasObjects(plock->pKey, POT_NONE, 1, 0, eUseItem))
+                    if (!plock->pKey || !pPlayer->HasObjects(plock->pKey, POTYPE_NONE, 1, 0, eUseItem))
                         bflag = true;
                 }
                 else

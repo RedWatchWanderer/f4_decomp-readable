@@ -202,7 +202,7 @@ class hkbNode {
 public:
   virtual ~hkbNode();
   char pad[0x3b];
-  char m_flagByte; // 0x43
+  char m_type; // 0x43
   char pad2[0xc];
   hkbNode(hkFinishLoadedObjectFlag f);
 };
@@ -220,7 +220,7 @@ public:
 hkbCombineTransformsModifier::hkbCombineTransformsModifier(hkFinishLoadedObjectFlag f)
   : hkbModifier(f)
 {
-  if (f.m_finishing) m_flagByte = 0x43;
+  if (f.m_finishing) m_type = 0x43;
 }
 
 // @f4 0x141ece080  Havok/behavior/behavior/modifier/combinetransforms/hkbCombineTransformsModifier.h:25

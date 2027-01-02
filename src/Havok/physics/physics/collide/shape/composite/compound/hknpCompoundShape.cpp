@@ -1088,7 +1088,7 @@ struct hknpShapeSignals;
 
 struct hknpShapeSignals
 {
-    uint8_t pad0[0x8];
+    uint8_t m_shapeMutated[0x8];
     unsigned char m8; // +0x8
 };
 

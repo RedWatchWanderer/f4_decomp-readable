@@ -2563,7 +2563,7 @@ struct TerminalMenu {
     uint64_t MenuItemList_pBuffer;
     uint64_t unk1a8;
     uint64_t unk1b0;
-    EntryArray array;
+    EntryArray CulledObjectsA;
 };
 
 struct Registry {
@@ -2585,7 +2585,7 @@ int TerminalMenu_lambda_a6a7630a_operator_call(Registry* self, NiAVObject* apObj
             apObject->SetAppCulled(true);
 
             TerminalMenu* holder = self->__this;
-            EntryArray* array = &holder->array;
+            EntryArray* array = &holder->CulledObjectsA;
             uint32_t index = array->base.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), array->allocator.capacity, sizeof(void*));
             if (index != 0xFFFFFFFF) {
                 NiAVObject** slot = (NiAVObject**)array->allocator.data + index;

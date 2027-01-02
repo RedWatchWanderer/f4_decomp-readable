@@ -1721,7 +1721,7 @@ struct CALCED_OBJECT {
     int count;
     uint32_t unk14;
     ContainerItemExtra extra;
-    INSTANCE_FILTER instanceData;
+    INSTANCE_FILTER InstanceFilter;
 };
 
 class TESLeveledList {
@@ -2278,7 +2278,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlaceAtMeFunction
                         do {
                             NEW_REFR_DATA refData(kCenter, kRot, calcobjA[index].object,
                                 spplaceatref->GetWorldspace(), spplaceatref->pParentCell,
-                                &calcobjA[index].instanceData, (abForcePersist));
+                                &calcobjA[index].InstanceFilter, (abForcePersist));
 
                             hplacedref = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
                             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hplacedref, spplacedref);

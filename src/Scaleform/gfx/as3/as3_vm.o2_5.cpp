@@ -4372,8 +4372,6 @@ public:
     ClassTraits::Traits* pTraits; // src: PDB 1.10.155
 };
 
-class Traits;
-
 class Value {
 public:
     unsigned long Flags; // src: PDB 1.10.155

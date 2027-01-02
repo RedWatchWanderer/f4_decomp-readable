@@ -377,7 +377,7 @@ namespace ns_hkbStateDependentModifier_ctor_hkFinishLoadedObjectFlag {
 // Tells the behavior graph which kind of node this is.
 enum hkbNodeType : unsigned char
 {
-    HKB_NODE_TYPE_STATE_DEPENDENT_MODIFIER = 0x67
+    HKB_NODE_TYPE_OTHER_MODIFIER = 0x67
 };
 
 class hkbNode
@@ -405,7 +405,7 @@ hkbStateDependentModifier::hkbStateDependentModifier(hkFinishLoadedObjectFlag fl
 {
     if (flag.m_finishing)
     {
-        m_nodeType = HKB_NODE_TYPE_STATE_DEPENDENT_MODIFIER;
+        m_nodeType = HKB_NODE_TYPE_OTHER_MODIFIER;
     }
 }
 }   // namespace ns_hkbStateDependentModifier_ctor_hkFinishLoadedObjectFlag

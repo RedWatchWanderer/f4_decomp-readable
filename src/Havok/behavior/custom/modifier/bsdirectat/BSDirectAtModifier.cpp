@@ -24,7 +24,7 @@ extern const __m128 g_vectorfConstants_3_m128_f32_0;   // (1, 1, 1, 1)
 
 enum hkbNodeType
 {
-    HKB_NODE_TYPE_DIRECT_AT_MODIFIER = 0x6a
+    HKB_NODE_TYPE_BS_DIRECT_AT = 0x6a
 };
 
 class hkbNode
@@ -52,12 +52,12 @@ class BSDirectAtModifier : public hkbModifier
 public:
     enum TARGET
     {
-        TARGET_NONE = 0
+        AppSupplied = 0
     };
 
     enum CONTEXT
     {
-        CONTEXT_NONE = 0
+        None = 0
     };
 
     BSDirectAtModifier();
@@ -119,10 +119,10 @@ static __forceinline hkQsTransformf IdentityTransform()
 }
 
 BSDirectAtModifier::BSDirectAtModifier()
-    : hkbModifier(HKB_NODE_TYPE_DIRECT_AT_MODIFIER)
+    : hkbModifier(HKB_NODE_TYPE_BS_DIRECT_AT)
     , m_directAtOn(true)
-    , m_target(TARGET_NONE)
-    , m_context(CONTEXT_NONE)
+    , m_target(AppSupplied)
+    , m_context(None)
     , m_sourceBoneIndex(-1)
     , m_offsetsCharacterRelative(true)
     , m_startBoneIndex(-1)

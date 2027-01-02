@@ -1367,7 +1367,7 @@ class Sphere
 };
 enum ANGLE_DIRECTION
 {
-    CLOCKWISE,
+    AD_CCW,
     AD_CW
 };
 class CCTResult
@@ -1418,7 +1418,7 @@ int BSNavmeshMath_ComputeTangentPoints(const Sphere& aCircle1, const Sphere& aCi
         float inverse = FUN_004019b0(sqr_length - deltaRadius_sqr);
         if (aDirection == AD_CCW)
         {
-            aResults.Results[ivalidCount].Direction = CLOCKWISE;
+            aResults.Results[ivalidCount].Direction = AD_CCW;
             aResults.Results[ivalidCount].Circle1Param.fCos = (deltaRadius * v.x + v.y * inverse) * tangent;
             aResults.Results[ivalidCount].Circle1Param.fSin = (deltaRadius * v.y - v.x * inverse) * tangent;
         }
@@ -1446,7 +1446,7 @@ int BSNavmeshMath_ComputeTangentPoints(const Sphere& aCircle1, const Sphere& aCi
         }
         else
         {
-            aResults.Results[ivalidCount].Direction = CLOCKWISE;
+            aResults.Results[ivalidCount].Direction = AD_CCW;
             aResults.Results[ivalidCount].Circle1Param.fCos = (sumRadius * v.x - v.y * tangent2) * inverse2;
             aResults.Results[ivalidCount].Circle1Param.fSin = (sumRadius * v.y + v.x * tangent2) * inverse2;
         }

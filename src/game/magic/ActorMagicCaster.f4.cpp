@@ -40,7 +40,7 @@ public:
         EffectItem* effect;
         const ActorValueInfo* skill;
         float magnitude;
-        bool customSkillUse;
+        bool bCustom;
     };
 
     MagicSystem::CastingType GetCastingType() const { return vtable->GetCastingType(this); }
@@ -278,7 +278,7 @@ void ActorMagicCaster::Update(float afDelta) {
                 }
             } else {
                 MagicItem::SkillUsageData data = { 0, 0, 0.0f, false };
-                if (pcurrentSpell->GetSkillUsageData(data) && !data.customSkillUse) {
+                if (pcurrentSpell->GetSkillUsageData(data) && !data.bCustom) {
                     data.magnitude *= afDelta;
                     pCasterActor->UseSkill(data.skill, data.magnitude, 0);
                 }
