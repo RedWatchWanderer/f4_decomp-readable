@@ -549,12 +549,20 @@ extern "C" uint64_t      autoRegBGSProcedureGuard;
 extern "C" uint32_t      S31_BGSProcedureGuard;
 extern "C" void          atexit_BGSProcedureGuard_InitSDM_autoRegBGSProcedureGuard();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -973,12 +981,20 @@ extern "C" uint64_t      autoRegBGSProcedureGuardArea;
 extern "C" uint32_t      S32_BGSProcedureGuard;
 extern "C" void          atexit_BGSProcedureGuardArea_InitSDM_autoRegBGSProcedureGuardArea();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>

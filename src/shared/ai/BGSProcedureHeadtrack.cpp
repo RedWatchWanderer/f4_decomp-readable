@@ -140,12 +140,20 @@ extern "C" uint64_t      autoRegBGSProcedureHeadtrack;
 extern "C" uint32_t      S14_BGSProcedureHeadtrack;
 extern "C" void          atexit_BGSProcedureHeadtrack_InitSDM_autoRegBGSProcedureHeadtrack();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>

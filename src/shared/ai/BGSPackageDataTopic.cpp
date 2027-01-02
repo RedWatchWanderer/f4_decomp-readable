@@ -295,12 +295,20 @@ extern "C" uint64_t      autoRegBGSPackageDataTopic;
 extern "C" uint32_t      S2_BGSPackageDataTopic;
 extern "C" void          atexit_BGSPackageDataTopic_InitSDM_autoRegBGSPackageDataTopic();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>

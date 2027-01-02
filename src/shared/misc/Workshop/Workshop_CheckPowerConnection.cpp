@@ -156,7 +156,7 @@ public:
 class hknpAllHitsCollector : public hknpCollisionQueryCollector {
 public:
   void addHit(const hknpCollisionResult &);
-  bool hasHit() const { return m_hits.getSize() != 0; }
+  bool hasHit() const { return m_hits.getSize() ? true : false; }
   int getNumHits() const { return m_hits.getSize(); }
   const hknpCollisionResult *getHits() const { return m_hits.begin(); }
   hkInplaceArray<hknpCollisionResult, 10> m_hits;
@@ -164,8 +164,8 @@ public:
   __forceinline hknpAllHitsCollector() { reset(); }
   ~hknpAllHitsCollector() { reset(); }
   void reset() {
-    m_hits.clear();
     m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+    m_hits.clear();
   }
 };
 class hknpWorld;
