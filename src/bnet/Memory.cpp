@@ -2573,19 +2573,31 @@ namespace bnet {
 
 class NetworkLoop;
 
+enum BNetError : unsigned __int64;
+template <class T> class UniquePtr;
+
+// src: PC_PDB_2019 (the class and its virtual functions in their order)
+class BaseCallback
+{
+public:
+    virtual ~BaseCallback() {}
+    virtual void Call() = 0;
+    virtual UniquePtr<BaseCallback> BaseClone() const = 0;
+    virtual BNetError GetError() const;
+};
+
+// A call of a function with one argument, kept for later.
 template <class F, class A>
-class Caller
+class Caller : public BaseCallback
 {
 public:
     Caller(F f, A a) throw() : func(f), arg(a) {}
-    virtual void Call();
+    virtual void Call() { func(arg); }
+    virtual UniquePtr<BaseCallback> BaseClone() const;
 
     F func;   // 0x08
     A arg;    // 0x10
 };
-
-template <class F, class A>
-void Caller<F, A>::Call() {}
 
 typedef Caller<void (*)(NetworkLoop*), NetworkLoop*> LoopCaller;
 template class Caller<void (*)(NetworkLoop*), NetworkLoop*>;
@@ -2951,16 +2963,25 @@ namespace bnet {
 
 class InternalBNet;
 
-class __declspec(novtable) CallerBase {
+enum BNetError : unsigned __int64;
+template <class T> class UniquePtr;
+
+// src: PC_PDB_2019 (the class and its virtual functions in their order)
+class BaseCallback
+{
 public:
-    virtual void Invoke() = 0;
+    virtual ~BaseCallback() {}
+    virtual void Call() = 0;
+    virtual UniquePtr<BaseCallback> BaseClone() const = 0;
+    virtual BNetError GetError() const;
 };
 
 template <class Function, class Argument>
-class Caller : public CallerBase {
+class Caller : public BaseCallback {
 public:
     Caller(Function function, Argument argument) : function(function), argument(argument) {}
-    virtual void Invoke() { function(argument); }
+    virtual void Call() { function(argument); }
+    virtual UniquePtr<BaseCallback> BaseClone() const;
 
     Function function;
     Argument argument;
@@ -2971,7 +2992,7 @@ public:
 typedef void (*BNetCallback)(bnet::InternalBNet*);
 
 // Allocates a deferred call of callback(argument).
-bnet::CallerBase* bnet_impl_Memory_New_Caller_InternalBNet(BNetCallback* callback, bnet::InternalBNet** argument) {
+bnet::BaseCallback* bnet_impl_Memory_New_Caller_InternalBNet(BNetCallback* callback, bnet::InternalBNet** argument) {
     void* memory = bnet_impl_Memory_s_allocator(0x18);
     return new (memory) bnet::Caller<BNetCallback, bnet::InternalBNet*>(*callback, *argument);
 }

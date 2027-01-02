@@ -1299,7 +1299,7 @@ public:
     NiNode* Get3D() const;   // a virtual in the game (slot 140)
 
     unsigned char unk000[0xe0];
-    TESBoundObject* pLoadedData;                  // 0xe0
+    TESBoundObject* pObjectReference;             // 0xe0, in the original a member of data
     unsigned char unk0e8[0x10];
     BGSInventoryList* pInventoryList;   // 0xf8
     ExtraDataList* pExtraList;          // 0x100
@@ -1430,7 +1430,7 @@ bool IsPowerArmorBattery(const TESBoundObject* apObject);
 // byte for byte here.
 BSContainer::ForEachResult AttachItemFunctor::PowerArmor_lambda_14c69e20_operator_call(TESForm* apForm) const
 {
-    if (apForm && apForm->cFormType == COBJ_ID)
+    if (apForm && apForm->cFormType == COBJ_ID && !(apForm->iFormFlags & 0x20))   // not deleted
     {
         BGSConstructibleObject* pRecipe = static_cast<BGSConstructibleObject*>(apForm);
         if (pRecipe->pRequiredItemA)
@@ -1469,7 +1469,7 @@ BSContainer::ForEachResult AttachItemFunctor::PowerArmor_lambda_14c69e20_operato
                     BGSMod::Attachment::Mod* pMod = reinterpret_cast<BGSMod::Attachment::Mod*>(pRecipe->pCreatedItem);
                     if (pMod->cTargetFormType == ARMO_ID)
                     {
-                        if (arArmorFurniture.pLoadedData && arArmorFurniture.IsFurniture())
+                        if (arArmorFurniture.pObjectReference && arArmorFurniture.IsFurniture())
                             BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c7ee205f(arArmorFurniture, pMod, battachesToArmor);
                         if (battachesToArmor)
                         {
