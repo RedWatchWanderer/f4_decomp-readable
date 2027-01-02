@@ -193,14 +193,14 @@ public:
       ptr->release();
   }
   void Set(T *value) {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->release();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              value->IncRefCount();
+          ptr = value;
+          if (old)
+              old->release();
+      }
   }
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {

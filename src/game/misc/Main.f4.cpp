@@ -1110,8 +1110,8 @@ public:
             m_pObject->Release();
     }
     void Set(T *value) {
-        T *old = m_pObject;
-        if (old != value) {
+        if (m_pObject != value) {
+            T *old = m_pObject;
             if (value)
                 _InterlockedIncrement(&value->refCount);
             m_pObject = value;
@@ -1171,19 +1171,25 @@ bool QActorInPowerArmor(const Actor &arActor);
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
-    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &handle, NiPointer<T> &out) {
-        if (handle.value) {
-            unsigned index = handle.value & 0x1fffff;
-            unsigned age = handle.value & 0x3e00000;
-            HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-            out.Set(static_cast<T *>(entry.object));
-            if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-                (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
-                out.Set(0);
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &handle, NiPointer<T> &out)
+    {
+        const unsigned int bits = handle.value;
+        if (bits)
+        {
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
+            HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+            out.Set(static_cast<T*>(entry.object));
+            if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(out.m_pObject->refCount) >> 11) != index)
+            {
                 handle.value = 0;
+                out.Set(0);
             }
-        } else
+        }
+        else
+        {
             out.Set(0);
+        }
         return out.m_pObject != 0;
     }
 };

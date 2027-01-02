@@ -122,8 +122,8 @@ public:
     NiPointer() : object(nullptr) {}
     ~NiPointer() { if (object) object->Release(); }
     NiPointer& operator=(T* newObject) {
-        T* oldObject = object;
-        if (oldObject != newObject) {
+        if (object != newObject) {
+            T* oldObject = object;
             if (newObject)
                 newObject->AddRef();
             object = newObject;

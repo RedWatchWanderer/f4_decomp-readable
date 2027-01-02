@@ -962,15 +962,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1395,15 +1393,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1597,17 +1593,15 @@ public:
   }
 
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject) {
-        apObject->IncRefCount();
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
       }
-      m_pObject = apObject;
-      if (pOld) {
-        pOld->DecRefCount();
-      }
-    }
-    return *this;
+      return *this;
   }
 
   T *operator->() const { return m_pObject; }
@@ -1916,15 +1910,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -2671,15 +2663,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -3333,11 +3323,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -3582,11 +3571,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -3981,15 +3969,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -4243,14 +4229,12 @@ public:
 
     NiPointer& operator=(T* apObject) {
         if (m_pObject != apObject) {
-            if (apObject) {
-                apObject->IncRefCount();
-            }
             T* prev = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
             m_pObject = apObject;
-            if (prev) {
+            if (prev)
                 prev->DecRefCount();
-            }
         }
         return *this;
     }
@@ -4313,21 +4297,23 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <class T, class Manager = HandleManager>
 class BSPointerHandleManagerInterface {
 public:
-    static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arOut) {
-        uint32_t raw = arHandle.m_handle.m_handle;
-        if (raw == 0) {
-            arOut = 0;
-            return arOut.m_pObject != 0;
+    static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arOut)
+    {
+        const unsigned int bits = arHandle.m_handle.m_handle;
+        if (bits)
+        {
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
+            HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+            arOut = static_cast<T*>(entry.m_object);
+            if (!(entry.m_flags & 0x4000000) || (entry.m_flags & 0x3e00000) != age || (static_cast<unsigned int>(arOut.m_pObject->m_uiRefCount) >> 11) != index)
+            {
+                arHandle.m_handle.m_handle = 0;
+                arOut = 0;
+            }
         }
-        uint32_t index = raw & 0x1fffff;
-        uint32_t age = raw & 0x3e00000;
-        HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-        T* obj = entry.m_object ? static_cast<T*>(entry.m_object) : 0;
-        arOut = obj;
-        uint32_t flags = entry.m_flags;
-        if ((flags & (1u << 26)) == 0 || (flags & 0x3e00000) != age ||
-            (arOut.m_pObject->m_uiRefCount >> 11) != index) {
-            arHandle.m_handle.m_handle = 0;
+        else
+        {
             arOut = 0;
         }
         return arOut.m_pObject != 0;
@@ -4625,8 +4611,7 @@ public:
   virtual void DeleteThis() throw();
   long m_uiRefCount;
   void Release() {
-    unsigned remaining = _InterlockedDecrement(&m_uiRefCount);
-    if (!(remaining & 1023))
+    if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
       DeleteThis();
   }
 };
@@ -4676,14 +4661,14 @@ public:
       _InterlockedIncrement(&m_pObject->m_uiRefCount);
   }
   void Set(T *v) {
-    T *old = m_pObject;
-    if (old != v) {
-      if (v)
-        _InterlockedIncrement(&v->m_uiRefCount);
-      m_pObject = v;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != v) {
+          T *old = m_pObject;
+          if (v)
+              _InterlockedIncrement(&v->m_uiRefCount);
+          m_pObject = v;
+          if (old)
+              old->Release();
+      }
   }
   ~NiPointer() {
     if (m_pObject)
@@ -4698,34 +4683,46 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> H;
-  static bool GetSmartPointer(H &handle, NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      out.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index) {
-        handle.value = 0;
-        out.Set(0);
+  static bool GetSmartPointer(H &handle, NiPointer<T> &out)
+  {
+      const unsigned int bits = handle.value;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          out.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(out.m_pObject->m_uiRefCount) >> 11) != index)
+          {
+              handle.value = 0;
+              out.Set(0);
+          }
       }
-    } else
-      out.Set(0);
-    return out.m_pObject != 0;
+      else
+      {
+          out.Set(0);
+      }
+      return out.m_pObject != 0;
   }
-  static bool GetSmartPointer(const H &handle, NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      out.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index) {
-        out.Set(0);
+  static bool GetSmartPointer(const H &handle, NiPointer<T> &out)
+  {
+      const unsigned int bits = handle.value;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          out.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(out.m_pObject->m_uiRefCount) >> 11) != index)
+          {
+              out.Set(0);
+          }
       }
-    } else
-      out.Set(0);
-    return out.m_pObject != 0;
+      else
+      {
+          out.Set(0);
+      }
+      return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
@@ -5021,15 +5018,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -5464,15 +5459,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -5606,15 +5599,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *m_pObject;
@@ -7057,11 +7050,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -10384,14 +10376,12 @@ public:
 
     NiPointer& operator=(T* apObject) {
         if (m_pObject != apObject) {
-            if (apObject) {
-                apObject->IncRefCount();
-            }
             T* prev = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
             m_pObject = apObject;
-            if (prev) {
+            if (prev)
                 prev->DecRefCount();
-            }
         }
         return *this;
     }
@@ -10414,21 +10404,23 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <class T, class Manager = HandleManager>
 class BSPointerHandleManagerInterface {
 public:
-    static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arOut) {
-        uint32_t raw = arHandle.m_handle.m_handle;
-        if (raw == 0) {
-            arOut = 0;
-            return arOut.m_pObject != 0;
+    static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arOut)
+    {
+        const unsigned int bits = arHandle.m_handle.m_handle;
+        if (bits)
+        {
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
+            HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+            arOut = static_cast<T*>(entry.m_object);
+            if (!(entry.m_flags & 0x4000000) || (entry.m_flags & 0x3e00000) != age || (static_cast<unsigned int>(arOut.m_pObject->m_uiRefCount) >> 11) != index)
+            {
+                arHandle.m_handle.m_handle = 0;
+                arOut = 0;
+            }
         }
-        uint32_t index = raw & 0x1fffff;
-        uint32_t age = raw & 0x3e00000;
-        HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-        T* obj = entry.m_object ? static_cast<T*>(entry.m_object) : 0;
-        arOut = obj;
-        uint32_t flags = entry.m_flags;
-        if ((flags & (1u << 26)) == 0 || (flags & 0x3e00000) != age ||
-            (arOut.m_pObject->m_uiRefCount >> 11) != index) {
-            arHandle.m_handle.m_handle = 0;
+        else
+        {
             arOut = 0;
         }
         return arOut.m_pObject != 0;
@@ -11429,11 +11421,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -12423,11 +12414,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();

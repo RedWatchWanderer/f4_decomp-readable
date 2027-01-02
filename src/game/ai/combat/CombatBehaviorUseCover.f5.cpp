@@ -805,14 +805,14 @@ public:
       ptr->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      ptr = value;
-      if (old)
-        old->Release();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          ptr = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -834,21 +834,26 @@ class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
-      const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
-      NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      out.Set(static_cast<T *>(entry.object));
-      if (!out.ptr || !(entry.state & 0x4000000) ||
-          (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
-        out.Set(0);
+        const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
+        NiPointer<T> &out)
+  {
+      const unsigned int bits = handle.value;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          out.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(out.ptr->refCount) >> 11) != index)
+          {
+              out.Set(0);
+          }
       }
-    } else
-      out.Set(0);
-    return out.ptr != 0;
+      else
+      {
+          out.Set(0);
+      }
+      return out.ptr != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;

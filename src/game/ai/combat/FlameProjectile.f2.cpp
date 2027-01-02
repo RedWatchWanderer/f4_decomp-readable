@@ -247,8 +247,8 @@ public:
     __forceinline hknpAllHitsCollector() { reset(); }
     ~hknpAllHitsCollector() throw() { reset(); }
     void reset() {
-        m_hits.clear();
         m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+        m_hits.clear();
     }
 };
 
@@ -340,8 +340,8 @@ public:
             m_pObject->DecRefCount();
     }
     NiPointer& operator=(T* apObject) throw() {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
             m_pObject = apObject;

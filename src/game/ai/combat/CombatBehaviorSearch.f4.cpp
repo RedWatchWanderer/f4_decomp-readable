@@ -466,14 +466,14 @@ public:
       ptr->DecRefCount();
   }
   void Assign(T *p) {
-    T *old = ptr;
-    if (old != p) {
-      if (p)
-        p->IncRefCount();
-      ptr = p;
-      if (old)
-        old->DecRefCount();
-    }
+      if (ptr != p) {
+          T *old = ptr;
+          if (p)
+              p->IncRefCount();
+          ptr = p;
+          if (old)
+              old->DecRefCount();
+      }
   }
 };
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
@@ -2051,15 +2051,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
@@ -2207,7 +2207,7 @@ public:
             unsigned int uiAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
-            if (!rEntry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
+            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
             {
                 aHandle.SetBitwiseNull();
                 spSmartPointerOut = 0;

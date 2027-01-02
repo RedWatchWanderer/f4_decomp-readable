@@ -1255,14 +1255,12 @@ public:
     }
     NiPointer& operator=(T* apObject) {
         if (m_pObject != apObject) {
-            if (apObject) {
-                apObject->IncRefCount();
-            }
             T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1290,21 +1288,23 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle,
-    NiPointer<T>& arOut) throw() {
-    uint32_t handle = arHandle.iBits;
-    if (handle != 0) {
-        uint32_t index = handle & 0x1FFFFF;
-        uint32_t age = handle & 0x3E00000;
+    NiPointer<T>& arOut) throw()
+{
+    const unsigned int bits = arHandle.iBits;
+    if (bits)
+    {
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
         HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-        T* obj = entry.pObject ? static_cast<T*>(static_cast<TESObjectREFR*>(entry.pObject)) : 0;
-        arOut = obj;
-        if ((entry.uiFlags & (1u << 26)) && (entry.uiFlags & 0x3E00000) == age &&
-            (arOut.m_pObject->m_uiRefCount >> 11) == index) {
-            return arOut.m_pObject != 0;
+        arOut = static_cast<T*>(entry.pObject);
+        if (!(entry.uiFlags & 0x4000000) || (entry.uiFlags & 0x3e00000) != age || (static_cast<unsigned int>(arOut.m_pObject->m_uiRefCount) >> 11) != index)
+        {
+            arHandle.iBits = 0;
+            arOut = 0;
         }
-        arHandle.iBits = 0;
-        arOut = 0;
-    } else {
+    }
+    else
+    {
         arOut = 0;
     }
     return arOut.m_pObject != 0;

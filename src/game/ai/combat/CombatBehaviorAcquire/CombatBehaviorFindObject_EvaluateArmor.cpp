@@ -277,9 +277,8 @@ public:
 
     void Assign(TESObjectREFR* pointer)
     {
-        TESObjectREFR* previous = m_pObject;
-        if (previous != pointer)
-        {
+        if (m_pObject != pointer) {
+            TESObjectREFR* previous = m_pObject;
             if (pointer)
                 pointer->IncRefCount();
             m_pObject = pointer;

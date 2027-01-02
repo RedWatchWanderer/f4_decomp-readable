@@ -881,15 +881,15 @@ public:
       m_pObject->Release();
   }
   NiPointer &operator=(T *apObject) throw() {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->Release();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->Release();
+      }
+      return *this;
   }
   T *operator->() const throw() { return m_pObject; }
   operator T *() const throw() { return m_pObject; }

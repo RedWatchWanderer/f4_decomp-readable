@@ -586,8 +586,7 @@ public:
     virtual void DeleteThis() throw();
     void IncRefCount() throw() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
     void DecRefCount() throw() {
-        unsigned newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
-        if ((newRefCount & 0x3ff) == 0)
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&refCount)) & 0x3ff) == 0)
             DeleteThis();
     }
     unsigned refCount;
@@ -641,8 +640,8 @@ struct SmartPtr {
     __forceinline SmartPtr(const unsigned* ahHandle) throw() : m_pObject(0) { ResolveHandle(ahHandle, *this); }
     ~SmartPtr() throw() { if (m_pObject) m_pObject->DecRefCount(); }
     void Set(TESObjectREFR* value) throw() {
-        TESObjectREFR* old = m_pObject;
-        if (old != value) {
+        if (m_pObject != value) {
+            TESObjectREFR* old = m_pObject;
             if (value)
                 value->IncRefCount();
             m_pObject = value;

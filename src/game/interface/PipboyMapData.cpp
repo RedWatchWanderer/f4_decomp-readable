@@ -907,8 +907,8 @@ public:
             m_pObject->DecRefCount();
     }
     NiPointer& operator=(T* apObject) throw() {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 _InterlockedIncrement(&apObject->uiRefCount);
             m_pObject = apObject;

@@ -2450,14 +2450,14 @@ public:
       m_pObject->DecRefCount();
   }
   void Set(T *value) {
-    T *old = m_pObject;
-    if (value != old) {
-      if (value)
-        value->IncRefCount();
-      m_pObject = value;
-      if (old)
-        old->DecRefCount();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              value->IncRefCount();
+          m_pObject = value;
+          if (old)
+              old->DecRefCount();
+      }
   }
 };
 struct HandleEntry {
@@ -2469,20 +2469,26 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
-                  NiPointer<T> &result) {
-    unsigned bits = aHandle.iBits;
-    if (bits) {
-      unsigned index = bits & 0x1fffff;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      result.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) || ((entry.state ^ bits) & 0x3e00000) ||
-          (result.m_pObject->m_uiRefCount >> 11) != index) {
-        aHandle.iBits = 0;
-        result.Set(0);
+                    NiPointer<T> &result)
+  {
+      const unsigned int bits = aHandle.iBits;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          result.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(result.m_pObject->m_uiRefCount) >> 11) != index)
+          {
+              aHandle.iBits = 0;
+              result.Set(0);
+          }
       }
-    } else
-      result.Set(0);
-    return result.m_pObject != 0;
+      else
+      {
+          result.Set(0);
+      }
+      return result.m_pObject != 0;
   }
 };
 struct ReferenceMethods {

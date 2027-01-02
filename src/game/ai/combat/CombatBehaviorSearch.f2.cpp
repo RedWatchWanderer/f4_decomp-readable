@@ -79,14 +79,14 @@ public:
       ptr->DecRefCount();
   }
   void Assign(T *p) {
-    T *old = ptr;
-    if (old != p) {
-      if (p)
-        p->IncRefCount();
-      ptr = p;
-      if (old)
-        old->DecRefCount();
-    }
+      if (ptr != p) {
+          T *old = ptr;
+          if (p)
+              p->IncRefCount();
+          ptr = p;
+          if (old)
+              old->DecRefCount();
+      }
   }
 };
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;

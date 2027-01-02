@@ -6,6 +6,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NDEBUG    // the game was built without the checks of DirectXMath.h
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "BSScrapArray.h"
@@ -57,8 +58,8 @@ public:
             pObject->DecRefCount();
     }
     NiPointer& operator=(T* apObject) {
-        T* pOld = pObject;
-        if (pOld != apObject) {
+        if (pObject != apObject) {
+            T* pOld = pObject;
             if (apObject)
                 apObject->IncRefCount();
             pObject = apObject;

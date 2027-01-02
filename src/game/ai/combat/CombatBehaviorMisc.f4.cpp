@@ -294,7 +294,7 @@ public:
 		IN_USE_BIT = 1 << (INDEX_BITS + AGE_BITS)
 	};
 
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
+	unsigned int IsInUse() const { return iBits & IN_USE_BIT; }
 	uint32_t QAge() const { return iBits & AGE_MASK; }
 
 	uint32_t iBits;
@@ -443,16 +443,15 @@ public:
 	BSTSmartPointer() : m_pObject(0) {}
 	BSTSmartPointer& operator=(T* apPtr)
 	{
-		T* pOld = m_pObject;
-		if (pOld != apPtr)
-		{
-			if (apPtr)
-				apPtr->IncRef();
-			m_pObject = apPtr;
-			if (pOld)
-				pOld->DecRef();
-		}
-		return *this;
+	    if (m_pObject != apPtr) {
+	        T* pOld = m_pObject;
+	        if (apPtr)
+	            apPtr->IncRef();
+	        m_pObject = apPtr;
+	        if (pOld)
+	            pOld->DecRef();
+	    }
+	    return *this;
 	}
 	T* m_pObject;
 };
@@ -2503,7 +2502,7 @@ public:
 		IN_USE_BIT = 1 << (INDEX_BITS + AGE_BITS)
 	};
 
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
+	unsigned int IsInUse() const { return iBits & IN_USE_BIT; }
 	uint32_t QAge() const { return iBits & AGE_MASK; }
 
 	uint32_t iBits;
@@ -2700,16 +2699,15 @@ class BSTSmartPointer
 public:
 	BSTSmartPointer& operator=(T* apPtr)
 	{
-		T* pOld = pPtr;
-		if (pOld != apPtr)
-		{
-			if (apPtr)
-				apPtr->IncRef();
-			pPtr = apPtr;
-			if (pOld)
-				pOld->DecRef();
-		}
-		return *this;
+	    if (pPtr != apPtr) {
+	        T* pOld = pPtr;
+	        if (apPtr)
+	            apPtr->IncRef();
+	        pPtr = apPtr;
+	        if (pOld)
+	            pOld->DecRef();
+	    }
+	    return *this;
 	}
 	operator T*() const { return pPtr; }
 	T* operator->() const { return pPtr; }

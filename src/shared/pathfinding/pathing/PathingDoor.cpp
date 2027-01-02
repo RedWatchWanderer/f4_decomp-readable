@@ -243,15 +243,15 @@ public:
       pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
-    T *pold = pObject;
-    if (pold != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      pObject = apObject;
-      if (pold)
-        pold->DecRefCount();
-    }
-    return *this;
+      if (pObject != apObject) {
+          T *pold = pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          pObject = apObject;
+          if (pold)
+              pold->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return pObject; }
   T *operator->() const { return pObject; }

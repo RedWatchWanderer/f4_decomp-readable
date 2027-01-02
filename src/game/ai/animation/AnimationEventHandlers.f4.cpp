@@ -954,11 +954,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -2372,6 +2371,10 @@ bool MountDismountEndHandler::executeHandler(Actor& arActor, const BSFixedString
 }   // namespace ns_MountDismountEndHandler_executeHandler
 
 // @f4 0x140f6eaf0  game/ai/animation/AnimationEventHandlers.cpp:3445
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 namespace ns_ReevaluateGraphStateHandler_executeHandler {
 class BSStringPool;
 
@@ -2405,6 +2408,9 @@ public:
     };
 
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget,
@@ -2429,6 +2435,8 @@ public:
     {
     }
     virtual ~BGSActionData() {}
+    virtual BGSActionData* CreateCopy() const;
+    virtual bool DoIt();
 
     uint32_t uiFlags;        // 38
     TESIdleForm* pSequence;         // 40
@@ -2444,6 +2452,10 @@ public:
     {
     }
     virtual ~TESActionData() {}
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 
     uint32_t uiSequenceIndex;       // 50

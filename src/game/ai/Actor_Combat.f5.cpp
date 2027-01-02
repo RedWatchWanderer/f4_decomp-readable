@@ -1487,8 +1487,8 @@ public:
     NiPointer() : m_pObject(0) {}
     void Set(T *apObject)
     {
-        T *pOld = m_pObject;
-        if (pOld != apObject) {
+        if (m_pObject != apObject) {
+            T *pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
             m_pObject = apObject;
@@ -1523,20 +1523,25 @@ class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &arHandle,
-                                NiPointer<T> &arSmartPointerOut)
+                                    NiPointer<T> &arSmartPointerOut)
     {
-        if (arHandle.iBits) {
-            unsigned int uiindex = arHandle.iBits & 0x1fffff;
-            unsigned int uiage = arHandle.iBits & 0x3e00000;
-            HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiindex];
-            arSmartPointerOut.Set(static_cast<T *>(entry.pObject));
-            if (!(entry.uiState & 0x4000000) || (entry.uiState & 0x3e00000) != uiage ||
-                (arSmartPointerOut.m_pObject->m_uiRefCount >> 11) != uiindex) {
-                arSmartPointerOut.Set(0);
+        const unsigned int bits = arHandle.iBits;
+        if (bits)
+        {
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
+            HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+            arSmartPointerOut.Set(static_cast<T*>(entry.pObject));
+            if (!(entry.uiState & 0x4000000) || (entry.uiState & 0x3e00000) != age || (static_cast<unsigned int>(arSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != index)
+            {
                 arHandle.iBits = 0;
+                arSmartPointerOut.Set(0);
             }
-        } else
+        }
+        else
+        {
             arSmartPointerOut.Set(0);
+        }
         return arSmartPointerOut.m_pObject != 0;
     }
 };

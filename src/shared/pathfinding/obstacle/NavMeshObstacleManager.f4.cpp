@@ -2648,35 +2648,45 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(Entry* table, unsigned int hash, const Key& key, F& functor)
 {
-    bool removed = false;
-    if (table) {
+    bool result = false;
+    if (table)
+    {
         Entry* entry = GetEntry(table, hash);
-        if (!entry->IsEmpty()) {
+        if (!entry->IsEmpty())
+        {
             Entry* previous = 0;
-            do {
-                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
-                    if (functor(entry->GetValue())) {
-                        Entry* next = entry->GetNext();
-                        removed = true;
-                        if (next == sentinel) {
-                            if (previous)
-                                previous->SetNext(sentinel);
-                            entry->~Entry();
-                        } else {
-                            entry->~Entry();
-                            entry->Relocate(*next);
-                            next->SetNext(0);
-                        }
-                        ++freeCount;
+            do
+            {
+                if (Traits::Hasher::Equal(entry->GetKey(), key))
+                {
+                    result = functor(entry->GetValue());
+                    if (!result)
+                        break;
+                    Entry* next = entry->GetNext();
+                    if (next == sentinel)
+                    {
+                        if (previous)
+                            previous->SetNext(sentinel);
+                        entry->~Entry();
                     }
-                    break;
+                    else
+                    {
+                        // the second entry of the chain moves into the slot of the removed one
+                        entry->~Entry();
+                        entry->Relocate(*next);
+                        next->SetNext(0);
+                    }
+                    ++freeCount;
                 }
-                previous = entry;
-                entry = entry->GetNext();
-            } while (entry != sentinel);
+                else
+                {
+                    previous = entry;
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
         }
     }
-    return removed;
+    return result;
 }
 
 template <class Traits>
@@ -3492,7 +3502,7 @@ public:
         return found;
     }
 
-    Entry* GetNewEntry();
+    Entry* GetNewEntry(Entry* table);
 
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
@@ -3509,42 +3519,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry();
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>
@@ -4418,35 +4430,45 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(Entry* table, unsigned int hash, const Key& key, F& functor)
 {
-    bool removed = false;
-    if (table) {
+    bool result = false;
+    if (table)
+    {
         Entry* entry = GetEntry(table, hash);
-        if (!entry->IsEmpty()) {
+        if (!entry->IsEmpty())
+        {
             Entry* previous = 0;
-            do {
-                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
-                    if (functor(entry->GetValue())) {
-                        Entry* next = entry->GetNext();
-                        removed = true;
-                        if (next == sentinel) {
-                            if (previous)
-                                previous->SetNext(sentinel);
-                            entry->~Entry();
-                        } else {
-                            entry->~Entry();
-                            entry->Relocate(*next);
-                            next->SetNext(0);
-                        }
-                        ++freeCount;
+            do
+            {
+                if (Traits::Hasher::Equal(entry->GetKey(), key))
+                {
+                    result = functor(entry->GetValue());
+                    if (!result)
+                        break;
+                    Entry* next = entry->GetNext();
+                    if (next == sentinel)
+                    {
+                        if (previous)
+                            previous->SetNext(sentinel);
+                        entry->~Entry();
                     }
-                    break;
+                    else
+                    {
+                        // the second entry of the chain moves into the slot of the removed one
+                        entry->~Entry();
+                        entry->Relocate(*next);
+                        next->SetNext(0);
+                    }
+                    ++freeCount;
                 }
-                previous = entry;
-                entry = entry->GetNext();
-            } while (entry != sentinel);
+                else
+                {
+                    previous = entry;
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
         }
     }
-    return removed;
+    return result;
 }
 
 template <class Traits>
@@ -5708,35 +5730,45 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(Entry* table, unsigned int hash, const Key& key, F& functor)
 {
-    bool removed = false;
-    if (table) {
+    bool result = false;
+    if (table)
+    {
         Entry* entry = GetEntry(table, hash);
-        if (!entry->IsEmpty()) {
+        if (!entry->IsEmpty())
+        {
             Entry* previous = 0;
-            do {
-                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
-                    if (functor(entry->GetValue())) {
-                        Entry* next = entry->GetNext();
-                        removed = true;
-                        if (next == sentinel) {
-                            if (previous)
-                                previous->SetNext(sentinel);
-                            entry->~Entry();
-                        } else {
-                            entry->~Entry();
-                            entry->Relocate(*next);
-                            next->SetNext(0);
-                        }
-                        ++freeCount;
+            do
+            {
+                if (Traits::Hasher::Equal(entry->GetKey(), key))
+                {
+                    result = functor(entry->GetValue());
+                    if (!result)
+                        break;
+                    Entry* next = entry->GetNext();
+                    if (next == sentinel)
+                    {
+                        if (previous)
+                            previous->SetNext(sentinel);
+                        entry->~Entry();
                     }
-                    break;
+                    else
+                    {
+                        // the second entry of the chain moves into the slot of the removed one
+                        entry->~Entry();
+                        entry->Relocate(*next);
+                        next->SetNext(0);
+                    }
+                    ++freeCount;
                 }
-                previous = entry;
-                entry = entry->GetNext();
-            } while (entry != sentinel);
+                else
+                {
+                    previous = entry;
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
         }
     }
-    return removed;
+    return result;
 }
 
 // @f4-second-body 0x140760eb0

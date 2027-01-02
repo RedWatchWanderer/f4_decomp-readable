@@ -488,14 +488,14 @@ public:
       m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 
@@ -17508,7 +17508,7 @@ template<class A, class B>
 class CombatInventoryItemMagicT {
 public:
     CombatInventoryItemMagicT() {}
-    virtual void FUN_vtable_anchor() {}
+    virtual void FUN_vtable_anchor();
 };
 
 typedef CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterTargetEffect> ItemT;

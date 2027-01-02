@@ -28,14 +28,14 @@ template <class T> struct BSTSmartPointer {
       old->Dec();
   }
   __forceinline void Set(T *p) throw() {
-    T *old = ptr;
-    if (old != p) {
-      if (p)
-        p->Inc();
-      ptr = p;
-      if (old)
-        old->Dec();
-    }
+      if (ptr != p) {
+          T *old = ptr;
+          if (p)
+              p->Inc();
+          ptr = p;
+          if (old)
+              old->Dec();
+      }
   }
   template <class U> void operator=(const BSTSmartPointer<U> &other) {
     T *old = ptr;
@@ -197,14 +197,14 @@ public:
   T *m_pObject;
   NiPointer() : m_pObject(0) {}
   void Assign(T *p) {
-    T *old = m_pObject;
-    if (old != p) {
-      if (p)
-        p->IncRefCount();
-      m_pObject = p;
-      if (old)
-        old->DecRefCount();
-    }
+      if (m_pObject != p) {
+          T *old = m_pObject;
+          if (p)
+              p->IncRefCount();
+          m_pObject = p;
+          if (old)
+              old->DecRefCount();
+      }
   }
   ~NiPointer() {
     if (m_pObject)

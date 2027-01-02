@@ -565,15 +565,15 @@ public:
       m_pObject->DecRefHandle();
   }
   NiPointer &operator=(T *apObject) throw() {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefHandle();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefHandle();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefHandle();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefHandle();
+      }
+      return *this;
   }
   T *operator->() const { return m_pObject; }
   operator T *() const { return m_pObject; }
